@@ -11,6 +11,7 @@
 // nearer, or blockades an enemy world it holds the orbit of.
 
 import { weightsOf } from '../evaluate.js';
+import { VISIBLE } from '../../sim/index.js';
 
 const sideOfView = (view, ruleset) => {
   const me = view.factions.find((f) => f.id === view.me);
@@ -94,7 +95,7 @@ function covered(view, ruleset, side, tile, dist) {
  * The next star map order for one of this faction's fleets in orbit of the world on screen,
  * or null. done(key) remembers what was tried this turn, so nothing is sent twice.
  */
-export function nextFleetOrder(view, ruleset, memory, dist) {
+export function nextFleetOrder(view, ruleset, memory, dist, check = () => true) {
   if (!view.space || !view.world) return null;
   const mine = view.space.fleets.filter((f) => f.faction === view.me);
   if (!mine.length) {
@@ -172,27 +173,44 @@ export function nextFleetOrder(view, ruleset, memory, dist) {
     const th = ruleset.worlds?.[view.world]?.theatre;
     const allowed = (g) => !th?.noVehicles || !(ruleset.units[g[0]?.type]?.tags ?? []).includes(th.vehicleTag ?? 'vehicle');
     const groupIdx = (f.cargo ?? []).findIndex(allowed);
-    if (groupIdx >= 0 && orbit && landHere && !tried(`fl:${f.id}:land`)) {
+    // (Each group aboard may land in the same turn: the key changes as groups go down.)
+    if (groupIdx >= 0 && orbit && landHere && !tried(`fl:${f.id}:land:${f.cargo.length}`)) {
       const friendly = view.cities.filter((c) => c.faction === view.me || (ruleset.factions?.[view.factions.find((x) => x.id === c.faction)?.civ]?.frontSide === side));
       const enemyBases = view.cities.filter((c) => !friendly.includes(c));
       const foes = enemiesHere(view, side, ruleset);
       // A friendly base with no one else standing in it (raiders or an enemy may have walked in).
       const stranger = (tile) => view.units.some((u) => u.tile === tile && u.faction !== view.me && !(u.faction in (view.war?.glory ?? {})));
-      let spot = friendly.find((c) => !stranger(c.tile) && !badHex(c.tile))?.tile ?? null;
+      let spot = friendly.find((c) => !stranger(c.tile) && !badHex(c.tile) && check({ type: 'landArmy', faction: view.me, fleet: f.id, group: groupIdx, tile: c.tile }))?.tile ?? null;
       // Away from a friendly base, land only troops we can keep supplied: an engineer aboard to
       // build the landing bay, or a ship that can drop supplies until it is built.
       const engineer = (f.cargo[groupIdx] ?? []).some((u) => (ruleset.units[u.type]?.tags ?? []).includes('worker'));
       const sustain = engineer || f.ships.some((s) => ruleset.units[s.type]?.space?.bombard);
+      // K5c: a full assault group landing on a world with an enemy base goes in close to it.
+      const aboardAll = (f.cargo ?? []).reduce((n, g) => n + g.length, 0);
+      const assault = (w.assaultDistance ?? 0) > 0 && enemyBases.length > 0 && aboardAll >= (w.minAssault ?? 3);
       if (spot === null && sustain && f.ships.some((s) => ruleset.units[s.type]?.space?.lands) && !here.storm) {
-        let bestT = null;
+        const options = [];
         for (let id = 0; id < view.map.terrain.length; id += 1) {
-          if (!land(id) || occupied(id) || badHex(id) || covered(view, ruleset, side, id, dist)) continue;
+          // Only hexes in sight: an enemy hidden in the fog would stop the landing.
+          if (!land(id) || occupied(id) || badHex(id) || (view.fog && view.fog[id] !== VISIBLE) || covered(view, ruleset, side, id, dist)) continue;
           const nearFoe = Math.min(...foes.map((u) => dist(u.tile, id)), ...enemyBases.map((c) => dist(c.tile, id)), 99);
-          if (nearFoe < (w.landMinDistance ?? 3)) continue;
-          const score = -Math.abs(nearFoe - (w.landDistance ?? 4));
-          if (!bestT || score > bestT.score || (score === bestT.score && id < bestT.id)) bestT = { id, score };
+          let score;
+          if (assault) {
+            // An assault group comes down close to the base it means to take (data: assaultDistance),
+            // never right beside an enemy, so the siege can start at once.
+            const toBase = Math.min(...enemyBases.map((c) => dist(c.tile, id)));
+            const toUnit = Math.min(...foes.map((u) => dist(u.tile, id)), 99);
+            if (toUnit < 2 || toBase < (w.assaultDistance ?? 2)) continue;
+            score = -Math.abs(toBase - (w.assaultDistance ?? 2)) * 2 + Math.min(toUnit, 4) * 0.25;
+          } else {
+            if (nearFoe < (w.landMinDistance ?? 3)) continue;
+            score = -Math.abs(nearFoe - (w.landDistance ?? 4));
+          }
+          options.push({ id, score });
         }
-        spot = bestT?.id ?? null;
+        // The best hex the landing rules accept (check: the controller's own order validation).
+        options.sort((a, b) => b.score - a.score || a.id - b.id);
+        spot = options.find((o) => check({ type: 'landArmy', faction: view.me, fleet: f.id, group: groupIdx, tile: o.id }))?.id ?? null;
       }
       // K6: no open drop zone: storm the weakest defended hex instead (a landing battle), when allowed.
       if (spot === null && t.landingBattles && f.ships.some((s) => ruleset.units[s.type]?.space?.lands) && !here.storm && (f.cargo[groupIdx] ?? []).length >= (w.minAssault ?? 3)) {

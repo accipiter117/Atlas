@@ -11,6 +11,7 @@ import { neighbourCache, tileHex, tileIndex } from './map.js';
 import { factionUnits, unitDef, promotionSum } from './units.js';
 import { sumHook, effectsFor } from './effects/index.js';
 import { theatreSight } from './war.js';
+import { holdsOrbit } from './space.js';
 
 export const UNEXPLORED = 0;
 export const EXPLORED = 1;
@@ -98,6 +99,11 @@ export function updateVisibility(state, ruleset, factionId) {
       if (c !== null && state.cities[c]?.faction === factionId) fog[i] = VISIBLE;
     }
   }
+  // K5c: orbital reconnaissance (tuning space.orbitSight): while your side holds a world's orbit
+  // with a fleet of yours there, you see the whole of that world.
+  if (state.space && ruleset.tuning?.space?.orbitSight && state.world
+    && Object.values(state.space.fleets ?? {}).some((f) => f.faction === factionId && !f.transit && f.at === state.world)
+    && holdsOrbit(state, ruleset, factionId, state.world)) fog.fill(VISIBLE);
   // Setup "fog of war: off" (for testing): everyone sees everything.
   if (state.setup?.fog === 'off') fog.fill(VISIBLE);
   return fog;

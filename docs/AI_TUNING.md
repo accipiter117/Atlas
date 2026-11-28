@@ -380,15 +380,36 @@ fortified defenders in trenches; the defender's bases keep producing (Home Guard
 has no edge in numbers: both sides build the same 4 troops a base. Making bases fall now needs
 a design choice (see the options in the open problems), not more AI tuning.
 
+### 2026-11-28: Killzone Extrasolar War, making bases fall (100 games a batch)
+
+Diagnosis first (16-game traces): before this round the lowest any base fell to was 129 of
+200, with about one base attack a game. Fleets landed 3 to 4 hexes from any enemy, so troops
+reached bases piecemeal and were worn down first.
+
+| # | Change | Sides (ISA / Helghast / stalemates) | Landings | Bases attacked (16 games) | Lowest base health | Kept? |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Start | 40 / 58 / 2 | 26 | 20 | 129 | |
+| 1 | An assault group (3 or more aboard) lands 2 hexes from the enemy base it means to take (starmap.assaultDistance); each group may land the same turn | 58 / 39 / 3 | 25 | 103 | 20, the first base taken | yes, but 414 refused landings |
+| 2 | The planner checks each landing hex with the real rules; the AI's picture of a world now knows its fleets and that it is one world of several (it could not land at all before the fix) | 61 / 37 / 2 | 24 | | | yes |
+| 3 | Lands only on hexes in sight, plus a new rule (data switch space.orbitSight, on in this war): while your side holds a world's orbit with a fleet of yours there, you see that whole world | 61 / 37 / 2 | 24 | 106 attacks, 73 bombardments of bases | 0 to 2; 2 bases taken | yes: 0 refused orders |
+| 4 | Bases heal 10 a turn in this war (was 20) | identical | | | | REVERTED (a besieged base never heals anyway) |
+| 5 | The same at Epic speed (a 200-turn campaign) | 64 / 27 / 9 | 27 | | | (measurement only) |
+
+What it shows: bases now fall. The ISA Fleet takes Black Dock on Ardent around turn 100 to
+110, after many waves. But only the two fleet factions invade, a few troops at a time, so a
+base falls late in the war and none of the decisive victories (capitals, breaking the enemy's
+will, holding six worlds) happens even in 200 turns. Faster wars need the invasions to be
+bigger, which is a design choice (see the open problems).
+
 ## Open problems
 
 - **Conquest wins 0%.** Every other range is met. Since ai-v12 conquest AIs take cities and
   knock rivals out, but holding all four original capitals by turn 220 at Quick speed has not
   happened yet. Ideas for later phases: a later turn limit at Quick, or conquest-minded AIs
   making peace with distant rivals to focus on one neighbour at a time.
-- **Killzone Extrasolar War: bases do not fall yet.** The computer now lands waves, besieges,
-  bombards and fights constantly (side balance 41% / 59%), but defenders refill faster than an
-  invasion can wear them down, so every war ends on time. Options for Matthew (each would be
-  measured the same way): stronger orbital bombardment of bases; bases that heal less in this
-  war; units on a world with no friendly base cost more to replace (an invader's edge); or the
-  war council sending both allies' fleets to one objective so an invasion arrives in force.
+- **Killzone Extrasolar War: bases fall, but late, and no war is decided before time.** The
+  computer lands assault groups beside a base, bombards it and wears it down, and takes it
+  around turn 100. To decide wars, invasions need to be bigger or faster, a design choice:
+  every faction able to ship its own army (today only the two fleet factions have fleets);
+  transports that carry more; a besieged base cut off from supply losing strength; or a
+  campaign victory for holding enemy bases rather than whole worlds.

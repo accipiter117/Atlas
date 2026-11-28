@@ -390,6 +390,8 @@ Design and build choices not spelt out in `docs/PLAN.md`, with the reason for ea
 - **K7: a storm is drawn in screen space** over the map (an ash-red wash and blowing streaks), moving only with ambient effects on and never with reduced motion.
 - **K7: the war works are drawn in code** (src/render/art/worksArt.js), like the map's other improvements, so they stay crisp at every zoom and need no downloads; they are not coloured by owner (the map already shows whose ground it is).
 - **K7: not done.** A separate fleet panel screen (the star map's side panel already holds the fleet's ships, cargo, moves and orders).
+- **K5c: orbital reconnaissance.** In Extrasolar War (tuning space.orbitSight), while your side holds a world's orbit and a fleet of yours is there, you see the whole world. Invasions need to see where they land; without it the computer, like a player, landed blind. Off in other rulesets.
+- **K5c: assault landings.** A group of three or more landing on a world with an enemy base comes down two hexes from that base (starmap.assaultDistance), never beside an enemy, so a siege can start at once; other landings keep their distance.
 - **G8: not done yet.** Diplomacy's relationship timeline and a click-across deal table (the deal table still uses number boxes), and playing a full Quick game in each ruleset through the browser as a polish check (the base game's full Quick game runs in the browser suite; the Witcher and Killzone are played in Node by the AI tests). Left for a follow-up.
 
 ## After the overhaul

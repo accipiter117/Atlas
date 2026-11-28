@@ -1,5 +1,15 @@
 # Changelog
 
+## Killzone Extrasolar War: the computer takes bases
+
+What you can notice (Killzone: Extrasolar War):
+- **Holding a world's orbit shows you the whole world.** While your side holds the orbit and one of your own fleets is there, the fog lifts on that world (orbital reconnaissance), so you can plan a landing; the computer uses it the same way.
+- **Computer invasions land beside the base they mean to take**, every group the same turn, then besiege it with the cruiser bombarding overhead. Bases are worn down to nothing and fall: the ISA Fleet now takes Black Dock on Ardent in many games, though late in the war.
+- Over 100 games: no refused orders, about 24 landings a game, bases attacked about five times as often and bombarded far more; the side balance is 61% / 37% (2 stalemates). Every war still ends on time; the next steps are design choices (docs/AI_TUNING.md).
+
+- Fixes found on the way: the computer's picture of a world now includes the fleets it can see and knows it is one world of several, so it can check a landing before ordering it (it had been ordering landings the rules refused).
+- Tests: orbital reconnaissance on and off.
+
 ## Killzone Extrasolar War K7: art for the war works
 
 What you can see (Killzone: Extrasolar War): every work engineers dig now has proper pixel art on the map, lit from the top left like the rest of it, each with a soft shadow: a zigzag trench line with duckboards, sandbags and spoil; crossed pickets with coils of wire; a sandbagged machine gun nest with its gunner; a concrete bunker with a firing slit; a gun in a horseshoe of sandbags with shells stacked; a twin-barrelled anti-air turret on its pad; the Helghast arc tower with its glowing crown; half-buried mines and a warning sign; an octagonal landing pad with its H, lights and chevrons; crates and fuel drums at a supply depot; a sandbagged command hut with a radio mast and flag; a field hospital tent with its red cross; and a lattice comms mast with a dish.

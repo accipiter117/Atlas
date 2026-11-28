@@ -20,6 +20,7 @@
     "space.loadRange": 3,
     "space.strikeCity": 40,
     "space.landingBattles": true,
+    "space.orbitSight": true,
     "battle.killzone.secondSide": [
       "helghast",
       "stahl",

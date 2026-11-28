@@ -208,7 +208,8 @@ export function worldFromView(v) {
     pendingCapture: v.pendingCapture ?? null,
     raiders: { camps: Object.fromEntries((v.camps ?? []).map((t) => [t, {}])) },
     // K5: which world this is and that the star map exists, so the rules can say what is buildable here.
-    ...(v.world ? { world: v.world } : {}),
-    ...(v.space ? { space: { fleets: {} } } : {}),
+    // A war across worlds: this world only, the others out of sight (so world-aware rules know which world it is).
+    ...(v.world ? { world: v.world, worlds: { [v.world]: null }, worldOrder: [v.world] } : {}),
+    ...(v.space ? { space: { fleets: Object.fromEntries((v.space.fleets ?? []).map((f) => [f.id, { cargo: [], struck: [], ...f }])), drops: [] } } : {}),
   };
 }

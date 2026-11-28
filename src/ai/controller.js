@@ -277,7 +277,7 @@ export function createAi(ruleset, factionId, memory = {}) {
 
     // 6b. Fleets (K5): orders for this faction's fleets in orbit of the world on screen.
     if (full && view.space) {
-      const order = nextFleetOrder(view, ruleset, memory, (a, b) => dist(view.map, a, b));
+      const order = nextFleetOrder(view, ruleset, memory, (a, b) => dist(view.map, a, b), (cmd) => valid(world, cmd));
       if (order) return issue(view, world, order);
     }
 

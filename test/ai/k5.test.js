@@ -211,3 +211,18 @@ test('siege terms are data: a ready siege takes worse odds than the ordinary thr
   assert.ok(t.siege.cityAttackMinWinChance < rs.aiWeights.thresholds.weights.cityAttackMinWinChance);
   assert.ok(t.siege.cityMinDamageRatio > 0, 'but never a hopeless trade');
 });
+
+test('orbital reconnaissance: holding a world\'s orbit with your own fleet shows you that world (a data switch)', async () => {
+  const { updateVisibility, VISIBLE } = await import('../../src/sim/visibility.js');
+  const s = createGame(rs, setup());
+  const navy = fid(s, 'helghast_navy');
+  const fleet = Object.values(s.space.fleets).find((f) => f.faction === navy && f.ships.length > 1);
+  switchTo(s, fleet.at);
+  updateVisibility(s, rs, navy);
+  assert.ok(s.fog[navy].every((x) => x === VISIBLE), 'the whole world is in sight from orbit');
+  const off = { ...rs, tuning: { ...rs.tuning, space: { ...rs.tuning.space, orbitSight: false } } };
+  const t = createGame(rs, setup());
+  switchTo(t, fleet.at);
+  updateVisibility(t, off, navy);
+  assert.ok(!t.fog[navy].every((x) => x === VISIBLE), 'without it, only what units and bases see');
+});
