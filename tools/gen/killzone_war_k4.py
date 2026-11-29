@@ -392,8 +392,8 @@ def k4(base, sprites_isa, names):
     for kind, name, text, params in [
         ('capitals', 'Capture the capitals', 'Hold every enemy faction\'s capital on their home world.', {}),
         ('support', 'Break their will', 'Drive the enemy side\'s war support to nothing.', {}),
-        (('territory', 'Hold the system', f'Hold {int(os.environ.get("KW_HOLD_BASES", "7"))} of the 10 bases for 10 turns in a row.', {'bases': int(os.environ.get('KW_HOLD_BASES', '7')), 'turns': 10})
-         if int(os.environ.get('KW_HOLD_BASES', '7')) else ('territory', 'Hold the system', 'Hold 6 of the 8 worlds for 10 turns in a row.', {'worlds': 6, 'turns': 10})),
+        (('territory', 'Hold the system', f'Hold {int(os.environ.get("KW_HOLD_BASES", "6"))} of the 10 bases for 10 turns in a row.', {'bases': int(os.environ.get('KW_HOLD_BASES', '6')), 'turns': 10})
+         if int(os.environ.get('KW_HOLD_BASES', '6')) else ('territory', 'Hold the system', 'Hold 6 of the 8 worlds for 10 turns in a row.', {'worlds': 6, 'turns': 10})),
         ('time', 'Last side standing', 'When the campaign\'s time runs out, the side ahead on war support by 5 or more wins; closer than that, the side holding more worlds.', {'margin': 5}),
     ]:
         vid = f'war_{kind}'

@@ -14,8 +14,9 @@ import sys
 # Balance switches for the base-taking work (each measured over 100 games, docs/AI_TUNING.md).
 TRANSPORT_CAPACITY = int(os.environ.get('KW_TRANSPORT_CAPACITY', '2'))
 ALL_TRANSPORTS = os.environ.get('KW_ALL_TRANSPORTS', '1') == '1'
-SIEGE_ATTRITION = int(os.environ.get('KW_SIEGE_ATTRITION', '15'))
-HOLD_BASES = int(os.environ.get('KW_HOLD_BASES', '7'))
+SIEGE_ATTRITION = int(os.environ.get('KW_SIEGE_ATTRITION', '25'))
+HOLD_BASES = int(os.environ.get('KW_HOLD_BASES', '6'))
+BASE_LOST = int(os.environ.get('KW_BASE_LOST', '0'))
 
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -344,7 +345,7 @@ def main():
     write('sites.json', 'sites', [{'id': 'reactor', 'nameKey': 'site.reactor.name', 'descriptionKey': 'site.reactor.text', 'icon': 'site.power_plant', 'effects': [{'effect': 'yieldBonus', 'yield': 'production', 'amount': 1}]}])
     with open(os.path.join(ROOT, 'tuning.json'), 'w') as f:
         f.write(json.dumps({'contentType': 'tuning', 'set': {'supply.enabled': True, 'warSupport.enabled': True, 'warSupport.gloryBattle': 5, 'warSupport.gloryCity': 10, 'warSupport.gloryCapital': 25, 'warSupport.gloryWorld': 15, 'warSupport.propagandaPer': 40, 'warSupport.propagandaMax': 1, 'victory.turnLimits': {'online': 80, 'quick': 80, 'standard': 120, 'epic': 200, 'marathon': 200}, 'setup.maxAis': 5, 'space.loadRange': 3, 'space.strikeCity': 40, 'space.landingBattles': True, 'space.orbitSight': True, 'battle.killzone.secondSide': ['helghast', 'stahl', 'helghast_navy'], 'battle.killzone.vehicleTank': True, 'battle.killzone.worldMaps': {'station': 'city'},
-        'battle.killzone.works': {'trench': {'fortified': True}, 'bunker': {'fortified': True, 'opBonus': 1}, 'wire': {'fortified': True, 'opBonus': 1}, 'mg_nest': {'opBonus': 1}, 'arc_tower': {'opBonus': 1}, 'minefield': {'opBonus': 1}, 'artillery_battery': {'artillery': True}, 'command_post': {'supportOpBonus': 1}}, 'supply.siteRange': 3, 'supply.attrition': 5, 'supply.surrenderTurns': 5, 'supply.dropRadius': 3, 'warSupport.sharedSight': True, 'supply.siegeAttrition': SIEGE_ATTRITION, 'warSupport.holdBases': HOLD_BASES,
+        'battle.killzone.works': {'trench': {'fortified': True}, 'bunker': {'fortified': True, 'opBonus': 1}, 'wire': {'fortified': True, 'opBonus': 1}, 'mg_nest': {'opBonus': 1}, 'arc_tower': {'opBonus': 1}, 'minefield': {'opBonus': 1}, 'artillery_battery': {'artillery': True}, 'command_post': {'supportOpBonus': 1}}, 'supply.siteRange': 3, 'supply.attrition': 5, 'supply.surrenderTurns': 5, 'supply.dropRadius': 3, 'warSupport.sharedSight': True, 'supply.siegeAttrition': SIEGE_ATTRITION, 'warSupport.holdBases': HOLD_BASES, 'warSupport.baseLost': BASE_LOST,
                                                              'raiders.units': [{'fromTurn': 0, 'unit': 'scout_sniper'}]}}, indent=2) + '\n')
     write('scenarios.json', 'scenarios', [
         {'id': 'balanced_war', 'nameKey': 'scenario.balanced_war.name', 'descriptionKey': 'scenario.balanced_war.text', 'default': True, 'presets': {}},

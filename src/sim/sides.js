@@ -101,6 +101,8 @@ export function noteWarEvents(state, ruleset, events) {
     } else if (e.type === 'cityCaptured') {
       const city = allCities(state)[e.city];
       glory(state, ruleset, e.faction, t.gloryCity ?? 5, world, extra, 'base');
+      // Any base lost costs its side war support (tuning warSupport.baseLost; 0 is off); a capital costs more below.
+      if (e.from && !city?.originalCapital && t.baseLost) support(state, sideOf(state, ruleset, e.from), -t.baseLost, extra, 'baseLost');
       if (city?.originalCapital && e.from) {
         support(state, sideOf(state, ruleset, e.from), -(t.capitalLost ?? 15), extra, 'capitalLost');
         glory(state, ruleset, e.faction, (t.gloryCapital ?? 10) + ambitions(ruleset, civOf(state, e.faction), 'captureCapital').reduce((n, a) => n + (a.amount ?? 0), 0), world, extra, 'capital');

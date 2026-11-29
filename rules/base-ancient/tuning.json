@@ -259,7 +259,8 @@
       "armsMarkup": 2,
       "armsRise": 10,
       "sharedSight": false,
-      "holdBases": 0
+      "holdBases": 0,
+      "baseLost": 0
     },
     "supply": {
       "enabled": false,
