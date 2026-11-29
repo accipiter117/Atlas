@@ -87,6 +87,14 @@ export function updateVisibility(state, ruleset, factionId) {
   for (const u of allies.size ? Object.values(state.units ?? {}).filter((x) => allies.has(x.faction)) : []) {
     for (const t of tilesInSight(state, ruleset, u.tile, sightRange(state, ruleset, u))) fog[t] = VISIBLE;
   }
+  // K3: works with sight (a comms relay) see round themselves for their side.
+  if (state.map.works) {
+    for (const [k, wk] of Object.entries(state.map.works)) {
+      const imp = state.map.improvement?.[Number(k)];
+      const def = imp >= 0 ? ruleset.improvements?.[state.map.improvementIds[imp]] : null;
+      if (def?.war?.sight && (wk.faction === factionId || allies.has(wk.faction))) for (const t of tilesInSight(state, ruleset, Number(k), def.war.sight)) fog[t] = VISIBLE;
+    }
+  }
   // Cities see around themselves, and a faction always sees its own land.
   const cityRange = ruleset.tuning?.sight?.city ?? 2;
   for (const c of Object.values(state.cities ?? {})) {

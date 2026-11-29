@@ -204,6 +204,9 @@ export function buildSpec(state, ruleset, unit, target) {
     };
     aMods.push(...combatBonuses(ruleset, unit, { role: 'attacker', opponent: { isCity: true } }));
     if (unitDef(ruleset, unit).class === 'siege') aMods.push({ source: 'siege', amount: t.siegeVsCity ?? 10 });
+    // K3: a world's home defence (theatre.homeDefence): that side's bases fight harder there.
+    const hd = state.world ? ruleset.worlds?.[state.world]?.theatre?.homeDefence : null;
+    if (hd && sideOf(state, ruleset, hostileCity.faction) === hd.side) dMods.push({ source: 'homeDefence', amount: hd.amount });
   } else {
     defenderSide = { faction: defender.faction, civ: state.factions.find((f) => f.id === defender.faction)?.civ ?? null, human: state.factions.find((f) => f.id === defender.faction)?.kind === 'human', units: [unitEntry(ruleset, defender)], city: null };
     dMods.push(...terrainModifiers(state, ruleset, target));

@@ -83,12 +83,20 @@ export function createCityDrawer(g) {
         el(g.doc, 'span', { class: 'reason' }, o.reason)),
       el(g.doc, 'button', { type: 'button', class: 'queue-add', 'aria-label': g.tt('city.queueAdd', { item: g.itemName(o.item) }), title: g.tt('city.queueAdd', { item: g.itemName(o.item) }), onclick: () => g.cityCmd({ type: 'queueProduction', item: o.item }) }, '+'))));
 
+    // K3: your command posts on this world (works with war.deploy), for buying units to the front.
+    const commandPosts = () => Object.entries(g.v.map?.works ?? {}).filter(([t, wk]) => {
+      const imp = g.v.map.improvement?.[Number(t)];
+      return wk.faction === g.human && imp >= 0 && g.ruleset.improvements?.[g.v.map.improvementIds[imp]]?.war?.deploy;
+    }).map(([t]) => Number(t)).sort((a, b) => a - b);
     const production = [
       el(g.doc, 'div', { class: 'city-building' },
         el(g.doc, 'p', { dataset: { field: 'building' } }, head
           ? g.tt('city.building', { item: g.itemName(head), n: Math.max(1, Math.ceil((itemCost(g.ruleset, head, world, c) - c.progress) / prod)) })
           : g.tt('city.buildingNothing')),
         head && price !== null ? el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'buy' }, disabled: (g.v.stocks?.gold ?? 0) < price, onclick: () => g.cityCmd({ type: 'buyItem' }) }, icon(g.doc, 'gold', { size: 16 }), g.tt('city.buy', { price })) : null,
+        // K3: buy a unit straight to one of your command posts on this world.
+        ...(head?.kind === 'unit' && price !== null ? commandPosts().map((t, i) => el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: `buy-deploy-${i}` }, disabled: (g.v.stocks?.gold ?? 0) < price,
+          onclick: () => g.cityCmd({ type: 'buyItem', deploy: t }) }, icon(g.doc, 'gold', { size: 16 }), g.tt('city.buyDeploy', { price, n: i + 1 }))) : []),
         ...faithBuys(c, world)),
       c.queue.length ? el(g.doc, 'h3', {}, g.tt('city.queueTitle')) : null,
       c.queue.length ? el(g.doc, 'ol', { class: 'city-queue', dataset: { field: 'queue' } }, ...queueRows) : null,

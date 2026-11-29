@@ -131,6 +131,7 @@ def preset(pid, rows, start, cities, units, sites=()):
 # Theatre rules (docs/KILLZONE.md 3.4).
 STATION = {'noVehicles': True, 'objective': 'reactor'}
 THEATRE = {
+    'vekta': {'homeDefence': {'side': 0, 'amount': 2}},
     'helghan': {'storm': {'every': 4, 'offset': 1, 'sight': -1, 'blocksOrbit': True}, 'toxic': {'damage': 5, 'terrain': ['desert'], 'immune': ['helghast']}},
     'halcyon': {'lowGravity': {'moves': 1, 'tag': 'jump'}},
     'morrow': {'lowGravity': {'moves': 1, 'tag': 'jump'}},
@@ -146,13 +147,13 @@ WORKS = [
     ('bunker', 4, 8, {'strikeArmour': 50}, 'Bunker', '+8 defence; the garrison takes half damage from orbital strikes and artillery.'),
     ('artillery_battery', 3, 0, {'bombard': {'strength': 45, 'range': 3, 'crew': True}}, 'Artillery battery', 'With one of your units standing in it, shells the nearest enemy within 3 hexes each turn.'),
     ('anti_air_battery', 3, 0, {'antiAir': 2}, 'Anti-air battery', 'No enemy drop zone or orbital strike within 2 hexes.'),
-    ('arc_tower', 3, 0, {'arcDamage': 15, 'faction': 'helghast'}, 'Arc tower', 'Helghast only: arcs hit every enemy beside it each turn.'),
+    ('arc_tower', 3, 0, {'arcDamage': 15, 'faction': 'helghast'}, 'Arc tower', 'Helghast only, and needs petrusite: arcs hit every enemy beside it each turn.'),
     ('minefield', 1, 0, {'hidden': True, 'mineDamage': 35}, 'Minefield', 'Hidden from the enemy; the first of them to walk in sets it off.'),
     ('landing_bay', 4, 0, {'landingBay': True, 'supply': 2}, 'Landing bay', 'Army groups land here from orbit without dropships; supplies 2 hexes.'),
     ('supply_depot', 3, 0, {'supply': 3}, 'Supply depot', 'Supplies every hex your side holds within 3.'),
-    ('command_post', 4, 0, {'supply': 3}, 'Forward command post', 'Supplies every hex your side holds within 3.'),
+    ('command_post', 4, 0, {'supply': 3, 'deploy': True}, 'Forward command post', 'Supplies every hex your side holds within 3, and units your bases buy can be sent straight here.'),
     ('field_hospital', 2, 0, {'heal': 20}, 'Field hospital', 'Your units here heal 20 more each turn.'),
-    ('comms_relay', 2, 0, {'reveal': 2}, 'Comms relay', 'Reveals enemy minefields within 2 hexes.'),
+    ('comms_relay', 2, 0, {'reveal': 2, 'sight': 4}, 'Comms relay', 'Your side sees 4 hexes round it, and enemy minefields within 2.'),
 ]
 
 
@@ -280,6 +281,8 @@ def main():
             e['defence'] = defence
         if k4mod.WORK_TECH.get(wid_):
             e['requires'] = {'tech': k4mod.WORK_TECH[wid_]}
+        if wid_ == 'arc_tower':
+            e['requires'] = {**e.get('requires', {}), 'resource': 'petrusite'}
         improvement_entries.append(e)
     # K4: the extractor works petrusite and fuel (inside a base's borders, so the base can use it).
     improvement_entries.append({'id': 'extractor', 'nameKey': 'improvement.extractor.name', 'descriptionKey': 'improvement.extractor.text', 'turns': 3, 'charges': 1,

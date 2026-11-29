@@ -114,6 +114,8 @@ export const worlds = entryType('worlds', {
     noVehicles: bool(),
     vehicleTag: str(),
     objective: ref('sites'),
+    // K3: one side's defenders fight harder in their own bases here (Vekta: the ISA +2).
+    homeDefence: obj({ side: req(int(0, 1)), amount: req(int(1, 10)) }),
   }),
 });
 

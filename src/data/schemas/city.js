@@ -64,7 +64,8 @@ export const improvements = entryType('improvements', {
   road: bool(),
   removesFeature: bool(),
   defence: int(0, 20),
-  requires: obj({ tech: ref('techs'), civic: ref('civics') }),
+  // K3: resource: the builder's faction must have it (an arc tower needs petrusite).
+  requires: obj({ tech: ref('techs'), civic: ref('civics'), resource: ref('resources') }),
   moveCost: num(0.1, 10),
   charges: int(0, 5),
   art: str(),
@@ -87,5 +88,8 @@ export const improvements = entryType('improvements', {
     supply: int(0, 8),
     heal: int(0, 100),
     reveal: int(0, 6),
+    // K3: sight round the work for its side (a comms relay); deploy: bases can buy units that appear here (a command post).
+    sight: int(0, 8),
+    deploy: bool(),
   }),
 });

@@ -9,6 +9,7 @@
 import { neighbourCache } from './map.js';
 import { knows } from './progression.js';
 import { workProblem, noteWork } from './war.js';
+import { hasResource } from './cities.js';
 
 export function improvementIndex(map, id) {
   return map.improvementIds ? map.improvementIds.indexOf(id) : -1;
@@ -21,6 +22,7 @@ export function improvementProblem(state, ruleset, factionId, id, tile) {
   if (!def) return 'unknown';
   if (def.requires?.tech && !knows(state, factionId, def.requires.tech)) return 'needsTech';
   if (def.requires?.civic) return 'needsCivic';
+  if (def.requires?.resource && !hasResource(state, ruleset, factionId, def.requires.resource)) return 'needsResource';
   const terrainId = map.terrainIds[map.terrain[tile]];
   const terrain = ruleset.terrain[terrainId];
   if (!terrain || terrain.impassable) return 'badTile';

@@ -1085,6 +1085,7 @@
     "warroom.ambition": "proposes {world} (its ambition)",
     "warroom.backs": "backs {world}",
     "warroom.noProposal": "has no world of its own to propose and will back another",
-    "warroom.howVotes": "The world with most votes wins; a tie goes to whichever proposer has least glory. Propose a world from its panel on the star map."
+    "warroom.howVotes": "The world with most votes wins; a tie goes to whichever proposer has least glory. Propose a world from its panel on the star map.",
+    "city.buyDeploy": "Buy to command post {n} ({price})"
   }
 }

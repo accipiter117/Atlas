@@ -15,6 +15,7 @@ import { applyGrowth } from './growth.js';
 import { growBorders, claimable, tilePrice, claimTile } from './borders.js';
 import { updateVisibility } from './visibility.js';
 import { neighbourCache } from './map.js';
+import { canStand } from './units.js';
 
 const refuse = (code, message) => ({ code, message });
 
@@ -133,6 +134,15 @@ export const buyItem = {
     const faction = state.factions.find((f) => f.id === cmd.faction);
     if (faction.stocks.gold < buyPrice(ruleset, city, state)) return refuse('notEnoughGold', 'Not enough gold');
     const item = city.queue[0];
+    // K3: a unit bought to appear at one of your command posts on this world (cmd.deploy, a hex).
+    if (cmd.deploy !== undefined) {
+      if (item.kind !== 'unit') return refuse('notAUnit', 'Only units can be sent to a command post');
+      const imp = state.map.improvement?.[cmd.deploy];
+      const def = imp >= 0 ? ruleset.improvements?.[state.map.improvementIds[imp]] : null;
+      if (!def?.war?.deploy || state.map.works?.[cmd.deploy]?.faction !== cmd.faction) return refuse('noCommandPost', 'That is not one of your command posts');
+      if (!canStand(state, ruleset, item.id, cmd.faction, cmd.deploy)) return refuse('noRoom', 'There is no room at the command post');
+      return null;
+    }
     if (item.kind === 'unit') {
       const spots = [city.tile, ...neighbourCache(state.map)[city.tile].filter((j) => j >= 0)];
       const free = spots.some((t) => !Object.values(state.units).some((u) => u.tile === t && u.faction !== city.faction));
@@ -149,6 +159,11 @@ export const buyItem = {
     if (!done) { city.queue.unshift(item); return; }
     faction.stocks.gold -= price;
     city.progress = 0;
+    // K3: sent on to the command post.
+    if (cmd.deploy !== undefined && done[0]?.unit && state.units[done[0].unit]) {
+      state.units[done[0].unit].tile = cmd.deploy;
+      done[0] = { ...done[0], tile: cmd.deploy, deployed: true };
+    }
     events.push(...done.map((e, i) => (i === 0 ? { ...e, bought: true, price } : e)));
     updateVisibility(state, ruleset, cmd.faction);
   },
