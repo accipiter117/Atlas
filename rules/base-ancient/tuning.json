@@ -258,7 +258,8 @@
       "councilBonus": 20,
       "armsMarkup": 2,
       "armsRise": 10,
-      "sharedSight": false
+      "sharedSight": false,
+      "holdBases": 0
     },
     "supply": {
       "enabled": false,
@@ -268,7 +269,9 @@
       "penalty": 5,
       "surrenderTurns": 3,
       "dropRadius": 2,
-      "siteRange": 0
+      "siteRange": 0,
+      "siegeAttrition": 0,
+      "siegeRing": 2
     },
     "space": {
       "fleetSize": 6,

@@ -11,6 +11,13 @@ import os
 import random
 import sys
 
+# Balance switches for the base-taking work (each measured over 100 games, docs/AI_TUNING.md).
+TRANSPORT_CAPACITY = int(os.environ.get('KW_TRANSPORT_CAPACITY', '2'))
+ALL_TRANSPORTS = os.environ.get('KW_ALL_TRANSPORTS', '1') == '1'
+SIEGE_ATTRITION = int(os.environ.get('KW_SIEGE_ATTRITION', '15'))
+HOLD_BASES = int(os.environ.get('KW_HOLD_BASES', '7'))
+
+
 sys.path.insert(0, os.path.dirname(__file__))
 import killzone_war_k4 as k4mod  # noqa: E402
 
@@ -223,6 +230,11 @@ def main():
         e = {'id': wid, 'nameKey': f'world.{wid}.name', 'descriptionKey': f'world.{wid}.text', 'kind': kind, 'order': order, 'map': {'preset': pre}, 'pos': {'x': pos[wid][0], 'y': pos[wid][1]}}
         if start:
             e['start'] = True
+        # Every faction ships its own army (a transport and a dropship at home), when switched on.
+        if ALL_TRANSPORTS and wid == 'vekta':
+            fleets = fleets + [{'side': 0, 'faction': c, 'ships': ['isa_transport', 'isa_intruder']} for c in ('isa', 'home_guard')]
+        if ALL_TRANSPORTS and wid == 'helghan':
+            fleets = fleets + [{'side': 1, 'faction': c, 'ships': ['helghast_transport', 'helghast_dropship']} for c in ('helghast', 'stahl')]
         if fleets:
             e['fleets'] = fleets
         if wid in THEATRE:
@@ -255,7 +267,7 @@ def main():
             {'id': f'{prefix}_cruiser', 'cls': 'capital_ship', 'strength': 60, 'cost': 320, 'space': {'capacity': 3, 'bombard': True, 'heavy': True, 'builtAt': ['homeworld', 'station']}},
             {'id': f'{prefix}_destroyer', 'cls': 'escort', 'strength': 30, 'cost': 90, 'space': {'capacity': 0, 'builtAt': ['homeworld', 'station']}},
             {'id': drop, 'cls': 'dropship', 'strength': 0, 'cost': 120, 'space': {'capacity': 1, 'lands': True, 'builtAt': ['homeworld', 'station']}},
-            {'id': f'{prefix}_transport', 'cls': 'transport', 'strength': 0, 'cost': 100, 'space': {'capacity': 2, 'builtAt': ['homeworld', 'station']}},
+            {'id': f'{prefix}_transport', 'cls': 'transport', 'strength': 0, 'cost': 100, 'space': {'capacity': TRANSPORT_CAPACITY, 'builtAt': ['homeworld', 'station']}},
         ]
         for s in ships[-4:]:
             s['faction'] = side
@@ -332,7 +344,7 @@ def main():
     write('sites.json', 'sites', [{'id': 'reactor', 'nameKey': 'site.reactor.name', 'descriptionKey': 'site.reactor.text', 'icon': 'site.power_plant', 'effects': [{'effect': 'yieldBonus', 'yield': 'production', 'amount': 1}]}])
     with open(os.path.join(ROOT, 'tuning.json'), 'w') as f:
         f.write(json.dumps({'contentType': 'tuning', 'set': {'supply.enabled': True, 'warSupport.enabled': True, 'warSupport.gloryBattle': 5, 'warSupport.gloryCity': 10, 'warSupport.gloryCapital': 25, 'warSupport.gloryWorld': 15, 'warSupport.propagandaPer': 40, 'warSupport.propagandaMax': 1, 'victory.turnLimits': {'online': 80, 'quick': 80, 'standard': 120, 'epic': 200, 'marathon': 200}, 'setup.maxAis': 5, 'space.loadRange': 3, 'space.strikeCity': 40, 'space.landingBattles': True, 'space.orbitSight': True, 'battle.killzone.secondSide': ['helghast', 'stahl', 'helghast_navy'], 'battle.killzone.vehicleTank': True, 'battle.killzone.worldMaps': {'station': 'city'},
-        'battle.killzone.works': {'trench': {'fortified': True}, 'bunker': {'fortified': True, 'opBonus': 1}, 'wire': {'fortified': True, 'opBonus': 1}, 'mg_nest': {'opBonus': 1}, 'arc_tower': {'opBonus': 1}, 'minefield': {'opBonus': 1}, 'artillery_battery': {'artillery': True}, 'command_post': {'supportOpBonus': 1}}, 'supply.siteRange': 3, 'supply.attrition': 5, 'supply.surrenderTurns': 5, 'supply.dropRadius': 3, 'warSupport.sharedSight': True,
+        'battle.killzone.works': {'trench': {'fortified': True}, 'bunker': {'fortified': True, 'opBonus': 1}, 'wire': {'fortified': True, 'opBonus': 1}, 'mg_nest': {'opBonus': 1}, 'arc_tower': {'opBonus': 1}, 'minefield': {'opBonus': 1}, 'artillery_battery': {'artillery': True}, 'command_post': {'supportOpBonus': 1}}, 'supply.siteRange': 3, 'supply.attrition': 5, 'supply.surrenderTurns': 5, 'supply.dropRadius': 3, 'warSupport.sharedSight': True, 'supply.siegeAttrition': SIEGE_ATTRITION, 'warSupport.holdBases': HOLD_BASES,
                                                              'raiders.units': [{'fromTurn': 0, 'unit': 'scout_sniper'}]}}, indent=2) + '\n')
     write('scenarios.json', 'scenarios', [
         {'id': 'balanced_war', 'nameKey': 'scenario.balanced_war.name', 'descriptionKey': 'scenario.balanced_war.text', 'default': True, 'presets': {}},

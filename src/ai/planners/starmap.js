@@ -184,10 +184,11 @@ export function nextFleetOrder(view, ruleset, memory, dist, check = () => true) 
       // Away from a friendly base, land only troops we can keep supplied: an engineer aboard to
       // build the landing bay, or a ship that can drop supplies until it is built.
       const engineer = (f.cargo[groupIdx] ?? []).some((u) => (ruleset.units[u.type]?.tags ?? []).includes('worker'));
-      const sustain = engineer || f.ships.some((s) => ruleset.units[s.type]?.space?.bombard);
-      // K5c: a full assault group landing on a world with an enemy base goes in close to it.
+      // K5c: a full assault group landing on a world with an enemy base goes in close to it,
+      // and needs no cruiser to keep it supplied (it will take ground that supplies it).
       const aboardAll = (f.cargo ?? []).reduce((n, g) => n + g.length, 0);
       const assault = (w.assaultDistance ?? 0) > 0 && enemyBases.length > 0 && aboardAll >= (w.minAssault ?? 3);
+      const sustain = engineer || assault || f.ships.some((s) => ruleset.units[s.type]?.space?.bombard);
       if (spot === null && sustain && f.ships.some((s) => ruleset.units[s.type]?.space?.lands) && !here.storm) {
         const options = [];
         for (let id = 0; id < view.map.terrain.length; id += 1) {
@@ -229,8 +230,10 @@ export function nextFleetOrder(view, ruleset, memory, dist, check = () => true) 
     if (room > 0 && orbit && target && target !== view.world && !f.moved && !tried(`fl:${f.id}:embark`)) {
       // Our own troops and our allies' (a side shares its transport), standing at or beside the side's bases, not in them.
       const ally = (fid) => fid === view.me || (fid in (view.war?.glory ?? {}));
+      // Never a human player's troops: they are theirs to send (only computer allies' ride along).
+      const carriable = (fid) => fid === view.me || (ally(fid) && view.factions.find((f) => f.id === fid)?.kind !== 'human');
       const bases = view.cities.filter((c) => ally(c.faction));
-      const units = view.units.filter((u) => ally(u.faction) && (ruleset.units[u.type]?.strength ?? 0) > 0 && !bases.some((c) => c.tile === u.tile) && !u.cut
+      const units = view.units.filter((u) => carriable(u.faction) && (ruleset.units[u.type]?.strength ?? 0) > 0 && !bases.some((c) => c.tile === u.tile) && !u.cut
         && bases.some((c) => dist(c.tile, u.tile) <= (t.loadRange ?? 1)))
         // Our own first (engineers stay home to fortify the front: a held key site supplies a beachhead).
         .sort((a, b) => (a.faction === view.me ? 0 : 1) - (b.faction === view.me ? 0 : 1) || (a.id < b.id ? -1 : 1));

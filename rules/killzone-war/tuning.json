@@ -63,6 +63,8 @@
     "supply.surrenderTurns": 5,
     "supply.dropRadius": 3,
     "warSupport.sharedSight": true,
+    "supply.siegeAttrition": 15,
+    "warSupport.holdBases": 7,
     "raiders.units": [
       {
         "fromTurn": 0,

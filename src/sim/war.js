@@ -194,6 +194,21 @@ export function suppliedTiles(state, ruleset, faction) {
  * the turns), attrition, and surrender. Runs before units heal, so the cut off do not.
  */
 export function supplyTurn(state, ruleset, factionId, events) {
+  // K5c: a besieged base (enemy troops beside it on tuning supply.siegeRing sides or more) loses
+  // supply.siegeAttrition health at the start of its owner's turn and cannot heal; off at 0.
+  const sa = supplyTun(ruleset).siegeAttrition ?? 0;
+  if (sa > 0 && state.cities && state.map) {
+    const nbs = neighbourCache(state.map);
+    for (const c of Object.values(state.cities)) {
+      if (c.faction !== factionId) continue;
+      const ring = nbs[c.tile].filter((j) => j >= 0 && Object.values(state.units).some((u) => u.tile === j && u.faction !== 'raiders' && atWar(state, factionId, u.faction) && (ruleset.units[u.type]?.strength ?? 0) > 0)).length;
+      if (ring < (supplyTun(ruleset).siegeRing ?? 2)) continue;
+      const max = ruleset.tuning?.combat?.cityHp ?? 200;
+      c.hp = Math.max(0, (c.hp ?? max) - sa);
+      c.lastAttacked = state.turn;
+      events.push({ type: 'baseBesieged', city: c.id, faction: factionId, hp: c.hp, ring });
+    }
+  }
   const supplied = suppliedTiles(state, ruleset, factionId);
   const t = supplyTun(ruleset);
   for (const u of Object.values(state.units ?? {})) {

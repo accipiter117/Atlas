@@ -2,7 +2,8 @@
 // win and one for running out of time, each a victories.json entry with params.kind:
 //   capitals   every enemy faction's original capital is held by your side
 //   support    the enemy side's war support has fallen to 0
-//   territory  your side has held params.worlds worlds for params.turns rounds in a row
+//   territory  your side has held params.worlds worlds (or, with params.bases, that many bases;
+//              tuning warSupport.holdBases keeps the count) for params.turns rounds in a row
 //   time       at the turn limit, the side with more war support by params.margin or more (then
 //              more worlds) wins; a dead heat goes to the first seat's side
 // The winner recorded is the faction with most glory on the winning side (then the earlier
@@ -54,6 +55,7 @@ export default {
     const side = sideOf(state, ruleset, factionId);
     if (!state.warSupport) return { value: 0, target: null, turnsLeft: null };
     if (params.kind === 'support') return { value: 100 - (state.warSupport[1 - side] ?? 0), target: 100, turnsLeft: null };
+    if (params.kind === 'territory' && params.bases) return { value: Object.values(allCities(state)).filter((c) => sideOf(state, ruleset, c.faction) === side).length, target: params.bases, turnsLeft: null };
     if (params.kind === 'territory') return { value: Object.values(state.holders ?? {}).filter((h) => h === side).length, target: params.worlds ?? 6, turnsLeft: null };
     if (params.kind === 'capitals') {
       const caps = Object.values(allCities(state)).filter((c) => c.originalCapital && sideOf(state, ruleset, c.foundedBy ?? c.faction) === 1 - side);

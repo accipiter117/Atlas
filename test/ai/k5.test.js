@@ -226,3 +226,27 @@ test('orbital reconnaissance: holding a world\'s orbit with your own fleet shows
   updateVisibility(t, off, navy);
   assert.ok(!t.fog[navy].every((x) => x === VISIBLE), 'without it, only what units and bases see');
 });
+
+test('a besieged base loses health each turn and cannot heal; the war is won by holding bases', async () => {
+  const { supplyTurn } = await import('../../src/sim/war.js');
+  const { checkVictory } = await import('../../src/sim/victories/index.js');
+  assert.ok(rs.tuning.supply.siegeAttrition > 0 && rs.tuning.warSupport.holdBases > 0);
+  const s = createGame(rs, setup());
+  switchTo(s, 'vekta');
+  const base = Object.values(s.cities)[0];
+  const foe = s.factions.find((f) => rs.factions[f.civ].frontSide !== rs.factions[s.factions.find((x) => x.id === base.faction).civ].frontSide).id;
+  const ring = neighbourCache(s.map)[base.tile].filter((t) => t >= 0 && !Object.values(s.units).some((u) => u.tile === t) && !rs.terrain[s.map.terrainIds[s.map.terrain[t]]]?.water).slice(0, rs.tuning.supply.siegeRing);
+  for (const t of ring) createUnit(s, rs, 'assault_trooper', foe, t);
+  const before = base.hp ?? 200;
+  const events = [];
+  supplyTurn(s, rs, base.faction, events);
+  assert.equal(base.hp, before - rs.tuning.supply.siegeAttrition);
+  assert.equal(base.lastAttacked, s.turn);
+  assert.ok(events.some((e) => e.type === 'baseBesieged'));
+  // Holding bases: a side with holdBases bases for the victory's turns wins.
+  const t = createGame(rs, setup());
+  assert.equal(rs.victories.war_territory.params.bases, rs.tuning.warSupport.holdBases);
+  t.holdStreak[0] = rs.victories.war_territory.params.turns;
+  checkVictory(t, rs, []);
+  assert.equal(t.winner.victory, 'war_territory');
+});

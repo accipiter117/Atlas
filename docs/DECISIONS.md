@@ -392,6 +392,10 @@ Design and build choices not spelt out in `docs/PLAN.md`, with the reason for ea
 - **K7: not done.** A separate fleet panel screen (the star map's side panel already holds the fleet's ships, cargo, moves and orders).
 - **K5c: orbital reconnaissance.** In Extrasolar War (tuning space.orbitSight), while your side holds a world's orbit and a fleet of yours is there, you see the whole world. Invasions need to see where they land; without it the computer, like a player, landed blind. Off in other rulesets.
 - **K5c: assault landings.** A group of three or more landing on a world with an enemy base comes down two hexes from that base (starmap.assaultDistance), never beside an enemy, so a siege can start at once; other landings keep their distance.
+- **Matthew's choice: every faction ships its own army.** Each faction without a fleet starts with a transport and a dropship at home; a full assault group may land without a cruiser, since held ground supplies it.
+- **Matthew's choice: besieged bases weaken.** Enemy troops beside a base on two or more sides cost it 15 health at the start of its owner's turn, and it cannot heal (tuning supply.siegeAttrition, siegeRing; off elsewhere).
+- **Matthew's choice: the territory victory counts bases.** Hold 7 of the 10 bases for 10 turns (warSupport.holdBases with the victory's params.bases); the worlds count stays for rulesets without it.
+- **Bigger transports were measured and not kept** (no difference: invasions seldom filled two groups).
 - **G8: not done yet.** Diplomacy's relationship timeline and a click-across deal table (the deal table still uses number boxes), and playing a full Quick game in each ruleset through the browser as a polish check (the base game's full Quick game runs in the browser suite; the Witcher and Killzone are played in Node by the AI tests). Left for a follow-up.
 
 ## After the overhaul

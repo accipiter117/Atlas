@@ -1,5 +1,15 @@
 # Changelog
 
+## Killzone Extrasolar War: every faction ships its own army, sieges bite, and bases win the war
+
+What you can try (Killzone: Extrasolar War):
+- **Every faction can invade.** Strategic Command, the Home Guard, the Helghast Army and Stahl now start with a transport and a dropship at home (before, only the ISA Fleet and the Helghast Navy had ships). The computer uses them too.
+- **Sieges bite.** A base with enemy troops beside it on two or more sides loses 15 health at the start of its owner's turn and cannot heal until the siege is broken. That goes for your bases as well, so keep enemies off their doorstep.
+- **Hold the system now means bases:** hold 7 of the 10 bases for 10 turns in a row (it was 6 of the 8 worlds). The Victory panel shows how many you hold.
+- Over 100 games the two sides are the closest they have been (41% / 59%), but wars still run to the time limit (docs/AI_TUNING.md). Bigger transports were tried and made no difference.
+- Fix: allied computer factions no longer embark your troops onto their transports; they carry only their own and other computer allies' troops.
+- Tests: the siege and the bases victory.
+
 ## Killzone Extrasolar War: the computer takes bases
 
 What you can notice (Killzone: Extrasolar War):

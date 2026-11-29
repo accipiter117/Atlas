@@ -30,7 +30,10 @@ test('six splinter factions, three a side, each with a leader and a capital on i
     assert.ok(Object.values(worldData(s, home).cities).some((c) => c.id === caps[0].id), `${f.civ}'s capital is on ${home}`);
   }
   // Each side's fleets belong to its fleet faction.
-  assert.ok(Object.values(s.space.fleets).every((fl) => ['isa_fleet', 'helghast_navy'].includes(s.factions.find((x) => x.id === fl.faction).civ)));
+  // Warships belong to the two fleet factions; every other faction has a transport and a dropship to ship its own army.
+  const civOf = (fl) => s.factions.find((x) => x.id === fl.faction).civ;
+  assert.ok(Object.values(s.space.fleets).every((fl) => ['isa_fleet', 'helghast_navy'].includes(civOf(fl)) || fl.ships.every((sh) => !(rs.units[sh.type].strength > 0))));
+  for (const civ of ['isa', 'home_guard', 'helghast', 'stahl']) assert.ok(Object.values(s.space.fleets).some((fl) => civOf(fl) === civ), `${civ} can ship its army`);
 });
 
 test('the ancient world is gone: no base unit, building, tech, doctrine, religion or resource is left', () => {

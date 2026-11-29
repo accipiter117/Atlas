@@ -158,8 +158,11 @@ export function sidesRound(state, ruleset, events) {
     }
   }
   for (const side of [0, 1]) {
-    const held = Object.values(state.holders ?? {}).filter((h) => h === side).length;
-    state.holdStreak[side] = held >= (t.holdWorlds ?? 6) ? state.holdStreak[side] + 1 : 0;
+    // Worlds held (holdWorlds), or with tuning warSupport.holdBases set, bases held.
+    const held = t.holdBases
+      ? Object.values(allCities(state)).filter((c) => sideOf(state, ruleset, c.faction) === side).length
+      : Object.values(state.holders ?? {}).filter((h) => h === side).length;
+    state.holdStreak[side] = held >= (t.holdBases || (t.holdWorlds ?? 6)) ? state.holdStreak[side] + 1 : 0;
   }
   if (state.turn % (t.councilEvery ?? 10) === 0) council(state, ruleset, events);
 }

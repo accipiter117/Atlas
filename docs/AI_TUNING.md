@@ -401,15 +401,30 @@ base falls late in the war and none of the decisive victories (capitals, breakin
 will, holding six worlds) happens even in 200 turns. Faster wars need the invasions to be
 bigger, which is a design choice (see the open problems).
 
+### 2026-11-29: Killzone Extrasolar War, Matthew's four options for decisive wars (100 games each)
+
+Each switch measured on its own against the start, then the ones that helped together.
+
+| Change | Sides (ISA / Helghast / stalemates) | ISA share of decided | Decisive wins | Kept? |
+| --- | --- | --- | --- | --- |
+| Start (end of the base-taking round) | 61 / 37 / 2 | 62% | 0 | |
+| Every faction ships its own army (Strategic Command, the Home Guard, the Army and Stahl start with a transport and a dropship; a full assault group may land without a cruiser) | 36 / 54 / 10 | 40% | 0 | yes |
+| Besieged bases weaken (enemy troops beside a base on 2 or more sides: it loses 15 health at the start of its owner's turn and cannot heal; supply.siegeAttrition, siegeRing) | 61 / 39 / 0 | 61% | 1 (holding territory) | yes |
+| Bigger transports (4 army groups, was 2) | 61 / 37 / 2 | 62% | 0 | REVERTED (identical: invasions rarely fill two groups) |
+| Victory for holding bases (7 of the 10 for 10 turns, replacing 6 of 8 worlds; warSupport.holdBases) | 61 / 37 / 2 | 62% | 0 | yes, as Matthew's chosen design (no change on its own) |
+| The three kept, together | 39 / 55 / 6 | 41% | 0 | yes |
+
+Together: the side balance is the closest it has been (41% / 59%; target 45 to 55%) and glory
+is spread wider (the Fleet, the Navy, the Army and the Home Guard all top it in some games),
+but still no war is decided before time.
+
 ## Open problems
 
 - **Conquest wins 0%.** Every other range is met. Since ai-v12 conquest AIs take cities and
   knock rivals out, but holding all four original capitals by turn 220 at Quick speed has not
   happened yet. Ideas for later phases: a later turn limit at Quick, or conquest-minded AIs
   making peace with distant rivals to focus on one neighbour at a time.
-- **Killzone Extrasolar War: bases fall, but late, and no war is decided before time.** The
-  computer lands assault groups beside a base, bombards it and wears it down, and takes it
-  around turn 100. To decide wars, invasions need to be bigger or faster, a design choice:
-  every faction able to ship its own army (today only the two fleet factions have fleets);
-  transports that carry more; a besieged base cut off from supply losing strength; or a
-  campaign victory for holding enemy bases rather than whole worlds.
+- **Killzone Extrasolar War: bases fall, but no war is decided before time.** With every
+  faction shipping its own army, besieged bases weakening and the war won by holding 7 of
+  10 bases, the balance is close (41% / 59%) but every game still ends on time: a base falls
+  around turn 100, and a side needs two of them held together for ten turns.
