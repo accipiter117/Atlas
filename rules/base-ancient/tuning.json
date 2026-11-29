@@ -262,7 +262,9 @@
       "armsPetrusiteShare": 50,
       "sharedSight": false,
       "holdBases": 0,
-      "baseLost": 0
+      "baseLost": 0,
+      "weariness": 0,
+      "wearinessMax": 3
     },
     "supply": {
       "enabled": false,

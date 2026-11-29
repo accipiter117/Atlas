@@ -315,7 +315,7 @@
     "victory.war_capitals.name": "Capture the capitals",
     "victory.war_capitals.text": "Hold every enemy faction's capital on their home world.",
     "victory.war_support.name": "Break their will",
-    "victory.war_support.text": "Drive the enemy side's war support to nothing.",
+    "victory.war_support.text": "Drive the enemy side's war support to nothing. A side holding fewer bases than the enemy loses 3 support a round for each base it is behind (up to 6), so taking bases and keeping them wears the enemy down.",
     "victory.war_territory.name": "Hold the system",
     "victory.war_territory.text": "Hold 6 of the 10 bases for 10 turns in a row.",
     "victory.war_time.name": "Last side standing",

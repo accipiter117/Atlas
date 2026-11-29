@@ -185,6 +185,13 @@ export function sidesRound(state, ruleset, events) {
       }
     }
   }
+  // War weariness (tuning warSupport.weariness; 0 is off): the side holding fewer bases loses
+  // that much support a round for each base it is behind, up to warSupport.wearinessMax.
+  if (t.weariness) {
+    const bases = [0, 1].map((side) => Object.values(allCities(state)).filter((c) => sideOf(state, ruleset, c.faction) === side).length);
+    const gap = Math.abs(bases[0] - bases[1]);
+    if (gap > 0) support(state, bases[0] < bases[1] ? 0 : 1, -Math.min(t.wearinessMax ?? 3, gap * t.weariness), events, 'weariness');
+  }
   for (const side of [0, 1]) {
     // Worlds held (holdWorlds), or with tuning warSupport.holdBases set, bases held.
     const held = t.holdBases

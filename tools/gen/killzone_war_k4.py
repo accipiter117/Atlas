@@ -18,6 +18,11 @@ def wipe(keep=()):
 
 # ---------- Factions ----------
 
+# The push for the enemy home world (docs/AI_TUNING.md): AI starmap weights, switched by KW_HOME_PUSH (turn it starts, 0 is off).
+import os as _os
+_PUSH_AFTER = int(_os.environ.get('KW_HOME_PUSH', '30'))
+HOME_PUSH = {'enemyHomeAfter': _PUSH_AFTER, 'enemyHome': float(_os.environ.get('KW_HOME_PUSH_BONUS', '4')), 'enemyHomeGrowth': 0.1, 'enemyHomeMax': 10, **({'enemyHomeWhenAhead': True} if _os.environ.get('KW_HOME_PUSH_AHEAD', '1') != '0' else {})} if _PUSH_AFTER else {}
+
 FACTIONS = [
     # id, side, name, adjective, colour, secondary, leader, leader name, trait effects, trait name, trait text, agenda likes/hates, ambition
     ('isa', ISA, 'ISA Strategic Command', 'Strategic Command', '#3f7fd0', '#e6edf5', 'templar', None,
@@ -395,7 +400,7 @@ def k4(base, sprites_isa, names):
     vic = [{'op': 'change', 'id': 'conquest', 'set': {'enabled': False}}, {'op': 'change', 'id': 'score', 'set': {'enabled': False}}]
     for kind, name, text, params in [
         ('capitals', 'Capture the capitals', 'Hold every enemy faction\'s capital on their home world.', {}),
-        ('support', 'Break their will', 'Drive the enemy side\'s war support to nothing.', {}),
+        ('support', 'Break their will', 'Drive the enemy side\'s war support to nothing. A side holding fewer bases than the enemy loses 3 support a round for each base it is behind (up to 6), so taking bases and keeping them wears the enemy down.', {}),
         (('territory', 'Hold the system', f'Hold {int(os.environ.get("KW_HOLD_BASES", "6"))} of the 10 bases for 10 turns in a row.', {'bases': int(os.environ.get('KW_HOLD_BASES', '6')), 'turns': 10})
          if int(os.environ.get('KW_HOLD_BASES', '6')) else ('territory', 'Hold the system', 'Hold 6 of the 8 worlds for 10 turns in a row.', {'worlds': 6, 'turns': 10})),
         ('time', 'Last side standing', 'When the campaign\'s time runs out, the side ahead on war support by 5 or more wins; closer than that, the side holding more worlds.', {'margin': 5}),
@@ -408,7 +413,7 @@ def k4(base, sprites_isa, names):
     # K5: the AI's numbers for this war (star map, theatres, fewer engineers).
     files['ai/weights.json'] = ('aiWeights', [
         {'id': 'starmap', 'planner': 'starmap', 'weights': {'enemy': 3, 'contested': 4, 'neutral': 2.5, 'own': 0, 'ambition': 3, 'council': 4, 'distance': 1.2,
-                                                              'enemyFleet': 2, 'homeThreat': 14, 'minScore': 0, 'landMinDistance': 3, 'landDistance': 4, 'keepHome': 0, 'minGroup': 2, 'dareRatio': 0.9, 'dareGrowth': 0.1, 'holdTurns': 3, 'strikeBaseRange': 3, 'stormHp': 60, 'assaultDistance': 2, 'minAssault': 3, 'dareMax': 1.6, 'homeDare': 1.5, 'waitTurns': 6, 'shipValue': 10, 'gunValue': 8, 'carrierValue': 9}},
+                                                              'enemyFleet': 2, 'homeThreat': 14, 'minScore': 0, 'landMinDistance': 3, 'landDistance': 4, 'keepHome': 0, 'minGroup': 2, 'dareRatio': 0.9, 'dareGrowth': 0.1, 'holdTurns': 3, 'strikeBaseRange': 3, 'stormHp': 60, 'assaultDistance': 2, 'minAssault': 3, 'dareMax': 1.6, 'homeDare': 1.5, 'waitTurns': 6, 'shipValue': 10, 'gunValue': 8, 'carrierValue': 9, **HOME_PUSH}},
         {'id': 'theatre', 'planner': 'theatre', 'weights': {'works': {'trench': 3, 'wire': 2, 'mg_nest': 2.5, 'bunker': 1.5, 'anti_air_battery': 1, 'supply_depot': 1.2},
                                                              'frontBand': 2, 'beachhead': 3, 'siegeUnits': 3, 'siegeRange': 2, 'siege': {'cityAttackMinWinChance': 0.0, 'cityMeleeMinDealt': 10, 'cityMeleePaths': None, 'attackMinHpAfter': 25, 'cityMinDamageRatio': 0.4, 'attackMinWinChance': 0.4, 'attackMinDamageRatio': 0.8}, 'outnumbered': 1.5, 'lookRange': 2, 'refugeRange': 3,
                                                              'stances': {'hold': {'attackMinWinChance': 0.8, 'attackMinDamageRatio': 2.5},

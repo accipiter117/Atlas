@@ -21,6 +21,13 @@ BASE_LOST = int(os.environ.get('KW_BASE_LOST', '0'))
 SUPPORT_START = int(os.environ.get('KW_SUPPORT_START', '60'))
 # Ardent Platform's garrison fights harder for the Helghast (theatre homeDefence; 0 is off).
 ARDENT_DEFENCE = int(os.environ.get('KW_ARDENT_DEFENCE', '0'))
+# Helghan's defenders fight harder for the Helghast, as Vekta's do for the ISA (0 is off).
+HELGHAN_DEFENCE = int(os.environ.get('KW_HELGHAN_DEFENCE', '0'))
+# War weariness: support lost a round per base a side is behind (0 is off).
+WEARINESS = int(os.environ.get('KW_WEARINESS', '3'))
+WEARINESS_MAX = int(os.environ.get('KW_WEARINESS_MAX', '6'))
+# War support a side loses when the enemy lands on its home world (base tuning is 10).
+HOME_LANDING = int(os.environ.get('KW_HOME_LANDING', '10'))
 
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -136,7 +143,7 @@ def preset(pid, rows, start, cities, units, sites=()):
 STATION = {'noVehicles': True, 'objective': 'reactor'}
 THEATRE = {
     'vekta': {'homeDefence': {'side': 0, 'amount': 2}},
-    'helghan': {'storm': {'every': 4, 'offset': 1, 'sight': -1, 'blocksOrbit': True}, 'toxic': {'damage': 5, 'terrain': ['desert'], 'immune': ['helghast']}},
+    'helghan': {**({'homeDefence': {'side': 1, 'amount': HELGHAN_DEFENCE}} if HELGHAN_DEFENCE else {}), 'storm': {'every': 4, 'offset': 1, 'sight': -1, 'blocksOrbit': True}, 'toxic': {'damage': 5, 'terrain': ['desert'], 'immune': ['helghast']}},
     'halcyon': {'lowGravity': {'moves': 1, 'tag': 'jump'}},
     'morrow': {'lowGravity': {'moves': 1, 'tag': 'jump'}},
     'bastion': STATION, 'ardent': {**STATION, **({'homeDefence': {'side': 1, 'amount': ARDENT_DEFENCE}} if ARDENT_DEFENCE else {})}, 'midway': STATION,
@@ -352,7 +359,7 @@ def main():
     write('sites.json', 'sites', [{'id': 'reactor', 'nameKey': 'site.reactor.name', 'descriptionKey': 'site.reactor.text', 'icon': 'site.power_plant', 'effects': [{'effect': 'yieldBonus', 'yield': 'production', 'amount': 1}]}])
     with open(os.path.join(ROOT, 'tuning.json'), 'w') as f:
         f.write(json.dumps({'contentType': 'tuning', 'set': {'supply.enabled': True, 'warSupport.enabled': True, 'warSupport.gloryBattle': 5, 'warSupport.gloryCity': 10, 'warSupport.gloryCapital': 25, 'warSupport.gloryWorld': 15, 'warSupport.propagandaPer': 40, 'warSupport.propagandaMax': 1, 'victory.turnLimits': {'online': 80, 'quick': 80, 'standard': 120, 'epic': 200, 'marathon': 200}, 'setup.maxAis': 5, 'space.loadRange': 3, 'space.strikeCity': 40, 'space.landingBattles': True, 'space.orbitSight': True, 'battle.killzone.secondSide': ['helghast', 'stahl', 'helghast_navy'], 'battle.killzone.vehicleTank': True, 'battle.killzone.worldMaps': {'station': 'city'},
-        'battle.killzone.works': {'trench': {'fortified': True}, 'bunker': {'fortified': True, 'opBonus': 1}, 'wire': {'fortified': True, 'opBonus': 1}, 'mg_nest': {'opBonus': 1}, 'arc_tower': {'opBonus': 1}, 'minefield': {'opBonus': 1}, 'artillery_battery': {'artillery': True}, 'command_post': {'supportOpBonus': 1}}, 'supply.siteRange': 3, 'supply.attrition': 5, 'supply.surrenderTurns': 5, 'supply.dropRadius': 3, 'warSupport.sharedSight': True, 'warSupport.armsPetrusiteShare': 50, 'combat.raidDamage': 30, 'supply.siegeAttrition': SIEGE_ATTRITION, 'warSupport.holdBases': HOLD_BASES, 'warSupport.baseLost': BASE_LOST, 'warSupport.start': SUPPORT_START,
+        'battle.killzone.works': {'trench': {'fortified': True}, 'bunker': {'fortified': True, 'opBonus': 1}, 'wire': {'fortified': True, 'opBonus': 1}, 'mg_nest': {'opBonus': 1}, 'arc_tower': {'opBonus': 1}, 'minefield': {'opBonus': 1}, 'artillery_battery': {'artillery': True}, 'command_post': {'supportOpBonus': 1}}, 'supply.siteRange': 3, 'supply.attrition': 5, 'supply.surrenderTurns': 5, 'supply.dropRadius': 3, 'warSupport.sharedSight': True, 'warSupport.armsPetrusiteShare': 50, 'combat.raidDamage': 30, 'supply.siegeAttrition': SIEGE_ATTRITION, 'warSupport.holdBases': HOLD_BASES, 'warSupport.baseLost': BASE_LOST, 'warSupport.start': SUPPORT_START, 'warSupport.weariness': WEARINESS, 'warSupport.wearinessMax': WEARINESS_MAX, 'warSupport.homeLanding': HOME_LANDING,
                                                              'raiders.units': [{'fromTurn': 0, 'unit': 'scout_sniper'}]}}, indent=2) + '\n')
     write('scenarios.json', 'scenarios', [
         {'id': 'balanced_war', 'nameKey': 'scenario.balanced_war.name', 'descriptionKey': 'scenario.balanced_war.text', 'default': True, 'presets': {}},

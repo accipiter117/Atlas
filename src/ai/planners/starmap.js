@@ -46,7 +46,7 @@ function nextHop(prev, from, to) {
 const power = (ruleset, ships) => ships.reduce((n, s) => n + ((ruleset.units[s.type]?.strength ?? 0) * s.hp) / 100, 0);
 
 /** The world this faction makes war on this turn (memory.fleetTarget), or null. */
-function chooseTarget(view, ruleset, memory, fleets) {
+export function chooseTarget(view, ruleset, memory, fleets) {
   if (memory.fleetTargetTurn === view.turn) return memory.fleetTarget;
   const w = weightsOf(ruleset, 'starmap');
   const side = sideOfView(view, ruleset);
@@ -67,6 +67,13 @@ function chooseTarget(view, ruleset, memory, fleets) {
     if (objective === x.id) score += w.council ?? 4;
     score -= (w.distance ?? 1.2) * dist.get(x.id);
     score -= (w.enemyFleet ?? 2) * (power(ruleset, enemyAt(x.id).flatMap((f) => f.ships)) / mine);
+    // The push for the enemy's home world: from turn enemyHomeAfter on, it is worth
+    // enemyHome more, growing by enemyHomeGrowth a turn up to enemyHomeMax.
+    // With enemyHomeWhenAhead, only while our side's war support is at least the enemy's.
+    const ahead = !w.enemyHomeWhenAhead || (view.war?.support?.[side] ?? 0) >= (view.war?.support?.[1 - side] ?? 0);
+    if (ahead && ruleset.worlds?.[x.id]?.homeOf === 1 - side && view.turn >= (w.enemyHomeAfter ?? Infinity)) {
+      score += Math.min(w.enemyHomeMax ?? 0, (w.enemyHome ?? 0) + (w.enemyHomeGrowth ?? 0) * (view.turn - w.enemyHomeAfter));
+    }
     if (x.id === home) {
       const threat = view.space.fleets.some((f) => f.faction !== view.me && !(f.faction in (view.war?.glory ?? {})) && (f.at === home || f.transit?.to === home));
       if (threat) score += w.homeThreat ?? 8;

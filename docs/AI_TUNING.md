@@ -435,13 +435,47 @@ time (36 against 21) because their war support ends higher. War support never fa
 are almost never invaded, so the capitals victory cannot either. Both need a design choice
 rather than tuning (see the open problems).
 
+### 2026-11-29: Killzone Extrasolar War, Matthew's choice: war weariness and the home world push (100 games each)
+
+War weariness (warSupport.weariness, wearinessMax): each round the side holding fewer bases
+loses that much support for each base it is behind, up to the cap. The home world push (AI
+starmap weights enemyHomeAfter, enemyHome, enemyHomeGrowth, enemyHomeMax, enemyHomeWhenAhead):
+from turn 30 the enemy's home world is worth more as a fleet target, rising each turn.
+
+| Change | Sides (ISA / Helghast / stalemates) | ISA share of decided | Decided before time (support / bases) | Home world invaded | Kept? |
+| --- | --- | --- | --- | --- | --- |
+| Start (after the K4 traits) | 54 / 41 / 5 | 57% | 38 (0 / 38) | 1 | |
+| Weariness 1 a round per base behind (cap 3) | 55 / 40 / 5 | 58% | 38 (0 / 38) | 1 | too weak |
+| Home push from turn 30, both sides | 73 / 26 / 1 | 74% | 30 (0 / 30) | 24 | too one-sided |
+| Both of the above | 74 / 25 / 1 | 75% | 31 (2 / 29) | 24 | |
+| Weariness 3 (cap 6) and the push | 73 / 26 / 1 | 74% | 31 (10 / 21) | 24 | |
+| The same, home landings cost 3 support (was 10) | 70 / 29 / 1 | 71% | 30 (6 / 24) | 24 | |
+| The same, push from turn 60 | 68 / 26 / 6 | 72% | 34 (5 / 29) | 17 | |
+| Weariness 3 (cap 6) alone | 56 / 39 / 5 | 59% | 38 (3 / 35) | 1 | |
+| **Weariness 3 (cap 6), and the push only while your side's support is at least the enemy's** | 64 / 34 / 2 | 65% | 46 (18 / 28) | 23 | **yes** |
+| The same, with Helghan's defenders +2 like Vekta's | 63 / 35 / 2 | 64% | 47 (19 / 28) | 23 | REVERTED (no change) |
+| The same, home landings cost 5 support | 63 / 35 / 2 | 64% | 43 (14 / 29) | 23 | REVERTED (fewer decided wars) |
+
+What it shows: weariness makes the support victory happen (18% of games) once it bites hard
+enough, and the push takes the war to the home worlds (23% of games, up from 1%), so wars are
+decided before time in 46% of games, the most yet. Pushing only while ahead matters: when
+both sides always pushed, the Helghast threw their fleets at Vekta and lost. The cost is the
+side balance: the ISA now wins 65% of decided games (57% before), because the ISA Fleet is the
+strongest invader and its landings on Helghan drain Helghast support. Defending Helghan
+harder and cheaper home landings did not change it.
+
 ## Open problems
 
 - **Conquest wins 0%.** Every other range is met. Since ai-v12 conquest AIs take cities and
   knock rivals out, but holding all four original capitals by turn 220 at Quick speed has not
   happened yet. Ideas for later phases: a later turn limit at Quick, or conquest-minded AIs
   making peace with distant rivals to focus on one neighbour at a time.
-- **Killzone Extrasolar War: support and capitals victories never happen; home worlds are
+- **Killzone Extrasolar War: the ISA wins 65% of decided wars; capitals never fall.** With war
+  weariness and the home world push, 46% of wars are decided early (support and bases) and home
+  worlds are invaded in 23%. The ISA Fleet out-invades the Helghast Navy; the next lever is the
+  Navy's strength in space (ship costs or the Navy's fleet AI). No side has yet taken all
+  three enemy capitals.
+- **(Earlier) Killzone Extrasolar War: support and capitals victories never happen; home worlds are
   almost never invaded.** After the K4 traits 38% of wars are decided by holding bases and the
   side balance is 57% / 43% (target 45 to 55%). War support only drifts upward (propaganda
   every round, battles roughly even), so nothing pushes a side towards 0; and the computer

@@ -1,5 +1,13 @@
 # Changelog
 
+## Killzone Extrasolar War: war weariness and the push for the enemy home world
+
+What you can try (Killzone: Extrasolar War):
+- **War weariness.** At the end of each round, a side holding fewer bases than the enemy loses 3 war support for each base it is behind (up to 6 a round). Take a base and keep it, and the enemy's will drains away; lose one and yours does. The Victory panel's "Break their will" text explains it.
+- **The computer goes for home worlds.** From turn 30, a side whose war support is at least the enemy's sends its fleets towards the enemy's home world (Vekta or Helghan), more keenly as the war goes on. Expect Helghast landings on Vekta and ISA landings on Helghan in the second half of the war.
+- Over 100 games: 46% of wars are now decided before time (18% by breaking the enemy's will, 28% by holding bases), and a home world is invaded in 23% of games (it was 1%). The ISA side wins more often than before (65% of decided games, was 57%); details in docs/AI_TUNING.md.
+- Tests: weariness on, off and capped, and the push before and after its turn (test/sim/war-weariness.test.js).
+
 ## Killzone Extrasolar War K4: every faction's special trait
 
 What you can try (Killzone: Extrasolar War):
