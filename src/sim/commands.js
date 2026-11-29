@@ -159,6 +159,8 @@ export function applyCommand(state, cmd, ruleset = EMPTY) {
   const next = base === state ? cloneState(state) : base;
   const events = [];
   handler.apply(next, cmd, events, ruleset);
+  // K10: an order's events happened on the world it was for (turn processing tags its own).
+  if (multiWorld(next) && cmd.type !== 'endTurn') for (const e of events) e.world ??= activeWorld(next);
   if (ruleset.techs) applyBoosts(next, ruleset, events);
   if (ruleset.civics) applyBoosts(next, ruleset, events, 'civics');
   if (ruleset.diplomacy) noteDiplomacyEvents(next, ruleset, events);

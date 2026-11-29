@@ -30,7 +30,9 @@ import { religionName } from './religionTab.js';
 import { createMapView } from '../render/canvas.js';
 import { createStarMapScreen } from './hud/starMap.js';
 import { briefingCard, homeWorldOf } from './hud/warInfo.js';
+import { warNews } from './hud/warNews.js';
 import { createReference } from './screens/reference.js';
+import { createCredits } from './screens/credits.js';
 import { attachMapInput } from './input.js';
 import { t, formatText } from '../data/text.js';
 
@@ -190,6 +192,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     get viewWorld() { return viewWorld; },
     /** K8: the reference screen, optionally at one item ({ kind, id }). */
     openReference: (item) => reference.open(item),
+    /** K10: where your money goes. */
+    openCredits: () => credits.open(),
     // The star map (K2).
     sideOf: (id) => sideOf(state, ruleset, id),
     viewOf: (w) => (w === viewWorld ? v : view(state, human, ruleset, { world: w })),
@@ -198,6 +202,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     get switchWorld() { return switchWorld; },
     get theatreReport() { return lastReport; },
     get warHistory() { recordWar(); return warHistory; },
+    get newsLog() { return newsLog; },
+    noteNews: (items) => noteNews(items),
     get worldName() { return worldName; },
     get next() { return next; },
     get noProduction() { return noProduction; },
@@ -326,6 +332,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   const { refreshMinimap, updateInsets, toggleYields, toggleGrid, hexHover, hexLeave, hexContent, openHelp } = createMapHud(g);
   const playback = createPlayback(g);
   const reference = createReference(g);
+  const credits = createCredits(g);
   doc.defaultView.addEventListener('resize', () => updateInsets());
   // What tests and the dev tools can see; published on window once the opening seats have played.
   const api = { get state() { return state; }, get view() { return v; }, get busy() { return busy; }, mapView, human, ruleset, get journals() { return journals; }, usesWorker: Boolean(worker),
@@ -363,17 +370,23 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
         // Its own AIs for every seat, played here on the page (debug only).
         autoplayAi ??= createSeatRunner(ruleset, state.factions.map((f) => f.id));
         const refusals = [];
+        let round = [];
         for (let i = 0; i < rounds && !gameOver(); i += 1) {
           const before = state.turn;
+          round = [];
           while (state.turn === before && !state.winner) {
             const r = autoplayAi.play(state, { maxSeats: state.factions.length });
             state = r.state;
             log.push(...r.commands);
             refusals.push(...r.refusals);
+            round.push(...(r.events ?? []));
           }
+          // K10: the war news of each round, as in play (the last round also fills the turn summary).
+          if (state.warSupport && i < rounds - 1) { v = look(); noteNews(warNews(g, round)); }
         }
         journals = autoplayAi.journals();
         refresh();
+        if (state.warSupport && round.length) showEvents(round, { rival: true });
         checkEnd();
         return { turn: state.turn, winner: state.winner ?? null, refusals, log: log.length };
       },
@@ -713,6 +726,14 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   const scoreHistory = Array.isArray(resume?.meta?.history) ? resume.meta.history.slice() : [];
   // K7: both sides' war support at each of your turns, [turn, side 0, side 1], for the War room chart.
   const warHistory = Array.isArray(resume?.meta?.warHistory) ? resume.meta.warHistory.slice() : [];
+  // K10: the war news of the last few turns, for the War room (the turn summary shows the latest).
+  const newsLog = [];
+  const noteNews = (items) => {
+    if (!items.length) return;
+    if (newsLog.at(-1)?.turn === state.turn) newsLog.at(-1).items.push(...items);
+    else newsLog.push({ turn: state.turn, items: items.slice() });
+    while (newsLog.length > 6) newsLog.shift();
+  };
   function recordWar() {
     if (!state.warSupport || (warHistory.length && warHistory.at(-1)[0] === state.turn)) return;
     warHistory.push([state.turn, state.warSupport[0], state.warSupport[1]]);

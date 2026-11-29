@@ -1,5 +1,15 @@
 # Changelog
 
+## Killzone Extrasolar War K10: war news, operations and where your money goes
+
+What you can try (Killzone: Extrasolar War):
+- **War news.** At the start of each turn the summary (top right) leads with the news from the war: bases taken and lost on any world, worlds won, allied and enemy landings, battles in orbit, enemy fleets sighted near your worlds, sieges of your bases (and of the enemy's), orbital strikes, the war council's choice, partisans, sabotage, and how both sides' war support moved and why. Losses come first. Click a line to go to that world. The War room keeps the news of the last six turns.
+- **Operations.** The War room and the star map's Forces list show the council's objective, which allied fleets are carrying troops and where to (and when they arrive), and how many jumps your nearest fleet is from the objective, so you can land alongside your allies. The objective and allied troops on their way are marked on the star map's world cards.
+- **Where your money goes.** Click the credits figure in the top bar: what each base earns, what each kind of troop, ship and building costs, the free allowance, and the net, world by world (upkeep is paid on each world with its own allowance), with suggestions when money is short.
+- **New game.** In the war, the Quick, Standard and Epic cards now only set the speed and keep all six factions (Quick used to drop two).
+- **Fixes.** A close war at the time limit now goes to the side holding more bases (it counted worlds, unlike everything else in this war). The Forces list's links are plain buttons, not underlined.
+- Tests: test/sim/k10-news.test.js and test/smoke/k10-war-news.spec.js; screenshots in docs/shots/K10.
+
 ## Killzone Extrasolar War K9: money for the war
 
 What you can try (Killzone: Extrasolar War):

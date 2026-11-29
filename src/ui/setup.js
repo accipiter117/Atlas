@@ -146,11 +146,16 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   const choose = (prefix, ids) => ids.map((id) => ({ value: id, label: tt(`${prefix}.${id}`) }));
 
   // Presets.
+  const fixedWorlds = Object.keys(ruleset.worlds ?? {}).length > 1;
   const presets = el(doc, 'div', { class: 'presets', role: 'group', 'aria-label': tt('setup.presets') },
     ...Object.entries(conf.presets ?? {}).map(([id, p]) => el(doc, 'button', {
       type: 'button', class: `btn small${cfg.preset === id ? ' primary' : ''}`, dataset: { preset: id }, 'aria-pressed': String(cfg.preset === id),
-      onclick: () => { Object.assign(cfg, { preset: id, ais: p.ais, speed: p.speed, map: { ...cfg.map, size: p.size } }); rerender(); },
-    }, el(doc, 'strong', {}, tt(`setup.preset.${id}`)), el(doc, 'span', { class: 'small' }, tt('setup.presetText', { size: say(ruleset.mapSizes[p.size]?.nameKey, p.size), ais: p.ais, speed: tt(`setup.speed.${p.speed}`) })))));
+      // K10: with fixed worlds (a war of several worlds) the maps and factions are set by the
+      // rules, so a preset only sets the speed and keeps every faction in.
+      onclick: () => { Object.assign(cfg, fixedWorlds ? { preset: id, speed: p.speed, ais: limit?.maxAis ?? cfg.ais } : { preset: id, ais: p.ais, speed: p.speed, map: { ...cfg.map, size: p.size } }); rerender(); },
+    }, el(doc, 'strong', {}, tt(`setup.preset.${id}`)), el(doc, 'span', { class: 'small' }, fixedWorlds
+      ? tt('setup.presetTextWorlds', { speed: tt(`setup.speed.${p.speed}`), n: (limit?.maxAis ?? cfg.ais) + 1 })
+      : tt('setup.presetText', { size: say(ruleset.mapSizes[p.size]?.nameKey, p.size), ais: p.ais, speed: tt(`setup.speed.${p.speed}`) })))));
 
   const changed = () => { cfg.preset = null; };
   const factionIds = Object.keys(ruleset.factions ?? {});

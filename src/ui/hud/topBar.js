@@ -41,7 +41,7 @@ export function createTopBar(g) {
     g.$('[data-field="yields"]').replaceChildren(
       chip('food', { value: signed(total.food), label: g.tt('game.bar.food', { rate: signed(total.food) }) }),
       chip('production', { value: signed(total.production), label: g.tt('game.bar.production', { rate: signed(total.production) }) }),
-      chip('gold', { value: fmt(s.gold), rate: signed(netGold), falling: netGold < 0, label: g.tt('game.bar.gold', { stock: fmt(s.gold), rate: signed(netGold) }) }),
+      chip('gold', { value: fmt(s.gold), rate: signed(netGold), falling: netGold < 0, action: 'credits', onclick: () => g.openCredits(), label: g.tt('game.bar.gold', { stock: fmt(s.gold), rate: signed(netGold) }) }),
       chip('science', { value: signed(total.science), action: 'trees', onclick: () => g.openTrees('techs'), label: science }),
       chip('culture', { value: signed(total.culture), action: g.ruleset.civics ? 'civics' : null, onclick: () => g.openTrees('civics'), label: culture }),
       chip('faith', { value: fmt(s.faith), rate: signed(total.faith), action: g.ruleset.beliefs ? 'religion' : null, onclick: () => g.openEmpire('religion'), label: faith }),

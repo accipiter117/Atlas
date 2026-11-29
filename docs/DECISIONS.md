@@ -412,6 +412,11 @@ Design and build choices not spelt out in `docs/PLAN.md`, with the reason for ea
 - **K9: map presets may place improvements** (a legend letter with improvement) **and starting buildings** (a base's buildings list), generic for any ruleset.
 - **K9: one amenity per 4 citizens in this war** (amenities.citizensPerAmenity), since it has no luxury resources; the base game keeps 2.
 - **K9: balance tests are now 10 to 20 games** (Matthew's rule), so small effects will not show; the last 100-game batch is recorded in AI_TUNING.
+- **K10: events name their world.** Turn processing tags each event with the world it happened on, and an order's events with the world it was for (generic; the war news needs it).
+- **K10: the war news is what your side would know:** every base taken or lost and every world won, landings, orbit battles, strikes and enemy fleets only where your side has a base or a fleet, sieges on both sides' bases, your council's choice, and war support moves for both sides with their reasons. At most ten lines a turn, losses first.
+- **K10: Matthew's choice of operations shows what is already happening** (the council objective, allied fleets with troops and where they are bound); it does not give orders to allies.
+- **K10: the time limit tie-break counts bases** when the bases victory is on (warSupport.holdBases), worlds otherwise.
+- **K10: in a war of fixed worlds the New game presets set only the speed** and keep every faction.
 - **K3: Kerberos's bridges are not built.** The Kerberos map has no bridge hexes or blocked ground to bridge; it needs a map layer for gaps between rocks first.
 - **G8: not done yet.** Diplomacy's relationship timeline and a click-across deal table (the deal table still uses number boxes), and playing a full Quick game in each ruleset through the browser as a polish check (the base game's full Quick game runs in the browser suite; the Witcher and Killzone are played in Node by the AI tests). Left for a follow-up.
 

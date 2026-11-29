@@ -11,6 +11,7 @@
 //
 // Everything the game screen shares comes in through `g` (see game.js).
 
+import { warNews } from './warNews.js';
 import { VISIBLE } from '../../sim/index.js';
 import { el } from './shared.js';
 import { icon } from './icons.js';
@@ -124,7 +125,11 @@ export function createPlayback(g) {
   function addSummary(events) {
     const human = g.human;
     const items = [];
-    const add = (iconName, text, tile = null) => items.push({ icon: iconName, text, tile });
+    const add = (iconName, text, tile = null, world = null) => items.push({ icon: iconName, text, tile, world });
+    // K10: in a side war the news comes first (it covers bases taken and lost on every world).
+    const news = g.v.war ? warNews(g, events) : [];
+    for (const n of news) add(n.icon, n.text, n.tile ?? null, n.world ?? null);
+    if (g.v.war) g.noteNews?.(news);
     for (const e of events) {
       if (e.type === 'battle' && (e.attackerFaction === human || e.defenderFaction === human)) {
         const d = e.damage ?? { toDefender: 0, toAttacker: 0 };
@@ -132,7 +137,7 @@ export function createPlayback(g) {
         const defender = e.city ? g.cityNameOf(e.city) : g.nameOfUnit(e.defenderType, e.defenderFaction);
         add('strength', g.tt('summary.battle', { attacker, defender, dealt: d.toDefender ?? 0 }), e.target);
       } else if (e.type === 'unitKilled' && e.faction === human) add('hp', g.tt('battle.lost', { unit: g.unitName({ type: e.unitType }) }), e.tile);
-      else if (e.type === 'cityCaptured' && (e.from === human || e.faction === human)) add('city', g.tt('summary.cityCaptured', { city: e.name, faction: g.civName(e.faction) }), e.tile);
+      else if (e.type === 'cityCaptured' && !g.v.war && (e.from === human || e.faction === human)) add('city', g.tt('summary.cityCaptured', { city: e.name, faction: g.civName(e.faction) }), e.tile);
       else if (e.type === 'cityFounded' && e.faction !== human && seen(e.tile)) add('city', g.tt('summary.cityFounded', { city: e.name, faction: g.civName(e.faction) }), e.tile);
       else if (e.type === 'warDeclared' && (e.faction === human || e.target === human)) add('war', g.tt('game.warDeclared', { faction: g.civName(e.faction), target: g.civName(e.target) }));
       else if (e.type === 'peaceMade' && (e.faction === human || e.target === human)) add('peace', g.tt('game.peaceMade', { faction: g.civName(e.faction), target: g.civName(e.target) }));
@@ -153,7 +158,11 @@ export function createPlayback(g) {
     host.hidden = !summary.length;
     const list = host.querySelector('ul');
     list.replaceChildren(...summary.map((it) => el(g.doc, 'li', {},
-      el(g.doc, 'button', { type: 'button', class: 'summary-item', disabled: it.tile === null, onclick: () => { if (it.tile !== null) { g.mapView.centreOnTile(it.tile); g.mapView.setHover(it.tile); } } },
+      el(g.doc, 'button', { type: 'button', class: 'summary-item', disabled: it.tile === null && !it.world, onclick: () => {
+        // K10: news from another world shows that world first.
+        if (it.world && g.viewWorld && it.world !== g.viewWorld) g.switchWorld(it.world);
+        if (it.tile !== null) { g.mapView.centreOnTile(it.tile); g.mapView.setHover(it.tile); }
+      } },
         icon(g.doc, it.icon, { size: 16 }), el(g.doc, 'span', {}, it.text)))));
     host.querySelector('[data-field="summary-title"]').textContent = g.tt('summary.title', { n: summary.length });
     host.closest('.attention')?.classList.toggle('empty', !summary.length && !g.root.querySelector('.attention-item'));

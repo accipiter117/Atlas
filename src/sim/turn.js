@@ -55,7 +55,7 @@ function startFactionTurn(state, factionId, events, ruleset) {
     if (war && state.units && supplyOn(ruleset)) supplyTurn(state, ruleset, factionId, events);
     if (state.units) startUnitsTurn(state, ruleset, factionId, events);
     if (war && state.units) warTurn(state, ruleset, factionId, events, finishImprovement);
-  });
+  }, events);
 }
 
 function startRound(state, events, ruleset) {
@@ -68,7 +68,7 @@ function startRound(state, events, ruleset) {
     forEachWorld(state, () => {
       runRaiders(state, ruleset, events, runBattle);
       updateAllVisibility(state, ruleset);
-    });
+    }, events);
     diplomacyRound(state, ruleset, events);
     religionRound(state, ruleset, events);
     // Phase 19: armies push the front (only in front-line games).
@@ -76,7 +76,7 @@ function startRound(state, events, ruleset) {
       if (state.frontline) frontlineRound(state, ruleset, events);
       // K3: whoever holds every key site with no enemy left holds the world.
       if (state.worlds) captureRound(state, ruleset, events);
-    });
+    }, events);
     eliminate(state, ruleset, events);
     // K4b: war support and glory from the round, and the war council when due.
     if (state.warSupport) sidesRound(state, ruleset, events);

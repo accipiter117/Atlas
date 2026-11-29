@@ -419,7 +419,7 @@ def k4(base, sprites_isa, names):
         ('support', 'Break their will', 'Drive the enemy side\'s war support to nothing. A side holding fewer bases than the enemy loses 3 support a round for each base it is behind (up to 6), so taking bases and keeping them wears the enemy down.', {}),
         (('territory', 'Hold the system', f'Hold {int(os.environ.get("KW_HOLD_BASES", "6"))} of the 10 bases for 10 turns in a row.', {'bases': int(os.environ.get('KW_HOLD_BASES', '6')), 'turns': 10})
          if int(os.environ.get('KW_HOLD_BASES', '6')) else ('territory', 'Hold the system', 'Hold 6 of the 8 worlds for 10 turns in a row.', {'worlds': 6, 'turns': 10})),
-        ('time', 'Last side standing', 'When the campaign\'s time runs out, the side ahead on war support by 5 or more wins; closer than that, the side holding more worlds.', {'margin': 5}),
+        ('time', 'Last side standing', 'When the campaign\'s time runs out, the side ahead on war support by 5 or more wins; closer than that, the side holding more bases.', {'margin': 5}),
     ]:
         vid = f'war_{kind}'
         vic.append({'id': vid, 'nameKey': f'victory.{vid}.name', 'descriptionKey': f'victory.{vid}.text', 'module': 'sides', 'enabled': True, 'params': {'kind': kind, **params}})
@@ -454,6 +454,7 @@ YIELD_NAMES = {
     'game.bar.faith': 'Propaganda {stock} ({rate})', 'game.bar.noResearch': 'Research {rate}: choose research', 'game.bar.noCivic': 'Command {rate}: choose a doctrine',
     'game.bar.civic': 'Command {rate}: {item}', 'game.bar.food': 'Rations {rate} each turn (all bases, after eating)', 'game.bar.production': 'Industry {rate} each turn',
     # K9: the base focus names follow the war's yields.
+    'credits.tipBuild': 'Put mines on ore seams and salvage yards on salvage fields, and build a War exchange at every base.',
     'focus.food': 'Rations', 'focus.production': 'Industry', 'focus.gold': 'Credits', 'focus.science': 'Research', 'focus.culture': 'Command', 'focus.faith': 'Propaganda',
     'tooltip.yield.food': 'Rations', 'tooltip.yield.production': 'Industry', 'tooltip.yield.gold': 'Credits', 'tooltip.yield.science': 'Research', 'tooltip.yield.culture': 'Command', 'tooltip.yield.faith': 'Propaganda',
 }

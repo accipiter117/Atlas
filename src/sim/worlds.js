@@ -71,12 +71,15 @@ export function switchTo(state, id) {
  * Run fn(id) with each world active in turn (just once in a one-world game),
  * then return to the world that was active before.
  */
-export function forEachWorld(state, fn) {
+export function forEachWorld(state, fn, events = null) {
   if (!multiWorld(state)) { fn('main'); return; }
   const back = activeWorld(state);
   for (const id of state.worldOrder) {
     switchTo(state, id);
+    const from = events?.length ?? 0;
     fn(id);
+    // K10: events raised on a world say which (the war news reports where things happened).
+    if (events) for (let i = from; i < events.length; i += 1) events[i].world ??= id;
     if (state.pendingBattle || state.pendingCapture) return; // stays on the world that needs an answer
   }
   switchTo(state, back);

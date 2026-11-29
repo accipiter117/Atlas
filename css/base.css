@@ -951,7 +951,7 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .starmap-open .war-status { margin-left: auto; margin-right: 12px; font-weight: 600; }
 /* K7: the War room (star map): support chart, glory table, council. */
 .starmap > .war-room { grid-column: 1 / -1; }
-.war-room { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; align-content: start; }
+.war-room { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-content: start; }
 .war-room > .btn { grid-column: 1 / -1; justify-self: start; min-height: 44px; }
 .war-column { display: flex; flex-direction: column; gap: 12px; }
 .war-card { background: var(--paper-deep); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
@@ -998,3 +998,24 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .ref-entry p { margin: 6px 0 0; }
 .ref-stats { font-weight: 600; }
 .ref-needs { color: var(--ink-soft); }
+
+/* K10: plain text buttons in lists (no underline in the HUD), operations and the war news. */
+.text-btn { min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; border-radius: 4px; }
+.text-btn:hover, .text-btn:focus-visible { background: var(--brass-glow); outline: none; }
+.operations h3, .war-news h3 { margin: 4px 0; }
+.operations p { margin: 2px 0; }
+.war-news ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.war-news .news-turn { margin: 8px 0 2px; font-weight: 600; }
+.news-line { display: flex; align-items: center; gap: 6px; }
+.news-line.bad { color: var(--danger); }
+.world-card .op-tag { font-weight: 600; color: var(--gold); }
+
+/* K10: where your money goes. */
+.credits-total { font-weight: 600; margin: 6px 0 10px; }
+.credits-total.bad, .credits-table .bad td { color: var(--danger); }
+.credits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; overflow: auto; min-height: 0; }
+.credits-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.credits-table td { padding: 3px 0; border-bottom: 1px solid var(--line); }
+.credits-table td.num { text-align: right; font-variant-numeric: tabular-nums; padding-left: 8px; }
+.credits-table tr.sub td, .credits-table tr.total td { font-weight: 600; }
+.credits-tips { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 4px; }

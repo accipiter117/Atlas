@@ -28,7 +28,11 @@ function winningSide(state, ruleset, params, limit) {
     const w = state.warSupport;
     // A narrow lead (under params.margin points; 1 when left out) is a stalemate, settled below.
     if (Math.abs(w[0] - w[1]) >= (params.margin ?? 1)) return w[0] > w[1] ? 0 : 1;
-    const held = (s) => Object.values(state.holders ?? {}).filter((h) => h === s).length;
+    // K10: with the bases victory on (warSupport.holdBases), a close war goes to the side holding
+    // more bases, like every other count in this war; else to the side holding more worlds.
+    const held = (s) => (ruleset.tuning?.warSupport?.holdBases
+      ? Object.values(allCities(state)).filter((c) => sideOf(state, ruleset, c.faction) === s).length
+      : Object.values(state.holders ?? {}).filter((h) => h === s).length);
     if (held(0) !== held(1)) return held(0) > held(1) ? 0 : 1;
     // A dead heat: the side of the first seat in the (shuffled) seat order, a fair coin toss.
     // Glory is not used here: some factions earn it just by holding ground, which would always

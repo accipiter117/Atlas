@@ -70,16 +70,16 @@ export function forcesPanel(g, { onFleet, onWorld, onShow }) {
   const mine = sp.fleets.filter((f) => f.faction === g.human);
   const shipName = (s) => g.ruleset.text[g.ruleset.units[s.type]?.nameKey] ?? s.type;
   const fleetRow = (f) => el(g.doc, 'li', {},
-    el(g.doc, 'button', { type: 'button', class: 'link-like', dataset: { forcesFleet: f.id }, onclick: () => onFleet(f.id) },
+    el(g.doc, 'button', { type: 'button', class: 'text-btn', dataset: { forcesFleet: f.id }, onclick: () => onFleet(f.id) },
       f.transit ? tt('forces.fleetTransit', { to: g.worldName(f.transit.to), turns: f.transit.left }) : tt('forces.fleetAt', { world: g.worldName(f.at) })),
     el(g.doc, 'span', { class: 'small muted' }, ` ${f.ships.map(shipName).join(', ')}`),
     f.cargo?.length ? el(g.doc, 'span', { class: 'small' }, ` · ${tt('starmap.groupsAboard', { n: f.cargo.length })}`) : null);
   const myWorlds = sp.worlds.filter((w) => w.myBases || w.myArmies);
   const worldRow = (w) => el(g.doc, 'li', {},
-    el(g.doc, 'button', { type: 'button', class: 'link-like', dataset: { forcesWorld: w.id }, onclick: () => onShow(w.id) }, g.worldName(w.id)),
+    el(g.doc, 'button', { type: 'button', class: 'text-btn', dataset: { forcesWorld: w.id }, onclick: () => onShow(w.id) }, g.worldName(w.id)),
     el(g.doc, 'span', { class: 'small' }, ` ${tt('forces.worldLine', { bases: w.myBases, troops: w.myArmies })}`));
   const allBases = sp.worlds.filter((w) => (w.baseList ?? []).length).map((w) => el(g.doc, 'li', {},
-    el(g.doc, 'button', { type: 'button', class: 'link-like', onclick: () => onWorld(w.id) }, g.worldName(w.id)), ': ',
+    el(g.doc, 'button', { type: 'button', class: 'text-btn', onclick: () => onWorld(w.id) }, g.worldName(w.id)), ': ',
     ...w.baseList.flatMap((b, i) => [i ? ', ' : '', el(g.doc, 'span', { class: 'base-tag' }, swatch(g, b.faction), `${b.name} (${shortName(g, b.faction)})`)])));
   return el(g.doc, 'div', { class: 'forces', dataset: { field: 'forces' } },
     el(g.doc, 'h3', {}, tt('forces.title')),
@@ -89,4 +89,74 @@ export function forcesPanel(g, { onFleet, onWorld, onShow }) {
     myWorlds.length ? el(g.doc, 'ul', { class: 'forces-list' }, ...myWorlds.map(worldRow)) : el(g.doc, 'p', { class: 'small muted' }, tt('forces.noTroops')),
     el(g.doc, 'h4', {}, tt('forces.bases')),
     el(g.doc, 'ul', { class: 'forces-list' }, ...allBases));
+}
+
+/** Jumps along the lanes from world a to world b (null if no route); long jumps only for heavy fleets. */
+export function jumpsBetween(ruleset, a, b, heavy = false) {
+  if (a === b) return 0;
+  const lanes = Object.values(ruleset.lanes ?? {}).filter((l) => heavy || !l.heavyOnly);
+  const seen = new Map([[a, 0]]);
+  const queue = [a];
+  while (queue.length) {
+    const w = queue.shift();
+    for (const l of lanes) {
+      const to = l.from === w ? l.to : l.to === w ? l.from : null;
+      if (to === null || seen.has(to)) continue;
+      seen.set(to, seen.get(w) + 1);
+      if (to === b) return seen.get(to);
+      queue.push(to);
+    }
+  }
+  return null;
+}
+
+/**
+ * K10: your side's operations. The war council's objective (if any), every allied fleet carrying
+ * troops and where it is bound (an invasion in the making), and your nearest fleet to the
+ * objective. { objective, invasions: [{ faction, world, turns, groups, ships }], nearest }.
+ */
+export function operations(g) {
+  const war = g.v.war;
+  const sp = g.v.space;
+  if (!war || !sp) return null;
+  const allied = (f) => f !== g.human && g.sideOf(f) === war.side;
+  const objective = war.council?.world ?? null;
+  const invasions = sp.fleets
+    .filter((f) => allied(f.faction) && (f.groups ?? f.cargo?.length ?? 0) > 0)
+    .map((f) => ({ faction: f.faction, world: f.transit?.to ?? f.at, turns: f.transit?.left ?? 0, groups: f.groups ?? f.cargo.length, ships: f.ships.length }))
+    .sort((a, b) => a.turns - b.turns || (a.world < b.world ? -1 : 1));
+  const mine = sp.fleets.filter((f) => f.faction === g.human && !f.transit);
+  let nearest = null;
+  if (objective) {
+    for (const f of mine) {
+      const jumps = jumpsBetween(g.ruleset, f.at, objective, f.ships.every((s) => g.ruleset.units[s.type]?.space?.heavy));
+      if (jumps !== null && (!nearest || jumps < nearest.jumps)) nearest = { fleet: f.id, at: f.at, jumps, groups: f.cargo?.length ?? 0 };
+    }
+  }
+  return { objective, proposer: war.council?.proposer ?? null, invasions, nearest };
+}
+
+/** The Operations block (star map Forces and the War room). onWorld(worldId) shows a world. */
+export function operationsPanel(g, { onWorld }) {
+  const tt = g.tt;
+  const op = operations(g);
+  if (!op) return null;
+  const link = (w) => el(g.doc, 'button', { type: 'button', class: 'text-btn', dataset: { opWorld: w }, onclick: () => onWorld(w) }, g.worldName(w));
+  const rows = [];
+  if (op.objective) {
+    rows.push(el(g.doc, 'p', { dataset: { field: 'op-objective' } }, tt('ops.objective'), ' ', link(op.objective),
+      op.proposer ? el(g.doc, 'span', { class: 'small muted' }, ` ${tt('ops.proposedBy', { faction: g.civName(op.proposer) })}`) : null));
+    const toObjective = op.invasions.filter((i) => i.world === op.objective);
+    rows.push(el(g.doc, 'p', { class: 'small' }, toObjective.length ? tt('ops.alliesGoing', { n: toObjective.reduce((n, i) => n + i.groups, 0) }) : tt('ops.alliesNotYet')));
+    rows.push(el(g.doc, 'p', { class: 'small' }, op.nearest
+      ? tt(op.nearest.jumps === 0 ? 'ops.youThere' : 'ops.youNear', { world: g.worldName(op.nearest.at), n: op.nearest.jumps, groups: op.nearest.groups })
+      : tt('ops.youNoFleet')));
+  } else rows.push(el(g.doc, 'p', { class: 'small muted' }, tt('ops.noObjective', { turn: g.v.war.nextCouncil })));
+  rows.push(el(g.doc, 'h4', {}, tt('ops.invasions')));
+  rows.push(op.invasions.length
+    ? el(g.doc, 'ul', { class: 'forces-list', dataset: { field: 'op-invasions' } }, ...op.invasions.map((i) => el(g.doc, 'li', {},
+      el(g.doc, 'span', { class: 'base-tag' }, el(g.doc, 'span', { class: 'swatch', style: `background:${g.colours[i.faction] ?? '#888'}`, 'aria-hidden': 'true' }), g.civName(i.faction)), ' ',
+      tt(i.turns ? 'ops.inbound' : 'ops.over', { groups: i.groups, turns: i.turns }), ' ', link(i.world))))
+    : el(g.doc, 'p', { class: 'small muted' }, tt('ops.noInvasions')));
+  return el(g.doc, 'div', { class: 'operations', dataset: { field: 'operations' } }, el(g.doc, 'h3', {}, tt('ops.title')), ...rows);
 }

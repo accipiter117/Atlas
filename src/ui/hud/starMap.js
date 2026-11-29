@@ -10,7 +10,7 @@ import { spaceOdds, armsPrice, STANCES } from '../../sim/index.js';
 import { createStarMap, shipArt, shipClass } from '../../render/starmap.js';
 import { el } from './shared.js';
 import { icon } from './icons.js';
-import { forcesPanel, shortName } from './warInfo.js';
+import { forcesPanel, shortName, operationsPanel, operations } from './warInfo.js';
 
 export function createStarMapScreen(g) {
   let selectedWorld = null;
@@ -124,7 +124,15 @@ export function createStarMapScreen(g) {
         hist.length < 2 ? el(g.doc, 'p', { class: 'small muted' }, tt('warroom.early')) : null),
       el(g.doc, 'div', { class: 'war-column' },
         el(g.doc, 'section', { class: 'war-card' }, el(g.doc, 'h3', {}, tt('warroom.gloryTitle')), glory),
-        el(g.doc, 'section', { class: 'war-card' }, el(g.doc, 'h3', {}, tt('warroom.council')), council))));
+        el(g.doc, 'section', { class: 'war-card' }, el(g.doc, 'h3', {}, tt('warroom.council')), council)),
+      // K10: operations, and the war news of the last few turns, newest first.
+      el(g.doc, 'div', { class: 'war-column' },
+        el(g.doc, 'section', { class: 'war-card' }, operationsPanel(g, { onWorld: (id) => { close(); g.switchWorld(id); } })),
+        el(g.doc, 'section', { class: 'war-card war-news', dataset: { field: 'war-news' } }, el(g.doc, 'h3', {}, tt('news.title')),
+          ...(g.newsLog?.length ? g.newsLog.slice().reverse().flatMap((n) => [
+            el(g.doc, 'p', { class: 'news-turn small' }, tt('news.turn', { turn: n.turn })),
+            n.items.length ? el(g.doc, 'ul', {}, ...n.items.map((it) => el(g.doc, 'li', { class: `news-line ${it.tone}` }, icon(g.doc, it.icon, { size: 16 }), el(g.doc, 'span', {}, it.text))))
+              : el(g.doc, 'p', { class: 'small muted' }, tt('news.none'))]) : [el(g.doc, 'p', { class: 'small muted' }, tt('news.none'))])))));
   }
 
   function close() {
@@ -210,6 +218,16 @@ export function createStarMapScreen(g) {
     renderSide();
   }
 
+  function cardOps(id) {
+    const op = operations(g);
+    if (!op) return [];
+    const inbound = op.invasions.filter((i) => i.world === id && i.turns > 0).reduce((n, i) => n + i.groups, 0);
+    return [
+      op.objective === id ? el(g.doc, 'span', { class: 'op-tag' }, tt('starmap.objectiveTag')) : null,
+      inbound ? el(g.doc, 'span', { class: 'op-tag' }, tt('starmap.alliesInbound', { n: inbound })) : null,
+    ].filter(Boolean);
+  }
+
   function renderCards() {
     const host = g.panel.querySelector('[data-field="starmap-cards"]');
     host.replaceChildren(...space().worlds.map((w) => {
@@ -219,6 +237,8 @@ export function createStarMapScreen(g) {
         style: `left:${Math.round(p.x)}px;top:${Math.round(p.y + map.planetRadius(w.id) + 18)}px`, 'aria-pressed': String(w.id === selectedWorld),
         onclick: () => { selectedWorld = w.id; selectedFleet = null; embarking = null; showForces = false; render(); },
       }, el(g.doc, 'strong', {}, worldName(w.id)), el(g.doc, 'span', {}, status(w)),
+      // K10: the council's objective and allied troops on their way.
+      ...cardOps(w.id),
       // K8: each base by name, in its faction's colour.
       (w.baseList ?? []).length ? el(g.doc, 'span', { class: 'bases' }, ...w.baseList.map((b) => el(g.doc, 'span', { class: 'base-tag', title: g.civName(b.faction) },
         el(g.doc, 'span', { class: 'swatch', style: `background:${g.colours[b.faction] ?? '#888'}`, 'aria-hidden': 'true' }), `${b.name} (${shortName(g, b.faction)})`))) : null);
@@ -243,7 +263,7 @@ export function createStarMapScreen(g) {
   function renderSide() {
     const side = g.panel.querySelector('[data-field="starmap-side"]');
     if (showForces) {
-      side.replaceChildren(forcesPanel(g, {
+      side.replaceChildren(operationsPanel(g, { onWorld: (id) => { selectedWorld = id; selectedFleet = null; showForces = false; render(); } }) ?? '', forcesPanel(g, {
         onFleet: (id) => { const f = space().fleets.find((x) => x.id === id); selectedFleet = id; selectedWorld = f?.transit ? selectedWorld : f?.at ?? selectedWorld; showForces = false; embarking = null; render(); },
         onWorld: (id) => { selectedWorld = id; selectedFleet = null; showForces = false; render(); },
         onShow: (id) => { close(); g.switchWorld(id); },
