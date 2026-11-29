@@ -22,7 +22,6 @@ export function improvementProblem(state, ruleset, factionId, id, tile) {
   if (!def) return 'unknown';
   if (def.requires?.tech && !knows(state, factionId, def.requires.tech)) return 'needsTech';
   if (def.requires?.civic) return 'needsCivic';
-  if (def.requires?.resource && !hasResource(state, ruleset, factionId, def.requires.resource)) return 'needsResource';
   const terrainId = map.terrainIds[map.terrain[tile]];
   const terrain = ruleset.terrain[terrainId];
   if (!terrain || terrain.impassable) return 'badTile';
@@ -35,10 +34,13 @@ export function improvementProblem(state, ruleset, factionId, id, tile) {
   if (def.war) {
     const why = workProblem(state, ruleset, factionId, def, tile);
     if (why) return why;
-  } else {
+  }
+  if (!def.war) {
     const owner = state.owner?.[tile];
     if (owner === null || owner === undefined || state.cities[owner]?.faction !== factionId) return 'notYourLand';
   }
+  // K3: a resource the builder's faction must have (an arc tower needs petrusite).
+  if (def.requires?.resource && !hasResource(state, ruleset, factionId, def.requires.resource)) return 'needsResource';
   if (Boolean(def.water) !== Boolean(terrain.water)) return 'badTile';
   if (map.improvement[tile] === improvementIndex(map, id)) return 'alreadyBuilt';
   const resourceId = map.resource[tile] >= 0 ? map.resourceIds[map.resource[tile]] : null;
