@@ -10,11 +10,13 @@ import { spaceOdds, armsPrice, STANCES } from '../../sim/index.js';
 import { createStarMap, shipArt, shipClass } from '../../render/starmap.js';
 import { el } from './shared.js';
 import { icon } from './icons.js';
+import { forcesPanel, shortName } from './warInfo.js';
 
 export function createStarMapScreen(g) {
   let selectedWorld = null;
   let selectedFleet = null;
   let embarking = null; // { fleet, picked: Set } while choosing troops to embark
+  let showForces = false; // K8: the side panel lists every force instead of one world
   let map = null;
 
   const tt = g.tt;
@@ -51,6 +53,7 @@ export function createStarMapScreen(g) {
         el(g.doc, 'h2', {}, tt('starmap.title')),
         el(g.doc, 'span', { class: 'muted small' }, tt('starmap.hint')),
         el(g.doc, 'span', { class: 'war-status small', dataset: { field: 'war-status' } }),
+        el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'forces' }, onclick: () => { showForces = true; render(); } }, tt('forces.open')),
         g.v.war ? el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'war-room' }, onclick: () => warRoom() }, tt('warroom.open')) : null,
         el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'close-starmap' }, onclick: close }, tt('help.close'))),
       el(g.doc, 'div', { class: 'starmap' },
@@ -66,6 +69,7 @@ export function createStarMapScreen(g) {
       const r = canvas.getBoundingClientRect();
       const h = map.hit(e.clientX - r.left, e.clientY - r.top);
       if (!h) return;
+      showForces = false;
       if (h.kind === 'fleet') { selectedFleet = h.id; const f = space().fleets.find((x) => x.id === h.id); if (f && !f.transit) selectedWorld = f.at; }
       else { selectedWorld = h.id; if (!space().fleets.some((f) => f.id === selectedFleet && f.at === h.id)) selectedFleet = null; }
       embarking = null;
@@ -213,8 +217,11 @@ export function createStarMapScreen(g) {
       return el(g.doc, 'button', {
         type: 'button', class: `world-card${w.id === selectedWorld ? ' selected' : ''}`, dataset: { world: w.id },
         style: `left:${Math.round(p.x)}px;top:${Math.round(p.y + map.planetRadius(w.id) + 18)}px`, 'aria-pressed': String(w.id === selectedWorld),
-        onclick: () => { selectedWorld = w.id; selectedFleet = null; embarking = null; render(); },
-      }, el(g.doc, 'strong', {}, worldName(w.id)), el(g.doc, 'span', {}, status(w)));
+        onclick: () => { selectedWorld = w.id; selectedFleet = null; embarking = null; showForces = false; render(); },
+      }, el(g.doc, 'strong', {}, worldName(w.id)), el(g.doc, 'span', {}, status(w)),
+      // K8: each base by name, in its faction's colour.
+      (w.baseList ?? []).length ? el(g.doc, 'span', { class: 'bases' }, ...w.baseList.map((b) => el(g.doc, 'span', { class: 'base-tag', title: g.civName(b.faction) },
+        el(g.doc, 'span', { class: 'swatch', style: `background:${g.colours[b.faction] ?? '#888'}`, 'aria-hidden': 'true' }), `${b.name} (${shortName(g, b.faction)})`))) : null);
     }));
   }
 
@@ -235,6 +242,14 @@ export function createStarMapScreen(g) {
 
   function renderSide() {
     const side = g.panel.querySelector('[data-field="starmap-side"]');
+    if (showForces) {
+      side.replaceChildren(forcesPanel(g, {
+        onFleet: (id) => { const f = space().fleets.find((x) => x.id === id); selectedFleet = id; selectedWorld = f?.transit ? selectedWorld : f?.at ?? selectedWorld; showForces = false; embarking = null; render(); },
+        onWorld: (id) => { selectedWorld = id; selectedFleet = null; showForces = false; render(); },
+        onShow: (id) => { close(); g.switchWorld(id); },
+      }));
+      return;
+    }
     const w = space().worlds.find((x) => x.id === selectedWorld);
     if (!w) { side.replaceChildren(el(g.doc, 'p', { class: 'muted' }, tt('starmap.pick'))); return; }
     const here = space().fleets.filter((f) => !f.transit && f.at === w.id);

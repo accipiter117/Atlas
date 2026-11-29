@@ -1,5 +1,18 @@
 # Changelog
 
+## Killzone Extrasolar War K8: a campaign you can follow
+
+What you can try (Killzone: Extrasolar War):
+- **New game ticks the war's four ways to win.** Before, switching the Conversion to Extrasolar War left them unticked (it kept the base game's victories, which the war switches off).
+- **You start at home, with a briefing.** The game opens on the world with your capital (it used to open on Vekta whoever you were) and shows a briefing: your allies and enemies, your bases, your strengths and ambition, how your side wins, and four steps to get started. Click your faction's name in the top bar to see it again.
+- **The star map names every base.** Each world's card lists its bases with the faction that holds each, in that faction's colour.
+- **Forces.** A new button on the star map lists every fleet of yours (where it is or where it is bound, its ships, troops aboard), your bases and troops world by world, and every base in the war. Click a fleet to select it, or a world to go there.
+- **New ships say where they went.** "Destroyer built at Pyrrhus: it joined your fleet over Helghan", and a new ship now joins your biggest fleet in that orbit instead of a stray one.
+- **A tidier top bar.** One world picker (your worlds first, with your bases and troops on each) instead of a row of tabs, and the bar's parts no longer paint over each other on a zoomed or narrow window; the Star map button always shows.
+- **Reference.** Every troop, ship, building, project and war work with its cost, strength, moves, what it needs and what it does. Open it from Help, or from the "?" beside anything in a base's build list. Your side only, or tick "Show both sides".
+- **The Helghast Intelligence cell can now sabotage**, like the ISA's Shadow Marshals (its description promised it).
+- Tests: test/sim/k8-campaign.test.js and test/smoke/k8-campaign.spec.js; screenshots in docs/shots/K8.
+
 ## Killzone Extrasolar War: war weariness and the push for the enemy home world
 
 What you can try (Killzone: Extrasolar War):

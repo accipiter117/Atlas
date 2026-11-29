@@ -138,6 +138,7 @@ export function createPlayback(g) {
       else if (e.type === 'peaceMade' && (e.faction === human || e.target === human)) add('peace', g.tt('game.peaceMade', { faction: g.civName(e.faction), target: g.civName(e.target) }));
       else if (e.type === 'techLearned' && e.faction === human) add('science', g.tt('game.techLearned', { item: g.techName(e.item) }));
       else if (e.type === 'civicLearned' && e.faction === human) add('culture', g.tt('game.civicLearned', { item: g.civicName(e.item) }));
+      else if (e.type === 'unitBuilt' && e.faction === human && e.fleet) add('production', g.tt('summary.shipBuilt', { city: g.cityNameOf(e.city), item: g.itemName({ kind: 'unit', id: e.unitType }), world: g.worldName(e.world) }));
       else if (e.type === 'unitBuilt' && e.faction === human) add('production', g.tt('summary.built', { city: g.cityNameOf(e.city), item: g.itemName({ kind: 'unit', id: e.unitType }) }), g.v.cities.find((c) => c.id === e.city)?.tile ?? null);
       else if (e.type === 'wonderBuilt') add('culture', g.tt('summary.wonder', { wonder: g.ruleset.text[g.ruleset.wonders?.[e.wonder]?.nameKey] ?? e.wonder }));
       else if (e.type === 'dealProposed' && e.target === human) add('diplomacy', g.tt('game.attention.offer', { faction: g.civName(e.faction) }));

@@ -291,7 +291,7 @@
     "unit.shadow_marshals.name": "Shadow Marshal team",
     "unit.shadow_marshals.text": "ISA Fleet only. Sabotage behind the front: wreck an enemy work next to the team, or damage a base.",
     "unit.intelligence_cell.name": "Intelligence cell",
-    "unit.intelligence_cell.text": "Sabotage behind the front.",
+    "unit.intelligence_cell.text": "Sabotage behind the front: wreck an enemy work next to the cell, or damage a base.",
     "unit.home_guard_militia.name": "Home Guard militia",
     "unit.home_guard_militia.text": "Home Guard only. Cheap and weak, but every Vektan rifle counts.",
     "unit.conscripts.name": "Conscripts",

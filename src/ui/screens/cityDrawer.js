@@ -81,7 +81,9 @@ export function createCityDrawer(g) {
         el(g.doc, 'span', { class: 'name' }, icon(g.doc, o.item.kind === 'unit' ? unitIconName(g.ruleset, o.item.id) : 'production', { size: 16 }), g.itemName(o.item)),
         el(g.doc, 'span', { class: 'turns' }, g.tt('city.turns', { n: o.turns })),
         el(g.doc, 'span', { class: 'reason' }, o.reason)),
-      el(g.doc, 'button', { type: 'button', class: 'queue-add', 'aria-label': g.tt('city.queueAdd', { item: g.itemName(o.item) }), title: g.tt('city.queueAdd', { item: g.itemName(o.item) }), onclick: () => g.cityCmd({ type: 'queueProduction', item: o.item }) }, '+'))));
+      el(g.doc, 'button', { type: 'button', class: 'queue-add', 'aria-label': g.tt('city.queueAdd', { item: g.itemName(o.item) }), title: g.tt('city.queueAdd', { item: g.itemName(o.item) }), onclick: () => g.cityCmd({ type: 'queueProduction', item: o.item }) }, '+'),
+      // K8: what this item is and does, in the reference screen (click or tap).
+      el(g.doc, 'button', { type: 'button', class: 'queue-add ref-info', dataset: { refItem: `${o.item.kind}:${o.item.id}` }, 'aria-label': g.tt('ref.about', { item: g.itemName(o.item) }), title: g.tt('ref.about', { item: g.itemName(o.item) }), onclick: () => g.openReference({ kind: o.item.kind, id: o.item.id }) }, '?'))));
 
     // K3: your command posts on this world (works with war.deploy), for buying units to the front.
     const commandPosts = () => Object.entries(g.v.map?.works ?? {}).filter(([t, wk]) => {

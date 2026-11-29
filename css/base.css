@@ -909,6 +909,12 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 }
 .world-btn:hover, .world-btn:focus-visible { color: var(--panel-ink); }
 .world-btn[aria-pressed="true"] { color: var(--panel-ink); border-bottom-color: var(--gold); font-weight: 600; }
+/* K8: one picker for many worlds, and a bar whose parts never paint over each other. */
+.world-select { min-height: 36px; max-width: 260px; padding: 0 8px; border: 1px solid var(--brass); border-radius: 6px; background: var(--panel); color: var(--panel-ink); font: 600 14px/1 var(--font-body); cursor: pointer; }
+.game-bar > * { flex-shrink: 0; }
+.game-bar > .game-yields { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.game-bar > .bar-gap { flex: 1 1 0; min-width: 0; }
+.game-bar > .game-era { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- Killzone Extrasolar War K2: the star map ---------- */
 .panel-overlay.starmap-open .panel-card { width: 100%; height: 100%; }
@@ -963,3 +969,32 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 /* K7: ship pictures in the fleet panel. */
 .ship-name { display: inline-flex; align-items: center; gap: 6px; }
 .ship-pic { image-rendering: pixelated; flex: none; }
+
+/* ---------- Killzone Extrasolar War K8: the briefing and the Forces list ---------- */
+.overlay.wide .overlay-card { width: min(860px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; }
+.briefing { border-left: 6px solid var(--faction, var(--gold)); padding-left: 14px; }
+.briefing h2 { margin: 0 0 6px; }
+.briefing h3 { margin: 14px 0 4px; font-size: 16px; }
+.brief-lead { margin: 0 0 6px; }
+.brief-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.brief-list, .forces-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.brief-list li, .base-tag { display: inline-flex; align-items: center; gap: 6px; }
+.brief-list .swatch, .base-tag .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+.brief-wins, .brief-how { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.forces h4 { margin: 10px 0 4px; }
+.forces-list li { line-height: 1.35; }
+.world-card .bases { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 12px; }
+@media (max-width: 760px) { .brief-cols { grid-template-columns: 1fr; } }
+
+/* K8: the reference screen. */
+.ref-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 10px; }
+.ref-bar .tick { margin-left: auto; }
+.ref-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; overflow: auto; min-height: 0; }
+.ref-entry { border: 1px solid var(--brass); border-radius: var(--radius); padding: 10px 12px; background: var(--paper); }
+.ref-entry.ref-focus { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.ref-entry header { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ref-entry h3 { margin: 0; font-size: 16px; }
+.ref-cost { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ref-entry p { margin: 6px 0 0; }
+.ref-stats { font-weight: 600; }
+.ref-needs { color: var(--ink-soft); }

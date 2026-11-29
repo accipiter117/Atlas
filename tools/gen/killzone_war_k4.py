@@ -88,7 +88,7 @@ UNITS = [
     ('pioneer_squad', HEL, 'civilian', 0, 0, 0, 2, 50, ['worker'], None, None, 'builder', 'Pioneer squad', 'Build war infrastructure where your side holds the ground. Three charges.', {}),
     ('jetpack_trooper', 'helghast_navy', 'melee', 26, 0, 0, 3, 80, ['infantry', 'jump'], 'jump_packs', None, 'woad_raider', 'Jetpack trooper', 'Helghast Navy only. Fast, and faster still in low gravity.', {}),
     ('shadow_marshals', 'isa_fleet', 'civilian', 0, 0, 0, 3, 90, ['spy', 'saboteur'], 'covert_operations', None, 'spy', 'Shadow Marshal team', 'ISA Fleet only. Sabotage behind the front: wreck an enemy work next to the team, or damage a base.', {}),
-    ('intelligence_cell', HEL, 'civilian', 0, 0, 0, 3, 90, ['spy'], 'covert_operations', None, 'spy', 'Intelligence cell', 'Sabotage behind the front.', {}),
+    ('intelligence_cell', HEL, 'civilian', 0, 0, 0, 3, 90, ['spy', 'saboteur'], 'covert_operations', None, 'spy', 'Intelligence cell', 'Sabotage behind the front: wreck an enemy work next to the cell, or damage a base.', {}),
     ('home_guard_militia', 'home_guard', 'melee', 16, 0, 0, 2, 25, ['infantry', 'militia'], None, None, 'slinger', 'Home Guard militia', 'Home Guard only. Cheap and weak, but every Vektan rifle counts.', {}),
     ('conscripts', 'helghast', 'melee', 16, 0, 0, 2, 25, ['infantry', 'militia'], None, None, 'slinger', 'Conscripts', 'Army only. Cheap and weak, raised in their thousands.', {}),
     ('apc', ISA, 'cavalry', 28, 0, 0, 3, 75, ['vehicle'], 'crawler_drives', None, 'chariot', 'APC', 'A fast armoured carrier.', {}),

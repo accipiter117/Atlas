@@ -8,7 +8,7 @@ test('K7: the landing planner and the War room', async ({ page }, info) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto('/?seed=5&debug=1&nosw=1');
+  await page.goto('/?seed=5&debug=1&nosw=1&nobrief=1');
   await page.getByRole('button', { name: 'New game' }).click();
   await page.locator('select[name="conversion"]').selectOption('killzone-war');
   await page.locator('[data-tab="players"]').click();

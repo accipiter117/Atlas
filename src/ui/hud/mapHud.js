@@ -134,6 +134,7 @@ export function createMapHud(g) {
     const body = g.panel.querySelector('[data-field="panel-body"]');
     body.replaceChildren(
       el(g.doc, 'div', { class: 'tree-head' }, el(g.doc, 'h2', {}, g.tt('help.title')),
+        el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'open-reference' }, onclick: () => g.openReference() }, g.tt('ref.open')),
         el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'close-help' }, onclick: () => { g.panel.hidden = true; } }, g.tt('help.close'))),
       helpBody(g.doc, g.tt));
     g.panel.hidden = false;

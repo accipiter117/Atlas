@@ -147,7 +147,8 @@ function arrive(state, ruleset, fleet, events) {
 export function spawnShip(state, ruleset, city, typeId) {
   const world = activeWorld(state);
   const size = tun(ruleset).fleetSize ?? 6;
-  let fleet = fleetsAt(state, world).find((f) => f.faction === city.faction && f.ships.length < size);
+  // K8: a new ship joins the biggest of your fleets in this orbit that has room, else starts one.
+  let fleet = fleetsAt(state, world).filter((f) => f.faction === city.faction && f.ships.length < size).sort((a, b) => b.ships.length - a.ships.length || (a.id < b.id ? -1 : 1))[0];
   if (!fleet) fleet = newFleet(state, city.faction, world);
   const ship = { id: nextId(state, 's'), type: typeId, hp: 100 };
   fleet.ships.push(ship);
@@ -569,8 +570,12 @@ export function spaceView(state, ruleset, faction, sideOf) {
     for (const v of control) { if (v > 0) a += 1; else if (v < 0) b += 1; }
     const share = a + b ? Math.round((100 * (mySide === 0 ? a : b)) / (a + b)) : null;
     const orbit = orbitOf(state, ruleset, id);
+    const fighters = Object.values(data.units ?? {}).filter((u) => u.faction !== 'raiders' && (ruleset.units[u.type]?.strength ?? 0) > 0);
     return { id, kind: ruleset.worlds[id].kind, holder, share, myBases: cities.filter((c) => c.faction === faction).length, bases: cities.length,
-      armies: Object.values(data.units ?? {}).filter((u) => u.faction !== 'raiders' && (ruleset.units[u.type]?.strength ?? 0) > 0).length,
+      armies: fighters.length,
+      // K8: who holds which base is public in this war (the star map names them), and your own troops here.
+      baseList: cities.map((c) => ({ id: c.id, name: c.name, faction: c.faction, capital: Boolean(c.originalCapital) })),
+      myArmies: fighters.filter((u) => u.faction === faction).length,
       seen: seen.has(id), orbit: seen.has(id) ? { factions: orbit.factions, contested: orbit.contested, mine: holdsOrbit(state, ruleset, faction, id) } : null,
       blockaded: seen.has(id) && Object.values(state.space.fleets).some((f) => f.blockade && f.at === id && !f.transit), storm: stormNow(state, ruleset, id) };
   });

@@ -29,6 +29,8 @@ import { religionName } from './religionTab.js';
 
 import { createMapView } from '../render/canvas.js';
 import { createStarMapScreen } from './hud/starMap.js';
+import { briefingCard, homeWorldOf } from './hud/warInfo.js';
+import { createReference } from './screens/reference.js';
 import { attachMapInput } from './input.js';
 import { t, formatText } from '../data/text.js';
 
@@ -108,7 +110,9 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   }
   // Several worlds (K1b): the world on screen (null in a one-world game). Views and your
   // orders are for this world; the computer plays every world.
-  let viewWorld = state.worlds ? state.world : null;
+  // K8: a game opens on the world holding your capital (it opened on whichever world the
+  // computer had played last).
+  let viewWorld = state.worlds ? homeWorldOf(state, human) : null;
   const look = () => view(state, human, ruleset, viewWorld ? { world: viewWorld } : {});
   let v = look();
   let selected = null;        // unit id
@@ -184,6 +188,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     get empireTotals() { return empireTotals; },
     get waitingWorld() { return waitingWorld; },
     get viewWorld() { return viewWorld; },
+    /** K8: the reference screen, optionally at one item ({ kind, id }). */
+    openReference: (item) => reference.open(item),
     // The star map (K2).
     sideOf: (id) => sideOf(state, ruleset, id),
     viewOf: (w) => (w === viewWorld ? v : view(state, human, ruleset, { world: w })),
@@ -319,6 +325,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   const mapView = createMapView($('#game-map'), { map: v.map, ruleset, fog: v.fog, units: v.units, colours, civs: Object.fromEntries(v.factions.map((f) => [f.id, f.civ])), sheets, world: viewWorld });
   const { refreshMinimap, updateInsets, toggleYields, toggleGrid, hexHover, hexLeave, hexContent, openHelp } = createMapHud(g);
   const playback = createPlayback(g);
+  const reference = createReference(g);
   doc.defaultView.addEventListener('resize', () => updateInsets());
   // What tests and the dev tools can see; published on window once the opening seats have played.
   const api = { get state() { return state; }, get view() { return v; }, get busy() { return busy; }, mapView, human, ruleset, get journals() { return journals; }, usesWorker: Boolean(worker),
@@ -478,7 +485,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   const netGold = () => myCities().reduce((n, c) => n + yieldsOf(c).total.gold, 0) - upkeepOf(knownWorld(v), ruleset, human).total;
   const goldTurnsLeft = () => { const net = netGold(); return net < 0 ? Math.floor((v.stocks?.gold ?? 0) / -net) + 1 : Infinity; };
   const techName = (id) => ruleset.text[ruleset.techs?.[id]?.nameKey] ?? id;
-  const cityNameOf = (id) => v.cities.find((c) => c.id === id)?.name ?? state.cities?.[id]?.name ?? '';
+  const cityNameOf = (id) => v.cities.find((c) => c.id === id)?.name ?? state.cities?.[id]?.name
+    ?? Object.values(state.worlds ?? {}).find((d) => d?.cities?.[id])?.cities[id].name ?? '';
   const civicName = (id) => ruleset.text[ruleset.civics?.[id]?.nameKey] ?? id;
   const civName = (factionId) => { const f = v.factions.find((x) => x.id === factionId); return ruleset.text[ruleset.factions?.[f?.civ]?.nameKey] ?? f?.name ?? ''; };
   const starving = () => myCities().filter((c) => yieldsOf(c).surplus < 0);
@@ -664,7 +672,9 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
         toast(tt('front.siteCaptured', { side: holder ? civName(holder.id) : '', site: (ruleset.text[ruleset.sites?.[e.site]?.nameKey] ?? e.site).toLowerCase() }));
       }
       if (e.type === 'factionEliminated') toast(tt(e.faction === human ? 'game.youEliminated' : 'game.eliminated', { faction: civName(e.faction) }));
-      if (e.type === 'unitBuilt' && !e.bought) toast(tt('game.unitBuilt', { city: city?.name ?? '', unit: itemName({ kind: 'unit', id: e.unitType }) }));
+      // K8: a ship never appears on a world's map, so say which fleet it joined and where.
+      if (e.type === 'unitBuilt' && e.fleet && e.faction === human) toast(tt('game.shipBuilt', { city: city?.name ?? cityNameOf(e.city), unit: itemName({ kind: 'unit', id: e.unitType }), world: worldName(e.world) }));
+      else if (e.type === 'unitBuilt' && !e.bought) toast(tt('game.unitBuilt', { city: city?.name ?? '', unit: itemName({ kind: 'unit', id: e.unitType }) }));
     }
     return ms;
   }
@@ -1232,12 +1242,24 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     if (!host) return;
     host.hidden = !state.worlds;
     if (!state.worlds) return;
-    // With many worlds (the star map, K2), only those where you have bases or troops, and the one on screen.
-    const shown = state.worldOrder.length <= 3 ? state.worldOrder : state.worldOrder.filter((id) => {
-      if (id === viewWorld) return true;
-      const wv = id === viewWorld ? v : view(state, human, ruleset, { world: id });
-      return wv.cities.some((c) => c.faction === human) || wv.units.some((u) => u.faction === human);
-    });
+    // K8: with many worlds (the star map), one compact picker that never crowds the bar: your
+    // worlds first (with your bases and troops there), then the rest.
+    if (state.worldOrder.length > 3 && v.space) {
+      const info = new Map(v.space.worlds.map((w) => [w.id, w]));
+      const option = (id) => {
+        const w = info.get(id);
+        const label = w && (w.myBases || w.myArmies) ? tt('world.option', { world: worldName(id), bases: w.myBases, troops: w.myArmies }) : worldName(id);
+        return el(doc, 'option', { value: id, selected: id === viewWorld }, label);
+      };
+      const yours = state.worldOrder.filter((id) => info.get(id)?.myBases || info.get(id)?.myArmies);
+      const rest = state.worldOrder.filter((id) => !yours.includes(id));
+      const pick = el(doc, 'select', { class: 'world-select', name: 'world', 'aria-label': tt('world.pick'), title: tt('world.pick'), onchange: (e) => switchWorld(e.target.value) },
+        el(doc, 'optgroup', { label: tt('world.yours') }, ...yours.map(option)),
+        el(doc, 'optgroup', { label: tt('world.others') }, ...rest.map(option)));
+      host.replaceChildren(pick);
+      return;
+    }
+    const shown = state.worldOrder;
     host.replaceChildren(...shown.map((id) => el(doc, 'button', {
       type: 'button', class: 'world-btn', dataset: { world: id }, 'aria-pressed': String(id === viewWorld),
       title: tt('game.worldShow', { world: worldName(id) }), onclick: () => switchWorld(id),
@@ -1358,9 +1380,12 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   $('[data-action="faction"]').onclick = () => {
     const civ = v.factions.find((f) => f.id === human)?.civ;
     if (!civ) return;
-    overlay.querySelector('[data-field="overlay-body"]').replaceChildren(factionCard(doc, ruleset, text, civ));
+    // K8: in a side war the chip opens the briefing (your side, allies, enemies, bases, how to win).
+    overlay.querySelector('[data-field="overlay-body"]').replaceChildren(briefingCard(g) ?? factionCard(doc, ruleset, text, civ));
+    overlay.classList.toggle('wide', Boolean(v.war));
     overlay.hidden = false;
-    overlay.querySelector('[data-action="close-overlay"]').focus();
+    overlay.querySelector('.overlay-card').scrollTop = 0;
+    overlay.querySelector('[data-action="close-overlay"]').focus({ preventScroll: true });
   };
   overlay.querySelector('[data-action="close-overlay"]').onclick = () => { overlay.hidden = true; };
   const showClose = $('[data-action="faction"]').onclick;
@@ -1376,6 +1401,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   opening.then((events) => {
     $('[data-action="next"]').disabled = false;
     refresh();
+    // K8: a new side war opens with the briefing (the faction chip shows it again).
+    if (!resume && v.war && !doc.defaultView?.location?.search?.includes('nobrief')) $('[data-action="faction"]').click();
     recordScores();
     showEvents(events, { rival: true });
     selectNextIdle();

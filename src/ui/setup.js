@@ -129,6 +129,10 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   if (limit?.maxAis && cfg.ais > limit.maxAis) { cfg.ais = limit.maxAis; cfg.aiFactions = cfg.aiFactions.slice(0, cfg.ais); }
   const later = (phase) => el(doc, 'span', { class: 'later' }, tt('setup.later', { phase }));
   const rerender = () => renderSetup(doc, host, { ruleset, text, mods, conversions, cfg, onStart, onBack, onPickFaction, newSeed, limit, onRulesChange, portrait });
+  // K8: the ways to win follow the rules on offer (all of them ticked) until the player ticks or
+  // unticks one; a new conversion starts them afresh. (Before, switching to Extrasolar War kept
+  // the base game's victories, which it switches off, so its own four started unticked.)
+  if (!cfg.victoriesPicked) cfg.victories = Object.values(ruleset.victories ?? {}).filter((v) => v.enabled && VICTORY_MODULES[v.module]).map((v) => v.id);
   // A change to the mods reloads the rules (the factions, eras and victories on offer follow).
   const rulesChanged = () => (onRulesChange ? onRulesChange(cfg) : rerender());
 
@@ -191,6 +195,7 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
       // Factions belong to the rules: picks from the old ones no longer apply.
       cfg.faction = null;
       cfg.aiFactions = [];
+      cfg.victoriesPicked = false;
       rulesChanged();
     } }, ...conversionChoices.map((o) => el(doc, 'option', { value: o.value, selected: o.value === (cfg.conversion ?? 'none') }, o.label))),
     conversionNote ? el(doc, 'p', { class: 'small muted' }, conversionNote) : null),
@@ -245,7 +250,7 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   const victoryRows = Object.values(ruleset.victories ?? {}).map((v) => {
     const ready = v.enabled && VICTORY_MODULES[v.module];
     return el(doc, 'label', { class: 'tick' },
-      el(doc, 'input', { type: 'checkbox', name: `victory-${v.id}`, checked: ready && cfg.victories.includes(v.id), disabled: !ready, onchange: (e) => { cfg.victories = e.target.checked ? [...cfg.victories, v.id] : cfg.victories.filter((x) => x !== v.id); rerender(); } }),
+      el(doc, 'input', { type: 'checkbox', name: `victory-${v.id}`, checked: ready && cfg.victories.includes(v.id), disabled: !ready, onchange: (e) => { cfg.victoriesPicked = true; cfg.victories = e.target.checked ? [...cfg.victories, v.id] : cfg.victories.filter((x) => x !== v.id); rerender(); } }),
       el(doc, 'span', {}, say(v.nameKey, v.id)), !v.enabled ? el(doc, 'span', { class: 'later' }, tt('setup.offByMod')) : !ready ? later(16) : null);
   });
   // A mod may switch the default limit off (lock-era sets the score victory's turnLimit to null).

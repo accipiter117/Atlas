@@ -403,6 +403,11 @@ Design and build choices not spelt out in `docs/PLAN.md`, with the reason for ea
 - **K4: paying Stahl in petrusite** is open to any ally who holds petrusite and halves the credits (warSupport.armsPetrusiteShare). The petrusite is not used up, because strategic resources in Atlas are held, not stockpiled. The "Stahl raises prices if refused petrusite" event is not built.
 - **Matthew's choice: war weariness.** Each round the side holding fewer bases loses support for each base it is behind (warSupport.weariness 3, wearinessMax 6 in this war; off in other rulesets). It counts bases, not worlds, to match the bases victory.
 - **Matthew's choice: the push for the enemy home world** is AI behaviour (starmap weights), not a rule: from turn 30 the enemy home world is a more attractive fleet target, but only while your side's support is at least the enemy's, so a side that is losing defends instead of throwing its fleets away.
+- **K8: who holds each base is public.** The star map names every base and its faction on every world, fog or not, as both sides' high commands would know. Troops and fleets stay hidden by the fog as before.
+- **K8: the briefing opens once,** when a new side war starts (not when a save is loaded), and again from the faction chip. Tests and tools skip it with ?nobrief=1.
+- **K8: one world picker** (a drop-down) in games with more than three worlds; two- and three-world games keep their tabs.
+- **K8: the reference shows your side by default.** A unit for the other side, or for one faction of the other side, is hidden until "Show both sides" is ticked.
+- **K8: a new ship joins the biggest of your fleets in that orbit** with room (it joined the first one found).
 - **K3: Kerberos's bridges are not built.** The Kerberos map has no bridge hexes or blocked ground to bridge; it needs a map layer for gaps between rocks first.
 - **G8: not done yet.** Diplomacy's relationship timeline and a click-across deal table (the deal table still uses number boxes), and playing a full Quick game in each ruleset through the browser as a polish check (the base game's full Quick game runs in the browser suite; the Witcher and Killzone are played in Node by the AI tests). Left for a follow-up.
 
