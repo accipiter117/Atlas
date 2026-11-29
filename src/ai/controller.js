@@ -8,7 +8,7 @@
 // of the world) before it is sent, and every one is written to the journal
 // with its reason and the next two options it weighed.
 
-import { worldFromView, COMMANDS, buyPrice, promotionOptions, amenitiesFor, combatKind, findPath, UNEXPLORED, VISIBLE, neighbourCache } from '../sim/index.js';
+import { worldFromView, COMMANDS, buyPrice, promotionOptions, amenitiesFor, combatKind, findPath, UNEXPLORED, VISIBLE, neighbourCache, raidTarget } from '../sim/index.js';
 import { record } from './recorder.js';
 import { updateStrategy } from './strategy.js';
 import { rankTechs } from './planners/science.js';
@@ -279,6 +279,25 @@ export function createAi(ruleset, factionId, memory = {}) {
     if (full && view.space) {
       const order = nextFleetOrder(view, ruleset, memory, (a, b) => dist(view.map, a, b), (cmd) => valid(world, cmd));
       if (order) return issue(view, world, order);
+    }
+
+    // 6c. K4 special orders: a recon sweep over the nearest enemy base we know of, and
+    // special forces sabotaging an enemy work or base next to them.
+    if (full && view.war?.sweep && !view.war.swept && !memory.done[`sweep:${view.world}`]) {
+      memory.done[`sweep:${view.world}`] = true;
+      const mineU = view.units.filter((u) => u.faction === me);
+      const foes = view.cities.filter((c) => c.faction !== me && view.war && !(view.war.glory && c.faction in view.war.glory));
+      const near = (c) => Math.min(Infinity, ...mineU.map((u) => dist(view.map, u.tile, c.tile)));
+      const pick = foes.sort((a, b) => near(a) - near(b) || a.tile - b.tile)[0];
+      const cmd = pick && { type: 'reconSweep', faction: me, tile: pick.tile };
+      if (cmd && valid(world, cmd)) return issue(view, world, { cmd, reasonKey: 'ai.reason.sweep', params: { city: pick.name } });
+    }
+    for (const u of view.units.filter((x) => x.faction === me && x.moves > 0 && (ruleset.units[x.type]?.tags ?? []).includes('saboteur'))) {
+      for (const tile of neighbourCache(view.map)[u.tile].filter((j) => j >= 0)) {
+        const hit = raidTarget(world, ruleset, me, tile);
+        const cmd = hit && { type: 'sabotage', faction: me, unit: u.id, tile };
+        if (cmd && valid(world, cmd)) return issue(view, world, { cmd, reasonKey: 'ai.reason.sabotage', params: { target: hit.kind === 'base' ? hit.city.name : hit.work.id } });
+      }
     }
 
     // 7. Units.

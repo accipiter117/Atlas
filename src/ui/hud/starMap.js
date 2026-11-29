@@ -166,6 +166,14 @@ export function createStarMapScreen(g) {
     return out;
   }
 
+  /** K4: a recon sweep (the ISA Fleet): pick a hex on this world to reveal a circle round it. */
+  function sweepPanel(w) {
+    if (!g.v.war.sweep) return [];
+    return [el(g.doc, 'button', { type: 'button', class: 'btn small wide', dataset: { action: 'sweep' }, disabled: g.v.war.swept,
+      onclick: () => { close(); g.switchWorld(w.id); g.setSpaceTarget({ kind: 'sweep', world: w.id }); } },
+    g.v.war.swept ? tt('starmap.swept') : tt('starmap.sweep', { n: g.v.war.sweep }))];
+  }
+
   /** Arms for sale from an ally that sells them (Stahl Arms), to your bases on this world. */
   function armsPanel(w) {
     const wv = g.viewOf(w.id);
@@ -179,7 +187,12 @@ export function createStarMapScreen(g) {
       out.push(el(g.doc, 'h4', {}, tt('starmap.arms', { seller: g.civName(seller.id) })));
       out.push(el(g.doc, 'div', { class: 'fleet-actions', dataset: { field: 'arms' } }, ...goods.map((u) => {
         const label = tt('starmap.buy', { unit: g.ruleset.text[u.nameKey] ?? u.id, price: armsPrice({ arms: { sales: g.v.war.armsSales } }, g.ruleset, u.id) });
-        return order(label, { type: 'buyArms', faction: g.human, seller: seller.id, unit: u.id, city: base.id, world: w.id }, { action: `buy-${u.id}` });
+        const cmd = { type: 'buyArms', faction: g.human, seller: seller.id, unit: u.id, city: base.id, world: w.id };
+        const credits = order(label, cmd, { action: `buy-${u.id}` });
+        if (!g.v.war.petrusite) return credits;
+        // K4: allies who hold petrusite may pay part of the price with it.
+        const pLabel = tt('starmap.buyPetrusite', { price: armsPrice({ arms: { sales: g.v.war.armsSales } }, g.ruleset, u.id, 'petrusite') });
+        return el(g.doc, 'span', { class: 'arms-pair' }, credits, order(pLabel, { ...cmd, pay: 'petrusite' }, { action: `buy-${u.id}-petrusite` }));
       })));
     }
     return out;
@@ -240,7 +253,7 @@ export function createStarMapScreen(g) {
     const f = myFleet();
     if (f) parts.push(fleetPanel(f));
     // K4b: the war council and arms deals.
-    if (g.v.war) parts.push(...delegationPanel(w), ...councilPanel(w), ...armsPanel(w));
+    if (g.v.war) parts.push(...sweepPanel(w), ...delegationPanel(w), ...councilPanel(w), ...armsPanel(w));
     side.replaceChildren(...parts);
   }
 

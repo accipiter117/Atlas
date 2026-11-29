@@ -63,6 +63,8 @@
     "supply.surrenderTurns": 5,
     "supply.dropRadius": 3,
     "warSupport.sharedSight": true,
+    "warSupport.armsPetrusiteShare": 50,
+    "combat.raidDamage": 30,
     "supply.siegeAttrition": 25,
     "warSupport.holdBases": 6,
     "warSupport.baseLost": 0,

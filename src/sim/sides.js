@@ -26,6 +26,10 @@ import { orbitOf, blockadedFor } from './space.js';
 import { currentFactionId } from './queries.js';
 import { spawnUnit } from './buildings.js';
 import { knows } from './progression.js';
+import { effectsFor } from './effects/index.js';
+import { canStand, createUnit } from './units.js';
+import { neighbourCache } from './map.js';
+import { hasResource } from './cities.js';
 
 const tun = (ruleset) => ruleset.tuning?.warSupport ?? {};
 export const sidesOn = (ruleset) => tun(ruleset).enabled === true;
@@ -103,6 +107,7 @@ export function noteWarEvents(state, ruleset, events) {
       glory(state, ruleset, e.faction, t.gloryCity ?? 5, world, extra, 'base');
       // Any base lost costs its side war support (tuning warSupport.baseLost; 0 is off); a capital costs more below.
       if (e.from && !city?.originalCapital && t.baseLost) support(state, sideOf(state, ruleset, e.from), -t.baseLost, extra, 'baseLost');
+      if (e.from) risePartisans(state, ruleset, e, world, extra);
       if (city?.originalCapital && e.from) {
         support(state, sideOf(state, ruleset, e.from), -(t.capitalLost ?? 15), extra, 'capitalLost');
         glory(state, ruleset, e.faction, (t.gloryCapital ?? 10) + ambitions(ruleset, civOf(state, e.faction), 'captureCapital').reduce((n, a) => n + (a.amount ?? 0), 0), world, extra, 'capital');
@@ -110,6 +115,27 @@ export function noteWarEvents(state, ruleset, events) {
     }
   }
   events.push(...extra);
+}
+
+/**
+ * K4 partisans: a faction with a partisans effect for this world raises militia next to a
+ * base it has just lost (the Home Guard on Vekta). Only where there is room to stand.
+ */
+function risePartisans(state, ruleset, e, world, events) {
+  const nbs = neighbourCache(state.map);
+  for (const fx of effectsFor(state, ruleset, e.from)) {
+    if (fx.effect !== 'partisans' || fx.world !== world || !ruleset.units[fx.unit]) continue;
+    const ring = [...new Set(nbs[e.tile].filter((j) => j >= 0).flatMap((j) => [j, ...nbs[j].filter((k) => k >= 0)]))].filter((t) => t !== e.tile);
+    let raised = 0;
+    for (const t of ring) {
+      if (raised >= (fx.count ?? 1)) break;
+      if (state.owner[t] !== null && state.owner[t] !== undefined && state.cities[state.owner[t]]?.faction !== e.from && state.owner[t] !== e.city) continue;
+      if (!canStand(state, ruleset, fx.unit, e.from, t)) continue;
+      const u = createUnit(state, ruleset, fx.unit, e.from, t);
+      raised += 1;
+      events.push({ type: 'partisansRise', faction: e.from, unit: u.id, unitType: fx.unit, tile: t, city: e.city, world });
+    }
+  }
 }
 
 /**
@@ -254,10 +280,15 @@ export const setDelegation = {
   },
 };
 
-/** The price of an arms deal: the unit's cost times the markup, rising with each sale. */
-export function armsPrice(state, ruleset, unitId) {
+/**
+ * The price of an arms deal: the unit's cost times the markup, rising with each sale.
+ * K4: paying partly in petrusite (pay 'petrusite') cuts the credits owed to the share in
+ * tuning warSupport.armsPetrusiteShare (a percentage; 50 halves it).
+ */
+export function armsPrice(state, ruleset, unitId, pay) {
   const t = tun(ruleset);
-  return Math.round((ruleset.units[unitId]?.cost ?? 0) * (t.armsMarkup ?? 2) * (1 + ((state.arms?.sales ?? 0) * (t.armsRise ?? 10)) / 100));
+  const share = pay === 'petrusite' ? (t.armsPetrusiteShare ?? 50) / 100 : 1;
+  return Math.round(share * (ruleset.units[unitId]?.cost ?? 0) * (t.armsMarkup ?? 2) * (1 + ((state.arms?.sales ?? 0) * (t.armsRise ?? 10)) / 100));
 }
 
 /** Buy a unit from an allied arms dealer (Stahl Arms), delivered to one of your bases. */
@@ -276,16 +307,17 @@ export const buyArms = {
     const city = state.cities?.[cmd.city];
     if (!city || city.faction !== cmd.faction) return err('notYourCity', 'Choose one of your bases on this world');
     const buyer = state.factions.find((f) => f.id === cmd.faction);
-    if ((buyer.stocks?.gold ?? 0) < armsPrice(state, ruleset, cmd.unit)) return err('cannotAfford', 'Not enough credits');
+    if (cmd.pay === 'petrusite' && !hasResource(state, ruleset, cmd.faction, 'petrusite')) return err('needsResource', 'You hold no petrusite to pay with');
+    if ((buyer.stocks?.gold ?? 0) < armsPrice(state, ruleset, cmd.unit, cmd.pay)) return err('cannotAfford', 'Not enough credits');
     return null;
   },
   apply(state, cmd, events, ruleset) {
-    const price = armsPrice(state, ruleset, cmd.unit);
+    const price = armsPrice(state, ruleset, cmd.unit, cmd.pay);
     const ev = spawnUnit(state, ruleset, state.cities[cmd.city], cmd.unit);
     if (!ev) { events.push({ type: 'armsUndelivered', faction: cmd.faction, unit: cmd.unit }); return; }
     state.factions.find((f) => f.id === cmd.faction).stocks.gold -= price;
     state.factions.find((f) => f.id === cmd.seller).stocks.gold += price;
     state.arms.sales += 1;
-    events.push({ ...ev, type: 'armsBought', seller: cmd.seller, price });
+    events.push({ ...ev, type: 'armsBought', seller: cmd.seller, price, pay: cmd.pay ?? 'credits' });
   },
 };

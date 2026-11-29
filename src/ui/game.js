@@ -307,8 +307,9 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     spaceTarget = t;
     root.classList.toggle('space-target', Boolean(t));
     // K7: the landing planner: where this order can go, and where enemy anti-air covers.
-    mapView.setZones(t ? orderZones(state, ruleset, t.kind, human, t.fleet, t.group ?? 0) : null);
-    if (t) { toast(tt(`starmap.pickHex.${t.kind}`)); toast(tt('starmap.zonesLegend')); }
+    // A recon sweep (K4) can go anywhere, so it has no zones.
+    mapView.setZones(t && t.kind !== 'sweep' ? orderZones(state, ruleset, t.kind, human, t.fleet, t.group ?? 0) : null);
+    if (t) { toast(tt(`starmap.pickHex.${t.kind}`)); if (t.kind !== 'sweep') toast(tt('starmap.zonesLegend')); }
   }
   {
     const btn = $('[data-action="starmap"]');
@@ -1049,6 +1050,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     if (spaceTarget) {
       const t = spaceTarget;
       setSpaceTarget(null);
+      if (t.kind === 'sweep') { run({ type: 'reconSweep', faction: human, tile, world: t.world }); return; }
       const type = { land: 'landArmy', strike: 'orbitalStrike', drop: 'supplyDrop' }[t.kind];
       run({ type, faction: human, fleet: t.fleet, tile, world: t.world, ...(t.kind === 'land' ? { group: t.group } : {}) });
       return;

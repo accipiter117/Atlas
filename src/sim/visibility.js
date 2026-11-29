@@ -112,6 +112,11 @@ export function updateVisibility(state, ruleset, factionId) {
   if (state.space && ruleset.tuning?.space?.orbitSight && state.world
     && Object.values(state.space.fleets ?? {}).some((f) => f.faction === factionId && !f.transit && f.at === state.world)
     && holdsOrbit(state, ruleset, factionId, state.world)) fog.fill(VISIBLE);
+  // K4: recon sweeps (src/sim/raids.js) by this faction or a sight-sharing ally on this world.
+  for (const s of state.sweeps ?? []) {
+    if (s.world !== (state.world ?? 'main') || s.turn < state.turn - 1) continue;
+    if (s.faction === factionId || allies.has(s.faction)) for (const t of tilesInSight(state, ruleset, s.tile, s.radius)) fog[t] = VISIBLE;
+  }
   // Setup "fog of war: off" (for testing): everyone sees everything.
   if (state.setup?.fog === 'off') fog.fill(VISIBLE);
   return fog;

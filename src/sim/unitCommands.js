@@ -174,7 +174,12 @@ export const buildImprovement = {
     const unit = state.units[cmd.unit];
     const tile = cmd.tile ?? unit.tile;
     // K3: works that take several turns: the engineer stays on the job (src/sim/war.js warTurn).
-    const turns = ruleset.improvements[cmd.improvement].turns ?? 1;
+    let turns = ruleset.improvements[cmd.improvement].turns ?? 1;
+    // K4: workSpeed (the Home Guard on Vekta and Halcyon) takes a share off a war work's turns.
+    if (ruleset.improvements[cmd.improvement].war && turns > 1) {
+      const pct = Math.min(90, sumHook('workPercent', state, ruleset, unit.faction, { world: state.world ?? null }));
+      if (pct > 0) turns = Math.max(1, Math.ceil((turns * (100 - pct)) / 100));
+    }
     if (turns > 1) {
       unit.building = { improvement: cmd.improvement, tile, left: turns - 1 };
       unit.moves = 0;

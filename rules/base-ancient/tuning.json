@@ -102,6 +102,7 @@
     "combat": {
       "hp": 100,
       "baseDamage": 30,
+      "raidDamage": 30,
       "strengthScale": 25,
       "randomMin": 0.8,
       "randomMax": 1.2,
@@ -258,6 +259,7 @@
       "councilBonus": 20,
       "armsMarkup": 2,
       "armsRise": 10,
+      "armsPetrusiteShare": 50,
       "sharedSight": false,
       "holdBases": 0,
       "baseLost": 0

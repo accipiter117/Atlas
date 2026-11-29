@@ -55,7 +55,7 @@ export function noteWork(state, tile, faction) {
   state.map.works[tile] = { faction, fired: 0 };
 }
 
-function removeWork(state, tile) {
+export function removeWork(state, tile) {
   state.map.improvement[tile] = -1;
   if (state.map.works) delete state.map.works[tile];
 }

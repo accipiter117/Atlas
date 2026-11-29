@@ -1,5 +1,16 @@
 # Changelog
 
+## Killzone Extrasolar War K4: every faction's special trait
+
+What you can try (Killzone: Extrasolar War):
+- **ISA Fleet: recon sweep.** On the star map pick a world, press Recon sweep, then click a hex: a 5 hex circle round it comes out of the fog until the end of next round. Once a turn.
+- **ISA Fleet: Shadow Marshal sabotage.** Move a Shadow Marshal team next to an enemy trench, bunker, gun or other work and press Sabotage to wreck it, or next to an enemy base to knock 30 health off it.
+- **Helghast Navy:** a fleet that starts its turn at Ardent Platform can make one more jump that turn, and each cruiser can bombard twice a turn.
+- **Vektan Home Guard:** war works go up twice as fast on Vekta and Halcyon, and two militia rise near any Vektan base the Home Guard loses.
+- **Stahl Arms:** allies who hold petrusite get a second button to pay for arms at half the credits.
+- The computer sweeps the nearest enemy base it knows of and sabotages when a team is beside a target.
+- Tests: each trait (test/sim/k4-traits.test.js) and the sweep in the browser (test/smoke/k4-traits.spec.js).
+
 ## Killzone Extrasolar War: every faction ships its own army, sieges bite, and bases win the war
 
 What you can try (Killzone: Extrasolar War):

@@ -29,6 +29,11 @@ import freeUnit from './freeUnit.js';
 import moveBonus from './moveBonus.js';
 import sightBonus from './sightBonus.js';
 import healBonus from './healBonus.js';
+import fleetRange from './fleetRange.js';
+import extraStrikes from './extraStrikes.js';
+import workSpeed from './workSpeed.js';
+import partisans from './partisans.js';
+import reconSweep from './reconSweep.js';
 import autoRoad from './autoRoad.js';
 import freePolicySlot from './freePolicySlot.js';
 import borderGrowthPercent from './borderGrowthPercent.js';
@@ -42,7 +47,7 @@ import { warSupportEffects } from '../sides.js';
 
 export const HANDLERS = Object.freeze(Object.fromEntries(
   [yieldBonus, yieldPercent, cityYieldPercent, tileYield, costPercent, upkeepPercent, growthPercent,
-    amenityBonus, freeBuilding, freeUnit, moveBonus, sightBonus, healBonus, autoRoad, freePolicySlot, borderGrowthPercent, religiousPressure, faithPurchase, tradeRouteYield, popChange].map((h) => [h.name, h]),
+    amenityBonus, freeBuilding, freeUnit, moveBonus, sightBonus, healBonus, autoRoad, freePolicySlot, borderGrowthPercent, religiousPressure, faithPurchase, tradeRouteYield, popChange, fleetRange, extraStrikes, workSpeed, partisans, reconSweep].map((h) => [h.name, h]),
 ));
 
 /** A building's definition, whether a building or a wonder. */

@@ -22,6 +22,7 @@ import { chooseEvent } from './events.js';
 import { multiWorld, activeWorld, switchTo } from './worlds.js';
 import { moveFleet, loadArmy, landArmy, orbitalStrike, supplyDrop, setBlockade } from './space.js';
 import { councilVote, buyArms, setDelegation, noteWarEvents } from './sides.js';
+import { reconSweep, sabotage } from './raids.js';
 
 // Buying a building with faith finishes it like any other, so it borrows the city rules.
 const buyWithFaith = {
@@ -84,6 +85,8 @@ export const COMMANDS = Object.freeze({
   councilVote,
   setDelegation,
   buyArms,
+  reconSweep,
+  sabotage,
 });
 
 const EMPTY = Object.freeze({});

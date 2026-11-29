@@ -10,7 +10,7 @@
 // Mods are data only: a new effect means a change to the engine, never code
 // inside a mod.
 
-import { YIELDS, req, num, int, str, oneOf, ref, obj, any } from './schemas/fields.js';
+import { YIELDS, req, num, int, str, oneOf, ref, refs, obj, any } from './schemas/fields.js';
 
 const amount = req(num(-1000, 1000));
 const yieldName = req(oneOf(YIELDS));
@@ -36,6 +36,12 @@ export const EFFECTS = Object.freeze({
   moveBonus: { amount: req(int(-5, 5)), class: ref('unitClasses'), domain: oneOf(['land', 'sea']) },
   sightBonus: { amount: req(int(-3, 3)), class: ref('unitClasses'), domain: oneOf(['land', 'sea']) },
   healBonus: { amount },
+  // K4 (Killzone Extrasolar War faction traits).
+  fleetRange: { world: req(ref('worlds')), amount: req(int(1, 3)) },
+  extraStrikes: { amount: req(int(1, 3)) },
+  workSpeed: { percent: req(int(1, 90)), worlds: refs('worlds') },
+  partisans: { world: req(ref('worlds')), unit: req(ref('units')), count: req(int(1, 6)) },
+  reconSweep: { radius: req(int(1, 8)) },
   costPercent: { target: req(str()), amount },
   upkeepPercent: { target: str(), amount },
   growthPercent: { amount },

@@ -32,6 +32,7 @@ import { sideOf } from './frontline.js';
 import { antiAirWorksNear, strikeArmour, stormBlocksOrbit, stormNow, workAt } from './war.js';
 import { cityMaxHp, buildSpec, seedBattle } from './combat.js';
 import { autoModule } from '../battles/index.js';
+import { sumHook } from './effects/index.js';
 
 const tun = (ruleset) => ruleset.tuning?.space ?? {};
 
@@ -173,12 +174,21 @@ export function setUpSpace(state, ruleset, sideOf) {
   }
 }
 
+/** K4: may this cruiser strike (or drop supplies) again this turn? Once, plus any extraStrikes effect. */
+export function canStrike(state, ruleset, fleet, ship) {
+  const used = fleet.struck.filter((id) => id === ship.id).length;
+  return used < 1 + sumHook('strikes', state, ruleset, fleet.faction, {});
+}
+
 /** Space at the start of a faction's turn: its fleets may move and strike again; ships mend in friendly orbit. */
 export function startSpaceTurn(state, ruleset, factionId) {
   for (const f of Object.values(state.space?.fleets ?? {})) {
     if (f.faction !== factionId) continue;
     f.moved = false;
     f.struck = [];
+    // K4: extra lanes this turn for a fleet starting at its faction's fleetRange world.
+    f.extraMoves = sumHook('fleetMoves', state, ruleset, factionId, { fleet: f });
+    if (!f.extraMoves) delete f.extraMoves;
     if (!f.transit && holdsOrbit(state, ruleset, factionId, f.at)) for (const s of f.ships) s.hp = Math.min(100, s.hp + 10);
   }
 }
@@ -272,6 +282,8 @@ export const moveFleet = {
     }
     fleet.at = cmd.to;
     arrive(state, ruleset, fleet, events);
+    // K4: a fleet with lanes to spare (fleetRange) may move on this turn.
+    if (fleet.extraMoves > 0 && state.space.fleets[fleet.id]) { fleet.extraMoves -= 1; fleet.moved = false; }
   },
 };
 
@@ -439,7 +451,7 @@ export const orbitalStrike = {
     const where = onFleetWorld(state, fleet);
     if (where) return where;
     if (!holdsOrbit(state, ruleset, cmd.faction, fleet.at)) return err('noOrbit', 'You need to hold the orbit to strike');
-    if (!fleet.ships.some((s) => shipDef(ruleset, s)?.space?.bombard && !fleet.struck.includes(s.id))) return err('noBombard', 'No cruiser in this fleet can strike again this turn');
+    if (!fleet.ships.some((s) => shipDef(ruleset, s)?.space?.bombard && canStrike(state, ruleset, fleet, s))) return err('noBombard', 'No cruiser in this fleet can strike again this turn');
     if (stormBlocksOrbit(state, ruleset, fleet.at)) return err('storm', 'A storm hides the ground this turn');
     const t = cmd.tile;
     if (!Number.isInteger(t) || t < 0 || t >= state.map.terrain.length) return err('badTile', 'Choose a hex on this world');
@@ -449,7 +461,7 @@ export const orbitalStrike = {
   },
   apply(state, cmd, events, ruleset) {
     const fleet = state.space.fleets[cmd.fleet];
-    const ship = fleet.ships.find((s) => shipDef(ruleset, s)?.space?.bombard && !fleet.struck.includes(s.id));
+    const ship = fleet.ships.find((s) => shipDef(ruleset, s)?.space?.bombard && canStrike(state, ruleset, fleet, s));
     fleet.struck.push(ship.id);
     const combat = ruleset.tuning?.combat ?? {};
     const strength = tun(ruleset).strikeStrength ?? 60;
@@ -484,7 +496,7 @@ export const supplyDrop = {
     const where = onFleetWorld(state, fleet);
     if (where) return where;
     if (!holdsOrbit(state, ruleset, cmd.faction, fleet.at)) return err('noOrbit', 'You need to hold the orbit for a supply drop');
-    if (!fleet.ships.some((s) => shipDef(ruleset, s)?.space?.bombard && !fleet.struck.includes(s.id))) return err('noBombard', 'No cruiser in this fleet is free this turn');
+    if (!fleet.ships.some((s) => shipDef(ruleset, s)?.space?.bombard && canStrike(state, ruleset, fleet, s))) return err('noBombard', 'No cruiser in this fleet is free this turn');
     if (stormBlocksOrbit(state, ruleset, fleet.at)) return err('storm', 'A storm hides the ground this turn');
     const t = cmd.tile;
     if (!Number.isInteger(t) || t < 0 || t >= state.map.terrain.length) return err('badTile', 'Choose a hex on this world');
@@ -493,7 +505,7 @@ export const supplyDrop = {
   },
   apply(state, cmd, events, ruleset) {
     const fleet = state.space.fleets[cmd.fleet];
-    const ship = fleet.ships.find((s) => shipDef(ruleset, s)?.space?.bombard && !fleet.struck.includes(s.id));
+    const ship = fleet.ships.find((s) => shipDef(ruleset, s)?.space?.bombard && canStrike(state, ruleset, fleet, s));
     fleet.struck.push(ship.id);
     const t = tun(ruleset);
     const healed = [];

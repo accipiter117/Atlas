@@ -12,6 +12,8 @@ import { spaceView } from './space.js';
 import { hiddenFrom, suppliedTiles } from './war.js';
 import { sideOf } from './frontline.js';
 import { proposalOf } from './sides.js';
+import { sweepRadius, sweptThisTurn } from './raids.js';
+import { hasResource } from './cities.js';
 
 const HIDDEN = -1;
 
@@ -63,6 +65,9 @@ export function view(state, factionId, ruleset = null, opts = {}) {
       councilBonus: ruleset.tuning?.warSupport?.councilBonus ?? 20,
       // K5: the theatres you have handed to the computer, and the stance for each.
       delegation: { ...(state.delegation?.[factionId] ?? {}) },
+      // K4: the recon sweep (its reach, and whether it is used this turn) and petrusite to pay for arms.
+      sweep: sweepRadius(state, ruleset, factionId), swept: sweptThisTurn(state, factionId),
+      petrusite: Boolean(ruleset.resources?.petrusite && state.map && hasResource(state, ruleset, factionId, 'petrusite')),
     };
   }
   if (!state.map) return out;

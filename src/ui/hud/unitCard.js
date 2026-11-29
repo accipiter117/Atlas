@@ -4,7 +4,7 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { foundingProblem, improvementProblem, builderTargets, preachTarget, combatKind, promotionOptions } from '../../sim/index.js';
+import { foundingProblem, improvementProblem, builderTargets, preachTarget, combatKind, promotionOptions, raidTarget, neighbourCache } from '../../sim/index.js';
 import { renderTraderList } from '../tradeTab.js';
 import { el, fill, knownWorld } from './shared.js';
 import { icon, unitIconName } from './icons.js';
@@ -129,6 +129,17 @@ export function createUnitCard(g) {
     const preach = g.ruleset.units[u.type]?.faithOnly && u.religion ? preachTarget(g.world0(), u) : null;
     const isTrader = (g.ruleset.units[u.type]?.tags ?? []).includes('trader');
     if ((g.ruleset.units[u.type]?.tags ?? []).includes('spy')) improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small primary wide', dataset: { action: 'post-spy' }, onclick: () => g.openEmpire('spies') }, g.tt('spies.postFromCard')));
+    // K4: special forces (Shadow Marshals) can sabotage an enemy work or base next to them.
+    if ((g.ruleset.units[u.type]?.tags ?? []).includes('saboteur') && u.moves > 0) {
+      const world = knownWorld(g.v);
+      for (const tile of neighbourCache(world.map)[u.tile].filter((j) => j >= 0)) {
+        const hit = raidTarget(world, g.ruleset, g.human, tile);
+        if (!hit) continue;
+        const what = hit.kind === 'base' ? hit.city.name : g.ruleset.text[g.ruleset.improvements[hit.work.id]?.nameKey] ?? hit.work.id;
+        improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small primary wide', dataset: { act: 'sabotage', tile: String(tile) },
+          onclick: () => { const r = g.run({ type: 'sabotage', faction: g.human, unit: u.id, tile }); if (r) g.afterOrders(); } }, g.tt('game.action.sabotage', { target: what })));
+      }
+    }
     if (isTrader) improve.push(renderTraderList(g.doc, { world: g.world0(), view: g.v, ruleset: g.ruleset, text: g.text, unit: u, name: g.civName,
       onStart: (city) => { const r = g.run({ type: 'startTradeRoute', faction: g.human, unit: u.id, city }); if (r) g.afterOrders(); } }));
     fill(actions, ...improve, ...[

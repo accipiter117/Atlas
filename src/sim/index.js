@@ -49,3 +49,4 @@ export { frontlineOn, sideOf, frontShares, buildPresetMap } from './frontline.js
 export { spaceOn, spaceOdds, holdsOrbit, laneBetween, lanesFrom, orderZones } from './space.js';
 export { distance as tileDistance } from './borders.js';
 export { armsPrice, STANCES } from './sides.js';
+export { raidTarget, sweepRadius } from './raids.js';

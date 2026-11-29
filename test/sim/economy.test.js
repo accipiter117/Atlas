@@ -24,9 +24,9 @@ function cityGame(rules = ruleset, rows = LAND, extra = []) {
   return { s, city: Object.values(s.cities)[0] };
 }
 
-test('the registry has the 14 phase 6 effect handlers plus 2 from phase 11, 2 from phase 13, 1 from phase 14 and 1 from phase 16', () => {
-  assert.deepEqual(Object.keys(HANDLERS).sort(), ['amenityBonus', 'autoRoad', 'borderGrowthPercent', 'cityYieldPercent', 'costPercent', 'faithPurchase', 'freeBuilding', 'freePolicySlot', 'freeUnit', 'growthPercent',
-    'healBonus', 'moveBonus', 'popChange', 'religiousPressure', 'sightBonus', 'tileYield', 'tradeRouteYield', 'upkeepPercent', 'yieldBonus', 'yieldPercent']);
+test('the registry has the 14 phase 6 effect handlers plus 2 from phase 11, 2 from phase 13, 1 from phase 14, 1 from phase 16 and 5 from K4', () => {
+  assert.deepEqual(Object.keys(HANDLERS).sort(), ['amenityBonus', 'autoRoad', 'borderGrowthPercent', 'cityYieldPercent', 'costPercent', 'extraStrikes', 'faithPurchase', 'fleetRange', 'freeBuilding', 'freePolicySlot', 'freeUnit', 'growthPercent',
+    'healBonus', 'moveBonus', 'partisans', 'popChange', 'reconSweep', 'religiousPressure', 'sightBonus', 'tileYield', 'tradeRouteYield', 'upkeepPercent', 'workSpeed', 'yieldBonus', 'yieldPercent']);
 });
 
 test('yieldBonus adds a flat yield where its scope reaches', () => {
