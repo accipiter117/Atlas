@@ -418,13 +418,36 @@ Together: the side balance is the closest it has been (41% / 59%; target 45 to 5
 is spread wider (the Fleet, the Navy, the Army and the Home Guard all top it in some games),
 but still no war is decided before time.
 
+### 2026-11-29: Killzone Extrasolar War, after the K4 traits (100 games each)
+
+| Change | Sides (ISA / Helghast / stalemates) | ISA share of decided | Decisive wins | Home world invaded | Kept? |
+| --- | --- | --- | --- | --- | --- |
+| Start: the six faction traits in (recon sweep, sabotage, partisans, faster works, the Navy's range and double strike, petrusite arms) | 54 / 41 / 5 | 57% | 38 (all by holding bases) | 1 | yes (the traits are the plan's design) |
+| A lost base costs its side 8 war support (warSupport.baseLost, KW_BASE_LOST) | 54 / 41 / 5 | 57% | 38 | 1 | REVERTED (no change: lowest support at the end is still 40 or more) |
+| The same, with both sides starting at 40 support (was 60; KW_SUPPORT_START) | 58 / 35 / 7 | 62% | 37 | 2 | REVERTED (worse balance) |
+| Ardent Platform's garrison fights 2 harder for the Helghast (theatre homeDefence; KW_ARDENT_DEFENCE) | 53 / 42 / 5 | 56% | 36 | 0 | REVERTED (one point, within noise) |
+
+What it shows: wars are now decided before time in 38% of games (none before the traits
+and the last round of changes), all by holding bases, and almost all of those by the ISA
+(33 against 5): the ISA takes a Helghast outpost and holds it, while the Helghast win on
+time (36 against 21) because their war support ends higher. War support never falls far
+(the lowest side ends on 40 or more), so the support victory cannot happen, and home worlds
+are almost never invaded, so the capitals victory cannot either. Both need a design choice
+rather than tuning (see the open problems).
+
 ## Open problems
 
 - **Conquest wins 0%.** Every other range is met. Since ai-v12 conquest AIs take cities and
   knock rivals out, but holding all four original capitals by turn 220 at Quick speed has not
   happened yet. Ideas for later phases: a later turn limit at Quick, or conquest-minded AIs
   making peace with distant rivals to focus on one neighbour at a time.
-- **Killzone Extrasolar War: bases fall, but no war is decided before time.** With every
+- **Killzone Extrasolar War: support and capitals victories never happen; home worlds are
+  almost never invaded.** After the K4 traits 38% of wars are decided by holding bases and the
+  side balance is 57% / 43% (target 45 to 55%). War support only drifts upward (propaganda
+  every round, battles roughly even), so nothing pushes a side towards 0; and the computer
+  invades outposts, not home worlds. Ideas: war weariness (support drains each round for the
+  side holding fewer bases), and a council or ambition push towards the enemy home world.
+- **(Earlier) Killzone Extrasolar War: bases fall, but no war is decided before time.** With every
   faction shipping its own army, besieged bases weakening and the war won by holding 7 of
   10 bases, the balance is close (41% / 59%) but every game still ends on time: a base falls
   around turn 100, and a side needs two of them held together for ten turns.

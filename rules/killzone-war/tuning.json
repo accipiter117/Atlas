@@ -68,6 +68,7 @@
     "supply.siegeAttrition": 25,
     "warSupport.holdBases": 6,
     "warSupport.baseLost": 0,
+    "warSupport.start": 60,
     "raiders.units": [
       {
         "fromTurn": 0,
