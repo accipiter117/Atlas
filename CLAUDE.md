@@ -51,8 +51,8 @@ anything locally. Explain decisions in gameplay terms, not jargon.
 - Keep an AI change only if it beats the previous version in tools/sim.mjs (challenger against
   champion, seats swapped, 20 games, more than 55% of decided games, healthy ranges intact).
   Otherwise revert. Record every batch in docs/AI_TUNING.md.
-- Keep test batches small: 20 games per comparison unless results are close, then 40. Never
-  more without asking.
+- Keep test batches small: 10 to 20 games per comparison (Matthew's rule, Nov 2026: there are
+  many variables still changing, and long batches cost too much time). Never more without asking.
 
 ## Definition of done (every phase and every change)
 1. npm run check passes (boundaries, data, text, size, eslint at 0 warnings, all tests).

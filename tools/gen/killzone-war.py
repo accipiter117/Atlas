@@ -23,6 +23,29 @@ SUPPORT_START = int(os.environ.get('KW_SUPPORT_START', '60'))
 ARDENT_DEFENCE = int(os.environ.get('KW_ARDENT_DEFENCE', '0'))
 # Helghan's defenders fight harder for the Helghast, as Vekta's do for the ISA (0 is off).
 HELGHAN_DEFENCE = int(os.environ.get('KW_HELGHAN_DEFENCE', '0'))
+# K9: developed home worlds (bigger bases, starting buildings, worked mines and extractors); 0 is
+# the old start. The moons' bases also grow by one.
+DEVELOPED = int(os.environ.get('KW_DEVELOPED', '1'))
+CAP_POP = 6 if DEVELOPED else 4
+BASE_POP = 4 if DEVELOPED else 3
+MOON_POP = 3 if DEVELOPED else 2
+
+
+def around(rows, c, r):
+    """K9: a home base's own hexes (left, right, above, below are always its neighbours): a worked
+    mine and two worked farms when developed, a salvage field beside it and an ore seam two hexes out."""
+    for (dc, dr, ch) in [(-1, 0, 'M' if DEVELOPED else 'O'), (1, 0, 'H' if DEVELOPED else ','), (0, -1, 'H' if DEVELOPED else ','), (0, 1, 'S'), (-2, 0, 'O')]:
+        cc, rr = c + dc, r + dr
+        # Never over petrusite or fuel already placed there.
+        if 0 <= rr < len(rows) and 0 <= cc < len(rows[0]) and land_at(rows, cc, rr) and rows[rr][cc] not in 'PUEX':
+            row = list(rows[rr])
+            row[cc] = ch
+            rows[rr] = ''.join(row)
+
+
+def dev(*buildings):
+    """A home-world base's starting buildings: barracks and its own industry (none undeveloped)."""
+    return {'buildings': ['barracks', 'war_exchange', *[b for b in buildings if b != 'war_exchange']]} if DEVELOPED else {}
 # War weariness: support lost a round per base a side is behind (0 is off).
 WEARINESS = int(os.environ.get('KW_WEARINESS', '3'))
 WEARINESS_MAX = int(os.environ.get('KW_WEARINESS_MAX', '6'))
@@ -40,6 +63,11 @@ LEGEND = {
     't': {'terrain': 'tundra', 'hills': True}, 'f': {'terrain': 'grassland', 'feature': 'forest'}, 'F': {'terrain': 'plains', 'feature': 'forest'},
     'm': {'terrain': 'plains', 'feature': 'marsh'}, '^': {'terrain': 'mountain'}, '~': {'terrain': 'coast'}, 'o': {'terrain': 'ocean'}, 'l': {'terrain': 'lake'},
     'P': {'terrain': 'desert', 'resource': 'petrusite'}, 'U': {'terrain': 'plains', 'resource': 'fuel'},
+    # K9: income. Ore seams and salvage fields; capitals = the same already worked (a colony's
+    # mines, extractors and yards at the start of the war).
+    'O': {'terrain': 'plains', 'resource': 'ore'}, 'S': {'terrain': 'plains', 'resource': 'salvage'},
+    'M': {'terrain': 'plains', 'resource': 'ore', 'improvement': 'mine'}, 'Y': {'terrain': 'plains', 'resource': 'salvage', 'improvement': 'salvage_yard'},
+    'E': {'terrain': 'desert', 'resource': 'petrusite', 'improvement': 'extractor'}, 'H': {'terrain': 'grassland', 'improvement': 'farm'}, 'X': {'terrain': 'plains', 'resource': 'fuel', 'improvement': 'extractor'},
 }
 
 
@@ -173,28 +201,43 @@ def main():
     presets = []
     # Vekta: temperate fields and forests, ISA home.
     v = blob(36, 24, rng, '.', scatter=[('f', 0.16), (',', 0.18), ('g', 0.08), ('l', 0.02)])
-    put(v, 11, 10, 'U')
-    put(v, 21, 15, 'U')
+    put(v, 11, 10, 'X' if DEVELOPED else 'U')
+    put(v, 21, 15, 'X' if DEVELOPED else 'U')
+    # K9: income round every base: a worked mine, an ore seam and a salvage field to develop.
+    for (c, r) in [(12, 11), (22, 7), (20, 16)]:
+        around(v, c, r)
+    for (c, r, ch) in [(17, 11, 'S'), (26, 12, 'O')]:
+        put(v, c, r, ch)
     presets.append(preset('kw_vekta', v, 'side0',
-                          place(v, [(12, 11, {'pop': 4, 'civ': 'isa'}), (22, 7, {'pop': 3, 'civ': 'home_guard'}), (20, 16, {'pop': 3, 'civ': 'isa_fleet'})], 0),
+                          place(v, [(12, 11, {'pop': CAP_POP, 'civ': 'isa', **dev('war_exchange')}), (22, 7, {'pop': BASE_POP, 'civ': 'home_guard', **dev('fuel_depot')}), (20, 16, {'pop': BASE_POP, 'civ': 'isa_fleet', **dev('war_exchange')})], 0),
                           place(v, [(13, 11, {'type': 'rifle_squad', 'civ': 'isa'}), (21, 7, {'type': 'home_guard_militia', 'civ': 'home_guard'}), (19, 16, {'type': 'rifle_squad', 'civ': 'isa_fleet'}),
                                     (12, 12, {'type': 'combat_engineers', 'civ': 'isa'}), (22, 8, {'type': 'rifle_squad', 'civ': 'home_guard'}), (20, 17, {'type': 'recon_team', 'civ': 'isa_fleet'})], 0)))
     # Helghan: ash plains, dust and storms, Helghast home.
     hgl = blob(36, 24, rng, ':', scatter=[(';', 0.2), ('d', 0.12), ('t', 0.06), ('^', 0.05), (',', 0.1)])
-    put(hgl, 24, 11, 'P')
-    put(hgl, 12, 7, 'P')
-    put(hgl, 16, 16, 'P')
+    put(hgl, 24, 11, 'E' if DEVELOPED else 'P')
+    put(hgl, 12, 7, 'E' if DEVELOPED else 'P')
+    put(hgl, 16, 16, 'E' if DEVELOPED else 'P')
+    # K9: Helghan was a colony before the war: its bases start with mines worked, more seams and
+    # wreck fields to develop round them.
+    for (c, r) in [(23, 12), (13, 7), (15, 17)]:
+        around(hgl, c, r)
+    for (c, r, ch) in [(19, 11, 'S'), (9, 12, 'O')]:
+        put(hgl, c, r, ch)
     presets.append(preset('kw_helghan', hgl, 'side1',
-                          place(hgl, [(23, 12, {'pop': 4, 'civ': 'helghast'}), (13, 7, {'pop': 3, 'civ': 'stahl'}), (15, 17, {'pop': 3, 'civ': 'helghast_navy'})], 1),
+                          place(hgl, [(23, 12, {'pop': CAP_POP, 'civ': 'helghast', **dev('war_exchange')}), (13, 7, {'pop': BASE_POP, 'civ': 'stahl', **dev('petrusite_refinery')}), (15, 17, {'pop': BASE_POP, 'civ': 'helghast_navy', **dev('war_exchange')})], 1),
                           place(hgl, [(22, 12, {'type': 'assault_trooper', 'civ': 'helghast'}), (14, 7, {'type': 'assault_trooper', 'civ': 'stahl'}), (16, 17, {'type': 'assault_trooper', 'civ': 'helghast_navy'}),
                                     (23, 13, {'type': 'pioneer_squad', 'civ': 'helghast'}), (13, 8, {'type': 'pioneer_squad', 'civ': 'stahl'}), (15, 18, {'type': 'scout_sniper', 'civ': 'helghast_navy'})], 1)))
     # Halcyon: a grey moon of craters, ISA mining outposts.
     hal = blob(24, 18, rng, ';', sea='o', edge='o', fill=0.7, scatter=[('t', 0.25), (':', 0.1)])
     put(hal, 11, 9, 'U')
-    presets.append(preset('kw_halcyon', hal, 'side0', place(hal, [(12, 9, {'pop': 2, 'civ': 'home_guard'})], 0), place(hal, [(13, 9, {'type': 'rifle_squad', 'civ': 'home_guard'})], 0)))
+    for (c, r, ch) in [(13, 8, 'O'), (11, 11, 'S'), (17, 6, 'O'), (7, 12, 'S')]:
+        put(hal, c, r, ch)
+    presets.append(preset('kw_halcyon', hal, 'side0', place(hal, [(12, 9, {'pop': MOON_POP, 'civ': 'home_guard'})], 0), place(hal, [(13, 9, {'type': 'rifle_squad', 'civ': 'home_guard'})], 0)))
     # Morrow: penal mines on thin-aired plains, Helghast labour camps.
     mor = blob(24, 18, rng, ',', sea='o', edge='o', fill=0.7, scatter=[('h', 0.2), (':', 0.12), ('^', 0.04)])
-    presets.append(preset('kw_morrow', mor, 'side1', place(mor, [(11, 9, {'pop': 2, 'civ': 'helghast'})], 1), place(mor, [(12, 9, {'type': 'assault_trooper', 'civ': 'helghast'})], 1)))
+    for (c, r, ch) in [(12, 8, 'O'), (10, 10, 'S'), (16, 12, 'O'), (6, 6, 'S')]:
+        put(mor, c, r, ch)
+    presets.append(preset('kw_morrow', mor, 'side1', place(mor, [(11, 9, {'pop': MOON_POP, 'civ': 'helghast'})], 1), place(mor, [(12, 9, {'type': 'assault_trooper', 'civ': 'helghast'})], 1)))
     # Bastion Station and Ardent Platform: decks.
     # K4b scenarios: other starting ownership for some worlds.
     vi = list(v)
@@ -205,7 +248,7 @@ def main():
                              + place(vi, [(30, 9, {'type': 'assault_trooper', 'civ': 'helghast_navy'}), (31, 11, {'type': 'assault_trooper', 'civ': 'helghast_navy'}), (30, 13, {'type': 'helghast_heavy', 'civ': 'helghast'}),
                                           (31, 14, {'type': 'assault_trooper', 'civ': 'helghast'})], 1)), 'front': 26})
     hal_h = list(hal)
-    presets.append(preset('kw_halcyon_held', hal_h, 'side1', place(hal_h, [(12, 9, {'pop': 2, 'civ': 'helghast_navy'})], 1), place(hal_h, [(13, 9, {'type': 'assault_trooper', 'civ': 'helghast_navy'})], 1)))
+    presets.append(preset('kw_halcyon_held', hal_h, 'side1', place(hal_h, [(12, 9, {'pop': MOON_POP, 'civ': 'helghast_navy'})], 1), place(hal_h, [(13, 9, {'type': 'assault_trooper', 'civ': 'helghast_navy'})], 1)))
 
     def reactor(rows, c, r):
         cc, rr = nearest_land(rows, c, r)
@@ -220,10 +263,12 @@ def main():
     mid_i = decks(14, 10, random.Random(77))
     presets.append(preset('kw_midway_isa', mid_i, 'side0', [], place(mid_i, [(6, 5, {'type': 'rifle_squad', 'civ': 'isa_fleet'})], 0), reactor(mid_i, 7, 5)))
     mor_i = list(mor)
-    presets.append(preset('kw_morrow_isa', mor_i, 'side0', place(mor_i, [(11, 9, {'pop': 2, 'civ': 'isa'})], 0), place(mor_i, [(12, 9, {'type': 'rifle_squad', 'civ': 'isa'})], 0)))
+    presets.append(preset('kw_morrow_isa', mor_i, 'side0', place(mor_i, [(11, 9, {'pop': MOON_POP, 'civ': 'isa'})], 0), place(mor_i, [(12, 9, {'type': 'rifle_squad', 'civ': 'isa'})], 0)))
     ker = rocks(18, 12, rng)
     for (c, r) in [(3, 3), (9, 2), (14, 4), (4, 8)]:
         put(ker, c, r, 'P')
+    for (c, r, ch) in [(7, 6, 'O'), (12, 9, 'S'), (15, 8, 'O')]:
+        put(ker, c, r, ch)
     kc, kr = nearest_land(ker, 10, 8)
     presets.append(preset('kw_kerberos', ker, 'neutral', [], [], [{'site': 'refinery', 'col': kc, 'row': kr}]))
 
@@ -298,6 +343,9 @@ def main():
     # K4: the extractor works petrusite and fuel (inside a base's borders, so the base can use it).
     improvement_entries.append({'id': 'extractor', 'nameKey': 'improvement.extractor.name', 'descriptionKey': 'improvement.extractor.text', 'turns': 3, 'charges': 1,
                                 'needsResource': True, 'yields': {'production': 1}, 'requires': {'tech': 'deep_core_extraction'}})
+    # K9: mines on ore and salvage yards on salvage fields: no research needed, inside your borders.
+    improvement_entries.append({'id': 'mine', 'nameKey': 'improvement.mine.name', 'descriptionKey': 'improvement.mine.text', 'turns': 3, 'charges': 1, 'needsResource': True, 'yields': {'production': 1}})
+    improvement_entries.append({'id': 'salvage_yard', 'nameKey': 'improvement.salvage_yard.name', 'descriptionKey': 'improvement.salvage_yard.text', 'turns': 2, 'charges': 1, 'needsResource': True, 'yields': {'gold': 1}})
     improvement_entries.insert(0, k4mod.wipe(keep=['farm']))
     unit_entries = [{'id': s['id'], 'nameKey': f"unit.{s['id']}.name", 'descriptionKey': f"unit.{s['id']}.text", 'class': s['cls'], 'domain': 'space', 'strength': s['strength'],
                      'moves': 1, 'cost': s['cost'], 'upkeep': 2, 'requires': {'faction': s['faction']}, 'space': s['space'], 'tags': ['ship', 'dropship'] if s['cls'] == 'dropship' else ['ship']} for s in ships]
@@ -332,7 +380,11 @@ def main():
         names[f'improvement.{wid_}.name'] = name
         names[f'improvement.{wid_}.text'] = text
     names['improvement.extractor.name'] = 'Extractor'
-    names['improvement.extractor.text'] = 'Works petrusite or fuel inside a base\'s borders, so the base can use it. +1 industry.'
+    names['improvement.extractor.text'] = 'Works petrusite or fuel inside a base\'s borders, so the base can use it. +2 industry and +1 credits on the hex.'
+    names['improvement.mine.name'] = 'Mine'
+    names['improvement.mine.text'] = 'Works an ore seam: +2 industry and +1 credits on the hex.'
+    names['improvement.salvage_yard.name'] = 'Salvage yard'
+    names['improvement.salvage_yard.text'] = 'Strips a salvage field and sells it on: +3 credits on the hex.'
     k4files, k4art = k4mod.k4({}, None, names)
     k4units = k4files.pop('units.json')[1]
     # Units: clear the ancient ones (keeping the ships), add the ships, then the war's own and the ships' requirements.
@@ -359,7 +411,7 @@ def main():
     write('sites.json', 'sites', [{'id': 'reactor', 'nameKey': 'site.reactor.name', 'descriptionKey': 'site.reactor.text', 'icon': 'site.power_plant', 'effects': [{'effect': 'yieldBonus', 'yield': 'production', 'amount': 1}]}])
     with open(os.path.join(ROOT, 'tuning.json'), 'w') as f:
         f.write(json.dumps({'contentType': 'tuning', 'set': {'supply.enabled': True, 'warSupport.enabled': True, 'warSupport.gloryBattle': 5, 'warSupport.gloryCity': 10, 'warSupport.gloryCapital': 25, 'warSupport.gloryWorld': 15, 'warSupport.propagandaPer': 40, 'warSupport.propagandaMax': 1, 'victory.turnLimits': {'online': 80, 'quick': 80, 'standard': 120, 'epic': 200, 'marathon': 200}, 'setup.maxAis': 5, 'space.loadRange': 3, 'space.strikeCity': 40, 'space.landingBattles': True, 'space.orbitSight': True, 'battle.killzone.secondSide': ['helghast', 'stahl', 'helghast_navy'], 'battle.killzone.vehicleTank': True, 'battle.killzone.worldMaps': {'station': 'city'},
-        'battle.killzone.works': {'trench': {'fortified': True}, 'bunker': {'fortified': True, 'opBonus': 1}, 'wire': {'fortified': True, 'opBonus': 1}, 'mg_nest': {'opBonus': 1}, 'arc_tower': {'opBonus': 1}, 'minefield': {'opBonus': 1}, 'artillery_battery': {'artillery': True}, 'command_post': {'supportOpBonus': 1}}, 'supply.siteRange': 3, 'supply.attrition': 5, 'supply.surrenderTurns': 5, 'supply.dropRadius': 3, 'warSupport.sharedSight': True, 'warSupport.armsPetrusiteShare': 50, 'combat.raidDamage': 30, 'supply.siegeAttrition': SIEGE_ATTRITION, 'warSupport.holdBases': HOLD_BASES, 'warSupport.baseLost': BASE_LOST, 'warSupport.start': SUPPORT_START, 'warSupport.weariness': WEARINESS, 'warSupport.wearinessMax': WEARINESS_MAX, 'warSupport.homeLanding': HOME_LANDING,
+        'battle.killzone.works': {'trench': {'fortified': True}, 'bunker': {'fortified': True, 'opBonus': 1}, 'wire': {'fortified': True, 'opBonus': 1}, 'mg_nest': {'opBonus': 1}, 'arc_tower': {'opBonus': 1}, 'minefield': {'opBonus': 1}, 'artillery_battery': {'artillery': True}, 'command_post': {'supportOpBonus': 1}}, 'supply.siteRange': 3, 'supply.attrition': 5, 'supply.surrenderTurns': 5, 'supply.dropRadius': 3, 'warSupport.sharedSight': True, 'amenities.citizensPerAmenity': 4 if DEVELOPED else 2, 'warSupport.armsPetrusiteShare': 50, 'combat.raidDamage': 30, 'supply.siegeAttrition': SIEGE_ATTRITION, 'warSupport.holdBases': HOLD_BASES, 'warSupport.baseLost': BASE_LOST, 'warSupport.start': SUPPORT_START, 'warSupport.weariness': WEARINESS, 'warSupport.wearinessMax': WEARINESS_MAX, 'warSupport.homeLanding': HOME_LANDING,
                                                              'raiders.units': [{'fromTurn': 0, 'unit': 'scout_sniper'}]}}, indent=2) + '\n')
     write('scenarios.json', 'scenarios', [
         {'id': 'balanced_war', 'nameKey': 'scenario.balanced_war.name', 'descriptionKey': 'scenario.balanced_war.text', 'default': True, 'presets': {}},

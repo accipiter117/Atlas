@@ -464,6 +464,27 @@ side balance: the ISA now wins 65% of decided games (57% before), because the IS
 strongest invader and its landings on Helghan drain Helghast support. Defending Helghan
 harder and cheaper home landings did not change it.
 
+### 2026-11-29: Killzone Extrasolar War K9, more income (one 100-game batch, the last at that size)
+
+Mines on ore seams, salvage yards, extractors that earn credits, the War exchange, home worlds
+that start developed (bigger bases, barracks and an exchange, worked mines and farms) and one
+amenity per 4 citizens. Starting income goes from about +3 to +8 or +9 credits a turn.
+
+| | Sides (ISA / Helghast / stalemates) | ISA share of decided | Decided before time (support / bases) | Home world invaded |
+| --- | --- | --- | --- | --- |
+| Before (weariness and the home push) | 64 / 34 / 2 | 65% | 46 (18 / 28) | 23 |
+| With the new income | 39 / 59 / 2 | 40% | 40 (16 / 24) | 18 |
+
+Kept: it is Matthew's design (money for the war), and nothing broke (0 refused orders). The
+balance swung from the ISA to the Helghast, about as far the other way; Helghan's three bases
+gain the most (petrusite extractors now pay, and Stahl starts with its refinery). From here on
+batches are 10 to 20 games (CLAUDE.md).
+
+Then two fixes (engineers on a live front dig works before building mines, theatre weight
+economyOnFront 0.5; home bases' mines never placed over petrusite or fuel), checked over 10
+games: no refused orders, ISA 7 / Helghast 3, 7 of 10 decided before time (6 by bases, 1 by
+breaking the enemy's will), average 73 turns. Ten games is too few to read the side balance.
+
 ## Open problems
 
 - **Conquest wins 0%.** Every other range is met. Since ai-v12 conquest AIs take cities and

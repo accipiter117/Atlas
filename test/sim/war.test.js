@@ -26,6 +26,8 @@ const land = (s, from, avoid = []) => {
       if (avoid.includes(t)) continue;
       const terr = rs.terrain[s.map.terrainIds[s.map.terrain[t]]];
       if (terr.water || terr.impassable || Object.values(s.units).some((u) => u.tile === t) || Object.values(s.cities).some((c) => c.tile === t)) continue;
+      // K9: home bases start with mines and farms beside them; those hexes are taken.
+      if (s.map.improvement?.[t] >= 0) continue;
       const r1 = Math.floor(t / s.map.width); const r0 = Math.floor(from / s.map.width);
       if (Math.abs(r1 - r0) + Math.abs((t % s.map.width) - (from % s.map.width)) === d) return t;
     }

@@ -54,6 +54,7 @@ export function createReference(g) {
         stats.push(u.strength ? tt('ref.strength', { n: u.strength }) : tt('ref.noFight'));
         if (u.rangedStrength) stats.push(tt('ref.ranged', { n: u.rangedStrength, range: u.range ?? 1 }));
         if (!space) stats.push(tt('ref.moves', { n: u.moves ?? 1 }));
+        if (u.upkeep) stats.push(tt('ref.upkeep', { n: u.upkeep }));
         if (space && u.space?.capacity) stats.push(tt('ref.carries', { n: u.space.capacity }));
         if (space && u.space?.lands) stats.push(tt('ref.lands'));
         if (space && u.space?.bombard) stats.push(tt('ref.bombards'));
@@ -65,7 +66,7 @@ export function createReference(g) {
   function buildingRows() {
     const byCost = (a, b) => (a.cost ?? 0) - (b.cost ?? 0) || (a.id < b.id ? -1 : 1);
     return [
-      ...Object.values(g.ruleset.buildings ?? {}).sort(byCost).map((b) => entry('building', b.id, say(b.nameKey, b.id), b.cost, [], needs(b.requires), say(b.descriptionKey))),
+      ...Object.values(g.ruleset.buildings ?? {}).sort(byCost).map((b) => entry('building', b.id, say(b.nameKey, b.id), b.cost, b.upkeep ? [tt('ref.upkeep', { n: b.upkeep })] : [], needs(b.requires), say(b.descriptionKey))),
       // Wonders and projects (strategic projects in the war) after the ordinary buildings.
       ...Object.values(g.ruleset.wonders ?? {}).sort(byCost).map((w) => entry('wonder', w.id, say(w.nameKey, w.id), w.cost, [w.project ? tt('ref.project') : tt('ref.wonder')], needs(w.requires), say(w.descriptionKey))),
     ];

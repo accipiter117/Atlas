@@ -120,6 +120,8 @@ BUILDINGS = [
     ('factory', 'industrial_combines', 150, 2, {'yields': {'production': 3}}, 'Factory', '+3 industry.'),
     ('petrusite_refinery', 'deep_core_extraction', 120, 1, {'yields': {'production': 2, 'gold': 1}}, 'Petrusite refinery', '+2 industry and +1 credits.'),
     ('fuel_depot', 'deep_core_extraction', 100, 1, {'yields': {'gold': 2}}, 'Fuel depot', '+2 credits.'),
+    # K9: an early credits building, from the start.
+    ('war_exchange', None, 60, 0, {'yields': {'gold': 3}, 'amenities': 1}, 'War exchange', 'Contracts, bonds and black-market goods: +3 credits and +1 amenity. No upkeep.'),
     ('power_plant', 'industrial_combines', 130, 2, {'yields': {'production': 2, 'science': 1}}, 'Power plant', '+2 industry and +1 research.'),
     ('comms_centre', 'encrypted_comms', 80, 1, {'yields': {'science': 3}}, 'Comms centre', '+3 research.'),
     ('propaganda_office', 'propaganda_broadcasts', 80, 1, {'yields': {'faith': 2, 'culture': 1}}, 'Propaganda office', '+2 propaganda and +1 command.'),
@@ -218,6 +220,14 @@ GOVERNMENTS = [
 RESOURCES = [
     ('petrusite', 'Petrusite', 'The volatile ore behind every arc weapon. Needs an extractor.', ['desert', 'tundra']),
     ('fuel', 'Fuel', 'Refined fuel for tanks and ships. Needs an extractor.', ['plains', 'grassland']),
+]
+# K9: income for the war effort. Bonus resources (no tech needed) and what each is worked with:
+# id, name, text, terrain, yields, improvement, improved yields, art.
+BONUS_RESOURCES = [
+    ('ore', 'Ore seam', 'Iron and nickel for armour plate and shells. A mine makes it pay: +2 industry, +1 credits.', ['plains', 'desert', 'tundra', 'grassland'],
+     {'production': 1}, 'mine', {'production': 1, 'gold': 1}, 'resource.stone'),
+    ('salvage', 'Salvage field', 'Wrecks and spent hardware from earlier fighting. A salvage yard sells it on: +3 credits.', ['plains', 'desert', 'tundra', 'grassland'],
+     {'gold': 1}, 'salvage_yard', {'gold': 2}, 'resource.iron'),
 ]
 
 
@@ -338,8 +348,14 @@ def k4(base, sprites_isa, names):
     # Resources: only petrusite and fuel; an extractor works them.
     res = [wipe()]
     for (rid, name, text, terr) in RESOURCES:
+        # K9: an extractor now also earns +1 credits (the war buys every tonne).
         res.append({'id': rid, 'nameKey': f'resource.{rid}.name', 'class': 'strategic', 'yields': {'production': 1},
-                    'validTerrain': terr, 'frequency': 0.0, 'improvement': 'extractor', 'improvedYields': {'production': 1}, 'art': 'resource.iron'})
+                    'validTerrain': terr, 'frequency': 0.0, 'improvement': 'extractor', 'improvedYields': {'production': 1, 'gold': 1}, 'art': 'resource.iron'})
+        names[f'resource.{rid}.name'] = name
+        names[f'resource.{rid}.text'] = text
+    for (rid, name, text, terr, yields, imp, improved, art_id) in BONUS_RESOURCES:
+        res.append({'id': rid, 'nameKey': f'resource.{rid}.name', 'class': 'bonus', 'yields': yields,
+                    'validTerrain': terr, 'frequency': 0.0, 'improvement': imp, 'improvedYields': improved, 'art': art_id})
         names[f'resource.{rid}.name'] = name
         names[f'resource.{rid}.text'] = text
     files['resources.json'] = ('resources', res)
@@ -415,7 +431,7 @@ def k4(base, sprites_isa, names):
         {'id': 'starmap', 'planner': 'starmap', 'weights': {'enemy': 3, 'contested': 4, 'neutral': 2.5, 'own': 0, 'ambition': 3, 'council': 4, 'distance': 1.2,
                                                               'enemyFleet': 2, 'homeThreat': 14, 'minScore': 0, 'landMinDistance': 3, 'landDistance': 4, 'keepHome': 0, 'minGroup': 2, 'dareRatio': 0.9, 'dareGrowth': 0.1, 'holdTurns': 3, 'strikeBaseRange': 3, 'stormHp': 60, 'assaultDistance': 2, 'minAssault': 3, 'dareMax': 1.6, 'homeDare': 1.5, 'waitTurns': 6, 'shipValue': 10, 'gunValue': 8, 'carrierValue': 9, **HOME_PUSH}},
         {'id': 'theatre', 'planner': 'theatre', 'weights': {'works': {'trench': 3, 'wire': 2, 'mg_nest': 2.5, 'bunker': 1.5, 'anti_air_battery': 1, 'supply_depot': 1.2},
-                                                             'frontBand': 2, 'beachhead': 3, 'siegeUnits': 3, 'siegeRange': 2, 'siege': {'cityAttackMinWinChance': 0.0, 'cityMeleeMinDealt': 10, 'cityMeleePaths': None, 'attackMinHpAfter': 25, 'cityMinDamageRatio': 0.4, 'attackMinWinChance': 0.4, 'attackMinDamageRatio': 0.8}, 'outnumbered': 1.5, 'lookRange': 2, 'refugeRange': 3,
+                                                             'frontBand': 2, 'economyOnFront': 0.5, 'beachhead': 3, 'siegeUnits': 3, 'siegeRange': 2, 'siege': {'cityAttackMinWinChance': 0.0, 'cityMeleeMinDealt': 10, 'cityMeleePaths': None, 'attackMinHpAfter': 25, 'cityMinDamageRatio': 0.4, 'attackMinWinChance': 0.4, 'attackMinDamageRatio': 0.8}, 'outnumbered': 1.5, 'lookRange': 2, 'refugeRange': 3,
                                                              'stances': {'hold': {'attackMinWinChance': 0.8, 'attackMinDamageRatio': 2.5},
                                                                          'advance': {},
                                                                          'allout': {'attackMinWinChance': 0.45, 'attackMinDamageRatio': 1.0, 'attackMinHpAfter': 20}}}},
@@ -437,5 +453,7 @@ YIELD_NAMES = {
     'game.bar.gold': 'Credits {stock} ({rate})', 'game.bar.science': 'Research {rate}: {item}', 'game.bar.culture': 'Command {rate}',
     'game.bar.faith': 'Propaganda {stock} ({rate})', 'game.bar.noResearch': 'Research {rate}: choose research', 'game.bar.noCivic': 'Command {rate}: choose a doctrine',
     'game.bar.civic': 'Command {rate}: {item}', 'game.bar.food': 'Rations {rate} each turn (all bases, after eating)', 'game.bar.production': 'Industry {rate} each turn',
+    # K9: the base focus names follow the war's yields.
+    'focus.food': 'Rations', 'focus.production': 'Industry', 'focus.gold': 'Credits', 'focus.science': 'Research', 'focus.culture': 'Command', 'focus.faith': 'Propaganda',
     'tooltip.yield.food': 'Rations', 'tooltip.yield.production': 'Industry', 'tooltip.yield.gold': 'Credits', 'tooltip.yield.science': 'Research', 'tooltip.yield.culture': 'Command', 'tooltip.yield.faith': 'Propaganda',
 }

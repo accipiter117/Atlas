@@ -63,6 +63,7 @@
     "supply.surrenderTurns": 5,
     "supply.dropRadius": 3,
     "warSupport.sharedSight": true,
+    "amenities.citizensPerAmenity": 4,
     "warSupport.armsPetrusiteShare": 50,
     "combat.raidDamage": 30,
     "supply.siegeAttrition": 25,

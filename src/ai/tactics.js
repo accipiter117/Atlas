@@ -304,6 +304,8 @@ export function builderJobs(world, view, ruleset) {
   const map = view.map;
   const myCities = view.cities.filter((c) => c.faction === view.me);
   const worked = new Set(myCities.flatMap((c) => c.worked));
+  // K9: while there is front-line work to do, mines and yards wait (theatre weight economyOnFront).
+  const economyScale = jobs.length && tw.economyOnFront !== undefined ? tw.economyOnFront : 1;
   for (let t = 0; t < map.terrain.length; t += 1) {
     const owner = map.owner?.[t];
     if (!owner || !myCities.some((c) => c.id === owner) || map.improvement?.[t] >= 0) continue;
@@ -320,7 +322,7 @@ export function builderJobs(world, view, ruleset) {
       if (gain <= 0) continue;
       // Water improvements are built from a neighbouring land hex.
       const from = ruleset.improvements[id].water ? null : t;
-      jobs.push({ tile: t, from, improvement: id, gain });
+      jobs.push({ tile: t, from, improvement: id, gain: gain * economyScale });
     }
   }
   return jobs.sort((a, b) => b.gain - a.gain || a.tile - b.tile);

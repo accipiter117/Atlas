@@ -1,5 +1,18 @@
 # Changelog
 
+## Killzone Extrasolar War K9: money for the war
+
+What you can try (Killzone: Extrasolar War):
+- **Home worlds start developed.** Helghan was a colony before the war, and Vekta is its mirror: every home base starts bigger, with a barracks and a War exchange, a worked mine and two worked farms beside it, and its petrusite or fuel extractors already running (Stahl Foundry also has its refinery). Starting income is about +8 credits a turn (it was about +3).
+- **Ore seams and salvage fields.** New resources on every home world, both moons and the Kerberos Belt. A pioneer or engineer builds a **mine** on ore (+2 industry, +1 credits, no research needed) or a **salvage yard** on salvage (+3 credits). Each home base has a salvage field right beside it and an ore seam two hexes out.
+- **Extractors pay.** An extractor on petrusite or fuel now earns +1 credits as well as its industry.
+- **War exchange**, buildable from the start: +3 credits and +1 amenity, no upkeep.
+- **Morale.** The war has no luxuries, so bases above 2 population were always unhappy; now a base needs 1 amenity for every 4 citizens (2 in other rulesets).
+- The base focus that favours credits is now called Credits (and the others Rations, Industry, Research, Command and Propaganda).
+- The Reference shows each unit's and building's upkeep, and the briefing says how to pay for the war.
+- Computer engineers on a live front still dig trenches and bunkers before building mines.
+- Balance: wars are decided sooner (7 of 10 before the time limit in the last check); the side balance swings between checks and needs more play. Tests: test/sim/k9-economy.test.js.
+
 ## Killzone Extrasolar War K8: a campaign you can follow
 
 What you can try (Killzone: Extrasolar War):

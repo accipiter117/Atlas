@@ -83,11 +83,24 @@ export function setUpFrontline(state, ruleset, presetId, { foundCity, createUnit
   const firstOf = (side) => bySide[side][0]?.id ?? null;
   // K4: a preset may give a base or unit to a named faction (civ); without that faction in the game, its side's first.
   const ownerOf = (x) => (x.civ ? state.factions.find((f) => f.civ === x.civ)?.id : null) ?? firstOf(x.side);
+  // K9: a legend letter may carry an improvement already built there (a colony's mines), placed
+  // before the bases so their workers can choose those hexes.
+  if (state.map.improvement) {
+    p.rows.forEach((row, r) => {
+      for (let c = 0; c < w; c += 1) {
+        const id = p.legend[row[c] ?? row.at(-1)]?.improvement;
+        const at = id ? state.map.improvementIds.indexOf(id) : -1;
+        if (at >= 0) state.map.improvement[r * w + c] = at;
+      }
+    });
+  }
   for (const c of p.cities) {
     const owner = ownerOf(c);
     if (!owner) continue;
     const { city } = foundCity(state, ruleset, owner, c.row * w + c.col);
     if (c.nameKey && ruleset.text?.[c.nameKey]) city.name = ruleset.text[c.nameKey];
+    // K9: a base may start with buildings (a developed colony).
+    for (const b of c.buildings ?? []) if (ruleset.buildings?.[b] && !city.buildings.includes(b)) city.buildings.push(b);
     if (c.pop) { city.pop = c.pop; assignCitizens(state, ruleset, city); }
   }
   for (const u of p.units ?? []) {

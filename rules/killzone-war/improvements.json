@@ -15,6 +15,8 @@
     {"id": "command_post", "nameKey": "improvement.command_post.name", "descriptionKey": "improvement.command_post.text", "turns": 4, "charges": 1, "validTerrain": ["grassland", "plains", "desert", "tundra", "snow"], "validFeatures": ["forest", "jungle", "marsh", "floodplain", "oasis"], "war": {"supply": 3, "deploy": true}, "requires": {"tech": "logistics_networks"}},
     {"id": "field_hospital", "nameKey": "improvement.field_hospital.name", "descriptionKey": "improvement.field_hospital.text", "turns": 2, "charges": 1, "validTerrain": ["grassland", "plains", "desert", "tundra", "snow"], "validFeatures": ["forest", "jungle", "marsh", "floodplain", "oasis"], "war": {"heal": 20}, "requires": {"tech": "field_logistics"}},
     {"id": "comms_relay", "nameKey": "improvement.comms_relay.name", "descriptionKey": "improvement.comms_relay.text", "turns": 2, "charges": 1, "validTerrain": ["grassland", "plains", "desert", "tundra", "snow"], "validFeatures": ["forest", "jungle", "marsh", "floodplain", "oasis"], "war": {"reveal": 2, "sight": 4}, "requires": {"tech": "encrypted_comms"}},
-    {"id": "extractor", "nameKey": "improvement.extractor.name", "descriptionKey": "improvement.extractor.text", "turns": 3, "charges": 1, "needsResource": true, "yields": {"production": 1}, "requires": {"tech": "deep_core_extraction"}}
+    {"id": "extractor", "nameKey": "improvement.extractor.name", "descriptionKey": "improvement.extractor.text", "turns": 3, "charges": 1, "needsResource": true, "yields": {"production": 1}, "requires": {"tech": "deep_core_extraction"}},
+    {"id": "mine", "nameKey": "improvement.mine.name", "descriptionKey": "improvement.mine.text", "turns": 3, "charges": 1, "needsResource": true, "yields": {"production": 1}},
+    {"id": "salvage_yard", "nameKey": "improvement.salvage_yard.name", "descriptionKey": "improvement.salvage_yard.text", "turns": 2, "charges": 1, "needsResource": true, "yields": {"gold": 1}}
   ]
 }

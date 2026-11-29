@@ -49,7 +49,7 @@ test('the ancient world is gone: no base unit, building, tech, doctrine, religio
   assert.deepEqual(left('governments'), []);
   assert.deepEqual(left('resources'), []);
   assert.equal(Object.keys(rs.beliefs ?? {}).length, 0, 'no religion in this war');
-  assert.ok(Object.keys(rs.techs).length >= 25 && Object.keys(rs.buildings).length === 17 && Object.keys(rs.wonders).length === 5);
+  assert.ok(Object.keys(rs.techs).length >= 25 && Object.keys(rs.buildings).length === 18 && Object.keys(rs.wonders).length === 5);
   assert.equal(rs.text['tooltip.yield.food'], 'Rations');
   assert.equal(rs.text['era.classical.name'], 'Escalation');
   // Every unit, building and project points at techs that exist.

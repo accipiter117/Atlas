@@ -408,6 +408,10 @@ Design and build choices not spelt out in `docs/PLAN.md`, with the reason for ea
 - **K8: one world picker** (a drop-down) in games with more than three worlds; two- and three-world games keep their tabs.
 - **K8: the reference shows your side by default.** A unit for the other side, or for one faction of the other side, is hidden until "Show both sides" is ticked.
 - **K8: a new ship joins the biggest of your fleets in that orbit** with room (it joined the first one found).
+- **Matthew's choice: home worlds start developed (K9).** Helghan was a colony; to keep the sides even, Vekta gets the same start (bigger bases, barracks and a War exchange, a worked mine, two worked farms, running extractors). KW_DEVELOPED=0 in the generator gives the old start.
+- **K9: map presets may place improvements** (a legend letter with improvement) **and starting buildings** (a base's buildings list), generic for any ruleset.
+- **K9: one amenity per 4 citizens in this war** (amenities.citizensPerAmenity), since it has no luxury resources; the base game keeps 2.
+- **K9: balance tests are now 10 to 20 games** (Matthew's rule), so small effects will not show; the last 100-game batch is recorded in AI_TUNING.
 - **K3: Kerberos's bridges are not built.** The Kerberos map has no bridge hexes or blocked ground to bridge; it needs a map layer for gaps between rocks first.
 - **G8: not done yet.** Diplomacy's relationship timeline and a click-across deal table (the deal table still uses number boxes), and playing a full Quick game in each ruleset through the browser as a polish check (the base game's full Quick game runs in the browser suite; the Witcher and Killzone are played in Node by the AI tests). Left for a follow-up.
 
