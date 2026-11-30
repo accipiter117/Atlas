@@ -85,11 +85,11 @@ export function createCityDrawer(g) {
         el(g.doc, 'button', { type: 'button', class: 'icon-btn', disabled: i === c.queue.length - 1, 'aria-label': g.tt('city.queueDown', { item: g.itemName(item) }), dataset: { queueDown: String(i) }, onclick: () => g.cityCmd({ type: 'moveQueueItem', index: i, to: i + 1 }) }, '▼'),
         el(g.doc, 'button', { type: 'button', class: 'icon-btn', 'aria-label': g.tt('city.queueRemove', { item: g.itemName(item) }), dataset: { queueRemove: String(i) }, onclick: () => g.cityCmd({ type: 'removeQueueItem', index: i }) }, '✕'))));
     const chooseList = (list) => el(g.doc, 'ul', { class: 'choose', dataset: { field: 'options' } }, ...list.map((o) => el(g.doc, 'li', {},
-      el(g.doc, 'button', { type: 'button', class: `choose-item${head?.id === o.item.id ? ' current' : ''}`, dataset: { item: o.item.id }, onclick: () => (o.item.kind === 'district' ? g.startPlacement(o.item, 'setProduction') : g.cityCmd({ type: 'setProduction', item: o.item })) },
+      el(g.doc, 'button', { type: 'button', class: `choose-item${head?.id === o.item.id ? ' current' : ''}`, dataset: { item: o.item.id }, onclick: () => (g.placesOnTile(o.item) ? g.startPlacement(o.item, 'setProduction') : g.cityCmd({ type: 'setProduction', item: o.item })) },
         el(g.doc, 'span', { class: 'name' }, icon(g.doc, o.item.kind === 'unit' ? unitIconName(g.ruleset, o.item.id) : o.item.kind === 'district' ? 'city' : 'production', { size: 16 }), g.itemName(o.item)),
         el(g.doc, 'span', { class: 'turns' }, g.tt('city.turns', { n: o.turns })),
         el(g.doc, 'span', { class: 'reason' }, o.reason)),
-      el(g.doc, 'button', { type: 'button', class: 'queue-add', 'aria-label': g.tt('city.queueAdd', { item: g.itemName(o.item) }), title: g.tt('city.queueAdd', { item: g.itemName(o.item) }), onclick: () => (o.item.kind === 'district' ? g.startPlacement(o.item, 'queueProduction') : g.cityCmd({ type: 'queueProduction', item: o.item })) }, '+'),
+      el(g.doc, 'button', { type: 'button', class: 'queue-add', 'aria-label': g.tt('city.queueAdd', { item: g.itemName(o.item) }), title: g.tt('city.queueAdd', { item: g.itemName(o.item) }), onclick: () => (g.placesOnTile(o.item) ? g.startPlacement(o.item, 'queueProduction') : g.cityCmd({ type: 'queueProduction', item: o.item })) }, '+'),
       // K8: what this item is and does, in the reference screen (click or tap).
       el(g.doc, 'button', { type: 'button', class: 'queue-add ref-info', dataset: { refItem: `${o.item.kind}:${o.item.id}` }, 'aria-label': g.tt('ref.about', { item: g.itemName(o.item) }), title: g.tt('ref.about', { item: g.itemName(o.item) }), onclick: () => g.openReference({ kind: o.item.kind, id: o.item.id }) }, '?'))));
 

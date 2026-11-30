@@ -85,7 +85,7 @@ export function placementProblem(state, ruleset, city, id, tile) {
   if (state.owner?.[tile] !== city.id) return 'notInBorders';
   if (tile === city.tile) return 'cityCentre';
   if (distance(map, city.tile, tile) > (ruleset.tuning?.districts?.radius ?? 3)) return 'tooFar';
-  if (districtAt(state, tile)) return 'occupied';
+  if (districtAt(state, tile) || state.wonderTiles?.[tile]) return 'occupied';
   if (state.map.works?.[tile]) return 'warWork';
   const terrain = terrainOf(state, ruleset, tile);
   if (!terrain || terrain.impassable || state.map.terrainIds[state.map.terrain[tile]] === 'mountain') return 'badTerrain';
@@ -208,7 +208,7 @@ function counts(state, ruleset, from, j, dmap) {
   if (from.resourceClass && resourceOf(state, ruleset, j)?.class !== from.resourceClass) return false;
   if (from.seaResource && !(map.resource[j] >= 0 && terrainOf(state, ruleset, j)?.water)) return false;
   if (from.improvement && (!map.improvement || map.improvement[j] < 0 || map.improvementIds[map.improvement[j]] !== from.improvement)) return false;
-  if (from.wonder && !(state.wonderTiles?.[j])) return false;
+  if (from.wonder && !state.wonderTiles?.[j]?.built) return false;
   if (from.district) {
     if (from.district === 'city_centre') return isCentre(state, j);
     const d = dmap.get(j);

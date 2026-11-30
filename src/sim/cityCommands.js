@@ -17,6 +17,7 @@ import { updateVisibility } from './visibility.js';
 import { neighbourCache } from './map.js';
 import { canStand } from './units.js';
 import { placeDistrict } from './districts.js';
+import { placesOnTile, placeWonder } from './wonderTiles.js';
 import { housingOf, growthFactor } from './housing.js';
 
 const refuse = (code, message) => ({ code, message });
@@ -35,7 +36,10 @@ function ownCity(state, cmd) {
 }
 
 function validItem(item) {
-  if (item?.kind === 'district') return typeof item.id === 'string' && (item.tile === undefined || Number.isInteger(item.tile));
+  if (item?.kind === 'district' || item?.kind === 'wonder') {
+    if (typeof item.id !== 'string' || (item.tile !== undefined && !Number.isInteger(item.tile))) return false;
+    return true;
+  }
   return item && ['unit', 'building', 'wonder'].includes(item.kind) && typeof item.id === 'string';
 }
 
@@ -79,6 +83,11 @@ export const setProduction = {
 
 /** The queue entry for an item; placing a district (D1) commits its tile and locks its cost. */
 function queuedItem(state, ruleset, city, item) {
+  // D3: placing a wonder commits its tile and locks its cost, as for a district.
+  if (item.kind === 'wonder' && placesOnTile(ruleset, item.id)) {
+    const at = placeWonder(state, ruleset, city, item.id, item.tile, itemCost(ruleset, { kind: 'wonder', id: item.id }, state, city));
+    return { kind: 'wonder', id: item.id, tile: at };
+  }
   if (item.kind !== 'district') return { kind: item.kind, id: item.id };
   const planned = (city.districts ?? []).find((d) => d.id === item.id && !d.built);
   const entry = planned ?? placeDistrict(state, ruleset, city, item.id, item.tile);

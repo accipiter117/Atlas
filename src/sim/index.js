@@ -63,3 +63,5 @@ export { districtDef, districtsOf, districtAt, districtTiles, hasDistrict, distr
 // D2: housing and appeal.
 export { housingOf, growthFactor, housingGain, hasFreshWater, housingRules } from './housing.js';
 export { appealAt, appealBand } from './appeal.js';
+// D3: wonders on tiles.
+export { placesOnTile, plannedWonderTile, validWonderTiles, wonderPlacementProblem } from './wonderTiles.js';

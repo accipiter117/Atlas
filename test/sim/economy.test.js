@@ -165,9 +165,11 @@ test('wonders are one per world; the loser gets its production back as gold', ()
   s = play(s, { type: 'endTurn', faction: 'f0' }).state;
   s = play(s, { type: 'foundCity', faction: 'f1', unit: 'u_0002' }).state;
   const [a, b] = Object.values(s.cities);
-  s.cities[b.id].queue = [{ kind: 'wonder', id: 'stonehenge' }];
+  // D3: each city has placed Stonehenge on a tile of its own (the cost is locked when placed).
+  s.wonderTiles = { [a.tile + 1]: { id: 'stonehenge', city: a.id, built: false, cost: 180 }, [b.tile + 1]: { id: 'stonehenge', city: b.id, built: false, cost: 180 } };
+  s.cities[b.id].queue = [{ kind: 'wonder', id: 'stonehenge', tile: b.tile + 1 }];
   s.cities[b.id].progress = 40;
-  s.cities[a.id].queue = [{ kind: 'wonder', id: 'stonehenge' }];
+  s.cities[a.id].queue = [{ kind: 'wonder', id: 'stonehenge', tile: a.tile + 1 }];
   s.cities[a.id].progress = 179;
   const goldBefore = s.factions[1].stocks.gold;
   // One full round: each city's production is added at the start of its owner's turn; Rome's finishes first.
@@ -177,7 +179,8 @@ test('wonders are one per world; the loser gets its production back as gold', ()
   assert.ok(all.cities[a.id].buildings.includes('stonehenge'));
   assert.ok(!all.cities[b.id].queue.some((q) => q.id === 'stonehenge'));
   assert.ok(all.factions[1].stocks.gold >= goldBefore + 40, 'refunded as gold');
-  const again = applyCommand(all, { type: 'setProduction', faction: currentFactionId(all), city: currentFactionId(all) === 'f0' ? a.id : b.id, item: { kind: 'wonder', id: 'stonehenge' } }, ruleset);
+  assert.deepEqual(Object.values(all.wonderTiles).map((w) => [w.city, w.built]), [[a.id, true]], 'the winner\'s tile is built, the loser\'s freed');
+  const again = applyCommand(all, { type: 'setProduction', faction: currentFactionId(all), city: currentFactionId(all) === 'f0' ? a.id : b.id, item: { kind: 'wonder', id: 'stonehenge', tile: b.tile + 1 } }, ruleset);
   assert.equal(again.ok, false, 'nobody can start it again');
 });
 

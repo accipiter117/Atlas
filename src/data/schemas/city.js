@@ -58,6 +58,12 @@ export const wonders = entryType('wonders', {
   ...buildingFields,
   era: req(ref('eras')),
   project: bool(),
+  // D3: the tile it takes (Civ VI's placement rules); left out, any land tile in reach.
+  placement: obj({
+    terrain: refs('terrain'), water: bool(), flat: bool(), hills: bool(), river: bool(),
+    nextToDistrict: ref('districts', { cascade: 'clear' }), districtBuilding: ref('buildings', { cascade: 'clear' }),
+    nextToImprovement: ref('improvements', { cascade: 'clear' }), nextToResource: ref('resources', { cascade: 'clear' }),
+  }),
 });
 
 export const improvements = entryType('improvements', {

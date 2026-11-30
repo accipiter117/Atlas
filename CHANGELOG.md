@@ -1,5 +1,16 @@
 # Changelog
 
+## Districts D3: wonders on tiles
+
+What you can try (a new game):
+- **Wonders take a tile.** Choosing a wonder in the city screen lights up every tile it can go on, each with what that tile would give up (the gold one gives up least); click one to place it. The tile is committed and the cost locked, the wonder shows on the map (a gold star while planned, its letter when built), and the tile is no longer worked.
+- **Each wonder has its own rule:** the Pyramids on desert, the Hanging Gardens beside a river, the Colossus on coast next to your Harbour, the Great Library on flat land next to a Campus with a Library, the Temple of Artemis next to a camp, Stonehenge on flat land next to stone, the Oracle on hills, the Great Lighthouse on coast next to a Harbour with a Lighthouse.
+- **A built wonder** raises the appeal of the tiles round it and gives a Theatre Square next to it +2 culture.
+- **If a rival finishes it first**, your production comes back as gold, as before, and your tile is freed.
+- The science victory's projects are still built in a Campus, with no tile.
+- Also fixed: the Shipyard lost its place in the Harbour when the district data was regenerated, so it gave none of its production; it works now.
+- Tests: test/sim/wonder-tiles.test.js and the updated wonder race test.
+
 ## Districts D2: housing, appeal and the sea
 
 What you can try (a new game):

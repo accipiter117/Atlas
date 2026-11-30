@@ -13,8 +13,16 @@ import { t } from '../data/text.js';
 let gameModule = null;
 const loadGameScreen = () => (gameModule ??= import('./game.js'));
 import { showFactionPicker } from './factionCards.js';
-import { createModManager } from './modManager.js';
-import { renderSetup, defaultSetup, toSetup, selectionOf, optionsOf } from './setup.js';
+// The New game and Mods screens load when first opened (as the game screen does), to keep the
+// first page load under its 1 MB budget (districts D3).
+let renderSetup;
+let defaultSetup;
+let toSetup;
+let selectionOf;
+let optionsOf;
+async function loadSetup() {
+  if (!renderSetup) ({ renderSetup, defaultSetup, toSetup, selectionOf, optionsOf } = await import('./setup.js'));
+}
 import { codeBox } from './gameMenu.js';
 import { setTooltipDelay } from './hud/tooltip.js';
 import { drawThumb } from './thumb.js';
@@ -288,6 +296,7 @@ export function startApp(doc, { loadModSources, loadSheets } = {}) {
 
   // ---------- Setup ----------
   async function openSetup() {
+    await loadSetup();
     const base = await rulesFor(['base-ancient']);
     if (base.error) { say(base.error); return; }
     const { src } = base;
@@ -362,6 +371,7 @@ export function startApp(doc, { loadModSources, loadSheets } = {}) {
   }
   /** Quick start: the last setup you played, on a new world. */
   async function quickStart() {
+    await loadSetup();
     const previous = readLastSetup();
     if (!previous) { await openSetup(); return; }
     const base = await rulesFor(['base-ancient']);
@@ -430,6 +440,7 @@ export function startApp(doc, { loadModSources, loadSheets } = {}) {
       show(doc, 'mods');
       if (!modManager) {
         try {
+          const { createModManager } = await import('./modManager.js');
           modManager = createModManager(doc, modsScreen, await sources());
         } catch (e) {
           modsScreen.querySelector('[data-field="status"]').textContent = String(e.message ?? e);
@@ -478,6 +489,7 @@ export function startApp(doc, { loadModSources, loadSheets } = {}) {
   if (params.has('testmap')) testMapGame().catch(() => say(tt('app.testMapMissing')));
 
   async function testMapGame() {
+    await loadSetup();
     let stored = null;
     try { stored = JSON.parse(storage.getItem('atlas:testmap') ?? 'null'); } catch { stored = null; }
     const preset = stored?.preset;

@@ -157,6 +157,11 @@ export function view(state, factionId, ruleset = null, opts = {}) {
     });
   }
   out.wondersBuilt = { ...(state.wondersBuilt ?? {}) };
+  // D3: wonder tiles you have explored (your own plans always).
+  out.wonderTiles = {};
+  for (const [t, w] of Object.entries(state.wonderTiles ?? {})) {
+    if (fog[Number(t)] !== UNEXPLORED || state.cities[w.city]?.faction === factionId) out.wonderTiles[t] = { ...w };
+  }
   // H3: the minor powers' patrons and everyone's influence with them are public.
   if (state.minors) out.minors = JSON.parse(JSON.stringify(state.minors));
   // H7: an empire proclaimed by unification is public.
@@ -231,7 +236,7 @@ export function worldFromView(v) {
     events: v.pendingEvent ? { pending: { [v.me]: v.pendingEvent }, last: {}, nextId: 0 } : undefined,
     espionage: v.espionage ? { spies: v.espionage.spies, intel: { [v.me]: v.espionage.intel }, nextSpy: v.espionage.nextSpy } : undefined,
     ...(v.minors ? { minors: v.minors } : {}),
-    wondersBuilt: v.wondersBuilt ?? {}, projects: v.projects ?? {}, winner: v.winner ?? null,
+    wondersBuilt: v.wondersBuilt ?? {}, wonderTiles: v.wonderTiles ?? {}, projects: v.projects ?? {}, winner: v.winner ?? null,
     setup: v.setup ?? {},
     pendingCapture: v.pendingCapture ?? null,
     raiders: { camps: Object.fromEntries((v.camps ?? []).map((t) => [t, {}])) },

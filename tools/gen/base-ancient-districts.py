@@ -72,7 +72,7 @@ HOME = {
     'holy_site': ['shrine', 'temple'],
     'encampment': ['barracks', 'stable', 'forge', 'watchtower'],
     'commercial_hub': ['market', 'bank', 'mint', 'caravanserai', 'guildhall', 'pairidaeza'],
-    'harbour': ['lighthouse'],
+    'harbour': ['lighthouse', 'dockyard'],
     'theatre_square': ['amphitheatre', 'acropolis'],
     'entertainment_complex': ['arena'],
     'industrial_zone': ['workshop', 'sawmill'],
@@ -177,6 +177,25 @@ ADV = json.load(open(R + 'ui/advice.json'), object_pairs_hook=OD)
 if not any(e['id'] == 'housing' for e in ADV['entries']):
     ADV['entries'].append(OD(id='housing', priority=55, condition='cityNearHousing', textKey=say('advice.housing', '{city} is close to its housing limit, so it will grow slowly. Build a granary, an Aqueduct or farms.'), actionKey='advice.do', action='openCity'))
 open(R + 'ui/advice.json', 'w').write(json.dumps(ADV, indent=2, ensure_ascii=False) + '\n')
+
+# ---------- D3: wonders on tiles (docs/DISTRICTS.md 5.1; Civ VI's placement rules) ----------
+PLACE = {
+    'pyramids': OD(terrain=['desert']),
+    'hanging_gardens': OD(river=True),
+    'colossus': OD(water=True, nextToDistrict='harbour'),
+    'great_library': OD(flat=True, nextToDistrict='campus', districtBuilding='library'),
+    'temple_of_artemis': OD(nextToImprovement='camp'),
+    'stonehenge': OD(flat=True, nextToResource='stone'),
+    'oracle': OD(hills=True),
+    'great_lighthouse': OD(water=True, nextToDistrict='harbour', districtBuilding='lighthouse'),
+}
+W = load('wonders.json')['entries']
+for w in W:
+    if w['id'] in PLACE:
+        w['placement'] = PLACE[w['id']]
+        # The tile rule says where it goes now; the old city-level coast check is not needed.
+        if 'requires' in w: w['requires'].pop('nearTerrain', None)
+dump('wonders.json', 'wonders', W)
 
 # The mod lists districts.json before the buildings that sit in them.
 mod = load('mod.json')

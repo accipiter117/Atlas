@@ -14,6 +14,7 @@ import { tileYields, factionEffects, YIELD_NAMES } from './yields.js';
 import { effectsFor, sumHook, runHook, buildingDef } from './effects/index.js';
 import { buildingProblem, spawnUnit, claimWonder, claimProject } from './buildings.js';
 import { districtProblem, placementProblem, districtCost, bestDistrictTile, completeDistrict, districtsOf } from './districts.js';
+import { placesOnTile, plannedWonderTile, wonderPlacementProblem, bestWonderTile, completeWonderTile } from './wonderTiles.js';
 import { knows, speedMultiplier } from './progression.js';
 import { receivedResources, givenResources } from './diplomacy.js';
 import { spyCount, spyCap } from './espionage.js';
@@ -89,6 +90,8 @@ export function workable(state, ruleset, city) {
   for (const c of Object.values(state.cities)) if (c.id !== city.id) for (const t of c.worked) takenByOthers.add(t);
   // D1: a district's tile is not worked (planned or built).
   for (const c of Object.values(state.cities)) for (const d of c.districts ?? []) takenByOthers.add(d.tile);
+  // D3: nor is a wonder's tile.
+  for (const t of Object.keys(state.wonderTiles ?? {})) takenByOthers.add(Number(t));
   const out = [];
   for (let i = 0; i < state.owner.length; i += 1) {
     if (state.owner[i] !== city.id || i === city.tile || takenByOthers.has(i)) continue;
@@ -200,7 +203,15 @@ export function canBuild(state, ruleset, city, item) {
     }
     return true;
   }
-  if (item.kind === 'building' || item.kind === 'wonder') return buildingProblem(state, ruleset, city, item.id, item.kind) === null;
+  if (item.kind === 'building') return buildingProblem(state, ruleset, city, item.id, item.kind) === null;
+  if (item.kind === 'wonder') {
+    if (buildingProblem(state, ruleset, city, item.id, item.kind) !== null) return false;
+    // D3: a wonder goes on a tile (placed already, or a tile it may go on); projects do not.
+    if (!placesOnTile(ruleset, item.id)) return true;
+    const planned = plannedWonderTile(state, city.id, item.id);
+    if (planned !== null) return item.tile === undefined || item.tile === planned;
+    return Number.isInteger(item.tile) && wonderPlacementProblem(state, ruleset, city, item.id, item.tile) === null;
+  }
   // D1: a district on a tile (placed already, or a tile it may go on).
   if (item.kind === 'district') {
     if (districtProblem(state, ruleset, city, item.id)) return false;
@@ -225,6 +236,11 @@ export function itemCost(ruleset, item, state = null, city = null) {
   if (!state || !city) return base;
   // D1: a district's cost is locked when placed; until then it is the faction's current price.
   if (item.kind === 'district') return districtsOf(city).find((d) => d.id === item.id && !d.built)?.cost ?? districtCost(state, ruleset, city, item.id);
+  // D3: a placed wonder's cost is locked too.
+  if (item.kind === 'wonder') {
+    const at = plannedWonderTile(state, city.id, item.id);
+    if (at !== null && state.wonderTiles[at].cost) return state.wonderTiles[at].cost;
+  }
   const pct = sumHook('cost', state, ruleset, city.faction, { city, item });
   return Math.max(1, Math.round(base * (1 + pct / 100) * speedMultiplier(state, ruleset)));
 }
@@ -234,7 +250,13 @@ export function buildOptions(state, ruleset, city) {
   const out = [];
   for (const id of Object.keys(ruleset.units)) if (canBuild(state, ruleset, city, { kind: 'unit', id })) out.push({ kind: 'unit', id });
   for (const id of Object.keys(ruleset.buildings ?? {})) if (canBuild(state, ruleset, city, { kind: 'building', id })) out.push({ kind: 'building', id });
-  for (const id of Object.keys(ruleset.wonders ?? {})) if (canBuild(state, ruleset, city, { kind: 'wonder', id })) out.push({ kind: 'wonder', id });
+  for (const id of Object.keys(ruleset.wonders ?? {})) {
+    if (!placesOnTile(ruleset, id)) { if (canBuild(state, ruleset, city, { kind: 'wonder', id })) out.push({ kind: 'wonder', id }); continue; }
+    // D3: a wonder on the tile that gives up least (the player picks another on the map).
+    if (buildingProblem(state, ruleset, city, id, 'wonder') !== null) continue;
+    const tile = bestWonderTile(state, ruleset, city, id, (t) => tileYields(state, ruleset, t));
+    if (tile >= 0) out.push({ kind: 'wonder', id, tile });
+  }
   // D1: each district it could start, on its best tile (the player picks another tile on the map).
   for (const id of Object.keys(ruleset.districts ?? {})) {
     if (districtProblem(state, ruleset, city, id)) continue;
@@ -273,7 +295,10 @@ export function completeItem(state, ruleset, city, item) {
   // New walls add their hit points straight away.
   if (city.hp !== null && city.hp !== undefined) city.hp += cityHpMax(ruleset, city) - before;
   events.push({ type: item.kind === 'wonder' ? 'wonderCompleted' : 'buildingBuilt', city: city.id, building: item.id, faction: city.faction });
-  if (item.kind === 'wonder') claimWonder(state, city, item.id, events);
+  if (item.kind === 'wonder') {
+    if (placesOnTile(ruleset, item.id)) completeWonderTile(state, ruleset, city, item.id, item.tile);
+    claimWonder(state, city, item.id, events);
+  }
   events.push(...runHook('onBuilt', state, ruleset, effectsFor(state, ruleset, city.faction), { city, built: item.id }));
   assignCitizens(state, ruleset, city);
   return events;

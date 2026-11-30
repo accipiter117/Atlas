@@ -167,6 +167,8 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
         const name = ruleset.text?.[def?.nameKey] ?? d.id;
         ds.push({ tile: d.tile, id: d.id, built: d.built, letter: name.charAt(0).toUpperCase(), colour: districtColour(d.id, def) });
       }
+      // D3: wonders on their tiles (gold, a star while planned) until D6 draws them.
+      for (const [t, w] of Object.entries(view.wonderTiles ?? {})) ds.push({ tile: Number(t), id: w.id, built: w.built, letter: w.built ? (ruleset.text?.[ruleset.wonders?.[w.id]?.nameKey] ?? w.id).charAt(0).toUpperCase() : '\u2605', colour: '#f0c040' });
       if (ds.length) drawDistricts(ctx, view.map, cam, visible, ds);
     }
     if (view.districtSites) drawDistrictSites(ctx, view.map, cam, view.districtSites);
@@ -540,7 +542,8 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
       return h.r * view.map.width + c;
     },
     /** Update what the player knows: map arrays (for newly explored tiles), fog and units. */
-    setWorld({ map: newMap, fog: newFog, units: newUnits, cities: newCities, camps: newCamps }) {
+    setWorld({ map: newMap, fog: newFog, units: newUnits, cities: newCities, camps: newCamps, wonderTiles }) {
+      if (wonderTiles !== undefined) view.wonderTiles = wonderTiles;
       if (newMap && view.fog && newFog) {
         // Redraw the chunks where something on the ground changed: newly explored hexes, improvements, roads.
         const old = view.map;

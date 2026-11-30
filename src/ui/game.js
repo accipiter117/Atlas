@@ -6,7 +6,7 @@
 // so the screen cannot show what your units and cities cannot see. Every
 // change goes through applyCommand.
 
-import { validDistrictTiles, districtAdjacency, builderTargets, improvementProblem } from '../sim/index.js';
+import { validDistrictTiles, districtAdjacency, builderTargets, improvementProblem, validWonderTiles, plannedWonderTile, placesOnTile, tileYields } from '../sim/index.js';
 import { createGame, applyCommand, view, findPath, currentFactionId, VISIBLE, UNEXPLORED, fingerprint, cityYields, itemCost, claimable, tilePrice, upkeepOf, atWar, buildSpec, attackProblem, combatKind, rangeOf, defenderAt, eraOf, cityHasWalls, cityMaxHp, scoreOf, sideOf, tileDistance, orderZones } from '../sim/index.js';
 import { estimateOdds } from './odds.js';
 
@@ -178,6 +178,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     get isFounder() { return isFounder; },
     get itemName() { return itemName; },
     startPlacement: (item, type) => startPlacement(item, type),
+    placesOnTile: (item) => item.kind === 'district' || (item.kind === 'wonder' && placesOnTile(ruleset, item.id)),
     get journals() { return journals; }, set journals(x) { journals = x; },
     get lastTouch() { return lastTouch; }, set lastTouch(x) { lastTouch = x; },
     get lastTree() { return lastTree; }, set lastTree(x) { lastTree = x; },
@@ -622,7 +623,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
 
   function refresh() {
     v = look();
-    mapView.setWorld({ map: v.map, fog: v.fog, units: v.units, cities: v.cities, camps: v.camps });
+    mapView.setWorld({ map: v.map, fog: v.fog, units: v.units, cities: v.cities, camps: v.camps, wonderTiles: v.wonderTiles ?? {} });
     // K7: a storm on the world on screen (Helghan, one turn in four) darkens and streaks the map.
     mapView.setStorm(Boolean(viewWorld && v.space?.worlds?.find((w) => w.id === viewWorld)?.storm));
     mapView.setHome(myCities().length ? myCities().map((c) => c.tile) : myUnits().map((u) => u.tile));
@@ -1007,20 +1008,26 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     const c = theCity();
     if (!c) return;
     const world = knownWorld(v);
-    const planned = (c.districts ?? []).find((d) => d.id === item.id && !d.built);
-    if (planned) { cityCmd({ type, item: { kind: 'district', id: item.id, tile: planned.tile } }); return; }
-    const tiles = validDistrictTiles(world, ruleset, c, item.id);
-    if (!tiles.length) { toast(tt('district.noTile')); return; }
+    const wonder = item.kind === 'wonder';
+    const plannedTile = wonder ? plannedWonderTile(world, c.id, item.id) : (c.districts ?? []).find((d) => d.id === item.id && !d.built)?.tile ?? null;
+    if (plannedTile !== null && plannedTile !== undefined) { cityCmd({ type, item: { kind: item.kind, id: item.id, tile: plannedTile } }); return; }
+    const tiles = wonder ? validWonderTiles(world, ruleset, c, item.id) : validDistrictTiles(world, ruleset, c, item.id);
+    if (!tiles.length) { toast(tt(wonder ? 'wonder.noTile' : 'district.noTile')); return; }
+    // D3: a wonder's tile gives no yields, so the numbers say what each tile would give up (least is best).
     const sites = tiles.map((t) => {
+      if (wonder) {
+        const lost = Object.values(tileYields(world, ruleset, t)).reduce((a, b) => a + b, 0);
+        return { tile: t, sum: -lost, label: lost ? `-${lost}` : '0' };
+      }
       const total = districtAdjacency(world, ruleset, c, item.id, t).total;
       const sum = Object.values(total).reduce((a, b) => a + b, 0);
       return { tile: t, sum, label: sum ? `+${sum}` : '0' };
     });
     const top = Math.max(...sites.map((x) => x.sum));
-    for (const x of sites) x.best = x.sum === top && top > 0;
-    placing = { city: c.id, id: item.id, type, tiles: new Set(tiles) };
+    for (const x of sites) x.best = x.sum === top && (wonder || top > 0);
+    placing = { city: c.id, id: item.id, kind: item.kind, type, tiles: new Set(tiles) };
     mapView.setDistrictSites(sites);
-    toast(tt('district.choose', { district: itemName(item) }));
+    toast(tt(wonder ? 'wonder.choose' : 'district.choose', { district: itemName(item) }));
     render();
   }
   function endPlacement() {
@@ -1169,7 +1176,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     if (placing) {
       const p = placing;
       endPlacement();
-      if (p.tiles.has(tile) && theCity()?.id === p.city) cityCmd({ type: p.type, item: { kind: 'district', id: p.id, tile } });
+      if (p.tiles.has(tile) && theCity()?.id === p.city) cityCmd({ type: p.type, item: { kind: p.kind ?? 'district', id: p.id, tile } });
       else render();
       return;
     }

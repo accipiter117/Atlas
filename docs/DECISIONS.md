@@ -591,3 +591,21 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **The computer values housing** at 2.5 a point when a city is near its cap and 0.4 otherwise
   (economy.housingNear and housingFar in data).
 
+## Districts D3: wonders on tiles (Nov 2026)
+- **One map of wonder tiles, state.wonderTiles** ({ tile: { id, city, built, cost } }), planned
+  and built, rather than a list per city: several civs may plan the same wonder at once, each on
+  its own tile, and freeing the losers' tiles is one pass over it.
+- **The placement preview shows what a tile gives up,** not a bonus: a wonder's tile yields
+  nothing, so the tile that loses least is marked best (the computer picks it too).
+- **Wonders can't be bought,** as before; placing one only locks its tile and cost.
+- **Rival cities only see wonder tiles they have explored** (their own plans always), so the map
+  gives nothing away.
+- **The computer builds few wonders** (none in a 120-turn small-map test, as before districts);
+  D7's balance pass looks at this.
+- **The New game and Mods screens now load when first opened,** like the game screen, which
+  brought the first page load back from 1,002 KB to 955 KB of its 1,000 KB budget and leaves
+  room for D4 to D7.
+- **G9's plate test accepts one case only:** a city on the map's last rows that no pan can clear
+  without hiding the selected unit (the camera gives up on purpose there); the rebuilt fixture
+  game happens to have one.
+

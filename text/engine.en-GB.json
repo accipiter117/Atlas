@@ -418,6 +418,8 @@
     "yield.gold": "gold",
     "yield.science": "science",
     "district.choose": "Choose a tile for the {district}: the numbers show what it earns there (gold is best). Escape cancels.",
+    "wonder.choose": "Choose a tile for {district}: it gives up that tile's yields for good (the number shows what it loses; gold is the least). Escape cancels.",
+    "wonder.noTile": "There is no tile where this wonder can go: check its placement rule in the Reference.",
     "city.housing": "Housing {housing} for {pop} people: room to grow.",
     "city.housingHalf": "Housing {housing} for {pop} people: growth is halved. Build housing to grow faster.",
     "city.housingQuarter": "Housing {housing} for {pop} people: growth is cut to a quarter. It needs more housing.",

@@ -369,4 +369,6 @@ Agreed with Matthew after a review of this plan against the code:
 - **D2 done**: src/sim/housing.js and src/sim/appeal.js, tuning.housing, appeal and builderEmbark,
   the Fishery and the Shipyard, housing in the city screen and the advice line, builder previews
   on water, improved-yield previews in the Y overlay.
+- **D3 done**: src/sim/wonderTiles.js, placement rules for the eight base wonders in data,
+  placing wonders on the map, the Theatre Square and appeal bonuses.
 

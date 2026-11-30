@@ -9,6 +9,7 @@
 //   building it gets its production back as gold.
 
 import { hasDistrict } from './districts.js';
+import { freeWonderTiles } from './wonderTiles.js';
 import { neighbourCache } from './map.js';
 import { buildingDef, hasBuilding } from './effects/index.js';
 import { canStand, createUnit, domainOf } from './units.js';
@@ -137,4 +138,6 @@ export function claimWonder(state, city, id, events) {
     owner.stocks.gold += refund;
     events.push({ type: 'wonderLost', wonder: id, city: other.id, faction: other.faction, gold: refund });
   }
+  // D3: every other planned tile for this wonder is freed.
+  freeWonderTiles(state, id);
 }
