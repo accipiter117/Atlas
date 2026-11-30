@@ -58,3 +58,5 @@ export { isMinor, minorsOf, protegesOf, giftInfluence, giftProblem } from './min
 export { goalsOf, goalProgress, goalTotal, conditionProgress, CONDITIONS } from './goals.js';
 export { canEmbark, isEmbarked } from './units.js';
 export { unificationOf, heartlandHeld } from './unification.js';
+// D1: districts (docs/DISTRICTS.md).
+export { districtDef, districtsOf, districtAt, districtTiles, hasDistrict, districtLimit, specialtyCount, placementProblem, districtProblem, validDistrictTiles, districtCost, districtAdjacency, bestDistrictTile, districtVersionOf } from './districts.js';

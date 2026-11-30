@@ -6,6 +6,7 @@
 // so the screen cannot show what your units and cities cannot see. Every
 // change goes through applyCommand.
 
+import { validDistrictTiles, districtAdjacency } from '../sim/index.js';
 import { createGame, applyCommand, view, findPath, currentFactionId, VISIBLE, UNEXPLORED, fingerprint, cityYields, itemCost, claimable, tilePrice, upkeepOf, atWar, buildSpec, attackProblem, combatKind, rangeOf, defenderAt, eraOf, cityHasWalls, cityMaxHp, scoreOf, sideOf, tileDistance, orderZones } from '../sim/index.js';
 import { estimateOdds } from './odds.js';
 
@@ -176,6 +177,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     get isCivilian() { return isCivilian; },
     get isFounder() { return isFounder; },
     get itemName() { return itemName; },
+    startPlacement: (item, type) => startPlacement(item, type),
     get journals() { return journals; }, set journals(x) { journals = x; },
     get lastTouch() { return lastTouch; }, set lastTouch(x) { lastTouch = x; },
     get lastTree() { return lastTree; }, set lastTree(x) { lastTree = x; },
@@ -484,7 +486,9 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   }
 
   const unitName = (u) => ruleset.text[ruleset.units[u.type]?.nameKey] ?? u.type;
-  const itemName = (item) => (item.kind === 'unit' ? ruleset.text[ruleset.units[item.id]?.nameKey] : ruleset.text[ruleset.buildings?.[item.id]?.nameKey]) ?? item.id;
+  const itemName = (item) => (item.kind === 'unit' ? ruleset.text[ruleset.units[item.id]?.nameKey]
+    : item.kind === 'district' ? ruleset.text[ruleset.districts?.[item.id]?.nameKey]
+      : ruleset.text[ruleset.buildings?.[item.id]?.nameKey ?? ruleset.wonders?.[item.id]?.nameKey]) ?? item.id;
   const myUnits = () => v.units.filter((u) => u.faction === human);
   const myCities = () => v.cities.filter((c) => c.faction === human);
   // Units in a theatre you delegated (K5) wait for your generals, not for you.
@@ -996,6 +1000,34 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     if (!u || u.moves <= 0 || u.goto !== null || u.activity !== 'none') select(null); else render();
   }
 
+  // D1 (docs/DISTRICTS.md): placing a district. Choosing one in the city screen lights up every
+  // valid tile with its adjacency (the best in gold); a tap on one places it. Escape cancels.
+  let placing = null;
+  function startPlacement(item, type) {
+    const c = theCity();
+    if (!c) return;
+    const world = knownWorld(v);
+    const planned = (c.districts ?? []).find((d) => d.id === item.id && !d.built);
+    if (planned) { cityCmd({ type, item: { kind: 'district', id: item.id, tile: planned.tile } }); return; }
+    const tiles = validDistrictTiles(world, ruleset, c, item.id);
+    if (!tiles.length) { toast(tt('district.noTile')); return; }
+    const sites = tiles.map((t) => {
+      const total = districtAdjacency(world, ruleset, c, item.id, t).total;
+      const sum = Object.values(total).reduce((a, b) => a + b, 0);
+      return { tile: t, sum, label: sum ? `+${sum}` : '0' };
+    });
+    const top = Math.max(...sites.map((x) => x.sum));
+    for (const x of sites) x.best = x.sum === top && top > 0;
+    placing = { city: c.id, id: item.id, type, tiles: new Set(tiles) };
+    mapView.setDistrictSites(sites);
+    toast(tt('district.choose', { district: itemName(item) }));
+    render();
+  }
+  function endPlacement() {
+    placing = null;
+    mapView.setDistrictSites(null);
+  }
+
   function cityCmd(cmd) {
     const c = theCity();
     if (!c) return null;
@@ -1128,6 +1160,13 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
       return;
     }
     closeMapMenu();
+    if (placing) {
+      const p = placing;
+      endPlacement();
+      if (p.tiles.has(tile) && theCity()?.id === p.city) cityCmd({ type: p.type, item: { kind: 'district', id: p.id, tile } });
+      else render();
+      return;
+    }
     if (selectedUnit() && combatKind(ruleset, selectedUnit()) !== 'none' && enemyAt(tile)) {
       // Mouse: a left click picks the enemy and keeps its odds (and Declare war, at peace) in the
       // panel; a right click attacks. Touch: the first tap shows the odds, the second attacks.
@@ -1379,6 +1418,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
       Escape: () => {
         hideTooltip();
         if (spaceTarget) { setSpaceTarget(null); return true; }
+        if (placing) { endPlacement(); render(); return true; }
         if (mapMenu) { closeMapMenu(); return true; }
         if (!panel.hidden) { panel.hidden = true; return true; }
         if (!overlay.hidden) { overlay.hidden = true; return true; }

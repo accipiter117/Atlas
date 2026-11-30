@@ -312,7 +312,7 @@ HARBOURS = {'Constantinople'}  # fed by the grain fleets
 setup_cities, setup_units = [], []
 for cid in N:
     for c in CITIES[cid]:
-        setup_cities.append(OD(civ=cid, name=c['name'], col=c['col'], row=c['row'], size=c['size'], **({'capital': True} if c.get('capital') else {}), buildings=(['walls', 'granary'] if c['size'] >= 4 else []) + (['harbour'] if c['name'] in HARBOURS else [])))
+        setup_cities.append(OD(civ=cid, name=c['name'], col=c['col'], row=c['row'], size=c['size'], **({'capital': True} if c.get('capital') else {}), buildings=(['walls', 'granary'] if c['size'] >= 4 else []) + (['harbour', 'lighthouse'] if c['name'] in HARBOURS else [])))
     where = {c['name']: c for c in CITIES[cid]}
     for city, utype in UNITS[cid]:
         setup_units.append(OD(civ=cid, type=utype, col=where[city]['col'], row=where[city]['row']))

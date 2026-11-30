@@ -53,6 +53,8 @@ test('the 1066 setup: real cities and capitals, armies, wars and alliances', () 
   assert.deepEqual(own('scotland'), ['Dumbarton', 'Edinburgh', 'Scone']);
   assert.deepEqual(own('england'), ['Lincoln', 'London', 'Rouen', 'Winchester', 'York'], 'England holds Normandy (Rouen)');
   assert.ok(cityNamed(s, 'Constantinople').originalCapital && cityNamed(s, 'Constantinople').pop === 8);
+  assert.ok(cityNamed(s, 'Constantinople').districts.some((d) => d.id === 'harbour' && d.built), 'D1: the great port starts with its Harbour district');
+  assert.ok(cityNamed(s, 'Constantinople').buildings.includes('lighthouse'));
   assert.ok(cityNamed(s, 'Baghdad').faction === civId(s, 'seljuks'));
   assert.equal(cityNamed(s, 'Jerusalem').faction, civId(s, 'fatimids'), 'Jerusalem starts Fatimid');
   assert.deepEqual(own('normans'), ['Melfi', 'Messina']);

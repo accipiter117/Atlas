@@ -16,6 +16,7 @@ import { growBorders, claimable, tilePrice, claimTile } from './borders.js';
 import { updateVisibility } from './visibility.js';
 import { neighbourCache } from './map.js';
 import { canStand } from './units.js';
+import { placeDistrict } from './districts.js';
 
 const refuse = (code, message) => ({ code, message });
 
@@ -33,6 +34,7 @@ function ownCity(state, cmd) {
 }
 
 function validItem(item) {
+  if (item?.kind === 'district') return typeof item.id === 'string' && (item.tile === undefined || Number.isInteger(item.tile));
   return item && ['unit', 'building', 'wonder'].includes(item.kind) && typeof item.id === 'string';
 }
 
@@ -66,13 +68,21 @@ export const setProduction = {
     if (!validItem(cmd.item) || !canBuild(state, ruleset, city, cmd.item)) return refuse('cannotBuild', 'This city cannot build that');
     return null;
   },
-  apply(state, cmd) {
+  apply(state, cmd, events, ruleset) {
     const city = state.cities[cmd.city];
     const head = city.queue[0];
     // Production carries over to the new choice.
-    if (!head || head.kind !== cmd.item.kind || head.id !== cmd.item.id) city.queue = [{ kind: cmd.item.kind, id: cmd.item.id }, ...city.queue.slice(1)];
+    if (!head || head.kind !== cmd.item.kind || head.id !== cmd.item.id) city.queue = [queuedItem(state, ruleset, city, cmd.item), ...city.queue.slice(1)];
   },
 };
+
+/** The queue entry for an item; placing a district (D1) commits its tile and locks its cost. */
+function queuedItem(state, ruleset, city, item) {
+  if (item.kind !== 'district') return { kind: item.kind, id: item.id };
+  const planned = (city.districts ?? []).find((d) => d.id === item.id && !d.built);
+  const entry = planned ?? placeDistrict(state, ruleset, city, item.id, item.tile);
+  return { kind: 'district', id: item.id, tile: entry.tile };
+}
 
 export const queueProduction = {
   validate(state, cmd, ruleset) {
@@ -82,8 +92,9 @@ export const queueProduction = {
     if (city.queue.length >= (ruleset.tuning?.cities?.queueLength ?? 8)) return refuse('queueFull', 'The queue is full');
     return null;
   },
-  apply(state, cmd) {
-    state.cities[cmd.city].queue.push({ kind: cmd.item.kind, id: cmd.item.id });
+  apply(state, cmd, events, ruleset) {
+    const city = state.cities[cmd.city];
+    city.queue.push(queuedItem(state, ruleset, city, cmd.item));
   },
 };
 

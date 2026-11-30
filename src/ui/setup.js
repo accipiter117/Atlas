@@ -272,7 +272,7 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
     const f = ruleset.factions[civ];
     const leader = ruleset.leaders?.[f.leaders?.[0]];
     const src = portrait(civ);
-    const uniques = [...(f.uniqueUnits ?? []).map((id) => say(ruleset.units[id]?.nameKey, id)), ...(f.uniqueBuildings ?? []).map((id) => say(ruleset.buildings?.[id]?.nameKey, id))];
+    const uniques = [...(f.uniqueUnits ?? []).map((id) => say(ruleset.units[id]?.nameKey, id)), ...(f.uniqueDistricts ?? []).map((id) => say(ruleset.districts?.[id]?.nameKey, id)), ...(f.uniqueBuildings ?? []).map((id) => say(ruleset.buildings?.[id]?.nameKey, id))];
     // H4: the civ's period goals, with their points.
     const goals = Object.values(ruleset.goals ?? {}).filter((g) => g.civ === civ);
     return el(doc, 'button', { type: 'button', class: `roster-card${cfg.faction === civ ? ' on' : ''}`, dataset: { civ }, 'aria-pressed': String(cfg.faction === civ), style: `--faction:${f.colours.primary}`,
@@ -367,7 +367,7 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   function summaryCard() {
     const f = cfg.faction ? ruleset.factions[cfg.faction] : null;
     const leader = f ? ruleset.leaders?.[f.leaders?.[0]] : null;
-    const uniques = f ? [...(f.uniqueUnits ?? []).map((id) => say(ruleset.units[id]?.nameKey, id)), ...(f.uniqueBuildings ?? []).map((id) => say(ruleset.buildings?.[id]?.nameKey, id))] : [];
+    const uniques = f ? [...(f.uniqueUnits ?? []).map((id) => say(ruleset.units[id]?.nameKey, id)), ...(f.uniqueDistricts ?? []).map((id) => say(ruleset.districts?.[id]?.nameKey, id)), ...(f.uniqueBuildings ?? []).map((id) => say(ruleset.buildings?.[id]?.nameKey, id))] : [];
     const src = f ? portrait(cfg.faction) : null;
     const sizeName = say(ruleset.mapSizes?.[cfg.map.size]?.nameKey, cfg.map.size ?? '');
     const typeName = scenarios.length ? say(ruleset.scenarios[cfg.scenario]?.nameKey, cfg.scenario) : mapPresets.length ? say(ruleset.mapPresets[cfg.map.preset]?.nameKey, cfg.map.preset) : say(ruleset.mapTypes?.[cfg.map.type]?.nameKey, cfg.map.type);

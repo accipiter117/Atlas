@@ -8,6 +8,7 @@
 // - Wonders are one per world. When someone finishes one, every other city
 //   building it gets its production back as gold.
 
+import { hasDistrict } from './districts.js';
 import { neighbourCache } from './map.js';
 import { buildingDef, hasBuilding } from './effects/index.js';
 import { canStand, createUnit, domainOf } from './units.js';
@@ -52,6 +53,8 @@ export function buildingProblem(state, ruleset, city, id, kind) {
   for (const p of req.projects ?? []) if (!(state.projects?.[city.faction] ?? []).includes(p)) return 'needsProject';
   if (req.nearTerrain && !nearTerrain(state, ruleset, city, req.nearTerrain)) return 'needsTerrain';
   if (req.river && state.map.river[city.tile] === 0) return 'needsRiver';
+  // D1: a building in a district needs that district built in the city.
+  if (def.district && def.district !== 'city_centre' && ruleset.districts?.[def.district] && !hasDistrict(ruleset, city, def.district)) return 'needsDistrict';
   return null;
 }
 

@@ -65,6 +65,9 @@ test('a faction with no cities and no settler is knocked out; the last one stand
 test('science: the third project wins; two are not enough', () => {
   let s = twoCapitals();
   const city = cityOf(s, 'f0');
+  // D1: the projects are built in a Campus.
+  assert.equal(buildingProblem(s, ruleset, city, 'great_observatory', 'wonder'), 'needsDistrict');
+  for (const c of [city, cityOf(s, 'f1')]) s.cities[c.id].districts = [{ id: 'campus', tile: c.tile + 1, built: true, cost: 54 }];
   // Voyage Beyond needs the other two first.
   assert.equal(buildingProblem(s, ruleset, city, 'voyage_beyond', 'wonder'), 'needsProject');
   for (const p of ['great_observatory', 'atlas_of_the_world']) {

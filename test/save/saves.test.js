@@ -6,8 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ruleset } from '../sim/fixtures.js';
 import { aiGame } from '../ai/harness.js';
-import { fingerprint, applyCommand, currentFactionId, view, COMMANDS } from '../../src/sim/index.js';
-import { createAi, runAiTurn } from '../../src/ai/index.js';
+import { fingerprint, COMMANDS } from '../../src/sim/index.js';
 import {
   createSave, saveToSlot, loadSave, autosave, listSaves, latestSave, deleteSave, exportCode, importCode,
   memoryStorage, SaveTooBigError, modCheck, replay, readSave, packSave,
@@ -95,24 +94,9 @@ test('saves from a newer Atlas, or not saves at all, are refused clearly', () =>
   assert.throws(() => upgrade({ saveVersion: CURRENT_SAVE_VERSION + 1 }), /newer version/);
 });
 
-test('migration fixture v1: loads, upgrades and plays one more full round', () => {
+test('a save from before districts (version 1) is refused with a clear message (new games only, D1)', () => {
   const fixture = JSON.parse(readFileSync(new URL('./fixtures/v1.json', import.meta.url), 'utf8'));
-  const save = readSave(fixture);
-  assert.equal(save.saveVersion, CURRENT_SAVE_VERSION);
-  let state = save.snapshot.state;
-  const startTurn = state.turn;
-  const ais = Object.fromEntries(state.factions.map((f) => [f.id, createAi(ruleset, f.id)]));
-  for (let seat = 0; seat < state.factions.length; seat += 1) {
-    const me = currentFactionId(state);
-    runAiTurn(ais[me], () => view(state, me, ruleset), (cmd) => {
-      const res = applyCommand(state, cmd, ruleset);
-      if (res.ok) state = res.state;
-      return res;
-    });
-    assert.deepEqual(ais[me].refusals, []);
-    if (currentFactionId(state) === me) state = applyCommand(state, { type: 'endTurn', faction: me }, ruleset).state;
-  }
-  assert.equal(state.turn, startTurn + 1);
+  assert.throws(() => readSave(fixture), /before districts/);
 });
 
 test('save size of a typical game is small (the 330-turn budget runs in tools/check-size.mjs)', async () => {

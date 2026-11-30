@@ -6,6 +6,7 @@
 // fight their own battles, wait in state.pendingBattle for the battle screen to
 // send back resolveBattle (or autoResolveBattle).
 
+import { assignCitizens } from './cities.js';
 import { currentFactionId } from './queries.js';
 import { createRng } from '../core/rng.js';
 import { autoModule, validateResult } from '../battles/index.js';
@@ -154,6 +155,8 @@ export const captureChoice = {
     if (cmd.choice === 'keep') {
       city.pop = Math.max(1, Math.floor(city.pop * (1 - (ruleset.tuning?.cities?.captureLoss ?? 0.5))));
       city.razing = false;
+      // Fewer citizens now: put them back to work (it used to wait for the next turn).
+      assignCitizens(state, ruleset, city);
     } else {
       city.razing = true;
     }

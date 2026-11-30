@@ -6,7 +6,7 @@
 
 import { wantedTraders } from './trade.js';
 import { wantsSpy } from './espionage.js';
-import { buildOptions, itemCost, cityYields, adjacencyBonus, buildingDef } from '../../sim/index.js';
+import { buildOptions, itemCost, cityYields, adjacencyBonus, buildingDef, districtAdjacency } from '../../sim/index.js';
 import { categoryWeight, weightsOf, dist } from '../evaluate.js';
 
 export function rankProduction(world, view, ruleset, memory, city, ctx) {
@@ -83,6 +83,22 @@ export function rankProduction(world, view, ruleset, memory, city, ctx) {
       } else {
         continue;
       }
+    } else if (item.kind === 'district') {
+      // D1 (simple AI until D7's city plans): a district is worth its adjacency on its best tile
+      // plus part of the best building it opens up; specialty districts weigh a little more early.
+      const adj = districtAdjacency(world, ruleset, city, item.id, item.tile).total;
+      for (const [y, n] of Object.entries(adj)) value += n * categoryWeight(ruleset, view, memory, y);
+      let opens = 0;
+      for (const b of Object.values(ruleset.buildings ?? {})) {
+        if (b.district !== item.id && b.district !== ruleset.districts[item.id]?.replaces) continue;
+        let v = 0;
+        for (const [y, n] of Object.entries(b.yields ?? {})) v += n * categoryWeight(ruleset, view, memory, y);
+        v += (b.amenities ?? 0) * 0.8 + (b.effects?.length ?? 0) * 1.2;
+        opens = Math.max(opens, v);
+      }
+      value += opens * (w.districtOpens ?? 0.6) + (ruleset.districts[item.id]?.effects?.length ?? 0) * 1.5 + (ruleset.districts[item.id]?.amenities ?? 0) * 0.8;
+      reasonKey = 'ai.reason.district';
+      if (value <= 0) continue;
     } else {
       const def = buildingDef(ruleset, item.id);
       const amen = ctx.unhappy(city) ? 3 : 0.8;

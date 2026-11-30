@@ -12,6 +12,8 @@ const adjacency = list(obj({
 
 const buildingFields = {
   era: ref('eras'),
+  // Districts (D1): the district that holds it; left out, the city centre.
+  district: ref('districts', { cascade: 'clear' }),
   cost: req(int(1, 5000)),
   upkeep: int(0, 50),
   requires: obj({
@@ -92,4 +94,33 @@ export const improvements = entryType('improvements', {
     sight: int(0, 8),
     deploy: bool(),
   }),
+});
+
+// Districts (docs/DISTRICTS.md, src/sim/districts.js): placed on a tile, earn adjacency, hold buildings.
+const fromTile = obj({
+  terrain: ref('terrain'), feature: ref('features'), resource: ref('resources'), improvement: ref('improvements'),
+  resourceClass: oneOf(['bonus', 'luxury', 'strategic']), district: str(), anyDistrict: bool(), river: bool(), wonder: bool(), seaResource: bool(),
+});
+export const districts = entryType('districts', {
+  era: ref('eras'),
+  descriptionKey: key(),
+  kind: oneOf(['specialty', 'exempt', 'empire', 'centre']),
+  cost: int(0, 5000),
+  requires: obj({ tech: ref('techs'), civic: ref('civics'), faction: ref('factions') }),
+  replaces: ref('districts', { cascade: 'clear' }),
+  placement: obj({ water: bool(), nextToCentre: bool(), notNextToCentre: bool(), nextToAny: list(oneOf(['river', 'lake', 'oasis', 'mountain'])), hills: bool(), flat: bool() }),
+  adjacency: list(obj({ yield: req(oneOf(YIELDS)), amount: req(num(-10, 10)), per: int(1, 10), from: req(fromTile) })),
+  boostAdjacent: num(0, 10),
+  yields: yields(),
+  effects: effects(),
+  housing: num(0, 20),
+  amenities: int(0, 20),
+  defence: int(0, 200),
+  rangedStrength: int(0, 200),
+  appeal: int(-5, 5),
+  // Great Person points, stored for when great people arrive (they do nothing yet).
+  greatPeople: map(str(), int(0, 10)),
+  // Stored for a later era a ruleset hasn't reached (docs/DISTRICTS.md 2.3): never buildable.
+  inactive: bool(),
+  icon: str(),
 });

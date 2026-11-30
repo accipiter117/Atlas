@@ -1,5 +1,21 @@
 # Changelog
 
+## Districts D1: districts in the engine
+
+What you can try (on your laptop, no Developer mode needed; old saves can't be continued, so start a new game):
+- **Cities place districts.** Open a city: once you know the tech, a Campus, Holy Site, Encampment, Commercial Hub, Harbour, Theatre Square, Entertainment Complex, Industrial Zone, Government Plaza, Preserve or Aqueduct appears in the build list with what it would earn on its best tile.
+- **Pick the tile.** Choosing a district lights up every tile it can go on, each with its adjacency (the best in gold); click one to place it. Its tile is committed and its cost locked, so placing early and building later pays. Escape cancels.
+- **Adjacency.** A Campus earns +1 science per Mountain next to it, a Commercial Hub +2 gold on a river, a Harbour +2 gold next to the city centre, an Industrial Zone +2 production next to an Aqueduct, and every district +0.5 for each district beside it (rounded down). A Government Plaza gives +1 to the districts around it.
+- **Buildings live in their districts.** A Library needs a Campus, a Market a Commercial Hub, a Temple a Holy Site, a Workshop an Industrial Zone; the palace, monument, granary, water mill and walls stay in the city centre.
+- **How many.** One specialty district at size 1, two at 4, three at 7 and one more every 3 citizens; each type once per city; the Aqueduct doesn't count; the Government Plaza is once per empire.
+- **Cost.** Districts get dearer as you research (up to 5x by the end of the tree, measured within a theatre's own eras), with 40% off a type you have built fewer of than your average.
+- **Rome's Bath and Carthage's Cothon** are unique districts now (half cost, no tech needed).
+- **The science victory's three projects** are built in a Campus.
+- **The computer** places each district on its best tile and builds inside it (better city plans come in D7).
+- **Historical setups** start with the districts their buildings need: Constantinople has its Harbour and Lighthouse.
+- Saves from before districts are refused with a clear message (you chose new games only).
+- Tests: test/sim/districts.test.js, test/smoke/districts.spec.js.
+
 ## Playtest refinement: send units into the fog of war
 
 - **Move into unexplored ground.** With a unit selected, right-click (or tap twice on a touch screen) any hex, explored or not. If there is no way through land you know, the game plans a route through the fog, guessing unexplored hexes as open ground, and the unit sets off.

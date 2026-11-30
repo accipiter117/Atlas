@@ -16,6 +16,7 @@
 //
 // All numbers live in tuning.minors.
 
+import { grantStartBuildings } from './districts.js';
 import { currentFactionId } from './queries.js';
 import { atWar, pairKey } from './diplomacy.js';
 import { theatreOf } from './theatre.js';
@@ -83,7 +84,8 @@ export function placeMinors(state, ruleset, deps) {
       for (let i = 0; i < state.owner.length; i += 1) {
         if (state.owner[i] === null && hexesApart(state.map, tile, i) <= radius) { state.owner[i] = city.id; city.tilesClaimed += 1; }
       }
-      for (const b of c.buildings ?? []) if (ruleset.buildings?.[b] && !city.buildings.includes(b)) city.buildings.push(b);
+      // D1: buildings in districts bring their district (placed on its best tile).
+      grantStartBuildings(state, ruleset, city, c.buildings);
       if (c.size) { city.pop = c.size; deps.assignCitizens(state, ruleset, city); }
       capital ??= city;
     }

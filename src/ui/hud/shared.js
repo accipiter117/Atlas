@@ -1,7 +1,7 @@
 // Small helpers shared by the game screen and its HUD and screen modules
 // (split out of src/ui/game.js, graphics overhaul G1).
 
-import { worldFromView, cityYields, buildOptions, itemCost, buildingDef, adjacencyBonus, UNEXPLORED } from '../../sim/index.js';
+import { worldFromView, cityYields, buildOptions, itemCost, buildingDef, adjacencyBonus, UNEXPLORED, districtAdjacency } from '../../sim/index.js';
 
 export function el(doc, tag, props = {}, ...children) {
   const node = doc.createElement(tag);
@@ -42,7 +42,15 @@ export function rankOptions(v, ruleset, city, tt) {
     const turns = Math.max(1, Math.ceil((itemCost(ruleset, item, world, city) - (city.queue[0]?.id === item.id ? city.progress : 0)) / prod));
     let score = 1;
     let reason;
-    if (item.kind === 'building' || item.kind === 'wonder') {
+    if (item.kind === 'district') {
+      // D1: what the district gives on its best tile, and what it opens up.
+      const def = ruleset.districts[item.id];
+      const total = districtAdjacency(world, ruleset, city, item.id, item.tile).total;
+      const parts = Object.entries(total).map(([y, n]) => tt('district.reasonYield', { n, yield: tt(`yield.${y}`) }));
+      const planned = (city.districts ?? []).some((d) => d.id === item.id && !d.built);
+      reason = planned ? tt('district.reasonPlanned') : parts.length ? tt('district.reasonBest', { list: parts.join(', ') }) : (ruleset.text[def.descriptionKey] ?? '');
+      score = 2.2 + Object.values(total).reduce((a, b) => a + b, 0) * 0.6 + (planned ? 1 : 0);
+    } else if (item.kind === 'building' || item.kind === 'wonder') {
       const def = buildingDef(ruleset, item.id);
       reason = ruleset.text[def.descriptionKey] ?? tt('prod.reason.building', { city: city.name });
       if (item.kind === 'wonder') reason = tt('prod.reason.wonder', { text: reason });

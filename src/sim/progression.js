@@ -127,7 +127,7 @@ export function applyBoosts(state, ruleset, events, tree = 'techs') {
     const bump = (key) => { c[key] = (c[key] ?? 0) + 1; };
     if (e.type === 'improvementBuilt') bump(`improvementBuilt:${e.improvement}`);
     if (e.type === 'unitBuilt') bump(`unitBuilt:${e.unitType}`);
-    if (e.type === 'buildingBuilt' || e.type === 'wonderCompleted') bump(`buildingBuilt:${e.building}`);
+    if (e.type === 'buildingBuilt' || e.type === 'wonderCompleted' || e.type === 'districtBuilt') bump(`buildingBuilt:${e.building}`);
     if (e.type === 'cityFounded') bump('citiesFounded');
     if (e.type === 'unitKilled') bump('unitKilled');
   }

@@ -109,10 +109,11 @@ test('freeBuilding: Rome\'s new cities start with a monument', () => {
 
 test('freeUnit: a building can grant units when built', () => {
   const rules = rulesWith([]);
-  rules.buildings.barracks.effects = [{ effect: 'freeUnit', unit: 'warrior', count: 1 }];
+  // The monument sits in the city centre (D1: the barracks needs an Encampment now).
+  rules.buildings.monument.effects = [{ effect: 'freeUnit', unit: 'warrior', count: 1 }];
   let { s, city } = cityGame(rules);
   s.factions[0].stocks.gold = 1000;
-  s = play(s, { type: 'setProduction', faction: 'f0', city: city.id, item: { kind: 'building', id: 'barracks' } }, rules).state;
+  s = play(s, { type: 'setProduction', faction: 'f0', city: city.id, item: { kind: 'building', id: 'monument' } }, rules).state;
   const r = play(s, { type: 'buyItem', faction: 'f0', city: city.id }, rules);
   assert.ok(r.events.some((e) => e.type === 'unitBuilt' && e.unitType === 'warrior' && e.free));
 });

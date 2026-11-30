@@ -5,6 +5,7 @@
 //
 // A ruleset has at most one theatre (one theatre mod per match).
 
+import { grantStartBuildings } from './districts.js';
 import { tileHex } from './map.js';
 import { canStand } from './units.js';
 
@@ -75,7 +76,8 @@ export function setUpHistory(state, ruleset, deps) {
     for (let i = 0; i < state.owner.length; i += 1) {
       if (state.owner[i] === null && hexesApart(state.map, city.tile, i) <= radius) { state.owner[i] = city.id; city.tilesClaimed += 1; }
     }
-    for (const b of c.buildings ?? []) if (ruleset.buildings?.[b] && !city.buildings.includes(b)) city.buildings.push(b);
+    // D1: buildings in districts bring their district (placed on its best tile).
+    grantStartBuildings(state, ruleset, city, c.buildings);
     if (c.size) { city.pop = c.size; deps.assignCitizens(state, ruleset, city); }
     f.foundedCapital = true;
   }

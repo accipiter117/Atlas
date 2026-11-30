@@ -14,6 +14,7 @@ export function costTargetMatches(target, item, ruleset) {
   }
   if (item.kind === 'building') return target === 'buildings' || ruleset.buildings?.[item.id]?.replaces === target;
   if (item.kind === 'wonder') return target === 'wonders';
+  if (item.kind === 'district') return target === 'districts' || ruleset.districts?.[item.id]?.replaces === target;
   return false;
 }
 

@@ -545,3 +545,28 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **The computer does not use it yet.** Its explorers already pick explored targets on the edge
   of the fog; changing that is an AI change and would need its own test against control.
 
+## Districts D1: the engine (Nov 2026)
+- **Districts are a fourth kind of production item** ({ kind: 'district', id, tile }). Choosing
+  one places it: city.districts gets { id, tile, built: false, cost } with the cost locked, as in
+  Civ VI, and the tile is cleared of woods, jungle, marsh, bonus resources and improvements. The
+  plan stays if it leaves the queue, so it can be finished later at the locked cost.
+- **District tiles are not worked,** planned or built, so every district has a real price in
+  land as well as production.
+- **Fog and hidden resources do not leak.** Only resources a faction can see, and only rival
+  city centres it has found, block a placement. Otherwise the computer (which plans from its
+  own view) and the rules would disagree, and its orders would be refused.
+- **Minor bonuses add up and are floored per yield,** which gives Civ VI's rule (two adjacent
+  districts +1, one nothing) without special cases.
+- **The Harbour building's food moves to the Lighthouse,** as in Civ VI. Constantinople starts
+  with both, so it still feeds itself.
+- **The computer's choice (until D7):** a district is worth its adjacency on its best tile plus
+  0.6 of the best building it opens (ai weights economy.districtOpens). Over 100 turns on a small
+  map it placed districts in most cities with no refused orders. Like the old AI, it still
+  builds few buildings on a small map in the first 100 turns, preferring settlers and armies;
+  D7 balances this.
+- **Encampment defence, pillage and the remaining districts** wait for D4, as the plan's phase
+  list puts them.
+- **A kept captured city puts its citizens back to work at once.** It used to keep working its
+  old number of tiles until its next turn (a bug the district games uncovered). The three
+  turn-120 fixture games were rebuilt for D1 and their replay digests updated.
+

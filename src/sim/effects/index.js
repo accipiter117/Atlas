@@ -103,6 +103,11 @@ export function effectsFor(state, ruleset, factionId) {
     for (const b of city.buildings ?? []) {
       for (const e of buildingDef(ruleset, b)?.effects ?? []) out.push({ ...e, scope: e.scope ?? 'thisCity', source: { kind: 'building', id: b, city: city.id } });
     }
+    // D1: a built district's effects reach its city, as a building's do.
+    for (const d of city.districts ?? []) {
+      if (!d.built) continue;
+      for (const e of ruleset.districts?.[d.id]?.effects ?? []) out.push({ ...e, scope: e.scope ?? 'thisCity', source: { kind: 'district', id: d.id, city: city.id } });
+    }
     for (const e of city.timed ?? []) out.push({ ...e, scope: 'thisCity', source: { kind: 'timed', id: e.effect, city: city.id } });
   }
   // K4b: the side's war support (industry when high; dearer units and slower growth when low).

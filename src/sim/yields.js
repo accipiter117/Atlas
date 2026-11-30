@@ -9,6 +9,7 @@
 //      yieldPercent and cityYieldPercent effects and the city's amenities
 // Every effect goes through the registry in src/sim/effects.
 
+import { districtYieldSources } from './districts.js';
 import { cityTradeYields } from './trade.js';
 import { effectsFor, yieldHook, buildingDef } from './effects/index.js';
 import { adjacencyBonus } from './buildings.js';
@@ -82,6 +83,8 @@ export function cityYields(state, ruleset, city, effects = effectsFor(state, rul
       if (a.amount) sources.push({ step: 2, kind: 'adjacency', id: b, count: a.count, yields: { ...zero(), [a.yield]: a.amount } });
     }
   }
+  // D1: built districts' own yields and their adjacency.
+  for (const d of districtYieldSources(state, ruleset, city)) sources.push({ step: 2, ...d, yields: add(zero(), d.yields) });
   const perSpecialist = ruleset.tuning?.specialists?.yield ?? 2;
   for (const [y, n] of Object.entries(city.specialists ?? {})) {
     if (n > 0) sources.push({ step: 2, kind: 'specialists', count: n, yields: { ...zero(), [y]: n * perSpecialist } });

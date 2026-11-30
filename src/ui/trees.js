@@ -64,7 +64,7 @@ export function renderTrees(doc, host, { world, view, ruleset, text, tree = 'tec
       const boosted = r.boosted.includes(item.id);
       const u = item.unlocks ?? {};
       const unlocks = [...(u.units ?? []).map((x) => say('units', x)), ...(u.buildings ?? []).map((x) => say('buildings', x)),
-        ...(u.wonders ?? []).map((x) => say('wonders', x)), ...(u.improvements ?? []).map((x) => say('improvements', x)),
+        ...(u.wonders ?? []).map((x) => say('wonders', x)), ...(u.districts ?? []).map((x) => say('districts', x)), ...(u.improvements ?? []).map((x) => say('improvements', x)),
         ...(u.governments ?? []).map((x) => say('governments', x)), ...(u.policies ?? []).map((x) => say('policies', x))].filter(Boolean);
       const boost = item.boost ? (r.boosted.includes(item.id) ? tt('tree.boosted') : tt('tree.boost', { text: ruleset.text[item.boost.textKey] ?? '' })) : null;
       const progress = known ? 1 : Math.min(1, (r.progress[item.id] ?? 0) / costOf(world, ruleset, item.id, tree));

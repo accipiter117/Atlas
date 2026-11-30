@@ -21,7 +21,7 @@ export function factionCard(doc, ruleset, text, civId, { onPick, portrait = null
   const leader = ruleset.leaders[f.leaders[0]];
   const say = (key) => text[key] ?? key;
   const uu = ruleset.units[f.uniqueUnits?.[0]];
-  const ub = ruleset.buildings[f.uniqueBuildings?.[0]];
+  const ub = ruleset.districts?.[f.uniqueDistricts?.[0]] ?? ruleset.buildings[f.uniqueBuildings?.[0]];
   const name = say(f.nameKey);
   const card = el(doc, 'article', { class: 'faction-card', dataset: { faction: civId }, style: `--faction:${f.colours.primary};--faction2:${f.colours.secondary}` },
     el(doc, 'header', {},

@@ -25,6 +25,7 @@
     "units.json",
     "promotions.json",
     "wonders.json",
+    "districts.json",
     "buildings.json",
     "improvements.json",
     "cityNames.json",

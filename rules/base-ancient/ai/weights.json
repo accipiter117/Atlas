@@ -16,7 +16,7 @@
     {"id": "strategy", "planner": "strategy", "weights": {"progress": 40, "feasibility": 25, "bias": 30, "trait": 10, "rival": 20, "switchMargin": 15, "everyTurns": 10}},
     {"id": "expansion", "planner": "expansion", "weights": {"targetCities": 8, "maxSettleDistance": 12, "siteRadius": 2, "freshWater": 4, "coast": 1.5, "luxury": 3, "capitalDistance": 0.6, "rescanEvery": 5, "earlyCities": 3, "earlyBoost": 3, "wonderFromTurn": 30}},
     {"id": "military", "planner": "military", "weights": {"scoutsExplore": 1, "defendersPerCity": 1, "threatRange": 4, "threatUrgency": 3, "armyPerCityAtWar": 2, "warCheckEvery": 5, "maxWars": 2, "capitalTargetPull": 6, "warnBeforeWar": 3, "minTurnForWar": 30, "musterUnits": 4, "musterDistance": 3, "musterPaths": ["conquest"]}},
-    {"id": "economy", "planner": "economy", "weights": {"wakeCivilians": 0, "builderPerCities": 1.5, "maxBuilders": 4, "warriorFirst": 1, "goldReserve": 60, "reconsiderEvery": 5}},
+    {"id": "economy", "planner": "economy", "weights": {"wakeCivilians": 0, "builderPerCities": 1.5, "maxBuilders": 4, "warriorFirst": 1, "goldReserve": 60, "reconsiderEvery": 5, "districtOpens": 0.6}},
     {"id": "minors", "planner": "minors", "weights": {"courtEvery": 3, "routeValue": 4, "keepMargin": 10, "warNeed": 2, "giftReserve": 80, "maxGift": 120, "protectStrength": 1.0, "typeValue": {"maritime": 1.0, "mercantile": 1.2, "militaristic": 1.0, "cultural": 0.9, "religious": 0.7}}},
     {"id": "goals", "planner": "goals", "weights": {"warPull": 2, "cityPull": 10, "categoryBoost": 2, "extraTraders": 2, "siteRegion": 6}},
     {"id": "events", "planner": "events", "weights": {"percentBase": 8, "growthBase": 3, "costBase": 6, "amenity": 1.5, "citizen": 25, "unit": 20}}

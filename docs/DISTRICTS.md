@@ -359,3 +359,11 @@ Agreed with Matthew after a review of this plan against the code:
 - Killzone bases: districts can't go on a tile with a war work (trench, bunker and so on).
 - Theatre and Witcher buildings without a district field stay in the city centre until their
   phase (D4, D5) moves them, so every ruleset stays playable in between.
+
+## Progress
+
+- **D1 done** (30 November 2026): src/sim/districts.js, base-ancient's districts in
+  rules/base-ancient/districts.json (written by tools/gen/base-ancient-districts.py), buildings
+  moved into districts, placement mode on the map, a simple computer, setups that bring their
+  districts.
+

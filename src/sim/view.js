@@ -108,7 +108,7 @@ export function view(state, factionId, ruleset = null, opts = {}) {
   out.cities = [];
   for (const c of Object.values(state.cities ?? {})) {
     if (c.faction === factionId) out.cities.push(JSON.parse(JSON.stringify(c)));
-    else if (fog[c.tile] !== UNEXPLORED) out.cities.push({ id: c.id, name: c.name, faction: c.faction, tile: c.tile, pop: c.pop, capital: c.capital, hp: c.hp, buildings: c.buildings.slice(), originalCapital: c.originalCapital, foundedBy: c.foundedBy, followers: { ...(c.followers ?? {}) } });
+    else if (fog[c.tile] !== UNEXPLORED) out.cities.push({ id: c.id, name: c.name, faction: c.faction, tile: c.tile, pop: c.pop, capital: c.capital, hp: c.hp, buildings: c.buildings.slice(), originalCapital: c.originalCapital, foundedBy: c.foundedBy, districts: (c.districts ?? []).map((d) => ({ id: d.id, tile: d.tile, built: d.built })), followers: { ...(c.followers ?? {}) } });
   }
   const mine = state.factions.find((f) => f.id === factionId);
   out.stocks = mine.stocks ? { ...mine.stocks } : null;

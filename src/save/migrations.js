@@ -4,10 +4,14 @@
 // fixture test (test/save/fixtures/v<n>.json) that loads an old save, upgrades
 // it and plays one more turn, so nobody loses a game to an update.
 
-export const CURRENT_SAVE_VERSION = 1;
+export const CURRENT_SAVE_VERSION = 2;
 
 /** One function per step: MIGRATIONS[1] turns a version 1 save into version 2, and so on. */
-export const MIGRATIONS = Object.freeze({});
+export const MIGRATIONS = Object.freeze({
+  // Districts (docs/DISTRICTS.md, D1): Matthew chose new games only, so a save from before
+  // districts is refused with a clear message instead of upgraded.
+  1: () => { throw new Error('This save is from before districts and cannot be continued. Please start a new game.'); },
+});
 
 export function upgrade(save) {
   if (!Number.isInteger(save?.saveVersion)) throw new Error('Save has no saveVersion');

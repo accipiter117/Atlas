@@ -528,6 +528,21 @@
       },
       "minGap": 10,
       "defaultTurns": 10
+    },
+    "districts": {
+      "radius": 3,
+      "limit": {
+        "base": 1,
+        "every": 3
+      },
+      "costScale": 4,
+      "discount": 0.4,
+      "empireDiscount": 0.25,
+      "clears": [
+        "forest",
+        "jungle",
+        "marsh"
+      ]
     }
   }
 }

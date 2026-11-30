@@ -57,7 +57,7 @@ test('there is a schema for every content type in section 4.1 (plus difficulty.j
   const planned = ['terrain', 'features', 'resources', 'mapSizes', 'mapTypes', 'units', 'unitClasses', 'promotions',
     'buildings', 'wonders', 'improvements', 'techs', 'civics', 'eras', 'governments', 'policies', 'beliefs', 'religions',
     'trade', 'espionage', 'diplomacy', 'factions', 'leaders', 'cityNames', 'events', 'victories', 'aiPersonalities', 'aiWeights',
-    'focuses', 'advice', 'tuning', 'text', 'skin', 'difficulty', 'sites', 'mapPresets', 'worlds', 'lanes', 'scenarios', 'theatres', 'minors', 'minorTypes', 'goals'];
+    'focuses', 'advice', 'tuning', 'text', 'skin', 'difficulty', 'sites', 'mapPresets', 'worlds', 'lanes', 'scenarios', 'theatres', 'minors', 'minorTypes', 'goals', 'districts'];
   assert.deepEqual([...CONTENT_TYPES].sort(), [...planned].sort());
   assert.equal(Object.keys(EFFECTS).length, 29);
   assert.equal(effectSchema('buildCharge'), null);

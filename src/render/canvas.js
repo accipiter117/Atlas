@@ -9,7 +9,7 @@ import { loadIconAtlas, drawIcon } from './art/icons.js';
 import { pixelToHex } from '../core/hex.js';
 import { createTerrainLayer } from './layers/terrain.js';
 import { createUnitsLayer } from './layers/units.js';
-import { drawGrid, drawMarkers, drawPath, drawTileOutline, drawFront, drawResources, drawZones } from './layers/overlays.js';
+import { drawGrid, drawMarkers, drawPath, drawTileOutline, drawFront, drawResources, drawZones, drawDistricts, drawDistrictSites, districtColour } from './layers/overlays.js';
 import { createRegistry } from './art/registry.js';
 import { placeholderColour, shade } from './art/placeholders.js';
 import { fxRandom } from './fxRandom.js';
@@ -159,6 +159,17 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     if (!strategic) drawResources(ctx, view.map, cam, visible, atlas, (id) => placeholderColour(registry, 'resource', ruleset.resources[id]?.class ?? id));
     drawCityWork(ctx, view.map, cam, view.cityOverlay);
     if (view.zones) drawZones(ctx, view.map, cam, visible, view.zones);
+    // D1: districts on the map, and the valid tiles while placing one.
+    if (!strategic) {
+      const ds = [];
+      for (const c of view.cities) for (const d of c.districts ?? []) {
+        const def = ruleset.districts?.[d.id];
+        const name = ruleset.text?.[def?.nameKey] ?? d.id;
+        ds.push({ tile: d.tile, id: d.id, built: d.built, letter: name.charAt(0).toUpperCase(), colour: districtColour(d.id, def) });
+      }
+      if (ds.length) drawDistricts(ctx, view.map, cam, visible, ds);
+    }
+    if (view.districtSites) drawDistrictSites(ctx, view.map, cam, view.districtSites);
     if (view.showGrid) drawGrid(ctx, view.map, cam, visible);
     if (view.hover !== null) drawTileOutline(ctx, view.map, cam, view.hover, 'rgba(255,255,255,0.5)');
     if (view.path) drawPath(ctx, view.map, cam, view.pathFrom, view.path);
@@ -596,6 +607,8 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     setReligionLens(lens) { view.religionLens = lens; dirty = true; },
     /** K7: the landing planner's zones ({ ok, antiAir } tile lists), or null to clear. */
     setZones(zones) { view.zones = zones; dirty = true; },
+    /** D1: placement mode, [{ tile, label, best }] or null. */
+    setDistrictSites(sites) { view.districtSites = sites; dirty = true; },
     /** K7: a storm on the world shown (true or false). */
     setStorm(on) { if (view.storm !== Boolean(on)) { view.storm = Boolean(on); dirty = true; } },
     stormForTest() { return Boolean(view.storm); },

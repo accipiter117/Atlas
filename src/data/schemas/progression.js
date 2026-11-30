@@ -6,6 +6,7 @@ const unlocks = obj({
   units: refs('units'),
   buildings: refs('buildings'),
   wonders: refs('wonders'),
+  districts: refs('districts'),
   improvements: refs('improvements'),
   governments: refs('governments'),
   policies: refs('policies'),

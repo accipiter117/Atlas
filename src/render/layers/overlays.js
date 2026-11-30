@@ -267,3 +267,76 @@ export function drawZones(ctx, map, cam, visible, zones) {
   }
   ctx.restore();
 }
+
+// D1 (docs/DISTRICTS.md): districts on the map, simply for now (D6 brings the code-drawn props).
+// Each district tile gets a tint in its type's colour, a letter badge, and a dashed outline while
+// it is only planned.
+const DISTRICT_COLOURS = { campus: '#3f7fd1', holy_site: '#e8d27a', encampment: '#b8433a', commercial_hub: '#d9a521', harbour: '#2b9fa8', theatre_square: '#9c5fc7', entertainment_complex: '#e07b39', industrial_zone: '#8a5a3c', government_plaza: '#c9a227', preserve: '#4f9b4f', aqueduct: '#7fc4e8' };
+export const districtColour = (id, def) => DISTRICT_COLOURS[id] ?? DISTRICT_COLOURS[def?.replaces] ?? '#d0c8b0';
+
+/** districts: [{ tile, id, built, letter, colour }] */
+export function drawDistricts(ctx, map, cam, visible, districts) {
+  const corners = cornerOffsets(HEX_SCREEN * cam.zoom * 0.9);
+  ctx.save();
+  for (const d of districts) {
+    const p = tileCentre(map, d.tile);
+    if (p.x < visible.x - HEX_SCREEN * 2 || p.x > visible.x + visible.w + HEX_SCREEN * 2 || p.y < visible.y - HEX_SCREEN * 2 || p.y > visible.y + visible.h + HEX_SCREEN * 2) continue;
+    const x = (p.x - cam.x) * cam.zoom;
+    const y = (p.y - cam.y) * cam.zoom;
+    tracePath(ctx, x, y, corners);
+    ctx.globalAlpha = d.built ? 0.32 : 0.14;
+    ctx.fillStyle = d.colour;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.setLineDash(d.built ? [] : [5, 4]);
+    ctx.lineWidth = Math.max(1.5, 2 * cam.zoom);
+    ctx.strokeStyle = d.colour;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const r = Math.max(7, 10 * cam.zoom);
+    ctx.beginPath();
+    ctx.arc(x, y - HEX_SCREEN * cam.zoom * 0.35, r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(31, 36, 48, 0.85)';
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = d.colour;
+    ctx.stroke();
+    ctx.fillStyle = d.colour;
+    ctx.font = `bold ${Math.round(r * 1.2)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(d.letter, x, y - HEX_SCREEN * cam.zoom * 0.35 + 0.5);
+  }
+  ctx.restore();
+}
+
+/** Placement mode: sites: [{ tile, label, best }] each valid tile, green, with its adjacency in a badge. */
+export function drawDistrictSites(ctx, map, cam, sites) {
+  const corners = cornerOffsets(HEX_SCREEN * cam.zoom * 0.92);
+  ctx.save();
+  for (const s of sites) {
+    const p = tileCentre(map, s.tile);
+    const x = (p.x - cam.x) * cam.zoom;
+    const y = (p.y - cam.y) * cam.zoom;
+    tracePath(ctx, x, y, corners);
+    ctx.fillStyle = s.best ? 'rgba(240, 200, 60, 0.3)' : 'rgba(80, 200, 110, 0.24)';
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.5, 2 * cam.zoom);
+    ctx.strokeStyle = s.best ? 'rgba(250, 215, 90, 0.95)' : 'rgba(120, 230, 150, 0.8)';
+    ctx.stroke();
+    const r = Math.max(9, 12 * cam.zoom);
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = '#1f2430';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = s.best ? '#fad75a' : '#9ff0b4';
+    ctx.stroke();
+    ctx.fillStyle = '#fff3b0';
+    ctx.font = `bold ${Math.round(r * 1.05)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(s.label, x, y + 0.5);
+  }
+  ctx.restore();
+}

@@ -40,7 +40,7 @@ test('save round trip: slot and export code both restore the same game', async (
   const { state, log } = playEndTurns(20);
   const save = createSave({ state, log, label: 'Test, turn 6', now: '2026-11-22T21:40:00Z' });
   assert.equal(save.format, 'atlas-save');
-  assert.equal(save.saveVersion, 1);
+  assert.equal(save.saveVersion, CURRENT_SAVE_VERSION);
   assert.equal(save.fingerprint, fingerprint(state));
 
   const storage = memoryStorage();

@@ -13,6 +13,7 @@ import { distance } from './borders.js';
 import { tileYields, factionEffects, YIELD_NAMES } from './yields.js';
 import { effectsFor, sumHook, runHook, buildingDef } from './effects/index.js';
 import { buildingProblem, spawnUnit, claimWonder, claimProject } from './buildings.js';
+import { districtProblem, placementProblem, districtCost, bestDistrictTile, completeDistrict, districtsOf } from './districts.js';
 import { knows, speedMultiplier } from './progression.js';
 import { receivedResources, givenResources } from './diplomacy.js';
 import { spyCount, spyCap } from './espionage.js';
@@ -86,6 +87,8 @@ export function workable(state, ruleset, city) {
   const radius = ruleset.tuning?.cities?.workRadius ?? 3;
   const takenByOthers = new Set();
   for (const c of Object.values(state.cities)) if (c.id !== city.id) for (const t of c.worked) takenByOthers.add(t);
+  // D1: a district's tile is not worked (planned or built).
+  for (const c of Object.values(state.cities)) for (const d of c.districts ?? []) takenByOthers.add(d.tile);
   const out = [];
   for (let i = 0; i < state.owner.length; i += 1) {
     if (state.owner[i] !== city.id || i === city.tile || takenByOthers.has(i)) continue;
@@ -198,12 +201,20 @@ export function canBuild(state, ruleset, city, item) {
     return true;
   }
   if (item.kind === 'building' || item.kind === 'wonder') return buildingProblem(state, ruleset, city, item.id, item.kind) === null;
+  // D1: a district on a tile (placed already, or a tile it may go on).
+  if (item.kind === 'district') {
+    if (districtProblem(state, ruleset, city, item.id)) return false;
+    const planned = districtsOf(city).find((d) => d.id === item.id && !d.built);
+    if (planned) return item.tile === undefined || item.tile === planned.tile;
+    return Number.isInteger(item.tile) && placementProblem(state, ruleset, city, item.id, item.tile) === null;
+  }
   return false;
 }
 
 /** Base production cost of an item. */
 export function baseCost(ruleset, item) {
   if (item.kind === 'unit') return ruleset.units[item.id].cost;
+  if (item.kind === 'district') return ruleset.districts[item.id].cost;
   if (item.kind === 'wonder') return ruleset.wonders[item.id].cost;
   return ruleset.buildings[item.id].cost;
 }
@@ -212,6 +223,8 @@ export function baseCost(ruleset, item) {
 export function itemCost(ruleset, item, state = null, city = null) {
   const base = baseCost(ruleset, item);
   if (!state || !city) return base;
+  // D1: a district's cost is locked when placed; until then it is the faction's current price.
+  if (item.kind === 'district') return districtsOf(city).find((d) => d.id === item.id && !d.built)?.cost ?? districtCost(state, ruleset, city, item.id);
   const pct = sumHook('cost', state, ruleset, city.faction, { city, item });
   return Math.max(1, Math.round(base * (1 + pct / 100) * speedMultiplier(state, ruleset)));
 }
@@ -222,6 +235,12 @@ export function buildOptions(state, ruleset, city) {
   for (const id of Object.keys(ruleset.units)) if (canBuild(state, ruleset, city, { kind: 'unit', id })) out.push({ kind: 'unit', id });
   for (const id of Object.keys(ruleset.buildings ?? {})) if (canBuild(state, ruleset, city, { kind: 'building', id })) out.push({ kind: 'building', id });
   for (const id of Object.keys(ruleset.wonders ?? {})) if (canBuild(state, ruleset, city, { kind: 'wonder', id })) out.push({ kind: 'wonder', id });
+  // D1: each district it could start, on its best tile (the player picks another tile on the map).
+  for (const id of Object.keys(ruleset.districts ?? {})) {
+    if (districtProblem(state, ruleset, city, id)) continue;
+    const tile = bestDistrictTile(state, ruleset, city, id);
+    if (tile >= 0) out.push({ kind: 'district', id, tile });
+  }
   return out;
 }
 
@@ -230,6 +249,12 @@ export function completeItem(state, ruleset, city, item) {
   if (item.kind === 'unit') {
     const ev = spawnUnit(state, ruleset, city, item.id);
     return ev ? [ev] : null;
+  }
+  if (item.kind === 'district') {
+    const events = completeDistrict(state, ruleset, city, item.id, item.tile);
+    events.push(...runHook('onBuilt', state, ruleset, effectsFor(state, ruleset, city.faction), { city, built: item.id }));
+    assignCitizens(state, ruleset, city);
+    return events;
   }
   const events = [];
   if (item.kind === 'wonder' && ruleset.wonders[item.id]?.project) {

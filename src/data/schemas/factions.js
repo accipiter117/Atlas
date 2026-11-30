@@ -13,6 +13,8 @@ export const factions = entryType('factions', {
   trait,
   uniqueUnits: refs('units'),
   uniqueBuildings: refs('buildings'),
+  // D1: unique districts (Rome's Bath, Carthage's Cothon).
+  uniqueDistricts: refs('districts'),
   cityNames: ref('cityNames', { cascade: 'clear' }),
   // H8: how its cities are drawn (a style in src/render/art/cityArt.js), whatever the era.
   cityStyle: oneOf(['ancient', 'stone', 'timber', 'bunker', 'mediterranean', 'northern', 'east_asian', 'steppe']),
