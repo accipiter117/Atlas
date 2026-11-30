@@ -12,6 +12,7 @@ What you can try (on your laptop, no Developer mode needed):
 - **Map fixes:** the plain behind Carthage and the valley round Pasargadae are farmland, as they were.
 - **Smarter computer players:** scouts explore instead of standing guard, a scout that dug in sets off again when there is new ground, and (in this theatre) sleeping settlers and builders look again each turn. Before this, Rome never grew past one city.
 - **The simulator** reports which goals each civ meets and its average goal points.
+- **Balance:** checked over eight 20-game batches of computer players. In the last, no civ won more than twice the average; Rome and Persia won 5 of 20, Carthage 4, Greece 3, the Gauls 2, the Scythians 1, Egypt and Macedon none (both won in earlier batches). Ties on goal points go to the larger empire's score, which is the main thing still swinging results (docs/AI_TUNING.md).
 - Tests: test/sim/theatre-ancient-med.test.js, the new goal kinds in test/sim/goals.test.js, and test/smoke/ancient-med.spec.js; screenshots in docs/shots/H5.
 
 ## Historical theatres H4: period goals and the historical victory

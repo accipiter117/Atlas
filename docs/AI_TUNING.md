@@ -519,6 +519,25 @@ fixed behind a data switch and measured against the old way:
 
 0 refused commands in every batch. Balance of the goals follows in the CHANGELOG and below.
 
+Goal balance (20 games a batch, 8 computer civs, each change on fresh seeds; wins out of 20):
+
+| Batch | Rome | Carthage | Greece | Macedon | Persia | Egypt | Gauls | Scythians |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| First goals (8 games) | 0 | 0 | 0 | 0 | 0 | 4 | 1 | 3 |
+| Home goals, AI fixes | 0 | 0 | 6 | 1 | 0 | 1 | 8 | 2 |
+| Rebalanced | 3 | 0 | 4 | 0 | 0 | 3 | 6 | 4 |
+| Carthage, Macedon, Persia eased | 2 | 6 | 4 | 1 | 0 | 2 | 2 | 3 |
+| Four trade routes, Persia bonus 450 BC | 1 | 4 | 5 | 2 | 0 | 1 | 4 | 3 |
+| Persia: Mesopotamia, homeland eased | 2 | 9 | 0 | 0 | 8 | 0 | 0 | 1 |
+| Persia bonus 350 BC, Carthage trade 1 point | 2 | 4 | 1 | 0 | 11 | 1 | 0 | 1 |
+| **Persia bonus 380 BC (committed)** | 5 | 4 | 3 | 0 | 5 | 0 | 2 | 1 |
+
+The committed version has no civ over twice the average (5 is the limit with 2.5 the average),
+and every civ has won in some batch, but in the last one Egypt and Macedon did not. Goal points
+cluster around 3, so many games are decided by the tie-break (the usual score), which favours
+the largest empire; that, not the goals, is what swings Persia between 0 and 11 wins. Next
+lever: a tie-break that does not reward sheer size, or goals worth uneven amounts.
+
 ## Open problems
 
 - **Conquest wins 0%.** Every other range is met. Since ai-v12 conquest AIs take cities and
