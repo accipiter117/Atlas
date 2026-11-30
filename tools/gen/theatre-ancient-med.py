@@ -103,6 +103,15 @@ units.append(OD(op='change', id='quinquereme', set=OD(nameKey=T('unit.corvus_qui
 units.append(OD(op='remove', id='maryannu', cascade=True))
 dump('units.json', 'units', units)
 
+# ---------- AI ----------
+# Sleeping settlers and builders look again each turn in this theatre (economy.wakeCivilians):
+# 13 of 20 against the old way here, but 8 of 20 in the base game, so only here (docs/AI_TUNING.md).
+base_ai = {e['id']: e for e in json.load(open('rules/base-ancient/ai/weights.json'))['entries']}
+econ = OD(base_ai['economy']['weights'])
+econ['wakeCivilians'] = 1
+os.makedirs(M + 'ai', exist_ok=True)
+dump('ai/weights.json', 'aiWeights', [OD(op='change', id='economy', set=OD(weights=econ))])
+
 # ---------- Leaders ----------
 L = []
 def leader(lid, civ, name, trait, agenda, personality, bias):
@@ -195,25 +204,25 @@ def goal(gid, civ_, points, cond, words, early=None):
 # the engine does not have yet, so no goal needs one (docs/DECISIONS.md, H5).
 goal('amed_rome_italia', 'rome', 2, {'holdRegion': 'italia'}, 'Hold most of Italia.', (-264, 1))
 goal('amed_rome_carthage', 'rome', 3, {'anyOf': [{'civGone': 'carthage'}, {'holdCity': {'capitalOf': 'carthage'}}]}, 'Carthage no longer exists, or its capital is Roman.', (-146, 1))
-goal('amed_rome_provinces', 'rome', 2, {'holdRegions': 3, 'except': ['italia']}, 'Hold three regions beyond Italia.')
+goal('amed_rome_provinces', 'rome', 2, {'holdRegions': 2, 'except': ['italia']}, 'Hold two regions beyond Italia.')
 goal('amed_carthage_africa', 'carthage', 2, {'holdRegion': 'africa'}, 'Hold most of Africa, the Carthaginian homeland.', (-264, 1))
 goal('amed_carthage_trade', 'carthage', 2, {'tradeRoutes': 'most'}, 'Run the most trade routes in the theatre at the end.')
 goal('amed_carthage_roma', 'carthage', 3, {'holdCity': {'capitalOf': 'rome'}}, 'Take Rome\'s capital.', (-200, 1))
 goal('amed_greece_hellas', 'greece', 2, {'holdRegion': 'hellas'}, 'Hold most of Hellas.', (-404, 1))
 goal('amed_greece_colonies', 'greece', 2, {'citiesFounded': 4, 'coastal': True}, 'Found four coastal colonies or cleruchies.')
 goal('amed_greece_wonders', 'greece', 2, {'wonderBuilt': 2}, 'Build two wonders.')
-goal('amed_macedon_home', 'macedon', 2, {'holdRegion': 'macedonia', 'share': 0.75}, 'Hold three quarters of Macedonia.', (-336, 1))
+goal('amed_macedon_home', 'macedon', 2, {'holdRegion': 'macedonia', 'share': 0.6}, 'Hold three fifths of Macedonia.', (-336, 1))
 goal('amed_macedon_persia', 'macedon', 3, {'holdCity': {'capitalOf': 'persia'}}, 'Take the Persian capital.', (-330, 1))
 goal('amed_macedon_hellas', 'macedon', 2, {'holdRegion': 'hellas'}, 'Hold most of Hellas.')
 goal('amed_persia_home', 'persia', 2, {'allOf': [{'holdRegion': 'persis', 'share': 0.3}, {'holdRegion': 'media'}]}, 'Hold the Persian homeland: a third of Persis (mostly desert) and most of Media.', (-550, 1))
-goal('amed_persia_anatolia', 'persia', 3, {'holdRegion': 'anatolia'}, 'Hold most of Anatolia.', (-500, 1))
+goal('amed_persia_anatolia', 'persia', 3, {'holdRegion': 'anatolia', 'share': 0.4}, 'Hold two fifths of Anatolia.', (-500, 1))
 goal('amed_persia_road', 'persia', 2, {'roadLink': {'from': 'capital', 'toRegion': 'asia'}}, 'The Royal Road from Susa to Sardis: join your capital by road to a city of yours in western Anatolia (Asia).')
 goal('amed_egypt_lands', 'egypt', 3, {'allOf': [{'holdRegion': 'aegyptus'}, {'holdRegion': 'levant'}]}, 'Hold most of Aegyptus and of the Levant.', (-525, 1))
 goal('amed_egypt_gold', 'egypt', 2, {'goldAtEnd': 'most'}, 'Have the most gold in the theatre at the end.')
 goal('amed_egypt_never', 'egypt', 1, {'neverLost': ['Memphis', 'Sais']}, 'Never lose Memphis or Sais.')
 goal('amed_gaul_gallia', 'gaul', 2, {'holdRegion': 'gallia', 'share': 0.9}, 'Hold nine tenths of Gallia.')
 goal('amed_gaul_roma', 'gaul', 3, {'holdCity': {'capitalOf': 'rome'}}, 'Sack Rome\'s capital.', (-386, 1))
-goal('amed_gaul_alps', 'gaul', 2, {'holdRegion': 'alpes'}, 'Hold the Alpine passes (most of the Alpes).')
+goal('amed_gaul_alps', 'gaul', 1, {'holdRegion': 'alpes'}, 'Hold the Alpine passes (most of the Alpes).')
 goal('amed_scythia_steppe', 'scythia', 2, {'holdRegion': 'scythia', 'share': 0.75}, 'Hold three quarters of the Pontic steppe (Scythia).')
 goal('amed_scythia_plunder', 'scythia', 3, {'plunder': 3}, 'Take three cities from your enemies.')
 goal('amed_scythia_never', 'scythia', 1, {'neverLost': 'battles', 'region': 'scythia'}, 'Never lose a battle on the Pontic steppe.')
@@ -239,7 +248,7 @@ open(M + 'text/en-GB.json', 'w').write(json.dumps(OD([('contentType', 'text'), (
 mod = OD(id='theatre-ancient-med', name='The Ancient Mediterranean, 600 BC', version='1.0.0', type='theatre', engine='>=0.1.0',
          description='Historical theatre: Rome, Carthage, Greece, Macedon, Persia, Egypt, the Gauls and the Scythians from 600 BC to 30 BC on the real Mediterranean, with eleven minor powers and three period goals for each civ.',
          dependsOn=['base-ancient', 'earth-maps'], loadAfter=[], incompatibleWith=[], options=[],
-         files=['cityNames.json', 'units.json', 'leaders.json', 'factions.json', 'minors.json', 'theatres.json', 'goals.json', 'victories.json', 'text/en-GB.json'] + (['skin/skin.json'] if os.path.exists(M + 'skin/skin.json') else []),
+         files=['cityNames.json', 'units.json', 'ai/weights.json', 'leaders.json', 'factions.json', 'minors.json', 'theatres.json', 'goals.json', 'victories.json', 'text/en-GB.json'] + (['skin/skin.json'] if os.path.exists(M + 'skin/skin.json') else []),
          credits='Original Atlas content, MIT licence. Map geography from Natural Earth (public domain). Unit and leader art composed from the Liberated Pixel Cup sprites (credits in each sprite descriptor) and drawn in code.')
 open(M + 'mod.json', 'w').write(json.dumps(mod, indent=2, ensure_ascii=False) + '\n')
 print('units', len(U), 'leaders', len(L), 'goals', len(G), 'minors', len(minors), 'text keys', len(text))

@@ -15,6 +15,7 @@
   "files": [
     "cityNames.json",
     "units.json",
+    "ai/weights.json",
     "leaders.json",
     "factions.json",
     "minors.json",

@@ -503,6 +503,22 @@ Twenty games is a weak test here: the test theatre's goals are rough and favour 
 20 wins) and Greece, so who wins says more about the civ than the AI. The goals are measured
 properly with the real Mediterranean goals in H5.
 
+### H5: the Ancient Mediterranean (8 civs, 11 minor powers, 600 BC to 30 BC; 20 games each, seats swapped)
+
+Playing the new theatre showed Rome and Carthage stuck on one city all game. Three causes, each
+fixed behind a data switch and measured against the old way:
+
+- **Scouts explore rather than guard** (military.scoutsExplore; a dug-in scout also wakes once
+  there is new ground): base game 10 of 20 (50%, no harm), theatre 13 of 20 (65%). Kept, on in
+  the base game too (rules-dev/ai/scouts-explore.json against scouts-guard.json).
+- **Sleeping settlers and builders look again each turn** (economy.wakeCivilians): base game 8
+  of 20 (40%), theatre 13 of 20 (65%). Kept for the theatre only (its own ai/weights.json); off in
+  the base game (rules-dev/ai/civilians-wake.json against civilians-sleep.json).
+- **The first city on the true start** in a theatre, and the Numidian cavalry (Carthage's scout)
+  needing no technology: no switch, as they only apply in theatres.
+
+0 refused commands in every batch. Balance of the goals follows in the CHANGELOG and below.
+
 ## Open problems
 
 - **Conquest wins 0%.** Every other range is met. Since ai-v12 conquest AIs take cities and
