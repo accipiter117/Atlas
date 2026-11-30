@@ -12,6 +12,7 @@
   "files": [
     "minors.json",
     "theatres.json",
+    "goals.json",
     "victories.json",
     "text/en-GB.json"
   ],

@@ -15,8 +15,9 @@ import sides from './sides.js';
 import { teamOf } from '../diplomacy.js';
 import { theatreTurns } from '../theatre.js';
 import domination from './domination.js';
+import { historical } from '../goals.js';
 
-export const VICTORY_MODULES = Object.freeze({ conquest, science, score, religious, culture, sides, domination });
+export const VICTORY_MODULES = Object.freeze({ conquest, science, score, religious, culture, sides, domination, historical });
 
 /** The victories this game can be won by: [{ id, def, module }]. */
 export function activeVictories(state, ruleset) {

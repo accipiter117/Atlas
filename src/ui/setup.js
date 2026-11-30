@@ -268,7 +268,8 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
     const leader = ruleset.leaders?.[f.leaders?.[0]];
     const src = portrait(civ);
     const uniques = [...(f.uniqueUnits ?? []).map((id) => say(ruleset.units[id]?.nameKey, id)), ...(f.uniqueBuildings ?? []).map((id) => say(ruleset.buildings?.[id]?.nameKey, id))];
-    const goals = say(`theatre.${theatre.id}.goals.${civ}`, '');
+    // H4: the civ's period goals, with their points.
+    const goals = Object.values(ruleset.goals ?? {}).filter((g) => g.civ === civ);
     return el(doc, 'button', { type: 'button', class: `roster-card${cfg.faction === civ ? ' on' : ''}`, dataset: { civ }, 'aria-pressed': String(cfg.faction === civ), style: `--faction:${f.colours.primary}`,
       onclick: () => { cfg.faction = cfg.faction === civ ? null : civ; rerender(); } },
     src ? el(doc, 'img', { class: 'roster-face', src, alt: '' }) : el(doc, 'span', { class: 'roster-face', 'aria-hidden': 'true' }),
@@ -276,7 +277,7 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
     leader ? el(doc, 'span', { class: 'small muted' }, say(leader.nameKey, '')) : null,
     f.trait ? el(doc, 'span', { class: 'small' }, say(f.trait.nameKey, '')) : null,
     uniques.length ? el(doc, 'span', { class: 'small' }, tt('setup.uniques', { list: uniques.join(', ') })) : null,
-    el(doc, 'span', { class: 'small muted' }, goals || tt('setup.goalsLater')));
+    goals.length ? el(doc, 'ul', { class: 'roster-goals small', dataset: { field: 'goals' } }, ...goals.map((g) => el(doc, 'li', {}, tt('setup.goalLine', { text: say(g.textKey, g.id), points: g.points })))) : el(doc, 'span', { class: 'small muted' }, tt('setup.goalsNone')));
   })) : null;
   const players = group(tt('setup.group.players'),
     rosterGrid,

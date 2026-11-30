@@ -1,0 +1,5 @@
+{
+  "id": "no-goals",
+  "description": "H4 control: the AI ignores its period goals (goal weights neutral), to measure the goal-aware AI against.",
+  "aiWeights": { "goals": { "weights": { "warPull": 1, "cityPull": 0, "categoryBoost": 1, "extraTraders": 0, "siteRegion": 0 } } }
+}

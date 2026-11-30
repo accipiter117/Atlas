@@ -1,5 +1,17 @@
 # Changelog
 
+## Historical theatres H4: period goals and the historical victory
+
+What you can try (on your laptop, with Developer mode on in Settings):
+- **Goals on the roster.** In New game, each civ's card in a test theatre lists its three period goals and their points (Rome in 218 BC: "Carthage no longer exists, or Carthago is Roman", "Hold most of Sicilia", "Win a war against Carthage").
+- **Goals in the Victory panel (V).** Your goals with their points, the early bonus (for example "+1 if met before 200 BC"), and how far you are ("28% of 50%", "1 of 4", or "Judged at the end"). Below them, every rival's points and goals, opened by clicking a name.
+- **Meeting a goal** scores its points once, with a message (and news when a rival meets one). Goals such as "most gold at the end" or "never lose Pella" are judged in the last turn.
+- **The historical victory.** At the end year the civ with the most goal points wins (the usual score breaks a tie). The end screen ranks every civ by goal points first.
+- **The computer chases its own goals.** It needs less of an edge to go to war with a civ that stands in the way of a goal, marches on the cities its goals name, prefers to settle in its goal regions, and builds more wonders, settlers, gold or soldiers (and keeps more traders) when its goals call for them.
+- **The 12 condition types** from the plan are all in: hold a region, hold a city, a civ gone, a war won, trade routes, wonders, cities founded, a road link, gold at the end, battles won, plunder (cities taken) and never lost (cities or battles). Also: cities held, and "any of" or "all of" several conditions.
+- **The simulator** now reports period goal points per seat when comparing AI versions in a theatre.
+- Tests: test/sim/goals.test.js (every condition type, scoring once with the early bonus, end-only goals, the historical victory, counting from real commands, the AI's plan) and test/smoke/goals.spec.js; screenshots in docs/shots/H4.
+
 ## Historical theatres H3: minor powers
 
 What you can try (on your laptop, with Developer mode on in Settings):

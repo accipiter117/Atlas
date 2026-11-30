@@ -3,7 +3,8 @@
 // path shows up here without changes.
 
 import { t } from '../data/text.js';
-import { victoryProgress, scoreParts, scoreOf, turnLimit } from '../sim/index.js';
+import { icon } from './hud/icons.js';
+import { victoryProgress, scoreParts, scoreOf, turnLimit, goalProgress, goalTotal, yearOf } from '../sim/index.js';
 
 function el(doc, tag, props = {}, ...children) {
   const node = doc.createElement(tag);
@@ -58,6 +59,38 @@ function scoreChart(doc, tt, state, history, name, colours, human) {
   return el(doc, 'section', { class: 'victory-chart' }, el(doc, 'h3', {}, tt('victory.chartTitle')), box, legend);
 }
 
+/**
+ * H4: period goals. Yours in full (points, early bonus, progress, met or not), then every
+ * rival's goals with their progress, ranked by goal points.
+ */
+function goalsSection(doc, tt, state, ruleset, name, human, colours) {
+  if (!state.theatre || !Object.keys(ruleset.goals ?? {}).length) return null;
+  const say = (key) => ruleset.text?.[key] ?? key;
+  const line = (g) => {
+    const status = g.scored ? tt(g.scored.points > g.goal.points ? 'goals.metEarly' : 'goals.met', { points: g.scored.points })
+      : g.endOnly ? tt('goals.atEnd') : g.target ? tt(g.percent ? 'goals.progressPct' : 'goals.progress', { value: g.value, target: g.target }) : tt('goals.notYet');
+    return el(doc, 'li', { class: g.scored ? 'met' : '', dataset: { goal: g.goal.id } },
+      g.scored ? icon(doc, 'victory', { className: 'goal-tick' }) : el(doc, 'span', { class: 'goal-tick open', 'aria-hidden': 'true' }),
+      el(doc, 'span', { class: 'goal-text' }, say(g.goal.textKey), ' ',
+        el(doc, 'span', { class: 'small muted' }, tt('goals.worth', { points: g.goal.points }), g.goal.earlyBonus ? ` ${tt('goals.early', { points: g.goal.earlyBonus.points, year: yearText(tt, g.goal.earlyBonus.beforeYear) })}` : '')),
+      el(doc, 'span', { class: 'goal-status small' }, status));
+  };
+  const majors = state.factions.filter((f) => !f.minor);
+  const ranked = majors.slice().sort((a, b) => goalTotal(state, b.id) - goalTotal(state, a.id) || (a.id < b.id ? -1 : 1));
+  const mine = goalProgress(state, ruleset, human);
+  return el(doc, 'section', { class: 'victory-goals', dataset: { field: 'victory-goals' } },
+    el(doc, 'h3', {}, tt('goals.title', { points: goalTotal(state, human) })),
+    el(doc, 'ul', { class: 'goal-list', dataset: { field: 'my-goals' } }, ...mine.map(line)),
+    el(doc, 'h4', {}, tt('goals.rivals')),
+    el(doc, 'div', { class: 'goal-rivals', dataset: { field: 'rival-goals' } }, ...ranked.filter((f) => f.id !== human).map((f) => el(doc, 'details', { class: f.alive ? '' : 'out', dataset: { faction: f.id } },
+      el(doc, 'summary', {}, el(doc, 'span', { class: 'swatch', style: `background:${colours[f.id] ?? '#888'}` }), name(f.id), ' ',
+        el(doc, 'strong', {}, tt('goals.points', { points: goalTotal(state, f.id) })), ' ',
+        el(doc, 'span', { class: 'small muted' }, tt('goals.metCount', { n: Object.keys(state.goals?.[f.id] ?? {}).length, of: goalProgress(state, ruleset, f.id).length }))),
+      el(doc, 'ul', { class: 'goal-list' }, ...goalProgress(state, ruleset, f.id).map(line))))));
+}
+
+const yearText = (tt, y) => (y < 0 ? tt('date.bc', { year: -y }) : tt('date.ad', { year: y }));
+
 export function renderVictory(doc, host, { state, ruleset, text, human, name, colours, history = null, onClose }) {
   const tt = (k, a) => t(text, k, a);
   const say = (key) => text[key] ?? ruleset.text?.[key] ?? key;
@@ -65,8 +98,9 @@ export function renderVictory(doc, host, { state, ruleset, text, human, name, co
   const paths = victoryProgress(state, ruleset);
   host.replaceChildren(
     el(doc, 'div', { class: 'tree-head' }, el(doc, 'h2', {}, tt('victory.title')),
-      el(doc, 'p', { class: 'tree-now' }, limit ? tt('victory.turnsLeft', { n: Math.max(0, limit - state.turn), limit }) : tt('victory.noLimit')),
+      el(doc, 'p', { class: 'tree-now' }, limit ? tt(state.theatre ? 'victory.turnsLeftTheatre' : 'victory.turnsLeft', { n: Math.max(0, limit - state.turn), limit, year: yearText(tt, yearOf(ruleset, limit)) }) : tt('victory.noLimit')),
       el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'close-victory' }, onclick: onClose }, tt('tree.close'))),
+    goalsSection(doc, tt, state, ruleset, name, human, colours),
     scoreChart(doc, tt, state, history, name, colours, human),
     el(doc, 'div', { class: 'victory-grid' }, ...paths.map((v) => el(doc, 'section', { class: 'victory-path', dataset: { victory: v.id } },
       el(doc, 'h3', {}, say(v.nameKey)),
@@ -83,17 +117,21 @@ export function renderEnd(doc, host, { state, ruleset, text, human, name, onExpo
   const yourTeam = state.setup?.players?.[state.factions.findIndex((f) => f.id === human)]?.team ?? null;
   const headline = w ? (w.faction !== human && w.team !== null && w.team !== undefined && w.team === yourTeam ? tt('end.teamWon', { victory: say(ruleset.victories[w.victory]?.nameKey) }) : w.faction === human ? tt('end.won', { victory: say(ruleset.victories[w.victory]?.nameKey) }) : tt('end.lost', { faction: name(w.faction), victory: say(ruleset.victories[w.victory]?.nameKey) }))
     : tt('end.defeated');
-  const table = state.factions.map((f) => ({ f, parts: scoreParts(state, ruleset, f.id), total: scoreOf(state, ruleset, f.id) })).sort((a, b) => b.total - a.total);
+  const table = state.factions.filter((f) => !f.minor).map((f) => ({ f, parts: scoreParts(state, ruleset, f.id), total: scoreOf(state, ruleset, f.id) })).sort((a, b) => b.total - a.total);
   const cols = ['citizens', 'cities', 'techs', 'wonders', 'buildings', 'projects'];
+  // H4: in a theatre with goals, civs rank by goal points (score breaks a tie), shown first.
+  const goals = state.theatre && Object.keys(ruleset.goals ?? {}).length > 0;
+  if (goals) table.sort((a, b) => goalTotal(state, b.f.id) - goalTotal(state, a.f.id) || b.total - a.total);
   host.replaceChildren(
     el(doc, 'div', { class: 'end-head' },
       el(doc, 'h2', { dataset: { field: 'end-title' } }, headline),
       el(doc, 'p', {}, w ? tt('end.turn', { turn: w.turn }) : tt('end.turn', { turn: state.turn }))),
     el(doc, 'div', { class: 'end-table-wrap' }, el(doc, 'table', { class: 'end-table' },
       el(doc, 'caption', { class: 'small muted' }, tt('end.pointsNote', ruleset.tuning?.score ?? {})),
-      el(doc, 'thead', {}, el(doc, 'tr', {}, el(doc, 'th', {}, tt('end.faction')), ...cols.map((c) => el(doc, 'th', {}, tt(`end.col.${c}`))), el(doc, 'th', {}, tt('end.col.total')))),
+      el(doc, 'thead', {}, el(doc, 'tr', {}, el(doc, 'th', {}, tt('end.faction')), goals ? el(doc, 'th', {}, tt('end.col.goals')) : null, ...cols.map((c) => el(doc, 'th', {}, tt(`end.col.${c}`))), el(doc, 'th', {}, tt('end.col.total')))),
       el(doc, 'tbody', {}, ...table.map((r) => el(doc, 'tr', { class: `${r.f.id === human ? 'me' : ''}${r.f.alive ? '' : ' out'}`, dataset: { faction: r.f.id } },
         el(doc, 'td', {}, name(r.f.id), r.f.alive ? null : ` ${tt('victory.outShort')}`, w?.faction === r.f.id ? ` ${tt('end.winnerMark')}` : null),
+        goals ? el(doc, 'td', { dataset: { field: 'goal-points' } }, el(doc, 'strong', {}, String(goalTotal(state, r.f.id)))) : null,
         ...cols.map((c) => el(doc, 'td', {}, String(r.parts[c]))), el(doc, 'td', {}, el(doc, 'strong', {}, String(r.total)))))))),
     el(doc, 'p', { class: 'small' }, tt('end.seed', { seed: state.setup.seed }), you?.alive === false && !w ? ` ${tt('end.keepWatching')}` : null),
     el(doc, 'div', { class: 'end-actions' },

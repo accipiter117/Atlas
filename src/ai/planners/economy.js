@@ -47,7 +47,7 @@ export function rankProduction(world, view, ruleset, memory, city, ctx) {
         // Traders while routes are short of the wanted number (each route was a trader).
         const routes = (view.trade?.routes ?? []).filter((r) => r.faction === view.me).length;
         const traders = mine.filter((u) => isTag(u, 'trader')).length;
-        if (routes + traders >= wantedTraders(ruleset, view)) continue;
+        if (routes + traders >= wantedTraders(ruleset, view, memory)) continue;
         value = (weightsOf(ruleset, 'trade').value ?? 9) * categoryWeight(ruleset, view, memory, 'gold');
         reasonKey = 'ai.reason.trader';
       } else if (def.class === 'recon') {

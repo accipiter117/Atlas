@@ -1,0 +1,15 @@
+{
+  "id": "goals-strong",
+  "description": "H4: the goal weights now committed (the challenger that beat no-goals.json, 12 of 20).",
+  "aiWeights": {
+    "goals": {
+      "weights": {
+        "warPull": 2,
+        "cityPull": 10,
+        "categoryBoost": 2,
+        "extraTraders": 2,
+        "siteRegion": 6
+      }
+    }
+  }
+}

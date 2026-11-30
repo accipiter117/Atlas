@@ -14,6 +14,7 @@ import { moveUnit, fortify, skip, sleep, wake, disband, buildImprovement } from 
 import { setResearch, queueResearch, applyBoosts } from './progression.js';
 import { declareWar, denounce, proposeDeal, answerDeal, noteDiplomacyEvents } from './diplomacy.js';
 import { giftMinor, noteMinorEvents } from './minors.js';
+import { noteGoalEvents } from './goals.js';
 import { setGovernment, setPolicy } from './government.js';
 import { choosePantheon, foundReligion, buyWithFaith as faithBuy, spreadReligion } from './religion.js';
 import { canBuild, completeItem } from './cities.js';
@@ -167,6 +168,7 @@ export function applyCommand(state, cmd, ruleset = EMPTY) {
   if (ruleset.civics) applyBoosts(next, ruleset, events, 'civics');
   if (ruleset.diplomacy) noteDiplomacyEvents(next, ruleset, events);
   if (next.minors) noteMinorEvents(next, ruleset, events);
+  if (next.theatre) noteGoalEvents(next, ruleset, events);
   if (next.warSupport) noteWarEvents(next, ruleset, events);
   next.commandCount += 1;
   return { ok: true, state: next, events };

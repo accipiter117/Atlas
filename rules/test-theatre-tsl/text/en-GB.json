@@ -14,6 +14,26 @@
     "minor.judea.name": "Judea",
     "minor.judea.text": "A small kingdom in the hills around its temple.",
     "minor.numidia.name": "Numidia",
-    "minor.numidia.text": "The horse peoples of the African uplands, whose patron receives Numidian horsemen."
+    "minor.numidia.text": "The horse peoples of the African uplands, whose patron receives Numidian horsemen.",
+    "goal.rome_italia": "Hold three quarters of Italia.",
+    "goal.rome_carthage": "Carthage no longer exists, or Qart-hadasht is yours.",
+    "goal.rome_plunder": "Take 4 cities from your enemies.",
+    "goal.carthage_sicilia": "Hold most of Sicilia.",
+    "goal.carthage_trade": "Run the most trade routes in the theatre at the end.",
+    "goal.carthage_roma": "Take Roma.",
+    "goal.greece_hellas": "Hold three quarters of Hellas.",
+    "goal.greece_colonies": "Found 4 coastal colonies.",
+    "goal.greece_wonders": "Build 2 wonders.",
+    "goal.egypt_lands": "Hold most of Aegyptus and the Levant.",
+    "goal.egypt_gold": "Have the most gold at the end.",
+    "goal.egypt_never": "Never lose Thebes or Memphis.",
+    "goal.persia_road": "Join Pasargadae and Persepolis by road.",
+    "goal.persia_anatolia": "Hold most of Anatolia.",
+    "goal.persia_cities": "Have the most cities in the theatre at the end.",
+    "goal.gaul_gallia": "Hold three quarters of Gallia.",
+    "goal.gaul_roma": "Sack Roma.",
+    "goal.gaul_battles": "Win 8 battles.",
+    "victory.historical.name": "Historical",
+    "victory.historical.text": "Score the most points from your civ's period goals by the end year (the usual score breaks a tie)."
   }
 }

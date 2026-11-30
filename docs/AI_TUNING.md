@@ -485,6 +485,24 @@ economyOnFront 0.5; home bases' mines never placed over petrusite or fuel), chec
 games: no refused orders, ISA 7 / Helghast 3, 7 of 10 decided before time (6 by bases, 1 by
 breaking the enemy's will), average 73 turns. Ten games is too few to read the side balance.
 
+### H4: chasing period goals (test theatre, 600 BC, 6 civs, 20 games each, seats swapped)
+
+The computer now reads its own period goals each turn (src/ai/planners/goals.js): a civ its
+goals name needs less of an edge for war, a goal city is marched on first, a site in a goal
+region scores more, and goals raise the production categories they need (wonders, gold,
+settlers, the army) and the number of traders. Control: rules-dev/ai/no-goals.json (goal
+weights neutral). The simulator now also reports period goal points per seat.
+
+- Goal weights warPull 1.4, cityPull 6, categoryBoost 1.5, extraTraders 1, siteRegion 3:
+  challenger won 11 of 20 (55%, not above the bar); goal points per seat 1.95 against 1.82.
+- Goal weights warPull 2, cityPull 10, categoryBoost 2, extraTraders 2, siteRegion 6
+  (rules-dev/ai/goals-strong.json): challenger won 12 of 20 (60%), kept; goal points per
+  seat 1.95 against 1.93. 0 refused commands.
+
+Twenty games is a weak test here: the test theatre's goals are rough and favour Egypt (16 of
+20 wins) and Greece, so who wins says more about the civ than the AI. The goals are measured
+properly with the real Mediterranean goals in H5.
+
 ## Open problems
 
 - **Conquest wins 0%.** Every other range is met. Since ai-v12 conquest AIs take cities and

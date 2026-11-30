@@ -104,7 +104,7 @@ test('the game ends and is scored at the end year', () => {
   assert.equal(s.winner ?? null, null);
   s.turn = theatreTurns(hist);
   checkVictory(s, hist, []);
-  assert.equal(s.winner?.victory, 'score');
+  assert.equal(s.winner?.victory, 'historical', 'the historical victory (goal points, score breaking a tie, H4)');
 });
 
 test('domination: hold the share of named regions for the turns needed', () => {
@@ -134,5 +134,5 @@ test('the computer plays a historical theatre to its end year with no refused or
   assert.deepEqual(refusals, []);
   assert.ok(s.winner, 'the game ended');
   assert.ok(s.turn <= theatreTurns(hist));
-  assert.ok(['score', 'domination'].includes(s.winner.victory));
+  assert.ok(['historical', 'domination'].includes(s.winner.victory));
 });

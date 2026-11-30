@@ -8,6 +8,20 @@
     "minor.massalia.name": "Massalia",
     "minor.massalia.text": "A Greek trading colony at the mouth of the Rhone.",
     "minor.numidia.name": "Numidia",
-    "minor.numidia.text": "The horse peoples of the African uplands, whose patron receives Numidian horsemen."
+    "minor.numidia.text": "The horse peoples of the African uplands, whose patron receives Numidian horsemen.",
+    "goal.pw_rome_carthage": "Carthage no longer exists, or Carthago is Roman.",
+    "goal.pw_rome_sicilia": "Hold most of Sicilia.",
+    "goal.pw_rome_war": "Win a war against Carthage.",
+    "goal.pw_carthage_roma": "Take Roma.",
+    "goal.pw_carthage_sicilia": "Hold most of Sicilia.",
+    "goal.pw_carthage_trade": "Run the most trade routes at the end.",
+    "goal.pw_greece_hellas": "Hold three quarters of Hellas.",
+    "goal.pw_greece_wonder": "Build a wonder.",
+    "goal.pw_greece_pella": "Never lose Pella.",
+    "goal.pw_egypt_levant": "Hold most of the Levant.",
+    "goal.pw_egypt_gold": "Have the most gold at the end.",
+    "goal.pw_egypt_never": "Never lose Alexandria or Memphis.",
+    "victory.historical.name": "Historical",
+    "victory.historical.text": "Score the most points from your civ's period goals by the end year (the usual score breaks a tie)."
   }
 }

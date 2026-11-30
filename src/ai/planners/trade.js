@@ -32,10 +32,11 @@ export function rankRoutes(world, view, ruleset, memory, unit) {
 }
 
 /** How many traders and routes the AI wants in all. */
-export function wantedTraders(ruleset, view) {
+export function wantedTraders(ruleset, view, memory = {}) {
   const w = weightsOf(ruleset, 'trade');
   const cities = view.cities.filter((c) => c.faction === view.me).length;
-  return Math.max(cities > 1 ? 1 : 0, Math.floor(cities * (w.tradersPerCity ?? 0.5)));
+  // H4: a trade-route goal wants more traders.
+  return Math.max(cities > 1 ? 1 : 0, Math.floor(cities * (w.tradersPerCity ?? 0.5))) + (cities > 0 ? memory.goalPlan?.traders ?? 0 : 0);
 }
 
 /** A trader's move: start the best route from here, or go to the city with the best one. */

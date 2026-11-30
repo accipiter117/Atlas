@@ -18,6 +18,7 @@ import { rankProduction } from './planners/economy.js';
 import { threatMap, considerWar } from './planners/military.js';
 import { nextDiplomacy } from './planners/diplomacy.js';
 import { nextCourtship, minorAnswer } from './planners/minors.js';
+import { goalPlan } from './planners/goals.js';
 import { nextReligion } from './planners/religion.js';
 import { nextEspionage } from './planners/espionage.js';
 import { chooseEventChoice } from './planners/events.js';
@@ -52,7 +53,9 @@ export function createAi(ruleset, factionId, memory = {}) {
     const capital = myCities.find((c) => c.capital) ?? myCities[0];
     // The nearest enemy city; on the conquest path, original capitals count as this many hexes nearer (data).
     const capPull = memory.path === 'conquest' ? (mil.capitalTargetPull ?? 0) : 0;
-    const warDist = (c) => dist(view.map, c.tile, capital.tile) - (c.originalCapital ? capPull : 0);
+    // H4: a city our goals name (or in a goal region) counts as this many hexes nearer (data).
+    const goalCity = (c) => (memory.goalPlan?.cities?.has(c.name) ? (weightsOf(ruleset, 'goals').cityPull ?? 0) : 0);
+    const warDist = (c) => dist(view.map, c.tile, capital.tile) - (c.originalCapital ? capPull : 0) - goalCity(c);
     // H3: a minor power defends its own cities and goes no further.
     const minor = Boolean(view.factions.find((f) => f.id === me)?.minor);
     const warTarget = !minor && enemyCities.length && capital ? enemyCities.slice().sort((a, b) => warDist(a) - warDist(b) || a.tile - b.tile)[0].tile : null;
@@ -147,6 +150,8 @@ export function createAi(ruleset, factionId, memory = {}) {
       if (changed) record(memory, view.turn, { type: 'strategy' }, { reasonKey: 'ai.reason.path', params: { path: changed.path }, score: changed.scores[changed.path] },
         Object.entries(changed.scores).filter(([p]) => p !== changed.path).sort((a, b) => b[1] - a[1]).map(([p, s]) => ({ reasonKey: 'ai.reason.path', params: { path: p }, score: s })));
       memory.ctx = null;
+      // H4: this turn's plan from our period goals (read by war, expansion, production and trade).
+      memory.goalPlan = view.myGoals ? goalPlan(view, ruleset) : null;
     }
     // Several worlds (K1b): the AI plays each world in turn; its picture of the map is per world.
     if ((view.world ?? null) !== (memory.world ?? null)) {

@@ -194,3 +194,14 @@ export const minors = entryType('minors', {
   // A unit given to the patron every few turns, in place of the type's own (Numidia's horsemen).
   gift: obj({ unit: req(str()), every: req(int(1, 100)) }),
 });
+
+// Historical theatres H4: period goals (docs/THEATRES.md 5.3). A civ's goal is worth points,
+// with a bonus for meeting it before a year; the condition is one of the types in
+// src/sim/goals.js (CONDITIONS), checked by test/sim/goals.test.js.
+export const goals = entryType('goals', {
+  civ: req(ref('factions')),
+  points: req(int(0, 100)),
+  earlyBonus: obj({ beforeYear: req(int(-5000, 3000)), points: req(int(0, 100)) }),
+  condition: req(obj({}, { open: true })),
+  textKey: req(key()),
+});

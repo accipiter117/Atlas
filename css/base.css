@@ -1032,4 +1032,17 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .roster-card { display: grid; gap: 3px; justify-items: start; text-align: left; padding: 8px 10px; min-height: 44px; border: 1px solid var(--line); border-left: 6px solid var(--faction, var(--gold)); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
 .roster-card:hover, .roster-card:focus-visible { border-color: var(--brass); outline: none; }
 .roster-card.on { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.roster-goals { margin: 2px 0 0; padding-left: 16px; display: grid; gap: 1px; }
 .roster-face { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; image-rendering: pixelated; background: var(--paper-deep); }
+
+/* H4: period goals in the Victory panel. */
+.victory-goals { margin: 0 0 14px; }
+.goal-list { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 4px; }
+.goal-list li { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: start; }
+.goal-list li.met .goal-text { font-weight: 700; }
+.goal-tick { width: 16px; height: 16px; margin-top: 2px; }
+.goal-tick.open { display: inline-block; box-sizing: border-box; border: 2px solid var(--muted); border-radius: 50%; width: 14px; height: 14px; margin: 3px 1px 0; }
+.goal-status { color: var(--ink-soft); white-space: nowrap; }
+.goal-rivals details { border-top: 1px solid var(--line); padding: 4px 0; }
+.goal-rivals summary { cursor: pointer; min-height: 32px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.goal-rivals details.out { opacity: 0.6; }

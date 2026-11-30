@@ -22,7 +22,8 @@ export function categoryWeight(ruleset, view, memory, category) {
   const path = memory.path ?? 'score';
   const pw = weightsOf(ruleset, path)[category] ?? 1;
   const pers = personalityOf(ruleset, view).weights[category] ?? 1;
-  return pw * pers;
+  // H4: period goals raise the categories they need (wonders, gold, settlers, the army).
+  return pw * pers * (memory.goalPlan?.boost?.[category] ?? 1);
 }
 
 export function dist(map, a, b) {

@@ -32,7 +32,10 @@ export function scanSites(world, view, ruleset, memory) {
     if (fog[t] === 0 || map.terrain[t] < 0) continue;
     if (foundingProblem(world, ruleset, view.me, t)) continue;
     if (!surroundingsKnown(view, ruleset, t)) continue;
-    sites.push({ tile: t, score: siteScore(world, ruleset, t, capital, w) });
+    // H4: a site in a region our goals name scores more (data: goals.siteRegion).
+    const region = map.region?.[t] >= 0 ? map.regionIds[map.region[t]] : null;
+    const goal = region && memory.goalPlan?.regions?.has(region) ? (weightsOf(ruleset, 'goals').siteRegion ?? 0) : 0;
+    sites.push({ tile: t, score: siteScore(world, ruleset, t, capital, w) + goal });
   }
   sites.sort((a, b) => b.score - a.score || a.tile - b.tile);
   memory.sites = sites.slice(0, 30);

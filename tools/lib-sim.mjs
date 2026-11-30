@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { loadReal } from '../test/data/helpers.js';
-import { createGame, turnLimit, sideOf } from '../src/sim/index.js';
+import { createGame, turnLimit, sideOf, goalTotal } from '../src/sim/index.js';
 import { createSeatRunner } from '../src/ai/index.js';
 import { clone, deepFreeze } from '../src/core/clone.js';
 
@@ -96,6 +96,8 @@ export async function playGame({ seed, mods = ['base-ancient'], size = 'small', 
     nan,
     error,
     worstRoundMs: Math.round(worstRound),
+    // H4: period goal points per seat (historical theatres), to compare AI versions by goals met.
+    ...(state.theatre ? { goalPoints: ids.map((id) => goalTotal(state, id)) } : {}),
     ...(war ? { war: warSummary(state, ruleset, ids, version, { homeInvaded, landings }) } : {}),
   };
 }
@@ -117,7 +119,7 @@ function warSummary(state, ruleset, ids, version, extra) {
 export function report(games, { victories = ['conquest', 'science', 'score'] } = {}) {
   const decided = games.filter((g) => g.winner);
   const byCiv = {};
-  for (const g of games) for (const c of g.civs) { byCiv[c] ??= { games: 0, wins: 0 }; byCiv[c].games += 1; }
+  for (const g of games) for (const c of g.civs) { if (!c) continue; byCiv[c] ??= { games: 0, wins: 0 }; byCiv[c].games += 1; }
   for (const g of decided) byCiv[g.winner.civ].wins += 1;
   const byVictory = Object.fromEntries(victories.map((v) => [v, 0]));
   for (const g of decided) byVictory[g.winner.victory] = (byVictory[g.winner.victory] ?? 0) + 1;
@@ -125,6 +127,10 @@ export function report(games, { victories = ['conquest', 'science', 'score'] } =
   const versions = {};
   for (const g of games) for (const v of new Set(g.versions)) { versions[v] ??= { games: 0, wins: 0 }; versions[v].games += 1; }
   for (const g of decided) versions[g.winner.version].wins += 1;
+  // H4: average goal points per seat for each version.
+  for (const g of games.filter((x) => x.goalPoints)) {
+    g.versions.forEach((v, i) => { if (g.civs[i]) { versions[v].goalSeats = (versions[v].goalSeats ?? 0) + 1; versions[v].goalPoints = (versions[v].goalPoints ?? 0) + g.goalPoints[i]; } });
+  }
   return {
     games: games.length,
     decided: decided.length,

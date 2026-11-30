@@ -8,6 +8,7 @@
 
 import { atWar } from '../../sim/index.js';
 import { weightsOf, personalityOf, militaryPower, dist } from '../evaluate.js';
+import { goalWarPull } from './goals.js';
 
 export function threatMap(world, view, ruleset) {
   const enemies = view.units.filter((u) => u.faction !== view.me && atWar(world, view.me, u.faction));
@@ -41,7 +42,7 @@ export function considerWar(world, view, ruleset, memory) {
     if (!theirCities.length) continue; // not met
     const theirs = militaryPower(ruleset, view.units.filter((u) => u.faction === f.id)) + theirCities.length * 12;
     // H3: a minor power is worth more as a friend; attacking one needs a bigger edge (data: minors.warNeed).
-    const ratio = mine / Math.max(1, theirs) / (f.minor ? (weightsOf(ruleset, 'minors').warNeed ?? 1) : 1);
+    const ratio = (mine / Math.max(1, theirs) / (f.minor ? (weightsOf(ruleset, 'minors').warNeed ?? 1) : 1)) * goalWarPull(ruleset, memory, f.civ);
     if (ratio >= need * pathBoost && (!best || ratio > best.ratio)) best = { target: f.id, ratio };
   }
   if (!best) return null;

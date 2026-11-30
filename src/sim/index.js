@@ -55,3 +55,4 @@ export { raidTarget, sweepRadius } from './raids.js';
 export { theatreOf, yearOf, theatreTurns, rosterOf } from './theatre.js';
 export { regionsHeld } from './victories/domination.js';
 export { isMinor, minorsOf, protegesOf, giftInfluence, giftProblem } from './minors.js';
+export { goalsOf, goalProgress, goalTotal, conditionProgress, CONDITIONS } from './goals.js';

@@ -638,6 +638,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     const ms = playback.play(events, { rival });
     for (const e of events) {
       if (e.type === 'battle') battleReport(e);
+      // H4: period goals met (yours, and rivals' as news).
+      if (e.type === 'goalMet') toast(e.faction === human ? tt(e.early ? 'game.goalMetEarly' : 'game.goalMet', { goal: ruleset.text[ruleset.goals?.[e.goal]?.textKey] ?? e.goal, points: e.points }) : tt('game.rivalGoalMet', { faction: civName(e.faction), goal: ruleset.text[ruleset.goals?.[e.goal]?.textKey] ?? e.goal }));
       // H3: minor powers: patrons won and lost, wars joined and gift units, as they touch you.
       if (e.type === 'patronGained' && (e.faction === human || e.from === human)) toast(tt(e.faction === human ? 'game.patronYou' : 'game.patronOutbid', { minor: civName(e.minor), faction: civName(e.faction) }));
       if (e.type === 'patronLost' && e.faction === human && !e.to) toast(tt(e.conquered ? 'game.patronConquered' : 'game.patronFaded', { minor: civName(e.minor) }));

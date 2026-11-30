@@ -434,6 +434,13 @@ Design and build choices not spelt out in `docs/PLAN.md`, with the reason for ea
 - **H3: a minor joins its patron's wars and leaves them at the peace** (only the wars it joined; wars declared on it stay). It will not make peace with its patron's enemies.
 - **H3: the computer needs twice the usual edge to attack a minor** (ai minors.warNeed), because in test games it kept attacking them and losing their bonus.
 - **H3: the 600 BC test theatre's Carthage start is boxed in** by sea and mountains on the generated map (found while testing gift units); to be fixed on the real map in H5.
+- **H4: a goal scores once, the first time its condition holds at the end of a round**, and keeps its points even if the city or region is lost again. Goals that can only be judged at the end ("most" of something, gold at the end, never losing) are judged in the theatre's last round.
+- **H4: the historical victory replaces the score victory in a theatre**; the score breaks a tie on goal points. Domination can still end a theatre early.
+- **H4: "a civ gone" needs that civ to have been in the game**; a civ nobody played does not count as gone (no free points in a smaller game).
+- **H4: "a war won" means the war ended (by peace, or with the enemy gone) with you having taken more of their cities than they took of yours.**
+- **H4: "plunder" counts cities taken from others**, the nearest thing the engine has to plunder.
+- **H4: two extra condition types**, `cities` (cities held, or the most at the end, for Persia's "most cities") and `anyOf`/`allOf` (for goals such as "Carthage no longer exists or Carthago is Roman").
+- **H4: the named regions are in every player's view** (masked by fog like the terrain), so the computer can plan around goal regions without peeking.
 - **H1: the generator is pure and tested with hand-made geography**; Natural Earth is fetched into .cache/ne by a sparse checkout and never committed. Overrides live in maps/earth/<map>.overrides.json and the coastline overlay in maps/earth/<map>.coast.json.
 - **H1: map edits travel as an ATLASMAP1 code** (gzip and base64, like save codes), since the site cannot write to GitHub.
 - **K3: Kerberos's bridges are not built.** The Kerberos map has no bridge hexes or blocked ground to bridge; it needs a map layer for gaps between rocks first.

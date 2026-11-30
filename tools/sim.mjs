@@ -111,6 +111,7 @@ export function markdown(o, r, games, problems) {
     const k = r.versions.champion ?? { wins: 0 };
     const decided = c.wins + k.wins;
     lines.push(`- Challenger ${o.challenger} against champion ${champ}: challenger won ${c.wins} of ${decided} decided games (${pct(c.wins / Math.max(1, decided))}); keep only above 55%`);
+    if (c.goalSeats) lines.push(`- Period goal points per seat: challenger ${(c.goalPoints / c.goalSeats).toFixed(2)}, champion ${(k.goalPoints / Math.max(1, k.goalSeats)).toFixed(2)}`);
   } else {
     lines.push(`- AI: ${champ}`);
   }

@@ -1,0 +1,215 @@
+{
+  "contentType": "goals",
+  "entries": [
+    {
+      "id": "rome_italia",
+      "civ": "rome",
+      "points": 3,
+      "condition": {
+        "holdRegion": "italia",
+        "share": 0.75
+      },
+      "textKey": "goal.rome_italia",
+      "earlyBonus": {
+        "beforeYear": -300,
+        "points": 1
+      }
+    },
+    {
+      "id": "rome_carthage",
+      "civ": "rome",
+      "points": 3,
+      "condition": {
+        "anyOf": [
+          {
+            "civGone": "carthage"
+          },
+          {
+            "holdCity": "Qart-hadasht"
+          }
+        ]
+      },
+      "textKey": "goal.rome_carthage"
+    },
+    {
+      "id": "rome_plunder",
+      "civ": "rome",
+      "points": 2,
+      "condition": {
+        "plunder": 4
+      },
+      "textKey": "goal.rome_plunder"
+    },
+    {
+      "id": "carthage_sicilia",
+      "civ": "carthage",
+      "points": 3,
+      "condition": {
+        "holdRegion": "sicilia"
+      },
+      "textKey": "goal.carthage_sicilia",
+      "earlyBonus": {
+        "beforeYear": -300,
+        "points": 1
+      }
+    },
+    {
+      "id": "carthage_trade",
+      "civ": "carthage",
+      "points": 2,
+      "condition": {
+        "tradeRoutes": "most"
+      },
+      "textKey": "goal.carthage_trade"
+    },
+    {
+      "id": "carthage_roma",
+      "civ": "carthage",
+      "points": 3,
+      "condition": {
+        "holdCity": "Roma"
+      },
+      "textKey": "goal.carthage_roma"
+    },
+    {
+      "id": "greece_hellas",
+      "civ": "greece",
+      "points": 3,
+      "condition": {
+        "holdRegion": "hellas",
+        "share": 0.75
+      },
+      "textKey": "goal.greece_hellas",
+      "earlyBonus": {
+        "beforeYear": -400,
+        "points": 1
+      }
+    },
+    {
+      "id": "greece_colonies",
+      "civ": "greece",
+      "points": 2,
+      "condition": {
+        "citiesFounded": 4,
+        "coastal": true
+      },
+      "textKey": "goal.greece_colonies"
+    },
+    {
+      "id": "greece_wonders",
+      "civ": "greece",
+      "points": 2,
+      "condition": {
+        "wonderBuilt": 2
+      },
+      "textKey": "goal.greece_wonders"
+    },
+    {
+      "id": "egypt_lands",
+      "civ": "egypt",
+      "points": 3,
+      "condition": {
+        "allOf": [
+          {
+            "holdRegion": "aegyptus"
+          },
+          {
+            "holdRegion": "levant"
+          }
+        ]
+      },
+      "textKey": "goal.egypt_lands",
+      "earlyBonus": {
+        "beforeYear": -300,
+        "points": 1
+      }
+    },
+    {
+      "id": "egypt_gold",
+      "civ": "egypt",
+      "points": 2,
+      "condition": {
+        "goldAtEnd": "most"
+      },
+      "textKey": "goal.egypt_gold"
+    },
+    {
+      "id": "egypt_never",
+      "civ": "egypt",
+      "points": 2,
+      "condition": {
+        "neverLost": [
+          "Thebes",
+          "Memphis"
+        ]
+      },
+      "textKey": "goal.egypt_never"
+    },
+    {
+      "id": "persia_road",
+      "civ": "persia",
+      "points": 2,
+      "condition": {
+        "roadLink": [
+          "Pasargadae",
+          "Persepolis"
+        ]
+      },
+      "textKey": "goal.persia_road"
+    },
+    {
+      "id": "persia_anatolia",
+      "civ": "persia",
+      "points": 3,
+      "condition": {
+        "holdRegion": "anatolia"
+      },
+      "textKey": "goal.persia_anatolia",
+      "earlyBonus": {
+        "beforeYear": -350,
+        "points": 1
+      }
+    },
+    {
+      "id": "persia_cities",
+      "civ": "persia",
+      "points": 2,
+      "condition": {
+        "cities": "most"
+      },
+      "textKey": "goal.persia_cities"
+    },
+    {
+      "id": "gaul_gallia",
+      "civ": "gaul",
+      "points": 3,
+      "condition": {
+        "holdRegion": "gallia",
+        "share": 0.75
+      },
+      "textKey": "goal.gaul_gallia",
+      "earlyBonus": {
+        "beforeYear": -300,
+        "points": 1
+      }
+    },
+    {
+      "id": "gaul_roma",
+      "civ": "gaul",
+      "points": 3,
+      "condition": {
+        "holdCity": "Roma"
+      },
+      "textKey": "goal.gaul_roma"
+    },
+    {
+      "id": "gaul_battles",
+      "civ": "gaul",
+      "points": 2,
+      "condition": {
+        "battlesWon": 8
+      },
+      "textKey": "goal.gaul_battles"
+    }
+  ]
+}

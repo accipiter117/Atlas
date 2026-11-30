@@ -14,6 +14,7 @@ import { sideOf } from './frontline.js';
 import { proposalOf } from './sides.js';
 import { sweepRadius, sweptThisTurn } from './raids.js';
 import { hasResource } from './cities.js';
+import { goalProgress } from './goals.js';
 
 const HIDDEN = -1;
 
@@ -100,6 +101,8 @@ export function view(state, factionId, ruleset = null, opts = {}) {
     improvement: map.improvement ? mask(map.improvement).map((v, i) => (v >= 0 && map.works?.[i] && hiddenFrom(state, ruleset ?? {}, factionId, i) ? -1 : v)) : null,
     works: map.works ? Object.fromEntries(Object.entries(map.works).filter(([t]) => fog[t] !== UNEXPLORED && !hiddenFrom(state, ruleset ?? {}, factionId, Number(t))).map(([t, w]) => [t, { faction: w.faction }])) : undefined,
     owner: state.owner ? mask(state.owner, null) : null,
+    // H1/H4: the named regions of a real-world map (geography is public once explored).
+    ...(map.region ? { region: mask(map.region), regionIds: map.regionIds.slice() } : {}),
   };
   // Cities: your own in full; others where you have explored, outside details only.
   out.cities = [];
@@ -156,6 +159,18 @@ export function view(state, factionId, ruleset = null, opts = {}) {
   out.wondersBuilt = { ...(state.wondersBuilt ?? {}) };
   // H3: the minor powers' patrons and everyone's influence with them are public.
   if (state.minors) out.minors = JSON.parse(JSON.stringify(state.minors));
+  // H4: goals scored are public; your own goals' progress is worked out when read.
+  if (state.theatre && ruleset?.goals) {
+    out.goalsScored = JSON.parse(JSON.stringify(state.goals ?? {}));
+    let mine = null;
+    Object.defineProperty(out, 'myGoals', {
+      enumerable: true,
+      get() {
+        mine ??= goalProgress(state, ruleset, factionId).map((g) => ({ id: g.goal.id, scored: g.scored, met: g.met, value: g.value, target: g.target, endOnly: g.endOnly }));
+        return mine;
+      },
+    });
+  }
   // Trade routes that start or end in your cities (phase 14).
   if (state.trade) {
     const own = new Set(Object.values(state.cities ?? {}).filter((c) => c.faction === factionId).map((c) => c.id));

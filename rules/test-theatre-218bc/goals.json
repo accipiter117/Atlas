@@ -1,0 +1,142 @@
+{
+  "contentType": "goals",
+  "entries": [
+    {
+      "id": "pw_rome_carthage",
+      "civ": "rome",
+      "points": 3,
+      "condition": {
+        "anyOf": [
+          {
+            "civGone": "carthage"
+          },
+          {
+            "holdCity": "Carthago"
+          }
+        ]
+      },
+      "textKey": "goal.pw_rome_carthage",
+      "earlyBonus": {
+        "beforeYear": -200,
+        "points": 1
+      }
+    },
+    {
+      "id": "pw_rome_sicilia",
+      "civ": "rome",
+      "points": 2,
+      "condition": {
+        "holdRegion": "sicilia"
+      },
+      "textKey": "goal.pw_rome_sicilia"
+    },
+    {
+      "id": "pw_rome_war",
+      "civ": "rome",
+      "points": 2,
+      "condition": {
+        "warWon": "carthage"
+      },
+      "textKey": "goal.pw_rome_war"
+    },
+    {
+      "id": "pw_carthage_roma",
+      "civ": "carthage",
+      "points": 3,
+      "condition": {
+        "holdCity": "Roma"
+      },
+      "textKey": "goal.pw_carthage_roma",
+      "earlyBonus": {
+        "beforeYear": -200,
+        "points": 1
+      }
+    },
+    {
+      "id": "pw_carthage_sicilia",
+      "civ": "carthage",
+      "points": 2,
+      "condition": {
+        "holdRegion": "sicilia"
+      },
+      "textKey": "goal.pw_carthage_sicilia"
+    },
+    {
+      "id": "pw_carthage_trade",
+      "civ": "carthage",
+      "points": 2,
+      "condition": {
+        "tradeRoutes": "most"
+      },
+      "textKey": "goal.pw_carthage_trade"
+    },
+    {
+      "id": "pw_greece_hellas",
+      "civ": "greece",
+      "points": 3,
+      "condition": {
+        "holdRegion": "hellas",
+        "share": 0.75
+      },
+      "textKey": "goal.pw_greece_hellas",
+      "earlyBonus": {
+        "beforeYear": -190,
+        "points": 1
+      }
+    },
+    {
+      "id": "pw_greece_wonder",
+      "civ": "greece",
+      "points": 2,
+      "condition": {
+        "wonderBuilt": 1
+      },
+      "textKey": "goal.pw_greece_wonder"
+    },
+    {
+      "id": "pw_greece_pella",
+      "civ": "greece",
+      "points": 2,
+      "condition": {
+        "neverLost": [
+          "Pella"
+        ]
+      },
+      "textKey": "goal.pw_greece_pella"
+    },
+    {
+      "id": "pw_egypt_levant",
+      "civ": "egypt",
+      "points": 3,
+      "condition": {
+        "holdRegion": "levant"
+      },
+      "textKey": "goal.pw_egypt_levant",
+      "earlyBonus": {
+        "beforeYear": -190,
+        "points": 1
+      }
+    },
+    {
+      "id": "pw_egypt_gold",
+      "civ": "egypt",
+      "points": 2,
+      "condition": {
+        "goldAtEnd": "most"
+      },
+      "textKey": "goal.pw_egypt_gold"
+    },
+    {
+      "id": "pw_egypt_never",
+      "civ": "egypt",
+      "points": 2,
+      "condition": {
+        "neverLost": [
+          "Alexandria",
+          "Memphis"
+        ]
+      },
+      "textKey": "goal.pw_egypt_never"
+    }
+  ]
+}
