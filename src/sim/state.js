@@ -187,7 +187,7 @@ function buildWorld(state, ruleset, setup, factions, { preset = null, worldMap =
   else if (theatre?.startStyle === 'setup') setUpHistory(state, ruleset, { foundCity, createUnit, assignCitizens });
   else if (units) {
     // H2: true start locations: each faction at its civ's marker.
-    if (theatre) orderStarts(state, ruleset, factions);
+    if (theatre || worldMap) orderStarts(state, ruleset, factions, worldMap);
     placeStartingUnits(state, ruleset);
   }
   // H3: the minor powers, already settled.

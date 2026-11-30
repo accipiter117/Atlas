@@ -198,6 +198,13 @@ units.append({'op': 'change', 'id': 'scout', 'set': {'sprite': 'unit.scout_north
 cityNames.insert(0, {'op': 'remove', 'where': {'tags': {'has': 'historical'}}})
 
 dump('factions.json', 'factions', factions)
+# The Continent: a fixed world map with each kingdom starting at its capital (tools/gen/witcher_map.py).
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import witcher_map
+_preset, _map_names = witcher_map.build()
+text.update(_map_names)
+dump('mapPresets.json', 'mapPresets', [_preset])
 dump('districts.json', 'districts', districts)
 dump('leaders.json', 'leaders', leaders)
 dump('units.json', 'units', units)
@@ -290,7 +297,7 @@ open(W + 'text/en-GB.json', 'w').write(json.dumps(OD([('contentType', 'text'), (
 mod = OD([('id', 'witcher'), ('name', 'The Witcher: Northern Wars'), ('version', '1.0.0'), ('type', 'conversion'), ('engine', '>=0.1.0'),
     ('description', 'The Northern Kingdoms and the Empire instead of the ancient world: eight setting factions, the setting\'s faiths, monsters for raiders and witchers to hunt them.'),
     ('dependsOn', ['base-ancient']), ('loadAfter', []), ('incompatibleWith', []), ('options', []),
-    ('files', ['factions.json', 'leaders.json', 'units.json', 'districts.json', 'buildings.json', 'cityNames.json', 'religions.json', 'events.json', 'tuning.json', 'text/en-GB.json', 'skin/skin.json']),
+    ('files', ['factions.json', 'leaders.json', 'units.json', 'districts.json', 'buildings.json', 'cityNames.json', 'religions.json', 'events.json', 'tuning.json', 'mapPresets.json', 'text/en-GB.json', 'skin/skin.json']),
     ('credits', 'Original Atlas content, MIT licence. Fan work: setting names belong to their owners; no text, art or code is taken from the books or games.')])
 open(W + 'mod.json', 'w').write(json.dumps(mod, indent=2, ensure_ascii=False) + '\n')
 print(len(factions) - 1, 'factions,', len(units), 'unit entries,', len(buildings), 'buildings,', len(rel) - 1, 'religions,', len(ev), 'events,', len(text), 'strings')

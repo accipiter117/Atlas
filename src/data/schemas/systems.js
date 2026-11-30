@@ -93,6 +93,8 @@ export const mapPresets = entryType('mapPresets', {
   regions: obj({ ids: req(list(str())), legend: req(obj({}, { open: true })), rows: req(list(str())), labels: obj({}, { open: true }) }),
   // H1: start markers on a world map (true start locations), optionally for a named faction.
   starts: list(obj({ col: req(int(0, 200)), row: req(int(0, 200)), civ: str() }, { open: true })),
+  // A world map offered in Setup beside the generated map types (the Witcher's Continent).
+  offer: bool(),
   // H1: where the map came from (the generator's settings), for the editor and credits.
   source: obj({}, { open: true }),
 });

@@ -21,6 +21,7 @@
     "religions.json",
     "events.json",
     "tuning.json",
+    "mapPresets.json",
     "text/en-GB.json",
     "skin/skin.json"
   ],

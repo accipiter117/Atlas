@@ -234,6 +234,9 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   const sizeIds = Object.values(ruleset.mapSizes ?? {}).map((s) => s.id);
   // A front-line game (phase 19) is fought on a fixed map from the rules instead.
   const mapPresets = ruleset.tuning?.frontline?.enabled ? Object.values(ruleset.mapPresets ?? {}) : [];
+  const offeredMaps = mapPresets.length ? [] : Object.values(ruleset.mapPresets ?? {}).filter((p) => p.kind === 'world' && p.offer);
+  if (cfg.map.preset && !mapPresets.length && !offeredMaps.some((p) => p.id === cfg.map.preset)) delete cfg.map.preset;
+  const fixedMap = offeredMaps.find((p) => p.id === cfg.map.preset) ?? null;
   if (mapPresets.length && !ruleset.mapPresets[cfg.map.preset]) cfg.map.preset = mapPresets[0].id;
   // K4b: a war across several worlds picks a scenario (who holds what at the start) instead of a map.
   const scenarios = Object.values(ruleset.scenarios ?? {});
@@ -250,12 +253,21 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
     row(tt('setup.mapPreset'), select('mapPreset', cfg.map.preset, mapPresets.map((p) => ({ value: p.id, label: say(p.nameKey, p.id) })), (v) => { cfg.map.preset = v; })),
     el(doc, 'p', { class: 'small muted', dataset: { field: 'preset-text' } }, say(ruleset.mapPresets[cfg.map.preset]?.descriptionKey, '')),
     el(doc, 'p', { class: 'small muted' }, tt('setup.frontNote'))) : group(tt('setup.group.map'),
-    row(tt('setup.mapType'), select('mapType', cfg.map.type, Object.values(ruleset.mapTypes ?? {}).map((m) => ({ value: m.id, label: say(m.nameKey, m.id) })), (v) => { cfg.map.type = v; })),
-    row(tt('setup.mapSize'), select('mapSize', cfg.map.size, sizeIds.map((id) => ({ value: id, label: phone && (ruleset.tuning?.setup?.phoneSlowSizes ?? []).includes(id) ? tt('setup.slowOnPhones', { size: say(ruleset.mapSizes[id].nameKey, id) }) : say(ruleset.mapSizes[id].nameKey, id) })), (v) => { cfg.map.size = v; changed(); }),
+    // A conversion's own fixed world maps (the Witcher's Continent) sit beside the generated types.
+    row(tt('setup.mapType'), select('mapType', fixedMap ? `preset:${fixedMap.id}` : cfg.map.type, [
+      ...Object.values(ruleset.mapTypes ?? {}).map((m) => ({ value: m.id, label: say(m.nameKey, m.id) })),
+      ...offeredMaps.map((p) => ({ value: `preset:${p.id}`, label: tt('setup.fixedMap', { name: say(p.nameKey, p.id) }) })),
+    ], (v) => {
+      if (v.startsWith('preset:')) cfg.map.preset = v.slice(7);
+      else { delete cfg.map.preset; cfg.map.type = v; }
+      rerender();
+    })),
+    fixedMap ? el(doc, 'p', { class: 'small muted', dataset: { field: 'fixed-map-text' } }, say(fixedMap.descriptionKey, ''), ' ', tt('setup.fixedMapNote')) : null,
+    fixedMap ? null : row(tt('setup.mapSize'), select('mapSize', cfg.map.size, sizeIds.map((id) => ({ value: id, label: phone && (ruleset.tuning?.setup?.phoneSlowSizes ?? []).includes(id) ? tt('setup.slowOnPhones', { size: say(ruleset.mapSizes[id].nameKey, id) }) : say(ruleset.mapSizes[id].nameKey, id) })), (v) => { cfg.map.size = v; changed(); }),
       phone ? el(doc, 'p', { class: 'small muted', dataset: { field: 'phone-maps' } }, tt('setup.phoneMaps')) : null),
-    row(tt('setup.seaLevel'), select('seaLevel', cfg.map.seaLevel, choose('setup.sea', Object.keys(ruleset.tuning?.mapgen?.seaLevels ?? { low: 1, normal: 1, high: 1 })), (v) => { cfg.map.seaLevel = v; })),
-    row(tt('setup.resources'), select('resources', cfg.map.resources, choose('setup.res', Object.keys(ruleset.tuning?.mapgen?.resourceLevels ?? { sparse: 1, standard: 1, abundant: 1 })), (v) => { cfg.map.resources = v; })),
-    row(tt('setup.age'), select('age', cfg.map.age, choose('setup.age', Object.keys(ruleset.tuning?.mapgen?.ages ?? { new: 1, standard: 1, old: 1 })), (v) => { cfg.map.age = v; })),
+    fixedMap ? null : row(tt('setup.seaLevel'), select('seaLevel', cfg.map.seaLevel, choose('setup.sea', Object.keys(ruleset.tuning?.mapgen?.seaLevels ?? { low: 1, normal: 1, high: 1 })), (v) => { cfg.map.seaLevel = v; })),
+    fixedMap ? null : row(tt('setup.resources'), select('resources', cfg.map.resources, choose('setup.res', Object.keys(ruleset.tuning?.mapgen?.resourceLevels ?? { sparse: 1, standard: 1, abundant: 1 })), (v) => { cfg.map.resources = v; })),
+    fixedMap ? null : row(tt('setup.age'), select('age', cfg.map.age, choose('setup.age', Object.keys(ruleset.tuning?.mapgen?.ages ?? { new: 1, standard: 1, old: 1 })), (v) => { cfg.map.age = v; })),
     row(tt('setup.seed'), el(doc, 'span', { class: 'seed-row' },
       el(doc, 'input', { type: 'number', name: 'seed', inputmode: 'numeric', value: String(cfg.seed), min: '0', onchange: (e) => { cfg.seed = Math.max(0, Math.round(Number(e.target.value) || 0)); } }),
       el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'new-seed' }, onclick: () => { cfg.seed = newSeed(); rerender(); } }, tt('setup.newSeed')),

@@ -1347,6 +1347,8 @@
     "city.districtNothing": "nothing yet",
     "city.districtCan": "Can build here: {list}",
     "city.noDistricts": "No districts yet.",
-    "city.districtsNext": "Could place now (best spot)"
+    "city.districtsNext": "Could place now (best spot)",
+    "setup.fixedMap": "{name} (fixed map)",
+    "setup.fixedMapNote": "Its size, sea and resources are fixed; each faction starts at its home."
   }
 }

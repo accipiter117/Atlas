@@ -1,5 +1,15 @@
 # Changelog
 
+## The Witcher: the Continent, a world map
+
+What you can try (New game, conversion The Witcher, Map tab):
+- **Map type: The Continent (fixed map).** A large hand-laid map (74 by 46) of the Northern Kingdoms, the Skellige Isles and Nilfgaard beyond the Yaruga, drawn as original work to the setting's familiar layout: Kovir and the Hengfors League on the northern coast; Redania north of the Pontar; Temeria round Lake Vizima and Aedirn south of it; Kaedwen under the Blue Mountains; Dol Blathanna in their foothills; Mahakam's peaks; Brokilon's forest, Sodden and Brugge, Cintra at the Yaruga's mouth; and Nilfgaard, Ebbing, Toussaint and Zerrikania in the south.
+- **Every kingdom starts at its capital:** Vizima, Tretogor, Ard Carraigh, Vengerberg, the City of Golden Towers, Kaer Trolde, Pont Vanis and Dol Blathanna, whatever order the players are in. Each capital has fresh water or the coast, food, a luxury and a horse or iron source nearby.
+- **Nine rivers** (the Pontar, Yaruga, Ismena, Gwenllech, Dyfne, Toina, Alba, Sansretour and a stream through Dol Blathanna) and **nineteen named regions** shown at strategic zoom.
+- Size, sea level and resources are fixed on this map, so Setup hides those options.
+- Checked on paper and in two 100-turn computer games: no errors, and every kingdom grows to 6 to 8 cities (Skellige included, from its isles).
+- Tests: test/sim/witcher-map.test.js and test/smoke/witcher-map.spec.js; screenshots in docs/shots/witcher-map.
+
 ## Districts D7: the computer plans its cities
 
 What you can try (a new game, then the AI journal with J):

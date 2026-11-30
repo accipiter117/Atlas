@@ -698,3 +698,18 @@ Matthew wanted to send units through the fog, not only to explored hexes.
   Engineering (the Aqueduct) is not yet researched by turn 150 and the Granary is already built.
   That is the pace of research, not district planning; worth a look in a later balance pass.
 
+## The Witcher's Continent (Dec 2026)
+- **Matthew's choices:** a map with fixed starts (not a full historical setup), large, with a
+  faithful layout. Drawn by tools/gen/witcher_map.py from shapes (coast, isles, ridges, lakes,
+  river courses) and a fixed random seed, so it can be redrawn by changing a few numbers.
+- **Any world map can now place each faction at its civ's marker**, not only a theatre's
+  (orderStarts takes the preset); a map with no markers behaves as before.
+- **A conversion can offer a fixed world map in Setup** ("offer": true on a kind 'world' preset),
+  listed with the generated map types; the size, sea and resource options are hidden for it.
+- **Balanced on paper:** each capital gets fresh water (a river or Lake Vizima) or the coast, two
+  food resources, a luxury and horses or iron within three hexes, and at least two hill or wood
+  tiles beside it. Skellige's isles were enlarged and brought closer to the mainland coast, and
+  Kaedwen's capital moved south-east, so no kingdom has much less land within reach than the rest
+  (about 120 to 270 hexes; Skellige least, as a sea power). Nilfgaard is a kingdom-sized empire
+  here rather than the vast one of the setting, so it does not start with an advantage.
+

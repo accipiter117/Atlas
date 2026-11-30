@@ -40,9 +40,10 @@ export const rosterOf = (ruleset) => theatreOf(ruleset)?.civs?.slice() ?? null;
  * theatre's starts, else a start marked for that civ on the map preset). Factions without one
  * keep the fair starts the map found for them.
  */
-export function orderStarts(state, ruleset, factions) {
-  const t = theatreOf(ruleset);
-  const preset = ruleset.mapPresets?.[t.map];
+export function orderStarts(state, ruleset, factions, presetId = theatreOf(ruleset)?.map) {
+  // A theatre's own starts first; any world map's civ markers too (the Witcher's Continent).
+  const t = theatreOf(ruleset) ?? {};
+  const preset = ruleset.mapPresets?.[presetId];
   const w = state.map.width;
   const markerOf = (civ) => {
     const s = t.starts?.[civ] ?? preset?.starts?.find((x) => x.civ === civ);
