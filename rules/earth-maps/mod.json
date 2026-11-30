@@ -1,0 +1,12 @@
+{
+  "id": "earth-maps",
+  "name": "Test: real-world maps",
+  "version": "1.0.0",
+  "type": "tweak",
+  "engine": ">=0.1.0",
+  "description": "Real-world maps made from Natural Earth by tools/gen/earth-map.mjs (historical theatres, phase H1): the Mediterranean draft, for the map editor and test games. Developer mode only until the theatres arrive.",
+  "dependsOn": ["base-ancient"],
+  "files": ["mapPresets.json", "text/en-GB.json"],
+  "credits": "Map geography from Natural Earth (public domain, naturalearthdata.com). Original Atlas content, MIT licence.",
+  "dev": true
+}

@@ -14,6 +14,7 @@ Atlas engine code: original work under the MIT licence (see `LICENSE`).
 - **Test: slow scouts** (`test-slow-scouts` 1.0.0): Original Atlas content, MIT licence.
 - **Test: two worlds** (`test-two-worlds` 1.0.0): Original Atlas content, MIT licence.
 - **Test: Killzone on two worlds** (`test-killzone-worlds` 1.0.0): Original Atlas content, MIT licence. Fan work: setting names belong to their owners.
+- **Test: real-world maps** (`earth-maps` 1.0.0): Map geography from Natural Earth (public domain, naturalearthdata.com). Original Atlas content, MIT licence.
 
 ## Sprite sheets
 

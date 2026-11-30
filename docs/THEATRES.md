@@ -190,6 +190,8 @@ Four engine phases (maps, theatres, minor powers, goals) come first, then one co
 
 ### H1: Real-world maps and the map editor
 
+**Progress.** H1 is done (see CHANGELOG.md and the H1 entries in docs/DECISIONS.md). The Mediterranean draft is 88x46 at about 66 km a hex so Persepolis fits. Regenerate with `node tools/gen/earth-map.mjs --map mediterranean`.
+
 **Check on your laptop.** The developer page shows a draft Mediterranean map you'd recognise: Italy, Sicily, the Aegean, the Nile, the Alps. The map editor lets you paint terrain and regions, place start markers, export your edits and start a test game on the map.
 
 ```text

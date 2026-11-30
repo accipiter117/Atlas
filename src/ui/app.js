@@ -471,6 +471,28 @@ export function startApp(doc, { loadModSources, loadSheets } = {}) {
   applySettings();
   refreshTitle();
   show(doc, 'title');
+  // H1: ?testmap=1 plays a test game on the map the developer page's map editor stored.
+  if (params.has('testmap')) testMapGame().catch(() => say(tt('app.testMapMissing')));
+
+  async function testMapGame() {
+    let stored = null;
+    try { stored = JSON.parse(storage.getItem('atlas:testmap') ?? 'null'); } catch { stored = null; }
+    const preset = stored?.preset;
+    const src = await sources();
+    if (!preset?.id || !src.available['earth-maps']) { say(tt('app.testMapMissing')); return; }
+    // The edited map stands in for the committed one (only in this tab's copy of the rules).
+    src.available['earth-maps'] = { ...src.available['earth-maps'], files: { ...src.available['earth-maps'].files, 'mapPresets.json': JSON.stringify({ contentType: 'mapPresets', entries: [preset] }) } };
+    const selection = ['base-ancient', 'earth-maps'];
+    const loaded = await rulesFor(selection);
+    if (loaded.error) { say(loaded.error); return; }
+    const manifests = Object.fromEntries(Object.entries(src.available).map(([id, m]) => { try { return [id, JSON.parse(m.manifest)]; } catch { return [id, null]; } }));
+    const cfg = defaultSetup(loaded.ruleset, { seed: params.has('seed') ? Number.parseInt(params.get('seed'), 10) || 0 : newSeed() });
+    cfg.map = { preset: preset.id };
+    cfg.ais = Math.max(4, Math.min(7, (preset.starts?.length ?? 0) - 1));
+    cfg.tweaks = ['earth-maps'];
+    const { setup } = toSetup(loaded.ruleset, cfg, { manifests, text: loaded.text });
+    await startGame({ setup, selection });
+  }
   // The world behind the title, once the page is idle (cosmetic; never a game).
   idle(async () => {
     try {

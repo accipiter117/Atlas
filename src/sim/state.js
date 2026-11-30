@@ -7,7 +7,8 @@
 import { normaliseSeed, fork } from '../core/rng.js';
 import { hashValue } from '../core/hash.js';
 import { clone, deepFreeze } from '../core/clone.js';
-import { generateMap } from './mapgen.js';
+import { generateMap, startsOnMap } from './mapgen.js';
+import { tileHex } from './map.js';
 import { placeStartingUnits, createUnit } from './units.js';
 import { frontlineOn, buildPresetMap, setUpFrontline, sideOf } from './frontline.js';
 import { foundCity, assignCitizens } from './cities.js';
@@ -136,10 +137,12 @@ export function createGame(ruleset, setup) {
     if (scenario) state.scenario = scenario.id;
     return state;
   }
-  const preset = frontlineOn(ruleset) && setup.map && ruleset.mapPresets ? (ruleset.mapPresets[setup.map.preset] ? setup.map.preset : Object.keys(ruleset.mapPresets)[0]) : null;
-  if (setup.map && (ruleset?.mapSizes || preset)) {
+  // H1: a world map preset (a real-world map, kind 'world') plays as an ordinary game on that map.
+  const worldMap = setup.map?.preset && ruleset?.mapPresets?.[setup.map.preset]?.kind === 'world' ? setup.map.preset : null;
+  const preset = !worldMap && frontlineOn(ruleset) && setup.map && ruleset.mapPresets ? (ruleset.mapPresets[setup.map.preset] ? setup.map.preset : Object.keys(ruleset.mapPresets)[0]) : null;
+  if (setup.map && (ruleset?.mapSizes || preset || worldMap)) {
     state.wondersBuilt = {};
-    buildWorld(state, ruleset, setup, factions, { preset, units: true });
+    buildWorld(state, ruleset, setup, factions, { preset, worldMap, units: true });
   }
   return state;
 }
@@ -149,11 +152,19 @@ export function createGame(ruleset, setup) {
  * world). preset: a front-line map; otherwise generated from the setup's map options,
  * with size and type overriding them; units: place the starting units here.
  */
-function buildWorld(state, ruleset, setup, factions, { preset = null, size, type, units = true }) {
+function buildWorld(state, ruleset, setup, factions, { preset = null, worldMap = null, size, type, units = true }) {
   const mapOpts = { ...setup.map, ...(size ? { size } : {}), ...(type ? { type } : {}), seed: setup.seed, factions: factions.length };
   // Each extra world draws its own map from a seed of its own, so worlds never repeat.
   if (state.world && state.worldOrder?.indexOf(state.world) > 0) mapOpts.seed = (setup.seed + 7919 * state.worldOrder.indexOf(state.world)) | 0;
-  state.map = preset ? buildPresetMap(ruleset, preset) : generateMap(ruleset, mapOpts);
+  state.map = preset ? buildPresetMap(ruleset, preset) : worldMap ? buildPresetMap(ruleset, worldMap) : generateMap(ruleset, mapOpts);
+  // A world map keeps its start markers; any more players get fair starts found on it (as a
+  // generated map would), at least 4 hexes from every marker.
+  if (worldMap && state.map.starts.length < factions.length) {
+    const marked = state.map.starts.slice();
+    const far = (a, b) => { const x = tileHex(state.map, a); const y = tileHex(state.map, b); return (Math.abs(x.q - y.q) + Math.abs(x.r - y.r) + Math.abs(x.q + x.r - y.q - y.r)) / 2 >= 4; };
+    const fair = startsOnMap(state.map, ruleset, factions.length + marked.length, setup.seed).filter((t) => marked.every((m) => far(t, m)));
+    state.map.starts = [...marked, ...fair].slice(0, factions.length);
+  }
   state.map.road = new Array(state.map.width * state.map.height).fill(0);
   state.map.improvementIds = Object.keys(ruleset.improvements ?? {});
   state.map.improvement = new Array(state.map.width * state.map.height).fill(-1);

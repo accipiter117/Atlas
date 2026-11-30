@@ -85,6 +85,16 @@ export const mapPresets = entryType('mapPresets', {
   cities: req(list(placed)),
   units: list(placed),
   sites: list(obj({ site: req(ref('sites')), col: req(int(0, 200)), row: req(int(0, 200)) })),
+  // H1: a real-world map (kind 'world') plays as an ordinary game; front-line maps are 'front'.
+  kind: oneOf(['front', 'world']),
+  // H1: rivers along hex edges, a list of [tile, direction] pairs per river.
+  rivers: list(list(list(int(0, 99999)))),
+  // H1: named regions: ids, a letter per hex (rows), the letter legend, label positions.
+  regions: obj({ ids: req(list(str())), legend: req(obj({}, { open: true })), rows: req(list(str())), labels: obj({}, { open: true }) }),
+  // H1: start markers on a world map (true start locations), optionally for a named faction.
+  starts: list(obj({ col: req(int(0, 200)), row: req(int(0, 200)), civ: str() }, { open: true })),
+  // H1: where the map came from (the generator's settings), for the editor and credits.
+  source: obj({}, { open: true }),
 });
 
 // Killzone Extrasolar War, phase K1a: several worlds in one game (on when any are listed).

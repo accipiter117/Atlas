@@ -43,6 +43,10 @@
       "id": "test-killzone-worlds",
       "path": "rules/test-killzone-worlds/",
       "dev": true
+    },
+    {
+      "id": "earth-maps",
+      "path": "rules/earth-maps/"
     }
   ],
   "stacks": [

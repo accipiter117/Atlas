@@ -12,6 +12,7 @@
   <header class="dev-bar">
     <a class="dev-home" href="./">Atlas</a>
     <span class="dev-title">Map viewer</span>
+    <label class="field">Map <select id="map-source"><option value="">Random map</option></select></label>
     <label class="field">Seed <input id="map-seed" type="text" inputmode="numeric" value="1234" size="10"></label>
     <button id="random-seed" class="btn small" type="button">New seed</button>
     <label class="field">Type <select id="map-type"></select></label>
@@ -59,7 +60,10 @@
       </section>
     </div>
   </details>
-  <div id="map-host" class="map-host"></div>
+  <div class="dev-stage">
+    <aside id="editor-panel" class="editor-panel" hidden></aside>
+    <div id="map-host" class="map-host"></div>
+  </div>
   <script type="module" src="src/dev.js"></script>
 </body>
 </html>

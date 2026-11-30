@@ -1,5 +1,14 @@
 # Changelog
 
+## Historical theatres H1: real-world maps and the map editor
+
+What you can try (on your laptop, with Developer mode on in Settings):
+- **A draft Mediterranean you'd recognise.** Open the developer page (dev.html) and choose "The Mediterranean (editor)" in the Map box: Iberia to Persis, the Alps and the Black Sea to the Sahara, 88x46 hexes at about 66 km a hex, made from Natural Earth's real coastlines, rivers, lakes, mountain ranges, deserts, plateaus, steppe and deltas. The Nile, Danube, Rhone, Po, Tigris and Euphrates run along hex edges; the Alps, Taurus, Zagros and Atlas are mountains; Gibraltar, Messina, the Dardanelles, the Bosporus and Kerch stay open to ships. 43 named regions (Italia, Hispania, Gallia, Hellas, Anatolia, Aegyptus, Mesopotamia and the rest) are drafted for you to correct.
+- **The map editor**, beside the map: brushes for terrain, hills, features, resources and regions (1, 7 or 19 hexes), river edges (click the edge), region labels, start markers and historical city markers, the real coastline drawn over the hexes, region colours, undo (Ctrl+Z), Space to pan while painting. Your edits are kept in your browser until you export them.
+- **Export your edits** as a file or a text code (ATLASMAP1:...), and send the code to Claude Code to commit; the generator applies your edits on top of every regeneration, so nothing is lost when the map is remade.
+- **Play a test game here** opens a game on the edited map in a new tab, with your start markers used first.
+- Tests: test/sim/earth-map.test.js (same input gives the same map, overrides survive regeneration, straits stay open, rivers on edges, regions follow landmasses, the editor's edits, start markers, a world map plays) and test/smoke/map-editor.spec.js; screenshots in docs/shots/H1.
+
 ## Killzone Extrasolar War K10: war news, operations and where your money goes
 
 What you can try (Killzone: Extrasolar War):

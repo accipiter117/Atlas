@@ -58,7 +58,38 @@ export function buildPresetMap(ruleset, presetId) {
       map.river.push(0);
     }
   }
+  // H1: rivers along hex edges ([[tile, direction], ...] per river; both sides of each edge).
+  for (const edges of p.rivers ?? []) {
+    const kept = [];
+    for (const [t, d] of edges) {
+      if (!(t >= 0 && t < width * height)) continue;
+      const j = neighbourCache(map)[t][d];
+      map.river[t] |= 1 << d;
+      if (j >= 0) map.river[j] |= 1 << ((d + 3) % 6);
+      kept.push([t, d]);
+    }
+    if (kept.length) map.rivers.push({ edges: kept, mouth: -1, joins: -1 });
+  }
+  // H1: named regions (Italia, Hispania): a letter per hex, a legend of letter to region id,
+  // and where each region's name is drawn.
+  if (p.regions) {
+    map.regionIds = p.regions.ids.slice();
+    map.regionLabels = { ...(p.regions.labels ?? {}) };
+    map.region = [];
+    for (let r = 0; r < height; r += 1) {
+      const row = p.regions.rows[r] ?? '';
+      for (let c = 0; c < width; c += 1) {
+        const id = p.regions.legend[row[c]];
+        map.region.push(id ? map.regionIds.indexOf(id) : -1);
+      }
+    }
+  }
   // Start tiles: each side's first city, so anything that asks for starts still works.
+  // H1: a world map lists its start markers instead (or none, and the game finds fair ones).
+  if (p.kind === 'world') {
+    for (const s of p.starts ?? []) map.starts.push(s.row * width + s.col);
+    return map;
+  }
   for (const side of [0, 1]) {
     const c = p.cities.find((x) => x.side === side);
     if (c) map.starts.push(c.row * width + c.col);

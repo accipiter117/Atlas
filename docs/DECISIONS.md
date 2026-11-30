@@ -417,6 +417,11 @@ Design and build choices not spelt out in `docs/PLAN.md`, with the reason for ea
 - **K10: Matthew's choice of operations shows what is already happening** (the council objective, allied fleets with troops and where they are bound); it does not give orders to allies.
 - **K10: the time limit tie-break counts bases** when the bases victory is on (warSupport.holdBases), worlds otherwise.
 - **K10: in a war of fixed worlds the New game presets set only the speed** and keep every faction.
+- **H1: the Mediterranean is 88x46 at about 66 km a hex** (the design said 84x48 at 60 km), so Persepolis (52.9 E, needed by Persia's goals) is on the map. The map is an equirectangular projection true at 37 N.
+- **H1: real-world maps are a world kind of map preset** (rules/earth-maps, a developer-only mod for now): rows and a legend as before, plus rivers on hex edges, a region layer (a letter per hex, a legend, label positions) and start markers. A world preset plays as an ordinary game; its start markers are used first and fair starts are found for any other players.
+- **H1: the draft regions are seeded from points** (each land hex goes to the nearest seed on its own landmass) and corrected in the editor; Natural Earth's own region polygons decide terrain, not region names.
+- **H1: the generator is pure and tested with hand-made geography**; Natural Earth is fetched into .cache/ne by a sparse checkout and never committed. Overrides live in maps/earth/<map>.overrides.json and the coastline overlay in maps/earth/<map>.coast.json.
+- **H1: map edits travel as an ATLASMAP1 code** (gzip and base64, like save codes), since the site cannot write to GitHub.
 - **K3: Kerberos's bridges are not built.** The Kerberos map has no bridge hexes or blocked ground to bridge; it needs a map layer for gaps between rocks first.
 - **G8: not done yet.** Diplomacy's relationship timeline and a click-across deal table (the deal table still uses number boxes), and playing a full Quick game in each ruleset through the browser as a polish check (the base game's full Quick game runs in the browser suite; the Witcher and Killzone are played in Node by the AI tests). Left for a follow-up.
 

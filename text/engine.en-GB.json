@@ -201,6 +201,7 @@
     "credits.tipUnits": "Your dearest upkeep is {unit}: disband idle ones, or send them to take a base (each base adds to the free allowance).",
     "credits.tipBuild": "Improve the resources in your land and build what earns credits (the Reference, from Help, lists them).",
     "credits.tipFocus": "Set a quiet base's focus to favour credits.",
+    "app.testMapMissing": "No test map was found: open the map editor on the developer page and press Play a test game here.",
     "starmap.buy": "Buy {unit} ({price} credits)",
     "starmap.buyPetrusite": "Pay in petrusite ({price} credits)",
     "starmap.sweep": "Recon sweep (reveals {n} hexes round a point)",

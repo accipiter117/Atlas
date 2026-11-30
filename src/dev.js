@@ -23,4 +23,9 @@ async function loadModSources() {
   return { index, available };
 }
 
-startMapViewer(document, { loadModSources });
+/** A JSON file, or null when it is missing (the map editor's overrides and coastline). */
+async function loadJson(path) {
+  try { return JSON.parse(await getText(path)); } catch { return null; }
+}
+
+startMapViewer(document, { loadModSources, loadJson });

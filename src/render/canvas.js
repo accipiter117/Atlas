@@ -546,6 +546,8 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     /** The front line (phase 19): { control, sites, colours, letters }, or null. */
     setFront(front) { view.front = front; dirty = true; },
     redraw() { dirty = true; },
+    /** H1 map editor: redraw these tiles' terrain after the map's arrays were changed in place. */
+    updateTiles(tiles) { if (tiles.length) view.terrain.update(view.map, tiles); dirty = true; },
     /** Draw immediately (for timing tests). */
     drawNow() { resize(); draw(); return view.lastFrameMs; },
     viewport() { return { ...size }; },

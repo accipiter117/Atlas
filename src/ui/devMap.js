@@ -8,12 +8,38 @@ import { hashValue } from '../core/hash.js';
 import { createMapView } from '../render/canvas.js';
 import { attachMapInput } from './input.js';
 import { startDevTools } from './devTools.js';
+import { openMapEditor } from './mapEditor.js';
 
-export async function startMapViewer(doc, { loadModSources }) {
+export async function startMapViewer(doc, { loadModSources, loadJson = async () => null }) {
   const $ = (sel) => doc.querySelector(sel);
   const { available } = await loadModSources();
   const { ruleset, ok } = loadRuleset({ available, selection: ['base-ancient'], engineVersion: ENGINE_VERSION });
   if (!ok) { $('[data-field="info"]').textContent = 'base-ancient did not load.'; return; }
+  // H1: real-world maps (rules/earth-maps) open in the map editor.
+  const earth = available['earth-maps'] ? loadRuleset({ available, selection: ['base-ancient', 'earth-maps'], engineVersion: ENGINE_VERSION }) : null;
+  const earthMaps = Object.values(earth?.ruleset?.mapPresets ?? {}).filter((p) => p.kind === 'world');
+  for (const p of earthMaps) $('#map-source').append(new Option(`${earth.ruleset.text[p.nameKey] ?? p.id} (editor)`, p.id));
+  let editor = null;
+  function openEditor(id) {
+    view?.destroy();
+    view = null;
+    editor?.destroy();
+    $('#editor-panel').hidden = false;
+    doc.body.classList.add('editing');
+    editor = openMapEditor(doc, $('#map-host'), $('#editor-panel'), { ruleset: earth.ruleset, presetId: id, loadJson, storage: doc.defaultView.localStorage, win: doc.defaultView });
+    const m = editor.map;
+    $('[data-field="hash"]').textContent = hashValue({ terrain: m.terrain, hills: m.hills, river: m.river });
+    $('[data-field="info"]').textContent = `${m.width}x${m.height}, ${m.rivers.length} rivers, ${(m.regionIds ?? []).length} regions (real-world map: ${id})`;
+    doc.defaultView.__atlasDev = { map: m, view: editor.view, ruleset: earth.ruleset, editor };
+  }
+  $('#map-source').addEventListener('change', (e) => {
+    if (e.target.value) { openEditor(e.target.value); return; }
+    editor?.destroy();
+    editor = null;
+    $('#editor-panel').hidden = true;
+    doc.body.classList.remove('editing');
+    regenerate();
+  });
   startDevTools(doc, ruleset);
 
   const typeSel = $('#map-type');
@@ -28,6 +54,7 @@ export async function startMapViewer(doc, { loadModSources }) {
 
   let view = null;
   function regenerate() {
+    if (editor) return;
     const seed = Number.parseInt($('#map-seed').value, 10) || 0;
     const t0 = doc.defaultView.performance.now();
     const map = generateMap(ruleset, { seed, type: typeSel.value, size: sizeSel.value });
@@ -56,5 +83,5 @@ export async function startMapViewer(doc, { loadModSources }) {
   $('#map-seed').addEventListener('keydown', (e) => { if (e.key === 'Enter') regenerate(); });
   $('#show-grid').addEventListener('change', (e) => view?.setGrid(e.target.checked));
   $('#show-starts').addEventListener('change', (e) => view?.setMarkers(e.target.checked ? doc.defaultView.__atlasDev.map.starts : []));
-  regenerate();
+  if (params.get('map') && earthMaps.some((p) => p.id === params.get('map'))) { $('#map-source').value = params.get('map'); openEditor(params.get('map')); } else regenerate();
 }

@@ -435,3 +435,15 @@ function connectStarts(map, ruleset, ctx) {
     comp = component();
   }
 }
+
+/**
+ * H1: fair starts on a map that was not generated here (a real-world map preset): the same
+ * rules as placeStarts, with each tile's role read from its terrain's mapgen role.
+ */
+export function startsOnMap(map, ruleset, factions, seed) {
+  const nbs = Array.from({ length: map.width * map.height }, (_, i) => neighbourTiles(map, i));
+  const roleOf = map.terrain.map((t) => ruleset.terrain[map.terrainIds[t]]?.mapgen?.role ?? 'land');
+  const tuning = ruleset.tuning?.mapgen ?? {};
+  const spacing = Math.max(4, Math.floor(Math.sqrt((map.width * map.height) / Math.max(1, factions)) * 0.6));
+  return placeStarts(map, ruleset, { factions, spacing, nbs, roleOf, rng: createRng(forkSeed(seed, 'world-starts')), tuning });
+}
