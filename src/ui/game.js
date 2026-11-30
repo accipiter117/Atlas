@@ -511,10 +511,20 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   };
   const starving = () => myCities().filter((c) => yieldsOf(c).surplus < 0);
 
+  /**
+   * The path a move would take. Through known land when there is a way; otherwise (playtest
+   * refinement) through the fog, guessing unexplored ground as open, and marked `fog` so the
+   * order goes with throughFog and the unit finds out what is there as it walks.
+   */
   function plan(unit, target) {
     if (!unit || target < 0) return null;
     const fog = v.fog;
-    return findPath(knownWorld(v), ruleset, unit, target, { known: (i) => fog[i] !== UNEXPLORED, seen: (i) => fog[i] === VISIBLE });
+    const world = knownWorld(v);
+    const helpers = { known: (i) => fog[i] !== UNEXPLORED, seen: (i) => fog[i] === VISIBLE };
+    const known = findPath(world, ruleset, unit, target, helpers);
+    if (known) return known;
+    const guess = findPath(world, ruleset, unit, target, { ...helpers, fogOpen: true });
+    return guess ? { ...guess, fog: true } : null;
   }
 
   function refusal(error) {
@@ -998,7 +1008,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   function moveTo(target) {
     const u = selectedUnit();
     if (!u) return;
-    const r = run({ type: 'moveUnit', faction: human, unit: u.id, to: target });
+    const through = plan(u, target)?.fog === true;
+    const r = run({ type: 'moveUnit', faction: human, unit: u.id, to: target, ...(through ? { throughFog: true } : {}) });
     mapView.setPath(null, null);
     pendingTarget = null;
     if (!r) return;

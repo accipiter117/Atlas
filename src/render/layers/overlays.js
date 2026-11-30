@@ -72,13 +72,17 @@ export function drawPath(ctx, map, cam, from, plan) {
   });
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
+  // A route through the fog is a guess (plan.fog): dashed, and its turn counts end in "?".
+  const guess = plan.fog === true;
   for (const [w, colour] of [[6, 'rgba(0,0,0,0.45)'], [3, '#fff3b0']]) {
     ctx.beginPath();
     pts.forEach((p, k) => (k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
     ctx.lineWidth = w * Math.max(0.7, cam.zoom);
     ctx.strokeStyle = colour;
+    ctx.setLineDash(guess ? [7 * Math.max(0.7, cam.zoom), 6 * Math.max(0.7, cam.zoom)] : []);
     ctx.stroke();
   }
+  ctx.setLineDash([]);
   const r = 11 * Math.max(0.8, cam.zoom);
   plan.tiles.forEach((t, k) => {
     const endsTurn = k === plan.tiles.length - 1 || plan.turns[k + 1] > plan.turns[k];
@@ -95,7 +99,7 @@ export function drawPath(ctx, map, cam, from, plan) {
     ctx.font = `bold ${Math.round(r * 1.15)}px system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(String(plan.turns[k] + 1), p.x, p.y + 0.5);
+    ctx.fillText(`${plan.turns[k] + 1}${guess ? '?' : ''}`, p.x, p.y + 0.5);
   });
 }
 

@@ -166,18 +166,26 @@ class Heap {
 /**
  * Plan a path for a unit to `target`.
  * `known(t)` says whether the faction has explored tile t; `seen(t)` whether it can see it now.
+ * `fogOpen` (playtest refinement, Nov 2026): the path may cross unexplored tiles and end on one.
+ * An unexplored tile is planned as open ground for the unit (land for armies, water for ships)
+ * costing 1 move, and nothing about it is read from the map, so the plan gives nothing away;
+ * the walk finds out what is really there (advanceUnit).
  * Returns null if there is no way, else { tiles, turns, ends } where turns[k] is the turn
  * (0 = this one) on which tiles[k] is reached and ends lists the tiles where a turn ends.
  */
-export function findPath(state, ruleset, unit, target, { known = null, seen = null } = {}) {
+export function findPath(state, ruleset, unit, target, { known = null, seen = null, fogOpen = false } = {}) {
   const map = state.map;
   const nbs = neighbourCache(map);
   const full = maxMoves(ruleset, unit, state);
   const start = unit.tile;
   if (target === start || target < 0 || target >= map.width * map.height) return null;
-  if (known && !known(target)) return null;
+  const hidden = (t) => Boolean(known && !known(t));
+  if (hidden(target) && !fogOpen) return null;
   const occ = occupancy(state);
-  if (!passable(state, ruleset, unit.type, target, unit.faction) || !canStop(state, ruleset, unit, target, seen, occ) || !canPass(state, unit, target, seen, occ)) return null;
+  if (!hidden(target) && (!passable(state, ruleset, unit.type, target, unit.faction) || !canStop(state, ruleset, unit, target, seen, occ) || !canPass(state, unit, target, seen, occ))) return null;
+  // A step into or out of unexplored ground: a flat 1 move, as on open ground.
+  const fogStep = (moves) => (moves >= 1 || moves >= full ? Math.max(0, moves - 1) : null);
+  const step = (from, to, moves) => (hidden(from) || hidden(to) ? (moves > 0 ? fogStep(moves) : null) : stepMoves(state, ruleset, unit, from, to, moves, full, seen, occ));
   const goal = tileHex(map, target);
   const h = (t) => hexDistance(tileHex(map, t), goal) * 0.5 / full;
   const best = new Map();
@@ -195,16 +203,17 @@ export function findPath(state, ruleset, unit, target, { known = null, seen = nu
     if (cur.tile === target) { found = cur; break; }
     expanded += 1;
     for (const j of nbs[cur.tile]) {
-      if (j < 0 || (known && !known(j)) || !passable(state, ruleset, unit.type, j, unit.faction) || !canPass(state, unit, j, seen, occ)) continue;
+      if (j < 0) continue;
+      if (hidden(j)) { if (!fogOpen) continue; } else if (!passable(state, ruleset, unit.type, j, unit.faction) || !canPass(state, unit, j, seen, occ)) continue;
       let turn = cur.turn;
       let moves = cur.moves;
-      let left = moves > 0 ? stepMoves(state, ruleset, unit, cur.tile, j, moves, full, seen, occ) : null;
+      let left = moves > 0 ? step(cur.tile, j, moves) : null;
       if (left === null) {
         // Wait here for next turn, which needs a tile the unit may stop on.
-        if (cur.tile !== start && !canStop(state, ruleset, unit, cur.tile, seen, occ)) continue;
+        if (cur.tile !== start && !hidden(cur.tile) && !canStop(state, ruleset, unit, cur.tile, seen, occ)) continue;
         turn += 1;
         moves = full;
-        left = stepMoves(state, ruleset, unit, cur.tile, j, moves, full, seen, occ);
+        left = step(cur.tile, j, moves);
         if (left === null) continue;
       }
       const label = { tile: j, turn, moves: left, parent: cur };

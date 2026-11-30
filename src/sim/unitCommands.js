@@ -22,11 +22,12 @@ function ownUnit(state, cmd) {
   return [unit, null];
 }
 
-function fogHelpers(state, factionId) {
+function fogHelpers(state, factionId, fogOpen = false) {
   const fog = state.fog?.[factionId];
   return {
     known: fog ? (t) => fog[t] !== UNEXPLORED : null,
     seen: fog ? (t) => fog[t] === VISIBLE : null,
+    fogOpen: Boolean(fog && fogOpen),
   };
 }
 
@@ -36,21 +37,43 @@ function fogHelpers(state, factionId) {
  * Updates fog after each step. Returns the tiles walked through.
  */
 export function advanceUnit(state, ruleset, unit, target, events) {
-  const plan = findPath(state, ruleset, unit, target, fogHelpers(state, unit.faction));
-  if (!plan) {
-    unit.goto = null;
-    events.push({ type: 'unitBlocked', unit: unit.id, faction: unit.faction, target });
-    return [];
-  }
+  // An order into the fog (moveUnit with throughFog) may cross unexplored ground; it re-plans
+  // whenever the walk reveals tiles it had only guessed at (a few times a turn at most).
+  const fogOrder = Boolean(unit.gotoFog);
   const full = maxMoves(ruleset, unit, state);
   const walked = [unit.tile];
   let lastStop = { tile: unit.tile, moves: unit.moves };
-  for (const next of plan.tiles) {
+  for (let attempt = 0; attempt < (fogOrder ? 6 : 1); attempt += 1) {
+    const helpers = fogHelpers(state, unit.faction, fogOrder);
+    const plan = findPath(state, ruleset, unit, target, helpers);
+    if (!plan) {
+      if (walked.length === 1) {
+        unit.goto = null;
+        delete unit.gotoFog;
+        events.push({ type: 'unitBlocked', unit: unit.id, faction: unit.faction, target });
+        return [];
+      }
+      break;
+    }
+    const guessed = fogOrder && helpers.known ? new Set(plan.tiles.filter((t) => !helpers.known(t))) : null;
+    const replan = advanceAlong(state, ruleset, unit, plan.tiles, full, walked, events, guessed, (stop) => { lastStop = stop; });
+    if (replan === 'dead') return walked;
+    if (!replan || unit.moves <= 0 || unit.tile === target) break;
+  }
+  return finishWalk(state, ruleset, unit, target, walked, lastStop, events);
+}
+
+/**
+ * Walk the planned tiles while moves last. Returns 'dead' if the unit died, true if the walk
+ * revealed a tile the plan had only guessed at (so the caller should plan again), else false.
+ */
+function advanceAlong(state, ruleset, unit, tiles, full, walked, events, guessed, setStop) {
+  for (const next of tiles) {
     const enemyThere = unitsAt(state, next).some((u) => isEnemy(state, unit.faction, u.faction))
       || Object.values(state.cities ?? {}).some((c) => c.tile === next && c.faction !== unit.faction);
-    if (enemyThere || !passable(state, ruleset, unit.type, next, unit.faction)) break;
+    if (enemyThere || !passable(state, ruleset, unit.type, next, unit.faction)) return Boolean(guessed?.has(next) && !enemyThere);
     const left = stepMoves(state, ruleset, unit, unit.tile, next, unit.moves, full);
-    if (left === null) break;
+    if (left === null) return Boolean(guessed?.has(next));
     unit.tile = next;
     unit.moves = left;
     unit.acted = true;
@@ -58,12 +81,22 @@ export function advanceUnit(state, ruleset, unit, target, events) {
     clearCampAt(state, ruleset, unit, next, events);
     // K3: mines, wire and trenches (src/sim/war.js).
     const hit = state.map.works ? onEnter(state, ruleset, unit, next, events) : null;
-    if (hit?.dead) { if (walked.length > 1) events.push({ type: 'unitMoved', unit: unit.id, faction: unit.faction, path: walked }); return walked; }
+    if (hit?.dead) { if (walked.length > 1) events.push({ type: 'unitMoved', unit: unit.id, faction: unit.faction, path: walked }); return 'dead'; }
     if (hit?.stop) unit.moves = 0;
-    if (canStop(state, ruleset, unit, next)) lastStop = { tile: next, moves: unit.moves };
+    if (canStop(state, ruleset, unit, next)) setStop({ tile: next, moves: unit.moves });
     updateVisibility(state, ruleset, unit.faction);
-    if (unit.moves <= 0) break;
+    if (unit.moves <= 0) return false;
+    // Fog order: plan again once the guessed ground ahead has come into view.
+    if (guessed) {
+      const fog = state.fog?.[unit.faction];
+      if (fog && tiles.some((t) => guessed.has(t) && fog[t] !== UNEXPLORED)) return true;
+    }
   }
+  return false;
+}
+
+/** End a walk: back off a shared tile, keep or clear the order, and report the move. */
+function finishWalk(state, ruleset, unit, target, walked, lastStop, events) {
   // Never end on a tile shared with a unit of the same kind (passing through is fine).
   if (unit.tile !== lastStop.tile) {
     while (walked.length && walked.at(-1) !== lastStop.tile) walked.pop();
@@ -72,6 +105,7 @@ export function advanceUnit(state, ruleset, unit, target, events) {
     updateVisibility(state, ruleset, unit.faction);
   }
   unit.goto = unit.tile === target ? null : target;
+  if (unit.goto === null) delete unit.gotoFog;
   if (walked.length > 1) events.push({ type: 'unitMoved', unit: unit.id, faction: unit.faction, path: walked });
   if (walked.length > 1 && state.map.works) afterMove(state, ruleset, unit, events);
   return walked;
@@ -83,13 +117,16 @@ export const moveUnit = {
     if (problem) return problem;
     if (!Number.isInteger(cmd.to)) return refuse('badTarget', 'A move needs a destination tile');
     if (unit.moves <= 0 && unit.goto === null && cmd.to === unit.tile) return refuse('noMoves', 'This unit has no moves left');
-    if (!findPath(state, ruleset, unit, cmd.to, fogHelpers(state, cmd.faction))) return refuse('noPath', 'This unit cannot get there');
+    if (!findPath(state, ruleset, unit, cmd.to, fogHelpers(state, cmd.faction, cmd.throughFog === true))) return refuse('noPath', 'This unit cannot get there');
     return null;
   },
   apply(state, cmd, events, ruleset) {
     const unit = state.units[cmd.unit];
     unit.activity = 'none';
     unit.fortifiedTurns = 0;
+    // An order into the fog (playtest refinement): only orders that ask for it, so every older
+    // order, and every saved game's command log, plays out exactly as before.
+    if (cmd.throughFog === true) unit.gotoFog = true; else delete unit.gotoFog;
     if (unit.moves > 0) advanceUnit(state, ruleset, unit, cmd.to, events);
     else unit.goto = cmd.to;
   },

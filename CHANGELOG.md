@@ -1,5 +1,14 @@
 # Changelog
 
+## Playtest refinement: send units into the fog of war
+
+- **Move into unexplored ground.** With a unit selected, right-click (or tap twice on a touch screen) any hex, explored or not. If there is no way through land you know, the game plans a route through the fog, guessing unexplored hexes as open ground, and the unit sets off.
+- **A guess looks like a guess.** A route through the fog is drawn dashed, and its turn counts end in "?".
+- **The unit learns as it walks.** Each time it reveals hexes the route had only guessed at, it plans again from what it now knows. If the destination turns out to be a mountain or the sea, it stops and tells you.
+- **No peeking.** The guessed route never looks at what is really under the fog; a test proves the route is the same whatever is hidden there.
+- Orders through known land work exactly as before, and saved games replay unchanged.
+- Tests: test/sim/fog-moves.test.js and test/smoke/fog-move.spec.js.
+
 ## Playtest pass: every starting city feeds itself
 
 - **Medieval Europe:** Constantinople, Toledo, Jerusalem, Nidaros and Melfi used to start out starving. Cities of size 4 or more now start with a granary as well as walls (minor powers too), Constantinople has its harbour, and Nidaros and Melfi start one size smaller. Every city in both 1066 and 300 BC now feeds itself on turn 1, and a test checks it.

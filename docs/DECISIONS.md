@@ -529,3 +529,19 @@ has its harbour (the grain fleets from Egypt and the Black Sea fed it); and the 
 still short, Nidaros and Melfi, start one size smaller. East Asia already passed after H7's map fix.
 The granaries help every big city equally, so no civ gains against another.
 
+## Playtest refinement: orders into the fog of war (Nov 2026)
+Matthew wanted to send units through the fog, not only to explored hexes.
+- **Unexplored hexes are planned as open ground costing 1 move** (land for armies, water for
+  ships). The plan reads nothing about them from the map, so it cannot give away hidden
+  mountains, rivers, cities or units; findPath's `fogOpen` option does this.
+- **The known route wins.** The game only plans through the fog when there is no way through
+  explored land, so ordinary orders do not change.
+- **Opt in per order.** A fog order carries `throughFog` and the unit remembers it (`gotoFog`).
+  Saved games are checked by replaying their command logs, and none of those orders carry the
+  flag, so every old game plays out exactly as before. No save migration is needed.
+- **Re-plan as the fog lifts:** while walking, a unit plans again whenever it reveals a hex the
+  route had guessed at (at most six times a turn). An impassable destination ends the order
+  with the usual "blocked" report.
+- **The computer does not use it yet.** Its explorers already pick explored targets on the edge
+  of the fog; changing that is an AI change and would need its own test against control.
+
