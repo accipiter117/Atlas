@@ -4,7 +4,6 @@
     {
       "id": "historical",
       "nameKey": "victory.historical.name",
-      "descriptionKey": "victory.historical.text",
       "module": "historical",
       "enabled": true
     },
@@ -39,7 +38,6 @@
     {
       "id": "domination",
       "nameKey": "victory.domination.name",
-      "descriptionKey": "victory.domination.text",
       "module": "domination",
       "enabled": true,
       "params": {

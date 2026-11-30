@@ -99,6 +99,10 @@ export function decideUnit(world, view, ruleset, memory, unit, ctx) {
   if (tags.includes('spy')) return { cmd: { type: 'skip', faction: me, unit: unit.id }, score: 0, reasonKey: 'ai.reason.hold', params: {} };
 
   if (tags.includes('founder')) {
+    // H5: in a historical theatre the first city is founded where the civ began (its true start).
+    if (view.theatre && !myCities.length && !foundingProblem(world, ruleset, me, unit.tile)) {
+      return { cmd: { type: 'foundCity', faction: me, unit: unit.id }, score: 10, reasonKey: 'ai.reason.foundCapital', params: {} };
+    }
     const here = foundingProblem(world, ruleset, me, unit.tile) || !surroundingsKnown(view, ruleset, unit.tile) ? null : (ctx.siteScoreAt(unit.tile) ?? 0);
     const site = ctx.claimSite(unit);
     if (here !== null && (!site || here >= site.score * 0.85 || !myCities.length)) {

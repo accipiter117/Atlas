@@ -34,7 +34,7 @@ const CACHE = join(ROOT, '.cache', 'lpc');
 const PORT = 4191;
 // --only <mod>: just that mod's sheets (no LPC fetch when it needs none; its own contact sheet).
 const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
-const MODS = ['base-ancient', 'witcher', 'killzone', 'killzone-war'].filter((m) => !ONLY || m === ONLY);
+const MODS = ['base-ancient', 'witcher', 'killzone', 'killzone-war', 'theatre-ancient-med'].filter((m) => !ONLY || m === ONLY);
 // Licences in the order we prefer to use them (the most permissive first).
 const LICENCE_ORDER = ['CC0', 'OGA-BY 3.0', 'OGA-BY 4.0', 'CC-BY 4.0', 'CC-BY 3.0', 'CC-BY-SA 4.0', 'CC-BY-SA 3.0', 'GPL 3.0', 'GPL 2.0'];
 const ANIMS = ['walk', 'hurt', 'thrust', 'slash', 'shoot'];
@@ -118,8 +118,14 @@ async function leaderColour(id) {
   for (const mod of MODS) {
     const path = join(ROOT, 'rules', mod, 'factions.json');
     if (!existsSync(path)) continue;
-    const f = (await readJson(path)).entries.find((x) => (x.leaders ?? []).includes(id));
+    const entries = (await readJson(path)).entries;
+    const f = entries.find((x) => (x.leaders ?? x.set?.leaders ?? []).includes(id));
     if (f?.colours?.primary) return f.colours.primary;
+    // H5: a theatre changing a base civ's leader keeps that civ's colours.
+    if (f?.op === 'change') {
+      const base = (await readJson(join(ROOT, 'rules', 'base-ancient', 'factions.json'))).entries.find((x) => x.id === f.id);
+      if (base?.colours?.primary) return base.colours.primary;
+    }
   }
   return '#888888';
 }

@@ -4,7 +4,6 @@
     "theatre.test_punic_war.name": "Test: the Second Punic War, 218 BC",
     "theatre.test_punic_war.text": "Rome and Carthage at war again, Macedon allied to Carthage, Egypt watching. The game ends and is scored in 146 BC.",
     "victory.domination.name": "Domination",
-    "victory.domination.text": "Hold six in ten of the map's named regions (more than half of each region's land) for ten turns in a row.",
     "minor.massalia.name": "Massalia",
     "minor.massalia.text": "A Greek trading colony at the mouth of the Rhone.",
     "minor.numidia.name": "Numidia",
@@ -21,7 +20,6 @@
     "goal.pw_egypt_levant": "Hold most of the Levant.",
     "goal.pw_egypt_gold": "Have the most gold at the end.",
     "goal.pw_egypt_never": "Never lose Alexandria or Memphis.",
-    "victory.historical.name": "Historical",
-    "victory.historical.text": "Score the most points from your civ's period goals by the end year (the usual score breaks a tie)."
+    "victory.historical.name": "Historical"
   }
 }

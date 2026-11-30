@@ -4,7 +4,6 @@
     "theatre.test_mediterranean_tsl.name": "Test: the Mediterranean, 600 BC",
     "theatre.test_mediterranean_tsl.text": "Six peoples found their first cities where they began. The game ends and is scored in 30 BC.",
     "victory.domination.name": "Domination",
-    "victory.domination.text": "Hold six in ten of the map's named regions (more than half of each region's land) for ten turns in a row.",
     "minor.massalia.name": "Massalia",
     "minor.massalia.text": "A Greek trading colony at the mouth of the Rhone.",
     "minor.syracuse.name": "Syracuse",
@@ -33,7 +32,6 @@
     "goal.gaul_gallia": "Hold three quarters of Gallia.",
     "goal.gaul_roma": "Sack Roma.",
     "goal.gaul_battles": "Win 8 battles.",
-    "victory.historical.name": "Historical",
-    "victory.historical.text": "Score the most points from your civ's period goals by the end year (the usual score breaks a tie)."
+    "victory.historical.name": "Historical"
   }
 }

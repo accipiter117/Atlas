@@ -190,3 +190,33 @@ test('the AI turns its goals into a plan: rivals to fight, cities to take, regio
   assert.ok(plan.regions.has('sicilia'));
   assert.ok(plan.traders > 0, 'a trade-route goal wants more traders');
 });
+
+test('H5 goal kinds: a civ\'s capital by name or not, regions counted, and a road from the capital into a region', () => {
+  const s = fresh();
+  const [rome, carthage, egypt] = [id(s, 'rome'), id(s, 'carthage'), id(s, 'egypt')];
+  // holdCity { capitalOf }: Carthage's first capital, whatever it is called.
+  assert.ok(met(s, carthage, { holdCity: { capitalOf: 'carthage' } }));
+  assert.ok(!met(s, rome, { holdCity: { capitalOf: 'carthage' } }));
+  cityNamed(s, 'Carthago').name = 'Colonia Iulia';
+  give(s, 'Colonia Iulia', rome);
+  assert.ok(met(s, rome, { holdCity: { capitalOf: 'carthage' } }), 'renamed and taken, still Carthage\'s capital');
+  assert.ok(!met(s, rome, { holdCity: { capitalOf: 'egypt' } }));
+  // holdRegions: how many named regions (more than half of each), leaving some out.
+  for (let i = 0; i < s.owner.length; i += 1) if (['sicilia', 'italia'].includes(s.map.regionIds[s.map.region[i]])) s.owner[i] = cityNamed(s, 'Roma').id;
+  assert.ok(met(s, rome, { holdRegions: 2 }));
+  assert.ok(!met(s, rome, { holdRegions: 2, except: ['italia'] }));
+  assert.ok(met(s, rome, { holdRegions: 1, except: ['italia'] }));
+  // roadLink { from: 'capital', toRegion }: Egypt's capital joined by road to one of its cities in a region.
+  s.map.road.fill(0);
+  const cap = cityNamed(s, 'Alexandria');
+  const other = cityNamed(s, 'Memphis');
+  const region = s.map.regionIds[s.map.region[other.tile]];
+  assert.ok(cap.capital && region);
+  assert.ok(!met(s, egypt, { roadLink: { from: 'capital', toRegion: region } }));
+  const prev = new Map([[cap.tile, null]]);
+  const queue = [cap.tile];
+  while (queue.length) { const t = queue.shift(); if (t === other.tile) break; for (const j of neighbourCache(s.map)[t]) if (j >= 0 && !prev.has(j) && !rs.terrain[s.map.terrainIds[s.map.terrain[j]]].water) { prev.set(j, t); queue.push(j); } }
+  for (let t = other.tile; t !== null; t = prev.get(t)) s.map.road[t] = 1;
+  assert.ok(met(s, egypt, { roadLink: { from: 'capital', toRegion: region } }));
+  assert.ok(!met(s, egypt, { roadLink: { from: 'capital', toRegion: 'gallia' } }));
+});

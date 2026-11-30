@@ -181,6 +181,53 @@ function horse(p, f, { coat = '#7a5230', barding = false, y0 = 0 } = {}) {
   }
 }
 
+/**
+ * A war elephant facing right (historical theatres H5: Carthage's elephants of the Atlas
+ * forest kind, smaller than Indian ones), with a tower on its back in the faction's colour.
+ * The rider sits in the tower. attack: the trunk and tusks swing up.
+ */
+function elephant(p, f, attack = -1) {
+  const hide = '#8d8a84';
+  const light = '#aba79f';
+  const dark = '#5f5c57';
+  const ph = (f / 8) * Math.PI * 2;
+  const y = f ? Math.round(Math.sin(ph * 2) * 0.6) : 0;
+  const rear = attack >= 0 ? Math.round(Math.sin((attack / 5) * Math.PI) * 3) : 0;
+  p.ellipse(31, 57, 20, 2, SHADOW, SHADOW, SHADOW);
+  const leg = (x, phase, colour) => {
+    const s = f ? Math.round(Math.sin(ph + phase) * 2) : 0;
+    p.rect(x + s, 45 + y, 5, 11, colour);
+    p.rect(x + s, 56 + y, 5, 1, '#2a2622');
+  };
+  leg(17, Math.PI, dark);
+  leg(38, 0, dark);
+  // Tail.
+  p.rect(9, 36 + y, 2, 8, dark);
+  p.rect(8, 44 + y, 3, 2, '#2a2622');
+  // Body.
+  p.ellipse(29, 38 + y - rear, 19, 11, hide, light, dark);
+  // Head, ear and trunk.
+  p.ellipse(46, 32 + y - rear * 2, 7, 7, hide, light, dark);
+  p.ellipse(41, 33 + y - rear * 2, 4, 6, dark, hide, dark);
+  p.px(48, 30 + y - rear * 2, '#1a1612');
+  const tx = 52;
+  const ty = 34 + y - rear * 2;
+  for (let k = 0; k < 14; k += 1) {
+    const curl = attack >= 0 ? -Math.round(k * 0.6) : Math.round(k * 0.2);
+    p.rect(tx + Math.round(k * 0.25), ty + k + curl, 3, 1, k % 3 ? hide : dark);
+  }
+  // Tusks.
+  p.line(50, 37 + y - rear * 2, 56, 40 + y - rear * 3, '#efe6cf');
+  p.line(50, 38 + y - rear * 2, 55, 41 + y - rear * 3, '#d8ccae');
+  leg(22, 0, hide);
+  leg(43, Math.PI, hide);
+  // The tower (howdah): a box in the faction's colour on a saddle cloth.
+  for (let k = 0; k < 4; k += 1) p.rect(20, 28 + y + k - rear, 20, 1, mask(0.55 - k * 0.05));
+  p.rect(22, 20 + y - rear, 16, 8, mask(0.8));
+  p.rect(22, 20 + y - rear, 16, 1, mask(1));
+  for (let x = 23; x < 38; x += 4) p.rect(x, 18 + y - rear, 2, 2, mask(0.9));
+}
+
 /** A rider's upper body from a composed LPC sheet (facing right), sitting at the saddle. */
 function rider(p, sheet, row, col, y0 = 0) {
   // Rows 0 to 41 of the frame are the head, chest, arms and waist.
@@ -285,7 +332,19 @@ function ship(p, f, kind) {
     const inset = Math.round(k * (long ? 0.7 : 1.2));
     p.rect(x0 + inset, y + k - 4, x1 - x0 - inset * 2, 1, k < 2 ? hullL : k > 5 ? hullD : hull);
   }
-  if (kind === 'trireme' || kind === 'quinquereme') {
+  if (kind === 'galley') {
+    // H5: a Nile war galley: one bank of oars, a lotus prow and a curved stern post.
+    const sweep = Math.round(Math.sin((f / 8) * Math.PI * 2) * 2);
+    for (let x = 14; x < 50; x += 6) p.line(x, y - 1, x - 3 + sweep, y + 8, '#c8a878');
+    p.line(4, y - 4, 2, y - 14, hullD);
+    p.line(5, y - 4, 3, y - 14, hull);
+    p.rect(1, y - 16, 4, 3, '#4f8a5b');
+    p.line(60, y - 4, 62, y - 11, hullD);
+    p.rect(60, y - 13, 4, 2, '#e8d38a');
+    p.rect(30, 14 + bob, 2, 30, hullD);
+    for (let k = 0; k < 14; k += 1) p.rect(20, 16 + bob + k, 22, 1, mask(0.85 - k * 0.03));
+    p.rect(18, 15 + bob, 26, 1, hullD);
+  } else if (kind === 'trireme' || kind === 'quinquereme') {
     // Oars, sweeping with the stroke.
     const sweep = Math.round(Math.sin((f / 8) * Math.PI * 2) * 2);
     const banks = kind === 'quinquereme' ? [0, 3] : [0];
@@ -391,6 +450,13 @@ function drawCode(g, spec, riderSheet, ox, oy, dir, anim, f) {
       const col = anim === 'attack' ? Math.min(f, FRAMES[spec.attack] - 1) : 0;
       if (k === 'chariot') rider(p, riderSheet, row, col, 1 - 6);
       else rider(p, riderSheet, row, col, 0);
+    }
+  } else if (k === 'elephant') {
+    elephant(p, walkF, attack);
+    if (riderSheet) {
+      const row = anim === 'attack' ? (ROWS[spec.attack] ?? ROWS.thrust) + 3 : ROWS.walk + 3;
+      const col = anim === 'attack' ? Math.min(f, FRAMES[spec.attack] - 1) : 0;
+      rider(p, riderSheet, row, col, -9);
     }
   } else if (k === 'siege') siege(p, walkF, spec.kind, attack);
   else if (k === 'ship') ship(p, walkF, spec.kind);

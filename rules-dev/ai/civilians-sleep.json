@@ -1,0 +1,5 @@
+{
+  "id": "civilians-sleep",
+  "description": "H5 control: sleeping settlers and builders never wake (economy.wakeCivilians 0), as before.",
+  "aiWeights": { "economy": { "weights": { "wakeCivilians": 0 } } }
+}

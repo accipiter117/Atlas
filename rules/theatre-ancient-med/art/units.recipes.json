@@ -1,0 +1,629 @@
+{
+  "contentType": "unitArtRecipes",
+  "note": "Read by tools/gen/lpc-units.mjs (H5), never by the game. The Ancient Mediterranean theatre's unique units and leaders; layers are LPC generator sheet_definitions, tint layers take the faction's colour.",
+  "skin": "ancient-med",
+  "body": "male",
+  "kits": {
+    "base": [
+      "body/body",
+      "head/heads/human/heads_human_male",
+      "feet/shoes/feet_shoes_basic"
+    ],
+    "soldier": [
+      "body/body",
+      "head/heads/human/heads_human_male",
+      "feet/boots/feet_boots_basic"
+    ]
+  },
+  "units": {
+    "triarii": {
+      "attack": "thrust",
+      "layers": [
+        {
+          "kit": "soldier"
+        },
+        {
+          "def": "legs/pants/legs_pants",
+          "tint": true
+        },
+        "torso/armour/torso_armour_legion",
+        "arms/shoulders/shoulders_legion",
+        "headwear/helmets/helmets/hat_helmet_legion",
+        "headwear/helmets/accessories/hat_accessory_plumage_legion",
+        "weapons/shields/scutum/shield_scutum",
+        {
+          "def": "weapons/polearm/weapon_polearm_spear",
+          "variant": "medium"
+        }
+      ]
+    },
+    "sacred_band": {
+      "attack": "thrust",
+      "layers": [
+        {
+          "kit": "soldier"
+        },
+        {
+          "def": "legs/pants/legs_pants",
+          "tint": true
+        },
+        "torso/armour/torso_armour_legion",
+        {
+          "def": "torso/cape/cape_solid",
+          "tint": true
+        },
+        "headwear/helmets/helmets/hat_helmet_barbuta",
+        "weapons/shields/shield_round",
+        {
+          "def": "weapons/polearm/weapon_polearm_spear",
+          "variant": "medium"
+        }
+      ]
+    },
+    "peltast": {
+      "attack": "thrust",
+      "layers": [
+        {
+          "kit": "base"
+        },
+        {
+          "def": "legs/pants/legs_pants",
+          "tint": true
+        },
+        {
+          "def": "torso/shirts/shortsleeve/torso_clothes_shortsleeve",
+          "tint": true
+        },
+        {
+          "def": "hair/short/hair_bedhead",
+          "hsl": [
+            30,
+            0.15,
+            0.35
+          ]
+        },
+        "weapons/shields/shield_round",
+        {
+          "def": "weapons/polearm/weapon_polearm_spear",
+          "variant": "medium"
+        }
+      ]
+    },
+    "sarissa_phalanx": {
+      "attack": "thrust",
+      "layers": [
+        {
+          "kit": "soldier"
+        },
+        {
+          "def": "legs/pants/legs_pants",
+          "tint": true
+        },
+        "torso/armour/torso_armour_leather",
+        "headwear/helmets/helmets/hat_helmet_barbuta_simple",
+        "weapons/shields/shield_round",
+        {
+          "def": "weapons/polearm/weapon_polearm_spear",
+          "variant": "steel"
+        }
+      ]
+    },
+    "hypaspist": {
+      "attack": "thrust",
+      "layers": [
+        {
+          "kit": "soldier"
+        },
+        {
+          "def": "legs/pants/legs_pants",
+          "tint": true
+        },
+        "torso/armour/torso_armour_legion",
+        {
+          "def": "torso/cape/cape_solid",
+          "tint": true
+        },
+        "headwear/helmets/helmets/hat_helmet_barbuta",
+        "weapons/shields/shield_spartan",
+        {
+          "def": "weapons/polearm/weapon_polearm_spear",
+          "variant": "medium"
+        }
+      ]
+    },
+    "takabara": {
+      "attack": "thrust",
+      "layers": [
+        {
+          "kit": "base"
+        },
+        {
+          "def": "legs/pants/legs_pants",
+          "tint": true
+        },
+        {
+          "def": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+          "tint": true
+        },
+        {
+          "def": "headwear/coverings/hoods/hat_hood_cloth",
+          "tint": true
+        },
+        {
+          "def": "hair/beards/beards_beard",
+          "hsl": [
+            30,
+            0.15,
+            0.35
+          ]
+        },
+        "weapons/shields/shield_round",
+        {
+          "def": "weapons/polearm/weapon_polearm_spear",
+          "variant": "medium"
+        }
+      ]
+    },
+    "machimoi": {
+      "attack": "slash",
+      "layers": [
+        {
+          "kit": "base"
+        },
+        {
+          "def": "legs/skirts/legs_skirts_plain",
+          "tint": true
+        },
+        {
+          "def": "headwear/coverings/headbands/hat_headband_tied",
+          "tint": true
+        },
+        "weapons/shields/heater/shield_heater_wood",
+        "weapons/sword/weapon_sword_saber"
+      ]
+    },
+    "carian_mercenary": {
+      "attack": "thrust",
+      "layers": [
+        {
+          "kit": "soldier"
+        },
+        {
+          "def": "legs/pants/legs_pants",
+          "tint": true
+        },
+        "torso/armour/torso_armour_legion",
+        "headwear/helmets/helmets/hat_helmet_barbuta",
+        "headwear/helmets/accessories/hat_accessory_crest",
+        "weapons/shields/shield_spartan",
+        {
+          "def": "weapons/polearm/weapon_polearm_spear",
+          "variant": "medium"
+        }
+      ]
+    },
+    "soldurii": {
+      "attack": "slash",
+      "layers": [
+        {
+          "kit": "soldier"
+        },
+        {
+          "def": "legs/pants/legs_pants",
+          "tint": true
+        },
+        "torso/torso_chainmail",
+        {
+          "def": "torso/cape/cape_solid",
+          "tint": true
+        },
+        "headwear/helmets/helmets/hat_helmet_pointed",
+        {
+          "def": "hair/mustaches/beards_walrus",
+          "hsl": [
+            45,
+            0.55,
+            1.1
+          ]
+        },
+        "weapons/shields/heater/shield_heater_wood",
+        "weapons/sword/weapon_sword_longsword"
+      ]
+    },
+    "scythian_axeman": {
+      "attack": "slash",
+      "layers": [
+        {
+          "kit": "base"
+        },
+        {
+          "def": "legs/pants/legs_pants",
+          "tint": true
+        },
+        {
+          "def": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+          "tint": true
+        },
+        {
+          "def": "headwear/coverings/hoods/hat_hood_cloth",
+          "tint": true
+        },
+        {
+          "def": "hair/beards/beards_beard",
+          "hsl": [
+            18,
+            0.55,
+            0.8
+          ]
+        },
+        "weapons/blunt/weapon_blunt_waraxe"
+      ]
+    }
+  },
+  "code": {
+    "war_elephant": {
+      "draw": "elephant",
+      "attack": "thrust",
+      "portrait": {
+        "row": 11,
+        "col": 0,
+        "x": 22,
+        "y": 10,
+        "w": 32,
+        "h": 32
+      },
+      "rider": {
+        "layers": [
+          {
+            "kit": "base"
+          },
+          {
+            "def": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+            "tint": true
+          },
+          "headwear/helmets/helmets/hat_helmet_barbuta",
+          {
+            "def": "weapons/polearm/weapon_polearm_spear",
+            "variant": "medium"
+          }
+        ]
+      }
+    },
+    "numidian_cavalry": {
+      "draw": "horse",
+      "attack": "thrust",
+      "coat": "#8a5a33",
+      "rider": {
+        "layers": [
+          {
+            "kit": "base"
+          },
+          {
+            "def": "torso/shirts/shortsleeve/torso_clothes_shortsleeve",
+            "tint": true
+          },
+          {
+            "def": "hair/short/hair_plain",
+            "hsl": [
+              30,
+              0.15,
+              0.35
+            ]
+          },
+          {
+            "def": "weapons/polearm/weapon_polearm_spear",
+            "variant": "medium"
+          }
+        ]
+      }
+    },
+    "companion_cavalry": {
+      "draw": "horse",
+      "attack": "thrust",
+      "coat": "#3b2a1e",
+      "rider": {
+        "layers": [
+          {
+            "kit": "base"
+          },
+          {
+            "def": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+            "tint": true
+          },
+          "torso/armour/torso_armour_leather",
+          "headwear/helmets/helmets/hat_helmet_barbuta_simple",
+          {
+            "def": "weapons/polearm/weapon_polearm_spear",
+            "variant": "medium"
+          }
+        ]
+      }
+    },
+    "scythed_chariot": {
+      "draw": "chariot",
+      "attack": "thrust",
+      "cart": "#7a5a30",
+      "coat": "#d8cdb8",
+      "rider": {
+        "layers": [
+          {
+            "kit": "base"
+          },
+          {
+            "def": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+            "tint": true
+          },
+          {
+            "def": "headwear/coverings/hoods/hat_hood_cloth",
+            "tint": true
+          },
+          {
+            "def": "weapons/polearm/weapon_polearm_spear",
+            "variant": "medium"
+          }
+        ]
+      }
+    },
+    "gallic_horseman": {
+      "draw": "horse",
+      "attack": "thrust",
+      "coat": "#6b4628",
+      "rider": {
+        "layers": [
+          {
+            "kit": "base"
+          },
+          "torso/torso_chainmail",
+          {
+            "def": "torso/cape/cape_solid",
+            "tint": true
+          },
+          "headwear/helmets/helmets/hat_helmet_nasal",
+          {
+            "def": "weapons/polearm/weapon_polearm_spear",
+            "variant": "medium"
+          }
+        ]
+      }
+    },
+    "horse_archer": {
+      "draw": "horse",
+      "attack": "shoot",
+      "coat": "#b08a5a",
+      "rider": {
+        "layers": [
+          {
+            "kit": "base"
+          },
+          {
+            "def": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+            "tint": true
+          },
+          {
+            "def": "headwear/coverings/hoods/hat_hood_cloth",
+            "tint": true
+          },
+          "weapons/ranged/bow/weapon_ranged_bow_recurve",
+          "weapons/ranged/bow/weapon_ranged_bow_arrow"
+        ]
+      }
+    },
+    "noble_lancer": {
+      "draw": "horse",
+      "attack": "thrust",
+      "barding": true,
+      "coat": "#c8b48a",
+      "rider": {
+        "layers": [
+          {
+            "kit": "base"
+          },
+          "torso/armour/torso_armour_plate",
+          "headwear/helmets/helmets/hat_helmet_spangenhelm",
+          {
+            "def": "hair/beards/beards_beard",
+            "hsl": [
+              18,
+              0.55,
+              0.8
+            ]
+          },
+          {
+            "def": "weapons/polearm/weapon_polearm_spear",
+            "variant": "steel"
+          }
+        ]
+      }
+    },
+    "athenian_trireme": {
+      "draw": "ship",
+      "kind": "trireme",
+      "attack": "thrust",
+      "portrait": {
+        "row": 11,
+        "col": 0,
+        "x": 16,
+        "y": 16,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "nile_war_galley": {
+      "draw": "ship",
+      "kind": "galley",
+      "attack": "thrust",
+      "portrait": {
+        "row": 11,
+        "col": 0,
+        "x": 16,
+        "y": 16,
+        "w": 32,
+        "h": 32
+      }
+    }
+  },
+  "leaders": {
+    "caesar": {
+      "body": "male",
+      "layers": [
+        "body/body",
+        "head/heads/human/heads_human_male",
+        {
+          "def": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+          "tint": true
+        },
+        {
+          "def": "torso/cape/cape_solid",
+          "tint": true
+        },
+        {
+          "def": "hair/short/hair_plain",
+          "hsl": [
+            30,
+            0.05,
+            0.9
+          ]
+        }
+      ]
+    },
+    "hannibal": {
+      "body": "male",
+      "layers": [
+        "body/body",
+        "head/heads/human/heads_human_male",
+        {
+          "def": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+          "tint": true
+        },
+        "torso/armour/torso_armour_leather",
+        {
+          "def": "torso/cape/cape_solid",
+          "tint": true
+        },
+        {
+          "def": "hair/short/hair_plain",
+          "hsl": [
+            30,
+            0.15,
+            0.35
+          ]
+        },
+        {
+          "def": "hair/beards/beards_beard",
+          "hsl": [
+            30,
+            0.15,
+            0.35
+          ]
+        }
+      ]
+    },
+    "alexander": {
+      "body": "male",
+      "layers": [
+        "body/body",
+        "head/heads/human/heads_human_male",
+        {
+          "def": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+          "tint": true
+        },
+        "torso/armour/torso_armour_legion",
+        {
+          "def": "torso/cape/cape_solid",
+          "tint": true
+        },
+        {
+          "def": "hair/short/hair_bedhead",
+          "hsl": [
+            45,
+            0.55,
+            1.1
+          ]
+        }
+      ]
+    },
+    "cleopatra": {
+      "body": "female",
+      "layers": [
+        "body/body",
+        "head/heads/human/heads_human_female",
+        {
+          "def": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+          "tint": true
+        },
+        {
+          "def": "hair/long/hair_long_straight",
+          "hsl": [
+            220,
+            0.1,
+            0.3
+          ]
+        },
+        "headwear/hats/formal/hat_formal_tiara"
+      ]
+    },
+    "vercingetorix": {
+      "body": "male",
+      "layers": [
+        "body/body",
+        "head/heads/human/heads_human_male",
+        {
+          "def": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+          "tint": true
+        },
+        {
+          "def": "torso/cape/cape_solid",
+          "tint": true
+        },
+        {
+          "def": "hair/long/hair_long_messy",
+          "hsl": [
+            18,
+            0.55,
+            0.8
+          ]
+        },
+        {
+          "def": "hair/mustaches/beards_walrus",
+          "hsl": [
+            18,
+            0.55,
+            0.8
+          ]
+        }
+      ]
+    },
+    "ateas": {
+      "body": "male",
+      "layers": [
+        "body/body",
+        "head/heads/human/heads_human_male",
+        {
+          "def": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+          "tint": true
+        },
+        "torso/armour/torso_armour_plate",
+        {
+          "def": "torso/cape/cape_solid",
+          "tint": true
+        },
+        {
+          "def": "hair/short/hair_plain",
+          "hsl": [
+            30,
+            0.06,
+            1.0
+          ]
+        },
+        {
+          "def": "hair/beards/beards_winter",
+          "hsl": [
+            30,
+            0.06,
+            1.0
+          ]
+        }
+      ]
+    }
+  }
+}

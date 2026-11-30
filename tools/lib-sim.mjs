@@ -97,7 +97,7 @@ export async function playGame({ seed, mods = ['base-ancient'], size = 'small', 
     error,
     worstRoundMs: Math.round(worstRound),
     // H4: period goal points per seat (historical theatres), to compare AI versions by goals met.
-    ...(state.theatre ? { goalPoints: ids.map((id) => goalTotal(state, id)) } : {}),
+    ...(state.theatre ? { goalPoints: ids.map((id) => goalTotal(state, id)), goalsMet: ids.map((id) => Object.keys(state.goals?.[id] ?? {})) } : {}),
     ...(war ? { war: warSummary(state, ruleset, ids, version, { homeInvaded, landings }) } : {}),
   };
 }
@@ -131,7 +131,20 @@ export function report(games, { victories = ['conquest', 'science', 'score'] } =
   for (const g of games.filter((x) => x.goalPoints)) {
     g.versions.forEach((v, i) => { if (g.civs[i]) { versions[v].goalSeats = (versions[v].goalSeats ?? 0) + 1; versions[v].goalPoints = (versions[v].goalPoints ?? 0) + g.goalPoints[i]; } });
   }
+  // H5: period goals: how often each goal is met, and each civ's average goal points.
+  let goals = null;
+  if (games.some((g) => g.goalsMet)) {
+    goals = { met: {}, points: {} };
+    for (const g of games.filter((x) => x.goalsMet)) {
+      g.civs.forEach((c, i) => {
+        if (!c) return;
+        (goals.points[c] ??= []).push(g.goalPoints[i]);
+        for (const id of g.goalsMet[i]) goals.met[id] = (goals.met[id] ?? 0) + 1;
+      });
+    }
+  }
   return {
+    ...(goals ? { goals } : {}),
     games: games.length,
     decided: decided.length,
     stalled: games.length - decided.length,

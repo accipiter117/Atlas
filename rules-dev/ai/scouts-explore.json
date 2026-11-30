@@ -1,0 +1,5 @@
+{
+  "id": "scouts-explore",
+  "description": "H5: scouts explore rather than stand guard (military.scoutsExplore 1), against scouts-guard.json.",
+  "aiWeights": { "military": { "weights": { "scoutsExplore": 1 } } }
+}

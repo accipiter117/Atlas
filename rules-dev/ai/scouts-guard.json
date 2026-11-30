@@ -1,0 +1,5 @@
+{
+  "id": "scouts-guard",
+  "description": "H5 control: scouts may be posted as city guards, as before (military.scoutsExplore 0).",
+  "aiWeights": { "military": { "weights": { "scoutsExplore": 0 } } }
+}

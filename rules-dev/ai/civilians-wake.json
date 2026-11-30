@@ -1,0 +1,5 @@
+{
+  "id": "civilians-wake",
+  "description": "H5: sleeping settlers and builders look again each turn (economy.wakeCivilians 1), against civilians-sleep.json.",
+  "aiWeights": { "economy": { "weights": { "wakeCivilians": 1 } } }
+}

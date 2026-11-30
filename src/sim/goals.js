@@ -8,13 +8,14 @@
 //
 // Conditions (one key names the type; anyOf and allOf combine others):
 //   holdRegion  { holdRegion: "italia", share: 1 }        own this share of the region's land (default more than half)
-//   holdCity    { holdCity: "Roma" }                      own the city of that name
+//   holdRegions { holdRegions: 4, except: ["italia"] }   hold this many regions (more than half of each)
+//   holdCity    { holdCity: "Roma" } or { holdCity: { capitalOf: "rome" } }   own that city (or that civ's first capital)
 //   civGone     { civGone: "carthage" }                   that civ was in the game and no longer exists
 //   warWon      { warWon: "persia" }                      a war against that civ ended with you ahead (or with it gone)
 //   tradeRoutes { tradeRoutes: 4 } or { tradeRoutes: "most" }
 //   wonderBuilt { wonderBuilt: 3 } or { wonderBuilt: "pyramids" }
 //   citiesFounded { citiesFounded: 6, coastal: true }     new cities founded since the start
-//   roadLink    { roadLink: ["Persepolis", "Sardis"] }    both yours and joined by road
+//   roadLink    { roadLink: ["Persepolis", "Sardis"] } or { roadLink: { from: "capital", toRegion: "asia" } }
 //   goldAtEnd   { goldAtEnd: 500 } or { goldAtEnd: "most" }   (at the end)
 //   battlesWon  { battlesWon: 20, terrain?, region? }     enemy units destroyed
 //   plunder     { plunder: 10 }                           cities taken from others
@@ -29,7 +30,7 @@ import { pairKey } from './diplomacy.js';
 import { neighbourCache } from './map.js';
 import { scoreOf } from './score.js';
 
-export const CONDITIONS = Object.freeze(['holdRegion', 'holdCity', 'civGone', 'warWon', 'tradeRoutes', 'wonderBuilt', 'citiesFounded', 'roadLink', 'goldAtEnd', 'battlesWon', 'plunder', 'neverLost', 'cities', 'anyOf', 'allOf']);
+export const CONDITIONS = Object.freeze(['holdRegion', 'holdRegions', 'holdCity', 'civGone', 'warWon', 'tradeRoutes', 'wonderBuilt', 'citiesFounded', 'roadLink', 'goldAtEnd', 'battlesWon', 'plunder', 'neverLost', 'cities', 'anyOf', 'allOf']);
 
 const typeOf = (cond) => CONDITIONS.find((k) => k in cond) ?? null;
 
@@ -158,7 +159,17 @@ export function conditionProgress(state, ruleset, f, cond, { end = false } = {})
       const want = cond.share ?? 0.5;
       return { met: cond.share === undefined ? share > 0.5 : share >= want - 1e-9, value: Math.floor(share * 100), target: Math.round(want * 100), percent: true };
     }
-    case 'holdCity': return { met: own.some((c) => c.name === cond.holdCity), value: own.some((c) => c.name === cond.holdCity) ? 1 : 0, target: 1 };
+    case 'holdCity': {
+      // A city by name, or { capitalOf: civ }: that civ's first capital, whatever it is called (H5).
+      const want = typeof cond.holdCity === 'string' ? (c) => c.name === cond.holdCity : (c) => c.originalCapital && civOf(state, c.foundedBy) === cond.holdCity.capitalOf;
+      const has = own.some(want);
+      return { met: has, value: has ? 1 : 0, target: 1 };
+    }
+    case 'holdRegions': {
+      // H5: hold this many named regions (more than half of each one's land), leaving out some.
+      const count = (state.map.regionIds ?? []).filter((r) => !(cond.except ?? []).includes(r) && regionShare(state, ruleset, f, r) > 0.5).length;
+      return n(count, cond.holdRegions);
+    }
     case 'civGone': {
       const them = state.factions.filter((x) => x.civ === cond.civGone);
       const gone = them.length > 0 && them.every((x) => !x.alive);
@@ -176,8 +187,16 @@ export function conditionProgress(state, ruleset, f, cond, { end = false } = {})
     }
     case 'citiesFounded': return n(cond.coastal ? s.foundedCoastal : s.founded, cond.citiesFounded);
     case 'roadLink': {
-      const [a, b] = cond.roadLink.map((name) => own.find((c) => c.name === name));
-      const linked = Boolean(a && b && roadLinked(state, a.tile, b.tile));
+      // Two of your cities by name, or { from: "capital", toRegion }: your capital joined by road to
+      // one of your cities in that region (the Royal Road, H5).
+      let linked = false;
+      if (Array.isArray(cond.roadLink)) {
+        const [a, b] = cond.roadLink.map((name) => own.find((c) => c.name === name));
+        linked = Boolean(a && b && roadLinked(state, a.tile, b.tile));
+      } else {
+        const cap = own.find((c) => c.capital);
+        linked = Boolean(cap && own.some((c) => c !== cap && regionAt(state, c.tile) === cond.roadLink.toRegion && roadLinked(state, cap.tile, c.tile)));
+      }
       return { met: linked, value: linked ? 1 : 0, target: 1 };
     }
     case 'goldAtEnd': {

@@ -63,10 +63,12 @@ export function createAi(ruleset, factionId, memory = {}) {
     // Garrisons: each city keeps its nearest fighting units.
     memory.garrison ??= {};
     const fighters = mine.filter((u) => combatKind(ruleset, u) !== 'none');
+    // H5: scouts explore rather than stand guard (military.scoutsExplore in data; 0 keeps the old way).
+    const guards = (mil.scoutsExplore ?? 0) ? fighters.filter((u) => ruleset.units[u.type]?.class !== 'recon') : fighters;
     const posted = new Map();
     for (const c of myCities) {
       const want = minor ? Math.ceil(fighters.length / Math.max(1, myCities.length)) : (mil.defendersPerCity ?? 1) + (threat(c.tile) > 0 ? 1 : 0);
-      const near = fighters.filter((u) => !posted.has(u.id)).sort((a, b) => dist(view.map, a.tile, c.tile) - dist(view.map, b.tile, c.tile) || (a.id < b.id ? -1 : 1));
+      const near = guards.filter((u) => !posted.has(u.id)).sort((a, b) => dist(view.map, a.tile, c.tile) - dist(view.map, b.tile, c.tile) || (a.id < b.id ? -1 : 1));
       // One defender stands in the city; extra ones next to it.
       for (const u of near.slice(0, want)) posted.set(u.id, c.tile);
     }
@@ -335,6 +337,14 @@ export function createAi(ruleset, factionId, memory = {}) {
         if (choice && choice.cmd.type === 'attack' && valid(world, choice.cmd)) return issue(view, world, choice);
         // K5: in a war across worlds a dug-in unit also rises to take a key site or to fall back.
         if (choice && ['ai.reason.toKeySite', 'ai.reason.fallBack', 'ai.reason.toSupply', 'ai.reason.siege', 'ai.reason.siegeAttack'].includes(choice.reasonKey) && valid(world, choice.cmd)) return issue(view, world, choice);
+        // H5: a scout that dug in with nowhere to go sets off again once there is ground to explore.
+        if (choice && choice.reasonKey === 'ai.reason.explore' && (weightsOf(ruleset, 'military').scoutsExplore ?? 0) && valid(world, choice.cmd)) return issue(view, world, choice);
+        // H5: a sleeping settler or builder looks again each turn: work, a site, or out of the way
+        // (data: economy.wakeCivilians; 0 keeps the old way, where they slept for good).
+        if (u.activity === 'sleep' && combatKind(ruleset, u) === 'none' && (weightsOf(ruleset, 'economy').wakeCivilians ?? 0)) {
+          const wake = decideUnit(world, view, ruleset, memory, u, ctx);
+          if (wake && wake.cmd.type !== 'sleep' && wake.cmd.type !== 'skip' && valid(world, wake.cmd)) return issue(view, world, wake);
+        }
         if (u.activity === 'fortify' || u.activity === 'sleep' || u.goto !== null) continue;
       }
       const choice = decideUnit(world, view, ruleset, memory, u, ctx);

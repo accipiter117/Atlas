@@ -1,0 +1,28 @@
+{
+  "id": "theatre-ancient-med",
+  "name": "The Ancient Mediterranean, 600 BC",
+  "version": "1.0.0",
+  "type": "theatre",
+  "engine": ">=0.1.0",
+  "description": "Historical theatre: Rome, Carthage, Greece, Macedon, Persia, Egypt, the Gauls and the Scythians from 600 BC to 30 BC on the real Mediterranean, with eleven minor powers and three period goals for each civ.",
+  "dependsOn": [
+    "base-ancient",
+    "earth-maps"
+  ],
+  "loadAfter": [],
+  "incompatibleWith": [],
+  "options": [],
+  "files": [
+    "cityNames.json",
+    "units.json",
+    "leaders.json",
+    "factions.json",
+    "minors.json",
+    "theatres.json",
+    "goals.json",
+    "victories.json",
+    "text/en-GB.json",
+    "skin/skin.json"
+  ],
+  "credits": "Original Atlas content, MIT licence. Map geography from Natural Earth (public domain). Unit and leader art composed from the Liberated Pixel Cup sprites (credits in each sprite descriptor) and drawn in code."
+}

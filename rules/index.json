@@ -58,6 +58,10 @@
       "id": "test-theatre-218bc",
       "path": "rules/test-theatre-218bc/",
       "dev": true
+    },
+    {
+      "id": "theatre-ancient-med",
+      "path": "rules/theatre-ancient-med/"
     }
   ],
   "stacks": [

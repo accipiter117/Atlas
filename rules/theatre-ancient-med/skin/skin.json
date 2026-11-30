@@ -1,0 +1,82 @@
+{
+  "contentType": "skin",
+  "values": {
+    "art": {
+      "leader.alexander": {
+        "sheet": "assets/sprites/ancient-med/leader.alexander.json"
+      },
+      "leader.ateas": {
+        "sheet": "assets/sprites/ancient-med/leader.ateas.json"
+      },
+      "leader.caesar": {
+        "sheet": "assets/sprites/ancient-med/leader.caesar.json"
+      },
+      "leader.cleopatra": {
+        "sheet": "assets/sprites/ancient-med/leader.cleopatra.json"
+      },
+      "leader.hannibal": {
+        "sheet": "assets/sprites/ancient-med/leader.hannibal.json"
+      },
+      "leader.vercingetorix": {
+        "sheet": "assets/sprites/ancient-med/leader.vercingetorix.json"
+      },
+      "unit.athenian_trireme": {
+        "sheet": "assets/sprites/ancient-med/athenian_trireme.json"
+      },
+      "unit.carian_mercenary": {
+        "sheet": "assets/sprites/ancient-med/carian_mercenary.json"
+      },
+      "unit.companion_cavalry": {
+        "sheet": "assets/sprites/ancient-med/companion_cavalry.json"
+      },
+      "unit.gallic_horseman": {
+        "sheet": "assets/sprites/ancient-med/gallic_horseman.json"
+      },
+      "unit.horse_archer": {
+        "sheet": "assets/sprites/ancient-med/horse_archer.json"
+      },
+      "unit.hypaspist": {
+        "sheet": "assets/sprites/ancient-med/hypaspist.json"
+      },
+      "unit.machimoi": {
+        "sheet": "assets/sprites/ancient-med/machimoi.json"
+      },
+      "unit.nile_war_galley": {
+        "sheet": "assets/sprites/ancient-med/nile_war_galley.json"
+      },
+      "unit.noble_lancer": {
+        "sheet": "assets/sprites/ancient-med/noble_lancer.json"
+      },
+      "unit.numidian_cavalry": {
+        "sheet": "assets/sprites/ancient-med/numidian_cavalry.json"
+      },
+      "unit.peltast": {
+        "sheet": "assets/sprites/ancient-med/peltast.json"
+      },
+      "unit.sacred_band": {
+        "sheet": "assets/sprites/ancient-med/sacred_band.json"
+      },
+      "unit.sarissa_phalanx": {
+        "sheet": "assets/sprites/ancient-med/sarissa_phalanx.json"
+      },
+      "unit.scythed_chariot": {
+        "sheet": "assets/sprites/ancient-med/scythed_chariot.json"
+      },
+      "unit.scythian_axeman": {
+        "sheet": "assets/sprites/ancient-med/scythian_axeman.json"
+      },
+      "unit.soldurii": {
+        "sheet": "assets/sprites/ancient-med/soldurii.json"
+      },
+      "unit.takabara": {
+        "sheet": "assets/sprites/ancient-med/takabara.json"
+      },
+      "unit.triarii": {
+        "sheet": "assets/sprites/ancient-med/triarii.json"
+      },
+      "unit.war_elephant": {
+        "sheet": "assets/sprites/ancient-med/war_elephant.json"
+      }
+    }
+  }
+}

@@ -123,6 +123,10 @@ export function markdown(o, r, games, problems) {
     lines.push(`- Sides: side 0 won ${r.war.sides[0]}, side 1 won ${r.war.sides[1]}, dead heats ${r.war.deadHeats} (settled by seat order, left out of the balance); average length ${r.war.averageLength} turns; a home world invaded in ${r.war.homeInvaded} of ${r.games}; landings per game ${r.war.landings}`);
     lines.push(`- Tops glory: ${Object.entries(r.war.topGlory).map(([c, n]) => `${c} ${n}`).join(', ')}`);
   }
+  if (r.goals) {
+    lines.push(`- Goal points per civ (average): ${Object.entries(r.goals.points).sort().map(([c, xs]) => `${c} ${(xs.reduce((a, b) => a + b, 0) / xs.length).toFixed(1)}`).join(', ')}`);
+    lines.push(`- Goals met (games): ${Object.entries(r.goals.met).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${id} ${n}`).join(', ') || 'none'}`);
+  }
   lines.push(`- Healthy ranges: ${problems.length ? problems.join('; ') : 'all met'}`);
   return lines.join('\n');
 }

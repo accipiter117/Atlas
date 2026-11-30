@@ -1,0 +1,6 @@
+{
+  "contentType": "theatres",
+  "entries": [
+    {"id": "ancient_mediterranean", "nameKey": "theatre.ancient_mediterranean.name", "descriptionKey": "theatre.ancient_mediterranean.text", "map": "earth_mediterranean", "dates": {"start": -600, "end": -30, "yearsPerTurn": 3}, "eras": {"from": "ancient", "to": "classical"}, "civs": ["rome", "carthage", "greece", "macedon", "persia", "egypt", "gaul", "scythia"], "minors": ["syracuse", "massalia", "etruscans", "sparta", "tyre", "rhodes", "judea", "armenia", "thrace", "numidia", "celtiberians"], "startStyle": "tsl", "starts": {"rome": {"col": 30, "row": 12}, "carthage": {"col": 27, "row": 23}, "greece": {"col": 44, "row": 18}, "macedon": {"col": 44, "row": 14}, "persia": {"col": 84, "row": 35}, "egypt": {"col": 55, "row": 35}, "gaul": {"col": 19, "row": 3}, "scythia": {"col": 60, "row": 5}}, "domination": {"regionShare": 0.6, "turns": 10}}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "contentType": "cityNames",
+  "entries": [
+    {"id": "amed_rome", "names": ["Roma", "Ostia", "Antium", "Cumae", "Neapolis", "Capua", "Tarentum", "Brundisium", "Ariminum", "Arretium", "Ravenna", "Mediolanum", "Verona", "Aquileia", "Placentia", "Cremona"], "tags": ["theatre"]},
+    {"id": "amed_carthage", "names": ["Qart-hadasht", "Utica", "Hippo", "Hadrumetum", "Leptis", "Thapsus", "Gades", "Carthago Nova", "Motya", "Panormus", "Lilybaeum", "Caralis", "Nora", "Malaca", "Ebusus", "Tharros"], "tags": ["theatre"]},
+    {"id": "amed_greece", "names": ["Athens", "Corinth", "Argos", "Thebes", "Megara", "Delphi", "Chalcis", "Eretria", "Miletus", "Ephesus", "Samos", "Naxos", "Byzantion", "Taras", "Cyrene", "Neapolis"], "tags": ["theatre"]},
+    {"id": "amed_macedon", "names": ["Pella", "Aigai", "Dion", "Pydna", "Amphipolis", "Thessalonike", "Philippi", "Edessa", "Beroea", "Stagira", "Olynthos", "Methone", "Kassandreia", "Alexandria", "Seleucia", "Antioch"], "tags": ["theatre"]},
+    {"id": "amed_persia", "names": ["Pasargadae", "Persepolis", "Susa", "Ecbatana", "Babylon", "Anshan", "Sardis", "Gordion", "Damascus", "Arbela", "Rhagae", "Hecatompylos", "Bactra", "Opis", "Tarsus", "Ctesiphon"], "tags": ["theatre"]},
+    {"id": "amed_egypt", "names": ["Memphis", "Sais", "Thebes", "Heliopolis", "Bubastis", "Tanis", "Naukratis", "Pelusium", "Abydos", "Hermopolis", "Elephantine", "Edfu", "Buto", "Mendes", "Alexandria", "Canopus"], "tags": ["theatre"]},
+    {"id": "amed_gaul", "names": ["Bibracte", "Alesia", "Gergovia", "Avaricum", "Cenabum", "Lutetia", "Lugdunum", "Vesontio", "Durocortorum", "Samarobriva", "Burdigala", "Tolosa", "Uxellodunum", "Agedincum", "Noviodunum", "Mediolanum Santonum"], "tags": ["theatre"]},
+    {"id": "amed_scythia", "names": ["Gelonus", "Kamenskoe", "Neapolis Scythica", "Bilsk", "Gerrhus", "Exampaeus", "Belsk", "Elizavetovka", "Olbia", "Tyras", "Tanais", "Kerkinitis", "Myrmekion", "Nymphaion", "Pantikapaion", "Theodosia"], "tags": ["theatre"]}
+  ]
+}

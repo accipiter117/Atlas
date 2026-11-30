@@ -10,7 +10,7 @@
 
 import { weightsOf } from '../evaluate.js';
 
-const typeOf = (cond) => Object.keys(cond).find((k) => ['holdRegion', 'holdCity', 'civGone', 'warWon', 'tradeRoutes', 'wonderBuilt', 'citiesFounded', 'roadLink', 'goldAtEnd', 'battlesWon', 'plunder', 'neverLost', 'cities', 'anyOf', 'allOf'].includes(k));
+const typeOf = (cond) => Object.keys(cond).find((k) => ['holdRegion', 'holdRegions', 'holdCity', 'civGone', 'warWon', 'tradeRoutes', 'wonderBuilt', 'citiesFounded', 'roadLink', 'goldAtEnd', 'battlesWon', 'plunder', 'neverLost', 'cities', 'anyOf', 'allOf'].includes(k));
 
 /** The plan from the view's own goals (empty when there are none). */
 export function goalPlan(view, ruleset) {
@@ -28,9 +28,13 @@ export function goalPlan(view, ruleset) {
       up('settle');
       for (const c of view.cities) if (c.faction !== view.me && regionOf(c.tile) === cond.holdRegion) { plan.cities.add(c.name); const civ = civOfFaction(c.faction); if (civ) plan.rivals.add(civ); }
     }
+    if (type === 'holdRegions') up('settle');
     if (type === 'holdCity') {
-      plan.cities.add(cond.holdCity);
-      const owner = view.cities.find((c) => c.name === cond.holdCity && c.faction !== view.me);
+      const want = typeof cond.holdCity === 'string' ? (c) => c.name === cond.holdCity : (c) => c.originalCapital && civOfFaction(c.faction) === cond.holdCity.capitalOf;
+      const owner = view.cities.find((c) => want(c) && c.faction !== view.me);
+      if (owner) plan.cities.add(owner.name);
+      if (!owner && typeof cond.holdCity !== 'string') plan.rivals.add(cond.holdCity.capitalOf);
+      if (typeof cond.holdCity === 'string') plan.cities.add(cond.holdCity);
       const civ = owner && civOfFaction(owner.faction);
       if (civ) plan.rivals.add(civ);
     }
