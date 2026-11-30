@@ -12,14 +12,14 @@ one has moved, the title is enough to find it.
 
 | Civ | Leader | Unique units (replaces) | Period goals |
 | --- | --- | --- | --- |
-| Rome | Julius Caesar | Legionary (swordsman), Triarii (spearman), Corvus quinquereme (trireme) | Hold nine tenths of Italia; Carthage gone or its capital Roman; hold four regions beyond Italia |
-| Carthage | Hannibal Barca | War elephant (horseman), Sacred Band (spearman), Numidian cavalry (scout) | Hold Sicilia, Sardinia and Baetica; most trade routes at the end; take Rome's capital |
-| Greece (Athens and the Delian League) | Pericles | Hoplite (spearman), Peltast (slinger), Athenian trireme (trireme) | Hold Hellas and the Aegean; six coastal colonies or cleruchies; three wonders |
-| Macedon | Alexander the Great | Sarissa phalanx (spearman), Hypaspist (swordsman), Companion cavalry (horseman) | Hold Hellas; take the Persian capital; hold Aegyptus |
-| Persia (Achaemenid) | Cyrus the Great | Immortal (archer), Scythed chariot (chariot), Takabara (slinger) | The Royal Road (capital to western Anatolia); hold Anatolia and Aegyptus; most cities at the end |
+| Rome | Julius Caesar | Legionary (swordsman), Triarii (spearman), Corvus quinquereme (trireme) | Hold most of Italia; Carthage gone or its capital Roman; hold two regions beyond Italia |
+| Carthage | Hannibal Barca | War elephant (horseman), Sacred Band (spearman), Numidian cavalry (scout) | Hold most of Africa (its homeland); run four trade routes at once; take Rome's capital |
+| Greece (Athens and the Delian League) | Pericles | Hoplite (spearman), Peltast (slinger), Athenian trireme (trireme) | Hold most of Hellas; four coastal colonies or cleruchies; two wonders |
+| Macedon | Alexander the Great | Sarissa phalanx (spearman), Hypaspist (swordsman), Companion cavalry (horseman) | Hold half of Macedonia; take the Persian capital; hold most of Hellas |
+| Persia (Achaemenid) | Cyrus the Great | Immortal (archer), Scythed chariot (chariot), Takabara (slinger) | Hold the homeland (Persis and Media); hold two fifths of Mesopotamia (Babylon, 539 BC); the Royal Road (capital to western Anatolia) |
 | Egypt (the Saite kingdom) | Cleopatra | Machimoi (warrior), Carian mercenary (spearman), Nile war galley (trireme) | Hold Aegyptus and the Levant; most gold at the end; never lose Memphis or Sais |
 | The Gauls | Vercingetorix | Gaesatae (warrior), Gallic horseman (horseman), Soldurii (swordsman) | Hold nine tenths of Gallia; sack Rome's capital; hold the Alpes |
-| The Scythians | Ateas | Scythian horse archer (archer), Scythian noble (horseman), Scythian axeman (warrior) | Hold three quarters of the Pontic steppe; take four cities; never lose a battle on the steppe |
+| The Scythians | Ateas | Scythian horse archer (archer), Scythian noble (horseman), Scythian axeman (warrior) | Hold three quarters of the Pontic steppe; take three cities; never lose a battle on the steppe |
 
 Minor powers: Syracuse (cultural), Massalia (mercantile), the Etruscans (religious), Sparta,
 Thrace, Numidia and the Celtiberians (militaristic, each sending its patron soldiers; Numidia's
@@ -27,6 +27,8 @@ horsemen come every ten turns), Tyre and Armenia (mercantile), Rhodes (maritime)
 (religious).
 
 ## Changes made to the first draft (and why)
+
+- **Goals were reshaped for balance** after simulator batches (docs/AI_TUNING.md): each civ has a home goal it can reach on foot, the islands are left out (armies cannot yet cross the sea), and some targets were scaled to a 191-turn game. Persia's western goal is Mesopotamia rather than Anatolia and Aegyptus, which the computer never reached.
 
 - **Sacred Band:** a spearman, not a swordsman. It was a 4th century BC corps of wealthy
   citizen infantry with spear and heavy shield, destroyed in 310 BC; it never served Hannibal.
