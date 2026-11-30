@@ -10,7 +10,7 @@ import { allCities } from '../../src/sim/worlds.js';
 import { sideOf } from '../../src/sim/frontline.js';
 import { chooseTarget } from '../../src/ai/planners/starmap.js';
 
-const rs = (await loadReal(['base-ancient', 'killzone', 'killzone-war'])).ruleset;
+const rs = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 const CIVS = ['isa', 'home_guard', 'isa_fleet', 'helghast', 'stahl', 'helghast_navy'];
 const game = () => createGame(rs, { seed: 7, players: CIVS.map((c) => ({ kind: 'ai', faction: c })), map: { preset: 'kw_vekta' } });
 const withWar = (set) => ({ ...rs, tuning: { ...rs.tuning, warSupport: { ...rs.tuning.warSupport, ...set } } });

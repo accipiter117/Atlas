@@ -62,7 +62,8 @@ export async function checkData(root) {
   for (const m of index.mods) {
     const mod = available[m.id];
     for (const [file, textData] of Object.entries(mod.files)) {
-      if (!file.startsWith('skin/')) continue;
+      // Any skin file in the mod (skin/skin.json, or a foundation's core/skin.json).
+      if (!file.startsWith('skin/') && !file.endsWith('skin.json')) continue;
       let art = {};
       try { art = JSON.parse(textData).values?.art ?? {}; } catch { continue; }
       for (const [id, entry] of Object.entries(art)) if (entry?.sheet) sheets.set(entry.sheet, { id, mod: m.id });

@@ -58,7 +58,20 @@ export function createSave({ state, log = [], label = '', now, journal = null, m
 /** Check a save's wrapper and bring it up to the current version. */
 export function readSave(save) {
   if (save?.format !== SAVE_FORMAT) throw new Error('This is not an Atlas save');
-  return upgrade(save);
+  return retiredMods(upgrade(save));
+}
+
+/**
+ * Mods that were retired. Killzone: The Front was folded into Killzone: Extrasolar War, which
+ * now carries everything it needs (the rules are unchanged), so a war save simply drops it from
+ * its list; a save of The Front itself can't be continued.
+ */
+export function retiredMods(save) {
+  const mods = save.setup?.mods ?? [];
+  const id = (m) => String(m).split('@')[0];
+  if (!mods.some((m) => id(m) === 'killzone')) return save;
+  if (!mods.some((m) => id(m) === 'killzone-war')) throw new Error('This save is from Killzone: The Front, which has been retired. Please start a new Killzone: Extrasolar War game.');
+  return { ...save, setup: { ...save.setup, mods: mods.filter((m) => id(m) !== 'killzone') } };
 }
 
 /** The stored form: the command log in short keys (section 8.2). */

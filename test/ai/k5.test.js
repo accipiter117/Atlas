@@ -15,7 +15,7 @@ import { neighbourCache } from '../../src/sim/map.js';
 import { builderJobs } from '../../src/ai/tactics.js';
 import { worldFromView } from '../../src/sim/view.js';
 
-const rs = (await loadReal(['base-ancient', 'killzone', 'killzone-war'])).ruleset;
+const rs = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 const CIVS = ['isa', 'home_guard', 'isa_fleet', 'helghast', 'stahl', 'helghast_navy'];
 const setup = (human = null, extra = {}) => ({ seed: 7, players: CIVS.map((c) => ({ kind: c === human ? 'human' : 'ai', faction: c })), map: { preset: 'kw_vekta' }, ...extra });
 const fid = (s, civ) => s.factions.find((f) => f.civ === civ).id;

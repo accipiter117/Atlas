@@ -20,7 +20,6 @@ const EXPECTED = {
   // Rebuilt for districts D1 to D3 (docs/DISTRICTS.md; DECISIONS): intended rule changes.
   base: { commands: 3929, digest: '86f9111b', final: 'da745d4b' },
   witcher: { commands: 3639, digest: 'd639cfeb', final: '184960f4' },
-  killzone: { commands: 862, digest: '38bc0eb2', final: 'f3ec3972' },
 };
 
 const print = (state) => { const { rulesetHash: _h, ...rest } = state; return hashValue(rest); };

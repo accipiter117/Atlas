@@ -1,0 +1,6 @@
+{
+  "contentType": "sites",
+  "entries": [
+    {"id": "refinery", "nameKey": "site.refinery.name", "descriptionKey": "site.refinery.text", "icon": "site.refinery", "effects": [{"effect": "yieldBonus", "yield": "gold", "amount": 3}]}
+  ]
+}

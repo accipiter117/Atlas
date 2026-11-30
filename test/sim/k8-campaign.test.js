@@ -11,7 +11,7 @@ import { spawnShip, spaceView } from '../../src/sim/space.js';
 import { sideOf } from '../../src/sim/frontline.js';
 import { homeWorldOf } from '../../src/ui/hud/warInfo.js';
 
-const rs = (await loadReal(['base-ancient', 'killzone', 'killzone-war'])).ruleset;
+const rs = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 const CIVS = ['isa', 'home_guard', 'isa_fleet', 'helghast', 'stahl', 'helghast_navy'];
 const game = () => cloneState(createGame(rs, { seed: 4, players: CIVS.map((c) => ({ kind: c === 'helghast' ? 'human' : 'ai', faction: c })), map: { preset: 'kw_vekta' } }));
 const fid = (s, civ) => s.factions.find((f) => f.civ === civ).id;

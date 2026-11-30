@@ -6,12 +6,21 @@
   "engine": ">=0.1.0",
   "description": "The Killzone war across eight worlds: move fleets on a star map, take orbit, land armies and fight a front on every world. Six splinter factions, the war's own units, bases, projects, research and doctrines (Killzone Extrasolar War, phases K2 to K4).",
   "dependsOn": [
-    "killzone"
+    "base-ancient"
   ],
   "loadAfter": [],
   "incompatibleWith": [],
   "options": [],
   "files": [
+    "core/factions.json",
+    "core/leaders.json",
+    "core/cityNames.json",
+    "core/sites.json",
+    "core/religions.json",
+    "core/victories.json",
+    "core/tuning.json",
+    "core/text/en-GB.json",
+    "core/skin.json",
     "tuning.json",
     "sites.json",
     "techs.json",

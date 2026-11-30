@@ -391,10 +391,9 @@ def k4(base, sprites_isa, names):
         # Sprites: every faction of a side wears that side's sheet of the base figure.
         for c in side_civs[ISA] + side_civs[HEL]:
             look = 'isa' if c in side_civs[ISA] else 'helghast'
-            # K7: the war's own sheet for this unit when drawn (tools/gen/lpc-units.mjs --only killzone-war),
-            # else the Killzone figure it was mapped to before.
+            # K7: the war's own sheet for this unit (tools/gen/lpc-units.mjs --only killzone-war).
             own = f'assets/sprites/killzone-war/{u}.{look}.json'
-            art[f'unit.{u}.{c}'] = {'sheet': own if os.path.exists(os.path.join(os.path.dirname(__file__), '..', '..', own)) else f'assets/sprites/killzone/{sprite}.{look}.json'}
+            art[f'unit.{u}.{c}'] = {'sheet': own}
     for ship, (tech, res_) in SHIP_REQUIRES.items():
         req = {}
         if tech:

@@ -9,7 +9,7 @@ import { createGame, tileYields } from '../../src/sim/index.js';
 import { worldData } from '../../src/sim/worlds.js';
 import { improvementProblem } from '../../src/sim/improvements.js';
 
-const rs = (await loadReal(['base-ancient', 'killzone', 'killzone-war'])).ruleset;
+const rs = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 const CIVS = ['isa', 'home_guard', 'isa_fleet', 'helghast', 'stahl', 'helghast_navy'];
 const game = () => createGame(rs, { seed: 4, players: CIVS.map((c) => ({ kind: c === 'helghast' ? 'human' : 'ai', faction: c })), map: { preset: 'kw_vekta' } });
 const fid = (s, civ) => s.factions.find((f) => f.civ === civ).id;

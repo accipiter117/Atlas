@@ -12,7 +12,7 @@ import { createUnit, unitsAt } from '../../src/sim/units.js';
 import { neighbourCache } from '../../src/sim/map.js';
 import { distance } from '../../src/sim/borders.js';
 
-const rs = (await loadReal(['base-ancient', 'killzone', 'killzone-war'])).ruleset;
+const rs = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 const CIVS = ['isa', 'home_guard', 'isa_fleet', 'helghast', 'stahl', 'helghast_navy'];
 
 /** The Helghast Navy's fleet (it has a dropship) over Helghan, a group aboard, and an ISA squad on an open hex there. */

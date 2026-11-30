@@ -4,6 +4,13 @@ Nov 27, 2026 · @Matthew Hawkes
 
 Extrasolar War turns the Killzone mod into a war across a handful of worlds. You move fleets on a star map, Battlefront II Galactic Conquest style, and every world you fight over opens its own Atlas hex map where you dig trenches, build bunkers and push a front line. When armies clash, you can fight the battle yourself in your platoon module.
 
+> **December 2026: the Extrasolar War stands alone.** Killzone: The Front (the one-map, one-front
+> game it was first built on) was retired. What the war took from it (the ISA and Helghast
+> foundations, their leaders and names, the front-line and battle settings, the look and the
+> Templar and Visari portraits) now lives in `rules/killzone-war/core/` and
+> `assets/sprites/killzone-war/`, and the war depends only on base-ancient. Its rules are
+> unchanged: a dump of the final rules matches the old stack except for content nothing used.
+
 ## 1. The idea in brief
 
 A what-if Second Extrasolar War between six splinter factions, three ISA and three Helghast, fought over two home worlds, their moons and the stations in orbit. Either side can win, and home worlds can be invaded.

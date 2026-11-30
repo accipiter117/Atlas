@@ -55,7 +55,7 @@ export function parseArgs(argv) {
     else if (a === '--quiet') o.quiet = true;
     else if (a === '--war') {
       o.war = { preset: argv[i + 1] && !argv[i + 1].startsWith('--') ? v() : 'kw_vekta' };
-      if (!argv.includes('--mods')) o.mods = ['base-ancient', 'killzone', 'killzone-war'];
+      if (!argv.includes('--mods')) o.mods = ['base-ancient', 'killzone-war'];
     } else if (a === '--scenario') o.scenario = v();
     else throw new Error(`Unknown option ${a}`);
   }

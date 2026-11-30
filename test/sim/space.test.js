@@ -12,7 +12,7 @@ import { spaceOdds, holdsOrbit, orbitOf, laneBetween } from '../../src/sim/space
 import { buildOptions } from '../../src/sim/cities.js';
 import { distance } from '../../src/sim/borders.js';
 
-const rs = (await loadReal(['base-ancient', 'killzone', 'killzone-war'])).ruleset;
+const rs = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 const setup = { seed: 3, players: [{ kind: 'human', faction: 'isa' }, { kind: 'human', faction: 'helghast' }], map: { preset: 'corinth_front' } };
 const fresh = () => cloneState(createGame(rs, setup));
 

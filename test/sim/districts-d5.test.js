@@ -5,12 +5,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadReal } from '../data/helpers.js';
-import { createGame, cityYields, housingOf, districtProblem } from '../../src/sim/index.js';
+import { createGame, cityYields, housingOf } from '../../src/sim/index.js';
 import { switchTo } from '../../src/sim/worlds.js';
 
 const witcher = (await loadReal(['base-ancient', 'witcher'])).ruleset;
-const war = (await loadReal(['base-ancient', 'killzone', 'killzone-war'])).ruleset;
-const front = (await loadReal(['base-ancient', 'killzone'])).ruleset;
+const war = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 
 test('the Witcher: setting names, unique buildings in their districts, four unique districts', () => {
   assert.equal(witcher.text['district.campus.name'], 'Academy quarter');
@@ -55,12 +54,4 @@ test('no Extrasolar War base starts out starving; Helghan bases start with a Hyd
     }
   }
   assert.ok(seen >= 8);
-});
-
-test('Killzone: The Front keeps the base districts, under war names', () => {
-  assert.equal(front.text['district.campus.name'], 'Research complex');
-  assert.ok(front.districts.encampment);
-  const s = createGame(front, { seed: 7, players: [{ kind: 'ai' }, { kind: 'ai' }], map: { preset: 'corinth_front' } });
-  const c = Object.values(s.cities)[0];
-  if (c) assert.equal(districtProblem(s, front, c, 'campus') === 'unknownDistrict', false);
 });

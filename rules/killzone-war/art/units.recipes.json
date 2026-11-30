@@ -74,5 +74,47 @@
     "arc_artillery": {
       "vehicle": "arc_artillery"
     }
+  },
+  "leaders": {
+    "templar": {
+      "body": "male",
+      "layers": [
+        "body/body",
+        "head/heads/human/heads_human_male",
+        "torso/armour/torso_armour_plate",
+        {
+          "def": "torso/cape/cape_solid",
+          "tint": true
+        },
+        {
+          "def": "hair/short/hair_plain",
+          "hsl": [
+            25,
+            0.25,
+            0.55
+          ]
+        }
+      ]
+    },
+    "visari": {
+      "body": "male",
+      "layers": [
+        "body/body",
+        "head/heads/human/heads_human_male",
+        {
+          "def": "torso/jacket/torso_jacket_tabard",
+          "tint": true
+        },
+        "torso/shirts/longsleeve/torso_clothes_longsleeve",
+        {
+          "def": "hair/short/hair_plain",
+          "hsl": [
+            220,
+            0.1,
+            0.4
+          ]
+        }
+      ]
+    }
   }
 }

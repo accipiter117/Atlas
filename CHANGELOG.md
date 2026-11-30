@@ -1,5 +1,14 @@
 # Changelog
 
+## Killzone: The Front retired; the Extrasolar War stands alone
+
+What changes for you:
+- **New game lists one Killzone game:** Killzone: Extrasolar War. Killzone: The Front (the single-map, one-front game) is gone, as you asked.
+- **The war plays exactly as before.** It now carries everything it used from The Front (the ISA and Helghast foundations, Templar and Visari with their portraits, the front-line and battle settings, its look) in its own folder, and loads on the ancient base game alone. The same five test wars give the same results as before the change.
+- **Old war saves still load**, and The Front is simply dropped from their mod list; a save of The Front itself gets a clear message that it was retired.
+- **Fixed: the world list in the top bar now switches worlds.** It never worked before (choosing a world left the map where it was); the Reference's "both sides" box had the same fault and works now too.
+- The tests that used The Front (the front line, several worlds, platoon battles, the world list) now run on the war itself.
+
 ## The Witcher: the Continent, a world map
 
 What you can try (New game, conversion The Witcher, Map tab):

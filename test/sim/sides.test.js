@@ -10,7 +10,7 @@ import { allCities, worldData } from '../../src/sim/worlds.js';
 import { noteWarEvents, sidesRound, council, warSupportEffects, armsPrice } from '../../src/sim/sides.js';
 import { checkVictory } from '../../src/sim/victories/index.js';
 
-const rs = (await loadReal(['base-ancient', 'killzone', 'killzone-war'])).ruleset;
+const rs = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 const CIVS = ['isa', 'home_guard', 'isa_fleet', 'helghast', 'stahl', 'helghast_navy'];
 const game = (extra = {}) => cloneState(createGame(rs, { seed: 4, players: CIVS.map((c, i) => ({ kind: i ? 'ai' : 'human', faction: c })), map: { preset: 'kw_vekta' }, ...extra }));
 const fid = (s, civ) => s.factions.find((f) => f.civ === civ).id;

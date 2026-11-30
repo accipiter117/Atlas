@@ -14,7 +14,7 @@ import { neighbourCache } from '../../src/sim/map.js';
 import { distance } from '../../src/sim/borders.js';
 import { hasResource } from '../../src/sim/cities.js';
 
-const rs = (await loadReal(['base-ancient', 'killzone', 'killzone-war'])).ruleset;
+const rs = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 const CIVS = ['isa', 'home_guard', 'isa_fleet', 'helghast', 'stahl', 'helghast_navy'];
 const game = (human = 'isa') => cloneState(createGame(rs, { seed: 4, players: CIVS.map((c) => ({ kind: c === human ? 'human' : 'ai', faction: c })), map: { preset: 'kw_vekta' } }));
 const fid = (s, civ) => s.factions.find((f) => f.civ === civ).id;

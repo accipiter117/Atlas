@@ -10,7 +10,7 @@ import { validateResult } from '../../src/battles/index.js';
 import { createRng } from '../../src/core/rng.js';
 import { loadReal } from '../data/helpers.js';
 
-const rs = (await loadReal(['base-ancient', 'killzone'])).ruleset;
+const rs = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 await killzone.load();
 const TUNING = { baseDamage: 30, strengthScale: 25, xpAttack: 5, xpDefence: 3, killzone: rs.tuning.battle.killzone };
 
@@ -70,7 +70,7 @@ test('land battles only', () => {
 
 // K6 (Killzone Extrasolar War): the battlefield is built from the hex's war works, stations
 // fight in built-up corridors, and every faction of the Helghast side takes the second side.
-const war = (await loadReal(['base-ancient', 'killzone', 'killzone-war'])).ruleset;
+const war = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 const WAR = { ...TUNING, killzone: war.tuning.battle.killzone };
 const warSpec = (extra = {}) => {
   const s = spec(extra);

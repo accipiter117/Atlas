@@ -9,6 +9,8 @@ export function el(doc, tag, props = {}, ...children) {
     if (k === 'class') node.className = v;
     else if (k === 'dataset') Object.assign(node.dataset, v);
     else if (k === 'onclick') node.addEventListener('click', v);
+    // Any other event handler (onchange, oninput...) is wired up too, not written as an attribute.
+    else if (typeof v === 'function' && k.startsWith('on')) node.addEventListener(k.slice(2), v);
     else if (typeof v === 'boolean') node[k] = v;
     else node.setAttribute(k, v);
   }

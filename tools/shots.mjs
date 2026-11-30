@@ -38,10 +38,9 @@ const SIZES = [[1366, 768], [1920, 1080]];
 export const SHOT_GAMES = [
   { id: 'base', mods: ['base-ancient'], seed: 3, players: 6, map: { size: 'standard', type: 'continents' } },
   { id: 'witcher', mods: ['base-ancient', 'witcher'], seed: 5, players: 6, map: { size: 'standard', type: 'continents' } },
-  { id: 'killzone', mods: ['base-ancient', 'killzone'], seed: 7, players: 2, map: { preset: 'corinth_front' } },
   // K7: Killzone Extrasolar War, six factions, at turn 60 (its campaign ends at 120). Adds the star
   // map, the War room and every world.
-  { id: 'killzone-war', mods: ['base-ancient', 'killzone', 'killzone-war'], seed: 9, factions: ['isa', 'home_guard', 'isa_fleet', 'helghast', 'stahl', 'helghast_navy'], map: { preset: 'kw_vekta' }, turns: 60, war: true },
+  { id: 'killzone-war', mods: ['base-ancient', 'killzone-war'], seed: 9, factions: ['isa', 'home_guard', 'isa_fleet', 'helghast', 'stahl', 'helghast_navy'], map: { preset: 'kw_vekta' }, turns: 60, war: true },
 ];
 const TURNS = 120;
 const turnsOf = (game) => game.turns ?? TURNS;

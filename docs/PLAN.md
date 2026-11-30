@@ -1705,7 +1705,7 @@ Write the phase 18 tests in section 12, then follow the Definition of done in CL
 **Build.**
 
 - Engine: a generic, optional `frontline.js` system switched on by `tuning.frontline.enabled`: two teams, tile control from -100 to 100 shifting with army presence, capturable sites (factory, power plant, refinery) with tied bonuses, settling turned off, fixed map presets loaded from data (`mapPresets.json`).
-- `rules/killzone/` conversion: ISA and Helghast (more factions later), units, sites, text, skin.
+- `rules/killzone/` conversion: ISA and Helghast (more factions later), units, sites, text, skin. (Retired in December 2026: folded into Killzone: Extrasolar War, whose `core/` folder now carries what it needed.)
 - `src/battles/killzone/`: an adapter around the Killzone repo's battle sim (`createMatch`, `runToEnd`, `result.platoons[].survivors`) following section 5.5, with its own config tuning in `battle.killzone`.
 
 **Check on your laptop.**

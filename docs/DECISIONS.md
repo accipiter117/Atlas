@@ -713,3 +713,24 @@ Matthew wanted to send units through the fog, not only to explored hexes.
   (about 120 to 270 hexes; Skellige least, as a sea power). Nilfgaard is a kingdom-sized empire
   here rather than the vast one of the setting, so it does not start with an advantage.
 
+## Killzone: The Front retired (Dec 2026)
+- **Matthew's call:** a quick one-front match isn't what this kind of game is for (he has a
+  separate real-time Killzone battle game for that), so The Front was removed as an option and the
+  Extrasolar War made to stand alone.
+- **Folded, not rewritten:** the war's foundation from The Front was copied into
+  rules/killzone-war/core/ and loads first, in The Front's original order, so the war's rules are
+  unchanged. Proved by dumping the final rules before and after: the only differences are content
+  nothing used (the Corinth map, the factory and power plant sites, 54 sprite entries for units
+  the war never had, 71 lines of unused text).
+- **The Templar and Visari portraits moved** to assets/sprites/killzone-war/ with their recipes,
+  so a future art rebuild keeps them. The rest of The Front's sprites (3.5 MB) were deleted.
+- **Old saves:** a war save drops 'killzone' from its mod list on loading; a save of The Front
+  alone is refused with a message (src/save/save.js retiredMods).
+- **Engine tests kept, retargeted:** the front line, several worlds, platoon battles and the world
+  list are tested on the war (the invasion of Vekta for a two-sided front, the ISA Fleet's bases on
+  Vekta and Bastion for several worlds). Tests of The Front's own content were removed; the
+  two-world test mod built on it (test-killzone-worlds) was removed.
+- **Found while testing:** the shared element helper only wired up click handlers, so the war's
+  world list never switched worlds; it now wires any event handler. Four of the war's leaders
+  (Varga, Kerr, Stahl, Orlock) have no portrait and show the drawn stand-in; noted in the art test.
+

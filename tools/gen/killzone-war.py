@@ -445,9 +445,13 @@ def main():
     manifest = {
         'id': 'killzone-war', 'name': 'Killzone: Extrasolar War', 'version': '0.1.0', 'type': 'conversion', 'engine': '>=0.1.0',
         'description': 'The Killzone war across eight worlds: move fleets on a star map, take orbit, land armies and fight a front on every world. Six splinter factions, the war\'s own units, bases, projects, research and doctrines (Killzone Extrasolar War, phases K2 to K4).',
-        'dependsOn': ['killzone'], 'loadAfter': [], 'incompatibleWith': [], 'options': [],
-        # Order matters: the ancient trees go first (cascading what needs them), then the war's own content.
-        'files': ['tuning.json', 'sites.json', 'techs.json', 'civics.json', 'governments.json', 'policies.json', 'improvements.json', 'resources.json',
+        'dependsOn': ['base-ancient'], 'loadAfter': [], 'incompatibleWith': [], 'options': [],
+        # Order matters. First the war's foundation (core/: the ISA and Helghast, their leaders and
+        # names, no religions, the front-line and battle settings, the look; once Killzone: The Front,
+        # folded in when that mod was retired), then the ancient trees go (cascading what needs them),
+        # then the war's own content.
+        'files': ['core/factions.json', 'core/leaders.json', 'core/cityNames.json', 'core/sites.json', 'core/religions.json', 'core/victories.json',
+                  'core/tuning.json', 'core/text/en-GB.json', 'core/skin.json', 'tuning.json', 'sites.json', 'techs.json', 'civics.json', 'governments.json', 'policies.json', 'improvements.json', 'resources.json',
                   'districts.json', 'buildings.json', 'wonders.json', 'unitClasses.json', 'units.json', 'beliefs.json', 'victories.json', 'ai/weights.json', 'factions.json', 'leaders.json', 'cityNames.json',
                   'mapPresets.json', 'worlds.json', 'lanes.json', 'scenarios.json', 'text/en-GB.json', 'skin/skin.json'],
         'credits': 'Original Atlas content, MIT licence. Fan work: setting names belong to their owners; no text, art or code is taken from the games.',

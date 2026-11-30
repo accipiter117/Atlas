@@ -12,7 +12,7 @@ import { buildOptions } from '../../src/sim/cities.js';
 import { suppliedTiles } from '../../src/sim/war.js';
 import { createSeatRunner } from '../../src/ai/index.js';
 
-const rs = (await loadReal(['base-ancient', 'killzone', 'killzone-war'])).ruleset;
+const rs = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 const base = (await loadReal(['base-ancient'])).ruleset;
 const CIVS = ['isa', 'home_guard', 'isa_fleet', 'helghast', 'stahl', 'helghast_navy'];
 const six = (seed = 4) => createGame(rs, { seed, players: CIVS.map((c, i) => ({ kind: i ? 'ai' : 'human', faction: c })), map: { preset: 'kw_vekta' } });

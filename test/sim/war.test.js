@@ -15,7 +15,7 @@ import { buildSpec } from '../../src/sim/combat.js';
 import { sightRange } from '../../src/sim/visibility.js';
 import { neighbourTiles } from '../../src/sim/index.js';
 
-const rs = (await loadReal(['base-ancient', 'killzone', 'killzone-war'])).ruleset;
+const rs = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
 const setup = { seed: 3, players: [{ kind: 'human', faction: 'isa' }, { kind: 'human', faction: 'helghast' }], map: { preset: 'corinth_front' } };
 const base = createGame(rs, setup);
 const on = (world) => { const s = cloneState(base); switchTo(s, world); return s; };

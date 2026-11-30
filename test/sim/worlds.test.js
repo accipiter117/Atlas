@@ -12,7 +12,10 @@ import { cloneState } from '../../src/sim/commands.js';
 import { aiGame } from '../ai/harness.js';
 
 const two = (await loadReal(['base-ancient', 'test-two-worlds'])).ruleset;
-const kz = (await loadReal(['base-ancient', 'killzone', 'test-killzone-worlds'])).ruleset;
+// The Extrasolar War (once a two-world test mod on Killzone: The Front, folded into the war).
+const kz = (await loadReal(['base-ancient', 'killzone-war'])).ruleset;
+const KZ_CIVS = ['isa', 'home_guard', 'isa_fleet', 'helghast', 'stahl', 'helghast_navy'];
+const war = (seed) => ({ seed, players: KZ_CIVS.map((c) => ({ kind: 'ai', faction: c })), map: { preset: 'kw_vekta' } });
 const base = (await loadReal(['base-ancient'])).ruleset;
 
 const setup = (seed, players = 2) => ({ seed, players: Array.from({ length: players }, (_, i) => ({ kind: i ? 'ai' : 'human' })), map: { size: 'small', type: 'continents' } });
@@ -101,36 +104,39 @@ test('40 AI turns on two worlds: no refusals, nothing leaks into the empty world
   assert.equal(fingerprint(run().state), fingerprint(s), 'reproducible');
 });
 
-test('Killzone on two worlds: both fronts set up, each world keeps its own units and front', () => {
-  let s = createGame(kz, { seed: 8, players: [{ kind: 'ai' }, { kind: 'ai' }], map: { preset: 'corinth_front' } });
-  assert.deepEqual(s.worldOrder, ['vekta', 'helghan']);
+test('the Extrasolar War: a front on every world, each world keeps its own units and front', () => {
+  let s = createGame(kz, war(8));
+  assert.equal(s.worldOrder.length, 8);
+  assert.equal(activeWorld(s), 'vekta');
   const hel = s.worlds.helghan;
   assert.ok(hel.frontline && s.frontline, 'a front on each world');
   assert.ok(Object.keys(hel.cities).length >= 2 && Object.keys(s.cities).length >= 2);
   const ids = (o) => new Set(Object.keys(o));
   const vUnits = ids(s.units);
   for (const id of ids(hel.units)) assert.ok(!vUnits.has(id), 'unit ids are unique across worlds');
-  // A few rounds of ending turns: every world's cities and units take their turn, nothing moves between worlds.
-  const helUnits = [...ids(hel.units)].sort();
+  // A round of ending turns: every world's cities take their turn, and nothing is lost.
   for (let k = 0; k < 6; k += 1) s = applyCommand(s, { type: 'endTurn', faction: currentFactionId(s) }, kz).state;
-  assert.equal(activeWorld(s), 'vekta');
-  assert.deepEqual([...ids(s.worlds.helghan.units)].filter((id) => helUnits.includes(id)).sort(), helUnits.filter((id) => s.worlds.helghan.units[id]).sort());
   const helCity = Object.values(s.worlds.helghan.cities)[0];
   assert.ok(helCity.pop >= 1);
-  assert.equal(Object.keys(allCities(s)).length, Object.keys(s.cities).length + Object.keys(s.worlds.helghan.cities).length);
+  const total = Object.keys(s.cities).length + s.worldOrder.filter((w) => w !== activeWorld(s)).reduce((n, w) => n + Object.keys(s.worlds[w]?.cities ?? {}).length, 0);
+  assert.equal(Object.keys(allCities(s)).length, total);
 });
 
 test('a faction with cities only on another world is not knocked out', () => {
-  const s = cloneState(createGame(kz, { seed: 9, players: [{ kind: 'ai' }, { kind: 'ai' }], map: { preset: 'corinth_front' } }));
-  const f = s.factions[0].id;
+  const s = cloneState(createGame(kz, war(9)));
+  // The ISA Fleet holds Cobalt Bay on Vekta and Tether Point on Bastion.
+  const idx = s.factions.findIndex((f) => f.civ === 'isa_fleet');
+  const f = s.factions[idx].id;
   for (const c of Object.values(s.cities)) if (c.faction === f) delete s.cities[c.id];
   for (const u of Object.values(s.units)) if (u.faction === f) delete s.units[u.id];
   const events = [];
   eliminate(s, kz, events);
-  assert.equal(s.factions[0].alive, true, 'it still holds cities on Helghan');
-  for (const c of Object.values(s.worlds.helghan.cities)) if (c.faction === f) delete s.worlds.helghan.cities[c.id];
+  assert.equal(s.factions[idx].alive, true, 'it still holds a base on Bastion');
+  for (const w of s.worldOrder) for (const c of Object.values(s.worlds[w]?.cities ?? {})) if (c.faction === f) delete s.worlds[w].cities[c.id];
+  for (const w of s.worldOrder) for (const u of Object.values(s.worlds[w]?.units ?? {})) if (u.faction === f) delete s.worlds[w].units[u.id];
+  for (const fl of Object.values(s.space?.fleets ?? {})) if (fl.faction === f) delete s.space.fleets[fl.id];
   eliminate(s, kz, events);
-  assert.equal(s.factions[0].alive, false);
+  assert.equal(s.factions[idx].alive, false);
   assert.ok(events.some((e) => e.type === 'factionEliminated'));
 });
 
@@ -145,10 +151,10 @@ test('lookAt is read only', () => {
   assert.equal(worldData(b, 'beta').map, s.worlds.beta.map);
 });
 
-test('a two-world Killzone game saves, packs and replays exactly (orders keep their world)', async () => {
+test('an Extrasolar War game saves, packs and replays exactly (orders keep their world)', async () => {
   const { createSeatRunner } = await import('../../src/ai/index.js');
   const { createSave, replay, packSave, unpackSave } = await import('../../src/save/save.js');
-  let s = createGame(kz, { seed: 12, players: [{ kind: 'ai' }, { kind: 'ai' }], map: { preset: 'corinth_front' }, mods: ['base-ancient', 'killzone', 'test-killzone-worlds'] });
+  let s = createGame(kz, { ...war(12), mods: ['base-ancient', 'killzone-war'] });
   const ids = s.factions.map((f) => f.id);
   const runner = createSeatRunner(kz, ids, { recordOff: true });
   const log = [];

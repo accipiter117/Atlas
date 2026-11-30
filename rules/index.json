@@ -9,10 +9,6 @@
       "path": "rules/witcher/"
     },
     {
-      "id": "killzone",
-      "path": "rules/killzone/"
-    },
-    {
       "id": "killzone-war",
       "path": "rules/killzone-war/"
     },
@@ -37,11 +33,6 @@
     {
       "id": "test-two-worlds",
       "path": "rules/test-two-worlds/",
-      "dev": true
-    },
-    {
-      "id": "test-killzone-worlds",
-      "path": "rules/test-killzone-worlds/",
       "dev": true
     },
     {
@@ -106,21 +97,7 @@
     ],
     [
       "base-ancient",
-      "killzone"
-    ],
-    [
-      "base-ancient",
       "test-two-worlds"
-    ],
-    [
-      "base-ancient",
-      "killzone",
-      "test-killzone-worlds"
-    ],
-    [
-      "base-ancient",
-      "killzone",
-      "killzone-war"
     ]
   ]
 }
