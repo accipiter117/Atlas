@@ -14,15 +14,15 @@ is enough to find it. City coordinates were placed by the researcher, not taken 
 
 | Civ | Leader | Unique units (replaces) | Period goals |
 | --- | --- | --- | --- |
-| Qin | Ying Zheng | Qin crossbowman (archer), Qin halberdier (spearman), Qin cavalry (horseman) | Three quarters of Guanzhong and most of Ba and Shu; take Ying; hold most of all seven heartland regions |
+| Qin | Ying Zheng | Qin crossbowman (archer), Qin halberdier (spearman), Qin cavalry (horseman) | Most of Guanzhong and of Ba and Shu; take Ying; hold most of all seven heartland regions |
 | Zhao | King Wuling | Zhao horse archer (archer), Zhao halberdier (spearman), Yanmen garrison (swordsman) | Never lose Handan; take Lingshou and hold the Ordos; win a war against the Xiongnu |
 | Chu | King Huai | Chu war chariot (chariot), Chu armoured infantry (swordsman), Yangtze war boat (trireme) | Jianghan and never lose Ying; the most cities at the end; take Xianyang |
 | Qi | King Min | Jiji (swordsman), Qi crossbowman (archer), Fire oxen (chariot) | Three quarters of Shandong; take Shangqiu and never lose Linzi; a wonder and the most gold at the end |
-| Wei | King Xiang of Wei | Wu Zu (swordsman), Wei chariot (chariot), Dyke engineers (catapult) | Never lose Daliang; Liang and Anyi; win fifteen battles |
+| Wei | King Xiang of Wei | Wu Zu (swordsman), Wei chariot (chariot), Dyke engineers (catapult) | Never lose Daliang; Liang and Anyi; win thirty battles |
 | Hann | King Xiang of Hann | Hann crossbowman (archer), Hann swordsman (swordsman), Shangdang scout (scout) | Never lose Xinzheng; take Luoyang; win a war against Qin |
-| Yan | King Zhao of Yan | Yan border cavalry (horseman), Liaodong wall garrison (spearman), Yue Yi's assault troops (swordsman) | Youyan and Liaodong; the eastern steppe; take Linzi |
-| The Xiongnu | Modu Chanyu | Steppe horse archer (archer), Noble lancer (horseman), Steppe raider (scout) | The Ordos and the Yin Mountains; take three cities; win fifteen battles |
-| Gojoseon | King Jun | Bronze dagger warrior (warrior), Yemaek archer (archer), Hill fort militia (spearman) | Never lose Wanggeom; two trade routes; Liaodong and Liaoxi |
+| Yan | King Zhao of Yan | Yan border cavalry (horseman), Liaodong wall garrison (spearman), Yue Yi's assault troops (swordsman) | Three quarters of Youyan; most of Liaodong; take Linzi |
+| The Xiongnu | Modu Chanyu | Steppe horse archer (archer), Noble lancer (horseman), Steppe raider (scout) | The Ordos and the Yin Mountains; take three cities; win thirty battles |
+| Gojoseon | King Jun | Bronze dagger warrior (warrior), Yemaek archer (archer), Hill fort militia (spearman) | Never lose Wanggeom; three trade routes; Liaodong and Liaoxi |
 | Wa | Himiko | Bronze spearman (spearman), Moated village guard (warrior), Sea canoe (trireme) | Kyushu and never lose Yoshinogari; western Honshu and Kinai; southern Korea |
 
 Minor powers: Zhongshan, the Yemaek and the Qiang (militaristic), Song and Dian (mercantile),

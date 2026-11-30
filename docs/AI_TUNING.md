@@ -545,6 +545,12 @@ lever: a tie-break that does not reward sheer size, or goals worth uneven amount
 - Goal points per civ: Scotland 3.4, Castile 3.0, Hungary 2.8, Byzantium 2.4, Norway, Poland and Rus 2.0, France 1.6, Seljuks 1.2, HRE 0.4, England 0.0.
 - England's 0 was a paper fault, not an AI one: its homeland goal also asked for most of Wales, which starts as a Welsh minor power, so it was the only homeland goal that needed a conquest. Now three quarters of England alone (early bonus before 1100); Wales moved into the hard goal as an alternative to beating France. No AI change.
 
+### H7 sanity run: East Asia (5 games, 10 AI civs, sides rotated)
+`npm run sim -- --mods base-ancient,earth-maps,theatre-east-asia --players 10 --games 5 --quiet`
+- 0 refused commands, 0 NaN, 0 crashes; slowest round about 14 seconds. Every game ended in a historical victory (Gojoseon 3, Wei 2). No empire was proclaimed, as it should be rare.
+- Goal points per civ: Wei 5.8, Gojoseon 5.0, Wa 4.0, Xiongnu 3.0, Qi 2.8, Chu 2.4, Hann and Zhao 2.0, Qin 0.8, Yan 0.4.
+- Four paper faults, fixed in the goals (no AI change, no rerun): "win fifteen battles" was met in every game by Wei and the Xiongnu, so it is now thirty; Gojoseon's two trade routes (with an early bonus) were met every game, now three and no bonus; Yan's homeland goal also needed Liaodong, contested with Gojoseon from the start (England's fault in H6), so Liaodong is now its middle goal and the eastern steppe goal is gone; Qin's homeland asked for three quarters of Guanzhong, now most of it.
+
 ## Open problems
 
 - **Conquest wins 0%.** Every other range is met. Since ai-v12 conquest AIs take cities and

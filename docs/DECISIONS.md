@@ -500,4 +500,8 @@ Scotland, so the conquest of Wales is still worth 3 points, as a hard goal shoul
   Wei with Qi, and Zhao with Wei (the talks against Qin of 299 BC).
 - **The religious victory is off.** The Hundred Schools were teachings, not churches; the faiths
   are there for their beliefs, not as a race to win.
+- **After the sanity run** (docs/AI_TUNING.md): a battle-count goal needs about thirty wins over
+  130 turns to stay hard, two trade routes is a middle goal only without an early bonus (now
+  three), and a homeland goal never asks for land a neighbour is fighting over at the start
+  (Yan's Liaodong is now its middle goal), the same rule England's goal broke in H6.
 

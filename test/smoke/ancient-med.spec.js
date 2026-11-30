@@ -11,6 +11,8 @@ test('H5: the Ancient Mediterranean from New game: roster, portraits, 600 BC and
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto('/?seed=4&nosw=1&nobrief=1');
   await page.getByRole('button', { name: 'New game' }).click();
+  // The theatre list fills in once the mods have loaded: wait for it before reading it.
+  await expect(page.locator('select[name="theatre"] option', { hasText: 'The Ancient Mediterranean, 600 BC' })).toHaveCount(1);
   const options = await page.locator('select[name="theatre"] option').allInnerTexts();
   expect(options).toContain('The Ancient Mediterranean, 600 BC');
   expect(options.some((o) => o.startsWith('Test theatre'))).toBe(false);
