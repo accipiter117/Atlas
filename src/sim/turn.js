@@ -7,6 +7,7 @@
 import { dominationRound } from './victories/domination.js';
 import { minorsRound } from './minors.js';
 import { goalsRound } from './goals.js';
+import { unificationRound } from './unification.js';
 import { spawnUnit } from './buildings.js';
 import { currentFactionId, getFaction } from './queries.js';
 import { startUnitsTurn } from './unitCommands.js';
@@ -88,6 +89,8 @@ function startRound(state, events, ruleset) {
     if (state.theatre) dominationRound(state, ruleset);
     // H4: period goals met this round score their points (and the end-only ones in the last round).
     if (state.theatre) goalsRound(state, ruleset, events);
+    // H7: a civ holding the whole heartland becomes an empire.
+    if (state.theatre) unificationRound(state, ruleset, events);
     // K4b: war support and glory from the round, and the war council when due.
     if (state.warSupport) sidesRound(state, ruleset, events);
     // Victory judges factions across every world (read only; the winner is written here).

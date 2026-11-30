@@ -46,6 +46,7 @@ import { neighbourCache } from '../map.js';
 import { religionEffects, majorityOf } from '../religion.js';
 import { warSupportEffects } from '../sides.js';
 import { patronEffects } from '../minors.js';
+import { empireEffects } from '../unification.js';
 
 export const HANDLERS = Object.freeze(Object.fromEntries(
   [yieldBonus, yieldPercent, cityYieldPercent, tileYield, costPercent, upkeepPercent, growthPercent,
@@ -108,6 +109,8 @@ export function effectsFor(state, ruleset, factionId) {
   if (state.warSupport) out.push(...warSupportEffects(state, ruleset, factionId));
   // H3: the bonuses of the minor powers this faction is patron of.
   if (state.minors) out.push(...patronEffects(state, ruleset, factionId));
+  // H7: the effects of an empire proclaimed by unifying the heartland.
+  if (state.empire) out.push(...empireEffects(state, ruleset, factionId));
   return out;
 }
 

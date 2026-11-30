@@ -490,6 +490,8 @@
     "game.boost": "Boost: {item} is {pct}% closer.",
     "game.techLearned": "Learned {item}.",
     "game.warDeclared": "{faction} declared war on {target}.",
+    "game.empireYou": "You hold the whole heartland: you are now {empire}, with a free policy slot.",
+    "game.empireRival": "{empire} is proclaimed: a rival holds the whole heartland.",
     "game.patronYou": "You are now the patron of {minor}: its bonus is yours, and it joins your wars.",
     "game.patronOutbid": "{faction} has outbid you: it is now the patron of {minor}.",
     "game.patronFaded": "Your influence with {minor} has faded: you are no longer its patron.",

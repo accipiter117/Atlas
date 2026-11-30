@@ -503,7 +503,12 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   const cityNameOf = (id) => v.cities.find((c) => c.id === id)?.name ?? state.cities?.[id]?.name
     ?? Object.values(state.worlds ?? {}).find((d) => d?.cities?.[id])?.cities[id].name ?? '';
   const civicName = (id) => ruleset.text[ruleset.civics?.[id]?.nameKey] ?? id;
-  const civName = (factionId) => { const f = v.factions.find((x) => x.id === factionId); return ruleset.text[(f?.minor ? ruleset.minors?.[f.minor] : ruleset.factions?.[f?.civ])?.nameKey] ?? f?.name ?? ''; };
+  const civName = (factionId) => {
+    const f = v.factions.find((x) => x.id === factionId);
+    // H7: a state that unified the heartland goes by its empire's name.
+    if (v.empire?.faction === factionId && v.empire.nameKey && ruleset.text[v.empire.nameKey]) return ruleset.text[v.empire.nameKey];
+    return ruleset.text[(f?.minor ? ruleset.minors?.[f.minor] : ruleset.factions?.[f?.civ])?.nameKey] ?? f?.name ?? '';
+  };
   const starving = () => myCities().filter((c) => yieldsOf(c).surplus < 0);
 
   function plan(unit, target) {
@@ -638,6 +643,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     const ms = playback.play(events, { rival });
     for (const e of events) {
       if (e.type === 'battle') battleReport(e);
+      // H7: an empire proclaimed by unifying the heartland.
+      if (e.type === 'empireProclaimed') toast(tt(e.faction === human ? 'game.empireYou' : 'game.empireRival', { empire: ruleset.text[e.nameKey] ?? civName(e.faction) }));
       // H4: period goals met (yours, and rivals' as news).
       if (e.type === 'goalMet') toast(e.faction === human ? tt(e.early ? 'game.goalMetEarly' : 'game.goalMet', { goal: ruleset.text[ruleset.goals?.[e.goal]?.textKey] ?? e.goal, points: e.points }) : tt('game.rivalGoalMet', { faction: civName(e.faction), goal: ruleset.text[ruleset.goals?.[e.goal]?.textKey] ?? e.goal }));
       // H3: minor powers: patrons won and lost, wars joined and gift units, as they touch you.

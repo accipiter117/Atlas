@@ -176,6 +176,9 @@ export const theatres = entryType('theatres', {
   }),
   // Domination: hold this share of the map's named regions for this many turns (H2).
   domination: obj({ regionShare: num(0.1, 1), turns: int(1, 100) }),
+  // H7: unification. A civ holding more than half of every one of these regions becomes an
+  // empire (once a game): its name (per civ, else nameKey) and effects (a free policy slot).
+  unification: obj({ regions: req(list(str())), nameKey: key(), names: map(str(), key()), effects: effects() }),
 });
 
 // Historical theatres H3: minor powers (docs/THEATRES.md section 5.4). A minor type is what a

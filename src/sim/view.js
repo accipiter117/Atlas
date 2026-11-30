@@ -159,6 +159,8 @@ export function view(state, factionId, ruleset = null, opts = {}) {
   out.wondersBuilt = { ...(state.wondersBuilt ?? {}) };
   // H3: the minor powers' patrons and everyone's influence with them are public.
   if (state.minors) out.minors = JSON.parse(JSON.stringify(state.minors));
+  // H7: an empire proclaimed by unification is public.
+  if (state.empire) out.empire = { ...state.empire };
   // H4: goals scored are public; your own goals' progress is worked out when read.
   if (state.theatre && ruleset?.goals) {
     out.goalsScored = JSON.parse(JSON.stringify(state.goals ?? {}));
