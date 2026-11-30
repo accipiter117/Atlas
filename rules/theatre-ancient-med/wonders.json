@@ -1,0 +1,8 @@
+{
+  "contentType": "wonders",
+  "entries": [
+    {"id": "colosseum", "nameKey": "wonder.colosseum.name", "descriptionKey": "wonder.colosseum.text", "era": "classical", "cost": 300, "icon": "wonder.colosseum", "placement": {"flat": true, "nextToDistrict": "entertainment_complex"}, "yields": {"culture": 2}, "amenities": 2},
+    {"id": "petra", "nameKey": "wonder.petra.name", "descriptionKey": "wonder.petra.text", "era": "classical", "cost": 280, "icon": "wonder.petra", "placement": {"terrain": ["desert"], "flat": true}, "yields": {"food": 2, "gold": 2, "production": 1}},
+    {"id": "mausoleum", "nameKey": "wonder.mausoleum.name", "descriptionKey": "wonder.mausoleum.text", "era": "classical", "cost": 260, "icon": "wonder.mausoleum", "placement": {"terrain": ["coast"], "water": true, "shore": true, "nextToDistrict": "harbour"}, "yields": {"gold": 2, "faith": 2}}
+  ]
+}

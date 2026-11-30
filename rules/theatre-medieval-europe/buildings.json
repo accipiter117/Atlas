@@ -1,0 +1,7 @@
+{
+  "contentType": "buildings",
+  "entries": [
+    {"id": "stave_church", "nameKey": "building.stave_church.name", "descriptionKey": "building.stave_church.text", "era": "medieval", "cost": 110, "district": "holy_site", "upkeep": 1, "icon": "building.stave_church", "requires": {"tech": "astrology", "faction": "norway"}, "replaces": "temple", "yields": {"faith": 3, "production": 2}},
+    {"id": "thermal_bath", "nameKey": "building.thermal_bath.name", "descriptionKey": "building.thermal_bath.text", "era": "medieval", "cost": 130, "district": "entertainment_complex", "upkeep": 2, "icon": "building.thermal_bath", "requires": {"faction": "hungary"}, "replaces": "arena", "amenities": 3, "yields": {"production": 2}}
+  ]
+}

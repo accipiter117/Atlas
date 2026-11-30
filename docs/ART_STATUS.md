@@ -5,17 +5,18 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient
 
-92 art ids: 38 with art, 54 on placeholders.
+91 art ids: 38 with art, 53 on placeholders.
 
 | Art id | Status |
 | --- | --- |
-| `building.acropolis` | placeholder |
 | `building.amphitheatre` | placeholder |
 | `building.arena` | placeholder |
 | `building.bank` | placeholder |
 | `building.barracks` | placeholder |
 | `building.caravanserai` | placeholder |
 | `building.castle` | placeholder |
+| `building.chancery` | placeholder |
+| `building.consulate` | placeholder |
 | `building.courthouse` | placeholder |
 | `building.dockyard` | placeholder |
 | `building.examination_hall` | placeholder |
@@ -30,8 +31,6 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.monument` | placeholder |
 | `building.mortuary_temple` | placeholder |
 | `building.observatory` | placeholder |
-| `building.oppidum` | placeholder |
-| `building.pairidaeza` | placeholder |
 | `building.palace` | placeholder |
 | `building.roundhouse` | placeholder |
 | `building.sawmill` | placeholder |
@@ -104,7 +103,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + witcher
 
-99 art ids: 41 with art, 58 on placeholders.
+101 art ids: 41 with art, 60 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -116,6 +115,8 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.border_keep` | placeholder |
 | `building.caravanserai` | placeholder |
 | `building.castle` | placeholder |
+| `building.chancery` | placeholder |
+| `building.consulate` | placeholder |
 | `building.counting_house` | placeholder |
 | `building.courthouse` | placeholder |
 | `building.dockyard` | placeholder |
@@ -210,7 +211,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + killzone
 
-66 art ids: 24 with art, 42 on placeholders.
+68 art ids: 24 with art, 44 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -220,6 +221,8 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.barracks` | placeholder |
 | `building.caravanserai` | placeholder |
 | `building.castle` | placeholder |
+| `building.chancery` | placeholder |
+| `building.consulate` | placeholder |
 | `building.courthouse` | placeholder |
 | `building.dockyard` | placeholder |
 | `building.forge` | placeholder |
@@ -351,15 +354,16 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + earth-maps + test-theatre-tsl
 
-74 art ids: 31 with art, 43 on placeholders.
+73 art ids: 31 with art, 42 on placeholders.
 
 | Art id | Status |
 | --- | --- |
-| `building.acropolis` | placeholder |
 | `building.amphitheatre` | placeholder |
 | `building.arena` | placeholder |
 | `building.barracks` | placeholder |
 | `building.caravanserai` | placeholder |
+| `building.chancery` | placeholder |
+| `building.consulate` | placeholder |
 | `building.courthouse` | placeholder |
 | `building.dockyard` | placeholder |
 | `building.examination_hall` | placeholder |
@@ -371,8 +375,6 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.monument` | placeholder |
 | `building.mortuary_temple` | placeholder |
 | `building.observatory` | placeholder |
-| `building.oppidum` | placeholder |
-| `building.pairidaeza` | placeholder |
 | `building.palace` | placeholder |
 | `building.roundhouse` | placeholder |
 | `building.sawmill` | placeholder |
@@ -432,15 +434,16 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + earth-maps + test-theatre-218bc
 
-74 art ids: 31 with art, 43 on placeholders.
+73 art ids: 31 with art, 42 on placeholders.
 
 | Art id | Status |
 | --- | --- |
-| `building.acropolis` | placeholder |
 | `building.amphitheatre` | placeholder |
 | `building.arena` | placeholder |
 | `building.barracks` | placeholder |
 | `building.caravanserai` | placeholder |
+| `building.chancery` | placeholder |
+| `building.consulate` | placeholder |
 | `building.courthouse` | placeholder |
 | `building.dockyard` | placeholder |
 | `building.examination_hall` | placeholder |
@@ -452,8 +455,6 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.monument` | placeholder |
 | `building.mortuary_temple` | placeholder |
 | `building.observatory` | placeholder |
-| `building.oppidum` | placeholder |
-| `building.pairidaeza` | placeholder |
 | `building.palace` | placeholder |
 | `building.roundhouse` | placeholder |
 | `building.sawmill` | placeholder |
@@ -513,15 +514,17 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + earth-maps + theatre-ancient-med
 
-98 art ids: 55 with art, 43 on placeholders.
+101 art ids: 55 with art, 46 on placeholders.
 
 | Art id | Status |
 | --- | --- |
-| `building.acropolis` | placeholder |
 | `building.amphitheatre` | placeholder |
 | `building.arena` | placeholder |
 | `building.barracks` | placeholder |
+| `building.basilikoi_paides` | placeholder |
 | `building.caravanserai` | placeholder |
+| `building.chancery` | placeholder |
+| `building.consulate` | placeholder |
 | `building.courthouse` | placeholder |
 | `building.dockyard` | placeholder |
 | `building.examination_hall` | placeholder |
@@ -533,8 +536,6 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.monument` | placeholder |
 | `building.mortuary_temple` | placeholder |
 | `building.observatory` | placeholder |
-| `building.oppidum` | placeholder |
-| `building.pairidaeza` | placeholder |
 | `building.palace` | placeholder |
 | `building.roundhouse` | placeholder |
 | `building.sawmill` | placeholder |
@@ -607,28 +608,32 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.war_elephant` | real art |
 | `unit.warrior` | real art |
 | `unit.woad_raider` | real art |
+| `wonder.colosseum` | placeholder |
 | `wonder.colossus` | placeholder |
 | `wonder.great_library` | placeholder |
 | `wonder.great_lighthouse` | placeholder |
 | `wonder.hanging_gardens` | placeholder |
+| `wonder.mausoleum` | placeholder |
 | `wonder.oracle` | placeholder |
+| `wonder.petra` | placeholder |
 | `wonder.pyramids` | placeholder |
 | `wonder.stonehenge` | placeholder |
 | `wonder.temple_of_artemis` | placeholder |
 
 ## base-ancient + earth-maps + theatre-medieval-europe
 
-131 art ids: 82 with art, 49 on placeholders.
+135 art ids: 82 with art, 53 on placeholders.
 
 | Art id | Status |
 | --- | --- |
-| `building.acropolis` | placeholder |
 | `building.amphitheatre` | placeholder |
 | `building.arena` | placeholder |
 | `building.bank` | placeholder |
 | `building.barracks` | placeholder |
 | `building.caravanserai` | placeholder |
 | `building.castle` | placeholder |
+| `building.chancery` | placeholder |
+| `building.consulate` | placeholder |
 | `building.courthouse` | placeholder |
 | `building.dockyard` | placeholder |
 | `building.examination_hall` | placeholder |
@@ -643,15 +648,15 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.monument` | placeholder |
 | `building.mortuary_temple` | placeholder |
 | `building.observatory` | placeholder |
-| `building.oppidum` | placeholder |
-| `building.pairidaeza` | placeholder |
 | `building.palace` | placeholder |
 | `building.roundhouse` | placeholder |
 | `building.sawmill` | placeholder |
 | `building.scriptorium` | placeholder |
 | `building.shrine` | placeholder |
 | `building.stable` | placeholder |
+| `building.stave_church` | placeholder |
 | `building.temple` | placeholder |
+| `building.thermal_bath` | placeholder |
 | `building.university` | placeholder |
 | `building.walls` | placeholder |
 | `building.watchtower` | placeholder |
@@ -742,12 +747,15 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.varangian_guard` | real art |
 | `unit.warrior` | real art |
 | `unit.woad_raider` | real art |
+| `wonder.alhambra` | placeholder |
 | `wonder.atlas_of_the_world` | placeholder |
 | `wonder.colossus` | placeholder |
 | `wonder.great_library` | placeholder |
 | `wonder.great_lighthouse` | placeholder |
 | `wonder.great_observatory` | placeholder |
+| `wonder.hagia_sophia` | placeholder |
 | `wonder.hanging_gardens` | placeholder |
+| `wonder.mont_saint_michel` | placeholder |
 | `wonder.oracle` | placeholder |
 | `wonder.pyramids` | placeholder |
 | `wonder.stonehenge` | placeholder |
@@ -756,17 +764,18 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + earth-maps + theatre-east-asia
 
-123 art ids: 75 with art, 48 on placeholders.
+125 art ids: 75 with art, 50 on placeholders.
 
 | Art id | Status |
 | --- | --- |
-| `building.acropolis` | placeholder |
 | `building.amphitheatre` | placeholder |
 | `building.arena` | placeholder |
 | `building.bank` | placeholder |
 | `building.barracks` | placeholder |
 | `building.caravanserai` | placeholder |
 | `building.castle` | placeholder |
+| `building.chancery` | placeholder |
+| `building.consulate` | placeholder |
 | `building.courthouse` | placeholder |
 | `building.dockyard` | placeholder |
 | `building.examination_hall` | placeholder |
@@ -781,8 +790,6 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.monument` | placeholder |
 | `building.mortuary_temple` | placeholder |
 | `building.observatory` | placeholder |
-| `building.oppidum` | placeholder |
-| `building.pairidaeza` | placeholder |
 | `building.palace` | placeholder |
 | `building.roundhouse` | placeholder |
 | `building.sawmill` | placeholder |
@@ -876,10 +883,13 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.zhao_halberdier` | real art |
 | `unit.zhao_horse_archer` | real art |
 | `wonder.colossus` | placeholder |
+| `wonder.forbidden_city` | placeholder |
 | `wonder.great_library` | placeholder |
 | `wonder.great_lighthouse` | placeholder |
 | `wonder.hanging_gardens` | placeholder |
+| `wonder.kotoku_in` | placeholder |
 | `wonder.oracle` | placeholder |
 | `wonder.pyramids` | placeholder |
 | `wonder.stonehenge` | placeholder |
 | `wonder.temple_of_artemis` | placeholder |
+| `wonder.terracotta_army` | placeholder |

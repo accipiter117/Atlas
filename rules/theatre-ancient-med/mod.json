@@ -23,6 +23,9 @@
     "theatres.json",
     "goals.json",
     "victories.json",
+    "buildings.json",
+    "improvements.json",
+    "wonders.json",
     "text/en-GB.json",
     "skin/skin.json"
   ],

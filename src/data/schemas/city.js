@@ -60,8 +60,8 @@ export const wonders = entryType('wonders', {
   project: bool(),
   // D3: the tile it takes (Civ VI's placement rules); left out, any land tile in reach.
   placement: obj({
-    terrain: refs('terrain'), water: bool(), flat: bool(), hills: bool(), river: bool(),
-    nextToDistrict: ref('districts', { cascade: 'clear' }), districtBuilding: ref('buildings', { cascade: 'clear' }),
+    terrain: refs('terrain'), water: bool(), shore: bool(), flat: bool(), hills: bool(), river: bool(),
+    nextToDistrict: str(), districtBuilding: refs('buildings'), feature: refs('features'),
     nextToImprovement: ref('improvements', { cascade: 'clear' }), nextToResource: ref('resources', { cascade: 'clear' }),
   }),
 });
@@ -80,7 +80,7 @@ export const improvements = entryType('improvements', {
   removesFeature: bool(),
   defence: int(0, 20),
   // K3: resource: the builder's faction must have it (an arc tower needs petrusite).
-  requires: obj({ tech: ref('techs'), civic: ref('civics'), resource: ref('resources') }),
+  requires: obj({ tech: ref('techs'), civic: ref('civics'), resource: ref('resources'), faction: ref('factions') }),
   moveCost: num(0.1, 10),
   charges: int(0, 5),
   art: str(),
@@ -124,6 +124,11 @@ export const districts = entryType('districts', {
   placement: obj({ water: bool(), nextToCentre: bool(), notNextToCentre: bool(), nextToAny: list(oneOf(['river', 'lake', 'oasis', 'mountain'])), hills: bool(), flat: bool() }),
   adjacency: list(obj({ yield: req(oneOf(YIELDS)), amount: req(num(-10, 10)), per: int(1, 10), from: req(fromTile) })),
   boostAdjacent: num(0, 10),
+  // D4: once per empire although it counts towards the limit (the Government Plaza, Diplomatic Quarter).
+  onePerEmpire: bool(),
+  // D4: a unit standing in it defends with this much more strength; it shoots like a city (Encampment).
+  garrisonBonus: int(0, 20),
+  shoots: bool(),
   yields: yields(),
   effects: effects(),
   housing: num(0, 20),

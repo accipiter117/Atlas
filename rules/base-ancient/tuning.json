@@ -542,7 +542,9 @@
         "forest",
         "jungle",
         "marsh"
-      ]
+      ],
+      "pillageGold": 25,
+      "repairShare": 0.25
     },
     "housing": {
       "freshWater": 5,

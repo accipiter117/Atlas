@@ -138,7 +138,7 @@ export function districtProblem(state, ruleset, city, id) {
   const base = def.replaces ?? id;
   if (districtsOf(city).some((d) => d.id === id || d.id === base || districtDef(ruleset, d.id)?.replaces === base)) return 'built';
   const kind = kindOf(def);
-  if (kind === 'empire') {
+  if (kind === 'empire' || def.onePerEmpire) {
     for (const c of Object.values(state.cities)) if (c.faction === city.faction && districtsOf(c).some((d) => d.id === id)) return 'onePerEmpire';
   }
   if (kind === 'specialty' && specialtyCount(ruleset, city) >= districtLimit(ruleset, city)) return 'districtLimit';
@@ -193,7 +193,7 @@ export function districtCost(state, ruleset, city, id) {
     const types = Object.values(ruleset.districts).filter((d) => !d.replaces && !d.inactive && ['specialty', 'empire'].includes(kindOf(d)) && (!d.requires?.tech || knows(state, city.faction, d.requires.tech)) && (!d.requires?.civic || knows(state, city.faction, d.requires.civic, 'civics')));
     const total = [...counts.values()].reduce((a, b) => a + b, 0);
     const avg = types.length ? total / types.length : 0;
-    if ((counts.get(def.replaces ?? id) ?? 0) < avg) cost *= 1 - (kind === 'empire' ? t.empireDiscount ?? 0.25 : t.discount ?? 0.4);
+    if ((counts.get(def.replaces ?? id) ?? 0) < avg) cost *= 1 - (kind === 'empire' || def.onePerEmpire ? t.empireDiscount ?? 0.25 : t.discount ?? 0.4);
   }
   const pct = sumHook('cost', state, ruleset, city.faction, { city, item: { kind: 'district', id } });
   return Math.max(1, Math.round(cost * (1 + pct / 100) * speedMultiplier(state, ruleset)));
@@ -303,7 +303,7 @@ export function districtYieldSources(state, ruleset, city) {
   if (!districtsOf(city).length) return out;
   const dmap = districtTiles(state);
   for (const d of districtsOf(city)) {
-    if (!d.built) continue;
+    if (!d.built || d.pillaged) continue;
     const def = districtDef(ruleset, d.id);
     if (def?.yields) out.push({ kind: 'district', id: d.id, yields: { ...def.yields } });
     const adj = districtAdjacency(state, ruleset, city, d.id, d.tile, dmap);
@@ -341,4 +341,16 @@ export function grantStartBuildings(state, ruleset, city, ids) {
     if (def.district && def.district !== 'city_centre' && ruleset.districts?.[def.district] && !build(def.district)) continue;
     city.buildings.push(id);
   }
+}
+
+/** D4: is the district that holds this building pillaged in this city? (Its buildings then give nothing.) */
+export function buildingPillaged(ruleset, city, buildingId) {
+  const home = (ruleset.buildings?.[buildingId] ?? ruleset.wonders?.[buildingId])?.district;
+  if (!home || home === 'city_centre') return false;
+  return districtsOf(city).some((d) => d.pillaged && (d.id === home || districtDef(ruleset, d.id)?.replaces === home));
+}
+
+/** D4: a city's built, unpillaged district on this tile that can shoot (an Encampment, the Oppidum), or null. */
+export function shootingDistrictAt(ruleset, city, tile) {
+  return districtsOf(city).find((d) => d.tile === tile && d.built && !d.pillaged && districtDef(ruleset, d.id)?.shoots) ?? null;
 }

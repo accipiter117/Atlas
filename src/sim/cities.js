@@ -212,6 +212,11 @@ export function canBuild(state, ruleset, city, item) {
     if (planned !== null) return item.tile === undefined || item.tile === planned;
     return Number.isInteger(item.tile) && wonderPlacementProblem(state, ruleset, city, item.id, item.tile) === null;
   }
+  // D4: mending a pillaged district (no enemy may stand on it).
+  if (item.kind === 'repair') {
+    const d = districtsOf(city).find((x) => x.id === item.id && x.pillaged);
+    return Boolean(d) && !Object.values(state.units ?? {}).some((u) => u.tile === d.tile && u.faction !== city.faction);
+  }
   // D1: a district on a tile (placed already, or a tile it may go on).
   if (item.kind === 'district') {
     if (districtProblem(state, ruleset, city, item.id)) return false;
@@ -226,6 +231,7 @@ export function canBuild(state, ruleset, city, item) {
 export function baseCost(ruleset, item) {
   if (item.kind === 'unit') return ruleset.units[item.id].cost;
   if (item.kind === 'district') return ruleset.districts[item.id].cost;
+  if (item.kind === 'repair') return Math.max(1, Math.round(ruleset.districts[item.id].cost * (ruleset.tuning?.districts?.repairShare ?? 0.25)));
   if (item.kind === 'wonder') return ruleset.wonders[item.id].cost;
   return ruleset.buildings[item.id].cost;
 }
@@ -234,6 +240,11 @@ export function baseCost(ruleset, item) {
 export function itemCost(ruleset, item, state = null, city = null) {
   const base = baseCost(ruleset, item);
   if (!state || !city) return base;
+  // D4: a repair costs a share of what the district cost (tuning districts.repairShare).
+  if (item.kind === 'repair') {
+    const d = districtsOf(city).find((x) => x.id === item.id);
+    return Math.max(1, Math.round((d?.cost || districtCost(state, ruleset, city, item.id)) * (ruleset.tuning?.districts?.repairShare ?? 0.25)));
+  }
   // D1: a district's cost is locked when placed; until then it is the faction's current price.
   if (item.kind === 'district') return districtsOf(city).find((d) => d.id === item.id && !d.built)?.cost ?? districtCost(state, ruleset, city, item.id);
   // D3: a placed wonder's cost is locked too.
@@ -257,6 +268,8 @@ export function buildOptions(state, ruleset, city) {
     const tile = bestWonderTile(state, ruleset, city, id, (t) => tileYields(state, ruleset, t));
     if (tile >= 0) out.push({ kind: 'wonder', id, tile });
   }
+  // D4: a repair for each pillaged district.
+  for (const d of districtsOf(city)) if (d.pillaged && canBuild(state, ruleset, city, { kind: 'repair', id: d.id })) out.push({ kind: 'repair', id: d.id });
   // D1: each district it could start, on its best tile (the player picks another tile on the map).
   for (const id of Object.keys(ruleset.districts ?? {})) {
     if (districtProblem(state, ruleset, city, id)) continue;
@@ -271,6 +284,12 @@ export function completeItem(state, ruleset, city, item) {
   if (item.kind === 'unit') {
     const ev = spawnUnit(state, ruleset, city, item.id);
     return ev ? [ev] : null;
+  }
+  if (item.kind === 'repair') {
+    const d = districtsOf(city).find((x) => x.id === item.id);
+    if (d) d.pillaged = false;
+    assignCitizens(state, ruleset, city);
+    return [{ type: 'districtRepaired', city: city.id, district: item.id, faction: city.faction }];
   }
   if (item.kind === 'district') {
     const events = completeDistrict(state, ruleset, city, item.id, item.tile);

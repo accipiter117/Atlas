@@ -40,6 +40,8 @@ export const EFFECTS = Object.freeze({
   fleetRange: { world: req(ref('worlds')), amount: req(int(1, 3)) },
   extraStrikes: { amount: req(int(1, 3)) },
   workSpeed: { percent: req(int(1, 90)), worlds: refs('worlds') },
+  // Districts D4: one more spy (the Consulate).
+  spyCapacity: { amount: int(1, 5) },
   partisans: { world: req(ref('worlds')), unit: req(ref('units')), count: req(int(1, 6)) },
   reconSweep: { radius: req(int(1, 8)) },
   costPercent: { target: req(str()), amount },

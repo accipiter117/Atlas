@@ -113,6 +113,9 @@ async function capture(browser, game, code, [w, h]) {
   await page.waitForFunction(() => window.__atlasGame && !window.__atlasGame.busy, null, { timeout: 60000 });
   const overlay = page.locator('[data-field="overlay"]');
   if (await overlay.isVisible()) await overlay.locator('[data-action="close-overlay"]').click({ force: true }).catch(() => {});
+  // A fixture game that ended (a victory before turn 120): look at the map instead.
+  const endClose = page.locator('[data-action="end-close"]');
+  if (await endClose.count() && await endClose.first().isVisible()) await endClose.first().click();
   // The map, centred on the capital.
   await page.evaluate(() => {
     const g = window.__atlasGame;

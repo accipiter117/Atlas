@@ -42,3 +42,22 @@ test('D1: place a Campus from the city screen', async ({ page }, info) => {
   await expect(page.locator('[data-field="city-housing"]')).toContainText('Housing');
   expect(errors).toEqual([]);
 });
+
+test('D4: the Reference lists every district, the later ones waiting for their era', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop-1366', 'one layout');
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('/?seed=42&faction=greece&debug=1&nosw=1&nobrief=1');
+  await page.getByRole('button', { name: 'New game' }).click();
+  await page.waitForFunction(() => window.__atlasGame && !window.__atlasGame.busy);
+  await page.locator('[data-action="help"]').click();
+  await page.locator('[data-action="open-reference"]').click();
+  await page.locator('[data-ref-tab="districts"]').click();
+  const ref = page.locator('[data-field="reference"]');
+  await expect(ref).toContainText('Campus');
+  await expect(ref).toContainText('Diplomatic Quarter');
+  await expect(ref).toContainText('Spaceport');
+  await expect(ref).toContainText('Acropolis');
+  await page.screenshot({ path: `test-results/d4-reference-${info.project.name}.png` });
+  expect(errors).toEqual([]);
+});

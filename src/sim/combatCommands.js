@@ -15,6 +15,9 @@ import { updateVisibility, VISIBLE } from './visibility.js';
 import { distance } from './borders.js';
 import { unitDef } from './units.js';
 import { frontlineBattle } from './frontline.js';
+import { shootingDistrictAt } from './districts.js';
+import { knows } from './progression.js';
+import { atWar } from './diplomacy.js';
 
 const refuse = (code, message) => ({ code, message });
 
@@ -92,16 +95,26 @@ export const cityAttack = {
     if (cmd.faction !== currentFactionId(state)) return refuse('notYourTurn', 'Wait for your turn');
     const city = state.cities?.[cmd.city];
     if (!city || city.faction !== cmd.faction) return refuse('notYourCity', 'Not your city');
-    if (!cityHasWalls(ruleset, city)) return refuse('needsWalls', 'A city needs walls to shoot');
-    if (city.shotTurn === state.turn) return refuse('alreadyShot', 'This city has already shot this turn');
-    if (distance(state.map, city.tile, cmd.target) > (ruleset.tuning?.combat?.cityRange ?? 2)) return refuse('outOfRange', 'Out of range');
+    // D4: an Encampment (or the Oppidum) shoots from its own tile once walls are known, once a turn.
+    if (cmd.from !== undefined) {
+      const d = shootingDistrictAt(ruleset, city, cmd.from);
+      if (!d) return refuse('noDistrict', 'No district there that can shoot');
+      if (!knows(state, cmd.faction, ruleset.buildings?.walls?.requires?.tech)) return refuse('needsWalls', 'It shoots once walls are known');
+      if (d.shotTurn === state.turn) return refuse('alreadyShot', 'It has already shot this turn');
+      if (distance(state.map, cmd.from, cmd.target) > (ruleset.tuning?.combat?.cityRange ?? 2)) return refuse('outOfRange', 'Out of range');
+    } else {
+      if (!cityHasWalls(ruleset, city)) return refuse('needsWalls', 'A city needs walls to shoot');
+      if (city.shotTurn === state.turn) return refuse('alreadyShot', 'This city has already shot this turn');
+      if (distance(state.map, city.tile, cmd.target) > (ruleset.tuning?.combat?.cityRange ?? 2)) return refuse('outOfRange', 'Out of range');
+    }
     const seen = seenFor(state, cmd.faction);
     if (seen && !seen(cmd.target)) return refuse('cannotSee', 'You cannot see that hex');
     if (!defenderAt(state, ruleset, cmd.faction, cmd.target)) return refuse('noEnemy', 'No enemy unit there');
     return null;
   },
   apply(state, cmd, events, ruleset) {
-    const spec = buildCitySpec(state, ruleset, state.cities[cmd.city], cmd.target);
+    const spec = buildCitySpec(state, ruleset, state.cities[cmd.city], cmd.target, cmd.from ?? null);
+    if (cmd.from !== undefined) shootingDistrictAt(ruleset, state.cities[cmd.city], cmd.from).shotTurn = state.turn;
     runBattle(state, ruleset, spec, events, { forceAuto: true });
     updateVisibility(state, ruleset, cmd.faction);
   },
@@ -187,5 +200,40 @@ export const promote = {
   apply(state, cmd) {
     const unit = state.units[cmd.unit];
     unit.promotions = [...(unit.promotions ?? []), cmd.promotion];
+  },
+};
+
+/**
+ * D4: pillage an enemy district (docs/DISTRICTS.md 1): a unit standing on a built district of a
+ * city whose owner it is at war with wrecks it. The district gives no yields and its buildings
+ * no effects until the city repairs it; the pillager takes gold (tuning.districts.pillageGold).
+ */
+export const pillageDistrict = {
+  validate(state, cmd, ruleset) {
+    if (cmd.faction !== currentFactionId(state)) return refuse('notYourTurn', 'Wait for your turn');
+    const unit = state.units?.[cmd.unit];
+    if (!unit || unit.faction !== cmd.faction) return refuse('notYourUnit', 'Not your unit');
+    if (unit.moves <= 0) return refuse('noMoves', 'No moves left');
+    if (ruleset.unitClasses?.[ruleset.units[unit.type]?.class]?.civilian) return refuse('civilian', 'Civilians cannot pillage');
+    for (const c of Object.values(state.cities ?? {})) {
+      const d = (c.districts ?? []).find((x) => x.tile === unit.tile && x.built && !x.pillaged);
+      if (!d) continue;
+      return atWar(state, cmd.faction, c.faction) ? null : refuse('notAtWar', 'You are not at war with them');
+    }
+    return refuse('noDistrict', 'There is no district here to pillage');
+  },
+  apply(state, cmd, events, ruleset) {
+    const unit = state.units[cmd.unit];
+    for (const c of Object.values(state.cities)) {
+      const d = (c.districts ?? []).find((x) => x.tile === unit.tile && x.built && !x.pillaged);
+      if (!d) continue;
+      d.pillaged = true;
+      const gold = ruleset.tuning?.districts?.pillageGold ?? 25;
+      const f = state.factions.find((x) => x.id === cmd.faction);
+      f.stocks.gold += gold;
+      unit.moves = 0;
+      events.push({ type: 'districtPillaged', district: d.id, city: c.id, tile: d.tile, faction: cmd.faction, victim: c.faction, gold });
+      return;
+    }
   },
 };

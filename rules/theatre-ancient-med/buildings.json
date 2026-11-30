@@ -1,0 +1,6 @@
+{
+  "contentType": "buildings",
+  "entries": [
+    {"id": "basilikoi_paides", "nameKey": "building.basilikoi_paides.name", "descriptionKey": "building.basilikoi_paides.text", "era": "ancient", "cost": 90, "district": "encampment", "upkeep": 1, "icon": "building.basilikoi_paides", "requires": {"tech": "bronze_working", "faction": "macedon"}, "replaces": "barracks", "yields": {"production": 1, "science": 2}, "housing": 1}
+  ]
+}

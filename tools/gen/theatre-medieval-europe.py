@@ -193,6 +193,11 @@ civ('poland', 'Poland', 'Polish', ('#dc143c', '#f5f5f5'), 'casimir', ('piast_cro
 CITY_STYLE = {'byzantium': 'mediterranean', 'castile': 'mediterranean', 'seljuks': 'mediterranean'}
 for f_ in F:
     f_['cityStyle'] = CITY_STYLE.get(f_['id'], 'northern')
+# Districts D4: the period's wonders and the civs' unique districts, buildings and improvements.
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from theatre_districts import add_theatre_districts
+D4_FILES = add_theatre_districts('medieval', T, dump, F)
 dump('factions.json', 'factions', F)
 
 # ---------- City names (for cities founded in play; the 1066 cities are named in the setup) ----------
@@ -349,7 +354,7 @@ open(M + 'text/en-GB.json', 'w').write(json.dumps(OD([('contentType', 'text'), (
 mod = OD(id='theatre-medieval-europe', name='Medieval Europe, 1066', version='1.0.0', type='theatre', engine='>=0.1.0',
          description='Historical theatre: eleven powers of medieval Europe as they stood in 1066, with their cities, armies, faiths and wars, among eleven minor powers, to 1453. Armies can embark, and the religious victory is on.',
          dependsOn=['base-ancient', 'earth-maps'], loadAfter=[], incompatibleWith=[], options=[],
-         files=['tuning.json', 'cityNames.json', 'religions.json', 'units.json', 'ai/weights.json', 'leaders.json', 'factions.json', 'minors.json', 'theatres.json', 'goals.json', 'victories.json', 'text/en-GB.json'] + (['skin/skin.json'] if os.path.exists(M + 'skin/skin.json') else []),
+         files=['tuning.json', 'cityNames.json', 'religions.json', 'units.json', 'ai/weights.json', 'leaders.json', 'factions.json', 'minors.json', 'theatres.json', 'goals.json', 'victories.json'] + D4_FILES + ['text/en-GB.json'] + (['skin/skin.json'] if os.path.exists(M + 'skin/skin.json') else []),
          credits='Original Atlas content, MIT licence. Map geography from Natural Earth (public domain). Unit and leader art composed from the Liberated Pixel Cup sprites (credits in each sprite descriptor) and drawn in code.')
 open(M + 'mod.json', 'w').write(json.dumps(mod, indent=2, ensure_ascii=False) + '\n')
 print('units', len(U), 'leaders', len(L), 'civs', len(F), 'goals', len(GL), 'minors', len(minors), 'cities', len(setup_cities), 'text keys', len(text))

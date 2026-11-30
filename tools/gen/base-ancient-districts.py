@@ -71,9 +71,10 @@ HOME = {
     'campus': ['library', 'university', 'observatory', 'scriptorium', 'examination_hall'],
     'holy_site': ['shrine', 'temple'],
     'encampment': ['barracks', 'stable', 'forge', 'watchtower'],
-    'commercial_hub': ['market', 'bank', 'mint', 'caravanserai', 'guildhall', 'pairidaeza'],
+    'commercial_hub': ['market', 'bank', 'mint', 'caravanserai', 'guildhall'],
     'harbour': ['lighthouse', 'dockyard'],
-    'theatre_square': ['amphitheatre', 'acropolis'],
+    'theatre_square': ['amphitheatre'],
+    'diplomatic_quarter': ['consulate', 'chancery'],
     'entertainment_complex': ['arena'],
     'industrial_zone': ['workshop', 'sawmill'],
 }
@@ -119,7 +120,7 @@ for f, ctype in (('techs.json', 'techs'), ('civics.json', 'civics')):
     E = load(f)['entries']
     for e in E:
         u = e.setdefault('unlocks', OD())
-        u['buildings'] = [b for b in u.get('buildings', []) if b not in GONE]
+        u['buildings'] = [b for b in u.get('buildings', []) if b not in GONE and b not in ('acropolis', 'oppidum', 'pairidaeza')]
         if not u['buildings']: u.pop('buildings')
         ds = UNLOCK.get((f, e['id']))
         if ds: u['districts'] = ds
@@ -183,11 +184,11 @@ PLACE = {
     'pyramids': OD(terrain=['desert']),
     'hanging_gardens': OD(river=True),
     'colossus': OD(water=True, nextToDistrict='harbour'),
-    'great_library': OD(flat=True, nextToDistrict='campus', districtBuilding='library'),
+    'great_library': OD(flat=True, nextToDistrict='campus', districtBuilding=['library']),
     'temple_of_artemis': OD(nextToImprovement='camp'),
     'stonehenge': OD(flat=True, nextToResource='stone'),
     'oracle': OD(hills=True),
-    'great_lighthouse': OD(water=True, nextToDistrict='harbour', districtBuilding='lighthouse'),
+    'great_lighthouse': OD(water=True, nextToDistrict='harbour', districtBuilding=['lighthouse']),
 }
 W = load('wonders.json')['entries']
 for w in W:
@@ -196,6 +197,95 @@ for w in W:
         # The tile rule says where it goes now; the old city-level coast check is not needed.
         if 'requires' in w: w['requires'].pop('nearTerrain', None)
 dump('wonders.json', 'wonders', W)
+
+# ---------- D4: every district and the unique districts (docs/DISTRICTS.md 2, 3, 5.2) ----------
+# Checked against Civ VI Gathering Storm sources (docs/DISTRICTS.md, "Sources and checks").
+vals['districts']['pillageGold'] = 25
+vals['districts']['repairShare'] = 0.25
+D = load('districts.json')['entries']
+byId = {d['id']: d for d in D}
+# The Government Plaza is a specialty district (it counts towards the limit), once per empire.
+gp = byId['government_plaza']
+gp['kind'] = 'specialty'
+gp['onePerEmpire'] = True
+# The Encampment: a unit in it defends at +5 and it shoots like a walled city.
+byId['encampment']['garrisonBonus'] = 5
+byId['encampment']['shoots'] = True
+def add_district(did, name, desc, **kw):
+    if did in byId: D.remove(byId[did])
+    e = OD(id=did, nameKey=say(f'district.{did}.name', name), descriptionKey=say(f'district.{did}.text', desc))
+    e.update(kw)
+    e['icon'] = f'district.{did}'
+    D.append(e)
+    byId[did] = e
+add_district('diplomatic_quarter', 'Diplomatic Quarter', 'Embassies and envoys, one per empire. Its Consulate lets you keep one more spy.',
+             era='classical', kind='specialty', cost=30, onePerEmpire=True, requires=OD(tech='mathematics'))
+# Later districts, stored for when a ruleset reaches their eras (docs/DISTRICTS.md 2.2 and 2.3).
+for did, name, desc, kind, cost, extra in [
+    ('dam', 'Dam', 'Built on the city\'s own river floodplain: +3 housing and flood protection.', 'exempt', 81, OD(housing=3)),
+    ('canal', 'Canal', 'Joins two bodies of water, or water to the city centre, so ships pass through.', 'exempt', 81, OD()),
+    ('neighbourhood', 'Neighbourhood', 'Homes for a growing city: +2 to +6 housing by appeal.', 'exempt', 54, OD()),
+    ('spaceport', 'Spaceport', 'Flat land; hosts the science victory\'s projects.', 'exempt', 1800, OD()),
+    ('aerodrome', 'Aerodrome', 'Flat land; builds and bases aircraft.', 'specialty', 54, OD()),
+    ('water_park', 'Water Park', 'On the coast; amenities like the Entertainment Complex.', 'specialty', 54, OD()),
+]:
+    add_district(did, name, desc, kind=kind, cost=cost, inactive=True, **extra)
+# Unique districts (docs/DISTRICTS.md 5.2).
+add_district('acropolis', 'Acropolis', 'Greece\'s Theatre Square: must be on hills; +1 culture for each district next to it (not +0.5); half the cost.',
+             kind='specialty', cost=27, requires=OD(faction='greece', tech='drama_poetry'), replaces='theatre_square', placement=OD(hills=True),
+             adjacency=[adj('culture', 2, wonder=True), adj('culture', 2, district='entertainment_complex'), adj('culture', 1, anyDistrict=True)], greatPeople=OD(writer=1))
+add_district('oppidum', 'Oppidum', 'Gaul\'s Industrial Zone: earlier (Iron Working), defended like an Encampment and shoots; not next to the city centre; +2 production per Quarry and per strategic resource next to it; half the cost.',
+             kind='specialty', cost=27, requires=OD(faction='gaul', tech='iron_working'), replaces='industrial_zone', placement=OD(notNextToCentre=True),
+             adjacency=[adj('production', 2, district='aqueduct'), adj('production', 2, improvement='quarry'), adj('production', 2, resourceClass='strategic'), adj('production', 0.5, improvement='mine'), DIST('production')],
+             garrisonBonus=5, shoots=True, greatPeople=OD(engineer=1))
+dump('districts.json', 'districts', D)
+open(R + 'tuning.json', 'w').write(json.dumps(tun, indent=2, ensure_ascii=False) + '\n')
+# The Acropolis and Oppidum buildings became districts; the Pairidaeza becomes Persia's improvement.
+GONE4 = {'acropolis', 'oppidum', 'pairidaeza'}
+B = [b for b in load('buildings.json')['entries'] if b['id'] not in GONE4]
+# The Diplomatic Quarter's buildings.
+for bid, name, desc, cost, extra in [
+    ('consulate', 'Consulate', 'Envoys abroad: you may keep one more spy.', 120, OD(effects=[OD(effect='spyCapacity', amount=1, scope='everyCity')])),
+    ('chancery', 'Chancery', 'The foreign office: +2 gold and +1 science.', 160, OD(yields=OD(gold=2, science=1))),
+]:
+    if not any(b['id'] == bid for b in B):
+        B.append(OD(id=bid, nameKey=say(f'building.{bid}.name', name), descriptionKey=say(f'building.{bid}.text', desc), era='classical', cost=cost, district='diplomatic_quarter', upkeep=1, icon=f'building.{bid}',
+                    requires=OD(tech='mathematics', **({'buildings': ['consulate']} if bid == 'chancery' else {})), **extra))
+dump('buildings.json', 'buildings', B)
+I = load('improvements.json')['entries']
+if not any(i['id'] == 'pairidaeza' for i in I):
+    I.append(OD(id='pairidaeza', nameKey=say('improvement.pairidaeza.name', 'Pairidaeza'), descriptionKey=say('improvement.pairidaeza.text', 'Persia\'s walled garden, built by builders: +2 gold and +1 culture.'),
+                yields=OD(gold=2, culture=1), validTerrain=['grassland', 'plains', 'desert'], charges=1, requires=OD(tech='currency', faction='persia')))
+dump('improvements.json', 'improvements', I)
+F = load('factions.json')['entries']
+for f in F:
+    ub = f.get('uniqueBuildings', [])
+    moved = [b for b in ub if b in ('acropolis', 'oppidum')]
+    if moved:
+        f['uniqueBuildings'] = [b for b in ub if b not in GONE4]
+        f['uniqueDistricts'] = list(dict.fromkeys(f.get('uniqueDistricts', []) + moved))
+    if 'pairidaeza' in ub:
+        f['uniqueBuildings'] = [b for b in ub if b != 'pairidaeza']
+        f['uniqueImprovements'] = ['pairidaeza']
+dump('factions.json', 'factions', F)
+for k in [k for k in T if k.startswith('building.') and k.split('.')[1] in GONE4]: del T[k]
+# Wonder placement, corrected against Civ VI: no hills for the Pyramids; the shore for the Colossus and Great Lighthouse.
+W = load('wonders.json')['entries']
+for w in W:
+    p = w.get('placement')
+    if not p: continue
+    if w['id'] == 'pyramids': p['flat'] = True
+    if w['id'] in ('colossus', 'great_lighthouse'):
+        p.pop('water', None)
+        w['placement'] = OD(terrain=['coast'], water=True, shore=True, **{k: v for k, v in p.items() if k not in ('terrain', 'water', 'shore')})
+dump('wonders.json', 'wonders', W)
+# Techs list what they unlock (the Diplomatic Quarter and the uniques' techs are shown on their civs).
+E = load('techs.json')['entries']
+for e in E:
+    if e['id'] == 'mathematics':
+        u = e.setdefault('unlocks', OD())
+        if 'diplomatic_quarter' not in u.get('districts', []): u['districts'] = u.get('districts', []) + ['diplomatic_quarter']
+dump('techs.json', 'techs', E)
 
 # The mod lists districts.json before the buildings that sit in them.
 mod = load('mod.json')

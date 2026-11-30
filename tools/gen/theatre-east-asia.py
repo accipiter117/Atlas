@@ -187,6 +187,11 @@ civ('wa', 'Wa', 'Wa', ('#c94f7c', '#fff6e8'), 'himiko', ('wet_rice', 'Wet Rice',
 CITY_STYLE = {'xiongnu': 'steppe'}
 for f_ in F:
     f_['cityStyle'] = CITY_STYLE.get(f_['id'], 'east_asian')
+# Districts D4: the period's wonders and the civs' unique districts, buildings and improvements.
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from theatre_districts import add_theatre_districts
+D4_FILES = add_theatre_districts('east_asia', T, dump, F)
 dump('factions.json', 'factions', F)
 
 # ---------- City names (for cities founded in play; the 300 BC cities are named in the setup) ----------
@@ -340,7 +345,7 @@ open(M + 'text/en-GB.json', 'w').write(json.dumps(OD([('contentType', 'text'), (
 mod = OD(id='theatre-east-asia', name='East Asia, 300 BC', version='1.0.0', type='theatre', engine='>=0.1.0',
          description='Historical theatre: the Warring States, the steppe, Gojoseon and the Yayoi as they stood about 300 BC, among eight minor powers, to AD 220. The first to hold all seven heartland regions becomes an empire.',
          dependsOn=['base-ancient', 'earth-maps'], loadAfter=[], incompatibleWith=[], options=[],
-         files=['tuning.json', 'cityNames.json', 'religions.json', 'units.json', 'ai/weights.json', 'leaders.json', 'factions.json', 'minors.json', 'theatres.json', 'goals.json', 'victories.json', 'text/en-GB.json'] + (['skin/skin.json'] if os.path.exists(M + 'skin/skin.json') else []),
+         files=['tuning.json', 'cityNames.json', 'religions.json', 'units.json', 'ai/weights.json', 'leaders.json', 'factions.json', 'minors.json', 'theatres.json', 'goals.json', 'victories.json'] + D4_FILES + ['text/en-GB.json'] + (['skin/skin.json'] if os.path.exists(M + 'skin/skin.json') else []),
          credits='Original Atlas content, MIT licence. Map geography from Natural Earth (public domain). Unit and leader art composed from the Liberated Pixel Cup sprites (credits in each sprite descriptor) and drawn in code.')
 open(M + 'mod.json', 'w').write(json.dumps(mod, indent=2, ensure_ascii=False) + '\n')
 print('units', len(U), 'leaders', len(L), 'civs', len(F), 'goals', len(GL), 'minors', len(minors), 'cities', len(setup_cities), 'text keys', len(text))

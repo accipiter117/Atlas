@@ -1,0 +1,6 @@
+{
+  "contentType": "improvements",
+  "entries": [
+    {"id": "kurgan", "nameKey": "improvement.kurgan.name", "descriptionKey": "improvement.kurgan.text", "yields": {"faith": 1, "gold": 1}, "validTerrain": ["grassland", "plains", "desert", "tundra"], "charges": 1, "requires": {"faction": "scythia"}}
+  ]
+}

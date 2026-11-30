@@ -4,7 +4,7 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { foundingProblem, improvementProblem, builderTargets, preachTarget, combatKind, promotionOptions, raidTarget, neighbourCache } from '../../sim/index.js';
+import { foundingProblem, improvementProblem, builderTargets, preachTarget, combatKind, promotionOptions, raidTarget, neighbourCache, atWar } from '../../sim/index.js';
 import { renderTraderList } from '../tradeTab.js';
 import { el, fill, knownWorld } from './shared.js';
 import { icon, unitIconName } from './icons.js';
@@ -123,6 +123,17 @@ export function createUnitCard(g) {
           improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { improve: id }, title: g.ruleset.text[imp.descriptionKey] ?? '', disabled: u.moves <= 0,
             onclick: () => { const r = g.run({ type: 'buildImprovement', faction: g.human, unit: u.id, improvement: id, tile }); if (r) g.afterOrders(); } }, label));
           break;
+        }
+      }
+    }
+    // D4: pillage an enemy district this unit stands on.
+    if (!worker && u.moves > 0) {
+      const world = knownWorld(g.v);
+      for (const c of g.v.cities) {
+        const d = (c.districts ?? []).find((x) => x.tile === u.tile && x.built && !x.pillaged);
+        if (d && c.faction !== g.human && atWar(world, g.human, c.faction)) {
+          improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'pillage' }, onclick: () => { if (g.run({ type: 'pillageDistrict', faction: g.human, unit: u.id })) g.afterOrders(); } },
+            g.tt('district.pillage', { district: g.ruleset.text[g.ruleset.districts?.[d.id]?.nameKey] ?? d.id })));
         }
       }
     }

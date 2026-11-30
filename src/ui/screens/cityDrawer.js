@@ -2,7 +2,7 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { housingOf, foodToGrow, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax } from '../../sim/index.js';
+import { housingOf, knows, foodToGrow, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax } from '../../sim/index.js';
 import { el, fill, knownWorld, rankOptions, fmt, signed } from '../hud/shared.js';
 import { icon, unitIconName } from '../hud/icons.js';
 
@@ -148,6 +148,9 @@ export function createCityDrawer(g) {
       cityHasWalls(g.ruleset, c) ? el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'shoot' }, disabled: c.shotTurn === g.v.turn,
         onclick: () => { g.shootingCity = c.id; g.toast(g.tt('city.shootPick', { n: g.ruleset.tuning?.combat?.cityRange ?? 2 })); } },
       c.shotTurn === g.v.turn ? g.tt('city.shot') : g.tt('city.shoot', { n: g.ruleset.tuning?.combat?.cityRange ?? 2 })) : null,
+      // D4: an Encampment (or the Oppidum) shoots from its own tile once walls are known.
+      ...(c.districts ?? []).filter((d) => d.built && !d.pillaged && g.ruleset.districts?.[d.id]?.shoots && knows(world, g.human, g.ruleset.buildings?.walls?.requires?.tech)).map((d) => el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: `shoot-${d.id}` }, disabled: d.shotTurn === g.v.turn,
+        onclick: () => { g.shootingCity = { city: c.id, from: d.tile }; g.toast(g.tt('city.shootPick', { n: g.ruleset.tuning?.combat?.cityRange ?? 2 })); } }, g.tt('district.shoot', { district: g.ruleset.text[g.ruleset.districts[d.id].nameKey] ?? d.id }))),
       el(g.doc, 'p', { class: 'city-food', dataset: { field: 'city-food' } }, `${g.tt('city.food', { rate: signed(y.surplus) })} (${growth})`),
       housingLine(world, c),
       el(g.doc, 'div', { class: 'city-yields', title: [g.tt('city.production', { n: fmt(y.total.production) }), g.tt('city.gold', { n: fmt(y.total.gold) }), g.tt('city.science', { n: fmt(y.total.science) }), g.tt('city.culture', { n: fmt(y.total.culture) }), g.tt('city.faith', { n: fmt(y.total.faith) })].join(', ') },

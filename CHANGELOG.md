@@ -1,5 +1,20 @@
 # Changelog
 
+## Districts D4: every district and the unique districts
+
+What you can try (a new game):
+- **All 18 districts are in the game data.** The Reference has a new Districts tab listing each one, what kind it is (counts towards the limit, free, or once per empire) and, for unique ones, what it replaces. The six that belong to later eras (Dam, Canal, Neighbourhood, Spaceport, Aerodrome, Water Park) are listed as waiting for their era and can't be built yet.
+- **The Government Plaza now counts towards a city's district limit** (as in Civ VI) and is still once per empire.
+- **The Diplomatic Quarter** (with Mathematics, once per empire): its Consulate lets you keep one more spy, and the Chancery follows it.
+- **The Encampment fights.** A unit standing in it defends at +5, and once you know Masonry the Encampment shoots like a city, from its own tile (a shoot button in the city screen).
+- **Pillage and repair.** An enemy unit standing on a district can pillage it (a button on its unit card) for 25 gold; a pillaged district and its buildings give nothing until the city repairs it (a Repair item in the build list at a quarter of the cost).
+- **Unique districts:** Greece's Acropolis (a Theatre Square on hills), the Gauls' Oppidum (an Industrial Zone that shoots, +2 production per strategic resource next to it), alongside Rome's Bath and Carthage's Cothon. Persia's Pairidaeza is now an improvement only Persia's builders can make.
+- **Wonder placement follows Civ VI more closely:** the Pyramids need flat desert; the Colossus and Great Lighthouse go on coast that touches land.
+- **The theatres bring their period wonders and uniques:** the Colosseum, Petra and the Mausoleum (and Macedon's Basilikoi Paides, Scythia's Kurgan) in the Ancient Mediterranean; Hagia Sophia, Mont Saint-Michel and the Alhambra (and Norway's Stave Church, Hungary's Thermal Bath, Byzantium's Hippodrome district) in Medieval Europe; the Terracotta Army, the Forbidden City and the Kotoku-in in East Asia.
+- Also fixed: a city captured and kept could be left working more tiles than it had people.
+- The Extrasolar War fixture game now ends in an ISA conquest on turn 94 (the computer plays differently with the new rules); the screenshot tool steps past the victory screen.
+- Tests: test/sim/districts-d4.test.js, plus updated counts and replay fingerprints.
+
 ## Districts D3: wonders on tiles
 
 What you can try (a new game):

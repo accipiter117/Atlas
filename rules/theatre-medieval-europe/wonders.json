@@ -1,0 +1,8 @@
+{
+  "contentType": "wonders",
+  "entries": [
+    {"id": "hagia_sophia", "nameKey": "wonder.hagia_sophia.name", "descriptionKey": "wonder.hagia_sophia.text", "era": "medieval", "cost": 420, "icon": "wonder.hagia_sophia", "placement": {"flat": true, "nextToDistrict": "holy_site"}, "yields": {"faith": 4, "culture": 2}},
+    {"id": "mont_saint_michel", "nameKey": "wonder.mont_saint_michel.name", "descriptionKey": "wonder.mont_saint_michel.text", "era": "medieval", "cost": 400, "icon": "wonder.mont_saint_michel", "placement": {"feature": ["floodplain", "marsh"]}, "yields": {"faith": 3, "culture": 3}},
+    {"id": "alhambra", "nameKey": "wonder.alhambra.name", "descriptionKey": "wonder.alhambra.text", "era": "medieval", "cost": 450, "icon": "wonder.alhambra", "placement": {"hills": true, "nextToDistrict": "encampment"}, "amenities": 2, "effects": [{"effect": "freePolicySlot", "slot": "military", "amount": 1, "scope": "everyCity"}]}
+  ]
+}

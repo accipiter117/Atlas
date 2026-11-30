@@ -42,7 +42,10 @@ export function rankOptions(v, ruleset, city, tt) {
     const turns = Math.max(1, Math.ceil((itemCost(ruleset, item, world, city) - (city.queue[0]?.id === item.id ? city.progress : 0)) / prod));
     let score = 1;
     let reason;
-    if (item.kind === 'district') {
+    if (item.kind === 'repair') {
+      reason = tt('district.repairReason');
+      score = 9;
+    } else if (item.kind === 'district') {
       // D1: what the district gives on its best tile, and what it opens up.
       const def = ruleset.districts[item.id];
       const total = districtAdjacency(world, ruleset, city, item.id, item.tile).total;

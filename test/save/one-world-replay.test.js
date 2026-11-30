@@ -18,9 +18,9 @@ import { hashValue } from '../../src/core/hash.js';
 
 const EXPECTED = {
   // Rebuilt for districts D1 to D3 (docs/DISTRICTS.md; DECISIONS): intended rule changes.
-  base: { commands: 4051, digest: '6ac7c9ec', final: '1f41bdf9' },
-  witcher: { commands: 3510, digest: 'd027e15e', final: 'a8b9116f' },
-  killzone: { commands: 867, digest: '43eacf7e', final: 'a8bdbad5' },
+  base: { commands: 4124, digest: 'deca1bc3', final: 'e2e9c058' },
+  witcher: { commands: 3585, digest: '889f499c', final: '247678c3' },
+  killzone: { commands: 698, digest: 'ad5cf2e9', final: '5719fd6b' },
 };
 
 const print = (state) => { const { rulesetHash: _h, ...rest } = state; return hashValue(rest); };

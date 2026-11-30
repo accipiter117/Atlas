@@ -140,7 +140,7 @@ test('base-ancient loads cleanly; lock-era warns until techs exist; the test pai
   assert.equal(Object.keys(base.ruleset.factions).length, 8);
   assert.equal(Object.keys(base.ruleset.wonders).length, 11); // 8 wonders and the 3 science projects
   assert.ok(Object.keys(base.ruleset.buildings).length >= 30);
-  assert.equal(Object.keys(base.ruleset.improvements).length, 10); // D2 added the Fishery
+  assert.equal(Object.keys(base.ruleset.improvements).length, 11); // D2 added the Fishery, D4 Persia's Pairidaeza
 
   const locked = await loadReal(['base-ancient', 'lock-era', 'no-religious-victory']);
   assert.equal(locked.ok, true);

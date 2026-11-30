@@ -609,3 +609,24 @@ Matthew wanted to send units through the fog, not only to explored hexes.
   without hiding the selected unit (the camera gives up on purpose there); the rebuilt fixture
   game happens to have one.
 
+## Districts D4: every district and the unique districts (Nov 2026)
+- **Checked against Civ VI** (sources in docs/DISTRICTS.md, "Sources for D4"). Brought into line:
+  the Diplomatic Quarter unlocks with Mathematics; the Government Plaza counts towards the limit;
+  the Pyramids need flat land; the Colossus and Great Lighthouse need coast next to land; the
+  Oppidum gives +2 per strategic resource.
+- **Kept as the plan has them, on purpose:** the Bath and Cothon need no tech (in Civ VI they
+  keep Engineering and Celestial Navigation), so Rome and Carthage feel their unique early; the Cothon goes to Carthage (Civ VI
+  gives it to Phoenicia, which Atlas folds into Carthage); Hungary's Thermal Bath is a building
+  replacing the Arena (Civ VI: replacing the Zoo, which has no medieval equivalent here); the
+  Canal stays on Steam Power because it is inactive until a later era.
+- **Left out for now:** the Entertainment Complex's +1 appeal and natural-wonder adjacency terms
+  (Atlas has no natural wonders yet).
+- **Later-era districts are in the data but inactive** ("inactive": true), so the Reference can
+  show the whole set and a future era mod only has to switch them on.
+- **The Acropolis, Oppidum and Pairidaeza were buildings before;** they are now a district, a
+  district and an improvement, matching Civ VI. New games only, as with every district change.
+- **Pillage pays gold** (tuning.districts.pillageGold, 25) and **repair costs a share of the
+  locked cost** (repairShare 0.25), so raiding hurts without wiping out an investment.
+- **The Encampment shoots once Masonry (walls) is known,** the same moment a city can.
+- **The theatre wonders and uniques come from one shared generator**
+  (tools/gen/theatre_districts.py), so their placement rules sit side by side and stay consistent.

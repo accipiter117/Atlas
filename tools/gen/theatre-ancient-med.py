@@ -159,6 +159,11 @@ civ('scythia', 'The Scythians', 'Scythian', ('#b5651d', '#2f2a24'), ('people_of_
 CITY_STYLE = {'gaul': 'northern', 'scythia': 'steppe'}
 for f_ in F:
     (f_['set'] if f_.get('op') == 'change' else f_)['cityStyle'] = CITY_STYLE.get(f_['id'], 'mediterranean')
+# Districts D4: the period's wonders and the civs' unique districts, buildings and improvements.
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from theatre_districts import add_theatre_districts
+D4_FILES = add_theatre_districts('ancient', T, dump, F)
 dump('factions.json', 'factions', F)
 
 # ---------- City names ----------
@@ -258,7 +263,7 @@ open(M + 'text/en-GB.json', 'w').write(json.dumps(OD([('contentType', 'text'), (
 mod = OD(id='theatre-ancient-med', name='The Ancient Mediterranean, 600 BC', version='1.0.0', type='theatre', engine='>=0.1.0',
          description='Historical theatre: Rome, Carthage, Greece, Macedon, Persia, Egypt, the Gauls and the Scythians from 600 BC to 30 BC on the real Mediterranean, with eleven minor powers and three period goals for each civ.',
          dependsOn=['base-ancient', 'earth-maps'], loadAfter=[], incompatibleWith=[], options=[],
-         files=['tuning.json', 'cityNames.json', 'units.json', 'ai/weights.json', 'leaders.json', 'factions.json', 'minors.json', 'theatres.json', 'goals.json', 'victories.json', 'text/en-GB.json'] + (['skin/skin.json'] if os.path.exists(M + 'skin/skin.json') else []),
+         files=['tuning.json', 'cityNames.json', 'units.json', 'ai/weights.json', 'leaders.json', 'factions.json', 'minors.json', 'theatres.json', 'goals.json', 'victories.json'] + D4_FILES + ['text/en-GB.json'] + (['skin/skin.json'] if os.path.exists(M + 'skin/skin.json') else []),
          credits='Original Atlas content, MIT licence. Map geography from Natural Earth (public domain). Unit and leader art composed from the Liberated Pixel Cup sprites (credits in each sprite descriptor) and drawn in code.')
 open(M + 'mod.json', 'w').write(json.dumps(mod, indent=2, ensure_ascii=False) + '\n')
 print('units', len(U), 'leaders', len(L), 'goals', len(G), 'minors', len(minors), 'text keys', len(text))

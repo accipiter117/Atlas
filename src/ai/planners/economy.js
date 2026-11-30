@@ -87,6 +87,10 @@ export function rankProduction(world, view, ruleset, memory, city, ctx) {
       } else {
         continue;
       }
+    } else if (item.kind === 'repair') {
+      // D4: a pillaged district gives nothing until mended.
+      value = w.repairValue ?? 10;
+      reasonKey = 'ai.reason.district';
     } else if (item.kind === 'district') {
       // D1 (simple AI until D7's city plans): a district is worth its adjacency on its best tile
       // plus part of the best building it opens up; specialty districts weigh a little more early.

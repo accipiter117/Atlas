@@ -15,6 +15,8 @@ export const factions = entryType('factions', {
   uniqueBuildings: refs('buildings'),
   // D1: unique districts (Rome's Bath, Carthage's Cothon).
   uniqueDistricts: refs('districts'),
+  // D4: improvements only this civ's builders make (Persia's Pairidaeza).
+  uniqueImprovements: refs('improvements'),
   cityNames: ref('cityNames', { cascade: 'clear' }),
   // H8: how its cities are drawn (a style in src/render/art/cityArt.js), whatever the era.
   cityStyle: oneOf(['ancient', 'stone', 'timber', 'bunker', 'mediterranean', 'northern', 'east_asian', 'steppe']),

@@ -24,7 +24,7 @@ Placing a district is a production item that commits a tile. Once built, the dis
 
 **Cost**
 
-- Cost = base cost x (1 + 9 x the greater of: share of the tech tree known, share of the civics tree known), scaled by game speed. Districts get up to ten times dearer over a game.
+- Cost = base cost x (1 + 4 x the greater of: share of the tech tree known, share of the civics tree known), scaled by game speed. Districts get up to five times dearer over a game (Matthew chose 5x, set per ruleset, over Civ VI's ten times).
 - Base costs: 54 for most districts, 36 for the Aqueduct, 30 for the Government Plaza and Diplomatic Quarter, 81 for the Dam and Canal. Unique districts cost half their base.
 - A **40% discount** applies to a specialty district type you have built fewer of than your average (25% for the Government Plaza and Diplomatic Quarter). This rewards spreading out.
 
@@ -371,4 +371,16 @@ Agreed with Matthew after a review of this plan against the code:
   on water, improved-yield previews in the Y overlay.
 - **D3 done**: src/sim/wonderTiles.js, placement rules for the eight base wonders in data,
   placing wonders on the map, the Theatre Square and appeal bonuses.
+- **D4 done**: all 18 districts in data (six inactive until their era), the Diplomatic Quarter,
+  the Encampment's garrison and shot, pillage and repair, the Acropolis and Oppidum as districts,
+  the Pairidaeza as Persia's improvement, the theatres' wonders and uniques
+  (tools/gen/theatre_districts.py), the Reference's Districts tab.
+
+### Sources for D4
+
+Each D4 district, wonder and unique was checked against the Civilization VI wiki
+(https://civilization.fandom.com/wiki/Districts_(Civ6) and the page for each item, for example
+https://civilization.fandom.com/wiki/Acropolis_(Civ6) and
+https://civilization.fandom.com/wiki/Petra_(Civ6)). What matched, what changed and what was kept
+on purpose is in docs/DECISIONS.md under "Districts D4".
 

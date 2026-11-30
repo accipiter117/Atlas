@@ -35,7 +35,7 @@ export function housingOf(state, ruleset, city) {
   let water = fresh ? h.freshWater ?? 5 : isCoastal(state, ruleset, city) ? h.coastal ?? 3 : h.dry ?? 2;
   parts.push({ source: fresh ? 'freshWater' : water === (h.coastal ?? 3) ? 'coastal' : 'dry', amount: water });
   for (const d of city.districts ?? []) {
-    if (!d.built) continue;
+    if (!d.built || d.pillaged) continue;
     const def = ruleset.districts?.[d.id];
     const base = def?.replaces ?? d.id;
     if (base === 'aqueduct') {
@@ -47,6 +47,7 @@ export function housingOf(state, ruleset, city) {
   }
   for (const b of city.buildings ?? []) {
     const def = ruleset.buildings?.[b] ?? ruleset.wonders?.[b];
+    if (def?.district && (city.districts ?? []).some((d) => d.pillaged && (d.id === def.district || ruleset.districts?.[d.id]?.replaces === def.district))) continue;
     if (def?.housing) parts.push({ source: 'building', id: b, amount: def.housing });
   }
   // Farms, pastures, plantations, camps and boats on the city's land nearby: +0.5 each.

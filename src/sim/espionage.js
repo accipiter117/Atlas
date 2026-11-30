@@ -14,6 +14,7 @@
 //
 // Every number lives in tuning.espionage and espionage.json.
 
+import { sumHook } from './effects/index.js';
 import { currentFactionId } from './queries.js';
 import { random } from '../core/rng.js';
 import { eraOf, knows, researchOf, costOf, available } from './progression.js';
@@ -32,7 +33,8 @@ const isSpyType = (ruleset, type) => (ruleset.units?.[type]?.tags ?? []).include
 /** How many spies a faction may have: capBase + its era index. */
 export function spyCap(state, ruleset, factionId) {
   const era = ruleset.eras?.[eraOf(state, ruleset, factionId)];
-  return (tun(ruleset).capBase ?? 1) + (era?.index ?? 0);
+  // D4: the Diplomatic Quarter's Consulate (spyCapacity) keeps one more.
+  return (tun(ruleset).capBase ?? 1) + (era?.index ?? 0) + sumHook('spyCapacity', state, ruleset, factionId, {});
 }
 
 /** Spies a faction has: assigned agents plus spy units still on the map. */

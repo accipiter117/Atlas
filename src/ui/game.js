@@ -489,6 +489,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   const unitName = (u) => ruleset.text[ruleset.units[u.type]?.nameKey] ?? u.type;
   const itemName = (item) => (item.kind === 'unit' ? ruleset.text[ruleset.units[item.id]?.nameKey]
     : item.kind === 'district' ? ruleset.text[ruleset.districts?.[item.id]?.nameKey]
+      : item.kind === 'repair' ? tt('district.repair', { district: ruleset.text[ruleset.districts?.[item.id]?.nameKey] ?? item.id })
       : ruleset.text[ruleset.buildings?.[item.id]?.nameKey ?? ruleset.wonders?.[item.id]?.nameKey]) ?? item.id;
   const myUnits = () => v.units.filter((u) => u.faction === human);
   const myCities = () => v.cities.filter((c) => c.faction === human);
@@ -1163,7 +1164,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
       const c = shootingCity;
       shootingCity = null;
       mapView.setTarget(null);
-      run({ type: 'cityAttack', faction: human, city: c, target: tile });
+      // D4: an Encampment's shot is { city, from }; the city's own is its id.
+      run({ type: 'cityAttack', faction: human, city: c.city ?? c, target: tile, ...(c.from !== undefined ? { from: c.from } : {}) });
       return;
     }
     closeMapMenu();

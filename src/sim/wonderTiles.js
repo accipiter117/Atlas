@@ -45,16 +45,22 @@ export function wonderPlacementProblem(state, ruleset, city, id, tile) {
   const res = map.resource[tile] >= 0 ? ruleset.resources[map.resourceIds[map.resource[tile]]] : null;
   if (res && (res.class === 'strategic' || res.class === 'luxury') && (!res.revealedBy || knows(state, city.faction, res.revealedBy))) return 'resource';
   if (p.terrain?.length && !p.terrain.includes(tid)) return 'badTerrain';
+  // D4: on the shore (a water tile with land next to it), as Civ VI's Colossus and Great Lighthouse.
+  if (p.shore && !neighbourCache(map)[tile].some((j) => j >= 0 && !ruleset.terrain[terrainId(state, j)]?.water)) return 'needsShore';
   if (p.flat && map.hills[tile]) return 'needsFlat';
   if (p.hills && !map.hills[tile]) return 'needsHills';
   if (p.river && map.river[tile] === 0) return 'needsRiver';
   const nbs = neighbourCache(map)[tile].filter((j) => j >= 0);
-  if (p.nextToDistrict) {
+  // D4: on one of these features (Mont Saint-Michel: floodplains or marsh).
+  if (p.feature?.length && !(map.feature[tile] >= 0 && p.feature.includes(map.featureIds[map.feature[tile]]))) return 'needsFeature';
+  if (p.nextToDistrict === 'city_centre') {
+    if (!nbs.includes(city.tile)) return 'needsCentre';
+  } else if (p.nextToDistrict) {
     const ok = nbs.some((j) => {
       const d = districtAt(state, j);
       if (!d?.entry.built || d.city.id !== city.id) return false;
       if (d.entry.id !== p.nextToDistrict && ruleset.districts?.[d.entry.id]?.replaces !== p.nextToDistrict) return false;
-      return !p.districtBuilding || d.city.buildings.includes(p.districtBuilding);
+      return !p.districtBuilding || [].concat(p.districtBuilding).some((b) => d.city.buildings.includes(b));
     });
     if (!ok) return 'needsDistrict';
   }

@@ -7,7 +7,7 @@
 
 import { el } from '../hud/shared.js';
 
-const TABS = ['units', 'ships', 'buildings', 'works'];
+const TABS = ['units', 'ships', 'districts', 'buildings', 'works'];
 
 export function createReference(g) {
   let tab = 'units';
@@ -66,10 +66,18 @@ export function createReference(g) {
   function buildingRows() {
     const byCost = (a, b) => (a.cost ?? 0) - (b.cost ?? 0) || (a.id < b.id ? -1 : 1);
     return [
-      ...Object.values(g.ruleset.buildings ?? {}).sort(byCost).map((b) => entry('building', b.id, say(b.nameKey, b.id), b.cost, b.upkeep ? [tt('ref.upkeep', { n: b.upkeep })] : [], needs(b.requires), say(b.descriptionKey))),
+      ...Object.values(g.ruleset.buildings ?? {}).sort(byCost).map((b) => entry('building', b.id, say(b.nameKey, b.id), b.cost, [...(b.district && g.ruleset.districts?.[b.district] ? [tt('ref.inDistrict', { district: say(g.ruleset.districts[b.district].nameKey, b.district) })] : []), ...(b.upkeep ? [tt('ref.upkeep', { n: b.upkeep })] : [])], needs(b.requires), say(b.descriptionKey))),
       // Wonders and projects (strategic projects in the war) after the ordinary buildings.
       ...Object.values(g.ruleset.wonders ?? {}).sort(byCost).map((w) => entry('wonder', w.id, say(w.nameKey, w.id), w.cost, [w.project ? tt('ref.project') : tt('ref.wonder')], needs(w.requires), say(w.descriptionKey))),
     ];
+  }
+
+  // D4: every district: its kind, what it needs, and the later ones marked as waiting for their era.
+  function districtRows() {
+    const kindName = (d) => tt(d.inactive ? 'ref.districtLater' : d.kind === 'empire' ? 'ref.districtEmpire' : d.onePerEmpire ? 'ref.districtSpecialtyOne' : d.kind === 'exempt' ? 'ref.districtExempt' : 'ref.districtSpecialty');
+    return Object.values(g.ruleset.districts ?? {}).filter((d) => d.kind !== 'centre')
+      .sort((a, b) => Number(Boolean(a.inactive)) - Number(Boolean(b.inactive)) || (a.cost ?? 0) - (b.cost ?? 0) || (a.id < b.id ? -1 : 1))
+      .map((d) => entry('district', d.id, say(d.nameKey, d.id), d.inactive ? null : d.cost, [kindName(d), ...(d.replaces ? [tt('ref.replaces', { name: say(g.ruleset.districts[d.replaces]?.nameKey, d.replaces) })] : [])], needs(d.requires), say(d.descriptionKey)));
   }
 
   function workRows() {
@@ -92,13 +100,14 @@ export function createReference(g) {
     if (tab === 'units') return unitRows(false);
     if (tab === 'ships') return unitRows(true);
     if (tab === 'buildings') return buildingRows();
+    if (tab === 'districts') return districtRows();
     return workRows();
   }
 
   function render(focus = null) {
     const body = g.panel.querySelector('[data-field="panel-body"]');
     const hasShips = Object.values(g.ruleset.units).some((u) => u.domain === 'space');
-    const tabs = TABS.filter((t) => t !== 'ships' || hasShips);
+    const tabs = TABS.filter((t) => (t !== 'ships' || hasShips) && (t !== 'districts' || Object.keys(g.ruleset.districts ?? {}).length > 1));
     body.replaceChildren(
       el(g.doc, 'div', { class: 'tree-head' },
         el(g.doc, 'h2', {}, tt('ref.title')),
@@ -120,7 +129,7 @@ export function createReference(g) {
   function open(item = null) {
     if (item) {
       const u = item.kind === 'unit' ? g.ruleset.units[item.id] : null;
-      tab = item.kind === 'unit' ? (u?.domain === 'space' ? 'ships' : 'units') : item.kind === 'improvement' ? 'works' : 'buildings';
+      tab = item.kind === 'unit' ? (u?.domain === 'space' ? 'ships' : 'units') : item.kind === 'improvement' ? 'works' : item.kind === 'district' ? 'districts' : 'buildings';
       if (u?.requires?.side !== undefined && mySide() !== null && u.requires.side !== mySide()) bothSides = true;
     }
     render(item ? `${item.kind}:${item.id}` : null);

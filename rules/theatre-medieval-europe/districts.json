@@ -1,0 +1,6 @@
+{
+  "contentType": "districts",
+  "entries": [
+    {"id": "hippodrome", "nameKey": "district.hippodrome.name", "descriptionKey": "district.hippodrome.text", "kind": "specialty", "cost": 27, "requires": {"faction": "byzantium", "civic": "games_recreation"}, "replaces": "entertainment_complex", "amenities": 1, "yields": {"production": 2}, "icon": "district.hippodrome"}
+  ]
+}

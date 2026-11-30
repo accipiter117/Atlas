@@ -1,0 +1,8 @@
+{
+  "contentType": "wonders",
+  "entries": [
+    {"id": "terracotta_army", "nameKey": "wonder.terracotta_army.name", "descriptionKey": "wonder.terracotta_army.text", "era": "classical", "cost": 320, "icon": "wonder.terracotta_army", "placement": {"terrain": ["grassland", "plains"], "nextToDistrict": "encampment", "districtBuilding": ["barracks", "stable"]}, "yields": {"culture": 2}, "effects": [{"effect": "healBonus", "amount": 10, "scope": "everyCity"}]},
+    {"id": "forbidden_city", "nameKey": "wonder.forbidden_city.name", "descriptionKey": "wonder.forbidden_city.text", "era": "medieval", "cost": 450, "icon": "wonder.forbidden_city", "placement": {"flat": true, "nextToDistrict": "city_centre"}, "yields": {"culture": 3}, "effects": [{"effect": "freePolicySlot", "slot": "wildcard", "amount": 1, "scope": "everyCity"}]},
+    {"id": "kotoku_in", "nameKey": "wonder.kotoku_in.name", "descriptionKey": "wonder.kotoku_in.text", "era": "medieval", "cost": 380, "icon": "wonder.kotoku_in", "placement": {"nextToDistrict": "holy_site"}, "yields": {"faith": 4}, "amenities": 1}
+  ]
+}

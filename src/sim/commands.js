@@ -31,7 +31,7 @@ const buyWithFaith = {
   validate: (s, c, r) => faithBuy.validate(s, c, r, { canBuild }),
   apply: (s, c, e, r) => faithBuy.apply(s, c, e, r, { completeItem }),
 };
-import { attack, cityAttack, resolveBattle, autoResolveBattle, captureChoice, promote } from './combatCommands.js';
+import { attack, cityAttack, resolveBattle, autoResolveBattle, captureChoice, promote, pillageDistrict } from './combatCommands.js';
 import { foundCity, setProduction, queueProduction, moveQueueItem, removeQueueItem, buyItem, setFocus, lockTile, unlockTile, buyTile } from './cityCommands.js';
 
 /** Every command the sim understands, by type. Each has validate (returns an error or null) and apply. */
@@ -56,6 +56,7 @@ export const COMMANDS = Object.freeze({
   buyTile,
   attack,
   cityAttack,
+  pillageDistrict,
   resolveBattle,
   autoResolveBattle,
   captureChoice,

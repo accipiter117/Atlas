@@ -4,3 +4,4 @@ playwright-report/
 .DS_Store
 .cache/
 /shots/
+__pycache__/

@@ -9,7 +9,7 @@
 //      yieldPercent and cityYieldPercent effects and the city's amenities
 // Every effect goes through the registry in src/sim/effects.
 
-import { districtYieldSources, districtAdjacency } from './districts.js';
+import { districtYieldSources, districtAdjacency, buildingPillaged } from './districts.js';
 import { neighbourCache } from './map.js';
 import { cityTradeYields } from './trade.js';
 import { effectsFor, yieldHook, buildingDef } from './effects/index.js';
@@ -85,6 +85,8 @@ export function cityYields(state, ruleset, city, effects = effectsFor(state, rul
   }
   for (const b of city.buildings ?? []) {
     const def = buildingDef(ruleset, b);
+    // D4: a pillaged district's buildings give nothing until it is repaired.
+    if (buildingPillaged(ruleset, city, b)) continue;
     if (def?.yields) sources.push({ step: 2, kind: 'building', id: b, yields: add(zero(), def.yields) });
     // D2: per worked tile of a kind (the Shipyard: unimproved coast), and its district's adjacency again.
     if (def?.perWorkedTile) {

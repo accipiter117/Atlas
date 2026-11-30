@@ -22,6 +22,8 @@ export function improvementProblem(state, ruleset, factionId, id, tile) {
   if (!def) return 'unknown';
   if (def.requires?.tech && !knows(state, factionId, def.requires.tech)) return 'needsTech';
   if (def.requires?.civic) return 'needsCivic';
+  // D4: a civ's own improvement (Persia's Pairidaeza).
+  if (def.requires?.faction && state.factions.find((f) => f.id === factionId)?.civ !== def.requires.faction) return 'otherFaction';
   const terrainId = map.terrainIds[map.terrain[tile]];
   const terrain = ruleset.terrain[terrainId];
   if (!terrain || terrain.impassable) return 'badTile';

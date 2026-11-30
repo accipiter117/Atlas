@@ -16,6 +16,7 @@
 //   withBuilding:<id>                cities that have that building
 //   capturedCities                   cities taken from someone else
 
+import { buildingPillaged } from '../districts.js';
 import yieldBonus from './yieldBonus.js';
 import yieldPercent from './yieldPercent.js';
 import cityYieldPercent from './cityYieldPercent.js';
@@ -32,6 +33,7 @@ import healBonus from './healBonus.js';
 import fleetRange from './fleetRange.js';
 import extraStrikes from './extraStrikes.js';
 import workSpeed from './workSpeed.js';
+import spyCapacity from './spyCapacity.js';
 import partisans from './partisans.js';
 import reconSweep from './reconSweep.js';
 import autoRoad from './autoRoad.js';
@@ -50,7 +52,7 @@ import { empireEffects } from '../unification.js';
 
 export const HANDLERS = Object.freeze(Object.fromEntries(
   [yieldBonus, yieldPercent, cityYieldPercent, tileYield, costPercent, upkeepPercent, growthPercent,
-    amenityBonus, freeBuilding, freeUnit, moveBonus, sightBonus, healBonus, autoRoad, freePolicySlot, borderGrowthPercent, religiousPressure, faithPurchase, tradeRouteYield, popChange, fleetRange, extraStrikes, workSpeed, partisans, reconSweep].map((h) => [h.name, h]),
+    amenityBonus, freeBuilding, freeUnit, moveBonus, sightBonus, healBonus, autoRoad, freePolicySlot, borderGrowthPercent, religiousPressure, faithPurchase, tradeRouteYield, popChange, fleetRange, extraStrikes, workSpeed, partisans, reconSweep, spyCapacity].map((h) => [h.name, h]),
 ));
 
 /** A building's definition, whether a building or a wonder. */
@@ -101,11 +103,12 @@ export function effectsFor(state, ruleset, factionId) {
   for (const city of Object.values(state.cities ?? {})) {
     if (city.faction !== factionId) continue;
     for (const b of city.buildings ?? []) {
+      if (buildingPillaged(ruleset, city, b)) continue;
       for (const e of buildingDef(ruleset, b)?.effects ?? []) out.push({ ...e, scope: e.scope ?? 'thisCity', source: { kind: 'building', id: b, city: city.id } });
     }
     // D1: a built district's effects reach its city, as a building's do.
     for (const d of city.districts ?? []) {
-      if (!d.built) continue;
+      if (!d.built || d.pillaged) continue;
       for (const e of ruleset.districts?.[d.id]?.effects ?? []) out.push({ ...e, scope: e.scope ?? 'thisCity', source: { kind: 'district', id: d.id, city: city.id } });
     }
     for (const e of city.timed ?? []) out.push({ ...e, scope: 'thisCity', source: { kind: 'timed', id: e.effect, city: city.id } });

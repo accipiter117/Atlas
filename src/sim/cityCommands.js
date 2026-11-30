@@ -36,6 +36,7 @@ function ownCity(state, cmd) {
 }
 
 function validItem(item) {
+  if (item?.kind === 'repair') return typeof item.id === 'string';
   if (item?.kind === 'district' || item?.kind === 'wonder') {
     if (typeof item.id !== 'string' || (item.tile !== undefined && !Number.isInteger(item.tile))) return false;
     return true;

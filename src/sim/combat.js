@@ -73,6 +73,12 @@ export function terrainModifiers(state, ruleset, tile) {
   if (f?.defence) out.push({ source: map.featureIds[map.feature[tile]], amount: f.defence });
   const imp = map.improvement && map.improvement[tile] >= 0 ? ruleset.improvements?.[map.improvementIds[map.improvement[tile]]] : null;
   if (imp?.defence) out.push({ source: map.improvementIds[map.improvement[tile]], amount: imp.defence });
+  // D4: a unit in an Encampment (or the Oppidum) defends better.
+  for (const c of Object.values(state.cities ?? {})) {
+    const d = (c.districts ?? []).find((x) => x.tile === tile && x.built && !x.pillaged);
+    const bonus = d ? ruleset.districts?.[d.id]?.garrisonBonus : 0;
+    if (bonus) { out.push({ source: d.id, amount: bonus }); break; }
+  }
   return out;
 }
 
@@ -253,7 +259,7 @@ export function buildSpec(state, ruleset, unit, target) {
 }
 
 /** A spec for a city's own ranged shot at a unit. */
-export function buildCitySpec(state, ruleset, city, target) {
+export function buildCitySpec(state, ruleset, city, target, from = null) {
   const t = combatTuning(ruleset);
   const defender = defenderAt(state, ruleset, city.faction, target);
   const dMods = [...terrainModifiers(state, ruleset, target), ...wounded(defender, t), ...supplyModifiers(ruleset, defender)];
@@ -262,7 +268,7 @@ export function buildCitySpec(state, ruleset, city, target) {
   const battle = ruleset.tuning?.battle?.auto ?? { baseDamage: 30, strengthScale: 25, spread: 0.2 };
   return {
     battleId: `t${state.turn}-b${(state.battleCount ?? 0) + 1}`, seed: 0, turn: state.turn, kind: 'cityRanged',
-    attacker: { faction: city.faction, human: state.factions.find((f) => f.id === city.faction)?.kind === 'human', units: [{ ref: CITY_REF, type: 'city', class: 'city', strength, rangedStrength: strength, hp: 100, xp: 0, promotions: [], tags: [], sprite: 'city' }], support: [], city: city.id },
+    attacker: { faction: city.faction, human: state.factions.find((f) => f.id === city.faction)?.kind === 'human', units: [{ ref: CITY_REF, type: 'city', class: 'city', strength, rangedStrength: strength, hp: 100, xp: 0, promotions: [], tags: [], sprite: 'city' }], support: [], city: city.id, ...(from !== null ? { fromTile: from } : {}) },
     defender: { faction: defender.faction, human: state.factions.find((f) => f.id === defender.faction)?.kind === 'human', units: [defenderEntry(state, ruleset, defender)], city: null },
     ground: { ...groundOf(state, ruleset, target), riverCrossing: false },
     modifiers: { attacker: [], defender: dMods },
