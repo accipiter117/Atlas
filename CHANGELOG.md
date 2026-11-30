@@ -1,5 +1,17 @@
 # Changelog
 
+## Districts D5: the Witcher's and the Extrasolar War's districts
+
+What you can try (a new game):
+- **The Witcher** keeps every district under setting names: Academy quarter, Temple quarter, Garrison, Merchant quarter, Docks, Playhouse quarter, Fighting pits, Craft quarter, Royal court, Sacred grove and Embassy row. Each kingdom's unique building now lives in the right district (Redania's Oxenfurt college in an Academy quarter, Skellige's Mead hall in the Fighting pits).
+- **Four Witcher unique districts** (half the cost): Skellige's Longship haven (Docks: +1 production per sea resource, ships 25% cheaper), Nilfgaard's Imperial legion camp (Garrison: +1 production, defends at +8, land units 10% cheaper), Kovir's Banking house (Merchant quarter: +1 gold per mine next to it) and the Scoia'tael's Forest refuge (Sacred grove: culture and food from the woods round it, defends at +5).
+- **The Extrasolar War has districts at last:** Garrison, Research complex, Industrial sector, Supply yard, Landing pad, Propaganda ministry, Command centre (once per faction), Power station and Hydroponics bay, each on the war's own research, with the war's buildings inside them.
+- **Six faction unique districts:** Stahl Foundry (Stahl Arms), Orlock Yards (Helghast Navy), Propaganda spire (Helghast Army), Combined arms depot (ISA Strategic Command), Militia barracks (Vektan Home Guard) and Orbital uplink (ISA Fleet).
+- **Housing is back in the war**, with alien-world numbers (6 by fresh water, 5 on the coast, 4 elsewhere). The **Hydroponics bay** gives +3 rations and +2 housing.
+- **No base starts out starving.** Pyrrhus started at -2 food a turn, and Fort Tarsus and Visari Square at -1; Helghan's three bases and the two moon outposts now start with a Hydroponics bay built (Pyrrhus is now +1).
+- **Killzone: The Front** keeps the ancient districts but under war names (Research complex, Garrison, Supply yard and so on).
+- Tests: test/sim/districts-d5.test.js.
+
 ## Districts D4: every district and the unique districts
 
 What you can try (a new game):

@@ -318,7 +318,7 @@ export function districtYieldSources(state, ruleset, city) {
  * first. The limit and techs are waived (it stood there on the start date); a district with
  * nowhere to go is skipped, and its buildings with it.
  */
-export function grantStartBuildings(state, ruleset, city, ids) {
+export function grantStartBuildings(state, ruleset, city, ids, { keepHomeless = false } = {}) {
   const build = (id) => {
     if (districtsOf(city).some((d) => d.built && (d.id === id || districtDef(ruleset, d.id)?.replaces === id))) return true;
     const want = districtVersionOf(state, ruleset, city.faction, id);
@@ -327,7 +327,9 @@ export function grantStartBuildings(state, ruleset, city, ids) {
     let bestScore = -Infinity;
     for (let t = 0; t < (state.owner?.length ?? 0); t += 1) {
       if (state.owner[t] !== city.id || placementProblem(state, ruleset, city, want, t)) continue;
-      const s = Object.values(districtAdjacency(state, ruleset, city, want, t, dmap).total).reduce((a, b) => a + b, 0);
+      // D5: a setup district keeps off built improvements (farms, mines) where it has the choice.
+      const s = Object.values(districtAdjacency(state, ruleset, city, want, t, dmap).total).reduce((a, b) => a + b, 0)
+        - (state.map.improvement?.[t] >= 0 ? 10 : 0);
       if (s > bestScore) { bestScore = s; best = t; }
     }
     if (best < 0) return false;
@@ -338,7 +340,8 @@ export function grantStartBuildings(state, ruleset, city, ids) {
     if (ruleset.districts?.[id]) { build(id); continue; }
     const def = ruleset.buildings?.[id];
     if (!def || city.buildings.includes(id)) continue;
-    if (def.district && def.district !== 'city_centre' && ruleset.districts?.[def.district] && !build(def.district)) continue;
+    // D5: a war base keeps its starting building even when its district finds no room (keepHomeless).
+    if (def.district && def.district !== 'city_centre' && ruleset.districts?.[def.district] && !build(def.district) && !keepHomeless) continue;
     city.buildings.push(id);
   }
 }

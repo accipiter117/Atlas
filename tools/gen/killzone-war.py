@@ -55,6 +55,7 @@ HOME_LANDING = int(os.environ.get('KW_HOME_LANDING', '10'))
 
 sys.path.insert(0, os.path.dirname(__file__))
 import killzone_war_k4 as k4mod  # noqa: E402
+import killzone_war_districts as kwd  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'rules', 'killzone-war')
 LEGEND = {
@@ -145,6 +146,13 @@ def nearest_land(rows, c, r):
     raise ValueError('no land')
 
 
+def hyd(d=None):
+    """D5: a base that would start out starving starts with a Hydroponics bay already built."""
+    d = dict(d or {})
+    d['buildings'] = [*d.get('buildings', []), kwd.HYDROPONICS_START]
+    return d
+
+
 def place(rows, spots, side, extra=None):
     out = []
     used = set()
@@ -224,7 +232,7 @@ def main():
     for (c, r, ch) in [(19, 11, 'S'), (9, 12, 'O')]:
         put(hgl, c, r, ch)
     presets.append(preset('kw_helghan', hgl, 'side1',
-                          place(hgl, [(23, 12, {'pop': CAP_POP, 'civ': 'helghast', **dev('war_exchange')}), (13, 7, {'pop': BASE_POP, 'civ': 'stahl', **dev('petrusite_refinery')}), (15, 17, {'pop': BASE_POP, 'civ': 'helghast_navy', **dev('war_exchange')})], 1),
+                          place(hgl, [(23, 12, {'pop': CAP_POP, 'civ': 'helghast', **hyd(dev('war_exchange'))}), (13, 7, {'pop': BASE_POP, 'civ': 'stahl', **hyd(dev('petrusite_refinery'))}), (15, 17, {'pop': BASE_POP, 'civ': 'helghast_navy', **hyd(dev('war_exchange'))})], 1),
                           place(hgl, [(22, 12, {'type': 'assault_trooper', 'civ': 'helghast'}), (14, 7, {'type': 'assault_trooper', 'civ': 'stahl'}), (16, 17, {'type': 'assault_trooper', 'civ': 'helghast_navy'}),
                                     (23, 13, {'type': 'pioneer_squad', 'civ': 'helghast'}), (13, 8, {'type': 'pioneer_squad', 'civ': 'stahl'}), (15, 18, {'type': 'scout_sniper', 'civ': 'helghast_navy'})], 1)))
     # Halcyon: a grey moon of craters, ISA mining outposts.
@@ -232,12 +240,12 @@ def main():
     put(hal, 11, 9, 'U')
     for (c, r, ch) in [(13, 8, 'O'), (11, 11, 'S'), (17, 6, 'O'), (7, 12, 'S')]:
         put(hal, c, r, ch)
-    presets.append(preset('kw_halcyon', hal, 'side0', place(hal, [(12, 9, {'pop': MOON_POP, 'civ': 'home_guard'})], 0), place(hal, [(13, 9, {'type': 'rifle_squad', 'civ': 'home_guard'})], 0)))
+    presets.append(preset('kw_halcyon', hal, 'side0', place(hal, [(12, 9, {'pop': MOON_POP, 'civ': 'home_guard', **hyd()})], 0), place(hal, [(13, 9, {'type': 'rifle_squad', 'civ': 'home_guard'})], 0)))
     # Morrow: penal mines on thin-aired plains, Helghast labour camps.
     mor = blob(24, 18, rng, ',', sea='o', edge='o', fill=0.7, scatter=[('h', 0.2), (':', 0.12), ('^', 0.04)])
     for (c, r, ch) in [(12, 8, 'O'), (10, 10, 'S'), (16, 12, 'O'), (6, 6, 'S')]:
         put(mor, c, r, ch)
-    presets.append(preset('kw_morrow', mor, 'side1', place(mor, [(11, 9, {'pop': MOON_POP, 'civ': 'helghast'})], 1), place(mor, [(12, 9, {'type': 'assault_trooper', 'civ': 'helghast'})], 1)))
+    presets.append(preset('kw_morrow', mor, 'side1', place(mor, [(11, 9, {'pop': MOON_POP, 'civ': 'helghast', **hyd()})], 1), place(mor, [(12, 9, {'type': 'assault_trooper', 'civ': 'helghast'})], 1)))
     # Bastion Station and Ardent Platform: decks.
     # K4b scenarios: other starting ownership for some worlds.
     vi = list(v)
@@ -248,7 +256,7 @@ def main():
                              + place(vi, [(30, 9, {'type': 'assault_trooper', 'civ': 'helghast_navy'}), (31, 11, {'type': 'assault_trooper', 'civ': 'helghast_navy'}), (30, 13, {'type': 'helghast_heavy', 'civ': 'helghast'}),
                                           (31, 14, {'type': 'assault_trooper', 'civ': 'helghast'})], 1)), 'front': 26})
     hal_h = list(hal)
-    presets.append(preset('kw_halcyon_held', hal_h, 'side1', place(hal_h, [(12, 9, {'pop': MOON_POP, 'civ': 'helghast_navy'})], 1), place(hal_h, [(13, 9, {'type': 'assault_trooper', 'civ': 'helghast_navy'})], 1)))
+    presets.append(preset('kw_halcyon_held', hal_h, 'side1', place(hal_h, [(12, 9, {'pop': MOON_POP, 'civ': 'helghast_navy', **hyd()})], 1), place(hal_h, [(13, 9, {'type': 'assault_trooper', 'civ': 'helghast_navy'})], 1)))
 
     def reactor(rows, c, r):
         cc, rr = nearest_land(rows, c, r)
@@ -263,7 +271,7 @@ def main():
     mid_i = decks(14, 10, random.Random(77))
     presets.append(preset('kw_midway_isa', mid_i, 'side0', [], place(mid_i, [(6, 5, {'type': 'rifle_squad', 'civ': 'isa_fleet'})], 0), reactor(mid_i, 7, 5)))
     mor_i = list(mor)
-    presets.append(preset('kw_morrow_isa', mor_i, 'side0', place(mor_i, [(11, 9, {'pop': MOON_POP, 'civ': 'isa'})], 0), place(mor_i, [(12, 9, {'type': 'rifle_squad', 'civ': 'isa'})], 0)))
+    presets.append(preset('kw_morrow_isa', mor_i, 'side0', place(mor_i, [(11, 9, {'pop': MOON_POP, 'civ': 'isa', **hyd()})], 0), place(mor_i, [(12, 9, {'type': 'rifle_squad', 'civ': 'isa'})], 0)))
     ker = rocks(18, 12, rng)
     for (c, r) in [(3, 3), (9, 2), (14, 4), (4, 8)]:
         put(ker, c, r, 'P')
@@ -386,6 +394,8 @@ def main():
     names['improvement.salvage_yard.name'] = 'Salvage yard'
     names['improvement.salvage_yard.text'] = 'Strips a salvage field and sells it on: +3 credits on the hex.'
     k4files, k4art = k4mod.k4({}, None, names)
+    kwd.patch(k4files)
+    k4files['districts.json'] = ('districts', kwd.districts(names))
     k4units = k4files.pop('units.json')[1]
     # Units: clear the ancient ones (keeping the ships), add the ships, then the war's own and the ships' requirements.
     unit_entries = [k4units[0]] + unit_entries + k4units[1:]
@@ -412,7 +422,7 @@ def main():
     with open(os.path.join(ROOT, 'tuning.json'), 'w') as f:
         f.write(json.dumps({'contentType': 'tuning', 'set': {'supply.enabled': True, 'warSupport.enabled': True, 'warSupport.gloryBattle': 5, 'warSupport.gloryCity': 10, 'warSupport.gloryCapital': 25, 'warSupport.gloryWorld': 15, 'warSupport.propagandaPer': 40, 'warSupport.propagandaMax': 1, 'victory.turnLimits': {'online': 80, 'quick': 80, 'standard': 120, 'epic': 200, 'marathon': 200}, 'setup.maxAis': 5, 'space.loadRange': 3, 'space.strikeCity': 40, 'space.landingBattles': True, 'space.orbitSight': True, 'battle.killzone.secondSide': ['helghast', 'stahl', 'helghast_navy'], 'battle.killzone.vehicleTank': True, 'battle.killzone.worldMaps': {'station': 'city'},
         'battle.killzone.works': {'trench': {'fortified': True}, 'bunker': {'fortified': True, 'opBonus': 1}, 'wire': {'fortified': True, 'opBonus': 1}, 'mg_nest': {'opBonus': 1}, 'arc_tower': {'opBonus': 1}, 'minefield': {'opBonus': 1}, 'artillery_battery': {'artillery': True}, 'command_post': {'supportOpBonus': 1}}, 'supply.siteRange': 3, 'supply.attrition': 5, 'supply.surrenderTurns': 5, 'supply.dropRadius': 3, 'warSupport.sharedSight': True, 'amenities.citizensPerAmenity': 4 if DEVELOPED else 2, 'warSupport.armsPetrusiteShare': 50, 'combat.raidDamage': 30, 'supply.siegeAttrition': SIEGE_ATTRITION, 'warSupport.holdBases': HOLD_BASES, 'warSupport.baseLost': BASE_LOST, 'warSupport.start': SUPPORT_START, 'warSupport.weariness': WEARINESS, 'warSupport.wearinessMax': WEARINESS_MAX, 'warSupport.homeLanding': HOME_LANDING,
-                                                             'raiders.units': [{'fromTurn': 0, 'unit': 'scout_sniper'}]}}, indent=2) + '\n')
+                                                             'raiders.units': [{'fromTurn': 0, 'unit': 'scout_sniper'}], 'housing': kwd.HOUSING}}, indent=2) + '\n')
     write('scenarios.json', 'scenarios', [
         {'id': 'balanced_war', 'nameKey': 'scenario.balanced_war.name', 'descriptionKey': 'scenario.balanced_war.text', 'default': True, 'presets': {}},
         {'id': 'invasion_of_vekta', 'nameKey': 'scenario.invasion_of_vekta.name', 'descriptionKey': 'scenario.invasion_of_vekta.text', 'presets': {'vekta': 'kw_vekta_invaded', 'halcyon': 'kw_halcyon_held'}},
@@ -438,7 +448,7 @@ def main():
         'dependsOn': ['killzone'], 'loadAfter': [], 'incompatibleWith': [], 'options': [],
         # Order matters: the ancient trees go first (cascading what needs them), then the war's own content.
         'files': ['tuning.json', 'sites.json', 'techs.json', 'civics.json', 'governments.json', 'policies.json', 'improvements.json', 'resources.json',
-                  'buildings.json', 'wonders.json', 'unitClasses.json', 'units.json', 'beliefs.json', 'victories.json', 'ai/weights.json', 'factions.json', 'leaders.json', 'cityNames.json',
+                  'districts.json', 'buildings.json', 'wonders.json', 'unitClasses.json', 'units.json', 'beliefs.json', 'victories.json', 'ai/weights.json', 'factions.json', 'leaders.json', 'cityNames.json',
                   'mapPresets.json', 'worlds.json', 'lanes.json', 'scenarios.json', 'text/en-GB.json', 'skin/skin.json'],
         'credits': 'Original Atlas content, MIT licence. Fan work: setting names belong to their owners; no text, art or code is taken from the games.',
     }

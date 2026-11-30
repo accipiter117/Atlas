@@ -15,6 +15,10 @@ def dump(name, ctype, entries):
     lines = ['{', f'  "contentType": "{ctype}",', '  "entries": [', ',\n'.join('    ' + json.dumps(e, ensure_ascii=False) for e in entries), '  ]', '}', '']
     open(W + name, 'w').write('\n'.join(lines))
 
+# Districts D5: where base-ancient keeps each building a Witcher unique replaces.
+BASE_HOME = {'university': 'campus', 'market': 'commercial_hub', 'barracks': 'encampment', 'arena': 'entertainment_complex',
+             'bank': 'commercial_hub', 'amphitheatre': 'theatre_square'}
+
 # ---------- Factions, leaders, unique units and buildings ----------
 # id, name, adjective, description, colours, start bias, trait (id, name, text, effects),
 # leader (id, name, trait id, trait name, trait text, effects, agenda id, name, text, likes, hates, personality, bias),
@@ -97,6 +101,47 @@ FACTIONS = [
 
 factions, leaders, units, buildings, cityNames = [], [], [], [], []
 factions.append({'op': 'remove', 'where': {'tags': {'has': 'historical'}}, 'cascade': True})
+# ---------- Districts D5 (docs/DISTRICTS.md 6.1): setting names and four unique districts ----------
+DISTRICT_NAMES = {
+    'campus': ('Academy quarter', 'Lecture halls and laboratories in the Oxenfurt manner.'),
+    'holy_site': ('Temple quarter', 'Shrines and temples of the city\'s faith.'),
+    'encampment': ('Garrison', 'Barracks, stables and a palisade. It can not sit next to the city centre.'),
+    'commercial_hub': ('Merchant quarter', 'Counting houses, warehouses and the guilds.'),
+    'harbour': ('Docks', 'Quays and shipwrights on the coast or a lake beside land.'),
+    'theatre_square': ('Playhouse quarter', 'Players, bards and the printers\' row.'),
+    'entertainment_complex': ('Fighting pits', 'Bare-knuckle bouts and the crowds that watch them.'),
+    'industrial_zone': ('Craft quarter', 'Smithies, tanneries and sawpits.'),
+    'government_plaza': ('Royal court', 'The crown\'s seat in the realm, once per kingdom.'),
+    'preserve': ('Sacred grove', 'Old trees left standing for the old powers.'),
+    'diplomatic_quarter': ('Embassy row', 'Envoys from every court, once per kingdom.'),
+}
+for did, (n, t) in DISTRICT_NAMES.items():
+    text[f'district.{did}.name'] = n
+    text[f'district.{did}.text'] = t
+# faction: (id, replaces, cost, requires, extra, name, text). Original designs; half the cost, each keeps its tech.
+UNIQUE_DISTRICTS = {
+    'skellige': ('longship_haven', 'harbour', 27, {'tech': 'celestial_navigation'},
+                 {'placement': {'water': True}, 'adjacency': [{'yield': 'gold', 'amount': 2, 'from': {'district': 'city_centre'}}, {'yield': 'gold', 'amount': 1, 'from': {'seaResource': True}},
+                  {'yield': 'production', 'amount': 1, 'from': {'seaResource': True}}, {'yield': 'gold', 'amount': 0.5, 'from': {'anyDistrict': True}}],
+                  'effects': [{'effect': 'costPercent', 'target': 'seaUnits', 'amount': -25}], 'greatPeople': {'admiral': 1}},
+                 'Longship haven', 'Skellige\'s Docks: half the cost; +1 production as well as +1 gold per sea resource next to it, and ships cost 25% less here.'),
+    'nilfgaard': ('legion_camp', 'encampment', 27, {'tech': 'bronze_working'},
+                  {'placement': {'notNextToCentre': True}, 'garrisonBonus': 8, 'shoots': True, 'yields': {'production': 1},
+                   'effects': [{'effect': 'costPercent', 'target': 'landUnits', 'amount': -10}], 'greatPeople': {'general': 1}},
+                  'Imperial legion camp', 'Nilfgaard\'s Garrison: half the cost, +1 production, units in it defend at +8, and land units cost 10% less here.'),
+    'kovir': ('banking_house', 'commercial_hub', 27, {'tech': 'currency'},
+              {'adjacency': [{'yield': 'gold', 'amount': 2, 'from': {'river': True}}, {'yield': 'gold', 'amount': 2, 'from': {'district': 'harbour'}},
+               {'yield': 'gold', 'amount': 1, 'from': {'improvement': 'mine'}}, {'yield': 'gold', 'amount': 0.5, 'from': {'anyDistrict': True}}], 'greatPeople': {'merchant': 1}},
+              'Banking house', 'Kovir\'s Merchant quarter: half the cost, and +1 gold for every mine next to it as well as the usual river and Docks bonuses.'),
+    'scoiatael': ('forest_refuge', 'preserve', 27, {'civic': 'mysticism'},
+                  {'garrisonBonus': 5, 'adjacency': [{'yield': 'culture', 'amount': 1, 'from': {'feature': 'forest'}}, {'yield': 'food', 'amount': 1, 'per': 2, 'from': {'feature': 'forest'}}]},
+                  'Forest refuge', 'The Scoia\'tael\'s Sacred grove: half the cost; +1 culture per wood next to it and +1 food per two, and units in it defend at +5.'),
+}
+districts = []
+for fid, (did, rep, cost, req, extra, n, t) in UNIQUE_DISTRICTS.items():
+    districts.append(OD([('id', did), ('nameKey', T(f'district.{did}.name', n)), ('descriptionKey', T(f'district.{did}.text', t)), ('era', 'ancient'),
+                         ('kind', 'specialty'), ('cost', cost), ('requires', {'faction': fid, **req}), ('replaces', rep), *extra.items(), ('icon', f'district.{did}')]))
+
 for f in FACTIONS:
     fid = f['id']
     tid, tname, ttext, tfx = f['trait']
@@ -106,7 +151,7 @@ for f in FACTIONS:
         ('descriptionKey', T(f'faction.{fid}.text', f['desc'])),
         ('colours', {'primary': f['colours'][0], 'secondary': f['colours'][1]}), ('leaders', [lid]), ('startBias', f['bias']),
         ('trait', OD([('id', tid), ('nameKey', T(f'trait.{tid}.name', tname)), ('descriptionKey', T(f'trait.{tid}.text', ttext)), ('effects', tfx)])),
-        ('uniqueUnits', [u['id']]), ('uniqueBuildings', [b['id']]), ('cityNames', f'w_{fid}'), ('tags', ['witcher'])]))
+        ('uniqueUnits', [u['id']]), ('uniqueBuildings', [b['id']]), *([('uniqueDistricts', [UNIQUE_DISTRICTS[fid][0]])] if fid in UNIQUE_DISTRICTS else []), ('cityNames', f'w_{fid}'), ('tags', ['witcher'])]))
     leaders.append(OD([('id', lid), ('faction', fid), ('nameKey', T(f'leader.{lid}.name', lname)),
         ('trait', OD([('id', ltid), ('nameKey', T(f'trait.{ltid}.name', ltname)), ('descriptionKey', T(f'trait.{ltid}.text', lttext)), ('effects', ltfx)])),
         ('agenda', OD([('id', aid), ('nameKey', T(f'agenda.{aid}.name', aname)), ('descriptionKey', T(f'agenda.{aid}.text', atext)), ('likes', likes), ('hates', hates), ('weight', 6)])),
@@ -127,6 +172,8 @@ for f in FACTIONS:
     if b.get('needs'): req['buildings'] = b['needs']
     be['requires'] = req
     be['replaces'] = b['replaces']
+    # Districts D5: a unique building lives where the building it replaces does.
+    if BASE_HOME.get(b['replaces']): be['district'] = BASE_HOME[b['replaces']]
     buildings.append(be)
     cityNames.append(OD([('id', f'w_{fid}'), ('names', f['cities'])]))
 
@@ -151,6 +198,7 @@ units.append({'op': 'change', 'id': 'scout', 'set': {'sprite': 'unit.scout_north
 cityNames.insert(0, {'op': 'remove', 'where': {'tags': {'has': 'historical'}}})
 
 dump('factions.json', 'factions', factions)
+dump('districts.json', 'districts', districts)
 dump('leaders.json', 'leaders', leaders)
 dump('units.json', 'units', units)
 dump('buildings.json', 'buildings', buildings)
@@ -242,7 +290,7 @@ open(W + 'text/en-GB.json', 'w').write(json.dumps(OD([('contentType', 'text'), (
 mod = OD([('id', 'witcher'), ('name', 'The Witcher: Northern Wars'), ('version', '1.0.0'), ('type', 'conversion'), ('engine', '>=0.1.0'),
     ('description', 'The Northern Kingdoms and the Empire instead of the ancient world: eight setting factions, the setting\'s faiths, monsters for raiders and witchers to hunt them.'),
     ('dependsOn', ['base-ancient']), ('loadAfter', []), ('incompatibleWith', []), ('options', []),
-    ('files', ['factions.json', 'leaders.json', 'units.json', 'buildings.json', 'cityNames.json', 'religions.json', 'events.json', 'tuning.json', 'text/en-GB.json', 'skin/skin.json']),
+    ('files', ['factions.json', 'leaders.json', 'units.json', 'districts.json', 'buildings.json', 'cityNames.json', 'religions.json', 'events.json', 'tuning.json', 'text/en-GB.json', 'skin/skin.json']),
     ('credits', 'Original Atlas content, MIT licence. Fan work: setting names belong to their owners; no text, art or code is taken from the books or games.')])
 open(W + 'mod.json', 'w').write(json.dumps(mod, indent=2, ensure_ascii=False) + '\n')
 print(len(factions) - 1, 'factions,', len(units), 'unit entries,', len(buildings), 'buildings,', len(rel) - 1, 'religions,', len(ev), 'events,', len(text), 'strings')

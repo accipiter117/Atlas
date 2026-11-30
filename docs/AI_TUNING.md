@@ -551,6 +551,24 @@ lever: a tie-break that does not reward sheer size, or goals worth uneven amount
 - Goal points per civ: Wei 5.8, Gojoseon 5.0, Wa 4.0, Xiongnu 3.0, Qi 2.8, Chu 2.4, Hann and Zhao 2.0, Qin 0.8, Yan 0.4.
 - Four paper faults, fixed in the goals (no AI change, no rerun): "win fifteen battles" was met in every game by Wei and the Xiongnu, so it is now thirty; Gojoseon's two trade routes (with an early bonus) were met every game, now three and no bonus; Yan's homeland goal also needed Liaodong, contested with Gojoseon from the start (England's fault in H6), so Liaodong is now its middle goal and the eastern steppe goal is gone; Qin's homeland asked for three quarters of Guanzhong, now most of it.
 
+### Districts D5 sanity run: the Extrasolar War (5 games, seeds 1000 to 1004)
+
+`node tools/sim.mjs --war --speed standard --games 5`, against the same 5 seeds on the rules
+before D5.
+
+| | Before D5 | After D5 |
+| --- | --- | --- |
+| Errors | 0 | 0 |
+| Side wins (0 to 1) | 4 to 1 | 4 to 1 |
+| Victory types | support 1, territory 2, time 2 | territory 1, time 4 |
+| Average length | 70 turns | 103 turns |
+| Landings per game | 12 | 22 |
+| Home world invaded | 0 of 5 | 1 of 5 |
+
+No errors and no change to the side split. Wars now run longer and more often reach the time
+limit, most likely because the computer spends production on its new districts; D7 (city plans
+and weights per goal) looks at this.
+
 ## Open problems
 
 - **Conquest wins 0%.** Every other range is met. Since ai-v12 conquest AIs take cities and

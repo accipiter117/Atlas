@@ -78,6 +78,31 @@
         "fromTurn": 0,
         "unit": "scout_sniper"
       }
-    ]
+    ],
+    "housing": {
+      "freshWater": 6,
+      "coastal": 5,
+      "dry": 4,
+      "aqueductFresh": 0,
+      "aqueductDry": 0,
+      "radius": 3,
+      "improvements": {
+        "farm": 0.5
+      },
+      "growth": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          -4,
+          0.25
+        ]
+      ]
+    }
   }
 }

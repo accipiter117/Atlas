@@ -21,6 +21,7 @@
 //   (the map preset places them), and there are no raiders.
 // - Maps come from mapPresets.json (fixed maps, built by buildPresetMap).
 
+import { grantStartBuildings } from './districts.js';
 import { neighbourCache } from './map.js';
 import { distance } from './borders.js';
 
@@ -131,7 +132,9 @@ export function setUpFrontline(state, ruleset, presetId, { foundCity, createUnit
     const { city } = foundCity(state, ruleset, owner, c.row * w + c.col);
     if (c.nameKey && ruleset.text?.[c.nameKey]) city.name = ruleset.text[c.nameKey];
     // K9: a base may start with buildings (a developed colony).
-    for (const b of c.buildings ?? []) if (ruleset.buildings?.[b] && !city.buildings.includes(b)) city.buildings.push(b);
+    // D5: through grantStartBuildings, so a base gets the districts its buildings need (and a
+    // starting Hydroponics bay, which is a district).
+    grantStartBuildings(state, ruleset, city, c.buildings, { keepHomeless: true });
     if (c.pop) { city.pop = c.pop; assignCitizens(state, ruleset, city); }
   }
   for (const u of p.units ?? []) {

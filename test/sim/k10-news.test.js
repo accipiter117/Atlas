@@ -23,7 +23,8 @@ test('an order\'s events and the turn\'s events say which world they happened on
   let s = game();
   let tagged = 0;
   let untagged = 0;
-  for (let i = 0; i < s.factions.length * 2; i += 1) {
+  // Enough rounds for a base to grow or finish something (none starts out starving since D5).
+  for (let i = 0; i < s.factions.length * 6 && !tagged; i += 1) {
     const r = applyCommand(s, { type: 'endTurn', faction: currentFactionId(s) }, rs);
     assert.ok(r.ok, r.error?.message);
     for (const e of r.events) if (['cityStarved', 'cityGrew', 'borderGrew', 'unitBuilt', 'buildingBuilt'].includes(e.type)) { if (e.world) tagged += 1; else untagged += 1; }

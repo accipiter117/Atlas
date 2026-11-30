@@ -375,6 +375,9 @@ Agreed with Matthew after a review of this plan against the code:
   the Encampment's garrison and shot, pillage and repair, the Acropolis and Oppidum as districts,
   the Pairidaeza as Persia's improvement, the theatres' wonders and uniques
   (tools/gen/theatre_districts.py), the Reference's Districts tab.
+- **D5 done**: the Witcher's names and four unique districts (tools/gen/witcher.py); the
+  Extrasolar War's nine districts, six uniques, housing and starting Hydroponics bays
+  (tools/gen/killzone_war_districts.py, used by tools/gen/killzone-war.py); The Front's names.
 
 ### Sources for D4
 

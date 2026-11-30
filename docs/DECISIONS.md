@@ -630,3 +630,37 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **The Encampment shoots once Masonry (walls) is known,** the same moment a city can.
 - **The theatre wonders and uniques come from one shared generator**
   (tools/gen/theatre_districts.py), so their placement rules sit side by side and stay consistent.
+
+## Districts D5: the Witcher's and the Extrasolar War's districts (Nov 2026)
+- **The Witcher renames, it does not rebuild:** base-ancient's districts and rules stay, with
+  setting names in its text. The Temple quarter's buildings do not yet take their names from the
+  city's faith; that is left for a later polish.
+- **The four Witcher uniques are original designs,** each half the cost and keeping its tech
+  (like Greece's and the Gauls', unlike Rome's and Carthage's): each leans on what the kingdom is
+  known for (Skellige's ships, Nilfgaard's legions, Kovir's mines and money, the Scoia'tael's woods).
+- **The Extrasolar War gets its own nine districts** because it replaced every ancient tech,
+  which took the ancient districts with it. Changes from the plan's table, for the war's rules:
+  - The district holding the logistics hub is called the **Supply yard**, so it is not confused
+    with the building.
+  - **Road junctions and strategic projects can't give adjacency** (roads and projects are not
+    things a district can stand next to), so the Supply yard counts supply depots and command
+    posts, and the Propaganda ministry counts the Command centre and Garrisons.
+  - **The war exchange, bunker complex, shipyard and orbital defence gun stay in the base centre:**
+    every base starts with an exchange, and stations' cramped maps must still build ships.
+  - **The Command centre has no buildings of its own** yet (war footing tiers are not a building).
+  - **The six uniques use effects the engine already has**, so a few are simpler than the plan:
+    Orlock Yards makes ships 20% cheaper rather than letting ships be built anywhere with
+    experience; the Combined arms depot makes vehicles and infantry cheaper rather than grouping
+    them; the Propaganda spire gives +2 propaganda, which is how war support grows; the Militia
+    barracks speeds war works everywhere for its faction, not just near the base; the Orbital
+    uplink gives each cruiser one more strike.
+- **Housing in the war sits higher than in the ancient world** (6, 5, 4 against 5, 3, 2) because
+  the war's bases start at size 4 to 6: they start at or a little under their housing, so they
+  grow slowly until they build a Hydroponics bay, logistics hub or med centre (+1 housing each).
+- **Starting bases get the districts their buildings need, but keep a building whose district
+  finds no room** (a new base owns only the ring round its centre, where a Garrison may not go),
+  so no faction loses a barracks it always had. Setup districts keep off farms and mines where
+  they can.
+- **Killzone: The Front** keeps the ancient districts (it renames the ancient techs rather than
+  replacing them) under war names.
+

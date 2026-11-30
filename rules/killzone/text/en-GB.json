@@ -124,6 +124,18 @@
     "kz.civic.humanism.name": "Civilian Relief",
     "kz.civic.diplomatic_service.name": "Ceasefire Envoys",
     "kz.civic.reformed_church.name": "Unified Creed",
-    "kz.civic.mercantilism.name": "War Profiteering"
+    "kz.civic.mercantilism.name": "War Profiteering",
+    "district.campus.name": "Research complex",
+    "district.holy_site.name": "Memorial quarter",
+    "district.encampment.name": "Garrison",
+    "district.commercial_hub.name": "Supply yard",
+    "district.harbour.name": "Naval yard",
+    "district.theatre_square.name": "Propaganda ministry",
+    "district.entertainment_complex.name": "Mess halls",
+    "district.industrial_zone.name": "Industrial sector",
+    "district.government_plaza.name": "Command centre",
+    "district.preserve.name": "Nature reserve",
+    "district.aqueduct.name": "Water plant",
+    "district.diplomatic_quarter.name": "Embassy compound"
   }
 }

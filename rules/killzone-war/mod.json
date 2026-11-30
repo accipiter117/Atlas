@@ -20,6 +20,7 @@
     "policies.json",
     "improvements.json",
     "resources.json",
+    "districts.json",
     "buildings.json",
     "wonders.json",
     "unitClasses.json",
