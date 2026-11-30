@@ -444,6 +444,8 @@ function toPreset(grid, config, m) {
   }
   const ids = [...new Set(m.region.filter(Boolean))].sort();
   const rPool = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  // Each region is one character in the rows: no more regions than characters (H6).
+  if (ids.length > rPool.length) throw new Error(`${ids.length} regions, but a map can label at most ${rPool.length}`);
   const rLegend = Object.fromEntries(ids.map((id, k) => [rPool[k], id]));
   const rOf = Object.fromEntries(ids.map((id, k) => [id, rPool[k]]));
   const rRows = [];

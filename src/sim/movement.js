@@ -9,24 +9,27 @@
 //   - entering a tile next to an enemy combat unit ends movement (zone of
 //     control), unless the unit's class has ignoresZoc
 //   - one combat unit and one civilian per tile; never into an enemy's tile
-//   - land units stay on land, ships on water, nobody enters impassable tiles
+//   - land units stay on land, ships on water, nobody enters impassable tiles; with
+//     tuning.embark (H6) land units may go to sea on shallow water, which ends their move
 // Paths are planned with A* over the tiles the faction has explored, and come
 // back as per-turn waypoints so the screen can show "2" where turn 2 ends.
 
 import { hexDistance } from '../core/hex.js';
 import { neighbourCache, tileHex } from './map.js';
-import { domainOf, slotOf, unitsAt, isEnemy, unitClass, maxMoves } from './units.js';
+import { domainOf, slotOf, unitsAt, isEnemy, unitClass, maxMoves, canEmbark } from './units.js';
 
 function terrainAt(state, ruleset, t) {
   return ruleset.terrain[state.map.terrainIds[state.map.terrain[t]]];
 }
 
 /** Can this kind of unit ever be on this tile (terrain and domain only)? */
-export function passable(state, ruleset, typeId, t) {
+export function passable(state, ruleset, typeId, t, factionId = null) {
   const terrain = terrainAt(state, ruleset, t);
   if (!terrain || terrain.impassable) return false;
   const domain = domainOf(ruleset, typeId);
-  return domain === 'sea' ? terrain.water === true : terrain.water !== true;
+  if (domain === 'sea') return terrain.water === true;
+  // H6: land units may go to sea on shallow water once their faction can embark (tuning.embark).
+  return terrain.water !== true || canEmbark(state, ruleset, factionId, t);
 }
 
 /** Movement points to enter tile `to` from neighbouring tile `from`, and whether it crosses a river. */
@@ -81,6 +84,10 @@ export function inEnemyZoc(state, ruleset, factionId, t, seen = null, occ = null
  * (not enough movement and not at full movement).
  */
 export function stepMoves(state, ruleset, unit, from, to, moves, full, seen = null, occ = null) {
+  // H6: going to sea, or coming ashore, takes the rest of the turn (finding and loading boats).
+  if (domainOf(ruleset, unit.type) === 'land' && Boolean(terrainAt(state, ruleset, from)?.water) !== Boolean(terrainAt(state, ruleset, to)?.water)) {
+    return moves > 0 ? 0 : null;
+  }
   const { cost, river } = enterCost(state, ruleset, from, to);
   const endsByRiver = river && (ruleset.tuning?.movement?.riverCrossingEndsMove ?? true);
   if (moves <= 0) return null;
@@ -170,7 +177,7 @@ export function findPath(state, ruleset, unit, target, { known = null, seen = nu
   if (target === start || target < 0 || target >= map.width * map.height) return null;
   if (known && !known(target)) return null;
   const occ = occupancy(state);
-  if (!passable(state, ruleset, unit.type, target) || !canStop(state, ruleset, unit, target, seen, occ) || !canPass(state, unit, target, seen, occ)) return null;
+  if (!passable(state, ruleset, unit.type, target, unit.faction) || !canStop(state, ruleset, unit, target, seen, occ) || !canPass(state, unit, target, seen, occ)) return null;
   const goal = tileHex(map, target);
   const h = (t) => hexDistance(tileHex(map, t), goal) * 0.5 / full;
   const best = new Map();
@@ -188,7 +195,7 @@ export function findPath(state, ruleset, unit, target, { known = null, seen = nu
     if (cur.tile === target) { found = cur; break; }
     expanded += 1;
     for (const j of nbs[cur.tile]) {
-      if (j < 0 || (known && !known(j)) || !passable(state, ruleset, unit.type, j) || !canPass(state, unit, j, seen, occ)) continue;
+      if (j < 0 || (known && !known(j)) || !passable(state, ruleset, unit.type, j, unit.faction) || !canPass(state, unit, j, seen, occ)) continue;
       let turn = cur.turn;
       let moves = cur.moves;
       let left = moves > 0 ? stepMoves(state, ruleset, unit, cur.tile, j, moves, full, seen, occ) : null;

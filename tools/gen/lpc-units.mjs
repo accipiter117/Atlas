@@ -34,7 +34,7 @@ const CACHE = join(ROOT, '.cache', 'lpc');
 const PORT = 4191;
 // --only <mod>: just that mod's sheets (no LPC fetch when it needs none; its own contact sheet).
 const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
-const MODS = ['base-ancient', 'witcher', 'killzone', 'killzone-war', 'theatre-ancient-med'].filter((m) => !ONLY || m === ONLY);
+const MODS = ['base-ancient', 'witcher', 'killzone', 'killzone-war', 'theatre-ancient-med', 'theatre-medieval-europe'].filter((m) => !ONLY || m === ONLY);
 // Licences in the order we prefer to use them (the most permissive first).
 const LICENCE_ORDER = ['CC0', 'OGA-BY 3.0', 'OGA-BY 4.0', 'CC-BY 4.0', 'CC-BY 3.0', 'CC-BY-SA 4.0', 'CC-BY-SA 3.0', 'GPL 3.0', 'GPL 2.0'];
 const ANIMS = ['walk', 'hurt', 'thrust', 'slash', 'shoot'];

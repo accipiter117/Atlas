@@ -1,0 +1,16 @@
+{
+  "contentType": "religions",
+  "entries": [
+    {"op": "remove", "id": "solar_way"},
+    {"op": "remove", "id": "starward_faith"},
+    {"op": "remove", "id": "grove_circle"},
+    {"op": "remove", "id": "flame_covenant"},
+    {"op": "remove", "id": "river_church"},
+    {"op": "remove", "id": "path_of_stone"},
+    {"op": "remove", "id": "sky_lodge"},
+    {"op": "remove", "id": "sea_communion"},
+    {"id": "catholic", "nameKey": "religion.catholic.name", "colour": "#e8c95a"},
+    {"id": "orthodox", "nameKey": "religion.orthodox.name", "colour": "#7a4fb5"},
+    {"id": "islam", "nameKey": "religion.islam.name", "colour": "#2e8b57"}
+  ]
+}

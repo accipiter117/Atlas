@@ -13,6 +13,7 @@
   "incompatibleWith": [],
   "options": [],
   "files": [
+    "tuning.json",
     "cityNames.json",
     "units.json",
     "ai/weights.json",

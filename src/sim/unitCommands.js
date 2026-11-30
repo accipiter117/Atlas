@@ -5,7 +5,7 @@
 import { findPath, stepMoves, canStop, passable } from './movement.js';
 import { updateVisibility, UNEXPLORED, VISIBLE } from './visibility.js';
 import { currentFactionId } from './queries.js';
-import { maxMoves, slotOf, unitsAt, isEnemy, promotionSum } from './units.js';
+import { maxMoves, slotOf, unitsAt, isEnemy, promotionSum, isEmbarked } from './units.js';
 import { sumHook } from './effects/index.js';
 import { improvementProblem, builderTargets, placeImprovement } from './improvements.js';
 import { assignCitizens } from './cities.js';
@@ -48,7 +48,7 @@ export function advanceUnit(state, ruleset, unit, target, events) {
   for (const next of plan.tiles) {
     const enemyThere = unitsAt(state, next).some((u) => isEnemy(state, unit.faction, u.faction))
       || Object.values(state.cities ?? {}).some((c) => c.tile === next && c.faction !== unit.faction);
-    if (enemyThere || !passable(state, ruleset, unit.type, next)) break;
+    if (enemyThere || !passable(state, ruleset, unit.type, next, unit.faction)) break;
     const left = stepMoves(state, ruleset, unit, unit.tile, next, unit.moves, full);
     if (left === null) break;
     unit.tile = next;
@@ -131,6 +131,8 @@ export const disband = {
 
 /** Hit points a unit regains this turn if it rested: by where it stands, plus healBonus effects. */
 export function healAmount(state, ruleset, unit) {
+  // H6: no healing at sea.
+  if (isEmbarked(state, ruleset, unit)) return 0;
   const h = ruleset.tuning?.healing ?? { neutral: 10, friendly: 15, city: 20 };
   const owner = state.owner?.[unit.tile];
   const city = owner ? state.cities[owner] : null;

@@ -111,6 +111,8 @@ econ = OD(base_ai['economy']['weights'])
 econ['wakeCivilians'] = 1
 os.makedirs(M + 'ai', exist_ok=True)
 dump('ai/weights.json', 'aiWeights', [OD(op='change', id='economy', set=OD(weights=econ))])
+# H6: armies can take to the sea (with Sailing), so the islands are no longer out of reach.
+open(M + 'tuning.json', 'w').write(json.dumps(OD(contentType='tuning', set={'embark': OD(tech='sailing', waters=['coast'], strength=8)}), indent=2) + '\n')
 
 # ---------- Leaders ----------
 L = []
@@ -248,7 +250,7 @@ open(M + 'text/en-GB.json', 'w').write(json.dumps(OD([('contentType', 'text'), (
 mod = OD(id='theatre-ancient-med', name='The Ancient Mediterranean, 600 BC', version='1.0.0', type='theatre', engine='>=0.1.0',
          description='Historical theatre: Rome, Carthage, Greece, Macedon, Persia, Egypt, the Gauls and the Scythians from 600 BC to 30 BC on the real Mediterranean, with eleven minor powers and three period goals for each civ.',
          dependsOn=['base-ancient', 'earth-maps'], loadAfter=[], incompatibleWith=[], options=[],
-         files=['cityNames.json', 'units.json', 'ai/weights.json', 'leaders.json', 'factions.json', 'minors.json', 'theatres.json', 'goals.json', 'victories.json', 'text/en-GB.json'] + (['skin/skin.json'] if os.path.exists(M + 'skin/skin.json') else []),
+         files=['tuning.json', 'cityNames.json', 'units.json', 'ai/weights.json', 'leaders.json', 'factions.json', 'minors.json', 'theatres.json', 'goals.json', 'victories.json', 'text/en-GB.json'] + (['skin/skin.json'] if os.path.exists(M + 'skin/skin.json') else []),
          credits='Original Atlas content, MIT licence. Map geography from Natural Earth (public domain). Unit and leader art composed from the Liberated Pixel Cup sprites (credits in each sprite descriptor) and drawn in code.')
 open(M + 'mod.json', 'w').write(json.dumps(mod, indent=2, ensure_ascii=False) + '\n')
 print('units', len(U), 'leaders', len(L), 'goals', len(G), 'minors', len(minors), 'text keys', len(text))

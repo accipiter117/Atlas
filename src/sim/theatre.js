@@ -120,3 +120,30 @@ export function hexesApart(map, a, b) {
   const y = tileHex(map, b);
   return (Math.abs(x.q - y.q) + Math.abs(x.r - y.r) + Math.abs(x.q + x.r - y.q - y.r)) / 2;
 }
+
+/**
+ * H6: faiths already founded on the start date (theatre.setup.religions): each with its founder
+ * (a civ or a minor power), holy city (by name), beliefs, and the peoples who follow it, whose
+ * cities start wholly of that faith. Run after the cities and minor powers are placed.
+ */
+export function setUpReligions(state, ruleset) {
+  const t = theatreOf(ruleset);
+  const list = t?.setup?.religions ?? [];
+  if (!list.length || !state.religion) return;
+  const who = (id) => state.factions.find((f) => f.civ === id || f.minor === id) ?? null;
+  for (const r of list) {
+    if (!ruleset.religions?.[r.religion]) continue;
+    const holy = Object.values(state.cities).find((c) => c.name === r.holyCity) ?? null;
+    if (!holy) continue;
+    // A founder nobody plays leaves the faith to whoever holds its holy city.
+    const founder = who(r.founder) ?? state.factions.find((f) => f.id === holy.faction) ?? null;
+    if (!founder) continue;
+    state.religion.religions[r.religion] = { id: r.religion, name: null, founder: founder.id, holyCity: holy.id, beliefs: (r.beliefs ?? []).filter((b) => ruleset.beliefs?.[b]), founded: 0 };
+    const followers = new Set((r.followers ?? []).map(who).filter(Boolean).map((f) => f.id));
+    followers.add(founder.id);
+    for (const c of Object.values(state.cities)) {
+      if (!followers.has(c.faction) && c.id !== holy.id) continue;
+      c.followers = { [r.religion]: c.pop };
+    }
+  }
+}

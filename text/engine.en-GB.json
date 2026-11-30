@@ -466,6 +466,7 @@
     "game.refused.noEnemy": "There is no enemy there.",
     "game.refused.outOfRange": "That city is out of reach.",
     "game.refused.notAdjacent": "Melee units must be next to their target.",
+    "game.refused.embarked": "Units at sea cannot attack: bring them ashore first.",
     "game.refused.cannotAttack": "This unit cannot attack.",
     "game.refused.cannotSee": "You cannot see that hex.",
     "game.refused.needsWalls": "A city needs walls to shoot.",

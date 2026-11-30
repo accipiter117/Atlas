@@ -1,0 +1,610 @@
+{
+  "id": "earth_europe",
+  "name": "Europe",
+  "text": "Ireland to Baghdad, Trondheim to Jerusalem: medieval Europe and the Near East at about 66 km a hex, from Natural Earth.",
+  "seed": 1066,
+  "kmPerHex": 66,
+  "lat0": 47,
+  "box": {
+    "west": -11.0,
+    "north": 64.0
+  },
+  "size": {
+    "width": 66,
+    "height": 64
+  },
+  "landShare": 0.5,
+  "climate": {
+    "bands": [
+      {
+        "minLat": 61,
+        "terrain": "tundra",
+        "forest": 0.35
+      },
+      {
+        "minLat": 55,
+        "terrain": "grassland",
+        "forest": 0.4
+      },
+      {
+        "minLat": 45,
+        "terrain": "grassland",
+        "forest": 0.3
+      },
+      {
+        "minLat": 39.5,
+        "terrain": "plains",
+        "coast": "grassland",
+        "coastWithin": 1,
+        "forest": 0.15
+      },
+      {
+        "minLat": 33,
+        "terrain": "plains",
+        "coast": "grassland",
+        "coastWithin": 1,
+        "forest": 0.05
+      },
+      {
+        "minLat": 29,
+        "terrain": "desert",
+        "coast": "plains",
+        "coastWithin": 1
+      },
+      {
+        "minLat": -90,
+        "terrain": "desert"
+      }
+    ]
+  },
+  "geography": {
+    "byClass": {
+      "Range/mtn": {
+        "mountain": 0.45,
+        "hills": 0.45
+      },
+      "Desert": {
+        "terrain": "desert",
+        "noForest": true
+      },
+      "Plateau": {
+        "hills": 0.35
+      },
+      "Delta": {
+        "terrain": "grassland",
+        "feature": "floodplain"
+      },
+      "Lowland": {
+        "terrain": "plains",
+        "noForest": true
+      }
+    },
+    "byName": {
+      "ALPS": {
+        "mountain": 0.6,
+        "hills": 0.35
+      },
+      "PYRENEES": {
+        "mountain": 0.6,
+        "hills": 0.35
+      },
+      "PENÍNSULA IBÉRICA": {
+        "hills": 0.25
+      },
+      "Massif Central": {
+        "hills": 0.5
+      },
+      "PONTIC STEPPE": {
+        "terrain": "plains",
+        "noForest": true
+      },
+      "Mesopotamia": {
+        "terrain": "plains",
+        "noForest": true
+      },
+      "ANATOLIA": {
+        "hills": 0.25
+      },
+      "NORTHERN EUROPEAN PLAIN": {
+        "noForest": false
+      },
+      "Alföld": {
+        "terrain": "plains",
+        "noForest": true
+      }
+    }
+  },
+  "rivers": {
+    "maxRank": 5,
+    "minEdges": 2,
+    "exclude": [
+      "Canal",
+      "Csatorna"
+    ],
+    "floodplain": {
+      "terrain": [
+        "desert",
+        "plains"
+      ],
+      "belowLat": 37
+    }
+  },
+  "straits": [
+    {
+      "name": "Dover",
+      "lat": 51.0,
+      "lon": 1.4,
+      "seas": [
+        [
+          50.6,
+          0.6
+        ],
+        [
+          51.4,
+          2.2
+        ]
+      ]
+    },
+    {
+      "name": "Oresund",
+      "lat": 55.9,
+      "lon": 12.7,
+      "seas": [
+        [
+          55.4,
+          12.8
+        ],
+        [
+          56.4,
+          12.4
+        ]
+      ]
+    },
+    {
+      "name": "Gibraltar",
+      "lat": 35.95,
+      "lon": -5.6,
+      "seas": [
+        [
+          36.0,
+          -8.5
+        ],
+        [
+          36.3,
+          -3.0
+        ]
+      ]
+    },
+    {
+      "name": "Messina",
+      "lat": 38.2,
+      "lon": 15.62,
+      "seas": [
+        [
+          38.8,
+          14.6
+        ],
+        [
+          37.6,
+          16.6
+        ]
+      ]
+    },
+    {
+      "name": "Dardanelles",
+      "lat": 40.2,
+      "lon": 26.4,
+      "seas": [
+        [
+          39.6,
+          25.4
+        ],
+        [
+          40.75,
+          27.9
+        ]
+      ]
+    },
+    {
+      "name": "Bosporus",
+      "lat": 41.12,
+      "lon": 29.06,
+      "seas": [
+        [
+          40.75,
+          27.9
+        ],
+        [
+          41.8,
+          30.2
+        ]
+      ]
+    },
+    {
+      "name": "Kerch",
+      "lat": 45.3,
+      "lon": 36.5,
+      "seas": [
+        [
+          44.6,
+          36.6
+        ],
+        [
+          45.9,
+          36.8
+        ]
+      ]
+    }
+  ],
+  "resources": {
+    "share": 0.1
+  },
+  "regions": [
+    {
+      "id": "anglia",
+      "name": "England",
+      "lat": 52.5,
+      "lon": -1.3
+    },
+    {
+      "id": "cambria",
+      "name": "Wales",
+      "lat": 52.3,
+      "lon": -3.7
+    },
+    {
+      "id": "scotia",
+      "name": "Scotland",
+      "lat": 56.8,
+      "lon": -4.2
+    },
+    {
+      "id": "insulae",
+      "name": "The Isles",
+      "lat": 58.6,
+      "lon": -5.0
+    },
+    {
+      "id": "hibernia",
+      "name": "Ireland",
+      "lat": 53.2,
+      "lon": -7.8
+    },
+    {
+      "id": "normannia",
+      "name": "Normandy",
+      "lat": 49.0,
+      "lon": 0.0
+    },
+    {
+      "id": "francia",
+      "name": "Francia",
+      "lat": 48.6,
+      "lon": 2.5
+    },
+    {
+      "id": "flandria",
+      "name": "Flanders",
+      "lat": 50.8,
+      "lon": 3.5
+    },
+    {
+      "id": "aquitania",
+      "name": "Aquitaine",
+      "lat": 45.0,
+      "lon": 0.0
+    },
+    {
+      "id": "burgundia",
+      "name": "Burgundy",
+      "lat": 46.8,
+      "lon": 4.8
+    },
+    {
+      "id": "provincia",
+      "name": "Provence",
+      "lat": 43.8,
+      "lon": 5.5
+    },
+    {
+      "id": "castella",
+      "name": "Castile",
+      "lat": 41.5,
+      "lon": -3.8
+    },
+    {
+      "id": "legio",
+      "name": "León and Galicia",
+      "lat": 42.5,
+      "lon": -6.8
+    },
+    {
+      "id": "lusitania",
+      "name": "Portugal",
+      "lat": 39.8,
+      "lon": -8.2
+    },
+    {
+      "id": "aragonia",
+      "name": "Aragon and Navarre",
+      "lat": 42.0,
+      "lon": -0.8
+    },
+    {
+      "id": "catalonia",
+      "name": "Catalonia",
+      "lat": 41.8,
+      "lon": 1.8
+    },
+    {
+      "id": "al_andalus",
+      "name": "Al-Andalus",
+      "lat": 37.6,
+      "lon": -4.5
+    },
+    {
+      "id": "saxonia",
+      "name": "Saxony",
+      "lat": 52.5,
+      "lon": 10.5
+    },
+    {
+      "id": "franconia",
+      "name": "Franconia",
+      "lat": 49.8,
+      "lon": 10.0
+    },
+    {
+      "id": "bavaria",
+      "name": "Bavaria",
+      "lat": 48.0,
+      "lon": 12.0
+    },
+    {
+      "id": "lotharingia",
+      "name": "Lotharingia",
+      "lat": 49.8,
+      "lon": 6.5
+    },
+    {
+      "id": "lombardia",
+      "name": "Lombardy",
+      "lat": 45.4,
+      "lon": 9.8
+    },
+    {
+      "id": "venetia",
+      "name": "Venetia",
+      "lat": 45.6,
+      "lon": 12.2
+    },
+    {
+      "id": "tuscia",
+      "name": "Tuscany",
+      "lat": 43.3,
+      "lon": 11.2
+    },
+    {
+      "id": "latium",
+      "name": "The Patrimony of Peter",
+      "lat": 42.0,
+      "lon": 12.6
+    },
+    {
+      "id": "apulia",
+      "name": "Apulia and Calabria",
+      "lat": 40.6,
+      "lon": 16.0
+    },
+    {
+      "id": "sicilia",
+      "name": "Sicily",
+      "lat": 37.5,
+      "lon": 14.2
+    },
+    {
+      "id": "sardinia",
+      "name": "Sardinia and Corsica",
+      "lat": 41.0,
+      "lon": 9.0
+    },
+    {
+      "id": "dania",
+      "name": "Denmark",
+      "lat": 55.8,
+      "lon": 9.8
+    },
+    {
+      "id": "norvegia",
+      "name": "Norway",
+      "lat": 60.5,
+      "lon": 9.0
+    },
+    {
+      "id": "suecia",
+      "name": "Sweden",
+      "lat": 59.5,
+      "lon": 15.0
+    },
+    {
+      "id": "bohemia",
+      "name": "Bohemia",
+      "lat": 49.8,
+      "lon": 15.0
+    },
+    {
+      "id": "polonia_maior",
+      "name": "Greater Poland",
+      "lat": 52.4,
+      "lon": 17.5
+    },
+    {
+      "id": "polonia_minor",
+      "name": "Lesser Poland",
+      "lat": 50.2,
+      "lon": 20.5
+    },
+    {
+      "id": "silesia",
+      "name": "Silesia",
+      "lat": 51.0,
+      "lon": 16.8
+    },
+    {
+      "id": "masovia",
+      "name": "Masovia",
+      "lat": 52.5,
+      "lon": 21.2
+    },
+    {
+      "id": "pomerania",
+      "name": "Pomerania",
+      "lat": 53.8,
+      "lon": 15.5
+    },
+    {
+      "id": "prussia",
+      "name": "Prussia",
+      "lat": 54.2,
+      "lon": 20.5
+    },
+    {
+      "id": "hungaria",
+      "name": "Hungary",
+      "lat": 47.2,
+      "lon": 19.5
+    },
+    {
+      "id": "transilvania",
+      "name": "Transylvania",
+      "lat": 46.5,
+      "lon": 24.0
+    },
+    {
+      "id": "croatia",
+      "name": "Croatia and Dalmatia",
+      "lat": 44.6,
+      "lon": 16.2
+    },
+    {
+      "id": "serbia",
+      "name": "Serbia",
+      "lat": 43.8,
+      "lon": 20.8
+    },
+    {
+      "id": "bulgaria",
+      "name": "Bulgaria",
+      "lat": 42.8,
+      "lon": 25.0
+    },
+    {
+      "id": "thracia",
+      "name": "Thrace",
+      "lat": 41.4,
+      "lon": 27.0
+    },
+    {
+      "id": "macedonia",
+      "name": "Macedonia",
+      "lat": 40.9,
+      "lon": 22.5
+    },
+    {
+      "id": "graecia",
+      "name": "Greece",
+      "lat": 38.6,
+      "lon": 22.5
+    },
+    {
+      "id": "rus_kiev",
+      "name": "Kievan Rus'",
+      "lat": 50.4,
+      "lon": 30.5
+    },
+    {
+      "id": "novgorod",
+      "name": "Novgorod",
+      "lat": 58.0,
+      "lon": 32.0
+    },
+    {
+      "id": "galicia_ruthenia",
+      "name": "Red Ruthenia",
+      "lat": 49.8,
+      "lon": 24.5
+    },
+    {
+      "id": "cumania",
+      "name": "The Pontic steppe",
+      "lat": 47.2,
+      "lon": 35.0
+    },
+    {
+      "id": "wallachia",
+      "name": "Wallachia and Moldavia",
+      "lat": 45.5,
+      "lon": 27.0
+    },
+    {
+      "id": "anatolia",
+      "name": "Western Anatolia",
+      "lat": 39.0,
+      "lon": 29.5
+    },
+    {
+      "id": "cappadocia",
+      "name": "Cappadocia",
+      "lat": 38.8,
+      "lon": 35.5
+    },
+    {
+      "id": "armenia",
+      "name": "Armenia",
+      "lat": 40.0,
+      "lon": 43.0
+    },
+    {
+      "id": "syria",
+      "name": "Syria",
+      "lat": 35.5,
+      "lon": 37.5
+    },
+    {
+      "id": "palaestina",
+      "name": "Palestine",
+      "lat": 32.0,
+      "lon": 35.2
+    },
+    {
+      "id": "mesopotamia",
+      "name": "Mesopotamia",
+      "lat": 34.0,
+      "lon": 43.5
+    },
+    {
+      "id": "aegyptus",
+      "name": "Egypt",
+      "lat": 30.8,
+      "lon": 30.8
+    },
+    {
+      "id": "livonia",
+      "name": "The Baltic lands",
+      "lat": 57.0,
+      "lon": 24.5
+    },
+    {
+      "id": "ifriqiya",
+      "name": "Ifriqiya",
+      "lat": 35.5,
+      "lon": 9.5
+    },
+    {
+      "id": "maghreb",
+      "name": "The Maghreb",
+      "lat": 33.5,
+      "lon": -5.0
+    }
+  ]
+}

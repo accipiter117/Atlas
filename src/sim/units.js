@@ -65,13 +65,32 @@ export function isEnemy(state, a, b) {
   return atWar(state, a, b);
 }
 
+/**
+ * H6: may this faction's land units go to sea on this tile? Only with tuning.embark
+ * ({ tech, waters, strength }): its waters (shallow coast, say), once the faction knows the tech.
+ */
+export function canEmbark(state, ruleset, factionId, tile) {
+  const e = ruleset.tuning?.embark;
+  if (!e || !factionId || !state.map) return false;
+  if (!(e.waters ?? []).includes(state.map.terrainIds[state.map.terrain[tile]])) return false;
+  if (!e.tech) return true;
+  const f = state.factions?.find((x) => x.id === factionId);
+  return (f?.research?.known ?? []).includes(e.tech);
+}
+
+/** H6: a land unit on a water tile is embarked (it cannot attack, defends weakly, does not heal). */
+export function isEmbarked(state, ruleset, unit) {
+  if (!state.map || domainOf(ruleset, unit.type) !== 'land') return false;
+  return ruleset.terrain[state.map.terrainIds[state.map.terrain[unit.tile]]]?.water === true;
+}
+
 /** Does a tile accept a unit of this type from this faction (terrain, domain, stacking)? */
 export function canStand(state, ruleset, typeId, factionId, tile, ignoreUnitId = null) {
   const map = state.map;
   const terrain = ruleset.terrain[map.terrainIds[map.terrain[tile]]];
   if (!terrain || terrain.impassable) return false;
   const domain = domainOf(ruleset, typeId);
-  if (domain === 'land' && terrain.water) return false;
+  if (domain === 'land' && terrain.water && !canEmbark(state, ruleset, factionId, tile)) return false;
   if (domain === 'sea' && !terrain.water) return false;
   if (domain === 'space') return false; // ships never stand on a world's map (K2)
   if (state.world && !theatreAllows(state, ruleset, typeId)) return false; // K3: no vehicles on a station

@@ -1,0 +1,16 @@
+{
+  "contentType": "cityNames",
+  "entries": [
+    {"id": "mede_england", "names": ["Canterbury", "Norwich", "Bristol", "Exeter", "Chester", "Durham", "Oxford", "Southampton", "Carlisle", "Calais", "Bordeaux", "Bayonne"], "tags": ["theatre"]},
+    {"id": "mede_france", "names": ["Tours", "Bourges", "Amiens", "Chartres", "Lyon", "Toulouse", "Bordeaux", "Poitiers", "Troyes", "Arras", "Caen", "Marseille"], "tags": ["theatre"]},
+    {"id": "mede_hre", "names": ["Mainz", "Trier", "Aachen", "Magdeburg", "Regensburg", "Augsburg", "Nuremberg", "Frankfurt", "Lübeck", "Hamburg", "Vienna", "Bremen"], "tags": ["theatre"]},
+    {"id": "mede_byzantium", "names": ["Adrianople", "Trebizond", "Smyrna", "Ephesus", "Philadelphia", "Dyrrachium", "Corinth", "Athens", "Attaleia", "Sinope", "Caesarea", "Iconium"], "tags": ["theatre"]},
+    {"id": "mede_norway", "names": ["Bergen", "Stavanger", "Hamar", "Tønsberg", "Kirkjubøur", "Reykjavík", "Lerwick", "Stornoway", "Kaupang", "Sarpsborg", "Skien", "Bodø"], "tags": ["theatre"]},
+    {"id": "mede_scotland", "names": ["Perth", "Dunfermline", "St Andrews", "Aberdeen", "Stirling", "Inverness", "Dundee", "Glasgow", "Elgin", "Roxburgh", "Berwick", "Ayr"], "tags": ["theatre"]},
+    {"id": "mede_castile", "names": ["Ávila", "Segovia", "Salamanca", "Valladolid", "Oviedo", "Lugo", "Soria", "Toledo", "Cuenca", "Córdoba", "Jaén", "Murcia"], "tags": ["theatre"]},
+    {"id": "mede_hungary", "names": ["Veszprém", "Győr", "Buda", "Eger", "Nitra", "Kolozsvár", "Szeged", "Zagreb", "Pozsony", "Várad", "Temesvár", "Kassa"], "tags": ["theatre"]},
+    {"id": "mede_rus", "names": ["Pereyaslavl", "Smolensk", "Rostov", "Suzdal", "Vladimir", "Galich", "Turov", "Pskov", "Ryazan", "Murom", "Vladimir-Volynsky", "Tmutarakan"], "tags": ["theatre"]},
+    {"id": "mede_seljuks", "names": ["Rayy", "Tabriz", "Erzurum", "Konya", "Kayseri", "Sivas", "Malatya", "Aleppo", "Damascus", "Edessa", "Diyarbakır", "Ahlat"], "tags": ["theatre"]},
+    {"id": "mede_poland", "names": ["Poznań", "Płock", "Sandomierz", "Łęczyca", "Kalisz", "Lublin", "Opole", "Gdańsk", "Toruń", "Lwów", "Przemyśl", "Wiślica"], "tags": ["theatre"]}
+  ]
+}

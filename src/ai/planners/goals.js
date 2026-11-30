@@ -10,7 +10,7 @@
 
 import { weightsOf } from '../evaluate.js';
 
-const typeOf = (cond) => Object.keys(cond).find((k) => ['holdRegion', 'holdRegions', 'holdCity', 'civGone', 'warWon', 'tradeRoutes', 'wonderBuilt', 'citiesFounded', 'roadLink', 'goldAtEnd', 'battlesWon', 'plunder', 'neverLost', 'cities', 'anyOf', 'allOf'].includes(k));
+const typeOf = (cond) => Object.keys(cond).find((k) => ['holdRegion', 'holdRegions', 'holdCity', 'tradeRouteTo', 'civGone', 'warWon', 'tradeRoutes', 'wonderBuilt', 'citiesFounded', 'roadLink', 'goldAtEnd', 'battlesWon', 'plunder', 'neverLost', 'cities', 'anyOf', 'allOf'].includes(k));
 
 /** The plan from the view's own goals (empty when there are none). */
 export function goalPlan(view, ruleset) {
@@ -39,7 +39,7 @@ export function goalPlan(view, ruleset) {
       if (civ) plan.rivals.add(civ);
     }
     if (type === 'civGone' || type === 'warWon') plan.rivals.add(cond[type]);
-    if (type === 'tradeRoutes') plan.traders += w.extraTraders ?? 0;
+    if (type === 'tradeRoutes' || type === 'tradeRouteTo') plan.traders += w.extraTraders ?? 0;
     if (type === 'wonderBuilt') up('wonder');
     if (type === 'citiesFounded' || type === 'cities') up('settle');
     if (type === 'goldAtEnd') up('gold');

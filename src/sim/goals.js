@@ -13,6 +13,7 @@
 //   civGone     { civGone: "carthage" }                   that civ was in the game and no longer exists
 //   warWon      { warWon: "persia" }                      a war against that civ ended with you ahead (or with it gone)
 //   tradeRoutes { tradeRoutes: 4 } or { tradeRoutes: "most" }
+//   tradeRouteTo { tradeRouteTo: "Constantinople" }    a trade route of yours to that city (H6)
 //   wonderBuilt { wonderBuilt: 3 } or { wonderBuilt: "pyramids" }
 //   citiesFounded { citiesFounded: 6, coastal: true }     new cities founded since the start
 //   roadLink    { roadLink: ["Persepolis", "Sardis"] } or { roadLink: { from: "capital", toRegion: "asia" } }
@@ -30,7 +31,7 @@ import { pairKey } from './diplomacy.js';
 import { neighbourCache } from './map.js';
 import { scoreOf } from './score.js';
 
-export const CONDITIONS = Object.freeze(['holdRegion', 'holdRegions', 'holdCity', 'civGone', 'warWon', 'tradeRoutes', 'wonderBuilt', 'citiesFounded', 'roadLink', 'goldAtEnd', 'battlesWon', 'plunder', 'neverLost', 'cities', 'anyOf', 'allOf']);
+export const CONDITIONS = Object.freeze(['holdRegion', 'holdRegions', 'holdCity', 'tradeRouteTo', 'civGone', 'warWon', 'tradeRoutes', 'wonderBuilt', 'citiesFounded', 'roadLink', 'goldAtEnd', 'battlesWon', 'plunder', 'neverLost', 'cities', 'anyOf', 'allOf']);
 
 const typeOf = (cond) => CONDITIONS.find((k) => k in cond) ?? null;
 
@@ -180,6 +181,11 @@ export function conditionProgress(state, ruleset, f, cond, { end = false } = {})
       const count = (x) => (state.trade?.routes ?? []).filter((r) => r.faction === x).length;
       if (cond.tradeRoutes === 'most') return { met: end && most(state, f, count), value: count(f), target: null };
       return n(count(f), cond.tradeRoutes);
+    }
+    case 'tradeRouteTo': {
+      // H6: a trade route of yours running to the city of that name (whoever holds it).
+      const has = (state.trade?.routes ?? []).some((r) => r.faction === f && state.cities?.[r.dest]?.name === cond.tradeRouteTo);
+      return { met: has, value: has ? 1 : 0, target: 1 };
     }
     case 'wonderBuilt': {
       if (typeof cond.wonderBuilt === 'string') { const has = s.wonders.includes(cond.wonderBuilt); return { met: has, value: has ? 1 : 0, target: 1 }; }

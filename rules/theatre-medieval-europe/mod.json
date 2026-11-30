@@ -1,0 +1,31 @@
+{
+  "id": "theatre-medieval-europe",
+  "name": "Medieval Europe, 1066",
+  "version": "1.0.0",
+  "type": "theatre",
+  "engine": ">=0.1.0",
+  "description": "Historical theatre: eleven powers of medieval Europe as they stood in 1066, with their cities, armies, faiths and wars, among eleven minor powers, to 1453. Armies can embark, and the religious victory is on.",
+  "dependsOn": [
+    "base-ancient",
+    "earth-maps"
+  ],
+  "loadAfter": [],
+  "incompatibleWith": [],
+  "options": [],
+  "files": [
+    "tuning.json",
+    "cityNames.json",
+    "religions.json",
+    "units.json",
+    "ai/weights.json",
+    "leaders.json",
+    "factions.json",
+    "minors.json",
+    "theatres.json",
+    "goals.json",
+    "victories.json",
+    "text/en-GB.json",
+    "skin/skin.json"
+  ],
+  "credits": "Original Atlas content, MIT licence. Map geography from Natural Earth (public domain). Unit and leader art composed from the Liberated Pixel Cup sprites (credits in each sprite descriptor) and drawn in code."
+}

@@ -170,6 +170,9 @@ export const theatres = entryType('theatres', {
     techs: map(str(), list(str())),
     wars: list(list(str())),
     alliances: list(list(str())),
+    // H6: faiths founded before the start: founder (a civ or minor power), holy city by name,
+    // beliefs, and the civs and minor powers whose cities follow it.
+    religions: list(obj({ religion: req(ref('religions')), founder: req(str()), holyCity: req(str()), beliefs: list(str()), followers: list(str()) })),
   }),
   // Domination: hold this share of the map's named regions for this many turns (H2).
   domination: obj({ regionShare: num(0.1, 1), turns: int(1, 100) }),

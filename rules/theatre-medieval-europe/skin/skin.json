@@ -1,0 +1,139 @@
+{
+  "contentType": "skin",
+  "values": {
+    "art": {
+      "leader.alexios": {
+        "sheet": "assets/sprites/medieval-europe/leader.alexios.json"
+      },
+      "leader.alfonso_vi": {
+        "sheet": "assets/sprites/medieval-europe/leader.alfonso_vi.json"
+      },
+      "leader.alp_arslan": {
+        "sheet": "assets/sprites/medieval-europe/leader.alp_arslan.json"
+      },
+      "leader.barbarossa": {
+        "sheet": "assets/sprites/medieval-europe/leader.barbarossa.json"
+      },
+      "leader.casimir": {
+        "sheet": "assets/sprites/medieval-europe/leader.casimir.json"
+      },
+      "leader.harald": {
+        "sheet": "assets/sprites/medieval-europe/leader.harald.json"
+      },
+      "leader.ladislaus": {
+        "sheet": "assets/sprites/medieval-europe/leader.ladislaus.json"
+      },
+      "leader.philip_augustus": {
+        "sheet": "assets/sprites/medieval-europe/leader.philip_augustus.json"
+      },
+      "leader.robert_bruce": {
+        "sheet": "assets/sprites/medieval-europe/leader.robert_bruce.json"
+      },
+      "leader.vladimir_monomakh": {
+        "sheet": "assets/sprites/medieval-europe/leader.vladimir_monomakh.json"
+      },
+      "leader.william": {
+        "sheet": "assets/sprites/medieval-europe/leader.william.json"
+      },
+      "unit.black_army": {
+        "sheet": "assets/sprites/medieval-europe/black_army.json"
+      },
+      "unit.black_hoods": {
+        "sheet": "assets/sprites/medieval-europe/black_hoods.json"
+      },
+      "unit.border_reiver": {
+        "sheet": "assets/sprites/medieval-europe/border_reiver.json"
+      },
+      "unit.chevalier": {
+        "sheet": "assets/sprites/medieval-europe/chevalier.json"
+      },
+      "unit.concejo_militia": {
+        "sheet": "assets/sprites/medieval-europe/concejo_militia.json"
+      },
+      "unit.dromon": {
+        "sheet": "assets/sprites/medieval-europe/dromon.json"
+      },
+      "unit.druzhina": {
+        "sheet": "assets/sprites/medieval-europe/druzhina.json"
+      },
+      "unit.galloglass": {
+        "sheet": "assets/sprites/medieval-europe/galloglass.json"
+      },
+      "unit.ghulam": {
+        "sheet": "assets/sprites/medieval-europe/ghulam.json"
+      },
+      "unit.hanseatic_cog": {
+        "sheet": "assets/sprites/medieval-europe/hanseatic_cog.json"
+      },
+      "unit.hirdman": {
+        "sheet": "assets/sprites/medieval-europe/hirdman.json"
+      },
+      "unit.hobelar": {
+        "sheet": "assets/sprites/medieval-europe/hobelar.json"
+      },
+      "unit.huscarl": {
+        "sheet": "assets/sprites/medieval-europe/huscarl.json"
+      },
+      "unit.hussar": {
+        "sheet": "assets/sprites/medieval-europe/hussar.json"
+      },
+      "unit.imperial_knight": {
+        "sheet": "assets/sprites/medieval-europe/imperial_knight.json"
+      },
+      "unit.jinete": {
+        "sheet": "assets/sprites/medieval-europe/jinete.json"
+      },
+      "unit.kataphraktos": {
+        "sheet": "assets/sprites/medieval-europe/kataphraktos.json"
+      },
+      "unit.knight_of_santiago": {
+        "sheet": "assets/sprites/medieval-europe/knight_of_santiago.json"
+      },
+      "unit.leidang": {
+        "sheet": "assets/sprites/medieval-europe/leidang.json"
+      },
+      "unit.lithuanian_horse": {
+        "sheet": "assets/sprites/medieval-europe/lithuanian_horse.json"
+      },
+      "unit.longbowman": {
+        "sheet": "assets/sprites/medieval-europe/longbowman.json"
+      },
+      "unit.longship": {
+        "sheet": "assets/sprites/medieval-europe/longship.json"
+      },
+      "unit.magyar_horse_archer": {
+        "sheet": "assets/sprites/medieval-europe/magyar_horse_archer.json"
+      },
+      "unit.naffatun": {
+        "sheet": "assets/sprites/medieval-europe/naffatun.json"
+      },
+      "unit.pavise_crossbowman": {
+        "sheet": "assets/sprites/medieval-europe/pavise_crossbowman.json"
+      },
+      "unit.polish_knight": {
+        "sheet": "assets/sprites/medieval-europe/polish_knight.json"
+      },
+      "unit.royal_trebuchet": {
+        "sheet": "assets/sprites/medieval-europe/royal_trebuchet.json"
+      },
+      "unit.schiltron": {
+        "sheet": "assets/sprites/medieval-europe/schiltron.json"
+      },
+      "unit.sergeant": {
+        "sheet": "assets/sprites/medieval-europe/sergeant.json"
+      },
+      "unit.teutonic_knight": {
+        "sheet": "assets/sprites/medieval-europe/teutonic_knight.json"
+      },
+      "unit.turkmen_raider": {
+        "sheet": "assets/sprites/medieval-europe/turkmen_raider.json"
+      },
+      "unit.ushkuinik": {
+        "sheet": "assets/sprites/medieval-europe/ushkuinik.json"
+      },
+      "unit.varangian_guard": {
+        "sheet": "assets/sprites/medieval-europe/varangian_guard.json"
+      }
+    }
+  }
+}

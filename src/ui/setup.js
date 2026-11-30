@@ -137,6 +137,8 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   if (theatre) {
     if (cfg.faction && !roster.includes(cfg.faction)) cfg.faction = null;
     if (cfg.ais > roster.length - 1) { cfg.ais = roster.length - 1; cfg.aiFactions = cfg.aiFactions.slice(0, cfg.ais); }
+    // H6: a theatre just chosen plays its whole roster (the player can still take some out).
+    if (cfg.fillRoster) { cfg.ais = Math.min(limit?.maxAis ?? roster.length - 1, roster.length - 1); cfg.fillRoster = false; }
   }
   const year = (y) => (y < 0 ? tt('date.bc', { year: -y }) : tt('date.ad', { year: y }));
   // K8: the ways to win follow the rules on offer (all of them ticked) until the player ticks or
@@ -207,7 +209,7 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
     row(tt('setup.ruleset'), select('ruleset', 'base-ancient', [{ value: 'base-ancient', label: tt('setup.baseAncient') }], () => {}, { disabled: true })),
     theatres.length ? row(tt('setup.theatre'), el(doc, 'select', { name: 'theatre', onchange: (e) => {
       cfg.theatre = e.target.value || null;
-      if (cfg.theatre) cfg.conversion = 'none';
+      if (cfg.theatre) { cfg.conversion = 'none'; cfg.fillRoster = true; }
       cfg.faction = null;
       cfg.aiFactions = [];
       cfg.victoriesPicked = false;

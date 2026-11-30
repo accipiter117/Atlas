@@ -9,7 +9,7 @@ import { hashValue } from '../core/hash.js';
 import { clone, deepFreeze } from '../core/clone.js';
 import { generateMap, startsOnMap } from './mapgen.js';
 import { tileHex } from './map.js';
-import { theatreOf, rosterOf, orderStarts, setUpHistory } from './theatre.js';
+import { theatreOf, rosterOf, orderStarts, setUpHistory, setUpReligions } from './theatre.js';
 import { minorFactions, emptyMinors, placeMinors } from './minors.js';
 import { placeStartingUnits, createUnit } from './units.js';
 import { frontlineOn, buildPresetMap, setUpFrontline, sideOf } from './frontline.js';
@@ -192,6 +192,8 @@ function buildWorld(state, ruleset, setup, factions, { preset = null, worldMap =
   }
   // H3: the minor powers, already settled.
   if (state.minors) placeMinors(state, ruleset, { foundCity, createUnit, assignCitizens });
+  // H6: faiths founded before the start date, and who follows them.
+  if (theatre) setUpReligions(state, ruleset);
   updateAllVisibility(state, ruleset);
   // A front-line war is fought on a known map: both sides start with every tile explored.
   if (preset && state.fog) for (const fog of Object.values(state.fog)) for (let i = 0; i < fog.length; i += 1) if (fog[i] < EXPLORED) fog[i] = EXPLORED;

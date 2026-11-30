@@ -1,5 +1,19 @@
 # Changelog
 
+## Historical theatres H6: Medieval Europe, 1066
+
+What you can try (on your laptop, no Developer mode needed):
+- **New game, Rules tab, Historical theatre: "Medieval Europe, 1066".** Eleven powers start as they stood in the year of Stamford Bridge and Hastings, with their real cities, borders, armies, faiths, wars and alliances, and the game runs to 1453 (130 turns, Medieval and Renaissance eras). Choosing the theatre now fills in its whole roster of rivals.
+- **The roster:** England (William the Conqueror, who also holds Normandy), France (Philip Augustus), the Holy Roman Empire (Frederick Barbarossa), Byzantium (Alexios I Komnenos), Norway (Harald Hardrada), Scotland (Robert the Bruce), Castile and León (Alfonso VI), Hungary (Ladislaus I), Kievan Rus' (Vladimir Monomakh), the Seljuk Turks (Alp Arslan) and Poland (Casimir the Great), each with three unique units with their own sprites, a trait and three period goals.
+- **Start as Scotland** with Scone, Edinburgh and Dumbarton, England to the south and Norway's earls in Orkney.
+- **Armies can take to the sea.** Move a land unit onto shallow coast to embark: boarding or landing takes the rest of the turn, at sea it cannot attack, and it defends weakly, so keep warships near. Norway and England start at war, as do the Seljuks and Byzantium.
+- **Three faiths founded before 1066:** the Latin Church (holy city Rome, held by the Papal States), the Orthodox Church (Constantinople) and Islam (Jerusalem, held by the Fatimids). The religious victory is on: a long shot for Byzantium or the Seljuks.
+- **Eleven minor powers:** Venice, Genoa, the Papal States, the Normans of Apulia, Aragon, the Taifas of al-Andalus, Bohemia, the Pomeranians, the Irish and Welsh kingdoms and Fatimid Jerusalem.
+- **A new map of Europe** from Ireland to Baghdad and Trondheim to Jerusalem, with 61 named regions.
+- **The Ancient Mediterranean** gets armies at sea too (with Sailing), so Sicily, Sardinia, Crete and Cyprus can now be reached.
+- **Checked against history** (docs/theatres/medieval-europe-sources.md), and balanced on paper (docs/DECISIONS.md): each civ has a homeland goal it can reach, a middle goal and a hard one, and the biggest starting powers have the hardest goals.
+- Tests: test/sim/embark.test.js, test/sim/theatre-medieval-europe.test.js, the new goal kind in test/sim/goals.test.js and test/smoke/medieval-europe.spec.js; screenshots in docs/shots/H6.
+
 ## Historical theatres H5: the Ancient Mediterranean
 
 What you can try (on your laptop, no Developer mode needed):

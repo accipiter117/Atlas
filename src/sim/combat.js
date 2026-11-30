@@ -18,7 +18,7 @@ import { supplyModifiers, workAt } from './war.js';
 import { sideOf } from './frontline.js';
 import { neighbourCache } from './map.js';
 import { distance } from './borders.js';
-import { unitsAt, slotOf, isEnemy, unitDef } from './units.js';
+import { unitsAt, slotOf, isEnemy, unitDef, isEmbarked } from './units.js';
 import { buildingDef } from './effects/index.js';
 import { random } from '../core/rng.js';
 import { knows } from './progression.js';
@@ -125,6 +125,13 @@ function unitEntry(ruleset, u) {
   };
 }
 
+/** H6: a defender's entry; an embarked land unit defends at tuning.embark.strength, shooting nothing. */
+function defenderEntry(state, ruleset, u) {
+  const e = unitEntry(ruleset, u);
+  if (isEmbarked(state, ruleset, u)) { e.strength = ruleset.tuning?.embark?.strength ?? e.strength; e.rangedStrength = 0; e.embarked = true; }
+  return e;
+}
+
 function groundOf(state, ruleset, tile) {
   const map = state.map;
   // K6: war works on the ground (which work, whose side), so a battle module can build them.
@@ -149,6 +156,8 @@ export function attackProblem(state, ruleset, unit, target, seen = null) {
   const kind = combatKind(ruleset, unit);
   if (kind === 'none') return 'cannotAttack';
   if (unit.moves <= 0) return 'noMoves';
+  // H6: a land unit at sea cannot attack (it has to come ashore first).
+  if (isEmbarked(state, ruleset, unit)) return 'embarked';
   if (target < 0 || target >= state.map.width * state.map.height) return 'badTarget';
   const reach = kind === 'ranged' ? rangeOf(ruleset, unit) : 1;
   const dist = distance(state.map, unit.tile, target);
@@ -199,7 +208,7 @@ export function buildSpec(state, ruleset, unit, target) {
   if (hostileCity) {
     defenderSide = {
       faction: hostileCity.faction, civ: state.factions.find((f) => f.id === hostileCity.faction)?.civ ?? null, human: state.factions.find((f) => f.id === hostileCity.faction)?.kind === 'human',
-      units: defender ? [unitEntry(ruleset, defender)] : [],
+      units: defender ? [defenderEntry(state, ruleset, defender)] : [],
       city: { ref: hostileCity.id, name: hostileCity.name, strength: cityStrength(state, ruleset, hostileCity), hp: hostileCity.hp ?? cityMaxHp(ruleset, hostileCity), walls: cityHasWalls(ruleset, hostileCity) },
     };
     aMods.push(...combatBonuses(ruleset, unit, { role: 'attacker', opponent: { isCity: true } }));
@@ -208,7 +217,7 @@ export function buildSpec(state, ruleset, unit, target) {
     const hd = state.world ? ruleset.worlds?.[state.world]?.theatre?.homeDefence : null;
     if (hd && sideOf(state, ruleset, hostileCity.faction) === hd.side) dMods.push({ source: 'homeDefence', amount: hd.amount });
   } else {
-    defenderSide = { faction: defender.faction, civ: state.factions.find((f) => f.id === defender.faction)?.civ ?? null, human: state.factions.find((f) => f.id === defender.faction)?.kind === 'human', units: [unitEntry(ruleset, defender)], city: null };
+    defenderSide = { faction: defender.faction, civ: state.factions.find((f) => f.id === defender.faction)?.civ ?? null, human: state.factions.find((f) => f.id === defender.faction)?.kind === 'human', units: [defenderEntry(state, ruleset, defender)], city: null };
     dMods.push(...terrainModifiers(state, ruleset, target));
     if (defender.activity === 'fortify' && defender.fortifiedTurns >= (t.fortifyTurns ?? 2)) dMods.push({ source: 'fortified', amount: t.fortifyBonus ?? 4 });
     dMods.push(...wounded(defender, t), ...supplyModifiers(ruleset, defender));
@@ -254,7 +263,7 @@ export function buildCitySpec(state, ruleset, city, target) {
   return {
     battleId: `t${state.turn}-b${(state.battleCount ?? 0) + 1}`, seed: 0, turn: state.turn, kind: 'cityRanged',
     attacker: { faction: city.faction, human: state.factions.find((f) => f.id === city.faction)?.kind === 'human', units: [{ ref: CITY_REF, type: 'city', class: 'city', strength, rangedStrength: strength, hp: 100, xp: 0, promotions: [], tags: [], sprite: 'city' }], support: [], city: city.id },
-    defender: { faction: defender.faction, human: state.factions.find((f) => f.id === defender.faction)?.kind === 'human', units: [unitEntry(ruleset, defender)], city: null },
+    defender: { faction: defender.faction, human: state.factions.find((f) => f.id === defender.faction)?.kind === 'human', units: [defenderEntry(state, ruleset, defender)], city: null },
     ground: { ...groundOf(state, ruleset, target), riverCrossing: false },
     modifiers: { attacker: [], defender: dMods },
     tuning: { ...battle, xpAttack: 0, xpDefence: ruleset.tuning?.experience?.perDefence ?? 3 },

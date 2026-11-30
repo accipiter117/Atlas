@@ -1,0 +1,453 @@
+{
+ "england": [
+  {
+   "name": "Winchester",
+   "col": 10,
+   "row": 25,
+   "size": 4,
+   "capital": true,
+   "region": "anglia"
+  },
+  {
+   "name": "London",
+   "col": 12,
+   "row": 24,
+   "size": 5,
+   "region": "anglia"
+  },
+  {
+   "name": "York",
+   "col": 10,
+   "row": 19,
+   "size": 4,
+   "region": "anglia"
+  },
+  {
+   "name": "Lincoln",
+   "col": 12,
+   "row": 20,
+   "size": 3,
+   "region": "anglia"
+  },
+  {
+   "name": "Rouen",
+   "col": 13,
+   "row": 28,
+   "size": 4,
+   "region": "normannia"
+  }
+ ],
+ "france": [
+  {
+   "name": "Paris",
+   "col": 14,
+   "row": 29,
+   "size": 4,
+   "capital": true,
+   "region": "francia"
+  },
+  {
+   "name": "Orléans",
+   "col": 14,
+   "row": 31,
+   "size": 3,
+   "region": "francia"
+  },
+  {
+   "name": "Reims",
+   "col": 17,
+   "row": 28,
+   "size": 3,
+   "region": "francia"
+  }
+ ],
+ "hre": [
+  {
+   "name": "Goslar",
+   "col": 24,
+   "row": 22,
+   "size": 3,
+   "capital": true,
+   "region": "saxonia"
+  },
+  {
+   "name": "Cologne",
+   "col": 20,
+   "row": 25,
+   "size": 5,
+   "region": "lotharingia"
+  },
+  {
+   "name": "Speyer",
+   "col": 22,
+   "row": 28,
+   "size": 3,
+   "region": "franconia"
+  },
+  {
+   "name": "Milan",
+   "col": 22,
+   "row": 35,
+   "size": 5,
+   "region": "lombardia"
+  }
+ ],
+ "byzantium": [
+  {
+   "name": "Constantinople",
+   "col": 44,
+   "row": 43,
+   "size": 8,
+   "capital": true,
+   "region": "thracia"
+  },
+  {
+   "name": "Thessaloniki",
+   "col": 38,
+   "row": 45,
+   "size": 5,
+   "region": "macedonia"
+  },
+  {
+   "name": "Nicaea",
+   "col": 46,
+   "row": 45,
+   "size": 4,
+   "region": "anatolia"
+  },
+  {
+   "name": "Antioch",
+   "col": 53,
+   "row": 53,
+   "size": 5,
+   "region": "syria"
+  },
+  {
+   "name": "Bari",
+   "col": 31,
+   "row": 44,
+   "size": 2,
+   "region": "apulia"
+  }
+ ],
+ "norway": [
+  {
+   "name": "Nidaros",
+   "col": 24,
+   "row": 1,
+   "size": 3,
+   "capital": true,
+   "region": "norvegia"
+  },
+  {
+   "name": "Oslo",
+   "col": 24,
+   "row": 7,
+   "size": 2,
+   "region": "norvegia"
+  },
+  {
+   "name": "Kirkwall",
+   "col": 8,
+   "row": 10,
+   "size": 2,
+   "region": "insulae"
+  }
+ ],
+ "scotland": [
+  {
+   "name": "Scone",
+   "col": 8,
+   "row": 14,
+   "size": 3,
+   "capital": true,
+   "region": "scotia"
+  },
+  {
+   "name": "Edinburgh",
+   "col": 8,
+   "row": 16,
+   "size": 3,
+   "region": "scotia"
+  },
+  {
+   "name": "Dumbarton",
+   "col": 6,
+   "row": 15,
+   "size": 2,
+   "region": "scotia"
+  }
+ ],
+ "castile": [
+  {
+   "name": "León",
+   "col": 5,
+   "row": 41,
+   "size": 4,
+   "capital": true,
+   "region": "legio"
+  },
+  {
+   "name": "Burgos",
+   "col": 7,
+   "row": 41,
+   "size": 3,
+   "region": "castella"
+  },
+  {
+   "name": "Santiago",
+   "col": 2,
+   "row": 40,
+   "size": 3,
+   "region": "legio"
+  },
+  {
+   "name": "Zamora",
+   "col": 5,
+   "row": 43,
+   "size": 2,
+   "region": "legio"
+  }
+ ],
+ "hungary": [
+  {
+   "name": "Esztergom",
+   "col": 33,
+   "row": 31,
+   "size": 4,
+   "capital": true,
+   "region": "hungaria"
+  },
+  {
+   "name": "Székesfehérvár",
+   "col": 32,
+   "row": 32,
+   "size": 3,
+   "region": "hungaria"
+  },
+  {
+   "name": "Pécs",
+   "col": 33,
+   "row": 34,
+   "size": 2,
+   "region": "hungaria"
+  }
+ ],
+ "rus": [
+  {
+   "name": "Kiev",
+   "col": 47,
+   "row": 26,
+   "size": 7,
+   "capital": true,
+   "region": "rus_kiev"
+  },
+  {
+   "name": "Novgorod",
+   "col": 48,
+   "row": 10,
+   "size": 5,
+   "region": "novgorod"
+  },
+  {
+   "name": "Chernigov",
+   "col": 48,
+   "row": 24,
+   "size": 4,
+   "region": "rus_kiev"
+  },
+  {
+   "name": "Polotsk",
+   "col": 45,
+   "row": 16,
+   "size": 3,
+   "region": "livonia"
+  }
+ ],
+ "seljuks": [
+  {
+   "name": "Baghdad",
+   "col": 63,
+   "row": 59,
+   "size": 7,
+   "capital": true,
+   "region": "mesopotamia"
+  },
+  {
+   "name": "Mosul",
+   "col": 61,
+   "row": 53,
+   "size": 4,
+   "region": "mesopotamia"
+  },
+  {
+   "name": "Ani",
+   "col": 62,
+   "row": 45,
+   "size": 3,
+   "region": "armenia"
+  }
+ ],
+ "poland": [
+  {
+   "name": "Kraków",
+   "col": 35,
+   "row": 26,
+   "size": 4,
+   "capital": true,
+   "region": "polonia_minor"
+  },
+  {
+   "name": "Gniezno",
+   "col": 32,
+   "row": 22,
+   "size": 3,
+   "region": "polonia_maior"
+  },
+  {
+   "name": "Wrocław",
+   "col": 32,
+   "row": 24,
+   "size": 3,
+   "region": "silesia"
+  }
+ ],
+ "venice": [
+  {
+   "name": "Venice",
+   "col": 26,
+   "row": 35,
+   "size": 4,
+   "capital": true,
+   "region": "venetia"
+  }
+ ],
+ "genoa": [
+  {
+   "name": "Genoa",
+   "col": 21,
+   "row": 37,
+   "size": 3,
+   "capital": true,
+   "region": "lombardia"
+  }
+ ],
+ "papal_states": [
+  {
+   "name": "Rome",
+   "col": 27,
+   "row": 42,
+   "size": 4,
+   "capital": true,
+   "region": "latium"
+  }
+ ],
+ "normans": [
+  {
+   "name": "Melfi",
+   "col": 29,
+   "row": 43,
+   "size": 2,
+   "capital": true,
+   "region": "apulia"
+  },
+  {
+   "name": "Messina",
+   "col": 31,
+   "row": 47,
+   "size": 2,
+   "region": "apulia"
+  }
+ ],
+ "aragon": [
+  {
+   "name": "Jaca",
+   "col": 11,
+   "row": 40,
+   "size": 2,
+   "capital": true,
+   "region": "aragonia"
+  }
+ ],
+ "taifas": [
+  {
+   "name": "Seville",
+   "col": 5,
+   "row": 51,
+   "size": 5,
+   "capital": true,
+   "region": "al_andalus"
+  },
+  {
+   "name": "Toledo",
+   "col": 8,
+   "row": 46,
+   "size": 5,
+   "region": "castella"
+  },
+  {
+   "name": "Zaragoza",
+   "col": 11,
+   "row": 43,
+   "size": 4,
+   "region": "aragonia"
+  }
+ ],
+ "bohemia": [
+  {
+   "name": "Prague",
+   "col": 29,
+   "row": 26,
+   "size": 3,
+   "capital": true,
+   "region": "bohemia"
+  }
+ ],
+ "pomeranians": [
+  {
+   "name": "Szczecin",
+   "col": 29,
+   "row": 20,
+   "size": 2,
+   "capital": true,
+   "region": "pomerania"
+  },
+  {
+   "name": "Kołobrzeg",
+   "col": 31,
+   "row": 18,
+   "size": 2,
+   "region": "pomerania"
+  }
+ ],
+ "irish": [
+  {
+   "name": "Dublin",
+   "col": 5,
+   "row": 20,
+   "size": 3,
+   "capital": true,
+   "region": "hibernia"
+  }
+ ],
+ "welsh": [
+  {
+   "name": "Aberffraw",
+   "col": 7,
+   "row": 21,
+   "size": 2,
+   "capital": true,
+   "region": "cambria"
+  }
+ ],
+ "fatimids": [
+  {
+   "name": "Jerusalem",
+   "col": 53,
+   "row": 62,
+   "size": 4,
+   "capital": true,
+   "region": "palaestina"
+  }
+ ]
+}

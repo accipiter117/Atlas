@@ -1,0 +1,12 @@
+{
+  "contentType": "tuning",
+  "set": {
+    "embark": {
+      "tech": "sailing",
+      "waters": [
+        "coast"
+      ],
+      "strength": 8
+    }
+  }
+}

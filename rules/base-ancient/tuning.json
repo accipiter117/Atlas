@@ -164,6 +164,7 @@
       "maxLevel": 3,
       "intelTurns": 20
     },
+    "embark": null,
     "minors": {
       "influencePerGold": 0.5,
       "minGift": 10,

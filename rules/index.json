@@ -62,6 +62,10 @@
     {
       "id": "theatre-ancient-med",
       "path": "rules/theatre-ancient-med/"
+    },
+    {
+      "id": "theatre-medieval-europe",
+      "path": "rules/theatre-medieval-europe/"
     }
   ],
   "stacks": [
