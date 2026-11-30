@@ -1,8 +1,8 @@
-// Killzone Extrasolar War: every leader has a portrait. The four splinter leaders' portraits are
-// made from the RTS game's own fine sprites (tools/gen/kz-portraits.mjs) and show in Diplomacy.
+// Killzone Extrasolar War: every leader's portrait is made from the RTS game's own fine sprites
+// (tools/gen/kz-portraits.mjs) and shows in Diplomacy (playing the ISA, so Templar is you).
 import { test, expect } from '@playwright/test';
 
-test('Killzone: Varga, Kerr, Stahl and Orlock have portraits in Diplomacy', async ({ page }, info) => {
+test('Killzone: every rival leader has a portrait from the RTS sprites in Diplomacy', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop-1366', 'the laptop layout');
   test.setTimeout(120_000);
   const errors = [];
@@ -27,7 +27,7 @@ test('Killzone: Varga, Kerr, Stahl and Orlock have portraits in Diplomacy', asyn
   const faces = page.locator('img[src*="leader."]:visible');
   await expect(faces.first()).toBeVisible();
   const srcs = await faces.evaluateAll((imgs) => imgs.map((i) => i.getAttribute('src')));
-  for (const id of ['varga', 'kerr', 'stahl', 'orlock']) expect(srcs.some((s) => s.includes(`leader.${id}`)), `${id} shows`).toBe(true);
+  for (const id of ['visari', 'varga', 'kerr', 'stahl', 'orlock']) expect(srcs.some((s) => s.includes(`leader.${id}`)), `${id} shows`).toBe(true);
   const loaded = await faces.evaluateAll((imgs) => imgs.every((i) => i.complete && i.naturalWidth > 0));
   expect(loaded).toBe(true);
   await page.screenshot({ path: `test-results/kz-portraits-${info.project.name}.png` });

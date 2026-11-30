@@ -443,9 +443,8 @@ def k4(base, sprites_isa, names):
                  'ai.reason.dugIn': 'Outnumbered: holding our fortifications.', 'ai.reason.fallBack': 'Outnumbered: falling back to our fortifications.',
                  'ai.reason.supplyLine': 'Holding here: further on is out of supply.', 'ai.reason.warship': 'Warships to take back our home\'s orbit.', 'ai.reason.carrier': 'Transports to carry an army to the target world.'}.items():
         names[k] = v
-    # Leader portraits for the splinter factions, from the RTS game's own fine sprites
-    # (tools/gen/kz-portraits.mjs).
-    for lid in ('varga', 'kerr', 'stahl', 'orlock'):
+    # Every leader's portrait, from the RTS game's own fine sprites (tools/gen/kz-portraits.mjs).
+    for lid in ('templar', 'visari', 'varga', 'kerr', 'stahl', 'orlock'):
         art[f'leader.{lid}'] = {'sheet': f'assets/sprites/killzone-war/leader.{lid}.json'}
     return files, art
 

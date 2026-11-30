@@ -13,14 +13,6 @@
       "display": "Cinzel",
       "body": "Inter"
     },
-    "art": {
-      "leader.templar": {
-        "sheet": "assets/sprites/killzone-war/leader.templar.json"
-      },
-      "leader.visari": {
-        "sheet": "assets/sprites/killzone-war/leader.visari.json"
-      }
-    },
     "cityArt": {
       "style": "bunker"
     },

@@ -1,4 +1,4 @@
-// Leader portraits for Killzone: Extrasolar War's splinter factions (Varga, Kerr, Stahl, Orlock),
+// Leader portraits for Killzone: Extrasolar War's six leaders (Templar, Visari, Varga, Kerr, Stahl, Orlock),
 // made only from the Killzone: Front Line project's own fine pixel sprites (Matthew's RTS game:
 // github.com/accipiter117/Killzone, assets/sprites/isa-rifle.png, hgh-rifle.png and flags.png).
 //
@@ -29,6 +29,8 @@ const OUT = join(ROOT, 'assets', 'sprites', 'killzone-war');
 
 // leader, faction colour, side sheet, facing (the sheet's stand frame: 0 S, 1 SE, 7 SW), flag
 export const PORTRAITS = [
+  { id: 'templar', colour: '#3f7fd0', sheet: 'isa', facing: 7, flag: 'isa' },
+  { id: 'visari', colour: '#b8321f', sheet: 'hgh', facing: 1, flag: 'hgh' },
   { id: 'varga', colour: '#5aa469', sheet: 'isa', facing: 0, flag: 'isa' },
   { id: 'kerr', colour: '#7fb3e8', sheet: 'isa', facing: 1, flag: 'isa' },
   { id: 'stahl', colour: '#d08a2a', sheet: 'hgh', facing: 0, flag: 'hgh' },

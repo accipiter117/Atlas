@@ -412,6 +412,12 @@
       "unit.arc_artillery.helghast_navy": {
         "sheet": "assets/sprites/killzone-war/arc_artillery.helghast.json"
       },
+      "leader.templar": {
+        "sheet": "assets/sprites/killzone-war/leader.templar.json"
+      },
+      "leader.visari": {
+        "sheet": "assets/sprites/killzone-war/leader.visari.json"
+      },
       "leader.varga": {
         "sheet": "assets/sprites/killzone-war/leader.varga.json"
       },

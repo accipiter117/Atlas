@@ -734,7 +734,10 @@ Matthew wanted to send units through the fog, not only to explored hexes.
   world list never switched worlds; it now wires any event handler. Four of the war's leaders
   (Varga, Kerr, Stahl, Orlock) have no portrait and show the drawn stand-in; noted in the art test.
 
-## Killzone splinter leader portraits (Dec 2026)
+## Killzone leader portraits (Dec 2026)
+- **All six leaders share the look**: Templar (ISA blue, three-quarter left) and Visari (Helghast
+  red, three-quarter right) were redone with the four splinter leaders, replacing their LPC
+  portraits, whose recipes were removed so an art rebuild can't bring them back.
 - **Only the RTS game's new sprites**, as Matthew asked: the fine ISA and Helghast riflemen
   (isa-rifle.png, hgh-rifle.png, November 2026) and the waving flags (flags.png) from
   github.com/accipiter117/Killzone at commit 21dcd10, the latest on its main branch (the sprite
