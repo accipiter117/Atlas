@@ -214,7 +214,7 @@ goal('amed_greece_wonders', 'greece', 2, {'wonderBuilt': 2}, 'Build two wonders.
 goal('amed_macedon_home', 'macedon', 2, {'holdRegion': 'macedonia', 'share': 0.4}, 'Hold two fifths of Macedonia.', (-336, 1))
 goal('amed_macedon_persia', 'macedon', 3, {'holdCity': {'capitalOf': 'persia'}}, 'Take the Persian capital.', (-330, 1))
 goal('amed_macedon_hellas', 'macedon', 2, {'holdRegion': 'hellas'}, 'Hold most of Hellas.')
-goal('amed_persia_home', 'persia', 2, {'allOf': [{'holdRegion': 'persis', 'share': 0.2}, {'holdRegion': 'media', 'share': 0.33}]}, 'Hold the Persian homeland: a fifth of Persis (mostly desert) and a third of Media.', (-350, 1))
+goal('amed_persia_home', 'persia', 2, {'allOf': [{'holdRegion': 'persis', 'share': 0.2}, {'holdRegion': 'media', 'share': 0.33}]}, 'Hold the Persian homeland: a fifth of Persis (mostly desert) and a third of Media.', (-380, 1))
 goal('amed_persia_babylon', 'persia', 3, {'holdRegion': 'mesopotamia', 'share': 0.4}, 'Hold two fifths of Mesopotamia (Cyrus took Babylon in 539 BC).', (-400, 1))
 goal('amed_persia_road', 'persia', 2, {'roadLink': {'from': 'capital', 'toRegion': 'asia'}}, 'The Royal Road from Susa to Sardis: join your capital by road to a city of yours in western Anatolia (Asia).')
 goal('amed_egypt_lands', 'egypt', 3, {'allOf': [{'holdRegion': 'aegyptus'}, {'holdRegion': 'levant'}]}, 'Hold most of Aegyptus and of the Levant.', (-525, 1))
