@@ -301,3 +301,105 @@ Once H1 to H4 exist, each new theatre is mostly content: a map from the generato
 - **Minor powers are not playable at first.** A playable underdog challenge mode comes after the theatres work.
 - **Random maps and the Witcher stay** as they are, alongside theatres.
 - **Roster changes:** Poland joins Medieval Europe as a full civ (11 civs; the Teutonic Order replaces it among the minors), Yayoi Japan joins East Asia as a full civ (10 civs; replacing the minor Wa), and Numidia stays a militaristic minor with a cavalry bonus. The new rows in section 4 are drafts, checked against sources in their content phases.
+
+## 8. The Age of Exploration, 1492 to 1750 (planned 30 November 2026)
+
+The fourth theatre, and the first on a whole-world map. Agreed so far: a historical setup in 1492 (as Medieval Europe and East Asia), and colonies and trading companies kept light and data-driven. Everything below is a draft to react to; the roster and goals are checked against sources in H11, as before.
+
+### 8.1 What the engine has and what it lacks
+
+| Needed | Today | Plan |
+| --- | --- | --- |
+| A world map | The generator does regional maps with one scale (lat0); maps up to 200x200; at most 62 regions | H9: a whole-world config, Atlantic-centred, no wrap-around |
+| Oceans that only ocean-going ships can cross | Any ship goes anywhere: a trireme can sail the Atlantic | H9: sea units list the waters they may enter (galleys keep to the coast; caravels and later ships go anywhere) |
+| Colonies | No idea of "overseas" | H9: landmasses labelled when the map is built; an `overseas` effect scope and an `overseasCities` goal condition |
+| Trading companies | Sea trade routes exist, up to 30 hexes | H10: effects that lengthen sea routes and pay more for long ones, used by a chartered company project |
+| 1492 to 1750 techs and units | The base game stops at the Renaissance (8 techs, 3 units, 5 civics) | H10: a fuller Renaissance and a new Enlightenment era, as a data mod |
+| A fast enough AI | Medieval Europe and East Asia already take 14 to 16 seconds a round in the simulator | H9: profile and speed up the AI round on a world map before any content lands |
+
+### 8.2 The map
+
+- **Box:** about 130°W to 150°E and 62°N to 40°S, centred on the Atlantic. The Americas sit in the west, Europe and Africa in the middle, India, China and Japan in the east. The Pacific is cut, so the Manila galleons (1565) cannot sail; the map does not wrap.
+- **Scale:** about 280 km a hex at the equator, so about 110x46 hexes (around 5,000, a little more than East Asia). Europe is small at this scale: Britain is about four hexes tall. See question 1 below.
+- **Regions:** up to 62, chosen for the goals: the European homelands, the Caribbean, Mesoamerica, the Andes, Brazil, New France, the Thirteen Colonies' coast, the Gold Coast, the Niger, the Cape, the Swahili coast, Hindustan, the Deccan, the Spice Islands, the Ming heartland and others.
+- **Oceans:** deep ocean only for ocean-going ships; the coasts stay open to galleys, as before.
+
+### 8.3 Draft roster (12 civs)
+
+| Civ | Leader (iconic, as in the other theatres) | Unique ideas (three chosen in H11) | Goal themes (draft) |
+| --- | --- | --- | --- |
+| Spain (Castile and Aragon) | Isabella I | Tercio, conquistador, galleon | Hold Mesoamerica and the Andes; take Tenochtitlan or Cusco; the treasure fleets (most gold) |
+| Portugal | João II | Carrack, feitoria (trading post), bandeirante | A sea route to India (trade route to Calicut or Goa); hold Brazil; never lose Lisbon |
+| England | Elizabeth I | Sea dog (privateer), redcoat, East India Company | Found colonies on the North American coast; win a war against Spain; most trade routes |
+| France | Louis XIV | Musketeer, coureur des bois, ship of the line | New France (hold the St Lawrence); build wonders; hold its European homeland |
+| The Dutch | William the Silent | Fluyt, schutterij, VOC chartered company | Hold the Spice Islands; most trade routes; win a war against Spain |
+| The Ottomans | Suleiman the Magnificent | Janissary, sipahi, great bombard | Never lose Constantinople; take Vienna; hold Egypt and the Levant |
+| Russia (Muscovy) | Peter the Great | Streltsy, Cossack, Baltic frigate | Reach the Baltic; spread across Siberia (overseas-style expansion on land); win a war against Sweden or the Ottomans |
+| The Mughals | Akbar | War elephant with cannon, mansabdar cavalry, rocket battery | Hold Hindustan and the Deccan; most gold; never lose Delhi or Agra |
+| Ming China | the Yongle Emperor (Zheng He's voyages) | Treasure ship, firelance infantry, Great Wall garrison | Never lose Beijing; most gold; hold the coast against raiders |
+| The Aztecs | Moctezuma II | Jaguar warrior, eagle warrior, chinampa (building) | Never lose Tenochtitlan; hold Mesoamerica; win battles against a European civ |
+| The Inca | Pachacuti | Andean slinger, chasqui runner, terrace farm (building) | Never lose Cusco; hold the Andes; a road network across the empire |
+| Songhai | Askia Muhammad I | Mounted lancer, Niger war canoe, Timbuktu scholars (building) | Hold the Niger; trade routes across the Sahara; never lose Gao |
+
+**Minor powers (draft, about 14):** Venice, Genoa, the Papal States, Morocco, Kongo, Benin, Ethiopia, Persia (the Safavids from 1501), Vijayanagara, Malacca, Joseon, Japan (the Sengoku daimyo), the Maya city-states, Tlaxcala, the Haudenosaunee and the Mapuche.
+
+**Faiths founded at the start:** Catholic, Orthodox, Sunni and Shia Islam, Hinduism, Buddhism, and the Ru teaching. Protestantism can be founded in play (the Reformation, 1517). The religious victory is off; faiths are there for their beliefs and their politics.
+
+### 8.4 Colonies and trading companies (light, data-driven)
+
+- **A colony** is any city on a different landmass from your capital. Policies, traits and buildings can target it with the `overseas` scope: for example a Colonial Charter policy (overseas cities +1 production, settlers 25% cheaper) or Portugal's feitoria. Goals can count colonies (`overseasCities`) or ask for regions overseas.
+- **A trading company** is a national project in a coastal city (the East India Company, the VOC, the Casa de Contratación): once built, your sea trade routes reach twice as far and pay +3 gold on routes longer than 20 hexes. One per civ.
+- **No new government systems** (no colonial loyalty, governors or independence). They can come later if playtesting asks for them.
+
+### 8.5 Balance on paper
+
+- The Americas powers start strong at home (big cities, numerous units, home-ground bonuses) because the Europeans arrive by sea with small forces. Conquest is possible but never scripted: the game has no disease or collapse mechanic singling out any people.
+- Every civ gets a homeland goal it can reach without crossing an ocean, so a civ that never sails can still score.
+- The Asian powers (Ming, Mughals, Ottomans) are rich and large but have goals that ask them to keep what they have against latecomers, as in history.
+- A sanity run of at most 5 games, as agreed.
+
+### 8.6 Questions for you before H9
+
+1. **Map scale.** About 280 km a hex (about 110x46) keeps the AI fast but makes Europe small. The alternative is about 200 km a hex (about 150x64), which roughly doubles the hexes and the AI's thinking time. Recommended: 280 km.
+2. **The Dutch and the Mughals did not exist as states in 1492.** As with the Xiongnu in East Asia, they can start under their later names (the Dutch with the cities of Holland, the Mughals with the Delhi Sultanate's lands), or be replaced. Recommended: keep them, named for their period.
+3. **Twelve civs, or ten?** Russia and Songhai are the easiest to drop if twelve feels too many.
+
+### H9: Oceans, colonies and the world map
+
+**Check on your laptop.** A developer test theatre on the new world map: galleys stop at the edge of the ocean, caravels cross it; a city founded on another continent shows as a colony; the AI round is fast enough to play.
+
+```text
+Historical theatres, phase H9. Read docs/THEATRES.md, especially section 8.
+
+Add the engine pieces the Age of Exploration needs, generic and driven from data: sea units list the waters they may enter (galleys coast only, ocean-going ships anywhere), with the AI exploring oceans once it has ocean-going ships; landmasses labelled when a map is built, an `overseas` effect scope and an `overseasCities` goal condition; a whole-world map config in tools/gen/earth (Atlantic-centred, about 130°W to 150°E and 62°N to 40°S, at the scale chosen in 8.6). Profile the AI round on that map with 12 civs and 14 minor powers and speed it up to a target agreed with Matthew. Prove it all with a developer-only test theatre. Then follow the Definition of done in CLAUDE.md.
+```
+
+### H10: The early modern era
+
+**Check on your laptop.** In a random game with the new mod, the tech tree runs past the Renaissance into an Enlightenment era, with muskets, galleons, frigates and line infantry, and a chartered company project that lengthens your sea trade routes.
+
+```text
+Historical theatres, phase H10. Read docs/THEATRES.md, especially sections 8.1 and 8.4.
+
+Build a data mod (era-early-modern) that fills out the Renaissance and adds an Enlightenment era: about 16 techs, 6 civics, 10 units (galleon, frigate, privateer, fluyt, cuirassier, dragoon, line infantry, field cannon and others) with LPC art recipes, buildings and a few wonders, all with costs and strengths balanced on paper against the base game's curve. Add the generic effects a trading company needs (longer sea trade routes, a bonus on long routes) and the national project that uses them, and the Colonial Charter policy using the overseas scope. Usable in random games as well as theatres. Then follow the Definition of done in CLAUDE.md.
+```
+
+### H11: The Age of Exploration, 1492
+
+**Check on your laptop.** Start as Portugal in 1492 with Lisbon and Porto and a caravel ready, Castile next door, the Aztecs and the Inca across the ocean, and goals that point you round Africa to India.
+
+```text
+Historical theatres, phase H11. Read docs/THEATRES.md, especially section 8.
+
+Build rules/theatre-exploration as a historical setup in 1492, as H6 and H7 did: the world map from H9, each civ's cities, borders and armies on that date from reliable sources (listed in docs/theatres/exploration-sources.md, with the research checking the roster, leaders, uniques and goals in 8.3 and flagging anachronisms), three uniques and three goals per civ, the minor powers, the founded faiths, and the colonies and trading companies from H9 and H10. Balance it on paper (a sanity run of at most 5 games), make sure every starting city feeds itself, and follow the Definition of done in CLAUDE.md.
+```
+
+### H12: Making the new world look its age
+
+**Check on your laptop.** Aztec and Inca cities look Mesoamerican and Andean, Mughal and Ottoman cities look like theirs, galleons and caravels have their own art, and the setup screen previews the whole world.
+
+```text
+Historical theatres, phase H12. Read docs/THEATRES.md section 8 and docs/OVERHAUL.md sections 2 and 4.
+
+Add city styles for the new cultures (Mesoamerican stepped pyramids, Andean stone and terraces, West African mud brick, South Asian domes, Ottoman domes and minarets), chosen per civ in data as in H8. Check every unique unit and leader portrait is distinct, check region names read well on the world map at strategic zoom, fix what the map editor shows is wrong with the generated coastlines, and commit screenshots to docs/shots/H12/. Then follow the Definition of done in CLAUDE.md.
+```
