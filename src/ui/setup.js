@@ -7,7 +7,7 @@
 // text and text/engine.en-GB.json.
 
 import { t } from '../data/text.js';
-import { VICTORY_MODULES } from '../sim/index.js';
+import { VICTORY_MODULES, theatreOf, theatreTurns } from '../sim/index.js';
 import { getModule, moduleIds } from '../battles/index.js';
 
 function el(doc, tag, props = {}, ...children) {
@@ -72,8 +72,10 @@ export function selectionOf(cfg, manifests = null) {
     for (const d of manifests?.[id]?.dependsOn ?? []) if (d !== 'base-ancient' && !chain.includes(d)) add(d);
     if (!chain.includes(id)) chain.push(id);
   };
-  if (cfg.conversion && cfg.conversion !== 'none') add(cfg.conversion);
-  return ['base-ancient', ...chain, ...cfg.tweaks];
+  // H2: a historical theatre replaces the conversion (and brings its map mod).
+  if (cfg.theatre) add(cfg.theatre);
+  else if (cfg.conversion && cfg.conversion !== 'none') add(cfg.conversion);
+  return [...new Set(['base-ancient', ...chain, ...cfg.tweaks])];
 }
 
 /** The options of the ticked mods only. */
@@ -121,14 +123,22 @@ export function toSetup(ruleset, cfg, { manifests, text }) {
  * mods: [{ id, name, description, version, options }] (tweak mods on offer)
  * onStart(cfg), onBack(), onPickFaction(cfg) (opens the faction cards), newSeed()
  */
-export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], cfg, onStart, onBack, onPickFaction, newSeed, limit, onRulesChange = null, portrait = () => null }) {
+export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], theatres = [], cfg, onStart, onBack, onPickFaction, newSeed, limit, onRulesChange = null, portrait = () => null }) {
   const tt = (k, a) => t(text, k, a);
   const say = (key, fallback) => text[key] ?? ruleset.text?.[key] ?? fallback;
   const conf = ruleset.tuning?.setup ?? {};
   // The rules may cap the rivals (a two-sided front-line war has one).
   if (limit?.maxAis && cfg.ais > limit.maxAis) { cfg.ais = limit.maxAis; cfg.aiFactions = cfg.aiFactions.slice(0, cfg.ais); }
   const later = (phase) => el(doc, 'span', { class: 'later' }, tt('setup.later', { phase }));
-  const rerender = () => renderSetup(doc, host, { ruleset, text, mods, conversions, cfg, onStart, onBack, onPickFaction, newSeed, limit, onRulesChange, portrait });
+  const rerender = () => renderSetup(doc, host, { ruleset, text, mods, conversions, theatres, cfg, onStart, onBack, onPickFaction, newSeed, limit, onRulesChange, portrait });
+  // H2: the historical theatre in these rules (when one is ticked), its roster and dates.
+  const theatre = theatreOf(ruleset);
+  const roster = theatre ? theatre.civs.filter((c) => ruleset.factions?.[c]) : null;
+  if (theatre) {
+    if (cfg.faction && !roster.includes(cfg.faction)) cfg.faction = null;
+    if (cfg.ais > roster.length - 1) { cfg.ais = roster.length - 1; cfg.aiFactions = cfg.aiFactions.slice(0, cfg.ais); }
+  }
+  const year = (y) => (y < 0 ? tt('date.bc', { year: -y }) : tt('date.ad', { year: y }));
   // K8: the ways to win follow the rules on offer (all of them ticked) until the player ticks or
   // unticks one; a new conversion starts them afresh. (Before, switching to Extrasolar War kept
   // the base game's victories, which it switches off, so its own four started unticked.)
@@ -146,23 +156,23 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   const choose = (prefix, ids) => ids.map((id) => ({ value: id, label: tt(`${prefix}.${id}`) }));
 
   // Presets.
-  const fixedWorlds = Object.keys(ruleset.worlds ?? {}).length > 1;
+  const fixedWorlds = Object.keys(ruleset.worlds ?? {}).length > 1 || Boolean(theatreOf(ruleset));
   const presets = el(doc, 'div', { class: 'presets', role: 'group', 'aria-label': tt('setup.presets') },
     ...Object.entries(conf.presets ?? {}).map(([id, p]) => el(doc, 'button', {
       type: 'button', class: `btn small${cfg.preset === id ? ' primary' : ''}`, dataset: { preset: id }, 'aria-pressed': String(cfg.preset === id),
       // K10: with fixed worlds (a war of several worlds) the maps and factions are set by the
       // rules, so a preset only sets the speed and keeps every faction in.
-      onclick: () => { Object.assign(cfg, fixedWorlds ? { preset: id, speed: p.speed, ais: limit?.maxAis ?? cfg.ais } : { preset: id, ais: p.ais, speed: p.speed, map: { ...cfg.map, size: p.size } }); rerender(); },
+      onclick: () => { Object.assign(cfg, fixedWorlds ? { preset: id, speed: p.speed, ais: theatreOf(ruleset) ? theatreOf(ruleset).civs.length - 1 : limit?.maxAis ?? cfg.ais } : { preset: id, ais: p.ais, speed: p.speed, map: { ...cfg.map, size: p.size } }); rerender(); },
     }, el(doc, 'strong', {}, tt(`setup.preset.${id}`)), el(doc, 'span', { class: 'small' }, fixedWorlds
-      ? tt('setup.presetTextWorlds', { speed: tt(`setup.speed.${p.speed}`), n: (limit?.maxAis ?? cfg.ais) + 1 })
+      ? tt('setup.presetTextWorlds', { speed: tt(`setup.speed.${p.speed}`), n: theatreOf(ruleset) ? theatreOf(ruleset).civs.length : (limit?.maxAis ?? cfg.ais) + 1 })
       : tt('setup.presetText', { size: say(ruleset.mapSizes[p.size]?.nameKey, p.size), ais: p.ais, speed: tt(`setup.speed.${p.speed}`) })))));
 
   const changed = () => { cfg.preset = null; };
-  const factionIds = Object.keys(ruleset.factions ?? {});
+  const factionIds = theatreOf(ruleset)?.civs.filter((c) => ruleset.factions?.[c]) ?? Object.keys(ruleset.factions ?? {});
   const factionName = (id) => say(ruleset.factions[id]?.nameKey, id);
   const taken = (except) => new Set([cfg.faction, ...cfg.aiFactions].filter((f, i) => f && i !== except));
 
-  // Rules: the conversion, then tweaks (ticked ones in load order, with up and down buttons and their options).
+  // Rules: the theatre or the conversion, then tweaks (ticked ones in load order, with up and down buttons and their options).
   const tickedFirst = [...cfg.tweaks.map((id) => mods.find((m) => m.id === id)).filter(Boolean), ...mods.filter((m) => !cfg.tweaks.includes(m.id))];
   const moveTweak = (id, d) => {
     const i = cfg.tweaks.indexOf(id);
@@ -195,7 +205,16 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   const conversionNote = conversions.find((m) => m.id === cfg.conversion)?.description ?? null;
   const rules = group(tt('setup.group.rules'),
     row(tt('setup.ruleset'), select('ruleset', 'base-ancient', [{ value: 'base-ancient', label: tt('setup.baseAncient') }], () => {}, { disabled: true })),
-    row(tt('setup.conversion'), el(doc, 'select', { name: 'conversion', onchange: (e) => {
+    theatres.length ? row(tt('setup.theatre'), el(doc, 'select', { name: 'theatre', onchange: (e) => {
+      cfg.theatre = e.target.value || null;
+      if (cfg.theatre) cfg.conversion = 'none';
+      cfg.faction = null;
+      cfg.aiFactions = [];
+      cfg.victoriesPicked = false;
+      rulesChanged();
+    } }, el(doc, 'option', { value: '', selected: !cfg.theatre }, tt('setup.noTheatre')), ...theatres.map((m) => el(doc, 'option', { value: m.id, selected: m.id === cfg.theatre }, m.name))),
+    theatre ? el(doc, 'p', { class: 'small muted', dataset: { field: 'theatre-text' } }, say(theatre.descriptionKey, '')) : null) : null,
+    row(tt('setup.conversion'), el(doc, 'select', { name: 'conversion', disabled: Boolean(cfg.theatre), onchange: (e) => {
       cfg.conversion = e.target.value;
       // Factions belong to the rules: picks from the old ones no longer apply.
       cfg.faction = null;
@@ -216,7 +235,11 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   // K4b: a war across several worlds picks a scenario (who holds what at the start) instead of a map.
   const scenarios = Object.values(ruleset.scenarios ?? {});
   if (scenarios.length && !ruleset.scenarios[cfg.scenario]) cfg.scenario = (scenarios.find((x) => x.default) ?? scenarios[0]).id;
-  const map = scenarios.length ? group(tt('setup.group.map'),
+  const map = theatre ? group(tt('setup.group.theatreMap'),
+    el(doc, 'p', { dataset: { field: 'theatre-map' } }, el(doc, 'strong', {}, say(ruleset.mapPresets?.[theatre.map]?.nameKey, theatre.map)), ` ${say(ruleset.mapPresets?.[theatre.map]?.descriptionKey, '')}`),
+    el(doc, 'p', {}, tt('setup.theatreDates', { from: year(theatre.dates.start), to: year(theatre.dates.end), years: theatre.dates.yearsPerTurn, turns: theatreTurns(ruleset) })),
+    el(doc, 'p', {}, tt('setup.theatreEras', { from: say(ruleset.eras?.[theatre.eras.from]?.nameKey, theatre.eras.from), to: say(ruleset.eras?.[theatre.eras.to]?.nameKey, theatre.eras.to) })),
+    el(doc, 'p', { class: 'small muted' }, tt(theatre.startStyle === 'tsl' ? 'setup.theatreTsl' : 'setup.theatreSetup'))) : scenarios.length ? group(tt('setup.group.map'),
     row(tt('setup.scenario'), select('scenario', cfg.scenario, scenarios.map((x) => ({ value: x.id, label: say(x.nameKey, x.id) })), (v) => { cfg.scenario = v; changed(); const p = doc.querySelector('[data-field="scenario-text"]'); if (p) p.textContent = say(ruleset.scenarios[v]?.descriptionKey, ''); })),
     el(doc, 'p', { class: 'small muted', dataset: { field: 'scenario-text' } }, say(ruleset.scenarios[cfg.scenario]?.descriptionKey, ''))) : mapPresets.length ? group(tt('setup.group.map'),
     row(tt('setup.mapPreset'), select('mapPreset', cfg.map.preset, mapPresets.map((p) => ({ value: p.id, label: say(p.nameKey, p.id) })), (v) => { cfg.map.preset = v; })),
@@ -239,7 +262,24 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
     return row(tt('setup.aiFaction', { n: i + 1 }), select(`ai-${i}`, cfg.aiFactions[i] ?? '', [{ value: '', label: tt('setup.random') }, ...factionIds.map((id) => ({ value: id, label: factionName(id), disabled: used.has(id) }))], (v) => { cfg.aiFactions[i] = v || null; }));
   });
   const used0 = cfg.noDuplicates ? taken(0) : new Set();
+  // H2: a theatre's roster as a grid of portrait cards (click or tap one to play it).
+  const rosterGrid = roster ? el(doc, 'div', { class: 'roster-grid', dataset: { field: 'roster' } }, ...roster.map((civ) => {
+    const f = ruleset.factions[civ];
+    const leader = ruleset.leaders?.[f.leaders?.[0]];
+    const src = portrait(civ);
+    const uniques = [...(f.uniqueUnits ?? []).map((id) => say(ruleset.units[id]?.nameKey, id)), ...(f.uniqueBuildings ?? []).map((id) => say(ruleset.buildings?.[id]?.nameKey, id))];
+    const goals = say(`theatre.${theatre.id}.goals.${civ}`, '');
+    return el(doc, 'button', { type: 'button', class: `roster-card${cfg.faction === civ ? ' on' : ''}`, dataset: { civ }, 'aria-pressed': String(cfg.faction === civ), style: `--faction:${f.colours.primary}`,
+      onclick: () => { cfg.faction = cfg.faction === civ ? null : civ; rerender(); } },
+    src ? el(doc, 'img', { class: 'roster-face', src, alt: '' }) : el(doc, 'span', { class: 'roster-face', 'aria-hidden': 'true' }),
+    el(doc, 'strong', {}, factionName(civ)),
+    leader ? el(doc, 'span', { class: 'small muted' }, say(leader.nameKey, '')) : null,
+    f.trait ? el(doc, 'span', { class: 'small' }, say(f.trait.nameKey, '')) : null,
+    uniques.length ? el(doc, 'span', { class: 'small' }, tt('setup.uniques', { list: uniques.join(', ') })) : null,
+    el(doc, 'span', { class: 'small muted' }, goals || tt('setup.goalsLater')));
+  })) : null;
   const players = group(tt('setup.group.players'),
+    rosterGrid,
     row(tt('setup.yourFaction'), select('faction', cfg.faction ?? '', [{ value: '', label: tt('setup.random') }, ...factionIds.map((id) => ({ value: id, label: factionName(id), disabled: used0.has(id) }))], (v) => { cfg.faction = v || null; })),
     row(tt('setup.ais'), select('ais', cfg.ais, Array.from({ length: limit.maxAis }, (_, i) => ({ value: i + 1, label: String(i + 1) })), (v) => { cfg.ais = Number(v); cfg.aiFactions = cfg.aiFactions.slice(0, cfg.ais); changed(); })),
     // The rivals one by one, folded into a summary line unless opened (graphics overhaul G7).
@@ -335,7 +375,7 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
       uniques.length ? el(doc, 'p', { class: 'small' }, tt('setup.uniques', { list: uniques.join(', ') })) : null,
       el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'see-cards' }, onclick: () => onPickFaction(cfg) }, tt('setup.seeCards')),
       el(doc, 'ul', { class: 'summary-lines' },
-        el(doc, 'li', {}, scenarios.length ? typeName : tt('setup.sumMap', { size: sizeName, type: typeName })),
+        el(doc, 'li', {}, theatre ? tt('setup.sumTheatre', { from: year(theatre.dates.start), to: year(theatre.dates.end) }) : scenarios.length ? typeName : tt('setup.sumMap', { size: sizeName, type: typeName })),
         el(doc, 'li', {}, tt('setup.sumRivals', { n: cfg.ais })),
         el(doc, 'li', {}, tt('setup.sumPace', { speed: tt(`setup.speed.${cfg.speed}`), level: say(ruleset.difficulty?.[cfg.difficulty]?.nameKey, cfg.difficulty) })),
         el(doc, 'li', {}, tt('setup.sumVictories', { n: cfg.victories.length }))),

@@ -1,5 +1,18 @@
 # Changelog
 
+## Historical theatres H2: theatres in the engine
+
+What you can try (on your laptop, with Developer mode on in Settings):
+- **Historical theatre in New game.** On the Rules tab, pick "Test theatre: the Second Punic War, 218 BC" or "Test theatre: the Mediterranean, 600 BC". The conversion box greys out (a theatre replaces it), the Map tab shows the theatre's real map, dates, eras and start style instead of map type and size, and the Players tab shows the roster as portrait cards: click one to play that civ.
+- **A date in the top bar.** "218 BC · Turn 1", moving on by the theatre's years a turn (2 in the Punic War, 3 in the Mediterranean).
+- **The era window.** Only the theatre's eras exist: no knights, pikemen or muskets in either test theatre, and the Punic War starts with every Ancient tech already known.
+- **True starts (600 BC).** Each civ's settler stands at its historical marker (Rome by the Tiber, Carthage in Africa, Greece in the Aegean, Egypt on the Nile, Persia in Persis, Gaul in the north).
+- **A historical setup (218 BC).** Rome, Carthage, Macedon (played by Greece) and Egypt start with their cities as they stood (Roma, Capua and Syracusae; Carthago and Gades; Pella and Corinthus; Alexandria and Memphis), with sizes, buildings, borders and armies, Rome and Carthage already at war and Carthage allied with Greece.
+- **The end year.** The game ends and is scored when the end year comes (146 BC, 600 BC to 30 BC).
+- **Domination by region share** replaces conquest in theatres: hold most of the land of 60% of the map's named regions for 10 turns in a row.
+- **Fix.** The real-world maps tweak and the test theatres were showing in New game for everyone; they are now developer-only, as intended.
+- Tests: test/sim/theatre.test.js (one theatre per match, the era window, dates, true starts, the historical setup, the end year, domination, and the computer playing the Punic War to its end) and test/smoke/theatre.spec.js; screenshots in docs/shots/H2.
+
 ## Historical theatres H1: real-world maps and the map editor
 
 What you can try (on your laptop, with Developer mode on in Settings):

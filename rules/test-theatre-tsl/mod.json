@@ -1,0 +1,12 @@
+{
+  "id": "test-theatre-tsl",
+  "name": "Test theatre: the Mediterranean, 600 BC",
+  "version": "1.0.0",
+  "type": "theatre",
+  "engine": ">=0.1.0",
+  "description": "A test of historical theatres (phase H2): six civs found their first cities at their true start locations on the Mediterranean map, 600 BC to 30 BC in the Ancient and Classical eras. Not the real Ancient Mediterranean theatre (that is phase H5).",
+  "dependsOn": ["base-ancient", "earth-maps"],
+  "files": ["theatres.json", "victories.json", "text/en-GB.json"],
+  "credits": "Original Atlas content, MIT licence. Map geography from Natural Earth (public domain).",
+  "dev": true
+}

@@ -12,7 +12,7 @@
     "bands": [
       { "minLat": 44, "terrain": "grassland", "forest": 0.3 },
       { "minLat": 39.5, "terrain": "plains", "coast": "grassland", "coastWithin": 1, "forest": 0.15 },
-      { "minLat": 33, "terrain": "plains", "forest": 0.05 },
+      { "minLat": 33, "terrain": "plains", "coast": "grassland", "coastWithin": 1, "forest": 0.05 },
       { "minLat": 29, "terrain": "desert", "coast": "plains", "coastWithin": 1 },
       { "minLat": -90, "terrain": "desert" }
     ]

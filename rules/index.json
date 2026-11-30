@@ -46,7 +46,18 @@
     },
     {
       "id": "earth-maps",
-      "path": "rules/earth-maps/"
+      "path": "rules/earth-maps/",
+      "dev": true
+    },
+    {
+      "id": "test-theatre-tsl",
+      "path": "rules/test-theatre-tsl/",
+      "dev": true
+    },
+    {
+      "id": "test-theatre-218bc",
+      "path": "rules/test-theatre-218bc/",
+      "dev": true
     }
   ],
   "stacks": [

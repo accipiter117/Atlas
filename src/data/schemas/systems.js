@@ -2,7 +2,7 @@
 // Their systems arrive in phases 9 to 16; the schemas exist now so mods can be
 // checked against them from day one.
 
-import { entryType, req, int, num, bool, oneOf, effects, key, str, obj, list, any, yields, refs, ref, colour } from './fields.js';
+import { entryType, req, int, num, bool, oneOf, effects, key, str, obj, list, any, yields, refs, ref, colour, map } from './fields.js';
 
 export const trade = entryType('trade', {
   kind: req(oneOf(['domestic', 'foreign'])),
@@ -144,4 +144,33 @@ export const scenarios = entryType('scenarios', {
   descriptionKey: key(),
   default: bool(),
   presets: obj({}, { open: true }),
+});
+
+// Historical theatres H2: a ready-made game on a real-world map in a window of history
+// (docs/THEATRES.md). A theatre mod holds one; it fixes the map, the dates, the era window, the
+// roster and the start: true start locations (a civ's starting units at its marker) or a
+// historical setup (cities, units, techs and wars as they stood on the start date).
+const at = { col: req(int(0, 200)), row: req(int(0, 200)) };
+export const theatres = entryType('theatres', {
+  descriptionKey: key(),
+  map: req(ref('mapPresets')),
+  // Years: negative is BC. The game ends and is scored at the end year.
+  dates: req(obj({ start: req(int(-5000, 3000)), end: req(int(-5000, 3000)), yearsPerTurn: req(num(0.1, 100)) })),
+  // The eras that exist: later ones are removed (with what needs them), earlier ones granted.
+  eras: req(obj({ from: req(ref('eras')), to: req(ref('eras')) })),
+  civs: req(refs('factions', { min: 2 })),
+  minors: list(str()),
+  startStyle: req(oneOf(['tsl', 'setup'])),
+  // TSL: each civ's start marker (else the map preset's start marked for that civ).
+  starts: map(str(), obj(at)),
+  // A historical setup on the start date.
+  setup: obj({
+    cities: list(obj({ ...at, civ: req(str()), name: str(), size: int(1, 40), buildings: list(str()), capital: bool(), borders: int(0, 4) }, { open: true })),
+    units: list(obj({ ...at, civ: req(str()), type: req(str()) }, { open: true })),
+    techs: map(str(), list(str())),
+    wars: list(list(str())),
+    alliances: list(list(str())),
+  }),
+  // Domination: hold this share of the map's named regions for this many turns (H2).
+  domination: obj({ regionShare: num(0.1, 1), turns: int(1, 100) }),
 });

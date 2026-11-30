@@ -1,0 +1,12 @@
+{
+  "id": "fx-theatre-a",
+  "name": "fx-theatre-a",
+  "version": "1.0.0",
+  "type": "theatre",
+  "engine": ">=0.1.0",
+  "dependsOn": [
+    "fx-base"
+  ],
+  "files": [],
+  "credits": "Test fixture."
+}

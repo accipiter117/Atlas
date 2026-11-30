@@ -1,0 +1,41 @@
+{
+  "contentType": "theatres",
+  "entries": [
+    {
+      "id": "test_punic_war",
+      "nameKey": "theatre.test_punic_war.name",
+      "descriptionKey": "theatre.test_punic_war.text",
+      "map": "earth_mediterranean",
+      "dates": { "start": -218, "end": -146, "yearsPerTurn": 2 },
+      "eras": { "from": "classical", "to": "classical" },
+      "civs": ["rome", "carthage", "greece", "egypt"],
+      "minors": [],
+      "startStyle": "setup",
+      "setup": {
+        "cities": [
+          { "civ": "rome", "name": "Roma", "col": 30, "row": 12, "size": 5, "capital": true, "buildings": ["walls", "barracks", "market"] },
+          { "civ": "rome", "name": "Capua", "col": 33, "row": 14, "size": 3 },
+          { "civ": "rome", "name": "Syracusae", "col": 34, "row": 22, "size": 2 },
+          { "civ": "carthage", "name": "Carthago", "col": 28, "row": 22, "size": 5, "capital": true, "buildings": ["walls", "market", "lighthouse"] },
+          { "civ": "carthage", "name": "Gades", "col": 5, "row": 23, "size": 2 },
+          { "civ": "greece", "name": "Pella", "col": 44, "row": 13, "size": 4, "capital": true, "buildings": ["barracks"] },
+          { "civ": "greece", "name": "Corinthus", "col": 44, "row": 20, "size": 2 },
+          { "civ": "egypt", "name": "Alexandria", "col": 54, "row": 33, "size": 6, "capital": true, "buildings": ["library", "lighthouse"] },
+          { "civ": "egypt", "name": "Memphis", "col": 57, "row": 36, "size": 4 }
+        ],
+        "units": [
+          { "civ": "rome", "type": "legionary", "col": 31, "row": 12 },
+          { "civ": "rome", "type": "legionary", "col": 34, "row": 14 },
+          { "civ": "carthage", "type": "swordsman", "col": 6, "row": 23 },
+          { "civ": "carthage", "type": "horseman", "col": 6, "row": 22 },
+          { "civ": "greece", "type": "hoplite", "col": 45, "row": 13 },
+          { "civ": "egypt", "type": "spearman", "col": 55, "row": 33 }
+        ],
+        "techs": { "rome": ["iron_working"], "carthage": ["currency"] },
+        "wars": [["rome", "carthage"]],
+        "alliances": [["carthage", "greece"]]
+      },
+      "domination": { "regionShare": 0.6, "turns": 10 }
+    }
+  ]
+}

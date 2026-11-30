@@ -1,0 +1,9 @@
+{
+  "contentType": "text",
+  "strings": {
+    "theatre.test_mediterranean_tsl.name": "Test: the Mediterranean, 600 BC",
+    "theatre.test_mediterranean_tsl.text": "Six peoples found their first cities where they began. The game ends and is scored in 30 BC.",
+    "victory.domination.name": "Domination",
+    "victory.domination.text": "Hold six in ten of the map's named regions (more than half of each region's land) for ten turns in a row."
+  }
+}

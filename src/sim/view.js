@@ -30,6 +30,8 @@ export function view(state, factionId, ruleset = null, opts = {}) {
   const me = state.factions.find((f) => f.id === factionId);
   if (!me) throw new Error(`No faction "${factionId}"`);
   const out = {
+    // H2: the historical theatre being played (public), so the era and dates read right.
+    ...(state.theatre ? { theatre: state.theatre } : {}),
     turn: state.turn,
     me: factionId,
     current: state.seatOrder[state.seatIndex],
@@ -192,6 +194,7 @@ export function view(state, factionId, ruleset = null, opts = {}) {
  */
 export function worldFromView(v) {
   return {
+    ...(v.theatre ? { theatre: v.theatre } : {}),
     map: v.map,
     units: Object.fromEntries(v.units.map((u) => [u.id, u])),
     cities: Object.fromEntries(v.cities.map((c) => [c.id, c])),

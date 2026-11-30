@@ -16,13 +16,13 @@ import { createContext, applyBlock, annotateEras } from './merge.js';
 import { resolveOptions, substitute, satisfies, OptionError } from './options.js';
 import { req, str, list, obj, oneOf, any, key } from './schemas/fields.js';
 
-const TYPE_ORDER = { ruleset: 0, conversion: 1, tweak: 2 };
+const TYPE_ORDER = { ruleset: 0, conversion: 1, theatre: 2, tweak: 3 };
 
 const MANIFEST = obj({
   id: req(str()),
   name: req(str()),
   version: req(str()),
-  type: req(oneOf(['ruleset', 'conversion', 'tweak'])),
+  type: req(oneOf(['ruleset', 'conversion', 'theatre', 'tweak'])),
   engine: str(),
   description: str(),
   descriptionKey: key(),
@@ -125,6 +125,10 @@ export function loadRuleset({ available, selection, options = {}, engineVersion 
     if (conversions.every((c) => c === extra || builtOn(extra, c))) continue;
     say('error', 'twoConversions', extra.id, { other: conversions[0].id });
   }
+  // H2: one historical theatre per match, and never with a conversion.
+  const theatreMods = ofType('theatre');
+  for (const extra of theatreMods.slice(1)) say('error', 'twoTheatres', extra.id, { other: theatreMods[0].id });
+  if (theatreMods.length && conversions.length) say('error', 'theatreWithConversion', theatreMods[0].id, { other: conversions[0].id });
   const reportedPairs = new Set();
   for (const m of manifests.values()) {
     for (const other of m.incompatibleWith ?? []) {
@@ -195,6 +199,13 @@ export function loadRuleset({ available, selection, options = {}, engineVersion 
       }
       const blocks = Array.isArray(data?.blocks) ? data.blocks : [data];
       for (const block of blocks) applyBlock(ctx, id, manifest.type, file, block);
+    }
+    // H2: a theatre's era window, applied as the lock-era mod does by hand: eras after the
+    // window go (techs and civics with what needs them, wonders and units of those eras), and
+    // the game starts in its first era with every earlier one known.
+    if (manifest.type === 'theatre') {
+      annotateEras(ctx);
+      for (const block of eraWindowBlocks(ctx)) applyBlock(ctx, id, manifest.type, 'theatres.json', block);
     }
   }
   annotateEras(ctx);
@@ -267,3 +278,20 @@ export function loadRuleset({ available, selection, options = {}, engineVersion 
   return { ruleset, report, order, hash, ok: report.errors === 0 };
 }
 
+
+/** The removals and start settings for the loaded theatre's era window (none without one). */
+function eraWindowBlocks(ctx) {
+  const theatre = Object.values(ctx.content.theatres ?? {})[0];
+  const eras = ctx.content.eras ?? {};
+  const to = eras[theatre?.eras?.to]?.index;
+  const from = theatre?.eras?.from;
+  if (!theatre || !Number.isInteger(to) || !eras[from]) return [];
+  const later = { eraIndex: { gt: to } };
+  return [
+    { contentType: 'techs', entries: [{ op: 'remove', where: later, cascade: true }] },
+    { contentType: 'civics', entries: [{ op: 'remove', where: later, cascade: true }] },
+    { contentType: 'wonders', entries: [{ op: 'remove', where: later }] },
+    { contentType: 'units', entries: [{ op: 'remove', where: later, cascade: true }] },
+    { contentType: 'tuning', set: { 'start.era': from, 'start.grantErasBefore': from } },
+  ];
+}

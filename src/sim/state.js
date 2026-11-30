@@ -9,6 +9,7 @@ import { hashValue } from '../core/hash.js';
 import { clone, deepFreeze } from '../core/clone.js';
 import { generateMap, startsOnMap } from './mapgen.js';
 import { tileHex } from './map.js';
+import { theatreOf, rosterOf, orderStarts, setUpHistory } from './theatre.js';
 import { placeStartingUnits, createUnit } from './units.js';
 import { frontlineOn, buildPresetMap, setUpFrontline, sideOf } from './frontline.js';
 import { foundCity, assignCitizens } from './cities.js';
@@ -80,7 +81,8 @@ export function createGame(ruleset, setup) {
 
   // Each player plays a faction from the ruleset: their choice, or one drawn
   // from the seed (no repeats until every faction is taken).
-  const civs = Object.keys(ruleset?.factions ?? {});
+  // H2: a historical theatre's players come from its roster.
+  const civs = (rosterOf(ruleset) ?? Object.keys(ruleset?.factions ?? {})).filter((c) => ruleset?.factions?.[c]);
   if (civs.length) {
     const chosen = new Set(setup.players.map((p) => p.faction).filter(Boolean));
     let pool = fork(state, 'civs').shuffle(civs.filter((c) => !chosen.has(c)));
@@ -138,7 +140,10 @@ export function createGame(ruleset, setup) {
     return state;
   }
   // H1: a world map preset (a real-world map, kind 'world') plays as an ordinary game on that map.
-  const worldMap = setup.map?.preset && ruleset?.mapPresets?.[setup.map.preset]?.kind === 'world' ? setup.map.preset : null;
+  const theatre = theatreOf(ruleset);
+  const named = theatre?.map ?? setup.map?.preset;
+  const worldMap = named && ruleset?.mapPresets?.[named]?.kind === 'world' ? named : null;
+  if (theatre) state.theatre = theatre.id;
   const preset = !worldMap && frontlineOn(ruleset) && setup.map && ruleset.mapPresets ? (ruleset.mapPresets[setup.map.preset] ? setup.map.preset : Object.keys(ruleset.mapPresets)[0]) : null;
   if (setup.map && (ruleset?.mapSizes || preset || worldMap)) {
     state.wondersBuilt = {};
@@ -171,8 +176,14 @@ function buildWorld(state, ruleset, setup, factions, { preset = null, worldMap =
   state.units = {};
   state.cities = {};
   state.owner = new Array(state.map.width * state.map.height).fill(null);
+  const theatre = worldMap ? theatreOf(ruleset) : null;
   if (preset) setUpFrontline(state, ruleset, preset, { foundCity, createUnit, assignCitizens });
-  else if (units) placeStartingUnits(state, ruleset);
+  else if (theatre?.startStyle === 'setup') setUpHistory(state, ruleset, { foundCity, createUnit, assignCitizens });
+  else if (units) {
+    // H2: true start locations: each faction at its civ's marker.
+    if (theatre) orderStarts(state, ruleset, factions);
+    placeStartingUnits(state, ruleset);
+  }
   updateAllVisibility(state, ruleset);
   // A front-line war is fought on a known map: both sides start with every tile explored.
   if (preset && state.fog) for (const fog of Object.values(state.fog)) for (let i = 0; i < fog.length; i += 1) if (fog[i] < EXPLORED) fog[i] = EXPLORED;

@@ -1,0 +1,10 @@
+{
+  "contentType": "victories",
+  "entries": [
+    { "op": "change", "id": "conquest", "set": { "enabled": false } },
+    { "op": "change", "id": "science", "set": { "enabled": false } },
+    { "op": "change", "id": "culture", "set": { "enabled": false } },
+    { "op": "change", "id": "religious", "set": { "enabled": false } },
+    { "id": "domination", "nameKey": "victory.domination.name", "descriptionKey": "victory.domination.text", "module": "domination", "enabled": true, "params": { "regionShare": 0.6, "turns": 10 } }
+  ]
+}

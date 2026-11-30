@@ -4,6 +4,7 @@
 // Start-of-turn work (yields, growth, production, healing) will hang off
 // startFactionTurn as those systems arrive in later phases.
 
+import { dominationRound } from './victories/domination.js';
 import { currentFactionId, getFaction } from './queries.js';
 import { startUnitsTurn } from './unitCommands.js';
 import { startCitiesTurn } from './cityCommands.js';
@@ -78,6 +79,8 @@ function startRound(state, events, ruleset) {
       if (state.worlds) captureRound(state, ruleset, events);
     }, events);
     eliminate(state, ruleset, events);
+    // H2: domination by region share (historical theatres) keeps its count each round.
+    if (state.theatre) dominationRound(state, ruleset);
     // K4b: war support and glory from the round, and the war council when due.
     if (state.warSupport) sidesRound(state, ruleset, events);
     // Victory judges factions across every world (read only; the winner is written here).

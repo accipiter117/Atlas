@@ -71,7 +71,11 @@ export function eraOf(state, ruleset, factionId) {
   const share = ruleset.tuning?.progression?.eraTechShare ?? 0.5;
   const eras = Object.values(ruleset.eras ?? {}).sort((a, b) => a.index - b.index);
   let era = eras[0]?.id ?? null;
+  // H2: a historical theatre starts in its first era (the earlier ones are history already).
+  const floor = state.theatre ? Object.values(ruleset.theatres ?? {})[0]?.eras?.from : null;
+  if (floor && ruleset.eras?.[floor]) era = floor;
   for (const e of eras) {
+    if (floor && e.index <= ruleset.eras[floor].index) continue;
     const all = Object.values(ruleset.techs ?? {}).filter((t) => t.era === e.id);
     if (!all.length) continue;
     if (all.filter((t) => known.has(t.id)).length / all.length >= share) era = e.id;

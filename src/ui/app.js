@@ -299,6 +299,8 @@ export function startApp(doc, { loadModSources, loadSheets } = {}) {
     const dev = readSettings().developer === true;
     const mods = listed.filter((m) => m.type === 'tweak' && (dev || !devIds.has(m.id)));
     const conversions = listed.filter((m) => m.type === 'conversion' && !devIds.has(m.id));
+    // H2: historical theatres (the test theatres only in developer mode).
+    const theatres = listed.filter((m) => m.type === 'theatre' && (dev || !devIds.has(m.id)));
     if (!setupCfg) {
       const previous = readLastSetup();
       setupCfg = defaultSetup(base.ruleset, { seed: params.has('seed') ? Number.parseInt(params.get('seed'), 10) || 0 : newSeed(), previous });
@@ -309,6 +311,7 @@ export function startApp(doc, { loadModSources, loadSheets } = {}) {
     }
     // Mods that are no longer installed drop out of a remembered setup.
     if (setupCfg.conversion && setupCfg.conversion !== 'none' && !manifests[setupCfg.conversion]) setupCfg.conversion = 'none';
+    if (setupCfg.theatre && !theatres.some((m) => m.id === setupCfg.theatre)) setupCfg.theatre = null;
     setupCfg.tweaks = (setupCfg.tweaks ?? []).filter((id) => mods.some((m) => m.id === id));
     const host = doc.querySelector('[data-field="setup-body"]');
     // The rules for the chosen mods, reloaded only when the choice changes.
@@ -338,7 +341,7 @@ export function startApp(doc, { loadModSources, loadSheets } = {}) {
       const { ruleset, text } = await rulesForCfg(setupCfg);
       const portrait = await portraitsFor(ruleset);
       renderSetup(doc, host, { portrait,
-        ruleset, text, mods, conversions, cfg: setupCfg, newSeed, limit: { maxAis: ruleset.tuning?.setup?.maxAis ?? 11 },
+        ruleset, text, mods, conversions, theatres, cfg: setupCfg, newSeed, limit: { maxAis: ruleset.tuning?.setup?.maxAis ?? 11 },
         onRulesChange: () => { draw(); },
         onBack: () => { setupCfg = null; show(doc, 'title'); },
         onPickFaction: (cfg) => {

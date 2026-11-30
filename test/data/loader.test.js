@@ -11,6 +11,8 @@ const SCENARIOS = [
   { sel: ['fx-base', 'fx-bad-files'], expect: ['badJson', 'missingFile', 'badFile', 'unknownContentType', 'badText', 'tuningValuesNotRuleset', 'missingSetting', 'contentTypeMissing'] },
   { sel: ['fx-base', 'fx-needs-missing'], expect: ['missingDependency'] },
   { sel: ['fx-base', 'fx-conv-a', 'fx-conv-b'], expect: ['twoConversions'] },
+  { sel: ['fx-base', 'fx-theatre-a', 'fx-theatre-b'], expect: ['twoTheatres'] },
+  { sel: ['fx-base', 'fx-conv-a', 'fx-theatre-a'], expect: ['theatreWithConversion'] },
   { sel: ['fx-base', 'fx-ops', 'fx-incompat'], expect: ['incompatible'] },
   { sel: ['fx-base', 'fx-ruleset-2'], expect: ['twoRulesets'] },
   { sel: ['fx-ops'], expect: ['noRuleset'] },

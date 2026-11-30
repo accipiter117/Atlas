@@ -50,3 +50,7 @@ export { spaceOn, spaceOdds, holdsOrbit, laneBetween, lanesFrom, orderZones } fr
 export { distance as tileDistance } from './borders.js';
 export { armsPrice, STANCES } from './sides.js';
 export { raidTarget, sweepRadius } from './raids.js';
+
+// H2: historical theatres.
+export { theatreOf, yearOf, theatreTurns, rosterOf } from './theatre.js';
+export { regionsHeld } from './victories/domination.js';

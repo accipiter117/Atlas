@@ -1,0 +1,9 @@
+{
+  "contentType": "text",
+  "strings": {
+    "theatre.test_punic_war.name": "Test: the Second Punic War, 218 BC",
+    "theatre.test_punic_war.text": "Rome and Carthage at war again, Macedon allied to Carthage, Egypt watching. The game ends and is scored in 146 BC.",
+    "victory.domination.name": "Domination",
+    "victory.domination.text": "Hold six in ten of the map's named regions (more than half of each region's land) for ten turns in a row."
+  }
+}
