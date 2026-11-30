@@ -40,12 +40,16 @@ const buildingFields = {
   yields: yields(),
   adjacency,
   specialistSlots: map(oneOf(YIELDS), int(0, 5)),
-  housing: int(0, 20),
+  housing: num(0, 20),
   amenities: int(0, 20),
   defence: int(0, 200),
   effects: effects(),
   icon: str(),
   descriptionKey: key(),
+  // D2: a yield for each tile of a kind the city works (the Shipyard: +1 production per unimproved coast).
+  perWorkedTile: obj({ terrain: ref('terrain'), unimproved: bool(), yields: req(yields()) }),
+  // D2: its district's adjacency again, as this yield (the Shipyard turns the Harbour's into production).
+  districtAdjacencyAs: oneOf(YIELDS),
 };
 
 export const buildings = entryType('buildings', buildingFields);
@@ -63,6 +67,9 @@ export const improvements = entryType('improvements', {
   needsHills: bool(),
   needsResource: bool(),
   water: bool(),
+  // D2: only next to a sea resource (and land); +yield per sea resource next to it (the Fishery).
+  nextToSeaResource: bool(),
+  bonusPerSeaResource: yields(),
   road: bool(),
   removesFeature: bool(),
   defence: int(0, 20),

@@ -47,6 +47,13 @@ export function improvementProblem(state, ruleset, factionId, id, tile) {
   const resource = resourceId ? ruleset.resources[resourceId] : null;
   if (resource?.improvement === id) return null; // the resource asks for exactly this
   if (def.needsResource) return 'needsResource';
+  // D2: the Fishery goes on water next to land and next to a sea resource (not on one).
+  if (def.nextToSeaResource) {
+    const nbs = neighbourCache(map)[tile].filter((j) => j >= 0);
+    if (resource) return 'resource';
+    if (!nbs.some((j) => !ruleset.terrain[map.terrainIds[map.terrain[j]]]?.water)) return 'needsShore';
+    if (!nbs.some((j) => map.resource[j] >= 0 && ruleset.terrain[map.terrainIds[map.terrain[j]]]?.water)) return 'needsSeaResource';
+  }
   if (def.needsHills && !map.hills[tile]) return 'needsHills';
   if (def.validTerrain && !def.validTerrain.includes(terrainId)) return 'badTerrain';
   const featureId = map.feature[tile] >= 0 ? map.featureIds[map.feature[tile]] : null;

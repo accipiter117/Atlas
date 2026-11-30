@@ -6,7 +6,7 @@
 
 import { wantedTraders } from './trade.js';
 import { wantsSpy } from './espionage.js';
-import { buildOptions, itemCost, cityYields, adjacencyBonus, buildingDef, districtAdjacency } from '../../sim/index.js';
+import { buildOptions, itemCost, cityYields, adjacencyBonus, buildingDef, districtAdjacency, housingOf, housingGain } from '../../sim/index.js';
 import { categoryWeight, weightsOf, dist } from '../evaluate.js';
 
 export function rankProduction(world, view, ruleset, memory, city, ctx) {
@@ -22,6 +22,10 @@ export function rankProduction(world, view, ruleset, memory, city, ctx) {
   const builders = mine.filter((u) => isTag(u, 'worker')).length;
   const defenders = mine.filter((u) => combat(u.type) && dist(view.map, u.tile, city.tile) <= 1).length;
   const options = buildOptions(world, ruleset, city);
+  // D2: housing is worth most when the city is at or near its cap (economy.housingNear / housingFar).
+  const housing = housingOf(world, ruleset, city);
+  const room = housing ? Math.floor(housing.total) - city.pop : 99;
+  const housingValue = (item) => (housing ? housingGain(world, ruleset, city, item) * (room <= 1 ? w.housingNear ?? 2.5 : w.housingFar ?? 0.4) : 0);
   const out = [];
   for (const item of options) {
     const turns = Math.max(1, Math.ceil(itemCost(ruleset, item, world, city) / prod));
@@ -97,6 +101,7 @@ export function rankProduction(world, view, ruleset, memory, city, ctx) {
         opens = Math.max(opens, v);
       }
       value += opens * (w.districtOpens ?? 0.6) + (ruleset.districts[item.id]?.effects?.length ?? 0) * 1.5 + (ruleset.districts[item.id]?.amenities ?? 0) * 0.8;
+      value += housingValue(item);
       reasonKey = 'ai.reason.district';
       if (value <= 0) continue;
     } else {
@@ -107,6 +112,7 @@ export function rankProduction(world, view, ruleset, memory, city, ctx) {
       value += (def.amenities ?? 0) * amen + (def.effects?.length ?? 0) * 1.2 + (def.defence ? (ctx.threatAt(city.tile) ? 4 : 0.3) : 0);
       value += (def.influence ?? 0) * categoryWeight(ruleset, view, memory, 'influence');
       value -= (def.upkeep ?? 0) * 0.6;
+      value += housingValue(item);
       // K5: orbital guns when the enemy holds or threatens our home orbit.
       if (def.orbitalGuns && memory.shipsWanted) value += (weightsOf(ruleset, 'starmap').gunValue ?? 8) * (def.orbitalGuns / 15);
       if (def.project && !def.effects?.length && !def.orbitalGuns) {

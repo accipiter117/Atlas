@@ -844,11 +844,16 @@
     "district.preserve.name": "Preserve",
     "district.preserve.text": "Land kept wild and sacred. Its buildings and appeal arrive with later phases.",
     "district.aqueduct.name": "Aqueduct",
-    "district.aqueduct.text": "Fresh water for the city: it must sit next to the city centre and to a river, lake, oasis or Mountain. Cities grow 25% faster (housing arrives in D2).",
+    "district.aqueduct.text": "Fresh water for the city: next to the city centre and to a river, lake, oasis or Mountain. +2 housing with fresh water, or up to 6 housing from water without it.",
     "district.bath.name": "Bath",
-    "district.bath.text": "Rome's Aqueduct: half the cost, cities grow 25% faster and +1 amenity.",
+    "district.bath.text": "Rome's Aqueduct: half the cost, the Aqueduct's housing, +2 more housing and +1 amenity.",
     "district.cothon.name": "Cothon",
     "district.cothon.text": "Carthage's Harbour: half the cost; ships and settlers are a third cheaper in this city.",
-    "ai.reason.district": "{city} places a district: {item}."
+    "ai.reason.district": "{city} places a district: {item}.",
+    "improvement.fishery.name": "Fishery",
+    "improvement.fishery.text": "Nets and fish traps on the coast beside land and a sea resource: +1 food, and +1 food for each sea resource next to it.",
+    "advice.housing": "{city} is close to its housing limit, so it will grow slowly. Build a granary, an Aqueduct or farms.",
+    "building.dockyard.name": "Shipyard",
+    "building.dockyard.text": "Slipways and timber yards. Production equal to the Harbour's adjacency, and +1 production on every unimproved coast tile the city works."
   }
 }

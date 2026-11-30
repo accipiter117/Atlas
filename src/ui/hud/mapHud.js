@@ -4,7 +4,7 @@
 // hide the selected unit) and the Help sheet. Everything the game screen
 // shares comes in through `g` (see src/ui/game.js).
 
-import { tileYields, UNEXPLORED, VISIBLE } from '../../sim/index.js';
+import { tileYields, UNEXPLORED, VISIBLE, improvementProblem } from '../../sim/index.js';
 import { createMinimap } from '../../render/minimap.js';
 import { showTooltipAt, hideTooltip, tooltipDelay } from './tooltip.js';
 import { unitIconName } from './icons.js';
@@ -54,11 +54,29 @@ export function createMapHud(g) {
     });
   }
 
+  // D2: on your own unimproved water, what the tile would give once a water improvement is built
+  // (the best one), marked so the overlay draws it as a preview.
+  function improvedPreview(world, tile) {
+    const map = world.map;
+    const terrain = g.ruleset.terrain[map.terrainIds[map.terrain[tile]]];
+    if (!terrain?.water || !map.improvement || map.improvement[tile] >= 0) return null;
+    let best = null;
+    for (const [id, imp] of Object.entries(g.ruleset.improvements ?? {})) {
+      if (!imp.water || improvementProblem(world, g.ruleset, g.human, id, tile)) continue;
+      map.improvement[tile] = map.improvementIds.indexOf(id);
+      const y = tileYields(world, g.ruleset, tile);
+      map.improvement[tile] = -1;
+      const sum = Object.values(y).reduce((a, b) => a + b, 0);
+      if (!best || sum > best.sum) best = { y, sum };
+    }
+    return best ? { ...best.y, improved: true } : null;
+  }
+
   // ---- Toggles under the end-turn button ----
   function toggleYields(on = !yieldIcons) {
     yieldIcons = on;
     const world = () => knownWorld(g.v);
-    g.mapView.setYieldOverlay(on ? (tile) => tileYields(world(), g.ruleset, tile) : null);
+    g.mapView.setYieldOverlay(on ? (tile) => improvedPreview(world(), tile) ?? tileYields(world(), g.ruleset, tile) : null);
     g.$('[data-action="yield-icons"]').setAttribute('aria-pressed', String(on));
   }
   function toggleGrid(on = !grid) {

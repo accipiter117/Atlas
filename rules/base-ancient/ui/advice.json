@@ -104,6 +104,14 @@
       "textKey": "advice.readyToEnd",
       "actionKey": "advice.endTurn",
       "action": "endTurn"
+    },
+    {
+      "id": "housing",
+      "priority": 55,
+      "condition": "cityNearHousing",
+      "textKey": "advice.housing",
+      "actionKey": "advice.do",
+      "action": "openCity"
     }
   ]
 }

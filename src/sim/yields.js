@@ -9,7 +9,8 @@
 //      yieldPercent and cityYieldPercent effects and the city's amenities
 // Every effect goes through the registry in src/sim/effects.
 
-import { districtYieldSources } from './districts.js';
+import { districtYieldSources, districtAdjacency } from './districts.js';
+import { neighbourCache } from './map.js';
 import { cityTradeYields } from './trade.js';
 import { effectsFor, yieldHook, buildingDef } from './effects/index.js';
 import { adjacencyBonus } from './buildings.js';
@@ -43,8 +44,14 @@ export function tileYields(state, ruleset, tile, effects = [], factionId = null)
   if (resource) add(out, resource.yields);
   const improvementId = map.improvement && map.improvement[tile] >= 0 ? map.improvementIds[map.improvement[tile]] : null;
   if (improvementId) {
-    add(out, ruleset.improvements?.[improvementId]?.yields);
+    const imp = ruleset.improvements?.[improvementId];
+    add(out, imp?.yields);
     if (resource?.improvement === improvementId) add(out, resource.improvedYields);
+    // D2: the Fishery's food from each sea resource next to it.
+    if (imp?.bonusPerSeaResource) {
+      const n = neighbourCache(map)[tile].filter((j) => j >= 0 && map.resource[j] >= 0 && ruleset.terrain[map.terrainIds[map.terrain[j]]]?.water).length;
+      add(out, imp.bonusPerSeaResource, n);
+    }
   }
   if (effects.length) add(out, yieldHook('tileYield', state, ruleset, factionId, { tile, terrainId, featureId, resourceId, improvementId }, effects));
   return out;
@@ -79,6 +86,19 @@ export function cityYields(state, ruleset, city, effects = effectsFor(state, rul
   for (const b of city.buildings ?? []) {
     const def = buildingDef(ruleset, b);
     if (def?.yields) sources.push({ step: 2, kind: 'building', id: b, yields: add(zero(), def.yields) });
+    // D2: per worked tile of a kind (the Shipyard: unimproved coast), and its district's adjacency again.
+    if (def?.perWorkedTile) {
+      const w = def.perWorkedTile;
+      const n = city.worked.filter((t) => (!w.terrain || state.map.terrainIds[state.map.terrain[t]] === w.terrain) && (!w.unimproved || !(state.map.improvement?.[t] >= 0))).length;
+      if (n) sources.push({ step: 2, kind: 'building', id: b, yields: add(zero(), w.yields, n) });
+    }
+    if (def?.districtAdjacencyAs && def.district) {
+      const d = (city.districts ?? []).find((x) => x.built && (x.id === def.district || ruleset.districts?.[x.id]?.replaces === def.district));
+      if (d) {
+        const n = Object.values(districtAdjacency(state, ruleset, city, d.id, d.tile).total).reduce((a, v) => a + v, 0);
+        if (n) sources.push({ step: 2, kind: 'building', id: b, yields: { ...zero(), [def.districtAdjacencyAs]: n } });
+      }
+    }
     for (const a of adjacencyBonus(state, ruleset, city, b)) {
       if (a.amount) sources.push({ step: 2, kind: 'adjacency', id: b, count: a.count, yields: { ...zero(), [a.yield]: a.amount } });
     }

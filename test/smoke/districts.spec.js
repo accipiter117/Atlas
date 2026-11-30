@@ -38,5 +38,7 @@ test('D1: place a Campus from the city screen', async ({ page }, info) => {
   expect(placed.districts.map((d) => [d.id, d.built])).toEqual([['campus', false]]);
   expect(placed.head).toMatchObject({ kind: 'district', id: 'campus' });
   await page.screenshot({ path: `test-results/d1-placed-${info.project.name}.png` });
+  // D2: the city screen shows housing next to food.
+  await expect(page.locator('[data-field="city-housing"]')).toContainText('Housing');
   expect(errors).toEqual([]);
 });

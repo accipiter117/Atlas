@@ -10,7 +10,7 @@ export const focuses = entryType('focuses', {
 // Conditions are checks the engine knows how to make; the text and order are
 // data, so a conversion can reword or reorder the advice.
 export const ADVICE_CONDITIONS = Object.freeze([
-  'eventPending', 'noCities', 'cityNoProduction', 'cityStarving', 'goldRunningOut', 'noResearch', 'noCivic', 'governmentReady', 'emptyPolicySlot', 'pantheonReady', 'religionReady', 'unitsNeedOrders', 'cityCanBuyTile', 'readyToEnd',
+  'eventPending', 'noCities', 'cityNoProduction', 'cityStarving', 'goldRunningOut', 'noResearch', 'noCivic', 'governmentReady', 'emptyPolicySlot', 'pantheonReady', 'religionReady', 'unitsNeedOrders', 'cityCanBuyTile', 'readyToEnd', 'cityNearHousing',
 ]);
 
 export const advice = entryType('advice', {

@@ -570,3 +570,24 @@ Matthew wanted to send units through the fog, not only to explored hexes.
   old number of tiles until its next turn (a bug the district games uncovered). The three
   turn-120 fixture games were rebuilt for D1 and their replay digests updated.
 
+## Districts D2: housing, appeal and the sea (Nov 2026)
+- **Housing is new in Atlas** (cities grew on food alone), built to the Civ VI values in the plan,
+  with every number in tuning.housing. It only slows a surplus; a shortfall still starves.
+- **The advice line warns when growth is actually being slowed** (a growing city with 1 or fewer
+  spare), not at 2 below the cap as the plan wrote: with 2 housing in a dry city, "2 below"
+  would fire for every new city from its first turn.
+- **The Shipyard's id is 'dockyard'** (shown as "Shipyard"), because the Extrasolar War already
+  has a building with the id 'shipyard'. Shipbuilding unlocks it, since Atlas has no Mass Production.
+- **The Fishery is everyone's**, as the plan says (Civ VI keeps it for a governor), on coast
+  or lake next to land and a sea resource, never on the resource itself.
+- **Builders embark after Sailing** through tuning.builderEmbark, separate from tuning.embark
+  (armies, H6), so a ruleset can allow one without the other.
+- **Setups:** cities of size 5 or more get an Aqueduct where one can go (agreed before D1). Some
+  big historical cities still start one or two over their housing (London 5 for 4, Ji 5 for 3)
+  because no Aqueduct site fits; they grow at a quarter rate until they build housing, which
+  suits a crowded capital. Every starting city still feeds itself.
+- **Housing is off in the Extrasolar War** (tuning housing: null) until D5 adds the Hydroponics
+  bay, so barren-world bases are not stuck in between.
+- **The computer values housing** at 2.5 a point when a city is near its cap and 0.4 otherwise
+  (economy.housingNear and housingFar in data).
+

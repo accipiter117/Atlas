@@ -14,6 +14,7 @@
 // Paths are planned with A* over the tiles the faction has explored, and come
 // back as per-turn waypoints so the screen can show "2" where turn 2 ends.
 
+import { knows } from './progression.js';
 import { hexDistance } from '../core/hex.js';
 import { neighbourCache, tileHex } from './map.js';
 import { domainOf, slotOf, unitsAt, isEnemy, unitClass, maxMoves, canEmbark } from './units.js';
@@ -29,7 +30,17 @@ export function passable(state, ruleset, typeId, t, factionId = null) {
   const domain = domainOf(ruleset, typeId);
   if (domain === 'sea') return terrain.water === true;
   // H6: land units may go to sea on shallow water once their faction can embark (tuning.embark).
-  return terrain.water !== true || canEmbark(state, ruleset, factionId, t);
+  if (terrain.water !== true || canEmbark(state, ruleset, factionId, t)) return true;
+  // D2: builders may take to the coast once their faction knows the tech (tuning.builderEmbark).
+  return builderAtSea(state, ruleset, typeId, t, factionId);
+}
+
+/** D2: may this builder go onto this water tile (tuning.builderEmbark: { tech, waters })? */
+function builderAtSea(state, ruleset, typeId, t, factionId) {
+  const b = ruleset.tuning?.builderEmbark;
+  if (!b || !factionId || !(ruleset.units[typeId]?.tags ?? []).includes('worker')) return false;
+  if (!(b.waters ?? ['coast']).includes(state.map.terrainIds[state.map.terrain[t]])) return false;
+  return knows(state, factionId, b.tech);
 }
 
 /** Movement points to enter tile `to` from neighbouring tile `from`, and whether it crosses a river. */

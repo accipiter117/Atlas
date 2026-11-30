@@ -17,10 +17,10 @@ import { importCode } from '../../src/save/save.js';
 import { hashValue } from '../../src/core/hash.js';
 
 const EXPECTED = {
-  // Rebuilt for districts D1 (docs/DISTRICTS.md; DECISIONS, "Districts D1"): an intended rule change.
-  base: { commands: 4335, digest: '393c02fb', final: 'ee707ca6' },
-  witcher: { commands: 4204, digest: '956d54dd', final: '96c22a0e' },
-  killzone: { commands: 999, digest: '6a1f5c07', final: '98deba0f' },
+  // Rebuilt for districts D1 and D2 (docs/DISTRICTS.md; DECISIONS): intended rule changes.
+  base: { commands: 4074, digest: '46632deb', final: '0b6f8f3c' },
+  witcher: { commands: 3510, digest: '15bed77c', final: '2b6982ba' },
+  killzone: { commands: 999, digest: 'a278cf4c', final: 'e6de158f' },
 };
 
 const print = (state) => { const { rulesetHash: _h, ...rest } = state; return hashValue(rest); };

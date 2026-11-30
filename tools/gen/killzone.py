@@ -126,6 +126,8 @@ tuning = OD([('contentType', 'tuning'), ('set', OD([
                    'militia': ['rifle', 'heavy', 'rifle', 'engineer'], 'default': ['rifle', 'heavy', 'engineer', 'rifle']}),
         # K6 (Extrasolar War fills these): tanks for vehicles, maps by world kind, works.
         ('vehicleTank', False), ('worldMaps', {}), ('works', {})])),
+    # Districts D2: no housing in the Extrasolar War until D5 brings its Hydroponics bay.
+    ('housing', None),
 ]))])
 open(K + 'tuning.json', 'w').write(json.dumps(tuning, indent=2, ensure_ascii=False) + '\n')
 # Unit art entries are written by tools/gen/lpc-units.mjs (graphics overhaul G4): keep them.

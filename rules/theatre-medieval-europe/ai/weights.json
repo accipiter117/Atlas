@@ -1,6 +1,6 @@
 {
   "contentType": "aiWeights",
   "entries": [
-    {"op": "change", "id": "economy", "set": {"weights": {"wakeCivilians": 1, "builderPerCities": 1.5, "maxBuilders": 4, "warriorFirst": 1, "goldReserve": 60, "reconsiderEvery": 5, "districtOpens": 0.6}}}
+    {"op": "change", "id": "economy", "set": {"weights": {"wakeCivilians": 1, "builderPerCities": 1.5, "maxBuilders": 4, "warriorFirst": 1, "goldReserve": 60, "reconsiderEvery": 5, "districtOpens": 0.6, "housingNear": 2.5, "housingFar": 0.4}}}
   ]
 }

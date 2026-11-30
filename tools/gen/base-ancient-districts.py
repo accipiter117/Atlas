@@ -133,6 +133,51 @@ vals = tun.get('values', tun)
 vals['districts'] = OD(radius=3, limit=OD(base=1, every=3), costScale=4, discount=0.4, empireDiscount=0.25, clears=['forest', 'jungle', 'marsh'])
 open(R + 'tuning.json', 'w').write(json.dumps(tun, indent=2, ensure_ascii=False) + '\n')
 
+# ---------- D2: housing, appeal and the sea (docs/DISTRICTS.md 4) ----------
+vals['housing'] = OD(freshWater=5, coastal=3, dry=2, aqueductFresh=2, aqueductDry=6, radius=3,
+                     improvements=OD(farm=0.5, pasture=0.5, plantation=0.5, camp=0.5, fishing_boats=0.5, fishery=0.5),
+                     growth=[[2, 1], [1, 0.5], [-4, 0.25]])
+vals['appeal'] = OD(terrain=OD(mountain=1), water=1, feature=OD(forest=1, marsh=-1, floodplain=-1, jungle=-1),
+                    improvement=OD(mine=-1, quarry=-1), district=OD(holy_site=1, theatre_square=1, preserve=1, industrial_zone=-1, encampment=-1), wonder=1,
+                    bands=[[4, 'breathtaking'], [2, 'charming'], [-1, 'average'], [-3, 'uninviting']])
+vals['builderEmbark'] = OD(tech='sailing', waters=['coast', 'lake'])
+open(R + 'tuning.json', 'w').write(json.dumps(tun, indent=2, ensure_ascii=False) + '\n')
+# Housing on buildings (Civ VI values).
+HOUSING = {'granary': 2, 'palace': 1, 'barracks': 1, 'stable': 1, 'university': 1, 'lighthouse': 1}
+B = load('buildings.json')['entries']
+for b in B:
+    if b['id'] in HOUSING: b['housing'] = HOUSING[b['id']]
+# The Shipyard (new, in the Harbour): its Harbour's adjacency again as production, and +1
+# production on every unimproved coast tile the city works.
+# Its id is 'dockyard' (the Extrasolar War has a 'shipyard' of its own); it is called the Shipyard.
+B = [b for b in B if b['id'] != 'shipyard']
+if not any(b['id'] == 'dockyard' for b in B):
+    B.append(OD(id='dockyard', nameKey=say('building.dockyard.name', 'Shipyard'),
+                descriptionKey=say('building.dockyard.text', 'Slipways and timber yards. Production equal to the Harbour\'s adjacency, and +1 production on every unimproved coast tile the city works.'),
+                era='classical', cost=150, district='harbour', upkeep=1, icon='building.dockyard', requires=OD(tech='shipbuilding'),
+                districtAdjacencyAs='production', perWorkedTile=OD(terrain='coast', unimproved=True, yields=OD(production=1))))
+dump('buildings.json', 'buildings', B)
+# The Aqueduct and Bath give housing now (housingOf reads the Aqueduct), not faster growth.
+D = load('districts.json')['entries']
+for d in D:
+    if d['id'] in ('aqueduct', 'bath'):
+        d.pop('effects', None)
+        d['descriptionKey'] = say(f"district.{d['id']}.text", 'Fresh water for the city: next to the city centre and to a river, lake, oasis or Mountain. +2 housing with fresh water, or up to 6 housing from water without it.' if d['id'] == 'aqueduct'
+                                  else 'Rome\'s Aqueduct: half the cost, the Aqueduct\'s housing, +2 more housing and +1 amenity.')
+    if d['id'] == 'bath': d['housing'] = 2
+dump('districts.json', 'districts', D)
+# The Fishery (new; for everyone, unlike Civ VI's governor-only one).
+I = load('improvements.json')['entries']
+if not any(i['id'] == 'fishery' for i in I):
+    I.append(OD(id='fishery', nameKey=say('improvement.fishery.name', 'Fishery'), descriptionKey=say('improvement.fishery.text', 'Nets and fish traps on the coast beside land and a sea resource: +1 food, and +1 food for each sea resource next to it.'),
+                yields=OD(food=1), validTerrain=['coast', 'lake'], water=True, nextToSeaResource=True, bonusPerSeaResource=OD(food=1), charges=1, requires=OD(tech='sailing')))
+dump('improvements.json', 'improvements', I)
+# Advice: a city two below its housing cap.
+ADV = json.load(open(R + 'ui/advice.json'), object_pairs_hook=OD)
+if not any(e['id'] == 'housing' for e in ADV['entries']):
+    ADV['entries'].append(OD(id='housing', priority=55, condition='cityNearHousing', textKey=say('advice.housing', '{city} is close to its housing limit, so it will grow slowly. Build a granary, an Aqueduct or farms.'), actionKey='advice.do', action='openCity'))
+open(R + 'ui/advice.json', 'w').write(json.dumps(ADV, indent=2, ensure_ascii=False) + '\n')
+
 # The mod lists districts.json before the buildings that sit in them.
 mod = load('mod.json')
 if 'districts.json' not in mod['files']:

@@ -6,7 +6,7 @@
 // so the screen cannot show what your units and cities cannot see. Every
 // change goes through applyCommand.
 
-import { validDistrictTiles, districtAdjacency } from '../sim/index.js';
+import { validDistrictTiles, districtAdjacency, builderTargets, improvementProblem } from '../sim/index.js';
 import { createGame, applyCommand, view, findPath, currentFactionId, VISIBLE, UNEXPLORED, fingerprint, cityYields, itemCost, claimable, tilePrice, upkeepOf, atWar, buildSpec, attackProblem, combatKind, rangeOf, defenderAt, eraOf, cityHasWalls, cityMaxHp, scoreOf, sideOf, tileDistance, orderZones } from '../sim/index.js';
 import { estimateOdds } from './odds.js';
 
@@ -1160,6 +1160,12 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
       return;
     }
     closeMapMenu();
+    if (builderSites?.has(tile) && selectedUnit()) {
+      const site = builderSites.get(tile);
+      const r = run({ type: 'buildImprovement', faction: human, unit: selectedUnit().id, improvement: site.id, tile });
+      if (r) afterOrders();
+      return;
+    }
     if (placing) {
       const p = placing;
       endPlacement();
@@ -1360,8 +1366,32 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     }, worldName(id))));
   }
 
+  // D2: a selected builder shows every water tile next to it that it could improve, with a
+  // letter for the improvement; a tap on one builds it there.
+  let builderSites = null;
+  function updateBuilderSites() {
+    if (placing) return;
+    const u = selectedUnit();
+    const worker = u && (ruleset.units[u.type]?.tags ?? []).includes('worker') && u.faction === human;
+    builderSites = null;
+    if (worker) {
+      const world = knownWorld(v);
+      const sites = new Map();
+      for (const [id, imp] of Object.entries(ruleset.improvements ?? {})) {
+        if (!imp.water) continue;
+        for (const t of builderTargets(world, ruleset, id, u.tile)) {
+          if (sites.has(t) || improvementProblem(world, ruleset, human, id, t)) continue;
+          sites.set(t, { tile: t, id, label: (ruleset.text[imp.nameKey] ?? id).charAt(0), best: true });
+        }
+      }
+      if (sites.size) builderSites = sites;
+    }
+    mapView.setDistrictSites(builderSites ? [...builderSites.values()] : null);
+  }
+
   function render() {
     empireCache = null;
+    updateBuilderSites();
     renderBar();
     renderWorlds();
     renderAdvice();

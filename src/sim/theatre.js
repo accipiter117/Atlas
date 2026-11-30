@@ -78,6 +78,8 @@ export function setUpHistory(state, ruleset, deps) {
     }
     // D1: buildings in districts bring their district (placed on its best tile).
     grantStartBuildings(state, ruleset, city, c.buildings);
+    // D2 (agreed before D1): a big city starts with its Aqueduct where one can go, so it isn't far over its housing.
+    if ((c.size ?? 1) >= (ruleset.tuning?.districts?.setupAqueductAt ?? 5) && ruleset.tuning?.housing) grantStartBuildings(state, ruleset, city, ['aqueduct']);
     if (c.size) { city.pop = c.size; deps.assignCitizens(state, ruleset, city); }
     f.foundedCapital = true;
   }

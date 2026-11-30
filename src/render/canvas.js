@@ -316,7 +316,8 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
         const rows = Math.ceil(icons.length / perRow);
         const p = screenOf(cam, i);
         const top = p.y + 6 * cam.zoom;
-        ctx.fillStyle = 'rgba(20, 14, 8, 0.55)';
+        // D2: a preview of an improvement not built yet has a gold box (what it would give).
+        ctx.fillStyle = y.improved ? 'rgba(150, 110, 20, 0.7)' : 'rgba(20, 14, 8, 0.55)';
         ctx.fillRect(Math.round(p.x - (perRow * gap) / 2 - 2), Math.round(top - 2), perRow * gap + 3, rows * gap + 3);
         icons.forEach((k, n) => {
           const row = Math.floor(n / perRow);

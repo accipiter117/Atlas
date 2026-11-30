@@ -17,6 +17,7 @@ import { updateVisibility } from './visibility.js';
 import { neighbourCache } from './map.js';
 import { canStand } from './units.js';
 import { placeDistrict } from './districts.js';
+import { housingOf, growthFactor } from './housing.js';
 
 const refuse = (code, message) => ({ code, message });
 
@@ -276,7 +277,10 @@ export function startCitiesTurn(state, ruleset, factionId, events) {
     // Growth: river, growthPercent effects and the city's mood all scale a food surplus.
     const nearRiver = state.map.river[city.tile] !== 0;
     const growthPct = sumHook('growth', state, ruleset, factionId, { city }, effects) + (y.amenities?.threshold?.growthPercent ?? 0);
-    const grew = applyGrowth(city, y.surplus, ruleset.tuning, nearRiver, growthPct);
+    // D2: housing slows growth as a city nears its cap (a surplus only; shortfalls are not softened).
+    const housing = housingOf(state, ruleset, city);
+    const surplus = housing && y.surplus > 0 ? y.surplus * growthFactor(ruleset, housing.total, city.pop) : y.surplus;
+    const grew = applyGrowth(city, surplus, ruleset.tuning, nearRiver, growthPct);
     if (grew) {
       assignCitizens(state, ruleset, city);
       events.push({ type: grew === 'grew' ? 'cityGrew' : 'cityStarved', city: city.id, pop: city.pop, faction: factionId });

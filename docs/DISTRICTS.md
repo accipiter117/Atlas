@@ -366,4 +366,7 @@ Agreed with Matthew after a review of this plan against the code:
   rules/base-ancient/districts.json (written by tools/gen/base-ancient-districts.py), buildings
   moved into districts, placement mode on the map, a simple computer, setups that bring their
   districts.
+- **D2 done**: src/sim/housing.js and src/sim/appeal.js, tuning.housing, appeal and builderEmbark,
+  the Fishery and the Shipyard, housing in the city screen and the advice line, builder previews
+  on water, improved-yield previews in the Y overlay.
 

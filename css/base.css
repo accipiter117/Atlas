@@ -1055,3 +1055,7 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .theatre-figure { margin: 8px 0; }
 .theatre-preview { display: block; max-width: 100%; height: auto; image-rendering: pixelated; border: 1.5px solid var(--line); border-radius: 4px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
 
+/* ---------- Districts D2: housing in the city screen ---------- */
+.city-housing { margin: 0; font-size: 0.9em; }
+.city-housing.warn { color: var(--accent); font-weight: 600; }
+

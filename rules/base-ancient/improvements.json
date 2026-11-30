@@ -9,6 +9,7 @@
     {"id": "camp", "nameKey": "improvement.camp.name", "descriptionKey": "improvement.camp.text", "art": "improvement.camp", "yields": {"gold": 1}, "needsResource": true, "charges": 1, "requires": {"tech": "animal_husbandry"}},
     {"id": "fishing_boats", "nameKey": "improvement.fishing_boats.name", "descriptionKey": "improvement.fishing_boats.text", "art": "improvement.fishing_boats", "yields": {"food": 1}, "needsResource": true, "water": true, "charges": 1, "requires": {"tech": "sailing"}},
     {"id": "fort", "nameKey": "improvement.fort.name", "descriptionKey": "improvement.fort.text", "art": "improvement.fort", "yields": {}, "defence": 4, "validTerrain": ["grassland", "plains", "desert", "tundra", "snow"], "validFeatures": ["forest", "jungle", "marsh", "floodplain", "oasis"], "charges": 1, "requires": {"tech": "military_engineering"}},
-    {"id": "road", "nameKey": "improvement.road.name", "descriptionKey": "improvement.road.text", "art": "improvement.road", "road": true, "charges": 0, "validTerrain": ["grassland", "plains", "desert", "tundra", "snow"], "validFeatures": ["forest", "jungle", "marsh", "floodplain", "oasis"]}
+    {"id": "road", "nameKey": "improvement.road.name", "descriptionKey": "improvement.road.text", "art": "improvement.road", "road": true, "charges": 0, "validTerrain": ["grassland", "plains", "desert", "tundra", "snow"], "validFeatures": ["forest", "jungle", "marsh", "floodplain", "oasis"]},
+    {"id": "fishery", "nameKey": "improvement.fishery.name", "descriptionKey": "improvement.fishery.text", "yields": {"food": 1}, "validTerrain": ["coast", "lake"], "water": true, "nextToSeaResource": true, "bonusPerSeaResource": {"food": 1}, "charges": 1, "requires": {"tech": "sailing"}}
   ]
 }

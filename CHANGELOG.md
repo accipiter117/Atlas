@@ -1,5 +1,18 @@
 # Changelog
 
+## Districts D2: housing, appeal and the sea
+
+What you can try (a new game):
+- **Housing.** Every city now has housing, shown in the city screen next to food: 5 beside fresh water (a river, lake or oasis), 3 on the coast, 2 elsewhere; +2 from a granary, +1 from the palace, barracks, stable, university and Lighthouse, and +0.5 for each farm, pasture, plantation, camp, fishing boats and fishery nearby.
+- **Growth slows near the cap:** full speed with 2 to spare, half with 1, a quarter at the cap or up to 4 over, none beyond. Cities never shrink from it. The advice line warns when a growing city is held back.
+- **The Aqueduct** gives housing now: +2 with fresh water, or it brings a coastal or dry city up to 6. Rome's Bath adds 2 more and an amenity.
+- **The sea.** A new **Fishery** goes on coast next to land and a sea resource: +1 food, +1 more for each sea resource beside it. Builders can **take to the coast once you know Sailing**, so they reach water tiles away from the shore. A selected builder shows a letter on every water tile next to it that it can improve; click one to build there. The yield overlay (Y) shows, on a gold box, what each of your coast tiles would give once improved.
+- **The Shipyard** (in the Harbour, with Shipbuilding): production equal to the Harbour's adjacency, and +1 production on every unimproved coast tile the city works.
+- **Appeal** is worked out for every tile (mountains, coast and woods raise it; marsh, floodplains, jungle, mines, quarries, Industrial Zones and Encampments lower it), ready for the Preserve and the lens in later phases.
+- **Historical setups:** a city of size 5 or more starts with its Aqueduct where one can go, so the great cities start at or near their housing.
+- The Extrasolar War has no housing until D5 brings its Hydroponics bay.
+- Tests: test/sim/housing.test.js and the housing check in test/smoke/districts.spec.js.
+
 ## Districts D1: districts in the engine
 
 What you can try (on your laptop, no Developer mode needed; old saves can't be continued, so start a new game):

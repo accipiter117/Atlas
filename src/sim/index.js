@@ -60,3 +60,6 @@ export { canEmbark, isEmbarked } from './units.js';
 export { unificationOf, heartlandHeld } from './unification.js';
 // D1: districts (docs/DISTRICTS.md).
 export { districtDef, districtsOf, districtAt, districtTiles, hasDistrict, districtLimit, specialtyCount, placementProblem, districtProblem, validDistrictTiles, districtCost, districtAdjacency, bestDistrictTile, districtVersionOf } from './districts.js';
+// D2: housing and appeal.
+export { housingOf, growthFactor, housingGain, hasFreshWater, housingRules } from './housing.js';
+export { appealAt, appealBand } from './appeal.js';

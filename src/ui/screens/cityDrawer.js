@@ -2,7 +2,7 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { foodToGrow, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax } from '../../sim/index.js';
+import { housingOf, foodToGrow, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax } from '../../sim/index.js';
 import { el, fill, knownWorld, rankOptions, fmt, signed } from '../hud/shared.js';
 import { icon, unitIconName } from '../hud/icons.js';
 
@@ -22,6 +22,14 @@ export function createCityDrawer(g) {
     }).filter(Boolean);
   }
 
+  // D2: housing beside food: how many it houses, and whether that is slowing growth.
+  function housingLine(world, c) {
+    const h = housingOf(world, g.ruleset, c);
+    if (!h) return null;
+    const room = Math.floor(h.total) - c.pop;
+    const key = room >= 2 ? 'city.housing' : room >= 1 ? 'city.housingHalf' : room >= -4 ? 'city.housingQuarter' : 'city.housingNone';
+    return el(g.doc, 'p', { class: `city-housing${room < 2 ? ' warn' : ''}`, dataset: { field: 'city-housing' } }, g.tt(key, { housing: fmt(h.total), pop: c.pop }));
+  }
   const canBuildHere = (world, c, item) => buildOptions(world, g.ruleset, c).some((o) => o.kind === item.kind && o.id === item.id);
 
   function mood(a) {
@@ -141,6 +149,7 @@ export function createCityDrawer(g) {
         onclick: () => { g.shootingCity = c.id; g.toast(g.tt('city.shootPick', { n: g.ruleset.tuning?.combat?.cityRange ?? 2 })); } },
       c.shotTurn === g.v.turn ? g.tt('city.shot') : g.tt('city.shoot', { n: g.ruleset.tuning?.combat?.cityRange ?? 2 })) : null,
       el(g.doc, 'p', { class: 'city-food', dataset: { field: 'city-food' } }, `${g.tt('city.food', { rate: signed(y.surplus) })} (${growth})`),
+      housingLine(world, c),
       el(g.doc, 'div', { class: 'city-yields', title: [g.tt('city.production', { n: fmt(y.total.production) }), g.tt('city.gold', { n: fmt(y.total.gold) }), g.tt('city.science', { n: fmt(y.total.science) }), g.tt('city.culture', { n: fmt(y.total.culture) }), g.tt('city.faith', { n: fmt(y.total.faith) })].join(', ') },
         yieldChip('production', fmt(y.total.production)), yieldChip('gold', fmt(y.total.gold)), yieldChip('science', fmt(y.total.science)), yieldChip('culture', fmt(y.total.culture)), yieldChip('faith', fmt(y.total.faith))),
       el(g.doc, 'div', { class: 'city-tabs', role: 'tablist' }, tabButton('production'), tabButton('buildings'), tabButton('citizens')),

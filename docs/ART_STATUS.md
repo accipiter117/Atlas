@@ -5,7 +5,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient
 
-91 art ids: 38 with art, 53 on placeholders.
+92 art ids: 38 with art, 54 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -17,6 +17,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.caravanserai` | placeholder |
 | `building.castle` | placeholder |
 | `building.courthouse` | placeholder |
+| `building.dockyard` | placeholder |
 | `building.examination_hall` | placeholder |
 | `building.forge` | placeholder |
 | `building.granary` | placeholder |
@@ -103,7 +104,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + witcher
 
-98 art ids: 41 with art, 57 on placeholders.
+99 art ids: 41 with art, 58 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -117,6 +118,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.castle` | placeholder |
 | `building.counting_house` | placeholder |
 | `building.courthouse` | placeholder |
+| `building.dockyard` | placeholder |
 | `building.forge` | placeholder |
 | `building.granary` | placeholder |
 | `building.guild_exchange` | placeholder |
@@ -208,7 +210,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + killzone
 
-65 art ids: 24 with art, 41 on placeholders.
+66 art ids: 24 with art, 42 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -219,6 +221,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.caravanserai` | placeholder |
 | `building.castle` | placeholder |
 | `building.courthouse` | placeholder |
+| `building.dockyard` | placeholder |
 | `building.forge` | placeholder |
 | `building.granary` | placeholder |
 | `building.guildhall` | placeholder |
@@ -348,7 +351,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + earth-maps + test-theatre-tsl
 
-73 art ids: 31 with art, 42 on placeholders.
+74 art ids: 31 with art, 43 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -358,6 +361,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.barracks` | placeholder |
 | `building.caravanserai` | placeholder |
 | `building.courthouse` | placeholder |
+| `building.dockyard` | placeholder |
 | `building.examination_hall` | placeholder |
 | `building.granary` | placeholder |
 | `building.herbalist` | placeholder |
@@ -428,7 +432,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + earth-maps + test-theatre-218bc
 
-73 art ids: 31 with art, 42 on placeholders.
+74 art ids: 31 with art, 43 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -438,6 +442,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.barracks` | placeholder |
 | `building.caravanserai` | placeholder |
 | `building.courthouse` | placeholder |
+| `building.dockyard` | placeholder |
 | `building.examination_hall` | placeholder |
 | `building.granary` | placeholder |
 | `building.herbalist` | placeholder |
@@ -508,7 +513,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + earth-maps + theatre-ancient-med
 
-97 art ids: 55 with art, 42 on placeholders.
+98 art ids: 55 with art, 43 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -518,6 +523,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.barracks` | placeholder |
 | `building.caravanserai` | placeholder |
 | `building.courthouse` | placeholder |
+| `building.dockyard` | placeholder |
 | `building.examination_hall` | placeholder |
 | `building.granary` | placeholder |
 | `building.herbalist` | placeholder |
@@ -612,7 +618,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + earth-maps + theatre-medieval-europe
 
-130 art ids: 82 with art, 48 on placeholders.
+131 art ids: 82 with art, 49 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -624,6 +630,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.caravanserai` | placeholder |
 | `building.castle` | placeholder |
 | `building.courthouse` | placeholder |
+| `building.dockyard` | placeholder |
 | `building.examination_hall` | placeholder |
 | `building.forge` | placeholder |
 | `building.granary` | placeholder |
@@ -749,7 +756,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + earth-maps + theatre-east-asia
 
-122 art ids: 75 with art, 47 on placeholders.
+123 art ids: 75 with art, 48 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -761,6 +768,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.caravanserai` | placeholder |
 | `building.castle` | placeholder |
 | `building.courthouse` | placeholder |
+| `building.dockyard` | placeholder |
 | `building.examination_hall` | placeholder |
 | `building.forge` | placeholder |
 | `building.granary` | placeholder |

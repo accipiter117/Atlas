@@ -543,6 +543,85 @@
         "jungle",
         "marsh"
       ]
+    },
+    "housing": {
+      "freshWater": 5,
+      "coastal": 3,
+      "dry": 2,
+      "aqueductFresh": 2,
+      "aqueductDry": 6,
+      "radius": 3,
+      "improvements": {
+        "farm": 0.5,
+        "pasture": 0.5,
+        "plantation": 0.5,
+        "camp": 0.5,
+        "fishing_boats": 0.5,
+        "fishery": 0.5
+      },
+      "growth": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          -4,
+          0.25
+        ]
+      ]
+    },
+    "appeal": {
+      "terrain": {
+        "mountain": 1
+      },
+      "water": 1,
+      "feature": {
+        "forest": 1,
+        "marsh": -1,
+        "floodplain": -1,
+        "jungle": -1
+      },
+      "improvement": {
+        "mine": -1,
+        "quarry": -1
+      },
+      "district": {
+        "holy_site": 1,
+        "theatre_square": 1,
+        "preserve": 1,
+        "industrial_zone": -1,
+        "encampment": -1
+      },
+      "wonder": 1,
+      "bands": [
+        [
+          4,
+          "breathtaking"
+        ],
+        [
+          2,
+          "charming"
+        ],
+        [
+          -1,
+          "average"
+        ],
+        [
+          -3,
+          "uninviting"
+        ]
+      ]
+    },
+    "builderEmbark": {
+      "tech": "sailing",
+      "waters": [
+        "coast",
+        "lake"
+      ]
     }
   }
 }

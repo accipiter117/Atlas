@@ -2,7 +2,7 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { slotsOf, workingGovernment, governmentAvailable, policyAvailable, pantheonOf, foundedBy, pantheonFaith, foundFaith, holyCityOptions, religionLimit } from '../../sim/index.js';
+import { slotsOf, workingGovernment, governmentAvailable, policyAvailable, pantheonOf, foundedBy, pantheonFaith, foundFaith, holyCityOptions, religionLimit, housingOf, cityYields } from '../../sim/index.js';
 import { rankTechs, rankCivics } from '../../ai/index.js';
 import { el, fill, knownWorld } from './shared.js';
 
@@ -56,6 +56,12 @@ export function createAdvice(g) {
       goldRunningOut: () => g.goldTurnsLeft() <= (g.ruleset.tuning?.economy?.bankruptcyWarningTurns ?? 2) && { n: g.goldTurnsLeft() },
       unitsNeedOrders: () => g.idle().length && { n: g.idle().length },
       cityCanBuyTile: () => false,
+      // D2: a growing city that housing is slowing down (one or fewer spare).
+      cityNearHousing: () => {
+        const w = knownWorld(g.v);
+        const c = g.myCities().find((x) => { const h = housingOf(w, g.ruleset, x); return h && Math.floor(h.total) - x.pop <= 1 && cityYields(w, g.ruleset, x).surplus > 0; });
+        return c && { city: c.name, target: c.id };
+      },
       readyToEnd: () => ({}),
     };
     const list = Object.values(g.ruleset.advice ?? {}).sort((a, b) => b.priority - a.priority);

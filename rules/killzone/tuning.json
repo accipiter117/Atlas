@@ -79,6 +79,7 @@
       "vehicleTank": false,
       "worldMaps": {},
       "works": {}
-    }
+    },
+    "housing": null
   }
 }
