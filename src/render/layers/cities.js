@@ -163,7 +163,10 @@ function drawPlate(ctx, c, p, z, colour, selectedCity, religionLens, strategic, 
   const build = !strategic && extra.build ? extra.build : null;
   const buildText = build ? String(build.turns) : '';
   const bwBuild = build ? bh * 0.8 + ctx.measureText(buildText).width + 6 : 0;
-  const bw = bh + 8 + star + tw + 8 + bwBuild;
+  // D6: housing near the cap: a house and pop/housing, red when full.
+  const house = !strategic && extra.housing ? extra.housing : null;
+  const bwHouse = house ? bh * 0.8 + ctx.measureText(house.text).width + 8 : 0;
+  const bw = bh + 8 + star + tw + 8 + bwBuild + bwHouse;
   const bx = Math.round(p.x - bw / 2);
   const by = Math.round(strategic ? p.y - bh - 7 : p.y - HEX_SCREEN * z * 0.98 - bh * 0.4);
   ctx.fillStyle = 'rgba(32, 24, 17, 0.9)';
@@ -201,6 +204,14 @@ function drawPlate(ctx, c, p, z, colour, selectedCity, religionLens, strategic, 
     drawIcon(ctx, atlas, build.icon, bxi + bh * 0.4, by + bh / 2, Math.round(bh * 0.7));
     ctx.fillStyle = '#e8d9b8';
     ctx.fillText(buildText, bxi + bh * 0.8 + 2, by + bh / 2 + 0.5);
+  }
+  if (house) {
+    const hx = x + tw + 8 + bwBuild;
+    ctx.fillStyle = 'rgba(241, 230, 207, 0.18)';
+    ctx.fillRect(hx - 4, by + 2, 1, bh - 4);
+    drawIcon(ctx, atlas, 'housing', hx + bh * 0.4, by + bh / 2, Math.round(bh * 0.7));
+    ctx.fillStyle = house.full ? '#ff9a7a' : '#e8d9b8';
+    ctx.fillText(house.text, hx + bh * 0.8 + 2, by + bh / 2 + 0.5);
   }
   // Health, only when hurt.
   if (extra.maxHp && (c.hp ?? extra.maxHp) < extra.maxHp) {

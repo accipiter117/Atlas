@@ -1,7 +1,8 @@
 // Things drawn fresh each frame on top of the terrain: the hex grid and
 // markers (start positions in the dev viewer, later selection and paths).
 
-import { HEX_SCREEN, cornerOffsets, edgeCorners, tileCentre, tracePath } from '../hexDraw.js';
+import { HEX_SCREEN, ART_SCALE, cornerOffsets, edgeCorners, tileCentre, tracePath } from '../hexDraw.js';
+import { DIST_W, DIST_H, DIST_BASE } from '../art/districtArt.js';
 import { drawIcon } from '../art/icons.js';
 
 export function drawGrid(ctx, map, cam, view) {
@@ -268,44 +269,96 @@ export function drawZones(ctx, map, cam, visible, zones) {
   ctx.restore();
 }
 
-// D1 (docs/DISTRICTS.md): districts on the map, simply for now (D6 brings the code-drawn props).
-// Each district tile gets a tint in its type's colour, a letter badge, and a dashed outline while
-// it is only planned.
-const DISTRICT_COLOURS = { campus: '#3f7fd1', holy_site: '#e8d27a', encampment: '#b8433a', commercial_hub: '#d9a521', harbour: '#2b9fa8', theatre_square: '#9c5fc7', entertainment_complex: '#e07b39', industrial_zone: '#8a5a3c', government_plaza: '#c9a227', preserve: '#4f9b4f', aqueduct: '#7fc4e8' };
-export const districtColour = (id, def) => DISTRICT_COLOURS[id] ?? DISTRICT_COLOURS[def?.replaces] ?? '#d0c8b0';
+// D1 (docs/DISTRICTS.md): each kind of district has a colour for its tile wash and outline (D6 draws
+// the prop itself); a district without its own falls back on what it replaces, then on its prop.
+const DISTRICT_COLOURS = { campus: '#3f7fd1', holy_site: '#e8d27a', encampment: '#b8433a', commercial_hub: '#d9a521', harbour: '#2b9fa8', theatre_square: '#9c5fc7', entertainment_complex: '#e07b39', industrial_zone: '#8a5a3c', government_plaza: '#c9a227', preserve: '#4f9b4f', aqueduct: '#7fc4e8', diplomatic_quarter: '#5a8fb0', landing_pad: '#2b9fa8', greenhouse: '#6fbf73', power: '#a0a4a8' };
+export const districtColour = (id, def) => DISTRICT_COLOURS[id] ?? DISTRICT_COLOURS[def?.replaces] ?? DISTRICT_COLOURS[def?.prop] ?? '#d0c8b0';
 
 /** districts: [{ tile, id, built, letter, colour }] */
-export function drawDistricts(ctx, map, cam, visible, districts) {
+export function drawDistricts(ctx, map, cam, visible, districts, { now = 0, smoke = false } = {}) {
   const corners = cornerOffsets(HEX_SCREEN * cam.zoom * 0.9);
+  const k = ART_SCALE * cam.zoom;
   ctx.save();
+  ctx.imageSmoothingEnabled = false;
   for (const d of districts) {
     const p = tileCentre(map, d.tile);
     if (p.x < visible.x - HEX_SCREEN * 2 || p.x > visible.x + visible.w + HEX_SCREEN * 2 || p.y < visible.y - HEX_SCREEN * 2 || p.y > visible.y + visible.h + HEX_SCREEN * 2) continue;
     const x = (p.x - cam.x) * cam.zoom;
     const y = (p.y - cam.y) * cam.zoom;
+    // A light wash of the district's colour; dashed while only planned.
     tracePath(ctx, x, y, corners);
-    ctx.globalAlpha = d.built ? 0.32 : 0.14;
+    ctx.globalAlpha = d.built ? 0.16 : 0.08;
     ctx.fillStyle = d.colour;
     ctx.fill();
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = d.built ? 0.7 : 0.9;
     ctx.setLineDash(d.built ? [] : [5, 4]);
-    ctx.lineWidth = Math.max(1.5, 2 * cam.zoom);
+    ctx.lineWidth = Math.max(1, 1.5 * cam.zoom);
     ctx.strokeStyle = d.colour;
     ctx.stroke();
     ctx.setLineDash([]);
-    const r = Math.max(7, 10 * cam.zoom);
-    ctx.beginPath();
-    ctx.arc(x, y - HEX_SCREEN * cam.zoom * 0.35, r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(31, 36, 48, 0.85)';
+    ctx.globalAlpha = 1;
+    if (d.look) {
+      const ax = Math.round(x - (DIST_W / 2) * k);
+      const ay = Math.round(y - DIST_BASE * k + 7 * k);
+      ctx.drawImage(d.look.canvas, ax, ay, Math.round(DIST_W * k), Math.round(DIST_H * k));
+      // Smoke over a pillaged district (only while motion is allowed).
+      if (smoke) for (const s of d.look.smoke) {
+        for (let n = 0; n < 3; n += 1) {
+          const t = ((now / 1600 + n / 3 + (s.x % 7) / 7) % 1);
+          ctx.globalAlpha = 0.5 * (1 - t);
+          ctx.fillStyle = '#4a4440';
+          const r = (2 + t * 3) * k;
+          ctx.fillRect(Math.round(ax + (s.x + t * 2) * k - r / 2), Math.round(ay + (s.y - t * 10) * k - r / 2), Math.ceil(r), Math.ceil(r));
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+    // A planned district being built: a ring that fills as the work goes on.
+    if (d.progress !== null && d.progress !== undefined) {
+      const r = Math.max(6, 8 * cam.zoom);
+      const cy = y + HEX_SCREEN * cam.zoom * 0.42;
+      ctx.beginPath();
+      ctx.arc(x, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(31, 36, 48, 0.85)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x, cy, r - 2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * d.progress);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = d.colour;
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+/** D6: a lens, [{ tile, colour, label? }]: each tile washed in its colour, with a short label if any. */
+export function drawLensTiles(ctx, map, cam, visible, tiles) {
+  const corners = cornerOffsets(HEX_SCREEN * cam.zoom * 0.96);
+  ctx.save();
+  for (const l of tiles) {
+    const p = tileCentre(map, l.tile);
+    if (p.x < visible.x - HEX_SCREEN * 2 || p.x > visible.x + visible.w + HEX_SCREEN * 2 || p.y < visible.y - HEX_SCREEN * 2 || p.y > visible.y + visible.h + HEX_SCREEN * 2) continue;
+    const x = (p.x - cam.x) * cam.zoom;
+    const y = (p.y - cam.y) * cam.zoom;
+    tracePath(ctx, x, y, corners);
+    ctx.globalAlpha = l.label ? 0.42 : 0.34;
+    ctx.fillStyle = l.colour;
     ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = d.colour;
-    ctx.stroke();
-    ctx.fillStyle = d.colour;
-    ctx.font = `bold ${Math.round(r * 1.2)}px system-ui, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(d.letter, x, y - HEX_SCREEN * cam.zoom * 0.35 + 0.5);
+    ctx.globalAlpha = 1;
+    if (l.label) {
+      ctx.lineWidth = Math.max(1.5, 2 * cam.zoom);
+      ctx.strokeStyle = l.colour;
+      ctx.stroke();
+      ctx.font = `bold ${Math.round(Math.max(10, 11 * cam.zoom))}px system-ui, sans-serif`;
+      const w = ctx.measureText(l.label).width + 8;
+      const h = Math.round(Math.max(14, 15 * cam.zoom));
+      ctx.fillStyle = 'rgba(31, 36, 48, 0.9)';
+      ctx.fillRect(Math.round(x - w / 2), Math.round(y - h / 2), Math.round(w), h);
+      ctx.fillStyle = '#fff3b0';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(l.label, x, y + 0.5);
+    }
   }
   ctx.restore();
 }
@@ -319,6 +372,12 @@ export function drawDistrictSites(ctx, map, cam, sites) {
     const x = (p.x - cam.x) * cam.zoom;
     const y = (p.y - cam.y) * cam.zoom;
     tracePath(ctx, x, y, corners);
+    // D6: a tile in reach that can't take it is greyed (the tooltip says why).
+    if (s.invalid) {
+      ctx.fillStyle = 'rgba(30, 30, 34, 0.5)';
+      ctx.fill();
+      continue;
+    }
     ctx.fillStyle = s.best ? 'rgba(240, 200, 60, 0.3)' : 'rgba(80, 200, 110, 0.24)';
     ctx.fill();
     ctx.lineWidth = Math.max(1.5, 2 * cam.zoom);
@@ -337,6 +396,16 @@ export function drawDistrictSites(ctx, map, cam, sites) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(s.label, x, y + 0.5);
+    // D6: what gives the best tile its bonus, under its badge.
+    if (s.best && s.sub && cam.zoom >= 0.8) {
+      ctx.font = `600 ${Math.round(Math.max(10, 10 * cam.zoom))}px system-ui, sans-serif`;
+      const w = ctx.measureText(s.sub).width + 8;
+      const h = Math.round(Math.max(13, 13 * cam.zoom));
+      ctx.fillStyle = 'rgba(31, 36, 48, 0.88)';
+      ctx.fillRect(Math.round(x - w / 2), Math.round(y + r + 2), Math.round(w), h);
+      ctx.fillStyle = '#fff3b0';
+      ctx.fillText(s.sub, x, Math.round(y + r + 2 + h / 2) + 0.5);
+    }
   }
   ctx.restore();
 }

@@ -378,6 +378,10 @@ Agreed with Matthew after a review of this plan against the code:
 - **D5 done**: the Witcher's names and four unique districts (tools/gen/witcher.py); the
   Extrasolar War's nine districts, six uniques, housing and starting Hydroponics bays
   (tools/gen/killzone_war_districts.py, used by tools/gen/killzone-war.py); The Front's names.
+- **D6 done**: code-drawn district and wonder props by culture style (src/render/art/districtArt.js),
+  planned outlines with progress rings, pillage rubble and smoke, placement reasons and
+  breakdowns, district tooltips, the city screen's Districts tab, the Districts and Appeal lenses,
+  housing on name plates. Screenshots in docs/shots/D6.
 
 ### Sources for D4
 

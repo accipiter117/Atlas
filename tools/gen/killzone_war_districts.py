@@ -34,6 +34,9 @@ DISTRICTS = [
      'Hydroponics bay', 'Grow-tanks under glass: +3 rations and +2 housing, so a base on a barren world can feed itself. Does not count towards the limit.'),
 ]
 
+# D6: the code-drawn prop each district uses on the map.
+PROPS = {'garrison': 'encampment', 'research_complex': 'campus', 'industrial_sector': 'industrial_zone', 'supply_yard': 'commercial_hub', 'landing_pad': 'landing_pad', 'propaganda_ministry': 'theatre_square', 'command_centre': 'government_plaza', 'power_station': 'power', 'hydroponics_bay': 'greenhouse'}
+
 # Where each war building lives (the rest stay in the base centre: the headquarters, the war
 # exchange every base starts with, the bunker complex, and the shipyard and orbital gun, which
 # stations must still be able to build on their cramped maps).
@@ -79,14 +82,14 @@ def districts(names):
     out = [{'op': 'remove', 'where': {'id': {'notIn': ['city_centre']}}, 'cascade': True}]
     for (did, kind, cost, tech, extra, name, text) in DISTRICTS:
         out.append({'id': did, 'nameKey': f'district.{did}.name', 'descriptionKey': f'district.{did}.text', 'era': 'ancient', 'kind': kind, 'cost': cost,
-                    'requires': {'tech': tech}, **extra, 'icon': f'district.{did}'})
+                    'requires': {'tech': tech}, **extra, 'prop': PROPS[did], 'icon': f'district.{did}'})
         names[f'district.{did}.name'] = name
         names[f'district.{did}.text'] = text
     base = {d[0]: d for d in DISTRICTS}
     for (fid, did, rep, extra, name, text) in UNIQUES:
         b = base[rep]
         e = {'id': did, 'nameKey': f'district.{did}.name', 'descriptionKey': f'district.{did}.text', 'era': 'ancient', 'kind': b[1], 'cost': b[2] // 2,
-             'requires': {'faction': fid, 'tech': b[3]}, 'replaces': rep, **{k: v for k, v in b[4].items()}}
+             'requires': {'faction': fid, 'tech': b[3]}, 'replaces': rep, 'prop': PROPS[rep], **{k: v for k, v in b[4].items()}}
         for k, v in extra.items():
             if k == 'placement' and not v:
                 e.pop('placement', None)

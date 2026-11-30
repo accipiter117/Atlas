@@ -4,8 +4,10 @@
 // hide the selected unit) and the Help sheet. Everything the game screen
 // shares comes in through `g` (see src/ui/game.js).
 
-import { tileYields, UNEXPLORED, VISIBLE, improvementProblem } from '../../sim/index.js';
+import { tileYields, UNEXPLORED, VISIBLE, improvementProblem, districtAdjacency, districtProblem, bestDistrictTile, appealAt, appealBand } from '../../sim/index.js';
+import { adjacencyLines } from './districtText.js';
 import { createMinimap } from '../../render/minimap.js';
+import { districtColour as districtColourOf } from '../../render/layers/overlays.js';
 import { showTooltipAt, hideTooltip, tooltipDelay } from './tooltip.js';
 import { unitIconName } from './icons.js';
 import { el, knownWorld, fmt } from './shared.js';
@@ -84,6 +86,49 @@ export function createMapHud(g) {
     g.mapView.setGrid(on);
     g.$('[data-action="grid"]').setAttribute('aria-pressed', String(on));
   }
+  // ---- D6 lenses: Districts (the best spot in each city for each district it can place now)
+  // and Appeal (every tile of your land by how pleasant it is). One lens at a time.
+  const APPEAL_COLOURS = { breathtaking: '#3f9a5a', charming: '#8cc06a', average: '#d8d2a0', uninviting: '#d08a4a', disgusting: '#b0402e' };
+  let lens = null;
+  function lensTiles(kind) {
+    const world = knownWorld(g.v);
+    const mine = g.v.cities.filter((c) => c.faction === g.human);
+    const out = [];
+    if (kind === 'districts') {
+      for (const c of mine) {
+        for (const [id, def] of Object.entries(g.ruleset.districts ?? {})) {
+          if (districtProblem(world, g.ruleset, c, id)) continue;
+          const t = bestDistrictTile(world, g.ruleset, c, id);
+          if (t < 0) continue;
+          const total = Object.values(districtAdjacency(world, g.ruleset, c, id, t).total).reduce((a, b) => a + b, 0);
+          const short = name(def.nameKey, id).split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+          out.push({ tile: t, colour: districtColourOf(id, def), label: total ? `${short} +${total}` : short });
+        }
+      }
+    } else if (kind === 'appeal' && g.ruleset.tuning?.appeal) {
+      for (let t = 0; t < (world.owner?.length ?? 0); t += 1) {
+        const owner = world.owner[t];
+        if (owner === null || owner === undefined || !mine.some((c) => c.id === owner)) continue;
+        out.push({ tile: t, colour: APPEAL_COLOURS[appealBand(g.ruleset, appealAt(world, g.ruleset, t))] ?? '#888' });
+      }
+    }
+    return out;
+  }
+  function setLens(kind) {
+    lens = lens === kind ? null : kind;
+    g.mapView.setLensTiles(lens ? lensTiles(lens) : null);
+    g.$('[data-action="lens-districts"]')?.setAttribute('aria-pressed', String(lens === 'districts'));
+    g.$('[data-action="lens-appeal"]')?.setAttribute('aria-pressed', String(lens === 'appeal'));
+  }
+  /** Redraw the lens after a turn or a change (the game screen calls this on refresh). */
+  function refreshLens() { if (lens) g.mapView.setLensTiles(lensTiles(lens)); }
+  const lensButton = (kind) => g.$(`[data-action="lens-${kind}"]`);
+  if (lensButton('districts')) lensButton('districts').onclick = () => setLens('districts');
+  if (lensButton('appeal')) {
+    lensButton('appeal').onclick = () => setLens('appeal');
+    lensButton('appeal').hidden = !g.ruleset.tuning?.appeal;
+  }
+  if (lensButton('districts')) lensButton('districts').hidden = !Object.keys(g.ruleset.districts ?? {}).length;
   g.$('[data-action="yield-icons"]').onclick = () => toggleYields();
   g.$('[data-action="grid"]').onclick = () => toggleGrid();
   g.$('[data-action="lens"]').onclick = () => g.toggleLens();
@@ -114,6 +159,29 @@ export function createMapHud(g) {
     const ownerCity = map.owner?.[tile];
     const city = ownerCity !== null && ownerCity !== undefined ? v.cities.find((c) => c.id === ownerCity) : null;
     const here = v.cities.find((c) => c.tile === tile);
+    // D6: a district or wonder here: what it is, its adjacency, the buildings in it, pillage.
+    for (const c of v.cities) {
+      const d = (c.districts ?? []).find((x) => x.tile === tile);
+      if (!d) continue;
+      const def = g.ruleset.districts?.[d.id];
+      const dn = name(def?.nameKey, d.id);
+      lines.unshift({ text: g.tt(d.built ? 'district.tipDistrict' : 'district.tipPlanned', { district: dn, city: c.name }) });
+      if (d.pillaged) lines.splice(1, 0, { text: g.tt('district.tipPillaged'), muted: false });
+      let at = d.pillaged ? 2 : 1;
+      if (d.built && !d.pillaged) {
+        try {
+          for (const l of adjacencyLines(g.ruleset, g.tt, districtAdjacency(knownWorld(v), g.ruleset, c, d.id, tile).parts)) lines.splice(at++, 0, { icon: l.yield, text: l.text });
+        } catch { /* a foreign city you know too little about */ }
+      }
+      const base = def?.replaces ?? d.id;
+      const inside = (c.buildings ?? []).filter((b) => { const h = g.ruleset.buildings?.[b]?.district; return h === d.id || h === base; });
+      if (inside.length) lines.splice(at, 0, { text: g.tt('district.tipBuildings', { list: inside.map((b) => name(g.ruleset.buildings[b]?.nameKey, b)).join(', ') }) });
+    }
+    const wt = v.wonderTiles?.[tile];
+    if (wt) {
+      const wc = v.cities.find((c) => c.id === wt.city);
+      lines.unshift({ text: g.tt(wt.built ? 'district.tipDistrict' : 'district.tipPlanned', { district: name(g.ruleset.wonders?.[wt.id]?.nameKey, wt.id), city: wc?.name ?? '?' }) });
+    }
     if (here) lines.push({ icon: here.capital ? 'capital' : 'city', text: g.tt('hex.city', { city: here.name, faction: g.civName(here.faction) }) });
     else if (city) lines.push({ icon: 'city', text: g.tt('hex.owner', { city: city.name, faction: g.civName(city.faction) }) });
     if (v.fog[tile] === VISIBLE) {
@@ -124,6 +192,13 @@ export function createMapHud(g) {
       }
     } else lines.push({ text: g.tt('hex.lastSeen'), muted: true });
     const title = map.hills?.[tile] ? g.tt('hex.hills', { terrain: name(terrain?.nameKey, terrainId) }) : name(terrain?.nameKey, terrainId);
+    if (lens === 'appeal' && g.ruleset.tuning?.appeal) {
+      const a = appealAt(knownWorld(v), g.ruleset, tile);
+      lines.unshift({ text: g.tt('hex.appeal', { band: g.tt(`appeal.${appealBand(g.ruleset, a)}`), n: a }) });
+    }
+    // D6: while placing a district or wonder, say first whether it can go here and why.
+    const place = g.placingInfo?.get(tile);
+    if (place) return { title: place.title, lines: [...place.lines.map((l) => ({ icon: l.yield ?? null, text: l.text, muted: !place.ok })), { text: title, muted: true }] };
     return { title, lines };
   }
 
@@ -160,5 +235,5 @@ export function createMapHud(g) {
   }
   g.$('[data-action="help"]').onclick = openHelp;
 
-  return { refreshMinimap, updateInsets, toggleYields, toggleGrid, hexHover, hexLeave, hexContent, openHelp };
+  return { refreshMinimap, updateInsets, toggleYields, toggleGrid, hexHover, hexLeave, hexContent, openHelp, setLens, refreshLens };
 }

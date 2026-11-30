@@ -138,6 +138,8 @@ export const districts = entryType('districts', {
   appeal: int(-5, 5),
   // Great Person points, stored for when great people arrive (they do nothing yet).
   greatPeople: map(str(), int(0, 10)),
+  // D6: which code-drawn prop the map uses (campus, harbour, power, greenhouse...); else replaces, else id.
+  prop: str(),
   // Stored for a later era a ruleset hasn't reached (docs/DISTRICTS.md 2.3): never buildable.
   inactive: bool(),
   icon: str(),

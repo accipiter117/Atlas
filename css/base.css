@@ -819,9 +819,14 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .city-food { margin: 6px 0 2px; font-weight: 600; font-size: 14px; }
 .city-yields { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 4px 0 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .city-y { display: inline-flex; align-items: center; gap: 4px; }
-.city-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; border-bottom: 2px solid var(--line); margin: 4px 0 6px; }
+.city-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; border-bottom: 2px solid var(--line); margin: 4px 0 6px; }
 .city-tab { min-height: 44px; border: 0; border-radius: 6px 6px 0 0; background: transparent; color: var(--ink-soft); font: 600 15px/1 var(--font-heading); cursor: pointer; }
 .city-tab.on { background: var(--accent); color: var(--accent-ink); }
+/* D6: the city screen's Districts tab. */
+.district-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.district-row { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+.district-row p { margin: 2px 0 0; }
+.district-row.pillaged { border-color: var(--danger); }
 .city-queue { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .city-queue li { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px 2px 8px; border: 1px solid var(--line); border-radius: 6px; }
 .queue-arrows { display: flex; gap: 2px; }

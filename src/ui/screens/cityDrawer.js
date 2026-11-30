@@ -2,9 +2,10 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { housingOf, knows, foodToGrow, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax } from '../../sim/index.js';
+import { housingOf, knows, foodToGrow, districtAdjacency, districtProblem, bestDistrictTile, districtLimit, specialtyCount, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax } from '../../sim/index.js';
 import { el, fill, knownWorld, rankOptions, fmt, signed } from '../hud/shared.js';
 import { icon, unitIconName } from '../hud/icons.js';
+import { adjacencyLines, adjacencyTotal } from '../hud/districtText.js';
 
 // Which city tab is open, kept as you move between cities.
 let cityTab = 'production';
@@ -53,6 +54,39 @@ export function createCityDrawer(g) {
         el(g.doc, 'span', { class: 'name' }, g.ruleset.text[def?.nameKey] ?? b),
         extra ? el(g.doc, 'span', { class: 'adjacency' }, ` (${extra})`) : null);
     }));
+  }
+
+  /** D6: the Districts tab: each district with its adjacency and buildings, then what could still go. */
+  function districtsTab(c) {
+    const world = knownWorld(g.v);
+    const rs = g.ruleset;
+    const nm = (def, id) => rs.text[def?.nameKey] ?? id;
+    const options = buildOptions(world, rs, c);
+    const out = [el(g.doc, 'p', { class: 'muted small', dataset: { field: 'district-limit' } }, g.tt('city.districtLimit', { used: specialtyCount(rs, c), limit: districtLimit(rs, c) }))];
+    const items = (c.districts ?? []).map((d) => {
+      const def = rs.districts?.[d.id];
+      const base = def?.replaces ?? d.id;
+      const inHere = (b) => { const h = rs.buildings?.[b]?.district; return h === d.id || h === base; };
+      const built = c.buildings.filter(inHere);
+      const can = options.filter((o) => o.kind === 'building' && inHere(o.id));
+      const adj = districtAdjacency(world, rs, c, d.id, d.tile);
+      const state = d.pillaged ? g.tt('city.districtPillaged') : d.built ? null : g.tt('city.districtPlanned');
+      return el(g.doc, 'li', { class: `district-row${d.pillaged ? ' pillaged' : ''}`, dataset: { district: d.id } },
+        el(g.doc, 'div', { class: 'district-head' }, el(g.doc, 'strong', {}, nm(def, d.id)), state ? el(g.doc, 'span', { class: 'muted small' }, ` (${state})`) : null,
+          el(g.doc, 'span', { class: 'adjacency' }, ` ${adjacencyTotal(g.tt, adj.total)}`)),
+        adj.parts.length ? el(g.doc, 'p', { class: 'muted small' }, adjacencyLines(rs, g.tt, adj.parts).map((l) => l.text).join(' · ')) : null,
+        el(g.doc, 'p', { class: 'small' }, g.tt('city.districtBuilt', { list: built.length ? built.map((b) => nm(rs.buildings[b], b)).join(', ') : g.tt('city.districtNothing') })),
+        can.length ? el(g.doc, 'p', { class: 'small muted' }, g.tt('city.districtCan', { list: can.map((o) => nm(rs.buildings[o.id], o.id)).join(', ') })) : null);
+    });
+    out.push(items.length ? el(g.doc, 'ul', { class: 'district-list', dataset: { field: 'district-list' } }, ...items) : el(g.doc, 'p', { class: 'muted small' }, g.tt('city.noDistricts')));
+    // What could still be placed, with what its best tile would earn (choose it in Production).
+    const next = Object.entries(rs.districts ?? {}).filter(([id]) => !districtProblem(world, rs, c, id)).map(([id, def]) => {
+      const t = bestDistrictTile(world, rs, c, id);
+      return t < 0 ? null : el(g.doc, 'li', { dataset: { districtNext: id } }, el(g.doc, 'strong', {}, nm(def, id)), ` ${adjacencyTotal(g.tt, districtAdjacency(world, rs, c, id, t).total)}`);
+    }).filter(Boolean);
+    out.push(el(g.doc, 'h3', {}, g.tt('city.districtsNext')));
+    out.push(next.length ? el(g.doc, 'ul', { class: 'can-build' }, ...next) : el(g.doc, 'p', { class: 'muted small' }, g.tt('city.noneAvailable')));
+    return out;
   }
 
   function renderCityDrawer(c) {
@@ -155,8 +189,8 @@ export function createCityDrawer(g) {
       housingLine(world, c),
       el(g.doc, 'div', { class: 'city-yields', title: [g.tt('city.production', { n: fmt(y.total.production) }), g.tt('city.gold', { n: fmt(y.total.gold) }), g.tt('city.science', { n: fmt(y.total.science) }), g.tt('city.culture', { n: fmt(y.total.culture) }), g.tt('city.faith', { n: fmt(y.total.faith) })].join(', ') },
         yieldChip('production', fmt(y.total.production)), yieldChip('gold', fmt(y.total.gold)), yieldChip('science', fmt(y.total.science)), yieldChip('culture', fmt(y.total.culture)), yieldChip('faith', fmt(y.total.faith))),
-      el(g.doc, 'div', { class: 'city-tabs', role: 'tablist' }, tabButton('production'), tabButton('buildings'), tabButton('citizens')),
-      el(g.doc, 'div', { class: 'city-tabpanel', role: 'tabpanel', dataset: { cityPanel: cityTab } }, ...(cityTab === 'buildings' ? buildingsTab : cityTab === 'citizens' ? citizens : production)),
+      el(g.doc, 'div', { class: 'city-tabs', role: 'tablist' }, tabButton('production'), Object.keys(g.ruleset.districts ?? {}).length > 1 ? tabButton('districts') : null, tabButton('buildings'), tabButton('citizens')),
+      el(g.doc, 'div', { class: 'city-tabpanel', role: 'tabpanel', dataset: { cityPanel: cityTab } }, ...(cityTab === 'buildings' ? buildingsTab : cityTab === 'citizens' ? citizens : cityTab === 'districts' ? districtsTab(c) : production)),
     ].filter(Boolean));
     fill(actions, );
     g.$('[data-field="hint"]').textContent = '';

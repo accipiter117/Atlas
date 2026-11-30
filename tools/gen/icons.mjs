@@ -118,6 +118,9 @@ export const ICONS = {
   monster: (k) => k.disc(8, 8, 5.5, C.greenD).rect(5, 6, 2, 2, C.goldL).rect(9, 6, 2, 2, C.goldL).poly([[5, 10], [11, 10], [10, 12], [8, 11], [6, 12]], C.white),
   // Lenses and map toggles.
   'lens-religion': (k) => flame(k, C.purple, C.purpleD),
+  // D6: the Districts lens (three district buildings) and the Appeal lens (a flower).
+  'lens-districts': (k) => k.rect(2, 6, 4, 8, C.blue).rect(2, 5, 4, 1, C.blueL).rect(6, 9, 4, 5, C.gold).rect(6, 8, 4, 1, C.goldL).rect(10, 4, 4, 10, C.red).rect(10, 3, 4, 1, C.redL).rect(1, 14, 14, 1, C.green),
+  'lens-appeal': (k) => k.rect(7, 8, 2, 6, C.green).rect(4, 10, 3, 2, C.green).rect(9, 11, 3, 2, C.green).disc(8, 5, 3.5, C.redL).disc(8, 5, 1.4, C.gold),
   'lens-yields': (k) => k.rect(2, 9, 3, 5, C.green).rect(6, 5, 3, 9, C.orange).rect(10, 2, 3, 12, C.gold),
   grid: (k) => hexagon(k, C.cream),
   // Screen buttons.

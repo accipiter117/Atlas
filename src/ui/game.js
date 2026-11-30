@@ -6,7 +6,8 @@
 // so the screen cannot show what your units and cities cannot see. Every
 // change goes through applyCommand.
 
-import { validDistrictTiles, districtAdjacency, builderTargets, improvementProblem, validWonderTiles, plannedWonderTile, placesOnTile, tileYields } from '../sim/index.js';
+import { validDistrictTiles, districtAdjacency, builderTargets, improvementProblem, validWonderTiles, plannedWonderTile, placesOnTile, tileYields, placementProblem, wonderPlacementProblem, housingOf } from '../sim/index.js';
+import { adjacencyLines, adjacencySummary, adjacencyTotal, problemText } from './hud/districtText.js';
 import { createGame, applyCommand, view, findPath, currentFactionId, VISIBLE, UNEXPLORED, fingerprint, cityYields, itemCost, claimable, tilePrice, upkeepOf, atWar, buildSpec, attackProblem, combatKind, rangeOf, defenderAt, eraOf, cityHasWalls, cityMaxHp, scoreOf, sideOf, tileDistance, orderZones } from '../sim/index.js';
 import { estimateOdds } from './odds.js';
 
@@ -221,6 +222,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     get overlay() { return overlay; },
     get palette() { return palette; },
     get panel() { return panel; },
+    /** D6: while placing a district or wonder, what each tile in reach says (the tooltip). */
+    get placingInfo() { return placing?.info ?? null; },
     get pendingBuy() { return pendingBuy; }, set pendingBuy(x) { pendingBuy = x; },
     get pendingTarget() { return pendingTarget; }, set pendingTarget(x) { pendingTarget = x; },
     get pickSlot() { return pickSlot; }, set pickSlot(x) { pickSlot = x; },
@@ -334,7 +337,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   }
 
   const mapView = createMapView($('#game-map'), { map: v.map, ruleset, fog: v.fog, units: v.units, colours, civs: Object.fromEntries(v.factions.map((f) => [f.id, f.civ])), sheets, world: viewWorld });
-  const { refreshMinimap, updateInsets, toggleYields, toggleGrid, hexHover, hexLeave, hexContent, openHelp } = createMapHud(g);
+  const { refreshMinimap, updateInsets, toggleYields, toggleGrid, hexHover, hexLeave, hexContent, openHelp, setLens, refreshLens } = createMapHud(g);
   const playback = createPlayback(g);
   const reference = createReference(g);
   const credits = createCredits(g);
@@ -427,6 +430,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
       },
       /** Issue a command as you would by tapping (tests): { ok } or null if refused. */
       run(cmd) { const r = run(cmd); return r ? { ok: true } : null; },
+      /** Redraw after a test edits the state directly. */
+      refresh() { refresh(); },
       /** Choose how your battles are fought (battle tests): 'auto', 'ask' or 'fight'. */
       battleMode(mode, module = 'tactical') {
         const next = JSON.parse(JSON.stringify(state));
@@ -617,6 +622,11 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
         const turns = Math.max(1, Math.ceil((itemCost(ruleset, item, world, c) - (c.progress ?? 0)) / prod));
         extra.build = { icon: item.kind === 'unit' ? unitIconName(ruleset, item.id) : 'production', turns };
       }
+      // D6: housing on the name plate when your city is at or near its cap.
+      if (c.faction === human) {
+        const h = housingOf(world, ruleset, c);
+        if (h && Math.floor(h.total) - c.pop <= 1) extra.housing = { text: `${c.pop}/${Math.floor(h.total)}`, full: Math.floor(h.total) - c.pop <= 0 };
+      }
       out[c.id] = extra;
     }
     return out;
@@ -639,6 +649,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     const world = knownWorld(v);
     mapView.setWar(v.factions.filter((f) => f.id !== human && atWar(world, human, f.id)).map((f) => f.id));
     mapView.setCityExtras(cityExtras(world));
+    refreshLens();
     refreshMinimap();
     render();
     if (starMap?.isOpen()) starMap.render();
@@ -1015,18 +1026,30 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     const tiles = wonder ? validWonderTiles(world, ruleset, c, item.id) : validDistrictTiles(world, ruleset, c, item.id);
     if (!tiles.length) { toast(tt(wonder ? 'wonder.noTile' : 'district.noTile')); return; }
     // D3: a wonder's tile gives no yields, so the numbers say what each tile would give up (least is best).
+    // D6: every tile of the city's land within reach is shown; a refused one is greyed, and the
+    // tooltip says why, or what gives a valid one its bonus.
+    const info = new Map();
     const sites = tiles.map((t) => {
       if (wonder) {
         const lost = Object.values(tileYields(world, ruleset, t)).reduce((a, b) => a + b, 0);
+        info.set(t, { ok: true, title: lost ? tt('wonder.tipLoses', { n: lost }) : tt('wonder.tipLosesNothing'), lines: [] });
         return { tile: t, sum: -lost, label: lost ? `-${lost}` : '0' };
       }
-      const total = districtAdjacency(world, ruleset, c, item.id, t).total;
-      const sum = Object.values(total).reduce((a, b) => a + b, 0);
-      return { tile: t, sum, label: sum ? `+${sum}` : '0' };
+      const adj = districtAdjacency(world, ruleset, c, item.id, t);
+      const sum = Object.values(adj.total).reduce((a, b) => a + b, 0);
+      info.set(t, { ok: true, title: tt('district.tipValid', { total: adjacencyTotal(tt, adj.total) }), lines: adjacencyLines(ruleset, tt, adj.parts) });
+      return { tile: t, sum, label: sum ? `+${sum}` : '0', sub: adjacencySummary(ruleset, tt, adj.parts) };
     });
-    const top = Math.max(...sites.map((x) => x.sum));
-    for (const x of sites) x.best = x.sum === top && (wonder || top > 0);
-    placing = { city: c.id, id: item.id, kind: item.kind, type, tiles: new Set(tiles) };
+    const radius = ruleset.tuning?.districts?.radius ?? 3;
+    for (let t = 0; t < (world.owner?.length ?? 0); t += 1) {
+      if (info.has(t) || world.owner[t] !== c.id || t === c.tile || tileDistance(world.map, c.tile, t) > radius) continue;
+      const code = wonder ? wonderPlacementProblem(world, ruleset, c, item.id, t) : placementProblem(world, ruleset, c, item.id, t);
+      info.set(t, { ok: false, title: tt('district.tipInvalid'), lines: [{ text: problemText(tt, code ?? 'other') }] });
+      sites.push({ tile: t, invalid: true, sum: -Infinity, label: '' });
+    }
+    const top = Math.max(...sites.filter((x) => !x.invalid).map((x) => x.sum));
+    for (const x of sites) x.best = !x.invalid && x.sum === top && (wonder || top > 0);
+    placing = { city: c.id, id: item.id, kind: item.kind, type, tiles: new Set(tiles), info };
     mapView.setDistrictSites(sites);
     toast(tt(wonder ? 'wonder.choose' : 'district.choose', { district: itemName(item) }));
     render();
@@ -1439,6 +1462,9 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
       v: () => openVictory(),
       y: () => toggleYields(),
       g: () => toggleGrid(),
+      // D6: the Districts and Appeal lenses.
+      x: () => (Object.keys(ruleset.districts ?? {}).length ? setLens('districts') : false),
+      a: () => (ruleset.tuning?.appeal ? setLens('appeal') : false),
       m: () => (v.space ? (starMap.isOpen() ? starMap.close() : starMap.open()) : false),
       w: () => {
         if (!state.worlds) return false;

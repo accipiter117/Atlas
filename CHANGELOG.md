@@ -1,5 +1,18 @@
 # Changelog
 
+## Districts D6: placement screen, lenses and art
+
+What you can try (a new game):
+- **Districts are drawn on the map:** each kind has its own little scene (lecture halls and a tower for a Campus, market awnings for a Commercial Hub, a pier and a boat for a Harbour, an arena, cooling towers, greenhouses and so on), built in the city's own style, so a Roman Campus, a Han Campus and a Killzone Research complex look different. Each building inside makes it fuller (a Library adds a hall, a University a tower). A wonder gets a stepped monument with a gold crown (scaffolding while planned).
+- **Planned districts** show as a faint dashed outline, with a ring that fills as the city builds it. **Pillaged districts** are scorched rubble with smoke until repaired.
+- **Placing a district explains every tile.** Valid tiles show their bonus (the best one also says what gives it, such as "Mountain x2, district x1"); tiles in reach that can't take it are greyed, and hovering one says why ("It can not sit next to the city centre", "It needs hills").
+- **Hovering a district on the map** shows its city, its adjacency line by line, the buildings in it, and whether it is pillaged.
+- **The city screen has a Districts tab:** how many specialty districts the city may have, each district with its adjacency, what is built in it and what can be, and which districts could be placed now with what their best spot would earn.
+- **Two new lenses**, under the end turn button: the **Districts lens** (X) marks the best spot in each of your cities for every district it could place now; the **Appeal lens** (A) colours your land from breathtaking to disgusting, and the tooltip gives the number.
+- **Housing on the name plate:** a city at or near its housing shows a small house and people/housing (red when full).
+- The four city tabs now fit on one row.
+- Tests: three new browser checks in test/smoke/districts.spec.js and an art sheet in test/smoke/district-art.spec.js; screenshots in docs/shots/D6.
+
 ## Districts D5: the Witcher's and the Extrasolar War's districts
 
 What you can try (a new game):

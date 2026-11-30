@@ -9,11 +9,12 @@ import { loadIconAtlas, drawIcon } from './art/icons.js';
 import { pixelToHex } from '../core/hex.js';
 import { createTerrainLayer } from './layers/terrain.js';
 import { createUnitsLayer } from './layers/units.js';
-import { drawGrid, drawMarkers, drawPath, drawTileOutline, drawFront, drawResources, drawZones, drawDistricts, drawDistrictSites, districtColour } from './layers/overlays.js';
+import { drawGrid, drawMarkers, drawPath, drawTileOutline, drawFront, drawResources, drawZones, drawDistricts, drawDistrictSites, drawLensTiles, districtColour } from './layers/overlays.js';
 import { createRegistry } from './art/registry.js';
 import { placeholderColour, shade } from './art/placeholders.js';
 import { fxRandom } from './fxRandom.js';
 import { drawCityArt, cityTier, styleFor } from './art/cityArt.js';
+import { drawDistrictArt, propOf } from './art/districtArt.js';
 import { createEffects } from './layers/effects.js';
 import { drawBorders, drawCities, drawCityWork, drawCamps } from './layers/cities.js';
 import { neighbourCache } from '../sim/index.js';
@@ -161,16 +162,26 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     if (view.zones) drawZones(ctx, view.map, cam, visible, view.zones);
     // D1: districts on the map, and the valid tiles while placing one.
     if (!strategic) {
+      // D6: each district is a code-drawn prop in its city's style, fuller with each building
+      // inside, rubble while pillaged; a planned one is a faint outline with a progress ring.
       const ds = [];
       for (const c of view.cities) for (const d of c.districts ?? []) {
         const def = ruleset.districts?.[d.id];
-        const name = ruleset.text?.[def?.nameKey] ?? d.id;
-        ds.push({ tile: d.tile, id: d.id, built: d.built, letter: name.charAt(0).toUpperCase(), colour: districtColour(d.id, def) });
+        const base = def?.replaces ?? d.id;
+        const fullness = (c.buildings ?? []).filter((b) => { const h = ruleset.buildings?.[b]?.district; return h && (h === d.id || h === base); }).length;
+        const head = c.queue?.[0];
+        const progress = !d.built && head?.kind === 'district' && head.id === d.id && d.cost ? Math.min(1, (c.progress ?? 0) / d.cost) : null;
+        ds.push({ tile: d.tile, id: d.id, built: d.built, pillaged: Boolean(d.pillaged), progress, colour: districtColour(d.id, def),
+          look: districtArt.get({ prop: propOf(def, d.id), city: c, fullness, pillaged: Boolean(d.pillaged), built: d.built, seed: d.tile }) });
       }
-      // D3: wonders on their tiles (gold, a star while planned) until D6 draws them.
-      for (const [t, w] of Object.entries(view.wonderTiles ?? {})) ds.push({ tile: Number(t), id: w.id, built: w.built, letter: w.built ? (ruleset.text?.[ruleset.wonders?.[w.id]?.nameKey] ?? w.id).charAt(0).toUpperCase() : '\u2605', colour: '#f0c040' });
-      if (ds.length) drawDistricts(ctx, view.map, cam, visible, ds);
+      for (const [t, w] of Object.entries(view.wonderTiles ?? {})) {
+        const c = cityById.get(w.city);
+        ds.push({ tile: Number(t), id: w.id, built: w.built, progress: null, colour: '#f0c040', wonder: true,
+          look: districtArt.get({ prop: 'wonder', city: c, fullness: 0, pillaged: false, built: w.built, seed: Number(t) }) });
+      }
+      if (ds.length) drawDistricts(ctx, view.map, cam, visible, ds, { now: t0, smoke: ambient() });
     }
+    if (view.lensTiles) drawLensTiles(ctx, view.map, cam, visible, view.lensTiles);
     if (view.districtSites) drawDistrictSites(ctx, view.map, cam, view.districtSites);
     if (view.showGrid) drawGrid(ctx, view.map, cam, visible);
     if (view.hover !== null) drawTileOutline(ctx, view.map, cam, view.hover, 'rgba(255,255,255,0.5)');
@@ -351,6 +362,22 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
         cityLooks.set(key, drawCityArt(doc, { tier, style, walls: Boolean(extra.walls), colour, seed: c.tile }));
       }
       return cityLooks.get(key);
+    },
+  };
+
+  // D6: district and wonder props, cached by look.
+  const districtLooks = new Map();
+  const districtArt = {
+    get({ prop, city, fullness, pillaged, built, seed }) {
+      const extra = (city && view.cityExtras[city.id]) ?? {};
+      const style = extra.style ?? styleFor(ruleset.skin?.cityArt, extra.era);
+      const colour = (city && colours[city.faction]) ?? '#888888';
+      const key = `${prop}|${style}|${fullness}|${pillaged ? 1 : 0}|${built ? 1 : 0}|${colour}`;
+      if (!districtLooks.has(key)) {
+        if (districtLooks.size > 600) districtLooks.clear();
+        districtLooks.set(key, drawDistrictArt(doc, { prop, style, colour, fullness, pillaged, built, seed }));
+      }
+      return districtLooks.get(key);
     },
   };
 
@@ -613,6 +640,8 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     setZones(zones) { view.zones = zones; dirty = true; },
     /** D1: placement mode, [{ tile, label, best }] or null. */
     setDistrictSites(sites) { view.districtSites = sites; dirty = true; },
+    /** D6: a lens (Districts, Appeal): [{ tile, colour, label? }] tinted on the map, or null. */
+    setLensTiles(tiles) { view.lensTiles = tiles; dirty = true; },
     /** K7: a storm on the world shown (true or false). */
     setStorm(on) { if (view.storm !== Boolean(on)) { view.storm = Boolean(on); dirty = true; } },
     stormForTest() { return Boolean(view.storm); },

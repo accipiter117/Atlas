@@ -664,3 +664,17 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Killzone: The Front** keeps the ancient districts (it renames the ancient techs rather than
   replacing them) under war names.
 
+## Districts D6: placement screen, lenses and art (Nov 2026)
+- **District props are drawn in code** (src/render/art/districtArt.js) with the city styles' palettes,
+  so every skin and theatre gets its look for free. Which prop a district uses comes from data
+  ("prop"), else the district it replaces, else its id; the war's districts name theirs.
+- **The badge under the best tile only** says what gives the bonus; every other tile has it in
+  its tooltip, so the map stays readable with a dozen valid tiles.
+- **One lens at a time** (Districts or Appeal); turning one on turns the other off.
+- **The housing badge shows only near the cap** (one or no room to spare), so plates stay short.
+- **Not done in D6:** grouping the build list by district (the Districts tab covers what each
+  district holds), and the Temple quarter taking its buildings' names from the city's faith.
+- **Keyboard shortcuts stop after a city panel redraws** if focus leaves the game (a pre-existing
+  quirk: the panel's button disappears under the pointer). Clicking the map brings them back. Worth
+  a small fix later; the tests send keys to the map.
+
