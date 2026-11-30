@@ -248,9 +248,9 @@ def goal(gid, civ_, points, cond, words, early=None):
     if early:
         e['earlyBonus'] = OD(beforeYear=early[0], points=early[1])
     GL.append(e)
-goal('mede_england_home', 'england', 2, {'allOf': [{'holdRegion': 'anglia', 'share': 0.75}, {'holdRegion': 'cambria'}]}, 'Hold three quarters of England and most of Wales.', (1284, 1))
+goal('mede_england_home', 'england', 2, {'holdRegion': 'anglia', 'share': 0.75}, 'Hold three quarters of England.', (1100, 1))
 goal('mede_england_france', 'england', 2, {'allOf': [{'holdRegion': 'normannia'}, {'holdRegion': 'aquitania'}]}, 'Hold most of Normandy and of Aquitaine.')
-goal('mede_england_war', 'england', 3, {'warWon': 'france'}, 'Win a war against France.')
+goal('mede_england_war', 'england', 3, {'anyOf': [{'warWon': 'france'}, {'allOf': [{'holdRegion': 'cambria'}, {'holdRegion': 'scotia', 'share': 0.25}]}]}, 'Win a war against France, or hold most of Wales and a quarter of Scotland.')
 goal('mede_france_home', 'france', 2, {'allOf': [{'holdRegion': 'francia', 'share': 0.75}, {'holdRegion': 'burgundia'}]}, 'Hold three quarters of Francia and most of Burgundy.', (1200, 1))
 goal('mede_france_rouen', 'france', 2, {'holdCity': 'Rouen'}, 'Drive England out: take Rouen.', (1204, 1))
 goal('mede_france_crusade', 'france', 3, {'anyOf': [{'holdCity': 'Jerusalem'}, {'holdCity': 'Antioch'}]}, 'Lead a crusade: take Jerusalem or Antioch.')

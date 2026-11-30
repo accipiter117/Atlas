@@ -1,0 +1,378 @@
+{
+ "qin": [
+  {
+   "name": "Xianyang",
+   "col": 19,
+   "row": 24,
+   "size": 6,
+   "capital": true,
+   "region": "guanzhong"
+  },
+  {
+   "name": "Yong",
+   "col": 17,
+   "row": 24,
+   "size": 3,
+   "region": "guanzhong"
+  },
+  {
+   "name": "Chengdu",
+   "col": 11,
+   "row": 33,
+   "size": 4,
+   "region": "shu"
+  },
+  {
+   "name": "Nanzheng",
+   "col": 17,
+   "row": 28,
+   "size": 2,
+   "region": "hanzhong"
+  },
+  {
+   "name": "Shangjun",
+   "col": 21,
+   "row": 18,
+   "size": 2,
+   "region": "ordos"
+  }
+ ],
+ "zhao": [
+  {
+   "name": "Handan",
+   "col": 29,
+   "row": 19,
+   "size": 5,
+   "capital": true,
+   "region": "zhao_lands"
+  },
+  {
+   "name": "Jinyang",
+   "col": 26,
+   "row": 16,
+   "size": 4,
+   "region": "zhao_lands"
+  },
+  {
+   "name": "Dai",
+   "col": 30,
+   "row": 12,
+   "size": 2,
+   "region": "zhongshan"
+  },
+  {
+   "name": "Yunzhong",
+   "col": 24,
+   "row": 9,
+   "size": 2,
+   "region": "hetao"
+  }
+ ],
+ "chu": [
+  {
+   "name": "Ying",
+   "col": 26,
+   "row": 34,
+   "size": 6,
+   "capital": true,
+   "region": "jianghan"
+  },
+  {
+   "name": "Chen",
+   "col": 30,
+   "row": 26,
+   "size": 3,
+   "region": "chu_east"
+  },
+  {
+   "name": "Shouchun",
+   "col": 33,
+   "row": 29,
+   "size": 3,
+   "region": "huai"
+  },
+  {
+   "name": "Wu",
+   "col": 40,
+   "row": 32,
+   "size": 3,
+   "region": "wu_yue"
+  },
+  {
+   "name": "Changsha",
+   "col": 27,
+   "row": 39,
+   "size": 2,
+   "region": "xiang"
+  },
+  {
+   "name": "Wan",
+   "col": 26,
+   "row": 28,
+   "size": 2,
+   "region": "nanyang"
+  }
+ ],
+ "qi": [
+  {
+   "name": "Linzi",
+   "col": 36,
+   "row": 19,
+   "size": 6,
+   "capital": true,
+   "region": "qi_lands"
+  },
+  {
+   "name": "Jimo",
+   "col": 40,
+   "row": 20,
+   "size": 3,
+   "region": "qi_lands"
+  },
+  {
+   "name": "Ju",
+   "col": 37,
+   "row": 22,
+   "size": 2,
+   "region": "qi_lands"
+  },
+  {
+   "name": "Gaotang",
+   "col": 32,
+   "row": 19,
+   "size": 2,
+   "region": "liang"
+  }
+ ],
+ "wei": [
+  {
+   "name": "Daliang",
+   "col": 29,
+   "row": 24,
+   "size": 5,
+   "capital": true,
+   "region": "liang"
+  },
+  {
+   "name": "Anyi",
+   "col": 24,
+   "row": 23,
+   "size": 3,
+   "region": "zhou_domain"
+  },
+  {
+   "name": "Ye",
+   "col": 31,
+   "row": 20,
+   "size": 2,
+   "region": "liang"
+  }
+ ],
+ "hann": [
+  {
+   "name": "Xinzheng",
+   "col": 27,
+   "row": 25,
+   "size": 4,
+   "capital": true,
+   "region": "yingchuan"
+  },
+  {
+   "name": "Yangzhai",
+   "col": 27,
+   "row": 23,
+   "size": 2,
+   "region": "zhou_domain"
+  },
+  {
+   "name": "Shangdang",
+   "col": 27,
+   "row": 20,
+   "size": 2,
+   "region": "zhao_lands"
+  }
+ ],
+ "yan": [
+  {
+   "name": "Ji",
+   "col": 33,
+   "row": 12,
+   "size": 5,
+   "capital": true,
+   "region": "youyan"
+  },
+  {
+   "name": "Xiadu",
+   "col": 31,
+   "row": 13,
+   "size": 3,
+   "region": "youyan"
+  },
+  {
+   "name": "Xiangping",
+   "col": 45,
+   "row": 8,
+   "size": 2,
+   "region": "liaodong"
+  }
+ ],
+ "xiongnu": [
+  {
+   "name": "Linhu",
+   "col": 19,
+   "row": 10,
+   "size": 2,
+   "capital": true,
+   "region": "ordos"
+  },
+  {
+   "name": "Loufan",
+   "col": 22,
+   "row": 9,
+   "size": 2,
+   "region": "hetao"
+  }
+ ],
+ "gojoseon": [
+  {
+   "name": "Wanggeom",
+   "col": 49,
+   "row": 14,
+   "size": 4,
+   "capital": true,
+   "region": "wanggeom"
+  },
+  {
+   "name": "Jinbeon",
+   "col": 51,
+   "row": 16,
+   "size": 2,
+   "region": "wanggeom"
+  },
+  {
+   "name": "Imdun",
+   "col": 52,
+   "row": 12,
+   "size": 2,
+   "region": "wanggeom"
+  }
+ ],
+ "wa": [
+  {
+   "name": "Yoshinogari",
+   "col": 57,
+   "row": 27,
+   "size": 3,
+   "capital": true,
+   "region": "kyushu"
+  },
+  {
+   "name": "Na",
+   "col": 58,
+   "row": 25,
+   "size": 2,
+   "region": "kyushu"
+  },
+  {
+   "name": "Karako",
+   "col": 67,
+   "row": 24,
+   "size": 2,
+   "region": "kinai"
+  }
+ ],
+ "zhongshan": [
+  {
+   "name": "Lingshou",
+   "col": 28,
+   "row": 15,
+   "size": 3,
+   "capital": true,
+   "region": "zhongshan"
+  }
+ ],
+ "song": [
+  {
+   "name": "Shangqiu",
+   "col": 31,
+   "row": 25,
+   "size": 3,
+   "capital": true,
+   "region": "chu_east"
+  }
+ ],
+ "lu": [
+  {
+   "name": "Qufu",
+   "col": 34,
+   "row": 22,
+   "size": 2,
+   "capital": true,
+   "region": "qi_lands"
+  }
+ ],
+ "zhou": [
+  {
+   "name": "Luoyang",
+   "col": 26,
+   "row": 24,
+   "size": 3,
+   "capital": true,
+   "region": "zhou_domain"
+  }
+ ],
+ "yue": [
+  {
+   "name": "Kuaiji",
+   "col": 40,
+   "row": 35,
+   "size": 2,
+   "capital": true,
+   "region": "wu_yue"
+  },
+  {
+   "name": "Dongye",
+   "col": 38,
+   "row": 44,
+   "size": 2,
+   "region": "min"
+  },
+  {
+   "name": "Panyu",
+   "col": 27,
+   "row": 51,
+   "size": 2,
+   "region": "lingnan"
+  }
+ ],
+ "dian": [
+  {
+   "name": "Dian",
+   "col": 9,
+   "row": 47,
+   "size": 3,
+   "capital": true,
+   "region": "dian"
+  }
+ ],
+ "yemaek": [
+  {
+   "name": "Xituanshan",
+   "col": 51,
+   "row": 2,
+   "size": 2,
+   "capital": true,
+   "region": "buyeo"
+  }
+ ],
+ "qiang": [
+  {
+   "name": "Huangzhong",
+   "col": 8,
+   "row": 18,
+   "size": 2,
+   "capital": true,
+   "region": "hexi"
+  }
+ ]
+}

@@ -66,6 +66,10 @@
     {
       "id": "theatre-medieval-europe",
       "path": "rules/theatre-medieval-europe/"
+    },
+    {
+      "id": "theatre-east-asia",
+      "path": "rules/theatre-east-asia/"
     }
   ],
   "stacks": [

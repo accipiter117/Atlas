@@ -770,3 +770,136 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `wonder.stonehenge` | placeholder |
 | `wonder.temple_of_artemis` | placeholder |
 | `wonder.voyage_beyond` | placeholder |
+
+## base-ancient + earth-maps + theatre-east-asia
+
+126 art ids: 75 with art, 51 on placeholders.
+
+| Art id | Status |
+| --- | --- |
+| `building.acropolis` | placeholder |
+| `building.amphitheatre` | placeholder |
+| `building.aqueduct` | placeholder |
+| `building.arena` | placeholder |
+| `building.bank` | placeholder |
+| `building.barracks` | placeholder |
+| `building.bath` | placeholder |
+| `building.caravanserai` | placeholder |
+| `building.castle` | placeholder |
+| `building.cothon` | placeholder |
+| `building.courthouse` | placeholder |
+| `building.examination_hall` | placeholder |
+| `building.forge` | placeholder |
+| `building.granary` | placeholder |
+| `building.guildhall` | placeholder |
+| `building.harbour` | placeholder |
+| `building.herbalist` | placeholder |
+| `building.library` | placeholder |
+| `building.lighthouse` | placeholder |
+| `building.market` | placeholder |
+| `building.mint` | placeholder |
+| `building.monument` | placeholder |
+| `building.mortuary_temple` | placeholder |
+| `building.observatory` | placeholder |
+| `building.oppidum` | placeholder |
+| `building.pairidaeza` | placeholder |
+| `building.palace` | placeholder |
+| `building.roundhouse` | placeholder |
+| `building.sawmill` | placeholder |
+| `building.scriptorium` | placeholder |
+| `building.shrine` | placeholder |
+| `building.stable` | placeholder |
+| `building.temple` | placeholder |
+| `building.university` | placeholder |
+| `building.walls` | placeholder |
+| `building.watchtower` | placeholder |
+| `building.water_mill` | placeholder |
+| `building.workshop` | placeholder |
+| `leader.ambiorix` | real art |
+| `leader.boudica` | real art |
+| `leader.cyrus` | real art |
+| `leader.dido` | real art |
+| `leader.emperor_wu` | real art |
+| `leader.hatshepsut` | real art |
+| `leader.himiko` | real art |
+| `leader.huai` | real art |
+| `leader.jun` | real art |
+| `leader.min_of_qi` | real art |
+| `leader.modu` | real art |
+| `leader.pericles` | real art |
+| `leader.trajan` | real art |
+| `leader.wuling` | real art |
+| `leader.xiang_of_hann` | real art |
+| `leader.xiang_of_wei` | real art |
+| `leader.ying_zheng` | real art |
+| `leader.zhao_of_yan` | real art |
+| `religion.buddhism` | placeholder |
+| `religion.dao` | placeholder |
+| `religion.kami` | placeholder |
+| `religion.ru` | placeholder |
+| `religion.tengri` | placeholder |
+| `unit.archer` | real art |
+| `unit.bronze_dagger_warrior` | real art |
+| `unit.bronze_spearman` | real art |
+| `unit.builder` | real art |
+| `unit.catapult` | real art |
+| `unit.chariot` | real art |
+| `unit.chu_armoured_infantry` | real art |
+| `unit.chu_chariot` | real art |
+| `unit.crossbowman` | real art |
+| `unit.dyke_engineer` | real art |
+| `unit.fire_ox` | real art |
+| `unit.gaesatae` | real art |
+| `unit.hann_crossbowman` | real art |
+| `unit.hann_swordsman` | real art |
+| `unit.hillfort_militia` | real art |
+| `unit.hoplite` | real art |
+| `unit.horseman` | real art |
+| `unit.immortal` | real art |
+| `unit.jiji` | real art |
+| `unit.knight` | real art |
+| `unit.legionary` | real art |
+| `unit.man_at_arms` | real art |
+| `unit.maryannu` | real art |
+| `unit.missionary` | real art |
+| `unit.moat_guard` | real art |
+| `unit.noble_lancer` | real art |
+| `unit.pikeman` | real art |
+| `unit.qi_crossbowman` | real art |
+| `unit.qin_cavalry` | real art |
+| `unit.qin_crossbowman` | real art |
+| `unit.qin_halberdier` | real art |
+| `unit.quinquereme` | real art |
+| `unit.scout` | real art |
+| `unit.sea_canoe` | real art |
+| `unit.settler` | real art |
+| `unit.shangdang_scout` | real art |
+| `unit.slinger` | real art |
+| `unit.spearman` | real art |
+| `unit.spy` | real art |
+| `unit.steppe_horse_archer` | real art |
+| `unit.steppe_raider` | real art |
+| `unit.swordsman` | real art |
+| `unit.trader` | real art |
+| `unit.trebuchet` | real art |
+| `unit.trireme` | real art |
+| `unit.wall_garrison` | real art |
+| `unit.warrior` | real art |
+| `unit.wei_chariot` | real art |
+| `unit.woad_raider` | real art |
+| `unit.wu_zu` | real art |
+| `unit.yan_border_cavalry` | real art |
+| `unit.yangtze_warboat` | real art |
+| `unit.yanmen_garrison` | real art |
+| `unit.yemaek_archer` | real art |
+| `unit.yue_yi_assault` | real art |
+| `unit.zhao_halberdier` | real art |
+| `unit.zhao_horse_archer` | real art |
+| `wonder.colossus` | placeholder |
+| `wonder.great_library` | placeholder |
+| `wonder.great_lighthouse` | placeholder |
+| `wonder.hanging_gardens` | placeholder |
+| `wonder.oracle` | placeholder |
+| `wonder.pyramids` | placeholder |
+| `wonder.stonehenge` | placeholder |
+| `wonder.temple_of_artemis` | placeholder |

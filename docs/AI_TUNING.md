@@ -538,6 +538,13 @@ cluster around 3, so many games are decided by the tie-break (the usual score), 
 the largest empire; that, not the goals, is what swings Persia between 0 and 11 wins. Next
 lever: a tie-break that does not reward sheer size, or goals worth uneven amounts.
 
+### H6 sanity run: Medieval Europe (5 games, 11 AI civs, sides rotated)
+`npm run sim -- --mods base-ancient,earth-maps,theatre-medieval-europe --players 11 --games 5 --quiet`
+- 0 refused commands, 0 NaN, 0 crashes; slowest round about 16 seconds.
+- Every game ended in a historical victory, spread over five different winners (Byzantium, Castile, France, Hungary, Scotland).
+- Goal points per civ: Scotland 3.4, Castile 3.0, Hungary 2.8, Byzantium 2.4, Norway, Poland and Rus 2.0, France 1.6, Seljuks 1.2, HRE 0.4, England 0.0.
+- England's 0 was a paper fault, not an AI one: its homeland goal also asked for most of Wales, which starts as a Welsh minor power, so it was the only homeland goal that needed a conquest. Now three quarters of England alone (early bonus before 1100); Wales moved into the hard goal as an alternative to beating France. No AI change.
+
 ## Open problems
 
 - **Conquest wins 0%.** Every other range is met. Since ai-v12 conquest AIs take cities and

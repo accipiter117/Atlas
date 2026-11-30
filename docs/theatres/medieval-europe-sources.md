@@ -14,7 +14,7 @@ to find it. The city coordinates were placed by the researcher, not taken from t
 
 | Civ | Leader | Unique units (replaces) | Period goals |
 | --- | --- | --- | --- |
-| England | William the Conqueror | Longbowman (archer), Huscarl (man at arms), Hobelar (horseman) | Three quarters of England and most of Wales; most of Normandy and Aquitaine; win a war against France |
+| England | William the Conqueror | Longbowman (archer), Huscarl (man at arms), Hobelar (horseman) | Three quarters of England; most of Normandy and Aquitaine; win a war against France, or hold Wales and a quarter of Scotland |
 | France | Philip Augustus | Chevalier (knight), Sergeant (pikeman), Royal trebuchet (trebuchet) | Three quarters of Francia and most of Burgundy; take Rouen; take Jerusalem or Antioch |
 | The Holy Roman Empire | Frederick Barbarossa | Imperial knight (knight), Teutonic knight (man at arms), Hanseatic cog (galley) | Most of Saxony, Franconia and Bavaria; three quarters of Lombardy and Rome; two wonders |
 | Byzantium | Alexios I Komnenos | Varangian Guard (man at arms), Kataphraktos (knight), Dromon (galley) | Most of Thrace, Macedonia and Greece; never lose Constantinople; western Anatolia and Cappadocia |

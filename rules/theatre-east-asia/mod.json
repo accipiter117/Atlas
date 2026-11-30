@@ -1,0 +1,31 @@
+{
+  "id": "theatre-east-asia",
+  "name": "East Asia, 300 BC",
+  "version": "1.0.0",
+  "type": "theatre",
+  "engine": ">=0.1.0",
+  "description": "Historical theatre: the Warring States, the steppe, Gojoseon and the Yayoi as they stood about 300 BC, among eight minor powers, to AD 220. The first to hold all seven heartland regions becomes an empire.",
+  "dependsOn": [
+    "base-ancient",
+    "earth-maps"
+  ],
+  "loadAfter": [],
+  "incompatibleWith": [],
+  "options": [],
+  "files": [
+    "tuning.json",
+    "cityNames.json",
+    "religions.json",
+    "units.json",
+    "ai/weights.json",
+    "leaders.json",
+    "factions.json",
+    "minors.json",
+    "theatres.json",
+    "goals.json",
+    "victories.json",
+    "text/en-GB.json",
+    "skin/skin.json"
+  ],
+  "credits": "Original Atlas content, MIT licence. Map geography from Natural Earth (public domain). Unit and leader art composed from the Liberated Pixel Cup sprites (credits in each sprite descriptor) and drawn in code."
+}

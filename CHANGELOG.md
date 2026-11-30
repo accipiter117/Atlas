@@ -1,5 +1,19 @@
 # Changelog
 
+## Historical theatres H7: East Asia, 300 BC
+
+What you can try (on your laptop, no Developer mode needed):
+- **New game, Rules tab, Historical theatre: "East Asia, 300 BC".** The last century of the Warring States: ten powers start with their real cities, borders, armies, techs and wars, and the game runs to about AD 220 (130 turns, Classical and Medieval eras).
+- **The roster:** Qin (Ying Zheng), Zhao (King Wuling), Chu (King Huai), Qi (King Min), Wei (King Xiang), Hann (King Xiang; spelt Hann so it is not taken for the later Han dynasty), Yan (King Zhao), the Xiongnu (Modu Chanyu), Gojoseon (King Jun) and Wa, the Yayoi of Japan (Himiko), each with three unique units with their own sprites, a trait and three period goals.
+- **Unification.** The first power to hold more than half of each of the seven heartland regions (the home regions of the seven Warring States) becomes an empire: Qin becomes the Qin Dynasty, anyone else Great Chu, Great Zhao and so on, with a free wildcard policy slot. The Victory panel shows how many of the seven you hold.
+- **Start as Zhao** with Handan, Jinyang, Dai and Yunzhong, at war with the steppe riders and with doomed Zhongshan on your doorstep.
+- **Eight minor powers:** Zhongshan, Song, Lu (the state of Confucius), the Zhou kings at Luoyang, the Yue peoples, Dian, the Yemaek and the Qiang. The Ru (Confucian) teaching starts founded at Qufu; Daoism, Buddhism, the Way of the Kami and Tengri can be founded in play.
+- **A new map of East Asia** from the Mongolian steppe to the Red River and Tibet's edge to the Nara basin, at about 54 km a hex, with 43 named regions. Armies can cross the Korea Strait (Sailing).
+- **No year 0:** a theatre that crosses the turn of the era goes from 4 BC to AD 1.
+- **Medieval Europe:** England's homeland goal is now three quarters of England alone (it used to need Wales too, which starts as a minor power, so England scored nothing in the sanity run); Wales moved into its hard goal.
+- **Checked against history** (docs/theatres/east-asia-sources.md) and balanced on paper (docs/DECISIONS.md).
+- Tests: test/sim/unification.test.js, test/sim/theatre-east-asia.test.js and test/smoke/east-asia.spec.js; screenshots in docs/shots/H7.
+
 ## Historical theatres H6: Medieval Europe, 1066
 
 What you can try (on your laptop, no Developer mode needed):

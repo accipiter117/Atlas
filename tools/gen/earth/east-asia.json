@@ -1,0 +1,424 @@
+{
+  "id": "earth_east_asia",
+  "name": "East Asia",
+  "text": "The steppe to the Red River, Tibet's edge to the Nara basin: China of the Warring States with Korea and Japan, at about 54 km a hex, from Natural Earth.",
+  "seed": -300,
+  "kmPerHex": 54,
+  "lat0": 33,
+  "box": {
+    "west": 97.0,
+    "north": 45.0
+  },
+  "size": {
+    "width": 69,
+    "height": 60
+  },
+  "landShare": 0.5,
+  "climate": {
+    "bands": [
+      {
+        "minLat": 42,
+        "terrain": "plains",
+        "forest": 0.08
+      },
+      {
+        "minLat": 38,
+        "terrain": "plains",
+        "coast": "grassland",
+        "coastWithin": 1,
+        "forest": 0.12
+      },
+      {
+        "minLat": 33,
+        "terrain": "grassland",
+        "forest": 0.15
+      },
+      {
+        "minLat": 27,
+        "terrain": "grassland",
+        "forest": 0.35
+      },
+      {
+        "minLat": -90,
+        "terrain": "grassland",
+        "forest": 0.5
+      }
+    ]
+  },
+  "geography": {
+    "byClass": {
+      "Range/mtn": {
+        "mountain": 0.45,
+        "hills": 0.45
+      },
+      "Desert": {
+        "terrain": "desert",
+        "noForest": true
+      },
+      "Plateau": {
+        "hills": 0.4
+      },
+      "Plain": {
+        "noForest": true
+      },
+      "Basin": {
+        "hills": 0.1
+      }
+    },
+    "byName": {
+      "GOBI DESERT": {
+        "terrain": "plains",
+        "noForest": true
+      },
+      "Mu Us Desert": {
+        "terrain": "desert",
+        "noForest": true
+      },
+      "Qaidam Basin": {
+        "terrain": "desert",
+        "noForest": true
+      },
+      "MONGOLIAN PLATEAU": {
+        "terrain": "plains",
+        "noForest": true
+      },
+      "PLATEAU OF TIBET": {
+        "terrain": "tundra",
+        "mountain": 0.45,
+        "hills": 0.45,
+        "noForest": true
+      },
+      "Loess Plateau": {
+        "terrain": "plains",
+        "hills": 0.3,
+        "noForest": true
+      },
+      "NORTH CHINA PLAIN": {
+        "terrain": "grassland",
+        "noForest": true
+      },
+      "SICHUAN BASIN": {
+        "terrain": "grassland",
+        "hills": 0.15
+      },
+      "YUNGUI PLATEAU": {
+        "terrain": "grassland",
+        "hills": 0.5
+      },
+      "MANCHURIAN PLAIN": {
+        "terrain": "grassland"
+      },
+      "Hexi Corridor": {
+        "terrain": "plains",
+        "noForest": true
+      },
+      "KOREA": {
+        "terrain": "grassland",
+        "hills": 0.4
+      },
+      "JAPAN": {
+        "terrain": "grassland",
+        "hills": 0.35
+      },
+      "KYÜSHÜ": {
+        "terrain": "grassland",
+        "hills": 0.35
+      },
+      "HONSHÜ": {
+        "terrain": "grassland",
+        "hills": 0.35
+      },
+      "SHIKOKU": {
+        "terrain": "grassland",
+        "hills": 0.45
+      },
+      "Taihang Mts.": {
+        "mountain": 0.2,
+        "hills": 0.5
+      },
+      "Lüliang Mts.": {
+        "mountain": 0.25,
+        "hills": 0.5
+      }
+    }
+  },
+  "rivers": {
+    "maxRank": 5,
+    "minEdges": 2,
+    "exclude": [
+      "Canal",
+      "Grand Canal"
+    ],
+    "floodplain": {
+      "terrain": [
+        "plains",
+        "grassland"
+      ],
+      "belowLat": 38
+    }
+  },
+  "straits": [],
+  "resources": {
+    "share": 0.1
+  },
+  "regions": [
+    {
+      "id": "guanzhong",
+      "name": "Guanzhong",
+      "lat": 34.5,
+      "lon": 108.5
+    },
+    {
+      "id": "zhao_lands",
+      "name": "Handan and Taiyuan",
+      "lat": 37.3,
+      "lon": 113.6
+    },
+    {
+      "id": "jianghan",
+      "name": "Jianghan",
+      "lat": 30.6,
+      "lon": 112.3
+    },
+    {
+      "id": "qi_lands",
+      "name": "Shandong",
+      "lat": 36.4,
+      "lon": 118.6
+    },
+    {
+      "id": "liang",
+      "name": "Liang",
+      "lat": 34.9,
+      "lon": 114.8
+    },
+    {
+      "id": "yingchuan",
+      "name": "Yingchuan",
+      "lat": 33.9,
+      "lon": 113.6
+    },
+    {
+      "id": "youyan",
+      "name": "Youyan",
+      "lat": 39.7,
+      "lon": 116.2
+    },
+    {
+      "id": "zhou_domain",
+      "name": "The Zhou Domain",
+      "lat": 34.7,
+      "lon": 112.2
+    },
+    {
+      "id": "ordos",
+      "name": "The Ordos",
+      "lat": 39.4,
+      "lon": 108.6
+    },
+    {
+      "id": "hetao",
+      "name": "The Yin Mountains",
+      "lat": 41.0,
+      "lon": 110.5
+    },
+    {
+      "id": "mongolia",
+      "name": "The Mongolian Steppe",
+      "lat": 44.3,
+      "lon": 104.0
+    },
+    {
+      "id": "donghu",
+      "name": "The Eastern Steppe",
+      "lat": 43.5,
+      "lon": 118.5
+    },
+    {
+      "id": "liaodong",
+      "name": "Liaodong",
+      "lat": 41.0,
+      "lon": 123.0
+    },
+    {
+      "id": "liaoxi",
+      "name": "Liaoxi",
+      "lat": 41.4,
+      "lon": 120.2
+    },
+    {
+      "id": "wanggeom",
+      "name": "Northern Korea",
+      "lat": 39.6,
+      "lon": 126.0
+    },
+    {
+      "id": "jin_korea",
+      "name": "Southern Korea",
+      "lat": 35.8,
+      "lon": 127.8
+    },
+    {
+      "id": "buyeo",
+      "name": "Manchuria",
+      "lat": 43.8,
+      "lon": 126.3
+    },
+    {
+      "id": "kyushu",
+      "name": "Kyushu",
+      "lat": 32.9,
+      "lon": 130.7
+    },
+    {
+      "id": "west_honshu",
+      "name": "Western Honshu",
+      "lat": 34.9,
+      "lon": 132.8
+    },
+    {
+      "id": "kinai",
+      "name": "Kinai",
+      "lat": 34.7,
+      "lon": 135.6
+    },
+    {
+      "id": "shikoku",
+      "name": "Shikoku",
+      "lat": 33.7,
+      "lon": 133.5
+    },
+    {
+      "id": "shu",
+      "name": "Ba and Shu",
+      "lat": 30.5,
+      "lon": 104.6
+    },
+    {
+      "id": "hanzhong",
+      "name": "Hanzhong",
+      "lat": 33.1,
+      "lon": 106.9
+    },
+    {
+      "id": "hexi",
+      "name": "The Hexi Corridor",
+      "lat": 38.8,
+      "lon": 100.6
+    },
+    {
+      "id": "qiang",
+      "name": "The Qiang Lands",
+      "lat": 35.5,
+      "lon": 100.8
+    },
+    {
+      "id": "tibet",
+      "name": "The Tibetan Edge",
+      "lat": 31.0,
+      "lon": 99.0
+    },
+    {
+      "id": "dian",
+      "name": "Yunnan",
+      "lat": 24.9,
+      "lon": 102.6
+    },
+    {
+      "id": "lingnan",
+      "name": "Lingnan",
+      "lat": 23.5,
+      "lon": 112.8
+    },
+    {
+      "id": "min",
+      "name": "Min",
+      "lat": 26.2,
+      "lon": 118.4
+    },
+    {
+      "id": "wu_yue",
+      "name": "The Yangtze Delta",
+      "lat": 31.0,
+      "lon": 120.2
+    },
+    {
+      "id": "huai",
+      "name": "The Huai Lands",
+      "lat": 33.0,
+      "lon": 117.2
+    },
+    {
+      "id": "zhongshan",
+      "name": "Zhongshan",
+      "lat": 38.4,
+      "lon": 114.6
+    },
+    {
+      "id": "dai",
+      "name": "Dai and Yanmen",
+      "lat": 39.6,
+      "lon": 112.8
+    },
+    {
+      "id": "red_river",
+      "name": "The Red River",
+      "lat": 21.3,
+      "lon": 105.4
+    },
+    {
+      "id": "xiang",
+      "name": "Xiang and the South",
+      "lat": 27.5,
+      "lon": 112.3
+    },
+    {
+      "id": "yuezhang",
+      "name": "Yuzhang",
+      "lat": 28.5,
+      "lon": 115.9
+    },
+    {
+      "id": "qianzhong",
+      "name": "Guizhou",
+      "lat": 26.8,
+      "lon": 106.8
+    },
+    {
+      "id": "longxi",
+      "name": "Longxi",
+      "lat": 35.5,
+      "lon": 104.5
+    },
+    {
+      "id": "nanyang",
+      "name": "Nanyang",
+      "lat": 32.8,
+      "lon": 112.2
+    },
+    {
+      "id": "hainan",
+      "name": "Hainan",
+      "lat": 19.8,
+      "lon": 109.8
+    },
+    {
+      "id": "taiwan",
+      "name": "Taiwan",
+      "lat": 23.7,
+      "lon": 120.9
+    },
+    {
+      "id": "chu_east",
+      "name": "Huaiyang",
+      "lat": 33.6,
+      "lon": 115.5
+    },
+    {
+      "id": "ba",
+      "name": "Ba",
+      "lat": 30.3,
+      "lon": 107.8
+    }
+  ]
+}

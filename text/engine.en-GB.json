@@ -641,6 +641,8 @@
     "victory.how.score": "Have the highest score when the turn limit is reached.",
     "goals.title": "Your period goals: {points} points",
     "goals.rivals": "Your rivals' goals",
+    "goals.heartland": "The heartland: you hold {held} of the {of} regions. Hold them all to found an empire.",
+    "goals.empire": "{empire} was proclaimed in {when}.",
     "goals.worth": "{points} points.",
     "goals.early": "+{points} if met before {year}.",
     "goals.met": "Met: {points} points",

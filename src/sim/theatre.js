@@ -18,14 +18,17 @@ export function theatreOf(ruleset) {
 export function yearOf(ruleset, turn) {
   const t = theatreOf(ruleset);
   if (!t) return null;
-  return Math.round(t.dates.start + (turn - 1) * t.dates.yearsPerTurn);
+  const y = Math.round(t.dates.start + (turn - 1) * t.dates.yearsPerTurn);
+  // There is no year 0: 1 BC is followed by AD 1 (H7, a theatre that crosses the turn of the era).
+  return t.dates.start < 0 && y >= 0 ? y + 1 : y;
 }
 
 /** How many turns the theatre runs: from the start year to the end year. */
 export function theatreTurns(ruleset) {
   const t = theatreOf(ruleset);
   if (!t) return null;
-  return Math.max(1, Math.floor((t.dates.end - t.dates.start) / t.dates.yearsPerTurn) + 1);
+  const span = t.dates.end - t.dates.start - (t.dates.start < 0 && t.dates.end > 0 ? 1 : 0);
+  return Math.max(1, Math.floor(span / t.dates.yearsPerTurn) + 1);
 }
 
 /** The civs a theatre's players draw from (its roster, in order). */

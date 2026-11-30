@@ -1,0 +1,18 @@
+{
+  "contentType": "religions",
+  "entries": [
+    {"op": "remove", "id": "solar_way"},
+    {"op": "remove", "id": "starward_faith"},
+    {"op": "remove", "id": "grove_circle"},
+    {"op": "remove", "id": "flame_covenant"},
+    {"op": "remove", "id": "river_church"},
+    {"op": "remove", "id": "path_of_stone"},
+    {"op": "remove", "id": "sky_lodge"},
+    {"op": "remove", "id": "sea_communion"},
+    {"id": "ru", "nameKey": "religion.ru.name", "colour": "#c0392b"},
+    {"id": "dao", "nameKey": "religion.dao.name", "colour": "#2c3e50"},
+    {"id": "buddhism", "nameKey": "religion.buddhism.name", "colour": "#e67e22"},
+    {"id": "kami", "nameKey": "religion.kami.name", "colour": "#e84393"},
+    {"id": "tengri", "nameKey": "religion.tengri.name", "colour": "#3d7ebf"}
+  ]
+}

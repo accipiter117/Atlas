@@ -1,0 +1,12 @@
+{
+  "contentType": "victories",
+  "entries": [
+    {"id": "historical", "nameKey": "victory.historical.name", "module": "historical", "enabled": true},
+    {"op": "change", "id": "conquest", "set": {"enabled": false}},
+    {"op": "change", "id": "science", "set": {"enabled": false}},
+    {"op": "change", "id": "culture", "set": {"enabled": false}},
+    {"op": "change", "id": "score", "set": {"enabled": false}},
+    {"op": "change", "id": "religious", "set": {"enabled": false}},
+    {"id": "domination", "nameKey": "victory.domination.name", "module": "domination", "enabled": true, "params": {"regionShare": 0.6, "turns": 10}}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "contentType": "cityNames",
+  "entries": [
+    {"id": "easia_qin", "names": ["Yueyang", "Lantian", "Shanggui", "Didao", "Langzhong", "Jiangzhou", "Yan", "Fuling", "Yuyang", "Xianyang Gong", "Lishan", "Jiuyuan"], "tags": ["theatre"]},
+    {"id": "easia_zhao", "names": ["Wu'an", "Lin", "Xingtai", "Bairen", "Dongwu", "Juyang", "Yanmen", "Pingyi", "Zhongmou", "Wuyuan", "Lishi", "Guangping"], "tags": ["theatre"]},
+    {"id": "easia_chu", "names": ["Ruyin", "Shou", "Jiangling", "Linxiang", "Qianzhong", "Yiling", "Xiangyang", "Juchao", "Guangling", "Lanling", "Wuchang", "Yuzhang"], "tags": ["theatre"]},
+    {"id": "easia_qi", "names": ["Gaomi", "Pingyin", "Liaocheng", "Jibei", "Zhucheng", "Bohai", "Licheng", "Dongping", "Yexian", "Huangxian", "Pingyuan", "Lecheng"], "tags": ["theatre"]},
+    {"id": "easia_wei", "names": ["Puyang", "Wenxian", "Shanyang", "Huaiqing", "Puban", "Fenyin", "Chengao", "Yangwu", "Suanzao", "Waihuang", "Dingtao", "Ji'an"], "tags": ["theatre"]},
+    {"id": "easia_hann", "names": ["Yiyang", "Ruzhou", "Wuyang", "Fangcheng", "Duanshi", "Pingyang", "Zhangzi", "Yewang", "Hejian", "Huanyuan", "Chengju", "Jiaxian"], "tags": ["theatre"]},
+    {"id": "easia_yan", "names": ["Yuyang", "Youbeiping", "Shanggu", "Liaoxi", "Zhuojun", "Dongyuan", "Wuzhong", "Lingzhi", "Jicheng", "Tushan", "Wuyang", "Juyong"], "tags": ["theatre"]},
+    {"id": "easia_xiongnu", "names": ["Longcheng", "Dailin", "Fanyang Camp", "Yin Shan", "Tuqi Camp", "Luntai", "Jushi", "Kelan", "Xiutu", "Hunye", "Qilian", "Juyan"], "tags": ["theatre"]},
+    {"id": "easia_gojoseon", "names": ["Hwangju", "Haeju", "Pyeongsan", "Anak", "Gaema", "Hamheung", "Okjeo", "Jangnyeon", "Seohae", "Bupyeong", "Hanam", "Bukcheong"], "tags": ["theatre"]},
+    {"id": "easia_wa", "names": ["Ito", "Matsura", "Izumo", "Kibi", "Tsukushi", "Tsushima", "Iki", "Kawachi", "Harima", "Tanba", "Ki", "Owari"], "tags": ["theatre"]}
+  ]
+}

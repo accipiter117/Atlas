@@ -4,7 +4,7 @@
 
 import { t } from '../data/text.js';
 import { icon } from './hud/icons.js';
-import { victoryProgress, scoreParts, scoreOf, turnLimit, goalProgress, goalTotal, yearOf } from '../sim/index.js';
+import { victoryProgress, scoreParts, scoreOf, turnLimit, goalProgress, goalTotal, yearOf, heartlandHeld, unificationOf } from '../sim/index.js';
 
 function el(doc, tag, props = {}, ...children) {
   const node = doc.createElement(tag);
@@ -80,6 +80,7 @@ function goalsSection(doc, tt, state, ruleset, name, human, colours) {
   const mine = goalProgress(state, ruleset, human);
   return el(doc, 'section', { class: 'victory-goals', dataset: { field: 'victory-goals' } },
     el(doc, 'h3', {}, tt('goals.title', { points: goalTotal(state, human) })),
+    heartlandLine(doc, tt, state, ruleset, human, name),
     el(doc, 'ul', { class: 'goal-list', dataset: { field: 'my-goals' } }, ...mine.map(line)),
     el(doc, 'h4', {}, tt('goals.rivals')),
     el(doc, 'div', { class: 'goal-rivals', dataset: { field: 'rival-goals' } }, ...ranked.filter((f) => f.id !== human).map((f) => el(doc, 'details', { class: f.alive ? '' : 'out', dataset: { faction: f.id } },
@@ -87,6 +88,18 @@ function goalsSection(doc, tt, state, ruleset, name, human, colours) {
         el(doc, 'strong', {}, tt('goals.points', { points: goalTotal(state, f.id) })), ' ',
         el(doc, 'span', { class: 'small muted' }, tt('goals.metCount', { n: Object.keys(state.goals?.[f.id] ?? {}).length, of: goalProgress(state, ruleset, f.id).length }))),
       el(doc, 'ul', { class: 'goal-list' }, ...goalProgress(state, ruleset, f.id).map(line))))));
+}
+
+// H7: the unification rule. Before the empire: how much of the heartland you hold; after: who
+// unified it and when.
+function heartlandLine(doc, tt, state, ruleset, human, name) {
+  if (!unificationOf(ruleset)) return null;
+  if (state.empire) {
+    const y = yearOf(ruleset, state.empire.turn);
+    return el(doc, 'p', { class: 'small', dataset: { field: 'heartland' } }, tt('goals.empire', { empire: ruleset.text[state.empire.nameKey] ?? name(state.empire.faction), when: y === null || y === undefined ? state.empire.turn : yearText(tt, y) }));
+  }
+  const { held, of } = heartlandHeld(state, ruleset, human);
+  return el(doc, 'p', { class: 'small', dataset: { field: 'heartland' } }, tt('goals.heartland', { held, of }));
 }
 
 const yearText = (tt, y) => (y < 0 ? tt('date.bc', { year: -y }) : tt('date.ad', { year: y }));

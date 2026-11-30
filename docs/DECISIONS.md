@@ -469,3 +469,35 @@ Design and build choices not spelt out in `docs/PLAN.md`, with the reason for ea
 ## Later
 
 - Nothing yet.
+
+## H6: England's homeland goal no longer needs Wales (Nov 2026)
+The sanity run showed England at 0 goal points in all five games. On paper the reason is plain:
+every other homeland goal asks a civ to keep what it starts with, but England's also asked for
+most of Wales, held by the Welsh minor power. The homeland goal is now three quarters of England
+(+1 before 1100), and the hard goal is a won war against France or most of Wales with a quarter of
+Scotland, so the conquest of Wales is still worth 3 points, as a hard goal should be.
+
+## H7: East Asia, 300 BC, balanced on paper (Nov 2026)
+- **Goals add up to 7 for every civ** (homeland 2, middle 2, hard 3), with early bonuses on
+  goals history met early, as in Medieval Europe.
+- **Qin starts strongest** (the largest army, Sichuan's food and the most techs), so its hard goal
+  is the stiffest of all: the whole heartland, the same test as unification. Chu, the largest
+  state, is asked for the most cities and for Xianyang, which needs it to beat Qin.
+- **The small and remote powers can reach every goal without conquering a Warring State.** Hann
+  scores by surviving and taking the neutral Zhou city; Gojoseon by trade and by retaking the
+  Liao lands from Yan; Wa by spreading across Japan and into southern Korea; the Xiongnu by
+  raiding and winning battles.
+- **Unification gives one wildcard policy slot,** not a victory. Holding seven regions is already
+  most of the way to domination (60 per cent of regions for 10 turns), so a bigger prize would
+  snowball; one slot marks the moment without deciding the game.
+- **Starting food.** Every city with more than 2 citizens starts with no food deficit: the North
+  China Plain is grassland (it was the breadbasket of the Warring States), the Taihang and Lüliang
+  ranges are mostly hills, and the Xiongnu's Linhu camp sits on the Hetao plain, not the Mu Us desert.
+- **Unique units** follow the H6 rule: the unit they replace plus one edge of about 10 to 15 per
+  cent at a matching cost, or the same unit made cheaper (Chu's armoured infantry, Yan's wall garrison).
+- **Wars at the start:** Qin and Chu (King Huai was seized by Qin in 299 BC), Yan and Gojoseon
+  (Qin Kai's campaign in Liaodong) and Zhao and the steppe (Wuling's northern wars). Alliances:
+  Wei with Qi, and Zhao with Wei (the talks against Qin of 299 BC).
+- **The religious victory is off.** The Hundred Schools were teachings, not churches; the faiths
+  are there for their beliefs, not as a race to win.
+

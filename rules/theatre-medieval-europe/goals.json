@@ -1,9 +1,9 @@
 {
   "contentType": "goals",
   "entries": [
-    {"id": "mede_england_home", "civ": "england", "points": 2, "condition": {"allOf": [{"holdRegion": "anglia", "share": 0.75}, {"holdRegion": "cambria"}]}, "textKey": "goal.mede_england_home", "earlyBonus": {"beforeYear": 1284, "points": 1}},
+    {"id": "mede_england_home", "civ": "england", "points": 2, "condition": {"holdRegion": "anglia", "share": 0.75}, "textKey": "goal.mede_england_home", "earlyBonus": {"beforeYear": 1100, "points": 1}},
     {"id": "mede_england_france", "civ": "england", "points": 2, "condition": {"allOf": [{"holdRegion": "normannia"}, {"holdRegion": "aquitania"}]}, "textKey": "goal.mede_england_france"},
-    {"id": "mede_england_war", "civ": "england", "points": 3, "condition": {"warWon": "france"}, "textKey": "goal.mede_england_war"},
+    {"id": "mede_england_war", "civ": "england", "points": 3, "condition": {"anyOf": [{"warWon": "france"}, {"allOf": [{"holdRegion": "cambria"}, {"holdRegion": "scotia", "share": 0.25}]}]}, "textKey": "goal.mede_england_war"},
     {"id": "mede_france_home", "civ": "france", "points": 2, "condition": {"allOf": [{"holdRegion": "francia", "share": 0.75}, {"holdRegion": "burgundia"}]}, "textKey": "goal.mede_france_home", "earlyBonus": {"beforeYear": 1200, "points": 1}},
     {"id": "mede_france_rouen", "civ": "france", "points": 2, "condition": {"holdCity": "Rouen"}, "textKey": "goal.mede_france_rouen", "earlyBonus": {"beforeYear": 1204, "points": 1}},
     {"id": "mede_france_crusade", "civ": "france", "points": 3, "condition": {"anyOf": [{"holdCity": "Jerusalem"}, {"holdCity": "Antioch"}]}, "textKey": "goal.mede_france_crusade"},

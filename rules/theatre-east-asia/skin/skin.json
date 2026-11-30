@@ -1,0 +1,127 @@
+{
+  "contentType": "skin",
+  "values": {
+    "art": {
+      "leader.himiko": {
+        "sheet": "assets/sprites/east-asia/leader.himiko.json"
+      },
+      "leader.huai": {
+        "sheet": "assets/sprites/east-asia/leader.huai.json"
+      },
+      "leader.jun": {
+        "sheet": "assets/sprites/east-asia/leader.jun.json"
+      },
+      "leader.min_of_qi": {
+        "sheet": "assets/sprites/east-asia/leader.min_of_qi.json"
+      },
+      "leader.modu": {
+        "sheet": "assets/sprites/east-asia/leader.modu.json"
+      },
+      "leader.wuling": {
+        "sheet": "assets/sprites/east-asia/leader.wuling.json"
+      },
+      "leader.xiang_of_hann": {
+        "sheet": "assets/sprites/east-asia/leader.xiang_of_hann.json"
+      },
+      "leader.xiang_of_wei": {
+        "sheet": "assets/sprites/east-asia/leader.xiang_of_wei.json"
+      },
+      "leader.ying_zheng": {
+        "sheet": "assets/sprites/east-asia/leader.ying_zheng.json"
+      },
+      "leader.zhao_of_yan": {
+        "sheet": "assets/sprites/east-asia/leader.zhao_of_yan.json"
+      },
+      "unit.bronze_dagger_warrior": {
+        "sheet": "assets/sprites/east-asia/bronze_dagger_warrior.json"
+      },
+      "unit.bronze_spearman": {
+        "sheet": "assets/sprites/east-asia/bronze_spearman.json"
+      },
+      "unit.chu_armoured_infantry": {
+        "sheet": "assets/sprites/east-asia/chu_armoured_infantry.json"
+      },
+      "unit.chu_chariot": {
+        "sheet": "assets/sprites/east-asia/chu_chariot.json"
+      },
+      "unit.dyke_engineer": {
+        "sheet": "assets/sprites/east-asia/dyke_engineer.json"
+      },
+      "unit.fire_ox": {
+        "sheet": "assets/sprites/east-asia/fire_ox.json"
+      },
+      "unit.hann_crossbowman": {
+        "sheet": "assets/sprites/east-asia/hann_crossbowman.json"
+      },
+      "unit.hann_swordsman": {
+        "sheet": "assets/sprites/east-asia/hann_swordsman.json"
+      },
+      "unit.hillfort_militia": {
+        "sheet": "assets/sprites/east-asia/hillfort_militia.json"
+      },
+      "unit.jiji": {
+        "sheet": "assets/sprites/east-asia/jiji.json"
+      },
+      "unit.moat_guard": {
+        "sheet": "assets/sprites/east-asia/moat_guard.json"
+      },
+      "unit.noble_lancer": {
+        "sheet": "assets/sprites/east-asia/noble_lancer.json"
+      },
+      "unit.qi_crossbowman": {
+        "sheet": "assets/sprites/east-asia/qi_crossbowman.json"
+      },
+      "unit.qin_cavalry": {
+        "sheet": "assets/sprites/east-asia/qin_cavalry.json"
+      },
+      "unit.qin_crossbowman": {
+        "sheet": "assets/sprites/east-asia/qin_crossbowman.json"
+      },
+      "unit.qin_halberdier": {
+        "sheet": "assets/sprites/east-asia/qin_halberdier.json"
+      },
+      "unit.sea_canoe": {
+        "sheet": "assets/sprites/east-asia/sea_canoe.json"
+      },
+      "unit.shangdang_scout": {
+        "sheet": "assets/sprites/east-asia/shangdang_scout.json"
+      },
+      "unit.steppe_horse_archer": {
+        "sheet": "assets/sprites/east-asia/steppe_horse_archer.json"
+      },
+      "unit.steppe_raider": {
+        "sheet": "assets/sprites/east-asia/steppe_raider.json"
+      },
+      "unit.wall_garrison": {
+        "sheet": "assets/sprites/east-asia/wall_garrison.json"
+      },
+      "unit.wei_chariot": {
+        "sheet": "assets/sprites/east-asia/wei_chariot.json"
+      },
+      "unit.wu_zu": {
+        "sheet": "assets/sprites/east-asia/wu_zu.json"
+      },
+      "unit.yan_border_cavalry": {
+        "sheet": "assets/sprites/east-asia/yan_border_cavalry.json"
+      },
+      "unit.yangtze_warboat": {
+        "sheet": "assets/sprites/east-asia/yangtze_warboat.json"
+      },
+      "unit.yanmen_garrison": {
+        "sheet": "assets/sprites/east-asia/yanmen_garrison.json"
+      },
+      "unit.yemaek_archer": {
+        "sheet": "assets/sprites/east-asia/yemaek_archer.json"
+      },
+      "unit.yue_yi_assault": {
+        "sheet": "assets/sprites/east-asia/yue_yi_assault.json"
+      },
+      "unit.zhao_halberdier": {
+        "sheet": "assets/sprites/east-asia/zhao_halberdier.json"
+      },
+      "unit.zhao_horse_archer": {
+        "sheet": "assets/sprites/east-asia/zhao_horse_archer.json"
+      }
+    }
+  }
+}
