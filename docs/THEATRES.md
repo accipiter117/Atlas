@@ -304,6 +304,8 @@ Once H1 to H4 exist, each new theatre is mostly content: a map from the generato
 
 ## 8. The Age of Exploration, 1492 to 1750 (planned 30 November 2026)
 
+**Parked (30 November 2026).** Matthew has parked this theatre while he playtests the first three. Nothing below is built; pick it up from the questions in 8.6 before starting H9.
+
 The fourth theatre, and the first on a whole-world map. Agreed so far: a historical setup in 1492 (as Medieval Europe and East Asia), and colonies and trading companies kept light and data-driven. Everything below is a draft to react to; the roster and goals are checked against sources in H11, as before.
 
 ### 8.1 What the engine has and what it lacks
