@@ -162,7 +162,7 @@ A historical setup replaces `starts` with `setup`: cities (position, name, size,
 - `uniqueUnits` holds exactly three entries per civ, each with `replaces`, so the civ never builds the generic version.
 - The three cover different jobs: a core infantry unit, a mounted or naval unit, and one special (siege, scout, support or elite). This stops three variants of the same swordsman.
 - Each unique gets its own LPC recipe or code-drawn sprite (G4's tools), so they look different on the map.
-- Uniques are kept balanced by the simulator: no civ wins more than twice the average in its theatre.
+- Uniques and goals are balanced on paper (cost against strength, points against difficulty, every civ with a goal it can reach on foot), with a run of at most 5 simulated games as a sanity check (CLAUDE.md).
 
 ### 5.3 Period goals
 
@@ -249,7 +249,7 @@ Build rules/theatre-ancient-med: finish the Mediterranean map (regions such as I
 ```text
 Historical theatres, phase H6. Read docs/THEATRES.md, especially 4.2.
 
-Build rules/theatre-medieval-europe as H5 did for the Mediterranean, but as a historical setup in 1066: generate the Europe map with H1's tool, then enter each power's cities, borders, armies, known techs and diplomatic state on that date from reliable sources (listed in docs/theatres/medieval-europe-sources.md). Give every civ three uniques (the signature unit in 4.2 plus two more) and three goals, add the minor powers, switch religious victory on with Catholic, Orthodox and Islam as founded faiths, and balance with the simulator. Then follow the Definition of done in CLAUDE.md.
+Build rules/theatre-medieval-europe as H5 did for the Mediterranean, but as a historical setup in 1066: generate the Europe map with H1's tool, then enter each power's cities, borders, armies, known techs and diplomatic state on that date from reliable sources (listed in docs/theatres/medieval-europe-sources.md). Give every civ three uniques (the signature unit in 4.2 plus two more) and three goals, add the minor powers, switch religious victory on with Catholic, Orthodox and Islam as founded faiths, and balance it on paper (a sanity run of at most 5 games). Then follow the Definition of done in CLAUDE.md.
 ```
 
 ### H7: East Asia
@@ -259,7 +259,7 @@ Build rules/theatre-medieval-europe as H5 did for the Mediterranean, but as a hi
 ```text
 Historical theatres, phase H7. Read docs/THEATRES.md, especially 4.3.
 
-Build rules/theatre-east-asia as a historical setup in 300 BC, as H6 did for Europe: the map from H1's tool (the steppe to Vietnam, Tibet's edge to Japan), each state's cities, borders and armies on that date from reliable sources (listed in docs/theatres/east-asia-sources.md), three uniques and three goals per civ, the minor powers, and the unification rule (a civ holding all seven heartland regions becomes an empire with a new name and a free policy slot). Balance with the simulator. Then follow the Definition of done in CLAUDE.md.
+Build rules/theatre-east-asia as a historical setup in 300 BC, as H6 did for Europe: the map from H1's tool (the steppe to Vietnam, Tibet's edge to Japan), each state's cities, borders and armies on that date from reliable sources (listed in docs/theatres/east-asia-sources.md), three uniques and three goals per civ, the minor powers, and the unification rule (a civ holding all seven heartland regions becomes an empire with a new name and a free policy slot). Balance it on paper (a sanity run of at most 5 games). Then follow the Definition of done in CLAUDE.md.
 ```
 
 ### H8: Making each theatre look its age

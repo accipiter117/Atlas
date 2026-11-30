@@ -48,11 +48,12 @@ anything locally. Explain decisions in gameplay terms, not jargon.
 
 ## AI changes
 - AI tuning lives in rules/<mod>/ai/*.json.
-- Keep an AI change only if it beats the previous version in tools/sim.mjs (challenger against
-  champion, seats swapped, 20 games, more than 55% of decided games, healthy ranges intact).
-  Otherwise revert. Record every batch in docs/AI_TUNING.md.
-- Keep test batches small: 10 to 20 games per comparison (Matthew's rule, Nov 2026: there are
-  many variables still changing, and long batches cost too much time). Never more without asking.
+- Balance on paper first (Matthew's rule, Nov 2026): design mechanics, goals and numbers to be
+  fair by reasoning (costs against strengths, points against difficulty, every civ with a goal
+  it can reach), and explain that reasoning. Simulations are a quick sanity check, not the way
+  to tune: at most 5 games in any simulator run, and no long tuning loops of repeated batches.
+- An AI change is kept when it fixes a clear fault or is sound on paper and a run of at most 5
+  games shows no errors and no obvious harm. Record what was run in docs/AI_TUNING.md.
 
 ## Definition of done (every phase and every change)
 1. npm run check passes (boundaries, data, text, size, eslint at 0 warnings, all tests).
