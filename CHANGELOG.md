@@ -1,5 +1,12 @@
 # Changelog
 
+## Killzone: portraits for Varga, Kerr, Stahl and Orlock
+
+What you can try (a new or loaded Extrasolar War game, then Diplomacy):
+- **The four splinter leaders now have portraits**, made only from the new fine pixel soldiers in your Killzone: Front Line RTS game (its ISA and Helghast riflemen and its flags): Colonel Varga (Home Guard green), Captain Kerr (Fleet blue), Stahl (Stahl Arms amber) and Admiral Orlock (Navy crimson), each turned a different way, with their side's flag.
+- Templar and Visari keep their older portraits for now.
+- Made by tools/gen/kz-portraits.mjs from the RTS game at a pinned commit, so they can be redrawn the same way; credited in CREDITS.md. Screenshots in docs/shots/kz-portraits.
+
 ## Killzone: The Front retired; the Extrasolar War stands alone
 
 What changes for you:

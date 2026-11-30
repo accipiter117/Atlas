@@ -211,7 +211,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + killzone-war
 
-61 art ids: 2 with art, 59 on placeholders.
+61 art ids: 6 with art, 55 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -233,11 +233,11 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.shipyard` | placeholder |
 | `building.vehicle_depot` | placeholder |
 | `building.war_exchange` | placeholder |
-| `leader.kerr` | placeholder |
-| `leader.orlock` | placeholder |
-| `leader.stahl` | placeholder |
+| `leader.kerr` | real art |
+| `leader.orlock` | real art |
+| `leader.stahl` | real art |
 | `leader.templar` | real art |
-| `leader.varga` | placeholder |
+| `leader.varga` | real art |
 | `leader.visari` | real art |
 | `unit.apc` | placeholder |
 | `unit.arc_artillery` | placeholder |

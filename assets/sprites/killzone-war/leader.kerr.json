@@ -1,0 +1,14 @@
+{
+  "id": "leader.kerr",
+  "src": "assets/sprites/killzone-war/leader.kerr.png",
+  "frame": {
+    "w": 128,
+    "h": 128
+  },
+  "anchor": {
+    "x": 64,
+    "y": 128
+  },
+  "layout": "image",
+  "credits": "Original pixel art by the owner of Atlas from the Killzone: Front Line project (https://github.com/accipiter117/Killzone, assets/sprites/isa-rifle.png and flags.png, commit 21dcd10), composed into a portrait by tools/gen/kz-portraits.mjs."
+}

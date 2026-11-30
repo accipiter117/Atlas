@@ -734,3 +734,14 @@ Matthew wanted to send units through the fog, not only to explored hexes.
   world list never switched worlds; it now wires any event handler. Four of the war's leaders
   (Varga, Kerr, Stahl, Orlock) have no portrait and show the drawn stand-in; noted in the art test.
 
+## Killzone splinter leader portraits (Dec 2026)
+- **Only the RTS game's new sprites**, as Matthew asked: the fine ISA and Helghast riflemen
+  (isa-rifle.png, hgh-rifle.png, November 2026) and the waving flags (flags.png) from
+  github.com/accipiter117/Killzone at commit 21dcd10, the latest on its main branch (the sprite
+  branches are older and already merged). No LPC or code-drawn art.
+- **One sheet per side, so each leader differs by** the faction's own colour behind them, which way
+  they face (front, or three-quarter left or right) and the side's flag: a head-and-shoulders crop at
+  the sheet's own resolution (no stretching), lit from the top left like the map.
+- **Built in Chromium like the other unit art** (tools/gen/kz-portraits.mjs), so no new tools are
+  needed; the RTS checkout goes to the git-ignored .cache folder.
+

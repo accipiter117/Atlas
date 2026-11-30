@@ -41,8 +41,7 @@ for (const stack of [['base-ancient'], ['base-ancient', 'witcher'], ['base-ancie
       }
     }
     for (const f of Object.values(ruleset.factions)) {
-      // The Extrasolar War's four splinter leaders have no portrait yet and show the drawn stand-in.
-      for (const l of (f.leaders ?? []).filter((x) => !['varga', 'kerr', 'stahl', 'orlock'].includes(x))) assert.ok(await sheetOf(art, `leader.${l}`), `leader ${l} has a portrait`);
+      for (const l of f.leaders ?? []) assert.ok(await sheetOf(art, `leader.${l}`), `leader ${l} has a portrait`);
     }
   });
 }

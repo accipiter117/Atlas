@@ -411,6 +411,18 @@
       },
       "unit.arc_artillery.helghast_navy": {
         "sheet": "assets/sprites/killzone-war/arc_artillery.helghast.json"
+      },
+      "leader.varga": {
+        "sheet": "assets/sprites/killzone-war/leader.varga.json"
+      },
+      "leader.kerr": {
+        "sheet": "assets/sprites/killzone-war/leader.kerr.json"
+      },
+      "leader.stahl": {
+        "sheet": "assets/sprites/killzone-war/leader.stahl.json"
+      },
+      "leader.orlock": {
+        "sheet": "assets/sprites/killzone-war/leader.orlock.json"
       }
     }
   }
