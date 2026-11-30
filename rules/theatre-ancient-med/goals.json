@@ -13,7 +13,7 @@
     {"id": "amed_macedon_home", "civ": "macedon", "points": 2, "condition": {"holdRegion": "macedonia", "share": 0.5}, "textKey": "goal.amed_macedon_home", "earlyBonus": {"beforeYear": -336, "points": 1}},
     {"id": "amed_macedon_persia", "civ": "macedon", "points": 3, "condition": {"holdCity": {"capitalOf": "persia"}}, "textKey": "goal.amed_macedon_persia", "earlyBonus": {"beforeYear": -330, "points": 1}},
     {"id": "amed_macedon_hellas", "civ": "macedon", "points": 2, "condition": {"holdRegion": "hellas"}, "textKey": "goal.amed_macedon_hellas"},
-    {"id": "amed_persia_home", "civ": "persia", "points": 2, "condition": {"allOf": [{"holdRegion": "persis", "share": 0.3}, {"holdRegion": "media"}]}, "textKey": "goal.amed_persia_home", "earlyBonus": {"beforeYear": -450, "points": 1}},
+    {"id": "amed_persia_home", "civ": "persia", "points": 2, "condition": {"allOf": [{"holdRegion": "persis", "share": 0.3}, {"holdRegion": "media"}]}, "textKey": "goal.amed_persia_home", "earlyBonus": {"beforeYear": -400, "points": 1}},
     {"id": "amed_persia_anatolia", "civ": "persia", "points": 3, "condition": {"holdRegion": "anatolia", "share": 0.4}, "textKey": "goal.amed_persia_anatolia", "earlyBonus": {"beforeYear": -500, "points": 1}},
     {"id": "amed_persia_road", "civ": "persia", "points": 2, "condition": {"roadLink": {"from": "capital", "toRegion": "asia"}}, "textKey": "goal.amed_persia_road"},
     {"id": "amed_egypt_lands", "civ": "egypt", "points": 3, "condition": {"allOf": [{"holdRegion": "aegyptus"}, {"holdRegion": "levant"}]}, "textKey": "goal.amed_egypt_lands", "earlyBonus": {"beforeYear": -525, "points": 1}},

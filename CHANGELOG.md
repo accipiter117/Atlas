@@ -1,5 +1,19 @@
 # Changelog
 
+## Historical theatres H5: the Ancient Mediterranean
+
+What you can try (on your laptop, no Developer mode needed):
+- **New game, Rules tab, Historical theatre: "The Ancient Mediterranean, 600 BC".** Eight civs on the real Mediterranean from 600 BC to 30 BC (191 turns, 3 years a turn), Ancient and Classical eras only.
+- **The roster:** Rome (Julius Caesar), Carthage (Hannibal Barca), Greece (Pericles), Macedon (Alexander the Great), Persia (Cyrus the Great), Egypt (Cleopatra), the Gauls (Vercingetorix) and the Scythians (Ateas). Each card shows the leader's portrait, the civ's trait, its three unique units and its three period goals.
+- **Three unique units each, all with their own sprites:** Rome's Legionary, Triarii and Corvus quinquereme; Carthage's War elephant, Sacred Band and Numidian cavalry; Greece's Hoplite, Peltast and Athenian trireme; Macedon's Sarissa phalanx, Hypaspist and Companion cavalry; Persia's Immortal, Scythed chariot and Takabara; Egypt's Machimoi, Carian mercenary and Nile war galley; the Gauls' Gaesatae, Gallic horseman and Soldurii; the Scythians' horse archer, noble and axeman.
+- **Eleven minor powers:** Syracuse, Massalia, the Etruscans, Sparta, Tyre, Rhodes, Judea, Armenia, Thrace, Numidia and the Celtiberians, each with its city, colour and bonus for its patron.
+- **True starts:** each civ's settler stands where its people began (Latium, Carthage, Attica, Pella, Pasargadae, Memphis, Bibracte, the Pontic steppe), and the computer founds its capital there.
+- **Checked against history:** every leader, unit and goal was checked against sources (docs/theatres/ancient-med-sources.md), and the draft changed where history disagreed: for example Egypt fights with the Saite army of 600 BC rather than New Kingdom chariots, and the Gauls' third unit is the Soldurii, since druids did not fight.
+- **Map fixes:** the plain behind Carthage and the valley round Pasargadae are farmland, as they were.
+- **Smarter computer players:** scouts explore instead of standing guard, a scout that dug in sets off again when there is new ground, and (in this theatre) sleeping settlers and builders look again each turn. Before this, Rome never grew past one city.
+- **The simulator** reports which goals each civ meets and its average goal points.
+- Tests: test/sim/theatre-ancient-med.test.js, the new goal kinds in test/sim/goals.test.js, and test/smoke/ancient-med.spec.js; screenshots in docs/shots/H5.
+
 ## Historical theatres H4: period goals and the historical victory
 
 What you can try (on your laptop, with Developer mode on in Settings):
