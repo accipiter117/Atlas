@@ -872,6 +872,7 @@
     "building.chancery.name": "Chancery",
     "building.chancery.text": "The foreign office: +2 gold and +1 science.",
     "improvement.pairidaeza.name": "Pairidaeza",
-    "improvement.pairidaeza.text": "Persia's walled garden, built by builders: +2 gold and +1 culture."
+    "improvement.pairidaeza.text": "Persia's walled garden, built by builders: +2 gold and +1 culture.",
+    "ai.reason.districtPlaced": "{city} places a {item} for {gain} ({why})."
   }
 }

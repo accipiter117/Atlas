@@ -1,5 +1,16 @@
 # Changelog
 
+## Districts D7: the computer plans its cities
+
+What you can try (a new game, then the AI journal with J):
+- **Computer cities plan their districts together.** Each city works out a tile for every district it could ever build, so a Commercial Hub goes beside the Harbour and a Campus by the mountains, instead of each grabbing whatever looks best on the day. Districts with few possible spots (a Harbour, an Aqueduct) are planned first so the rest fit round them.
+- **The journal explains each placement**, for example "Tarraco places a Campus for +3 science (Mountains x2, district x1)."
+- **The computer looks after housing:** a city at its cap now rates a Granary or Aqueduct far higher than another warrior, builders favour farms near capped cities, and research values the techs that open districts and housing.
+- **Unique districts are pushed up** the computer's build list.
+- Measured over 5 games of 150 turns (same seeds, before and after): specialty districts average +2.16 adjacency (was +2.14, with fewer built), 1.75 districts a city (was 1.41), 6.2 cities a game stuck at their housing cap for over 30 turns (was 11.2), 1.4 wonders a game (was 0.8). No errors in either simulator run.
+- The AI is now ai-v13.
+- Tests: test/ai/city-plan.test.js.
+
 ## Districts D6: placement screen, lenses and art
 
 What you can try (a new game):

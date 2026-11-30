@@ -13,7 +13,7 @@
 
 import { missionaryMove } from './planners/religion.js';
 import { traderMove } from './planners/trade.js';
-import { attackProblem, combatKind, rangeOf, improvementProblem, builderTargets, foundingProblem, findPath, atWar, tileYields, UNEXPLORED, VISIBLE } from '../sim/index.js';
+import { attackProblem, combatKind, rangeOf, improvementProblem, builderTargets, foundingProblem, findPath, atWar, tileYields, housingOf, UNEXPLORED, VISIBLE } from '../sim/index.js';
 import { neighbourCache } from '../sim/index.js';
 import { weightsOf, odds, dist } from './evaluate.js';
 import { surroundingsKnown } from './planners/expansion.js';
@@ -310,6 +310,10 @@ export function builderJobs(world, view, ruleset) {
   const worked = new Set(myCities.flatMap((c) => c.worked));
   // K9: while there is front-line work to do, mines and yards wait (theatre weight economyOnFront).
   const economyScale = jobs.length && tw.economyOnFront !== undefined ? tw.economyOnFront : 1;
+  // D7: farms, pastures and the like also give housing; worth it where a city is near its cap.
+  const housePer = ruleset.tuning?.housing?.improvements ?? {};
+  const nearCap = new Set(myCities.filter((c) => { const h = housingOf(world, ruleset, c); return h && Math.floor(h.total) - c.pop <= 1; }).map((c) => c.id));
+  const houseWeight = weightsOf(ruleset, 'economy').builderHousing ?? 4;
   for (let t = 0; t < map.terrain.length; t += 1) {
     const owner = map.owner?.[t];
     if (!owner || !myCities.some((c) => c.id === owner) || map.improvement?.[t] >= 0) continue;
@@ -322,7 +326,7 @@ export function builderJobs(world, view, ruleset) {
       trial.map.improvement[t] = map.improvementIds.indexOf(id);
       const after = tileYields(trial, ruleset, t);
       const gain = (after.food - before.food) * 1.5 + (after.production - before.production) * 1.3 + (after.gold - before.gold) + (worked.has(t) ? 1 : 0)
-        + (map.resource[t] >= 0 ? 1.5 : 0);
+        + (map.resource[t] >= 0 ? 1.5 : 0) + (nearCap.has(owner) ? (housePer[id] ?? 0) * houseWeight : 0);
       if (gain <= 0) continue;
       // Water improvements are built from a neighbouring land hex.
       const from = ruleset.improvements[id].water ? null : t;

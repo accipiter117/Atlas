@@ -2,6 +2,7 @@
 // sentences, newest first, with the next options it weighed.
 
 import { t, formatText } from '../data/text.js';
+import { adjacencyTotal, adjacencySummary } from './hud/districtText.js';
 
 function el(doc, tag, props = {}, ...children) {
   const node = doc.createElement(tag);
@@ -29,13 +30,17 @@ function named(ruleset, text, factionName, params) {
   for (const k of ['item', 'from', 'unit']) {
     const id = out[k];
     if (!id) continue;
-    const def = ruleset.units?.[id] ?? ruleset.buildings?.[id] ?? ruleset.wonders?.[id];
+    const def = ruleset.units?.[id] ?? ruleset.buildings?.[id] ?? ruleset.wonders?.[id] ?? ruleset.districts?.[id];
     if (def) out[k] = say(def.nameKey);
   }
   if (out.improvement) out.improvement = say(ruleset.improvements?.[out.improvement]?.nameKey);
   if (out.promotion) out.promotion = say(ruleset.promotions?.[out.promotion]?.nameKey);
   if (out.target) out.target = factionName(out.target);
   if (out.path) out.path = say(`path.${out.path}`);
+  // D7: a district placement's adjacency ({ science: 3 }) and what gives it ([{ from, count }]).
+  const tt = (k, a) => t(text, k, a);
+  if (out.gain && typeof out.gain === 'object') out.gain = adjacencyTotal(tt, out.gain);
+  if (Array.isArray(out.why)) out.why = adjacencySummary(ruleset, tt, out.why);
   return out;
 }
 

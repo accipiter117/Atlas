@@ -382,6 +382,9 @@ Agreed with Matthew after a review of this plan against the code:
   planned outlines with progress rings, pillage rubble and smoke, placement reasons and
   breakdowns, district tooltips, the city screen's Districts tab, the Districts and Appeal lenses,
   housing on name plates. Screenshots in docs/shots/D6.
+- **D7 done**: city plans for the computer (src/ai/cityPlan.js), placement on planned tiles with a
+  journal line per placement, housing and district value in production, builders and research,
+  unique districts pushed up; measured in docs/AI_TUNING.md. **Districts D1 to D7 are complete.**
 
 ### Sources for D4
 

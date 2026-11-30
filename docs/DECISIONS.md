@@ -678,3 +678,23 @@ Matthew wanted to send units through the fog, not only to explored hexes.
   quirk: the panel's button disappears under the pointer). Clicking the map brings them back. Worth
   a small fix later; the tests send keys to the map.
 
+## Districts D7: the computer plans its cities (Nov 2026)
+- **The plan is worked out fresh from the state** (once a turn per city, cached in the AI's
+  memory), not saved, so it always follows the city's borders and a reloaded game plays the same.
+- **Certain adjacency counts in full, hoped-for adjacency at half** (economy.planSpeculative 0.5):
+  a bonus from a planned neighbour that may never be built is worth less than a mountain that is
+  already there. A first version counted both in full and placed worse (adjacency fell to 1.93).
+- **Giving up a good tile costs a little** (economy.planLostYield 0.15 per yield point).
+- **Housing is worth most at the cap** (economy.housingAtCap 5 per housing point, against 2.5 one
+  short of it): at the cap a city grows at a quarter speed or not at all, so a point of housing is
+  worth about a citizen's yields. Builders get +4 per housing point for farms and the like near a
+  capped city (economy.builderHousing); research gets credit for housing (techHousing 2, scaled by
+  the share of capped cities) and for each district a tech opens (techDistrict 2 times the weight of
+  its main yield).
+- **Unique districts count 1.3 times** (economy.districtUnique).
+- **Kept because it fixes clear faults** (cities sat at their cap building warriors; techs that open
+  districts were worth nothing to research) **and measured better** on every target over 5 games.
+- **Open:** about 6 cities a game still sit at their cap for over 30 turns, nearly all because
+  Engineering (the Aqueduct) is not yet researched by turn 150 and the Granary is already built.
+  That is the pace of research, not district planning; worth a look in a later balance pass.
+

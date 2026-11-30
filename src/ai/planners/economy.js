@@ -6,7 +6,8 @@
 
 import { wantedTraders } from './trade.js';
 import { wantsSpy } from './espionage.js';
-import { buildOptions, itemCost, cityYields, adjacencyBonus, buildingDef, districtAdjacency, housingOf, housingGain } from '../../sim/index.js';
+import { buildOptions, itemCost, cityYields, adjacencyBonus, buildingDef, districtAdjacency, housingOf, housingGain, placementProblem } from '../../sim/index.js';
+import { planCity } from '../cityPlan.js';
 import { categoryWeight, weightsOf, dist } from '../evaluate.js';
 
 export function rankProduction(world, view, ruleset, memory, city, ctx) {
@@ -25,7 +26,20 @@ export function rankProduction(world, view, ruleset, memory, city, ctx) {
   // D2: housing is worth most when the city is at or near its cap (economy.housingNear / housingFar).
   const housing = housingOf(world, ruleset, city);
   const room = housing ? Math.floor(housing.total) - city.pop : 99;
-  const housingValue = (item) => (housing ? housingGain(world, ruleset, city, item) * (room <= 1 ? w.housingNear ?? 2.5 : w.housingFar ?? 0.4) : 0);
+  // D7: at or over the cap a city grows at a quarter of its food or not at all, so housing is
+  // worth most there (economy.housingAtCap), then one short of it (housingNear), else little.
+  const housingValue = (item) => (housing ? housingGain(world, ruleset, city, item) * (room <= 0 ? w.housingAtCap ?? 5 : room <= 1 ? w.housingNear ?? 2.5 : w.housingFar ?? 0.4) : 0);
+  // D7: the city's plan: the tile each district should go on, chosen together (cityPlan.js).
+  const weight = (y) => categoryWeight(ruleset, view, memory, y);
+  let plan = null;
+  const planOf = () => {
+    if (!plan) {
+      if (memory.cityPlansTurn !== view.turn) { memory.cityPlans = {}; memory.cityPlansTurn = view.turn; }
+      const key = `${view.turn}:${city.id}`;
+      plan = memory.cityPlans[key] ??= planCity(world, ruleset, city, weight, { lostYield: w.planLostYield ?? 0.15, speculative: w.planSpeculative ?? 0.5 });
+    }
+    return plan;
+  };
   const out = [];
   for (const item of options) {
     const turns = Math.max(1, Math.ceil(itemCost(ruleset, item, world, city) / prod));
@@ -92,21 +106,29 @@ export function rankProduction(world, view, ruleset, memory, city, ctx) {
       value = w.repairValue ?? 10;
       reasonKey = 'ai.reason.district';
     } else if (item.kind === 'district') {
-      // D1 (simple AI until D7's city plans): a district is worth its adjacency on its best tile
-      // plus part of the best building it opens up; specialty districts weigh a little more early.
-      const adj = districtAdjacency(world, ruleset, city, item.id, item.tile).total;
-      for (const [y, n] of Object.entries(adj)) value += n * categoryWeight(ruleset, view, memory, y);
+      // D7: a district goes on its planned tile (if that tile is still free), worth its adjacency
+      // there plus what it adds to its planned neighbours, plus part of the best building it opens.
+      const planned = planOf().get(item.id);
+      if (planned && planned.tile !== item.tile && !placementProblem(world, ruleset, city, item.id, planned.tile)) item.tile = planned.tile;
+      const adj = districtAdjacency(world, ruleset, city, item.id, item.tile);
+      for (const [y, n] of Object.entries(adj.total)) value += n * weight(y);
+      if (planned?.tile === item.tile) value += planned.gain * (w.districtNeighbour ?? 1);
       let opens = 0;
       for (const b of Object.values(ruleset.buildings ?? {})) {
         if (b.district !== item.id && b.district !== ruleset.districts[item.id]?.replaces) continue;
         let v = 0;
-        for (const [y, n] of Object.entries(b.yields ?? {})) v += n * categoryWeight(ruleset, view, memory, y);
+        for (const [y, n] of Object.entries(b.yields ?? {})) v += n * weight(y);
         v += (b.amenities ?? 0) * 0.8 + (b.effects?.length ?? 0) * 1.2;
         opens = Math.max(opens, v);
       }
-      value += opens * (w.districtOpens ?? 0.6) + (ruleset.districts[item.id]?.effects?.length ?? 0) * 1.5 + (ruleset.districts[item.id]?.amenities ?? 0) * 0.8;
+      const def = ruleset.districts[item.id];
+      value += opens * (w.districtOpens ?? 0.6) + (def?.effects?.length ?? 0) * 1.5 + (def?.amenities ?? 0) * 0.8 + Object.values(def?.yields ?? {}).reduce((a2, n) => a2 + n, 0);
       value += housingValue(item);
-      reasonKey = 'ai.reason.district';
+      // Unique districts are a civ's strength: pushed up (economy.districtUnique).
+      if (def?.requires?.faction) value *= w.districtUnique ?? 1.3;
+      reasonKey = 'ai.reason.districtPlaced';
+      params.gain = adj.total;
+      params.why = adj.parts.map((p) => ({ from: p.from, count: p.count }));
       if (value <= 0) continue;
     } else {
       const def = buildingDef(ruleset, item.id);

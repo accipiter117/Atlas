@@ -569,6 +569,27 @@ No errors and no change to the side split. Wars now run longer and more often re
 limit, most likely because the computer spends production on its new districts; D7 (city plans
 and weights per goal) looks at this.
 
+### Districts D7: city plans (ai-v13; 5 games each, seeds 1000 to 1004)
+
+District measures, 4 AI players, small continents, standard speed, to turn 150 (a measuring
+script beside the simulator, as the plan's targets are not in its report):
+
+| | ai-v12 | ai-v13 |
+| --- | --- | --- |
+| Specialty adjacency (districts with adjacency rules) | +2.14 | +2.16 |
+| Districts per city | 1.41 | 1.75 |
+| Cities at their housing cap over 30 turns, per game | 11.2 | 6.2 |
+| Wonders built per game | 0.8 | 1.4 |
+| Refused commands | 0 | 0 |
+
+`npm run sim -- --games 5` (quick): both 0 errors and 0 stalled; victories science 1, score 2,
+religious 2 (was science 1, score 1, religious 3); average victory turn 196 (was 166); slowest
+round 739 ms (was 534 ms, the planning). `--war --speed standard --games 5`: 0 errors, side split
+4 to 1 as before, 103 turns on average as after D5.
+
+Plan targets: adjacency at least +2 is met. No city at its cap for over 30 turns is not yet met
+(see DECISIONS, Districts D7).
+
 ## Open problems
 
 - **Conquest wins 0%.** Every other range is met. Since ai-v12 conquest AIs take cities and
