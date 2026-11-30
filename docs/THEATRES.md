@@ -296,7 +296,7 @@ Once H1 to H4 exist, each new theatre is mostly content: a map from the generato
 
 **Decisions on the open questions (29 November 2026)**
 
-- **Age of Exploration comes fourth**, straight after H8, so its whole-world map, colonies and later techs build on the proven theatre systems.
+- **Age of Exploration comes fourth**, straight after H8, so its whole-world map, colonies and later techs build on the proven theatre systems. Agreed on 30 November 2026: it starts as a historical setup in 1492 (like Medieval Europe), and colonies and trading companies stay light and data-driven (a colony is an overseas city with its own bonuses and goals; a trading company boosts long sea trade routes). Its phases will be planned before any build.
 - **One leader per civ for now.** A second leader to choose from (Pericles or Leonidas, say) can be added later as data.
 - **Minor powers are not playable at first.** A playable underdog challenge mode comes after the theatres work.
 - **Random maps and the Witcher stay** as they are, alongside theatres.

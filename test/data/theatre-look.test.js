@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { loadReal } from './helpers.js';
 import { CITY_STYLES } from '../../src/render/art/cityArt.js';
+import { createGame, cityYields } from '../../src/sim/index.js';
 
 const THEATRES = ['theatre-ancient-med', 'theatre-medieval-europe', 'theatre-east-asia'];
 
@@ -20,6 +21,14 @@ for (const mod of THEATRES) {
     for (const m of theatre.minors ?? []) assert.ok(CITY_STYLES[rs.minors[m].cityStyle], `${m} has a city style`);
     assert.ok(rs.text[theatre.introKey]?.length > 80, 'a period introduction');
   });
+
+  if (theatre.startStyle === 'setup') {
+    test(`${mod}: no city starts out starving (every starting city feeds itself)`, () => {
+      const s = createGame(rs, { seed: 1, players: theatre.civs.map(() => ({ kind: 'ai' })), map: {} });
+      const hungry = Object.values(s.cities).filter((c) => cityYields(s, rs, c).surplus < 0).map((c) => c.name);
+      assert.deepEqual(hungry, []);
+    });
+  }
 
   test(`${mod}: every unique unit and leader portrait is a different picture`, () => {
     const seen = new Map();

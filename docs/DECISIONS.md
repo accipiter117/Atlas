@@ -520,3 +520,12 @@ Scotland, so the conquest of Wales is still worth 3 points, as a hard goal shoul
 - **The map preview is drawn from the real map and the real starting cities**, so it can
   never disagree with the game.
 
+## Playtest pass: no city starts out starving (Nov 2026)
+A starting city that loses food from turn 1 is a chore, not a challenge, so every city in a
+historical setup must feed itself on turn 1 (a test now checks both setup theatres). In Medieval
+Europe, five did not. The fix is a rule, not a list of special cases: in 1066 a city of size 4 or
+more already has its walls and its granary, for civs and minor powers alike; Constantinople also
+has its harbour (the grain fleets from Egypt and the Black Sea fed it); and the two small towns
+still short, Nidaros and Melfi, start one size smaller. East Asia already passed after H7's map fix.
+The granaries help every big city equally, so no civ gains against another.
+

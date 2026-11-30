@@ -1,5 +1,10 @@
 # Changelog
 
+## Playtest pass: every starting city feeds itself
+
+- **Medieval Europe:** Constantinople, Toledo, Jerusalem, Nidaros and Melfi used to start out starving. Cities of size 4 or more now start with a granary as well as walls (minor powers too), Constantinople has its harbour, and Nidaros and Melfi start one size smaller. Every city in both 1066 and 300 BC now feeds itself on turn 1, and a test checks it.
+- The plan in docs/THEATRES.md (H1 to H8) is complete; the Age of Exploration will be planned as its own set of phases later (a historical 1492 setup with light, data-driven colonies and trading companies, as agreed).
+
 ## Historical theatres H8: each theatre looks its age
 
 What you can try (on your laptop, no Developer mode needed):

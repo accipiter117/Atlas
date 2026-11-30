@@ -135,7 +135,7 @@
    "name": "Nidaros",
    "col": 24,
    "row": 1,
-   "size": 3,
+   "size": 2,
    "capital": true,
    "region": "norvegia"
   },
@@ -347,7 +347,7 @@
    "name": "Melfi",
    "col": 29,
    "row": 43,
-   "size": 2,
+   "size": 1,
    "capital": true,
    "region": "apulia"
   },

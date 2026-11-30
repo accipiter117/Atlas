@@ -229,7 +229,7 @@ GIFTS = {'normans': ('horseman', 12), 'aragon': ('spearman', 15), 'bohemia': ('h
 minors = []
 for mid, name, mtype, colour, units_, desc in MINORS:
     e = OD(id=mid, nameKey=T(f'minor.{mid}.name', name), descriptionKey=T(f'minor.{mid}.text', desc), type=mtype, colour=colour,
-           cities=[OD(col=c['col'], row=c['row'], name=c['name'], size=c['size'], **({'capital': True} if c.get('capital') else {})) for c in CITIES[mid]], units=units_)
+           cities=[OD(col=c['col'], row=c['row'], name=c['name'], size=c['size'], **({'capital': True} if c.get('capital') else {}), **({'buildings': ['walls', 'granary']} if c['size'] >= 4 else {})) for c in CITIES[mid]], units=units_)
     if mid in GIFTS:
         e['gift'] = OD(unit=GIFTS[mid][0], every=GIFTS[mid][1])
     minors.append(e)
@@ -306,10 +306,13 @@ UNITS = OD(
 )
 TECHS = OD(england=['feudalism'], france=['stirrups'], hre=['stirrups', 'feudalism'], byzantium=['military_engineering', 'banking'], norway=['apprenticeship'],
            scotland=[], castile=['stirrups'], hungary=['stirrups'], rus=['banking'], seljuks=['stirrups', 'education'], poland=['feudalism'])
+# A city of size 4 or more in 1066 has its walls and its granary (H9 playtest pass: big cities
+# feed themselves at the start; see docs/DECISIONS.md).
+HARBOURS = {'Constantinople'}  # fed by the grain fleets
 setup_cities, setup_units = [], []
 for cid in N:
     for c in CITIES[cid]:
-        setup_cities.append(OD(civ=cid, name=c['name'], col=c['col'], row=c['row'], size=c['size'], **({'capital': True} if c.get('capital') else {}), buildings=(['walls'] if c['size'] >= 4 else [])))
+        setup_cities.append(OD(civ=cid, name=c['name'], col=c['col'], row=c['row'], size=c['size'], **({'capital': True} if c.get('capital') else {}), buildings=(['walls', 'granary'] if c['size'] >= 4 else []) + (['harbour'] if c['name'] in HARBOURS else [])))
     where = {c['name']: c for c in CITIES[cid]}
     for city, utype in UNITS[cid]:
         setup_units.append(OD(civ=cid, type=utype, col=where[city]['col'], row=where[city]['row']))
