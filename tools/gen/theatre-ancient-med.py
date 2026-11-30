@@ -155,6 +155,10 @@ civ('macedon', 'Macedon', 'Macedonian', ('#7a2a6b', '#e9c46a'), ('hammer_and_anv
     ['sarissa_phalanx', 'hypaspist', 'companion_cavalry'], OD(terrain=['plains', 'grassland'], avoid=['desert']))
 civ('scythia', 'The Scythians', 'Scythian', ('#b5651d', '#2f2a24'), ('people_of_the_horse', 'People of the Horse', 'Cavalry units cost 25% less, and every city gains +1 food.', [OD(effect='costPercent', target='cavalry', amount=-25), OD(effect='yieldBonus', **{'yield': 'food'}, amount=1)]),
     ['horse_archer', 'noble_lancer', 'scythian_axeman'], OD(terrain=['plains', 'grassland'], avoid=['desert', 'tundra']))
+# H8: the look of each civ's cities (src/render/art/cityArt.js), by who founded them.
+CITY_STYLE = {'gaul': 'northern', 'scythia': 'steppe'}
+for f_ in F:
+    (f_['set'] if f_.get('op') == 'change' else f_)['cityStyle'] = CITY_STYLE.get(f_['id'], 'mediterranean')
 dump('factions.json', 'factions', F)
 
 # ---------- City names ----------
@@ -192,6 +196,9 @@ for mid, name, mtype, colour, (c, r), city, size, units_, desc in MINORS:
     if mid in GIFTS:
         e['gift'] = OD(unit=GIFTS[mid][0], every=GIFTS[mid][1])
     minors.append(e)
+MINOR_STYLE = {'celtiberians': 'northern', 'thrace': 'northern', 'armenia': 'mediterranean', 'numidia': 'mediterranean'}
+for m_ in minors:
+    m_['cityStyle'] = MINOR_STYLE.get(m_['id'], 'mediterranean')
 dump('minors.json', 'minors', minors)
 
 # ---------- Period goals ----------
@@ -234,6 +241,7 @@ dump('goals.json', 'goals', G)
 CIVS = ['rome', 'carthage', 'greece', 'macedon', 'persia', 'egypt', 'gaul', 'scythia']
 STARTS = OD(rome=(30, 12), carthage=(27, 23), greece=(44, 18), macedon=(44, 14), persia=(84, 35), egypt=(55, 35), gaul=(19, 3), scythia=(60, 5))
 theatre = OD(id=THEATRE, nameKey=T(f'theatre.{THEATRE}.name', 'The Ancient Mediterranean, 600 BC'),
+             introKey=T(f'theatre.{THEATRE}.intro', "The Mediterranean in 600 BC is a sea of rivals. Greek colonies dot every coast, Carthage guards the western trade, Egypt's Saite pharaohs look north, and Persia is about to rise in the east. Rome is still a small city of kings by the Tiber. Every power starts where it really began, and the sea is the road between them."),
              descriptionKey=T(f'theatre.{THEATRE}.text', 'Eight peoples of the ancient world found their first cities where history began them, among eleven minor powers. The age of Carthage, Athens, Alexander and Rome, from 600 BC to the death of Cleopatra in 30 BC.'),
              map='earth_mediterranean', dates=OD(start=-600, end=-30, yearsPerTurn=3), eras=OD(**{'from': 'ancient', 'to': 'classical'}),
              civs=CIVS, minors=[m[0] for m in MINORS], startStyle='tsl', starts=OD((k, OD(col=c, row=r)) for k, (c, r) in STARTS.items()),

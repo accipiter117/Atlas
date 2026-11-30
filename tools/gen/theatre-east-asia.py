@@ -183,6 +183,10 @@ civ('yan', 'Yan', 'Yan', ('#3f8fb0', '#f5f0dc'), 'zhao_of_yan', ('the_northern_w
 civ('xiongnu', 'The Xiongnu', 'Xiongnu', ('#8b5a2b', '#e8c873'), 'modu', ('the_horse_peoples', 'The Horse Peoples', 'Cavalry units cost 20% less.', [cost('cavalry', -20)]), ['steppe_horse_archer', 'noble_lancer', 'steppe_raider'], OD(terrain=['plains'], avoid=['tundra']))
 civ('gojoseon', 'Gojoseon', 'Gojoseon', ('#4a7a9a', '#f2f2f2'), 'jun', ('dangun_legend', 'The Legend of Dangun', '+1 culture in every city.', [yb('culture', 1)]), ['bronze_dagger_warrior', 'yemaek_archer', 'hillfort_militia'], G_)
 civ('wa', 'Wa', 'Wa', ('#c94f7c', '#fff6e8'), 'himiko', ('wet_rice', 'Wet Rice', '+1 food in every city, and harbours cost 50% less.', [yb('food', 1), cost('harbour', -50)]), ['bronze_spearman', 'moat_guard', 'sea_canoe'], G_)
+# H8: the look of each civ's cities (src/render/art/cityArt.js), by who founded them.
+CITY_STYLE = {'xiongnu': 'steppe'}
+for f_ in F:
+    f_['cityStyle'] = CITY_STYLE.get(f_['id'], 'east_asian')
 dump('factions.json', 'factions', F)
 
 # ---------- City names (for cities founded in play; the 300 BC cities are named in the setup) ----------
@@ -219,6 +223,9 @@ for mid, name, mtype, colour, units_, desc in MINORS:
     if mid in GIFTS:
         e['gift'] = OD(unit=GIFTS[mid][0], every=GIFTS[mid][1])
     minors.append(e)
+MINOR_STYLE = {'yemaek': 'steppe', 'qiang': 'steppe'}
+for m_ in minors:
+    m_['cityStyle'] = MINOR_STYLE.get(m_['id'], 'east_asian')
 dump('minors.json', 'minors', minors)
 
 # ---------- Faiths and schools ----------
@@ -308,6 +315,7 @@ CIVS = list(N)
 NAMES = OD((c, T(f'empire.{c}', 'The Qin Dynasty' if c == 'qin' else f'Great {name}')) for c, name in [('qin', 'Qin'), ('zhao', 'Zhao'), ('chu', 'Chu'), ('qi', 'Qi'), ('wei', 'Wei'), ('hann', 'Hann'), ('yan', 'Yan'), ('xiongnu', 'Xiongnu'), ('gojoseon', 'Joseon'), ('wa', 'Wa')])
 unification = OD(regions=HEARTLAND, nameKey=T('empire.east_asia', 'The Empire'), names=NAMES, effects=[OD(effect='freePolicySlot', slot='wildcard', amount=1)])
 theatre = OD(id=THEATRE, nameKey=T(f'theatre.{THEATRE}.name', 'East Asia, 300 BC'),
+             introKey=T(f'theatre.{THEATRE}.intro', "About 300 BC, China is divided among seven kingdoms that have fought for two centuries, each with mass armies of iron and crossbows. In the west, Qin's harsh laws have made it the strongest. On the northern steppe the horse peoples gather, Gojoseon holds the north of Korea, and the first rice farmers have crossed to Japan. Whoever unites the seven heartlands will found an empire."),
              descriptionKey=T(f'theatre.{THEATRE}.text', 'The last century of the Warring States. Seven kingdoms of China, the steppe riders, Gojoseon and the Yayoi of Japan start as they stood about 300 BC, among eight minor powers. Whoever first holds all seven heartland regions becomes an empire, with a new name and a free policy slot. The game ends about AD 220, when the Han dynasty fell.'),
              map='earth_east_asia', dates=OD(start=-300, end=220, yearsPerTurn=4), eras=OD(**{'from': 'classical', 'to': 'medieval'}),
              civs=CIVS, minors=[m[0] for m in MINORS], startStyle='setup', setup=setup, domination=OD(regionShare=0.6, turns=10), unification=unification)

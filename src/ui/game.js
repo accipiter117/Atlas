@@ -577,6 +577,13 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     select(list[after >= 0 ? after : 0].id, { centre: true });
   }
 
+  /** H8: a city's culture style, from whoever founded it (a civ's or minor power's cityStyle), or null. */
+  function cultureStyle(c) {
+    const f = v.factions.find((x) => x.id === (c.foundedBy ?? c.faction)) ?? v.factions.find((x) => x.id === c.faction);
+    if (!f) return null;
+    return (f.minor ? ruleset.minors?.[f.minor]?.cityStyle : ruleset.factions?.[f.civ]?.cityStyle) ?? null;
+  }
+
   /** What the map needs to draw each city (graphics overhaul G5): era, walls, health, and your builds. */
   function cityExtras(world) {
     const out = {};
@@ -587,7 +594,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
       return eras.get(f);
     };
     for (const c of v.cities) {
-      const extra = { era: eraOfFaction(c.faction), walls: cityHasWalls(ruleset, c), maxHp: cityMaxHp(ruleset, c), producing: c.faction === human ? c.queue?.length > 0 : c.pop >= 4 };
+      const extra = { era: eraOfFaction(c.faction), style: cultureStyle(c), walls: cityHasWalls(ruleset, c), maxHp: cityMaxHp(ruleset, c), producing: c.faction === human ? c.queue?.length > 0 : c.pop >= 4 };
       const item = c.faction === human ? c.queue?.[0] : null;
       if (item) {
         const prod = Math.max(1, yieldsOf(c).total.production);

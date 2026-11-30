@@ -505,3 +505,18 @@ Scotland, so the conquest of Wales is still worth 3 points, as a hard goal shoul
   three), and a homeland goal never asks for land a neighbour is fighting over at the start
   (Yan's Liaodong is now its middle goal), the same rule England's goal broke in H6.
 
+## H8: each theatre looks its age (Nov 2026)
+- **A city's style follows whoever founded it,** not whoever holds it now (`foundedBy`, which
+  the view now shares for every city you can see). A Greek city taken by Rome still looks Greek,
+  so the map keeps the memory of who built what. The style is `cityStyle` on a civ or minor
+  power in data; without one a city keeps the era style from the skin, as before.
+- **Four styles, one light direction** (top left, like the rest of the map): Mediterranean,
+  northern European, East Asian and steppe. Byzantium, Castile and the Seljuks build in the
+  Mediterranean style in 1066; Gaul, the Celtiberians and the Thracians in the northern one.
+- **Region names appear only in the strategic view and only over explored land,** so they
+  help you read the whole map without giving away what you have not seen.
+- **The date goes in the existing turn ribbon** rather than a second banner, so the start of
+  a turn still shows one thing; in a theatre it stays up a little longer and is set in gold.
+- **The map preview is drawn from the real map and the real starting cities**, so it can
+  never disagree with the game.
+

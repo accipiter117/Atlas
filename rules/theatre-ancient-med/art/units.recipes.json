@@ -47,16 +47,21 @@
           "def": "legs/pants/legs_pants",
           "tint": true
         },
-        "torso/armour/torso_armour_legion",
+        "torso/armour/torso_armour_plate",
         {
-          "def": "torso/cape/cape_solid",
-          "tint": true
+          "def": "hair/beards/beards_beard",
+          "hsl": [
+            25,
+            0.3,
+            0.25
+          ]
         },
-        "headwear/helmets/helmets/hat_helmet_barbuta",
+        "headwear/helmets/helmets/hat_helmet_spangenhelm",
+        "headwear/helmets/accessories/hat_accessory_crest",
         "weapons/shields/shield_round",
         {
           "def": "weapons/polearm/weapon_polearm_spear",
-          "variant": "medium"
+          "variant": "steel"
         }
       ]
     },

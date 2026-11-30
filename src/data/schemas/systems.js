@@ -153,6 +153,8 @@ export const scenarios = entryType('scenarios', {
 const at = { col: req(int(0, 200)), row: req(int(0, 200)) };
 export const theatres = entryType('theatres', {
   descriptionKey: key(),
+  // H8: a short introduction to the period, shown on the setup screen with the map preview.
+  introKey: key(),
   map: req(ref('mapPresets')),
   // Years: negative is BC. The game ends and is scored at the end year.
   dates: req(obj({ start: req(int(-5000, 3000)), end: req(int(-5000, 3000)), yearsPerTurn: req(num(0.1, 100)) })),
@@ -197,6 +199,8 @@ export const minors = entryType('minors', {
   cities: req(list(obj({ ...at, name: str(), size: int(1, 40), buildings: list(str()), capital: bool(), borders: int(0, 4) }, { open: true }), { min: 1, max: 3 })),
   units: refs('units'),
   techs: refs('techs'),
+  // H8: how its cities are drawn (a style in src/render/art/cityArt.js).
+  cityStyle: oneOf(['ancient', 'stone', 'timber', 'bunker', 'mediterranean', 'northern', 'east_asian', 'steppe']),
   // A unit given to the patron every few turns, in place of the type's own (Numidia's horsemen).
   gift: obj({ unit: req(str()), every: req(int(1, 100)) }),
 });

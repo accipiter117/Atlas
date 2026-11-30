@@ -2,7 +2,8 @@
 // of buildings that grows through four size tiers, built in a style that
 // follows the owner's era and the skin (ancient mudbrick and stone, medieval
 // stone and tile, the Witcher's timber, thatch and slate, Killzone's bunkers,
-// pylons and floodlights), a wall ring when the city has walls, and the
+// pylons and floodlights; in the historical theatres (H8) the founder's culture:
+// Mediterranean, northern European, East Asian or steppe), a wall ring when the city has walls, and the
 // faction's banner on its tallest building. Lit from the top left like the
 // terrain. Each look is drawn once at pixel-art size and cached.
 //
@@ -28,6 +29,15 @@ export const CITY_STYLES = {
   stone: { wall: '#bdb5a6', roof: '#a5452f', roofAlt: '#7b4a33', trim: '#e4ddd0', stone: '#cfc8ba', door: '#3e2a1a', flat: false },
   timber: { wall: '#e6dabd', roof: '#b39445', roofAlt: '#4f5a63', trim: '#4a3624', stone: '#9ea3a5', door: '#3a2818', flat: false, beams: true },
   bunker: { wall: '#74777a', roof: '#4a4d50', roofAlt: '#5c5f62', trim: '#9da2a6', stone: '#8a8d90', door: '#2a2c2e', flat: true, bunker: true },
+  // H8: culture styles for the historical theatres, chosen per civ (cityStyle in its data).
+  // Mediterranean: whitewashed stone, low terracotta roofs and a columned temple.
+  mediterranean: { wall: '#ece2cc', roof: '#c1623b', roofAlt: '#a94f30', trim: '#f7f0df', stone: '#e0d8c6', door: '#4a3220', flat: false, lowRoof: true, landmark: 'temple' },
+  // Northern European: timber frames, dark thatch and slate, and a stone church tower.
+  northern: { wall: '#ddd0b0', roof: '#6b5a3a', roofAlt: '#4f5a63', trim: '#4a3624', stone: '#a7a39a', door: '#3a2818', flat: false, beams: true, landmark: 'tower' },
+  // East Asian: red-brown timber, grey tiled roofs with upturned eaves, and a pagoda.
+  east_asian: { wall: '#9c4a32', roof: '#5d6a6a', roofAlt: '#3f4b4f', trim: '#e9dcc0', stone: '#c9c0aa', door: '#2a1c12', flat: false, eaves: true, landmark: 'pagoda' },
+  // The steppe: white felt yurts, wagons, and the chief's great yurt.
+  steppe: { wall: '#ece4d2', roof: '#d9cfb8', roofAlt: '#b8a888', trim: '#8a3a2a', stone: '#8a6a44', door: '#7a3020', flat: false, yurt: true, landmark: 'yurt' },
 };
 
 /** Which style a city uses: the skin's choice for the owner's era, else its default, else ancient. */
@@ -43,6 +53,7 @@ function px(g) {
 
 /** One building: a box with a pitched or flat roof, lit from the top left, a door and windows. */
 function building(p, x, base, w, h, s, rand, { tall = false } = {}) {
+  if (s.yurt) { (rand() < 0.3 ? wagon : yurt)(p, x, base, w, s); return; }
   const wall = s.wall;
   const lit = shade(wall, 0.08);
   const dark = shade(wall, -0.14);
@@ -68,6 +79,29 @@ function building(p, x, base, w, h, s, rand, { tall = false } = {}) {
     p.rect(x - 1, top - 1, w + 2, 2, roof);
     p.rect(x - 1, top - 1, w + 2, 1, shade(roof, 0.12));
     if (s.bunker) p.rect(x + 1, top - 2, w - 2, 1, shade(roof, -0.1));
+  } else if (s.eaves) {
+    // A tiled roof with eaves that turn up at both ends.
+    const rh = Math.max(2, Math.ceil(w / 3));
+    for (let k = 0; k < rh; k += 1) {
+      const y = top - rh + k;
+      const half = Math.floor(w / 2) - rh + k + 2;
+      const cx = x + w / 2;
+      p.rect(cx - half, y, half, 1, shade(roof, 0.1));
+      p.rect(cx, y, half, 1, shade(roof, -0.12));
+    }
+    p.rect(x - 2, top - 1, w + 4, 1, shade(roof, -0.2));
+    p.rect(x - 2, top - 2, 1, 1, roof);
+    p.rect(x + w + 1, top - 2, 1, 1, roof);
+  } else if (s.lowRoof) {
+    // A low terracotta roof, half the pitch of a northern one.
+    const rh = Math.max(2, Math.ceil(w / 4));
+    for (let k = 0; k < rh; k += 1) {
+      const y = top - rh + k;
+      const half = Math.ceil(w / 2) - rh + k + 1;
+      const cx = x + w / 2;
+      p.rect(cx - half, y, half, 1, shade(roof, 0.1));
+      p.rect(cx, y, half, 1, shade(roof, -0.12));
+    }
   } else {
     const rh = Math.ceil(w / 2) + (tall ? 1 : 0);
     for (let k = 0; k < rh; k += 1) {
@@ -80,6 +114,61 @@ function building(p, x, base, w, h, s, rand, { tall = false } = {}) {
   }
 }
 
+/** A felt yurt: a white drum with a domed roof, a red door and a smoke hole (H8, the steppe). */
+function yurt(p, x, base, w, s, big = false) {
+  const r = Math.max(3, Math.floor((w + (big ? 4 : 1)) / 2));
+  const cx = x + r;
+  const drum = big ? 4 : 3;
+  p.rect(cx - r + 2, base, 2 * r, 1, 'rgba(20, 14, 8, 0.3)');
+  p.rect(cx - r, base - drum, 2 * r, drum, s.wall);
+  p.rect(cx - r, base - drum, 1, drum, shade(s.wall, 0.08));
+  p.rect(cx + r - 1, base - drum, 1, drum, shade(s.wall, -0.16));
+  p.rect(cx - r, base - drum + 1, 2 * r, 1, shade(s.stone, 0.2));
+  for (let k = 0; k < r; k += 1) {
+    const half = Math.round(Math.sqrt(r * r - k * k));
+    p.rect(cx - half, base - drum - k - 1, half, 1, shade(s.roof, 0.08));
+    p.rect(cx, base - drum - k - 1, half, 1, shade(s.roof, -0.1));
+  }
+  p.rect(cx - 1, base - drum - r - 1, 2, 1, s.stone);
+  p.rect(cx - 1, base - 2, 2, 2, s.door);
+  return base - drum - r - 1;
+}
+
+/** A covered wagon on two wheels (H8, the steppe). */
+function wagon(p, x, base, w, s) {
+  const len = Math.max(6, w);
+  p.rect(x + 1, base, len, 1, 'rgba(20, 14, 8, 0.3)');
+  p.rect(x, base - 3, len, 1, s.stone);
+  for (let k = 0; k < 3; k += 1) p.rect(x + 1 + k, base - 6 + k, len - 2 - 2 * k, 1, k === 0 ? shade(s.wall, 0.06) : s.wall);
+  p.rect(x + 1, base - 5, len - 2, 2, shade(s.wall, -0.05));
+  p.rect(x + 1, base - 2, 2, 2, '#3a2818');
+  p.rect(x + len - 3, base - 2, 2, 2, '#3a2818');
+  p.rect(x + len, base - 3, 2, 1, s.stone);
+}
+
+/** A pagoda: a narrow tower under three tiers of upturned eaves (H8, East Asia). */
+function pagoda(p, x, base, s, tier) {
+  const floors = tier >= 4 ? 4 : 3;
+  let y = base;
+  for (let f = 0; f < floors; f += 1) {
+    const w = 7 - Math.min(f, 2);
+    const h = 4;
+    const left = x + Math.floor((7 - w) / 2);
+    p.rect(left, y - h, w, h, s.wall);
+    p.rect(left, y - h, 1, h, shade(s.wall, 0.1));
+    p.rect(left + w - 1, y - h, 1, h, shade(s.wall, -0.16));
+    p.rect(left + Math.floor(w / 2), y - 2, 1, 2, s.door);
+    y -= h;
+    p.rect(left - 2, y - 1, w + 4, 1, shade(s.roof, -0.15));
+    p.rect(left - 1, y - 2, w + 2, 1, shade(s.roof, 0.08));
+    p.rect(left - 2, y - 2, 1, 1, s.roof);
+    p.rect(left + w + 1, y - 2, 1, 1, s.roof);
+    y -= 2;
+  }
+  p.rect(x + 3, y - 3, 1, 3, s.stone);
+  return y - 3;
+}
+
 /** A tall landmark for bigger places: a temple (ancient), a church tower (stone), a keep (timber), a comms pylon (bunker). */
 function landmark(p, x, base, s, tier, rand) {
   if (s.bunker) {
@@ -90,7 +179,9 @@ function landmark(p, x, base, s, tier, rand) {
     p.rect(x + 7, base - 16, 3, 2, '#fff2b0');
     return base - 23;
   }
-  if (s.flat) {
+  if (s.landmark === 'pagoda') return pagoda(p, x, base, s, tier);
+  if (s.landmark === 'yurt') return yurt(p, x - 2, base, tier >= 4 ? 12 : 10, s, true);
+  if (s.flat || s.landmark === 'temple') {
     // A columned temple on a stepped base.
     const w = tier >= 4 ? 14 : 12;
     p.rect(x - 1, base - 2, w + 2, 2, shade(s.stone, -0.1));
@@ -117,7 +208,7 @@ function walls(p, s, half) {
   const cy = CITY_BASE - TOP - 2;
   const rx = 19;
   const ry = 8;
-  const stone = s.bunker ? '#5f6264' : s.stone;
+  const stone = s.bunker ? '#5f6264' : s.yurt ? '#7a5a36' : s.stone;
   for (let a = 0; a < Math.PI * 2; a += 0.035) {
     const front = Math.sin(a) > 0;
     if (front !== (half === 'front')) continue;
@@ -171,7 +262,7 @@ export function drawCityArt(doc, { tier, style, walls: hasWalls, colour, seed })
     const ww = w + (rand() < 0.4 ? 1 : 0);
     const hh = h + (rand() < 0.4 ? 1 : 0);
     building(p, x, base, ww, hh, s, rand);
-    if (!s.bunker && rand() < 0.45) { p.rect(x + ww - 2, base - hh - 3, 1, 2, shade(s.wall, -0.3)); chimneys.push({ x: x + ww - 2, y: base - hh - 4 }); }
+    if (!s.bunker && !s.yurt && rand() < 0.45) { p.rect(x + ww - 2, base - hh - 3, 1, 2, shade(s.wall, -0.3)); chimneys.push({ x: x + ww - 2, y: base - hh - 4 }); }
   }
   if (tier === 1) flag = { x: 18, y: 20 };
   if (hasWalls) walls(p, s, 'front');

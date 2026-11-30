@@ -189,6 +189,10 @@ civ('hungary', 'Hungary', 'Hungarian', ('#3c7a3c', '#d43f3a'), 'ladislaus', ('st
 civ('rus', 'Kievan Rus\'', 'Rus\'', ('#a0522d', '#f2e2b0'), 'vladimir_monomakh', ('route_to_the_greeks', 'The Route to the Greeks', 'Trade routes bring +2 gold, at home and abroad.', [E(effect='tradeRouteYield', **{'yield': 'gold'}, amount=2)]), ['druzhina', 'black_hoods', 'ushkuinik'], G_)
 civ('seljuks', 'The Seljuk Turks', 'Seljuk', ('#1f7a6b', '#e8d8a8'), 'alp_arslan', ('turkmen_tribes', 'The Turkmen Tribes', 'Cavalry units have +1 movement.', [E(effect='moveBonus', amount=1, **{'class': 'cavalry'})]), ['ghulam', 'turkmen_raider', 'naffatun'], OD(terrain=['plains', 'desert'], avoid=['tundra']))
 civ('poland', 'Poland', 'Polish', ('#dc143c', '#f5f5f5'), 'casimir', ('piast_crown', 'The Piast Crown', '+1 production in every city.', [yb('production', 1)]), ['polish_knight', 'pavise_crossbowman', 'lithuanian_horse'], G_)
+# H8: the look of each civ's cities (src/render/art/cityArt.js), by who founded them.
+CITY_STYLE = {'byzantium': 'mediterranean', 'castile': 'mediterranean', 'seljuks': 'mediterranean'}
+for f_ in F:
+    f_['cityStyle'] = CITY_STYLE.get(f_['id'], 'northern')
 dump('factions.json', 'factions', F)
 
 # ---------- City names (for cities founded in play; the 1066 cities are named in the setup) ----------
@@ -229,6 +233,9 @@ for mid, name, mtype, colour, units_, desc in MINORS:
     if mid in GIFTS:
         e['gift'] = OD(unit=GIFTS[mid][0], every=GIFTS[mid][1])
     minors.append(e)
+MINOR_STYLE = {'venice': 'mediterranean', 'genoa': 'mediterranean', 'papal_states': 'mediterranean', 'normans': 'mediterranean', 'aragon': 'mediterranean', 'taifas': 'mediterranean', 'fatimids': 'mediterranean'}
+for m_ in minors:
+    m_['cityStyle'] = MINOR_STYLE.get(m_['id'], 'northern')
 dump('minors.json', 'minors', minors)
 
 # ---------- Faiths ----------
@@ -314,6 +321,7 @@ setup = OD(cities=setup_cities, units=setup_units, techs=TECHS,
                       OD(religion='islam', founder='seljuks', holyCity='Jerusalem', beliefs=['alms_houses', 'pilgrimage'], followers=['taifas', 'fatimids'])])
 CIVS = list(N)
 theatre = OD(id=THEATRE, nameKey=T(f'theatre.{THEATRE}.name', 'Medieval Europe, 1066'),
+             introKey=T(f'theatre.{THEATRE}.intro', '1066 is the year three men claimed the English crown. The Latin West is fragmented into kingdoms bound by the Church, Byzantium holds the road to Asia against the Seljuk Turks, and in the north the last Viking kings still raid by sea. Within thirty years the First Crusade will set out for Jerusalem.'),
              descriptionKey=T(f'theatre.{THEATRE}.text', 'The year of Stamford Bridge and Hastings. Eleven powers of Latin, Orthodox and Muslim Europe start as they stood in 1066, with their cities, armies, faiths and wars, among eleven minor powers. Armies can take to the sea. The game ends in 1453, the year Constantinople fell.'),
              map='earth_europe', dates=OD(start=1066, end=1453, yearsPerTurn=3), eras=OD(**{'from': 'medieval', 'to': 'renaissance'}),
              civs=CIVS, minors=[m[0] for m in MINORS], startStyle='setup', setup=setup, domination=OD(regionShare=0.6, turns=10))

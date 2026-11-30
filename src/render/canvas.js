@@ -162,6 +162,8 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     if (view.showGrid) drawGrid(ctx, view.map, cam, visible);
     if (view.hover !== null) drawTileOutline(ctx, view.map, cam, view.hover, 'rgba(255,255,255,0.5)');
     if (view.path) drawPath(ctx, view.map, cam, view.pathFrom, view.path);
+    // H8: region names (Italia, Guanzhong) at strategic zoom, like an old campaign map.
+    if (strategic && view.map.regionIds?.length) drawRegionNames(cam, visible);
     drawCamps(ctx, view.map, cam, view.camps);
     const cities = (pass) => drawCities(ctx, view.map, cam, view.cities, (f) => colours[f] ?? '#888', view.selectedCity, view.religionLens, strategic,
       { art: cityArt, extras: view.cityExtras, atlas, now: t0, smoke: ambient(), pass });
@@ -193,6 +195,61 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     if (walking) dirty = true;
     view.frames += 1;
     view.lastFrameMs = win.performance.now() - t0;
+  }
+
+  /**
+   * H8: where each region's name may sit: the map's own label if it has one, then the region's
+   * hexes nearest its middle (worked out once per map); at draw time the first one clear of cities.
+   */
+  let regionSpots = null;
+  function regionLabelSpots() {
+    if (regionSpots?.map === view.map) return regionSpots.spots;
+    const m = view.map;
+    const tiles = m.regionIds.map(() => []);
+    for (let t = 0; t < m.region.length; t += 1) if (m.region[t] >= 0) tiles[m.region[t]].push(t);
+    const spots = [];
+    m.regionIds.forEach((id, k) => {
+      if (!tiles[k].length) return;
+      // Candidates: the map's own label first, then the region's hexes nearest its middle.
+      const lab = m.regionLabels?.[id];
+      let x = 0; let y = 0;
+      for (const t of tiles[k]) { const c = tileCentre(m, t); x += c.x; y += c.y; }
+      x /= tiles[k].length; y /= tiles[k].length;
+      const near = tiles[k].map((t) => { const c = tileCentre(m, t); return { t, d: (c.x - x) ** 2 + (c.y - y) ** 2 }; }).sort((a, b) => a.d - b.d).slice(0, 16).map((e) => e.t);
+      const own = lab && lab.col >= 0 && lab.col < m.width && lab.row >= 0 && lab.row < m.height ? [lab.row * m.width + lab.col] : [];
+      const name = ruleset.text?.[`region.${id}.name`] ?? m.regionNames?.[id] ?? id;
+      spots.push({ candidates: [...own, ...near], name, size: tiles[k].length });
+    });
+    regionSpots = { map: m, spots };
+    return spots;
+  }
+
+  /** H8: draw the region names in screen space, in small capitals with a parchment halo; only over explored land. */
+  function drawRegionNames(cam, visible) {
+    const spots = regionLabelSpots();
+    // Keep names off the cities and their name plates: a spot more than a hex and a half from every city.
+    const cityAt = view.cities.map((c) => tileCentre(view.map, c.tile));
+    const clear = (t) => { const p = tileCentre(view.map, t); return cityAt.every((c) => Math.abs(c.x - p.x) > HEX_SCREEN * 2.6 || Math.abs(c.y - p.y) > HEX_SCREEN * 1.6); };
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    for (const spot of spots) {
+      const tile = spot.candidates.find(clear) ?? spot.candidates[0];
+      const sp = { ...spot, tile, ...tileCentre(view.map, tile) };
+      if (view.fog && view.fog[sp.tile] === 0) continue;
+      if (sp.x < visible.x - 200 || sp.y < visible.y - 60 || sp.x > visible.x + visible.w + 200 || sp.y > visible.y + visible.h + 60) continue;
+      const p = worldToScreen(cam, sp.x, sp.y);
+      const fs = Math.round(Math.max(10, Math.min(16, 9 + Math.sqrt(sp.size) * 0.9)));
+      ctx.font = `600 ${fs}px Cinzel, "Palatino Linotype", Palatino, Georgia, serif`;
+      const text = sp.name.toUpperCase().split('').join(String.fromCharCode(8202));
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(244, 233, 205, 0.7)';
+      ctx.strokeText(text, p.x, p.y);
+      ctx.fillStyle = 'rgba(58, 38, 22, 0.82)';
+      ctx.fillText(text, p.x, p.y);
+    }
+    ctx.restore();
   }
 
   /**
@@ -272,7 +329,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     get(c) {
       const extra = view.cityExtras[c.id] ?? {};
       const tier = cityTier(c.pop);
-      const style = styleFor(ruleset.skin?.cityArt, extra.era);
+      const style = extra.style ?? styleFor(ruleset.skin?.cityArt, extra.era);
       const colour = colours[c.faction] ?? '#888888';
       const key = `${c.id}|${tier}|${style}|${extra.walls ? 1 : 0}|${colour}`;
       if (!cityLooks.has(key)) {

@@ -1,5 +1,19 @@
 # Changelog
 
+## Historical theatres H8: each theatre looks its age
+
+What you can try (on your laptop, no Developer mode needed):
+- **Cities look like their builders.** In the three historical theatres a city is drawn in the style of the people who founded it, so a captured city keeps its look:
+  - **Mediterranean:** whitewashed stone, low terracotta roofs and a columned temple (Rome, Greece, Carthage, Byzantium, Castile, the Italian cities).
+  - **Northern European:** timber frames, dark thatch and slate, and a stone church tower (England, France, Scotland, the Holy Roman Empire, Gaul).
+  - **East Asian:** red timber halls, grey tiled roofs with upturned eaves, and a pagoda.
+  - **The steppe:** white felt yurts, covered wagons, a wooden palisade and the chief's great yurt (the Scythians, the Xiongnu, the Qiang).
+- **Region names on the map.** Zoom out past the strategic view and the names of the regions you have explored appear in old-map lettering: Italia, Anglia, Guanzhong, the Ordos.
+- **The setup screen's Map tab** now opens with a short introduction to the period and a map preview of the theatre, with every starting city as a dot in its owner's colour (capitals larger).
+- **A date ribbon at each new turn.** The ribbon that sweeps across the map at the start of your turn shows the year in a theatre ("296 BC · Turn 2").
+- **Every unique unit and leader portrait is its own picture.** The check found Carthage's Sacred Band identical to Macedon's Hypaspists; the Sacred Band now wears plate, a crested helmet and a round shield. A new test keeps every theatre's art distinct.
+- Tests: test/data/theatre-look.test.js and the H8 steps in test/smoke/east-asia.spec.js; screenshots in docs/shots/H8.
+
 ## Historical theatres H7: East Asia, 300 BC
 
 What you can try (on your laptop, no Developer mode needed):

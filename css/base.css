@@ -689,6 +689,9 @@ kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1px soli
   background: linear-gradient(90deg, transparent, var(--walnut) 18%, var(--walnut) 82%, transparent); border-top: 1.5px solid var(--brass); border-bottom: 1.5px solid var(--brass);
 }
 .turn-ribbon.show { animation: ribbon 1.8s ease-out both; }
+/* H8: in a historical theatre the ribbon carries the date, like a campaign journal; it stays a little longer. */
+.turn-ribbon.dated { padding: 6px 64px; font-variant: small-caps; color: var(--gold-bright); }
+.turn-ribbon.dated.show { animation-duration: 2.6s; }
 @keyframes ribbon { 0% { opacity: 0; transform: translate(-60%, 0); } 15% { opacity: 1; transform: translate(-50%, 0); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-45%, 0); } }
 .progress-row.glow .ring { animation: ring-glow 1.6s ease-out; border-radius: 50%; }
 @keyframes ring-glow { 0% { box-shadow: 0 0 0 0 var(--gold); } 30% { box-shadow: 0 0 14px 6px var(--gold); } 100% { box-shadow: 0 0 0 0 transparent; } }
@@ -1046,3 +1049,9 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .goal-rivals details { border-top: 1px solid var(--line); padding: 4px 0; }
 .goal-rivals summary { cursor: pointer; min-height: 32px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .goal-rivals details.out { opacity: 0.6; }
+
+/* ---------- Historical theatres H8: map preview and period introduction on the setup screen ---------- */
+.theatre-intro { font-style: italic; max-width: 62ch; }
+.theatre-figure { margin: 8px 0; }
+.theatre-preview { display: block; max-width: 100%; height: auto; image-rendering: pixelated; border: 1.5px solid var(--line); border-radius: 4px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+

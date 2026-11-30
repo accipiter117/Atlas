@@ -6,6 +6,7 @@
 // Presets and defaults come from tuning.setup; option names from the ruleset's
 // text and text/engine.en-GB.json.
 
+import { theatrePreview } from './theatrePreview.js';
 import { t } from '../data/text.js';
 import { VICTORY_MODULES, theatreOf, theatreTurns } from '../sim/index.js';
 import { getModule, moduleIds } from '../battles/index.js';
@@ -238,6 +239,8 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   const scenarios = Object.values(ruleset.scenarios ?? {});
   if (scenarios.length && !ruleset.scenarios[cfg.scenario]) cfg.scenario = (scenarios.find((x) => x.default) ?? scenarios[0]).id;
   const map = theatre ? group(tt('setup.group.theatreMap'),
+    theatre.introKey ? el(doc, 'p', { class: 'theatre-intro', dataset: { field: 'theatre-intro' } }, say(theatre.introKey, '')) : null,
+    el(doc, 'figure', { class: 'theatre-figure' }, theatrePreview(doc, ruleset, theatre), el(doc, 'figcaption', { class: 'small muted' }, tt(theatre.startStyle === 'tsl' ? 'setup.theatrePreviewTsl' : 'setup.theatrePreview'))),
     el(doc, 'p', { dataset: { field: 'theatre-map' } }, el(doc, 'strong', {}, say(ruleset.mapPresets?.[theatre.map]?.nameKey, theatre.map)), ` ${say(ruleset.mapPresets?.[theatre.map]?.descriptionKey, '')}`),
     el(doc, 'p', {}, tt('setup.theatreDates', { from: year(theatre.dates.start), to: year(theatre.dates.end), years: theatre.dates.yearsPerTurn, turns: theatreTurns(ruleset) })),
     el(doc, 'p', {}, tt('setup.theatreEras', { from: say(ruleset.eras?.[theatre.eras.from]?.nameKey, theatre.eras.from), to: say(ruleset.eras?.[theatre.eras.to]?.nameKey, theatre.eras.to) })),

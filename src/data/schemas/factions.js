@@ -14,6 +14,8 @@ export const factions = entryType('factions', {
   uniqueUnits: refs('units'),
   uniqueBuildings: refs('buildings'),
   cityNames: ref('cityNames', { cascade: 'clear' }),
+  // H8: how its cities are drawn (a style in src/render/art/cityArt.js), whatever the era.
+  cityStyle: oneOf(['ancient', 'stone', 'timber', 'bunker', 'mediterranean', 'northern', 'east_asian', 'steppe']),
   // Phase 19: which side of a front-line war (0 or 1) the faction fights on.
   frontSide: int(0, 1),
   // K4b: what earns this faction glory beyond battles and conquest (src/sim/sides.js).

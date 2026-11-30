@@ -12,7 +12,7 @@
 // Everything the game screen shares comes in through `g` (see game.js).
 
 import { warNews } from './warNews.js';
-import { VISIBLE } from '../../sim/index.js';
+import { VISIBLE, yearOf } from '../../sim/index.js';
 import { el } from './shared.js';
 import { icon } from './icons.js';
 
@@ -110,11 +110,13 @@ export function createPlayback(g) {
     row.classList.add('glow');
   }
 
-  /** "Turn 42" sweeping across the top of the map as your turn starts. */
+  /** "Turn 42" sweeping across the top of the map as your turn starts; in a historical theatre, the date (H8). */
   function ribbon(turn) {
     const host = g.root.querySelector('[data-field="turn-ribbon"]');
     if (!host) return;
-    host.textContent = g.tt('fx.turn', { n: turn });
+    const y = yearOf(g.ruleset, turn);
+    host.textContent = y === null ? g.tt('fx.turn', { n: turn }) : g.tt('fx.turnDate', { date: y < 0 ? g.tt('date.bc', { year: -y }) : g.tt('date.ad', { year: y }), n: turn });
+    host.classList.toggle('dated', y !== null);
     host.classList.remove('show');
     void host.offsetWidth;
     host.classList.add('show');

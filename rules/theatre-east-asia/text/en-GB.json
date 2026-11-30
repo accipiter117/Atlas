@@ -214,6 +214,7 @@
     "empire.wa": "Great Wa",
     "empire.east_asia": "The Empire",
     "theatre.east_asia.name": "East Asia, 300 BC",
+    "theatre.east_asia.intro": "About 300 BC, China is divided among seven kingdoms that have fought for two centuries, each with mass armies of iron and crossbows. In the west, Qin's harsh laws have made it the strongest. On the northern steppe the horse peoples gather, Gojoseon holds the north of Korea, and the first rice farmers have crossed to Japan. Whoever unites the seven heartlands will found an empire.",
     "theatre.east_asia.text": "The last century of the Warring States. Seven kingdoms of China, the steppe riders, Gojoseon and the Yayoi of Japan start as they stood about 300 BC, among eight minor powers. Whoever first holds all seven heartland regions becomes an empire, with a new name and a free policy slot. The game ends about AD 220, when the Han dynasty fell.",
     "victory.historical.name": "Historical",
     "victory.domination.name": "Domination",
