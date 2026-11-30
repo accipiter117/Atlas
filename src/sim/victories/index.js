@@ -44,13 +44,15 @@ export function turnLimit(state, ruleset) {
 }
 
 /** End of round: record the first victory that has been won (working copy). */
-export function checkVictory(state, ruleset, events) {
-  if (state.winner) return;
+export function checkVictory(full, ruleset, events) {
+  if (full.winner) return;
+  // H3: minor powers never win, and their survival never holds anyone back.
+  const state = full.factions.some((f) => f.minor) ? { ...full, factions: full.factions.filter((f) => !f.minor) } : full;
   const limit = turnLimit(state, ruleset);
   for (const v of activeVictories(state, ruleset)) {
     const id = v.module.winner(state, ruleset, v.def.params ?? {}, limit);
     if (id) {
-      state.winner = { faction: id, victory: v.id, turn: state.turn, team: teamOf(state, id) };
+      full.winner = { faction: id, victory: v.id, turn: state.turn, team: teamOf(state, id) };
       events.push({ type: 'gameWon', faction: id, victory: v.id, turn: state.turn, global: true });
       return;
     }
@@ -64,6 +66,6 @@ export function victoryProgress(state, ruleset) {
   return activeVictories(state, ruleset).map((v) => ({
     id: v.id,
     nameKey: v.def.nameKey,
-    rows: state.factions.map((f) => ({ faction: f.id, alive: f.alive, ...v.module.progress(state, ruleset, v.def.params ?? {}, f.id, limit) })),
+    rows: state.factions.filter((f) => !f.minor).map((f) => ({ faction: f.id, alive: f.alive, ...v.module.progress(state, ruleset, v.def.params ?? {}, f.id, limit) })),
   }));
 }

@@ -6,7 +6,7 @@
 // (from what you can see, so "likely"). Offers made to you wait at the top.
 
 import { t, formatText } from '../data/text.js';
-import { statusOf, wouldAccept, dealProblem, atWar, pairKey } from '../sim/index.js';
+import { statusOf, wouldAccept, dealProblem, atWar, pairKey, giftInfluence, giftProblem } from '../sim/index.js';
 
 function el(doc, tag, props = {}, ...children) {
   const node = doc.createElement(tag);
@@ -59,7 +59,10 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
   const tt = (k, a) => t(text, k, a);
   const say = (key) => ruleset.text[key] ?? text[key] ?? '';
   const me = view.me;
-  const met = view.factions.filter((f) => f.id !== me && f.alive && view.opinions?.[f.id]);
+  const metAll = view.factions.filter((f) => f.id !== me && f.alive && view.opinions?.[f.id]);
+  // H3: minor powers have their own list and panel.
+  const met = metAll.filter((f) => !f.minor);
+  const minors = metAll.filter((f) => f.minor && view.minors?.[f.id]);
   const statusText = (id) => {
     const s = statusOf(world, me, id);
     const d = view.diplomacy ?? {};
@@ -67,7 +70,8 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
     if (s === 'war') return tt('dip.status.war', { n: Math.max(0, view.turn - (d.warSince?.[k] ?? view.turn)) });
     const treaty = d.treaties?.[k];
     if (treaty?.team) return tt('dip.status.team');
-    if (treaty) return tt(`dip.status.${treaty.kind}`, { n: Math.max(0, treaty.until - view.turn) });
+    // A treaty with no end date (a historical alliance, H2) just names itself.
+    if (treaty) return treaty.until === null ? tt(`dip.item.${treaty.kind}`) : tt(`dip.status.${treaty.kind}`, { n: Math.max(0, treaty.until - view.turn) });
     const lock = (d.peaceUntil?.[k] ?? 0) - view.turn;
     return lock > 0 ? tt('dip.status.peaceTreaty', { n: lock }) : tt('dip.status.peace');
   };
@@ -97,9 +101,49 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
   }));
   if (!met.length) list.append(el(doc, 'li', { class: 'muted' }, tt('dip.noneMet')));
 
+  // H3: the minor powers you have met: type and patron at a glance.
+  const minorType = (f) => ruleset.minorTypes?.[ruleset.minors?.[f.minor]?.type];
+  const patronText = (m) => (m.patron === me ? tt('dip.minor.patronYou') : m.patron ? tt('dip.minor.patron', { faction: name(m.patron) }) : tt('dip.minor.noPatron'));
+  const minorList = minors.length ? el(doc, 'ul', { class: 'dip-leaders', dataset: { field: 'minors' } }, ...minors.map((f) => {
+    const m = view.minors[f.id];
+    return el(doc, 'li', {}, el(doc, 'button', { type: 'button', class: `dip-leader dip-minor${ui.selected === f.id ? ' selected' : ''}${m.patron === me ? ' mine' : ''}`, dataset: { leader: f.id, minor: f.minor }, onclick: () => act.select(f.id) },
+      el(doc, 'span', { class: 'minor-swatch', style: `background:${ruleset.minors?.[f.minor]?.colour ?? 'var(--muted)'}` }),
+      el(doc, 'strong', {}, name(f.id)),
+      el(doc, 'span', { class: 'small' }, say(minorType(f)?.nameKey)),
+      el(doc, 'span', { class: 'small' }, atWar(world, me, f.id) ? tt('dip.status.war', { n: Math.max(0, view.turn - (view.diplomacy?.warSince?.[pairKey(me, f.id)] ?? view.turn)) }) : patronText(m))));
+  })) : null;
+
   // The selected leader.
   let detail = null;
   const sel = met.find((f) => f.id === ui.selected);
+  const selMinor = minors.find((f) => f.id === ui.selected);
+  if (selMinor) {
+    const m = view.minors[selMinor.id];
+    const def = ruleset.minors?.[selMinor.minor];
+    const type = minorType(selMinor);
+    const war = atWar(world, me, selMinor.id);
+    const t = ruleset.tuning?.minors ?? {};
+    const mine = m.influence[me] ?? 0;
+    const ranked = Object.entries(m.influence).sort((a, b) => b[1] - a[1]);
+    const steps = [...new Set([t.minGift ?? 10, 50, 100, 200])].filter((g) => g >= (t.minGift ?? 10));
+    const gold = view.stocks?.gold ?? 0;
+    // How much influence it takes: the threshold, or the patron's influence plus the margin.
+    const need = m.patron === me ? 0 : Math.max(t.patronAt ?? 30, m.patron ? (m.influence[m.patron] ?? 0) + (t.outbidBy ?? 10) : 0) - mine;
+    detail = el(doc, 'section', { class: 'dip-detail dip-minor-detail', dataset: { field: 'minor' } },
+      el(doc, 'h3', {}, name(selMinor.id)),
+      el(doc, 'p', { class: 'small muted' }, say(def?.descriptionKey)),
+      el(doc, 'p', {}, el(doc, 'strong', {}, tt('dip.minor.type', { type: say(type?.nameKey) })), ' ', say(type?.descriptionKey)),
+      el(doc, 'p', { class: 'dip-status', dataset: { field: 'minor-patron' } }, war ? statusText(selMinor.id) : patronText(m)),
+      el(doc, 'p', { dataset: { field: 'minor-influence' } }, tt('dip.minor.yourInfluence', { n: Math.floor(mine) }), ' ',
+        need > 0 && !war ? el(doc, 'span', { class: 'small muted' }, tt('dip.minor.need', { n: Math.ceil(need), gold: Math.ceil(need / (t.influencePerGold ?? 0.5)) })) : null),
+      ranked.length ? el(doc, 'ul', { class: 'dip-reasons' }, ...ranked.slice(0, 4).map(([f, v]) => el(doc, 'li', { class: f === me ? 'good' : '' }, el(doc, 'span', { class: 'dip-amount' }, String(Math.floor(v))), ' ', f === me ? tt('dip.minor.you') : name(f)))) : null,
+      el(doc, 'p', { class: 'small' }, tt('dip.minor.how', { route: t.routeInfluence ?? 3, kill: t.defenceInfluence ?? 8, decay: t.decay ?? 1 })),
+      el(doc, 'div', { class: 'end-actions', dataset: { field: 'gifts' } },
+        ...(war ? [] : steps.map((g) => el(doc, 'button', { type: 'button', class: 'btn small primary', dataset: { gift: String(g) }, disabled: Boolean(giftProblem(world, ruleset, me, selMinor.id, g)) || g > gold, onclick: () => act.gift(selMinor.id, g) },
+          tt('dip.minor.gift', { gold: g, n: giftInfluence(ruleset, g) })))),
+        war ? el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'propose-peace' }, onclick: () => act.propose(selMinor.id, [{ type: 'peace' }], []) }, tt('dip.proposePeace')) : null,
+        !war ? el(doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'dip-declare-war' }, onclick: () => act.declareWar(selMinor.id) }, tt('dip.declareWar')) : null));
+  }
   if (sel) {
     const theirs = view.opinions[sel.id].theirs;
     const war = atWar(world, me, sel.id);
@@ -179,7 +223,7 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
       el(doc, 'p', { class: 'tree-now small' }, tt('dip.weariness', { n: view.diplomacy?.weariness?.[me] ?? 0 })),
       el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'close-diplomacy' }, onclick: act.close }, tt('tree.close'))),
     el(doc, 'div', { class: 'dip-body' },
-      el(doc, 'aside', { class: 'dip-left' }, el(doc, 'h3', {}, tt('dip.leaders')), list),
-      el(doc, 'div', { class: 'dip-right' }, offers, detail ?? (met.length ? el(doc, 'p', { class: 'muted' }, tt('dip.pick')) : null))));
+      el(doc, 'aside', { class: 'dip-left' }, el(doc, 'h3', {}, tt('dip.leaders')), list, minorList ? el(doc, 'h3', {}, tt('dip.minors')) : null, minorList),
+      el(doc, 'div', { class: 'dip-right' }, offers, detail ?? (metAll.length ? el(doc, 'p', { class: 'muted' }, tt('dip.pick')) : null))));
 }
 

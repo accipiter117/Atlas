@@ -10,6 +10,7 @@ import { clone, deepFreeze } from '../core/clone.js';
 import { generateMap, startsOnMap } from './mapgen.js';
 import { tileHex } from './map.js';
 import { theatreOf, rosterOf, orderStarts, setUpHistory } from './theatre.js';
+import { minorFactions, emptyMinors, placeMinors } from './minors.js';
 import { placeStartingUnits, createUnit } from './units.js';
 import { frontlineOn, buildPresetMap, setUpFrontline, sideOf } from './frontline.js';
 import { foundCity, assignCitizens } from './cities.js';
@@ -60,6 +61,9 @@ export function createGame(ruleset, setup) {
     kind: p.kind,
     alive: true,
   }));
+  // H3: a theatre's minor powers are factions too, after the players (they never take a seat's setup).
+  const majors = factions.length;
+  factions.push(...minorFactions(ruleset ?? {}, majors));
 
   const state = {
     stateVersion: STATE_VERSION,
@@ -87,6 +91,7 @@ export function createGame(ruleset, setup) {
     const chosen = new Set(setup.players.map((p) => p.faction).filter(Boolean));
     let pool = fork(state, 'civs').shuffle(civs.filter((c) => !chosen.has(c)));
     factions.forEach((f, i) => {
+      if (f.minor) return;
       if (setup.players[i].faction && ruleset.factions[setup.players[i].faction]) { f.civ = setup.players[i].faction; return; }
       if (!pool.length) pool = fork(state, `civs${i}`).shuffle(civs);
       f.civ = pool.shift();
@@ -110,6 +115,7 @@ export function createGame(ruleset, setup) {
   if (ruleset?.trade) state.trade = emptyTrade();
   if (ruleset?.espionage) state.espionage = emptyEspionage();
   if (ruleset?.events) state.events = emptyEvents();
+  if (majors < factions.length) state.minors = emptyMinors(state);
 
   // The world, when the setup asks for one and the ruleset can build it.
   // A front-line game (phase 19) is fought on a fixed map from mapPresets.json.
@@ -147,7 +153,7 @@ export function createGame(ruleset, setup) {
   const preset = !worldMap && frontlineOn(ruleset) && setup.map && ruleset.mapPresets ? (ruleset.mapPresets[setup.map.preset] ? setup.map.preset : Object.keys(ruleset.mapPresets)[0]) : null;
   if (setup.map && (ruleset?.mapSizes || preset || worldMap)) {
     state.wondersBuilt = {};
-    buildWorld(state, ruleset, setup, factions, { preset, worldMap, units: true });
+    buildWorld(state, ruleset, setup, factions.slice(0, majors), { preset, worldMap, units: true });
   }
   return state;
 }
@@ -184,6 +190,8 @@ function buildWorld(state, ruleset, setup, factions, { preset = null, worldMap =
     if (theatre) orderStarts(state, ruleset, factions);
     placeStartingUnits(state, ruleset);
   }
+  // H3: the minor powers, already settled.
+  if (state.minors) placeMinors(state, ruleset, { foundCity, createUnit, assignCitizens });
   updateAllVisibility(state, ruleset);
   // A front-line war is fought on a known map: both sides start with every tile explored.
   if (preset && state.fog) for (const fog of Object.values(state.fog)) for (let i = 0; i < fog.length; i += 1) if (fog[i] < EXPLORED) fog[i] = EXPLORED;

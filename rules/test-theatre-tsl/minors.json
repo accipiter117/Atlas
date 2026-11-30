@@ -1,0 +1,108 @@
+{
+  "contentType": "minors",
+  "entries": [
+    {
+      "id": "massalia",
+      "nameKey": "minor.massalia.name",
+      "descriptionKey": "minor.massalia.text",
+      "type": "maritime",
+      "colour": "#4fa3a5",
+      "cities": [
+        {
+          "col": 22,
+          "row": 9,
+          "name": "Massalia",
+          "size": 2,
+          "capital": true
+        }
+      ],
+      "units": [
+        "spearman",
+        "archer"
+      ]
+    },
+    {
+      "id": "syracuse",
+      "nameKey": "minor.syracuse.name",
+      "descriptionKey": "minor.syracuse.text",
+      "type": "cultural",
+      "colour": "#b98ad1",
+      "cities": [
+        {
+          "col": 34,
+          "row": 22,
+          "name": "Syracusae",
+          "size": 2,
+          "capital": true
+        }
+      ],
+      "units": [
+        "spearman",
+        "archer"
+      ]
+    },
+    {
+      "id": "tyre",
+      "nameKey": "minor.tyre.name",
+      "descriptionKey": "minor.tyre.text",
+      "type": "mercantile",
+      "colour": "#9c2f6b",
+      "cities": [
+        {
+          "col": 61,
+          "row": 29,
+          "name": "Tyrus",
+          "size": 2,
+          "capital": true
+        }
+      ],
+      "units": [
+        "spearman",
+        "archer"
+      ]
+    },
+    {
+      "id": "judea",
+      "nameKey": "minor.judea.name",
+      "descriptionKey": "minor.judea.text",
+      "type": "religious",
+      "colour": "#d9c36a",
+      "cities": [
+        {
+          "col": 62,
+          "row": 32,
+          "name": "Hierosolyma",
+          "size": 1,
+          "capital": true
+        }
+      ],
+      "units": [
+        "spearman"
+      ]
+    },
+    {
+      "id": "numidia",
+      "nameKey": "minor.numidia.name",
+      "descriptionKey": "minor.numidia.text",
+      "type": "militaristic",
+      "colour": "#c98a3b",
+      "cities": [
+        {
+          "col": 22,
+          "row": 24,
+          "name": "Cirta",
+          "size": 2,
+          "capital": true
+        }
+      ],
+      "units": [
+        "horseman",
+        "spearman"
+      ],
+      "gift": {
+        "unit": "horseman",
+        "every": 15
+      }
+    }
+  ]
+}

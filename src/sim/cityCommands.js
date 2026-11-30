@@ -45,6 +45,7 @@ export const foundCity = {
     if (unit.faction !== cmd.faction) return refuse('notYourUnit', `${cmd.unit} belongs to ${unit.faction}`);
     if (!(ruleset.units[unit.type]?.tags ?? []).includes('founder')) return refuse('notFounder', 'Only settlers can found cities');
     if (frontlineOn(ruleset)) return refuse('noSettling', 'No new cities in a front-line war');
+    if (state.factions.find((f) => f.id === cmd.faction)?.minor) return refuse('minorNoSettling', 'A minor power never founds a city');
     if (unit.moves <= 0) return refuse('noMoves', 'This unit has no moves left');
     const problem = foundingProblem(state, ruleset, cmd.faction, unit.tile);
     return problem ? refuse(problem, `Cannot found a city here (${problem})`) : null;

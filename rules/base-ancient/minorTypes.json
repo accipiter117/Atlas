@@ -1,0 +1,15 @@
+{
+  "contentType": "minorTypes",
+  "entries": [
+    { "id": "maritime", "nameKey": "minorType.maritime.name", "descriptionKey": "minorType.maritime.text",
+      "effects": [{ "effect": "yieldBonus", "yield": "food", "amount": 1, "scope": "coastalCities" }] },
+    { "id": "mercantile", "nameKey": "minorType.mercantile.name", "descriptionKey": "minorType.mercantile.text",
+      "effects": [{ "effect": "yieldBonus", "yield": "gold", "amount": 4, "scope": "capital" }] },
+    { "id": "militaristic", "nameKey": "minorType.militaristic.name", "descriptionKey": "minorType.militaristic.text",
+      "gift": { "unit": "spearman", "every": 15 } },
+    { "id": "cultural", "nameKey": "minorType.cultural.name", "descriptionKey": "minorType.cultural.text",
+      "effects": [{ "effect": "yieldBonus", "yield": "culture", "amount": 3, "scope": "capital" }] },
+    { "id": "religious", "nameKey": "minorType.religious.name", "descriptionKey": "minorType.religious.text",
+      "effects": [{ "effect": "yieldBonus", "yield": "faith", "amount": 3, "scope": "capital" }] }
+  ]
+}

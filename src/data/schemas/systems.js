@@ -159,7 +159,7 @@ export const theatres = entryType('theatres', {
   // The eras that exist: later ones are removed (with what needs them), earlier ones granted.
   eras: req(obj({ from: req(ref('eras')), to: req(ref('eras')) })),
   civs: req(refs('factions', { min: 2 })),
-  minors: list(str()),
+  minors: refs('minors'),
   startStyle: req(oneOf(['tsl', 'setup'])),
   // TSL: each civ's start marker (else the map preset's start marked for that civ).
   starts: map(str(), obj(at)),
@@ -173,4 +173,24 @@ export const theatres = entryType('theatres', {
   }),
   // Domination: hold this share of the map's named regions for this many turns (H2).
   domination: obj({ regionShare: num(0.1, 1), turns: int(1, 100) }),
+});
+
+// Historical theatres H3: minor powers (docs/THEATRES.md section 5.4). A minor type is what a
+// patron gets: effects through the effects registry, and for some a unit every few turns.
+export const minorTypes = entryType('minorTypes', {
+  descriptionKey: key(),
+  effects: effects(),
+  gift: obj({ unit: req(str()), every: req(int(1, 100)) }),
+});
+
+// A minor power: 1 to 3 cities placed at the start, a small army at home, and its type.
+export const minors = entryType('minors', {
+  descriptionKey: key(),
+  type: req(ref('minorTypes')),
+  colour: colour(),
+  cities: req(list(obj({ ...at, name: str(), size: int(1, 40), buildings: list(str()), capital: bool(), borders: int(0, 4) }, { open: true }), { min: 1, max: 3 })),
+  units: refs('units'),
+  techs: refs('techs'),
+  // A unit given to the patron every few turns, in place of the type's own (Numidia's horsemen).
+  gift: obj({ unit: req(str()), every: req(int(1, 100)) }),
 });

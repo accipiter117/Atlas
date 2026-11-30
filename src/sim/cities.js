@@ -171,6 +171,8 @@ export function canBuild(state, ruleset, city, item) {
     // Front-line wars (phase 19) found no new cities.
     if (frontlineOn(ruleset) && (def.tags ?? []).includes('founder')) return false;
     const f = state.factions.find((x) => x.id === city.faction);
+    // H3: a minor power never founds a city, so never trains a settler.
+    if (f?.minor && (def.tags ?? []).includes('founder')) return false;
     if (def.requires?.faction && def.requires.faction !== f?.civ) return false;
     if (def.requires?.side !== undefined && sideOf(state, ruleset, city.faction) !== def.requires.side) return false;
     if (def.requires?.tech && !knows(state, city.faction, def.requires.tech)) return false;

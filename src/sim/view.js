@@ -37,7 +37,7 @@ export function view(state, factionId, ruleset = null, opts = {}) {
     current: state.seatOrder[state.seatIndex],
     seatOrder: state.seatOrder.slice(),
     // Everyone's government is public knowledge (as in the board game); cards and research are not.
-    factions: state.factions.map((f) => ({ id: f.id, name: f.name, kind: f.kind, alive: f.alive, civ: f.civ ?? null, government: f.government?.id ?? null })),
+    factions: state.factions.map((f) => ({ id: f.id, name: f.name, kind: f.kind, alive: f.alive, civ: f.civ ?? null, government: f.government?.id ?? null, ...(f.minor ? { minor: f.minor } : {}) })),
     cities: [],
     map: null,
     fog: null,
@@ -154,6 +154,8 @@ export function view(state, factionId, ruleset = null, opts = {}) {
     });
   }
   out.wondersBuilt = { ...(state.wondersBuilt ?? {}) };
+  // H3: the minor powers' patrons and everyone's influence with them are public.
+  if (state.minors) out.minors = JSON.parse(JSON.stringify(state.minors));
   // Trade routes that start or end in your cities (phase 14).
   if (state.trade) {
     const own = new Set(Object.values(state.cities ?? {}).filter((c) => c.faction === factionId).map((c) => c.id));
@@ -211,6 +213,7 @@ export function worldFromView(v) {
     frontline: v.frontline ?? undefined,
     events: v.pendingEvent ? { pending: { [v.me]: v.pendingEvent }, last: {}, nextId: 0 } : undefined,
     espionage: v.espionage ? { spies: v.espionage.spies, intel: { [v.me]: v.espionage.intel }, nextSpy: v.espionage.nextSpy } : undefined,
+    ...(v.minors ? { minors: v.minors } : {}),
     wondersBuilt: v.wondersBuilt ?? {}, projects: v.projects ?? {}, winner: v.winner ?? null,
     setup: v.setup ?? {},
     pendingCapture: v.pendingCapture ?? null,

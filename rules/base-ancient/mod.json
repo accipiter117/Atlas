@@ -40,6 +40,7 @@
     "espionage.json",
     "events.json",
     "victories.json",
+    "minorTypes.json",
     "focuses.json",
     "ui/advice.json",
     "text/en-GB.json",

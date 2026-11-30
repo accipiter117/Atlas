@@ -816,6 +816,18 @@
     "ai.reason.event": "Answers the event: {event}.",
     "advice.event": "An event in {city} needs your answer.",
     "ai.reason.muster": "A unit gathers with the army before the attack.",
-    "raiders.name": "Raiders"
+    "raiders.name": "Raiders",
+    "minorType.maritime.name": "Maritime",
+    "minorType.maritime.text": "Its patron's coastal cities gain +1 food.",
+    "minorType.mercantile.name": "Mercantile",
+    "minorType.mercantile.text": "Its patron's capital gains +4 gold.",
+    "minorType.militaristic.name": "Militaristic",
+    "minorType.militaristic.text": "Its patron receives a soldier every 15 turns.",
+    "minorType.cultural.name": "Cultural",
+    "minorType.cultural.text": "Its patron's capital gains +3 culture.",
+    "minorType.religious.name": "Religious",
+    "minorType.religious.text": "Its patron's capital gains +3 faith.",
+    "ai.reason.giftMinor": "Gave {gold} gold to {minor} to win or keep its patronage.",
+    "ai.reason.protectMinor": "Declared war on {target} to protect {minor}, a minor power under our patronage."
   }
 }

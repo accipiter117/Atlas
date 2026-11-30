@@ -6,20 +6,61 @@
       "nameKey": "theatre.test_mediterranean_tsl.name",
       "descriptionKey": "theatre.test_mediterranean_tsl.text",
       "map": "earth_mediterranean",
-      "dates": { "start": -600, "end": -30, "yearsPerTurn": 3 },
-      "eras": { "from": "ancient", "to": "classical" },
-      "civs": ["rome", "carthage", "greece", "egypt", "persia", "gaul"],
-      "minors": [],
+      "dates": {
+        "start": -600,
+        "end": -30,
+        "yearsPerTurn": 3
+      },
+      "eras": {
+        "from": "ancient",
+        "to": "classical"
+      },
+      "civs": [
+        "rome",
+        "carthage",
+        "greece",
+        "egypt",
+        "persia",
+        "gaul"
+      ],
+      "minors": [
+        "massalia",
+        "syracuse",
+        "tyre",
+        "judea",
+        "numidia"
+      ],
       "startStyle": "tsl",
       "starts": {
-        "rome": { "col": 30, "row": 12 },
-        "carthage": { "col": 28, "row": 22 },
-        "greece": { "col": 45, "row": 20 },
-        "egypt": { "col": 56, "row": 36 },
-        "persia": { "col": 84, "row": 35 },
-        "gaul": { "col": 19, "row": 3 }
+        "rome": {
+          "col": 30,
+          "row": 12
+        },
+        "carthage": {
+          "col": 28,
+          "row": 22
+        },
+        "greece": {
+          "col": 45,
+          "row": 20
+        },
+        "egypt": {
+          "col": 56,
+          "row": 36
+        },
+        "persia": {
+          "col": 84,
+          "row": 35
+        },
+        "gaul": {
+          "col": 19,
+          "row": 3
+        }
       },
-      "domination": { "regionShare": 0.6, "turns": 10 }
+      "domination": {
+        "regionShare": 0.6,
+        "turns": 10
+      }
     }
   ]
 }

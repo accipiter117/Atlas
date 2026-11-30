@@ -5,6 +5,8 @@
 // startFactionTurn as those systems arrive in later phases.
 
 import { dominationRound } from './victories/domination.js';
+import { minorsRound } from './minors.js';
+import { spawnUnit } from './buildings.js';
 import { currentFactionId, getFaction } from './queries.js';
 import { startUnitsTurn } from './unitCommands.js';
 import { startCitiesTurn } from './cityCommands.js';
@@ -71,6 +73,8 @@ function startRound(state, events, ruleset) {
       updateAllVisibility(state, ruleset);
     }, events);
     diplomacyRound(state, ruleset, events);
+    // H3: minor powers choose their patrons and join their wars.
+    if (state.minors) minorsRound(state, ruleset, events, { spawnUnit });
     religionRound(state, ruleset, events);
     // Phase 19: armies push the front (only in front-line games).
     forEachWorld(state, () => {

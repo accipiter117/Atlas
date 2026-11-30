@@ -1,5 +1,17 @@
 # Changelog
 
+## Historical theatres H3: minor powers
+
+What you can try (on your laptop, with Developer mode on in Settings):
+- **Minor powers on the map.** The 600 BC test theatre has five: Massalia (maritime), Syracuse (cultural), Tyre (mercantile), Judea (religious) and Numidia (militaristic). The 218 BC theatre has Massalia and Numidia. Each has one city, a small army that stays at home, and its own colour. They never found more cities and can never win.
+- **Patronage.** Diplomacy (D) has a new Minor powers list showing each one's type and current patron. Choose one to see its bonus, everyone's influence with it, how much more you need, and buttons to give 10, 50, 100 or 200 gold. Gold buys influence (2 gold a point), so do trade routes into its cities (+3 a turn each) and killing its enemies' units (+8 each). Influence fades by 1 a turn.
+- **The bonus.** Whoever has the most influence (at least 30) becomes the patron and gets the bonus: maritime gives +1 food in coastal cities, mercantile +4 gold in the capital, cultural +3 culture, religious +3 faith, and militaristic a soldier every 15 turns (Numidia sends horsemen).
+- **Outbidding.** A rival takes a minor from its patron only by beating the patron's influence by 10. You'll get a message when you win a patronage, lose one to a rival, or let one fade.
+- **War.** A minor joins its patron's wars and leaves them at the peace. Declaring war on a minor loses all your influence with it. Take its last city and it is gone for good, bonus and all.
+- **The computer** gives gold to the minors worth most to it, tops up its patronages before they fade, sends trade routes to minors, thinks twice before attacking one, and goes to war with anyone who attacks a minor it is patron of (when strong enough).
+- **Fix.** A historical alliance with no end date said "0 turns left"; it now just says "Alliance". Disabled main buttons now look disabled.
+- Tests: test/sim/minors.test.js (placement, no settlers, gifts, routes and defence, outbidding, the bonus, joining wars, gift units, conquest, never winning, the AI courting and protecting) and test/smoke/minors.spec.js; screenshot in docs/shots/H3.
+
 ## Historical theatres H2: theatres in the engine
 
 What you can try (on your laptop, with Developer mode on in Settings):

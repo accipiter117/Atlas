@@ -24,7 +24,9 @@ export function rankRoutes(world, view, ruleset, memory, unit) {
   for (const c of view.cities) {
     if (routeProblem(world, ruleset, view.me, unit.id, c.id)) continue;
     const p = previewRoute(world, ruleset, origin.id, c.id);
-    if (p) out.push({ city: c, value: routeValue(view, ruleset, memory, p), preview: p });
+    // H3: a route into a minor power's city also earns influence with it.
+    const minor = view.factions.find((f) => f.id === c.faction)?.minor ? (weightsOf(ruleset, 'minors').routeValue ?? 0) : 0;
+    if (p) out.push({ city: c, value: routeValue(view, ruleset, memory, p) + minor, preview: p });
   }
   return out.sort((a, b) => b.value - a.value || (a.city.id < b.city.id ? -1 : 1));
 }

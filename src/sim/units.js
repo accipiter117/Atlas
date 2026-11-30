@@ -106,7 +106,7 @@ export function placeStartingUnits(state, ruleset) {
   const nbs = neighbourCache(state.map);
   state.factions.forEach((faction, n) => {
     const start = state.map.starts[n];
-    if (start === undefined) return;
+    if (start === undefined || faction.minor) return;
     // Higher difficulties give computer players extra starting units (difficulty.json).
     const extra = faction.kind === 'ai' ? difficultyOf(state, ruleset)?.aiStartUnits ?? [] : [];
     for (const typeId of [...(era.startUnits ?? []), ...extra]) {

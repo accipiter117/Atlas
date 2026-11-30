@@ -17,6 +17,7 @@ import { scanSites } from './planners/expansion.js';
 import { rankProduction } from './planners/economy.js';
 import { threatMap, considerWar } from './planners/military.js';
 import { nextDiplomacy } from './planners/diplomacy.js';
+import { nextCourtship, minorAnswer } from './planners/minors.js';
 import { nextReligion } from './planners/religion.js';
 import { nextEspionage } from './planners/espionage.js';
 import { chooseEventChoice } from './planners/events.js';
@@ -52,14 +53,16 @@ export function createAi(ruleset, factionId, memory = {}) {
     // The nearest enemy city; on the conquest path, original capitals count as this many hexes nearer (data).
     const capPull = memory.path === 'conquest' ? (mil.capitalTargetPull ?? 0) : 0;
     const warDist = (c) => dist(view.map, c.tile, capital.tile) - (c.originalCapital ? capPull : 0);
-    const warTarget = enemyCities.length && capital ? enemyCities.slice().sort((a, b) => warDist(a) - warDist(b) || a.tile - b.tile)[0].tile : null;
+    // H3: a minor power defends its own cities and goes no further.
+    const minor = Boolean(view.factions.find((f) => f.id === me)?.minor);
+    const warTarget = !minor && enemyCities.length && capital ? enemyCities.slice().sort((a, b) => warDist(a) - warDist(b) || a.tile - b.tile)[0].tile : null;
 
     // Garrisons: each city keeps its nearest fighting units.
     memory.garrison ??= {};
     const fighters = mine.filter((u) => combatKind(ruleset, u) !== 'none');
     const posted = new Map();
     for (const c of myCities) {
-      const want = (mil.defendersPerCity ?? 1) + (threat(c.tile) > 0 ? 1 : 0);
+      const want = minor ? Math.ceil(fighters.length / Math.max(1, myCities.length)) : (mil.defendersPerCity ?? 1) + (threat(c.tile) > 0 ? 1 : 0);
       const near = fighters.filter((u) => !posted.has(u.id)).sort((a, b) => dist(view.map, a.tile, c.tile) - dist(view.map, b.tile, c.tile) || (a.id < b.id ? -1 : 1));
       // One defender stands in the city; extra ones next to it.
       for (const u of near.slice(0, want)) posted.set(u.id, c.tile);
@@ -67,7 +70,7 @@ export function createAi(ruleset, factionId, memory = {}) {
 
     // Exploration: early on, one fighting unit explores if there is no scout.
     const hasScout = mine.some((u) => ruleset.units[u.type].class === 'recon');
-    const explorer = !hasScout && view.turn < 40 ? fighters.filter((u) => !posted.has(u.id)).sort((a, b) => (a.id < b.id ? -1 : 1))[0]?.id : null;
+    const explorer = !minor && !hasScout && view.turn < 40 ? fighters.filter((u) => !posted.has(u.id)).sort((a, b) => (a.id < b.id ? -1 : 1))[0]?.id : null;
 
     // Mustering (phase 16): with military.musterUnits set, units bound for the war target
     // gather musterDistance hexes away until that many stand there, then go in together.
@@ -160,6 +163,8 @@ export function createAi(ruleset, factionId, memory = {}) {
 
     // K5: a theatre commander (a delegated world) only moves units: no research, cities, diplomacy or fleets.
     const full = !memory.theatreOnly;
+    // H3: a minor power researches, builds and defends; it answers offers but makes none.
+    const minor = Boolean(view.factions.find((f) => f.id === me)?.minor);
 
     // 1b. An event waits for a choice (phase 16): take the one worth most.
     if (full && view.pendingEvent) {
@@ -193,15 +198,28 @@ export function createAi(ruleset, factionId, memory = {}) {
     }
 
     // 2c. Diplomacy: answer offers, seek peace when losing, make friends, denounce (phase 12).
-    if (full && ruleset.diplomacy && (memory.done.diplomacy ?? 0) < 6) {
+    if (full && minor && ruleset.diplomacy && (memory.done.diplomacy ?? 0) < 6) {
+      memory.done.diplomacy = (memory.done.diplomacy ?? 0) + 1;
+      const d = minorAnswer(world, view, ruleset);
+      if (d) return issue(view, world, d);
+      memory.done.diplomacy = 99;
+    }
+    if (full && !minor && ruleset.diplomacy && (memory.done.diplomacy ?? 0) < 6) {
       memory.done.diplomacy = (memory.done.diplomacy ?? 0) + 1;
       const d = nextDiplomacy(world, view, ruleset, memory);
       if (d && valid(world, d.cmd)) return issue(view, world, d);
       memory.done.diplomacy = 99;
     }
 
+    // 2c2. Minor powers (H3): court the useful ones and protect our own.
+    if (full && !minor && view.minors && !memory.done.minors) {
+      memory.done.minors = true;
+      const c = nextCourtship(world, view, ruleset, memory);
+      if (c && valid(world, c.cmd)) return issue(view, world, c);
+    }
+
     // 2d. Religion: pantheon, founding, missionaries (phase 13).
-    if (full && ruleset.beliefs && (memory.done.religion ?? 0) < 4) {
+    if (full && !minor && ruleset.beliefs && (memory.done.religion ?? 0) < 4) {
       memory.done.religion = (memory.done.religion ?? 0) + 1;
       const r = nextReligion(world, view, ruleset, memory);
       if (r && valid(world, r.cmd)) return issue(view, world, r);
@@ -209,7 +227,7 @@ export function createAi(ruleset, factionId, memory = {}) {
     }
 
     // 2e. Espionage: post spies, start missions (phase 15).
-    if (full && ruleset.espionage && (memory.done.espionage ?? 0) < 6) {
+    if (full && !minor && ruleset.espionage && (memory.done.espionage ?? 0) < 6) {
       memory.done.espionage = (memory.done.espionage ?? 0) + 1;
       const e = nextEspionage(world, view, ruleset, memory);
       if (e && valid(world, e.cmd)) return issue(view, world, e);
@@ -217,7 +235,7 @@ export function createAi(ruleset, factionId, memory = {}) {
     }
 
     // 3. War.
-    if (full && !memory.done.war) {
+    if (full && !minor && !memory.done.war) {
       memory.done.war = true;
       const war = considerWar(world, view, ruleset, memory);
       if (war && valid(world, war.cmd)) return issue(view, world, war);

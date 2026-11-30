@@ -55,8 +55,8 @@ test('true start locations: every civ\'s first units stand at its marker; player
   assert.equal(s.theatre, 'test_mediterranean_tsl');
   assert.equal(s.map.preset, 'earth_mediterranean');
   const roster = tsl.theatres.test_mediterranean_tsl.civs;
-  assert.deepEqual(s.factions.map((f) => f.civ).sort(), roster.slice().sort());
-  for (const f of s.factions) {
+  assert.deepEqual(s.factions.filter((f) => !f.minor).map((f) => f.civ).sort(), roster.slice().sort());
+  for (const f of s.factions.filter((x) => !x.minor)) {
     const at = tsl.theatres.test_mediterranean_tsl.starts[f.civ];
     const settler = Object.values(s.units).find((u) => u.faction === f.id && u.type === 'settler');
     assert.equal(settler.tile, at.row * s.map.width + at.col, `${f.civ} starts at its marker`);
@@ -66,7 +66,7 @@ test('true start locations: every civ\'s first units stand at its marker; player
 test('a historical setup: cities, borders, armies, techs, wars and alliances as they stood', () => {
   const s = createGame(hist, { seed: 3, players: players('carthage', 4), map: {} });
   const civOf = (id) => s.factions.find((f) => f.id === id).civ;
-  const byName = Object.fromEntries(Object.values(s.cities).map((c) => [c.name, c]));
+  const byName = Object.fromEntries(Object.values(s.cities).filter((c) => !s.factions.find((f) => f.id === c.faction).minor).map((c) => [c.name, c]));
   assert.deepEqual(Object.keys(byName).sort(), ['Alexandria', 'Capua', 'Carthago', 'Corinthus', 'Gades', 'Memphis', 'Pella', 'Roma', 'Syracusae']);
   assert.equal(civOf(byName.Roma.faction), 'rome');
   assert.equal(byName.Roma.pop, 5);
@@ -83,7 +83,7 @@ test('a historical setup: cities, borders, armies, techs, wars and alliances as 
   assert.ok(rome.research.known.includes('iron_working'));
   assert.ok(s.wars.includes([rome.id, carthage.id].sort().join('|')), 'Rome and Carthage at war');
   assert.equal(s.diplomacy.treaties[[carthage.id, greece.id].sort().join('|')]?.kind, 'alliance');
-  assert.equal(s.diplomacy.met.length, 6, 'everyone knows everyone');
+  assert.equal(s.diplomacy.met.length, (s.factions.length * (s.factions.length - 1)) / 2, 'everyone knows everyone (the minor powers too)');
 });
 
 test('a historical unit put on the sea, or on a hex already taken, goes to the nearest hex that takes it', () => {

@@ -1,0 +1,49 @@
+{
+  "contentType": "minors",
+  "entries": [
+    {
+      "id": "massalia",
+      "nameKey": "minor.massalia.name",
+      "descriptionKey": "minor.massalia.text",
+      "type": "maritime",
+      "colour": "#4fa3a5",
+      "cities": [
+        {
+          "col": 22,
+          "row": 9,
+          "name": "Massalia",
+          "size": 2,
+          "capital": true
+        }
+      ],
+      "units": [
+        "spearman",
+        "archer"
+      ]
+    },
+    {
+      "id": "numidia",
+      "nameKey": "minor.numidia.name",
+      "descriptionKey": "minor.numidia.text",
+      "type": "militaristic",
+      "colour": "#c98a3b",
+      "cities": [
+        {
+          "col": 22,
+          "row": 24,
+          "name": "Cirta",
+          "size": 2,
+          "capital": true
+        }
+      ],
+      "units": [
+        "horseman",
+        "spearman"
+      ],
+      "gift": {
+        "unit": "horseman",
+        "every": 15
+      }
+    }
+  ]
+}

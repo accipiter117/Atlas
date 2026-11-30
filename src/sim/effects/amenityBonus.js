@@ -4,5 +4,5 @@ import { reachesCity } from './index.js';
 
 export default {
   name: 'amenityBonus',
-  amenities: (e, { ruleset, city }) => (reachesCity(ruleset, e, city) ? e.amount : 0),
+  amenities: (e, { ruleset, city, state }) => (reachesCity(ruleset, e, city, state) ? e.amount : 0),
 };

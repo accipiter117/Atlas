@@ -4,5 +4,5 @@ import { reachesCity } from './index.js';
 
 export default {
   name: 'yieldPercent',
-  cityPercent: (e, { ruleset, city }) => (reachesCity(ruleset, e, city) ? { [e.yield]: e.amount } : null),
+  cityPercent: (e, { ruleset, city, state }) => (reachesCity(ruleset, e, city, state) ? { [e.yield]: e.amount } : null),
 };

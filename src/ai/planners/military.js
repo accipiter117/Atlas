@@ -40,7 +40,8 @@ export function considerWar(world, view, ruleset, memory) {
     const theirCities = view.cities.filter((c) => c.faction === f.id);
     if (!theirCities.length) continue; // not met
     const theirs = militaryPower(ruleset, view.units.filter((u) => u.faction === f.id)) + theirCities.length * 12;
-    const ratio = mine / Math.max(1, theirs);
+    // H3: a minor power is worth more as a friend; attacking one needs a bigger edge (data: minors.warNeed).
+    const ratio = mine / Math.max(1, theirs) / (f.minor ? (weightsOf(ruleset, 'minors').warNeed ?? 1) : 1);
     if (ratio >= need * pathBoost && (!best || ratio > best.ratio)) best = { target: f.id, ratio };
   }
   if (!best) return null;

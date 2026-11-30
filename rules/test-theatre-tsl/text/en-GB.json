@@ -4,6 +4,16 @@
     "theatre.test_mediterranean_tsl.name": "Test: the Mediterranean, 600 BC",
     "theatre.test_mediterranean_tsl.text": "Six peoples found their first cities where they began. The game ends and is scored in 30 BC.",
     "victory.domination.name": "Domination",
-    "victory.domination.text": "Hold six in ten of the map's named regions (more than half of each region's land) for ten turns in a row."
+    "victory.domination.text": "Hold six in ten of the map's named regions (more than half of each region's land) for ten turns in a row.",
+    "minor.massalia.name": "Massalia",
+    "minor.massalia.text": "A Greek trading colony at the mouth of the Rhone.",
+    "minor.syracuse.name": "Syracuse",
+    "minor.syracuse.text": "The great Greek city of Sicily.",
+    "minor.tyre.name": "Tyre",
+    "minor.tyre.text": "The Phoenician mother city on its island fortress.",
+    "minor.judea.name": "Judea",
+    "minor.judea.text": "A small kingdom in the hills around its temple.",
+    "minor.numidia.name": "Numidia",
+    "minor.numidia.text": "The horse peoples of the African uplands, whose patron receives Numidian horsemen."
   }
 }

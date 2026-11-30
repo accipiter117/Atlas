@@ -69,6 +69,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   const usedColours = new Set();
   const colours = Object.fromEntries(state.factions.map((f, i) => {
     const own = ruleset.skin.factionColours ? ruleset.factions?.[f.civ]?.colours : null;
+    // H3: a minor power has its own colour.
+    if (f.minor && ruleset.minors?.[f.minor]?.colour) { usedColours.add(ruleset.minors[f.minor].colour); return [f.id, ruleset.minors[f.minor].colour]; }
     let c = own ? (lum(own.primary) < 0.15 ? own.secondary : own.primary) : null;
     if (!c || usedColours.has(c)) c = palette[i % palette.length];
     usedColours.add(c);
@@ -501,7 +503,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   const cityNameOf = (id) => v.cities.find((c) => c.id === id)?.name ?? state.cities?.[id]?.name
     ?? Object.values(state.worlds ?? {}).find((d) => d?.cities?.[id])?.cities[id].name ?? '';
   const civicName = (id) => ruleset.text[ruleset.civics?.[id]?.nameKey] ?? id;
-  const civName = (factionId) => { const f = v.factions.find((x) => x.id === factionId); return ruleset.text[ruleset.factions?.[f?.civ]?.nameKey] ?? f?.name ?? ''; };
+  const civName = (factionId) => { const f = v.factions.find((x) => x.id === factionId); return ruleset.text[(f?.minor ? ruleset.minors?.[f.minor] : ruleset.factions?.[f?.civ])?.nameKey] ?? f?.name ?? ''; };
   const starving = () => myCities().filter((c) => yieldsOf(c).surplus < 0);
 
   function plan(unit, target) {
@@ -636,6 +638,11 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     const ms = playback.play(events, { rival });
     for (const e of events) {
       if (e.type === 'battle') battleReport(e);
+      // H3: minor powers: patrons won and lost, wars joined and gift units, as they touch you.
+      if (e.type === 'patronGained' && (e.faction === human || e.from === human)) toast(tt(e.faction === human ? 'game.patronYou' : 'game.patronOutbid', { minor: civName(e.minor), faction: civName(e.faction) }));
+      if (e.type === 'patronLost' && e.faction === human && !e.to) toast(tt(e.conquered ? 'game.patronConquered' : 'game.patronFaded', { minor: civName(e.minor) }));
+      if (e.type === 'minorJoinedWar' && (e.faction === human || e.target === human)) toast(tt('game.minorJoinedWar', { minor: civName(e.minor), target: civName(e.target) }));
+      if (e.type === 'minorGift' && e.faction === human) toast(tt('game.minorGift', { minor: civName(e.minor), unit: itemName({ kind: 'unit', id: e.unitType }) }));
       if (e.type === 'warDeclared' && (e.faction === human || e.target === human || v.cities.some((c) => c.faction === e.faction))) toast(tt('game.warDeclared', { faction: civName(e.faction), target: civName(e.target) }));
       if (e.type === 'boost' && e.faction === human) toast(tt('game.boost', { item: e.tree === 'civics' ? civicName(e.item) : techName(e.item), pct: Math.round((ruleset.tuning?.progression?.boostShare ?? 0.4) * 100) }));
       if (e.type === 'techLearned' && e.faction === human) toast(tt('game.techLearned', { item: techName(e.item) }));

@@ -42,8 +42,10 @@ import faithPurchase from './faithPurchase.js';
 import tradeRouteYield from './tradeRouteYield.js';
 import popChange from './popChange.js';
 import { siteEffects } from '../frontline.js';
+import { neighbourCache } from '../map.js';
 import { religionEffects, majorityOf } from '../religion.js';
 import { warSupportEffects } from '../sides.js';
+import { patronEffects } from '../minors.js';
 
 export const HANDLERS = Object.freeze(Object.fromEntries(
   [yieldBonus, yieldPercent, cityYieldPercent, tileYield, costPercent, upkeepPercent, growthPercent,
@@ -104,13 +106,17 @@ export function effectsFor(state, ruleset, factionId) {
   }
   // K4b: the side's war support (industry when high; dearer units and slower growth when low).
   if (state.warSupport) out.push(...warSupportEffects(state, ruleset, factionId));
+  // H3: the bonuses of the minor powers this faction is patron of.
+  if (state.minors) out.push(...patronEffects(state, ruleset, factionId));
   return out;
 }
 
 /** Does an effect reach this city? */
-export function reachesCity(ruleset, e, city) {
+export function reachesCity(ruleset, e, city, state = null) {
   const scope = e.scope ?? 'everyCity';
   if (scope === 'everyCity') return true;
+  // H3: cities next to the sea or a lake (a maritime minor's food).
+  if (scope === 'coastalCities') return Boolean(state?.map) && neighbourCache(state.map)[city.tile].some((j) => j >= 0 && ruleset.terrain[state.map.terrainIds[state.map.terrain[j]]]?.water);
   if (scope === 'thisCity') return e.source?.city === city.id;
   if (scope === 'capital') return city.capital === true;
   if (scope === 'capturedCities') return city.captured === true;

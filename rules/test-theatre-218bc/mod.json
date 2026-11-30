@@ -5,8 +5,16 @@
   "type": "theatre",
   "engine": ">=0.1.0",
   "description": "A test of historical setups (phase H2): Rome, Carthage, Macedon (as the Greeks) and Ptolemaic Egypt with their cities, armies and wars as they stood in 218 BC, to 146 BC, Classical era only.",
-  "dependsOn": ["base-ancient", "earth-maps"],
-  "files": ["theatres.json", "victories.json", "text/en-GB.json"],
+  "dependsOn": [
+    "base-ancient",
+    "earth-maps"
+  ],
+  "files": [
+    "minors.json",
+    "theatres.json",
+    "victories.json",
+    "text/en-GB.json"
+  ],
   "credits": "Original Atlas content, MIT licence. Map geography from Natural Earth (public domain).",
   "dev": true
 }
