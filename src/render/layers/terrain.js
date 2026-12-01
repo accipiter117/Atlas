@@ -62,7 +62,10 @@ function rgbOf(doc, colour) {
 const hexOf = ([r, g, b]) => `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
 const mixRgb = (a, b, k) => a.map((v, n) => Math.round(v + (b[n] - v) * k));
 
-export function createTerrainLayer(doc, initialMap, ruleset, registry, art = null) {
+export function createTerrainLayer(doc, initialMap, ruleset, registry, art = null, { preview = null } = {}) {
+  // Ambient preview (?ambient=preview-a or preview-b): swaying trees drawn live, and a grass
+  // shimmer (a: each blade tip twinkles on its own; b: tips brighten as a soft gust passes).
+  const sway = preview === 'preview-a' || preview === 'preview-b';
   let map = initialMap;
   const chunksX = Math.ceil(map.width / CHUNK);
   const chunksY = Math.ceil(map.height / CHUNK);
@@ -288,7 +291,7 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
       if (mountain[t]) drawMountain(ctx, p.x, p.y, terrainColour[t], snow, i);
       else if (map.hills[i]) drawHillMounds(ctx, p.x, p.y, terrainColour[t], i);
       const f = map.feature[i];
-      if (f >= 0 && ['forest', 'jungle'].includes(map.featureIds[f])) drawTrees(ctx, p.x, p.y, HEX_ART, map.featureIds[f], featureColour[f], i);
+      if (!sway && f >= 0 && ['forest', 'jungle'].includes(map.featureIds[f])) drawTrees(ctx, p.x, p.y, HEX_ART, map.featureIds[f], featureColour[f], i);
     }
     for (const i of tiles) {
       if (map.terrain[i] < 0) continue;
@@ -316,6 +319,47 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
         if (wx > view.x + view.w || wy > view.y + view.h || wx + b.w * ART_SCALE < view.x || wy + b.h * ART_SCALE < view.y) continue;
         const ch = chunk(cx, cy, simple);
         ctx.drawImage(ch.canvas, Math.round((wx - cam.x) * cam.zoom), Math.round((wy - cam.y) * cam.zoom), Math.ceil(b.w * scale), Math.ceil(b.h * scale));
+      }
+    }
+  }
+
+  // ---- Ambient preview: swaying woods, drawn live from 4 cached frames per wood ----
+  const treeFrames = new Map();
+  const TREE_BOX = Math.ceil(HEX_ART * 2 + 6);
+  function woodFrame(i, frame) {
+    const key = i * 4 + frame;
+    if (!treeFrames.has(key)) {
+      const c = doc.createElement('canvas');
+      c.width = TREE_BOX;
+      c.height = TREE_BOX;
+      const g = c.getContext('2d');
+      g.imageSmoothingEnabled = false;
+      const f = map.feature[i];
+      drawTrees(g, TREE_BOX / 2, TREE_BOX / 2, HEX_ART, map.featureIds[f], featureColour[f], i, frame);
+      treeFrames.set(key, c);
+    }
+    return treeFrames.get(key);
+  }
+  /** Draw every wood in view in its current sway frame (preview only; still woods otherwise). */
+  function drawWoods(ctx, cam, view, now, still = false) {
+    if (!sway) return;
+    const rowH = HEX_ART * ART_SCALE * 1.5;
+    const colW = D * ART_SCALE;
+    const r0 = Math.max(0, Math.floor(view.y / rowH) - 1);
+    const r1 = Math.min(map.height - 1, Math.ceil((view.y + view.h) / rowH) + 1);
+    const c0 = Math.max(0, Math.floor(view.x / colW) - 1);
+    const c1 = Math.min(map.width - 1, Math.ceil((view.x + view.w) / colW) + 1);
+    const frame = still ? 0 : Math.floor(now / 320) % 4;
+    const k = ART_SCALE * cam.zoom;
+    ctx.imageSmoothingEnabled = false;
+    for (let r = r0; r <= r1; r += 1) {
+      for (let c = c0; c <= c1; c += 1) {
+        const i = r * map.width + c;
+        const f = map.feature[i];
+        if (!(f >= 0 && ['forest', 'jungle'].includes(map.featureIds[f]))) continue;
+        const p = artCentre(map, i);
+        const img = woodFrame(i, frame);
+        ctx.drawImage(img, Math.round(((p.x - TREE_BOX / 2) * ART_SCALE - cam.x) * cam.zoom), Math.round(((p.y - TREE_BOX / 2) * ART_SCALE - cam.y) * cam.zoom), Math.ceil(TREE_BOX * k), Math.ceil(TREE_BOX * k));
       }
     }
   }
@@ -383,6 +427,21 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
               const rise = phase * 7 + k * 2;
               dot(x0 + Math.sin(phase * Math.PI * 2 + k) * 0.8, y0 - rise, 1, 1, `rgba(${cr}, ${cg}, ${cb}, ${(alpha * (1 - k * 0.25)).toFixed(2)})`);
             }
+          }
+        } else if (sway && (ground === 'grassland' || ground === 'plains')) {
+          // Grass shimmer (preview): a few blade tips in the tile's own shades catch the light.
+          const base = terrainColour[t];
+          const tones = [shade(base, 0.16), shade(base, 0.08), shade(base, -0.1), shade(base, 0.22)];
+          const rand = fxRandom(i, 31);
+          for (let k = 0; k < 9; k += 1) {
+            const bx = p.x + (rand() - 0.5) * HEX_ART * 1.3;
+            const by = p.y + (rand() - 0.5) * HEX_ART * 1.1;
+            const seed = rand();
+            const tone = tones[Math.floor(rand() * tones.length)];
+            const on = preview === 'preview-a'
+              ? Math.sin(now / 900 + seed * Math.PI * 2) > 0.82
+              : Math.sin(now / 1100 - bx / 9 + seed * 1.6) > 0.72;
+            if (on) dot(bx, by, 1, 1, tone);
           }
         } else if (ground === 'snow') scatter(i, p, AMBIENT.snow, 3);
         else if (ground === 'tundra') scatter(i, p, AMBIENT.tundra, 4);
@@ -552,5 +611,5 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
     return false;
   }
 
-  return { draw, drawSparkle, drawFog, update, prebuild, chunkCount: chunksX * chunksY, builtCount: () => cache.size, shade };
+  return { draw, drawWoods, drawSparkle, drawFog, update, prebuild, chunkCount: chunksX * chunksY, builtCount: () => cache.size, shade };
 }

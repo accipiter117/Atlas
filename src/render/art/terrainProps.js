@@ -88,7 +88,10 @@ const CONIFER = [1, 3, 3, 5, 5, 7];
 const BROADLEAF = [3, 5, 5, 5, 3];
 const JUNGLE = [3, 5, 7, 7, 5];
 
-function tree(ctx, x, y, shape, colour) {
+// Ambient preview (trees swaying): the lean of a tree's crown in each of 4 frames.
+const LEAN = [0, 1, 0, -1];
+
+function tree(ctx, x, y, shape, colour, lean = 0) {
   const lit = shade(colour, 0.11);
   const dark = shade(colour, -0.14);
   const h = shape.length;
@@ -98,7 +101,8 @@ function tree(ctx, x, y, shape, colour) {
   ctx.fillRect(x, y, 1, 1);
   shape.forEach((w, k) => {
     const row = y - h + k;
-    const x0 = x - Math.floor(w / 2);
+    // Swaying: the top half of the crown leans with the wind, the base stays put.
+    const x0 = x - Math.floor(w / 2) + (k < h / 2 ? lean : 0);
     const half = Math.ceil(w / 2);
     ctx.fillStyle = k === 0 ? lit : lit;
     ctx.fillRect(x0, row, half, 1);
@@ -110,7 +114,11 @@ function tree(ctx, x, y, shape, colour) {
 }
 
 /** Forest or jungle: trees on a jittered grid across the hex, back rows first, some reaching above it. */
-export function drawTrees(ctx, cx, cy, size, featureId, colour, tile) {
+/**
+ * A wood's trees. frame (0 to 3, or null for still trees): the ambient preview's sway, each tree
+ * a step out of time with its neighbours so a gust seems to pass through.
+ */
+export function drawTrees(ctx, cx, cy, size, featureId, colour, tile, frame = null) {
   const rand = fxRandom(tile, idSeed(featureId));
   const spots = [];
   const jungle = featureId === 'jungle';
@@ -129,7 +137,8 @@ export function drawTrees(ctx, cx, cy, size, featureId, colour, tile) {
   spots.sort((a, b) => a.y - b.y || a.x - b.x);
   for (const s of spots) {
     const shape = jungle ? JUNGLE : s.kind < 0.55 ? CONIFER : BROADLEAF;
-    tree(ctx, s.x, s.y, shape, jungle ? colour : s.kind < 0.55 ? shade(colour, -0.04) : shade(colour, 0.06));
+    const lean = frame === null ? 0 : LEAN[(frame + Math.floor(s.x / 5) + (s.kind > 0.5 ? 1 : 0)) % 4];
+    tree(ctx, s.x, s.y, shape, jungle ? colour : s.kind < 0.55 ? shade(colour, -0.04) : shade(colour, 0.06), lean);
   }
 }
 
