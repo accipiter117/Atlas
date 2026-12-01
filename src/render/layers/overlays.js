@@ -2,7 +2,7 @@
 // markers (start positions in the dev viewer, later selection and paths).
 
 import { HEX_SCREEN, ART_SCALE, cornerOffsets, edgeCorners, tileCentre, tracePath } from '../hexDraw.js';
-import { DIST_W, DIST_H, DIST_CY, drawDistrictBadge } from '../art/districtArt.js';
+import { DIST_W, DIST_H, DIST_BASE } from '../art/districtArt.js';
 import { drawIcon } from '../art/icons.js';
 
 export function drawGrid(ctx, map, cam, view) {
@@ -285,21 +285,21 @@ export function drawDistricts(ctx, map, cam, visible, districts, { now = 0, smok
     if (p.x < visible.x - HEX_SCREEN * 2 || p.x > visible.x + visible.w + HEX_SCREEN * 2 || p.y < visible.y - HEX_SCREEN * 2 || p.y > visible.y + visible.h + HEX_SCREEN * 2) continue;
     const x = (p.x - cam.x) * cam.zoom;
     const y = (p.y - cam.y) * cam.zoom;
-    // D8: the scene fills the hex on its own ground; a dashed outline in the district's colour
-    // while it is only planned, a faint solid one once built.
-    if (!d.built) {
-      tracePath(ctx, x, y, corners);
-      ctx.globalAlpha = 0.9;
-      ctx.setLineDash([5, 4]);
-      ctx.lineWidth = Math.max(1, 1.5 * cam.zoom);
-      ctx.strokeStyle = d.colour;
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.globalAlpha = 1;
-    }
+    // A light wash of the district's colour; dashed while only planned.
+    tracePath(ctx, x, y, corners);
+    ctx.globalAlpha = d.built ? 0.16 : 0.08;
+    ctx.fillStyle = d.colour;
+    ctx.fill();
+    ctx.globalAlpha = d.built ? 0.7 : 0.9;
+    ctx.setLineDash(d.built ? [] : [5, 4]);
+    ctx.lineWidth = Math.max(1, 1.5 * cam.zoom);
+    ctx.strokeStyle = d.colour;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
     if (d.look) {
       const ax = Math.round(x - (DIST_W / 2) * k);
-      const ay = Math.round(y - DIST_CY * k);
+      const ay = Math.round(y - DIST_BASE * k + 7 * k);
       ctx.drawImage(d.look.canvas, ax, ay, Math.round(DIST_W * k), Math.round(DIST_H * k));
       // Smoke over a pillaged district (only while motion is allowed).
       if (smoke) for (const s of d.look.smoke) {
@@ -313,9 +313,6 @@ export function drawDistricts(ctx, map, cam, visible, districts, { now = 0, smok
         ctx.globalAlpha = 1;
       }
     }
-    // D8: the district's icon in the hex's left corner, so even a crowded or distant hex says
-    // what it is.
-    if (d.prop) drawDistrictBadge(ctx, d.prop, Math.round(x - HEX_SCREEN * cam.zoom * 0.6), Math.round(y + HEX_SCREEN * cam.zoom * 0.12), Math.max(14, Math.round(18 * cam.zoom)), d.colour);
     // A planned district being built: a ring that fills as the work goes on.
     if (d.progress !== null && d.progress !== undefined) {
       const r = Math.max(6, 8 * cam.zoom);

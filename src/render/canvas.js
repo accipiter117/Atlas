@@ -171,12 +171,12 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
         const fullness = (c.buildings ?? []).filter((b) => { const h = ruleset.buildings?.[b]?.district; return h && (h === d.id || h === base); }).length;
         const head = c.queue?.[0];
         const progress = !d.built && head?.kind === 'district' && head.id === d.id && d.cost ? Math.min(1, (c.progress ?? 0) / d.cost) : null;
-        ds.push({ tile: d.tile, id: d.id, prop: propOf(def, d.id), built: d.built, pillaged: Boolean(d.pillaged), progress, colour: districtColour(d.id, def),
+        ds.push({ tile: d.tile, id: d.id, built: d.built, pillaged: Boolean(d.pillaged), progress, colour: districtColour(d.id, def),
           look: districtArt.get({ prop: propOf(def, d.id), city: c, fullness, pillaged: Boolean(d.pillaged), built: d.built, seed: d.tile }) });
       }
       for (const [t, w] of Object.entries(view.wonderTiles ?? {})) {
         const c = cityById.get(w.city);
-        ds.push({ tile: Number(t), id: w.id, prop: 'wonder', built: w.built, progress: null, colour: '#f0c040', wonder: true,
+        ds.push({ tile: Number(t), id: w.id, built: w.built, progress: null, colour: '#f0c040', wonder: true,
           look: districtArt.get({ prop: 'wonder', city: c, fullness: 0, pillaged: false, built: w.built, seed: Number(t) }) });
       }
       if (ds.length) drawDistricts(ctx, view.map, cam, visible, ds, { now: t0, smoke: ambient() });
@@ -202,9 +202,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
       for (const u of view.units) if (cityTiles.has(u.tile)) n.set(u.tile, (n.get(u.tile) ?? 0) + 1);
       for (const [t, k] of n) if (k > 1) crowded.add(t);
     }
-    // D8: units on a district (or wonder) hex stand at its lower edge so the scene stays in view.
-    const districtTiles = new Set([...view.cities.flatMap((c) => (c.districts ?? []).map((d) => d.tile)), ...Object.keys(view.wonderTiles ?? {}).map(Number)]);
-    const unitOpts = { selected: view.selected, now: t0, strategic, atlas, cityTiles, districtTiles, hover: view.hover, under: crowded };
+    const unitOpts = { selected: view.selected, now: t0, strategic, atlas, cityTiles, hover: view.hover, under: crowded };
     let walking = crowded.size ? unitsLayer.draw(ctx, cam, view.units, { ...unitOpts, pass: true }) : false;
     cities('art');
     if (view.target !== null) drawTileOutline(ctx, view.map, cam, view.target, '#ff5a4a', 3);
