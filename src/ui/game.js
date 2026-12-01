@@ -1179,7 +1179,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
       const t = spaceTarget;
       setSpaceTarget(null);
       if (t.kind === 'sweep') { run({ type: 'reconSweep', faction: human, tile, world: t.world }); return; }
-      const type = { land: 'landArmy', strike: 'orbitalStrike', drop: 'supplyDrop' }[t.kind];
+      const type = { land: 'landArmy', strike: 'orbitalStrike', drop: 'supplyDrop', warhead: 'launchWarhead' }[t.kind];
       run({ type, faction: human, fleet: t.fleet, tile, world: t.world, ...(t.kind === 'land' ? { group: t.group } : {}) });
       return;
     }

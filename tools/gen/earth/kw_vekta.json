@@ -1,0 +1,243 @@
+{
+  "id": "kw_vekta",
+  "name": "Vekta",
+  "recipe": "planet",
+  "seed": 2207,
+  "text": "The ISA home world: polar ice, temperate farms and forests, highlands, a jungle belt on the equator, and long coasts.",
+  "size": {
+    "width": 56,
+    "height": 36
+  },
+  "landShare": 0.56,
+  "continentScale": 17,
+  "belt": 0.12,
+  "beltWidth": 0.3,
+  "chains": 6,
+  "ridges": 0.95,
+  "bands": [
+    {
+      "minLat": 0.84,
+      "mix": [
+        [
+          "polar_ice",
+          1
+        ]
+      ],
+      "coast": "polar_ice",
+      "shoreSea": "coast",
+      "sea": "ocean",
+      "hills": 0.05
+    },
+    {
+      "minLat": 0.62,
+      "mix": [
+        [
+          "farmland",
+          3
+        ],
+        [
+          "woodland",
+          2
+        ],
+        [
+          "highland",
+          2
+        ],
+        [
+          "city_sprawl",
+          0.4
+        ]
+      ],
+      "coast": "beach",
+      "shoreSea": "coast",
+      "sea": "ocean",
+      "hills": 0.25,
+      "woods": {
+        "woodland": [
+          "forest",
+          0.6
+        ]
+      }
+    },
+    {
+      "minLat": 0.3,
+      "mix": [
+        [
+          "farmland",
+          5
+        ],
+        [
+          "woodland",
+          2
+        ],
+        [
+          "city_sprawl",
+          0.8
+        ],
+        [
+          "swamp",
+          0.6
+        ],
+        [
+          "highland",
+          0.8
+        ]
+      ],
+      "coast": "beach",
+      "shoreSea": "coast",
+      "sea": "ocean",
+      "hills": 0.15,
+      "woods": {
+        "woodland": [
+          "forest",
+          0.6
+        ]
+      }
+    },
+    {
+      "minLat": 0,
+      "mix": [
+        [
+          "rainforest",
+          4
+        ],
+        [
+          "swamp",
+          2
+        ],
+        [
+          "farmland",
+          1
+        ]
+      ],
+      "coast": "beach",
+      "shoreSea": "coast",
+      "sea": "ocean",
+      "hills": 0.08,
+      "woods": {
+        "rainforest": [
+          "jungle",
+          0.65
+        ]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": "fuel",
+      "on": [
+        "farmland",
+        "highland",
+        "swamp"
+      ],
+      "count": 6
+    },
+    {
+      "id": "ore",
+      "on": [
+        "highland",
+        "woodland"
+      ],
+      "count": 9
+    },
+    {
+      "id": "salvage",
+      "on": [
+        "city_sprawl",
+        "beach",
+        "farmland"
+      ],
+      "count": 7
+    }
+  ],
+  "regions": [
+    {
+      "id": "jungle_belt",
+      "name": "Jungle Belt",
+      "at": [
+        30,
+        18
+      ],
+      "only": [
+        "rainforest",
+        "swamp"
+      ]
+    },
+    {
+      "id": "vekta_city",
+      "name": "Vekta City",
+      "at": [
+        30,
+        11
+      ]
+    },
+    {
+      "id": "western_reach",
+      "name": "Western Reach",
+      "at": [
+        9,
+        6
+      ]
+    },
+    {
+      "id": "northern_highlands",
+      "name": "Northern Highlands",
+      "at": [
+        37,
+        6
+      ]
+    },
+    {
+      "id": "southern_farms",
+      "name": "Southern Farms",
+      "at": [
+        27,
+        27
+      ]
+    },
+    {
+      "id": "eastern_ridge",
+      "name": "Eastern Ridge",
+      "at": [
+        41,
+        22
+      ]
+    },
+    {
+      "id": "northern_shelf",
+      "name": "Northern Polar Shelf",
+      "at": [
+        25,
+        2
+      ]
+    },
+    {
+      "id": "southern_shelf",
+      "name": "Southern Polar Shelf",
+      "at": [
+        25,
+        33
+      ]
+    },
+    {
+      "id": "vekta_sound",
+      "name": "Vekta Sound",
+      "at": [
+        14,
+        15
+      ],
+      "water": true
+    },
+    {
+      "id": "eastern_ocean",
+      "name": "Eastern Ocean",
+      "at": [
+        50,
+        20
+      ],
+      "water": true
+    }
+  ],
+  "caps": 0.35,
+  "centre": 0.2
+}

@@ -1,6 +1,6 @@
 // Map content: terrain, features, resources, map sizes and map types (section 3.1).
 
-import { entryType, req, str, key, int, num, bool, yields, refs, ref, oneOf, obj } from './fields.js';
+import { entryType, req, str, key, int, num, bool, yields, refs, ref, oneOf, obj, list } from './fields.js';
 
 export const terrain = entryType('terrain', {
   yields: req(yields()),
@@ -11,6 +11,17 @@ export const terrain = entryType('terrain', {
   defence: int(-20, 20),
   allowsHills: bool(),
   art: str(),
+  // K11: how the ground is drawn (a pattern: ice, urban, scrap, deck...) and which ambient
+  // effect plays on it (grass, desert, snow, tundra, water); both default to the terrain's id.
+  look: str(),
+  ambient: oneOf(['grass', 'desert', 'snow', 'tundra', 'water', 'none']),
+  // K11: hazards and bars (src/sim/war.js). A hazard hurts units standing here at the start of
+  // their faction's turn (chance in percent, 100 if missing), sparing immune factions or tags.
+  hazard: obj({ damage: req(int(1, 100)), chance: int(1, 100), cause: str(), immune: refs('factions'), immuneTags: list(str()) }),
+  blocksShips: bool(),
+  noVehicles: bool(),
+  // K11: no base may be founded or placed here (sea ice, void, a reactor core).
+  noCity: bool(),
   // How the map generator uses this terrain (section 3.1). Land terrain is
   // picked by climate: the nearest temperature and moisture point wins.
   mapgen: obj({

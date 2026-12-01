@@ -1,0 +1,6 @@
+{
+  "contentType": "diplomacy",
+  "entries": [
+    {"id": "usedWarhead", "amount": -20, "reasonKey": "opinion.usedWarhead", "decays": true}
+  ]
+}

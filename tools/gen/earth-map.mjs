@@ -2,6 +2,7 @@
 // Historical theatres H1: real-world maps from Natural Earth.
 //
 //   node tools/gen/earth-map.mjs [--map mediterranean]
+//   node tools/gen/earth-map.mjs --map kw_helghan   (K11: an invented world from its recipe)
 //
 // 1. Fetches Natural Earth's physical GeoJSON layers (land, lakes, rivers, geography regions;
 //    10m and 50m) from its GitHub repository with a sparse checkout into .cache/ne (git-ignored,
@@ -19,6 +20,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildEarthMap } from './earth/build.mjs';
+import { buildPlanetMap } from './earth/planet.mjs';
 import { readRules } from '../lib-mods.mjs';
 import { loadRuleset } from '../../src/data/loader.js';
 import { ENGINE_VERSION } from '../../src/sim/index.js';
@@ -42,6 +44,8 @@ async function main() {
   const args = process.argv.slice(2);
   const which = args[args.indexOf('--map') + 1] && args.includes('--map') ? args[args.indexOf('--map') + 1] : 'mediterranean';
   const config = JSON.parse(readFileSync(join(ROOT, 'tools', 'gen', 'earth', `${which}.json`), 'utf8'));
+  // K11: an invented world (a planet, moon, asteroid belt or station) needs no Natural Earth.
+  if (config.recipe) { planetMain(config); return; }
   fetchNaturalEarth();
   const geo = { land: layer('10m_land'), lakes: layer('50m_lakes'), rivers: layer('10m_rivers_lake_centerlines'), regions: layer('10m_geography_regions_polys') };
   const overridesFile = join(ROOT, 'maps', 'earth', `${config.id}.overrides.json`);
@@ -68,6 +72,22 @@ async function main() {
   writeFileSync(join(ROOT, 'maps', 'earth', `${config.id}.coast.json`), `${JSON.stringify(overlay)}\n`);
   const land = preset.rows.join('').split('').filter((ch) => !['ocean', 'coast', 'lake'].includes(preset.legend[ch].terrain)).length;
   console.log(`${config.id}: ${config.size.width}x${config.size.height}, land ${Math.round((100 * land) / (config.size.width * config.size.height))}%, ${preset.rivers.length} rivers, ${preset.regions.ids.length} regions, straits ${straits.map((s) => s.name).join(', ')}, ${Date.now() - t0} ms`);
+}
+
+/**
+ * K11: build an invented world from its recipe with Matthew's overrides on top, and write the map
+ * to maps/planets/<id>.json, where the mod's own generator (tools/gen/killzone-war.py) picks it
+ * up and adds the bases, armies, sites and front. `--map all-planets` builds every recipe config.
+ */
+function planetMain(config) {
+  const overridesFile = join(ROOT, 'maps', 'earth', `${config.id}.overrides.json`);
+  const overrides = existsSync(overridesFile) ? JSON.parse(readFileSync(overridesFile, 'utf8')) : {};
+  const { preset } = buildPlanetMap(config, overrides);
+  mkdirSync(join(ROOT, 'maps', 'planets'), { recursive: true });
+  writeFileSync(join(ROOT, 'maps', 'planets', `${config.id}.json`), `${JSON.stringify({ name: config.name, text: config.text, preset })}\n`);
+  const counts = {};
+  for (const row of preset.rows) for (const ch of row) { const t = preset.legend[ch].terrain; counts[t] = (counts[t] ?? 0) + 1; }
+  console.log(`${config.id}: ${config.size.width}x${config.size.height} ${config.recipe}, ${preset.regions.ids.length} regions, ${Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ${n}`).join(', ')}`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main().catch((e) => { console.error(e); process.exit(1); });

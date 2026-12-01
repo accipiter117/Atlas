@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "tiles": {},
+  "rivers": {
+    "add": [],
+    "remove": []
+  },
+  "regions": {},
+  "markers": [
+    {
+      "kind": "city",
+      "col": 8,
+      "row": 6,
+      "name": "",
+      "owner": "helghast_navy",
+      "size": 1
+    }
+  ]
+}

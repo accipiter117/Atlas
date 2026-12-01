@@ -32,7 +32,7 @@ export function cityAt(state, tile) {
 export function foundingProblem(state, ruleset, factionId, tile) {
   const map = state.map;
   const terrain = ruleset.terrain[map.terrainIds[map.terrain[tile]]];
-  if (!terrain || terrain.water || terrain.impassable) return 'badSite';
+  if (!terrain || terrain.water || terrain.impassable || terrain.noCity) return 'badSite';
   const min = ruleset.tuning?.cities?.minCityDistance ?? 4;
   for (const c of Object.values(state.cities ?? {})) {
     if (distance(map, c.tile, tile) < min) return 'tooClose';

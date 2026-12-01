@@ -1,0 +1,40 @@
+{
+  "id": "kw_kerberos",
+  "name": "Kerberos Belt",
+  "recipe": "belt",
+  "seed": 5507,
+  "text": "Domed rocks in the void, joined by tethered debris bridges, with petrusite seams worth fighting for.",
+  "size": {
+    "width": 26,
+    "height": 18
+  },
+  "rocks": 8,
+  "spacing": 5.5,
+  "seams": 0.14,
+  "extraBridges": 0.5,
+  "resources": [
+    {
+      "id": "petrusite",
+      "on": [
+        "petrusite_seam"
+      ],
+      "count": 4
+    },
+    {
+      "id": "ore",
+      "on": [
+        "asteroid_rock"
+      ],
+      "count": 3
+    },
+    {
+      "id": "salvage",
+      "on": [
+        "debris",
+        "asteroid_rock"
+      ],
+      "count": 3
+    }
+  ],
+  "regions": []
+}

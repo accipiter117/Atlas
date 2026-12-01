@@ -22,7 +22,7 @@
 
 import { nextId } from '../core/ids.js';
 import { random, createRng } from '../core/rng.js';
-import { atWar } from './diplomacy.js';
+import { atWar, addModifier } from './diplomacy.js';
 import { activeWorld, multiWorld, worldData, lookAt } from './worlds.js';
 import { canStand, unitsAt } from './units.js';
 import { neighbourCache } from './map.js';
@@ -540,6 +540,88 @@ export const setBlockade = {
   },
 };
 
+// ---------- K11: the warhead ----------
+
+/** The warhead projects a faction has built and not yet launched: [{ id, def }]. */
+export function warheadsOf(state, ruleset, faction) {
+  const built = (state.projects?.[faction] ?? []).filter((id) => ruleset.wonders?.[id]?.warhead);
+  const used = [...(state.warheadsUsed?.[faction] ?? [])];
+  const out = [];
+  for (const id of built) {
+    const k = used.indexOf(id);
+    if (k >= 0) used.splice(k, 1); else out.push({ id, def: ruleset.wonders[id] });
+  }
+  return out;
+}
+
+/** The hexes a warhead aimed at `tile` lays waste: its region, or a radius where there are none. */
+export function warheadArea(state, ruleset, tile, def) {
+  const map = state.map;
+  const reg = map.region?.[tile];
+  const out = [];
+  for (let t = 0; t < map.terrain.length; t += 1) {
+    const inside = reg !== undefined && reg >= 0 ? map.region[t] === reg : distance(map, t, tile) <= (def.warhead.radius ?? 2);
+    const terr = ruleset.terrain[map.terrainIds[map.terrain[t]]];
+    if (inside && terr && !terr.water && !terr.impassable) out.push(t);
+  }
+  return out;
+}
+
+export const launchWarhead = {
+  validate(state, cmd, ruleset) {
+    const { fleet, error } = ownFleet(state, cmd);
+    if (error) return error;
+    const where = onFleetWorld(state, fleet);
+    if (where) return where;
+    if (!warheadsOf(state, ruleset, cmd.faction).length) return err('noWarhead', 'You have no warhead ready');
+    if (!holdsOrbit(state, ruleset, cmd.faction, fleet.at)) return err('noOrbit', 'You need to hold the orbit to launch');
+    if (!fleet.ships.some((s) => shipDef(ruleset, s)?.space?.bombard)) return err('noBombard', 'Only a cruiser can carry the warhead');
+    const home = ruleset.worlds?.[fleet.at]?.homeOf;
+    if (home !== undefined && home === sideOf(state, ruleset, cmd.faction)) return err('ownHome', 'Not on your own home world');
+    const t = cmd.tile;
+    if (!Number.isInteger(t) || t < 0 || t >= state.map.terrain.length) return err('badTile', 'Choose a hex on this world');
+    if (!warheadArea(state, ruleset, t, warheadsOf(state, ruleset, cmd.faction)[0].def).length) return err('noTarget', 'Nothing there to lay waste');
+    return null;
+  },
+  apply(state, cmd, events, ruleset) {
+    const fleet = state.space.fleets[cmd.fleet];
+    const { id, def } = warheadsOf(state, ruleset, cmd.faction)[0];
+    (state.warheadsUsed ??= {})[cmd.faction] = [...(state.warheadsUsed[cmd.faction] ?? []), id];
+    const map = state.map;
+    const area = warheadArea(state, ruleset, cmd.tile, def);
+    let k = map.terrainIds.indexOf(def.warhead.terrain);
+    if (k < 0) { map.terrainIds.push(def.warhead.terrain); k = map.terrainIds.length - 1; }
+    const combat = ruleset.tuning?.combat ?? {};
+    const strength = def.warhead.strength ?? 60;
+    const zone = new Set(area);
+    for (const t of area) {
+      map.terrain[t] = k;
+      map.hills[t] = 0;
+      map.feature[t] = -1;
+      if (map.improvement) map.improvement[t] = -1;
+      if (map.works) delete map.works[t];
+    }
+    const hits = [];
+    for (const u of Object.values(state.units).filter((x) => zone.has(x.tile)).sort((a, b) => (a.id < b.id ? -1 : 1))) {
+      const udef = ruleset.units[u.type]?.strength ?? 0;
+      const roll = (combat.randomMin ?? 0.8) + ((combat.randomMax ?? 1.2) - (combat.randomMin ?? 0.8)) * random(state);
+      const dmg = Math.max(1, Math.min(100, Math.round((combat.baseDamage ?? 30) * Math.exp((strength - udef) / ((combat.strengthScale ?? 25) * 2)) * roll)));
+      u.hp -= dmg;
+      hits.push({ unit: u.id, damage: dmg, killed: u.hp <= 0 });
+      if (u.hp <= 0) { delete state.units[u.id]; events.push({ type: 'unitKilled', unit: u.id, unitType: u.type, faction: u.faction, tile: u.tile }); }
+    }
+    const bases = [];
+    for (const c of Object.values(state.cities).filter((x) => zone.has(x.tile))) {
+      const lost = Math.floor(c.pop / 2);
+      c.pop = Math.max(1, c.pop - lost);
+      bases.push({ city: c.id, lost });
+    }
+    // Everyone else thinks less of whoever used it.
+    for (const f of state.factions) if (f.alive && f.id !== cmd.faction) addModifier(state, ruleset, f.id, cmd.faction, 'usedWarhead');
+    events.push({ type: 'warheadLaunched', fleet: fleet.id, faction: cmd.faction, world: fleet.at, tile: cmd.tile, project: id, tiles: area, hits, bases, support: def.warhead.support ?? 0, global: true });
+  },
+};
+
 /** Which world's data a fleet's world is, for read-only questions (the screen). */
 export const fleetWorldData = (state, fleet) => worldData(state, fleet.at);
 
@@ -595,7 +677,7 @@ export function orderZones(state, ruleset, kind, faction, fleetId, group = 0) {
   const fleet = state.space?.fleets?.[fleetId];
   if (!fleet || fleet.transit) return { ok: [], antiAir: [] };
   const s = lookAt(state, fleet.at);
-  const order = { land: landArmy, strike: orbitalStrike, drop: supplyDrop }[kind];
+  const order = { land: landArmy, strike: orbitalStrike, drop: supplyDrop, warhead: launchWarhead }[kind];
   const ok = [];
   const antiAir = [];
   for (let t = 0; t < s.map.terrain.length; t += 1) {

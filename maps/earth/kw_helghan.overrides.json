@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "tiles": {
+    "29,10": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "30,10": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "31,10": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "28,11": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "29,11": {
+      "t": "ash_plains",
+      "h": 0
+    },
+    "30,11": {
+      "t": "ash_plains",
+      "h": 0
+    },
+    "31,11": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "28,12": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "29,12": {
+      "t": "ash_plains",
+      "h": 0
+    },
+    "30,12": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "31,12": {
+      "t": "ash_plains",
+      "h": 0
+    },
+    "32,12": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "28,13": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "29,13": {
+      "t": "ash_plains",
+      "h": 0
+    },
+    "30,13": {
+      "t": "ash_plains",
+      "h": 0
+    },
+    "31,13": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "29,14": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "30,14": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "31,14": {
+      "t": "urban_sprawl",
+      "h": 0
+    },
+    "15,23": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "16,23": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "15,24": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "16,24": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "17,24": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "15,25": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "16,25": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "13,12": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "14,12": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "12,13": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "13,13": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "14,13": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "13,14": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "14,14": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "38,23": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "39,23": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "38,24": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "39,24": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "40,24": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "38,25": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "39,25": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "10,5": {
+      "t": "industrial_ground",
+      "h": 0
+    },
+    "48,30": {
+      "t": "industrial_ground",
+      "h": 0
+    }
+  },
+  "rivers": {
+    "add": [],
+    "remove": []
+  },
+  "regions": {},
+  "markers": [
+    {
+      "kind": "city",
+      "col": 30,
+      "row": 12,
+      "name": "Pyrrhus",
+      "owner": "helghast",
+      "size": 6
+    },
+    {
+      "kind": "city",
+      "col": 16,
+      "row": 24,
+      "name": "Stahl Foundry",
+      "owner": "stahl",
+      "size": 4
+    },
+    {
+      "kind": "city",
+      "col": 39,
+      "row": 24,
+      "name": "Orlock Yards",
+      "owner": "helghast_navy",
+      "size": 4
+    },
+    {
+      "kind": "site",
+      "col": 13,
+      "row": 13,
+      "site": "industrial_refinery",
+      "name": "Tharsis refinery"
+    },
+    {
+      "kind": "site",
+      "col": 17,
+      "row": 23,
+      "site": "arms_works",
+      "name": "Stahl Arms grounds"
+    },
+    {
+      "kind": "site",
+      "col": 10,
+      "row": 5,
+      "site": "oil_rig",
+      "name": "Akmir oil rig"
+    },
+    {
+      "kind": "site",
+      "col": 48,
+      "row": 30,
+      "site": "oil_rig",
+      "name": "Nilfrost oil rig"
+    }
+  ]
+}

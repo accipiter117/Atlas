@@ -1,0 +1,32 @@
+{
+  "id": "kw_ardent",
+  "name": "ardent",
+  "recipe": "station",
+  "seed": 6203,
+  "text": "Decks and corridors round a reactor core.",
+  "size": {
+    "width": 22,
+    "height": 16
+  },
+  "roomCols": 3,
+  "roomRows": 3,
+  "rooms": [
+    "hangar_deck",
+    "quarters",
+    "cargo_hold",
+    "quarters",
+    "cargo_hold"
+  ],
+  "shafts": 0.3,
+  "breaches": 0.4,
+  "resources": [
+    {
+      "id": "salvage",
+      "on": [
+        "cargo_hold"
+      ],
+      "count": 2
+    }
+  ],
+  "regions": []
+}

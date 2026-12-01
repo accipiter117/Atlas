@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "tiles": {},
+  "rivers": {
+    "add": [],
+    "remove": []
+  },
+  "regions": {},
+  "markers": [
+    {
+      "kind": "site",
+      "col": 13,
+      "row": 9,
+      "site": "refinery",
+      "name": "Kerberos refinery"
+    }
+  ]
+}

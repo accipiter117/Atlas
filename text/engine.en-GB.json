@@ -1349,6 +1349,11 @@
     "city.noDistricts": "No districts yet.",
     "city.districtsNext": "Could place now (best spot)",
     "setup.fixedMap": "{name} (fixed map)",
-    "setup.fixedMapNote": "Its size, sea and resources are fixed; each faction starts at its home."
+    "setup.fixedMapNote": "Its size, sea and resources are fixed; each faction starts at its home.",
+    "starmap.warhead": "Launch warhead ({n})",
+    "news.warhead": "{faction} detonated a petrusite warhead on {world}: the region is irradiated wasteland now.",
+    "starmap.pickHex.warhead": "Choose a hex: its whole region becomes irradiated wasteland. Every faction will think less of you, and your side loses war support.",
+    "game.refused.noWarhead": "You have no warhead ready.",
+    "game.refused.ownHome": "Not on your own side's home world."
   }
 }

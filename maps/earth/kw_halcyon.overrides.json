@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "tiles": {},
+  "rivers": {
+    "add": [],
+    "remove": []
+  },
+  "regions": {},
+  "markers": [
+    {
+      "kind": "city",
+      "col": 15,
+      "row": 10,
+      "name": "Halcyon Outpost",
+      "owner": "home_guard",
+      "size": 3
+    }
+  ]
+}

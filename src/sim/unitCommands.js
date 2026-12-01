@@ -10,7 +10,7 @@ import { sumHook } from './effects/index.js';
 import { improvementProblem, builderTargets, placeImprovement } from './improvements.js';
 import { assignCitizens } from './cities.js';
 import { clearCampAt } from './raiders.js';
-import { onEnter, afterMove } from './war.js';
+import { onEnter, afterMove, theatreHealPenalty } from './war.js';
 
 const refuse = (code, message) => ({ code, message });
 
@@ -175,7 +175,8 @@ export function healAmount(state, ruleset, unit) {
   const city = owner ? state.cities[owner] : null;
   let base = h.neutral;
   if (city?.faction === unit.faction) base = city.tile === unit.tile ? h.city : h.friendly;
-  return base + sumHook('heal', state, ruleset, unit.faction, { unit }) + promotionSum(ruleset, unit, 'healBonus');
+  // K11: thin air slows healing for those without the gear.
+  return Math.max(0, base + sumHook('heal', state, ruleset, unit.faction, { unit }) + promotionSum(ruleset, unit, 'healBonus') - theatreHealPenalty(state, ruleset, unit));
 }
 
 /** Start-of-turn work for a faction's units: heal those that rested, refresh moves, clear skips, count fortify turns, carry on walking. */

@@ -27,7 +27,7 @@ test('a front-line world starts on its fixed map: bases, landed armies, a split 
   const s = game();
   assert.equal(frontlineOn(rs), true);
   assert.equal(s.world, 'vekta');
-  assert.deepEqual([s.map.width, s.map.height], [36, 24]);
+  assert.deepEqual([s.map.width, s.map.height], [56, 36]); // K11: Vekta is a whole planet now
   const isa = fid(s, 'isa');
   const hel = fid(s, 'helghast');
   assert.ok(Object.values(s.cities).some((c) => c.faction === isa));

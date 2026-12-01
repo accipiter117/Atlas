@@ -2,9 +2,9 @@
   "contentType": "resources",
   "entries": [
     {"op": "remove", "where": {"id": {"notIn": ["__none__"]}}, "cascade": true},
-    {"id": "petrusite", "nameKey": "resource.petrusite.name", "class": "strategic", "yields": {"production": 1}, "validTerrain": ["desert", "tundra"], "frequency": 0.0, "improvement": "extractor", "improvedYields": {"production": 1, "gold": 1}, "art": "resource.iron"},
-    {"id": "fuel", "nameKey": "resource.fuel.name", "class": "strategic", "yields": {"production": 1}, "validTerrain": ["plains", "grassland"], "frequency": 0.0, "improvement": "extractor", "improvedYields": {"production": 1, "gold": 1}, "art": "resource.iron"},
-    {"id": "ore", "nameKey": "resource.ore.name", "class": "bonus", "yields": {"production": 1}, "validTerrain": ["plains", "desert", "tundra", "grassland"], "frequency": 0.0, "improvement": "mine", "improvedYields": {"production": 1, "gold": 1}, "art": "resource.stone"},
-    {"id": "salvage", "nameKey": "resource.salvage.name", "class": "bonus", "yields": {"gold": 1}, "validTerrain": ["plains", "desert", "tundra", "grassland"], "frequency": 0.0, "improvement": "salvage_yard", "improvedYields": {"gold": 2}, "art": "resource.iron"}
+    {"id": "petrusite", "nameKey": "resource.petrusite.name", "class": "strategic", "yields": {"production": 1}, "validTerrain": ["ash_plains", "rust_desert", "scrapyard", "petrusite_seam", "regolith"], "frequency": 0.0, "improvement": "extractor", "improvedYields": {"production": 1, "gold": 1}, "art": "resource.iron"},
+    {"id": "fuel", "nameKey": "resource.fuel.name", "class": "strategic", "yields": {"production": 1}, "validTerrain": ["farmland", "highland", "swamp", "frozen_shore", "ash_plains", "regolith", "ice_field"], "frequency": 0.0, "improvement": "extractor", "improvedYields": {"production": 1, "gold": 1}, "art": "resource.iron"},
+    {"id": "ore", "nameKey": "resource.ore.name", "class": "bonus", "yields": {"production": 1}, "validTerrain": ["ash_plains", "frozen_shore", "rust_desert", "highland", "woodland", "farmland", "regolith", "mine_terraces", "asteroid_rock"], "frequency": 0.0, "improvement": "mine", "improvedYields": {"production": 1, "gold": 1}, "art": "resource.stone"},
+    {"id": "salvage", "nameKey": "resource.salvage.name", "class": "bonus", "yields": {"gold": 1}, "validTerrain": ["scrapyard", "rust_desert", "industrial_ground", "city_sprawl", "beach", "farmland", "regolith", "crater", "debris", "cargo_hold", "ash_plains"], "frequency": 0.0, "improvement": "salvage_yard", "improvedYields": {"gold": 2}, "art": "resource.iron"}
   ]
 }

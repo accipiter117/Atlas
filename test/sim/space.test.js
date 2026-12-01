@@ -109,12 +109,14 @@ test('army groups: embarking at a base, the refusals, and landing at a base or a
   mine[0].tile = base.tile;
   mine[1].tile = nb(base.tile);
   const far = mine[2];
+  // K11: put it on land well out of loading range of every base (the maps are whole planets now).
+  const reach = (rs.tuning.space?.loadRange ?? 1) + 2;
+  far.tile = s.map.terrain.findIndex((t, i) => !rs.terrain[s.map.terrainIds[t]]?.water && !rs.terrain[s.map.terrainIds[t]]?.impassable
+    && Object.values(s.cities).every((c) => distance(s.map, c.tile, i) > reach) && !Object.values(s.units).some((u) => u.tile === i));
   assert.equal(code(send(s, { type: 'loadArmy', faction: 'f0', fleet: fl.id, units: [mine[0].id], world: 'halcyon' })), 'wrongWorld');
   assert.equal(code(send(s, { type: 'loadArmy', faction: 'f0', fleet: fl.id, units: [] })), 'unknownUnit');
   assert.equal(code(send(s, { type: 'loadArmy', faction: 'f0', fleet: fl.id, units: [mine[0].id, mine[1].id, far.id, mine[3].id, 'u_x'] })), 'unknownUnit');
-  if (Math.min(...Object.values(s.cities).filter((c) => c.faction === 'f0').map((c) => Math.abs(c.tile - far.tile))) > 2) {
-    assert.equal(code(send(s, { type: 'loadArmy', faction: 'f0', fleet: fl.id, units: [far.id] })), 'notAtBase');
-  }
+  assert.equal(code(send(s, { type: 'loadArmy', faction: 'f0', fleet: fl.id, units: [far.id] })), 'notAtBase');
   const r = send(s, { type: 'loadArmy', faction: 'f0', fleet: fl.id, units: [mine[0].id, mine[1].id] });
   assert.equal(code(r), 'ok');
   let t = r.state;

@@ -8,7 +8,7 @@
 import { VISIBLE, UNEXPLORED } from './visibility.js';
 import { opinionOf } from './diplomacy.js';
 import { multiWorld, lookAt, activeWorld } from './worlds.js';
-import { spaceView } from './space.js';
+import { spaceView, warheadsOf } from './space.js';
 import { hiddenFrom, suppliedTiles } from './war.js';
 import { sideOf } from './frontline.js';
 import { proposalOf } from './sides.js';
@@ -49,6 +49,8 @@ export function view(state, factionId, ruleset = null, opts = {}) {
   if (ruleset && state.frontline) { const sup = suppliedTiles(state, ruleset, factionId); if (sup) out.supply = [...sup].sort((a, b) => a - b); }
   // K2: the star map, as this faction may know it.
   if (state.space && ruleset) out.space = spaceView(state, ruleset, factionId, sideOf);
+  // K11: warheads ready to launch (your own; nobody else knows).
+  if (state.space && ruleset && state.projects?.[factionId]?.length) out.warheads = warheadsOf(state, ruleset, factionId).length;
   // K4b: both sides' war support is public; glory and the council only for your own side.
   if (state.warSupport && ruleset) {
     const side = sideOf(state, ruleset, factionId);

@@ -62,6 +62,10 @@ export function warNews(g, events) {
         if (enemy(e.faction) && watched.has(e.world)) add('strength', tt('news.struck', { faction: g.civName(e.faction), world: where }), e.world, e.tile, 'bad');
         else if (ours(e.faction) && e.faction !== g.human && e.city) add('strength', tt('news.allyStruck', { faction: g.civName(e.faction), city: g.cityNameOf(e.city), world: where }), e.world, e.tile, 'good');
         break;
+      case 'warheadLaunched':
+        // K11: everyone hears of a warhead.
+        add('strength', tt('news.warhead', { faction: g.civName(e.faction), world: where }), e.world, e.tile, ours(e.faction) ? 'neutral' : 'bad', 1);
+        break;
       case 'landingBattle':
         if (enemy(e.faction) && watched.has(e.world)) add('fleet', tt(e.won ? 'news.enemyLanded' : 'news.landingBeaten', { faction: g.civName(e.faction), world: where }), e.world, e.tile, e.won ? 'bad' : 'good');
         break;

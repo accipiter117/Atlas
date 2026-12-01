@@ -1,6 +1,9 @@
 {
   "contentType": "sites",
   "entries": [
-    {"id": "reactor", "nameKey": "site.reactor.name", "descriptionKey": "site.reactor.text", "icon": "site.power_plant", "effects": [{"effect": "yieldBonus", "yield": "production", "amount": 1}]}
+    {"id": "reactor", "nameKey": "site.reactor.name", "descriptionKey": "site.reactor.text", "icon": "site.power_plant", "effects": [{"effect": "yieldBonus", "yield": "production", "amount": 1}]},
+    {"id": "oil_rig", "nameKey": "site.oil_rig.name", "descriptionKey": "site.oil_rig.text", "icon": "site.refinery", "key": false, "effects": [{"effect": "yieldBonus", "yield": "gold", "amount": 2}, {"effect": "yieldBonus", "yield": "production", "amount": 1}]},
+    {"id": "arms_works", "nameKey": "site.arms_works.name", "descriptionKey": "site.arms_works.text", "icon": "site.power_plant", "key": false, "effects": [{"effect": "yieldBonus", "yield": "production", "amount": 2}]},
+    {"id": "industrial_refinery", "nameKey": "site.industrial_refinery.name", "descriptionKey": "site.industrial_refinery.text", "icon": "site.refinery", "key": false, "effects": [{"effect": "yieldBonus", "yield": "gold", "amount": 2}, {"effect": "yieldBonus", "yield": "production", "amount": 1}]}
   ]
 }

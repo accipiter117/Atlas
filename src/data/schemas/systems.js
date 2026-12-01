@@ -67,6 +67,8 @@ export const victories = entryType('victories', {
 export const sites = entryType('sites', {
   descriptionKey: key(),
   icon: str(),
+  // K11: false for a site worth holding that a side need not hold to take the world.
+  key: bool(),
   effects: effects(),
 });
 
@@ -125,6 +127,11 @@ export const worlds = entryType('worlds', {
     lowGravity: obj({ moves: req(int(1, 3)), tag: str() }),
     noVehicles: bool(),
     vehicleTag: str(),
+    // K11: blizzards some turns on the listed (polar) terrain only: sight and moves change, and
+    // units there take frostbite damage, sparing immune factions.
+    blizzard: obj({ every: req(int(2, 20)), offset: int(0, 19), terrain: refs('terrain'), sight: int(-3, 0), moves: int(-3, 0), damage: int(0, 50), immune: refs('factions') }),
+    // K11: thin air: weaker fighting and slower healing for those without the gear.
+    thinAir: obj({ strength: int(-10, 0), heal: int(0, 50), immune: refs('factions'), immuneTags: list(str()) }),
     objective: ref('sites'),
     // K3: one side's defenders fight harder in their own bases here (Vekta: the ISA +2).
     homeDefence: obj({ side: req(int(0, 1)), amount: req(int(1, 10)) }),

@@ -1,0 +1,112 @@
+{
+  "id": "kw_morrow",
+  "name": "Morrow",
+  "recipe": "moon",
+  "seed": 4409,
+  "text": "A moon of thin air and deep canyons, cut into penal mines worked by Helghast labour camps.",
+  "size": {
+    "width": 30,
+    "height": 22
+  },
+  "bands": [
+    {
+      "minLat": 0.8,
+      "mix": [
+        [
+          "ice_field",
+          2
+        ],
+        [
+          "regolith",
+          1
+        ]
+      ],
+      "hills": 0.1
+    },
+    {
+      "minLat": 0,
+      "mix": [
+        [
+          "regolith",
+          3
+        ],
+        [
+          "crater",
+          1
+        ]
+      ],
+      "hills": 0.25
+    }
+  ],
+  "craters": 5,
+  "canyons": 4,
+  "canyonLength": 11,
+  "mines": 7,
+  "resources": [
+    {
+      "id": "ore",
+      "on": [
+        "mine_terraces",
+        "regolith"
+      ],
+      "count": 5
+    },
+    {
+      "id": "salvage",
+      "on": [
+        "regolith",
+        "crater"
+      ],
+      "count": 3
+    },
+    {
+      "id": "petrusite",
+      "on": [
+        "regolith"
+      ],
+      "count": 1
+    }
+  ],
+  "regions": [
+    {
+      "id": "penal_mines",
+      "name": "Penal Mines",
+      "at": [
+        15,
+        11
+      ]
+    },
+    {
+      "id": "canyonlands",
+      "name": "Canyonlands",
+      "at": [
+        24,
+        15
+      ]
+    },
+    {
+      "id": "north_ice",
+      "name": "Northern Ice",
+      "at": [
+        14,
+        1
+      ]
+    },
+    {
+      "id": "barrens",
+      "name": "Grey Barrens",
+      "at": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "south_ice",
+      "name": "Southern Ice",
+      "at": [
+        14,
+        21
+      ]
+    }
+  ]
+}

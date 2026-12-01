@@ -218,15 +218,15 @@ GOVERNMENTS = [
 ]
 
 RESOURCES = [
-    ('petrusite', 'Petrusite', 'The volatile ore behind every arc weapon. Needs an extractor.', ['desert', 'tundra']),
-    ('fuel', 'Fuel', 'Refined fuel for tanks and ships. Needs an extractor.', ['plains', 'grassland']),
+    ('petrusite', 'Petrusite', 'The volatile ore behind every arc weapon. Needs an extractor.', ['ash_plains', 'rust_desert', 'scrapyard', 'petrusite_seam', 'regolith']),
+    ('fuel', 'Fuel', 'Refined fuel for tanks and ships. Needs an extractor.', ['farmland', 'highland', 'swamp', 'frozen_shore', 'ash_plains', 'regolith', 'ice_field']),
 ]
 # K9: income for the war effort. Bonus resources (no tech needed) and what each is worked with:
 # id, name, text, terrain, yields, improvement, improved yields, art.
 BONUS_RESOURCES = [
-    ('ore', 'Ore seam', 'Iron and nickel for armour plate and shells. A mine makes it pay: +2 industry, +1 credits.', ['plains', 'desert', 'tundra', 'grassland'],
+    ('ore', 'Ore seam', 'Iron and nickel for armour plate and shells. A mine makes it pay: +2 industry, +1 credits.', ['ash_plains', 'frozen_shore', 'rust_desert', 'highland', 'woodland', 'farmland', 'regolith', 'mine_terraces', 'asteroid_rock'],
      {'production': 1}, 'mine', {'production': 1, 'gold': 1}, 'resource.stone'),
-    ('salvage', 'Salvage field', 'Wrecks and spent hardware from earlier fighting. A salvage yard sells it on: +3 credits.', ['plains', 'desert', 'tundra', 'grassland'],
+    ('salvage', 'Salvage field', 'Wrecks and spent hardware from earlier fighting. A salvage yard sells it on: +3 credits.', ['scrapyard', 'rust_desert', 'industrial_ground', 'city_sprawl', 'beach', 'farmland', 'regolith', 'crater', 'debris', 'cargo_hold', 'ash_plains'],
      {'gold': 1}, 'salvage_yard', {'gold': 2}, 'resource.iron'),
 ]
 

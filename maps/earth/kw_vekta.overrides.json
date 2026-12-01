@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "tiles": {
+    "29,9": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "30,9": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "31,9": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "29,10": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "30,10": {
+      "t": "farmland",
+      "h": 0
+    },
+    "31,10": {
+      "t": "farmland",
+      "h": 0
+    },
+    "32,10": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "28,11": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "29,11": {
+      "t": "farmland",
+      "h": 0
+    },
+    "30,11": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "31,11": {
+      "t": "farmland",
+      "h": 0
+    },
+    "32,11": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "29,12": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "30,12": {
+      "t": "farmland",
+      "h": 0
+    },
+    "31,12": {
+      "t": "farmland",
+      "h": 0
+    },
+    "32,12": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "29,13": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "30,13": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "31,13": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "12,6": {
+      "t": "farmland",
+      "h": 0
+    },
+    "13,6": {
+      "t": "farmland",
+      "h": 0
+    },
+    "11,7": {
+      "t": "farmland",
+      "h": 0
+    },
+    "12,7": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "13,7": {
+      "t": "farmland",
+      "h": 0
+    },
+    "12,8": {
+      "t": "farmland",
+      "h": 0
+    },
+    "13,8": {
+      "t": "farmland",
+      "h": 0
+    },
+    "27,25": {
+      "t": "farmland",
+      "h": 0
+    },
+    "28,25": {
+      "t": "farmland",
+      "h": 0
+    },
+    "27,26": {
+      "t": "farmland",
+      "h": 0
+    },
+    "28,26": {
+      "t": "city_sprawl",
+      "h": 0
+    },
+    "29,26": {
+      "t": "farmland",
+      "h": 0
+    },
+    "27,27": {
+      "t": "farmland",
+      "h": 0
+    },
+    "28,27": {
+      "t": "farmland",
+      "h": 0
+    }
+  },
+  "rivers": {
+    "add": [],
+    "remove": []
+  },
+  "regions": {},
+  "markers": [
+    {
+      "kind": "city",
+      "col": 30,
+      "row": 11,
+      "name": "Vekta Landing",
+      "owner": "isa",
+      "size": 6
+    },
+    {
+      "kind": "city",
+      "col": 28,
+      "row": 26,
+      "name": "Southern Farms",
+      "owner": "home_guard",
+      "size": 4
+    },
+    {
+      "kind": "city",
+      "col": 12,
+      "row": 7,
+      "name": "Fleet Yards",
+      "owner": "isa_fleet",
+      "size": 4
+    },
+    {
+      "kind": "landing",
+      "col": 42,
+      "row": 16
+    }
+  ]
+}

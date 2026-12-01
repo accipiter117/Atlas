@@ -18,6 +18,7 @@ import { knows } from './progression.js';
 import { hexDistance } from '../core/hex.js';
 import { neighbourCache, tileHex } from './map.js';
 import { domainOf, slotOf, unitsAt, isEnemy, unitClass, maxMoves, canEmbark } from './units.js';
+import { terrainAdmits } from './war.js';
 
 function terrainAt(state, ruleset, t) {
   return ruleset.terrain[state.map.terrainIds[state.map.terrain[t]]];
@@ -28,6 +29,8 @@ export function passable(state, ruleset, typeId, t, factionId = null) {
   const terrain = terrainAt(state, ruleset, t);
   if (!terrain || terrain.impassable) return false;
   const domain = domainOf(ruleset, typeId);
+  // K11: sea ice keeps ships (and embarked armies) off; station decks keep vehicles off.
+  if (!terrainAdmits(ruleset, terrain, typeId, domain === 'sea' || terrain.water === true)) return false;
   if (domain === 'sea') return terrain.water === true;
   // H6: land units may go to sea on shallow water once their faction can embark (tuning.embark).
   if (terrain.water !== true || canEmbark(state, ruleset, factionId, t)) return true;

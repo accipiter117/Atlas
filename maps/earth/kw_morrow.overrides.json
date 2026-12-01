@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "tiles": {},
+  "rivers": {
+    "add": [],
+    "remove": []
+  },
+  "regions": {},
+  "markers": [
+    {
+      "kind": "city",
+      "col": 15,
+      "row": 11,
+      "name": "Morrow Camp",
+      "owner": "helghast",
+      "size": 3
+    }
+  ]
+}

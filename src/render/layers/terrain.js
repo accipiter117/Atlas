@@ -76,6 +76,11 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
   const featureColour = map.featureIds.map((id) => (tint ? hexOf(mixRgb(rgbOf(doc, colourOf('feature', id)), tint, art.land ?? 0.5)) : colourOf('feature', id)));
   const roles = map.terrainIds.map((id) => ruleset.terrain[id]?.mapgen?.role ?? (ruleset.terrain[id]?.water ? 'ocean' : 'land'));
   const water = map.terrainIds.map((id) => ruleset.terrain[id]?.water === true);
+  // K11: how a terrain is drawn (its look) and which ambient effect plays on it, from data; the
+  // ancient terrains' own ids stand in when a terrain names neither.
+  const LEGACY_AMBIENT = { grassland: 'grass', plains: 'grass', desert: 'desert', snow: 'snow', tundra: 'tundra' };
+  const lookOf = (id) => ruleset.terrain[id]?.look ?? id;
+  const ambientOf = (id) => ruleset.terrain[id]?.ambient ?? LEGACY_AMBIENT[id] ?? (ruleset.terrain[id]?.water ? 'water' : 'none');
   const mountain = roles.map((r) => r === 'mountain');
   const mapColour = (id) => colourOf('map', id);
   const foamRgb = rgbOf(doc, mapColour('foam'));
@@ -272,7 +277,7 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
         const t = map.terrain[i];
         if (t < 0 || mountain[t]) continue;
         const p = at(i);
-        drawTerrainPattern(ctx, p.x, p.y, HEX_ART - 2, map.terrainIds[t], roles[t], terrainColour[t], i);
+        drawTerrainPattern(ctx, p.x, p.y, HEX_ART - 2, map.terrainIds[t], roles[t], terrainColour[t], i, lookOf(map.terrainIds[t]));
         const f = map.feature[i];
         if (f >= 0 && !['forest', 'jungle'].includes(map.featureIds[f])) drawFeature(ctx, p.x, p.y, HEX_ART, map.featureIds[f], featureColour[f], i);
       }
@@ -326,7 +331,7 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
   // any moment. Grassland and plains gust together; woods (forest and jungle) gust on their own.
   const WOOD = ['forest', 'jungle'];
   const isWood = (j) => map.feature[j] >= 0 && WOOD.includes(map.featureIds[map.feature[j]]);
-  const isGrass = (j) => map.terrain[j] >= 0 && ['grassland', 'plains'].includes(map.terrainIds[map.terrain[j]]) && !isWood(j);
+  const isGrass = (j) => map.terrain[j] >= 0 && ambientOf(map.terrainIds[map.terrain[j]]) === 'grass' && !isWood(j);
   const GUST = {
     wood: { every: 3200, chance: 0.09, salt: 41, member: isWood },
     grass: { every: 4000, chance: 0.08, salt: 43, member: isGrass },
@@ -473,8 +478,8 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
         const t = map.terrain[i];
         if (t < 0 || (fog && fog[i] !== 2)) continue;
         const p = artCentre(map, i);
-        if (water[t]) { scatter(i, p, AMBIENT.water, 0); continue; }
-        const ground = tid(t);
+        const ground = ambientOf(tid(t));
+        if (water[t]) { if (ground === 'water') scatter(i, p, AMBIENT.water, 0); else if (ground === 'snow') scatter(i, p, AMBIENT.snow, 3); continue; }
         const f = fid(map.feature[i]);
         // (Woods sway in drawWoods.)
         if (f === 'forest' || f === 'jungle') { /* swaying instead */ } else if (ground === 'desert') {
@@ -512,6 +517,7 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
           }
         } else if (ground === 'snow') scatter(i, p, AMBIENT.snow, 3);
         else if (ground === 'tundra') scatter(i, p, AMBIENT.tundra, 4);
+        else if (ground === 'water') scatter(i, p, AMBIENT.tundra, 5); // K11: glints in a swamp's pools
         // Rivers: a glint drifting along each river edge of the hex.
         const bits = map.river?.[i] ?? 0;
         if (bits) {

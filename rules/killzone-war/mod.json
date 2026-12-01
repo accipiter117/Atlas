@@ -22,6 +22,8 @@
     "core/text/en-GB.json",
     "core/skin.json",
     "tuning.json",
+    "terrain.json",
+    "diplomacy.json",
     "sites.json",
     "techs.json",
     "civics.json",

@@ -21,6 +21,14 @@
 // strikes or drops), toxic ground for whoever lacks the gear, low gravity (extra moves for
 // units with a tag), stations with no room for vehicles, and the rule for capturing a world:
 // hold every key site (the station's reactor) with no enemy army or base left on it.
+//
+// K11: the ground itself. Terrain can carry a hazard (burster plants in an alien jungle, vacuum
+// at a hull breach, radiation on irradiated wasteland: damage at the start of a faction's turn,
+// sometimes only by chance, sparing the immune), block ships (sea ice), or keep vehicles off
+// (station decks other than hangars). A world can have blizzards (on its polar terrain only,
+// some turns: shorter sight, fewer moves, frostbite) and thin air (weaker fighting and slower
+// healing for those without the gear). A warhead project turns a whole region of a world into
+// irradiated wasteland (launchWarhead, src/sim/space.js).
 
 import { random } from '../core/rng.js';
 import { atWar } from './diplomacy.js';
@@ -28,6 +36,7 @@ import { neighbourCache } from './map.js';
 import { distance } from './borders.js';
 import { activeWorld, multiWorld } from './worlds.js';
 import { sideOf } from './frontline.js';
+import { domainOf } from './units.js';
 
 const supplyTun = (ruleset) => ruleset.tuning?.supply ?? {};
 export const supplyOn = (ruleset) => supplyTun(ruleset).enabled === true;
@@ -225,9 +234,12 @@ export function supplyTurn(state, ruleset, factionId, events) {
   }
 }
 
-/** Combat modifiers for being cut off. */
-export function supplyModifiers(ruleset, unit) {
-  return unit?.cut ? [{ source: 'outOfSupply', amount: -(supplyTun(ruleset).penalty ?? 5) }] : [];
+/** Combat modifiers for being cut off (K11: and for fighting in thin air without the gear). */
+export function supplyModifiers(ruleset, unit, state = null) {
+  const out = unit?.cut ? [{ source: 'outOfSupply', amount: -(supplyTun(ruleset).penalty ?? 5) }] : [];
+  const air = state ? thinAirFor(state, ruleset, unit) : null;
+  if (air?.strength) out.push({ source: 'thinAir', amount: air.strength });
+  return out;
 }
 
 // ---------- Theatre rules ----------
@@ -241,17 +253,60 @@ export function stormNow(state, ruleset, world = activeWorld(state)) {
   return (state.turn + (s.offset ?? 0)) % s.every === 0;
 }
 
-/** Extra sight on the active world (a storm shortens it). */
-export function theatreSight(state, ruleset) {
-  const th = theatre(state, ruleset);
-  return th?.storm && stormNow(state, ruleset) ? th.storm.sight ?? 0 : 0;
+const civOf = (state, factionId) => state.factions?.find((f) => f.id === factionId)?.civ;
+const tagsOf = (ruleset, typeId) => ruleset.units[typeId]?.tags ?? [];
+
+/** K11: is a blizzard blowing on the active world this turn? */
+export function blizzardNow(state, ruleset, world = activeWorld(state)) {
+  const b = multiWorld(state) ? ruleset.worlds?.[world]?.theatre?.blizzard : null;
+  if (!b?.every) return false;
+  return (state.turn + (b.offset ?? 0)) % b.every === 0;
 }
 
-/** Extra moves on the active world (low gravity, for units with its tag). */
+/** K11: the blizzard hitting a unit where it stands this turn (or null): only on its terrain, sparing the immune. */
+function blizzardOn(state, ruleset, unit) {
+  const b = theatre(state, ruleset)?.blizzard;
+  if (!b || !unit || unit.tile === undefined || !blizzardNow(state, ruleset)) return null;
+  const terr = state.map.terrainIds[state.map.terrain[unit.tile]];
+  if (b.terrain && !b.terrain.includes(terr)) return null;
+  if ((b.immune ?? []).includes(civOf(state, unit.faction))) return null;
+  return b;
+}
+
+/** K11: thin air on the active world, for a unit without the gear (or null). */
+function thinAirFor(state, ruleset, unit) {
+  const a = theatre(state, ruleset)?.thinAir;
+  if (!a || !unit) return null;
+  if ((a.immune ?? []).includes(civOf(state, unit.faction))) return null;
+  if (a.immuneTags && tagsOf(ruleset, unit.type).some((t) => a.immuneTags.includes(t))) return null;
+  return a;
+}
+
+/** Extra sight on the active world (a storm shortens it; K11: so does a blizzard where the unit stands). */
+export function theatreSight(state, ruleset, unit = null) {
+  const th = theatre(state, ruleset);
+  const storm = th?.storm && stormNow(state, ruleset) ? th.storm.sight ?? 0 : 0;
+  return storm + (blizzardOn(state, ruleset, unit)?.sight ?? 0);
+}
+
+/** Extra moves on the active world (low gravity, for units with its tag; K11: fewer in a blizzard). */
 export function theatreMoves(state, ruleset, unit) {
   const g = theatre(state, ruleset)?.lowGravity;
-  if (!g) return 0;
-  return !g.tag || (ruleset.units[unit.type]?.tags ?? []).includes(g.tag) ? g.moves ?? 1 : 0;
+  const low = g && (!g.tag || tagsOf(ruleset, unit.type).includes(g.tag)) ? g.moves ?? 1 : 0;
+  return low + (blizzardOn(state, ruleset, unit)?.moves ?? 0);
+}
+
+/** K11: healing lost to thin air (a positive number to take off). */
+export function theatreHealPenalty(state, ruleset, unit) {
+  return thinAirFor(state, ruleset, unit)?.heal ?? 0;
+}
+
+/** K11: may a unit of this type stand on this terrain at all (sea ice keeps ships off, decks keep vehicles off)? */
+export function terrainAdmits(ruleset, terrain, typeId, onWater) {
+  if (!terrain) return false;
+  if (terrain.blocksShips && onWater) return false;
+  if (terrain.noVehicles && tagsOf(ruleset, typeId).includes(ruleset.tuning?.movement?.vehicleTag ?? 'vehicle')) return false;
+  return true;
 }
 
 /** Can this kind of unit stand on the active world at all (stations have no room for vehicles)? */
@@ -321,9 +376,20 @@ export function warTurn(state, ruleset, factionId, events, place) {
       }
     }
   }
+  // K11: the ground itself (burster plants, vacuum, radiation), then a blizzard's frostbite.
+  const civ = state.factions.find((f) => f.id === factionId)?.civ;
+  for (const u of Object.values(state.units ?? {}).sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    if (u.faction !== factionId || domainOf(ruleset, u.type) === 'space') continue;
+    const terr = ruleset.terrain[state.map.terrainIds[state.map.terrain[u.tile]]];
+    const hz = terr?.hazard;
+    if (hz && !(hz.immune ?? []).includes(civ) && !(hz.immuneTags && tagsOf(ruleset, u.type).some((t) => hz.immuneTags.includes(t)))) {
+      if (hz.chance === undefined || hz.chance >= 100 || random(state) * 100 < hz.chance) hurt(state, u, hz.damage, events, hz.cause ?? 'hazard');
+    }
+    const bz = state.units[u.id] ? blizzardOn(state, ruleset, u) : null;
+    if (bz?.damage) hurt(state, u, bz.damage, events, 'blizzard');
+  }
   // Toxic ground hurts whoever lacks the gear.
   const tox = theatre(state, ruleset)?.toxic;
-  const civ = state.factions.find((f) => f.id === factionId)?.civ;
   if (tox && !(tox.immune ?? []).includes(civ)) {
     for (const u of Object.values(state.units ?? {})) {
       if (u.faction !== factionId || !ruleset.units[u.type]?.strength) continue;
@@ -349,7 +415,8 @@ export function captureRound(state, ruleset, events) {
   for (const c of Object.values(state.cities ?? {})) present.add(sideOfF(c.faction));
   const sites = Object.values(state.frontline?.sites ?? {});
   const objective = ruleset.worlds?.[world]?.theatre?.objective;
-  const key = objective ? sites.filter((s) => s.site === objective) : sites;
+  // K11: a site marked key: false (an oil rig, an arms works) is worth holding but never needed to take the world.
+  const key = (objective ? sites.filter((s) => s.site === objective) : sites).filter((s) => ruleset.sites?.[s.site]?.key !== false);
   let holder = null;
   if (present.size === 1) {
     const side = [...present][0];

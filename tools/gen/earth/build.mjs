@@ -419,7 +419,7 @@ export function buildEarthMap(geo, config, overrides = {}, ruleset = null) {
 }
 
 /** Pack the arrays as a map preset: one letter per hex with a legend, regions the same way. */
-function toPreset(grid, config, m) {
+export function toPreset(grid, config, m) {
   const pool = [];
   for (let c = 33; c < 127; c += 1) if (c !== 34 && c !== 92) pool.push(String.fromCharCode(c));
   for (let c = 0xc0; c < 0x250; c += 1) pool.push(String.fromCharCode(c));

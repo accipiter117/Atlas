@@ -102,6 +102,9 @@ export function noteWarEvents(state, ruleset, events) {
       // An ambition's landing glory pays on the world it names, home world or not, when the
       // landing is on ground the side does not hold.
       if (state.holders?.[e.world] !== side) glory(state, ruleset, e.faction, ambitions(ruleset, civOf(state, e.faction), 'landOn').filter((a) => a.world === e.world).reduce((n, a) => n + (a.amount ?? 0), 0), e.world, extra, 'landing');
+    } else if (e.type === 'warheadLaunched') {
+      // K11: the warhead costs its user's side war support.
+      support(state, sideOf(state, ruleset, e.faction), -(e.support ?? 0), extra, 'warhead');
     } else if (e.type === 'cityCaptured') {
       const city = allCities(state)[e.city];
       glory(state, ruleset, e.faction, t.gloryCity ?? 5, world, extra, 'base');

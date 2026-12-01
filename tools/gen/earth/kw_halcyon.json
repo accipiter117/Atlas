@@ -1,0 +1,105 @@
+{
+  "id": "kw_halcyon",
+  "name": "Halcyon",
+  "recipe": "moon",
+  "seed": 3301,
+  "text": "A low-gravity moon of regolith and craters, ice at its poles and ISA mines on its terraces.",
+  "size": {
+    "width": 30,
+    "height": 22
+  },
+  "bands": [
+    {
+      "minLat": 0.72,
+      "mix": [
+        [
+          "ice_field",
+          3
+        ],
+        [
+          "regolith",
+          1
+        ]
+      ],
+      "hills": 0.1
+    },
+    {
+      "minLat": 0,
+      "mix": [
+        [
+          "regolith",
+          4
+        ],
+        [
+          "crater",
+          1
+        ]
+      ],
+      "hills": 0.2
+    }
+  ],
+  "craters": 7,
+  "canyons": 2,
+  "canyonLength": 9,
+  "mines": 4,
+  "resources": [
+    {
+      "id": "fuel",
+      "on": [
+        "regolith",
+        "ice_field"
+      ],
+      "count": 2
+    },
+    {
+      "id": "ore",
+      "on": [
+        "mine_terraces",
+        "regolith"
+      ],
+      "count": 4
+    },
+    {
+      "id": "salvage",
+      "on": [
+        "regolith",
+        "crater"
+      ],
+      "count": 3
+    }
+  ],
+  "regions": [
+    {
+      "id": "north_ice",
+      "name": "Northern Ice",
+      "at": [
+        14,
+        1
+      ]
+    },
+    {
+      "id": "crater_fields",
+      "name": "Crater Fields",
+      "at": [
+        8,
+        11
+      ]
+    },
+    {
+      "id": "mining_terraces",
+      "name": "Mining Terraces",
+      "at": [
+        21,
+        11
+      ]
+    },
+    {
+      "id": "south_ice",
+      "name": "Southern Ice",
+      "at": [
+        14,
+        20
+      ]
+    }
+  ]
+}

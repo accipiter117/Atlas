@@ -22,7 +22,7 @@ import { startTradeRoute } from './trade.js';
 import { assignSpy, startMission } from './espionage.js';
 import { chooseEvent } from './events.js';
 import { multiWorld, activeWorld, switchTo } from './worlds.js';
-import { moveFleet, loadArmy, landArmy, orbitalStrike, supplyDrop, setBlockade } from './space.js';
+import { moveFleet, loadArmy, landArmy, orbitalStrike, supplyDrop, setBlockade, launchWarhead } from './space.js';
 import { councilVote, buyArms, setDelegation, noteWarEvents } from './sides.js';
 import { reconSweep, sabotage } from './raids.js';
 
@@ -84,6 +84,7 @@ export const COMMANDS = Object.freeze({
   landArmy,
   orbitalStrike,
   supplyDrop,
+  launchWarhead,
   setBlockade,
   // War support and its politics (K4b).
   councilVote,

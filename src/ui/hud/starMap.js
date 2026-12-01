@@ -327,6 +327,8 @@ export function createStarMapScreen(g) {
     if (cruiser) {
       acts.append(el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'strike' }, onclick: () => target('strike', f) }, tt('starmap.strike')));
       acts.append(el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'drop' }, onclick: () => target('drop', f) }, tt('starmap.drop')));
+      // K11: a warhead project built and not yet used.
+      if (g.v.warheads > 0) acts.append(el(g.doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'warhead' }, onclick: () => target('warhead', f) }, tt('starmap.warhead', { n: g.v.warheads })));
     }
     acts.append(order(f.blockade ? tt('starmap.liftBlockade') : tt('starmap.blockade'), { type: 'setBlockade', faction: g.human, fleet: f.id, on: !f.blockade }, { action: 'blockade' }));
     box.append(acts);

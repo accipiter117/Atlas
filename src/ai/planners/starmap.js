@@ -153,6 +153,17 @@ export function nextFleetOrder(view, ruleset, memory, dist, check = () => true) 
     const bombard = f.ships.some((s) => ruleset.units[s.type]?.space?.bombard && !(f.struck ?? []).includes(s.id));
     const orbit = here?.orbit?.mine;
     // Supplies for our own cut-off troops first, then a strike on the enemy beside our troops.
+    // K11: a warhead, once built, on the region where the enemy is thickest (never our home).
+    const homeHere = ruleset.worlds?.[view.world]?.homeOf;
+    if (view.warheads > 0 && orbit && homeHere !== side && f.ships.some((s) => ruleset.units[s.type]?.space?.bombard) && view.map.region && !tried(`fl:${f.id}:warhead`)) {
+      const count = new Map();
+      for (const u of enemiesHere(view, side, ruleset)) { const r = view.map.region[u.tile]; if (r >= 0) count.set(r, (count.get(r) ?? 0) + 1); }
+      for (const c of view.cities) { const r = view.map.region[c.tile]; if (r >= 0 && ruleset.factions?.[view.factions.find((x) => x.id === c.faction)?.civ]?.frontSide === 1 - side) count.set(r, (count.get(r) ?? 0) + (w.warheadBase ?? 3)); }
+      const ourHere = new Set(view.units.filter((u) => friendSide(u.faction)).map((u) => view.map.region[u.tile]));
+      const best = [...count].filter(([r, n]) => n >= (w.warheadMin ?? 5) && !ourHere.has(r)).sort((a, b) => b[1] - a[1] || a[0] - b[0])[0];
+      const aim = best ? enemiesHere(view, side, ruleset).find((u) => view.map.region[u.tile] === best[0]) ?? view.cities.find((c) => view.map.region[c.tile] === best[0]) : null;
+      if (aim) return { cmd: { type: 'launchWarhead', faction: view.me, fleet: f.id, tile: aim.tile }, score: 4, reasonKey: 'ai.reason.warhead', params: {} };
+    }
     if (bombard && orbit && !here.storm) {
       // Our troops here out of supply (or already cut off), not only those already suffering.
       const cut = view.units.find((u) => u.faction === view.me && (u.cut || beachhead || (view.supply && !view.supply.includes(u.tile))));

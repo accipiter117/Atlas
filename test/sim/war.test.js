@@ -253,9 +253,9 @@ test('theatre: Helghan storms ground orbital strikes and shorten sight; its ash 
   const foe = Object.values(s.units).find((x) => x.faction === 'f1');
   as(s, 'f0');
   assert.equal(applyCommand(s, { type: 'orbitalStrike', faction: 'f0', fleet: fl.id, tile: foe.tile }, rs).error.code, 'storm');
-  // Toxic ash (desert): the ISA trooper standing on it loses health, a Helghast one does not.
+  // Toxic ash (K11: Helghan's ash plains): the ISA trooper standing on it loses health, a Helghast one does not.
   const ash = cloneState(calm);
-  const desert = ash.map.terrain.findIndex((t, i) => ash.map.terrainIds[t] === 'desert' && !Object.values(ash.units).some((x) => x.tile === i) && !Object.values(ash.cities).some((c) => c.tile === i));
+  const desert = ash.map.terrain.findIndex((t, i) => ash.map.terrainIds[t] === 'ash_plains' && !Object.values(ash.units).some((x) => x.tile === i) && !Object.values(ash.cities).some((c) => c.tile === i));
   const isa = createUnit(ash, rs, 'rifle_squad', 'f0', desert);
   warTurn(ash, rs, 'f0', [], finishImprovement);
   assert.equal(isa.hp, 100 - rs.worlds.helghan.theatre.toxic.damage);

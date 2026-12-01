@@ -58,6 +58,11 @@ export const wonders = entryType('wonders', {
   ...buildingFields,
   era: req(ref('eras')),
   project: bool(),
+  // K11: a warhead project: once built, one of its faction's cruisers holding orbit can launch it
+  // at a hex (launchWarhead). Every land hex of that hex's region (or within radius, where the
+  // map has no regions) becomes this terrain; units there are struck at this strength, bases
+  // lose half their people, and the launcher's side loses this much war support.
+  warhead: obj({ terrain: req(ref('terrain')), strength: int(0, 100), support: int(0, 50), radius: int(0, 5) }),
   // D3: the tile it takes (Civ VI's placement rules); left out, any land tile in reach.
   placement: obj({
     terrain: refs('terrain'), water: bool(), shore: bool(), flat: bool(), hills: bool(), river: bool(),

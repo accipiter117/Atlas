@@ -10,7 +10,7 @@ import { nextId } from '../core/ids.js';
 import { neighbourCache } from './map.js';
 import { sumHook, difficultyOf } from './effects/index.js';
 import { atWar } from './diplomacy.js';
-import { theatreMoves, theatreAllows } from './war.js';
+import { theatreMoves, theatreAllows, terrainAdmits } from './war.js';
 
 export const CIVILIAN = 'civilian';
 export const COMBAT = 'combat';
@@ -93,6 +93,7 @@ export function canStand(state, ruleset, typeId, factionId, tile, ignoreUnitId =
   if (domain === 'land' && terrain.water && !canEmbark(state, ruleset, factionId, tile)) return false;
   if (domain === 'sea' && !terrain.water) return false;
   if (domain === 'space') return false; // ships never stand on a world's map (K2)
+  if (!terrainAdmits(ruleset, terrain, typeId, domain === 'sea' || Boolean(terrain.water))) return false; // K11: sea ice, decks
   if (state.world && !theatreAllows(state, ruleset, typeId)) return false; // K3: no vehicles on a station
   const slot = slotOf(ruleset, typeId);
   for (const u of unitsAt(state, tile)) {

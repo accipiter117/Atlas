@@ -27,7 +27,7 @@ function blocksSight(state, ruleset, t) {
 export function sightRange(state, ruleset, unit, effects = undefined) {
   const base = unitDef(ruleset, unit)?.sight ?? ruleset.tuning?.sight?.default ?? 2;
   const bonus = (state.factions ? sumHook('sight', state, ruleset, unit.faction, { unit }, effects) : 0) + promotionSum(ruleset, unit, 'sightBonus');
-  return Math.max(1, base + bonus + theatreSight(state, ruleset) + (state.map.hills[unit.tile] ? ruleset.tuning?.sight?.hillsBonus ?? 1 : 0));
+  return Math.max(1, base + bonus + theatreSight(state, ruleset, unit) + (state.map.hills[unit.tile] ? ruleset.tuning?.sight?.hillsBonus ?? 1 : 0));
 }
 
 /** Tiles a viewer on `from` with range `radius` can see. */

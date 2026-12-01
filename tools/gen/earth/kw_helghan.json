@@ -1,0 +1,260 @@
+{
+  "id": "kw_helghan",
+  "name": "Helghan",
+  "recipe": "planet",
+  "seed": 1103,
+  "text": "The Helghast home world: ice caps and iceberg seas, ash plains, rust deserts, the Kaznan jungle on the equator, and Pyrrhus.",
+  "size": {
+    "width": 56,
+    "height": 36
+  },
+  "landShare": 0.55,
+  "continentScale": 16,
+  "belt": 0.18,
+  "beltWidth": 0.35,
+  "chains": 5,
+  "ridges": 0.94,
+  "bands": [
+    {
+      "minLat": 0.84,
+      "mix": [
+        [
+          "polar_ice",
+          1
+        ]
+      ],
+      "coast": "frozen_shore",
+      "shoreSea": "sea_ice",
+      "sea": "sea_ice",
+      "hills": 0.05
+    },
+    {
+      "minLat": 0.68,
+      "mix": [
+        [
+          "frozen_shore",
+          3
+        ],
+        [
+          "ash_plains",
+          1
+        ],
+        [
+          "polar_ice",
+          1
+        ]
+      ],
+      "shoreSea": "iceberg_sea",
+      "sea": "iceberg_sea",
+      "hills": 0.15
+    },
+    {
+      "minLat": 0.42,
+      "mix": [
+        [
+          "ash_plains",
+          5
+        ],
+        [
+          "industrial_ground",
+          1
+        ],
+        [
+          "scrapyard",
+          1
+        ],
+        [
+          "urban_sprawl",
+          0.4
+        ]
+      ],
+      "shoreSea": "coast",
+      "sea": "ocean",
+      "hills": 0.18,
+      "patch": 4
+    },
+    {
+      "minLat": 0.16,
+      "mix": [
+        [
+          "rust_desert",
+          5
+        ],
+        [
+          "ash_plains",
+          2
+        ],
+        [
+          "scrapyard",
+          1
+        ],
+        [
+          "industrial_ground",
+          1
+        ]
+      ],
+      "shoreSea": "coast",
+      "sea": "ocean",
+      "hills": 0.15
+    },
+    {
+      "minLat": 0,
+      "mix": [
+        [
+          "alien_jungle",
+          4
+        ],
+        [
+          "rust_desert",
+          2
+        ],
+        [
+          "ash_plains",
+          1
+        ]
+      ],
+      "shoreSea": "coast",
+      "sea": "ocean",
+      "hills": 0.1,
+      "woods": {
+        "alien_jungle": [
+          "jungle",
+          0.7
+        ]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": "petrusite",
+      "on": [
+        "ash_plains",
+        "rust_desert",
+        "scrapyard"
+      ],
+      "count": 9
+    },
+    {
+      "id": "ore",
+      "on": [
+        "ash_plains",
+        "frozen_shore",
+        "rust_desert"
+      ],
+      "count": 8
+    },
+    {
+      "id": "salvage",
+      "on": [
+        "scrapyard",
+        "rust_desert",
+        "industrial_ground"
+      ],
+      "count": 8
+    },
+    {
+      "id": "fuel",
+      "on": [
+        "frozen_shore",
+        "ash_plains"
+      ],
+      "count": 3
+    }
+  ],
+  "regions": [
+    {
+      "id": "kaznan",
+      "name": "Kaznan Jungle",
+      "at": [
+        25,
+        18
+      ],
+      "only": [
+        "alien_jungle"
+      ]
+    },
+    {
+      "id": "pyrrhus",
+      "name": "Pyrrhus",
+      "at": [
+        30,
+        12
+      ]
+    },
+    {
+      "id": "tharsis",
+      "name": "Tharsis",
+      "at": [
+        14,
+        13
+      ]
+    },
+    {
+      "id": "maelstra",
+      "name": "Maelstra Barrens",
+      "at": [
+        45,
+        12
+      ]
+    },
+    {
+      "id": "stahl_grounds",
+      "name": "Stahl Arms Grounds",
+      "at": [
+        17,
+        25
+      ]
+    },
+    {
+      "id": "suljeva",
+      "name": "Suljeva Wastes",
+      "at": [
+        33,
+        27
+      ]
+    },
+    {
+      "id": "helghan_arctic",
+      "name": "Helghan Arctic",
+      "at": [
+        28,
+        1
+      ]
+    },
+    {
+      "id": "southern_ice",
+      "name": "Southern Ice",
+      "at": [
+        28,
+        34
+      ]
+    },
+    {
+      "id": "providence_bay",
+      "name": "Providence Bay",
+      "at": [
+        44,
+        25
+      ],
+      "water": true
+    },
+    {
+      "id": "akmir",
+      "name": "Akmir Rig",
+      "at": [
+        10,
+        5
+      ]
+    },
+    {
+      "id": "nilfrost",
+      "name": "Nilfrost Rig",
+      "at": [
+        48,
+        30
+      ]
+    }
+  ],
+  "caps": 0.4,
+  "centre": 0.18
+}
