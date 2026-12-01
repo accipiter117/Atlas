@@ -1,5 +1,9 @@
 # Changelog
 
+## Wind: a tad more often
+
+- Gusts in woods and grass now start about half as often again (each wood tile 9% per 3.2 s cycle, was 6%; grass 8% per 4 s, was 5%). Still a small patch at a time, still never constant.
+
 ## Wind in the woods and grass
 
 What you can see (a live game, with motion allowed):

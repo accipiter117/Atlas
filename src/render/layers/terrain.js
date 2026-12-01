@@ -328,8 +328,8 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
   const isWood = (j) => map.feature[j] >= 0 && WOOD.includes(map.featureIds[map.feature[j]]);
   const isGrass = (j) => map.terrain[j] >= 0 && ['grassland', 'plains'].includes(map.terrainIds[map.terrain[j]]) && !isWood(j);
   const GUST = {
-    wood: { every: 3200, chance: 0.06, salt: 41, member: isWood },
-    grass: { every: 4000, chance: 0.05, salt: 43, member: isGrass },
+    wood: { every: 3200, chance: 0.09, salt: 41, member: isWood },
+    grass: { every: 4000, chance: 0.08, salt: 43, member: isGrass },
   };
   /** How strongly a gust is blowing on tile i now (0 still, up to 1). */
   function gustLevel(i, gust, now) {
