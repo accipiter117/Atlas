@@ -1,5 +1,16 @@
 # Changelog
 
+## Districts D8: districts read as clearly as city centres
+
+What you can see (any game with districts; best in an older save or after a few dozen turns):
+- **Every district fills its hex on ground of its own**, as a city centre does: flagstones for a Campus, Commercial Hub, Theatre Square or Government Plaza, a beaten drill yard for an Encampment, plank quays for a Harbour, gravel and rails for an Industrial Zone, lawn for a Preserve, concrete for the Extrasolar War's pads and plants. Even an empty district is obvious.
+- **A strong shape with no buildings in it**: a lecture hall with a portico, a shrine on its steps (a pagoda in East Asia), a palisade with tents and a standard, a market hall with awnings, a harbour master's house and a moored ship, tiers of seats, an arena, a workshop with a chimney and crane, a domed hall behind columns, a grove round a standing stone, tall aqueduct arches. Each building finished inside still adds to it.
+- **Higher contrast**: a dark outline round every building, the owner's colour on banners, awnings, a sail or a roof, and **a small icon badge** in the hex's left corner saying which district it is, even zoomed out or with units on it.
+- **Units no longer hide districts**: a unit on a district stands at the hex's lower corner (soldiers right, civilians left), in front of the buildings rather than on them.
+- **Planned wonders** show their first courses inside a light timber scaffold instead of a dark tower.
+- Before and after screenshots (Thebes as Egypt, a Witcher city, Pyrrhus in the war, Constantinople in 1066, and every district in every style) are in docs/shots/D8; `node tools/district-shots.mjs <folder>` retakes them.
+- Tests: a new art check (every district in every style fills its hex, stands above it with no buildings, shows the owner's colour and has a badge) and a unit placement test.
+
 ## Killzone: portraits for every leader from the RTS game's sprites
 
 What you can try (a new or loaded Extrasolar War game, then Diplomacy):

@@ -7,6 +7,19 @@ import { HEX_SCREEN, tileCentre } from '../hexDraw.js';
 import { HEX_FACING } from '../art/spriteSheet.js';
 import { drawIcon, unitIconName } from '../art/icons.js';
 
+/**
+ * Where a unit's base disc stands on its hex, from the hex centre (art pixels at zoom 1).
+ * Civilians stand a little behind (up and left), combat units in front. In a city they stand to
+ * its sides, so the town stays in view (graphics overhaul G5). On a district or wonder they stand
+ * at the hex's lower corners (combat right, civilians left), in front of the district's
+ * buildings rather than on top of them (Districts D8).
+ */
+export function standingSpot({ civilian = false, inCity = false, onDistrict = false } = {}) {
+  if (onDistrict) return { dx: civilian ? -HEX_SCREEN * 0.36 : HEX_SCREEN * 0.4, dy: HEX_SCREEN * 0.7 };
+  const off = inCity ? (civilian ? -HEX_SCREEN * 0.62 : HEX_SCREEN * 0.62) : civilian ? -HEX_SCREEN * 0.22 : HEX_SCREEN * 0.12;
+  return { dx: off * 0.6, dy: (inCity ? HEX_SCREEN * 0.1 : off * 0.4) + HEX_SCREEN * 0.38 };
+}
+
 const SPRITE_PX = 48;
 
 /** Which way (n, w, s or e) a unit faces when stepping from tile a to neighbouring tile b. */
@@ -121,7 +134,7 @@ export function createUnitsLayer({ map, ruleset, sheets, colours, civs = {}, red
    * does the selected one). under: hexes whose units are drawn in a first pass (true) or skipped
    * (false), so crowded towns can be drawn over their garrison (graphics overhaul G9).
    */
-  function draw(ctx, cam, units, { selected, now, strategic = false, atlas = null, cityTiles = null, hover = null, under = null, pass = null }) {
+  function draw(ctx, cam, units, { selected, now, strategic = false, atlas = null, cityTiles = null, districtTiles = null, hover = null, under = null, pass = null }) {
     const scale = cam.zoom;
     const sorted = units.slice().sort((a, b) => a.tile - b.tile);
     const count = new Map();
@@ -136,12 +149,11 @@ export function createUnitsLayer({ map, ruleset, sheets, colours, civs = {}, red
         continue;
       }
       const civilian = ruleset.unitClasses[ruleset.units[u.type]?.class]?.civilian;
-      // Civilians stand a little behind (up and left), combat units in front.
-      // In a city they stand to its sides, so the town itself stays in view (graphics overhaul G5).
       const inCity = cityTiles?.has(u.tile) && !p.moving;
-      const off = inCity ? (civilian ? -HEX_SCREEN * 0.62 : HEX_SCREEN * 0.62) : civilian ? -HEX_SCREEN * 0.22 : HEX_SCREEN * 0.12;
-      const x = (p.x + off * 0.6 - cam.x) * scale;
-      const y = (p.y + (inCity ? HEX_SCREEN * 0.1 : off * 0.4) + HEX_SCREEN * 0.38 - cam.y) * scale;
+      const onDistrict = !inCity && districtTiles?.has(u.tile) && !p.moving;
+      const spot = standingSpot({ civilian, inCity, onDistrict });
+      const x = (p.x + spot.dx - cam.x) * scale;
+      const y = (p.y + spot.dy - cam.y) * scale;
       const colour = colours[u.faction] ?? '#888';
       // Base disc.
       ctx.beginPath();

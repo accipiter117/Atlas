@@ -385,6 +385,9 @@ Agreed with Matthew after a review of this plan against the code:
 - **D7 done**: city plans for the computer (src/ai/cityPlan.js), placement on planned tiles with a
   journal line per placement, housing and district value in production, builders and research,
   unique districts pushed up; measured in docs/AI_TUNING.md. **Districts D1 to D7 are complete.**
+- **D8 done** (art pass): every district scene fills its hex on its own ground, with a strong
+  shape when empty, dark outlines, the owner's banner and a corner badge; units on a district stand
+  at its lower corners. Screenshots in docs/shots/D8 (tools/district-shots.mjs).
 
 ### Sources for D4
 

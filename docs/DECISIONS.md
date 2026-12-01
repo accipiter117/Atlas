@@ -748,3 +748,29 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Built in Chromium like the other unit art** (tools/gen/kz-portraits.mjs), so no new tools are
   needed; the RTS checkout goes to the git-ignored .cache folder.
 
+## Districts D8: district art pass (Dec 2026)
+- **City-sized scenes:** a district is now drawn on a 44 x 48 art-pixel canvas like a city's,
+  centred on its hex (the hex centre is a fixed row, DIST_CY), so it fills the tile at the same
+  scale as the terrain and towns.
+- **Ground per kind of district** clipped to the hex with a dark rim, so the district's edge reads
+  against any terrain; the old colour wash over the hex was dropped (the ground does that job), and
+  only a planned district keeps its dashed outline.
+- **Outlines by silhouette:** buildings are drawn on their own layer and outlined one pixel in dark
+  brown in four directions, the same trick that makes the unit sprites pop, so no scene needs
+  hand-drawn outlines.
+- **Every scene flies the owner's banner**, so whose a district is reads even when it is far from
+  its city.
+- **Units move rather than the art rising over them** (Matthew's brief offered either): on a
+  district, units stand at the lower corners, which keeps the draw order simple and leaves the
+  building in plain view; in a city centre they still stand to its sides.
+- **The badge sits in the hex's left corner** (soldiers stand at the right), drawn at screen size so
+  it stays legible zoomed out; the disc is the district colour darkened so the white glyph reads on
+  the pale colours (the Holy Site's gold, the Aqueduct's sky blue).
+- **Checked by a test, not only by eye:** for every district in every style, the ground covers more
+  than 85% of the hex (the Harbour's quays, over water, 40%), the empty scene rises at least 3
+  pixels above the hex and shows the owner's colour, and every kind has a badge. The check found a
+  low arena, a flat aqueduct and greenhouses, and a preserve and aqueduct with no owner colour;
+  all fixed.
+- **Strategic zoom unchanged:** below 60% districts are not drawn, as before (cities are name
+  plates there too).
+
