@@ -1,5 +1,5 @@
 // Ambient sparkle: sun glints on the sea and lakes every 0.5 s, a few glints along rivers, hot air
-// rising off desert, glitter on snow and tundra.
+// rising off desert, glitter on snow and tundra, and gusts that sway woods and stir grass.
 // Cosmetic only: frames change over time, the game does not, and nothing moves with reduced motion.
 import { test, expect } from '@playwright/test';
 

@@ -62,10 +62,7 @@ function rgbOf(doc, colour) {
 const hexOf = ([r, g, b]) => `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
 const mixRgb = (a, b, k) => a.map((v, n) => Math.round(v + (b[n] - v) * k));
 
-export function createTerrainLayer(doc, initialMap, ruleset, registry, art = null, { preview = null } = {}) {
-  // Ambient preview (?ambient=preview-a or preview-b): swaying trees drawn live, and a grass
-  // shimmer (a: each blade tip twinkles on its own; b: tips brighten as a soft gust passes).
-  const sway = preview === 'preview-a' || preview === 'preview-b';
+export function createTerrainLayer(doc, initialMap, ruleset, registry, art = null) {
   let map = initialMap;
   const chunksX = Math.ceil(map.width / CHUNK);
   const chunksY = Math.ceil(map.height / CHUNK);
@@ -290,8 +287,7 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
       const p = at(i);
       if (mountain[t]) drawMountain(ctx, p.x, p.y, terrainColour[t], snow, i);
       else if (map.hills[i]) drawHillMounds(ctx, p.x, p.y, terrainColour[t], i);
-      const f = map.feature[i];
-      if (!sway && f >= 0 && ['forest', 'jungle'].includes(map.featureIds[f])) drawTrees(ctx, p.x, p.y, HEX_ART, map.featureIds[f], featureColour[f], i);
+      // (Woods are drawn live by drawWoods, so they can sway in the wind.)
     }
     for (const i of tiles) {
       if (map.terrain[i] < 0) continue;
@@ -323,43 +319,101 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
     }
   }
 
-  // ---- Ambient preview: swaying woods, drawn live from 4 cached frames per wood ----
-  const treeFrames = new Map();
+  // ---- Wind: swaying woods and grass, in gusts ----
+  // Woods are not baked into the chunks: they are drawn live from small cached frames (still, or
+  // one of 4 sway frames), back rows first, so a gust can sway them. A gust picks one tile and 1 or
+  // 2 matching neighbours, and fades in and out over a few seconds; most of the map is still at
+  // any moment. Grassland and plains gust together; woods (forest and jungle) gust on their own.
+  const WOOD = ['forest', 'jungle'];
+  const isWood = (j) => map.feature[j] >= 0 && WOOD.includes(map.featureIds[map.feature[j]]);
+  const isGrass = (j) => map.terrain[j] >= 0 && ['grassland', 'plains'].includes(map.terrainIds[map.terrain[j]]) && !isWood(j);
+  const GUST = {
+    wood: { every: 3200, chance: 0.06, salt: 41, member: isWood },
+    grass: { every: 4000, chance: 0.05, salt: 43, member: isGrass },
+  };
+  /** How strongly a gust is blowing on tile i now (0 still, up to 1). */
+  function gustLevel(i, gust, now) {
+    let best = 0;
+    const consider = (s) => {
+      const u = now / gust.every + fxRandom(s, gust.salt)();
+      const rand = fxRandom(s * 13 + gust.salt, Math.floor(u));
+      if (rand() > gust.chance) return;
+      // Always at least one matching neighbour: a lone tile never gusts on its own.
+      const mates = nbs[s].filter((j) => j >= 0 && gust.member(j));
+      if (!mates.length) return;
+      const n = Math.min(mates.length, rand() < 0.5 ? 1 : 2);
+      const start = Math.floor(rand() * mates.length);
+      let caught = s === i;
+      for (let k = 0; k < n && !caught; k += 1) caught = mates[(start + k) % mates.length] === i;
+      if (caught) best = Math.max(best, Math.sin(Math.PI * (u % 1)));
+    };
+    consider(i);
+    for (const j of nbs[i]) if (j >= 0 && gust.member(j)) consider(j);
+    return best;
+  }
+
+  const propFrames = new Map();
   const TREE_BOX = Math.ceil(HEX_ART * 2 + 6);
-  function woodFrame(i, frame) {
-    const key = i * 4 + frame;
-    if (!treeFrames.has(key)) {
+  const PROP_BOX = Math.ceil(HEX_ART * 3 + 8);
+  function cached(key, box, paint) {
+    if (!propFrames.has(key)) {
       const c = doc.createElement('canvas');
-      c.width = TREE_BOX;
-      c.height = TREE_BOX;
+      c.width = box;
+      c.height = box;
       const g = c.getContext('2d');
       g.imageSmoothingEnabled = false;
-      const f = map.feature[i];
-      drawTrees(g, TREE_BOX / 2, TREE_BOX / 2, HEX_ART, map.featureIds[f], featureColour[f], i, frame);
-      treeFrames.set(key, c);
+      paint(g, box / 2);
+      propFrames.set(key, c);
     }
-    return treeFrames.get(key);
+    return propFrames.get(key);
   }
-  /** Draw every wood in view in its current sway frame (preview only; still woods otherwise). */
-  function drawWoods(ctx, cam, view, now, still = false) {
-    if (!sway) return;
+  // frame: 0 to 3 swaying, or null for still trees.
+  const woodFrame = (i, frame) => cached(`w${i}:${frame}`, TREE_BOX, (g, m) => {
+    const f = map.feature[i];
+    drawTrees(g, m, m, HEX_ART, map.featureIds[f], featureColour[f], i, frame);
+  });
+  // A mountain or hill in front of a wood, redrawn over the wood's tree tops (as in the chunks).
+  const frontProp = (i) => cached(`p${i}`, PROP_BOX, (g, m) => {
+    const t = map.terrain[i];
+    if (mountain[t]) drawMountain(g, m, m, terrainColour[t], snow, i);
+    else drawHillMounds(g, m, m, terrainColour[t], i);
+  });
+
+  const improvementProp = (i) => cached(`i${i}:${map.improvement[i]}`, PROP_BOX, (g, m) => drawImprovementArt(g, m, m, map.improvementIds[map.improvement[i]], improvementColours));
+
+  /** Draw every wood in view, swaying where a gust blows (in sight only), still otherwise. */
+  function drawWoods(ctx, cam, view, now, still = false, fog = null) {
     const rowH = HEX_ART * ART_SCALE * 1.5;
     const colW = D * ART_SCALE;
     const r0 = Math.max(0, Math.floor(view.y / rowH) - 1);
-    const r1 = Math.min(map.height - 1, Math.ceil((view.y + view.h) / rowH) + 1);
+    const r1 = Math.min(map.height - 1, Math.ceil((view.y + view.h) / rowH) + 2);
     const c0 = Math.max(0, Math.floor(view.x / colW) - 1);
     const c1 = Math.min(map.width - 1, Math.ceil((view.x + view.w) / colW) + 1);
-    const frame = still ? 0 : Math.floor(now / 320) % 4;
     const k = ART_SCALE * cam.zoom;
+    const put = (img, p, box) => ctx.drawImage(img, Math.round(((p.x - box / 2) * ART_SCALE - cam.x) * cam.zoom), Math.round(((p.y - box / 2) * ART_SCALE - cam.y) * cam.zoom), Math.ceil(box * k), Math.ceil(box * k));
     ctx.imageSmoothingEnabled = false;
     for (let r = r0; r <= r1; r += 1) {
       for (let c = c0; c <= c1; c += 1) {
         const i = r * map.width + c;
-        const f = map.feature[i];
-        if (!(f >= 0 && ['forest', 'jungle'].includes(map.featureIds[f]))) continue;
-        const p = artCentre(map, i);
-        const img = woodFrame(i, frame);
-        ctx.drawImage(img, Math.round(((p.x - TREE_BOX / 2) * ART_SCALE - cam.x) * cam.zoom), Math.round(((p.y - TREE_BOX / 2) * ART_SCALE - cam.y) * cam.zoom), Math.ceil(TREE_BOX * k), Math.ceil(TREE_BOX * k));
+        const t = map.terrain[i];
+        if (t < 0) continue;
+        if (isWood(i)) {
+          const blowing = !still && (!fog || fog[i] === 2) && gustLevel(i, GUST.wood, now) > 0.15;
+          put(woodFrame(i, blowing ? Math.floor(now / 320) % 4 : null), artCentre(map, i), TREE_BOX);
+          // An improvement on a wood (a lumber camp) stays on top of its trees, as in the chunks.
+          if (map.improvement?.[i] >= 0) put(improvementProp(i), artCentre(map, i), PROP_BOX);
+        } else if ((mountain[t] || map.hills[i]) && r > 0) {
+          // Tree tops of the rows behind reach down over this prop: draw it again on top.
+          let behind = false;
+          for (let dr = 1; dr <= 2 && !behind; dr += 1) {
+            for (let dc = -1; dc <= 1 && !behind; dc += 1) {
+              const rr = r - dr;
+              const cc = c + dc;
+              if (rr >= 0 && cc >= 0 && cc < map.width) behind = isWood(rr * map.width + cc);
+            }
+          }
+          if (behind) put(frontProp(i), artCentre(map, i), PROP_BOX);
+        }
       }
     }
   }
@@ -412,8 +466,8 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
         if (water[t]) { scatter(i, p, AMBIENT.water, 0); continue; }
         const ground = tid(t);
         const f = fid(map.feature[i]);
-        // (Woods and grassland are being reworked: swaying trees and a finer grass shimmer.)
-        if (f === 'forest' || f === 'jungle') { /* none for now */ } else if (ground === 'desert') {
+        // (Woods sway in drawWoods.)
+        if (f === 'forest' || f === 'jungle') { /* swaying instead */ } else if (ground === 'desert') {
           // Heat rising: now and then a short wisp of pale air lifts off the sand and fades.
           const cycle = Math.floor(now / AMBIENT.desert.every);
           const rand = fxRandom(i * 7 + 2, cycle);
@@ -428,20 +482,23 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
               dot(x0 + Math.sin(phase * Math.PI * 2 + k) * 0.8, y0 - rise, 1, 1, `rgba(${cr}, ${cg}, ${cb}, ${(alpha * (1 - k * 0.25)).toFixed(2)})`);
             }
           }
-        } else if (sway && (ground === 'grassland' || ground === 'plains')) {
-          // Grass shimmer (preview): a few blade tips in the tile's own shades catch the light.
-          const base = terrainColour[t];
-          const tones = [shade(base, 0.16), shade(base, 0.08), shade(base, -0.1), shade(base, 0.22)];
-          const rand = fxRandom(i, 31);
-          for (let k = 0; k < 9; k += 1) {
-            const bx = p.x + (rand() - 0.5) * HEX_ART * 1.3;
-            const by = p.y + (rand() - 0.5) * HEX_ART * 1.1;
-            const seed = rand();
-            const tone = tones[Math.floor(rand() * tones.length)];
-            const on = preview === 'preview-a'
-              ? Math.sin(now / 900 + seed * Math.PI * 2) > 0.82
-              : Math.sin(now / 1100 - bx / 9 + seed * 1.6) > 0.72;
-            if (on) dot(bx, by, 1, 1, tone);
+        } else if (isGrass(i)) {
+          // Wind over grass: while a gust blows, blade tips in the tile's own shades catch the
+          // light in a soft wave rolling across, fading in and out with the gust.
+          const level = gustLevel(i, GUST.grass, now);
+          if (level > 0.05) {
+            const base = terrainColour[t];
+            const tones = [shade(base, 0.16), shade(base, 0.08), shade(base, -0.1), shade(base, 0.22)];
+            const rand = fxRandom(i, 31);
+            ctx.globalAlpha = Math.min(1, level * 1.4);
+            for (let k = 0; k < 9; k += 1) {
+              const bx = p.x + (rand() - 0.5) * HEX_ART * 1.3;
+              const by = p.y + (rand() - 0.5) * HEX_ART * 1.1;
+              const seed = rand();
+              const tone = tones[Math.floor(rand() * tones.length)];
+              if (Math.sin(now / 1100 - bx / 9 + seed * 1.6) > 0.72) dot(bx, by, 1, 1, tone);
+            }
+            ctx.globalAlpha = 1;
           }
         } else if (ground === 'snow') scatter(i, p, AMBIENT.snow, 3);
         else if (ground === 'tundra') scatter(i, p, AMBIENT.tundra, 4);
@@ -575,6 +632,8 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
   /** Swap in newer map data (more of it explored) and redraw only the chunks those tiles touch. */
   function update(newMap, changed) {
     map = newMap;
+    // Woods cut or planted, improvements built: their live frames are drawn afresh.
+    if (changed.length) propFrames.clear();
     for (const i of changed) {
       const r = Math.floor(i / map.width);
       const c = i - r * map.width;

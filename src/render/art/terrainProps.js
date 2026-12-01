@@ -88,7 +88,7 @@ const CONIFER = [1, 3, 3, 5, 5, 7];
 const BROADLEAF = [3, 5, 5, 5, 3];
 const JUNGLE = [3, 5, 7, 7, 5];
 
-// Ambient preview (trees swaying): the lean of a tree's crown in each of 4 frames.
+// Wind (trees swaying in a gust): the lean of a tree's crown in each of 4 frames.
 const LEAN = [0, 1, 0, -1];
 
 function tree(ctx, x, y, shape, colour, lean = 0) {
@@ -115,7 +115,7 @@ function tree(ctx, x, y, shape, colour, lean = 0) {
 
 /** Forest or jungle: trees on a jittered grid across the hex, back rows first, some reaching above it. */
 /**
- * A wood's trees. frame (0 to 3, or null for still trees): the ambient preview's sway, each tree
+ * A wood's trees. frame (0 to 3, or null for still trees): the sway in a gust, each tree
  * a step out of time with its neighbours so a gust seems to pass through.
  */
 export function drawTrees(ctx, cx, cy, size, featureId, colour, tile, frame = null) {

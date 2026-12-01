@@ -21,9 +21,6 @@ import { neighbourCache } from '../sim/index.js';
 import { createSpriteSheet } from './art/spriteSheet.js';
 
 export function createMapView(host, { map, ruleset, fog = null, units = [], colours = {}, civs = {}, sheets: descriptors = {}, world: firstWorld = null }) {
-  // Ambient preview (?ambient=preview-a or preview-b in the address): swaying woods and a grass
-  // shimmer, to be judged before they replace the live effects.
-  const AMBIENT_PREVIEW = new URLSearchParams(host.ownerDocument?.defaultView?.location?.search ?? '').get('ambient');
   const doc = host.ownerDocument;
   const win = doc.defaultView;
   const canvas = doc.createElement('canvas');
@@ -62,7 +59,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     hover: null,
     path: null,
     pathFrom: null,
-    terrain: createTerrainLayer(doc, map, ruleset, registry, ruleset.worlds?.[firstWorld]?.art ?? null, { preview: AMBIENT_PREVIEW }),
+    terrain: createTerrainLayer(doc, map, ruleset, registry, ruleset.worlds?.[firstWorld]?.art ?? null),
     atWar: new Set(),
     cityExtras: {},
     ambient: true,
@@ -154,8 +151,8 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     const strategic = cam.zoom < STRATEGIC;
     view.strategic = strategic;
     view.terrain.draw(ctx, cam, visible, strategic);
-    // Ambient preview: woods drawn live so they can sway (still with reduced motion).
-    if (!strategic) view.terrain.drawWoods?.(ctx, cam, visible, t0, !ambient());
+    // Woods are drawn live so gusts can sway them (always still with reduced motion).
+    if (!strategic) view.terrain.drawWoods(ctx, cam, visible, t0, !ambient(), view.fog);
     if (ambient()) view.terrain.drawSparkle(ctx, cam, visible, view.fog, t0);
     // The fog of war, dithered at its edges like the terrain (G9; it was hex polygons).
     view.terrain.drawFog(ctx, cam, visible, view.fog);
@@ -603,7 +600,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
       const kept = terrainByWorld.get(key);
       view.map = newMap;
       world = worldSize(newMap);
-      view.terrain = kept?.terrain ?? createTerrainLayer(doc, newMap, ruleset, registry, ruleset.worlds?.[key]?.art ?? null, { preview: AMBIENT_PREVIEW });
+      view.terrain = kept?.terrain ?? createTerrainLayer(doc, newMap, ruleset, registry, ruleset.worlds?.[key]?.art ?? null);
       if (kept) {
         // Redraw what was explored, built or paved there while you were away.
         const changed = [];

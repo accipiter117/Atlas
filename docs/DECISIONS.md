@@ -762,3 +762,7 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Seeded by tile and time** (fxRandom), drawn only on hexes in sight, and off with reduced motion
   or the ambient setting, exactly like the original water sparkle.
 
+## Wind in gusts (Dec 2026)
+
+- **Woods and grass move only in gusts.** Matthew chose preview B for grass and swaying trees for woods, but not constantly or everywhere. A gust seeds on one tile (about 1 in 17 to 20 per few-second cycle) and always takes 1 or 2 adjacent matching tiles with it; a tile with no matching neighbour never gusts. Grassland and plains are one family; forest and jungle are another, independent of grass.
+- **Woods are drawn live, not baked into the terrain chunks**, from small cached frames per wood (still, or one of 4 sway frames), back rows first. Mountains and hills within two rows in front of a wood, and improvements on woods, are redrawn over them so the layering matches the old baked chunks. The cache is cleared when tiles change.

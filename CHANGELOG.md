@@ -1,5 +1,14 @@
 # Changelog
 
+## Wind in the woods and grass
+
+What you can see (a live game, with motion allowed):
+- **Gusts**: now and then a little gust picks a tile and 1 or 2 matching neighbours and blows for a few seconds, then dies away. Most of the map is still at any moment, so nothing flickers constantly.
+- **Woods and jungle sway**: in a gust each tree's crown leans left and right over 4 frames, neighbouring trees a step out of time, as wind passes through. Woods gust only with other woods.
+- **Grassland and plains shimmer**: in a gust, tiny blade tips in the tile's own greens and straws catch the light in a soft wave (preview B), fading in and out with the gust. Grassland and plains gust together as one; a lone tile with no matching neighbour never gusts.
+- Trees no longer draw over a mountain or hill just in front of them, and a lumber camp stays on top of its wood.
+- As before: only on hexes in sight, cosmetic only, and fully still with reduced motion.
+
 ## Ambient sparkle: tuned after playing
 
 - **Sea and lakes**: glints every 0.5 seconds (0.4 was too busy).
