@@ -1,5 +1,10 @@
 # Changelog
 
+## Wind sweeps across, and lone woods sway too
+
+- **Any wood or grass tile can catch a gust**, even one on its own with no matching neighbour (a single wood in open country now sways).
+- **The wind travels**: where there are matching neighbours, the gust passes on to 1 or 2 of them on the downwind (eastern) side, each starting a moment later, so it sweeps across rather than stirring a patch all at once.
+
 ## Wind: a tad more often
 
 - Gusts in woods and grass now start about half as often again (each wood tile 9% per 3.2 s cycle, was 6%; grass 8% per 4 s, was 5%). Still a small patch at a time, still never constant.

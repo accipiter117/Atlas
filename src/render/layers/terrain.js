@@ -331,21 +331,31 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
     wood: { every: 3200, chance: 0.09, salt: 41, member: isWood },
     grass: { every: 4000, chance: 0.08, salt: 43, member: isGrass },
   };
-  /** How strongly a gust is blowing on tile i now (0 still, up to 1). */
+  // A gust's strength over its cycle (x from 0 to 1): it rises and falls over the first
+  // GUST_SPAN, leaving room for the tiles it passes on to, a step later each.
+  const GUST_SPAN = 0.7;
+  const GUST_LAG = 0.14;
+  const envelope = (x) => (x > 0 && x < GUST_SPAN ? Math.sin((Math.PI * x) / GUST_SPAN) : 0);
+  // Downwind first: the wind blows from the west, so a gust passes on to its eastern neighbours.
+  const downwind = (s, gust) => {
+    return nbs[s].filter((j) => j >= 0 && gust.member(j)).sort((a, b) => artCentre(map, b).x - artCentre(map, a).x || a - b);
+  };
+  /**
+   * How strongly a gust is blowing on tile i now (0 still, up to 1). Any tile can start a gust,
+   * on its own if it has no matching neighbour; one that has them passes the gust on to 1 or 2
+   * of them downwind, each a moment later, so the wind seems to sweep across.
+   */
   function gustLevel(i, gust, now) {
     let best = 0;
     const consider = (s) => {
       const u = now / gust.every + fxRandom(s, gust.salt)();
       const rand = fxRandom(s * 13 + gust.salt, Math.floor(u));
       if (rand() > gust.chance) return;
-      // Always at least one matching neighbour: a lone tile never gusts on its own.
-      const mates = nbs[s].filter((j) => j >= 0 && gust.member(j));
-      if (!mates.length) return;
-      const n = Math.min(mates.length, rand() < 0.5 ? 1 : 2);
-      const start = Math.floor(rand() * mates.length);
-      let caught = s === i;
-      for (let k = 0; k < n && !caught; k += 1) caught = mates[(start + k) % mates.length] === i;
-      if (caught) best = Math.max(best, Math.sin(Math.PI * (u % 1)));
+      const phase = u % 1;
+      if (s === i) { best = Math.max(best, envelope(phase)); return; }
+      const mates = downwind(s, gust).slice(0, rand() < 0.5 ? 1 : 2);
+      const k = mates.indexOf(i);
+      if (k >= 0) best = Math.max(best, envelope(phase - GUST_LAG * (k + 1)));
     };
     consider(i);
     for (const j of nbs[i]) if (j >= 0 && gust.member(j)) consider(j);
