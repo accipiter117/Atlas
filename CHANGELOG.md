@@ -1,5 +1,13 @@
 # Changelog
 
+## Ambient sparkle: tuned after playing
+
+- **Sea and lakes**: glints every 0.5 seconds (0.4 was too busy).
+- **Rivers**: fewer, smaller and slower glints.
+- **Desert**: no more streaks; now and then a small wisp of hot air rises off the sand and fades, less often.
+- **Snow and tundra**: unchanged.
+- **Grassland and woods**: their effects are switched off while a finer grass shimmer and swaying trees are worked out with previews.
+
 ## Ambient sparkle on more of the map
 
 What you can see (a live game, with motion allowed):
