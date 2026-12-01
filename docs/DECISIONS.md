@@ -754,3 +754,11 @@ Matthew wanted to send units through the fog, not only to explored hexes.
   before the D6 visuals. D6's smaller props stay; the D8 commit (5f97eda) was reverted whole, so its
   tools, tests and screenshots can be restored from history if a lighter pass is wanted later.
 
+## Ambient sparkle on more of the map (Dec 2026)
+- **One recipe per kind of ground** (AMBIENT in src/render/layers/terrain.js): how often it
+  changes, how many hexes catch it, colour and size. The sea and lakes refresh every 0.4 s
+  (Matthew's ask); land effects run a little slower and sparser so the map does not fizz.
+- **The grass is a wave, not random pixels**, so it reads as wind; rivers move along their edges.
+- **Seeded by tile and time** (fxRandom), drawn only on hexes in sight, and off with reduced motion
+  or the ambient setting, exactly like the original water sparkle.
+

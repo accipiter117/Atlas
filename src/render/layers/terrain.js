@@ -321,9 +321,27 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
   }
 
   /**
-   * Water sparkle (cosmetic, only when motion is allowed): a few bright pixels on the
-   * water in view that come and go with time. `now` in ms.
+   * Ambient sparkle (cosmetic, only when motion is allowed): small pixels that come and go so
+   * the map feels alive. Each kind of ground has its own recipe (AMBIENT): sun glints on the sea
+   * and lakes, glints drifting along rivers, heat shimmer on desert, glitter on snow and tundra,
+   * a wind ripple rolling across grassland and plains, and leaves flickering in woods. All the
+   * randomness is fxRandom seeded by the tile and a time bucket, so nothing here touches the game.
+   * `now` in ms.
    */
+  const AMBIENT = {
+    water: { every: 400, chance: 0.3, colour: 'rgba(255, 255, 255, 0.75)', w: 2, h: 1 },
+    river: { every: 1400, colour: 'rgba(255, 255, 255, 0.95)' },
+    desert: { every: 500, chance: 0.25, colour: 'rgba(255, 246, 214, 0.85)', w: 3, h: 1 },
+    snow: { every: 450, chance: 0.28, colour: 'rgba(255, 255, 255, 0.9)', w: 1, h: 1 },
+    tundra: { every: 600, chance: 0.1, colour: 'rgba(240, 248, 255, 0.7)', w: 1, h: 1 },
+    grass: { every: 90, period: 11, colour: 'rgba(232, 246, 168, 0.75)' },
+    trees: { every: 450, chance: 0.35, colours: ['rgba(206, 238, 124, 0.95)', 'rgba(176, 222, 96, 0.9)'], w: 2, h: 1 },
+  };
+  const tid = (t) => map.terrainIds[t];
+  const fid = (f) => (f >= 0 ? map.featureIds[f] : null);
+  // River edges: direction d of a hex points at its neighbour (0 east, then anticlockwise in 60s).
+  const DIR_ANGLE = [0, -60, -120, 180, 120, 60].map((a) => (a * Math.PI) / 180);
+
   function drawSparkle(ctx, cam, view, fog, now) {
     const rowH = HEX_ART * ART_SCALE * 1.5;
     const colW = D * ART_SCALE;
@@ -331,20 +349,53 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
     const r1 = Math.min(map.height - 1, Math.ceil((view.y + view.h) / rowH) + 1);
     const c0 = Math.max(0, Math.floor(view.x / colW) - 1);
     const c1 = Math.min(map.width - 1, Math.ceil((view.x + view.w) / colW) + 1);
-    const bucket = Math.floor(now / 600);
     const px = Math.max(1, Math.round(ART_SCALE * cam.zoom));
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+    const dot = (ax, ay, w, h, colour) => {
+      ctx.fillStyle = colour;
+      ctx.fillRect(Math.round((ax * ART_SCALE - cam.x) * cam.zoom), Math.round((ay * ART_SCALE - cam.y) * cam.zoom), px * w, px * h);
+    };
+    // A scattered glint: in some time buckets, at a random spot of the hex.
+    const scatter = (i, p, recipe, salt) => {
+      const rand = fxRandom(i * 7 + salt, Math.floor(now / recipe.every));
+      if (rand() > recipe.chance) return;
+      const colour = recipe.colours ? recipe.colours[Math.floor(rand() * recipe.colours.length)] : recipe.colour;
+      dot(p.x + (rand() - 0.5) * HEX_ART, p.y + (rand() - 0.5) * HEX_ART, recipe.w ?? 1, recipe.h ?? 1, colour);
+    };
     for (let r = r0; r <= r1; r += 1) {
       for (let c = c0; c <= c1; c += 1) {
         const i = r * map.width + c;
         const t = map.terrain[i];
-        if (t < 0 || !water[t] || (fog && fog[i] !== 2)) continue;
-        const rand = fxRandom(i, bucket);
-        if (rand() > 0.3) continue;
+        if (t < 0 || (fog && fog[i] !== 2)) continue;
         const p = artCentre(map, i);
-        const x = (p.x + (rand() - 0.5) * HEX_ART) * ART_SCALE;
-        const y = (p.y + (rand() - 0.5) * HEX_ART) * ART_SCALE;
-        ctx.fillRect(Math.round((x - cam.x) * cam.zoom), Math.round((y - cam.y) * cam.zoom), px * 2, px);
+        if (water[t]) { scatter(i, p, AMBIENT.water, 0); continue; }
+        const ground = tid(t);
+        const f = fid(map.feature[i]);
+        if (f === 'forest' || f === 'jungle') scatter(i, p, AMBIENT.trees, 1);
+        else if (ground === 'desert') scatter(i, p, AMBIENT.desert, 2);
+        else if (ground === 'snow') scatter(i, p, AMBIENT.snow, 3);
+        else if (ground === 'tundra') scatter(i, p, AMBIENT.tundra, 4);
+        else if ((ground === 'grassland' || ground === 'plains') && !map.hills?.[i]) {
+          // A wind ripple: a band of lighter blades that rolls slowly across the map from the west.
+          const wave = ((p.x / D - now / (AMBIENT.grass.every * AMBIENT.grass.period)) % AMBIENT.grass.period + AMBIENT.grass.period) % AMBIENT.grass.period;
+          if (wave < 1.2) {
+            const rand = fxRandom(i, 9);
+            for (let k = 0; k < 6; k += 1) dot(p.x + (rand() - 0.5) * HEX_ART * 1.2, p.y + (rand() - 0.5) * HEX_ART, 1, 2, AMBIENT.grass.colour);
+          }
+        }
+        // Rivers: a glint drifting along each river edge of the hex.
+        const bits = map.river?.[i] ?? 0;
+        if (bits) {
+          // Each edge is stored on both its hexes; draw it from one side only (directions 0 to 2).
+          for (let d = 0; d < 3; d += 1) {
+            if (!(bits & (1 << d))) continue;
+            const phase = ((now / AMBIENT.river.every + fxRandom(i, d)()) % 1);
+            const a = DIR_ANGLE[d];
+            const mx = p.x + Math.cos(a) * (D / 2);
+            const my = p.y + Math.sin(a) * (D / 2);
+            const along = (phase - 0.5) * HEX_ART * 0.9;
+            dot(mx - Math.sin(a) * along, my + Math.cos(a) * along, 2, 1, AMBIENT.river.colour);
+          }
+        }
       }
     }
   }

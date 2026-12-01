@@ -1,5 +1,17 @@
 # Changelog
 
+## Ambient sparkle on more of the map
+
+What you can see (a live game, with motion allowed):
+- **The sea and lakes sparkle faster**: a fresh set of sun glints every 0.4 seconds (was 0.6).
+- **Rivers**: small glints drift along every river edge, so rivers look as if they flow.
+- **Desert**: a pale heat shimmer comes and goes on the sand.
+- **Snow and tundra**: a faint white glitter (more on snow).
+- **Grassland and plains**: a band of lighter blades rolls slowly across the map from the west, like wind through grass.
+- **Woods and jungle**: odd leaves catch the light in the canopy.
+- All of it only plays on hexes you can see right now, is cosmetic (it never changes the game), and stops entirely when your device asks for reduced motion, like the sea sparkle always has.
+- Tests: test/smoke/ambient.spec.js.
+
 ## Districts D8 reverted
 
 - The D8 art pass (city-sized district scenes on their own ground, badges, units moved to the hex's lower corners) was rolled back at Matthew's request: in a current game the larger scenes dominated their city centres (an Aqueduct towering over Roma). Districts are drawn as in D6 again.
