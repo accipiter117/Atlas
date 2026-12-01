@@ -1,16 +1,17 @@
 {
   "id": "unit.helghast_heavy.isa",
-  "src": "assets/sprites/killzone-war/helghast_heavy.isa.png",
+  "src": "assets/sprites/killzone-war/trooper.isa.png",
   "frame": {
-    "w": 112,
-    "h": 90
+    "w": 80,
+    "h": 100
   },
   "anchor": {
     "x": 40,
-    "y": 84
+    "y": 98
   },
   "layout": "grid",
-  "mapScale": 0.5,
+  "mapScale": 0.4,
+  "smooth": true,
   "fps": 6,
   "anims": {
     "idle": {
@@ -42,18 +43,18 @@
       "frames": 2
     },
     "die": {
-      "row": 6,
+      "row": 7,
       "frames": 3
     }
   },
   "portrait": {
     "row": 0,
     "col": 0,
-    "x": 18,
-    "y": 4,
-    "w": 40,
-    "h": 40
+    "x": 22,
+    "y": 1,
+    "w": 38,
+    "h": 38
   },
-  "credits": "Original pixel art drawn in code in the Killzone: Front Line project (github.com/accipiter117/Killzone, src/render/pixel-troopers.js and tanks.js, commit 21dcd10), by the owner of Atlas.",
+  "credits": "Original pixel art by the owner of Atlas from the Killzone: Front Line project (https://github.com/accipiter117/Killzone, assets/sprites/isa-rifle@2.png, commit 21dcd10), laid out for Atlas by tools/gen/kz-troopers.mjs.",
   "layers": []
 }

@@ -253,6 +253,7 @@ export function drawCityArt(doc, { tier, style, walls: hasWalls, colour, seed })
   ][Math.max(0, Math.min(3, tier - 1))];
   const chimneys = [];
   let flag = { x: 20, y: 18 };
+  let built = 0;
   for (const [x, base, w, h] of plots) {
     if (!w) {
       const top = landmark(p, x, base, s, tier, rand);
@@ -263,6 +264,14 @@ export function drawCityArt(doc, { tier, style, walls: hasWalls, colour, seed })
     const hh = h + (rand() < 0.4 ? 1 : 0);
     building(p, x, base, ww, hh, s, rand);
     if (!s.bunker && !s.yurt && rand() < 0.45) { p.rect(x + ww - 2, base - hh - 3, 1, 2, shade(s.wall, -0.3)); chimneys.push({ x: x + ww - 2, y: base - hh - 4 }); }
+    // Bunkers: an exhaust stack on every other block (no dice, so the rest of the town is
+    // unchanged), so a working base smokes like a working town.
+    if (s.bunker && built % 2 === 0) {
+      p.rect(x + ww - 3, base - hh - 5, 2, 4, '#3a3c3e');
+      p.rect(x + ww - 3, base - hh - 5, 2, 1, '#6a6d70');
+      chimneys.push({ x: x + ww - 2, y: base - hh - 6 });
+    }
+    built += 1;
   }
   if (tier === 1) flag = { x: 18, y: 20 };
   if (hasWalls) walls(p, s, 'front');
@@ -270,5 +279,7 @@ export function drawCityArt(doc, { tier, style, walls: hasWalls, colour, seed })
   p.rect(flag.x, flag.y - 7, 1, 7, '#2a1d12');
   p.rect(flag.x + 1, flag.y - 7, 5, 3, colour);
   p.rect(flag.x + 1, flag.y - 7, 5, 1, shade(colour, 0.15));
-  return { canvas: c, chimneys: chimneys.map((ch) => ({ x: ch.x, y: ch.y + TOP })), flag: { x: flag.x, y: flag.y + TOP } };
+  // Bunker exhaust is heavier than a hearth's smoke: bigger, darker puffs that climb higher.
+  const plume = s.bunker ? { colour: '#8f8c88', alpha: 0.85, rise: 8, grow: 3, drift: 7, puffs: 4, every: 2200 } : { colour: '#d8d2c6', alpha: 0.45, rise: 9, grow: 2, drift: 3 };
+  return { canvas: c, chimneys: chimneys.map((ch) => ({ x: ch.x, y: ch.y + TOP })), flag: { x: flag.x, y: flag.y + TOP }, plume };
 }

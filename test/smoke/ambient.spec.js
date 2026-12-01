@@ -17,19 +17,23 @@ async function start(page) {
   await page.waitForTimeout(300);
 }
 
-/** How many pixel channels of the map canvas differ between two moments 1.1 s apart (two sea cycles). */
-async function changed(page) {
-  const grab = () => page.evaluate(() => {
+/**
+ * How many pixel channels of the map canvas differ between two moments `wait` ms apart (1.1 s
+ * is two sea cycles). Compared inside the page: copying millions of numbers out of the browser
+ * was slow enough to time out on a busy machine.
+ */
+async function changed(page, wait = 1100) {
+  const before = await page.evaluate(() => window.__atlasGame.fingerprint());
+  const n = await page.evaluate(async (ms) => {
     const c = document.querySelector('#game-map canvas');
     const g = c.getContext('2d');
-    return Array.from(g.getImageData(0, 0, c.width, c.height).data.filter((_, k) => k % 4 !== 3));
-  });
-  const before = await page.evaluate(() => window.__atlasGame.fingerprint());
-  const a = await grab();
-  await page.waitForTimeout(1100);
-  const b = await grab();
-  let n = 0;
-  for (let k = 0; k < a.length; k += 1) if (a[k] !== b[k]) n += 1;
+    const a = g.getImageData(0, 0, c.width, c.height).data;
+    await new Promise((r) => setTimeout(r, ms));
+    const b = g.getImageData(0, 0, c.width, c.height).data;
+    let d = 0;
+    for (let k = 0; k < a.length; k += 1) if (k % 4 !== 3 && a[k] !== b[k]) d += 1;
+    return d;
+  }, wait);
   const after = await page.evaluate(() => window.__atlasGame.fingerprint());
   return { n, same: before === after };
 }
@@ -48,6 +52,9 @@ test('with reduced motion nothing twinkles', async ({ browser }, info) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1366, height: 768 } });
   const page = await ctx.newPage();
   await start(page);
+  // Let the map settle first: under a busy full run, sprites and terrain chunks can still be
+  // loading for a while, which changes pixels for reasons that have nothing to do with motion.
+  for (let k = 0; k < 10 && (await changed(page, 400)).n > 0; k += 1);
   const r = await changed(page);
   expect(r.n).toBe(0);
   await ctx.close();

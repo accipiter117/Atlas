@@ -116,13 +116,15 @@ export function drawCities(ctx, map, cam, cities, colourOf, selectedCity, religi
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(look.canvas, x, y, Math.round(CITY_W * k), Math.round(CITY_H * k));
       if (smoke && extras[c.id]?.producing) {
+        const pl = look.plume ?? { colour: '#d8d2c6', alpha: 0.45, rise: 9, grow: 2, drift: 3 };
         for (const ch of look.chimneys.slice(0, 3)) {
-          for (let n = 0; n < 3; n += 1) {
-            const t = ((now / 1400 + n / 3 + (ch.x % 5) / 5) % 1);
-            ctx.globalAlpha = 0.45 * (1 - t);
-            ctx.fillStyle = '#d8d2c6';
-            const r = (1 + t * 2) * k;
-            ctx.fillRect(Math.round(x + (ch.x + t * 3) * k - r / 2), Math.round(y + (ch.y - t * 9) * k - r / 2), Math.ceil(r), Math.ceil(r));
+          const puffs = pl.puffs ?? 3;
+          for (let n = 0; n < puffs; n += 1) {
+            const t = ((now / (pl.every ?? 1400) + n / puffs + (ch.x % 5) / 5) % 1);
+            ctx.globalAlpha = pl.alpha * (1 - t);
+            ctx.fillStyle = pl.colour;
+            const r = (1 + t * pl.grow) * k;
+            ctx.fillRect(Math.round(x + (ch.x + t * pl.drift) * k - r / 2), Math.round(y + (ch.y - t * pl.rise) * k - r / 2), Math.ceil(r), Math.ceil(r));
           }
         }
         ctx.globalAlpha = 1;

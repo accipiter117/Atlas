@@ -235,6 +235,8 @@ async function main() {
       }
       // Killzone: every unit, once per side, as a trooper or a tank.
       for (const [id, spec] of Object.entries(r.killzone ?? {})) {
+        // Infantry comes from the RTS game's own soldier sheets: tools/gen/kz-troopers.mjs.
+        if (spec.role) continue;
         for (const [civ, side] of Object.entries(r.sides)) {
           const out = await page.evaluate((s) => window.unitArt.composeKillzone(s), { ...spec, side });
           const fw = out.frame.w;

@@ -1,5 +1,13 @@
 # Changelog
 
+## Killzone: RTS soldiers, smoking bases, live map
+
+What you can try (a new or loaded Extrasolar War game):
+- **Troops now match the Killzone RTS game.** Every Helghast and ISA infantry unit (riflemen, assault troopers, engineers, snipers, militia and the rest) is drawn with the RTS game's own soldier for its side, as the RTS game does for every squad: idle, running, aiming and firing, hit and falling. The unit panel's portrait uses it too. Tanks, walkers and other vehicles are unchanged.
+- **Bases smoke while they work.** Bunkers have exhaust stacks, and a base that is building something puffs dark exhaust that drifts east on the wind, like towns' chimney smoke in the main game.
+- **The map is as alive as the main game's.** Every Killzone world uses Atlas's terrain underneath its own tint, so the sea and lake glints, river glints, desert heat haze, snow and tundra glitter, grass gusts and swaying woods all play on Vekta, Helghan, the moons, stations and Kerberos.
+- Screenshots: docs/shots/KZ-art/.
+
 ## Wind sweeps across, and lone woods sway too
 
 - **Any wood or grass tile can catch a gust**, even one on its own with no matching neighbour (a single wood in open country now sways).
