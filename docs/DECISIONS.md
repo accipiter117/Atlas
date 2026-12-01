@@ -748,3 +748,9 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Built in Chromium like the other unit art** (tools/gen/kz-portraits.mjs), so no new tools are
   needed; the RTS checkout goes to the git-ignored .cache folder.
 
+## Districts D8 reverted (Dec 2026)
+- Matthew found the D8 scenes too large: clearly visible, but dominating the city centre beside
+  them. His first impression that districts were hard to see likely came from an old save drawn
+  before the D6 visuals. D6's smaller props stay; the D8 commit (5f97eda) was reverted whole, so its
+  tools, tests and screenshots can be restored from history if a lighter pass is wanted later.
+

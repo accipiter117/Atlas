@@ -1,5 +1,9 @@
 # Changelog
 
+## Districts D8 reverted
+
+- The D8 art pass (city-sized district scenes on their own ground, badges, units moved to the hex's lower corners) was rolled back at Matthew's request: in a current game the larger scenes dominated their city centres (an Aqueduct towering over Roma). Districts are drawn as in D6 again.
+
 ## Killzone: portraits for every leader from the RTS game's sprites
 
 What you can try (a new or loaded Extrasolar War game, then Diplomacy):
