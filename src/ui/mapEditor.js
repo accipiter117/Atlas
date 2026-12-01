@@ -15,7 +15,7 @@ import { MAP_CODE_PREFIX, tileValues, setTileValues, edgeKey, toggleRiver, start
 
 const TOOLS = [
   ['terrain', 'Terrain'], ['hills', 'Hills'], ['feature', 'Feature'], ['resource', 'Resource'], ['river', 'River edge'],
-  ['region', 'Region'], ['label', 'Region label'], ['start', 'Start marker'], ['city', 'City marker'], ['erase', 'Remove marker'],
+  ['region', 'Region'], ['label', 'Region label'], ['start', 'Start marker'], ['city', 'City marker'], ['site', 'Site marker'], ['erase', 'Remove marker'],
 ];
 
 /**
@@ -103,14 +103,15 @@ export function openMapEditor(doc, host, panelHost, { ruleset, presetId, loadJso
       ctx.textAlign = 'left';
       for (const m of edits.markers) {
         const p = view.tileToScreen(m.row * map.width + m.col);
-        ctx.fillStyle = m.kind === 'start' ? '#e8c44a' : '#e05a3a';
+        ctx.fillStyle = { start: '#e8c44a', site: '#5fc8e8', landing: '#b8321f' }[m.kind] ?? '#e05a3a';
         ctx.strokeStyle = '#111';
         ctx.lineWidth = 2;
         ctx.beginPath();
         if (m.kind === 'start') ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); else ctx.rect(p.x - 6, p.y - 6, 12, 12);
         ctx.fill();
         ctx.stroke();
-        const label = m.kind === 'start' ? `Start: ${m.civ || 'any'}` : `${m.name || 'City'}${m.owner ? ` (${m.owner})` : ''}`;
+        // K11: sites (an oil rig, a reactor) and the landing marker of an invasion scenario.
+        const label = m.kind === 'start' ? `Start: ${m.civ || 'any'}` : m.kind === 'site' ? `${m.name || name('sites', m.site)} (site)` : m.kind === 'landing' ? 'Landing' : `${m.name || 'City'}${m.owner ? ` (${m.owner})` : ''}`;
         ctx.strokeStyle = 'rgba(0, 0, 0, 0.8)';
         ctx.lineWidth = 3;
         ctx.strokeText(label, p.x + 10, p.y + 4);
@@ -139,6 +140,7 @@ export function openMapEditor(doc, host, panelHost, { ruleset, presetId, loadJso
     <label class="field">City name <input data-ed="city-name" type="text" size="12" placeholder="Carthago"></label>
     <label class="field">City owner <input data-ed="city-owner" type="text" size="10" placeholder="carthage"></label>
     <label class="field">City size <input data-ed="city-size" type="number" min="1" max="20" value="3"></label>
+    ${Object.keys(ruleset.sites ?? {}).length ? `<label class="field">Site <select data-ed="site">${options(Object.keys(ruleset.sites).map((id) => [id, name('sites', id)]))}</select></label>` : ''}
     <label class="field">Brush <select data-ed="brush"><option value="0">1 hex</option><option value="1">7 hexes</option><option value="2">19 hexes</option></select></label>
     <label class="toggle"><input type="checkbox" data-ed="drag" checked> Drag paints (hold Space to pan)</label>
     <fieldset class="ed-show"><legend>Show</legend>
@@ -228,12 +230,13 @@ export function openMapEditor(doc, host, panelHost, { ruleset, presetId, loadJso
     if (t < 0) return;
     const col = t % map.width;
     const row = Math.floor(t / map.width);
-    if (['start', 'city', 'erase', 'label'].includes(tool)) {
+    if (['start', 'city', 'site', 'erase', 'label'].includes(tool)) {
       if (!first) return;
-      if ((tool === 'start' || tool === 'city') && ruleset.terrain[tileValues(map, t).t]?.water) { status('Start and city markers go on land.'); return; }
+      if ((tool === 'start' || tool === 'city' || tool === 'site') && ruleset.terrain[tileValues(map, t).t]?.water) { status('Start, city and site markers go on land (an offshore rig needs a hex of land painted first).'); return; }
       const before = { markers: edits.markers.map((m) => ({ ...m })), labels: { ...(map.regionLabels ?? {}) }, regions: JSON.parse(JSON.stringify(edits.regions)) };
       if (tool === 'start') edits.markers.push({ kind: 'start', col, row, ...($('[data-ed="civ"]').value.trim() ? { civ: $('[data-ed="civ"]').value.trim() } : {}) });
       if (tool === 'city') edits.markers.push({ kind: 'city', col, row, name: $('[data-ed="city-name"]').value.trim() || 'City', ...($('[data-ed="city-owner"]').value.trim() ? { owner: $('[data-ed="city-owner"]').value.trim() } : {}), size: Number($('[data-ed="city-size"]').value) || 3 });
+      if (tool === 'site') edits.markers.push({ kind: 'site', col, row, site: $('[data-ed="site"]')?.value ?? '', name: $('[data-ed="city-name"]').value.trim() || undefined });
       if (tool === 'erase') edits.markers = edits.markers.filter((m) => m.col !== col || m.row !== row);
       if (tool === 'label') {
         const id = $('[data-ed="region"]').value;

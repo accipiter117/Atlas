@@ -1,13 +1,13 @@
 // K8: the reference screen. Every unit, ship, building and war work with what it costs, what it
-// needs, its numbers and what it does, so a player can compare before building. It opens from
-// Help and from the "?" beside each item in a base's build list (click or tap; nothing is
-// hover-only), and can open straight at one entry.
+// needs, its numbers and what it does (K11: and every world's ground, in a war of worlds), so a
+// player can compare before building. It opens from Help and from the "?" beside each item in a
+// base's build list (click or tap; nothing is hover-only), and can open straight at one entry.
 //
 // It only reads the ruleset (and the view for your side); it changes nothing in the game.
 
 import { el } from '../hud/shared.js';
 
-const TABS = ['units', 'ships', 'districts', 'buildings', 'works'];
+const TABS = ['units', 'ships', 'districts', 'buildings', 'works', 'worlds'];
 
 export function createReference(g) {
   let tab = 'units';
@@ -86,6 +86,38 @@ export function createReference(g) {
       .map((i) => entry('improvement', i.id, say(i.nameKey, i.id), null, [tt('ref.turns', { n: i.turns ?? 1 })], needs(i.requires), say(i.descriptionKey)));
   }
 
+  // K11: every world of a war: what its ground is like, its own rules, then each kind of ground on
+  // it with its yields, movement, defence and any hazard (all read from the data).
+  function terrainStats(t) {
+    const out = [];
+    const ys = Object.entries(t.yields ?? {}).filter(([, n]) => n).map(([y, n]) => `${n} ${say(`tooltip.yield.${y}`, y)}`);
+    out.push(ys.length ? ys.join(', ') : tt('ref.noYield'));
+    if (t.impassable) out.push(tt('ref.impassable'));
+    else out.push(tt('ref.moveCost', { n: t.moveCost ?? 1 }));
+    if (t.defence) out.push(tt('ref.defence', { n: t.defence > 0 ? `+${t.defence}` : String(t.defence) }));
+    if (t.hazard) out.push(tt(t.hazard.chance ? 'ref.hazardChance' : 'ref.hazard', { n: t.hazard.damage, chance: t.hazard.chance ?? 100 }));
+    if (t.noVehicles) out.push(tt('ref.noVehicles'));
+    if (t.blocksShips) out.push(tt('ref.blocksShips'));
+    if (t.noCity) out.push(tt('ref.noBase'));
+    return out;
+  }
+  function worldRows() {
+    const out = [];
+    for (const w of Object.values(g.ruleset.worlds ?? {}).sort((a, b) => a.order - b.order)) {
+      const p = g.ruleset.mapPresets?.[w.map?.preset];
+      const count = new Map();
+      for (const row of p?.rows ?? []) for (const ch of row) { const id = p.legend[ch]?.terrain; if (id) count.set(id, (count.get(id) ?? 0) + 1); }
+      out.push(el(g.doc, 'article', { class: 'ref-entry ref-world', id: `ref-world-${w.id}`, dataset: { ref: `world:${w.id}` } },
+        el(g.doc, 'header', {}, el(g.doc, 'h3', {}, say(w.nameKey, w.id))),
+        el(g.doc, 'p', {}, say(`world.${w.id}.terrain`, say(w.descriptionKey))),
+        el(g.doc, 'ul', { class: 'ref-terrain' }, ...[...count].sort((a, b) => b[1] - a[1]).map(([id]) => {
+          const t = g.ruleset.terrain[id];
+          return el(g.doc, 'li', {}, el(g.doc, 'strong', {}, say(t?.nameKey, id)), ': ', terrainStats(t ?? {}).join(' · '), t?.descriptionKey ? el(g.doc, 'span', { class: 'muted small' }, ` ${say(t.descriptionKey)}`) : null);
+        }))));
+    }
+    return out;
+  }
+
   function entry(kind, id, name, cost, stats, need, text, side) {
     return el(g.doc, 'article', { class: 'ref-entry', id: `ref-${kind}-${id}`, dataset: { ref: `${kind}:${id}` } },
       el(g.doc, 'header', {}, el(g.doc, 'h3', {}, name),
@@ -101,13 +133,14 @@ export function createReference(g) {
     if (tab === 'ships') return unitRows(true);
     if (tab === 'buildings') return buildingRows();
     if (tab === 'districts') return districtRows();
+    if (tab === 'worlds') return worldRows();
     return workRows();
   }
 
   function render(focus = null) {
     const body = g.panel.querySelector('[data-field="panel-body"]');
     const hasShips = Object.values(g.ruleset.units).some((u) => u.domain === 'space');
-    const tabs = TABS.filter((t) => (t !== 'ships' || hasShips) && (t !== 'districts' || Object.keys(g.ruleset.districts ?? {}).length > 1));
+    const tabs = TABS.filter((t) => (t !== 'ships' || hasShips) && (t !== 'districts' || Object.keys(g.ruleset.districts ?? {}).length > 1) && (t !== 'worlds' || Object.keys(g.ruleset.worlds ?? {}).length > 1));
     body.replaceChildren(
       el(g.doc, 'div', { class: 'tree-head' },
         el(g.doc, 'h2', {}, tt('ref.title')),

@@ -1008,6 +1008,10 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .ref-entry { border: 1px solid var(--brass); border-radius: var(--radius); padding: 10px 12px; background: var(--paper); }
 .ref-entry.ref-focus { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
 .ref-entry header { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+/* K11: the briefing's worlds, and a world's ground in the Reference, one a line. */
+.brief-worlds { margin: 8px 0; }
+.brief-worlds summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.ref-terrain { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .ref-entry h3 { margin: 0; font-size: 16px; }
 .ref-cost { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ref-entry p { margin: 6px 0 0; }

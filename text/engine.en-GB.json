@@ -1354,6 +1354,17 @@
     "news.warhead": "{faction} detonated a petrusite warhead on {world}: the region is irradiated wasteland now.",
     "starmap.pickHex.warhead": "Choose a hex: its whole region becomes irradiated wasteland. Every faction will think less of you, and your side loses war support.",
     "game.refused.noWarhead": "You have no warhead ready.",
-    "game.refused.ownHome": "Not on your own side's home world."
+    "game.refused.ownHome": "Not on your own side's home world.",
+    "ref.tab.worlds": "Worlds",
+    "ref.noYield": "No yield",
+    "ref.impassable": "Nothing can enter",
+    "ref.moveCost": "{n} to enter",
+    "ref.defence": "{n} defence",
+    "ref.hazard": "Hazard: {n} damage a turn to anyone here",
+    "ref.hazardChance": "Hazard: {n} damage, {chance}% of turns",
+    "ref.noVehicles": "No vehicles",
+    "ref.blocksShips": "No ships",
+    "ref.noBase": "No base can stand here",
+    "brief.worlds": "The worlds and their ground"
   }
 }

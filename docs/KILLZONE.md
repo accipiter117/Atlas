@@ -408,6 +408,17 @@ Killzone Extrasolar War, phase K7. Read docs/KILLZONE.md section 7.3 and docs/OV
 Draw, through the art registry: pixel planets, moons, stations and ships for the star map; a terrain set per world (Vekta greens, Helghan ash and rust with storm effects, grey lunar craters, station decks); every war infrastructure item; and every unit and ship as layout code sprites adapted from the Killzone repo's pixel troopers and vehicles. Build the fleet panel, landing planner, war council and war support and glory screens in the overhaul's style. Add the star map and every world to npm run shots, look at the results, fix what reads badly, and commit them to docs/shots/K7/. Then follow the Definition of done in CLAUDE.md.
 ```
 
+### K11: Worlds with character
+
+**Progress.** K11 is done (see CHANGELOG.md and the K11 entries in docs/DECISIONS.md and
+docs/AI_TUNING.md). The war has its own terrain set (tools/gen/killzone_war_terrain.py) with
+hazards as data (burster plants, blizzards, sea ice, thin air, vacuum, decks too narrow for
+vehicles, urban defence), the petrusite warhead from 5.4, and new maps: Vekta and Helghan as
+56x36 planets from the map generator's planet recipe (tools/gen/earth/planet.mjs), the moons,
+Kerberos and the stations from their own recipes, with bases, sites and regions placed as map
+editor overrides (maps/earth/kw_*.overrides.json). Regenerate a world with
+`node tools/gen/earth-map.mjs --map kw_helghan`, then `python3 tools/gen/killzone-war.py`.
+
 ## 9. Risks and open questions
 
 The biggest risk is K1: making every system world-aware touches most of the engine. That's why it comes first, on its own, with fixture replays proving the other rulesets are unchanged.

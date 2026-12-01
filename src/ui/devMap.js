@@ -19,18 +19,24 @@ export async function startMapViewer(doc, { loadModSources, loadJson = async () 
   const earth = available['earth-maps'] ? loadRuleset({ available, selection: ['base-ancient', 'earth-maps'], engineVersion: ENGINE_VERSION }) : null;
   const earthMaps = Object.values(earth?.ruleset?.mapPresets ?? {}).filter((p) => p.kind === 'world');
   for (const p of earthMaps) $('#map-source').append(new Option(`${earth.ruleset.text[p.nameKey] ?? p.id} (editor)`, p.id));
+  // K11: the Extrasolar War's invented worlds (built by the planet recipes) open in the editor too;
+  // their edits are the same overrides files (maps/earth/kw_*.overrides.json).
+  const war = available['killzone-war'] ? loadRuleset({ available, selection: ['base-ancient', 'killzone-war'], engineVersion: ENGINE_VERSION }) : null;
+  const warMaps = Object.values(war?.ruleset?.worlds ?? {}).map((w) => w.map?.preset).filter(Boolean);
+  for (const id of warMaps) $('#map-source').append(new Option(`${war.ruleset.text[war.ruleset.mapPresets[id]?.nameKey] ?? id} (Killzone, editor)`, id));
   let editor = null;
   function openEditor(id) {
+    const rs = warMaps.includes(id) ? war.ruleset : earth.ruleset;
     view?.destroy();
     view = null;
     editor?.destroy();
     $('#editor-panel').hidden = false;
     doc.body.classList.add('editing');
-    editor = openMapEditor(doc, $('#map-host'), $('#editor-panel'), { ruleset: earth.ruleset, presetId: id, loadJson, storage: doc.defaultView.localStorage, win: doc.defaultView });
+    editor = openMapEditor(doc, $('#map-host'), $('#editor-panel'), { ruleset: rs, presetId: id, loadJson, storage: doc.defaultView.localStorage, win: doc.defaultView });
     const m = editor.map;
     $('[data-field="hash"]').textContent = hashValue({ terrain: m.terrain, hills: m.hills, river: m.river });
-    $('[data-field="info"]').textContent = `${m.width}x${m.height}, ${m.rivers.length} rivers, ${(m.regionIds ?? []).length} regions (real-world map: ${id})`;
-    doc.defaultView.__atlasDev = { map: m, view: editor.view, ruleset: earth.ruleset, editor };
+    $('[data-field="info"]').textContent = `${m.width}x${m.height}, ${m.rivers.length} rivers, ${(m.regionIds ?? []).length} regions (${warMaps.includes(id) ? 'Killzone world' : 'real-world map'}: ${id})`;
+    doc.defaultView.__atlasDev = { map: m, view: editor.view, ruleset: rs, editor };
   }
   $('#map-source').addEventListener('change', (e) => {
     if (e.target.value) { openEditor(e.target.value); return; }
@@ -83,5 +89,5 @@ export async function startMapViewer(doc, { loadModSources, loadJson = async () 
   $('#map-seed').addEventListener('keydown', (e) => { if (e.key === 'Enter') regenerate(); });
   $('#show-grid').addEventListener('change', (e) => view?.setGrid(e.target.checked));
   $('#show-starts').addEventListener('change', (e) => view?.setMarkers(e.target.checked ? doc.defaultView.__atlasDev.map.starts : []));
-  if (params.get('map') && earthMaps.some((p) => p.id === params.get('map'))) { $('#map-source').value = params.get('map'); openEditor(params.get('map')); } else regenerate();
+  if (params.get('map') && (earthMaps.some((p) => p.id === params.get('map')) || warMaps.includes(params.get('map')))) { $('#map-source').value = params.get('map'); openEditor(params.get('map')); } else regenerate();
 }

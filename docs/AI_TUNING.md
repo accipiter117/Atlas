@@ -611,3 +611,24 @@ Plan targets: adjacency at least +2 is met. No city at its cap for over 30 turns
   faction shipping its own army, besieged bases weakening and the war won by holding 7 of
   10 bases, the balance is close (41% / 59%) but every game still ends on time: a base falls
   around turn 100, and a side needs two of them held together for ten turns.
+
+### K11 sanity run: the Extrasolar War on its new worlds (5 games, seeds 1000 to 1004)
+
+`node tools/sim.mjs --war --mods base-ancient,killzone-war --speed standard --games 5 --seeds 1000-1004`,
+against the same seeds on the rules just before K11.
+
+| | Before K11 | After K11 |
+| --- | --- | --- |
+| Errors | 0 | 0 |
+| Side wins (0 to 1) | 4 to 1 | 4 to 1 |
+| Victory types | territory 1, time 4 | time 5 |
+| Average length | 103 turns | 120 turns |
+| Landings per game | 22 | 26 |
+| Home world invaded | 2 of 5 | 0 of 5 |
+| Slowest AI round | 633 ms | 1,152 ms |
+
+No errors and the same side split. The home worlds are now whole planets (56 by 36 instead of 36
+by 24) with their bases further apart, so landings rise but invasions that take a home base fall
+and every game reaches the time limit. AI rounds are slower with the bigger maps but stay near a
+second at worst. No AI tuning was done; the invasion rate is the thing to watch in play.
+

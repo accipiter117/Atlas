@@ -60,6 +60,8 @@ Maps are generated from public-domain world data in Claude Code's cloud, so noth
 
 **TSL starts and historical cities.** The editor places a start marker per civ for TSL theatres, and for historical setups a city marker with owner, name, size and buildings. These live in the theatre's data, not the map, so one map (Europe, say) can serve several theatres with different starts.
 
+**Invented worlds (K11).** The same generator also builds worlds that are not on Earth, from a recipe instead of Natural Earth (tools/gen/earth/planet.mjs): `planet` (latitude bands from pole to equator, oceans, island chains, one main continent, ice caps, noise), `moon`, `belt` and `station`. They take editor overrides in the same shape, and the editor opens them (the Extrasolar War's eight worlds).
+
 **The map editor** (on the developer page, laptop browser):
 
 - Brushes for terrain, hills, features, rivers on hex edges, resources and regions.

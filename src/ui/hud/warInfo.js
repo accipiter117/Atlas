@@ -55,6 +55,12 @@ export function briefingCard(g) {
     wins.length
       ? el(g.doc, 'ul', { class: 'brief-wins' }, ...wins.map((v) => el(g.doc, 'li', {}, el(g.doc, 'strong', {}, g.ruleset.text[v.nameKey] ?? v.id), ': ', g.ruleset.text[v.descriptionKey] ?? '')))
       : el(g.doc, 'p', { class: 'warn' }, tt('brief.noWins')),
+    // K11: what each world's ground is like (the Reference has every terrain's numbers).
+    Object.keys(g.ruleset.worlds ?? {}).some((w) => g.ruleset.text[`world.${w}.terrain`])
+      ? el(g.doc, 'details', { class: 'brief-worlds' }, el(g.doc, 'summary', {}, tt('brief.worlds')),
+        el(g.doc, 'ul', { class: 'brief-list' }, ...Object.values(g.ruleset.worlds).sort((a, b) => a.order - b.order).filter((w) => g.ruleset.text[`world.${w.id}.terrain`])
+          .map((w) => el(g.doc, 'li', {}, el(g.doc, 'span', {}, el(g.doc, 'strong', {}, g.worldName(w.id)), `: ${g.ruleset.text[`world.${w.id}.terrain`]}`)))))
+      : null,
     el(g.doc, 'h3', {}, tt('brief.howTitle')),
     el(g.doc, 'ol', { class: 'brief-how' }, ...['brief.how1', 'brief.how2', 'brief.how3', 'brief.how4'].map((k) => el(g.doc, 'li', {}, tt(k)))));
 }

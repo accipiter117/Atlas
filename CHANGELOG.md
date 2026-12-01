@@ -1,5 +1,16 @@
 # Changelog
 
+## Killzone K11: worlds with character
+
+What you can try (a new Extrasolar War game; a war saved before this carries on, on its old maps):
+- **Every world has ground of its own.** Helghan: ice caps, frozen shores, sea ice and iceberg seas, ash plains, rust deserts, the alien Kaznan jungle on the equator, Pyrrhus's urban sprawl, industrial ground and scrapyards. Vekta: farmland, forests, highlands, a jungle and swamp belt, beaches, city sprawl and polar ice. The moons: regolith, craters, ice fields, mine terraces and canyons. Kerberos: rock and glowing petrusite seams in the void, joined by debris bridges. The stations: hangar decks, corridors, quarters, cargo holds, maintenance shafts, hull breaches and the reactor core.
+- **Vekta and Helghan are whole planets** (56 by 36), with poles, seas, island chains and an equatorial belt. Helghan has Pyrrhus, the Kaznan Jungle, Providence Bay (the Navy's base), the Stahl Arms grounds, the Tharsis refinery, and the Akmir and Nilfrost oil rigs out at sea (take them from orbit). The moons, Kerberos and the stations have new, more varied layouts.
+- **The ground matters.** Burster plants in the Kaznan jungle explode under troops (10 damage, about one turn in three). Blizzards blow over the polar ice (one turn in three on Helghan, one in four on Vekta): sight -1, a move less, 5 frostbite. Sea ice stops ships. Urban sprawl gives +3 defence. Morrow's thin air: the ISA fight at -2 and heal 10 less. A hull breach drains 15 a turn. On a station, vehicles fit only on the hangar decks.
+- **The petrusite warhead** (a late Helghast project, once): a cruiser holding a world's orbit drops it on a hex and that whole region becomes irradiated wasteland. Never on your own home world; it costs 20 war support and every faction's good opinion.
+- **Region names** show at strategic zoom on every planet and moon. The briefing has a "The worlds and their ground" section, and the Reference a Worlds tab with every terrain's yields, movement, defence and hazards.
+- The map editor (developer page) opens every Killzone world, with a new Site marker.
+- Screenshots: docs/shots/K11/.
+
 ## Killzone: RTS soldiers, smoking bases, live map
 
 What you can try (a new or loaded Extrasolar War game):
