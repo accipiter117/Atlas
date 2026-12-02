@@ -1,5 +1,5 @@
 // Sprite Forge (forge/): the standalone sprite builder, in a real browser.
-// Opens on the Woodland set, draws and undoes, animates, previews, and exports:
+// Opens the Woodland set (a first visit starts in Build mode with the medieval army), draws and undoes, animates, previews, and exports:
 // downloads, then a dry run, a test write and a commit to a stand-in GitHub that
 // records every request (no real token or network). Touch runs use taps only.
 
@@ -31,6 +31,11 @@ test('Sprite Forge: draw, animate, preview and export', async ({ page }, info) =
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await expect(page).toHaveTitle('Sprite Forge');
+  // A first visit lands in Build mode on the medieval army; open Woodland and go to Draw.
+  await expect(page.getByRole('tab', { name: 'Build' })).toHaveAttribute('aria-selected', 'true');
+  await press(page.getByRole('button', { name: 'Open Woodland', exact: true }));
+  await press(page.locator('dialog .primary', { hasText: 'Open' }).last());
+  await expect(page.getByRole('tab', { name: 'Draw', exact: true })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('button', { name: /Cat \(Marquise\)/ })).toBeVisible();
   for (const name of ['Bird (Eyrie)', 'Raccoon (Vagabond)', 'Woodlander (Alliance)']) await expect(page.getByRole('button', { name: new RegExp(name.replace(/[()]/g, '\\$&')) })).toBeVisible();
 

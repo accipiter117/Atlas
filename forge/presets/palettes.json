@@ -10,6 +10,14 @@
     {"id":"leather","name":"Leather and wood","prefer":"~abcd","base":"#7a5230"},
     {"id":"accent","name":"Accent (trim, badges)","prefer":"efghi","base":"#e0b040"}
   ],
+  "skins": [
+    {"id":"fair","name":"Fair","base":"#f0c8a0"},
+    {"id":"light","name":"Light","base":"#d9a070"},
+    {"id":"olive","name":"Olive","base":"#c08a58"},
+    {"id":"tan","name":"Tan","base":"#a8703f"},
+    {"id":"brown","name":"Brown","base":"#7a4a2a"},
+    {"id":"deep","name":"Deep brown","base":"#553220"}
+  ],
   "factions": [
     {"id":"red","name":"Red","roles":{"clothA":"#b0302a","clothB":"#d8c08a","metal":"#9aa2ac","leather":"#7a5230","accent":"#e0b040"}},
     {"id":"blue","name":"Blue","roles":{"clothA":"#3164b0","clothB":"#dcdcd0","metal":"#a6aeb8","leather":"#6b4a2e","accent":"#e8c050"}},

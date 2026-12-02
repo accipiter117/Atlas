@@ -1,17 +1,97 @@
 {
   "format": "sprite-forge-index/1",
   "templates": [
-    {"id":"small-beast","name":"Small beast warrior","file":"templates/small-beast.json","size":{"w":20,"h":24}},
-    {"id":"human-infantry","name":"Human infantry","file":"templates/human-infantry.json","size":{"w":24,"h":32}},
-    {"id":"heavy","name":"Heavy or armoured","file":"templates/heavy.json","size":{"w":28,"h":34}},
-    {"id":"quadruped","name":"Four-legged beast","file":"templates/quadruped.json","size":{"w":32,"h":24}},
-    {"id":"monster","name":"Large monster","file":"templates/monster.json","size":{"w":40,"h":40}},
-    {"id":"rider","name":"Mounted rider","file":"templates/rider.json","size":{"w":40,"h":36}},
-    {"id":"vehicle","name":"Small vehicle or tank","file":"templates/vehicle.json","size":{"w":40,"h":28}},
-    {"id":"boat","name":"Boat","file":"templates/boat.json","size":{"w":48,"h":28}}
+    {
+      "id": "small-beast",
+      "name": "Small beast warrior",
+      "file": "templates/small-beast.json",
+      "size": {
+        "w": 20,
+        "h": 24
+      }
+    },
+    {
+      "id": "human-infantry",
+      "name": "Human infantry",
+      "file": "templates/human-infantry.json",
+      "size": {
+        "w": 24,
+        "h": 32
+      }
+    },
+    {
+      "id": "heavy",
+      "name": "Heavy or armoured",
+      "file": "templates/heavy.json",
+      "size": {
+        "w": 28,
+        "h": 34
+      }
+    },
+    {
+      "id": "quadruped",
+      "name": "Four-legged beast",
+      "file": "templates/quadruped.json",
+      "size": {
+        "w": 32,
+        "h": 24
+      }
+    },
+    {
+      "id": "monster",
+      "name": "Large monster",
+      "file": "templates/monster.json",
+      "size": {
+        "w": 40,
+        "h": 40
+      }
+    },
+    {
+      "id": "rider",
+      "name": "Mounted rider",
+      "file": "templates/rider.json",
+      "size": {
+        "w": 40,
+        "h": 36
+      }
+    },
+    {
+      "id": "vehicle",
+      "name": "Small vehicle or tank",
+      "file": "templates/vehicle.json",
+      "size": {
+        "w": 40,
+        "h": 28
+      }
+    },
+    {
+      "id": "boat",
+      "name": "Boat",
+      "file": "templates/boat.json",
+      "size": {
+        "w": 48,
+        "h": 28
+      }
+    }
   ],
   "palettes": "palettes.json",
   "packs": [
-    {"id":"woodland","title":"Woodland","file":"packs/woodland.json","template":"small-beast","text":"The cat, bird, raccoon and woodlander from Woodland, as parts.","licence":"Original art by the owner of Atlas, MIT"}
+    {
+      "id": "medieval",
+      "title": "Medieval",
+      "file": "packs/medieval.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "Foot soldiers built from parts: 6 faces, 5 hair styles, 7 helmets and hats, 8 bodies and armour, 5 leg sets, 4 capes and packs, 5 shields and 5 weapons.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "woodland",
+      "title": "Woodland",
+      "file": "packs/woodland.json",
+      "template": "small-beast",
+      "text": "The cat, bird, raccoon and woodlander from Woodland, as parts.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    }
   ]
 }

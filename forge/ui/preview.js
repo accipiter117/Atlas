@@ -29,7 +29,7 @@ function build(game, zoom) {
   const { cw, ch } = frameSize(S.project);
   game.textContent = ''; zoom.textContent = ''; cells = [];
   for (const a of ANIMS) {
-    const pick = () => { S.mode = 'animate'; S.anim = a; S.frame = 0; emit('view'); };
+    const pick = () => { if (S.mode !== 'build') S.mode = 'animate'; S.anim = a; S.frame = 0; emit('view'); };
     const gc = h('canvas', { width: cw * small, height: ch * small });
     const zc = h('canvas', { width: cw * big, height: ch * big });
     game.append(h('button.pv', { onclick: pick, title: `Edit ${NAMES[a]}` }, gc, h('span', {}, NAMES[a])));

@@ -1,0 +1,64 @@
+// Sprite Forge Build mode: someone new lands on the medieval army and builds a soldier
+// from parts (helmet, weapon, colours), adds a second soldier, and rolls a surprise one.
+// Screenshots for docs/shots/forge/.
+
+import { test, expect } from '@playwright/test';
+
+test('Sprite Forge Build mode: a soldier from parts, army colours and a new soldier', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop-1366', 'the laptop layout');
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const project = () => page.evaluate(() => JSON.parse(localStorage.getItem('sprite-forge.project') || 'null'));
+  const unitOf = async () => { const p = await project(); const v = await page.evaluate(() => JSON.parse(localStorage.getItem('sprite-forge.view') || '{}')); return p?.units[v.unitId] || { parts: {}, strike: {} }; };
+  const hideToast = () => page.evaluate(() => { const t = document.getElementById('toast'); if (t) { t.style.transition = 'none'; t.className = ''; } });
+
+  await page.goto('/forge/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+
+  // A first visit opens Build on the medieval army.
+  await expect(page.getByRole('tab', { name: 'Build' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('.slot-tab')).toHaveCount(8);
+  await expect(page.locator('.part-grid .part').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: /Knight/ })).toBeVisible();
+  await hideToast();
+  await page.screenshot({ path: `test-results/forge-build-start-${info.project.name}.png` });
+
+  // Helmet: the great helm; weapon: the axe (its attack becomes an axe chop).
+  await page.locator('[data-slot="helmet"]').click();
+  await page.locator('[data-part="helm-great"]').click();
+  await expect.poll(async () => (await unitOf()).parts.helmet).toBe('helm-great');
+  await page.locator('[data-slot="weapon"]').click();
+  await page.locator('[data-part="weapon-axe"]').click();
+  await expect.poll(async () => (await unitOf()).strike.kind).toBe('axe');
+  // Optional slots can be emptied; required ones cannot.
+  await page.locator('[data-slot="shield"]').click();
+  await expect(page.locator('[data-part="none"]')).toHaveCount(1);
+  await page.locator('[data-part="none"]').click();
+  await expect.poll(async () => (await unitOf()).parts.shield).toBeUndefined();
+  await page.locator('[data-slot="torso"]').click();
+  await expect(page.locator('[data-part="none"]')).toHaveCount(0);
+
+  // Army colours and skin.
+  await page.locator('[data-faction="blue"]').click();
+  await expect.poll(async () => { const p = await project(); return p?.palette[p?.roles.clothA.letters[2]]; }).toBe('#3164b0');
+  await page.locator('[data-skin="tan"]').click();
+  await expect.poll(async () => { const p = await project(); return p?.palette[p?.roles.skin.letters[2]]; }).toBe('#a8703f');
+  await hideToast();
+  await page.screenshot({ path: `test-results/forge-build-blue-${info.project.name}.png` });
+
+  // Add a soldier (a copy to vary), then roll a surprise one.
+  await expect.poll(project).not.toBeNull();
+  const before = Object.keys((await project()).units).length;
+  await page.locator('[data-action="new-soldier"]').click();
+  await expect.poll(async () => Object.keys((await project()).units).length).toBe(before + 1);
+  await page.locator('[data-action="surprise"]').click();
+  const u = await unitOf();
+  for (const req of ['head', 'torso', 'legs', 'weapon']) expect(u.parts[req]).toBeTruthy();
+
+  // Draw mode still works on a built soldier.
+  await page.getByRole('tab', { name: 'Draw', exact: true }).click();
+  await expect(page.locator('canvas.editor')).toBeVisible();
+  expect(errors).toEqual([]);
+});

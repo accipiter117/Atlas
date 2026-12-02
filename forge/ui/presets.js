@@ -108,6 +108,7 @@ export async function openPacks() {
           if (!(await confirmBox(`Open ${pack.title}`, `Replace the open set with ${pack.title}: ${Object.keys(pack.units).length} units built from ${Object.keys(pack.parts).length} parts? You can undo this.`, 'Open'))) return;
           d.close();
           loadProject(projectFromPack(pack, tpl), { keepUndo: true });
+          S.mode = entry.build ? 'build' : (S.mode === 'build' ? 'draw' : S.mode); emit('view');
           toast(`Opened ${pack.title}. ${packCredits(pack)[0] || ''}`);
         } catch (err) { toast(err.message, 'bad'); }
       } }, `Open ${entry.title}`))));

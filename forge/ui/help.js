@@ -5,6 +5,11 @@ import { h, dialog } from './dom.js';
 import { tokenSteps } from './exporter.js';
 
 const SECTIONS = [
+  ['Quick start: Build', [
+    'Build is the easy way in. Pick a part for each piece of kit (face, hair, helmet, armour, legs, cape, shield, weapon) from pictures of your soldier wearing it, then the army colours and skin. The preview on the right animates as you go: idle, walk, attack and hurt come ready made.',
+    'Surprise me rolls a random soldier; Add a soldier copies this one so you can make a variant (an officer with a cape, a spearman instead of a swordsman). Every soldier in the set shares the army colours. Export when you are happy.',
+    'Draw and Animate are for fine-tuning by hand. If you change a part afterwards, that soldier is redrawn from its parts, so do your hand drawing last (or undo).',
+  ]],
   ['The idea in one line', [
     'You draw a few flat layers once, then bring them to life with pose recipes: move a layer a pixel, swing a weapon to an angle, blink. Animation matters more than detail every time.',
   ]],

@@ -815,3 +815,14 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **forge/sets/woodland.json is gone**: the Woodland pack is now the source of the Woodland set, and the pixel test builds from it.
 - **The small beast template uses Woodland's own timelines and speeds**; the other humanoid templates scale them, and the quadruped, vehicle and boat have animations of their own.
 - **Engine fix:** a unit with empty legs no longer breaks a bobbing pose (blank template sets hit this). Woodland pixels are unchanged.
+
+## Sprite Forge: Build mode first (Dec 2026)
+- **A starter slice of Phases 2 and 3**, at Matthew's request after finding the Forge too complicated: one template (human infantry), one pack (medieval, 45 parts) and a simple Build screen, rather than the whole parts library first. Later chats widen the library (more templates and setting packs) and add Phase 3's locks, seeds and army maker.
+- **Build is the front door.** A first visit opens the medieval army in Build mode; anyone with a saved set opens where they left it. Woodland stays one click away (Open Woodland, or Packs).
+- **A soldier remembers its parts** (unit.parts, by slot), so swapping one part rebuilds only that soldier. The engine ignores the field, so exports and the game are unaffected. Hand drawing after a swap is lost on the next swap; the help and the Build screen say so, and undo covers it.
+- **Parts can carry settings**: a weapon part sets the strike kind, colours and attack timeline. Build settings come first, then each part's on top. Woodland parts carry none, so the Woodland pixel test is unchanged.
+- **Thumbnails show your soldier wearing each part**, not the part alone, so the choice is about how the whole soldier will look.
+- **Army colours are per set**, not per soldier: a set is one army. Two armies are two sets (or Palette swap a unit by hand).
+- **New engine attack kinds, axe and mace**, drawn procedurally like the sword and spear. Existing kinds draw exactly as before.
+- **The palette roles were written into the pack** (pack.roles plus their letters in pack.palette), so projects from a pack get faction and skin recolouring with no extra step.
+- **tools/gen/forge-medieval.mjs draws the pack** from readable stand-in letters, and tools/gen/forge-sheet.mjs renders a pack to a PNG contact sheet for checking art by eye.

@@ -18,14 +18,14 @@ test('Sprite Forge presets: templates, palette roles, factions, Lospec and packs
   await page.goto('/forge/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await expect(page.getByRole('button', { name: /Cat \(Marquise\)/ })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Build' })).toBeVisible();
 
   // New set: eight templates; human infantry in the blue palette.
   await page.getByRole('button', { name: 'New set' }).click();
   await expect(page.locator('.cards .card')).toHaveCount(8);
   await expect(page.locator('.factions .faction')).toHaveCount(12);
-  await page.locator('[data-template="human-infantry"]').click();
-  await page.locator('[data-faction="blue"]').click();
+  await page.locator('dialog [data-template="human-infantry"]').click();
+  await page.locator('dialog [data-faction="blue"]').click();
   await page.screenshot({ path: `test-results/forge-new-set-${info.project.name}.png` });
   await page.locator('[data-action="start-template"]').click();
   await expect.poll(async () => (await project())?.template).toBe('human-infantry');
@@ -67,8 +67,8 @@ test('Sprite Forge presets: templates, palette roles, factions, Lospec and packs
   await expect(page.locator('[data-pack="woodland"]')).toContainText('Woodland');
   await hideToast();
   await page.screenshot({ path: `test-results/forge-packs-${info.project.name}.png` });
-  await page.getByRole('button', { name: 'Open Woodland', exact: true }).last().click();
-  await page.locator('dialog .primary', { hasText: 'Open' }).last().click();
+  await page.locator('[data-pack="woodland"] button').click();
+  await page.getByRole('dialog', { name: 'Open Woodland' }).getByRole('button', { name: 'Open', exact: true }).click();
   await expect.poll(async () => (await project())?.pack).toBe('woodland');
   p = await project();
   expect(Object.keys(p.units)).toEqual(['marquise', 'eyrie', 'vagabond', 'alliance']);

@@ -77,6 +77,29 @@ function spear(c, hx, hy, deg, pennant, col) {
   outlined(c, ray(end[0], end[1], deg, 3).slice(1), col.tip, col.point);
   if (pennant) { const [px, py] = front[front.length - 2]; put(c, px, py - 1, col.pennant); put(c, px - 1, py - 1, col.pennant); put(c, px - 1, py - 2, col.pennant); }
 }
+function axe(c, hx, hy, deg, col) {
+  const shaft = ray(hx, hy, deg, 9);
+  outlined(c, ray(hx, hy, deg + 180, 2).slice(1).reverse().concat(shaft), col.shaft);
+  // The head: a wedge out to one side of the top of the haft, the cutting edge lightest.
+  const a = (deg * Math.PI) / 180; const nx = Math.cos(a + Math.PI / 2); const ny = Math.sin(a + Math.PI / 2);
+  const pts = [];
+  for (let back = 0; back < 3; back++) {
+    const [sx, sy] = shaft[shaft.length - 1 - back];
+    for (let out = 1; out <= 3 - (back === 2 ? 1 : 0); out++) pts.push([Math.round(sx + nx * out), Math.round(sy + ny * out)]);
+  }
+  for (const [x, y] of pts) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(c, x + dx, y + dy, c.outline, true);
+  pts.forEach(([x, y], i) => put(c, x, y, i % 3 === 2 ? col.edge : col.blade));
+}
+function mace(c, hx, hy, deg, col) {
+  const shaft = ray(hx, hy, deg, 8);
+  outlined(c, ray(hx, hy, deg + 180, 2).slice(1).reverse().concat(shaft), col.grip);
+  const [ex, ey] = shaft[shaft.length - 1];
+  const a = (deg * Math.PI) / 180; const cx = ex + Math.cos(a) * 1.5; const cy = ey + Math.sin(a) * 1.5;
+  const head = [];
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) head.push([Math.round(cx) + dx, Math.round(cy) + dy]);
+  for (const [x, y] of head) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(c, x + dx, y + dy, c.outline, true);
+  head.forEach(([x, y], i) => put(c, x, y, i === 0 ? col.edge : col.blade));
+}
 // Swoosh: a faint arc of light pixels along the path the weapon tip just travelled.
 function smearArc(c, hx, hy, from, to, r) {
   for (let d = Math.min(from, to); d <= Math.max(from, to); d += 6) {
@@ -98,7 +121,10 @@ function drawStrike(c, u, pose) {
   const [hx, hy] = strikeHand(u, pose);
   if (st.smear) smearArc(c, hx, hy, st.smear[0], st.smear[1], 12);
   if (st.lines) for (let k = 0; k < 3; k++) for (let i = 0; i < st.lines; i++) put(c, hx - 4 - i - k * 2, hy - 2 + k * 2, 'w', true);
-  if (s.kind === 'spear') spear(c, hx, hy, st.deg, !!s.pennant, col); else sword(c, hx, hy, st.deg, col);
+  if (s.kind === 'spear') spear(c, hx, hy, st.deg, !!s.pennant, col);
+  else if (s.kind === 'axe') axe(c, hx, hy, st.deg, col);
+  else if (s.kind === 'mace') mace(c, hx, hy, st.deg, col);
+  else sword(c, hx, hy, st.deg, col);
   for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) put(c, hx + dx - 1, hy + dy - 1, dx + dy === 0 ? c.outline : skin);
   put(c, hx, hy, skin);
   if (st.spark) {

@@ -12,6 +12,7 @@ import { openExport, loadEngineText, projectText } from './ui/exporter.js';
 import { openHelp } from './ui/help.js';
 import { normalise } from './core/project.js';
 import { openNewSet, openPacks, woodlandProject } from './ui/presets.js';
+import { buildPanel, preloadBuild, firstSet } from './ui/build.js';
 import { projectFromModule } from './core/generate.js';
 
 // The Woodland set is built from its parts pack (forge/presets/packs/woodland.json).
@@ -21,7 +22,10 @@ async function boot() {
   loadView();
   await loadEngineText();
   const saved = loadSaved();
-  S.project = saved || normalise(await woodland());
+  // Someone new starts in Build mode with the medieval army: pick parts, no drawing needed.
+  S.project = saved || normalise(await firstSet());
+  if (!saved) S.mode = 'build';
+  preloadBuild(S.project);
   fixSelection();
   build();
   onChange((what) => {
@@ -31,7 +35,7 @@ async function boot() {
   });
   render('project');
   requestAnimationFrame(loop);
-  if (!saved) toast('Opened the Woodland set. Your work saves in this browser as you go.');
+  if (!saved) toast('Welcome! Build a soldier from parts: pick each piece of kit, then the colours. Your work saves in this browser as you go.');
 }
 
 const panels = {};
@@ -41,6 +45,7 @@ function build() {
   const app = document.getElementById('app');
   app.textContent = '';
   modeBtns = h('div.seg.mode', { role: 'tablist', 'aria-label': 'Mode' },
+    h('button', { 'data-mode': 'build', role: 'tab', onclick: () => { S.mode = 'build'; S.playing = false; emit('view'); } }, 'Build'),
     h('button', { 'data-mode': 'draw', role: 'tab', onclick: () => { S.mode = 'draw'; S.playing = false; emit('view'); } }, 'Draw'),
     h('button', { 'data-mode': 'animate', role: 'tab', onclick: () => { S.mode = 'animate'; emit('view'); } }, 'Animate'));
   undoBtn = h('button.icon-btn', { onclick: undo, title: 'Undo (Ctrl+Z)', 'aria-label': 'Undo' }, icon('undo'));
@@ -54,8 +59,8 @@ function build() {
     h('button', { onclick: openNewSet }, 'New set'),
     h('button', { onclick: openPacks }, 'Packs'),
     h('button', { onclick: openWoodland }, 'Open Woodland'),
-    h('button', { onclick: () => fileInput.click() }, icon('open', 'Open file')),
-    h('button', { onclick: () => download(`${S.project.name}.json`, projectText(), 'application/json') }, icon('save', 'Save file')),
+    h('button', { onclick: () => fileInput.click() }, icon('open', 'Open')),
+    h('button', { onclick: () => download(`${S.project.name}.json`, projectText(), 'application/json') }, icon('save', 'Save')),
     h('button.primary', { onclick: openExport }, icon('export', 'Export')),
     h('button.icon-btn', { onclick: openHelp, 'aria-label': 'Help', title: 'Help' }, icon('help')),
     fileInput);
@@ -64,6 +69,8 @@ function build() {
   panels.timeline = timelinePanel(); panels.pose = posePanel(); panels.preview = previewPanel();
   const centre = h('main.centre');
   mountEditor(centre);
+  panels.build = buildPanel();
+  centre.append(panels.build.el);
   const animRow = h('div.anim-row', {}, panels.timeline.el, panels.pose.el);
   centre.append(animRow);
   panels.animRow = animRow;
@@ -79,6 +86,8 @@ function render(what) {
   for (const b of modeBtns.children) { const on = b.dataset.mode === S.mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); }
   document.body.dataset.mode = S.mode;
   panels.animRow.hidden = S.mode !== 'animate';
+  panels.build.el.hidden = S.mode !== 'build';
+  if (S.mode === 'build') panels.build.update();
   undoBtn.disabled = !S.undo.length; redoBtn.disabled = !S.redo.length;
   titleEl.textContent = S.project.title || S.project.name;
   for (const k of ['tools', 'palette', 'layers', 'units']) panels[k].update();
@@ -103,6 +112,7 @@ function loop(now) {
 async function openWoodland() {
   if (!(await confirmBox('Open Woodland', 'Replace the open set with the Woodland sprites (cat, bird, raccoon and woodlander)? You can undo this.', 'Open'))) return;
   loadProject(await woodland(), { keepUndo: true });
+  if (S.mode === 'build') { S.mode = 'draw'; emit('view'); }
 }
 async function openFile(e) {
   const file = e.target.files[0]; e.target.value = '';

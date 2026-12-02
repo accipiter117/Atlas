@@ -280,9 +280,30 @@ export function assembleLayers(parts, template, width) {
 /** One unit from a pack build: its parts assembled plus its settings. */
 export function buildUnit(pack, buildId, template) {
   const b = pack.units[buildId];
-  const parts = (b.parts || []).map((id) => pack.parts[id]);
+  return unitFromParts(pack, b.parts || [], template, { name: b.name, settings: b.settings });
+}
+
+// Settings merge one level deep (strike and anims are objects whose keys add up).
+function mergeSettings(into, from) {
+  for (const [k, v] of Object.entries(from || {})) {
+    into[k] = v && typeof v === 'object' && !Array.isArray(v) && into[k] && typeof into[k] === 'object' ? { ...into[k], ...clone(v) } : clone(v);
+  }
+  return into;
+}
+
+/**
+ * A unit put together from part ids: the layers assembled, then the build's settings with
+ * each part's own settings on top (a weapon part brings its attack and strike kind).
+ * The unit remembers its parts by slot, so a Build screen can swap one later.
+ */
+export function unitFromParts(pack, ids, template, { name = 'Soldier', settings } = {}) {
+  const parts = ids.map((id) => pack.parts[id]).filter(Boolean);
   const width = template?.size?.w || pack.grid?.w;
-  return { name: b.name, ...clone(b.settings || {}), layers: assembleLayers(parts, template, width) };
+  const s = mergeSettings({}, settings);
+  for (const part of parts) mergeSettings(s, part.settings);
+  const u = { name, ...s, layers: assembleLayers(parts, template, width) };
+  if (parts.some((part) => part.settings) || pack.roles) u.parts = Object.fromEntries(ids.filter((id) => pack.parts[id]).map((id) => [pack.parts[id].slot, id]));
+  return u;
 }
 
 /**
@@ -298,6 +319,7 @@ export function projectFromPack(pack, template) {
     flat: pack.flat ?? 'KsWwyq', keep: pack.keep ?? 'swq', open: pack.open ?? 'Ks', outline: pack.outline ?? 'K', shading: pack.shading !== false,
     speeds: clone(pack.speeds || t.speeds), timelines: clone(pack.timelines || t.timelines), units: {},
   };
+  if (pack.roles) p.roles = clone(pack.roles);
   for (const id of Object.keys(pack.units || {})) p.units[id] = buildUnit(pack, id, t);
   return normalise(p);
 }

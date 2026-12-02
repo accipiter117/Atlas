@@ -1,5 +1,15 @@
 # Changelog
 
+## Sprite Forge: Build mode and the first medieval parts pack
+
+What you can try on the Forge page:
+- **Build mode opens first** for someone new. Pick a part for each piece of kit (face, hair, helmet, body, legs, cape or pack, shield, weapon) from pictures of your soldier wearing each one; the preview animates straight away. Required pieces (face, body, legs, weapon) have no "None" choice.
+- **Army colours and skin**: one click on any of the 12 army colours recolours every soldier in the set; six skin tones.
+- **Surprise me** rolls a random soldier; **Add a soldier** copies the current one so you can make variants.
+- **The medieval pack**: 45 original parts for the human infantry template (6 faces, 5 hair styles, 7 helmets and hats, 8 bodies and armour, 5 leg sets, 4 capes and packs, 5 shields, 5 weapons) and six ready-made soldiers (militia spearman, serjeant, man-at-arms, knight, axeman, captain).
+- **Axes and maces attack as axes and maces**: two new attack kinds in the engine, chosen by the weapon part.
+- Draw and Animate are unchanged for fine-tuning; Open and Save are shorter labels so the top bar stays on one row.
+
 ## Sprite Forge Phase 1: templates, palette roles, faction palettes, Lospec and packs
 
 What you can try on the Forge page:

@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ramp, rgbToHsl, hexToRgb, luminance, setRoles, roleRamps, applyFaction, lospecUrl, parsePalette, mapPaletteToRoles, setRamps,
-  projectFromTemplate, projectFromPack, checkPack, assembleLayers, packCredits } from '../../forge/core/presets.js';
+  projectFromTemplate, projectFromPack, checkPack, assembleLayers, packCredits, unitFromParts } from '../../forge/core/presets.js';
 import { composeGrid, framesOf } from '../../forge/core/engine.js';
 import { paint, lettersUsed } from '../../forge/core/project.js';
 
@@ -129,4 +129,49 @@ test('parts on the same layer lay over each other by height, a later slot on top
     { slot: 'torso', layers: { body: { y: 2, rows: ['TTTT', 'TTTT'] } } },
   ], t, 4);
   assert.deepEqual(layers.body, { y: 1, rows: ['.HH.', 'THHT', 'TTTT'] });
+});
+
+test('the medieval pack: parts for every slot in role colours, six soldiers that stay on the canvas', async () => {
+  const pack = await readJson('packs/medieval.json');
+  const t = templates['human-infantry'];
+  assert.deepEqual(checkPack(pack, templates), []);
+  const count = (slot) => Object.values(pack.parts).filter((x) => x.slot === slot).length;
+  for (const [slot, n] of Object.entries({ head: 6, hair: 5, helmet: 7, torso: 8, legs: 5, back: 4, shield: 5, weapon: 5 })) assert.equal(count(slot), n, slot);
+  // Every letter a part uses is in the pack's palette.
+  for (const [id, part] of Object.entries(pack.parts)) {
+    const rows = Object.values(part.layers).flatMap((L) => (L.rows ? L.rows : Object.values(L).flatMap((x) => x.rows)));
+    for (const ch of new Set(rows.join(''))) if (ch !== '.' && ch !== 'E') assert.ok(pack.palette[ch], `${id} uses ${ch}`);
+  }
+  const p = projectFromPack(pack, t);
+  assert.equal(Object.keys(p.units).length, 6);
+  assert.ok(p.roles && p.roles.clothA.letters.length === 5);
+  for (const u of Object.keys(p.units)) {
+    for (const anim of ['idle', 'walk', 'attack', 'hurt']) for (const pose of framesOf(p, u, anim)) assert.equal(composeGrid(p, u, pose).clipped, 0, `${u} ${anim}`);
+  }
+});
+
+test('a soldier built from parts takes its attack from its weapon, and a faction palette recolours it', async () => {
+  const pack = await readJson('packs/medieval.json');
+  const t = templates['human-infantry'];
+  const base = ['shadow', 'head-plain', 'body-tunic', 'legs-hose'];
+  for (const [w, kind, attack] of [['weapon-sword', 'sword', 'swing'], ['weapon-spear', 'spear', 'jab'], ['weapon-axe', 'axe', 'swing'], ['weapon-mace', 'mace', 'swing']]) {
+    const u = unitFromParts(pack, [...base, w], t, { name: 'Test', settings: pack.build.settings });
+    assert.equal(u.strike.kind, kind, w);
+    assert.equal(u.anims.attack, attack, w);
+    assert.equal(u.parts.weapon, w);
+    assert.equal(u.strike.hand[0], 19);
+  }
+  // The axe and mace attacks draw their heads in metal.
+  const p = projectFromPack(pack, t);
+  for (const w of ['weapon-axe', 'weapon-mace']) {
+    p.units.x = unitFromParts(pack, [...base, w], t, { name: 'X', settings: pack.build.settings });
+    const pose = framesOf(p, 'x', 'attack')[4];
+    const metal = composeGrid(p, 'x', pose).grid.flat().filter((ch) => ch === '?').length;
+    assert.ok(metal >= 3, `${w} shows its head (${metal})`);
+  }
+  // Blue army: the tunic letter keeps its place, its colour changes.
+  const ch = p.roles.clothB.letters[2];
+  const before = p.palette[ch];
+  applyFaction(p, palettes.roles, palettes.factions.find((f) => f.id === 'blue'));
+  assert.notEqual(p.palette[ch], before);
 });
