@@ -833,3 +833,12 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Three new attack timelines on the human infantry template** (shoot, crossbow, throw). The bow is held at chest height so the string never crosses the face.
 - **Extras use the tail layer**, so scarves, plumes and sashes sway with the soldier for free.
 - Matthew asked for every unit type and setting; this chat did archers and the medieval pack. Next, one chunk per chat: cavalry, heavy troops, beasts and monsters, then ancient, sci-fi and steppe packs.
+
+## Sprite Forge: Witcher-war armies (Dec 2026)
+- **Four packs, one per faction, each extending the medieval library** (pack.extends). They hold only their own 20 parts, colours and three soldiers; the Forge merges the medieval parts in when a pack opens, so all 81 medieval parts stay available in Build.
+- **Faction colours reuse the medieval role letters**, so every medieval part takes the faction's colours without redrawing.
+- **The three witchers are original characters** (names, faces, hair and kit of our own), not likenesses of characters from the books or games, at Matthew's agreement. Faction heraldry is simple and original (a white eagle, a gold sun, a leaf).
+- **Cat eyes ride on the head part's settings** (eye and blink letters), so swapping a witcher's helmet or body keeps the eyes.
+- **Elf ears are drawn by the leaf headband**, after the hair, so long hair does not hide them.
+- tools/gen/forge-art.mjs now holds the shared drawing helpers; forge-medieval.mjs output is byte for byte the same as before the move.
+- These are 24 x 32 human soldiers; the Woodland animals are 20 x 24. The exported sprites.js carries its own grid, but a game that assumes Woodland's size needs checking.

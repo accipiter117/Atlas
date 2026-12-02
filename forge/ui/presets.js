@@ -4,7 +4,7 @@
 
 import { S, emit, change, loadProject } from './state.js';
 import { h, dialog, toast, confirmBox } from './dom.js';
-import { projectFromTemplate, projectFromPack, checkPack, setRoles, applyFaction, roleRamps, lospecUrl, parsePalette, mapPaletteToRoles, setRamps, packCredits } from '../core/presets.js';
+import { projectFromTemplate, projectFromPack, checkPack, mergePack, setRoles, applyFaction, roleRamps, lospecUrl, parsePalette, mapPaletteToRoles, setRamps, packCredits } from '../core/presets.js';
 
 const base = new URL('../presets/', import.meta.url);
 const cache = new Map();
@@ -22,7 +22,9 @@ export async function loadTemplate(id) {
 export async function loadPack(id) {
   const entry = (await loadIndex()).packs.find((x) => x.id === id);
   if (!entry) throw new Error(`No pack ${id}`);
-  return getJson(entry.file);
+  const pack = await getJson(entry.file);
+  // A pack can build on another one's parts (a faction pack on the medieval library).
+  return pack.extends ? mergePack(await loadPack(pack.extends), pack) : pack;
 }
 
 /** The Woodland set, built from its parts pack. */

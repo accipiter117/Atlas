@@ -1,5 +1,14 @@
 # Changelog
 
+## Sprite Forge: four armies for a Witcher war
+
+What you can try (Packs, or the Build start card):
+- **Redania** (red, silver trim): eagle-tabard infantry with an eagle shield, a crossbowman with a pavise, and a knight in a great helm.
+- **Nilfgaard** (black, gold trim): heavy infantry in black plate under a gold sun with a sun-crested helm, an archer, and a plumed officer.
+- **Scoia'tael** (green, yellow trim): elves with pointed ears and a leaf headband: an archer, a hooded skirmisher with a sabre and buckler, and a swordfighter; squirrel-tail trophies.
+- **Witchers** (black and brown): three original witchers with yellow cat eyes, each with a sword in hand and a second on the back: Aldric (veteran), Mira (young swordswoman) and Hollis (elder master).
+- Every soldier has idle, walk, attack and hurt, and stays fully buildable: swap any part, and the army keeps its colours.
+
 ## Sprite Forge: archers and the full medieval pack
 
 What you can try in Build mode:

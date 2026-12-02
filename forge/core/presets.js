@@ -324,6 +324,24 @@ export function projectFromPack(pack, template) {
   return normalise(p);
 }
 
+/**
+ * A pack that extends another (pack.extends names it): the base's parts with the pack's
+ * own parts added on top, and the pack's palette, roles, build settings and units where it
+ * has them. Lets a faction pack reuse a whole library and add only what is its own.
+ */
+export function mergePack(base, pack) {
+  if (!base) return pack;
+  return {
+    ...base, ...pack,
+    parts: { ...(base.parts || {}), ...(pack.parts || {}) },
+    palette: pack.palette || base.palette,
+    roles: pack.roles || base.roles,
+    build: pack.build || base.build,
+    units: pack.units || {},
+    credits: [].concat(base.credits || [], pack.credits || []),
+  };
+}
+
 /** Credits for everything a project's units were built from, one line each (for exports). */
 export function packCredits(pack) {
   const lines = new Set();

@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ramp, rgbToHsl, hexToRgb, luminance, setRoles, roleRamps, applyFaction, lospecUrl, parsePalette, mapPaletteToRoles, setRamps,
-  projectFromTemplate, projectFromPack, checkPack, assembleLayers, packCredits, unitFromParts } from '../../forge/core/presets.js';
+  projectFromTemplate, projectFromPack, checkPack, assembleLayers, packCredits, unitFromParts, mergePack } from '../../forge/core/presets.js';
 import { composeGrid, framesOf } from '../../forge/core/engine.js';
 import { paint, lettersUsed } from '../../forge/core/project.js';
 
@@ -181,4 +181,33 @@ test('a soldier built from parts takes its attack from its weapon, and a faction
   const before = p.palette[ch];
   applyFaction(p, palettes.roles, palettes.factions.find((f) => f.id === 'blue'));
   assert.notEqual(p.palette[ch], before);
+});
+
+test('four Witcher-war armies of three, each built on the medieval parts in its own colours', async () => {
+  const medieval = await readJson('packs/medieval.json');
+  const t = templates['human-infantry'];
+  const wanted = { 'witcher-redania': '#a8231c', 'witcher-nilfgaard': '#2a2930', 'witcher-scoiatael': '#3d6b2c', 'witcher-witchers': '#2b2723' };
+  for (const [id, clothA] of Object.entries(wanted)) {
+    const own = await readJson(`packs/${id}.json`);
+    assert.equal(own.extends, 'medieval', id);
+    const pack = mergePack(medieval, own);
+    assert.deepEqual(checkPack(pack, templates), [], id);
+    assert.ok(Object.keys(pack.parts).length > Object.keys(medieval.parts).length, `${id} adds parts`);
+    const p = projectFromPack(pack, t);
+    assert.equal(Object.keys(p.units).length, 3, id);
+    // The army's cloth colour is the faction's, on the same letters the parts are drawn with.
+    assert.equal(p.palette[p.roles.clothA.letters[2]], clothA, id);
+    assert.deepEqual(p.roles.clothA.letters, medieval.roles.clothA.letters);
+    for (const u of Object.keys(p.units)) {
+      for (const anim of ['idle', 'walk', 'attack', 'hurt']) for (const pose of framesOf(p, u, anim)) assert.equal(composeGrid(p, u, pose).clipped, 0, `${id} ${u} ${anim}`);
+    }
+  }
+  // Every witcher has a sword in hand, a second on the back, and cat eyes.
+  const w = projectFromPack(mergePack(medieval, await readJson('packs/witcher-witchers.json')), t);
+  for (const u of Object.values(w.units)) {
+    assert.equal(u.strike.kind, 'sword', u.name);
+    assert.equal(u.parts.back, 'back-sword', u.name);
+    assert.ok(u.layers.weapon?.rows.length, u.name);
+    assert.equal(u.eye, 'y', u.name);
+  }
 });

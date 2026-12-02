@@ -92,6 +92,42 @@
       "template": "small-beast",
       "text": "The cat, bird, raccoon and woodlander from Woodland, as parts.",
       "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-redania",
+      "title": "Redania",
+      "file": "packs/witcher-redania.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "The Redanian army in red with silver trim: eagle-tabard infantry, a crossbowman and a knight.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-nilfgaard",
+      "title": "Nilfgaard",
+      "file": "packs/witcher-nilfgaard.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "The Nilfgaardian army in black with gold trim: heavy infantry under the sun, an archer and an officer.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-scoiatael",
+      "title": "Scoia'tael",
+      "file": "packs/witcher-scoiatael.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "Elven guerrillas in green with yellow trim: an archer, a skirmisher and a swordfighter.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-witchers",
+      "title": "Witchers",
+      "file": "packs/witcher-witchers.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "Three original witchers in black and brown, each with a sword in hand and a second on the back: a veteran, a young swordswoman and an elder master.",
+      "licence": "Original art by the owner of Atlas, MIT"
     }
   ]
 }

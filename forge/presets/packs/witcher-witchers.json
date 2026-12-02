@@ -1,0 +1,606 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "witcher-witchers",
+  "title": "Witchers",
+  "template": "human-infantry",
+  "extends": "medieval",
+  "text": "Three original witchers in black and brown, each with a sword in hand and a second on the back: a veteran, a young swordswoman and an elder master.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas); faction colours for a Witcher fan setting, original designs",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#0e0c0b",
+    "6": "#0e0c0b",
+    "7": "#2b2723",
+    "8": "#4c483f",
+    "9": "#6d6a5c",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#190a09",
+    "$": "#44251a",
+    "%": "#6e4b2e",
+    "&": "#967944",
+    "*": "#b3a663",
+    "+": "#6c6e82",
+    "=": "#8c8f9f",
+    "?": "#aeb2ba",
+    "@": "#cfd3d6",
+    "^": "#f0f2f2",
+    "~": "#130707",
+    "a": "#23130d",
+    "b": "#4e3520",
+    "c": "#776035",
+    "d": "#9d8f4b",
+    "e": "#85879c",
+    "f": "#a7a9b7",
+    "g": "#c9ccd2",
+    "h": "#ebecee",
+    "i": "#f1f3f3"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#2b2723","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#6e4b2e","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#aeb2ba","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#4e3520","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#c9ccd2","letters":"efghi"}
+  },
+  "parts": {
+    "head-elf": {
+      "name": "Elf",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 1,
+          "rows": [
+            "........K...............",
+            ".......K2K.KKKKK........",
+            "........K2K22222K.......",
+            ".........K2222222K......",
+            ".........K1222E22K......",
+            ".........K12222222K.....",
+            ".........K1122222K......",
+            "..........K12222K.......",
+            "...........KKKKK........"
+          ]
+        }
+      }
+    },
+    "head-elf-woman": {
+      "name": "Elf woman",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 1,
+          "rows": [
+            "........K...............",
+            ".......K2K.KKKKK........",
+            "........K2K22222K.......",
+            ".........K2222KK2K......",
+            ".........K1222E22K......",
+            ".........K12222222K.....",
+            ".........K1122232K......",
+            "..........K12222K.......",
+            "...........KKKKK........"
+          ]
+        }
+      }
+    },
+    "head-witcher-veteran": {
+      "name": "Witcher: veteran",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........KKKKK........",
+            "..........K22222K.......",
+            ".........K222KKK2K......",
+            ".........K1222E21K......",
+            ".........K1a22221aK.....",
+            ".........K11aaaaaK......",
+            "..........KKaaaaK.......",
+            "...........KK~~K........"
+          ]
+        }
+      },
+      "settings": {"eye":"y","lid":"1"}
+    },
+    "head-witcher-young": {
+      "name": "Witcher: young woman",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........KKKKK........",
+            "..........K22222K.......",
+            ".........K2222KK2K......",
+            ".........K1222E22K......",
+            ".........K12222232K.....",
+            ".........K1122212K......",
+            "..........K11222K.......",
+            "...........KKKKK........"
+          ]
+        }
+      },
+      "settings": {"eye":"y","lid":"1"}
+    },
+    "head-witcher-elder": {
+      "name": "Witcher: elder",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........KKKKK........",
+            "..........K22222K.......",
+            ".........K122@@@2K......",
+            ".........K1222E22K......",
+            ".........K1@22222@K.....",
+            ".........K11@@@@@K......",
+            "..........K1@@=@K.......",
+            "...........KKKKK........",
+            "............K@K@K.......",
+            "............K@K=K.......",
+            ".............K.K........"
+          ]
+        }
+      },
+      "settings": {"eye":"y","lid":"1"}
+    },
+    "hair-long-braid": {
+      "name": "One long braid",
+      "slot": "hair",
+      "layers": {
+        "body": {
+          "y": 1,
+          "rows": [
+            "...........KKKKK........",
+            "..........KaaaaaK.......",
+            ".........KaaabaaaK......",
+            "........Kaa~aa..........",
+            "........Ka~K............",
+            ".......Ka~K.............",
+            ".......KaK..............",
+            ".......K~K..............",
+            ".......KaK..............",
+            ".......K~K..............",
+            ".......KaK..............",
+            "........K..............."
+          ]
+        }
+      }
+    },
+    "helm-headband": {
+      "name": "Leaf headband (elf ears)",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": 1,
+          "rows": [
+            ".......K................",
+            ".......2K..KKKKK........",
+            ".......K2KKghgggK.......",
+            "........K22K............",
+            ".........KK............."
+          ]
+        }
+      }
+    },
+    "helm-sunhelm": {
+      "name": "Sun-crested helm",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -1,
+          "rows": [
+            "............KKK.........",
+            "...........KghgK........",
+            "..........KKgggKK.......",
+            ".........K7777777K......",
+            "........K787777776K.....",
+            "........K777777776K.....",
+            "........K7KKKKKKKKK.....",
+            "........K77777K776K.....",
+            "........K67777K766K.....",
+            "........K666666666K.....",
+            ".........KKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "body-redania": {
+      "name": "Eagle tabard",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".........K=gggg?K.......",
+            "........K=?77777?K......",
+            ".......K=?K%77%K=?K.....",
+            ".......K?=K%%%%K?=K.....",
+            ".......K=?K7%%66K?=K....",
+            "......K12K77%776K=22K...",
+            "......K11K7%7%76KK21K...",
+            ".......KKK777776K.KK....",
+            ".........K777776K.......",
+            ".........KbbgbbbK.......",
+            "........K77777777K......",
+            "........K77777777K......",
+            "........KgggggggKK......"
+          ]
+        }
+      }
+    },
+    "body-sunplate": {
+      "name": "Black plate with sun",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".........Kg7777gK.......",
+            "........K677g7777K......",
+            ".......K66Kghg7K77K.....",
+            ".......K66g7g7gK77K.....",
+            ".......K66Kghg66K77K....",
+            "......K12K77g776K622K...",
+            "......K11K777776KK21K...",
+            ".......KKK877776K.KK....",
+            ".........K777776K.......",
+            ".........KgghgggK.......",
+            "........g66666666K......",
+            "........Kg66666g6K......",
+            "........KKKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "body-elf": {
+      "name": "Forest jerkin",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".........Kg7777bK.......",
+            "........Kabg7777bK......",
+            ".......KaaK7gg7KbbK.....",
+            ".......KaaK77h7KbbK.....",
+            ".......KaaK777g6KbbK....",
+            "......K12K77g776Ka22K...",
+            "......K11K777776KK21K...",
+            ".......KKK777776K.KK....",
+            ".........K777776K.......",
+            ".........KbbgbbbK.......",
+            "........K77777777K......",
+            "........K67776777K......",
+            "........gKgKgKgKKK......"
+          ]
+        }
+      }
+    },
+    "body-witcher": {
+      "name": "Witcher jacket",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".........K77777bK.......",
+            "........K677h7b77K......",
+            ".......K66K7Kg7K77K.....",
+            ".......K66K7b77K77K.....",
+            ".......K66Kb7766K77K....",
+            "......K12Kb777g6K622K...",
+            "......K11Ka77776KK21K...",
+            ".......KKK7g7g76K.KK....",
+            ".........K777776K.......",
+            ".........K%%g%%%K.......",
+            "........K%%%%%%%%K......",
+            "........K%%%%%%%%K......",
+            "........KKKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "body-witcher-light": {
+      "name": "Witcher jerkin, laced",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".........K%7777bK.......",
+            "........K$%7h7b7%K......",
+            ".......K$$K7Kg7K%%K.....",
+            ".......K$$K7b77K%%K.....",
+            ".......K$$Kb7K66K%%K....",
+            "......K12Kb777%6K$22K...",
+            "......K11Ka77K76KK21K...",
+            ".......KKK7777%6K.KK....",
+            ".........K777776K.......",
+            ".........K%%g%%%K.......",
+            "........K77777777K......",
+            "........K77777777K......",
+            "........KKKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "body-witcher-quilted": {
+      "name": "Witcher quilted coat",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K%%%K.........",
+            ".........K7%%%%bK.......",
+            "........K67%h%b%7K......",
+            ".......K66K%Kg%K77K.....",
+            ".......K66K%b%%K77K.....",
+            ".......K66Kb%%$$K77K....",
+            "......K12Kb%%%%$K622K...",
+            "......K11Ka%%%$$KK21K...",
+            ".......KKK%$%$%$K.KK....",
+            ".........K%%%%%$K.......",
+            ".........K77g777K.......",
+            "........K%%%%%%%%K......",
+            "........K$%$%$%%%K......",
+            "........KKKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "shield-redania": {
+      "name": "Eagle heater",
+      "slot": "shield",
+      "layers": {
+        "shield": {
+          "y": 12,
+          "rows": [
+            ".KKKKKKKKK..............",
+            ".Kg77777gK..............",
+            ".K7%777%6K..............",
+            ".K7%%%%%6K..............",
+            ".K77%%%76K..............",
+            ".K777%776K..............",
+            "..K7%7%6K...............",
+            "..K77776K...............",
+            "...K776K................",
+            "....K6K.................",
+            ".....K.................."
+          ]
+        }
+      }
+    },
+    "shield-sun": {
+      "name": "Sun heater",
+      "slot": "shield",
+      "layers": {
+        "shield": {
+          "y": 12,
+          "rows": [
+            ".KKKKKKKKK..............",
+            ".KgggggggK..............",
+            ".Kg77g77gK..............",
+            ".Kg7ghg7gK..............",
+            ".KgghhhggK..............",
+            ".Kg7ghg7gK..............",
+            "..Kg7g7gK...............",
+            "..Kg777gK...............",
+            "...Kg7gK................",
+            "....KgK.................",
+            ".....K.................."
+          ]
+        }
+      }
+    },
+    "back-sword": {
+      "name": "Sword on the back",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 2,
+          "rows": [
+            ".......K................",
+            "......KgK...............",
+            ".......KaK..............",
+            ".......KaK..............",
+            "......KgggK.............",
+            ".......K%$K.............",
+            "........K%$K............",
+            ".........K%$K...........",
+            "..........K%K...........",
+            "...........K............"
+          ]
+        }
+      }
+    },
+    "extra-squirrel": {
+      "name": "Squirrel-tail trophy",
+      "slot": "tail",
+      "layers": {
+        "tail": {
+          "y": 9,
+          "rows": [
+            "......KK................",
+            ".....KccK...............",
+            ".....KcbK...............",
+            ".....KcbK...............",
+            "......KcK...............",
+            "......KbK...............",
+            ".......K................"
+          ]
+        }
+      }
+    },
+    "weapon-elven": {
+      "name": "Elven sabre",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 2,
+          "rows": [
+            "....................K...",
+            "...................K^K..",
+            "...................K@K..",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            ".................K?K....",
+            ".................K?K....",
+            ".................K?K....",
+            ".................K?K....",
+            ".................K=K....",
+            ".................K=K....",
+            ".................KggK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KgK...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "sword",
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        },
+        "anims": {"attack":"swing"}
+      }
+    },
+    "weapon-witcher": {
+      "name": "Witcher sword",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 0,
+          "rows": [
+            "...................K....",
+            "..................K^K...",
+            "..................K@K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K=K...",
+            ".................KgggK..",
+            "..................KaK...",
+            "..................KbK...",
+            "..................KaK...",
+            "..................KgK...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "sword",
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        },
+        "anims": {"attack":"swing"}
+      }
+    }
+  },
+  "units": {
+    "veteran": {
+      "name": "Aldric, veteran witcher",
+      "parts": [
+        "shadow",
+        "back-sword",
+        "legs-boots",
+        "body-witcher",
+        "head-witcher-veteran",
+        "hair-short",
+        "weapon-witcher"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "young": {
+      "name": "Mira, young witcher",
+      "parts": [
+        "shadow",
+        "back-sword",
+        "extra-scarf",
+        "legs-boots",
+        "body-witcher-light",
+        "head-witcher-young",
+        "hair-long-braid",
+        "weapon-witcher"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "elder": {
+      "name": "Hollis, elder witcher",
+      "parts": [
+        "shadow",
+        "back-sword",
+        "legs-boots",
+        "body-witcher-quilted",
+        "head-witcher-elder",
+        "weapon-witcher"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+

@@ -68,3 +68,26 @@ test('Sprite Forge Build mode: a soldier from parts, army colours and a new sold
   await expect(page.locator('canvas.editor')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('Sprite Forge: the four Witcher-war armies open from Packs, three soldiers each, ready to build', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop-1366', 'the laptop layout');
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('/forge/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.getByRole('tab', { name: 'Build' })).toHaveAttribute('aria-selected', 'true');
+  for (const [id, title, first] of [['witcher-redania', 'Redania', 'Redanian infantry'], ['witcher-nilfgaard', 'Nilfgaard', 'Nilfgaardian heavy infantry'], ['witcher-scoiatael', "Scoia'tael", "Scoia'tael archer"], ['witcher-witchers', 'Witchers', 'Aldric, veteran witcher']]) {
+    await page.getByRole('button', { name: 'Packs' }).click();
+    await page.locator(`[data-pack="${id}"] button`).click();
+    await page.getByRole('dialog', { name: `Open ${title}` }).getByRole('button', { name: 'Open', exact: true }).click();
+    await expect(page.locator('.units .unit')).toHaveCount(3);
+    await expect(page.getByRole('tab', { name: 'Build' })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('.build h2')).toContainText(first);
+  }
+  // The witchers: a second sword on the back in the Cape or pack slot.
+  await expect(page.locator('[data-slot="back"]')).toContainText('Sword on the back');
+  await page.evaluate(() => { const t = document.getElementById('toast'); if (t) { t.style.transition = 'none'; t.className = ''; } });
+  await page.screenshot({ path: `test-results/forge-witchers-${info.project.name}.png` });
+  expect(errors).toEqual([]);
+});

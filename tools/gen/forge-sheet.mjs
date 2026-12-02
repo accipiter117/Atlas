@@ -4,13 +4,14 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
-import { projectFromPack, applyFaction } from '../../forge/core/presets.js';
+import { projectFromPack, applyFaction, mergePack } from '../../forge/core/presets.js';
 import { composeGrid, colourGrid, frameSize, framesOf } from '../../forge/core/engine.js';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const json = async (p) => JSON.parse(await readFile(join(repo, 'forge/presets', p), 'utf8'));
 const [id = 'medieval', out = 'sheet.png', sc = '4', fac] = process.argv.slice(2);
-const pack = await json(`packs/${id}.json`);
+let pack = await json(`packs/${id}.json`);
+if (pack.extends) pack = mergePack(await json(`packs/${pack.extends}.json`), pack);
 const p = projectFromPack(pack, await json(`templates/${pack.template}.json`));
 if (fac) { const pal = await json('palettes.json'); applyFaction(p, pal.roles, pal.factions.find((f) => f.id === fac)); }
 const S = Number(sc); const { cw, ch } = frameSize(p);
