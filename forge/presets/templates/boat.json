@@ -1,0 +1,65 @@
+{
+  "format": "sprite-forge-template/1",
+  "id": "boat",
+  "name": "Boat",
+  "text": "Longships, galleys and gunboats: waves (three frames), a hull, a sail and a crew.",
+  "size": {"w":48,"h":28},
+  "margins": {"ox":6,"oy":8,"right":16,"bottom":0},
+  "px": 8,
+  "anchors": {"headTop":[24,0],"hand":[36,10],"hip":[24,16],"back":[20,4],"legs":22,"foot":26},
+  "slots": [
+    {"id":"shadow","layer":"shadow","name":"Wake"},
+    {"id":"back","layer":"back","name":"Sail and mast"},
+    {"id":"legs","layer":"legs","name":"Waves"},
+    {"id":"hull","layer":"body","name":"Hull"},
+    {"id":"crew","layer":"body","name":"Crew"},
+    {"id":"weapon","layer":"weapon","name":"Ram, oars or guns"}
+  ],
+  "weaponKinds": [],
+  "speeds": {"idle":150,"walk":110,"attack":95,"hurt":120},
+  "timelines": {
+    "idle": {
+      "name": "Ride the swell",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand"},
+        {"legs":"a","bob":-1},
+        {"legs":"b","bob":-1},
+        {"legs":"a"}
+      ]
+    },
+    "walk": {
+      "name": "Roll",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a"},
+        {"legs":"b"},
+        {"legs":"stand"}
+      ]
+    },
+    "broadside": {
+      "name": "Broadside",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand"},
+        {"legs":"stand","body":[-2,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand"},
+        {"legs":"stand"}
+      ]
+    },
+    "hurt": {
+      "name": "Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    }
+  },
+  "anims": {"idle":"idle","walk":"walk","attack":"broadside","hurt":"hurt"},
+  "licence": "CC0"
+}

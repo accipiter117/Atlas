@@ -1,0 +1,132 @@
+// Sprite Forge presets (forge/core/presets.js, forge/presets/): body templates, palette roles
+// with hue-shifted ramps, faction palettes, Lospec import, and parts packs.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ramp, rgbToHsl, hexToRgb, luminance, setRoles, roleRamps, applyFaction, lospecUrl, parsePalette, mapPaletteToRoles, setRamps,
+  projectFromTemplate, projectFromPack, checkPack, assembleLayers, packCredits } from '../../forge/core/presets.js';
+import { composeGrid, framesOf } from '../../forge/core/engine.js';
+import { paint, lettersUsed } from '../../forge/core/project.js';
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const readJson = async (path) => JSON.parse(await readFile(join(repo, 'forge/presets', path), 'utf8'));
+const index = await readJson('index.json');
+const palettes = await readJson(index.palettes);
+const templates = Object.fromEntries(await Promise.all(index.templates.map(async (t) => [t.id, await readJson(t.file)])));
+const hue = (hex) => rgbToHsl(hexToRgb(hex))[0];
+
+test('the preset index lists eight templates, the palettes and the Woodland pack, and every file is there', async () => {
+  assert.deepEqual(index.templates.map((t) => t.id), ['small-beast', 'human-infantry', 'heavy', 'quadruped', 'monster', 'rider', 'vehicle', 'boat']);
+  for (const t of Object.values(templates)) {
+    assert.equal(t.format, 'sprite-forge-template/1', t.id);
+    assert.ok(t.size.w > 0 && t.size.h > 0 && t.anchors.foot < t.size.h, t.id);
+    for (const a of ['idle', 'walk', 'attack', 'hurt']) assert.ok(t.timelines[t.anims[a]], `${t.id} ${a}`);
+    assert.ok(t.slots.every((s) => ['shadow', 'back', 'tail', 'legs', 'body', 'shield', 'weapon'].includes(s.layer)), t.id);
+    assert.ok(t.licence, t.id);
+  }
+  assert.deepEqual(templates['small-beast'].size, { w: 20, h: 24 });
+  assert.equal(palettes.factions.length, 12);
+  assert.deepEqual(palettes.roles.map((r) => r.id), ['skin', 'clothA', 'clothB', 'metal', 'leather', 'accent']);
+  for (const p of index.packs) assert.equal((await readJson(p.file)).id, p.id);
+});
+
+test('a ramp has five steps from dark to light, shadows leaning cool and highlights warm, the base in the middle', () => {
+  const r = ramp('#b0302a');
+  assert.equal(r.length, 5);
+  assert.equal(r[2], '#b0302a');
+  for (let i = 1; i < 5; i++) assert.ok(luminance(r[i]) > luminance(r[i - 1]), `step ${i} is lighter`);
+  // Red sits at hue 2: the shadow turns towards blue violet (above 300), the highlight towards yellow.
+  const h0 = hue(r[0]); const h4 = hue(r[4]);
+  assert.ok(h0 > 300 || h0 < 2, `shadow hue ${h0}`);
+  assert.ok(h4 > hue(r[2]) && h4 < 50, `highlight hue ${h4}`);
+  // A grey keeps its hue.
+  assert.ok(ramp('#808080').every((c) => { const [x, y, z] = hexToRgb(c); return Math.abs(x - y) < 3 && Math.abs(y - z) < 3; }));
+});
+
+test('palette roles fill five palette letters each; a faction palette recolours every role at once', () => {
+  const p = projectFromTemplate(templates['human-infantry'], { roles: palettes.roles, faction: palettes.factions[0] });
+  assert.equal(Object.keys(p.roles).length, 6);
+  const used = new Set();
+  for (const r of Object.values(p.roles)) {
+    assert.equal(r.letters.length, 5);
+    for (const ch of r.letters) { assert.ok(p.palette[ch]?.startsWith('#'), ch); assert.ok(!used.has(ch), `${ch} used once`); used.add(ch); }
+  }
+  assert.equal(roleRamps(p).clothA[2], '#b0302a');
+  // Draw a pixel in cloth A, then go blue: the pixel's letter stays, its colour changes.
+  const u = p.units.unit;
+  const ch = p.roles.clothA.letters[2];
+  paint(p, u, 'body', 5, 5, ch);
+  applyFaction(p, palettes.roles, palettes.factions.find((f) => f.id === 'blue'));
+  assert.equal(p.palette[ch], '#3164b0');
+  assert.ok(lettersUsed(u).includes(ch));
+  // Skin is not in a faction palette, so it keeps its colour.
+  assert.equal(roleRamps(p).skin[2], palettes.roles[0].base);
+  // Roles carry over: setting them again reuses the same letters.
+  const before = JSON.stringify(Object.values(p.roles).map((r) => r.letters));
+  setRoles(p, palettes.roles, { clothA: '#123456' });
+  assert.equal(JSON.stringify(Object.values(p.roles).map((r) => r.letters)), before);
+  assert.equal(p.palette[ch], '#123456');
+});
+
+test('Lospec: a slug or a page link gives the JSON address; colours come from its JSON or pasted hex, and map onto the roles', () => {
+  assert.equal(lospecUrl('endesga-32'), 'https://lospec.com/palette-list/endesga-32.json');
+  assert.equal(lospecUrl('https://lospec.com/palette-list/sweetie-16'), 'https://lospec.com/palette-list/sweetie-16.json');
+  assert.equal(lospecUrl('not a slug!'), null);
+  assert.deepEqual(parsePalette({ name: 'Two', colors: ['1a1c2c', '5D275D'] }), ['#1a1c2c', '#5d275d']);
+  assert.deepEqual(parsePalette('#ff0000, 00ff00\n#ff0000 0000ff'), ['#ff0000', '#00ff00', '#0000ff']);
+  const p = projectFromTemplate(templates['small-beast'], { roles: palettes.roles });
+  const pal = ['#1a1c2c', '#5d275d', '#b13e53', '#ef7d57', '#ffcd75', '#a7f070', '#38b764', '#257179', '#29366f', '#3b5dc9', '#41a6f6', '#73eff7', '#f4f4f4', '#94b0c2', '#566c86', '#333c57'];
+  const mapped = mapPaletteToRoles(pal, p);
+  for (const [id, steps] of Object.entries(mapped)) {
+    assert.equal(steps.length, 5, id);
+    assert.ok(steps.every((c) => pal.includes(c)), `${id} uses only the imported colours`);
+    for (let i = 1; i < 5; i++) assert.ok(luminance(steps[i]) >= luminance(steps[i - 1]), `${id} stays dark to light`);
+  }
+  setRamps(p, mapped);
+  assert.deepEqual(roleRamps(p).clothA, mapped.clothA);
+  assert.throws(() => mapPaletteToRoles([], p), /No colours/);
+});
+
+test('every template makes a working blank project: the grid, its animations, and a frame that draws', () => {
+  for (const t of Object.values(templates)) {
+    const p = projectFromTemplate(t);
+    assert.deepEqual([p.grid.w, p.grid.h], [t.size.w, t.size.h], t.id);
+    assert.equal(p.template, t.id);
+    const u = Object.keys(p.units)[0];
+    for (const anim of ['idle', 'walk', 'attack', 'hurt']) {
+      const frames = framesOf(p, u, anim);
+      assert.ok(frames.length > 0, `${t.id} ${anim}`);
+      // The small beast keeps Woodland's own swing, whose follow-through spark runs a few pixels past the bottom edge (the Forge flags it).
+      if (t.id !== 'small-beast') for (const pose of frames) assert.equal(composeGrid(p, u, pose).clipped, 0, `${t.id} ${anim} stays on the canvas`);
+    }
+  }
+});
+
+test('the Woodland pack: 25 parts with credits, four units built from them, and a pack that checks out', async () => {
+  const pack = await readJson('packs/woodland.json');
+  assert.deepEqual(checkPack(pack, templates), []);
+  assert.equal(Object.keys(pack.parts).length, 25);
+  assert.deepEqual(Object.keys(pack.units), ['marquise', 'eyrie', 'vagabond', 'alliance']);
+  const p = projectFromPack(pack, templates['small-beast']);
+  assert.deepEqual(Object.keys(p.units), Object.keys(pack.units));
+  // The cat's head and body are separate parts, put back together into one body layer.
+  assert.ok(pack.units.marquise.parts.includes('marquise-head') && pack.units.marquise.parts.includes('marquise-body'));
+  assert.equal(p.units.marquise.layers.body.y, 0);
+  assert.ok(packCredits(pack).length >= 1);
+  // A broken pack says what is wrong.
+  const bad = { ...pack, units: { x: { name: 'X', parts: ['nope'] } }, parts: { ...pack.parts, odd: { slot: 'wings', layers: { body: { y: 0, rows: ['K'] } } } } };
+  const errs = checkPack(bad, templates);
+  assert.ok(errs.some((e) => e.includes('nope')) && errs.some((e) => e.includes('wings')));
+});
+
+test('parts on the same layer lay over each other by height, a later slot on top', () => {
+  const t = { slots: [{ id: 'torso' }, { id: 'head' }] };
+  const layers = assembleLayers([
+    { slot: 'head', layers: { body: { y: 1, rows: ['.HH.', '.HH.'] } } },
+    { slot: 'torso', layers: { body: { y: 2, rows: ['TTTT', 'TTTT'] } } },
+  ], t, 4);
+  assert.deepEqual(layers.body, { y: 1, rows: ['.HH.', 'THHT', 'TTTT'] });
+});

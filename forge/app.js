@@ -10,13 +10,12 @@ import { previewPanel, drawPreview } from './ui/preview.js';
 import { forgetFrames } from './ui/render.js';
 import { openExport, loadEngineText, projectText } from './ui/exporter.js';
 import { openHelp } from './ui/help.js';
-import { blankProject, normalise } from './core/project.js';
+import { normalise } from './core/project.js';
+import { openNewSet, openPacks, woodlandProject } from './ui/presets.js';
 import { projectFromModule } from './core/generate.js';
 
-async function woodland() {
-  const res = await fetch(new URL('./sets/woodland.json', import.meta.url));
-  return res.json();
-}
+// The Woodland set is built from its parts pack (forge/presets/packs/woodland.json).
+const woodland = () => woodlandProject();
 
 async function boot() {
   loadView();
@@ -52,12 +51,13 @@ function build() {
   const top = h('header.top', {},
     h('h1', {}, 'Sprite Forge'), titleEl, modeBtns, undoBtn, redoBtn,
     h('div.spacer'), savedEl,
-    h('button', { onclick: newSet }, 'New set'),
+    h('button', { onclick: openNewSet }, 'New set'),
+    h('button', { onclick: openPacks }, 'Packs'),
     h('button', { onclick: openWoodland }, 'Open Woodland'),
     h('button', { onclick: () => fileInput.click() }, icon('open', 'Open file')),
     h('button', { onclick: () => download(`${S.project.name}.json`, projectText(), 'application/json') }, icon('save', 'Save file')),
     h('button.primary', { onclick: openExport }, icon('export', 'Export')),
-    h('button', { onclick: openHelp }, icon('help', 'Help')),
+    h('button.icon-btn', { onclick: openHelp, 'aria-label': 'Help', title: 'Help' }, icon('help')),
     fileInput);
   panels.tools = toolsPanel(); panels.palette = palettePanel();
   panels.layers = layersPanel(); panels.units = unitsPanel();
@@ -89,7 +89,9 @@ function render(what) {
 }
 
 function status() {
-  savedEl.textContent = S.savedAt ? `Saved in this browser ${S.savedAt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}` : '';
+  const at = S.savedAt ? S.savedAt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
+  savedEl.textContent = at ? `Saved ${at}` : '';
+  savedEl.title = at ? `Saved in this browser at ${at}` : '';
 }
 
 function loop(now) {
@@ -98,11 +100,6 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
-async function newSet() {
-  if (!(await confirmBox('New set', 'Start a new, empty set? Save a file of this one first if you want to keep it outside this browser.', 'Start new'))) return;
-  loadProject(blankProject(), { keepUndo: true });
-  S.mode = 'draw'; S.slot = 'body'; emit('view');
-}
 async function openWoodland() {
   if (!(await confirmBox('Open Woodland', 'Replace the open set with the Woodland sprites (cat, bird, raccoon and woodlander)? You can undo this.', 'Open'))) return;
   loadProject(await woodland(), { keepUndo: true });

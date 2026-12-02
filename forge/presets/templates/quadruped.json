@@ -1,0 +1,68 @@
+{
+  "format": "sprite-forge-template/1",
+  "id": "quadruped",
+  "name": "Four-legged beast",
+  "text": "Wolves, horses, boars and hounds: head, body, tail and four legs; it bites or charges.",
+  "size": {"w":32,"h":24},
+  "margins": {"ox":6,"oy":8,"right":14,"bottom":0},
+  "px": 8,
+  "anchors": {"headTop":[26,2],"eye":[28,6],"hip":[9,12],"back":[14,6],"legs":16,"foot":22},
+  "slots": [
+    {"id":"shadow","layer":"shadow","name":"Shadow"},
+    {"id":"tail","layer":"tail","name":"Tail"},
+    {"id":"legs","layer":"legs","name":"Legs"},
+    {"id":"torso","layer":"body","name":"Body"},
+    {"id":"head","layer":"body","name":"Head"},
+    {"id":"gear","layer":"body","name":"Saddle, barding or collar"}
+  ],
+  "weaponKinds": [],
+  "speeds": {"idle":150,"walk":110,"attack":95,"hurt":120},
+  "timelines": {
+    "idle": {
+      "name": "Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand"},
+        {"legs":"stand"},
+        {"legs":"stand","bob":-1},
+        {"legs":"stand","bob":-1}
+      ]
+    },
+    "walk": {
+      "name": "Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a"},
+        {"legs":"stand","bob":-1},
+        {"legs":"b"},
+        {"legs":"stand","bob":-1}
+      ]
+    },
+    "bite": {
+      "name": "Bite or charge",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","body":[-2,0],"bob":-1},
+        {"legs":"stand","body":[-2,0],"bob":-1},
+        {"legs":"a","body":[3,0]},
+        {"legs":"a","body":[3,0]},
+        {"legs":"stand","body":[2,0]},
+        {"legs":"stand","body":[1,0]},
+        {"legs":"stand"}
+      ]
+    },
+    "hurt": {
+      "name": "Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    }
+  },
+  "anims": {"idle":"idle","walk":"walk","attack":"bite","hurt":"hurt"},
+  "licence": "CC0"
+}

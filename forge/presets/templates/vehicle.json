@@ -1,0 +1,62 @@
+{
+  "format": "sprite-forge-template/1",
+  "id": "vehicle",
+  "name": "Small vehicle or tank",
+  "text": "Tanks, carts and walkers: tracks or wheels (three frames to roll), a hull and a turret.",
+  "size": {"w":40,"h":28},
+  "margins": {"ox":6,"oy":8,"right":16,"bottom":0},
+  "px": 8,
+  "anchors": {"headTop":[22,2],"hand":[30,10],"hip":[20,16],"back":[8,12],"legs":20,"foot":26},
+  "slots": [
+    {"id":"shadow","layer":"shadow","name":"Shadow"},
+    {"id":"legs","layer":"legs","name":"Tracks or wheels"},
+    {"id":"hull","layer":"body","name":"Hull"},
+    {"id":"turret","layer":"body","name":"Turret or cab"},
+    {"id":"weapon","layer":"weapon","name":"Gun barrel"}
+  ],
+  "weaponKinds": [],
+  "speeds": {"idle":150,"walk":110,"attack":95,"hurt":120},
+  "timelines": {
+    "idle": {
+      "name": "Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand"},
+        {"legs":"stand"}
+      ]
+    },
+    "walk": {
+      "name": "Roll",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a"},
+        {"legs":"b"},
+        {"legs":"stand"}
+      ]
+    },
+    "fire": {
+      "name": "Fire (recoil)",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand"},
+        {"legs":"stand","body":[-2,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand"},
+        {"legs":"stand"}
+      ]
+    },
+    "hurt": {
+      "name": "Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    }
+  },
+  "anims": {"idle":"idle","walk":"walk","attack":"fire","hurt":"hurt"},
+  "licence": "CC0"
+}

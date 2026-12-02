@@ -1,0 +1,27 @@
+{
+  "format": "sprite-forge-palettes/1",
+  "note": "Palette roles (each a five-step ramp from one base colour, shadows cooler and highlights warmer) and faction palettes that fill every role at once. Original colour choices; free to use (CC0).",
+  "licence": "CC0",
+  "roles": [
+    {"id":"skin","name":"Skin or fur","prefer":"01234","base":"#d9a070"},
+    {"id":"clothA","name":"Cloth A (main colour)","prefer":"56789","base":"#b0302a"},
+    {"id":"clothB","name":"Cloth B (second colour)","prefer":"#$%&*","base":"#d8c08a"},
+    {"id":"metal","name":"Metal","prefer":"+=?@^","base":"#9aa2ac"},
+    {"id":"leather","name":"Leather and wood","prefer":"~abcd","base":"#7a5230"},
+    {"id":"accent","name":"Accent (trim, badges)","prefer":"efghi","base":"#e0b040"}
+  ],
+  "factions": [
+    {"id":"red","name":"Red","roles":{"clothA":"#b0302a","clothB":"#d8c08a","metal":"#9aa2ac","leather":"#7a5230","accent":"#e0b040"}},
+    {"id":"blue","name":"Blue","roles":{"clothA":"#3164b0","clothB":"#dcdcd0","metal":"#a6aeb8","leather":"#6b4a2e","accent":"#e8c050"}},
+    {"id":"green","name":"Green","roles":{"clothA":"#3c8a42","clothB":"#c9b88a","metal":"#98a098","leather":"#704a2a","accent":"#d8a838"}},
+    {"id":"gold","name":"Gold","roles":{"clothA":"#d0a030","clothB":"#f0e6c8","metal":"#c8b078","leather":"#8a5a2e","accent":"#b03028"}},
+    {"id":"black","name":"Black","roles":{"clothA":"#3a3a42","clothB":"#8a2a2a","metal":"#8a9098","leather":"#4a3424","accent":"#c8c8c8"}},
+    {"id":"white","name":"White","roles":{"clothA":"#e6e2d6","clothB":"#5a7ab0","metal":"#c0c8d0","leather":"#8a6a4a","accent":"#d8b048"}},
+    {"id":"purple","name":"Purple","roles":{"clothA":"#6e3a8e","clothB":"#d8c8a0","metal":"#a0a0b0","leather":"#5a3a2a","accent":"#e0b848"}},
+    {"id":"teal","name":"Teal","roles":{"clothA":"#2a8a86","clothB":"#e0d6b0","metal":"#a0b0b0","leather":"#6a4a30","accent":"#e08840"}},
+    {"id":"rust","name":"Rust","roles":{"clothA":"#a8522a","clothB":"#4a4a3a","metal":"#8a7a6a","leather":"#5a3a22","accent":"#d8c070"}},
+    {"id":"ice","name":"Ice","roles":{"clothA":"#8ab8d8","clothB":"#f0f4f8","metal":"#b8c8d8","leather":"#6a6a7a","accent":"#4a6ab8"}},
+    {"id":"ash","name":"Ash","roles":{"clothA":"#6a6660","clothB":"#a8322a","metal":"#7a8088","leather":"#3a3028","accent":"#e07830"}},
+    {"id":"jungle","name":"Jungle","roles":{"clothA":"#4a6a2a","clothB":"#8a6a3a","metal":"#7a8a70","leather":"#5a4020","accent":"#c8a040"}}
+  ]
+}

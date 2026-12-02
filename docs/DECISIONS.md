@@ -804,3 +804,14 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Speeds are per animation, not per unit**, to keep the Woodland module's IDLE_MS, WALK_MS, ATTACK_MS and HURT_MS. Timelines are named and units point at them, so units can share one (the cat and raccoon share the sword swing) or have their own copy.
 - **The Woodland import keeps the 8 sword-swing frames the game shows**; the live module's 9th (a plain stand, never shown because ATTACK_LEN is 8) is dropped.
 - **Export to repo uses the contents API, one commit per file**, and skips files that have not changed. The token lives only in the browser's local storage.
+
+## Sprite Forge Phase 1: presets (Dec 2026)
+- **Presets are data in forge/presets/, loaded on demand.** index.json lists the templates, the palettes file and the packs; nothing loads until New set, Packs or Palette roles is used (Woodland loads at first start, as before).
+- **Palette roles live in the ordinary palette.** Each role takes five palette letters (preferred letters first, any free letter otherwise) and the project also stores the role map (p.roles). The engine and the sprites.js format do not change, so old sets, exports and the game all keep working.
+- **Ramps shift hue as well as lightness:** shadows lean towards blue violet, highlights towards warm yellow, by up to 12 degrees, the base sits in the middle. Greys keep their hue so metal stays neutral.
+- **Faction palettes leave skin alone**, so recolouring a set never changes faces or fur.
+- **Lospec import snaps each ramp step to the nearest imported colour, then sorts by brightness**, so every role stays dark to light. If the fetch fails (no network, blocked), pasting hex codes does the same job.
+- **A pack part is a set of layer pieces for one slot**, and a unit build lists its parts plus its settings. When only one part draws a layer it is copied exactly; parts sharing a layer are laid over each other, later slots on top. This is what lets the Woodland units come back pixel for pixel from their parts.
+- **forge/sets/woodland.json is gone**: the Woodland pack is now the source of the Woodland set, and the pixel test builds from it.
+- **The small beast template uses Woodland's own timelines and speeds**; the other humanoid templates scale them, and the quadruped, vehicle and boat have animations of their own.
+- **Engine fix:** a unit with empty legs no longer breaks a bobbing pose (blank template sets hit this). Woodland pixels are unchanged.

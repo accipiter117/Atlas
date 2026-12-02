@@ -34,11 +34,11 @@ button, input, select { font: inherit; color: inherit; }
 .loading { padding: 24px; }
 
 /* ---- Top bar ---- */
-.top { grid-area: top; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; background: var(--walnut-2); border-bottom: 2px solid var(--brass); }
+.top { grid-area: top; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 8px 12px; background: var(--walnut-2); border-bottom: 2px solid var(--brass); }
 .top h1 { font: 700 22px var(--font-display); margin: 0 8px 0 0; color: var(--brass); letter-spacing: 0.04em; }
 .top .spacer { flex: 1; }
 .saved { color: var(--ink-soft); font-size: 14px; }
-.set-title { background: none; border: 1px dashed var(--walnut-3); color: var(--ink); }
+.set-title { background: none; border: 1px dashed var(--walnut-3); color: var(--ink); max-width: 13em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 button {
   min-height: var(--tap); min-width: var(--tap); padding: 6px 12px; border-radius: 6px;
@@ -189,3 +189,22 @@ dialog::backdrop { background: rgba(10, 8, 5, 0.6); }
 @media (prefers-reduced-motion: reduce) {
   #toast { transition: none; }
 }
+
+/* Presets (Phase 1): template cards, faction palettes, palette roles, Lospec import, packs. */
+.cards, .factions { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 6px 0 12px; }
+.cards .card, .factions .faction { min-height: 44px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 8px 10px; }
+.cards .card.on, .factions .faction.on { outline: 3px solid var(--accent, #c9792e); }
+.chips { display: inline-flex; gap: 2px; }
+.chips i, .imported i { display: inline-block; width: 16px; height: 16px; background: var(--c); border: 1px solid rgba(0,0,0,0.4); }
+.roles { display: grid; gap: 8px; margin-bottom: 12px; }
+.role { display: grid; grid-template-columns: 11em 52px 1fr auto; gap: 8px; align-items: center; }
+.role input[type=color] { width: 44px; height: 44px; padding: 0; border: 0; background: none; }
+.ramp { display: flex; gap: 4px; flex-wrap: wrap; }
+.ramp .step { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.imported { display: flex; flex-wrap: wrap; gap: 3px; margin: 8px 0; min-height: 18px; }
+.pack-list { display: grid; gap: 10px; }
+.pack { border: 1px solid rgba(0,0,0,0.25); border-radius: 6px; padding: 10px 12px; }
+.pack h3 { margin: 0 0 4px; }
+.dlg textarea { width: 100%; box-sizing: border-box; }
+.dlg .row input[type=text] { flex: 1; min-height: 44px; }
+@media (max-width: 700px) { .role { grid-template-columns: 1fr 52px; } }

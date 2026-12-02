@@ -1,0 +1,99 @@
+{
+  "format": "sprite-forge-template/1",
+  "id": "small-beast",
+  "name": "Small beast warrior",
+  "text": "The Woodland size: a small animal soldier on two legs, with a tail.",
+  "size": {"w":20,"h":24},
+  "margins": {"ox":5,"oy":10,"right":20,"bottom":0},
+  "px": 8,
+  "anchors": {"headTop":[10,0],"eye":[8,7],"hand":[16,12],"offHand":[4,12],"hip":[10,16],"back":[5,9],"legs":18,"foot":22},
+  "slots": [
+    {"id":"shadow","layer":"shadow","name":"Shadow"},
+    {"id":"back","layer":"back","name":"Pack or cape"},
+    {"id":"tail","layer":"tail","name":"Tail"},
+    {"id":"legs","layer":"legs","name":"Legs"},
+    {"id":"torso","layer":"body","name":"Body"},
+    {"id":"head","layer":"body","name":"Head"},
+    {"id":"shield","layer":"shield","name":"Shield"},
+    {"id":"weapon","layer":"weapon","name":"Weapon (drawn)"}
+  ],
+  "weaponKinds": [
+    "sword",
+    "spear"
+  ],
+  "speeds": {"idle":150,"walk":110,"attack":95,"hurt":120},
+  "timelines": {
+    "idle": {
+      "name": "Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "walk": {
+      "name": "Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "swing": {
+      "name": "Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-5],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-4,-7],"deg":-135},"tailPhase":0.6},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-4,-7],"deg":-135},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-7],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[2,0],"strike":{"hand":[3,-3],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,2],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "jab": {
+      "name": "Spear jab",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-3,1],"deg":-8}},
+        {"legs":"stand","body":[-3,0],"strike":{"hand":[-6,1],"deg":-5}},
+        {"legs":"stand","body":[-3,0],"strike":{"hand":[-6,1],"deg":-5}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,0],"deg":0,"lines":3}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[6,0],"deg":0,"lines":5,"spark":true}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[6,0],"deg":0,"spark":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[1,0],"deg":-10}},
+        {"legs":"stand"}
+      ]
+    },
+    "hurt": {
+      "name": "Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    }
+  },
+  "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+  "licence": "CC0"
+}

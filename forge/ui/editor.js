@@ -6,6 +6,7 @@
 import { S, unit, pose, emit, checkpoint, change, frames } from './state.js';
 import { renderFrame, blit } from './render.js';
 import { h, toast } from './dom.js';
+import { templateOf } from './presets.js';
 import { composeGrid, frameSize, layerShift, strikeHand } from '../core/engine.js';
 import { paint, fill, linePoints, slotName, getLayer, shiftLayer } from '../core/project.js';
 
@@ -38,6 +39,29 @@ export function zoomFor() {
   if (S.zoom) return S.zoom;
   const w = Math.max(200, wrap.clientWidth - 8); const hgt = Math.max(200, wrap.clientHeight - 8);
   return Math.max(4, Math.min(28, Math.floor(Math.min(w / cw, hgt / ch))));
+}
+
+const ANCHOR_NAMES = { headTop: 'Head', eye: 'Eye', hand: 'Hand', offHand: 'Off hand', hip: 'Hip', back: 'Back' };
+function drawAnchors(t, p, z) {
+  const X = (x) => (x + p.grid.ox + 0.5) * z; const Y = (y) => (y + p.grid.oy + 0.5) * z;
+  ctx.save();
+  ctx.font = `${Math.max(10, Math.round(z * 0.9))}px sans-serif`;
+  ctx.lineWidth = 2;
+  for (const [key, label] of [['legs', 'Legs'], ['foot', 'Feet']]) {
+    const y = t.anchors[key];
+    if (y === undefined) continue;
+    ctx.strokeStyle = 'rgba(31,111,209,0.45)'; ctx.setLineDash([z / 3, z / 3]);
+    ctx.beginPath(); ctx.moveTo(p.grid.ox * z, (y + p.grid.oy) * z); ctx.lineTo((p.grid.ox + p.grid.w) * z, (y + p.grid.oy) * z); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = 'rgba(31,111,209,0.85)'; ctx.fillText(label, (p.grid.ox + p.grid.w) * z + 4, (y + p.grid.oy) * z + 4);
+  }
+  for (const [key, label] of Object.entries(ANCHOR_NAMES)) {
+    const a = t.anchors[key];
+    if (!a) continue;
+    ctx.strokeStyle = 'rgba(31,111,209,0.9)';
+    ctx.beginPath(); ctx.moveTo(X(a[0]) - z * 0.6, Y(a[1])); ctx.lineTo(X(a[0]) + z * 0.6, Y(a[1])); ctx.moveTo(X(a[0]), Y(a[1]) - z * 0.6); ctx.lineTo(X(a[0]), Y(a[1]) + z * 0.6); ctx.stroke();
+    ctx.fillStyle = 'rgba(31,111,209,0.9)'; ctx.fillText(label, X(a[0]) + z * 0.7, Y(a[1]) - z * 0.4);
+  }
+  ctx.restore();
 }
 
 export function drawEditor() {
@@ -79,6 +103,9 @@ export function drawEditor() {
     ctx.fillStyle = S.letter === '.' ? 'rgba(255,255,255,0.8)' : (p.palette[S.letter] || '#f0f');
     for (const [x, y] of linePoints(...stroke.start, ...stroke.end)) ctx.fillRect((x + p.grid.ox) * z, (y + p.grid.oy) * z, z, z);
   }
+  // The template's anchor points, so parts and poses line up with every other unit on it.
+  const tpl = S.anchors && S.mode === 'draw' ? templateOf(p) : null;
+  if (tpl) drawAnchors(tpl, p, z);
   if (S.mode === 'animate' && ps.strike) {
     const [hx, hy] = strikeHand(unit(), ps);
     ctx.strokeStyle = '#1f6fd1'; ctx.lineWidth = 3;

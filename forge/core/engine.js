@@ -132,7 +132,7 @@ function composeGrid(p, unitId, pose, hidden) {
       const lg = L.legs && L.legs[pose.legs || 'stand'];
       if (!lg) continue;
       stamp(c, lg, { dx: bx });
-      if (bob) stamp(c, { y: lg.y - 1, rows: [lg.rows[0]] }, { dx: bx });
+      if (bob && lg.rows.length) stamp(c, { y: lg.y - 1, rows: [lg.rows[0]] }, { dx: bx });
     } else if (name === 'tail') {
       if (L.tail) stamp(c, L.tail, { dx: bx, dy: bob + by, wave: tailWave(pose.tailPhase || 0) });
     } else if (name === 'body') {

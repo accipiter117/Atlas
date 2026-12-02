@@ -20,6 +20,7 @@ export const S = {
   dim: true,
   grid: true,
   onion: true,
+  anchors: true,
   anim: 'idle',
   frame: 0,
   playing: false,
@@ -108,7 +109,7 @@ export function loadSaved() {
 }
 
 function saveView() {
-  try { localStorage.setItem(VIEW_KEY, JSON.stringify({ unitId: S.unitId, slot: S.slot, tool: S.tool, letter: S.letter, mode: S.mode, anim: S.anim, dim: S.dim, grid: S.grid, onion: S.onion })); } catch { /* private mode */ }
+  try { localStorage.setItem(VIEW_KEY, JSON.stringify({ unitId: S.unitId, slot: S.slot, tool: S.tool, letter: S.letter, mode: S.mode, anim: S.anim, dim: S.dim, grid: S.grid, onion: S.onion, anchors: S.anchors })); } catch { /* private mode */ }
 }
 export function loadView() {
   try { Object.assign(S, JSON.parse(localStorage.getItem(VIEW_KEY) || '{}')); } catch { /* ignore */ }

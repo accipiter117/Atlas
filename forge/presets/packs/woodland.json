@@ -1,8 +1,13 @@
 {
-  "format": "sprite-forge/1",
-  "name": "woodland",
+  "format": "sprite-forge-pack/1",
+  "id": "woodland",
   "title": "Woodland",
-  "grid": {"w":20,"h":24,"ox":5,"oy":10,"right":20,"bottom":0,"px":8},
+  "template": "small-beast",
+  "text": "The four Woodland factions (cat, bird, raccoon and woodlander) as parts: heads, bodies, legs, tails, packs, shields and weapons.",
+  "licence": "Original art by the owner of Atlas, made for Woodland (accipiter117/Root)",
+  "credits": [
+    "Drawn for Woodland (accipiter117/Root) by the owner of Atlas"
+  ],
   "palette": {
     "K": "#2e2618",
     "s": "rgba(20,14,8,0.28)",
@@ -46,93 +51,23 @@
   "open": "Ks",
   "outline": "K",
   "shading": true,
-  "speeds": {"idle":150,"walk":110,"attack":95,"hurt":120},
-  "timelines": {
-    "idle": {
-      "name": "Idle",
-      "kind": "idle",
-      "frames": [
-        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
-        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
-        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
-        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
-        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
-        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
-        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
-        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
-        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
-        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
-        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
-        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
-        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
-        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
-        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
-        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
-      ]
-    },
-    "walk": {
-      "name": "Walk",
-      "kind": "walk",
-      "frames": [
-        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
-        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
-        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
-        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
-      ]
-    },
-    "swing": {
-      "name": "Sword swing",
-      "kind": "attack",
-      "frames": [
-        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-5],"deg":-115},"tailPhase":0},
-        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-4,-7],"deg":-135},"tailPhase":0.6},
-        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-4,-7],"deg":-135},"tailPhase":0.6},
-        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-7],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
-        {"legs":"a","body":[2,0],"strike":{"hand":[3,-3],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
-        {"legs":"a","body":[3,0],"strike":{"hand":[4,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
-        {"legs":"a","body":[3,0],"strike":{"hand":[4,2],"deg":55,"spark":true},"tailPhase":3},
-        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
-      ]
-    },
-    "jab": {
-      "name": "Spear jab",
-      "kind": "attack",
-      "frames": [
-        {"legs":"stand","body":[-1,0],"strike":{"hand":[-3,1],"deg":-8}},
-        {"legs":"stand","body":[-3,0],"strike":{"hand":[-6,1],"deg":-5}},
-        {"legs":"stand","body":[-3,0],"strike":{"hand":[-6,1],"deg":-5}},
-        {"legs":"a","body":[1,0],"strike":{"hand":[2,0],"deg":0,"lines":3}},
-        {"legs":"a","body":[3,0],"strike":{"hand":[6,0],"deg":0,"lines":5,"spark":true}},
-        {"legs":"a","body":[3,0],"strike":{"hand":[6,0],"deg":0,"spark":true}},
-        {"legs":"stand","body":[1,0],"strike":{"hand":[1,0],"deg":-10}},
-        {"legs":"stand"}
-      ]
-    },
-    "hurt": {
-      "name": "Hurt",
-      "kind": "hurt",
-      "frames": [
-        {"legs":"stand","flash":true,"body":[-1,0]},
-        {"legs":"stand","body":[-1,0]},
-        {"legs":"stand","flash":true},
-        {"legs":"stand"}
-      ]
-    }
-  },
-  "units": {
-    "marquise": {
-      "name": "Cat (Marquise)",
-      "lid": "o",
-      "ear": {"maxRow":2,"minX":11},
-      "strike": {"kind":"sword","hand":[16,12],"skin":"O","pennant":false},
-      "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+  "parts": {
+    "marquise-shadow": {
+      "name": "Cat shadow",
+      "slot": "shadow",
       "layers": {
         "shadow": {
           "y": 22,
           "rows": [
             "....ssssssssss......"
           ]
-        },
+        }
+      }
+    },
+    "marquise-tail": {
+      "name": "Cat tail",
+      "slot": "tail",
+      "layers": {
         "tail": {
           "y": 10,
           "rows": [
@@ -144,7 +79,13 @@
             "...KOKK.............",
             "....KOOK............"
           ]
-        },
+        }
+      }
+    },
+    "marquise-head": {
+      "name": "Cat head",
+      "slot": "head",
+      "layers": {
         "body": {
           "y": 0,
           "rows": [
@@ -157,7 +98,18 @@
             ".....KOOOOOOOOOoK...",
             ".....KOOEOOOOEOoK...",
             ".....KOOOOOOLLLNK...",
-            "......KOOOOLLLLK....",
+            "......KOOOOLLLLK...."
+          ]
+        }
+      }
+    },
+    "marquise-body": {
+      "name": "Cat body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
             ".......KKKKKKKK.....",
             "......KMMMMMMMmK....",
             ".....KMWMMMMMMmmK...",
@@ -167,7 +119,13 @@
             ".....KOOOLLLLOooK...",
             "......KKOOOOOoKK...."
           ]
-        },
+        }
+      }
+    },
+    "marquise-weapon": {
+      "name": "Cat weapon",
+      "slot": "weapon",
+      "layers": {
         "weapon": {
           "y": 2,
           "rows": [
@@ -184,7 +142,13 @@
             "...............KOOK.",
             "..............KOOK.."
           ]
-        },
+        }
+      }
+    },
+    "marquise-legs": {
+      "name": "Cat legs",
+      "slot": "legs",
+      "layers": {
         "legs": {
           "stand": {
             "y": 18,
@@ -216,19 +180,22 @@
         }
       }
     },
-    "eyrie": {
-      "name": "Bird (Eyrie)",
-      "lid": "u",
-      "ear": {"maxRow":2,"minX":11},
-      "strike": {"kind":"spear","hand":[16,13],"skin":"u","pennant":true},
-      "anims": {"idle":"idle","walk":"walk","attack":"jab","hurt":"hurt"},
+    "eyrie-shadow": {
+      "name": "Bird shadow",
+      "slot": "shadow",
       "layers": {
         "shadow": {
           "y": 21,
           "rows": [
             "....ssssssssss......"
           ]
-        },
+        }
+      }
+    },
+    "eyrie-head": {
+      "name": "Bird head",
+      "slot": "head",
+      "layers": {
         "body": {
           "y": 0,
           "rows": [
@@ -241,7 +208,18 @@
             ".......KUUUUUUUKAAA.",
             ".......KUUUUUUUKAA..",
             "........KUUUUUuK....",
-            ".......KKCCUUUuuK...",
+            ".......KKCCUUUuuK..."
+          ]
+        }
+      }
+    },
+    "eyrie-body": {
+      "name": "Bird body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
             "......KUCCCUUUuuK...",
             ".....KUUCCCCUUuuK...",
             "....KUUUCCCCUUUuK...",
@@ -251,7 +229,13 @@
             ".KuuK.KUUUUUuK......",
             "KK....KKKKKKK......."
           ]
-        },
+        }
+      }
+    },
+    "eyrie-shield": {
+      "name": "Bird shield",
+      "slot": "shield",
+      "layers": {
         "shield": {
           "y": 10,
           "rows": [
@@ -264,7 +248,13 @@
             ".......KUK..........",
             "........K..........."
           ]
-        },
+        }
+      }
+    },
+    "eyrie-weapon": {
+      "name": "Bird weapon",
+      "slot": "weapon",
+      "layers": {
         "weapon": {
           "y": 0,
           "rows": [
@@ -290,7 +280,13 @@
             "................KPK.",
             ".................K.."
           ]
-        },
+        }
+      }
+    },
+    "eyrie-legs": {
+      "name": "Bird legs",
+      "slot": "legs",
+      "layers": {
         "legs": {
           "stand": {
             "y": 18,
@@ -319,20 +315,22 @@
         }
       }
     },
-    "vagabond": {
-      "name": "Raccoon (Vagabond)",
-      "lid": "K",
-      "eye": "W",
-      "ear": {"maxRow":2,"minX":11},
-      "strike": {"kind":"sword","hand":[16,12],"skin":"Z","pennant":false},
-      "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+    "vagabond-shadow": {
+      "name": "Raccoon shadow",
+      "slot": "shadow",
       "layers": {
         "shadow": {
           "y": 22,
           "rows": [
             "....ssssssssss......"
           ]
-        },
+        }
+      }
+    },
+    "vagabond-pack": {
+      "name": "Raccoon pack",
+      "slot": "back",
+      "layers": {
         "back": {
           "y": 7,
           "rows": [
@@ -343,7 +341,13 @@
             "..KDDDDK............",
             "...KKKK............."
           ]
-        },
+        }
+      }
+    },
+    "vagabond-tail": {
+      "name": "Raccoon tail",
+      "slot": "tail",
+      "layers": {
         "tail": {
           "y": 13,
           "rows": [
@@ -353,7 +357,13 @@
             ".KZZZK..............",
             "..KKKKK............."
           ]
-        },
+        }
+      }
+    },
+    "vagabond-head": {
+      "name": "Raccoon head",
+      "slot": "head",
+      "layers": {
         "body": {
           "y": 0,
           "rows": [
@@ -366,7 +376,18 @@
             ".....KKEKKZKKEKVVK..",
             ".....KVVVVZVVVVVVKK.",
             "......KVVVVVVVVVK...",
-            ".......KKKKKKKKK....",
+            ".......KKKKKKKKK...."
+          ]
+        }
+      }
+    },
+    "vagabond-body": {
+      "name": "Raccoon body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
             "......KHHHHHHHHK....",
             ".....KHHhHHHHHhHK...",
             ".....KHHhHHHHHhHK...",
@@ -376,7 +397,13 @@
             "......KHHHHHHHhK....",
             ".......KKKKKKKK....."
           ]
-        },
+        }
+      }
+    },
+    "vagabond-weapon": {
+      "name": "Raccoon weapon",
+      "slot": "weapon",
+      "layers": {
         "weapon": {
           "y": 2,
           "rows": [
@@ -393,7 +420,13 @@
             "...............KZZK.",
             "..............KZZK.."
           ]
-        },
+        }
+      }
+    },
+    "vagabond-legs": {
+      "name": "Raccoon legs",
+      "slot": "legs",
+      "layers": {
         "legs": {
           "stand": {
             "y": 18,
@@ -425,19 +458,22 @@
         }
       }
     },
-    "alliance": {
-      "name": "Woodlander (Alliance)",
-      "lid": "g",
-      "ear": {"maxRow":2,"minX":11},
-      "strike": {"kind":"spear","hand":[16,12],"skin":"T","pennant":false},
-      "anims": {"idle":"idle","walk":"walk","attack":"jab","hurt":"hurt"},
+    "alliance-shadow": {
+      "name": "Woodlander shadow",
+      "slot": "shadow",
       "layers": {
         "shadow": {
           "y": 23,
           "rows": [
             "....ssssssssss......"
           ]
-        },
+        }
+      }
+    },
+    "alliance-head": {
+      "name": "Woodlander head",
+      "slot": "head",
+      "layers": {
         "body": {
           "y": 4,
           "rows": [
@@ -446,7 +482,18 @@
             ".....KKggggggKK.....",
             "....KggggggggggK....",
             "....KggKTTTTTgggK...",
-            "...KggKTETTETgggK...",
+            "...KggKTETTETgggK..."
+          ]
+        }
+      }
+    },
+    "alliance-body": {
+      "name": "Woodlander body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
             "...KggKTTTnTTggK....",
             "...KgggKTTTTKgggK...",
             "....KggggggggggK....",
@@ -459,7 +506,13 @@
             "...KKGGGGGGGGggK....",
             ".....KKKKKKKKKK....."
           ]
-        },
+        }
+      }
+    },
+    "alliance-shield": {
+      "name": "Woodlander shield",
+      "slot": "shield",
+      "layers": {
         "shield": {
           "y": 13,
           "rows": [
@@ -470,7 +523,13 @@
             ".KDDGDK.............",
             "..KKKK.............."
           ]
-        },
+        }
+      }
+    },
+    "alliance-weapon": {
+      "name": "Woodlander weapon",
+      "slot": "weapon",
+      "layers": {
         "weapon": {
           "y": 1,
           "rows": [
@@ -496,7 +555,13 @@
             "................KPK.",
             ".................K.."
           ]
-        },
+        }
+      }
+    },
+    "alliance-legs": {
+      "name": "Woodlander legs",
+      "slot": "legs",
+      "layers": {
         "legs": {
           "stand": {
             "y": 21,
@@ -520,6 +585,78 @@
             ]
           }
         }
+      }
+    }
+  },
+  "units": {
+    "marquise": {
+      "name": "Cat (Marquise)",
+      "parts": [
+        "marquise-shadow",
+        "marquise-tail",
+        "marquise-head",
+        "marquise-body",
+        "marquise-weapon",
+        "marquise-legs"
+      ],
+      "settings": {
+        "lid": "o",
+        "ear": {"maxRow":2,"minX":11},
+        "strike": {"kind":"sword","hand":[16,12],"skin":"O","pennant":false},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"}
+      }
+    },
+    "eyrie": {
+      "name": "Bird (Eyrie)",
+      "parts": [
+        "eyrie-shadow",
+        "eyrie-head",
+        "eyrie-body",
+        "eyrie-shield",
+        "eyrie-weapon",
+        "eyrie-legs"
+      ],
+      "settings": {
+        "lid": "u",
+        "ear": {"maxRow":2,"minX":11},
+        "strike": {"kind":"spear","hand":[16,13],"skin":"u","pennant":true},
+        "anims": {"idle":"idle","walk":"walk","attack":"jab","hurt":"hurt"}
+      }
+    },
+    "vagabond": {
+      "name": "Raccoon (Vagabond)",
+      "parts": [
+        "vagabond-shadow",
+        "vagabond-pack",
+        "vagabond-tail",
+        "vagabond-head",
+        "vagabond-body",
+        "vagabond-weapon",
+        "vagabond-legs"
+      ],
+      "settings": {
+        "lid": "K",
+        "eye": "W",
+        "ear": {"maxRow":2,"minX":11},
+        "strike": {"kind":"sword","hand":[16,12],"skin":"Z","pennant":false},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"}
+      }
+    },
+    "alliance": {
+      "name": "Woodlander (Alliance)",
+      "parts": [
+        "alliance-shadow",
+        "alliance-head",
+        "alliance-body",
+        "alliance-shield",
+        "alliance-weapon",
+        "alliance-legs"
+      ],
+      "settings": {
+        "lid": "g",
+        "ear": {"maxRow":2,"minX":11},
+        "strike": {"kind":"spear","hand":[16,12],"skin":"T","pennant":false},
+        "anims": {"idle":"idle","walk":"walk","attack":"jab","hurt":"hurt"}
       }
     }
   }

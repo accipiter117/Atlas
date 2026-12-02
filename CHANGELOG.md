@@ -1,5 +1,15 @@
 # Changelog
 
+## Sprite Forge Phase 1: templates, palette roles, faction palettes, Lospec and packs
+
+What you can try on the Forge page:
+- **New set** now starts from one of eight body templates (small beast 20x24, human infantry 24x32, heavy 28x34, four-legged beast 32x24, large monster 40x40, mounted rider 40x36, small vehicle 40x28, boat 48x28). Each brings its size, margins, anchor points and ready-made idle, walk, attack and hurt animations (vehicles roll and recoil, boats ride a swell and fire a broadside).
+- **Template anchors** (a new toggle) show the head, eye, hand, off hand, hip and back points, plus the legs and feet lines, over the drawing.
+- **Palette roles** (a button under the palette): skin, two cloths, metal, leather and an accent, each a five-step ramp with cooler shadows and warmer highlights. Draw with the role letters, then one click on any of **12 faction palettes** (red, blue, green, gold, black, white, purple, teal, rust, ice, ash, jungle) recolours the whole set.
+- **Lospec palettes**: type a palette name such as endesga-32 and press Fetch, or paste hex codes if Lospec cannot be reached; every role snaps onto that palette, still dark to light.
+- **Packs**: a library of parts for one template, loaded only when opened. Woodland is the first pack: its four units are rebuilt from 25 parts (heads, bodies, legs, tails, a backpack, shields and weapons) and the generated sprites.js is pixel for pixel the same as before.
+- The top bar is a little tighter (the save time is shorter and Help is an icon) so it stays on one row with the new Packs button.
+
 ## Sprite Forge: a pixel sprite builder (forge/)
 
 A standalone tool page in this repo (accipiter117.github.io/Atlas/forge/). It does not touch the game.

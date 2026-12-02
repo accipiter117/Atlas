@@ -4,6 +4,7 @@ import { S, unit, emit, change, checkpoint } from './state.js';
 import { h, icon, dialog, confirmBox, askText, toast } from './dom.js';
 import { parseColour } from '../core/gif.js';
 import { ENGINE_ORDER } from '../core/engine.js';
+import { openRoles } from './presets.js';
 import { LAYER_SLOTS, LEG_KEYS, ANIMS, getLayer, setLayer, slotName, mirrorLayer, clone, freeLetter, letterInUse, lettersUsed, makeVariant, freeId, blankUnit, allLayers } from '../core/project.js';
 
 // ---- Tools ----
@@ -23,7 +24,8 @@ export function toolsPanel() {
     {},
     toggle('Automatic shading (top-left light)', () => S.project.shading, (v) => change((p) => { p.shading = v; }), 'shading'),
     toggle('Dim other layers while drawing', () => S.dim, (v) => { S.dim = v; emit('view'); }, 'dim'),
-    toggle('Pixel grid', () => S.grid, (v) => { S.grid = v; emit('view'); }, 'grid'));
+    toggle('Pixel grid', () => S.grid, (v) => { S.grid = v; emit('view'); }, 'grid'),
+    toggle('Template anchors (head, hand, hip, feet)', () => S.anchors, (v) => { S.anchors = v; emit('view'); }, 'anchors'));
   const zoom = h('div.row.zoom', {},
     h('span', {}, 'Zoom'),
     h('button.small', { onclick: () => setZoom(-2), 'aria-label': 'Zoom out' }, '-'),
@@ -58,7 +60,8 @@ export function palettePanel() {
     h('div.row.wrap', {},
       h('button.small', { onclick: addColour }, icon('plus', 'Add colour')),
       h('button.small', { onclick: removeColour }, icon('trash', 'Remove')),
-      h('button.small', { onclick: paletteSwap }, 'Palette swap')));
+      h('button.small', { onclick: paletteSwap }, 'Palette swap'),
+      h('button.small', { onclick: openRoles, 'data-action': 'roles' }, 'Palette roles')));
   return { el: box, update() {
     const p = S.project; sw.textContent = '';
     sw.append(h('button.swatch.erase', { title: 'Empty (eraser)', 'aria-label': 'Empty', 'aria-selected': S.letter === '.' && S.tool === 'eraser' ? 'true' : 'false', onclick: () => { S.tool = 'eraser'; emit('view'); } }, h('span', {}, '.')));

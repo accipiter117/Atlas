@@ -13,9 +13,12 @@ import { normalise, stringifyProject, paint, fill, mirrorLayer, makeVariant, let
 import { composeGrid, colourGrid, framesOf } from '../../forge/core/engine.js';
 import { encodeGif } from '../../forge/core/gif.js';
 import { commitFiles, toBase64 } from '../../forge/core/github.js';
+import { projectFromPack } from '../../forge/core/presets.js';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const woodland = async () => normalise(JSON.parse(await readFile(join(repo, 'forge/sets/woodland.json'), 'utf8')));
+const readJson = async (path) => JSON.parse(await readFile(join(repo, path), 'utf8'));
+// The Woodland set is built from its parts pack (forge/presets/packs/woodland.json) on the small beast template.
+const woodland = async () => projectFromPack(await readJson('forge/presets/packs/woodland.json'), await readJson('forge/presets/templates/small-beast.json'));
 const engineSource = () => readFile(join(repo, 'forge/core/engine.js'), 'utf8');
 
 // A stand-in canvas: records each pixel's fill style, and "toDataURL" returns them as text.

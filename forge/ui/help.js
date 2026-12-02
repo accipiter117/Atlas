@@ -27,6 +27,12 @@ const SECTIONS = [
     'Idle is long (16 frames) with the tail swish, a couple of breaths, a weapon shift, an ear twitch and a blink all at different points, so it never looks like a loop. Walk is contact, up, contact, up. Hurt is flash, flinch, flash, recover.',
     'Several units can share a timeline (the cat and raccoon share the sword swing). Make a copy just for one unit when you want it to move differently.',
   ]],
+  ['Templates, palette roles and packs', [
+    'New set starts from a body template (small beast, human infantry, heavy, quadruped, monster, rider, vehicle or boat). Each brings its size, its anchor points (head, eye, hand, off hand, hip, back, legs, feet) and ready-made animations. Turn on Template anchors to see the points over your drawing.',
+    'Palette roles are five-step colour ramps for skin, two cloths, metal, leather and an accent, with shadows a little cooler and highlights a little warmer, as pixel artists do by hand. Draw with the role letters and one click on a faction palette (red, blue, ash and so on) recolours the whole set.',
+    'A Lospec palette (lospec.com/palette-list) snaps every role onto that palette\'s colours. If the browser cannot reach Lospec, paste the hex codes instead.',
+    'Packs are libraries of parts for one template, with units built from them. Woodland is the first: its four units are put back together from 25 parts.',
+  ]],
   ['Shading for free', [
     'With automatic shading on, light comes from the top left: a pixel with open space above gets lighter, one with an edge to its right gets darker, and one with open space below a little darker. So draw flat colours and the depth appears on its own.',
   ]],
