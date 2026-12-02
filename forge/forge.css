@@ -226,7 +226,7 @@ body[data-mode="build"] aside.left, body[data-mode="build"] .canvas-wrap, body[d
 .part-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
 .part { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; background: #cfd8b6; color: var(--parchment-ink); border: 2px solid transparent; border-radius: 6px; cursor: pointer; font-size: 13px; line-height: 1.2; }
 .part canvas { image-rendering: pixelated; width: 84px; height: auto; }
-.part:hover { border-color: var(--brass); }
+.part:hover, .part.on:hover { border-color: var(--brass); background: #e4ebcf; color: var(--parchment-ink); }
 .part.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); background: #e4ebcf; }
 .colour-rows { display: flex; flex-direction: column; gap: 8px; }
 .colour-rows > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

@@ -1,5 +1,14 @@
 # Changelog
 
+## Sprite Forge: archers and the full medieval pack
+
+What you can try in Build mode:
+- **16 ready-made soldiers** (was 6): longbowman, crossbowman, pikeman, halberdier, billman, javelineer, lord, peasant levy, huntsman and sergeant-at-arms join the militia, serjeant, man-at-arms, knight, axeman and captain.
+- **81 parts** (was 46), the plan's full counts for a foot soldier: 10 faces, 8 hair styles, 12 helmets and hats, 10 bodies and armour, 6 leg sets, 6 capes and packs, 4 extras, 8 shields and 16 weapons.
+- **Ranged troops**: a bow draws, holds and looses an arrow that flies on; a crossbow aims, shoots and spans again; javelins are thrown and fly. Picking the weapon picks the attack.
+- **Polearms and hammers**: pike, halberd and bill reach further than a spear or axe; the war hammer has its own attack.
+- **Extras** sway as the soldier moves: a trailing scarf, a long plume, a hanging sash and a fox-tail trophy.
+
 ## Sprite Forge: Build mode and the first medieval parts pack
 
 What you can try on the Forge page:

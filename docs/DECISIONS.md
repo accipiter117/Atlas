@@ -826,3 +826,10 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **New engine attack kinds, axe and mace**, drawn procedurally like the sword and spear. Existing kinds draw exactly as before.
 - **The palette roles were written into the pack** (pack.roles plus their letters in pack.palette), so projects from a pack get faction and skin recolouring with no extra step.
 - **tools/gen/forge-medieval.mjs draws the pack** from readable stand-in letters, and tools/gen/forge-sheet.mjs renders a pack to a PNG contact sheet for checking art by eye.
+
+## Sprite Forge: ranged attacks and the full medieval pack (Dec 2026)
+- **Ranged attacks are new strike kinds in the engine (bow, crossbow, javelin)**, driven by pose fields: draw (how far the string is pulled, or whether a crossbow is spanned), arrow (how far the arrow or bolt has flown) and fly (how far a thrown javelin has gone); empty draws an empty hand. Old kinds draw exactly as before.
+- **Reach is a unit setting for spears and axes**, so pikes, halberds and bills are longer polearms on the same attacks. Reach was trimmed until no soldier loses a pixel off the frame in any animation (a test checks all sixteen).
+- **Three new attack timelines on the human infantry template** (shoot, crossbow, throw). The bow is held at chest height so the string never crosses the face.
+- **Extras use the tail layer**, so scarves, plumes and sashes sway with the soldier for free.
+- Matthew asked for every unit type and setting; this chat did archers and the medieval pack. Next, one chunk per chat: cavalry, heavy troops, beasts and monsters, then ancient, sci-fi and steppe packs.

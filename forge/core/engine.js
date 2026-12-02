@@ -69,16 +69,16 @@ function sword(c, hx, hy, deg, col) {
   for (const [x, y] of ray(hx, hy, deg + 90, 2).concat(ray(hx, hy, deg - 90, 2))) put(c, x, y, col.guard);
   outlined(c, ray(hx, hy, deg + 180, 2).slice(1), col.grip);
 }
-function spear(c, hx, hy, deg, pennant, col) {
-  const back = ray(hx, hy, deg + 180, 7).slice(1);
-  const front = ray(hx, hy, deg, 9);
+function spear(c, hx, hy, deg, pennant, col, reach = 9, butt = 7) {
+  const back = ray(hx, hy, deg + 180, butt).slice(1);
+  const front = ray(hx, hy, deg, reach);
   outlined(c, back.reverse().concat(front), col.shaft);
   const end = front[front.length - 1];
   outlined(c, ray(end[0], end[1], deg, 3).slice(1), col.tip, col.point);
   if (pennant) { const [px, py] = front[front.length - 2]; put(c, px, py - 1, col.pennant); put(c, px - 1, py - 1, col.pennant); put(c, px - 1, py - 2, col.pennant); }
 }
-function axe(c, hx, hy, deg, col) {
-  const shaft = ray(hx, hy, deg, 9);
+function axe(c, hx, hy, deg, col, reach = 9) {
+  const shaft = ray(hx, hy, deg, reach);
   outlined(c, ray(hx, hy, deg + 180, 2).slice(1).reverse().concat(shaft), col.shaft);
   // The head: a wedge out to one side of the top of the haft, the cutting edge lightest.
   const a = (deg * Math.PI) / 180; const nx = Math.cos(a + Math.PI / 2); const ny = Math.sin(a + Math.PI / 2);
@@ -99,6 +99,57 @@ function mace(c, hx, hy, deg, col) {
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) head.push([Math.round(cx) + dx, Math.round(cy) + dy]);
   for (const [x, y] of head) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(c, x + dx, y + dy, c.outline, true);
   head.forEach(([x, y], i) => put(c, x, y, i === 0 ? col.edge : col.blade));
+}
+// A point in the weapon's own frame: u along the aim, v across it (rotated into body space).
+function aim(hx, hy, deg, u, v) {
+  const a = (deg * Math.PI) / 180;
+  return [Math.round(hx + Math.cos(a) * u - Math.sin(a) * v), Math.round(hy + Math.sin(a) * u + Math.cos(a) * v)];
+}
+function line(a, b) {
+  const n = Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]), 1); const pts = [];
+  for (let i = 0; i <= n; i++) { const p = [Math.round(a[0] + ((b[0] - a[0]) * i) / n), Math.round(a[1] + ((b[1] - a[1]) * i) / n)]; if (!pts.some((q) => q[0] === p[0] && q[1] === p[1])) pts.push(p); }
+  return pts;
+}
+// An arrow or bolt: shaft from tail to point along the aim, the last two pixels the head.
+function arrow(c, hx, hy, deg, from, len, col) {
+  const pts = line(aim(hx, hy, deg, from, 0), aim(hx, hy, deg, from + len, 0));
+  pts.forEach(([x, y], i) => put(c, x, y, i === 0 ? col.edge : i >= pts.length - 2 ? col.tip : col.shaft));
+}
+function hammer(c, hx, hy, deg, col) {
+  const shaft = ray(hx, hy, deg, 8);
+  outlined(c, ray(hx, hy, deg + 180, 2).slice(1).reverse().concat(shaft), col.grip);
+  const [ex, ey] = shaft[shaft.length - 1];
+  const head = [-2, -1, 0, 1].map((v) => aim(ex, ey, deg, 1, v)).concat([-2, -1, 0, 1].map((v) => aim(ex, ey, deg, 2, v)), [aim(ex, ey, deg, 1, 2)]);
+  for (const [x, y] of head) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(c, x + dx, y + dy, c.outline, true);
+  head.forEach(([x, y], i) => put(c, x, y, i === 3 || i === 7 ? col.edge : col.blade));
+}
+// A bow held in the hand, string pulled back by draw (0 to 1); an arrow on the string, or in flight.
+function bow(c, hx, hy, deg, st, col) {
+  const draw = st.draw || 0;
+  const stave = [];
+  for (let v = -6; v <= 6; v++) stave.push(aim(hx, hy, deg, Math.round(1 - (v * v) / 12), v));
+  outlined(c, stave, col.shaft);
+  const nock = aim(hx, hy, deg, Math.round(-2 - draw * 5), 0);
+  for (const p of line(aim(hx, hy, deg, -2, -6), nock).concat(line(nock, aim(hx, hy, deg, -2, 6)))) put(c, p[0], p[1], col.string || col.edge, true);
+  if (st.arrow) arrow(c, hx, hy, deg, st.arrow - 3, 7, col);
+  else if (draw > 0) { arrow(c, hx, hy, deg, Math.round(-2 - draw * 5), Math.round(6 + draw * 5), col); put(c, nock[0], nock[1], c.skin); }
+}
+// A crossbow along the aim: wooden stock, steel prod across the front, a bolt when spanned.
+function crossbow(c, hx, hy, deg, st, col) {
+  outlined(c, line(aim(hx, hy, deg, -4, 0), aim(hx, hy, deg, 5, 0)), col.shaft);
+  const prod = [];
+  for (let v = -4; v <= 4; v++) prod.push(aim(hx, hy, deg, 5 - Math.round(Math.abs(v) / 2), v));
+  outlined(c, prod, col.blade);
+  const back = st.draw ? 1 : 4;
+  for (const p of line(aim(hx, hy, deg, 3, -4), aim(hx, hy, deg, back, 0)).concat(line(aim(hx, hy, deg, back, 0), aim(hx, hy, deg, 3, 4)))) put(c, p[0], p[1], col.string || col.edge, true);
+  if (st.draw && !st.arrow) arrow(c, hx, hy, deg, 1, 6, col);
+  if (st.arrow) arrow(c, hx, hy, deg, st.arrow, 5, col);
+}
+// A javelin: held like a short spear, or thrown (fly: how far it has gone from the hand).
+function javelin(c, hx, hy, deg, st, col) {
+  const [jx, jy] = aim(hx, hy, deg, st.fly || 0, 0);
+  if (st.fly) { arrow(c, jx, jy, deg, -4, 11, { ...col, edge: col.shaft }); return; }
+  spear(c, jx, jy, deg, false, col, 6, 4);
 }
 // Swoosh: a faint arc of light pixels along the path the weapon tip just travelled.
 function smearArc(c, hx, hy, from, to, r) {
@@ -121,9 +172,14 @@ function drawStrike(c, u, pose) {
   const [hx, hy] = strikeHand(u, pose);
   if (st.smear) smearArc(c, hx, hy, st.smear[0], st.smear[1], 12);
   if (st.lines) for (let k = 0; k < 3; k++) for (let i = 0; i < st.lines; i++) put(c, hx - 4 - i - k * 2, hy - 2 + k * 2, 'w', true);
-  if (s.kind === 'spear') spear(c, hx, hy, st.deg, !!s.pennant, col);
-  else if (s.kind === 'axe') axe(c, hx, hy, st.deg, col);
+  c.skin = skin;
+  if (st.empty) { /* the weapon has left the hand (a thrown javelin) */ } else if (s.kind === 'spear') spear(c, hx, hy, st.deg, !!s.pennant, col, s.reach || 9);
+  else if (s.kind === 'axe') axe(c, hx, hy, st.deg, col, s.reach || 9);
   else if (s.kind === 'mace') mace(c, hx, hy, st.deg, col);
+  else if (s.kind === 'hammer') hammer(c, hx, hy, st.deg, col);
+  else if (s.kind === 'bow') bow(c, hx, hy, st.deg, st, col);
+  else if (s.kind === 'crossbow') crossbow(c, hx, hy, st.deg, st, col);
+  else if (s.kind === 'javelin') javelin(c, hx, hy, st.deg, st, col);
   else sword(c, hx, hy, st.deg, col);
   for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) put(c, hx + dx - 1, hy + dy - 1, dx + dy === 0 ? c.outline : skin);
   put(c, hx, hy, skin);

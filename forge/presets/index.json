@@ -82,7 +82,7 @@
       "file": "packs/medieval.json",
       "template": "human-infantry",
       "build": true,
-      "text": "Foot soldiers built from parts: 6 faces, 5 hair styles, 7 helmets and hats, 8 bodies and armour, 5 leg sets, 4 capes and packs, 5 shields and 5 weapons.",
+      "text": "Foot soldiers and archers built from parts: 10 faces, 8 hair styles, 12 helmets and hats, 10 bodies and armour, 6 leg sets, 6 capes and packs, 4 extras, 8 shields and 16 weapons (swords, polearms, hammers, bows, crossbow, javelins), with 16 ready-made soldiers.",
       "licence": "Original art by the owner of Atlas, MIT"
     },
     {

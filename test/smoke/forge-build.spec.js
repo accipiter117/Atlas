@@ -19,7 +19,7 @@ test('Sprite Forge Build mode: a soldier from parts, army colours and a new sold
 
   // A first visit opens Build on the medieval army.
   await expect(page.getByRole('tab', { name: 'Build' })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('.slot-tab')).toHaveCount(8);
+  await expect(page.locator('.slot-tab')).toHaveCount(9);
   await expect(page.locator('.part-grid .part').first()).toBeVisible();
   await expect(page.getByRole('button', { name: /Knight/ })).toBeVisible();
   await hideToast();
@@ -32,6 +32,12 @@ test('Sprite Forge Build mode: a soldier from parts, army colours and a new sold
   await page.locator('[data-slot="weapon"]').click();
   await page.locator('[data-part="weapon-axe"]').click();
   await expect.poll(async () => (await unitOf()).strike.kind).toBe('axe');
+  // A bow makes an archer: the attack becomes draw and loose.
+  await page.locator('[data-part="weapon-longbow"]').click();
+  await expect.poll(async () => (await unitOf()).anims.attack).toBe('shoot');
+  await expect(page.locator('.part-grid .part')).toHaveCount(16);
+  await hideToast();
+  await page.screenshot({ path: `test-results/forge-build-weapons-${info.project.name}.png` });
   // Optional slots can be emptied; required ones cannot.
   await page.locator('[data-slot="shield"]').click();
   await expect(page.locator('[data-part="none"]')).toHaveCount(1);

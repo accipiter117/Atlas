@@ -131,19 +131,19 @@ test('parts on the same layer lay over each other by height, a later slot on top
   assert.deepEqual(layers.body, { y: 1, rows: ['.HH.', 'THHT', 'TTTT'] });
 });
 
-test('the medieval pack: parts for every slot in role colours, six soldiers that stay on the canvas', async () => {
+test('the medieval pack: the plan counts of parts in role colours, sixteen soldiers that stay on the canvas', async () => {
   const pack = await readJson('packs/medieval.json');
   const t = templates['human-infantry'];
   assert.deepEqual(checkPack(pack, templates), []);
   const count = (slot) => Object.values(pack.parts).filter((x) => x.slot === slot).length;
-  for (const [slot, n] of Object.entries({ head: 6, hair: 5, helmet: 7, torso: 8, legs: 5, back: 4, shield: 5, weapon: 5 })) assert.equal(count(slot), n, slot);
+  for (const [slot, n] of Object.entries({ head: 10, hair: 8, helmet: 12, torso: 10, legs: 6, back: 6, tail: 4, shield: 8, weapon: 16 })) assert.equal(count(slot), n, slot);
   // Every letter a part uses is in the pack's palette.
   for (const [id, part] of Object.entries(pack.parts)) {
     const rows = Object.values(part.layers).flatMap((L) => (L.rows ? L.rows : Object.values(L).flatMap((x) => x.rows)));
     for (const ch of new Set(rows.join(''))) if (ch !== '.' && ch !== 'E') assert.ok(pack.palette[ch], `${id} uses ${ch}`);
   }
   const p = projectFromPack(pack, t);
-  assert.equal(Object.keys(p.units).length, 6);
+  assert.equal(Object.keys(p.units).length, 16);
   assert.ok(p.roles && p.roles.clothA.letters.length === 5);
   for (const u of Object.keys(p.units)) {
     for (const anim of ['idle', 'walk', 'attack', 'hurt']) for (const pose of framesOf(p, u, anim)) assert.equal(composeGrid(p, u, pose).clipped, 0, `${u} ${anim}`);
@@ -154,13 +154,20 @@ test('a soldier built from parts takes its attack from its weapon, and a faction
   const pack = await readJson('packs/medieval.json');
   const t = templates['human-infantry'];
   const base = ['shadow', 'head-plain', 'body-tunic', 'legs-hose'];
-  for (const [w, kind, attack] of [['weapon-sword', 'sword', 'swing'], ['weapon-spear', 'spear', 'jab'], ['weapon-axe', 'axe', 'swing'], ['weapon-mace', 'mace', 'swing']]) {
+  for (const [w, kind, attack] of [['weapon-sword', 'sword', 'swing'], ['weapon-spear', 'spear', 'jab'], ['weapon-axe', 'axe', 'swing'], ['weapon-mace', 'mace', 'swing'], ['weapon-hammer', 'hammer', 'swing'], ['weapon-pike', 'spear', 'jab'], ['weapon-longbow', 'bow', 'shoot'], ['weapon-crossbow', 'crossbow', 'crossbow'], ['weapon-javelins', 'javelin', 'throw']]) {
     const u = unitFromParts(pack, [...base, w], t, { name: 'Test', settings: pack.build.settings });
     assert.equal(u.strike.kind, kind, w);
     assert.equal(u.anims.attack, attack, w);
     assert.equal(u.parts.weapon, w);
     assert.equal(u.strike.hand[0], 19);
   }
+  // A bow looses an arrow that flies away from the archer; a thrown javelin leaves the hand.
+  const p0 = projectFromPack(pack, t);
+  p0.units.b = unitFromParts(pack, [...base, 'weapon-longbow'], t, { name: 'B', settings: pack.build.settings });
+  const shots = framesOf(p0, 'b', 'attack').map((pose) => pose.strike.arrow || 0);
+  assert.ok(shots.filter(Boolean).length >= 3 && shots.indexOf(Math.max(...shots)) > shots.findIndex(Boolean), 'the arrow flies on');
+  p0.units.j = unitFromParts(pack, [...base, 'weapon-javelins'], t, { name: 'J', settings: pack.build.settings });
+  assert.ok(framesOf(p0, 'j', 'attack').some((pose) => pose.strike.fly > 10));
   // The axe and mace attacks draw their heads in metal.
   const p = projectFromPack(pack, t);
   for (const w of ['weapon-axe', 'weapon-mace']) {
