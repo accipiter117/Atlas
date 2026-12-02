@@ -1,0 +1,186 @@
+// Sprite Forge engine: turns a project (palette, layers, pose recipes) into pixels.
+//
+// This file is self-contained on purpose. The editor uses it to draw every
+// frame, and the generator copies its text, unchanged, into the sprites.js it
+// exports, so a sprite looks exactly the same in the Forge and in the game.
+// It follows the Woodland sprites (accipiter117/Root) step for step: layers are
+// stamped into a grid of palette letters first, then shaded from the top left.
+//
+// FORGE-ENGINE-START
+
+const ENGINE_ORDER = ['shadow', 'back', 'tail', 'legs', 'body', 'shield', 'weapon'];
+const STRIKE_COLOURS = { blade: 'M', edge: 'W', guard: 'Y', grip: 'B', shaft: 'P', tip: 'M', point: 'W', pennant: 'R' };
+
+// Frame size: the body plus the margins around it, so swings and jabs can reach outside the body.
+function frameSize(p) {
+  const g = p.grid;
+  return { cw: g.w + g.ox + g.right, ch: g.h + g.oy + (g.bottom || 0) };
+}
+
+const LIGHT = (hex, a) => {
+  if (!hex.startsWith('#')) return hex;
+  const n = parseInt(hex.slice(1), 16);
+  const f = (v) => Math.max(0, Math.min(255, Math.round(v + 255 * a)));
+  return `#${((1 << 24) | (f(n >> 16) << 16) | (f((n >> 8) & 255) << 8) | f(n & 255)).toString(16).slice(1)}`;
+};
+
+// A wave runs down the tail: the tip moves most, the root stays put.
+function tailWave(ph) {
+  return (k, n) => (k < n * 0.45 ? Math.round(Math.sin(ph) * 1.2) : k < n * 0.7 ? Math.round(Math.sin(ph - 0.8) * 0.6) : 0);
+}
+
+// Paint a layer into the letter grid (not straight to pixels) so it can be shaded afterwards.
+// o: dx, dy, lid (blink), eye, wave (per-row x offset), earUp with ear { maxRow, minX }.
+function stamp(c, layer, o = {}) {
+  if (!layer) return;
+  layer.rows.forEach((row, k) => {
+    const rowDx = (o.wave ? o.wave(k, layer.rows.length) : 0) + (o.dx || 0);
+    for (let x = 0; x < row.length; x++) {
+      let ch = row[x];
+      if (ch === '.') continue;
+      if (ch === 'E') ch = o.lid || o.eye || c.outline;
+      let y = layer.y + k + (o.dy || 0) + c.oy;
+      if (o.earUp && o.ear && layer.y + k <= o.ear.maxRow && x >= o.ear.minX) y -= 1;
+      const X = x + rowDx + c.ox;
+      if (y < 0 || y >= c.ch || X < 0 || X >= c.cw) { c.clipped++; continue; }
+      c.grid[y][X] = ch;
+    }
+  });
+}
+
+// Procedural weapons for attacks: pixel lines at an angle (0 = pointing right, -90 = straight up).
+function put(c, x, y, ch, under = false) {
+  x = Math.round(x) + c.ox; y = Math.round(y) + c.oy;
+  if (y < 0 || y >= c.ch || x < 0 || x >= c.cw) { c.clipped++; return; }
+  if (under && c.grid[y][x] !== '.') return;
+  c.grid[y][x] = ch;
+}
+function ray(x, y, deg, len) {
+  const a = (deg * Math.PI) / 180; const pts = [];
+  for (let t = 0; t <= len; t += 0.5) { const p = [Math.round(x + Math.cos(a) * t), Math.round(y + Math.sin(a) * t)]; if (!pts.some((q) => q[0] === p[0] && q[1] === p[1])) pts.push(p); }
+  return pts;
+}
+function outlined(c, pts, ch, tipCh) {
+  for (const [x, y] of pts) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(c, x + dx, y + dy, c.outline, true);
+  pts.forEach(([x, y], i) => put(c, x, y, i >= pts.length - 2 && tipCh ? tipCh : ch));
+}
+function sword(c, hx, hy, deg, col) {
+  outlined(c, ray(hx, hy, deg, 11).slice(1), col.blade, col.edge);
+  for (const [x, y] of ray(hx, hy, deg + 90, 2).concat(ray(hx, hy, deg - 90, 2))) put(c, x, y, col.guard);
+  outlined(c, ray(hx, hy, deg + 180, 2).slice(1), col.grip);
+}
+function spear(c, hx, hy, deg, pennant, col) {
+  const back = ray(hx, hy, deg + 180, 7).slice(1);
+  const front = ray(hx, hy, deg, 9);
+  outlined(c, back.reverse().concat(front), col.shaft);
+  const end = front[front.length - 1];
+  outlined(c, ray(end[0], end[1], deg, 3).slice(1), col.tip, col.point);
+  if (pennant) { const [px, py] = front[front.length - 2]; put(c, px, py - 1, col.pennant); put(c, px - 1, py - 1, col.pennant); put(c, px - 1, py - 2, col.pennant); }
+}
+// Swoosh: a faint arc of light pixels along the path the weapon tip just travelled.
+function smearArc(c, hx, hy, from, to, r) {
+  for (let d = Math.min(from, to); d <= Math.max(from, to); d += 6) {
+    const a = (d * Math.PI) / 180;
+    put(c, hx + Math.cos(a) * r, hy + Math.sin(a) * r, 'w', true);
+    put(c, hx + Math.cos(a) * (r - 1), hy + Math.sin(a) * (r - 1), 'w', true);
+  }
+}
+// Where the weapon hand is in a pose (body space), so the editor can draw a handle on it.
+function strikeHand(u, pose) {
+  const st = pose.strike; const s = u.strike || {}; const h = s.hand || [16, 12];
+  const [bx, by] = pose.body || [0, 0];
+  return [h[0] + bx + st.hand[0], h[1] + by + (pose.bob || 0) + st.hand[1]];
+}
+function drawStrike(c, u, pose) {
+  const st = pose.strike; const s = u.strike || {};
+  const col = { ...STRIKE_COLOURS, ...(s.colours || {}) };
+  const skin = s.skin || c.outline;
+  const [hx, hy] = strikeHand(u, pose);
+  if (st.smear) smearArc(c, hx, hy, st.smear[0], st.smear[1], 12);
+  if (st.lines) for (let k = 0; k < 3; k++) for (let i = 0; i < st.lines; i++) put(c, hx - 4 - i - k * 2, hy - 2 + k * 2, 'w', true);
+  if (s.kind === 'spear') spear(c, hx, hy, st.deg, !!s.pennant, col); else sword(c, hx, hy, st.deg, col);
+  for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) put(c, hx + dx - 1, hy + dy - 1, dx + dy === 0 ? c.outline : skin);
+  put(c, hx, hy, skin);
+  if (st.spark) {
+    const a = (st.deg * Math.PI) / 180;
+    const tx = hx + Math.cos(a) * 12; const ty = hy + Math.sin(a) * 12;
+    for (const [dx, dy, ch] of [[0, 0, 'y'], [2, 0, 'q'], [-2, 0, 'q'], [0, 2, 'q'], [0, -2, 'q'], [1, 1, 'y'], [-1, -1, 'y'], [1, -1, 'y'], [-1, 1, 'y'], [3, 0, 'q']]) put(c, tx + dx, ty + dy, ch);
+  }
+}
+
+// How far a layer moves in a pose (body space). Row k matters only for the tail wave.
+function layerShift(u, name, pose, k = 0, n = 1) {
+  const bob = pose.bob || 0; const [bx, by] = pose.body || [0, 0];
+  if (name === 'shadow') return [0, 0];
+  if (name === 'legs') return [bx, 0];
+  if (name === 'tail') return [bx + tailWave(pose.tailPhase || 0)(k, n), bob + by];
+  if (name === 'shield') return [bx, bob + by + (pose.shield || 0)];
+  if (name === 'weapon') { const [wx, wy] = pose.weapon || [0, 0]; return [bx + wx, bob + by + wy]; }
+  return [bx, bob + by];
+}
+
+// Stamp every layer of a unit in its draw order. hidden: layer names the editor has switched off.
+function composeGrid(p, unitId, pose, hidden) {
+  const u = p.units[unitId];
+  const { cw, ch } = frameSize(p);
+  const c = { grid: Array.from({ length: ch }, () => Array(cw).fill('.')), cw, ch, ox: p.grid.ox, oy: p.grid.oy, outline: p.outline || 'K', clipped: 0 };
+  const L = u.layers; const bob = pose.bob || 0; const [bx, by] = pose.body || [0, 0];
+  const off = (name) => hidden && hidden.includes(name);
+  for (const name of u.order || ENGINE_ORDER) {
+    if (off(name)) continue;
+    if (name === 'legs') {
+      const lg = L.legs && L.legs[pose.legs || 'stand'];
+      if (!lg) continue;
+      stamp(c, lg, { dx: bx });
+      if (bob) stamp(c, { y: lg.y - 1, rows: [lg.rows[0]] }, { dx: bx });
+    } else if (name === 'tail') {
+      if (L.tail) stamp(c, L.tail, { dx: bx, dy: bob + by, wave: tailWave(pose.tailPhase || 0) });
+    } else if (name === 'body') {
+      stamp(c, L.body, { dx: bx, dy: bob + by, lid: pose.blink ? u.lid : null, eye: u.eye, earUp: pose.earUp, ear: u.ear });
+    } else if (name === 'weapon') {
+      if (pose.strike) drawStrike(c, u, pose);
+      else { const [dx, dy] = layerShift(u, 'weapon', pose); stamp(c, L.weapon, { dx, dy }); }
+    } else {
+      const [dx, dy] = layerShift(u, name, pose); stamp(c, L[name], { dx, dy });
+    }
+  }
+  return c;
+}
+
+// Light from the top left: open space above gives a highlight, an edge to the right falls
+// into shadow, open space below darkens a little. Flat letters (ink, steel shine, effects) skip it.
+function colourGrid(p, grid, flash) {
+  const ch = grid.length; const cw = grid[0].length;
+  const pal = p.palette; const flat = p.flat ?? 'KsWwyq'; const keep = p.keep ?? 'swq'; const openSet = p.open ?? 'Ks';
+  const outline = p.outline || 'K'; const shade = p.shading !== false;
+  const open = (x, y) => y < 0 || x < 0 || x >= cw || y >= ch || grid[y][x] === '.' || openSet.includes(grid[y][x]);
+  const out = [];
+  for (let y = 0; y < ch; y++) {
+    const row = [];
+    for (let x = 0; x < cw; x++) {
+      const c = grid[y][x];
+      if (c === '.') { row.push(null); continue; }
+      let col = pal[c] || '#f0f';
+      if (shade && !flat.includes(c)) {
+        if (open(x, y - 1)) col = LIGHT(col, 0.1);
+        else if (open(x + 1, y)) col = LIGHT(col, -0.09);
+        else if (open(x, y + 1)) col = LIGHT(col, -0.05);
+      }
+      if (flash && !keep.includes(c)) col = c === outline ? '#7a2a1a' : '#fff1e8';
+      row.push(col);
+    }
+    out.push(row);
+  }
+  return out;
+}
+
+// The pose recipes for one of a unit's animations (idle, walk, attack, hurt).
+function framesOf(p, unitId, anim) {
+  const u = p.units[unitId];
+  const t = p.timelines[(u.anims && u.anims[anim]) || anim];
+  return t ? t.frames : [];
+}
+
+// FORGE-ENGINE-END
+
+export { ENGINE_ORDER, STRIKE_COLOURS, frameSize, LIGHT, tailWave, layerShift, strikeHand, composeGrid, colourGrid, framesOf };

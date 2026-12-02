@@ -15,7 +15,9 @@
 //   - code, rules and text: network first (you always get the newest when
 //     online), falling back to the cache offline;
 //   - art (assets/): cache first, kept across builds, since it rarely changes;
-//   - a page load offline falls back to the cached index.html.
+//   - a page load offline falls back to the cached index.html;
+//   - Sprite Forge (forge/) is a separate tool, so the worker leaves it alone:
+//     it always loads fresh and never falls back to the game's page.
 //
 // Run:  node tools/build-sw.mjs [--verify] [root]
 
@@ -83,6 +85,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes('/forge/')) return;
   event.respondWith(url.pathname.includes('/assets/') ? cacheFirst(request) : networkFirst(request));
 });
 `;
