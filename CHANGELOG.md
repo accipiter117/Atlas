@@ -1,5 +1,14 @@
 # Changelog
 
+## More from the sea
+
+What you can try (any game with base-ancient, including the Witcher and the historical theatres):
+- **Three new sea resources**, all worked with fishing boats (Sailing): **crabs** (+1 gold; boats add +1 food), **whales** (+1 production, on the coast or out in the open ocean; boats add +1 food) and **pearls**, a luxury (+1 faith and an amenity once worked; boats add +1 gold).
+- **The real-world maps finally have sea resources.** They were being placed before the map knew where its coasts were, so the whole Mediterranean had a single fish. Now: the Mediterranean 69 (16 fish, 22 crabs, 18 whales, 14 pearls), Europe 81, East Asia 40. Nothing on land moved.
+- **Generated maps** get about 40 sea resources on a standard map, where they had about 16 fish.
+- **The Witcher's Continent:** fish, crabs and pearls off the coasts and whales in the open sea (39 in all).
+- Saved games carry on unchanged (they keep their own map).
+
 ## The Witcher: the Continent redrawn
 
 What you can try (Setup, The Witcher, Map: The Continent (fixed map)):

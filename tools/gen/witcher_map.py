@@ -281,7 +281,7 @@ RES_TERRAIN = {
     'deer': {'grassland', 'plains', 'tundra'},
 }
 RES_NEEDS_FOREST = {'silk', 'deer'}
-FISH_PER_COAST = 0.1
+FISH_PER_COAST = 0.14
 
 
 def build():
@@ -423,11 +423,14 @@ def build():
         rng.shuffle(cands)
         for x, y in cands[:n]:
             resource[y][x] = res
-    # Fish off the coasts and in the lakes.
+    # The sea's resources: fish, crabs and pearls off the coasts (fish in the lakes), the odd
+    # whale out in the open sea.
     for y in range(H):
         for x in range(W):
             if terrain[y][x] in ('coast', 'lake') and rng.random() < FISH_PER_COAST:
-                resource[y][x] = 'fish'
+                resource[y][x] = 'fish' if terrain[y][x] == 'lake' else rng.choice(['fish', 'fish', 'crabs', 'crabs', 'pearls', 'whales'])
+            elif terrain[y][x] == 'ocean' and rng.random() < 0.012:
+                resource[y][x] = 'whales'
     # Every capital: two food resources, a luxury and a strategic resource near it.
     for civ, (sx, sy) in STARTS.items():
         near = [(x, y) for y in range(max(0, sy - 3), min(H, sy + 4)) for x in range(max(0, sx - 3), min(W, sx + 4))

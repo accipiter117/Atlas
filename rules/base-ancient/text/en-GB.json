@@ -124,7 +124,7 @@
     "improvement.camp.name": "Camp",
     "improvement.camp.text": "Improves forest game.",
     "improvement.fishing_boats.name": "Fishing boats",
-    "improvement.fishing_boats.text": "Improves fish; built from the shore.",
+    "improvement.fishing_boats.text": "Improves fish, crabs, whales and pearls; built from the shore.",
     "improvement.fort.name": "Fort",
     "improvement.fort.text": "A fortified camp: +4 defence for the unit inside.",
     "improvement.road.name": "Road",
@@ -873,6 +873,9 @@
     "building.chancery.text": "The foreign office: +2 gold and +1 science.",
     "improvement.pairidaeza.name": "Pairidaeza",
     "improvement.pairidaeza.text": "Persia's walled garden, built by builders: +2 gold and +1 culture.",
-    "ai.reason.districtPlaced": "{city} places a {item} for {gain} ({why})."
+    "ai.reason.districtPlaced": "{city} places a {item} for {gain} ({why}).",
+    "resource.crabs.name": "Crabs",
+    "resource.whales.name": "Whales",
+    "resource.pearls.name": "Pearls"
   }
 }

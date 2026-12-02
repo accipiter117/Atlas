@@ -66,7 +66,7 @@ improvements = [
     imp('plantation', 'Plantation', 'Improves wine, silk and incense.', yields={'gold': 1}, needsResource=True),
     imp('quarry', 'Quarry', 'Improves stone.', yields={'production': 1}, needsResource=True),
     imp('camp', 'Camp', 'Improves forest game.', yields={'gold': 1}, needsResource=True),
-    imp('fishing_boats', 'Fishing boats', 'Improves fish; built from the shore.', yields={'food': 1}, needsResource=True, water=True),
+    imp('fishing_boats', 'Fishing boats', 'Improves fish, crabs, whales and pearls; built from the shore.', yields={'food': 1}, needsResource=True, water=True),
     imp('fort', 'Fort', 'A fortified camp: +4 defence for the unit inside.', yields={}, defence=4, validTerrain=['grassland', 'plains', 'desert', 'tundra', 'snow'], validFeatures=['forest', 'jungle', 'marsh', 'floodplain', 'oasis']),
     imp('road', 'Road', 'Faster movement: half a move per hex between roads.', road=True, charges=0, validTerrain=['grassland', 'plains', 'desert', 'tundra', 'snow'], validFeatures=['forest', 'jungle', 'marsh', 'floodplain', 'oasis']),
 ]

@@ -17,9 +17,9 @@ import { importCode } from '../../src/save/save.js';
 import { hashValue } from '../../src/core/hash.js';
 
 const EXPECTED = {
-  // Rebuilt for districts D1 to D3 (docs/DISTRICTS.md; DECISIONS): intended rule changes.
-  base: { commands: 3929, digest: '86f9111b', final: 'da745d4b' },
-  witcher: { commands: 3639, digest: 'd639cfeb', final: '184960f4' },
+  // Rebuilt for the sea resources (crabs, whales and pearls; DECISIONS): an intended rule change.
+  base: { commands: 3571, digest: '71f9d3da', final: '3582fc31' },
+  witcher: { commands: 3825, digest: '013e0aff', final: 'a5b9ef4b' },
 };
 
 const print = (state) => { const { rulesetHash: _h, ...rest } = state; return hashValue(rest); };

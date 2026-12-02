@@ -154,6 +154,10 @@ export const ICONS = {
   'res-cattle': (k) => k.rect(3, 6, 10, 5, C.white).rect(4, 7, 3, 2, C.ink).rect(9, 8, 2, 2, C.ink).rect(12, 4, 3, 4, C.white).rect(3, 11, 2, 3, C.dark).rect(10, 11, 2, 3, C.dark).set(14, 3, C.sand),
   'res-deer': (k) => k.rect(4, 7, 8, 4, C.woodL).rect(11, 4, 3, 4, C.woodL).line(11, 3, 10, 1, C.wood).line(13, 3, 14, 1, C.wood).rect(4, 11, 2, 3, C.wood).rect(10, 11, 2, 3, C.wood),
   'res-fish': (k) => k.poly([[2, 8], [7, 5], [11, 6], [13, 8], [11, 10], [7, 11]], C.blueL).poly([[12, 8], [15, 5], [15, 11]], C.blue).set(5, 7, C.ink),
+  // Sea resources: a crab, a whale breaching with its spout, a pearl in an open shell.
+  'res-crabs': (k) => { k.disc(8, 9, 3.6, C.red).disc(7, 8, 1.6, C.redL).line(3, 8, 1, 5, C.redD).line(13, 8, 15, 5, C.redD).rect(1, 4, 2, 1, C.red).rect(14, 4, 2, 1, C.red); for (const x of [4, 6, 10, 12]) k.line(x, 12, x - (x < 8 ? 1 : -1), 14, C.redD); k.set(6, 7, C.ink).set(10, 7, C.ink); },
+  'res-whales': (k) => k.poly([[1, 10], [5, 7], [11, 7], [14, 9], [12, 12], [4, 12]], C.blueD).poly([[3, 11], [11, 11], [12, 12], [4, 12]], C.blueL).poly([[13, 9], [15, 6], [15, 11]], C.blueD).line(6, 6, 6, 3, C.blueL).set(5, 2, C.blueL).set(7, 2, C.blueL).set(4, 9, C.ink),
+  'res-pearls': (k) => k.poly([[3, 7], [8, 2], [13, 7]], C.orange).poly([[2, 9], [14, 9], [12, 14], [4, 14]], C.sand).line(2, 9, 14, 9, C.wood).disc(8, 9, 3, C.steel).disc(8, 9, 2.3, C.white).set(7, 8, C.blueL),
   'res-stone': (k) => k.poly([[2, 13], [4, 7], [8, 5], [12, 7], [14, 13]], C.grey).poly([[4, 7], [8, 5], [9, 8], [5, 10]], C.steel),
   'res-wine': (k) => { for (const [x, y] of [[6, 4], [9, 4], [5, 7], [8, 7], [11, 7], [6, 10], [9, 10], [8, 13]]) k.disc(x, y, 1.4, C.purple); k.line(8, 1, 8, 3, C.greenD).rect(9, 1, 2, 1, C.green); },
   'res-silk': (k) => k.poly([[2, 4], [14, 2], [13, 7], [3, 9]], C.redL).poly([[3, 9], [13, 7], [14, 13], [2, 14]], C.red).line(3, 9, 13, 7, C.redD),

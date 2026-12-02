@@ -380,38 +380,56 @@
    "w": 32,
    "h": 32
   },
-  "res-stone": {
+  "res-crabs": {
    "x": 480,
    "y": 96,
    "w": 32,
    "h": 32
   },
-  "res-wine": {
+  "res-whales": {
    "x": 0,
    "y": 128,
    "w": 32,
    "h": 32
   },
-  "res-silk": {
+  "res-pearls": {
    "x": 32,
    "y": 128,
    "w": 32,
    "h": 32
   },
-  "res-incense": {
+  "res-stone": {
    "x": 64,
    "y": 128,
    "w": 32,
    "h": 32
   },
-  "res-horses": {
+  "res-wine": {
    "x": 96,
    "y": 128,
    "w": 32,
    "h": 32
   },
-  "res-iron": {
+  "res-silk": {
    "x": 128,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  "res-incense": {
+   "x": 160,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  "res-horses": {
+   "x": 192,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  "res-iron": {
+   "x": 224,
    "y": 128,
    "w": 32,
    "h": 32

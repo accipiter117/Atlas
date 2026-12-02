@@ -381,10 +381,12 @@ export function buildEarthMap(geo, config, overrides = {}, ruleset = null) {
 
   // 8. Matthew's overrides, on top of every regeneration.
   const o = overrides ?? {};
+  const fixedRes = new Set();
   for (const [k, v] of Object.entries(o.tiles ?? {})) {
     const [c, r] = k.split(',').map(Number);
     const i = grid.index(c, r);
     if (i < 0) continue;
+    if (v.res !== undefined) fixedRes.add(i);
     if (v.t !== undefined) T[i] = v.t;
     if (v.h !== undefined) hills[i] = v.h ? 1 : 0;
     if (v.f !== undefined) feature[i] = v.f;
@@ -413,6 +415,23 @@ export function buildEarthMap(geo, config, overrides = {}, ruleset = null) {
   for (let i = 0; i < N; i += 1) {
     if (!isLand(i)) { hills[i] = 0; if (feature[i] !== 'reef') feature[i] = null; }
     if (T[i] === 'mountain') { hills[i] = 0; feature[i] = null; resource[i] = null; }
+  }
+  // 10. Sea resources, once the coasts are known (step 6 ran while every sea hex was still open
+  // ocean, so only lakes ever got fish). Shallow water near land gets fish, crabs, pearls and the
+  // odd whale at config.resources.seaShare (default 0.13); open ocean a few whales (a fifteenth of that). Separate noise,
+  // so the land's resources stay exactly where they were.
+  if (ruleset?.resources && config.resources?.share) {
+    const sea = Object.values(ruleset.resources).filter((r) => (r.validTerrain ?? []).some((t) => ruleset.terrain?.[t]?.water)).sort((a, b) => (a.id < b.id ? -1 : 1));
+    const seaShare = config.resources.seaShare ?? 0.13;
+    for (let i = 0; i < N; i += 1) {
+      if (resource[i] || fixedRes.has(i) || !(T[i] === 'coast' || T[i] === 'ocean' || T[i] === 'lake')) continue;
+      if (noise(seed, i, 61) >= (T[i] === 'ocean' ? seaShare / 15 : seaShare)) continue;
+      const ok = sea.filter((r) => r.validTerrain.includes(T[i]));
+      const total = ok.reduce((n, r) => n + (r.frequency ?? 1), 0);
+      let pick = noise(seed, i, 67) * total;
+      const res = ok.find((r) => (pick -= r.frequency ?? 1) < 0) ?? ok[ok.length - 1];
+      if (res) resource[i] = res.id;
+    }
   }
 
   return { preset: toPreset(grid, config, { T, hills, feature, resource, region, rivers, regionNames, labels, markers: o.markers ?? [] }), overlay: overlayOf(grid, geo, box), grid, straits: straitsOpened };

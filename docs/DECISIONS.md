@@ -789,3 +789,9 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Skellige grown 1.8 times** about Ard Skellig (52 hexes): on the picture the isles are a few hexes each, too small for a kingdom to found more than its capital.
 - **Regions:** 20 (Cidaris, Kerack and Verden; Angren; Dol Angra; Nazair and Attre; Mag Turga added; Ebbing, Nilfgaard, Zerrikania and the eastern wilds removed). Nearest region centre wins, as before.
 
+## Sea resources (Dec 2026)
+
+- **Crabs, whales and pearls join fish**, all improved by fishing boats. Balance on paper, against fish (+1 food, +1 more with boats, on a coast tile already worth 1 food and 1 gold): crabs trade the food for gold (+1 gold, +1 food with boats); whales are rarer and give production at sea (+1 production, +1 food with boats), the only production the sea offers; pearls are a coastal luxury (+1 faith, +1 gold with boats), so a coastal city has a luxury of its own to work for amenities, as inland cities have wine, silk and incense. Frequencies 0.7, 0.4 and 0.5 against fish's 1.
+- **The real-world builder places sea resources last** (tools/gen/earth/build.mjs step 10), after the coasts are made, with their own noise so the land's resources do not move; a coast hex gets one at seaShare (0.13 unless the map's config says otherwise), an open-ocean hex at a fifteenth of that (whales only).
+- The base and Witcher turn-120 fixture games were rebuilt and their replay digests updated: generated maps now place sea resources, an intended change.
+
