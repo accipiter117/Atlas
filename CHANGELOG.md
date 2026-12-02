@@ -1,5 +1,15 @@
 # Changelog
 
+## The Witcher: the Continent redrawn
+
+What you can try (Setup, The Witcher, Map: The Continent (fixed map)):
+- **A new map of the Continent (58 by 57)**, laid out from the world map you sent at one even scale, so nothing is squashed: Kovir and Poviss with the Gulf of Praxeda, the Hengfors League under the Dragon Mountains, Redania above the Pontar, Temeria round Vizima's lake, Velen at the Pontar's mouth, Cidaris, Kerack and Verden on the coast, Brokilon, Mahakam's peaks running south from the Kestrel Mountains, Kaedwen, Aedirn, Dol Blathanna and Lyria under the Blue Mountains, Angren and Rivia's Loc Eskalott, Sodden and Brugge on the Yaruga, Cintra at its mouth, and Dol Angra.
+- **Nilfgaard starts in the north of its Empire**: Nazair, Mag Turga and Toussaint are the map's southern edge beyond the Amell range, with Nilfgaard's start in Mag Turga. The rest of the Empire is off the map, so the war stays in the North.
+- **Every kingdom starts at its capital**: Vizima (Temeria), Tretogor (Redania), Ard Carraigh (Kaedwen), Vengerberg (Aedirn), Lan Exeter (Kovir), Kaer Trolde on Ard Skellig (Skellige), Dol Blathanna (the Scoia'tael) and Mag Turga (Nilfgaard).
+- The Pontar, Yaruga, Ismena, Dyfne, Gwenllech, Toina, Sansretour and Velda run where the map shows them; 20 named regions show at strategic zoom.
+- The Skellige isles are drawn a little bigger than on your map, so the islanders have room for a kingdom.
+- Saved Witcher games carry on, on the map they started on.
+
 ## Killzone K11: worlds with character
 
 What you can try (a new Extrasolar War game; a war saved before this carries on, on its old maps):

@@ -9,12 +9,12 @@ import { createGame, cityYields, applyCommand, currentFactionId } from '../../sr
 const { ruleset: rs } = await loadReal(['base-ancient', 'witcher']);
 const civs = ['temeria', 'redania', 'kaedwen', 'aedirn', 'nilfgaard', 'skellige', 'kovir', 'scoiatael'];
 
-test('the Continent: 74 by 46, offered in Setup, a start marked for every kingdom', () => {
+test('the Continent: 58 by 57, offered in Setup, a start marked for every kingdom', () => {
   const p = rs.mapPresets.witcher_continent;
   assert.equal(p.kind, 'world');
   assert.equal(p.offer, true);
-  assert.equal(p.rows.length, 46);
-  assert.ok(p.rows.every((r) => r.length === 74));
+  assert.equal(p.rows.length, 57);
+  assert.ok(p.rows.every((r) => r.length === 58));
   assert.deepEqual(p.starts.map((s) => s.civ).sort(), [...civs].sort());
   assert.ok(rs.text['region.redania.name'] && rs.text['mapPreset.witcher_continent.name']);
 });

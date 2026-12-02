@@ -26,8 +26,8 @@ test('The Witcher: play on the Continent, starting at your capital', async ({ pa
     const u = g.view.units.find((x) => x.faction === g.human && x.type === 'settler');
     return { at: [u.tile % g.view.map.width, Math.floor(u.tile / g.view.map.width)], size: [g.view.map.width, g.view.map.height], regions: g.state.map.regionIds?.length ?? 0 };
   });
-  expect(info2.at).toEqual([27, 24]);
-  expect(info2.size).toEqual([74, 46]);
+  expect(info2.at).toEqual([31, 27]); // Vizima, on the east shore of its lake
+  expect(info2.size).toEqual([58, 57]);
   expect(info2.regions).toBeGreaterThan(15);
   await page.screenshot({ path: `test-results/witcher-map-start-${info.project.name}.png` });
   // The whole Continent, revealed, at strategic zoom with its region names.

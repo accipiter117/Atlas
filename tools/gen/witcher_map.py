@@ -1,31 +1,42 @@
-# The Continent: a hand-laid world map for the Witcher conversion (large, 74 x 46 hexes), with
-# each kingdom's start at its capital. Imported by tools/gen/witcher.py, which writes it to
+# The Continent: a hand-laid world map for the Witcher conversion (58 x 57 hexes), with each
+# kingdom's start at its capital. Imported by tools/gen/witcher.py, which writes it to
 # rules/witcher/mapPresets.json. Re-runnable and deterministic (a fixed random seed).
 #
-# Geography follows the setting's broad layout, drawn here as original work: the Great Sea to the
-# west with the Skellige isles; Kovir and the Hengfors League on the northern coast; Redania north
-# of the Pontar, Temeria and Aedirn south of it, Kaedwen to the north-east under the Blue
-# Mountains, the elves' Dol Blathanna in their foothills; Mahakam's peaks between Temeria and
-# Aedirn; Brokilon's forest and the Yaruga to the south, with Cintra at its mouth; and beyond the
-# Yaruga, Nilfgaard, Toussaint under its mountains, and the deserts of Zerrikania in the far east.
+# Redrawn (Dec 2026) from a world map of the setting Matthew supplied (a 1413 x 2000 picture; not
+# committed): the coastline below is our own hex outline of it, sampled hex by hex (land or sea),
+# and the mountains, rivers, lakes, regions and capitals are placed by hand at the picture's
+# coordinates, converted to hexes by px() at one even scale, so nothing is squashed. The map covers
+# the Northern Kingdoms from Kovir and the Dragon Mountains to the Blue Mountains, the Skellige
+# isles (drawn a little larger than on the picture so a kingdom fits on them), and only the
+# northern edge of the Nilfgaardian Empire: Nazair, Mag Turga and Toussaint, south of the Amell,
+# are Nilfgaard's home and its start, so the map stays on the North where the war is fought.
 import math
 import random
 
-W, H = 74, 46
-rng = random.Random(20261201)
+W, H = 58, 57
+rng = random.Random(20261202)
+
+# The picture's frame for this map, and the size of a hex on it (pixels).
+X0, Y0, CW = 110, 40, 21.97
+RH = CW * 0.866
+
+
+def px(x, y):
+    """A point on the reference picture, in this map's hex coordinates (centre() space)."""
+    return ((x - X0) / CW - 0.5, (y - Y0) / RH - 0.5)
 
 
 def centre(x, y):
     return (x + (0.5 if y % 2 else 0.0), y)
 
 
-def in_poly(px, py, poly):
+def in_poly(px_, py_, poly):
     inside = False
     n = len(poly)
     for i in range(n):
         x1, y1 = poly[i]
         x2, y2 = poly[(i + 1) % n]
-        if (y1 > py) != (y2 > py) and px < (x2 - x1) * (py - y1) / (y2 - y1) + x1:
+        if (y1 > py_) != (y2 > py_) and px_ < (x2 - x1) * (py_ - y1) / (y2 - y1) + x1:
             inside = not inside
     return inside
 
@@ -35,53 +46,128 @@ def dist(a, b):
 
 
 def seg_dist(p, a, b):
-    ax, ay = a; bx, by = b; px, py = p
+    ax, ay = a; bx, by = b; qx, qy = p
     dx, dy = bx - ax, by - ay
-    t = 0 if dx == dy == 0 else max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
-    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+    t = 0 if dx == dy == 0 else max(0, min(1, ((qx - ax) * dx + (qy - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(qx - (ax + t * dx), qy - (ay + t * dy))
 
 
 def near_line(p, pts, width):
     return any(seg_dist(p, pts[i], pts[i + 1]) <= width for i in range(len(pts) - 1))
 
 
-# ---------- Land ----------
-MAINLAND = [(12, 5), (22, 4), (33, 3), (40, 2.5), (52, 3), (62, 2.5), (74.6, 2), (74.6, 45.5), (8, 45.5), (8.5, 41), (10.5, 37),
-            (10, 34.5), (11.5, 31), (11, 27), (12.5, 23), (14, 21), (13, 19.6), (12, 18), (13.5, 14), (11.5, 10), (12.5, 7)]
-# Skellige: Ard Skellig, An Skellig, Spikeroog, Undvik, Faroe, Hindarsfjall.
-ISLANDS = [
-    [(1.5, 12.5), (8, 12.5), (9.6, 16), (9.2, 19.6), (4.5, 20.2), (1, 17)],
-    [(0.8, 20.8), (5.6, 20.8), (6.2, 24.2), (1.4, 24.8)],
-    [(6.5, 9.5), (10, 9.5), (10.2, 11.8), (6.8, 11.9)],
-    [(0.6, 8.6), (4.2, 8.6), (4.4, 11.6), (0.8, 11.8)],
-    [(7.2, 21), (10.4, 21), (10.4, 24.4), (7.4, 24)],
-    [(3.2, 25.6), (8.2, 25.6), (8.2, 27.4), (3.4, 27.4)],
+# ---------- Land: our hex outline of the reference (# land, . sea), cleaned in build() ----------
+MASK = [
+    '...##########################.###.##.###.#################',
+    '..######.################################################.',
+    '..########################################################',
+    '.########################################################.',
+    '.#########################################################',
+    '#########################################################.',
+    '..########################################################',
+    '.########################################################.',
+    '.##########..############################################.',
+    '.#######......####..#####################################.',
+    '.#######......####....###################################.',
+    '.###.........####......##################################.',
+    '.###.........###.......###################################',
+    '..#..........#.........##################################.',
+    '.......................###################################',
+    '.....................####################################.',
+    '....................######################################',
+    '....................#####################################.',
+    '...................#######################################',
+    '..................#######################################.',
+    '...................#######################################',
+    '...................######################################.',
+    '....................######################################',
+    '....................#####################################.',
+    '....................######################################',
+    '....................#####################################.',
+    '......................#..#################################',
+    '....................#####################################.',
+    '.....................#####################################',
+    '.....................####################################.',
+    '.................###..####################################',
+    '................#########################################.',
+    '................########################.#################',
+    '.............############################################.',
+    '..................########################################',
+    '...................########.#############################.',
+    '...................#######.###############################',
+    '..................##########################.############.',
+    '...................#######################################',
+    '...................#####.#.###########.....#############..',
+    '....................#######.####....##.###################',
+    '....................##########.#####.####################.',
+    '.....................####.####.###########################',
+    '......................##.################################.',
+    '.......................###################################',
+    '......................###################################.',
+    '.......................################.#################.',
+    '.......................################################.#.',
+    '.......................###################################',
+    '.......................##################################.',
+    '......................####################################',
+    '........................################################..',
+    '.........................#################################',
+    '.........................################################.',
+    '.........................##.##############################',
+    '........................#################################.',
+    '.........................#################################',
 ]
-LAKES = [[(24.5, 22.6), (26.6, 22.6), (26.8, 24.2), (24.4, 24.2)],   # Lake Vizima
-         [(51.5, 28.6), (53.4, 28.6), (53.4, 29.6), (51.5, 29.6)]]   # Loc Eskalott
 
-# ---------- Regions (named on the map at strategic zoom; Voronoi by these points) ----------
+
+def ellipse(cx, cy, rx, ry, n=14):
+    return [(cx + rx * math.cos(2 * math.pi * k / n), cy + ry * math.sin(2 * math.pi * k / n)) for k in range(n)]
+
+
+# Skellige: each isle at its place on the picture, spread and grown 1.8 times about Ard Skellig
+# so the islanders have room for a kingdom. (centre x, y, radius x, y in picture pixels)
+SKELLIGE_AT = (300, 815)
+SKELLIGE = [
+    ('Ard Skellig', 312, 812, 30, 40), ('An Skellig', 352, 757, 20, 12), ('Spikeroog', 268, 760, 11, 20),
+    ('Hindarsfjall', 360, 812, 9, 9), ('Faroe', 352, 846, 13, 7), ('Undvik', 262, 868, 15, 10), ('Isle of Mists', 210, 840, 9, 7),
+]
+
+
+def skellige_polys():
+    out = []
+    for _name, x, y, rx, ry in SKELLIGE:
+        cx = SKELLIGE_AT[0] + (x - SKELLIGE_AT[0]) * 1.8
+        cy = SKELLIGE_AT[1] + (y - SKELLIGE_AT[1]) * 1.8
+        gx, gy = px(cx, cy)
+        out.append(ellipse(gx, gy, max(1.1, rx * 1.8 / CW), max(1.0, ry * 1.8 / RH)))
+    return out
+
+
+ISLANDS = skellige_polys()
+# Lakes (picture pixels: centre and radii): Vizima, Loc Eskalott in Rivia, Toussaint's, Nazair's.
+LAKES = [ellipse(*px(780, 563), 1.0, 0.75), ellipse(*px(1072, 700), 0.9, 0.8), ellipse(*px(982, 925), 0.8, 0.6), ellipse(*px(716, 1090), 0.8, 0.6)]
+
+# ---------- Regions (named on the map at strategic zoom; nearest seed wins) ----------
 REGIONS = [
-    # id, name, seed point, biome
-    ('kovir', 'Kovir and Poviss', (43, 6), 'north'),
-    ('hengfors', 'The Hengfors League', (58, 6), 'frost'),
-    ('redania', 'Redania', (23, 11), 'farm'),
-    ('kaedwen', 'Kaedwen', (51, 15), 'woods'),
-    ('velen', 'Velen', (18, 21), 'bog'),
-    ('temeria', 'Temeria', (28, 26), 'farm'),
-    ('aedirn', 'Aedirn', (46, 24), 'upland'),
-    ('dol_blathanna', 'Dol Blathanna', (59, 24), 'valley'),
-    ('mahakam', 'Mahakam', (37, 29), 'peaks'),
-    ('brokilon', 'Brokilon', (18, 31), 'deepwood'),
-    ('sodden', 'Sodden and Brugge', (27, 32.5), 'farm'),
-    ('lyria', 'Lyria and Rivia', (51, 30), 'upland'),
-    ('cintra', 'Cintra', (14, 36), 'coastland'),
-    ('ebbing', 'Ebbing', (21, 40), 'bog'),
-    ('nilfgaard', 'Nilfgaard', (34, 41), 'south'),
-    ('toussaint', 'Toussaint', (49, 41), 'vine'),
-    ('zerrikania', 'Zerrikania', (67, 39), 'sand'),
-    ('wilds', 'The Eastern Wilds', (69, 17), 'frost'),
-    ('skellige', 'The Skellige Isles', (5, 17), 'isles'),
+    # id, name, seed point (picture pixels), biome
+    ('kovir', 'Kovir and Poviss', (330, 170), 'north'),
+    ('hengfors', 'The Hengfors League', (700, 150), 'frost'),
+    ('redania', 'Redania', (700, 390), 'farm'),
+    ('kaedwen', 'Kaedwen', (1110, 280), 'woods'),
+    ('velen', 'Velen and Pontaria', (610, 580), 'bog'),
+    ('temeria', 'Temeria', (790, 625), 'farm'),
+    ('aedirn', 'Aedirn', (1150, 600), 'upland'),
+    ('dol_blathanna', 'Dol Blathanna', (1290, 455), 'valley'),
+    ('mahakam', 'Mahakam', (975, 560), 'peaks'),
+    ('cidaris', 'Cidaris, Kerack and Verden', (470, 690), 'coastland'),
+    ('brokilon', 'Brokilon', (650, 740), 'deepwood'),
+    ('angren', 'Angren', (930, 740), 'bog'),
+    ('lyria', 'Lyria and Rivia', (1160, 695), 'upland'),
+    ('sodden', 'Sodden and Brugge', (860, 850), 'farm'),
+    ('dol_angra', 'Dol Angra', (1130, 850), 'upland'),
+    ('cintra', 'Cintra', (650, 910), 'coastland'),
+    ('nazair', 'Nazair and Attre', (690, 1040), 'south'),
+    ('mag_turga', 'Mag Turga', (925, 1075), 'south'),
+    ('toussaint', 'Toussaint', (1140, 1045), 'vine'),
+    ('skellige', 'The Skellige Isles', (305, 815), 'isles'),
 ]
 
 # terrain mix (weights), hills chance, feature chances
@@ -102,16 +188,26 @@ BIOMES = {
     'isles': dict(t={'tundra': 3, 'grassland': 3, 'plains': 2}, hills=0.45, f={'forest': 0.3}),
 }
 
-# ---------- Mountains (ridges: points, half-width) ----------
+# ---------- Mountains (ridges through picture points, half-width in hexes) ----------
+def ridge(pts, w):
+    return ([px(*p) for p in pts], w)
+
+
 RIDGES = [
-    ([(64, 3), (63.5, 9), (62.5, 15)], 1.1),            # the Blue Mountains, north
-    ([(62.5, 20.5), (63, 26), (61.5, 31)], 1.1),        # the Blue Mountains, south (a pass at the Gwenllech, row 17 to 19)
-    ([(36, 27), (38, 29.5), (37, 32)], 1.2),            # Mahakam
-    ([(44, 33.5), (50, 35), (57, 35.5)], 0.9),          # the Amell
-    ([(44, 45), (52, 44.6), (58, 45)], 1.0),            # Toussaint's southern peaks
-    ([(36, 5.5), (40, 7.5)], 0.7),                      # Kovir's ridge
-    ([(4.5, 16.2), (5.8, 17.2)], 0.4),                  # Ard Skellig's peak
+    ridge([(140, 62), (400, 58), (650, 62), (880, 70)], 0.9),                    # the Dragon Mountains
+    ridge([(150, 110), (175, 230)], 0.8),                                          # Poviss's coast range
+    ridge([(912, 130), (905, 280), (900, 415)], 0.8),                              # the Kestrel Mountains
+    ridge([(1330, 60), (1360, 300), (1365, 560), (1360, 800), (1372, 1130)], 1.3), # the Blue Mountains
+    ridge([(1180, 90), (1290, 110)], 0.6),                                         # Kaedwen's northern peaks
+    ridge([(965, 445), (982, 560), (995, 640), (965, 700)], 1.2),                  # Mahakam
+    ridge([(780, 930), (870, 965), (960, 1000), (1020, 960)], 1.0),               # the Amell range
+    ridge([(1195, 830), (1205, 950), (1235, 1080)], 0.9),                          # between Dol Angra and Toussaint
+    ridge([(1100, 955), (1112, 965)], 0.6),                                        # Mount Gorgon
+    ridge([(660, 985), (730, 1060)], 0.7),                                         # Nazair's hills
+    ridge([(1060, 1125), (1250, 1130)], 0.8),                                      # the Tir Tochair, the southern edge
+    ridge([(300, 805), (318, 822)], 0.35),                                         # Ard Skellig's peak
 ]
+
 
 # ---------- Rivers: bank paths (tiles on one bank) and which edges the water runs along ----------
 # A west-flowing river runs along the south-west and south-east edges of its north bank;
@@ -128,23 +224,33 @@ def line_tiles(a, b):
     return out
 
 
+def river(name, pts, flow):
+    return (name, [px(*p) for p in pts], flow)
+
+
 RIVERS = [
-    ('Pontar', [(56, 18), (44, 18), (33, 18), (24, 19), (15, 19)], 'west'),
-    ('Yaruga', [(44, 33), (34, 33), (24, 34), (12, 34)], 'west'),
-    ('Ismena', [(27, 19), (27, 22)], 'south'),
-    ('Gwenllech', [(51, 9), (51, 17)], 'south'),
-    ('Dyfne', [(23, 9), (23, 17)], 'south'),
-    ('Toina', [(46, 20), (46, 23), (45, 26), (44, 32)], 'south'),
-    ('Alba', [(36, 36), (35, 40), (31, 43), (27, 45)], 'south'),
-    ('Sansretour', [(51, 37), (50, 41)], 'south'),
-    ('Dol stream', [(60, 21), (59, 27)], 'south'),
+    river('Pontar', [(1300, 205), (1220, 290), (1150, 370), (1100, 405), (1000, 420), (900, 425), (840, 450), (790, 480), (740, 505), (680, 525), (600, 545)], 'west'),
+    river('Yaruga', [(1200, 720), (1100, 745), (1055, 770), (1000, 785), (950, 800), (895, 808), (830, 812), (780, 822), (730, 838), (660, 852), (600, 862)], 'west'),
+    river('Ismena', [(775, 565), (700, 560), (630, 570)], 'west'),
+    river('Dyfne', [(1300, 470), (1150, 455), (1060, 450), (1005, 440)], 'west'),
+    river('Gwenllech', [(1280, 120), (1200, 195), (1050, 212), (935, 225)], 'west'),
+    river('Toina', [(860, 440), (870, 560), (880, 700), (880, 800)], 'south'),
+    river('Sansretour', [(1150, 1060), (1080, 1050), (1000, 1110)], 'west'),
+    river('Velda', [(1010, 930), (1000, 1040), (980, 1120)], 'south'),
 ]
 
-# ---------- Starts (the capitals) ----------
+# ---------- Starts (the capitals, at their places on the picture) ----------
 STARTS = {
-    'temeria': (27, 24), 'redania': (24, 11), 'kaedwen': (52, 14), 'aedirn': (46, 25),
-    'nilfgaard': (35, 40), 'skellige': (5, 16), 'kovir': (42, 5), 'scoiatael': (59, 24),
+    'temeria': (818, 568),      # Vizima, on the east shore of its lake
+    'redania': (735, 415),      # Tretogor
+    'kaedwen': (1045, 200),     # Ard Carraigh
+    'aedirn': (1235, 590),      # Vengerberg
+    'nilfgaard': (905, 1060),   # Mag Turga: the Empire's northern province, its start on this map
+    'skellige': (300, 805),     # Kaer Trolde, on Ard Skellig
+    'kovir': (385, 175),        # Lan Exeter
+    'scoiatael': (1225, 470),   # Dol Blathanna, under the Blue Mountains
 }
+STARTS = {civ: tuple(round(v) for v in (px(*p)[0] - (0.5 if round(px(*p)[1]) % 2 else 0), px(*p)[1])) for civ, p in STARTS.items()}
 
 # ---------- Resources: (region, resource, how many) ----------
 RESOURCES = [
@@ -157,15 +263,16 @@ RESOURCES = [
     ('aedirn', 'wheat', 2), ('aedirn', 'stone', 2), ('aedirn', 'iron', 1), ('aedirn', 'wine', 2), ('aedirn', 'horses', 1),
     ('dol_blathanna', 'silk', 2), ('dol_blathanna', 'deer', 3), ('dol_blathanna', 'wheat', 1), ('dol_blathanna', 'horses', 1), ('dol_blathanna', 'wine', 1),
     ('mahakam', 'iron', 2), ('mahakam', 'stone', 2),
+    ('cidaris', 'wheat', 1), ('cidaris', 'wine', 1), ('cidaris', 'cattle', 1),
     ('brokilon', 'deer', 3), ('brokilon', 'silk', 2),
+    ('angren', 'cattle', 1), ('angren', 'iron', 1), ('angren', 'deer', 1),
     ('sodden', 'wheat', 3), ('sodden', 'cattle', 2), ('sodden', 'horses', 1),
     ('lyria', 'stone', 1), ('lyria', 'iron', 1), ('lyria', 'wine', 1), ('lyria', 'cattle', 1),
+    ('dol_angra', 'horses', 2), ('dol_angra', 'iron', 1), ('dol_angra', 'wheat', 1),
     ('cintra', 'horses', 2), ('cintra', 'cattle', 2), ('cintra', 'wine', 1),
-    ('ebbing', 'cattle', 2), ('ebbing', 'wheat', 1),
-    ('nilfgaard', 'wheat', 3), ('nilfgaard', 'horses', 2), ('nilfgaard', 'iron', 2), ('nilfgaard', 'incense', 2), ('nilfgaard', 'wine', 1), ('nilfgaard', 'stone', 1),
+    ('nazair', 'wheat', 2), ('nazair', 'iron', 1), ('nazair', 'incense', 1), ('nazair', 'stone', 1),
+    ('mag_turga', 'wheat', 2), ('mag_turga', 'horses', 2), ('mag_turga', 'iron', 1), ('mag_turga', 'incense', 1), ('mag_turga', 'wine', 1),
     ('toussaint', 'wine', 4), ('toussaint', 'cattle', 1), ('toussaint', 'horses', 1),
-    ('zerrikania', 'incense', 3), ('zerrikania', 'iron', 1), ('zerrikania', 'horses', 1),
-    ('wilds', 'deer', 2), ('wilds', 'iron', 1),
     ('skellige', 'deer', 3), ('skellige', 'iron', 1), ('skellige', 'silk', 1), ('skellige', 'cattle', 2), ('skellige', 'horses', 1),
 ]
 RES_TERRAIN = {
@@ -187,8 +294,33 @@ def build():
     for y in range(H):
         for x in range(W):
             p = centre(x, y)
-            if in_poly(p[0], p[1], MAINLAND) or any(in_poly(p[0], p[1], isl) for isl in ISLANDS):
+            if MASK[y][x] == '#' or any(in_poly(p[0], p[1], isl) for isl in ISLANDS):
                 land[y][x] = True
+    # Clean the outline: the east edge is the Blue Mountains (land), and any pocket of "sea"
+    # inside the land that is not joined to the open sea (a river line, a lettering) is land.
+    for y in range(H):
+        land[y][W - 1] = land[y][W - 1] or land[y][W - 2]
+    seen = [[False] * W for _ in range(H)]
+    for y0 in range(H):
+        for x0 in range(W):
+            if land[y0][x0] or seen[y0][x0]:
+                continue
+            comp, stack, edge = [], [(x0, y0)], False
+            seen[y0][x0] = True
+            while stack:
+                x, y = stack.pop()
+                comp.append((x, y))
+                if x == 0 or y == H - 1 or (y == 0 and x < W // 3):
+                    edge = True
+                odd = y % 2
+                for dx, dy in ((1, 0), (-1, 0), (0 + odd, -1), (-1 + odd, -1), (0 + odd, 1), (-1 + odd, 1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < W and 0 <= ny < H and not land[ny][nx] and not seen[ny][nx]:
+                        seen[ny][nx] = True
+                        stack.append((nx, ny))
+            if not edge and len(comp) < 40:
+                for x, y in comp:
+                    land[y][x] = True
     # Regions: nearest seed (Skellige for the isles only).
     for y in range(H):
         for x in range(W):
@@ -200,7 +332,7 @@ def build():
             for rid, _, seed, _b in REGIONS:
                 if (rid == 'skellige') != island:
                     continue
-                d = dist(p, seed)
+                d = dist(p, px(*seed))
                 if best is None or d < best[0]:
                     best = (d, rid)
             region[y][x] = best[1]
@@ -251,12 +383,6 @@ def build():
                 feature[y][x] = None
             if f == 'marsh':
                 hills[y][x] = False
-    # Zerrikania's oases.
-    for _ in range(4):
-        cands = [(x, y) for y in range(H) for x in range(W) if region[y][x] == 'zerrikania' and terrain[y][x] == 'desert' and not hills[y][x]]
-        if cands:
-            x, y = rng.choice(cands)
-            feature[y][x] = 'oasis'
     # Water: coast next to land, ocean beyond.
     def nbrs(x, y):
         odd = y % 2
@@ -344,7 +470,7 @@ def build():
             rivers.append(edges)
     # Floodplains along the big rivers in the farmland.
     for x, y in river_tiles:
-        if region[y][x] in ('temeria', 'sodden', 'nilfgaard', 'redania') and terrain[y][x] in ('grassland', 'plains') and not hills[y][x] \
+        if region[y][x] in ('temeria', 'sodden', 'mag_turga', 'redania', 'cintra') and terrain[y][x] in ('grassland', 'plains') and not hills[y][x] \
                 and feature[y][x] is None and resource[y][x] is None and (x, y) not in taken and rng.random() < 0.35:
             feature[y][x] = 'floodplain'
     # Legend letters for each kind of hex.
@@ -372,7 +498,8 @@ def build():
     rrows = [''.join(rletters[region[y][x]] if region[y][x] else '.' for x in range(W)) for y in range(H)]
     labels = {}
     for rid, _n, seed, _b in REGIONS:
-        labels[rid] = {'col': int(round(seed[0])), 'row': int(round(seed[1]))}
+        gx, gy = px(*seed)
+        labels[rid] = {'col': int(round(gx - (0.5 if round(gy) % 2 else 0))), 'row': int(round(gy))}
     preset = {
         'id': 'witcher_continent', 'nameKey': 'mapPreset.witcher_continent.name', 'descriptionKey': 'mapPreset.witcher_continent.text',
         'kind': 'world', 'offer': True, 'legend': legend, 'rows': rows, 'front': 0, 'cities': [], 'units': [], 'rivers': rivers,
@@ -381,7 +508,7 @@ def build():
         'source': {'generator': 'tools/gen/witcher_map.py', 'size': {'width': W, 'height': H}},
     }
     names = {'mapPreset.witcher_continent.name': 'The Continent',
-             'mapPreset.witcher_continent.text': 'The Northern Kingdoms, the Skellige Isles and Nilfgaard beyond the Yaruga, each kingdom starting at its capital.'}
+             'mapPreset.witcher_continent.text': 'The Northern Kingdoms from Kovir to the Blue Mountains, the Skellige Isles, and the Empire\'s northern provinces of Nazair, Mag Turga and Toussaint beyond the Amell, each kingdom starting at its capital.'}
     for rid, nm, _s, _b in REGIONS:
         names[f'region.{rid}.name'] = nm
     return preset, names
