@@ -22,11 +22,11 @@ export function timelinePanel() {
     const p = S.project; const tid = timelineId(); const t = timeline();
     const sharers = Object.values(p.units).filter((u) => u.anims[S.anim] === tid).map((u) => u.name);
     info.textContent = '';
-    info.append(
+    info.append(...[
       h('span', {}, h('b', {}, t.name), ` (${t.frames.length} frames)`),
       sharers.length > 1 ? h('span.shared', {}, `Shared by ${sharers.join(', ')}: changes move them all.`) : null,
       sharers.length > 1 ? h('button.small', { onclick: ownCopy }, 'Make a copy just for this unit') : null,
-      h('button.small', { onclick: renameTimeline }, 'Rename'));
+      h('button.small', { onclick: renameTimeline }, 'Rename')].filter(Boolean));
     strip.textContent = '';
     const shots = unitFrames(p, S.unitId)[S.anim];
     shots.forEach((r, i) => {
@@ -85,7 +85,7 @@ export function posePanel() {
   return { el: box, update() {
     const f = pose(); body.textContent = '';
     const set = (fn) => change(() => fn(pose()));
-    body.append(
+    body.append(...[
       h('div.field.inline', {}, h('span', {}, 'Legs'), h('div.seg', {}, LEG_KEYS.map((k) => h(`button.small${(f.legs || 'stand') === k ? '.on' : ''}`, { onclick: () => set((pp) => { pp.legs = k; }) }, { stand: 'Standing', a: 'Stride', b: 'Passing' }[k])))),
       h('div.checks', {},
         chk('Bob up (breath, step)', f.bob === -1, (v) => set((pp) => { pp.bob = v ? -1 : 0; })),
@@ -96,7 +96,7 @@ export function posePanel() {
       f.strike ? null : pad('Weapon', f.weapon || [0, 0], (dx, dy) => { S.slot = 'weapon'; nudge(dx, dy); }),
       h('div.field.inline', {}, h('span', {}, `Shield ${f.shield || 0}`), h('button.small', { onclick: () => { S.slot = 'shield'; nudge(0, -1); }, 'aria-label': 'Shield up' }, icon('up')), h('button.small', { onclick: () => { S.slot = 'shield'; nudge(0, 1); }, 'aria-label': 'Shield down' }, icon('down'))),
       h('div.field', {}, h('span', {}, 'Tail swish'), dial((f.tailPhase || 0) * (180 / Math.PI), (deg) => set((pp) => { pp.tailPhase = Math.round(((deg + 360) % 360) * (Math.PI / 180) * 100) / 100; }), { label: 'Tail phase', unit: '' })),
-      strikeControls(f, set));
+      strikeControls(f, set)].filter(Boolean));
     emitSlotHint(body);
   } };
 }

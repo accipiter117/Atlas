@@ -47,6 +47,9 @@ function toggle(label, get, set, id) {
 
 // ---- Palette ----
 
+// Spoken names tell O from o (a screen reader says both the same).
+const say = (ch) => (/[A-Z]/.test(ch) ? `${ch} capital` : /[a-z]/.test(ch) ? `${ch} small` : ch);
+
 export function palettePanel() {
   const box = h('section.panel.palette', {}, h('h3', {}, 'Palette'));
   const sw = h('div.swatches', { role: 'listbox', 'aria-label': 'Palette colours' });
@@ -63,7 +66,7 @@ export function palettePanel() {
     for (const [ch, col] of Object.entries(p.palette)) {
       const on = S.letter === ch && S.tool !== 'eraser';
       sw.append(h(`button.swatch${on ? '.on' : ''}${used.has(ch) ? '.used' : ''}`, {
-        title: `${ch}: ${col}${p.flat.includes(ch) ? ' (flat, no shading)' : ''}`, 'aria-label': `Colour ${ch}`, 'aria-selected': on ? 'true' : 'false',
+        title: `${ch}: ${col}${p.flat.includes(ch) ? ' (flat, no shading)' : ''}`, 'aria-label': `Colour ${say(ch)}`, 'aria-selected': on ? 'true' : 'false',
         style: { '--c': col }, onclick: () => { S.letter = ch; if (S.tool === 'eraser' || S.tool === 'picker' || S.tool === 'move') S.tool = 'pencil'; emit('view'); },
       }, h('span', {}, ch)));
     }
@@ -77,7 +80,7 @@ export function palettePanel() {
       const val = a >= 1 ? hx : `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${Math.round(a * 100) / 100})`;
       change((pp) => { pp.palette[ch] = val; });
     };
-    const picker = h('input', { type: 'color', value: hex, 'aria-label': `Colour for ${ch}`, oninput: (e) => write(e.target.value, rgba[3]) });
+    const picker = h('input', { type: 'color', value: hex, 'aria-label': `Colour for ${say(ch)}`, oninput: (e) => write(e.target.value, rgba[3]) });
     const alpha = h('input', { type: 'range', min: 0, max: 100, value: Math.round(rgba[3] * 100), 'aria-label': 'See-through', onchange: (e) => write(picker.value, Number(e.target.value) / 100) });
     edit.append(
       h('div.row', {}, h('b.big-letter', {}, ch), picker, h('code', {}, col)),
@@ -122,7 +125,7 @@ function paletteSwap() {
     const rgba = parseColour(p.palette[ch]);
     if (rgba[3] < 1) continue;
     const hex = `#${rgba.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
-    const inp = h('input', { type: 'color', value: hex, 'aria-label': `New colour for ${ch}`, oninput: (e) => { picks[ch] = e.target.value; } });
+    const inp = h('input', { type: 'color', value: hex, 'aria-label': `New colour for ${say(ch)}`, oninput: (e) => { picks[ch] = e.target.value; } });
     list.append(h('div.swap-row', {}, h('span.swatch.static', { style: { '--c': p.palette[ch] } }, h('span', {}, ch)), h('span', {}, 'becomes'), inp));
   }
   const name = h('input', { type: 'text', value: `${u.name} (variant)` });

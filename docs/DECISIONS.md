@@ -795,3 +795,12 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **The real-world builder places sea resources last** (tools/gen/earth/build.mjs step 10), after the coasts are made, with their own noise so the land's resources do not move; a coast hex gets one at seaShare (0.13 unless the map's config says otherwise), an open-ocean hex at a fifteenth of that (whales only).
 - The base and Witcher turn-120 fixture games were rebuilt and their replay digests updated: generated maps now place sea resources, an intended change.
 
+## Sprite Forge (Dec 2026)
+
+- **A separate page in forge/, not part of the game.** It has its own code and styles and borrows only the bundled fonts. src/ boundary and size checks do not apply to it; eslint and the text check do.
+- **The service worker skips forge/.** Otherwise a Forge page could be served from the game's cache, and offline it would fall back to the game's index.html.
+- **One engine for the editor and the export.** forge/core/engine.js is copied, unchanged, into every generated sprites.js, so the preview and the game always match. A test renders the live Woodland module and the generated one with a stand-in canvas and compares every pixel.
+- **The project JSON rides inside sprites.js between markers**, so the Forge can reopen a generated sprites.js without running any code from it.
+- **Speeds are per animation, not per unit**, to keep the Woodland module's IDLE_MS, WALK_MS, ATTACK_MS and HURT_MS. Timelines are named and units point at them, so units can share one (the cat and raccoon share the sword swing) or have their own copy.
+- **The Woodland import keeps the 8 sword-swing frames the game shows**; the live module's 9th (a plain stand, never shown because ATTACK_LEN is 8) is dropped.
+- **Export to repo uses the contents API, one commit per file**, and skips files that have not changed. The token lives only in the browser's local storage.

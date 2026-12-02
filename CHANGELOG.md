@@ -1,5 +1,23 @@
 # Changelog
 
+## Sprite Forge: a pixel sprite builder (forge/)
+
+A standalone tool page in this repo (accipiter117.github.io/Atlas/forge/). It does not touch the game.
+
+What you can try:
+- **It opens on the Woodland sprites** (cat, bird, raccoon, woodlander), ready to edit. Your work autosaves in the browser.
+- **Draw** on a zoomed grid with pencil, eraser, fill, eyedropper, line and move, by mouse or finger. Other layers fade so you see the one you are drawing; undo and redo.
+- **Palette** of letter and colour pairs: edit, add, remove, mark colours as flat (no shading) or kept in the hurt flash, and **Palette swap** a unit into a faction variant (new colours get new letters, the original is untouched).
+- **Layers** (shadow, back, tail, three legs, body, shield, weapon): show or hide, reorder, mirror, copy to another unit, clear.
+- **Animate**: idle, walk, attack and hurt timelines, one pose recipe per frame. Nudge layers with the arrow keys or the pads, set the weapon angle on a dial (the last frame's angle shows faintly), move the strike hand, toggle bob, blink, ear, flash, smear, speed lines and spark, set the speed per animation, add, copy, paste and reorder frames, onion skin. Shared timelines say who shares them, with a button to give one unit its own copy.
+- **Preview**: all four animations looping at game size and zoomed.
+- **Warnings when a frame loses pixels past the canvas edge.** The live Woodland sword follow-through loses 8 spark pixels off the bottom, and the spear jab loses 1 off the right; Set settings has the margins to fix it.
+- **Export**: sprites.js in the Woodland module format, the project JSON, PNG sprite sheets per animation, an animated GIF, and **Export to repo** (check token, dry run, test write to forge-test/, then commit) with a fine-grained token kept only in the browser. Help explains how to make the token.
+- **Help** explains the method in plain words, with tips for drawing and for asking Claude for sprites.
+- The generated sprites.js draws every Woodland frame pixel for pixel the same as the live module (tested). The live sword swing's unused 9th frame is dropped, since the game never shows it (ATTACK_LEN is 8).
+- The service worker now leaves forge/ alone, so a Forge page never comes from the game's cache.
+- Screenshots and GIFs: docs/shots/forge/.
+
 ## More from the sea
 
 What you can try (any game with base-ancient, including the Witcher and the historical theatres):

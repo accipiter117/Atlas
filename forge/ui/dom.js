@@ -62,8 +62,9 @@ export function icon(name, label) {
 export function dialog(title, { wide = false, onClose } = {}) {
   const body = h('div.dlg-body');
   const close = () => { el.close(); el.remove(); if (onClose) onClose(); };
-  const el = h(`dialog.dlg${wide ? '.wide' : ''}`, { onclose: () => el.remove() },
-    h('header.dlg-head', {}, h('h2', {}, title), h('button.icon-btn', { onclick: close, 'aria-label': 'Close', title: 'Close' }, icon('close'))),
+  const id = `dlg-${Math.random().toString(36).slice(2, 8)}`;
+  const el = h(`dialog.dlg${wide ? '.wide' : ''}`, { onclose: () => el.remove(), 'aria-labelledby': id },
+    h('header.dlg-head', {}, h('h2', { id }, title), h('button.icon-btn', { onclick: close, 'aria-label': 'Close', title: 'Close' }, icon('close'))),
     body);
   el.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   document.body.append(el);
