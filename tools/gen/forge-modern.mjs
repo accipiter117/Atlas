@@ -54,10 +54,17 @@ part('body-greatcoat', 'Greatcoat', 'torso', { body: (() => {
 })() });
 
 // ---------- Legs: trousers, puttees, jackboots and canvas gaiters ----------
-function legsBy(bands) {
+// Slim legs: one pixel of cloth per leg inside the outline (the standard legs are two), with
+// small boots, so a soldier reads lighter on his feet. l back leg, L front leg, d and D boots.
+const SLIM = {
+  stand: ['.....KlKKLK.....', '.....KlKKLK.....', '.....KlKKLK.....', '.....KlKKLK.....', '.....KdKKDK.....', '....KddKKDDK....', '....KKKKKKKK....'],
+  a: ['.....KlKKLK.....', '....KlK..KLK....', '....KlK...KLK...', '...KlK.....KLK..', '...KdK.....KDK..', '..KddK.....KDDK.', '..KKKK.....KKKK.'],
+  b: ['.....KLKKlK.....', '....KLK..KlK....', '....KLK...KlK...', '...KLK.....KlK..', '...KDK.....KdK..', '..KDDK.....KddK.', '..KKKK.....KKKK.'],
+};
+function legsBy(bands, template = LEGS) {
   // bands: the letter pair (back, front) for each of the four leg rows, then the boots.
   const out = {};
-  for (const [k, rows] of Object.entries(LEGS)) {
+  for (const [k, rows] of Object.entries(template)) {
     const r = rows.map((row, i) => {
       if (i >= 4) return recolour([row], { d: bands.boot[0], D: bands.boot[1] })[0];
       return recolour([row], { l: bands.leg[i][0], L: bands.leg[i][1] })[0];
@@ -68,6 +75,7 @@ function legsBy(bands) {
 }
 part('legs-trousers', 'Trousers and ankle boots', 'legs', { legs: legsBy({ leg: [['a', 'A'], ['a', 'A'], ['a', 'A'], ['a', 'A']], boot: ['D', 'l'] }) });
 part('legs-puttees', 'Puttees', 'legs', { legs: legsBy({ leg: [['a', 'A'], ['a', 'a'], ['a', 'Q'], ['a', 'a']], boot: ['D', 'l'] }) });
+part('legs-puttees-slim', 'Puttees, slim legs', 'legs', { legs: legsBy({ leg: [['a', 'A'], ['a', 'a'], ['a', 'Q'], ['a', 'a']], boot: ['D', 'l'] }, SLIM) });
 part('legs-jackboots', 'Jackboots', 'legs', { legs: legsBy({ leg: [['a', 'A'], ['a', 'A'], ['D', 'l'], ['D', 'l']], boot: ['D', 'l'] }) });
 part('legs-gaiters', 'Canvas gaiters', 'legs', { legs: legsBy({ leg: [['a', 'A'], ['a', 'A'], ['c', 'C'], ['c', 'C']], boot: ['D', 'l'] }) });
 
