@@ -54,12 +54,12 @@ part('body-greatcoat', 'Greatcoat', 'torso', { body: (() => {
 })() });
 
 // ---------- Legs: trousers, puttees, jackboots and canvas gaiters ----------
-// Slim legs: one pixel of cloth per leg inside the outline (the standard legs are two), with
-// small boots, so a soldier reads lighter on his feet. l back leg, L front leg, d and D boots.
+// Stick legs: each leg a single pixel of cloth inside its outline, set apart at the hips so
+// there is open ground between them, with small boots. l back leg, L front leg, d and D boots.
 const SLIM = {
-  stand: ['.....KlKKLK.....', '.....KlKKLK.....', '.....KlKKLK.....', '.....KlKKLK.....', '.....KdKKDK.....', '....KddKKDDK....', '....KKKKKKKK....'],
-  a: ['.....KlKKLK.....', '....KlK..KLK....', '....KlK...KLK...', '...KlK.....KLK..', '...KdK.....KDK..', '..KddK.....KDDK.', '..KKKK.....KKKK.'],
-  b: ['.....KLKKlK.....', '....KLK..KlK....', '....KLK...KlK...', '...KLK.....KlK..', '...KDK.....KdK..', '..KDDK.....KddK.', '..KKKK.....KKKK.'],
+  stand: ['...KlK...KLK....', '...KlK...KLK....', '...KlK...KLK....', '...KlK...KLK....', '...KdK...KDK....', '...KddK..KDDK...', '...KKKK..KKKK...'],
+  a: ['...KlK...KLK....', '..KlK.....KLK...', '..KlK.....KLK...', '.KlK.......KLK..', '.KdK.......KDK..', 'KddK.......KDDK.', 'KKKK.......KKKK.'],
+  b: ['...KLK...KlK....', '..KLK.....KlK...', '..KLK.....KlK...', '.KLK.......KlK..', '.KDK.......KdK..', 'KDDK.......KddK.', 'KKKK.......KKKK.'],
 };
 function legsBy(bands, template = LEGS) {
   // bands: the letter pair (back, front) for each of the four leg rows, then the boots.
@@ -75,7 +75,7 @@ function legsBy(bands, template = LEGS) {
 }
 part('legs-trousers', 'Trousers and ankle boots', 'legs', { legs: legsBy({ leg: [['a', 'A'], ['a', 'A'], ['a', 'A'], ['a', 'A']], boot: ['D', 'l'] }) });
 part('legs-puttees', 'Puttees', 'legs', { legs: legsBy({ leg: [['a', 'A'], ['a', 'a'], ['a', 'Q'], ['a', 'a']], boot: ['D', 'l'] }) });
-part('legs-puttees-slim', 'Puttees, slim legs', 'legs', { legs: legsBy({ leg: [['a', 'A'], ['a', 'a'], ['a', 'Q'], ['a', 'a']], boot: ['D', 'l'] }, SLIM) });
+part('legs-puttees-slim', 'Puttees, stick legs', 'legs', { legs: legsBy({ leg: [['a', 'A'], ['a', 'a'], ['a', 'Q'], ['a', 'a']], boot: ['D', 'l'] }, SLIM) });
 part('legs-jackboots', 'Jackboots', 'legs', { legs: legsBy({ leg: [['a', 'A'], ['a', 'A'], ['D', 'l'], ['D', 'l']], boot: ['D', 'l'] }) });
 part('legs-gaiters', 'Canvas gaiters', 'legs', { legs: legsBy({ leg: [['a', 'A'], ['a', 'A'], ['c', 'C'], ['c', 'C']], boot: ['D', 'l'] }) });
 
