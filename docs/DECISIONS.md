@@ -864,3 +864,8 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Officers get riding boots in the library** instead of the medieval boots, which kept the old leg shape.
 - **The greatcoat hangs straight to its hem** at waist width, covering the tops of the legs, so it does not bring the hips back.
 - **The hands stay where they were**, so every firing, throwing and charge animation lines up unchanged; no soldier crosses the frame.
+
+## Sprite Forge: one build for every human pack (Dec 2026)
+- **tools/gen/forge-art.mjs now draws the tapered torso (TORSO_V) and stick legs (LEGS_STICK) by default**, so medieval, Witcher and world war soldiers share one build. Torso decoration that falls on the outline or outside the body (drawn for the old, wider hem) is dropped rather than breaking the outline. The world war packs regenerate unchanged.
+- **The witchers' back sword is drawn at an angle**, pommel and grip above and behind the head, crossguard at the shoulder, scabbard running down behind the back, so the second sword is clear at game size without a separate engine feature.
+- **Mira's hair stays as it is.** Matthew asked for white hair on the young female witcher to make her Ciri; that would turn an original character into a copy of one from the games, so it was not done and other colours were offered instead.

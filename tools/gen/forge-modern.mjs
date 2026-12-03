@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setRoles } from '../../forge/core/presets.js';
 import { stringifyProject } from '../../forge/core/project.js';
-import { MAP, at, torso, LEGS, recolour, TORSO_V } from './forge-art.mjs';
+import { MAP, at, torso, LEGS, recolour, TORSO_V, LEGS_STICK } from './forge-art.mjs';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const json = async (p) => JSON.parse(await readFile(join(repo, p), 'utf8'));
@@ -54,13 +54,7 @@ part('body-greatcoat', 'Greatcoat', 'torso', { body: (() => {
 })() });
 
 // ---------- Legs: trousers, puttees, jackboots and canvas gaiters ----------
-// Stick legs: each leg a single pixel of cloth inside its outline, set apart at the hips so
-// there is open ground between them, with small boots. l back leg, L front leg, d and D boots.
-const SLIM = {
-  stand: ['....KlK..KLK....', '....KlK..KLK....', '....KlK..KLK....', '....KlK..KLK....', '....KdK..KDK....', '....KddK.KDDK...', '....KKKK.KKKK...'],
-  a: ['....KlK..KLK....', '...KlK....KLK...', '...KlK....KLK...', '..KlK......KLK..', '..KdK......KDK..', '.KddK......KDDK.', '.KKKK......KKKK.'],
-  b: ['....KLK..KlK....', '...KLK....KlK...', '...KLK....KlK...', '..KLK......KlK..', '..KDK......KdK..', '.KDDK......KddK.', '.KKKK......KKKK.'],
-};
+const SLIM = LEGS_STICK;
 function legsBy(bands, template = LEGS) {
   // bands: the letter pair (back, front) for each of the four leg rows, then the boots.
   const out = {};

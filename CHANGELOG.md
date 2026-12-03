@@ -1,5 +1,11 @@
 # Changelog
 
+## Sprite Forge: medieval and Witcher armies on the new build, longer back swords
+
+- **All 16 medieval soldiers and the 12 soldiers of the four Witcher armies now have the tapered build and stick legs**, like the world war armies: widest at the shoulders, a narrow waist, a hem with no flare, and thin legs with a gap between them. The shared drawing helpers now use this build by default, so every parts pack and the Build screen match.
+- **The witchers' second sword is longer and angled like a real back scabbard**: the pommel and grip rise behind the head and the crossguard sits at the shoulder, so it reads clearly at game size.
+- Mira keeps her own hair: white hair on the young female witcher would make her a copy of a character from the games rather than an original one.
+
 ## Sprite Forge: every world war soldier on the new build
 
 - **All 70 soldiers in the 14 world war armies now have the tapered build**: widest at the shoulders, a narrow waist, and a tunic, shirt or greatcoat that hangs straight with no flare at the hips.

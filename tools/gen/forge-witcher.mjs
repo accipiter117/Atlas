@@ -79,7 +79,7 @@ part('shield-redania', 'Eagle heater', 'shield', { shield: at(1, 12, ['KKKKKKKKK
 part('shield-sun', 'Sun heater', 'shield', { shield: at(1, 12, ['KKKKKKKKK', 'KGGGGGGGK', 'KGAAGAAGK', 'KGAGYGAGK', 'KGGYYYGGK', 'KGAGYGAGK', '.KGAGAGK.', '.KGAAAGK.', '..KGAGK..', '...KGK...', '....K....']) });
 
 // ---------- Back sword (witchers carry a second blade) and extras ----------
-part('back-sword', 'Sword on the back', 'back', { back: at(6, 2, ['.K.....', 'KGK....', '.KlK...', '.KlK...', 'KGGGK..', '.KCcK..', '..KCcK.', '...KCcK', '....KCK', '.....K.']) });
+part('back-sword', 'Sword on the back', 'back', { back: at(4, -3, ['KK..........', 'KGK.........', '.KlK........', '..KLK.......', '...KlK......', '....KLK.....', '...KGGGK....', '.....KCcK...', '......KCcK..', '.......KCcK.', '........KCcK', '.........KCK', '..........K.']) });
 part('extra-squirrel', 'Squirrel-tail trophy', 'tail', { tail: at(5, 9, ['.KK.', 'KJJK', 'KJLK', 'KJLK', '.KJK', '.KLK', '..K.']) });
 
 // ---------- Weapons ----------

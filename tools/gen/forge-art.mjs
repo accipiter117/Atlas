@@ -63,10 +63,12 @@ export const TORSO_V = [
   '....KkkkkkkK....',
   '....KKKKKKKK....',
 ];
-export function torso(swap, extra = [], template = TORSO) {
+export function torso(swap, extra = [], template = TORSO_V) {
   const base = recolour(template, { X: 'F', x: 'f', ...swap });
   const rows = base.map((r) => [...r]);
-  for (const [x, y, ch] of extra) rows[y - 10][x - 5] = ch;
+  // Decoration only lands on cloth: a mark that falls on the outline or outside the body
+  // (drawn for the old, wider hem) is left out rather than breaking the outline.
+  for (const [x, y, ch] of extra) { const cur = rows[y - 10]?.[x - 5]; if (cur && cur !== '.' && cur !== 'K') rows[y - 10][x - 5] = ch; }
   return at(5, 10, rows.map((r) => r.join('')));
 }
 // Mail: alternate base and shade in a checker over a region letter.
@@ -81,9 +83,16 @@ export const LEGS = {
   a: ['....KllKLLK.....', '...KllK.KLLK....', '...KllK..KLLK...', '..KllK....KLLK..', '..KddK....KDDK..', '..KdddK...KDDDK.', '..KKKKK...KKKKK.'],
   b: ['....KLLKllK.....', '...KLLK.KllK....', '...KLLK..KllK...', '..KLLK....KllK..', '..KDDK....KddK..', '..KDDDK...KdddK.', '..KKKKK...KKKKK.'],
 };
-export function legs(swap, marks = {}) {
+// Stick legs: each leg a single pixel of cloth inside its outline, open ground between them,
+// meeting the tapered torso's hem at its edges. l back leg, L front leg, d and D boots.
+export const LEGS_STICK = {
+  stand: ['....KlK..KLK....', '....KlK..KLK....', '....KlK..KLK....', '....KlK..KLK....', '....KdK..KDK....', '....KddK.KDDK...', '....KKKK.KKKK...'],
+  a: ['....KlK..KLK....', '...KlK....KLK...', '...KlK....KLK...', '..KlK......KLK..', '..KdK......KDK..', '.KddK......KDDK.', '.KKKK......KKKK.'],
+  b: ['....KLK..KlK....', '...KLK....KlK...', '...KLK....KlK...', '..KLK......KlK..', '..KDK......KdK..', '.KDDK......KddK.', '.KKKK......KKKK.'],
+};
+export function legs(swap, marks = {}, template = LEGS_STICK) {
   const out = {};
-  for (const [k, rows] of Object.entries(LEGS)) {
+  for (const [k, rows] of Object.entries(template)) {
     let r = recolour(rows, swap);
     if (marks[k]) r = marks[k](r);
     out[k] = at(5, 24, r);
