@@ -5,13 +5,13 @@ import { S, unit } from './state.js';
 import { h, dialog, download, confirmBox, toast } from './dom.js';
 import { unitFrames } from './render.js';
 import { generateModule } from '../core/generate.js';
-import { stringifyProject, ANIMS } from '../core/project.js';
+import { stringifyProject, ANIMS, animsOf } from '../core/project.js';
 import { encodeGif } from '../core/gif.js';
 import { frameSize } from '../core/engine.js';
 import { checkRepo, commitFiles } from '../core/github.js';
 
 const GH_KEY = 'sprite-forge.github';
-const NAMES = { idle: 'Idle', walk: 'Walk', attack: 'Attack', hurt: 'Hurt' };
+const NAMES = { idle: 'Idle', walk: 'Walk', attack: 'Attack', hurt: 'Hurt', death: 'Death' };
 let engineText = '';
 
 export async function loadEngineText() {
@@ -31,7 +31,7 @@ const resolve = (path) => path.replaceAll('{set}', S.project.name);
 
 /** A sprite sheet: frames side by side, one row per animation asked for. */
 export function sheetCanvas(unitId, anims, scale) {
-  const { cw, ch } = frameSize(S.project);
+  const { cw, ch } = frameSize(S.project, unitId);
   const shots = unitFrames(S.project, unitId);
   const cols = Math.max(...anims.map((a) => shots[a].length));
   const c = h('canvas', { width: cw * scale * cols, height: ch * scale * anims.length });
@@ -42,7 +42,7 @@ export function sheetCanvas(unitId, anims, scale) {
 
 /** GIF bytes for one animation, or all four side by side. */
 export function gifBytes(unitId, which, scale, background) {
-  const p = S.project; const { cw, ch } = frameSize(p);
+  const p = S.project; const { cw, ch } = frameSize(p, unitId);
   const shots = unitFrames(p, unitId);
   const toPixels = (list) => list.flat();
   if (which !== 'all') {
@@ -64,7 +64,8 @@ export function openExport() {
   const d = dialog('Export', { wide: true });
   const u = unit();
   const scale = h('select', {}, [1, 2, 4, 8].map((n) => h('option', { value: n, selected: n === S.project.grid.px }, `${n}x`)));
-  const gifWhich = h('select', {}, [...ANIMS.map((a) => h('option', { value: a }, NAMES[a])), h('option', { value: 'all', selected: true }, 'All four side by side')]);
+  const mine = animsOf(S.project, S.unitId);
+  const gifWhich = h('select', {}, [...mine.map((a) => h('option', { value: a }, NAMES[a])), h('option', { value: 'all', selected: true }, 'All four side by side')]);
   const gifScale = h('select', {}, [2, 3, 4, 6].map((n) => h('option', { value: n, selected: n === 4 }, `${n}x`)));
   const gifBg = h('select', {}, h('option', { value: '#efe3c6' }, 'Parchment'), h('option', { value: '#3a4a2c' }, 'Grass'), h('option', { value: '' }, 'See-through'));
   const sheet = (anims, label) => h('button.small', { onclick: () => {
@@ -77,7 +78,7 @@ export function openExport() {
         h('button', { onclick: () => download('sprites.js', moduleText(), 'text/javascript') }, 'sprites.js (for the game)'),
         h('button', { onclick: () => download(`${S.project.name}.json`, projectText(), 'application/json') }, `${S.project.name}.json (project)`)),
       h('h4', {}, `Sprite sheets for ${u.name}`),
-      h('div.row.wrap', {}, h('label.field.inline', {}, h('span', {}, 'Scale'), scale), ...ANIMS.map((a) => sheet([a], a)), sheet(ANIMS, 'all')),
+      h('div.row.wrap', {}, h('label.field.inline', {}, h('span', {}, 'Scale'), scale), ...mine.map((a) => sheet([a], a)), sheet(mine, 'all')),
       h('h4', {}, `Animated GIF of ${u.name}`),
       h('div.row.wrap', {},
         h('label.field.inline', {}, h('span', {}, 'Animation'), gifWhich),

@@ -7,8 +7,11 @@ import { S, unit, pose, emit, checkpoint, change, frames } from './state.js';
 import { renderFrame, blit } from './render.js';
 import { h, toast } from './dom.js';
 import { templateOf } from './presets.js';
-import { composeGrid, frameSize, layerShift, strikeHand } from '../core/engine.js';
+import { composeGrid, frameSize, gridOf, layerShift, strikeHand } from '../core/engine.js';
 import { paint, fill, linePoints, slotName, getLayer, shiftLayer } from '../core/project.js';
+
+// The selected unit's body grid (a set can mix sizes).
+const G = () => gridOf(S.project, S.unitId);
 
 let cv; let ctx; let wrap; let note;
 let stroke = null; // what the pointer is doing right now
@@ -35,7 +38,7 @@ export function shownPose() {
 }
 
 export function zoomFor() {
-  const { cw, ch } = frameSize(S.project);
+  const { cw, ch } = frameSize(S.project, S.unitId);
   if (S.zoom) return S.zoom;
   const w = Math.max(200, wrap.clientWidth - 8); const hgt = Math.max(200, wrap.clientHeight - 8);
   return Math.max(4, Math.min(28, Math.floor(Math.min(w / cw, hgt / ch))));
@@ -43,7 +46,7 @@ export function zoomFor() {
 
 const ANCHOR_NAMES = { headTop: 'Head', eye: 'Eye', hand: 'Hand', offHand: 'Off hand', hip: 'Hip', back: 'Back' };
 function drawAnchors(t, p, z) {
-  const X = (x) => (x + p.grid.ox + 0.5) * z; const Y = (y) => (y + p.grid.oy + 0.5) * z;
+  const X = (x) => (x + G().ox + 0.5) * z; const Y = (y) => (y + G().oy + 0.5) * z;
   ctx.save();
   ctx.font = `${Math.max(10, Math.round(z * 0.9))}px sans-serif`;
   ctx.lineWidth = 2;
@@ -51,8 +54,8 @@ function drawAnchors(t, p, z) {
     const y = t.anchors[key];
     if (y === undefined) continue;
     ctx.strokeStyle = 'rgba(31,111,209,0.45)'; ctx.setLineDash([z / 3, z / 3]);
-    ctx.beginPath(); ctx.moveTo(p.grid.ox * z, (y + p.grid.oy) * z); ctx.lineTo((p.grid.ox + p.grid.w) * z, (y + p.grid.oy) * z); ctx.stroke();
-    ctx.setLineDash([]); ctx.fillStyle = 'rgba(31,111,209,0.85)'; ctx.fillText(label, (p.grid.ox + p.grid.w) * z + 4, (y + p.grid.oy) * z + 4);
+    ctx.beginPath(); ctx.moveTo(G().ox * z, (y + G().oy) * z); ctx.lineTo((G().ox + G().w) * z, (y + G().oy) * z); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = 'rgba(31,111,209,0.85)'; ctx.fillText(label, (G().ox + G().w) * z + 4, (y + G().oy) * z + 4);
   }
   for (const [key, label] of Object.entries(ANCHOR_NAMES)) {
     const a = t.anchors[key];
@@ -67,12 +70,12 @@ function drawAnchors(t, p, z) {
 export function drawEditor() {
   if (!cv || !S.project) return;
   const p = S.project; const z = zoomFor();
-  const { cw, ch } = frameSize(p);
+  const { cw, ch } = frameSize(p, S.unitId);
   if (cv.width !== cw * z || cv.height !== ch * z) { cv.width = cw * z; cv.height = ch * z; }
   ctx.clearRect(0, 0, cv.width, cv.height);
   // Body box: where the unit stands; everything outside is margin for attacks.
   ctx.fillStyle = 'rgba(255,255,255,0.35)';
-  ctx.fillRect(p.grid.ox * z, p.grid.oy * z, p.grid.w * z, p.grid.h * z);
+  ctx.fillRect(G().ox * z, G().oy * z, G().w * z, G().h * z);
   const ps = shownPose();
   const hidden = [...S.hidden];
   if (S.mode === 'animate' && S.onion && frames().length > 1) {
@@ -97,11 +100,11 @@ export function drawEditor() {
     ctx.stroke();
   }
   ctx.strokeStyle = 'rgba(138,43,29,0.55)'; ctx.setLineDash([z / 2, z / 2]); ctx.lineWidth = 2;
-  ctx.strokeRect(p.grid.ox * z + 1, p.grid.oy * z + 1, p.grid.w * z - 2, p.grid.h * z - 2);
+  ctx.strokeRect(G().ox * z + 1, G().oy * z + 1, G().w * z - 2, G().h * z - 2);
   ctx.setLineDash([]);
   if (stroke && stroke.tool === 'line' && stroke.end) {
     ctx.fillStyle = S.letter === '.' ? 'rgba(255,255,255,0.8)' : (p.palette[S.letter] || '#f0f');
-    for (const [x, y] of linePoints(...stroke.start, ...stroke.end)) ctx.fillRect((x + p.grid.ox) * z, (y + p.grid.oy) * z, z, z);
+    for (const [x, y] of linePoints(...stroke.start, ...stroke.end)) ctx.fillRect((x + G().ox) * z, (y + G().oy) * z, z, z);
   }
   // The template's anchor points, so parts and poses line up with every other unit on it.
   const tpl = S.anchors && S.mode === 'draw' ? templateOf(p) : null;
@@ -109,7 +112,7 @@ export function drawEditor() {
   if (S.mode === 'animate' && ps.strike) {
     const [hx, hy] = strikeHand(unit(), ps);
     ctx.strokeStyle = '#1f6fd1'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc((hx + p.grid.ox + 0.5) * z, (hy + p.grid.oy + 0.5) * z, z * 1.4, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc((hx + G().ox + 0.5) * z, (hy + G().oy + 0.5) * z, z * 1.4, 0, Math.PI * 2); ctx.stroke();
   }
   note.textContent = full.clipped ? `This frame loses ${full.clipped} pixel${full.clipped > 1 ? 's' : ''} past the canvas edge. Widen the margins in Set settings.` : '';
   note.classList.toggle('warn', !!full.clipped);
@@ -118,15 +121,15 @@ export function drawEditor() {
 // ---- Pointer tools ----
 
 function cellAt(e) {
-  const r = cv.getBoundingClientRect(); const z = cv.width / frameSize(S.project).cw;
+  const r = cv.getBoundingClientRect(); const z = cv.width / frameSize(S.project, S.unitId).cw;
   const fx = Math.floor(((e.clientX - r.left) * (cv.width / r.width)) / z);
   const fy = Math.floor(((e.clientY - r.top) * (cv.height / r.height)) / z);
   return [fx, fy];
 }
 /** Frame cell to the active layer's own body-space cell (undoing this pose's shift). */
 function toLayer([fx, fy]) {
-  const p = S.project; const [dx, dy] = layerShift(unit(), slotName(S.slot), shownPose());
-  return [fx - p.grid.ox - dx, fy - p.grid.oy - dy];
+  const [dx, dy] = layerShift(unit(), slotName(S.slot), shownPose());
+  return [fx - G().ox - dx, fy - G().oy - dy];
 }
 
 function blockedWeapon() {
@@ -208,7 +211,7 @@ export function nudge(dx, dy, withCheckpoint = true) {
   if (S.mode === 'draw') {
     const L = getLayer(u, S.slot);
     if (!L) return;
-    shiftLayer(S.project, L, dx, dy);
+    shiftLayer({ grid: gridOf(S.project, S.unitId) }, L, dx, dy);
     emit('project'); return;
   }
   const f = pose();

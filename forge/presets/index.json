@@ -128,6 +128,14 @@
       "build": true,
       "text": "Three original witchers in black and brown, each with a sword in hand and a second on the back: a veteran, a young swordswoman and an elder master.",
       "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-monsters",
+      "title": "Monsters",
+      "file": "packs/witcher-monsters.json",
+      "template": "human-infantry",
+      "text": "Five monsters for a Witcher-themed set: nekker, ghoul, drowner, water hag and fleder, each with idle, walk, attack, hurt and death.",
+      "licence": "Original art by the owner of Atlas, MIT"
     }
   ]
 }

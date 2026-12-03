@@ -8,8 +8,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ramp, rgbToHsl, hexToRgb, luminance, setRoles, roleRamps, applyFaction, lospecUrl, parsePalette, mapPaletteToRoles, setRamps,
   projectFromTemplate, projectFromPack, checkPack, assembleLayers, packCredits, unitFromParts, mergePack } from '../../forge/core/presets.js';
-import { composeGrid, framesOf } from '../../forge/core/engine.js';
-import { paint, lettersUsed } from '../../forge/core/project.js';
+import { composeGrid, framesOf, gridOf } from '../../forge/core/engine.js';
+import { generateModule } from '../../forge/core/generate.js';
+import { paint, lettersUsed, animsOf } from '../../forge/core/project.js';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const readJson = async (path) => JSON.parse(await readFile(join(repo, 'forge/presets', path), 'utf8'));
@@ -210,4 +211,37 @@ test('four Witcher-war armies of three, each built on the medieval parts in its 
     assert.ok(u.layers.weapon?.rows.length, u.name);
     assert.equal(u.eye, 'y', u.name);
   }
+});
+
+test('the monsters: five sizes in one set, a death that holds on a corpse, nothing off the frame', async () => {
+  const pack = await readJson('packs/witcher-monsters.json');
+  assert.deepEqual(checkPack(pack, templates), []);
+  const p = projectFromPack(pack, templates['human-infantry']);
+  assert.deepEqual(Object.keys(p.units), ['nekker', 'ghoul', 'drowner', 'hag', 'fleder']);
+  const sizes = { nekker: [20, 24], ghoul: [24, 32], drowner: [24, 32], hag: [28, 34], fleder: [28, 34] };
+  for (const [id, [w, h]] of Object.entries(sizes)) {
+    assert.deepEqual([gridOf(p, id).w, gridOf(p, id).h], [w, h], id);
+    assert.deepEqual(animsOf(p, id), ['idle', 'walk', 'attack', 'hurt', 'death'], id);
+    assert.deepEqual(['idle', 'walk', 'attack', 'hurt', 'death'].map((a) => framesOf(p, id, a).length), [16, 4, 8, 4, 6], id);
+    for (const a of animsOf(p, id)) for (const pose of framesOf(p, id, a)) assert.equal(composeGrid(p, id, pose).clipped, 0, `${id} ${a}`);
+    // The corpse lies low: the last death frame is much shorter than the standing monster.
+    const tall = (pose) => { const g = composeGrid(p, id, pose).grid; const rows = g.map((r) => r.some((c) => c !== '.' && c !== 's')); return rows.lastIndexOf(true) - rows.indexOf(true) + 1; };
+    const death = framesOf(p, id, 'death');
+    assert.ok(tall(death[5]) < tall(framesOf(p, id, 'idle')[0]) * 0.8, `${id} lies down`);
+  }
+  // Effects: the drowner drips, the hag's glob flies right, the fleder's bite sparks red.
+  assert.ok(framesOf(p, 'drowner', 'idle').filter((f) => f.fx?.some((q) => q[2] === 'X')).length >= 8);
+  const globs = framesOf(p, 'hag', 'attack').map((f) => Math.max(0, ...(f.fx || []).filter((q) => q[2] === 'J').map((q) => q[0])));
+  assert.ok(globs[3] > globs[2] && globs[2] > 0, 'the glob flies right');
+  assert.ok(framesOf(p, 'fleder', 'attack').some((f) => f.fx?.some((q) => q[2] === 'Y')));
+});
+
+test('the exported module carries each unit its own size and a death that holds', async () => {
+  const pack = await readJson('packs/witcher-monsters.json');
+  const p = projectFromPack(pack, templates['human-infantry']);
+  const text = generateModule(p, await readFile(join(repo, 'forge/core/engine.js'), 'utf8'));
+  for (const name of ['export function dims(', 'export function deathHref(', 'export function animHref(', 'DEATH_LEN = 6', 'DEATH_MS']) assert.ok(text.includes(name), name);
+  // A set without death or mixed sizes still gets the plain Woodland-format module.
+  const plain = generateModule(projectFromPack(await readJson('packs/woodland.json'), templates['small-beast']), await readFile(join(repo, 'forge/core/engine.js'), 'utf8'));
+  assert.ok(!plain.includes('deathHref') && plain.includes('export function hurtHref('));
 });

@@ -1,5 +1,15 @@
 # Changelog
 
+## Sprite Forge: Witcher monsters, mixed sizes and a death animation
+
+What you can try (Packs, then Monsters):
+- **Five monsters**, each its own size: nekker (small beast, 20 x 24), ghoul and drowner (human, 24 x 32), water hag and fleder (heavy, 28 x 34). Idle, walk, attack and hurt like the soldiers, plus **death**: a hit, a stagger, a topple, and a corpse that holds.
+- **Effects** drawn per frame: the drowner's drips and splash, the hag's mud glob that flies and bursts, the fleder's red bite spark, swooshes on every claw.
+- **Wings, claws and mouths change shape mid-animation** (the fleder's wings snap open to leap and flare when hurt; claws rise and rake).
+- The Forge handles a set whose units differ in size: the canvas, preview, sheets and export follow the selected unit. Death shows as a fifth tab and preview when a unit has one.
+- Exported sprites.js gains dims(id), deathHref, animHref, DEATH_MS and DEATH_LEN (only when the set has them; other sets export exactly as before).
+- Fixed: the palette panel's colour swatches had gone blank since Build mode arrived (a style name clash with the Build colour chips).
+
 ## Sprite Forge: four armies for a Witcher war
 
 What you can try (Packs, or the Build start card):

@@ -5,7 +5,7 @@ import { h, icon, dialog, confirmBox, askText, toast } from './dom.js';
 import { parseColour } from '../core/gif.js';
 import { ENGINE_ORDER } from '../core/engine.js';
 import { openRoles } from './presets.js';
-import { LAYER_SLOTS, LEG_KEYS, ANIMS, getLayer, setLayer, slotName, mirrorLayer, clone, freeLetter, letterInUse, lettersUsed, makeVariant, freeId, blankUnit, allLayers } from '../core/project.js';
+import { LAYER_SLOTS, LEG_KEYS, ANIMS, EXTRA_ANIMS, unitGridOf, getLayer, setLayer, slotName, mirrorLayer, clone, freeLetter, letterInUse, lettersUsed, makeVariant, freeId, blankUnit, allLayers } from '../core/project.js';
 
 // ---- Tools ----
 
@@ -38,7 +38,8 @@ export function toolsPanel() {
   } };
 }
 function setZoom(d) {
-  const cur = S.zoom || Number(document.querySelector('canvas.editor').width / (S.project.grid.w + S.project.grid.ox + S.project.grid.right)) || 12;
+  const ug = unitGridOf(S.project, unit());
+  const cur = S.zoom || Number(document.querySelector('canvas.editor').width / (ug.w + ug.ox + ug.right)) || 12;
   S.zoom = Math.max(4, Math.min(40, cur + d)); emit('view');
 }
 function toggle(label, get, set, id) {
@@ -169,7 +170,7 @@ export function layersPanel() {
     }
     actions.textContent = '';
     actions.append(
-      h('button.small', { onclick: () => change(() => mirrorLayer(S.project, getLayer(unit(), S.slot))), title: 'Flip the selected layer left to right' }, icon('mirror', 'Mirror')),
+      h('button.small', { onclick: () => change(() => mirrorLayer({ grid: unitGridOf(S.project, unit()) }, getLayer(unit(), S.slot))), title: 'Flip the selected layer left to right' }, icon('mirror', 'Mirror')),
       h('button.small', { onclick: copyLayerTo, title: 'Copy the selected layer to another unit' }, icon('copy', 'Copy to unit')),
       h('button.small', { onclick: async () => { if (await confirmBox('Clear layer', `Clear ${LABEL[S.slot]} on ${unit().name}?`, 'Clear')) change(() => setLayer(unit(), S.slot, null)); } }, icon('trash', 'Clear')));
   } };
@@ -258,7 +259,7 @@ export function unitSettings() {
         num(() => draft.strike.hand[1], (v) => { draft.strike.hand[1] = v; }, 'Hand row'),
         letter(() => draft.strike.skin, (v) => { draft.strike.skin = v || p.outline; }, 'Hand colour'),
         h('h4', {}, 'Animations this unit plays'),
-        ...ANIMS.map(tlSelect))),
+        ...ANIMS.concat(EXTRA_ANIMS.filter((a) => draft.anims[a])).map(tlSelect))),
     h('div.row.end', {}, h('button', { onclick: d.close }, 'Cancel'), h('button.primary', { onclick: () => {
       const newId = id.value.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
       if (newId !== S.unitId && (S.project.units[newId] || !/^[a-z]/.test(newId))) { toast('That id is taken or does not start with a letter.', 'bad'); return; }

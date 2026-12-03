@@ -842,3 +842,11 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Elf ears are drawn by the leaf headband**, after the hair, so long hair does not hide them.
 - tools/gen/forge-art.mjs now holds the shared drawing helpers; forge-medieval.mjs output is byte for byte the same as before the move.
 - These are 24 x 32 human soldiers; the Woodland animals are 20 x 24. The exported sprites.js carries its own grid, but a game that assumes Woodland's size needs checking.
+
+## Sprite Forge: monsters, mixed sizes and death (Dec 2026)
+- **A unit can carry its own grid** (unit.grid: size and margins). gridOf and frameSize take the unit; the editor, preview, sheets, GIFs and export all use the selected unit's grid. Sets without unit grids behave exactly as before.
+- **Death is an optional animation kind** (EXTRA_ANIMS). The four core animations stay required; a unit with anims.death gets a Death tab, a preview cell and deathHref in the export, which holds on the last frame (the corpse). The module API stays backwards compatible: the Woodland functions are unchanged, dims(id) and animHref(id, anim, i) are additions.
+- **Three generic pose features instead of monster-specific code**: pose.alt swaps a layer for one of the unit's alternative drawings (unit.alt), pose.hide hides layers for a frame, and pose.fx draws effect pixels in body space. Layers may carry an x offset, so a drawing can start left of the body (open wings, a fallen corpse).
+- **Death falls are made from each monster's own drawing**: a lean (a shear) then the body turned onto its back and flattened, with the arm and wings folded under so it lies low; wide, squat bodies flip belly up instead of standing on end. Falls slide right when needed so no frame crosses the margin.
+- **The monsters are original designs from folklore ideas**, not copies of any book, game or artwork; murky palettes with one bright accent each (yellow eyes, blue drips, the mud burst, red eyes and spark).
+- **The fleder is on the heavy template** (upright crouch with tall folded wings), which keeps a distinct winged silhouette next to the four-legged-looking nekker.

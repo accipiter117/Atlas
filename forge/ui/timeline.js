@@ -4,10 +4,10 @@
 import { S, unit, emit, change, frames, pose, timeline, timelineId } from './state.js';
 import { h, icon, toast, askText } from './dom.js';
 import { unitFrames, blit } from './render.js';
-import { ANIMS, LEG_KEYS, clone, slotName } from '../core/project.js';
+import { animsOf, LEG_KEYS, clone, slotName } from '../core/project.js';
 import { nudge } from './editor.js';
 
-const NAMES = { idle: 'Idle', walk: 'Walk', attack: 'Attack', hurt: 'Hurt' };
+const NAMES = { idle: 'Idle', walk: 'Walk', attack: 'Attack', hurt: 'Hurt', death: 'Death' };
 
 export function timelinePanel() {
   const box = h('section.panel.timeline');
@@ -18,7 +18,7 @@ export function timelinePanel() {
   box.append(tabs, info, strip, bar);
   return { el: box, update() {
     tabs.textContent = '';
-    for (const a of ANIMS) tabs.append(h(`button.tab${S.anim === a ? '.on' : ''}`, { role: 'tab', 'aria-selected': S.anim === a ? 'true' : 'false', onclick: () => { S.anim = a; S.frame = 0; emit('view'); } }, NAMES[a]));
+    for (const a of animsOf(S.project, S.unitId)) tabs.append(h(`button.tab${S.anim === a ? '.on' : ''}`, { role: 'tab', 'aria-selected': S.anim === a ? 'true' : 'false', onclick: () => { S.anim = a; S.frame = 0; emit('view'); } }, NAMES[a]));
     const p = S.project; const tid = timelineId(); const t = timeline();
     const sharers = Object.values(p.units).filter((u) => u.anims[S.anim] === tid).map((u) => u.name);
     info.textContent = '';

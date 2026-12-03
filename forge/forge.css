@@ -232,9 +232,9 @@ body[data-mode="build"] aside.left, body[data-mode="build"] .canvas-wrap, body[d
 .colour-rows > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .colour-rows > div > .small { width: 7em; }
 .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.swatch { display: flex; gap: 0; padding: 0; min-width: var(--tap); min-height: var(--tap); border: 2px solid var(--walnut-3); border-radius: 6px; overflow: hidden; cursor: pointer; background: none; }
-.swatch i { display: block; width: 14px; height: 40px; background: var(--c); }
-.swatch.skin i { width: 40px; }
-.swatch:hover { border-color: var(--brass); }
+.chip-swatch { display: flex; gap: 0; padding: 0; min-width: var(--tap); min-height: var(--tap); border: 2px solid var(--walnut-3); border-radius: 6px; overflow: hidden; cursor: pointer; background: none; }
+.chip-swatch i { display: block; width: 14px; height: 40px; background: var(--c); }
+.chip-swatch.skin i { width: 40px; }
+.chip-swatch:hover { border-color: var(--brass); }
 .build .hint { margin-top: 12px; color: var(--ink-soft); }
 .build .pack { max-width: 560px; }

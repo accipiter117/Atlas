@@ -143,13 +143,13 @@ export function buildPanel() {
     const { palettes } = loaded;
     const facs = h('div.chip-row', { 'aria-label': 'Army colours' });
     for (const f of palettes.factions) {
-      facs.append(h('button.swatch', { 'data-faction': f.id, title: f.name, 'aria-label': `${f.name} army`, onclick: () => { change((pp) => applyFaction(pp, palettes.roles, f)); toast(`${f.name} army colours.`); } },
+      facs.append(h('button.chip-swatch', { 'data-faction': f.id, title: f.name, 'aria-label': `${f.name} army`, onclick: () => { change((pp) => applyFaction(pp, palettes.roles, f)); toast(`${f.name} army colours.`); } },
         h('i', { style: { '--c': f.roles.clothA } }), h('i', { style: { '--c': f.roles.clothB } }), h('i', { style: { '--c': f.roles.accent } })));
     }
     const skins = h('div.chip-row', { 'aria-label': 'Skin tone' });
     const skinRole = palettes.roles.filter((r) => r.id === 'skin');
     for (const s of palettes.skins || []) {
-      skins.append(h('button.swatch.skin', { 'data-skin': s.id, title: s.name, 'aria-label': `${s.name} skin`, onclick: () => change((pp) => setRoles(pp, skinRole, { skin: s.base })) }, h('i', { style: { '--c': s.base } })));
+      skins.append(h('button.chip-swatch.skin', { 'data-skin': s.id, title: s.name, 'aria-label': `${s.name} skin`, onclick: () => change((pp) => setRoles(pp, skinRole, { skin: s.base })) }, h('i', { style: { '--c': s.base } })));
     }
 
     el.append(

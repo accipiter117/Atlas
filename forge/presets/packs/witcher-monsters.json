@@ -1,0 +1,1932 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "witcher-monsters",
+  "title": "Monsters",
+  "template": "human-infantry",
+  "text": "Five monsters for a Witcher-themed set: nekker, ghoul, drowner, water hag and fleder, each with idle, walk, attack, hurt and death.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas); original designs inspired by folklore, not copies of any book, game or artwork",
+  "palette": {
+    "K": "#241c18",
+    "s": "rgba(20,14,8,0.30)",
+    "w": "rgba(255,255,255,0.6)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "W": "#f2efe6",
+    "T": "#e6dfc8",
+    "c": "#cbc2aa",
+    "m": "#3a2220",
+    "A": "#6b6050",
+    "a": "#4b4236",
+    "B": "#857a65",
+    "p": "#a99c80",
+    "G": "#74806a",
+    "g": "#535d4b",
+    "H": "#929c84",
+    "R": "#b3b199",
+    "u": "#d9d24c",
+    "D": "#4b7470",
+    "d": "#34524f",
+    "F": "#6a948b",
+    "P": "#8fad9e",
+    "f": "#3a566a",
+    "Z": "#566333",
+    "z": "#3c4622",
+    "O": "#d4e2dc",
+    "X": "#6fc2f0",
+    "x": "#c4ecff",
+    "M": "#6b5a40",
+    "n": "#4a3e2c",
+    "V": "#5e6c3a",
+    "v": "#434e2a",
+    "L": "#3c3a2e",
+    "l": "#5a5844",
+    "r": "#4e4535",
+    "U": "#d8cf98",
+    "J": "#5f4327",
+    "j": "#3d2b19",
+    "Q": "#c09454",
+    "N": "#6a6175",
+    "i": "#494155",
+    "I": "#877d93",
+    "h": "#53455d",
+    "k": "#875a6b",
+    "e": "#ff3b30",
+    "Y": "#e8433a",
+    "t": "#ffb4a4"
+  },
+  "flat": "KsWwyqTuOXxQeYt",
+  "keep": "swqXxQeYtuO",
+  "open": "Ks",
+  "outline": "K",
+  "shading": true,
+  "speeds": {"idle":150,"walk":120,"attack":95,"hurt":120,"death":130},
+  "timelines": {
+    "nekker-idle": {
+      "name": "Nekker: idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","bob":0,"blink":false,"weapon":[0,0]},
+        {"legs":"stand","bob":0,"blink":false,"weapon":[0,0]},
+        {"legs":"stand","bob":0,"blink":false,"weapon":[0,0]},
+        {"legs":"stand","bob":0,"alt":{"body":"look"},"blink":false,"weapon":[0,0]},
+        {"legs":"stand","bob":1,"alt":{"body":"look"},"blink":false,"weapon":[0,1]},
+        {"legs":"stand","bob":1,"blink":false,"weapon":[0,1]},
+        {"legs":"stand","bob":1,"blink":false,"weapon":[0,1]},
+        {"legs":"stand","bob":1,"blink":false,"weapon":[0,1]},
+        {"legs":"stand","bob":0,"blink":false,"weapon":[0,0]},
+        {"legs":"stand","bob":0,"blink":false,"weapon":[0,0]},
+        {"legs":"stand","bob":0,"alt":{"body":"look"},"blink":false,"weapon":[0,0]},
+        {"legs":"stand","bob":0,"alt":{"body":"look"},"blink":false,"weapon":[0,0]},
+        {"legs":"stand","bob":1,"blink":false,"weapon":[0,1]},
+        {"legs":"stand","bob":1,"blink":false,"weapon":[0,1]},
+        {"legs":"stand","bob":1,"blink":true,"weapon":[0,1]},
+        {"legs":"stand","bob":1,"blink":false,"weapon":[0,1]}
+      ]
+    },
+    "nekker-walk": {
+      "name": "Nekker: walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","weapon":[1,0],"bob":1},
+        {"legs":"stand","bob":0,"weapon":[0,-1]},
+        {"legs":"b","weapon":[-1,0],"bob":1},
+        {"legs":"stand","bob":0,"weapon":[0,-1]}
+      ]
+    },
+    "nekker-attack": {
+      "name": "Nekker: attack",
+      "kind": "attack",
+      "frames": [
+        {"legs":"crouch","bob":2},
+        {"legs":"crouch","bob":-2,"body":[1,0],"alt":{"weapon":"up"}},
+        {"legs":"crouch","bob":-3,"body":[2,0],"alt":{"weapon":"up","back":"up"}},
+        {"legs":"a","body":[3,0],"alt":{"weapon":"swipe"},"fx":[[16,9,"w"],[17,9,"w"],[18,10,"w"],[19,11,"w"],[20,11,"w"],[20,12,"w"],[20,13,"w"],[21,13,"w"],[21,14,"w"],[21,15,"w"],[21,16,"w"],[21,17,"w"],[20,17,"w"],[20,18,"w"],[20,19,"w"]]},
+        {"legs":"a","body":[3,0],"alt":{"weapon":"up","back":"up"}},
+        {"legs":"a","body":[4,0],"alt":{"weapon":"swipe"},"fx":[[17,9,"w"],[18,9,"w"],[19,10,"w"],[20,11,"w"],[21,11,"w"],[21,12,"w"],[21,13,"w"],[22,13,"w"],[22,14,"w"],[22,15,"w"],[22,16,"w"],[22,17,"w"],[21,17,"w"],[21,18,"w"],[21,19,"w"],[24,18,"y"],[25,18,"q"],[23,18,"q"],[24,19,"q"],[24,17,"q"],[26,17,"y"],[22,19,"y"],[25,20,"y"],[23,16,"y"]]},
+        {"legs":"crouch","bob":1,"body":[2,0]},
+        {"legs":"stand","body":[1,0]}
+      ]
+    },
+    "nekker-hurt": {
+      "name": "Nekker: hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-2,0]},
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand"}
+      ]
+    },
+    "ghoul-idle": {
+      "name": "Ghoul: idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","body":[0,0],"bob":0,"blink":false},
+        {"legs":"stand","body":[0,0],"bob":0,"blink":false},
+        {"legs":"stand","body":[1,0],"bob":0,"blink":false},
+        {"legs":"stand","body":[1,0],"bob":0,"blink":false},
+        {"legs":"stand","body":[1,0],"bob":1,"blink":false},
+        {"legs":"stand","body":[0,0],"bob":1,"alt":{"body":"sniff"},"blink":false},
+        {"legs":"stand","body":[0,0],"bob":1,"alt":{"body":"sniff"},"blink":false},
+        {"legs":"stand","body":[-1,0],"bob":1,"alt":{"body":"sniff"},"blink":false},
+        {"legs":"stand","body":[-1,0],"bob":0,"blink":false},
+        {"legs":"stand","body":[-1,0],"bob":0,"blink":true},
+        {"legs":"stand","body":[0,0],"bob":0,"blink":false},
+        {"legs":"stand","body":[0,0],"bob":0,"blink":false},
+        {"legs":"stand","body":[1,0],"bob":1,"alt":{"body":"sniff"},"blink":false},
+        {"legs":"stand","body":[1,0],"bob":1,"blink":false},
+        {"legs":"stand","body":[0,0],"bob":1,"blink":false},
+        {"legs":"stand","body":[0,0],"bob":1,"blink":false}
+      ]
+    },
+    "ghoul-walk": {
+      "name": "Ghoul: walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":1,"weapon":[1,1]},
+        {"legs":"stand","bob":0,"weapon":[0,0]},
+        {"legs":"b","bob":1,"weapon":[-1,1]},
+        {"legs":"stand","bob":0}
+      ]
+    },
+    "ghoul-attack": {
+      "name": "Ghoul: attack",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"bob":1},
+        {"legs":"stand","body":[-2,0],"alt":{"weapon":"up","back":"up"}},
+        {"legs":"stand","body":[-2,0],"alt":{"weapon":"up","back":"up"}},
+        {"legs":"a","body":[2,0],"alt":{"weapon":"up","back":"up"}},
+        {"legs":"a","body":[4,0],"alt":{"weapon":"rake"},"fx":[[21,8,"w"],[22,8,"w"],[23,9,"w"],[24,10,"w"],[25,10,"w"],[26,12,"w"],[26,13,"w"],[27,14,"w"],[27,15,"w"],[27,16,"w"],[27,18,"w"],[27,19,"w"],[26,20,"w"],[25,21,"w"],[25,22,"w"],[24,23,"w"]]},
+        {"legs":"a","body":[4,1],"alt":{"weapon":"rake"},"fx":[[27,13,"w"],[27,14,"w"],[28,15,"w"],[28,16,"w"],[28,17,"w"],[28,19,"w"],[28,20,"w"],[27,21,"w"],[26,22,"w"],[26,23,"w"],[25,24,"w"],[24,25,"w"],[29,21,"y"],[30,21,"q"],[28,21,"q"],[29,22,"q"],[29,20,"q"],[31,20,"y"],[27,22,"y"],[30,23,"y"],[28,19,"y"]]},
+        {"legs":"a","body":[2,0]},
+        {"legs":"stand","body":[1,0]}
+      ]
+    },
+    "ghoul-hurt": {
+      "name": "Ghoul: hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-2,0]},
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand"}
+      ]
+    },
+    "drowner-idle": {
+      "name": "Drowner: idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","bob":0,"tailPhase":0,"fx":[[16,13,"X"],[18,29,"X"]],"blink":false},
+        {"legs":"stand","bob":0,"tailPhase":0.39269908169872414,"fx":[[16,14,"X"]],"blink":false},
+        {"legs":"stand","bob":0,"tailPhase":0.7853981633974483,"fx":[[16,15,"X"]],"blink":false},
+        {"legs":"stand","bob":0,"tailPhase":1.1780972450961724,"fx":[[16,16,"X"]],"blink":false},
+        {"legs":"stand","bob":1,"tailPhase":1.5707963267948966,"fx":[[16,17,"X"]],"blink":false},
+        {"legs":"stand","bob":1,"tailPhase":1.9634954084936207,"fx":[[16,18,"X"]],"blink":false},
+        {"legs":"stand","bob":1,"tailPhase":2.356194490192345,"fx":[[16,19,"X"]],"blink":true},
+        {"legs":"stand","bob":1,"tailPhase":2.748893571891069,"fx":[[16,20,"X"]],"blink":false},
+        {"legs":"stand","bob":0,"tailPhase":3.141592653589793,"fx":[[16,21,"X"],[18,21,"X"]],"blink":false},
+        {"legs":"stand","bob":0,"tailPhase":3.5342917352885173,"fx":[[16,22,"X"],[18,22,"X"]],"blink":false},
+        {"legs":"stand","bob":0,"tailPhase":3.9269908169872414,"fx":[[16,23,"X"],[18,23,"X"]],"blink":false},
+        {"legs":"stand","bob":0,"tailPhase":4.319689898685965,"fx":[[16,24,"X"],[18,24,"X"]],"blink":false},
+        {"legs":"stand","bob":1,"tailPhase":4.71238898038469,"fx":[[16,25,"X"],[18,25,"X"]],"blink":false},
+        {"legs":"stand","bob":1,"tailPhase":5.105088062083414,"fx":[[16,26,"X"],[18,26,"X"]],"blink":false},
+        {"legs":"stand","bob":1,"tailPhase":5.497787143782138,"fx":[[16,27,"X"],[18,27,"X"]],"blink":false},
+        {"legs":"stand","bob":1,"tailPhase":5.890486225480862,"fx":[[16,28,"X"],[18,28,"X"],[15,29,"x"],[17,29,"x"]],"blink":false}
+      ]
+    },
+    "drowner-walk": {
+      "name": "Drowner: walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","body":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"tailPhase":1.6},
+        {"legs":"b","body":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"tailPhase":4.7}
+      ]
+    },
+    "drowner-attack": {
+      "name": "Drowner: attack",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"bob":1},
+        {"legs":"stand","body":[-2,0],"alt":{"weapon":"up"}},
+        {"legs":"stand","body":[-2,-1],"alt":{"weapon":"up"}},
+        {"legs":"a","body":[1,0],"alt":{"weapon":"up"},"fx":[[15,3,"w"],[17,3,"w"],[18,3,"w"],[19,3,"w"],[20,4,"w"],[22,4,"w"],[23,5,"w"],[23,6,"w"]]},
+        {"legs":"a","body":[3,0],"alt":{"weapon":"down"},"fx":[[23,6,"w"],[24,7,"w"],[24,8,"w"],[25,9,"w"],[26,10,"w"],[26,11,"w"],[27,12,"w"],[27,13,"w"],[27,15,"w"],[27,16,"w"],[26,17,"w"],[26,18,"w"],[25,19,"w"]]},
+        {"legs":"a","body":[3,0],"alt":{"weapon":"down"},"fx":[[27,21,"X"],[28,21,"x"],[26,21,"x"],[27,22,"x"],[27,20,"x"],[29,20,"X"],[25,22,"X"],[28,23,"X"],[26,19,"X"],[29,18,"x"],[25,18,"X"],[30,22,"X"]]},
+        {"legs":"a","body":[2,0],"fx":[[28,25,"X"],[30,26,"x"],[26,27,"X"]]},
+        {"legs":"stand","body":[1,0]}
+      ]
+    },
+    "drowner-hurt": {
+      "name": "Drowner: hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0],"fx":[[18,12,"X"],[9,14,"X"]]},
+        {"legs":"stand","body":[-2,0],"fx":[[18,12,"X"],[9,14,"X"]]},
+        {"legs":"stand","flash":true,"body":[-1,0],"fx":[[18,12,"X"],[9,14,"X"]]},
+        {"legs":"stand"}
+      ]
+    },
+    "hag-idle": {
+      "name": "Water hag: idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","bob":0,"body":[0,0],"tailPhase":0,"weapon":[0,0],"blink":false},
+        {"legs":"stand","bob":0,"body":[0,0],"tailPhase":0.39269908169872414,"weapon":[0,0],"blink":false},
+        {"legs":"stand","bob":0,"body":[0,0],"tailPhase":0.7853981633974483,"weapon":[0,0],"blink":false},
+        {"legs":"stand","bob":0,"body":[0,0],"tailPhase":1.1780972450961724,"weapon":[0,0],"blink":false},
+        {"legs":"stand","bob":1,"body":[0,0],"tailPhase":1.5707963267948966,"weapon":[0,1],"blink":false},
+        {"legs":"stand","bob":1,"body":[0,0],"tailPhase":1.9634954084936207,"weapon":[0,1],"blink":false},
+        {"legs":"stand","bob":1,"body":[0,0],"tailPhase":2.356194490192345,"weapon":[0,1],"blink":false},
+        {"legs":"stand","bob":1,"body":[0,0],"tailPhase":2.748893571891069,"weapon":[0,1],"blink":false},
+        {"legs":"stand","bob":0,"body":[0,0],"tailPhase":3.141592653589793,"weapon":[0,0],"blink":false},
+        {"legs":"stand","bob":0,"body":[0,0],"tailPhase":3.5342917352885173,"weapon":[0,0],"blink":false},
+        {"legs":"stand","bob":0,"body":[0,0],"tailPhase":3.9269908169872414,"weapon":[0,0],"blink":false},
+        {"legs":"stand","bob":0,"body":[0,0],"tailPhase":4.319689898685965,"weapon":[0,0],"blink":true},
+        {"legs":"stand","bob":1,"body":[0,0],"tailPhase":4.71238898038469,"weapon":[0,1],"blink":false},
+        {"legs":"stand","bob":1,"body":[0,0],"tailPhase":5.105088062083414,"weapon":[0,1],"blink":false},
+        {"legs":"stand","bob":1,"body":[0,0],"tailPhase":5.497787143782138,"weapon":[0,1],"blink":false},
+        {"legs":"stand","bob":1,"body":[0,0],"tailPhase":5.890486225480862,"weapon":[0,1],"blink":false}
+      ]
+    },
+    "hag-walk": {
+      "name": "Water hag: walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","body":[1,0],"bob":1,"tailPhase":0},
+        {"legs":"stand","bob":0,"tailPhase":1.6},
+        {"legs":"b","body":[-1,0],"bob":1,"tailPhase":3.1},
+        {"legs":"stand","bob":0,"tailPhase":4.7}
+      ]
+    },
+    "hag-attack": {
+      "name": "Water hag: attack",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"alt":{"weapon":"wind"}},
+        {"legs":"stand","body":[-2,0],"alt":{"weapon":"wind"}},
+        {"legs":"a","body":[1,0],"alt":{"weapon":"throw"},"fx":[[31,12,"J"],[32,12,"J"],[31,13,"j"],[32,13,"J"],[30,12,"K"],[33,12,"K"],[31,11,"K"],[32,11,"K"],[31,14,"K"],[32,14,"K"],[30,13,"K"],[33,13,"K"]]},
+        {"legs":"a","body":[1,0],"alt":{"weapon":"throw"},"fx":[[38,14,"J"],[39,14,"J"],[38,15,"j"],[39,15,"J"],[37,14,"K"],[40,14,"K"],[38,13,"K"],[39,13,"K"],[38,16,"K"],[39,16,"K"],[37,15,"K"],[40,15,"K"]]},
+        {"legs":"stand","body":[0,0],"fx":[[44,17,"Q"],[45,17,"J"],[43,17,"J"],[44,18,"J"],[44,16,"J"],[46,16,"Q"],[42,18,"Q"],[45,19,"Q"],[43,15,"Q"],[46,14,"Q"],[42,20,"J"],[47,19,"j"],[41,15,"Q"]]},
+        {"legs":"a","body":[2,0],"alt":{"weapon":"rake"}},
+        {"legs":"a","body":[3,0],"alt":{"weapon":"down"},"fx":[[25,8,"w"],[27,8,"w"],[28,9,"w"],[29,10,"w"],[30,11,"w"],[31,12,"w"],[31,13,"w"],[32,15,"w"],[32,16,"w"],[32,17,"w"],[32,19,"w"],[32,20,"w"],[31,21,"w"],[30,23,"w"],[29,24,"w"],[28,25,"w"]]},
+        {"legs":"stand","body":[1,0]}
+      ]
+    },
+    "hag-hurt": {
+      "name": "Water hag: hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-2,0]},
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand"}
+      ]
+    },
+    "fleder-idle": {
+      "name": "Fleder: idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","bob":0},
+        {"legs":"stand","bob":0},
+        {"legs":"stand","bob":0,"alt":{"back":"twitch"}},
+        {"legs":"stand","bob":0,"alt":{"back":"twitch"}},
+        {"legs":"stand","bob":1},
+        {"legs":"stand","bob":1},
+        {"legs":"stand","bob":1},
+        {"legs":"stand","bob":1},
+        {"legs":"stand","bob":0},
+        {"legs":"stand","bob":0,"alt":{"back":"twitch"}},
+        {"legs":"stand","bob":0},
+        {"legs":"stand","bob":0},
+        {"legs":"stand","bob":1,"alt":{"body":"hiss"}},
+        {"legs":"stand","bob":1,"alt":{"body":"hiss"},"fx":[[28,12,"w"],[29,11,"w"]]},
+        {"legs":"stand","bob":1,"alt":{"body":"hiss"}},
+        {"legs":"stand","bob":1}
+      ]
+    },
+    "fleder-walk": {
+      "name": "Fleder: walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","weapon":[1,0],"bob":1},
+        {"legs":"stand","bob":0,"weapon":[0,-1]},
+        {"legs":"b","weapon":[-1,0],"bob":1},
+        {"legs":"stand","bob":0,"weapon":[0,-1]}
+      ]
+    },
+    "fleder-attack": {
+      "name": "Fleder: attack",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","bob":1,"body":[-1,0],"alt":{"back":"twitch","body":"hiss"}},
+        {"legs":"stand","bob":1,"body":[-1,0],"alt":{"back":"open","body":"hiss"}},
+        {"legs":"tuck","bob":-2,"body":[3,0],"alt":{"back":"open","body":"hiss","weapon":"reach"}},
+        {"legs":"tuck","bob":-2,"body":[6,0],"alt":{"back":"open","body":"bite","weapon":"reach"}},
+        {"legs":"a","body":[7,0],"alt":{"back":"open","body":"bite","weapon":"reach"},"fx":[[35,13,"Y"],[36,13,"t"],[34,13,"t"],[35,14,"t"],[35,12,"t"],[37,12,"Y"],[33,14,"Y"],[36,15,"Y"],[34,11,"Y"]]},
+        {"legs":"a","body":[7,0],"alt":{"back":"open","body":"bite"},"fx":[[36,11,"Y"],[34,16,"Y"],[37,14,"t"]]},
+        {"legs":"stand","body":[4,0],"alt":{"back":"twitch"}},
+        {"legs":"stand","body":[1,0]}
+      ]
+    },
+    "fleder-hurt": {
+      "name": "Fleder: hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0],"alt":{"back":"open"}},
+        {"legs":"stand","body":[-2,0],"alt":{"back":"open","body":"hiss"}},
+        {"legs":"stand","flash":true,"body":[-1,0],"alt":{"back":"open"}},
+        {"legs":"stand","alt":{"back":"twitch"}}
+      ]
+    },
+    "nekker-death": {
+      "name": "Nekker: death",
+      "kind": "death",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-2,1],"bob":1},
+        {"legs":"none","alt":{"body":"lean1"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"lean2"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","bob":-1,"alt":{"body":"dead"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"dead"},"hide":["back","tail","legs","shield","weapon"]}
+      ]
+    },
+    "ghoul-death": {
+      "name": "Ghoul: death",
+      "kind": "death",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-2,1],"bob":1},
+        {"legs":"none","alt":{"body":"lean1"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"lean2"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","bob":-1,"alt":{"body":"dead"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"dead"},"hide":["back","tail","legs","shield","weapon"]}
+      ]
+    },
+    "drowner-death": {
+      "name": "Drowner: death",
+      "kind": "death",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-2,1],"bob":1},
+        {"legs":"none","alt":{"body":"lean1"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"lean2"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","bob":-1,"alt":{"body":"dead"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"dead"},"hide":["back","tail","legs","shield","weapon"]}
+      ]
+    },
+    "hag-death": {
+      "name": "Water hag: death",
+      "kind": "death",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-2,1],"bob":1},
+        {"legs":"none","alt":{"body":"lean1"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"lean2"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","bob":-1,"alt":{"body":"dead"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"dead"},"hide":["back","tail","legs","shield","weapon"]}
+      ]
+    },
+    "fleder-death": {
+      "name": "Fleder: death",
+      "kind": "death",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-2,1],"bob":1},
+        {"legs":"none","alt":{"body":"lean1"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"lean2"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","bob":-1,"alt":{"body":"dead"},"hide":["back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"dead"},"hide":["back","tail","legs","shield","weapon"]}
+      ]
+    }
+  },
+  "parts": {
+    "nekker-shadow": {
+      "name": "Nekker: shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 23,
+          "rows": [
+            "..ssssssssssssssss.."
+          ]
+        }
+      }
+    },
+    "nekker-back": {
+      "name": "Nekker: back",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 15,
+          "rows": [
+            "..KaK...............",
+            ".KaaK...............",
+            ".KaK................",
+            ".KaK................",
+            ".KaK................",
+            ".cKcK..............."
+          ]
+        }
+      }
+    },
+    "nekker-legs": {
+      "name": "Nekker: legs",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 19,
+            "rows": [
+              "......KaK.KAK.......",
+              "......KaK.KAAK......",
+              ".....KaK..KAAK......",
+              "....KcKc..KcKcK....."
+            ]
+          },
+          "a": {
+            "y": 19,
+            "rows": [
+              "......KaK.KAK.......",
+              ".....KaK...KAK......",
+              "....KaK.....KAK.....",
+              "....cKc.....KcKc...."
+            ]
+          },
+          "b": {
+            "y": 19,
+            "rows": [
+              "......KAK.KaK.......",
+              ".....KAK...KaK......",
+              "....KAK.....KaK.....",
+              "....cKc.....KcKc...."
+            ]
+          },
+          "crouch": {
+            "y": 20,
+            "rows": [
+              "......KaKKAAK.......",
+              ".....KaaKKAAK.......",
+              "....KcKc.KcKcK......"
+            ]
+          }
+        }
+      }
+    },
+    "nekker-body": {
+      "name": "Nekker: body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 9,
+          "rows": [
+            ".........KKKKKK.....",
+            "......KKKABBAAAK....",
+            "....KKAAAAABBAAAK...",
+            "...KAAAAAAAAAAEAAK..",
+            "..KAaAAAAAAAAAAAAAK.",
+            ".KAaAAAAAAAKmmmmmmK.",
+            ".KaaAAAAAAKTmTmTmTK.",
+            ".KaaAAAAAApKKKKKKK..",
+            "..KaaAAAApppK.......",
+            "..KaaaAppppK........",
+            "...KKKKKKKK........."
+          ]
+        }
+      }
+    },
+    "nekker-weapon": {
+      "name": "Nekker: weapon",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 15,
+          "rows": [
+            ".............KAK....",
+            ".............KAaK...",
+            "..............KAaK..",
+            "..............KAaK..",
+            "..............KAAK..",
+            ".............KcKcKcK",
+            "..............K.K.K."
+          ]
+        }
+      }
+    },
+    "ghoul-shadow": {
+      "name": "Ghoul: shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 31,
+          "rows": [
+            "...ssssssssssssssssss..."
+          ]
+        }
+      }
+    },
+    "ghoul-back": {
+      "name": "Ghoul: back",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 13,
+          "rows": [
+            "...........KgK..........",
+            "...........KgK..........",
+            "...........KgK..........",
+            "............KgK.........",
+            "............KgK.........",
+            "............KgK.........",
+            "............KgK.........",
+            "............KgK.........",
+            "............KgK.........",
+            "...........KcKc........."
+          ]
+        }
+      }
+    },
+    "ghoul-legs": {
+      "name": "Ghoul: legs",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".......KgK.KGK..........",
+              ".......KgK.KGK..........",
+              "......KgK..KGK..........",
+              "......KgK...KGK.........",
+              "......KgK...KGK.........",
+              "......KgK..KGGK.........",
+              "......KccK.KcccK........"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".......KgK.KGK..........",
+              "......KgK...KGK.........",
+              ".....KgK.....KGK........",
+              ".....KgK.....KGK........",
+              ".....KgK.....KGK........",
+              ".....KgK....KGGK........",
+              ".....KccK...KcccK......."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".......KGK.KgK..........",
+              "......KGK...KgK.........",
+              ".....KGK.....KgK........",
+              ".....KGK.....KgK........",
+              ".....KGK.....KgK........",
+              ".....KGK....KggK........",
+              ".....KccK...KcccK......."
+            ]
+          }
+        }
+      }
+    },
+    "ghoul-body": {
+      "name": "Ghoul: body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 6,
+          "rows": [
+            ".........KKKK...........",
+            ".......KKRGRGKK.........",
+            "......KGGRGRGGGKK.......",
+            ".....KGGGGGGGGGGGKKK....",
+            ".....KgGGGGGGGGGHGGGKK..",
+            "....KgGGGGGGGGGGGHHGGGK.",
+            "....KgGGGGGGGGGGGGGEGGK.",
+            "....KggGGGGGGGGGKGGGGGGK",
+            ".....KgGGGGGGGGKmmmGGGK.",
+            ".....KgGGGGGGGKmmTmmmK..",
+            "......KgGGGGGKmmmmmK....",
+            "......KgGGGGGKKTKTK.....",
+            ".......KgGGGK.KKKK......",
+            ".......KgGRGK...........",
+            ".......KgRGRK...........",
+            ".......KgGRGK...........",
+            ".......KggGGK...........",
+            ".......KKggGK...........",
+            "........KKKK............"
+          ]
+        }
+      }
+    },
+    "ghoul-weapon": {
+      "name": "Ghoul: weapon",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 13,
+          "rows": [
+            "...............KGK......",
+            "...............KGHK.....",
+            "................KGK.....",
+            "................KGK.....",
+            "................KGHK....",
+            ".................KGK....",
+            ".................KGK....",
+            ".................KGK....",
+            ".................KGHK...",
+            "..................KGK...",
+            "..................KGK...",
+            "..................KGK...",
+            ".................KcKcK..",
+            ".................cKcK..."
+          ]
+        }
+      }
+    },
+    "drowner-shadow": {
+      "name": "Drowner: shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 30,
+          "rows": [
+            "...sssssssssssssssss...."
+          ]
+        }
+      }
+    },
+    "drowner-back": {
+      "name": "Drowner: back",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 15,
+          "rows": [
+            "...KdK..................",
+            "...KdK..................",
+            "...KddK.................",
+            "....KdK.................",
+            "...KcfcK................"
+          ]
+        }
+      }
+    },
+    "drowner-tail": {
+      "name": "Drowner: tail",
+      "slot": "tail",
+      "layers": {
+        "tail": {
+          "y": 9,
+          "rows": [
+            "..KZK...................",
+            "..KZK...................",
+            "...KZK..................",
+            "...KzK..................",
+            "..KZK...................",
+            "..KzK...................",
+            "...K...................."
+          ]
+        }
+      }
+    },
+    "drowner-legs": {
+      "name": "Drowner: legs",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".......KdK.KDK..........",
+              ".......KdK.KDK..........",
+              "......KddK.KDDK.........",
+              "......KddK.KDDK.........",
+              "......KdddKKDDDK........",
+              "......KKKKK.KKKK........"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".......KdK.KDK..........",
+              "......KdK...KDK.........",
+              ".....KddK...KDDK........",
+              ".....KddK...KDDK........",
+              ".....KdddK..KDDDK.......",
+              ".....KKKKK..KKKKK......."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".......KDK.KdK..........",
+              "......KDK...KdK.........",
+              ".....KDDK...KddK........",
+              ".....KDDK...KddK........",
+              ".....KDDDK..KdddK.......",
+              ".....KKKKK..KKKKK......."
+            ]
+          }
+        }
+      }
+    },
+    "drowner-body": {
+      "name": "Drowner: body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 6,
+          "rows": [
+            ".........K.K.K..........",
+            "........KfKfKfK.........",
+            ".......KfDDDDDfK........",
+            "......KfDDDDDDDDK.......",
+            ".....KfDDDDDDDDEDK......",
+            ".....KfDDDDDDDDDDDK.....",
+            "....KffDDDDDKKKKKDK.....",
+            "....KfDDDDDDDZDZDK......",
+            "...KffDDDDDDDDDDDDK.....",
+            "...KfDDDDDDPPPPPDDDK....",
+            "...KfDDDDDPPPPPPPDDK....",
+            "...KfdDDDDPPPPPPPDDK....",
+            "...KfdDDDDPPPPPPPDDK....",
+            "...KfdDDDDDPPPPPDDDK....",
+            "....KddDDDDDDDDDDDK.....",
+            "....KddDDZDDDDZDDDK.....",
+            ".....KddDDDDDDDDDK......",
+            "......KKKKKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "drowner-weapon": {
+      "name": "Drowner: weapon",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 15,
+          "rows": [
+            "...............KDK......",
+            "...............KDDK.....",
+            "................KDDK....",
+            "................KDFK....",
+            "...............KcfcfcK..",
+            "................K.K.K..."
+          ]
+        }
+      }
+    },
+    "hag-shadow": {
+      "name": "Water hag: shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 33,
+          "rows": [
+            "....ssssssssssssssssssssss.."
+          ]
+        }
+      }
+    },
+    "hag-back": {
+      "name": "Water hag: back",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 15,
+          "rows": [
+            "....KnK.....................",
+            "....KnK.....................",
+            "....KnK.....................",
+            "....KnK.....................",
+            "....KnK.....................",
+            "....KnK.....................",
+            "....KnK.....................",
+            "....KnK.....................",
+            "....KnK.....................",
+            "....KnK.....................",
+            "....KnK.....................",
+            "....KnK.....................",
+            "....cKcK...................."
+          ]
+        }
+      }
+    },
+    "hag-tail": {
+      "name": "Water hag: tail",
+      "slot": "tail",
+      "layers": {
+        "tail": {
+          "y": 8,
+          "rows": [
+            "..KLK.......................",
+            "..KlK.......................",
+            "..KLK.......................",
+            "..KLK.......................",
+            "..KlK.......................",
+            "...KLK......................",
+            "...KLK......................",
+            "...KlK......................",
+            "....KK......................"
+          ]
+        }
+      }
+    },
+    "hag-legs": {
+      "name": "Water hag: legs",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 27,
+            "rows": [
+              "..........KnK..KMK..........",
+              "..........KnK..KMK..........",
+              "..........KnK..KMK..........",
+              ".........KnnK..KMMK.........",
+              ".........KnnK..KMMK.........",
+              ".........KccK..KcccK........"
+            ]
+          },
+          "a": {
+            "y": 27,
+            "rows": [
+              "..........KnK..KMK..........",
+              ".........KnK....KMK.........",
+              "........KnK......KMK........",
+              "........KnnK.....KMMK.......",
+              "........KnnK.....KMMK.......",
+              "........KccK.....KccK......."
+            ]
+          },
+          "b": {
+            "y": 27,
+            "rows": [
+              "..........KMK..KnK..........",
+              ".........KMK....KnK.........",
+              "........KMK......KnK........",
+              "........KMMK.....KnnK.......",
+              "........KMMK.....KnnK.......",
+              "........KccK.....KccK......."
+            ]
+          }
+        }
+      }
+    },
+    "hag-body": {
+      "name": "Water hag: body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 4,
+          "rows": [
+            "..............KKKKKKK.......",
+            "............KKLLLLLLLKK.....",
+            "...........KLLLlLLLLLLLK....",
+            "..........KLLLLLMMMMMMMLK...",
+            "..........KLLLLMMMMMEMMMK...",
+            ".........KLLLLLMMMMMMMMMMK..",
+            ".........KLLLLLMMMMMMMMnMMK.",
+            "........KLLLLLLMMMMKKKKKnK..",
+            "........KLLLLLLMMMKTmTmTK...",
+            ".......KLLLLLLLMMMMKKKKK....",
+            ".......KLLLVVVVVVVVVK.......",
+            "......KLLVVVVVVVVVVVVK......",
+            "......KLLVVVVrVVVVVVVVK.....",
+            "......KLLVVVrrrVVVVVVVK.....",
+            "......KLLVVVVVVVVVVVvK......",
+            "......KLLlVVVVVVVVVvK.......",
+            ".......KLLrrrrrrrrrrK.......",
+            ".......KLrrrrrrrrrrrK.......",
+            ".......KLrrrrrrrrrrrrK......",
+            "......KLLrrrrrrrrrrrrK......",
+            "......KLrrKrrrrKrrrrrK......",
+            "......KKrKrrrrKrrrKrrK......",
+            ".......K.K.KKK..KK.KK......."
+          ]
+        }
+      }
+    },
+    "hag-weapon": {
+      "name": "Water hag: weapon",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 15,
+          "rows": [
+            "...................KVK......",
+            "...................KVVK.....",
+            "....................KVK.....",
+            "....................KVMK....",
+            ".....................KMK....",
+            ".....................KMK....",
+            ".....................KMK....",
+            ".....................KMMK...",
+            "......................KMK...",
+            "......................KMK...",
+            "......................KMK...",
+            "......................KMK...",
+            ".....................KcKcK..",
+            ".....................cKcKc.."
+          ]
+        }
+      }
+    },
+    "fleder-shadow": {
+      "name": "Fleder: shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 33,
+          "rows": [
+            ".....ssssssssssssssssssss..."
+          ]
+        }
+      }
+    },
+    "fleder-back": {
+      "name": "Fleder: back",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 2,
+          "rows": [
+            "...K........................",
+            "...KhK......................",
+            "...KhhK.....................",
+            "...KhhhK..K.................",
+            "....KhhhK.KhK...............",
+            "....KhhhhKhhK...............",
+            "....KhhhhhhhK...............",
+            ".....KhhhhhhK...............",
+            ".....KhhhhhhK...............",
+            ".....KhhhhhK................",
+            ".....KhhhhhK................",
+            "......KhhhhK................",
+            "......KhhhK.................",
+            ".......KhhK.................",
+            ".......KhK..................",
+            "........K..................."
+          ]
+        }
+      }
+    },
+    "fleder-legs": {
+      "name": "Fleder: legs",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 23,
+            "rows": [
+              ".........KiK...KNK..........",
+              "........KiiK...KNNK.........",
+              "........KiK...KNNK..........",
+              "........KiK..KNNK...........",
+              ".........KiK.KNK............",
+              ".........KiK..KNK...........",
+              ".........KiK..KNK...........",
+              ".........KiK..KNNK..........",
+              "........KiiK..KNNNK.........",
+              "........KccK.KcKcK.........."
+            ]
+          },
+          "a": {
+            "y": 23,
+            "rows": [
+              ".........KiK...KNK..........",
+              "........KiiK...KNNK.........",
+              "........KiK....KNNK.........",
+              ".......KiK....KNNK..........",
+              ".......KiK....KNK...........",
+              ".......KiK.....KNK..........",
+              ".......KiK.....KNK..........",
+              ".......KiK.....KNNK.........",
+              ".......KiiK....KNNNK........",
+              ".......KccK...KcKcK........."
+            ]
+          },
+          "b": {
+            "y": 23,
+            "rows": [
+              ".........KNK...KiK..........",
+              "........KNNK...KiiK.........",
+              "........KNK....KiiK.........",
+              ".......KNK....KiiK..........",
+              ".......KNK....KiK...........",
+              ".......KNK.....KiK..........",
+              ".......KNK.....KiK..........",
+              ".......KNK.....KiiK.........",
+              ".......KNNK....KiiiK........",
+              ".......KccK...KcKcK........."
+            ]
+          },
+          "tuck": {
+            "y": 23,
+            "rows": [
+              ".........KiKKNNK............",
+              "........KiiKKNNNK...........",
+              "........KiKKNNNK............",
+              ".........KccKcKcK..........."
+            ]
+          }
+        }
+      }
+    },
+    "fleder-body": {
+      "name": "Fleder: body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 6,
+          "rows": [
+            "..................K...K.....",
+            ".................KkK.KkK....",
+            ".................KkNKNkK....",
+            "................KNNNNNNNK...",
+            "...............KNNNNNNENNK..",
+            "...............KNNNNNNNNNiK.",
+            "...............KNNNNNKTKTK..",
+            "..............KNNNNNNKKKK...",
+            ".............KNNNNNNNNK.....",
+            "...........KKNNNNNNNNNK.....",
+            "..........KNNNNNNNNNNNK.....",
+            ".........KNNNNNIINNNNNK.....",
+            ".........KNNNNNNNNNNNNK.....",
+            ".........KiNNNNNNNNNNK......",
+            ".........KiiNNNNNNNNNK......",
+            "..........KiiNNNNNNNK.......",
+            "...........KKKKKKKKK........"
+          ]
+        }
+      }
+    },
+    "fleder-weapon": {
+      "name": "Fleder: weapon",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 16,
+          "rows": [
+            ".................KNK........",
+            ".................KNNK.......",
+            "..................KNK.......",
+            "..................KNNK......",
+            "...................KNK......",
+            "...................KNK......",
+            "...................KNK......",
+            "...................KNK......",
+            "...................KNIK.....",
+            "....................KNK.....",
+            "....................KNK.....",
+            "...................KcKcK....",
+            "...................cKcK....."
+          ]
+        }
+      }
+    }
+  },
+  "units": {
+    "nekker": {
+      "name": "Nekker",
+      "parts": [
+        "nekker-shadow",
+        "nekker-back",
+        "nekker-legs",
+        "nekker-body",
+        "nekker-weapon"
+      ],
+      "settings": {
+        "grid": {"w":20,"h":24,"ox":5,"oy":10,"right":20,"bottom":0,"px":8},
+        "lid": "a",
+        "eye": "K",
+        "ear": {"maxRow":-1,"minX":99},
+        "alt": {
+          "body": {
+            "look": {
+              "y": 8,
+              "rows": [
+                ".........KKKKKK.....",
+                "......KKKABBAAAK....",
+                "....KKAAAAABBAAAK...",
+                "...KAAAAAAAAAAAEAK..",
+                "..KAaAAAAAAAAAAAAAK.",
+                ".KAaAAAAAAAAAAAAAAK.",
+                ".KaaAAAAAAKmmmmmmmK.",
+                ".KaaAAAAAAKTmTmTmTK.",
+                ".KaaAAAAAApKKKKKKK..",
+                "..KaaAAAApppK.......",
+                "..KaaaAppppK........",
+                "...KKKKKKKK........."
+              ]
+            },
+            "lean1": {
+              "x": -1,
+              "y": 9,
+              "rows": [
+                "......KKKKKK........",
+                "...KKKABBAAAK.......",
+                "..KKAAAAABBAAAK.....",
+                ".KAAAAAAAAAAKAAK....",
+                "KAaAAAAAAAAAAAAAK...",
+                "KAaAAAAAAAKmmmmmmK..",
+                "KaaAAAAAAKTmKAKmTK..",
+                "KaaAAAAAApKKKAaKK...",
+                "KKaaAAAApppK.KAaK...",
+                ".KKaaaAppppK..KAaK..",
+                ".KaKKKKKKKKAK.KAAK..",
+                ".cKcK.KaK.KAAKcKcKcK",
+                "......KaK..KAAKK.K.K",
+                ".....KcKc..KcKcK...."
+              ]
+            },
+            "lean2": {
+              "x": -4,
+              "y": 9,
+              "rows": [
+                ".....KKKKKK.............",
+                "...KKKABBAAAK...........",
+                ".KKAAAAABBAAAK..........",
+                ".KAAAAAAAAAAKAAK........",
+                ".KAaAAAAAAAAAAAAAK......",
+                "KAaAAAAAAAKmmmmmmK......",
+                ".KaaAAAAAAKTmKAKmTK.....",
+                "..KaaAAAAAApKKKAaKK.....",
+                "..KKaaAAAApppK.KAaK.....",
+                "...KKaaaAppppK..KAaK....",
+                "....KaKKKKKKKKAK.KAAK...",
+                ".....cKcK.KaK.KAAKcKcKcK",
+                ".........KaK..KAAKK.K.K.",
+                ".........KcKc..KcKcK...."
+              ]
+            },
+            "dead": {
+              "x": 1,
+              "y": 14,
+              "rows": [
+                "...KcKc..KcKcK....",
+                "....KaKK.KAAK.....",
+                "..KKKKKKKKAK......",
+                ".KaaaAppppKK......",
+                "KaaAAAAAApKKKKKKKK",
+                "KAaAAAAAAAKmmmmmmK",
+                ".KAaAAAAAAAAAAAAAK",
+                "...KKAAAAABBAAAK..",
+                "........KKKKKK...."
+              ]
+            }
+          },
+          "weapon": {
+            "up": {
+              "y": 7,
+              "rows": [
+                ".............KcK.K..",
+                ".............KcKcK..",
+                "..............KAAK..",
+                "..............KAaK..",
+                "..............KAaK..",
+                ".............KAaK...",
+                ".............KAK....",
+                ".............KAK...."
+              ]
+            },
+            "swipe": {
+              "y": 13,
+              "rows": [
+                "..............KAK....",
+                "...............KAaK..",
+                "................KAaKK",
+                ".................KAcK",
+                ".................KccK",
+                "..................KK."
+              ]
+            }
+          },
+          "back": {
+            "up": {
+              "y": 8,
+              "rows": [
+                "...KcKc.............",
+                "...KaK..............",
+                "...KaK..............",
+                "...KaaK.............",
+                "....KaK.............",
+                "....KaK.............",
+                ".....KK............."
+              ]
+            }
+          }
+        },
+        "anims": {"idle":"nekker-idle","walk":"nekker-walk","attack":"nekker-attack","hurt":"nekker-hurt","death":"nekker-death"}
+      }
+    },
+    "ghoul": {
+      "name": "Ghoul",
+      "parts": [
+        "ghoul-shadow",
+        "ghoul-back",
+        "ghoul-legs",
+        "ghoul-body",
+        "ghoul-weapon"
+      ],
+      "settings": {
+        "grid": {"w":24,"h":32,"ox":6,"oy":12,"right":22,"bottom":0,"px":8},
+        "lid": "g",
+        "eye": "u",
+        "ear": {"maxRow":-1,"minX":99},
+        "alt": {
+          "body": {
+            "sniff": {
+              "y": 5,
+              "rows": [
+                ".........KKKK...........",
+                ".......KKRGRGKK.........",
+                "......KGGRGRGGGKK.......",
+                ".....KGGGGGGGGGGGKKK....",
+                ".....KgGGGGGGGGGHGGGKK..",
+                "....KgGGGGGGGGGGGHHGGGK.",
+                "....KgGGGGGGGGGGGGGEGGK.",
+                "....KggGGGGGGGGGKGGGGGGK",
+                ".....KgGGGGGGGGKKKKGGGK.",
+                ".....KgGGGGGGGKmTmTmmK..",
+                "......KgGGGGGKmmmmmK....",
+                "......KgGGGGGKKTKTK.....",
+                ".......KgGGGK.KKKK......",
+                ".......KgGRGK...........",
+                ".......KgRGRK...........",
+                ".......KgGRGK...........",
+                ".......KggGGK...........",
+                ".......KKggGK...........",
+                "........KKKK............"
+              ]
+            },
+            "lean1": {
+              "x": -2,
+              "y": 6,
+              "rows": [
+                "....KKKK..............",
+                "..KKRGRGKK............",
+                ".KGGRGRGGGKK..........",
+                ".KGGGGGGGGGGGKKK......",
+                ".KgGGGGGGGGGHGGGKK....",
+                "KgGGGGGGGGGGGHHGGGK...",
+                ".KgGGGGGGGGGGGGGuGGK..",
+                ".KggGGGGGGGGKGKGGGGGK.",
+                "..KgGGGGGGGGKGHKGGGK..",
+                "..KgGGGGGGGKmKGKmmK...",
+                "....KgGGGGGKmmKGKK....",
+                "....KgGGGGGKKTKGHK....",
+                ".....KgGGGKgKKKKGK....",
+                "......KgGRGKgK..KGK...",
+                "......KgRGRKgK..KGK...",
+                "......KgGRGKgK..KGHK..",
+                ".......KggGGKKc...KGK.",
+                ".......KKggGK.....KGK.",
+                ".......KKKKKGK....KGK.",
+                ".......KgK.KGK...KcKcK",
+                ".......KgK..KGK...cKcK",
+                ".......KgK...KGK......",
+                ".......KgK...KGK......",
+                "........KgK..KGGK.....",
+                "........KccK.KcccK...."
+              ]
+            },
+            "lean2": {
+              "x": -5,
+              "y": 6,
+              "rows": [
+                "..KKKK......................",
+                ".KKRGRGKK...................",
+                ".KGGRGRGGGKK................",
+                "KGGGGGGGGGGGKKK.............",
+                ".KgGGGGGGGGGHGGGKK..........",
+                ".KgGGGGGGGGGGGHHGGGK........",
+                ".KgGGGGGGGGGGGGGuGGK........",
+                "..KggGGGGGGGGKGKGGGGGK......",
+                "....KgGGGGGGGGKGHKGGGK......",
+                "....KgGGGGGGGKmKGKmmK.......",
+                "......KgGGGGGKmmKGKK........",
+                ".......KgGGGGGKKTKGHK.......",
+                ".........KgGGGKgKKKKGK......",
+                ".........KgGRGKgK..KGK......",
+                "..........KgRGRKgK..KGK.....",
+                "...........KgGRGKgK..KGHK...",
+                "...........KggGGKKc...KGK...",
+                "............KKggGK.....KGK..",
+                ".............KKKKKGK....KGK.",
+                ".............KgK.KGK...KcKcK",
+                ".............KgK..KGK...cKcK",
+                "..............KgK...KGK.....",
+                "...............KgK...KGK....",
+                "...............KgK..KGGK....",
+                "................KccK.KcccK.."
+              ]
+            },
+            "dead": {
+              "x": -1,
+              "y": 18,
+              "rows": [
+                "...KKgggKK...............",
+                "..KGgGGgggKK........KKKKK",
+                ".KGGGGGGGGGGgggggKKgKKKKc",
+                "KRRGGGGGGGGGGGRGggKK....K",
+                "KRRGGGGGGGGGGGRGGGKKK..KK",
+                "KKGGGGGGGGKKKKKKKKKKKGGGc",
+                ".KGGGGGGGKmKK........KKKc",
+                "..KGHGGKmmmKK...........K",
+                "...KGHGGmTmTK............",
+                "...KGGuGGmKK.............",
+                "....KGGGGm...............",
+                "....KKKGKK...............",
+                ".......K................."
+              ]
+            }
+          },
+          "weapon": {
+            "up": {
+              "y": 2,
+              "rows": [
+                ".................KcKcK..",
+                ".................KcKcK..",
+                "..................KGK...",
+                "..................KGK...",
+                ".................KGHK...",
+                ".................KGK....",
+                "................KGK.....",
+                "................KGK.....",
+                "...............KGK......",
+                "...............KGK......",
+                "...............KGK......"
+              ]
+            },
+            "rake": {
+              "y": 12,
+              "rows": [
+                "................KGK......",
+                ".................KGHK....",
+                "..................KGGK...",
+                "...................KGGK..",
+                "....................KGGK.",
+                ".....................KGcK",
+                ".....................KccK",
+                "......................KK."
+              ]
+            }
+          },
+          "back": {
+            "up": {
+              "y": 3,
+              "rows": [
+                "............KcKc........",
+                ".............KgK........",
+                ".............KgK........",
+                ".............KgK........",
+                "............KgK.........",
+                "............KgK.........",
+                "............KgK.........",
+                "............KgK.........",
+                "............KgK.........",
+                "............KgK........."
+              ]
+            }
+          }
+        },
+        "anims": {"idle":"ghoul-idle","walk":"ghoul-walk","attack":"ghoul-attack","hurt":"ghoul-hurt","death":"ghoul-death"}
+      }
+    },
+    "drowner": {
+      "name": "Drowner",
+      "parts": [
+        "drowner-shadow",
+        "drowner-back",
+        "drowner-tail",
+        "drowner-legs",
+        "drowner-body",
+        "drowner-weapon"
+      ],
+      "settings": {
+        "grid": {"w":24,"h":32,"ox":6,"oy":12,"right":22,"bottom":0,"px":8},
+        "lid": "d",
+        "eye": "O",
+        "ear": {"maxRow":-1,"minX":99},
+        "alt": {
+          "weapon": {
+            "up": {
+              "y": 0,
+              "rows": [
+                "............KcfcfcK.....",
+                ".............KcfcK......",
+                "..............KDK.......",
+                "..............KDK.......",
+                "..............KDDK......",
+                "...............KDK......",
+                "...............KDK......",
+                "...............KDK......",
+                "...............KDK......",
+                "...............KDK......",
+                "..............KDDK......",
+                "..............KDK......."
+              ]
+            },
+            "down": {
+              "y": 14,
+              "rows": [
+                "...............KDK......",
+                "................KDDK....",
+                ".................KDDK...",
+                "..................KDDK..",
+                "...................KDcK.",
+                "..................KcfcK.",
+                "...................KKK.."
+              ]
+            }
+          },
+          "body": {
+            "lean1": {
+              "x": -4,
+              "y": 6,
+              "rows": [
+                "......K.K.K............",
+                ".....KfKfKfK...........",
+                ".....KfDDDDDfK.........",
+                "KZK.KfDDDDDDDDK........",
+                "KZKKfDDDDDDDDODK.......",
+                "..KZKfDDDDDDDDDDDK.....",
+                "..KKffDDDDDKKKKKDK.....",
+                ".KZKfDDDDDDDZDZDK......",
+                ".KKffDDDDDDDDDDDDK.....",
+                "...KfDDDDDDPPPPKDKDK...",
+                "...KfDDDDDPPPPPKDDKK...",
+                "...KfdDDDDPPPPPPKDDK...",
+                "....KfdDDDDPPPPPPKDFK..",
+                "....KfdDDDDDPPPPKcfcfcK",
+                ".....KddDDDDDDDDDKDK.K.",
+                "......KddDDZDDDDZDDDK..",
+                ".......KddDDDDDDDDDK...",
+                "........KKKKKKKKKKK....",
+                ".........KdK.KDK.......",
+                "..........KdK.KDK......",
+                ".........KddK.KDDK.....",
+                ".........KddK.KDDK.....",
+                "..........KdddKKDDDK...",
+                "..........KKKKK.KKKK..."
+              ]
+            },
+            "lean2": {
+              "x": -5,
+              "y": 6,
+              "rows": [
+                ".....K.K.K..................",
+                ".....KfKfKfK................",
+                "....KfDDDDDfK...............",
+                "KZK.KfDDDDDDDDK.............",
+                ".KZKKfDDDDDDDDODK...........",
+                "..KZKfDDDDDDDDDDDK..........",
+                "...KKffDDDDDKKKKKDK.........",
+                "...KZKfDDDDDDDZDZDK.........",
+                "...KKffDDDDDDDDDDDDK........",
+                ".....KfDDDDDDPPPPKDKDK......",
+                "......KfDDDDDPPPPPKDDKK.....",
+                ".......KfdDDDDPPPPPPKDDK....",
+                ".......KfdDDDDPPPPPPKDFK....",
+                "........KfdDDDDDPPPPKcfcfcK.",
+                "..........KddDDDDDDDDDKDK.K.",
+                "..........KddDDZDDDDZDDDK...",
+                "............KddDDDDDDDDDK...",
+                "..............KKKKKKKKKKK...",
+                "...............KdK.KDK......",
+                "................KdK.KDK.....",
+                "................KddK.KDDK...",
+                ".................KddK.KDDK..",
+                ".................KdddKKDDDK.",
+                "..................KKKKK.KKKK"
+              ]
+            },
+            "dead": {
+              "x": -1,
+              "y": 18,
+              "rows": [
+                "...KK..KK...............",
+                "...KKZKKffffffKK........",
+                "....KKfffDDdddddK.......",
+                "..KfDDDDDDDDDDDDdKKKdddK",
+                "KfDDDDDDDDDDDDDZDKKKKKdK",
+                ".KDDDDDDDDPPPDDDDK....KK",
+                "KKDDDDKDDPPPPPDDDKDDDDDK",
+                "KfDDDDKZDPPPPPDDDKKKDDDK",
+                ".KKDODKZDPPPPPDDDK..KKKK",
+                "...KDDKDDDPPPDDDDK......",
+                "....KKKKKDDDDDKKK.......",
+                ".........KKKKK.........."
+              ]
+            }
+          }
+        },
+        "anims": {"idle":"drowner-idle","walk":"drowner-walk","attack":"drowner-attack","hurt":"drowner-hurt","death":"drowner-death"}
+      }
+    },
+    "hag": {
+      "name": "Water hag",
+      "parts": [
+        "hag-shadow",
+        "hag-back",
+        "hag-tail",
+        "hag-legs",
+        "hag-body",
+        "hag-weapon"
+      ],
+      "settings": {
+        "grid": {"w":28,"h":34,"ox":7,"oy":12,"right":24,"bottom":0,"px":8},
+        "lid": "n",
+        "eye": "U",
+        "ear": {"maxRow":-1,"minX":99},
+        "alt": {
+          "weapon": {
+            "wind": {
+              "y": -3,
+              "rows": [
+                ".............KJJK...........",
+                "............KJJjJK..........",
+                ".............KJJK...........",
+                "..............KMK...........",
+                "..............KMK...........",
+                "..............KMK...........",
+                "...............KMK..........",
+                "...............KMK..........",
+                "...............KVK..........",
+                "...............KVK..........",
+                "...............KVK..........",
+                "...............KVK..........",
+                "..............KVVK..........",
+                "..............KVK...........",
+                "..............KVK...........",
+                "..............KVK...........",
+                "..............KVK...........",
+                "..............KK............"
+              ]
+            },
+            "throw": {
+              "y": 11,
+              "rows": [
+                "...................KVK.......",
+                "...................KVVKKKKKK.",
+                "....................KVMMMMMcK",
+                ".....................KKKKKKcK",
+                "...........................K."
+              ]
+            },
+            "rake": {
+              "y": 1,
+              "rows": [
+                "....................KcKcK...",
+                "....................KcKcK...",
+                ".....................KMK....",
+                ".....................KMK....",
+                ".....................KMK....",
+                ".....................KMK....",
+                "....................KMK.....",
+                "....................KMK.....",
+                "....................KVK.....",
+                "....................KVK.....",
+                "....................KVVK....",
+                ".....................KVK....",
+                ".....................KVK....",
+                ".....................KVK...."
+              ]
+            },
+            "down": {
+              "y": 14,
+              "rows": [
+                "....................KVK......",
+                ".....................KVVK....",
+                "......................KVMK...",
+                ".......................KMMK..",
+                "........................KMMK.",
+                ".........................KMMK",
+                "..........................KcK",
+                "..........................KcK",
+                "...........................K."
+              ]
+            }
+          },
+          "body": {
+            "lean1": {
+              "x": -5,
+              "y": 4,
+              "rows": [
+                "...........KKKKKKK............",
+                ".........KKLLLLLLLKK..........",
+                "........KLLLlLLLLLLLK.........",
+                ".......KLLLLLMMMMMMMLK........",
+                "KLK.....KLLLLMMMMMUMMMK.......",
+                "KlK....KLLLLLMMMMMMMMMMK......",
+                "KLK....KLLLLLMMMMMMMMnMMK.....",
+                ".KLK...KLLLLLLMMMMKKKKKnK.....",
+                ".KlK...KLLLLLLMMMKTmTmTK......",
+                "..KLK.KLLLLLLLMMMMKKKKK.......",
+                "...KLK.KLLLVVVVVVVVVK.........",
+                "...KlKKLLVVVVVVVVVVKVK........",
+                "....KKKLLVVVVrVVVVVKVVK.......",
+                "....KnKLLVVVrrrVVVVVKVK.......",
+                ".....KnKLLVVVVVVVVVVVKVMK.....",
+                ".....KnKLLlVVVVVVVVVvKKMK.....",
+                ".....KnKKLLrrrrrrrrrrKKMK.....",
+                "......KnKKLrrrrrrrrrrrKKMK....",
+                "......KnKKLrrrrrrrrrrrrKMMK...",
+                "......KnKLLrrrrrrrrrrrrKKMK...",
+                ".......KnKLrrKrrrrKrrrrrKKMK..",
+                ".......KnKKrKrrrrKrrrKrrKKMK..",
+                ".......KnKK.K.KKK..KK.KK.KMK..",
+                ".......cKcK..KnK..KMK...KcKcK.",
+                "..............KnK..KMK...cKcKc",
+                "..............KnK..KMK........",
+                ".............KnnK..KMMK.......",
+                "..............KnnK..KMMK......",
+                "..............KccK..KcccK....."
+              ]
+            },
+            "lean2": {
+              "x": -6,
+              "y": 4,
+              "rows": [
+                ".........KKKKKKK......................",
+                "........KKLLLLLLLKK...................",
+                "........KLLLlLLLLLLLK.................",
+                ".......KLLLLLMMMMMMMLK................",
+                "KLK.....KLLLLMMMMMUMMMK...............",
+                ".KlK....KLLLLLMMMMMMMMMMK.............",
+                "..KLK....KLLLLLMMMMMMMMnMMK...........",
+                "..KLK...KLLLLLLMMMMKKKKKnK............",
+                "...KlK...KLLLLLLMMMKTmTmTK............",
+                ".....KLK.KLLLLLLLMMMMKKKKK............",
+                ".....KLK.KLLLVVVVVVVVVK...............",
+                "......KlKKLLVVVVVVVVVVKVK.............",
+                "........KKKLLVVVVrVVVVVKVVK...........",
+                "........KnKLLVVVrrrVVVVVKVK...........",
+                ".........KnKLLVVVVVVVVVVVKVMK.........",
+                "..........KnKLLlVVVVVVVVVvKKMK........",
+                "...........KnKKLLrrrrrrrrrrKKMK.......",
+                "...........KnKKLrrrrrrrrrrrKKMK.......",
+                "............KnKKLrrrrrrrrrrrrKMMK.....",
+                ".............KnKLLrrrrrrrrrrrrKKMK....",
+                ".............KnKLrrKrrrrKrrrrrKKMK....",
+                "..............KnKKrKrrrrKrrrKrrKKMK...",
+                "...............KnKK.K.KKK..KK.KK.KMK..",
+                "...............cKcK..KnK..KMK...KcKcK.",
+                "......................KnK..KMK...cKcKc",
+                ".......................KnK..KMK.......",
+                ".......................KnnK..KMMK.....",
+                ".......................KnnK..KMMK.....",
+                "........................KccK..KcccK..."
+              ]
+            },
+            "dead": {
+              "x": -1,
+              "y": 16,
+              "rows": [
+                "....KKKKK....................",
+                "....LlLLlKKK.................",
+                "....KKKKKKKKK................",
+                "...........KKKKK...KKK.......",
+                ".......KKLLLLLLLLLLLrrK......",
+                ".....KKLLLLVVVVlLrrrrKK...KKK",
+                "..KLLLLLLLVVVVVVrrrrrrKnnnnnc",
+                ".KLLLLLLLLVVVrVVrrrrrrKKKKKKK",
+                "KLLLLLLLLLVVVrVVrrrrrKK......",
+                "KLLMMMMMMMVVVVVVrrrrrrKMMMMMc",
+                "KLLMMMMMMMVVVVVVrrrrrrKKKKMMc",
+                "KLLMMMMKTKVVVVVvrrrrrrK...KKK",
+                "KLLMUMMKmKKVVVvKKKrrrrK......",
+                ".KLMMMMKmK.KKKK...KKKK.......",
+                "..KLMMnKTK...................",
+                "...KKKMKK....................",
+                "......K......................"
+              ]
+            }
+          }
+        },
+        "anims": {"idle":"hag-idle","walk":"hag-walk","attack":"hag-attack","hurt":"hag-hurt","death":"hag-death"}
+      }
+    },
+    "fleder": {
+      "name": "Fleder",
+      "parts": [
+        "fleder-shadow",
+        "fleder-back",
+        "fleder-legs",
+        "fleder-body",
+        "fleder-weapon"
+      ],
+      "settings": {
+        "grid": {"w":28,"h":34,"ox":7,"oy":12,"right":24,"bottom":0,"px":8},
+        "lid": "i",
+        "eye": "e",
+        "ear": {"maxRow":-1,"minX":99},
+        "alt": {
+          "body": {
+            "hiss": {
+              "y": 6,
+              "rows": [
+                "..................K...K.....",
+                ".................KkK.KkK....",
+                ".................KkNKNkK....",
+                "................KNNNNNNNK...",
+                "...............KNNNNNNENNK..",
+                "...............KNNNNNNNNNiK.",
+                "...............KNNNNNKmmmK..",
+                "..............KNNNNNNKTKTK..",
+                ".............KNNNNNNNNK.....",
+                "...........KKNNNNNNNNNK.....",
+                "..........KNNNNNNNNNNNK.....",
+                ".........KNNNNNIINNNNNK.....",
+                ".........KNNNNNNNNNNNNK.....",
+                ".........KiNNNNNNNNNNK......",
+                ".........KiiNNNNNNNNNK......",
+                "..........KiiNNNNNNNK.......",
+                "...........KKKKKKKKK........"
+              ]
+            },
+            "bite": {
+              "y": 6,
+              "rows": [
+                "..................K...K.....",
+                ".................KkK.KkK....",
+                ".................KkNKNkK....",
+                "................KNNNNNNNK...",
+                "...............KNNNNNNENNK..",
+                "...............KNNNNNNNNNiK.",
+                "...............KNNNNNKmmmmK.",
+                "..............KNNNNNNKTmTmK.",
+                ".............KNNNNNNNNKKKK..",
+                "...........KKNNNNNNNNNK.....",
+                "..........KNNNNNNNNNNNK.....",
+                ".........KNNNNNIINNNNNK.....",
+                ".........KNNNNNNNNNNNNK.....",
+                ".........KiNNNNNNNNNNK......",
+                ".........KiiNNNNNNNNNK......",
+                "..........KiiNNNNNNNK.......",
+                "...........KKKKKKKKK........"
+              ]
+            },
+            "lean1": {
+              "x": -6,
+              "y": 2,
+              "rows": [
+                "K...........................",
+                "KhK.........................",
+                ".KhhK.......................",
+                ".KhhhK..K...................",
+                "..KhhhK.KhK.....K...K.......",
+                "..KhhhhKhhK....KkK.KkK......",
+                "...KhhhhhhhK....KkNKNkK.....",
+                "....KhhhhhhK...KNNNNNNNK....",
+                "....KhhhhhhK..KNNNNNNeNNK...",
+                ".....KhhhhhK...KNNNNNNNNNiK.",
+                ".....KhhhhhK...KNNNNNKTKTK..",
+                "......KhhhhK..KNNNNNNKKKK...",
+                ".......KhhhK..KNNNNNNNNK....",
+                "........KhhKKKNNNNNNNNNK....",
+                "........KhKKNNNNNNKNKNNK....",
+                ".........KKNNNNNIIKNNKNK....",
+                "...........KNNNNNNNNKNKNK...",
+                "...........KiNNNNNNNKNNK....",
+                "...........KiiNNNNNNNKNK....",
+                ".............KiiNNNNNNKNK...",
+                "..............KKKKKKKKKNK...",
+                "............KiK...KNK.KNK...",
+                "............KiiK...KNNKKNIK.",
+                "............KiK...KNNK..KNK.",
+                "............KiK..KNNK...KNK.",
+                ".............KiK.KNK...KcKcK",
+                "..............KiK..KNK..cKcK",
+                "..............KiK..KNK......",
+                "..............KiK..KNNK.....",
+                "..............KiiK..KNNNK...",
+                "..............KccK.KcKcK...."
+              ]
+            },
+            "lean2": {
+              "x": -6,
+              "y": 2,
+              "rows": [
+                "K.....................................",
+                ".KhK..................................",
+                ".KhhK.................................",
+                "..KhhhK..K............................",
+                "....KhhhK.KhK.....K...K...............",
+                "....KhhhhKhhK....KkK.KkK..............",
+                ".....KhhhhhhhK....KkNKNkK.............",
+                ".......KhhhhhhK...KNNNNNNNK...........",
+                "........KhhhhhhK..KNNNNNNeNNK.........",
+                "........KhhhhhK...KNNNNNNNNNiK........",
+                ".........KhhhhhK...KNNNNNKTKTK........",
+                "...........KhhhhK..KNNNNNNKKKK........",
+                "...........KhhhK..KNNNNNNNNK..........",
+                ".............KhhKKKNNNNNNNNNK.........",
+                "..............KhKKNNNNNNKNKNNK........",
+                "...............KKNNNNNIIKNNKNK........",
+                ".................KNNNNNNNNKNKNK.......",
+                "..................KiNNNNNNNKNNK.......",
+                "...................KiiNNNNNNNKNK......",
+                "....................KiiNNNNNNKNK......",
+                "......................KKKKKKKKKNK.....",
+                ".....................KiK...KNK.KNK....",
+                "....................KiiK...KNNKKNIK...",
+                ".....................KiK...KNNK..KNK..",
+                "......................KiK..KNNK...KNK.",
+                ".......................KiK.KNK...KcKcK",
+                "........................KiK..KNK..cKcK",
+                ".........................KiK..KNK.....",
+                "..........................KiK..KNNK...",
+                ".........................KiiK..KNNNK..",
+                "..........................KccK.KcKcK.."
+              ]
+            },
+            "dead": {
+              "x": 0,
+              "y": 20,
+              "rows": [
+                "..................KKK....KK",
+                "...........KKKK..KiiiKKKKic",
+                ".........KNNNNiiKKKKKKKKKKK",
+                ".........KNNNNNiK..........",
+                ".......KNNNNNNNNK..KNNKKKKc",
+                "...KNNNNNNNINNNNKNNNKKKKNNc",
+                ".KKNNNNNNNNNNNNNKKNK....KNK",
+                "KKNNNNNNNNNNNNNNK.K......K.",
+                "..KNNNNNNNNNNNNK...........",
+                "KkkNeNTKKKKKKKK............",
+                ".KKNNNKK...................",
+                "...KKiKK...................",
+                ".....K....................."
+              ]
+            }
+          },
+          "back": {
+            "twitch": {
+              "y": 1,
+              "rows": [
+                "....K.......................",
+                "...KhK......................",
+                "...KhhK...K.................",
+                "...KhhhK.KhK................",
+                "....KhhhKKhhK...............",
+                "....KhhhhKhhK...............",
+                "....KhhhhhhhK...............",
+                ".....KhhhhhhK...............",
+                ".....KhhhhhhK...............",
+                ".....KhhhhhK................",
+                ".....KhhhhhK................",
+                "......KhhhhK................",
+                "......KhhhK.................",
+                ".......KhhK.................",
+                ".......KhK..................",
+                "........K..................."
+              ]
+            },
+            "open": {
+              "x": -1,
+              "y": 3,
+              "rows": [
+                "K..........K........",
+                "KiK.......KiK.......",
+                "KhiK.....KhiK....K..",
+                "KhhiK...KhhiK..KiK..",
+                "KhhhiK.KhhhiKKihK...",
+                "KhhhhiKhhhhiKihhK...",
+                "KhhhhhihhhhhihhhK...",
+                "KhhhhhhihhhhihhK....",
+                ".KhhhhhhihhhihhK....",
+                ".KhhhhhhhiihhhK.....",
+                "..KhhhhhhhhihK......",
+                "..KhKhhhhhhhiK......",
+                "...K.KhhKhhhhK......",
+                "......K..KhhK.......",
+                "..........KK........"
+              ]
+            }
+          },
+          "weapon": {
+            "reach": {
+              "y": 13,
+              "rows": [
+                "..................KNK.......",
+                "...................KNNKKKK..",
+                "....................KNNNNcK.",
+                ".....................KKKKcK.",
+                ".........................K.."
+              ]
+            }
+          }
+        },
+        "anims": {"idle":"fleder-idle","walk":"fleder-walk","attack":"fleder-attack","hurt":"fleder-hurt","death":"fleder-death"}
+      }
+    }
+  }
+}
+

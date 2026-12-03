@@ -8,6 +8,10 @@ import { ENGINE_ORDER } from './engine.js';
 
 export const FORMAT = 'sprite-forge/1';
 export const ANIMS = ['idle', 'walk', 'attack', 'hurt'];
+/** Optional animations a unit may have as well (death ends on a frame that holds). */
+export const EXTRA_ANIMS = ['death'];
+/** The animations one unit has: the four every unit has, then any extras it was given. */
+export const animsOf = (p, unitId) => ANIMS.concat(EXTRA_ANIMS.filter((a) => p.units[unitId]?.anims?.[a] && p.timelines[p.units[unitId].anims[a]]));
 export const LEG_KEYS = ['stand', 'a', 'b'];
 // Every layer slot the editor knows, in the default draw order (legs come as three variants).
 export const LAYER_SLOTS = ['shadow', 'back', 'tail', 'legs.stand', 'legs.a', 'legs.b', 'body', 'shield', 'weapon'];
@@ -89,9 +93,12 @@ export function setLayer(u, slot, layer) {
 }
 export const slotName = (slot) => slot.split('.')[0];
 
+/** A unit's body grid: its own when it has one (sets can mix sizes), else the set's. */
+export const unitGridOf = (p, u) => (u && u.grid ? { ...p.grid, ...u.grid } : p.grid);
+
 /** Set one letter in a layer at body-space x, y, growing the layer up or down when needed. */
 export function paint(p, u, slot, x, y, ch) {
-  const w = p.grid.w;
+  const w = unitGridOf(p, u).w;
   if (x < 0 || x >= w) return false;
   let L = getLayer(u, slot);
   if (!L) { if (ch === '.') return false; L = { y, rows: [] }; setLayer(u, slot, L); }
@@ -121,7 +128,7 @@ export function letterAt(p, u, slot, x, y) {
 
 /** Flood fill inside one layer: every touching pixel of the same letter (empty counts) within the body grid. */
 export function fill(p, u, slot, x, y, ch) {
-  const { w, h } = p.grid;
+  const { w, h } = unitGridOf(p, u);
   const target = letterAt(p, u, slot, x, y);
   if (target === ch) return 0;
   const seen = new Set(); const stack = [[x, y]]; const cells = [];

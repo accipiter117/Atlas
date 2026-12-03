@@ -91,3 +91,35 @@ test('Sprite Forge: the four Witcher-war armies open from Packs, three soldiers 
   await page.screenshot({ path: `test-results/forge-witchers-${info.project.name}.png` });
   expect(errors).toEqual([]);
 });
+
+test('Sprite Forge: the Monsters pack opens, mixes sizes, and shows a death animation', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop-1366', 'the laptop layout');
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto('/forge/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.locator('.build .slot-tab').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Packs' }).click();
+  await page.locator('[data-pack="witcher-monsters"] button').click();
+  await page.getByRole('dialog', { name: 'Open Monsters' }).getByRole('button', { name: 'Open', exact: true }).click();
+  await expect(page.locator('.units .unit')).toHaveCount(5);
+  // Not built from parts, so it opens for drawing; the preview has a Death cell.
+  await expect(page.getByRole('tab', { name: 'Draw', exact: true })).toHaveAttribute('aria-selected', 'true');
+  for (const name of ['Nekker', 'Ghoul', 'Drowner', 'Water hag', 'Fleder']) {
+    await page.locator('.units .unit', { hasText: name }).click();
+    await expect(page.locator('.pv', { hasText: 'Death' }).first()).toBeVisible();
+  }
+  // The canvas follows the unit's own size: the fleder's frame is wider than the nekker's.
+  const ratio = async () => page.locator('canvas.editor').evaluate((c) => c.width / c.height);
+  const fleder = await ratio();
+  await page.locator('.units .unit', { hasText: 'Nekker' }).click();
+  expect(Math.abs((await ratio()) - 45 / 34)).toBeLessThan(0.05);
+  expect(Math.abs(fleder - 59 / 46)).toBeLessThan(0.05);
+  await page.getByRole('tab', { name: 'Animate' }).click();
+  await page.getByRole('tab', { name: 'Death' }).click();
+  await page.evaluate(() => { const t = document.getElementById('toast'); if (t) { t.style.transition = 'none'; t.className = ''; } });
+  await page.screenshot({ path: `test-results/forge-monsters-${info.project.name}.png` });
+  expect(errors).toEqual([]);
+});

@@ -2,13 +2,13 @@
 
 import { composeGrid, colourGrid, frameSize, framesOf } from '../core/engine.js';
 import { parseColour } from '../core/gif.js';
-import { ANIMS } from '../core/project.js';
+import { animsOf } from '../core/project.js';
 
 /** One frame at 1 art pixel per screen pixel. Returns { canvas, grid, colours, clipped }. */
 export function renderFrame(p, unitId, pose, { hidden = null, canvas = null } = {}) {
   const c = composeGrid(p, unitId, pose, hidden);
   const colours = colourGrid(p, c.grid, pose.flash);
-  const { cw, ch } = frameSize(p);
+  const { cw, ch } = frameSize(p, unitId);
   const cv = canvas || document.createElement('canvas');
   cv.width = cw; cv.height = ch;
   const ctx = cv.getContext('2d');
@@ -31,7 +31,7 @@ export function unitFrames(p, unitId) {
   if (cacheFor !== p) { cache.clear(); cacheFor = p; }
   if (!cache.has(unitId)) {
     const out = {};
-    for (const a of ANIMS) out[a] = framesOf(p, unitId, a).map((pose) => renderFrame(p, unitId, pose));
+    for (const a of animsOf(p, unitId)) out[a] = framesOf(p, unitId, a).map((pose) => renderFrame(p, unitId, pose));
     cache.set(unitId, out);
   }
   return cache.get(unitId);
@@ -49,6 +49,6 @@ export function blit(ctx, src, x, y, scale, alpha = 1) {
 /** Frames that lose pixels past the canvas edge: [{ anim, index, clipped }]. */
 export function clippedFrames(p, unitId) {
   const f = unitFrames(p, unitId); const out = [];
-  for (const a of ANIMS) f[a].forEach((r, i) => { if (r.clipped) out.push({ anim: a, index: i, clipped: r.clipped }); });
+  for (const a of Object.keys(f)) f[a].forEach((r, i) => { if (r.clipped) out.push({ anim: a, index: i, clipped: r.clipped }); });
   return out;
 }

@@ -11,9 +11,14 @@
 const ENGINE_ORDER = ['shadow', 'back', 'tail', 'legs', 'body', 'shield', 'weapon'];
 const STRIKE_COLOURS = { blade: 'M', edge: 'W', guard: 'Y', grip: 'B', shaft: 'P', tip: 'M', point: 'W', pennant: 'R' };
 
+// A unit may have its own body grid (size and margins), so one set can mix small beasts and big monsters.
+function gridOf(p, unitId) {
+  const u = unitId && p.units[unitId];
+  return u && u.grid ? { ...p.grid, ...u.grid } : p.grid;
+}
 // Frame size: the body plus the margins around it, so swings and jabs can reach outside the body.
-function frameSize(p) {
-  const g = p.grid;
+function frameSize(p, unitId) {
+  const g = gridOf(p, unitId);
   return { cw: g.w + g.ox + g.right, ch: g.h + g.oy + (g.bottom || 0) };
 }
 
@@ -41,7 +46,7 @@ function stamp(c, layer, o = {}) {
       if (ch === 'E') ch = o.lid || o.eye || c.outline;
       let y = layer.y + k + (o.dy || 0) + c.oy;
       if (o.earUp && o.ear && layer.y + k <= o.ear.maxRow && x >= o.ear.minX) y -= 1;
-      const X = x + rowDx + c.ox;
+      const X = x + (layer.x || 0) + rowDx + c.ox;
       if (y < 0 || y >= c.ch || X < 0 || X >= c.cw) { c.clipped++; continue; }
       c.grid[y][X] = ch;
     }
@@ -204,10 +209,15 @@ function layerShift(u, name, pose, k = 0, n = 1) {
 // Stamp every layer of a unit in its draw order. hidden: layer names the editor has switched off.
 function composeGrid(p, unitId, pose, hidden) {
   const u = p.units[unitId];
-  const { cw, ch } = frameSize(p);
-  const c = { grid: Array.from({ length: ch }, () => Array(cw).fill('.')), cw, ch, ox: p.grid.ox, oy: p.grid.oy, outline: p.outline || 'K', clipped: 0 };
-  const L = u.layers; const bob = pose.bob || 0; const [bx, by] = pose.body || [0, 0];
-  const off = (name) => hidden && hidden.includes(name);
+  const g = gridOf(p, unitId);
+  const { cw, ch } = frameSize(p, unitId);
+  const c = { grid: Array.from({ length: ch }, () => Array(cw).fill('.')), cw, ch, ox: g.ox, oy: g.oy, outline: p.outline || 'K', clipped: 0 };
+  // A pose can swap a layer for one of the unit's alternative drawings (pose.alt: { body: 'open' })
+  // and hide layers for a frame (pose.hide), so claws can rise, wings open and a body can fall.
+  const L = pose.alt && u.alt ? { ...u.layers } : u.layers;
+  if (L !== u.layers) for (const [name, key] of Object.entries(pose.alt)) if (u.alt[name] && u.alt[name][key]) L[name] = u.alt[name][key];
+  const bob = pose.bob || 0; const [bx, by] = pose.body || [0, 0];
+  const off = (name) => (hidden && hidden.includes(name)) || (pose.hide && pose.hide.includes(name));
   for (const name of u.order || ENGINE_ORDER) {
     if (off(name)) continue;
     if (name === 'legs') {
@@ -226,6 +236,8 @@ function composeGrid(p, unitId, pose, hidden) {
       const [dx, dy] = layerShift(u, name, pose); stamp(c, L[name], { dx, dy });
     }
   }
+  // Effect pixels for this frame (drips, splashes, sparks, a thrown glob), in body space.
+  if (pose.fx) for (const [x, y, ch2] of pose.fx) put(c, x, y, ch2);
   return c;
 }
 
@@ -265,4 +277,4 @@ function framesOf(p, unitId, anim) {
 
 // FORGE-ENGINE-END
 
-export { ENGINE_ORDER, STRIKE_COLOURS, frameSize, LIGHT, tailWave, layerShift, strikeHand, composeGrid, colourGrid, framesOf };
+export { ENGINE_ORDER, STRIKE_COLOURS, gridOf, frameSize, LIGHT, tailWave, layerShift, strikeHand, composeGrid, colourGrid, framesOf };
