@@ -8,10 +8,10 @@ import { unitFrames, blit } from './render.js';
 import { frameSize } from '../core/engine.js';
 import { animsOf } from '../core/project.js';
 
-const NAMES = { idle: 'Idle', walk: 'Walk', attack: 'Attack', hurt: 'Hurt', death: 'Death' };
+const NAMES = { idle: 'Idle', walk: 'Walk', attack: 'Attack', hurt: 'Hurt', death: 'Death', charge: 'Charge' };
 let cells = []; let paused = false; let small = 2; let big = 3;
-const clock = { idle: 0, walk: 0, attack: 0, hurt: 0, death: 0 };
-const lastStep = { idle: 0, walk: 0, attack: 0, hurt: 0, death: 0 };
+const clock = { idle: 0, walk: 0, attack: 0, hurt: 0, death: 0, charge: 0 };
+const lastStep = { idle: 0, walk: 0, attack: 0, hurt: 0, death: 0, charge: 0 };
 
 export function previewPanel() {
   const box = h('section.panel.preview', {}, h('h3', {}, 'Preview'));

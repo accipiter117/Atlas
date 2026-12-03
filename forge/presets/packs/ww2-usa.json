@@ -1,0 +1,182 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "ww2-usa",
+  "title": "WW2 USA",
+  "template": "human-infantry",
+  "extends": "modern",
+  "text": "American infantry in olive drab with M1-style helmets, canvas gaiters, a submachine gun and a bazooka.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas) from historical uniform and weapon shapes",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#1b2013",
+    "6": "#41462a",
+    "7": "#6a6943",
+    "8": "#8d855d",
+    "9": "#a8a17f",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#614838",
+    "$": "#867050",
+    "%": "#a59a6e",
+    "&": "#bbb595",
+    "*": "#d2cebc",
+    "+": "#0d100a",
+    "=": "#2d301f",
+    "?": "#545438",
+    "@": "#777152",
+    "^": "#98916e",
+    "~": "#250f0d",
+    "a": "#512e1f",
+    "b": "#7a5633",
+    "c": "#a18649",
+    "d": "#b9ac6f",
+    "e": "#7a391b",
+    "f": "#a86b2b",
+    "g": "#c9a447",
+    "h": "#d3c47a",
+    "i": "#e0d7ab",
+    "U": "#4d5155",
+    "u": "#33363a",
+    "J": "#7a5232",
+    "j": "#56381f",
+    "S": "rgba(196,194,184,0.8)",
+    "O": "#ff8a2a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#6a6943","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#a59a6e","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#545438","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#7a5633","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#c9a447","letters":"efghi"}
+  },
+  "units": {
+    "rifleman": {
+      "name": "Rifleman",
+      "parts": [
+        "shadow",
+        "back-knapsack",
+        "legs-gaiters",
+        "body-webbing",
+        "head-young",
+        "helm-m1",
+        "weapon-rifle"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "gunner": {
+      "name": "Submachine gunner",
+      "parts": [
+        "shadow",
+        "legs-gaiters",
+        "body-webbing",
+        "head-stubble",
+        "helm-m1",
+        "weapon-smg-drum"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "officer": {
+      "name": "Officer",
+      "parts": [
+        "shadow",
+        "legs-gaiters",
+        "body-officer",
+        "head-plain",
+        "helm-m1",
+        "weapon-pistol"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "grenadier": {
+      "name": "Grenadier",
+      "parts": [
+        "shadow",
+        "back-rifle",
+        "legs-gaiters",
+        "body-webbing",
+        "head-plain",
+        "helm-m1",
+        "weapon-grenade"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "specialist": {
+      "name": "Bazooka gunner",
+      "parts": [
+        "shadow",
+        "legs-gaiters",
+        "body-webbing",
+        "head-scar",
+        "helm-m1",
+        "weapon-rocket"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,183 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "ww1-russia",
+  "title": "WW1 Russia",
+  "template": "human-infantry",
+  "extends": "modern",
+  "text": "Imperial Russian infantry: khaki field shirts, soft caps, greatcoat rolls and boots.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas) from historical uniform and weapon shapes",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#373f27",
+    "6": "#5e6440",
+    "7": "#87855a",
+    "8": "#a49d7b",
+    "9": "#bbb7a0",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#3a302d",
+    "$": "#5c5248",
+    "%": "#7d7564",
+    "&": "#9b9784",
+    "*": "#b5b3a6",
+    "+": "#21251b",
+    "=": "#444835",
+    "?": "#6a6a50",
+    "@": "#8b866c",
+    "^": "#a6a28e",
+    "~": "#120807",
+    "a": "#311c14",
+    "b": "#5a4028",
+    "c": "#816c3e",
+    "d": "#a79955",
+    "e": "#5b1025",
+    "f": "#8b1e25",
+    "g": "#b8402e",
+    "h": "#ce7d55",
+    "i": "#d8b388",
+    "U": "#4d5155",
+    "u": "#33363a",
+    "J": "#7a5232",
+    "j": "#56381f",
+    "S": "rgba(196,194,184,0.8)",
+    "O": "#ff8a2a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#87855a","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#7d7564","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#6a6a50","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#5a4028","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#b8402e","letters":"efghi"}
+  },
+  "units": {
+    "rifleman": {
+      "name": "Rifleman",
+      "parts": [
+        "shadow",
+        "back-roll",
+        "legs-jackboots",
+        "body-blouse",
+        "head-beard",
+        "cap-soft",
+        "weapon-rifle"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "gunner": {
+      "name": "Machine gunner",
+      "parts": [
+        "shadow",
+        "legs-jackboots",
+        "body-blouse",
+        "head-moustache",
+        "cap-soft",
+        "weapon-lmg"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "officer": {
+      "name": "Officer",
+      "parts": [
+        "shadow",
+        "legs-jackboots",
+        "body-officer",
+        "head-moustache",
+        "hair-short",
+        "cap-peaked",
+        "weapon-pistol"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "grenadier": {
+      "name": "Grenadier",
+      "parts": [
+        "shadow",
+        "back-rifle",
+        "legs-jackboots",
+        "body-blouse",
+        "head-stubble",
+        "helm-adrian",
+        "weapon-grenade"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "specialist": {
+      "name": "Sniper",
+      "parts": [
+        "shadow",
+        "legs-jackboots",
+        "body-greatcoat",
+        "head-grey",
+        "cap-soft",
+        "weapon-sniper"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+

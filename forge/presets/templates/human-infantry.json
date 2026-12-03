@@ -27,7 +27,14 @@
     "hammer",
     "bow",
     "crossbow",
-    "javelin"
+    "javelin",
+    "rifle",
+    "lmg",
+    "smg",
+    "pistol",
+    "rocket",
+    "flamer",
+    "grenade"
   ],
   "speeds": {"idle":150,"walk":110,"attack":95,"hurt":120},
   "timelines": {
@@ -141,6 +148,132 @@
         {"legs":"a","body":[2,0],"strike":{"hand":[3,-3],"deg":-4,"fly":10}},
         {"legs":"a","body":[1,0],"strike":{"hand":[2,-1],"deg":0,"fly":15}},
         {"legs":"stand","strike":{"hand":[0,0],"deg":0,"fly":0,"empty":true}}
+      ]
+    },
+    "rifle-fire": {
+      "name": "Rifle: aim and fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-1],"deg":-30}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-1,-3],"deg":-4,"fire":2}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[-2,-2],"deg":-8,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":-20}}
+      ]
+    },
+    "sniper-fire": {
+      "name": "Sniper: long aim, one shot",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-1,-3],"deg":-3,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[-1,-2],"deg":0,"smoke":3}}
+      ]
+    },
+    "lmg-burst": {
+      "name": "Machine gun: burst",
+      "kind": "attack",
+      "frames": [
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":-2}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":-2,"smoke":1}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":1,"smoke":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":10}}
+      ]
+    },
+    "smg-burst": {
+      "name": "Submachine gun: burst",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-3}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-4}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":20}}
+      ]
+    },
+    "pistol-fire": {
+      "name": "Pistol: aim and fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":30}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[1,-5],"deg":-15,"fire":1}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[1,-5],"deg":-15,"fire":1,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":30}}
+      ]
+    },
+    "grenade-throw": {
+      "name": "Grenade: throw",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-2],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-5,-8],"deg":0}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-6,-9],"deg":0}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-8],"deg":0,"fly":2,"lift":1}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[3,-5],"deg":0,"fly":7,"lift":6}},
+        {"legs":"a","strike":{"hand":[2,-2],"deg":0,"fly":13,"lift":6}},
+        {"legs":"a","strike":{"hand":[2,0],"deg":0,"fly":18,"lift":-4}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":0,"boom":20,"drop":12}}
+      ]
+    },
+    "rocket-fire": {
+      "name": "Rocket launcher: fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-15}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-4],"deg":0,"fire":2,"backblast":true}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-4],"deg":0,"shot":5,"backblast":true}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0,"shot":10,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0,"shot":15,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-10}}
+      ]
+    },
+    "flame": {
+      "name": "Flamethrower: burn",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"flame":4}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":9,"flicker":1}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":14}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":16,"flicker":1}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":16,"flicker":2}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"flame":10,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"smoke":3}}
+      ]
+    },
+    "bayonet": {
+      "name": "Bayonet charge",
+      "kind": "charge",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,0],"deg":-10,"bayonet":true}},
+        {"legs":"a","bob":-1,"strike":{"hand":[0,0],"deg":0,"bayonet":true}},
+        {"legs":"b","strike":{"hand":[1,0],"deg":0,"bayonet":true}},
+        {"legs":"a","bob":-1,"body":[1,0],"strike":{"hand":[2,0],"deg":0,"bayonet":true}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-1],"deg":-3,"bayonet":true,"lines":4}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-1],"deg":-2,"bayonet":true,"spark":true}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-1],"deg":0,"bayonet":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[0,0],"deg":-10,"bayonet":true}}
       ]
     }
   },

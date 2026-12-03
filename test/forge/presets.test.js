@@ -245,3 +245,36 @@ test('the exported module carries each unit its own size and a death that holds'
   const plain = generateModule(projectFromPack(await readJson('packs/woodland.json'), templates['small-beast']), await readFile(join(repo, 'forge/core/engine.js'), 'utf8'));
   assert.ok(!plain.includes('deathHref') && plain.includes('export function hurtHref('));
 });
+
+test('world war armies: fourteen nations of five, firearms that flash, a bayonet charge for riflemen', async () => {
+  const load = async (id) => { const pk = await readJson(`packs/${id}.json`); return pk.extends ? mergePack(await load(pk.extends), pk) : pk; };
+  const t = templates['human-infantry'];
+  const ids = index.packs.map((x) => x.id).filter((x) => /^ww[12]-/.test(x));
+  assert.deepEqual(ids.sort(), ['ww1-austria', 'ww1-britain', 'ww1-france', 'ww1-germany', 'ww1-italy', 'ww1-russia', 'ww1-usa', 'ww2-britain', 'ww2-france', 'ww2-germany', 'ww2-italy', 'ww2-japan', 'ww2-soviet', 'ww2-usa']);
+  const kinds = new Set();
+  for (const id of ids) {
+    const pack = await load(id);
+    assert.deepEqual(checkPack(pack, templates), [], id);
+    const p = projectFromPack(pack, t);
+    assert.deepEqual(Object.keys(p.units), ['rifleman', 'gunner', 'officer', 'grenadier', 'specialist'], id);
+    for (const [u, unit] of Object.entries(p.units)) {
+      kinds.add(unit.strike.kind);
+      for (const a of animsOf(p, u)) for (const pose of framesOf(p, u, a)) assert.equal(composeGrid(p, u, pose).clipped, 0, `${id} ${u} ${a}`);
+    }
+    assert.deepEqual(animsOf(p, 'rifleman'), ['idle', 'walk', 'attack', 'hurt', 'charge'], id);
+    assert.equal(framesOf(p, 'rifleman', 'charge').length, 8);
+    assert.ok(!animsOf(p, 'officer').includes('charge'), `${id} officers do not charge`);
+    // The rifle's shot draws a muzzle flash ahead of the barrel.
+    const shot = framesOf(p, 'rifleman', 'attack').find((f) => f.strike?.fire);
+    const g = composeGrid(p, 'rifleman', shot).grid;
+    assert.ok(g.flat().includes('y'), `${id} muzzle flash`);
+  }
+  for (const k of ['rifle', 'lmg', 'smg', 'pistol', 'grenade', 'rocket', 'flamer']) assert.ok(kinds.has(k), k);
+  // No extremist insignia anywhere: the packs' text and part names say plain field grey.
+  const de = await readJson('packs/ww2-germany.json');
+  assert.ok(/no swastikas/i.test(de.text));
+  // The export adds a charge animation only for sets that have one.
+  const p = projectFromPack(await load('ww1-britain'), t);
+  const text = generateModule(p, await readFile(join(repo, 'forge/core/engine.js'), 'utf8'));
+  assert.ok(text.includes('export function chargeHref(') && text.includes('CHARGE_LEN = 8') && !text.includes('deathHref'));
+});

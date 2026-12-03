@@ -7,7 +7,7 @@ import { unitFrames, blit } from './render.js';
 import { animsOf, LEG_KEYS, clone, slotName } from '../core/project.js';
 import { nudge } from './editor.js';
 
-const NAMES = { idle: 'Idle', walk: 'Walk', attack: 'Attack', hurt: 'Hurt', death: 'Death' };
+const NAMES = { idle: 'Idle', walk: 'Walk', attack: 'Attack', hurt: 'Hurt', death: 'Death', charge: 'Charge' };
 
 export function timelinePanel() {
   const box = h('section.panel.timeline');

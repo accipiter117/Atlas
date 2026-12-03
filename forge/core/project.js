@@ -8,8 +8,8 @@ import { ENGINE_ORDER } from './engine.js';
 
 export const FORMAT = 'sprite-forge/1';
 export const ANIMS = ['idle', 'walk', 'attack', 'hurt'];
-/** Optional animations a unit may have as well (death ends on a frame that holds). */
-export const EXTRA_ANIMS = ['death'];
+/** Optional animations a unit may have as well (death ends on a frame that holds; charge is a second attack). */
+export const EXTRA_ANIMS = ['death', 'charge'];
 /** The animations one unit has: the four every unit has, then any extras it was given. */
 export const animsOf = (p, unitId) => ANIMS.concat(EXTRA_ANIMS.filter((a) => p.units[unitId]?.anims?.[a] && p.timelines[p.units[unitId].anims[a]]));
 export const LEG_KEYS = ['stand', 'a', 'b'];

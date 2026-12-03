@@ -136,6 +136,141 @@
       "template": "human-infantry",
       "text": "Five monsters for a Witcher-themed set: nekker, ghoul, drowner, water hag and fleder, each with idle, walk, attack, hurt and death.",
       "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "modern",
+      "title": "Modern infantry",
+      "file": "packs/modern.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "World war infantry parts: helmets and caps, tunics, greatcoats and webbing, puttees and jackboots, knapsacks, rifles, machine guns, submachine guns, pistols, grenades, rocket launchers and flamethrowers.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww1-britain",
+      "title": "WW1 Britain",
+      "file": "packs/ww1-britain.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "British infantry 1914 to 1918 in khaki: Brodie helmets, puttees and webbing.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww1-france",
+      "title": "WW1 France",
+      "file": "packs/ww1-france.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "French infantry in horizon blue: Adrian helmets, greatcoats and the kepi.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww1-usa",
+      "title": "WW1 USA",
+      "file": "packs/ww1-usa.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "The American Expeditionary Forces in olive drab, with the Brodie-style helmet.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww1-germany",
+      "title": "WW1 Germany",
+      "file": "packs/ww1-germany.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "Imperial German infantry in field grey: the Stahlhelm, the spiked helmet for officers, jackboots.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww1-russia",
+      "title": "WW1 Russia",
+      "file": "packs/ww1-russia.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "Imperial Russian infantry: khaki field shirts, soft caps, greatcoat rolls and boots.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww1-italy",
+      "title": "WW1 Italy",
+      "file": "packs/ww1-italy.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "Italian infantry in grey-green with Adrian helmets and white collar stars.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww1-austria",
+      "title": "WW1 Austria-Hungary",
+      "file": "packs/ww1-austria.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "Austro-Hungarian infantry in pike grey: Stahlhelm, kepi for officers, puttees.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww2-britain",
+      "title": "WW2 Britain",
+      "file": "packs/ww2-britain.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "British infantry 1939 to 1945 in khaki battledress with Brodie helmets and gaiters.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww2-france",
+      "title": "WW2 France",
+      "file": "packs/ww2-france.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "French infantry of 1940 in khaki with Adrian helmets and puttees.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww2-usa",
+      "title": "WW2 USA",
+      "file": "packs/ww2-usa.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "American infantry in olive drab with M1-style helmets, canvas gaiters, a submachine gun and a bazooka.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww2-germany",
+      "title": "WW2 Germany",
+      "file": "packs/ww2-germany.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "German infantry in plain field grey (no swastikas or other extremist insignia): Stahlhelm, jackboots, machine gun and rocket launcher.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww2-soviet",
+      "title": "WW2 Soviet Union",
+      "file": "packs/ww2-soviet.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "Red Army infantry in khaki field shirts with domed helmets and red stars, drum-fed submachine guns.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww2-italy",
+      "title": "WW2 Italy",
+      "file": "packs/ww2-italy.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "Italian infantry in grey-green with rounded helmets, side caps and white stars.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "ww2-japan",
+      "title": "WW2 Japan",
+      "file": "packs/ww2-japan.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "Imperial Japanese infantry in khaki with star helmets, neck-flap field caps and puttees.",
+      "licence": "Original art by the owner of Atlas, MIT"
     }
   ]
 }

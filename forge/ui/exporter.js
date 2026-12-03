@@ -11,7 +11,7 @@ import { frameSize } from '../core/engine.js';
 import { checkRepo, commitFiles } from '../core/github.js';
 
 const GH_KEY = 'sprite-forge.github';
-const NAMES = { idle: 'Idle', walk: 'Walk', attack: 'Attack', hurt: 'Hurt', death: 'Death' };
+const NAMES = { idle: 'Idle', walk: 'Walk', attack: 'Attack', hurt: 'Hurt', death: 'Death', charge: 'Charge' };
 let engineText = '';
 
 export async function loadEngineText() {

@@ -11,8 +11,8 @@ import { animsOf } from '../../forge/core/project.js';
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const json = async (p) => JSON.parse(await readFile(join(repo, 'forge/presets', p), 'utf8'));
 const [id = 'medieval', out = 'sheet.png', sc = '4', fac] = process.argv.slice(2);
-let pack = await json(`packs/${id}.json`);
-if (pack.extends) pack = mergePack(await json(`packs/${pack.extends}.json`), pack);
+const loadPack = async (pid) => { const pk = await json(`packs/${pid}.json`); return pk.extends ? mergePack(await loadPack(pk.extends), pk) : pk; };
+const pack = await loadPack(id);
 const p = projectFromPack(pack, await json(`templates/${pack.template}.json`));
 if (fac) { const pal = await json('palettes.json'); applyFaction(p, pal.roles, pal.factions.find((f) => f.id === fac)); }
 const S = Number(sc);

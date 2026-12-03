@@ -1,5 +1,14 @@
 # Changelog
 
+## Sprite Forge: First and Second World War armies
+
+What you can try (Packs, or the Build start card):
+- **Fourteen armies of five soldiers.** WW1: Britain, France, USA, Germany, Russia, Italy, Austria-Hungary. WW2: Britain, France, USA, Germany, Soviet Union, Italy, Japan. Each has a rifleman, a support gunner (machine gun or submachine gun), an officer with a pistol, a grenadier and a specialist (sniper, flamethrower or anti-tank rocket).
+- **Firearms that fire**: rifles aim, flash and smoke and work the bolt; machine guns and submachine guns fire bursts; pistols, grenades thrown in an arc that burst, rockets with backblast and a smoke trail, and a flamethrower stream.
+- **A bayonet charge** for riflemen, as a second attack (a Charge tab and preview in the Forge, chargeHref in the export).
+- **The Modern infantry library** (36 parts): historical helmets and caps (Brodie, Adrian, Stahlhelm, M1-style, domed with star, Japanese-style, Italian, spiked leather helmet, peaked cap, kepi, side cap, soft cap, neck-flap cap), tunics, webbing, officer's cross belt, field shirts, greatcoats, puttees, jackboots, gaiters, knapsacks, a rolled greatcoat, a slung rifle, flamethrower tanks and ten weapons. Every army can be rebuilt part by part in Build.
+- German troops wear plain field grey: no swastikas, SS runes or other extremist insignia.
+
 ## Sprite Forge: Witcher monsters, mixed sizes and a death animation
 
 What you can try (Packs, then Monsters):

@@ -1,0 +1,184 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "ww1-france",
+  "title": "WW1 France",
+  "template": "human-infantry",
+  "extends": "modern",
+  "text": "French infantry in horizon blue: Adrian helmets, greatcoats and the kepi.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas) from historical uniform and weapon shapes",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#3f4372",
+    "6": "#576797",
+    "7": "#7b93b0",
+    "8": "#a3b9c5",
+    "9": "#c9d9dc",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#383c5f",
+    "$": "#515d84",
+    "%": "#6f86a3",
+    "&": "#96adb9",
+    "*": "#bccdd1",
+    "+": "#37394f",
+    "=": "#515872",
+    "?": "#6c7d94",
+    "@": "#91a2ad",
+    "^": "#b4c3c6",
+    "~": "#110908",
+    "a": "#271a14",
+    "b": "#4e3c2a",
+    "c": "#746542",
+    "d": "#988e5b",
+    "e": "#7a391b",
+    "f": "#a86b2b",
+    "g": "#c9a447",
+    "h": "#d3c47a",
+    "i": "#e0d7ab",
+    "U": "#4d5155",
+    "u": "#33363a",
+    "J": "#7a5232",
+    "j": "#56381f",
+    "S": "rgba(196,194,184,0.8)",
+    "O": "#ff8a2a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#7b93b0","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#6f86a3","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#6c7d94","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#4e3c2a","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#c9a447","letters":"efghi"}
+  },
+  "units": {
+    "rifleman": {
+      "name": "Poilu",
+      "parts": [
+        "shadow",
+        "back-knapsack",
+        "legs-puttees",
+        "body-greatcoat",
+        "head-beard",
+        "helm-adrian",
+        "weapon-rifle"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "gunner": {
+      "name": "Machine gunner",
+      "parts": [
+        "shadow",
+        "legs-puttees",
+        "body-tunic",
+        "head-moustache",
+        "helm-adrian",
+        "weapon-lmg"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "officer": {
+      "name": "Officer",
+      "parts": [
+        "shadow",
+        "legs-boots",
+        "body-officer",
+        "head-moustache",
+        "hair-short",
+        "cap-kepi",
+        "weapon-pistol"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "grenadier": {
+      "name": "Grenadier",
+      "parts": [
+        "shadow",
+        "back-rifle",
+        "legs-puttees",
+        "body-webbing",
+        "head-stubble",
+        "helm-adrian",
+        "weapon-grenade"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "specialist": {
+      "name": "Flamethrower",
+      "parts": [
+        "shadow",
+        "back-tanks",
+        "legs-puttees",
+        "body-tunic",
+        "head-plain",
+        "helm-adrian",
+        "weapon-flamer"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+

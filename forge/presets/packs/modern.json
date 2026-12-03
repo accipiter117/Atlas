@@ -1,0 +1,1162 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "modern",
+  "title": "Modern infantry",
+  "template": "human-infantry",
+  "extends": "medieval",
+  "inherit": [
+    "shadow",
+    "head",
+    "hair",
+    "legs"
+  ],
+  "text": "World war infantry parts: helmets and caps, tunics, greatcoats and webbing, puttees and jackboots, knapsacks, rifles, machine guns, submachine guns, pistols, grenades, rocket launchers and flamethrowers.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas) from historical uniform and weapon shapes",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#520e26",
+    "6": "#821a2b",
+    "7": "#b0302a",
+    "8": "#cd6a4a",
+    "9": "#d6a57e",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#b75831",
+    "$": "#cd9158",
+    "%": "#d8c08a",
+    "&": "#e5deba",
+    "*": "#f5f3e7",
+    "+": "#5a5c71",
+    "=": "#777e91",
+    "?": "#9aa2ac",
+    "@": "#bcc3c7",
+    "^": "#dee2e3",
+    "~": "#240d0c",
+    "a": "#502a1d",
+    "b": "#7a5230",
+    "c": "#a28245",
+    "d": "#baad6a",
+    "e": "#98370e",
+    "f": "#ca7119",
+    "g": "#e0b040",
+    "h": "#e4d279",
+    "i": "#ebe1af",
+    "U": "#4d5155",
+    "u": "#33363a",
+    "J": "#7a5232",
+    "j": "#56381f",
+    "S": "rgba(196,194,184,0.8)",
+    "O": "#ff8a2a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#b0302a","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#d8c08a","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#9aa2ac","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#7a5230","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#e0b040","letters":"efghi"}
+  },
+  "flat": "KsWwyqSO",
+  "keep": "swqSO",
+  "build": {
+    "order": [
+      "head",
+      "hair",
+      "helmet",
+      "torso",
+      "legs",
+      "back",
+      "weapon"
+    ],
+    "names": {"torso":"Uniform","weapon":"Weapon","helmet":"Helmet or cap","back":"Kit on the back"},
+    "required": [
+      "head",
+      "torso",
+      "legs",
+      "weapon"
+    ],
+    "settings": {
+      "lid": "1",
+      "ear": {"maxRow":-1,"minX":99},
+      "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+      "strike": {
+        "kind": "sword",
+        "hand": [19,16],
+        "skin": "2",
+        "pennant": false,
+        "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+      }
+    }
+  },
+  "parts": {
+    "helm-brodie": {
+      "name": "Brodie helmet",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -1,
+          "rows": [
+            "...........KKKK.........",
+            "..........K@@??K........",
+            ".........K?????=K.......",
+            "......KKKKKKKKKKKKKK....",
+            ".....K=????????????=K...",
+            "......KKKKKKKKKKKKKK...."
+          ]
+        }
+      }
+    },
+    "helm-adrian": {
+      "name": "Adrian helmet",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -2,
+          "rows": [
+            "............K...........",
+            "...........K@K..........",
+            "..........K?@?K.........",
+            ".........K@????K........",
+            "........K??????=K.......",
+            ".......K????????=K......",
+            ".......K=KKKKKKK=K......",
+            "........K......KKK......"
+          ]
+        }
+      }
+    },
+    "helm-stahlhelm": {
+      "name": "Stahlhelm",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -1,
+          "rows": [
+            "...........KKKKK........",
+            "..........K@@???K.......",
+            ".........K@?????=K......",
+            "........K????????=K.....",
+            ".......K??????????K.....",
+            ".......K?=KKKKKKKKK.....",
+            ".......K==K.............",
+            ".......KKK.............."
+          ]
+        }
+      }
+    },
+    "helm-m1": {
+      "name": "Round helmet (M1)",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -1,
+          "rows": [
+            "..........KKKKK.........",
+            ".........K@@???K........",
+            "........K@?????=K.......",
+            ".......K????????=K......",
+            ".......K????????=K......",
+            ".......KKKKKKKKKKKK.....",
+            ".......K.........K......"
+          ]
+        }
+      }
+    },
+    "helm-ssh40": {
+      "name": "Domed helmet with star",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -2,
+          "rows": [
+            "..........KKKKK.........",
+            ".........K@@???K........",
+            "........K@?????=K.......",
+            ".......K??????g==K......",
+            ".......K????????=K......",
+            ".......K=???????=K......",
+            ".......KKKKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "helm-type90": {
+      "name": "Helmet with star (Japanese style)",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -2,
+          "rows": [
+            "..........KKKKK.........",
+            ".........K@@???K........",
+            "........K@?????=K.......",
+            ".......K?????g??=K......",
+            ".......K????????=K......",
+            ".......KKKKKKKKKKKK.....",
+            ".......K%K..............",
+            ".......K%K..............",
+            "........K..............."
+          ]
+        }
+      }
+    },
+    "helm-m33": {
+      "name": "Rounded helmet with peak",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -1,
+          "rows": [
+            "..........KKKKK.........",
+            ".........K@@???K........",
+            "........K@?????=K.......",
+            ".......K????????=K......",
+            ".......K?????????=K.....",
+            ".......K=KKKKKKKKKK.....",
+            "........K.......KK......"
+          ]
+        }
+      }
+    },
+    "helm-pickelhaube": {
+      "name": "Spiked leather helmet",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -4,
+          "rows": [
+            "............K...........",
+            "...........K@K..........",
+            "...........K?K..........",
+            "..........KK?KK.........",
+            ".........KbbbbbK........",
+            "........KbbbgbbbK.......",
+            "........KbbgggbbK.......",
+            "........KabbbbbbbK......",
+            "........KKKKKKKKKKK.....",
+            "................KK......"
+          ]
+        }
+      }
+    },
+    "cap-peaked": {
+      "name": "Peaked cap",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": 0,
+          "rows": [
+            "..........KKKKKK........",
+            ".........K777777K.......",
+            "........K78777777K......",
+            "........KggggggggK......",
+            ".........KKKKKKKKKK.....",
+            "................KKK....."
+          ]
+        }
+      }
+    },
+    "cap-kepi": {
+      "name": "Kepi",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -3,
+          "rows": [
+            "..........KKKKK.........",
+            "..........K%%%%K........",
+            "..........K%%%%K........",
+            ".........K77777K........",
+            ".........K7g777K........",
+            ".........K77777KK.......",
+            "..........KKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "cap-side": {
+      "name": "Side cap",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": 1,
+          "rows": [
+            "...........KKKKK........",
+            "..........K777777K......",
+            ".........K777g777K......",
+            ".........KKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "cap-soft": {
+      "name": "Soft field cap",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": 0,
+          "rows": [
+            "..........KKKKKK........",
+            ".........K777777K.......",
+            "........K77777777K......",
+            "........K6666666KKK.....",
+            "................KK......"
+          ]
+        }
+      }
+    },
+    "cap-neckflap": {
+      "name": "Field cap with neck flaps",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": 0,
+          "rows": [
+            "..........KKKKKK........",
+            ".........K777g77K.......",
+            "........K77777777K......",
+            "........K%666666KKK.....",
+            "........K%%K.....KK.....",
+            "........K%%K............",
+            "........K%K.............",
+            ".........K.............."
+          ]
+        }
+      }
+    },
+    "body-tunic": {
+      "name": "Service tunic",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".........K7gg777K.......",
+            "........K67777777K......",
+            ".......K6666766K77K.....",
+            ".......K66K7h77K77K.....",
+            ".......K66K77766K77K....",
+            "......K12K77h776K622K...",
+            "......K11K777776KK21K...",
+            ".......KKK77h776K.KK....",
+            ".........K777776K.......",
+            ".........KbbgbbbK.......",
+            "........K77777777K......",
+            "........K77777777K......",
+            "........KKKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "body-webbing": {
+      "name": "Tunic with webbing",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".........Kb7g7b7K.......",
+            "........K6b777b77K......",
+            ".......K66b777bK77K.....",
+            ".......K66b777bK77K.....",
+            ".......K66b777b6K77K....",
+            "......K12Kb777b6K622K...",
+            "......K11Kb777b6KK21K...",
+            ".......KKKb777b6K.KK....",
+            ".........Kb777b6K.......",
+            ".........abagabaK.......",
+            "........K77777777K......",
+            "........K77777777K......",
+            "........KKKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "body-officer": {
+      "name": "Officer tunic with cross belt",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".........K7g7gb7K.......",
+            "........K6777b777K......",
+            ".......K6666hb7677K.....",
+            ".......K66K7b77K77K.....",
+            ".......K66K7bh66K77K....",
+            "......K12K7b7776K622K...",
+            "......K11K7b7h76KK21K...",
+            ".......KKKb77776K.KK....",
+            ".........Kb77776K.......",
+            ".........KbbgbbbK.......",
+            "........K77777777K......",
+            "........K77777777K......",
+            "........KKKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "body-blouse": {
+      "name": "Pullover field shirt",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".........K77g777K.......",
+            "........K6777K777K......",
+            ".......K66677h7K77K.....",
+            ".......K66K77K7K77K.....",
+            ".......K66K77766K77K....",
+            "......K12K777776K622K...",
+            "......K11K777776KK21K...",
+            ".......KKK777776K.KK....",
+            ".........K777776K.......",
+            ".........KbbgbbbK.......",
+            "........K77777777K......",
+            "........K77777777K......",
+            "........KKKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "body-greatcoat": {
+      "name": "Greatcoat",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K%%%K.........",
+            ".........K%%g%%%K.......",
+            "........K$%%%%%%%K......",
+            ".......K$$Kh%h%K%%K.....",
+            ".......K$$K%%%%K%%K.....",
+            ".......K$$K%%%$$K%%K....",
+            "......K12K%h%h%$K$22K...",
+            "......K11K%%%%%$KK21K...",
+            ".......KKK%%%%%$K.KK....",
+            ".........K%%%%%$K.......",
+            ".........KbbgbbbK.......",
+            "........K%%%%%%%%K......",
+            "........K%%%$%%%%K......",
+            "........K%%%%%%%$K......",
+            "........K%%%$%%%$K......",
+            ".......K%%%%$%%%%$K.....",
+            ".......KKKKKKKKKKKK....."
+          ]
+        }
+      }
+    },
+    "legs-trousers": {
+      "name": "Trousers and ankle boots",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".........K66K77K........",
+              ".........K66K77K........",
+              ".........K66K77K........",
+              ".........K66K77K........",
+              ".........K~~KaaK........",
+              ".........K~~~KaaaK......",
+              ".........KKKKKKKKK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".........K66K77K........",
+              "........K66K.K77K.......",
+              "........K66K..K77K......",
+              ".......K66K....K77K.....",
+              ".......K~~K....KaaK.....",
+              ".......K~~~K...KaaaK....",
+              ".......KKKKK...KKKKK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".........K77K66K........",
+              "........K77K.K66K.......",
+              "........K77K..K66K......",
+              ".......K77K....K66K.....",
+              ".......KaaK....K~~K.....",
+              ".......KaaaK...K~~~K....",
+              ".......KKKKK...KKKKK...."
+            ]
+          }
+        }
+      }
+    },
+    "legs-puttees": {
+      "name": "Puttees",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".........K66K77K........",
+              ".........K66K66K........",
+              ".........K66K88K........",
+              ".........K66K66K........",
+              ".........K~~KaaK........",
+              ".........K~~~KaaaK......",
+              ".........KKKKKKKKK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".........K66K77K........",
+              "........K66K.K66K.......",
+              "........K66K..K88K......",
+              ".......K66K....K66K.....",
+              ".......K~~K....KaaK.....",
+              ".......K~~~K...KaaaK....",
+              ".......KKKKK...KKKKK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".........K77K66K........",
+              "........K66K.K66K.......",
+              "........K88K..K66K......",
+              ".......K66K....K66K.....",
+              ".......KaaK....K~~K.....",
+              ".......KaaaK...K~~~K....",
+              ".......KKKKK...KKKKK...."
+            ]
+          }
+        }
+      }
+    },
+    "legs-jackboots": {
+      "name": "Jackboots",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".........K66K77K........",
+              ".........K66K77K........",
+              ".........K~~KaaK........",
+              ".........K~~KaaK........",
+              ".........K~~KaaK........",
+              ".........K~~~KaaaK......",
+              ".........KKKKKKKKK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".........K66K77K........",
+              "........K66K.K77K.......",
+              "........K~~K..KaaK......",
+              ".......K~~K....KaaK.....",
+              ".......K~~K....KaaK.....",
+              ".......K~~~K...KaaaK....",
+              ".......KKKKK...KKKKK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".........K77K66K........",
+              "........K77K.K66K.......",
+              "........KaaK..K~~K......",
+              ".......KaaK....K~~K.....",
+              ".......KaaK....K~~K.....",
+              ".......KaaaK...K~~~K....",
+              ".......KKKKK...KKKKK...."
+            ]
+          }
+        }
+      }
+    },
+    "legs-gaiters": {
+      "name": "Canvas gaiters",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".........K66K77K........",
+              ".........K66K77K........",
+              ".........K$$K%%K........",
+              ".........K$$K%%K........",
+              ".........K~~KaaK........",
+              ".........K~~~KaaaK......",
+              ".........KKKKKKKKK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".........K66K77K........",
+              "........K66K.K77K.......",
+              "........K$$K..K%%K......",
+              ".......K$$K....K%%K.....",
+              ".......K~~K....KaaK.....",
+              ".......K~~~K...KaaaK....",
+              ".......KKKKK...KKKKK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".........K77K66K........",
+              "........K77K.K66K.......",
+              "........K%%K..K$$K......",
+              ".......K%%K....K$$K.....",
+              ".......KaaK....K~~K.....",
+              ".......KaaaK...K~~~K....",
+              ".......KKKKK...KKKKK...."
+            ]
+          }
+        }
+      }
+    },
+    "back-knapsack": {
+      "name": "Knapsack and rolled blanket",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 9,
+          "rows": [
+            "....KKKKKKK.............",
+            "...K%%$%%%$K............",
+            "....KKKKKKK.............",
+            "....KbbbbbK.............",
+            "...KbbbbbbK.............",
+            "...KbabbbbK.............",
+            "...KabbbbbK.............",
+            "....KKKKKK.............."
+          ]
+        }
+      }
+    },
+    "back-rifle": {
+      "name": "Rifle slung on the back",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 4,
+          "rows": [
+            "....K...................",
+            "....UK..................",
+            "....KUK.................",
+            ".....KUK................",
+            "......KJK...............",
+            ".......KJK..............",
+            "........KJK.............",
+            ".........KJJK...........",
+            "..........KJK...........",
+            "...........K............"
+          ]
+        }
+      }
+    },
+    "back-roll": {
+      "name": "Rolled greatcoat over the shoulder",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 9,
+          "rows": [
+            "........KKKKK...........",
+            ".......K%%%%$K..........",
+            "......K%$KKK%$K.........",
+            ".....K%$K...K%K.........",
+            ".....K%K....K$K.........",
+            ".....K$K.....K..........",
+            "......K................."
+          ]
+        }
+      }
+    },
+    "back-tanks": {
+      "name": "Flamethrower tanks",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 10,
+          "rows": [
+            "...KKK.KKK..............",
+            "..K?@?K?@?K.............",
+            "..K???K???K.............",
+            "..K??=K??=K.............",
+            "..K??=K??=K.............",
+            "..K??=K??=K.............",
+            "..K===K===K.............",
+            "...KKK.KKK..............",
+            "....KuuuK..............."
+          ]
+        }
+      }
+    },
+    "weapon-rifle": {
+      "name": "Bolt-action rifle",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 2,
+          "rows": [
+            "...................K....",
+            "..................KUK...",
+            "..................KUK...",
+            "..................KUK...",
+            "..................KUK...",
+            "..................KUK...",
+            "..................KUK...",
+            "..................KJK...",
+            "..................KJK...",
+            "..................KJK...",
+            "..................KJK...",
+            "..................KJK...",
+            "..................KJK...",
+            "..................KJK...",
+            "..................KJJK..",
+            ".................KJJJK..",
+            ".................KJjK...",
+            "..................KK...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "rifle",
+          "colours": {
+            "blade": "U",
+            "edge": "W",
+            "guard": "u",
+            "grip": "u",
+            "shaft": "J",
+            "tip": "U",
+            "point": "W",
+            "pennant": "7",
+            "smoke": "S",
+            "flame": "O",
+            "flame2": "q",
+            "tube": "="
+          },
+          "skin": "2",
+          "gun": {},
+          "anims": {"charge":"bayonet"}
+        },
+        "anims": {"attack":"rifle-fire","charge":"bayonet"}
+      }
+    },
+    "weapon-sniper": {
+      "name": "Scoped rifle",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 1,
+          "rows": [
+            "...................K....",
+            "..................KUK...",
+            "..................KUK...",
+            "..................KUK...",
+            "..................KUK...",
+            "..................KUK...",
+            ".................KUUK...",
+            ".................KUUK...",
+            "..................KJK...",
+            "..................KJK...",
+            "..................KJK...",
+            "..................KJK...",
+            "..................KJK...",
+            "..................KJK...",
+            "..................KJK...",
+            "..................KJJK..",
+            ".................KJJJK..",
+            ".................KJjK...",
+            "..................KK...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "rifle",
+          "colours": {
+            "blade": "U",
+            "edge": "W",
+            "guard": "u",
+            "grip": "u",
+            "shaft": "J",
+            "tip": "U",
+            "point": "W",
+            "pennant": "7",
+            "smoke": "S",
+            "flame": "O",
+            "flame2": "q",
+            "tube": "="
+          },
+          "skin": "2",
+          "gun": {"scope":true,"len":14}
+        },
+        "anims": {"attack":"sniper-fire"}
+      }
+    },
+    "weapon-lmg": {
+      "name": "Light machine gun",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 14,
+          "rows": [
+            "................KKK.....",
+            "...........KKKKKKUUKKKKK",
+            "..........KJJJJKUUUUUUUU",
+            "..........KJjKKUUUKKKKKK",
+            "...........KK.KUK..K.K..",
+            "..............KK...K.K.."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "lmg",
+          "colours": {
+            "blade": "U",
+            "edge": "W",
+            "guard": "u",
+            "grip": "u",
+            "shaft": "J",
+            "tip": "U",
+            "point": "W",
+            "pennant": "7",
+            "smoke": "S",
+            "flame": "O",
+            "flame2": "q",
+            "tube": "="
+          },
+          "skin": "2",
+          "gun": {}
+        },
+        "anims": {"attack":"lmg-burst"}
+      }
+    },
+    "weapon-smg": {
+      "name": "Submachine gun",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 12,
+          "rows": [
+            "....................KK..",
+            "..............KKKKKKUK..",
+            ".............KJJKUUUUK..",
+            ".............KJKKUKKK...",
+            "..............K..KUK....",
+            ".................KUK....",
+            "..................K....."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "smg",
+          "colours": {
+            "blade": "U",
+            "edge": "W",
+            "guard": "u",
+            "grip": "u",
+            "shaft": "J",
+            "tip": "U",
+            "point": "W",
+            "pennant": "7",
+            "smoke": "S",
+            "flame": "O",
+            "flame2": "q",
+            "tube": "="
+          },
+          "skin": "2",
+          "gun": {}
+        },
+        "anims": {"attack":"smg-burst"}
+      }
+    },
+    "weapon-smg-drum": {
+      "name": "Submachine gun with drum",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 12,
+          "rows": [
+            "....................KK..",
+            "..............KKKKKKUK..",
+            ".............KJJKUUUUK..",
+            ".............KJKKUUKK...",
+            "..............K.KUUUK...",
+            "................KUUUK...",
+            ".................KKK...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "smg",
+          "colours": {
+            "blade": "U",
+            "edge": "W",
+            "guard": "u",
+            "grip": "u",
+            "shaft": "J",
+            "tip": "U",
+            "point": "W",
+            "pennant": "7",
+            "smoke": "S",
+            "flame": "O",
+            "flame2": "q",
+            "tube": "="
+          },
+          "skin": "2",
+          "gun": {"mag":"drum"}
+        },
+        "anims": {"attack":"smg-burst"}
+      }
+    },
+    "weapon-pistol": {
+      "name": "Pistol",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 17,
+          "rows": [
+            "..................KKK...",
+            "..................KUUK..",
+            "...................KUK..",
+            "...................KuK..",
+            "....................K..."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "pistol",
+          "colours": {
+            "blade": "U",
+            "edge": "W",
+            "guard": "u",
+            "grip": "u",
+            "shaft": "J",
+            "tip": "U",
+            "point": "W",
+            "pennant": "7",
+            "smoke": "S",
+            "flame": "O",
+            "flame2": "q",
+            "tube": "="
+          },
+          "skin": "2",
+          "gun": {}
+        },
+        "anims": {"attack":"pistol-fire"}
+      }
+    },
+    "weapon-grenade": {
+      "name": "Hand grenade",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 16,
+          "rows": [
+            "...................KK...",
+            "..................KUUK..",
+            "..................KUuK..",
+            "...................KK..."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "grenade",
+          "colours": {
+            "blade": "U",
+            "edge": "W",
+            "guard": "u",
+            "grip": "u",
+            "shaft": "J",
+            "tip": "U",
+            "point": "W",
+            "pennant": "7",
+            "smoke": "S",
+            "flame": "O",
+            "flame2": "q",
+            "tube": "="
+          },
+          "skin": "2",
+          "gun": {}
+        },
+        "anims": {"attack":"grenade-throw"}
+      }
+    },
+    "weapon-stickgrenade": {
+      "name": "Stick grenade",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 13,
+          "rows": [
+            "...................KK...",
+            "..................KUUK..",
+            "..................KUuK..",
+            "...................KJK..",
+            "...................KJK..",
+            "...................KJK..",
+            "....................K..."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "grenade",
+          "colours": {
+            "blade": "U",
+            "edge": "W",
+            "guard": "u",
+            "grip": "u",
+            "shaft": "J",
+            "tip": "U",
+            "point": "W",
+            "pennant": "7",
+            "smoke": "S",
+            "flame": "O",
+            "flame2": "q",
+            "tube": "="
+          },
+          "skin": "2",
+          "gun": {"stick":true}
+        },
+        "anims": {"attack":"grenade-throw"}
+      }
+    },
+    "weapon-rocket": {
+      "name": "Anti-tank rocket launcher",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 10,
+          "rows": [
+            "......KKKKKKKKKKKKKKKKKK",
+            "......K=================",
+            "......K=================",
+            "......KKKKKKKKKuKKKKKKKK",
+            "...............KuK......",
+            "................K......."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "rocket",
+          "colours": {
+            "blade": "U",
+            "edge": "W",
+            "guard": "u",
+            "grip": "u",
+            "shaft": "J",
+            "tip": "U",
+            "point": "W",
+            "pennant": "7",
+            "smoke": "S",
+            "flame": "O",
+            "flame2": "q",
+            "tube": "="
+          },
+          "skin": "2",
+          "gun": {}
+        },
+        "anims": {"attack":"rocket-fire"}
+      }
+    },
+    "weapon-flamer": {
+      "name": "Flamethrower",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 15,
+          "rows": [
+            "......................K.",
+            "............KK.KKKKKKKUK",
+            "............KuKUUUUUUUUK",
+            ".............KuKKKKKKKUK",
+            "..............KuK....K..",
+            "...............KK......."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "flamer",
+          "colours": {
+            "blade": "U",
+            "edge": "W",
+            "guard": "u",
+            "grip": "u",
+            "shaft": "J",
+            "tip": "U",
+            "point": "W",
+            "pennant": "7",
+            "smoke": "S",
+            "flame": "O",
+            "flame2": "q",
+            "tube": "="
+          },
+          "skin": "2",
+          "gun": {}
+        },
+        "anims": {"attack":"flame"}
+      }
+    }
+  },
+  "units": {
+    "rifleman": {
+      "name": "Rifleman",
+      "parts": [
+        "shadow",
+        "back-knapsack",
+        "legs-puttees",
+        "body-webbing",
+        "head-plain",
+        "helm-brodie",
+        "weapon-rifle"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+

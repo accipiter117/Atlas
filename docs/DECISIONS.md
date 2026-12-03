@@ -850,3 +850,11 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Death falls are made from each monster's own drawing**: a lean (a shear) then the body turned onto its back and flattened, with the arm and wings folded under so it lies low; wide, squat bodies flip belly up instead of standing on end. Falls slide right when needed so no frame crosses the margin.
 - **The monsters are original designs from folklore ideas**, not copies of any book, game or artwork; murky palettes with one bright accent each (yellow eyes, blue drips, the mud burst, red eyes and spark).
 - **The fleder is on the heavy template** (upright crouch with tall folded wings), which keeps a distinct winged silhouette next to the four-legged-looking nekker.
+
+## Sprite Forge: world war armies (Dec 2026)
+- **Firearms are strike kinds in the engine** (rifle, lmg, smg, pistol, rocket, flamer, grenade), each a default build that a unit's strike.gun can change (length, scope, drum magazine, stick grenade). Pose fields drive the effects: fire (muzzle flash), smoke, shot (a rocket in flight), backblast, flame (a stream that widens and flickers), fly, lift and boom (a grenade's arc and burst), bayonet. Old kinds draw exactly as before.
+- **Charge is a second optional animation** beside death (EXTRA_ANIMS). The rifle part grants it, so swapping a rifleman's rifle for another weapon removes it; the export adds chargeHref, CHARGE_MS and CHARGE_LEN only when a set has one.
+- **Guns keep their own colours** (gunmetal and walnut letters outside the roles), because the metal role paints helmets per nation.
+- **Modern infantry extends medieval but inherits only faces, hair, legs and the shadow** (pack.inherit), so a rifle army's Build screen does not offer swords and bows.
+- **Historical accuracy over decoration**: uniform colours, helmet shapes and weapon types follow each army; German troops get plain field grey with no swastikas, SS runes or other extremist insignia; Soviet and Japanese stars and Italian collar stars are kept as national symbols.
+- **Reach was trimmed** (the bayonet lunge and the rocket's last flight frame) until no soldier in any army crosses the frame in any animation; a test checks all seventy.

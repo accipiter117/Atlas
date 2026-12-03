@@ -1,0 +1,182 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "ww2-japan",
+  "title": "WW2 Japan",
+  "template": "human-infantry",
+  "extends": "modern",
+  "text": "Imperial Japanese infantry in khaki with star helmets, neck-flap field caps and puttees.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas) from historical uniform and weapon shapes",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#3d291e",
+    "6": "#644f34",
+    "7": "#8a7b4c",
+    "8": "#a99e6a",
+    "9": "#bdb693",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#2d1e17",
+    "$": "#54422d",
+    "%": "#7a6c44",
+    "&": "#9e935d",
+    "*": "#b4ac85",
+    "+": "#1d2114",
+    "=": "#42462d",
+    "?": "#6a6846",
+    "@": "#8d8560",
+    "^": "#a7a183",
+    "~": "#110908",
+    "a": "#33211a",
+    "b": "#5a4430",
+    "c": "#7f6d48",
+    "d": "#a29762",
+    "e": "#7f3a0f",
+    "f": "#b0721b",
+    "g": "#d8b430",
+    "h": "#ddc969",
+    "i": "#e5d99e",
+    "U": "#4d5155",
+    "u": "#33363a",
+    "J": "#7a5232",
+    "j": "#56381f",
+    "S": "rgba(196,194,184,0.8)",
+    "O": "#ff8a2a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#8a7b4c","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#7a6c44","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#6a6846","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#5a4430","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#d8b430","letters":"efghi"}
+  },
+  "units": {
+    "rifleman": {
+      "name": "Rifleman",
+      "parts": [
+        "shadow",
+        "back-knapsack",
+        "legs-puttees",
+        "body-webbing",
+        "head-plain",
+        "helm-type90",
+        "weapon-rifle"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "gunner": {
+      "name": "Machine gunner",
+      "parts": [
+        "shadow",
+        "legs-puttees",
+        "body-webbing",
+        "head-stubble",
+        "helm-type90",
+        "weapon-lmg"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "officer": {
+      "name": "Officer",
+      "parts": [
+        "shadow",
+        "legs-boots",
+        "body-officer",
+        "head-moustache",
+        "cap-neckflap",
+        "weapon-pistol"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "grenadier": {
+      "name": "Grenadier",
+      "parts": [
+        "shadow",
+        "back-rifle",
+        "legs-puttees",
+        "body-webbing",
+        "head-young",
+        "cap-neckflap",
+        "weapon-grenade"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "specialist": {
+      "name": "Sniper",
+      "parts": [
+        "shadow",
+        "legs-puttees",
+        "body-tunic",
+        "head-scar",
+        "cap-neckflap",
+        "weapon-sniper"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+

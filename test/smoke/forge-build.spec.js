@@ -123,3 +123,30 @@ test('Sprite Forge: the Monsters pack opens, mixes sizes, and shows a death anim
   await page.screenshot({ path: `test-results/forge-monsters-${info.project.name}.png` });
   expect(errors).toEqual([]);
 });
+
+test('Sprite Forge: a world war army opens in Build, swaps a weapon, and the rifleman has a bayonet charge', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop-1366', 'the laptop layout');
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto('/forge/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.locator('.build .slot-tab').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Packs' }).click();
+  await page.locator('[data-pack="ww2-usa"] button').click();
+  await page.getByRole('dialog', { name: 'Open WW2 USA' }).getByRole('button', { name: 'Open', exact: true }).click();
+  await expect(page.locator('.units .unit')).toHaveCount(5);
+  await expect(page.getByRole('tab', { name: 'Build' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('.build h2')).toContainText('Rifleman');
+  await expect(page.locator('.pv', { hasText: 'Charge' }).first()).toBeVisible();
+  // Weapons: every firearm in the library, shown on this soldier.
+  await page.locator('[data-slot="weapon"]').click();
+  await expect(page.locator('.part-grid .part')).toHaveCount(10);
+  await page.evaluate(() => { const t = document.getElementById('toast'); if (t) { t.style.transition = 'none'; t.className = ''; } });
+  await page.screenshot({ path: `test-results/forge-ww2-usa-${info.project.name}.png` });
+  // Swap to the submachine gun: the attack becomes a burst and the bayonet charge goes.
+  await page.locator('[data-part="weapon-smg"]').click();
+  await expect(page.locator('.pv', { hasText: 'Charge' })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

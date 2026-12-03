@@ -1,0 +1,183 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "ww1-austria",
+  "title": "WW1 Austria-Hungary",
+  "template": "human-infantry",
+  "extends": "modern",
+  "text": "Austro-Hungarian infantry in pike grey: Stahlhelm, kepi for officers, puttees.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas) from historical uniform and weapon shapes",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#494d49",
+    "6": "#676c67",
+    "7": "#868b86",
+    "8": "#a5a9a5",
+    "9": "#c5c7c5",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#3e413e",
+    "$": "#5c605c",
+    "%": "#7a7f7a",
+    "&": "#999d99",
+    "*": "#b9bbb9",
+    "+": "#313330",
+    "=": "#50534e",
+    "?": "#6e726c",
+    "@": "#8d908b",
+    "^": "#acaeaa",
+    "~": "#110909",
+    "a": "#18100d",
+    "b": "#3e3024",
+    "c": "#63563c",
+    "d": "#877f56",
+    "e": "#894018",
+    "f": "#b87727",
+    "g": "#d2b04a",
+    "h": "#dacb7f",
+    "i": "#e5ddb1",
+    "U": "#4d5155",
+    "u": "#33363a",
+    "J": "#7a5232",
+    "j": "#56381f",
+    "S": "rgba(196,194,184,0.8)",
+    "O": "#ff8a2a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#868b86","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#7a7f7a","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#6e726c","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#3e3024","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#d2b04a","letters":"efghi"}
+  },
+  "units": {
+    "rifleman": {
+      "name": "Rifleman",
+      "parts": [
+        "shadow",
+        "back-knapsack",
+        "legs-puttees",
+        "body-webbing",
+        "head-moustache",
+        "helm-stahlhelm",
+        "weapon-rifle"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "gunner": {
+      "name": "Machine gunner",
+      "parts": [
+        "shadow",
+        "legs-puttees",
+        "body-tunic",
+        "head-beard",
+        "helm-stahlhelm",
+        "weapon-lmg"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "officer": {
+      "name": "Officer",
+      "parts": [
+        "shadow",
+        "legs-boots",
+        "body-officer",
+        "head-moustache",
+        "hair-short",
+        "cap-kepi",
+        "weapon-pistol"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "grenadier": {
+      "name": "Grenadier",
+      "parts": [
+        "shadow",
+        "back-rifle",
+        "legs-puttees",
+        "body-webbing",
+        "head-stubble",
+        "helm-stahlhelm",
+        "weapon-stickgrenade"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "specialist": {
+      "name": "Sniper",
+      "parts": [
+        "shadow",
+        "legs-puttees",
+        "body-tunic",
+        "head-scar",
+        "cap-kepi",
+        "weapon-sniper"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+

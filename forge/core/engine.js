@@ -156,6 +156,84 @@ function javelin(c, hx, hy, deg, st, col) {
   if (st.fly) { arrow(c, jx, jy, deg, -4, 11, { ...col, edge: col.shaft }); return; }
   spear(c, jx, jy, deg, false, col, 6, 4);
 }
+// Firearms: a gun along the aim (u forward, v across), stock behind the hand, barrel ahead.
+// Each kind has a default build; the unit's strike.gun can change it (length, scope, drum and so on).
+const GUNS = {
+  rifle: { back: 4, wood: 6, len: 13, support: 5 },
+  lmg: { back: 4, wood: 4, len: 13, support: 4, mag: 'top', bipod: true, thick: true },
+  smg: { back: 3, wood: 2, len: 8, support: 3, mag: 'below' },
+  pistol: { back: 0, wood: 1, len: 3, support: 0, grip: true },
+  rocket: { back: 6, wood: 0, len: 9, support: 3, tube: true },
+  flamer: { back: 2, wood: 2, len: 8, support: 3, nozzle: true },
+};
+function gun(c, hx, hy, deg, st, s, col) {
+  const g = { ...GUNS[s.kind], ...(s.gun || {}) };
+  const P = (u, v) => aim(hx, hy, deg, u, v);
+  const body = [];
+  if (g.tube) {
+    for (let u = -g.back; u <= g.len; u++) body.push([P(u, 0), col.tube || col.blade], [P(u, -1), col.tube || col.blade]);
+  } else {
+    for (let u = -g.back; u <= g.len; u++) body.push([P(u, 0), u <= g.wood ? col.shaft : col.blade]);
+    for (let u = -g.back; u < 0; u++) body.push([P(u, 1), col.shaft]); // the butt is two pixels deep
+    if (g.thick) for (let u = 0; u <= g.wood + 3; u++) body.push([P(u, -1), col.blade]);
+    if (g.grip) body.push([P(0, 1), col.grip], [P(0, 2), col.grip]);
+    if (g.mag === 'below') body.push([P(3, 1), col.blade], [P(3, 2), col.blade], [P(4, 1), col.blade]);
+    if (g.mag === 'top') body.push([P(2, -2), col.blade], [P(3, -2), col.blade], [P(3, -3), col.blade]);
+    if (g.mag === 'drum') for (const [u, v] of [[2, 1], [3, 1], [2, 2], [3, 2]]) body.push([P(u, v), col.blade]);
+    if (g.mag === 'side') body.push([P(3, -1), col.blade], [P(3, -2), col.blade]);
+    if (g.scope) for (let u = 0; u <= 4; u++) body.push([P(u, -1), col.blade]);
+    if (g.bipod) body.push([P(g.len - 2, 1), col.blade], [P(g.len - 1, 2), col.blade]);
+    if (g.nozzle) body.push([P(g.len, -1), col.blade], [P(g.len, 1), col.blade]);
+    if (g.bayonet || st.bayonet) for (let u = g.len + 1; u <= g.len + 4; u++) body.push([P(u, 0), u === g.len + 4 ? col.edge : col.blade]);
+  }
+  for (const [[x, y]] of body) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(c, x + dx, y + dy, c.outline, true);
+  for (const [[x, y], ch] of body) put(c, x, y, ch);
+  if (g.support) { const [x, y] = P(g.support, 1); put(c, x, y, c.skin); }
+  const tip = g.len + (g.bayonet || st.bayonet ? 4 : 0);
+  // Muzzle flash, then smoke drifting up and forward.
+  if (st.fire) {
+    const [mx, my] = P(g.len + 2, 0);
+    const big = st.fire > 1;
+    for (const [u, v, ch] of [[0, 0, 'y'], [1, 0, 'y'], [2, 0, 'q'], [0, -1, 'q'], [0, 1, 'q'], ...(big ? [[3, 0, 'q'], [1, -1, 'q'], [1, 1, 'q'], [-1, -1, 'y'], [-1, 1, 'y']] : [])]) {
+      const [x, y] = aim(mx, my, deg, u, v); put(c, x, y, ch);
+    }
+  }
+  if (st.smoke) {
+    const k = st.smoke; const [mx, my] = P(g.len + 2, 0);
+    for (const [dx, dy] of [[k, -k], [k + 1, -k], [k, -k - 1], [k + 2, -k - 1], [k - 1, -k + 1]]) put(c, mx + dx, my + dy, col.smoke || 'w', true);
+  }
+  // A rocket in flight with a smoke trail; the backblast behind the tube.
+  if (st.shot) {
+    for (let u = 0; u < 3; u++) { const [x, y] = P(g.len + st.shot + u, 0); put(c, x, y, u === 2 ? col.edge : col.blade); }
+    for (let u = 1; u <= 3; u++) { const [x, y] = P(g.len + st.shot - u, u % 2 ? -1 : 0); put(c, x, y, u === 1 ? 'y' : col.smoke || 'w', true); }
+  }
+  if (st.backblast) for (const [u, v, ch] of [[-g.back - 1, 0, 'y'], [-g.back - 2, 0, 'q'], [-g.back - 2, -1, col.smoke || 'w'], [-g.back - 3, 1, col.smoke || 'w'], [-g.back - 4, 0, col.smoke || 'w'], [-g.back - 3, -2, col.smoke || 'w']]) { const [x, y] = P(u, v); put(c, x, y, ch); }
+  // A flamethrower's stream: flickering fire along the aim, widening as it goes.
+  if (st.flame) {
+    for (let u = 1; u <= st.flame; u++) {
+      const spread = Math.floor(u / 5);
+      for (let v = -spread; v <= spread; v++) {
+        if ((u + v + (st.flicker || 0)) % 3 === 0 && Math.abs(v) === spread && spread) continue;
+        const [x, y] = P(g.len + u, v + (u > 6 ? Math.round(Math.sin(u + (st.flicker || 0)) * 0.6) : 0));
+        put(c, x, y, Math.abs(v) === spread && spread ? col.flame2 || 'q' : u % 3 === 0 ? 'y' : col.flame || 'y');
+      }
+    }
+  }
+  return tip;
+}
+// A hand grenade: in the hand, or thrown (fly: distance ahead of the hand, lift: height), then the burst.
+function grenade(c, hx, hy, st, s, col) {
+  const stick = s.gun && s.gun.stick;
+  if (st.boom) {
+    const x0 = hx + st.boom; const y0 = hy + (st.drop || 0);
+    for (const [dx, dy, ch] of [[0, 0, 'y'], [1, 0, 'y'], [-1, 0, 'y'], [0, -1, 'y'], [0, 1, 'q'], [2, -1, 'q'], [-2, -1, 'q'], [1, -2, 'q'], [-1, -2, 'q'], [0, -3, col.smoke || 'w'], [2, -3, col.smoke || 'w'], [-2, -3, col.smoke || 'w'], [3, 0, 'q'], [-3, 0, 'q'], [1, -4, col.smoke || 'w'], [-1, -4, col.smoke || 'w']]) put(c, x0 + dx, y0 + dy, ch);
+    return;
+  }
+  const x = hx + (st.fly || 0); const y = hy - (st.lift || 0) - 1;
+  const pts = stick ? [[x, y, col.blade], [x, y + 1, col.shaft], [x, y + 2, col.shaft]] : [[x, y, col.blade], [x + 1, y, col.blade], [x, y + 1, col.blade], [x + 1, y + 1, col.blade]];
+  for (const [px, py] of pts) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(c, px + dx, py + dy, c.outline, true);
+  for (const [px, py, ch] of pts) put(c, px, py, ch);
+}
 // Swoosh: a faint arc of light pixels along the path the weapon tip just travelled.
 function smearArc(c, hx, hy, from, to, r) {
   for (let d = Math.min(from, to); d <= Math.max(from, to); d += 6) {
@@ -185,6 +263,8 @@ function drawStrike(c, u, pose) {
   else if (s.kind === 'bow') bow(c, hx, hy, st.deg, st, col);
   else if (s.kind === 'crossbow') crossbow(c, hx, hy, st.deg, st, col);
   else if (s.kind === 'javelin') javelin(c, hx, hy, st.deg, st, col);
+  else if (GUNS[s.kind]) gun(c, hx, hy, st.deg, st, s, col);
+  else if (s.kind === 'grenade') grenade(c, hx, hy, st, s, col);
   else sword(c, hx, hy, st.deg, col);
   for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) put(c, hx + dx - 1, hy + dy - 1, dx + dy === 0 ? c.outline : skin);
   put(c, hx, hy, skin);

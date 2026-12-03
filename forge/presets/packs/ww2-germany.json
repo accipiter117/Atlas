@@ -1,0 +1,183 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "ww2-germany",
+  "title": "WW2 Germany",
+  "template": "human-infantry",
+  "extends": "modern",
+  "text": "German infantry in plain field grey (no swastikas or other extremist insignia): Stahlhelm, jackboots, machine gun and rocket launcher.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas) from historical uniform and weapon shapes",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#282c25",
+    "6": "#484d41",
+    "7": "#6a6d5e",
+    "8": "#8c8c7c",
+    "9": "#a8a79d",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#1d201b",
+    "$": "#3d4137",
+    "%": "#5f6254",
+    "&": "#828271",
+    "*": "#9f9d92",
+    "+": "#1d1f1d",
+    "=": "#3c3f3a",
+    "?": "#5a5e58",
+    "@": "#787d76",
+    "^": "#979b95",
+    "~": "#0f0b0b",
+    "a": "#0f0c0b",
+    "b": "#28221e",
+    "c": "#4a4339",
+    "d": "#6c6755",
+    "e": "#707a67",
+    "f": "#929886",
+    "g": "#b2b4a8",
+    "h": "#d0d0c9",
+    "i": "#ececea",
+    "U": "#4d5155",
+    "u": "#33363a",
+    "J": "#7a5232",
+    "j": "#56381f",
+    "S": "rgba(196,194,184,0.8)",
+    "O": "#ff8a2a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#6a6d5e","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#5f6254","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#5a5e58","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#28221e","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#b2b4a8","letters":"efghi"}
+  },
+  "units": {
+    "rifleman": {
+      "name": "Rifleman",
+      "parts": [
+        "shadow",
+        "back-knapsack",
+        "legs-jackboots",
+        "body-webbing",
+        "head-plain",
+        "helm-stahlhelm",
+        "weapon-rifle"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "gunner": {
+      "name": "Machine gunner",
+      "parts": [
+        "shadow",
+        "legs-jackboots",
+        "body-webbing",
+        "head-stubble",
+        "helm-stahlhelm",
+        "weapon-lmg"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "officer": {
+      "name": "Officer",
+      "parts": [
+        "shadow",
+        "legs-jackboots",
+        "body-officer",
+        "head-scar",
+        "hair-short",
+        "cap-peaked",
+        "weapon-pistol"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "grenadier": {
+      "name": "Grenadier",
+      "parts": [
+        "shadow",
+        "back-rifle",
+        "legs-jackboots",
+        "body-webbing",
+        "head-moustache",
+        "helm-stahlhelm",
+        "weapon-stickgrenade"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "specialist": {
+      "name": "Anti-tank gunner",
+      "parts": [
+        "shadow",
+        "legs-jackboots",
+        "body-webbing",
+        "head-young",
+        "helm-stahlhelm",
+        "weapon-rocket"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+

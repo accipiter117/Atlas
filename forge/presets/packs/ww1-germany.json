@@ -1,0 +1,183 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "ww1-germany",
+  "title": "WW1 Germany",
+  "template": "human-infantry",
+  "extends": "modern",
+  "text": "Imperial German infantry in field grey: the Stahlhelm, the spiked helmet for officers, jackboots.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas) from historical uniform and weapon shapes",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#333830",
+    "6": "#53594d",
+    "7": "#75796a",
+    "8": "#969789",
+    "9": "#b3b2aa",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#292d27",
+    "$": "#494e43",
+    "%": "#6b6e60",
+    "&": "#8d8d7e",
+    "*": "#a9a89f",
+    "+": "#262a24",
+    "=": "#454a41",
+    "?": "#666a5e",
+    "@": "#88897c",
+    "^": "#a6a59c",
+    "~": "#0f0a0a",
+    "a": "#0f0b0a",
+    "b": "#2e2620",
+    "c": "#51493a",
+    "d": "#736e55",
+    "e": "#490c20",
+    "f": "#7a1925",
+    "g": "#a83228",
+    "h": "#cb6842",
+    "i": "#d4a377",
+    "U": "#4d5155",
+    "u": "#33363a",
+    "J": "#7a5232",
+    "j": "#56381f",
+    "S": "rgba(196,194,184,0.8)",
+    "O": "#ff8a2a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#75796a","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#6b6e60","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#666a5e","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#2e2620","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#a83228","letters":"efghi"}
+  },
+  "units": {
+    "rifleman": {
+      "name": "Rifleman",
+      "parts": [
+        "shadow",
+        "back-knapsack",
+        "legs-jackboots",
+        "body-webbing",
+        "head-moustache",
+        "helm-stahlhelm",
+        "weapon-rifle"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "gunner": {
+      "name": "Machine gunner",
+      "parts": [
+        "shadow",
+        "legs-jackboots",
+        "body-tunic",
+        "head-stubble",
+        "helm-stahlhelm",
+        "weapon-lmg"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "officer": {
+      "name": "Officer",
+      "parts": [
+        "shadow",
+        "legs-jackboots",
+        "body-officer",
+        "head-moustache",
+        "helm-pickelhaube",
+        "weapon-pistol"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "grenadier": {
+      "name": "Stormtrooper",
+      "parts": [
+        "shadow",
+        "back-rifle",
+        "legs-jackboots",
+        "body-webbing",
+        "head-scar",
+        "helm-stahlhelm",
+        "weapon-stickgrenade"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "specialist": {
+      "name": "Flamethrower",
+      "parts": [
+        "shadow",
+        "back-tanks",
+        "legs-jackboots",
+        "body-tunic",
+        "head-plain",
+        "helm-stahlhelm",
+        "weapon-flamer"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+

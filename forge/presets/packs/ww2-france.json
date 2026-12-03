@@ -1,0 +1,183 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "ww2-france",
+  "title": "WW2 France",
+  "template": "human-infantry",
+  "extends": "modern",
+  "text": "French infantry of 1940 in khaki with Adrian helmets and puttees.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas) from historical uniform and weapon shapes",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#34261f",
+    "6": "#594a37",
+    "7": "#7d7250",
+    "8": "#9e966c",
+    "9": "#b5af93",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#423128",
+    "$": "#665540",
+    "%": "#8a7e5a",
+    "&": "#a69f7b",
+    "*": "#bdb9a1",
+    "+": "#1c1f15",
+    "=": "#40432e",
+    "?": "#666448",
+    "@": "#888263",
+    "^": "#a49f85",
+    "~": "#110908",
+    "a": "#33211a",
+    "b": "#5a4430",
+    "c": "#7f6d48",
+    "d": "#a29762",
+    "e": "#7a391b",
+    "f": "#a86b2b",
+    "g": "#c9a447",
+    "h": "#d3c47a",
+    "i": "#e0d7ab",
+    "U": "#4d5155",
+    "u": "#33363a",
+    "J": "#7a5232",
+    "j": "#56381f",
+    "S": "rgba(196,194,184,0.8)",
+    "O": "#ff8a2a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#7d7250","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#8a7e5a","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#666448","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#5a4430","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#c9a447","letters":"efghi"}
+  },
+  "units": {
+    "rifleman": {
+      "name": "Rifleman",
+      "parts": [
+        "shadow",
+        "back-knapsack",
+        "legs-puttees",
+        "body-greatcoat",
+        "head-moustache",
+        "helm-adrian",
+        "weapon-rifle"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "gunner": {
+      "name": "Machine gunner",
+      "parts": [
+        "shadow",
+        "legs-puttees",
+        "body-webbing",
+        "head-stubble",
+        "helm-adrian",
+        "weapon-lmg"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "officer": {
+      "name": "Officer",
+      "parts": [
+        "shadow",
+        "legs-boots",
+        "body-officer",
+        "head-plain",
+        "hair-short",
+        "cap-kepi",
+        "weapon-pistol"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "grenadier": {
+      "name": "Grenadier",
+      "parts": [
+        "shadow",
+        "back-rifle",
+        "legs-puttees",
+        "body-webbing",
+        "head-young",
+        "helm-adrian",
+        "weapon-grenade"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "specialist": {
+      "name": "Sniper",
+      "parts": [
+        "shadow",
+        "legs-puttees",
+        "body-tunic",
+        "head-scar",
+        "helm-adrian",
+        "weapon-sniper"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+

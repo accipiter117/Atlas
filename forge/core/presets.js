@@ -333,7 +333,10 @@ export function mergePack(base, pack) {
   if (!base) return pack;
   return {
     ...base, ...pack,
-    parts: { ...(base.parts || {}), ...(pack.parts || {}) },
+    // pack.inherit (slot ids) limits what comes from the base: a rifle army keeps the medieval
+    // faces and legs but not its swords and bows.
+    parts: { ...(pack.inherit ? Object.fromEntries(Object.entries(base.parts || {}).filter(([, part]) => pack.inherit.includes(part.slot))) : (base.parts || {})), ...(pack.parts || {}) },
+    inherit: undefined,
     palette: pack.palette || base.palette,
     roles: pack.roles || base.roles,
     build: pack.build || base.build,

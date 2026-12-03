@@ -1,0 +1,183 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "ww2-soviet",
+  "title": "WW2 Soviet Union",
+  "template": "human-infantry",
+  "extends": "modern",
+  "text": "Red Army infantry in khaki field shirts with domed helmets and red stars, drum-fed submachine guns.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas) from historical uniform and weapon shapes",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#2f241a",
+    "6": "#554931",
+    "7": "#7a7449",
+    "8": "#9d9463",
+    "9": "#b3ac8a",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#2b2521",
+    "$": "#4d463c",
+    "%": "#6e6a58",
+    "&": "#8e8a75",
+    "*": "#a9a697",
+    "+": "#0b1009",
+    "=": "#29351e",
+    "?": "#4e5a36",
+    "@": "#787e4f",
+    "^": "#9f9b6c",
+    "~": "#120808",
+    "a": "#221511",
+    "b": "#4a3626",
+    "c": "#705e3d",
+    "d": "#958a56",
+    "e": "#600d2a",
+    "f": "#92192b",
+    "g": "#c03028",
+    "h": "#d47251",
+    "i": "#dcad86",
+    "U": "#4d5155",
+    "u": "#33363a",
+    "J": "#7a5232",
+    "j": "#56381f",
+    "S": "rgba(196,194,184,0.8)",
+    "O": "#ff8a2a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#7a7449","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#6e6a58","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#4e5a36","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#4a3626","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#c03028","letters":"efghi"}
+  },
+  "units": {
+    "rifleman": {
+      "name": "Rifleman",
+      "parts": [
+        "shadow",
+        "back-roll",
+        "legs-jackboots",
+        "body-blouse",
+        "head-young",
+        "helm-ssh40",
+        "weapon-rifle"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "gunner": {
+      "name": "Submachine gunner",
+      "parts": [
+        "shadow",
+        "legs-jackboots",
+        "body-blouse",
+        "head-stubble",
+        "cap-side",
+        "weapon-smg-drum"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "officer": {
+      "name": "Officer",
+      "parts": [
+        "shadow",
+        "legs-jackboots",
+        "body-officer",
+        "head-plain",
+        "hair-short",
+        "cap-peaked",
+        "weapon-pistol"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "grenadier": {
+      "name": "Grenadier",
+      "parts": [
+        "shadow",
+        "back-rifle",
+        "legs-jackboots",
+        "body-blouse",
+        "head-moustache",
+        "helm-ssh40",
+        "weapon-stickgrenade"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "specialist": {
+      "name": "Sniper",
+      "parts": [
+        "shadow",
+        "legs-jackboots",
+        "body-blouse",
+        "head-scar",
+        "cap-side",
+        "weapon-sniper"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"idle","walk":"walk","attack":"swing","hurt":"hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+
