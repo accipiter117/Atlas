@@ -858,3 +858,9 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Modern infantry extends medieval but inherits only faces, hair, legs and the shadow** (pack.inherit), so a rifle army's Build screen does not offer swords and bows.
 - **Historical accuracy over decoration**: uniform colours, helmet shapes and weapon types follow each army; German troops get plain field grey with no swastikas, SS runes or other extremist insignia; Soviet and Japanese stars and Italian collar stars are kept as national symbols.
 - **Reach was trimmed** (the bayonet lunge and the rocket's last flight frame) until no soldier in any army crosses the frame in any animation; a test checks all seventy.
+
+## Sprite Forge: the world war build (Dec 2026)
+- **The tapered torso and stick legs replace the standard ones in the Modern infantry library**, rather than sitting beside them as options, so every army switches at once and Build stays consistent. The trial parts (tapered webbing, slim puttees) are folded into the standard ids.
+- **Officers get riding boots in the library** instead of the medieval boots, which kept the old leg shape.
+- **The greatcoat hangs straight to its hem** at waist width, covering the tops of the legs, so it does not bring the hips back.
+- **The hands stay where they were**, so every firing, throwing and charge animation lines up unchanged; no soldier crosses the frame.

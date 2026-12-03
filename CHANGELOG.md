@@ -1,5 +1,11 @@
 # Changelog
 
+## Sprite Forge: every world war soldier on the new build
+
+- **All 70 soldiers in the 14 world war armies now have the tapered build**: widest at the shoulders, a narrow waist, and a tunic, shirt or greatcoat that hangs straight with no flare at the hips.
+- **Stick legs for every pair**: puttees, trousers, jackboots, canvas gaiters and new riding boots for officers, each leg a single pixel of cloth with open ground between them.
+- These are now the standard parts in the Modern infantry library, so Build only offers the new look; the separate trial parts are gone.
+
 ## Sprite Forge: slim legs
 
 - **Puttees, stick legs** in the Modern infantry library: each leg a single pixel of cloth inside its outline, set apart with open ground between them, and small boots.
