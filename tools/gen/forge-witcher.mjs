@@ -9,7 +9,12 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setRoles } from '../../forge/core/presets.js';
 import { stringifyProject } from '../../forge/core/project.js';
-import { at, torso, head, set, HEAD } from './forge-art.mjs';
+import { MAP, at, torso, head, set, HEAD } from './forge-art.mjs';
+
+// White hair (the witcher mutation leaves it colourless): its own two letters, so the
+// leather browns of the faction stay brown. w is the hair, v its shade.
+Object.assign(MAP, { w: 'U', v: 'u' });
+const WHITE = { U: '#e6e3dc', u: '#a9a6a0' };
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const json = async (p) => JSON.parse(await readFile(join(repo, p), 'utf8'));
@@ -44,6 +49,7 @@ part('head-witcher-elder', 'Witcher: elder', 'head', { body: at(8, 2, [...set(HE
 
 // ---------- Hair and headgear ----------
 part('hair-long-braid', 'One long braid', 'hair', { body: at(7, 1, ['....KKKKK...', '...KHHHHHK..', '..KHHHIHHHK.', '.KHHhHH.....', '.KHhK.......', 'KHhK........', 'KHK.........', 'KhK.........', 'KHK.........', 'KhK.........', 'KHK.........', '.K..........']) });
+part('hair-long-braid-white', 'One long braid, white', 'hair', { body: at(7, 1, ['....KKKKK...', '...KwwwwwK..', '..KwwwwwwwK.', '.Kwwvww.....', '.KwvK.......', 'KwvK........', 'KwK.........', 'KvK.........', 'KwK.........', 'KvK.........', 'KwK.........', '.K..........']) });
 part('helm-headband', 'Leaf headband (elf ears)', 'helmet', { body: at(7, 1, ['K.........', 'FK..KKKKK.', 'KFKKGYGGGK', '.KFFK.....', '..KK......']) });
 part('helm-sunhelm', 'Sun-crested helm', 'helmet', { body: at(7, -1, ['.....KKK....', '....KGYGK...', '...KKGGGKK..', '..KAAAAAAAK.', '.KAQAAAAAAaK', '.KAAAAAAAAaK', '.KAKKKKKKKKK', '.KAAAAAKAAaK', '.KaAAAAKAaaK', '.KaaaaaaaaaK', '..KKKKKKKKK.']) });
 
@@ -79,7 +85,7 @@ part('shield-redania', 'Eagle heater', 'shield', { shield: at(1, 12, ['KKKKKKKKK
 part('shield-sun', 'Sun heater', 'shield', { shield: at(1, 12, ['KKKKKKKKK', 'KGGGGGGGK', 'KGAAGAAGK', 'KGAGYGAGK', 'KGGYYYGGK', 'KGAGYGAGK', '.KGAGAGK.', '.KGAAAGK.', '..KGAGK..', '...KGK...', '....K....']) });
 
 // ---------- Back sword (witchers carry a second blade) and extras ----------
-part('back-sword', 'Sword on the back', 'back', { back: at(4, -3, ['KK..........', 'KGK.........', '.KlK........', '..KLK.......', '...KlK......', '....KLK.....', '...KGGGK....', '.....KCcK...', '......KCcK..', '.......KCcK.', '........KCcK', '.........KCK', '..........K.']) });
+part('back-sword', 'Sword on the back', 'back', { back: at(3, 1, ['..KKK..', '..KGK..', '..KlK..', '..KLK..', '..KlK..', '..KLK..', 'KKKKKKK', 'KGGGGGK', 'KKKCKKK', '..KCK..', '..KcK..', '..KCK..', '..KcK..', '..KCK..', '..KcK..', '..KCK..', '..KcK..', '..KCK..', '...K...']) });
 part('extra-squirrel', 'Squirrel-tail trophy', 'tail', { tail: at(5, 9, ['.KK.', 'KJJK', 'KJLK', 'KJLK', '.KJK', '.KLK', '..K.']) });
 
 // ---------- Weapons ----------
@@ -123,7 +129,7 @@ const FACTIONS = [
     roles: { clothA: '#2b2723', clothB: '#6e4b2e', metal: '#aeb2ba', leather: '#4e3520', accent: '#c9ccd2' },
     units: army({
       veteran: { name: 'Aldric, veteran witcher', parts: ['shadow', 'back-sword', 'legs-boots', 'body-witcher', 'head-witcher-veteran', 'hair-short', 'weapon-witcher'] },
-      young: { name: 'Mira, young witcher', parts: ['shadow', 'back-sword', 'extra-scarf', 'legs-boots', 'body-witcher-light', 'head-witcher-young', 'hair-long-braid', 'weapon-witcher'] },
+      young: { name: 'Mira, young witcher', parts: ['shadow', 'back-sword', 'extra-scarf', 'legs-boots', 'body-witcher-light', 'head-witcher-young', 'hair-long-braid-white', 'weapon-witcher'] },
       elder: { name: 'Hollis, elder witcher', parts: ['shadow', 'back-sword', 'legs-boots', 'body-witcher-quilted', 'head-witcher-elder', 'weapon-witcher'] },
     }),
   },
@@ -131,7 +137,7 @@ const FACTIONS = [
 
 const index = await json('forge/presets/index.json');
 for (const f of FACTIONS) {
-  const p = { palette: { ...medieval.palette }, roles: JSON.parse(JSON.stringify(medieval.roles)) };
+  const p = { palette: { ...medieval.palette, ...WHITE }, roles: JSON.parse(JSON.stringify(medieval.roles)) };
   setRoles(p, palettes.roles, { ...f.roles, ...(f.skin ? { skin: f.skin } : {}) });
   const pack = {
     format: 'sprite-forge-pack/1', id: f.id, title: f.title, template: 'human-infantry', extends: 'medieval', text: f.text,

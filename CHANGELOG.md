@@ -1,10 +1,14 @@
 # Changelog
 
+## Sprite Forge: a straight back sword, and white hair for Mira
+
+- **The witchers' second sword stands straight up behind the back shoulder** (on the left as you look at them): a vertical grip and pommel above the shoulder, a straight crossguard at right angles, the scabbard straight down the back.
+- **Mira has a white braid**, the colourless hair of the witcher mutation, in two new hair letters so the army's leather stays brown. She stays an original character: her own name, a single long braid, yellow cat eyes, no scar.
+
 ## Sprite Forge: medieval and Witcher armies on the new build, longer back swords
 
 - **All 16 medieval soldiers and the 12 soldiers of the four Witcher armies now have the tapered build and stick legs**, like the world war armies: widest at the shoulders, a narrow waist, a hem with no flare, and thin legs with a gap between them. The shared drawing helpers now use this build by default, so every parts pack and the Build screen match.
 - **The witchers' second sword is longer and angled like a real back scabbard**: the pommel and grip rise behind the head and the crossguard sits at the shoulder, so it reads clearly at game size.
-- Mira keeps her own hair: white hair on the young female witcher would make her a copy of a character from the games rather than an original one.
 
 ## Sprite Forge: every world war soldier on the new build
 

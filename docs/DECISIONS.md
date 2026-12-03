@@ -867,5 +867,5 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 
 ## Sprite Forge: one build for every human pack (Dec 2026)
 - **tools/gen/forge-art.mjs now draws the tapered torso (TORSO_V) and stick legs (LEGS_STICK) by default**, so medieval, Witcher and world war soldiers share one build. Torso decoration that falls on the outline or outside the body (drawn for the old, wider hem) is dropped rather than breaking the outline. The world war packs regenerate unchanged.
-- **The witchers' back sword is drawn at an angle**, pommel and grip above and behind the head, crossguard at the shoulder, scabbard running down behind the back, so the second sword is clear at game size without a separate engine feature.
-- **Mira's hair stays as it is.** Matthew asked for white hair on the young female witcher to make her Ciri; that would turn an original character into a copy of one from the games, so it was not done and other colours were offered instead.
+- **The witchers' back sword stands straight up behind the back shoulder**, with a vertical grip, a straight crossguard at right angles and the scabbard straight down the back, so the second sword reads clearly at game size without a separate engine feature.
+- **Mira, not Ciri.** Matthew dropped the idea of making Mira into Ciri and asked for white hair as the generic witcher-mutation trait. Mira gets a white braid in her own two palette letters and stays an original character: her own name, a single long braid, yellow cat eyes, no scar.
