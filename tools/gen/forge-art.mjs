@@ -45,8 +45,26 @@ export const TORSO = [
   '...KkkkkkkkkK...',
   '...KKKKKKKKKK...',
 ];
-export function torso(swap, extra = []) {
-  const base = recolour(TORSO, { X: 'F', x: 'f', ...swap });
+// A tapering torso: widest at the shoulders, narrowing to a waist the same width as the hem
+// (no flare at the hips), so stick legs join it cleanly. The hands sit where TORSO's do.
+export const TORSO_V = [
+  '.....KTTTK......',
+  '..KKKSTTTTSKKK..',
+  '.KsSSTTTTTTSSK..',
+  '.KssKTTTTTTKSSK.',
+  '.KssKTTTTTTKSSK.',
+  '.KssKTTTTTtKSSSK',
+  'KxXKKTTTTTtKsXXK',
+  'KxxKKTTTTTtKKXxK',
+  '.KK.KTTTTTtK.KK.',
+  '....KTTTTTtK....',
+  '....KBBbBBBK....',
+  '....KkkkkkkK....',
+  '....KkkkkkkK....',
+  '....KKKKKKKK....',
+];
+export function torso(swap, extra = [], template = TORSO) {
+  const base = recolour(template, { X: 'F', x: 'f', ...swap });
   const rows = base.map((r) => [...r]);
   for (const [x, y, ch] of extra) rows[y - 10][x - 5] = ch;
   return at(5, 10, rows.map((r) => r.join('')));

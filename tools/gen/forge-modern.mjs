@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setRoles } from '../../forge/core/presets.js';
 import { stringifyProject } from '../../forge/core/project.js';
-import { MAP, at, torso, LEGS, recolour } from './forge-art.mjs';
+import { MAP, at, torso, LEGS, recolour, TORSO_V } from './forge-art.mjs';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const json = async (p) => JSON.parse(await readFile(join(repo, p), 'utf8'));
@@ -44,6 +44,7 @@ part('cap-neckflap', 'Field cap with neck flaps', 'helmet', { body: at(8, 0, ['.
 const tunicMarks = [[12, 11, 'G'], [11, 11, 'G'], [10, 13, 'a'], [11, 13, 'a'], [13, 13, 'a'], [14, 13, 'a'], [12, 14, 'Y'], [12, 16, 'Y'], [12, 18, 'Y']];
 part('body-tunic', 'Service tunic', 'torso', { body: torso({ T: 'A', t: 'a', S: 'A', s: 'a', B: 'L', b: 'G', k: 'A' }, tunicMarks) });
 part('body-webbing', 'Tunic with webbing', 'torso', { body: torso({ T: 'A', t: 'a', S: 'A', s: 'a', B: 'L', b: 'G', k: 'A' }, [[12, 11, 'G'], [10, 11, 'L'], [10, 12, 'L'], [10, 13, 'L'], [10, 14, 'L'], [10, 15, 'L'], [10, 16, 'L'], [10, 17, 'L'], [10, 18, 'L'], [10, 19, 'L'], [14, 11, 'L'], [14, 12, 'L'], [14, 13, 'L'], [14, 14, 'L'], [14, 15, 'L'], [14, 16, 'L'], [14, 17, 'L'], [14, 18, 'L'], [14, 19, 'L'], [9, 20, 'l'], [11, 20, 'l'], [13, 20, 'l'], [15, 20, 'l']]) });
+part('body-webbing-v', 'Tunic with webbing, tapered', 'torso', { body: torso({ T: 'A', t: 'a', S: 'A', s: 'a', B: 'L', b: 'G', k: 'A' }, [[12, 11, 'G'], [11, 12, 'L'], [11, 13, 'L'], [11, 14, 'L'], [11, 15, 'L'], [11, 16, 'L'], [11, 17, 'L'], [11, 18, 'L'], [11, 19, 'L'], [14, 12, 'L'], [14, 13, 'L'], [14, 14, 'L'], [14, 15, 'L'], [14, 16, 'L'], [14, 17, 'L'], [14, 18, 'L'], [14, 19, 'L'], [10, 20, 'l'], [15, 20, 'l']], TORSO_V) });
 part('body-officer', 'Officer tunic with cross belt', 'torso', { body: torso({ T: 'A', t: 'a', S: 'A', s: 'a', B: 'L', b: 'G', k: 'A' }, [[11, 11, 'G'], [13, 11, 'G'], [14, 11, 'L'], [13, 12, 'L'], [13, 13, 'L'], [12, 14, 'L'], [12, 15, 'L'], [11, 16, 'L'], [11, 17, 'L'], [10, 18, 'L'], [10, 19, 'L'], [12, 13, 'Y'], [13, 15, 'Y'], [13, 17, 'Y'], [10, 13, 'a'], [11, 13, 'a'], [15, 13, 'a']]) });
 part('body-blouse', 'Pullover field shirt', 'torso', { body: torso({ T: 'A', t: 'a', S: 'A', s: 'a', B: 'L', b: 'G', k: 'A' }, [[12, 11, 'G'], [13, 12, 'K'], [13, 13, 'Y'], [13, 14, 'K'], [10, 13, 'a'], [14, 15, 'a']]) });
 part('body-greatcoat', 'Greatcoat', 'torso', { body: (() => {
@@ -57,9 +58,9 @@ part('body-greatcoat', 'Greatcoat', 'torso', { body: (() => {
 // Stick legs: each leg a single pixel of cloth inside its outline, set apart at the hips so
 // there is open ground between them, with small boots. l back leg, L front leg, d and D boots.
 const SLIM = {
-  stand: ['...KlK...KLK....', '...KlK...KLK....', '...KlK...KLK....', '...KlK...KLK....', '...KdK...KDK....', '...KddK..KDDK...', '...KKKK..KKKK...'],
-  a: ['...KlK...KLK....', '..KlK.....KLK...', '..KlK.....KLK...', '.KlK.......KLK..', '.KdK.......KDK..', 'KddK.......KDDK.', 'KKKK.......KKKK.'],
-  b: ['...KLK...KlK....', '..KLK.....KlK...', '..KLK.....KlK...', '.KLK.......KlK..', '.KDK.......KdK..', 'KDDK.......KddK.', 'KKKK.......KKKK.'],
+  stand: ['....KlK..KLK....', '....KlK..KLK....', '....KlK..KLK....', '....KlK..KLK....', '....KdK..KDK....', '....KddK.KDDK...', '....KKKK.KKKK...'],
+  a: ['....KlK..KLK....', '...KlK....KLK...', '...KlK....KLK...', '..KlK......KLK..', '..KdK......KDK..', '.KddK......KDDK.', '.KKKK......KKKK.'],
+  b: ['....KLK..KlK....', '...KLK....KlK...', '...KLK....KlK...', '..KLK......KlK..', '..KDK......KdK..', '.KDDK......KddK.', '.KKKK......KKKK.'],
 };
 function legsBy(bands, template = LEGS) {
   // bands: the letter pair (back, front) for each of the four leg rows, then the boots.

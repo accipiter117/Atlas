@@ -2,7 +2,8 @@
 
 ## Sprite Forge: slim legs
 
-- **Puttees, stick legs** in the Modern infantry library: each leg a single pixel of cloth inside its outline, set apart at the hips with open ground between them, and small boots. Try it in Build (Legs) on any world war soldier; a before and after of the WW1 British rifleman is in docs/shots/forge/slim-legs-before-after.png.
+- **Puttees, stick legs** in the Modern infantry library: each leg a single pixel of cloth inside its outline, set apart with open ground between them, and small boots.
+- **Tunic with webbing, tapered**: widest at the shoulders, narrowing to a waist and hem no wider than the legs, so the hips do not stick out. Pair it with the stick legs. Try it in Build (Legs) on any world war soldier; a before and after of the WW1 British rifleman is in docs/shots/forge/slim-legs-before-after.png.
 
 ## Sprite Forge: First and Second World War armies
 
