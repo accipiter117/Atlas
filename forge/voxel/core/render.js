@@ -6,15 +6,21 @@
 //   3. light each face from the top left by stepping along its colour's palette ramp
 //      (so every pixel is already a palette colour: nothing to snap afterwards);
 //   4. shrink to the final pixels (the most common letter wins), then add the dark outline
-//      round the figure, lines where a near part crosses a far one, and a soft ground shadow.
+//      round the figure, lines where a near part crosses a far one, and a soft ground shadow;
+//   5. draw the frame's effects on top (muzzle flash, smoke, dust, a hit flash), from named
+//      anchor points on the bones, hidden where the body is in front of them.
 // The output is the same every time for the same model and pose, in Node and in the browser.
 
 import { FACES } from './shapes.js';
 import { boneTransforms, mul, apply, turn, rotZ } from './skeleton.js';
 
+import { DIR_NAMES_8, dirNames } from './sheet.js';
+
+/** Directions by default (16 is an option per template or per render). */
 export const DIRECTIONS = 8;
 /** Direction names, clockwise on screen from facing right. */
-export const DIR_NAMES = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'];
+export const DIR_NAMES = DIR_NAMES_8;
+export { dirNames };
 
 const PITCH = 30; // camera tilt: a 2:1 isometric ground
 const SIN = Math.sin((PITCH * Math.PI) / 180); const COS = Math.cos((PITCH * Math.PI) / 180);
@@ -32,26 +38,28 @@ export function rampsOf(roles, { min = { skin: 2 } } = {}) {
   return out;
 }
 
-function shade(ch, ramps, b) {
+function shade(ch, ramps, b, lift = 0) {
   const r = ramps[ch];
   if (!r) return ch; // ink, effects and other fixed letters keep their colour
-  const step = b > 0.45 ? 1 : b > -0.15 ? 0 : b > -0.6 ? -1 : -2;
+  const step = lift || (b > 0.45 ? 1 : b > -0.15 ? 0 : b > -0.6 ? -1 : -2);
   return r.ramp[Math.max(r.min, Math.min(r.ramp.length - 1, r.i + step))];
 }
 
 /**
  * Render one frame. compiled: from compile(); skeleton; ramps: from rampsOf();
- * opts: { dir (0..7), frame: { w, h, ox, oy } (ox, oy = the ground point under the feet),
- * scale (pixels per voxel, default 1), samples (per pixel side, default 4), edges (inner lines),
- * shadow: { rx, ry } or false, outline letter }.
+ * opts: { dir (0 to dirs - 1), dirs (8 or 16), frame: { w, h, ox, oy } (ox, oy = the ground point
+ * under the feet), scale (pixels per voxel, default 1), samples (per pixel side, default 4),
+ * edges (inner lines), shadow: { rx, ry } or false, outline letter, anchors: { name: { bone, at, dir } } }.
+ * The pose may carry fx: ['flash', 'smoke:0', 'dust:1', 'hit'].
  * Returns { w, h, rows: [string], clipped }.
  */
 export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
-  const { dir = 0, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K' } = opts;
+  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {} } = opts;
+  const fx = pose.fx || [];
   const W = frame.w * S; const H = frame.h * S;
   const letters = new Array(W * H).fill(null); const depth = new Float32Array(W * H).fill(-Infinity);
   const bones = boneTransforms(skeleton, pose);
-  const heading = rotZ(-dir * (360 / DIRECTIONS));
+  const heading = rotZ(-dir * (360 / dirs));
   const total = {}; for (const [id, m] of Object.entries(bones)) total[id] = mul(heading, m);
   const px = (P) => [(frame.ox + P[0] * scale) * S, (frame.oy - (P[2] * COS + P[1] * SIN) * scale) * S];
   let clipped = 0;
@@ -62,6 +70,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
       const n = turn(m, f.n);
       if (n[0] * VIEW[0] + n[1] * VIEW[1] + n[2] * VIEW[2] <= 1e-6) continue;
       const corners = f.q.map(([a, b, c]) => apply(m, [v.x + a, v.y + b, v.z + c]));
+      if (corners.every((c) => c[2] < -0.25)) continue; // below the ground (a body lying down)
       const pts = corners.map(px);
       const mid = corners.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4, s[2] + p[2] / 4], [0, 0, 0]);
       const near = -mid[1] * COS + mid[2] * SIN;
@@ -84,6 +93,8 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
     for (const [ch, c] of count) if (c > n || (c === n && best.get(ch) > best.get(pick))) { pick = ch; n = c; }
     out[y * w + x] = pick; od[y * w + x] = best.get(pick);
   }
+  // A hit flash: the whole figure two steps lighter for one frame (no blood).
+  if (fx.includes('hit')) for (let i = 0; i < out.length; i++) if (out[i] !== '.') out[i] = shade(out[i], ramps, 0, 2);
   // Lines where a nearer part crosses a farther one (an arm across the body, the rifle).
   const solid = (x, y) => x >= 0 && y >= 0 && x < w && y < h && out[y * w + x] !== '.';
   const result = out.slice();
@@ -106,10 +117,48 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
       if (ex * ex + ey * ey <= 1 && result[y * w + x] === '.') result[y * w + x] = 's';
     }
   }
+  // Effects from anchor points, drawn over the figure unless the body is nearer.
+  const where = (name, ground = false) => {
+    const a = anchors[name]; if (!a || !total[a.bone]) return null;
+    const P = apply(total[a.bone], a.at); if (ground) P[2] = 0;
+    const [sx, sy] = px(P);
+    let d = [1, 0];
+    if (a.dir) { const Q = apply(total[a.bone], [a.at[0] + a.dir[0], a.at[1] + a.dir[1], a.at[2] + a.dir[2]]); const [qx, qy] = px(Q); const l = Math.hypot(qx - sx, qy - sy) || 1; d = [(qx - sx) / l, (qy - sy) / l]; }
+    return { x: sx / S, y: sy / S, near: -P[1] * COS + P[2] * SIN, d };
+  };
+  const put = (x, y, ch, near) => {
+    x = Math.floor(x); y = Math.floor(y);
+    if (x < 0 || y < 0 || x >= w || y >= h) return;
+    const i = y * w + x;
+    if (result[i] !== '.' && result[i] !== 's' && od[i] > near + 1.5) return; // behind the body
+    result[i] = ch;
+  };
+  for (const e of fx) {
+    const [name, step = '0'] = e.split(':'); const k = Number(step);
+    if (name === 'flash') {
+      const m = where('muzzle'); if (!m) continue;
+      const f = [m.x + m.d[0] * 1.5, m.y + m.d[1] * 1.5];
+      for (const [dx, dy, ch] of FLASH) put(f[0] + dx, f[1] + dy, ch, m.near);
+      for (let t = 2; t <= 4; t++) put(f[0] + m.d[0] * t, f[1] + m.d[1] * t, t < 4 ? 'y' : 'O', m.near);
+    } else if (name === 'smoke') {
+      const m = where('muzzle'); if (!m) continue;
+      const cx = m.x + m.d[0] * (2 + k); const cy = m.y + m.d[1] * (2 + k) - 1.5 - k * 2; const r = 1.4 + k * 0.6;
+      for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r * r) put(x, y, 'S', m.near);
+    } else if (name === 'dust') {
+      const m = where('dust', true); if (!m) continue;
+      for (const side of [-1, 1]) {
+        const cx = m.x + side * (3 + k * 2); const cy = m.y - k; const rx = 1.6 + k * 0.6; const ry = 1 + k * 0.4;
+        for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) if (((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1) put(x, y, 'S', Infinity);
+      }
+    }
+  }
   const rows = [];
   for (let y = 0; y < h; y++) rows.push(result.slice(y * w, (y + 1) * w).join(''));
   return { w, h, rows, clipped };
 }
+
+// The muzzle flash, in pixels round the muzzle: a white core, yellow round it, orange tips.
+const FLASH = [[0, 0, 'W'], [1, 0, 'y'], [-1, 0, 'y'], [0, 1, 'y'], [0, -1, 'y'], [1, 1, 'O'], [-1, -1, 'O'], [1, -1, 'O'], [-1, 1, 'O'], [0, -2, 'O'], [0, 2, 'O']];
 
 // Fill a convex quad (four screen points, in samples) at one depth. Returns how many of its
 // samples fell outside the frame (to warn about clipping).

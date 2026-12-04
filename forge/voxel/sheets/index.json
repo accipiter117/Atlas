@@ -1,0 +1,33 @@
+{
+  "format": "sprite-forge-voxel-list/1",
+  "units": [
+    {
+      "id": "ww1-france-poilu",
+      "name": "French poilu (1916)",
+      "template": "trench-soldier",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ww1-germany-rifleman",
+      "name": "German rifleman (1916)",
+      "template": "trench-soldier",
+      "pack": "ww1-germany",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    }
+  ]
+}

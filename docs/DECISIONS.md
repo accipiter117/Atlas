@@ -1061,3 +1061,15 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Skin never goes below step 2 of its ramp**, because the darkest skin steps are red and turned faces into smudges at game size.
 - **Sheets are generated files outside the first load.** A test rebuilds the rifleman and checks the committed sheet byte for byte, so the model, the renderer and the sheet cannot drift apart.
 
+## Sprite Forge 3D, phase 2 (Dec 2026)
+- **Parts libraries per template, slots painted in a fixed order.** A part only fits the skeleton it was drawn for, so each template has its own library; the slot order (legs, boots, kit, body, head, headgear, arms, weapon) decides what wins where parts overlap, which keeps units to a short list of choices with no ordering rules of their own.
+- **Parts use palette roles, not colours**, so one greatcoat serves any army. Where a role's ramp gives the wrong look for one nation (the French wood ramp runs yellow), the part picks a different step of the ramp rather than adding colours.
+- **Bones can shift as well as turn** (an optional [dx, dy, dz] after the turn), which raising a rifle needs and plain rotations cannot do.
+- **Effects are drawn in 2D from 3D anchor points**, after the figure, with a depth test against it. A 3D flash or smoke cloud would need far more voxels for something that lasts one frame, and the 2D stamps match the side-view Forge's effects.
+- **Effects belong to single frames** (fx: { frame: [...] }) rather than to key poses, so they never smear across the in-betweens.
+- **An animation may have its own frame size.** Death needs a wide frame to lie down in; giving every animation that frame would nearly double the sheet.
+- **Sheet index format 2** gives each animation a pixel row, frame and origin of its own. Games read it through core/sheet.js (a few lines, no renderer).
+- **directionFor works on the ground, not the screen**: movement on screen is stretched back to 1:1 before choosing a facing, so walking down-right along the isometric grid faces south-east.
+- **Indexed PNGs.** Every sheet has well under 256 colours, so writing a palette cuts each sheet by about 40 per cent with no change to a single pixel.
+- **The gallery loads sheets, the preview renders live.** The gallery is the proof that a game can use the sheets with only the loader; the preview is for making and judging units.
+

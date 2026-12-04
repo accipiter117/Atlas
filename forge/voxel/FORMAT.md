@@ -1,0 +1,155 @@
+# Sprite Forge 3D: file formats
+
+Sprite Forge 3D makes units as small voxel models and renders them into isometric pixel sprites in 8 (or 16) directions. Everything is plain JSON, written by hand or by Claude, and rendered by `forge/voxel/core/` in Node or the browser. A game never runs the renderer: it loads the finished sheet with `forge/voxel/loader.js`.
+
+```
+forge/voxel/
+  templates/<template>.json   skeleton, frame size, directions, anchors, animations
+  parts/<template>.json       the parts library for that template, by slot
+  models/<unit>.json          a unit: a template, a faction pack and one part per slot
+  sheets/<unit>.png, .json    the rendered sheet and its index (made by tools/gen/forge-voxel.mjs)
+  sheets/index.json           the list of units
+  core/                       shapes, skeleton, parts, render, sheet, unit
+  loader.js                   for games: load a sheet, pick a facing, draw a frame
+  preview.html, gallery.html  look at units (rendered live, or loaded from sheets)
+```
+
+## Model space
+
+x is forward, y is to the unit's left, z is up. The ground is z = 0 and the feet stand round x = y = 0. Voxel (x, y, z) fills the cube from (x, y, z) to (x + 1, y + 1, z + 1). A trench soldier is about 44 voxels tall.
+
+## Shapes
+
+A part is a list of shapes in palette letters, painted in order (later shapes win):
+
+| Shape | Meaning |
+| --- | --- |
+| `{ "box": [x0, y0, z0, x1, y1, z1], "c": "7" }` | a solid box, corners included |
+| `{ "ell": [cx, cy, cz, rx, ry, rz], "c": "7" }` | an ellipsoid (body, head, helmet) |
+| `{ "rod": [x0, y0, z0, x1, y1, z1], "r": 1, "c": "d" }` | a rounded rod between two points (limbs, rifles) |
+| `{ "at": [x, y, z], "c": "K" }` | one voxel (an eye, a button) |
+| `{ "cut": <shape> }` | removes voxels (the hollow under a brim) |
+
+Any shape may add `"clip": { "x": [lo, hi], "y": [lo, hi], "z": [lo, hi] }` to keep only the voxels inside those ranges (a belt as a band of the body, a brim as a ring).
+
+## Letters are palette roles
+
+Letters follow the Forge's palette roles, each a ramp from dark to light:
+
+| Role | Letters | Used for |
+| --- | --- | --- |
+| skin | `0 1 2 3 4` | faces, hands (never shaded below `2`) |
+| cloth A | `5 6 7 8 9` | the main uniform colour |
+| cloth B | `# $ % & *` | the second colour (puttees, blanket roll) |
+| metal | `+ = ? @ ^` | helmets, barrels, bayonets |
+| leather | `~ a b c d` | boots, belts, packs, rifle stocks |
+| accent | `e f g h i` | buttons, badges, trim |
+
+The renderer lights every face from the top left by stepping up or down its colour's ramp, so a part drawn once wears any army's colours: the same greatcoat is horizon blue in `ww1-france` and field grey in `ww1-germany`. Letters outside the ramps keep their colour: `K` is the outline ink, and `W`, `y`, `O` and `S` are the effect colours.
+
+## Templates
+
+```json
+{
+  "format": "sprite-forge-voxel-template/1",
+  "id": "trench-soldier",
+  "frame": { "w": 56, "h": 60, "ox": 28, "oy": 52 },
+  "frames": { "death": { "w": 76, "h": 70, "ox": 38, "oy": 52 } },
+  "directions": 8,
+  "skeleton": { "bones": [{ "id": "pelvis", "joint": [0, 0, 17] }, { "id": "chest", "parent": "pelvis", "joint": [0, 0.5, 19] }] },
+  "anchors": { "dust": { "bone": "chest", "at": [-4, 0.5, 27] } },
+  "speeds": { "idle": 160, "walk": 110 },
+  "timelines": { "idle": { "frames": 8, "keys": [{}] } }
+}
+```
+
+- `frame` is the box every frame is drawn in; `ox, oy` is the ground point under the feet. `frames` gives an animation a bigger box of its own (a man lying full length needs more room than a man standing).
+- `directions` is 8 (E, SE, S, SW, W, NW, N, NE) or 16. Models may override it.
+- Bones are listed parents first. Each turns about its `joint`.
+- `anchors` are named points on a bone that effects start from. Parts may add their own (a rifle's `muzzle`, with a `dir` to point the flash along the barrel).
+
+## Animations
+
+A timeline is a few key poses. The Forge fills in the frames between them.
+
+```json
+"shoot": {
+  "frames": 8, "loop": false, "at": [0, 2, 3, 4, 7],
+  "keys": [{}, { "bones": { "arms": [0, 12, -22, 1, 0, 2.5] } }, ...],
+  "fx": { "3": ["flash"], "4": ["smoke:0"], "5": ["smoke:1"] }
+}
+```
+
+- A pose turns bones by `[about x, about y, about z]` degrees, optionally followed by a shift `[dx, dy, dz]`, and may move the whole body with `"root": [dx, dy, dz]`.
+- `at` gives the frame each key lands on; without it keys are spread evenly. `eased: false` gives even motion (a walk) instead of easing into each key.
+- `loop: false` plays once; a game holds the last frame (a body stays down).
+- `fx` adds effects to single frames: `flash` and `smoke:0` to `smoke:2` at the muzzle, `dust:0` and `dust:1` on the ground under the `dust` anchor, and `hit`, which lights the whole figure for one frame (a hit with no blood).
+
+The trench soldier has idle, walk, shoot, hurt and death.
+
+## Parts libraries
+
+```json
+{
+  "format": "sprite-forge-voxel-parts/1",
+  "template": "trench-soldier",
+  "slots": ["legs", "boots", "kit", "body", "head", "headgear", "arms", "weapon"],
+  "parts": {
+    "headgear": {
+      "adrian": { "name": "Adrian helmet", "text": "...", "pieces": [{ "bone": "head", "shapes": [] }] }
+    },
+    "weapon": {
+      "lebel": { "name": "Lebel rifle", "pieces": [], "anchors": { "muzzle": { "bone": "arms", "at": [16.5, 2.4, 28.8], "dir": [1, 0.4, 0.3] } } }
+    }
+  }
+}
+```
+
+Slots paint in the order listed, so a later slot wins where two overlap (the helmet over the head). A part can hang pieces on several bones (a greatcoat's body on the chest and its skirts on the pelvis).
+
+## Units
+
+```json
+{
+  "format": "sprite-forge-voxel/2",
+  "id": "ww1-france-poilu",
+  "name": "French poilu (1916)",
+  "template": "trench-soldier",
+  "pack": "ww1-france",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
+  "parts": { "legs": "puttees", "boots": "ankle-boots", "kit": "pack-m1893", "body": "greatcoat", "head": "face-moustache", "headgear": "adrian", "arms": "rifle-ready", "weapon": "lebel" }
+}
+```
+
+A unit may also give `extra` pieces of its own, its own `timelines`, `speeds`, `frame`, `frames` or `directions`. `pack` is a Forge faction pack in `forge/presets/packs/`.
+
+## Sheets
+
+`node tools/gen/forge-voxel.mjs` renders every unit in `models/` to `sheets/<unit>.png` (an indexed PNG) and `sheets/<unit>.json`:
+
+```json
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "ww1-france-poilu", "name": "French poilu (1916)",
+  "directions": ["E", "SE", "S", "SW", "W", "NW", "N", "NE"],
+  "anims": {
+    "walk": { "ms": 110, "length": 8, "loop": true, "y": 480, "frame": { "w": 56, "h": 60 }, "origin": { "x": 28, "y": 52 } }
+  },
+  "size": { "w": 760, "h": 2480 }, "image": "ww1-france-poilu.png",
+  "licence": "...", "credits": "..."
+}
+```
+
+Each animation is a band of the sheet starting at pixel row `y`: one row of frames per direction, clockwise on screen from facing right. A sheet is never part of a game's first load.
+
+## In a game
+
+```js
+import { loadUnit, directionFor } from './forge/voxel/loader.js';
+const poilu = await loadUnit('ww1-france-poilu');
+const dir = directionFor(dx, dy, poilu.dirs); // dx, dy: his movement on screen
+poilu.draw(ctx, 'walk', dir, poilu.frameAt('walk', msSinceHeStarted), x, y, 2); // feet at (x, y), 2x
+```
+
+`directionFor` turns movement on screen back into the ground plane (the isometric ground is squashed 2:1), so a man walking down-right at 2:1 faces south-east.

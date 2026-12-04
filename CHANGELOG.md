@@ -350,6 +350,18 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D, phase 2: parts, a French poilu, shoot, hurt and death (Dec 2026)
+- **Units are made from parts.** A parts library for the trench soldier offers parts per slot (legs, boots, kit, body, head, headgear, arms, weapon), and a unit names one part per slot and an army's palette. The German rifleman is now built this way, and the format is written up in forge/voxel/FORMAT.md.
+- **A second unit, the French poilu (1916)**, made from the library: an Adrian helmet with its crest, a horizon blue greatcoat with skirts to the knee and brass buttons, the big square pack with the blanket roll on top and a mess tin, a moustache, and a Lebel rifle with the long needle bayonet. He shares legs, boots and arms with the German.
+- **Three new animations for both:** shoot (raise, aim, fire with a muzzle flash and recoil, smoke drifting off, lower), hurt (a white flash with no blood, knocked back, recover) and death (struck, the knees go, he falls back and lies still, with a puff of dust). Death has a bigger frame of its own so a man lying full length fits in every direction.
+- **A looser walk**: a longer stride, the hips and shoulders turning against each other, a little head bob.
+- **Effects come from anchor points** on the parts (the rifle's muzzle) and are hidden where the body is in front of them, so a man facing away does not show his flash through his back.
+- **16 directions as an option** (8 by default), per template or per unit; the preview has a switch.
+- **A loader for games, forge/voxel/loader.js**: load a unit's sheet when it first appears, pick its facing from its movement on screen (allowing for the 2:1 ground), and draw any frame with the feet on a point.
+- **A gallery page, forge/voxel/gallery.html**, that loads both soldiers from their sheets the way a game would: tap the ground to march one there, make one fire at the other, fall and stand up, and see every facing of every animation.
+- **The preview** picks either soldier and plays all five animations.
+- **Smaller sheets:** PNGs with 256 colours or fewer are now written with a palette, so each soldier's sheet (5 animations, 8 directions, 304 frames) is about 57 KB. None of it is in the first load.
+
 ## Sprite Forge 3D, phase 1: a voxel soldier in 8 directions (Dec 2026)
 - **A new voxel mode for Age of Empires and Sudden Strike style units.** A soldier is built in code as a small 3D model from simple shapes (boxes, rounded blobs, rods), posed on a skeleton and rendered into isometric pixel sprites facing 8 ways.
 - **The first unit is a WW1 German rifleman** in the Over the Top look: a round field grey tunic, legs apart in puttees, a steel helmet, a rifle with bayonet held out in front. He has idle (breathing and a glance to the side) and walk, 8 frames each, in all 8 directions.

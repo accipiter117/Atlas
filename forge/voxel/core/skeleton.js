@@ -2,8 +2,9 @@
 //
 // A skeleton is a list of bones, each with a parent and a joint (the point it turns about, in
 // model space at rest). A pose gives some bones a turn in degrees, [about x, about y, about z],
-// and may move the whole body with `root: [dx, dy, dz]` (bob, lunge). Bones a pose leaves out
-// stay at rest. A timeline is a few key poses; the Forge fills in the frames between them.
+// optionally followed by a shift [dx, dy, dz] (raising a rifle to the shoulder), and may move
+// the whole body with `root: [dx, dy, dz]` (bob, lunge). Bones a pose leaves out stay at rest.
+// A timeline is a few key poses; the Forge fills in the frames between them.
 
 // ---- Small 3D maths: a transform is [r00, r01, r02, tx, r10, r11, r12, ty, r20, r21, r22, tz] ----
 export const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
@@ -22,10 +23,10 @@ const rad = (d) => (d * Math.PI) / 180;
 export function rotX(d) { const c = Math.cos(rad(d)); const s = Math.sin(rad(d)); return [1, 0, 0, 0, 0, c, -s, 0, 0, s, c, 0]; }
 export function rotY(d) { const c = Math.cos(rad(d)); const s = Math.sin(rad(d)); return [c, 0, s, 0, 0, 1, 0, 0, -s, 0, c, 0]; }
 export function rotZ(d) { const c = Math.cos(rad(d)); const s = Math.sin(rad(d)); return [c, -s, 0, 0, s, c, 0, 0, 0, 0, 1, 0]; }
-/** Turn about a joint: [rx, ry, rz] degrees, applied about z, then y, then x. */
-export function about(joint, [rx = 0, ry = 0, rz = 0] = []) {
+/** Turn about a joint: [rx, ry, rz] degrees, applied about z, then y, then x; then shift by [dx, dy, dz]. */
+export function about(joint, [rx = 0, ry = 0, rz = 0, dx = 0, dy = 0, dz = 0] = []) {
   const [x, y, z] = joint;
-  return mul(move(x, y, z), mul(rotX(rx), mul(rotY(ry), mul(rotZ(rz), move(-x, -y, -z)))));
+  return mul(move(x + dx, y + dy, z + dz), mul(rotX(rx), mul(rotY(ry), mul(rotZ(rz), move(-x, -y, -z)))));
 }
 
 /** Where every bone is in this pose: { bone: transform from rest to posed, in model space }. */
@@ -46,8 +47,9 @@ export function blend(a, b, t, eased = true) {
   const k = eased ? ease(t) : t;
   const bones = {};
   for (const id of new Set([...Object.keys(a.bones || {}), ...Object.keys(b.bones || {})])) {
-    const p = (a.bones || {})[id] || [0, 0, 0]; const q = (b.bones || {})[id] || [0, 0, 0];
-    bones[id] = [0, 1, 2].map((i) => lerp(p[i] || 0, q[i] || 0, k));
+    const p = (a.bones || {})[id] || []; const q = (b.bones || {})[id] || [];
+    const n = Math.max(3, p.length, q.length);
+    bones[id] = Array.from({ length: n }, (_, i) => lerp(p[i] || 0, q[i] || 0, k));
   }
   const ra = a.root || [0, 0, 0]; const rb = b.root || [0, 0, 0];
   return { bones, root: [0, 1, 2].map((i) => lerp(ra[i], rb[i], k)), ...(t < 0.5 ? extras(a) : extras(b)) };
@@ -55,18 +57,31 @@ export function blend(a, b, t, eased = true) {
 const extras = (p) => { const o = { ...p }; delete o.bones; delete o.root; return o; };
 
 /**
- * The poses of every frame of a timeline: { keys: [pose, ...], frames, loop, eased }.
- * Keys are spread evenly over the frames; a looping timeline blends the last key back to the first.
+ * The poses of every frame of a timeline: { keys: [pose, ...], frames, loop, eased, at, fx }.
+ * Keys are spread evenly over the frames unless `at` gives the frame each key lands on
+ * ([0, 2, 3, 7]: a quick snap then a slow settle). A looping timeline blends the last key back
+ * to the first. fx: { frame: ['flash', 'smoke:1'] } adds effects to single frames, so they never
+ * smear into the in-betweens.
  */
 export function timelineFrames(t) {
   const keys = t.keys; const n = t.frames || keys.length; const loop = t.loop !== false;
   const spans = loop ? keys.length : keys.length - 1;
+  // Where each frame falls between the keys, as a key number plus a fraction.
+  const at = t.at && t.at.length === keys.length ? [...t.at, loop ? n : n - 1] : null;
+  const place = (i) => {
+    if (!at) return spans ? (i / (loop ? n : Math.max(1, n - 1))) * spans : 0;
+    let k = 0; while (k < keys.length - 1 && i >= at[k + 1]) k++;
+    const span = at[k + 1] - at[k];
+    return k + (span > 0 ? Math.min(1, (i - at[k]) / span) : 0);
+  };
   const out = [];
   for (let i = 0; i < n; i++) {
-    const pos = spans ? (i / (loop ? n : Math.max(1, n - 1))) * spans : 0;
+    const pos = place(i);
     const k = Math.min(Math.floor(pos), keys.length - 1); const f = pos - k;
     const a = keys[k]; const b = keys[(k + 1) % keys.length];
-    out.push(f < 1e-6 || (!loop && k === keys.length - 1) ? blend(a, a, 0) : blend(a, b, f, t.eased !== false));
+    const pose = f < 1e-6 || (!loop && k === keys.length - 1) ? blend(a, a, 0) : blend(a, b, f, t.eased !== false);
+    pose.fx = (t.fx || {})[i] || [];
+    out.push(pose);
   }
   return out;
 }

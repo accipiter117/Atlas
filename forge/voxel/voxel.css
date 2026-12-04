@@ -26,3 +26,12 @@
   .vx-stage { flex-wrap: wrap; gap: 12px; min-height: 0; }
   .vx-stage figure:last-child { flex-basis: 100%; }
 }
+
+/* Gallery */
+.vx-field { width: 100%; height: auto; image-rendering: pixelated; display: block; border: 2px solid var(--brass); border-radius: 8px; cursor: crosshair; touch-action: none; }
+.vx-rings { margin-top: 12px; }
+.vx-card { margin: 10px 0 0; background: #96846a; border-radius: 8px; padding: 6px; overflow-x: auto; }
+.vx-card figcaption { color: #2a1f14; font-size: 14px; padding: 2px 4px; }
+.vx-ringstrip { image-rendering: pixelated; display: block; max-width: none; }
+.vx-top a + a { margin-left: 4px; }
+.vx-ring.wide { grid-template-columns: repeat(8, 1fr); }

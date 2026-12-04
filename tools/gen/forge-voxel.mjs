@@ -7,7 +7,7 @@ import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pngOf } from './png.mjs';
-import { prepare, renderUnit, sheetOf, toRGBA } from '../../forge/voxel/core/unit.js';
+import { prepare, renderUnit, sheetOf, toRGBA, frameOf } from '../../forge/voxel/core/unit.js';
 import { projectFromPack, mergePack } from '../../forge/core/presets.js';
 import { composeGrid, colourGrid, framesOf, frameSize } from '../../forge/core/engine.js';
 
@@ -30,16 +30,19 @@ const blank = (w, h, S, bg) => { const c = { w: w * S, h: h * S, data: new Uint8
 
 const shots = process.argv.includes('--shots');
 await mkdir(join(repo, 'forge/voxel/sheets'), { recursive: true });
-for (const file of (await readdir(join(repo, 'forge/voxel/models'))).filter((f) => f.endsWith('.json'))) {
+const list = [];
+for (const file of (await readdir(join(repo, 'forge/voxel/models'))).filter((f) => f.endsWith('.json')).sort()) {
   const model = await json(`forge/voxel/models/${file}`);
   const template = await json(`forge/voxel/templates/${model.template}.json`);
   const pack = await json(`forge/presets/packs/${model.pack}.json`);
-  const u = prepare(model, template, pack);
+  const library = Array.isArray(model.parts) ? null : await json(`forge/voxel/parts/${model.template}.json`);
+  const u = prepare(model, template, pack, library);
   const rendered = renderUnit(u);
   const { rows, index } = sheetOf(u, rendered);
   index.image = `${model.id}.png`;
   await writeFile(join(repo, `forge/voxel/sheets/${model.id}.png`), pngOf(toRGBA(rows, u.palette)));
   await writeFile(join(repo, `forge/voxel/sheets/${model.id}.json`), `${JSON.stringify(index, null, 2)}\n`);
+  list.push({ id: model.id, name: model.name, template: model.template, pack: model.pack, anims: Object.keys(index.anims), directions: index.directions.length });
   const clipped = Object.values(rendered).flat(2).reduce((t, f) => t + f.clipped, 0);
   console.log(`${model.id}: sheet ${index.size.w} x ${index.size.h}, ${Object.keys(index.anims).join(', ')}, clipped samples ${clipped}`);
   if (!shots) continue;
@@ -68,7 +71,16 @@ for (const file of (await readdir(join(repo, 'forge/voxel/models'))).filter((f) 
       for (let d = 0; d < 8; d++) { paint(c, rendered.idle[d][0].rows, u.palette, d * w, 0, S); paint(c, rendered.walk[d][2].rows, u.palette, d * w, h, S); }
       // the side-view soldier, feet on the same line as the first row
       paint(c, sideRows, sidePal, w * 8 + 4, u.frame.oy + 2 - side.grid.oy - side.grid.h, S);
-      await writeFile(join(repo, `docs/shots/forge/voxel/ring-${bgName}-${S}x.png`), pngOf(c));
+      await writeFile(join(repo, `docs/shots/forge/voxel/ring-${model.id}-${bgName}-${S}x.png`), pngOf(c));
     }
   }
+  // Every animation facing south-east, one row each, at 3x on mud.
+  const anims = Object.keys(rendered);
+  const cellW = Math.max(...anims.map((a) => frameOf(u, a).w)); const cellH = Math.max(...anims.map((a) => frameOf(u, a).h));
+  const cols = Math.max(...anims.map((a) => rendered[a][1].length));
+  const strip = blank(cellW * cols, cellH * anims.length, 3, [150, 132, 104]);
+  anims.forEach((a, r) => { const f = frameOf(u, a); rendered[a][1].forEach((fr, i) => paint(strip, fr.rows, u.palette, i * cellW + Math.round((cellW - f.w) / 2), r * cellH + (cellH - 8 - f.oy), 3)); });
+  await writeFile(join(repo, `docs/shots/forge/voxel/anims-${model.id}-se-3x.png`), pngOf(strip));
 }
+// The list of units, for the gallery and the preview.
+await writeFile(join(repo, 'forge/voxel/sheets/index.json'), `${JSON.stringify({ format: 'sprite-forge-voxel-list/1', units: list }, null, 2)}\n`);

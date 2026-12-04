@@ -1,0 +1,20 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "ww1-france-poilu",
+ "name": "French poilu (1916)",
+ "template": "trench-soldier",
+ "pack": "ww1-france",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
+ "text": "Horizon blue greatcoat with its skirts to the knee, an Adrian helmet with its crest, a big square pack with the blanket roll on top, and a Lebel rifle with the long needle bayonet.",
+ "parts": {
+  "legs": "puttees",
+  "boots": "ankle-boots",
+  "kit": "pack-m1893",
+  "body": "greatcoat",
+  "head": "face-moustache",
+  "headgear": "adrian",
+  "arms": "rifle-ready",
+  "weapon": "lebel"
+ }
+}
