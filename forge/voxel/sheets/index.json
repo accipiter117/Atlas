@@ -2,6 +2,90 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "witcher-nilfgaard-crossbowman",
+      "name": "Nilfgaardian crossbowman",
+      "template": "man-at-arms",
+      "pack": "witcher-nilfgaard",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-nilfgaard-spearman",
+      "name": "Nilfgaardian spearman",
+      "template": "man-at-arms",
+      "pack": "witcher-nilfgaard",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-nilfgaard-swordsman",
+      "name": "Nilfgaardian swordsman",
+      "template": "man-at-arms",
+      "pack": "witcher-nilfgaard",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-redania-crossbowman",
+      "name": "Redanian crossbowman",
+      "template": "man-at-arms",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-redania-spearman",
+      "name": "Redanian spearman",
+      "template": "man-at-arms",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-redania-swordsman",
+      "name": "Redanian swordsman",
+      "template": "man-at-arms",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "ww1-france-gasman",
       "name": "French poilu in a gas mask (1916)",
       "template": "trench-soldier",

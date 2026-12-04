@@ -7,7 +7,7 @@ import { dirNames } from './core/render.js';
 const GROUNDS = { Mud: '#96846a', Grass: '#a8b078' };
 const WORDS = { E: 'east', S: 'south', W: 'west', N: 'north' };
 const nameOf = (n) => { const w = [...n].map((c) => WORDS[c]); const t = w.length === 3 ? `${w[0]}-${w[1]}-${w[2]}` : w.join('-'); return t[0].toUpperCase() + t.slice(1); };
-const ANIM_NAMES = { idle: 'Idle', walk: 'Walk', shoot: 'Shoot', hurt: 'Hurt', death: 'Death' };
+const ANIM_NAMES = { idle: 'Idle', walk: 'Walk', shoot: 'Shoot', attack: 'Attack', hurt: 'Hurt', death: 'Death' };
 
 const el = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -45,7 +45,7 @@ async function boot() {
     return cache[key];
   };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const S = { id: list.units[0].id, dirs: 8, dir: 2, anim: 'idle', playing: !reduced, frame: 0, ground: 'Mud' };
+  const S = { id: (list.units.find((u) => u.id === 'ww1-france-poilu') || list.units[0]).id, dirs: 8, dir: 2, anim: 'idle', playing: !reduced, frame: 0, ground: 'Mud' };
   let cur = await load(S.id, S.dirs);
 
   const big = { w: 76, h: 70 }; // the largest frame any animation uses, so views do not jump
@@ -109,7 +109,7 @@ async function boot() {
   function draw() {
     const { unit, canv } = cur;
     if (!canv[S.anim]) S.anim = 'idle';
-    if (animBtns.length !== Object.keys(canv).length) {
+    if (animBtns.map((b) => b.dataset.anim).join() !== Object.keys(canv).join()) {
       animBox.textContent = '';
       animBtns = Object.keys(canv).map((a) => el('button', { 'data-anim': a, onclick: () => { S.anim = a; S.frame = 0; draw(); } }, ANIM_NAMES[a] || a));
       animBox.append(...animBtns);

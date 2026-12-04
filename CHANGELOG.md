@@ -350,6 +350,12 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: medieval armies (Dec 2026)
+- **A second body template, the man-at-arms**, for medieval foot soldiers: the trench soldier's build with the arms split, so the sword arm and the shield arm move apart. Its animations are idle, walk, attack (a cut from over the shoulder), hurt and death.
+- **A medieval parts library:** hose and knee boots or mail leggings; mail with a tabard in the army's colour, a quilted gambeson, or a breastplate with gold edging; kettle hat, nasal helm, closed great helm with a gold cross, or a hood; an arming sword, a spear, or a crossbow; heater shields with a stripe or a sun, or a round shield; a short cloak and a bolt quiver.
+- **Six Witcher army soldiers, all original designs:** a swordsman, a spearman (who thrusts) and a crossbowman (who raises and looses) for Redania in red and white, and for Nilfgaard in black and gold.
+- **The workshop, preview and gallery work with any template**: the workshop's Build tab shows the Shield slot for medieval units and its Pose tab names the weapon arm and shield arm; the gallery switches between Over the Top and the Witcher armies.
+
 ## Sprite Forge 3D: the Over the Top roster (Dec 2026)
 - **Six more soldiers, so the 3D set covers every man in Over the Top:** a gasman, a gunner and an officer for each side, beside the French poilu and the German rifleman.
 - **New parts:** a German-style gas mask with a filter canister and a French-style M2 hood, both with white glass eyepieces that read at game size; a Chauchat with its half-moon magazine; an MG 08/15 with its water jacket and drum; a pistol held at the waist; and a kepi.

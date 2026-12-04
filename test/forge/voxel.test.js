@@ -25,6 +25,9 @@ const json = async (p) => JSON.parse(await readFile(join(repo, p), 'utf8'));
 const MODELS = (await readdir(join(repo, 'forge/voxel/models'))).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
 const library = await json('forge/voxel/parts/trench-soldier.json');
 const template = await json('forge/voxel/templates/trench-soldier.json');
+const TEMPLATES = ['trench-soldier', 'man-at-arms'];
+const libraries = Object.fromEntries(await Promise.all(TEMPLATES.map(async (t) => [t, await json(`forge/voxel/parts/${t}.json`)])));
+const templates = Object.fromEntries(await Promise.all(TEMPLATES.map(async (t) => [t, await json(`forge/voxel/templates/${t}.json`)])));
 
 /** Decode a PNG to { w, h, data } RGBA (indexed or RGBA, 8 bits, any row filter). */
 function decodePng(buf) {
@@ -55,13 +58,21 @@ const sameImage = (a, b) => a.w === b.w && a.h === b.h && Buffer.from(a.data).eq
 
 async function unit(id, over = {}) {
   const model = { ...(await json(`forge/voxel/models/${id}.json`)), ...over };
-  return prepare(model, await json(`forge/voxel/templates/${model.template}.json`), await json(`forge/presets/packs/${model.pack}.json`), library);
+  return prepare(model, templates[model.template], await json(`forge/presets/packs/${model.pack}.json`), libraries[model.template]);
 }
 const rendered = {};
 const framesOf = async (id) => { if (!rendered[id]) { const u = await unit(id); rendered[id] = { u, frames: renderUnit(u) }; } return rendered[id]; };
 
-test('the Over the Top roster: rifleman, gasman, gunner and officer for each side, from the one parts library', () => {
-  assert.deepEqual(MODELS, ['ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
+test('the units: the Over the Top roster and the first Witcher armies, each from its template\'s parts library', async () => {
+  assert.deepEqual(MODELS, ['witcher-nilfgaard-crossbowman', 'witcher-nilfgaard-spearman', 'witcher-nilfgaard-swordsman', 'witcher-redania-crossbowman', 'witcher-redania-spearman', 'witcher-redania-swordsman',
+    'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
+  for (const id of MODELS) {
+    const m = await json(`forge/voxel/models/${id}.json`);
+    assert.equal(m.template, id.startsWith('ww1') ? 'trench-soldier' : 'man-at-arms', id);
+  }
+  // The man-at-arms has the trench soldier's body with the arms split into a weapon arm and a shield arm.
+  const ids = (t) => t.skeleton.bones.map((b) => b.id);
+  assert.deepEqual(ids(templates['man-at-arms']), [...ids(template).filter((b) => b !== 'arms'), 'armR', 'armL']);
 });
 
 test('shapes become voxels: boxes, rods, cuts and clips', () => {
@@ -138,7 +149,7 @@ for (const id of MODELS) {
   test(`${id}: every frame stays inside its box and uses only palette colours`, async () => {
     const { u, frames } = await framesOf(id);
     const letters = new Set(['.', ...Object.keys(u.palette)]);
-    assert.deepEqual(Object.keys(frames), ['idle', 'walk', 'shoot', 'hurt', 'death']);
+    assert.deepEqual(Object.keys(frames), id.startsWith('ww1') ? ['idle', 'walk', 'shoot', 'hurt', 'death'] : ['idle', 'walk', 'attack', 'hurt', 'death']);
     for (const [anim, dirs] of Object.entries(frames)) {
       const box = frameOf(u, anim);
       assert.equal(dirs.length, 8, `${anim}: 8 directions`);
@@ -153,25 +164,26 @@ for (const id of MODELS) {
     }
   });
 
-  test(`${id}: the muzzle flashes, a hit lights him up, and he ends lying down`, async () => {
+  test(`${id}: ${id.startsWith('ww1') ? 'the muzzle flashes, ' : ''}a hit lights him up, and he ends lying down`, async () => {
     const { u, frames } = await framesOf(id);
+    const gun = !!frames.shoot;
     const count = (f, re) => (f.rows.join('').match(re) || []).length;
     // the first frame with a muzzle flash, from the unit's own shoot animation
-    const fx = u.timelines.shoot.fx; const fire = Number(Object.keys(fx).find((k) => fx[k].includes('flash')));
+    const fx = gun ? u.timelines.shoot.fx : {}; const fire = Number(Object.keys(fx).find((k) => fx[k].includes('flash')));
     const masked = id.includes('gasman'); // white glass eyepieces are part of the drawing
     const smoke = Number(Object.keys(fx).find((k) => fx[k].some((e) => e.startsWith('smoke'))));
     let flashes = 0;
     for (let d = 0; d < 8; d++) {
-      const s = frames.shoot[d];
-      if (!masked) assert.equal(count(s[0], /[yWO]/g), 0, `${DIR_NAMES[d]}: no flash before he fires`);
-      if (count(s[fire], /[yO]/g) >= 3) flashes++;
-      assert.ok(count(s[smoke + 1], /S/g) > 0 || count(s[smoke], /S/g) > 0, `${DIR_NAMES[d]}: smoke after`);
+      const s = gun ? frames.shoot[d] : null;
+      if (gun && !masked) assert.equal(count(s[0], /[yWO]/g), 0, `${DIR_NAMES[d]}: no flash before he fires`);
+      if (gun && count(s[fire], /[yO]/g) >= 3) flashes++;
+      if (gun) assert.ok(count(s[smoke + 1], /S/g) > 0 || count(s[smoke], /S/g) > 0, `${DIR_NAMES[d]}: smoke after`);
       // The hit frame is lighter than the frame before.
       const light = (f) => count(f, /[489*^d@]/g);
       assert.ok(light(frames.hurt[d][1]) > light(frames.hurt[d][0]), `${DIR_NAMES[d]}: the hit flash`);
     }
     // the flash shows in most facings; facing away, the body hides it
-    assert.ok(flashes >= 5, `a flash in ${flashes} of 8 facings`);
+    if (gun) assert.ok(flashes >= 5, `a flash in ${flashes} of 8 facings`);
     // Facing east or west he falls along the screen, so lying down he is wider than he is tall.
     for (const d of [0, 4]) {
       const f = frames.death[d].at(-1);
@@ -179,7 +191,7 @@ for (const id of MODELS) {
       const xs = f.rows.flatMap((r) => [...r].map((ch, x) => (/[^.s]/.test(ch) ? x : -1))).filter((x) => x >= 0);
       const wide = Math.max(...xs) - Math.min(...xs); const tall = Math.max(...ys) - Math.min(...ys);
       assert.ok(wide > tall * 1.8, `${DIR_NAMES[d]}: lying down (${wide} by ${tall})`);
-      assert.ok(Math.max(...ys) <= 60, 'on the ground, not sunk through it');
+      assert.ok(Math.max(...ys) <= frameOf(u, 'death').oy + 8, 'on the ground, not sunk through it');
     }
   });
 
@@ -230,6 +242,8 @@ test('the loader draws the right part of the sheet, and one-off animations hold 
   assert.equal(frameAt(index, 'walk', index.anims.walk.ms * 9), 1);
   assert.equal(frameAt(index, 'death', 1e6), a.length - 1);
   assert.deepEqual(u.anims, ['idle', 'walk', 'shoot', 'hurt', 'death']);
+  const sword = unitFrom(await json('forge/voxel/sheets/witcher-redania-swordsman.json'), 'IMG');
+  assert.deepEqual(sword.anims, ['idle', 'walk', 'attack', 'hurt', 'death']);
   const list = await json('forge/voxel/sheets/index.json');
   assert.deepEqual(list.units.map((x) => x.id), MODELS);
 });
@@ -259,7 +273,7 @@ test('a unit can carry its own copy of a part, and mirroring twice changes nothi
   assert.equal(resolve(own, library).parts.find((p) => p.id.startsWith('headgear')).shapes.length, helmet.pieces[0].shapes.length);
   assert.equal(partsFor(own, library, 'headgear').stahlhelm, helmet);
   assert.ok(partsFor(own, library, 'headgear').adrian, 'the library parts are still offered');
-  for (const slot of library.slots) for (const p of Object.values(library.parts[slot])) assert.deepEqual(mirrorPart(mirrorPart(p)), JSON.parse(JSON.stringify(p)));
+  for (const lb of Object.values(libraries)) for (const slot of lb.slots) for (const p of Object.values(lb.parts[slot])) assert.deepEqual(mirrorPart(mirrorPart(p)), JSON.parse(JSON.stringify(p)));
   // A mirrored shape fills the mirror-image voxels: y becomes -y.
   for (const sh of [{ box: [0, 2, 0, 1, 4, 1], c: '7' }, { ell: [0, 2.3, 5, 2, 1.5, 2], c: '7' }, { rod: [0, 1, 0, 4, 3.5, 2], r: 0.8, c: '7' }, { at: [1, 3, 2], c: '7' }]) {
     const a = compile({ parts: [{ bone: 'b', shapes: [sh] }] }).voxels.map((v) => `${v.x},${-v.y},${v.z}`).sort();
@@ -270,13 +284,20 @@ test('a unit can carry its own copy of a part, and mirroring twice changes nothi
   assert.deepEqual(mirrorPart(library.parts.legs.puttees).pieces.map((p) => p.bone), ['thighR', 'thighL', 'shinR', 'shinL']);
 });
 
-test('every part in the library fits in the frame on a soldier, in every army that lends its colours', async () => {
-  const base = await json('forge/voxel/models/ww1-germany-rifleman.json');
-  for (const p of partList(library)) {
-    const u = await unit('ww1-germany-rifleman', { parts: { ...base.parts, [p.slot]: p.id } });
-    const idle = renderUnit(u, { anims: ['idle'] }).idle;
-    assert.ok(idle.flat().every((f) => f.clipped === 0), `${p.slot} ${p.id}`);
+test('every part in each library fits in the frame on a soldier, in every army that lends its colours', async () => {
+  for (const [t, id] of [['trench-soldier', 'ww1-germany-rifleman'], ['man-at-arms', 'witcher-redania-swordsman']]) {
+    const base = await json(`forge/voxel/models/${id}.json`);
+    for (const p of partList(libraries[t])) {
+      const u = await unit(id, { parts: { ...base.parts, [p.slot]: p.id } });
+      const fr = renderUnit(u, { anims: ['idle', Object.keys(u.timelines).includes('attack') ? 'attack' : 'shoot'] });
+      assert.ok(Object.values(fr).flat(2).every((f) => f.clipped === 0), `${t}: ${p.slot} ${p.id}`);
+    }
+    for (const p of partList(libraries[t])) {
+      const part = libraries[t].parts[p.slot][p.id]; const bones = new Set(templates[t].skeleton.bones.map((b) => b.id));
+      assert.ok(part.pieces.every((pc) => bones.has(pc.bone)), `${t}: ${p.slot} ${p.id} hangs on the template's bones`);
+    }
   }
+  const base = await json('forge/voxel/models/ww1-germany-rifleman.json');
   // A medieval army has no smoke or orange of its own; the workshop fills them in.
   const medieval = { ...(await json('forge/presets/packs/medieval.json')) };
   const u = prepare(base, template, medieval, library);

@@ -1,0 +1,114 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-nilfgaard-spearman",
+ "name": "Nilfgaardian spearman",
+ "template": "man-at-arms",
+ "pack": "witcher-nilfgaard",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
+ "text": "Mail and a black tabard, a nasal helm, a spear and a sun shield.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "mail-tabard",
+  "head": "face",
+  "headgear": "nasal-helm",
+  "arms": "mail-arms",
+  "weapon": "spear",
+  "shield": "heater-sun"
+ },
+ "timelines": {
+  "attack": {
+   "name": "Attack: draw back, thrust the spear, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       0,
+       -2.5,
+       0,
+       0.5
+      ],
+      "chest": [
+       0,
+       -4,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       4,
+       0,
+       4,
+       0,
+       -0.5
+      ],
+      "chest": [
+       0,
+       10,
+       8
+      ],
+      "thighL": [
+       0,
+       -10,
+       0
+      ],
+      "armL": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       2,
+       0,
+       2.5,
+       0,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

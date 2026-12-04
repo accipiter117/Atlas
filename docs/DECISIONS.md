@@ -1081,3 +1081,9 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Sheets are compared by pixels.** The browser squeezes PNGs with CompressionStream and Node with zlib, so the same picture can have different bytes; the tests decode both.
 - **Large size scales the whole render** (frames, voxel scale and shadow by 1.5) rather than adding voxels, so every part and animation works at either size.
 
+## Sprite Forge 3D: medieval armies (Dec 2026)
+- **A second template rather than optional bones on the first.** The man-at-arms reuses the trench soldier's body, joints and animations (copied, with the arms bone split in two), so both styles share proportions and read as one world, while each template keeps a parts library whose parts are guaranteed to fit its bones.
+- **Each template names its own attack.** Gunfire is `shoot`, melee and crossbows are `attack`, and the sheet index says which a unit has, so a game maps its own animation names onto whatever the sheet offers.
+- **Colours were chosen against the army packs, not by name.** Redania's second colour is white, so gambesons use the army's main colour with darker quilting, and the crossbow uses the darkest metal and wood so it stands out on any coat.
+- **Monsters come after the armies.** Creatures with four legs or wings need new skeletons; the human armies proved the parts system first.
+

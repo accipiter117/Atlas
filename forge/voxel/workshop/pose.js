@@ -2,10 +2,10 @@
 // and see every facing update as you drag. The first change copies the template's animation
 // into the unit, so other units keep theirs.
 
-import { W, edit, emit, timeline, ownTimeline, keyFrames, prepared } from './state.js';
+import { W, edit, emit, timeline, ownTimeline, keyFrames, prepared, tpl } from './state.js';
 import { h } from '../../ui/dom.js';
 
-const BONE_NAMES = { root: 'Whole body', pelvis: 'Hips', thighL: 'Left thigh', shinL: 'Left shin', thighR: 'Right thigh', shinR: 'Right shin', chest: 'Body', head: 'Head', arms: 'Arms and weapon' };
+const BONE_NAMES = { root: 'Whole body', pelvis: 'Hips', thighL: 'Left thigh', shinL: 'Left shin', thighR: 'Right thigh', shinR: 'Right shin', chest: 'Body', head: 'Head', arms: 'Arms and weapon', armR: 'Weapon arm', armL: 'Shield arm' };
 const TURNS = [['Lean forward or back', 1], ['Tip to the side', 0], ['Turn left or right', 2]];
 const SHIFTS = [['Move forward or back', 3], ['Move left or right', 4], ['Move up or down', 5]];
 const FX = [['flash', 'Muzzle flash'], ['smoke:0', 'Smoke (puff)'], ['smoke:1', 'Smoke (rising)'], ['smoke:2', 'Smoke (fading)'], ['dust:0', 'Dust'], ['dust:1', 'Dust (settling)'], ['hit', 'Hit flash']];
@@ -13,7 +13,7 @@ const FX = [['flash', 'Muzzle flash'], ['smoke:0', 'Smoke (puff)'], ['smoke:1', 
 /** Make the open unit's own copy of the animation (once) and return it. */
 function own(m, anim = W.anim) {
   m.timelines = m.timelines || {};
-  if (!m.timelines[anim]) m.timelines[anim] = structuredClone(W.template.timelines[anim]);
+  if (!m.timelines[anim]) m.timelines[anim] = structuredClone(tpl().timelines[anim]);
   return m.timelines[anim];
 }
 
@@ -67,7 +67,7 @@ export function posePanel() {
     keyAt.disabled = W.key === 0; keyAt.max = t.frames || t.keys.length;
     // joints
     bones.textContent = '';
-    for (const id of ['root', ...W.template.skeleton.bones.map((b) => b.id)]) bones.append(h(`button.small${id === W.bone ? '.on' : ''}`, { onclick: () => { W.bone = id; emit('view'); } }, BONE_NAMES[id] || id));
+    for (const id of ['root', ...tpl().skeleton.bones.map((b) => b.id)]) bones.append(h(`button.small${id === W.bone ? '.on' : ''}`, { onclick: () => { W.bone = id; emit('view'); } }, BONE_NAMES[id] || id));
     const pose = t.keys[W.key];
     const value = W.bone === 'root' ? [0, 0, 0, ...(pose.root || [0, 0, 0])] : ((pose.bones || {})[W.bone] || []);
     const sig = `${W.unitId}|${W.anim}|${W.key}|${W.bone}`;

@@ -7,7 +7,7 @@ import { loadUnit, directionFor } from './loader.js';
 const FIELD = { w: 360, h: 200, scale: 2 }; // in art pixels; drawn at 2x
 const SPEED = 26; // art pixels a second on the ground
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ANIM_NAMES = { idle: 'Idle', walk: 'Walk', shoot: 'Shoot', hurt: 'Hurt', death: 'Death' };
+const ANIM_NAMES = { idle: 'Idle', walk: 'Walk', shoot: 'Shoot', attack: 'Attack', hurt: 'Hurt', death: 'Death' };
 
 const el = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -21,14 +21,15 @@ async function boot() {
   const units = await Promise.all(list.units.map((u) => loadUnit(u.id)));
   const now = () => performance.now();
 
+  // ---- Match-ups: the armies of one setting, two sides facing each other ----
+  const armyOf = (u) => u.id.split('-').slice(0, 2).join('-'); // ww1-france, witcher-redania
+  const THEMES = { ww1: 'Over the Top (WW1)', witcher: 'Witcher armies' };
+  const themes = [...new Set(units.map((u) => armyOf(u).split('-')[0]))].sort((a, b) => (b === 'ww1') - (a === 'ww1'));
+  let theme = themes.includes('ww1') ? 'ww1' : themes[0];
+  let soldiers = []; let chosen = 0; let sideOf = () => 0;
+  const attackOf = (u) => (u.index.anims.shoot ? 'shoot' : 'attack');
+
   // ---- The field ----
-  // Germans on the left facing east, the French on the right facing west, in loose files.
-  const sides = [units.filter((u) => u.id.includes('germany')), units.filter((u) => !u.id.includes('germany'))];
-  const others = units.filter((u) => !sides[0].includes(u) && !sides[1].includes(u));
-  const soldiers = [];
-  sides.forEach((list, s) => list.forEach((u, i) => soldiers.push({ u, x: s ? 250 - (i % 2) * 22 : 110 + (i % 2) * 22, y: 60 + i * 32, dir: s ? 4 : 0, anim: 'idle', t0: now(), target: null, then: null })));
-  others.forEach((u, i) => soldiers.push({ u, x: 180, y: 70 + i * 40, dir: 2, anim: 'idle', t0: now(), target: null, then: null }));
-  let chosen = soldiers.findIndex((s) => s.u.id === 'ww1-france-poilu'); if (chosen < 0) chosen = 0;
   const field = el('canvas', { class: 'vx-field', width: FIELD.w * FIELD.scale, height: FIELD.h * FIELD.scale, 'aria-label': 'The field. Tap the ground to march the chosen soldier there.' });
   const ground = groundPattern(FIELD.w, FIELD.h);
   const play = (s, anim, then = 'idle') => { s.anim = anim; s.t0 = now(); s.then = then; };
@@ -41,12 +42,13 @@ async function boot() {
     s.anim = 'walk'; s.t0 = now(); s.then = null;
     refresh();
   });
-  const pick = soldiers.map((s, i) => el('button', { 'data-unit': s.u.id, onclick: () => { chosen = i; refresh(); } }, s.u.name.replace(/ \(.*\)/, '')));
+  const pickBox = el('div', { class: 'seg' });
+  let pick = [];
   // The nearest soldier of the other side is the target.
-  const foe = (s) => soldiers.filter((o) => o.u.id.includes('germany') !== s.u.id.includes('germany') && o.anim !== 'death').sort((a, b) => Math.hypot(a.x - s.x, a.y - s.y) - Math.hypot(b.x - s.x, b.y - s.y))[0] || s;
+  const foe = (s) => soldiers.filter((o) => sideOf(o.u) !== sideOf(s.u) && o.anim !== 'death').sort((p, q) => Math.hypot(p.x - s.x, p.y - s.y) - Math.hypot(q.x - s.x, q.y - s.y))[0] || s;
   const act = (label, fn) => el('button', { onclick: () => { fn(soldiers[chosen], foe(soldiers[chosen])); refresh(); } }, label);
   const actions = [
-    act('Fire', (s, o) => { if (s.anim === 'death') return; s.target = null; face(s, o); play(s, 'shoot'); }),
+    act('Attack', (s, o) => { if (s.anim === 'death') return; s.target = null; face(s, o); play(s, attackOf(s.u)); }),
     act('Hurt', (s) => { if (s.anim !== 'death') { s.target = null; play(s, 'hurt'); } }),
     act('Fall', (s) => { s.target = null; play(s, 'death', null); }),
     act('Stand up', (s) => { play(s, 'idle'); }),
@@ -55,26 +57,49 @@ async function boot() {
 
   // ---- The rings: every facing of every unit, for one animation ----
   let ringAnim = 'walk';
-  const ringBtns = Object.keys(units[0].index.anims).map((a) => el('button', { 'data-anim': a, onclick: () => { ringAnim = a; refresh(); } }, ANIM_NAMES[a] || a));
-  const rings = units.map((u) => {
-    const c = el('canvas', { class: 'vx-ringstrip', 'aria-label': `${u.name} in every direction` });
-    return { u, c, card: el('figure', { class: 'vx-card' }, c, el('figcaption', {}, el('b', {}, u.name), ` · ${u.dirs} directions · ${Object.keys(u.index.anims).length} animations`)) };
-  });
+  const ringSeg = el('div', { class: 'seg' }); let ringBtns = [];
+  const ringBox = el('div'); let rings = [];
+  const themeBtns = themes.map((t) => el('button', { 'data-theme': t, onclick: () => setTheme(t) }, THEMES[t] || t));
+
+  function setTheme(t) {
+    theme = t;
+    const mine = units.filter((u) => armyOf(u).startsWith(`${t}-`));
+    // The two armies of the setting: the first on the left facing east, the second on the right facing west.
+    const armies = [...new Set(mine.map(armyOf))].sort().reverse();
+    sideOf = (u) => armies.indexOf(armyOf(u));
+    soldiers = [];
+    armies.forEach((army, s) => mine.filter((u) => armyOf(u) === army).forEach((u, i) => soldiers.push({ u, x: s ? 250 - (i % 2) * 22 : 110 + (i % 2) * 22, y: 60 + i * 32, dir: s ? 4 : 0, anim: 'idle', t0: now(), target: null, then: null })));
+    chosen = Math.max(0, soldiers.findIndex((x) => x.u.id === 'ww1-france-poilu'));
+    pick = soldiers.map((x, i) => el('button', { 'data-unit': x.u.id, onclick: () => { chosen = i; refresh(); } }, x.u.name.replace(/ \(.*\)/, '')));
+    pickBox.textContent = ''; pickBox.append(...pick);
+    const anims = Object.keys(mine[0].index.anims);
+    if (!anims.includes(ringAnim)) ringAnim = 'walk';
+    ringBtns = anims.map((a) => el('button', { 'data-anim': a, onclick: () => { ringAnim = a; refresh(); } }, ANIM_NAMES[a] || a));
+    ringSeg.textContent = ''; ringSeg.append(...ringBtns);
+    rings = mine.map((u) => {
+      const c = el('canvas', { class: 'vx-ringstrip', 'aria-label': `${u.name} in every direction` });
+      return { u, c, card: el('figure', { class: 'vx-card' }, c, el('figcaption', {}, el('b', {}, u.name), ` · ${u.dirs} directions · ${Object.keys(u.index.anims).length} animations`)) };
+    });
+    ringBox.textContent = ''; ringBox.append(...rings.map((r) => r.card));
+    refresh();
+  }
 
   const root = document.getElementById('vx');
   root.textContent = '';
   root.append(
     el('header', { class: 'vx-top' }, el('h1', {}, 'Sprite Forge 3D gallery'),
       el('a', { href: 'preview.html' }, 'Preview'), el('a', { href: '../index.html' }, 'Back to the Forge'),
-      el('p', { class: 'hint' }, 'Every unit here is loaded from its sprite sheet, the way a game would load it. Pick a soldier, then tap the ground to march him there, or make him fire at the other one, flinch, fall or stand up again.')),
+      el('p', { class: 'hint' }, 'Every unit here is loaded from its sprite sheet, the way a game would load it. Pick a setting and a soldier, then tap the ground to march him there, or make him attack the nearest enemy, flinch, fall or stand up again.')),
+    el('div', { class: 'seg vx-themes' }, themeBtns),
     el('div', { class: 'vx-main' },
       el('div', {}, field, state),
       el('aside', { class: 'vx-side' },
-        el('section', { class: 'panel' }, el('h3', {}, 'Soldier'), el('div', { class: 'seg' }, pick)),
+        el('section', { class: 'panel' }, el('h3', {}, 'Soldier'), pickBox),
         el('section', { class: 'panel' }, el('h3', {}, 'Orders'), el('div', { class: 'row wrap' }, actions)))),
-    el('section', { class: 'panel vx-rings' }, el('h3', {}, 'Every facing'), el('div', { class: 'seg' }, ringBtns), rings.map((r) => r.card)));
+    el('section', { class: 'panel vx-rings' }, el('h3', {}, 'Every facing'), ringSeg, ringBox));
 
   function refresh() {
+    themeBtns.forEach((b) => b.classList.toggle('on', b.dataset.theme === theme));
     pick.forEach((b, i) => b.classList.toggle('on', i === chosen));
     ringBtns.forEach((b) => b.classList.toggle('on', b.dataset.anim === ringAnim));
     const s = soldiers[chosen];
@@ -115,7 +140,7 @@ async function boot() {
     }
     requestAnimationFrame(frame);
   }
-  refresh(); requestAnimationFrame(frame);
+  setTheme(theme); requestAnimationFrame(frame);
 }
 
 // Trampled mud with a few grass tufts, the same every time.

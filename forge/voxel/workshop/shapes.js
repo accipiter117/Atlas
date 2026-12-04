@@ -3,7 +3,7 @@
 // first change copies the part into the unit (ownParts), so the library and other units keep
 // the original. Making new parts from nothing stays a job for the model files.
 
-import { W, model, edit, emit, prepared } from './state.js';
+import { W, model, edit, emit, prepared, tpl, lib } from './state.js';
 import { partsFor, mirrorPart } from '../core/parts.js';
 import { slotName } from './build.js';
 import { h, confirmBox } from '../../ui/dom.js';
@@ -16,7 +16,7 @@ const ROLE_ORDER = ['clothA', 'clothB', 'metal', 'leather', 'skin', 'accent'];
 /** The part in the open slot, and its shapes in a flat list. */
 function current(m = model()) {
   const id = m.parts[W.slot];
-  const part = id ? partsFor(m, W.library, W.slot)[id] : null;
+  const part = id ? partsFor(m, lib(), W.slot)[id] : null;
   const list = part ? part.pieces.flatMap((p, pi) => p.shapes.map((sh, si) => ({ pi, si, sh, bone: p.bone }))) : [];
   return { id, part, list };
 }
@@ -38,7 +38,7 @@ function editPart(fn, group) {
   edit((m) => {
     const id = m.parts[W.slot]; if (!id) return;
     m.ownParts = m.ownParts || {}; m.ownParts[W.slot] = m.ownParts[W.slot] || {};
-    if (!m.ownParts[W.slot][id]) m.ownParts[W.slot][id] = structuredClone(W.library.parts[W.slot][id]);
+    if (!m.ownParts[W.slot][id]) m.ownParts[W.slot][id] = structuredClone(lib().parts[W.slot][id]);
     fn(m.ownParts[W.slot][id]);
   }, group);
 }
@@ -88,8 +88,9 @@ export function shapesPanel() {
 
   function update() {
     const m = model();
+    if (!lib().slots.includes(W.slot)) W.slot = lib().slots[0];
     slots.textContent = '';
-    for (const s of W.library.slots) slots.append(h(`button.small${s === W.slot ? '.on' : ''}`, { onclick: () => { W.slot = s; W.shape = 0; emit('view'); } }, slotName(s)));
+    for (const s of lib().slots) slots.append(h(`button.small${s === W.slot ? '.on' : ''}`, { onclick: () => { W.slot = s; W.shape = 0; emit('view'); } }, slotName(s)));
     const { id, part, list: shapes } = current(m);
     if (W.shape >= shapes.length) W.shape = 0;
     const edited = !!(m.ownParts || {})[W.slot]?.[id];
@@ -130,7 +131,7 @@ export function shapesPanel() {
         h('button.small', { onclick: () => editPart((p) => { const a = current().list[W.shape]; p.pieces[a.pi].shapes.splice(a.si + 1, 0, structuredClone(p.pieces[a.pi].shapes[a.si])); W.shape += 1; }) }, 'Copy shape'),
         h('button.small', { disabled: shapes.length <= 1, onclick: () => editPart((p) => { const a = current().list[W.shape]; p.pieces[a.pi].shapes.splice(a.si, 1); W.shape = Math.max(0, W.shape - 1); }) }, 'Remove shape'),
         h('button.small', { onclick: () => editPart((p) => {
-          const a = current().list[W.shape]; const bone = W.template.skeleton.bones.find((b) => b.id === a.bone);
+          const a = current().list[W.shape]; const bone = tpl().skeleton.bones.find((b) => b.id === a.bone);
           const [x, y, z] = bone.joint.map(Math.round);
           p.pieces[a.pi].shapes.push({ box: [x, y, z, x + 1, y + 1, z + 1], c: a.sh.c || '7' });
           W.shape = p.pieces.slice(0, a.pi + 1).reduce((t, pc) => t + pc.shapes.length, 0) - 1;

@@ -99,6 +99,15 @@ A timeline is a few key poses. The Forge fills in the frames between them.
 
 The trench soldier has idle, walk, shoot, hurt and death.
 
+## The templates
+
+| Template | For | Bones | Animations |
+| --- | --- | --- | --- |
+| `trench-soldier` | WW1 infantry (Over the Top) | pelvis, thighs and shins, chest, head, one `arms` bone holding the weapon in both hands | idle, walk, shoot, hurt, death |
+| `man-at-arms` | medieval foot soldiers (the Witcher armies) | the same, with the arms split into `armR` (the weapon) and `armL` (the shield) | idle, walk, attack, hurt, death |
+
+The man-at-arms has a taller frame (60 by 64) so a sword raised overhead fits, and its attack is a sword cut; units may replace it with their own (a spear thrust, a crossbow shot). Its parts library adds a `shield` slot after the weapon.
+
 ## Parts libraries
 
 ```json

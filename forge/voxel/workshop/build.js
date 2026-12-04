@@ -1,15 +1,15 @@
 // Sprite Forge 3D workshop, Build: pick a part for each slot from pictures, an army's colours,
 // the size and directions, or roll a random soldier with some choices locked.
 
-import { W, model, edit, emit } from './state.js';
+import { W, model, edit, emit, lib } from './state.js';
 import { put } from './draw.js';
 import { partsFor } from '../core/parts.js';
 import { h } from '../../ui/dom.js';
 
-const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon' };
-const OPTIONAL = new Set(['kit', 'headgear']); // slots a soldier can go without
+const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon', shield: 'Shield' };
+const OPTIONAL = new Set(['kit', 'headgear', 'shield']); // slots a soldier can go without
 // Thumbnails zoom in on the part they show: [scale, where the feet go in a 112-pixel square].
-const ZOOM = { headgear: [4, 198], head: [4, 190], arms: [3, 165], weapon: [3, 165], kit: [3, 160], body: [3, 150], legs: [3, 112], boots: [4, 104] };
+const ZOOM = { shield: [3, 150], headgear: [4, 198], head: [4, 190], arms: [3, 165], weapon: [3, 165], kit: [3, 160], body: [3, 150], legs: [3, 112], boots: [4, 104] };
 export const slotName = (s) => SLOT_NAMES[s] || s;
 
 export function buildPanel() {
@@ -34,17 +34,18 @@ export function buildPanel() {
 
   function update() {
     const m = model();
+    if (!lib().slots.includes(W.slot)) W.slot = lib().slots[0];
     if (document.activeElement !== name) name.value = m.name;
     // slot tabs, with the part each slot has now
     slots.textContent = '';
-    for (const s of W.library.slots) {
-      const part = partsFor(m, W.library, s)[m.parts[s]];
+    for (const s of lib().slots) {
+      const part = partsFor(m, lib(), s)[m.parts[s]];
       slots.append(h(`button.slot-tab${s === W.slot ? '.on' : ''}`, { role: 'tab', 'aria-selected': s === W.slot ? 'true' : 'false', onclick: () => { W.slot = s; emit('view'); } },
         h('b', {}, slotName(s), W.locks.has(s) ? ' (kept)' : ''), h('span', {}, part ? part.name : 'None')));
     }
     // the parts for this slot, each drawn on this soldier
     grid.textContent = '';
-    const options = Object.entries(partsFor(m, W.library, W.slot));
+    const options = Object.entries(partsFor(m, lib(), W.slot));
     if (OPTIONAL.has(W.slot)) options.push([null, { name: 'None' }]);
     for (const [id, p] of options) {
       const c = h('canvas', { width: 112, height: 112 });
@@ -74,9 +75,9 @@ export function buildPanel() {
   function roll() {
     const pick = (list) => list[Math.floor(Math.random() * list.length)];
     edit((m) => {
-      for (const s of W.library.slots) {
+      for (const s of lib().slots) {
         if (W.locks.has(s)) continue;
-        const ids = Object.keys(partsFor(m, W.library, s));
+        const ids = Object.keys(partsFor(m, lib(), s));
         // optional slots are left empty now and then
         if (OPTIONAL.has(s) && Math.random() < 0.15) delete m.parts[s]; else m.parts[s] = pick(ids);
       }

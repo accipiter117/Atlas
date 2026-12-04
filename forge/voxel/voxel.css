@@ -36,3 +36,4 @@
 .vx-top a + a { margin-left: 4px; }
 .vx-ring.wide { grid-template-columns: repeat(8, 1fr); }
 .vx-side .seg { flex-wrap: wrap; }
+.vx-themes { margin: 0 0 10px; flex-wrap: wrap; }

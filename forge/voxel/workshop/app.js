@@ -76,7 +76,7 @@ function stepFrame(d) { const n = frameCount(); W.frame = (W.frame + d + n) % n;
 
 function render(what) {
   const m = model(); const u = prepared();
-  if (!timeline()) W.anim = 'idle';
+  if (!timeline()) { W.anim = 'idle'; W.key = 0; }
   const n = frameCount();
   if (W.frame >= n) W.frame = 0;
   if (W.dir >= u.directions) W.dir = 0;
@@ -87,7 +87,7 @@ function render(what) {
   for (const [id, p] of Object.entries(ui.panels)) { p.el.hidden = id !== W.tab; if (id === W.tab) p.update(what); }
   // animation buttons
   const anims = Object.keys(u.timelines);
-  if (ui.animSeg.childElementCount !== anims.length) {
+  if ([...ui.animSeg.children].map((b) => b.dataset.anim).join() !== anims.join()) {
     ui.animSeg.textContent = '';
     ui.animSeg.append(...anims.map((a) => h('button', { 'data-anim': a, onclick: () => { W.anim = a; W.frame = 0; W.key = 0; emit('view'); } }, ANIM_NAMES[a] || a)));
   }

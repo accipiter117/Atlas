@@ -1,0 +1,21 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-nilfgaard-swordsman",
+ "name": "Nilfgaardian swordsman",
+ "template": "man-at-arms",
+ "pack": "witcher-nilfgaard",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
+ "text": "Black and gold heavy infantry: a breastplate, a closed great helm with a gold cross, a short cloak and a sun shield.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "plate-tabard",
+  "head": "face",
+  "headgear": "great-helm",
+  "arms": "mail-arms",
+  "weapon": "arming-sword",
+  "shield": "heater-sun",
+  "kit": "cloak"
+ }
+}

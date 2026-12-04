@@ -1,6 +1,6 @@
 // Sprite Forge 3D workshop: frames to canvases, and the frames to show.
 
-import { W, prepared, timeline, model } from './state.js';
+import { prepared, timeline, model, tpl } from './state.js';
 import { renderOne, toRGBA, frameOf } from '../core/unit.js';
 
 const canvases = new Map();
@@ -22,7 +22,7 @@ const frames = new Map();
 /** One frame of the open unit (or another model), cached by the model and the frame asked for. */
 export function frameFor(m, anim, dir, i) {
   const u = prepared(m);
-  const t = (m.timelines || {})[anim] || W.template.timelines[anim];
+  const t = (m.timelines || {})[anim] || tpl(m).timelines[anim];
   const key = `${JSON.stringify(m)}|${JSON.stringify(t)}|${anim}|${dir}|${i}`;
   let f = frames.get(key);
   if (!f) {

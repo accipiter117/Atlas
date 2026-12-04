@@ -1,0 +1,20 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-redania-swordsman",
+ "name": "Redanian swordsman",
+ "template": "man-at-arms",
+ "pack": "witcher-redania",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
+ "text": "Mail and a red tabard, a kettle hat, an arming sword and a shield with a white stripe.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "mail-tabard",
+  "head": "face-moustache",
+  "headgear": "kettle-hat",
+  "arms": "mail-arms",
+  "weapon": "arming-sword",
+  "shield": "heater-stripe"
+ }
+}

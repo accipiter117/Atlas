@@ -13,7 +13,7 @@ const base = new URL('../', import.meta.url);
 const getJSON = async (path) => { const r = await fetch(new URL(path, base)); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); };
 
 export const W = {
-  template: null, library: null, packs: {}, armies: [], builtIn: {},
+  templates: {}, libraries: {}, packs: {}, armies: [], builtIn: {},
   units: {}, unitId: null,
   tab: 'build', dir: 1, anim: 'idle', frame: 0, playing: true, key: 0, bone: 'arms', slot: 'headgear', shape: 0, highlight: true,
   locks: new Set(), undo: [], redo: [], savedAt: null,
@@ -24,12 +24,17 @@ export const onChange = (fn) => listeners.add(fn);
 export const emit = (what = 'view') => { for (const fn of listeners) fn(what); };
 
 export const model = () => W.units[W.unitId];
+/** The template and parts library of a unit (the open one by default). */
+export const tpl = (m = model()) => W.templates[m.template];
+export const lib = (m = model()) => W.libraries[m.template];
 
 /** Load the template, library, army packs and the units in the repo, then this browser's work. */
 export async function loadAll() {
   const list = await getJSON('sheets/index.json');
-  W.template = await getJSON('templates/trench-soldier.json');
-  W.library = await getJSON(`parts/${W.template.id}.json`);
+  for (const id of new Set(list.units.map((u) => u.template))) {
+    W.templates[id] = await getJSON(`templates/${id}.json`);
+    W.libraries[id] = await getJSON(`parts/${id}.json`);
+  }
   const index = await getJSON('../presets/index.json');
   const packIds = (index.packs || []).map((p) => p.id || p);
   const raw = {};
@@ -44,7 +49,7 @@ export async function loadAll() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { saved = null; }
   W.units = { ...structuredClone(W.builtIn), ...(saved?.units || {}) };
-  W.unitId = saved?.unitId && W.units[saved.unitId] ? saved.unitId : list.units[0].id;
+  W.unitId = saved?.unitId && W.units[saved.unitId] ? saved.unitId : (W.units['ww1-france-poilu'] ? 'ww1-france-poilu' : list.units[0].id);
   if (saved?.tab) W.tab = saved.tab;
   return !!saved;
 }
@@ -107,13 +112,13 @@ export function prepared(m = model()) {
   const key = JSON.stringify(m);
   if (!cache.has(key)) {
     if (cache.size > 60) cache.delete(cache.keys().next().value);
-    cache.set(key, prepare(m, W.template, W.packs[m.pack] || W.packs[Object.keys(W.packs)[0]], W.library));
+    cache.set(key, prepare(m, tpl(m), W.packs[m.pack] || W.packs[Object.keys(W.packs)[0]], lib(m)));
   }
   return cache.get(key);
 }
 
 /** The animation the open unit uses: its own if it has one, else the template's. */
-export const timeline = (anim = W.anim) => (model().timelines || {})[anim] || W.template.timelines[anim];
+export const timeline = (anim = W.anim) => (model().timelines || {})[anim] || tpl().timelines[anim];
 export const ownTimeline = (anim = W.anim) => !!(model().timelines || {})[anim];
 /** The frame each key lands on. */
 export function keyFrames(t) {
