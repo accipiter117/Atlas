@@ -1,0 +1,87 @@
+// Sprite Forge 3D workshop, Build: pick a part for each slot from pictures, an army's colours,
+// the size and directions, or roll a random soldier with some choices locked.
+
+import { W, model, edit, emit } from './state.js';
+import { put } from './draw.js';
+import { partsFor } from '../core/parts.js';
+import { h } from '../../ui/dom.js';
+
+const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon' };
+const OPTIONAL = new Set(['kit', 'headgear']); // slots a soldier can go without
+// Thumbnails zoom in on the part they show: [scale, where the feet go in a 112-pixel square].
+const ZOOM = { headgear: [4, 198], head: [4, 190], arms: [3, 165], weapon: [3, 165], kit: [3, 160], body: [3, 150], legs: [3, 112], boots: [4, 104] };
+export const slotName = (s) => SLOT_NAMES[s] || s;
+
+export function buildPanel() {
+  const name = h('input', { type: 'text', 'aria-label': 'Unit name', onchange: (e) => edit((m) => { m.name = e.target.value.trim() || m.name; }) });
+  const slots = h('div.slots', { role: 'tablist', 'aria-label': 'Slots' });
+  const grid = h('div.part-grid.ws-parts');
+  const lock = h('label.check', {}, h('input', { type: 'checkbox', onchange: (e) => { if (e.target.checked) W.locks.add(W.slot); else W.locks.delete(W.slot); emit('view'); } }), ' Keep this slot when rolling');
+  const armies = h('div.factions.ws-armies');
+  const armyLock = h('label.check', {}, h('input', { type: 'checkbox', onchange: (e) => { if (e.target.checked) W.locks.add('army'); else W.locks.delete('army'); } }), ' Keep the army when rolling');
+  const size = h('div.seg', {}, [['standard', 'Standard'], ['large', 'Large (1.5x)']].map(([v, label]) => h('button', { 'data-size': v, onclick: () => edit((m) => { if (v === 'standard') delete m.size; else m.size = v; }) }, label)));
+  const dirs = h('div.seg', {}, [8, 16].map((n) => h('button', { 'data-dirs': n, onclick: () => edit((m) => { if (n === 8) delete m.directions; else m.directions = n; }) }, `${n} directions`)));
+  const el = h('section.panel.ws-build', {},
+    h('h3', {}, 'Build'),
+    h('label.field', {}, h('span', {}, 'Name'), name),
+    h('div.row.wrap', {}, h('button.primary', { onclick: roll }, 'Roll a random soldier')),
+    h('p.hint', {}, 'Rolling picks new parts and colours for everything you have not kept.'),
+    h('h4', {}, 'Parts'), slots, grid, lock,
+    h('h4', {}, 'Army colours'), armies, armyLock,
+    h('h4', {}, 'Size'), size,
+    h('p.hint', {}, 'Large draws him half as big again, for games that show units at game size.'),
+    h('h4', {}, 'Directions'), dirs);
+
+  function update() {
+    const m = model();
+    if (document.activeElement !== name) name.value = m.name;
+    // slot tabs, with the part each slot has now
+    slots.textContent = '';
+    for (const s of W.library.slots) {
+      const part = partsFor(m, W.library, s)[m.parts[s]];
+      slots.append(h(`button.slot-tab${s === W.slot ? '.on' : ''}`, { role: 'tab', 'aria-selected': s === W.slot ? 'true' : 'false', onclick: () => { W.slot = s; emit('view'); } },
+        h('b', {}, slotName(s), W.locks.has(s) ? ' (kept)' : ''), h('span', {}, part ? part.name : 'None')));
+    }
+    // the parts for this slot, each drawn on this soldier
+    grid.textContent = '';
+    const options = Object.entries(partsFor(m, W.library, W.slot));
+    if (OPTIONAL.has(W.slot)) options.push([null, { name: 'None' }]);
+    for (const [id, p] of options) {
+      const c = h('canvas', { width: 112, height: 112 });
+      const trial = { ...m, parts: { ...m.parts, [W.slot]: id } };
+      const [k, footY] = ZOOM[W.slot] || [2, 104];
+      put(c.getContext('2d'), trial, 'idle', 1, 0, k, { footY });
+      const on = (m.parts[W.slot] || null) === id;
+      grid.append(h(`button.part${on ? '.on' : ''}`, { title: p.text || p.name, 'aria-pressed': on ? 'true' : 'false', onclick: () => edit((x) => { if (id) x.parts[W.slot] = id; else delete x.parts[W.slot]; }) },
+        c, h('span', {}, p.name, (m.ownParts || {})[W.slot]?.[id] ? ' (edited)' : '')));
+    }
+    lock.querySelector('input').checked = W.locks.has(W.slot);
+    armyLock.querySelector('input').checked = W.locks.has('army');
+    // armies, with their main colours
+    if (armies.childElementCount !== W.armies.length) {
+      armies.textContent = '';
+      for (const a of W.armies) {
+        const p = W.packs[a.id];
+        armies.append(h('button.faction', { 'data-army': a.id, onclick: () => edit((x) => { x.pack = a.id; }) },
+          h('span.chips', {}, ['clothA', 'clothB', 'metal', 'leather', 'accent'].map((r) => h('i', { style: { background: p.roles[r].base } }))), h('span', {}, a.title)));
+      }
+    }
+    for (const b of armies.children) b.classList.toggle('on', b.dataset.army === m.pack);
+    for (const b of size.children) b.classList.toggle('on', b.dataset.size === (m.size || 'standard'));
+    for (const b of dirs.children) b.classList.toggle('on', Number(b.dataset.dirs) === (m.directions || 8));
+  }
+
+  function roll() {
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+    edit((m) => {
+      for (const s of W.library.slots) {
+        if (W.locks.has(s)) continue;
+        const ids = Object.keys(partsFor(m, W.library, s));
+        // optional slots are left empty now and then
+        if (OPTIONAL.has(s) && Math.random() < 0.15) delete m.parts[s]; else m.parts[s] = pick(ids);
+      }
+      if (!W.locks.has('army')) m.pack = pick(W.armies).id;
+    });
+  }
+  return { el, update };
+}

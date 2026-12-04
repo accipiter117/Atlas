@@ -1073,3 +1073,11 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Indexed PNGs.** Every sheet has well under 256 colours, so writing a palette cuts each sheet by about 40 per cent with no change to a single pixel.
 - **The gallery loads sheets, the preview renders live.** The gallery is the proof that a game can use the sheets with only the loader; the preview is for making and judging units.
 
+## Sprite Forge 3D, phase 3: the workshop (Dec 2026)
+- **The workshop is its own page, linked from the Forge's top bar**, rather than a fourth mode inside the side-view Forge. The two edit different things (a pixel project and a voxel model), keep different undo histories and save under different keys; one page each keeps both simple, and they share the look, the dialogs, the GIF writer and the GitHub export.
+- **Edits are kept on the unit, never in the library.** Editing a part copies it into the unit's ownParts, and changing a move copies the animation into the unit's timelines. Other units and the files in the repo are never changed by the workshop, and every change can be put back.
+- **Light shape editing only.** Moving, resizing, recolouring, copying, removing and mirroring shapes covers new helmets, longer bayonets and different packs. Sculpting a new part from nothing is still done in the parts file, where it can be reviewed.
+- **Sliders are built once per key and joint**, so redrawing the soldier while you drag never interrupts the drag; nearby changes to the same slider make one undo step.
+- **Sheets are compared by pixels.** The browser squeezes PNGs with CompressionStream and Node with zlib, so the same picture can have different bytes; the tests decode both.
+- **Large size scales the whole render** (frames, voxel scale and shadow by 1.5) rather than adding voxels, so every part and animation works at either size.
+

@@ -67,3 +67,59 @@ test('Sprite Forge 3D gallery: units load from their sheets, march and fire', as
   await page.screenshot({ path: `test-results/forge-voxel-gallery-${info.project.name}.png` });
   expect(errors).toEqual([]);
 });
+
+test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work after a reload', async ({ page }, info) => {
+  const errors = watch(page);
+  const press = (loc) => (info.project.use.hasTouch ? loc.tap() : loc.click());
+  // The 2D Forge links to the workshop.
+  await page.goto('/forge/');
+  await press(page.getByRole('link', { name: '3D' }));
+  await expect(page).toHaveURL(/forge\/voxel\/index\.html$/);
+  await expect(page).toHaveTitle('Sprite Forge 3D');
+  await expect(page.locator('.ws-parts .part').first()).toBeVisible();
+  await expect(page.locator('.ws-ring canvas')).toHaveCount(8);
+  // Build: a Brodie helmet, then undo it.
+  await press(page.locator('.slot-tab', { hasText: 'Headgear' }));
+  await press(page.locator('.ws-parts .part', { hasText: 'Brodie helmet' }));
+  await expect(page.locator('.slot-tab.on')).toContainText('Brodie helmet');
+  await press(page.getByRole('button', { name: 'Undo' }));
+  await expect(page.locator('.slot-tab.on')).not.toContainText('Brodie helmet');
+  await press(page.locator('[data-army="ww1-britain"]'));
+  await expect(page.locator('.ws-facts')).toContainText('WW1 Britain colours');
+  await press(page.getByRole('button', { name: 'Roll a random soldier' }));
+  // Pose: turn the head on the second key of Shoot.
+  await press(page.getByRole('tab', { name: 'Pose' }));
+  await press(page.locator('[data-anim="shoot"]'));
+  await press(page.getByRole('button', { name: /^Key 2/ }));
+  await press(page.locator('.ws-bones').getByRole('button', { name: 'Head', exact: true }));
+  await page.getByRole('spinbutton', { name: 'Turn left or right (number)' }).fill('30');
+  await page.getByRole('spinbutton', { name: 'Turn left or right (number)' }).press('Enter');
+  await expect(page.locator('.ws-facts')).toContainText('Own moves: Shoot');
+  // Shapes: move the first shape of the body up.
+  await press(page.getByRole('tab', { name: 'Shapes' }));
+  await press(page.locator('.ws-slotseg button', { hasText: 'Body' }));
+  await press(page.getByRole('button', { name: 'Move up' }));
+  await expect(page.locator('.ws-facts')).toContainText('Edited parts');
+  // Export: a GIF and the sheet.
+  await press(page.getByRole('button', { name: 'Export' }));
+  const gif = page.waitForEvent('download');
+  await press(page.getByRole('button', { name: 'Download GIF' }));
+  expect((await gif).suggestedFilename()).toMatch(/\.gif$/);
+  const sheet = page.waitForEvent('download');
+  await press(page.getByRole('button', { name: 'Sprite sheet and index' }));
+  expect((await sheet).suggestedFilename()).toMatch(/\.png$/);
+  await expect(page.locator('.ex-out').last()).toContainText('KB');
+  await press(page.getByRole('button', { name: 'Close' }));
+  // A copy of the unit, kept after a reload.
+  await press(page.getByRole('button', { name: 'Copy', exact: true }));
+  await page.locator('dialog input').fill('Trench raider');
+  await press(page.locator('dialog').getByRole('button', { name: 'OK' }));
+  await expect(page.locator('.ws-units .unit')).toHaveCount(3);
+  await page.waitForTimeout(500);
+  await page.reload();
+  await expect(page.locator('.ws-units .unit')).toHaveCount(3);
+  await expect(page.locator('.ws-title')).toHaveText('Trench raider');
+  await big(page.locator('.ws-right button:visible'));
+  await page.screenshot({ path: `test-results/forge-voxel-workshop-${info.project.name}.png` });
+  expect(errors).toEqual([]);
+});

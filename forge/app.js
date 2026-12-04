@@ -48,13 +48,15 @@ function build() {
     h('button', { 'data-mode': 'build', role: 'tab', onclick: () => { S.mode = 'build'; S.playing = false; emit('view'); } }, 'Build'),
     h('button', { 'data-mode': 'draw', role: 'tab', onclick: () => { S.mode = 'draw'; S.playing = false; emit('view'); } }, 'Draw'),
     h('button', { 'data-mode': 'animate', role: 'tab', onclick: () => { S.mode = 'animate'; emit('view'); } }, 'Animate'));
+  // Sprite Forge 3D is a page of its own; its link sits beside the modes, outside the tab list.
+  const threeD = h('a.button.seg-link', { href: 'voxel/index.html', title: 'Sprite Forge 3D: voxel soldiers in 8 directions' }, '3D');
   undoBtn = h('button.icon-btn', { onclick: undo, title: 'Undo (Ctrl+Z)', 'aria-label': 'Undo' }, icon('undo'));
   redoBtn = h('button.icon-btn', { onclick: redo, title: 'Redo (Ctrl+Y)', 'aria-label': 'Redo' }, icon('redo'));
   savedEl = h('span.saved', { role: 'status' });
   titleEl = h('button.set-title', { onclick: setSettings, title: 'Set settings: size, margins, name' });
   const fileInput = h('input', { type: 'file', accept: '.json,.js,application/json,text/javascript', hidden: true, onchange: openFile });
   const top = h('header.top', {},
-    h('h1', {}, 'Sprite Forge'), titleEl, modeBtns, undoBtn, redoBtn,
+    h('h1', {}, 'Sprite Forge'), titleEl, h('div.mode-wrap', {}, modeBtns, threeD), undoBtn, redoBtn,
     h('div.spacer'), savedEl,
     h('button', { onclick: openNewSet }, 'New set'),
     h('button', { onclick: openPacks }, 'Packs'),

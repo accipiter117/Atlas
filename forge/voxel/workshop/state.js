@@ -1,0 +1,123 @@
+// Sprite Forge 3D workshop: the state, undo, saving in this browser, and the prepared unit.
+//
+// The workshop edits unit models (sprite-forge-voxel/2): which part fills each slot, the army
+// colours, the unit's own copies of edited parts (ownParts) and its own animations (timelines).
+// Everything else (templates, the parts library, army packs) is read from the repo and never
+// changed here.
+
+import { prepare } from '../core/unit.js';
+import { mergePack } from '../../core/presets.js';
+
+const KEY = 'sprite-forge-3d';
+const base = new URL('../', import.meta.url);
+const getJSON = async (path) => { const r = await fetch(new URL(path, base)); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); };
+
+export const W = {
+  template: null, library: null, packs: {}, armies: [], builtIn: {},
+  units: {}, unitId: null,
+  tab: 'build', dir: 1, anim: 'idle', frame: 0, playing: true, key: 0, bone: 'arms', slot: 'headgear', shape: 0, highlight: true,
+  locks: new Set(), undo: [], redo: [], savedAt: null,
+};
+
+const listeners = new Set();
+export const onChange = (fn) => listeners.add(fn);
+export const emit = (what = 'view') => { for (const fn of listeners) fn(what); };
+
+export const model = () => W.units[W.unitId];
+
+/** Load the template, library, army packs and the units in the repo, then this browser's work. */
+export async function loadAll() {
+  const list = await getJSON('sheets/index.json');
+  W.template = await getJSON('templates/trench-soldier.json');
+  W.library = await getJSON(`parts/${W.template.id}.json`);
+  const index = await getJSON('../presets/index.json');
+  const packIds = (index.packs || []).map((p) => p.id || p);
+  const raw = {};
+  const load = async (id) => { if (!raw[id]) raw[id] = await getJSON(`../presets/packs/${id}.json`); const p = raw[id]; return p.extends ? mergePack(await load(p.extends), p) : p; };
+  for (const id of packIds) {
+    const p = await load(id).catch(() => null);
+    if (!p || !p.roles || !p.palette || !['skin', 'clothA', 'clothB', 'metal', 'leather', 'accent'].every((r) => p.roles[r])) continue;
+    if (p.template && p.template !== 'human-infantry') continue;
+    W.packs[id] = p; W.armies.push({ id, title: p.title || id });
+  }
+  for (const u of list.units) W.builtIn[u.id] = await getJSON(`models/${u.id}.json`);
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { saved = null; }
+  W.units = { ...structuredClone(W.builtIn), ...(saved?.units || {}) };
+  W.unitId = saved?.unitId && W.units[saved.unitId] ? saved.unitId : list.units[0].id;
+  if (saved?.tab) W.tab = saved.tab;
+  return !!saved;
+}
+
+let saveTimer = null;
+export function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try { localStorage.setItem(KEY, JSON.stringify({ units: W.units, unitId: W.unitId, tab: W.tab })); W.savedAt = new Date(); emit('saved'); } catch { emit('save-failed'); }
+  }, 300);
+}
+
+/**
+ * Change the open unit. fn gets a copy to change and may return a new one. Changes with the
+ * same group close together (dragging a slider) make one undo step.
+ */
+let lastGroup = null; let lastAt = 0;
+export function edit(fn, group = null) {
+  const before = JSON.stringify(model());
+  const draft = JSON.parse(before);
+  const after = fn(draft) || draft;
+  if (JSON.stringify(after) === before) return;
+  const t = Date.now();
+  if (!(group && group === lastGroup && t - lastAt < 1500)) { W.undo.push({ id: W.unitId, json: before }); if (W.undo.length > 100) W.undo.shift(); W.redo = []; }
+  lastGroup = group; lastAt = t;
+  W.units[W.unitId] = after;
+  save(); emit('unit');
+}
+export function undo() { step(W.undo, W.redo); }
+export function redo() { step(W.redo, W.undo); }
+function step(from, to) {
+  const s = from.pop(); if (!s) return;
+  to.push({ id: s.id, json: JSON.stringify(W.units[s.id]) });
+  W.units[s.id] = JSON.parse(s.json); W.unitId = s.id; lastGroup = null;
+  save(); emit('unit');
+}
+
+/** Open, add or remove whole units. */
+export function openUnit(id) { W.unitId = id; W.frame = 0; W.key = 0; W.shape = 0; lastGroup = null; save(); emit('unit'); }
+export function slug(text) { return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'unit'; }
+export function addUnit(m) {
+  let id = slug(m.id); let n = 2;
+  while (W.units[id]) id = `${slug(m.id)}-${n++}`;
+  W.units[id] = { ...m, id };
+  openUnit(id);
+  return id;
+}
+export function removeUnit(id) {
+  delete W.units[id];
+  if (W.builtIn[id]) W.units[id] = structuredClone(W.builtIn[id]);
+  if (!W.units[W.unitId]) W.unitId = Object.keys(W.units)[0];
+  W.undo = W.undo.filter((s) => s.id !== id); W.redo = W.redo.filter((s) => s.id !== id);
+  save(); emit('unit');
+}
+
+// ---- The prepared unit, cached by its contents ----
+const cache = new Map();
+/** A model ready to render. over: changes for a one-off (a thumbnail, the highlighted shape). */
+export function prepared(m = model()) {
+  const key = JSON.stringify(m);
+  if (!cache.has(key)) {
+    if (cache.size > 60) cache.delete(cache.keys().next().value);
+    cache.set(key, prepare(m, W.template, W.packs[m.pack] || W.packs[Object.keys(W.packs)[0]], W.library));
+  }
+  return cache.get(key);
+}
+
+/** The animation the open unit uses: its own if it has one, else the template's. */
+export const timeline = (anim = W.anim) => (model().timelines || {})[anim] || W.template.timelines[anim];
+export const ownTimeline = (anim = W.anim) => !!(model().timelines || {})[anim];
+/** The frame each key lands on. */
+export function keyFrames(t) {
+  const n = t.frames || t.keys.length; const loop = t.loop !== false;
+  if (t.at && t.at.length === t.keys.length) return t.at.slice();
+  return t.keys.map((_, i) => Math.round(loop ? (i * n) / t.keys.length : (i * (n - 1)) / Math.max(1, t.keys.length - 1)));
+}

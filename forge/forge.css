@@ -34,11 +34,16 @@ button, input, select { font: inherit; color: inherit; }
 .loading { padding: 24px; }
 
 /* ---- Top bar ---- */
-.top { grid-area: top; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 8px 12px; background: var(--walnut-2); border-bottom: 2px solid var(--brass); }
-.top h1 { font: 700 22px var(--font-display); margin: 0 8px 0 0; color: var(--brass); letter-spacing: 0.04em; }
+.top { grid-area: top; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 8px 12px; background: var(--walnut-2); border-bottom: 2px solid var(--brass); }
+.top h1 { font: 700 22px var(--font-display); margin: 0 4px 0 0; color: var(--brass); letter-spacing: 0.03em; }
+.top a.button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--walnut-3); background: var(--walnut-2); color: var(--ink); text-decoration: none; }
+.top a.button:hover { border-color: var(--brass); }
+.mode-wrap { display: flex; }
+.mode-wrap .seg button:last-child { border-radius: 0; }
+.top a.seg-link { padding: 0 10px; border-radius: 0 6px 6px 0; border-left: none; }
 .top .spacer { flex: 1; }
 .saved { color: var(--ink-soft); font-size: 14px; }
-.set-title { background: none; border: 1px dashed var(--walnut-3); color: var(--ink); max-width: 13em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.set-title { background: none; border: 1px dashed var(--walnut-3); color: var(--ink); max-width: 11em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 button {
   min-height: var(--tap); min-width: var(--tap); padding: 6px 12px; border-radius: 6px;

@@ -12,7 +12,19 @@ forge/voxel/
   core/                       shapes, skeleton, parts, render, sheet, unit
   loader.js                   for games: load a sheet, pick a facing, draw a frame
   preview.html, gallery.html  look at units (rendered live, or loaded from sheets)
+  index.html, workshop/       the workshop: build, pose, change shapes, export
 ```
+
+## The workshop
+
+`forge/voxel/index.html` (the 3D button in the Sprite Forge) edits units without touching the files:
+
+- **Build**: a part per slot from pictures, an army's colours, standard or large size, 8 or 16 directions, and Roll for a random soldier with any slot or the army kept.
+- **Pose**: an animation's key poses, a slider for each way each joint turns or moves, when each key lands, frames, speed, looping, and the effects on each frame. Every facing redraws as you drag.
+- **Shapes**: move, resize or recolour a part's shapes, copy, remove or add one, or mirror the part.
+- **Export**: the unit file, the sprite sheet and its index, an animated GIF, or a commit to a repo (the unit file, the sheet, and the unit list the gallery reads).
+
+Work is kept in the browser's local storage until it is exported.
 
 ## Model space
 
@@ -122,7 +134,15 @@ Slots paint in the order listed, so a later slot wins where two overlap (the hel
 }
 ```
 
-A unit may also give `extra` pieces of its own, its own `timelines`, `speeds`, `frame`, `frames` or `directions`. `pack` is a Forge faction pack in `forge/presets/packs/`.
+A unit may also give:
+
+- `extra`: pieces of its own, painted after every slot;
+- `ownParts`: `{ slot: { partId: part } }`, its own copies of parts, looked up before the library's (the workshop's Shapes tab makes these, so an edited helmet changes only this unit);
+- `timelines` and `speeds`: its own animations (the workshop's Pose tab makes these);
+- `size`: `"large"` draws the unit half as big again, for games that show units at game size (frames, scale and shadow all grow by 1.5);
+- `frame`, `frames` or `directions` (8 or 16).
+
+`pack` is any Forge army pack in `forge/presets/packs/` that has the six palette roles. Packs without smoke or orange (the medieval armies) get the standard effect colours.
 
 ## Sheets
 

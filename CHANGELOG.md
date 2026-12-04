@@ -350,6 +350,17 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D, phase 3: the workshop (Dec 2026)
+- **A 3D workshop at forge/voxel/index.html**, reached from a new 3D button in the Sprite Forge. It shows the soldier zoomed, at 2x and at game size, every facing at once, and plays any animation.
+- **Build:** pick a part for each slot from pictures of the soldier wearing it, any of the 26 army colour schemes, standard or large size, 8 or 16 directions. Roll a random soldier, keeping any slot or the army.
+- **Pose:** pick an animation and a key pose, then a joint, and drag sliders to lean, tip, turn or move it; every facing redraws as you drag. Add or remove keys, choose the frame each key lands on, the number of frames, the speed, looping and even speed, and tick effects (flash, smoke, dust, hit) onto any frame. Changes stay with the unit, and can be put back.
+- **Shapes:** move, resize or recolour the shapes a part is made of, copy, remove or add a box, or mirror a part left to right, with the chosen shape shown in white. The first change copies the part into the unit, so the library and other units are untouched.
+- **Units:** copy, rename, delete or reset units; undo and redo; everything is kept in the browser.
+- **Export:** the unit file, its sprite sheet and index, an animated GIF of any animation in one facing or all of them, or a commit to a repo: the unit file, the sheet and index, and the gallery's unit list. It uses the same GitHub token as the side-view Forge.
+- **More parts:** a Brodie helmet, a Pickelhaube, a peaked cap, a bearded face, and a rifle without a bayonet. A British Tommy can now be made from the poilu in a minute without new art.
+- **Large size**, half as big again, for games that show units at 1x.
+- Sheets made in the browser are checked by their pixels, not their bytes, so a sheet exported from the workshop passes the tests.
+
 ## Sprite Forge 3D, phase 2: parts, a French poilu, shoot, hurt and death (Dec 2026)
 - **Units are made from parts.** A parts library for the trench soldier offers parts per slot (legs, boots, kit, body, head, headgear, arms, weapon), and a unit names one part per slot and an army's palette. The German rifleman is now built this way, and the format is written up in forge/voxel/FORMAT.md.
 - **A second unit, the French poilu (1916)**, made from the library: an Adrian helmet with its crest, a horizon blue greatcoat with skirts to the knee and brass buttons, the big square pack with the blanket roll on top and a mess tin, a moustache, and a Lebel rifle with the long needle bayonet. He shares legs, boots and arms with the German.

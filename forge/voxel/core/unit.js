@@ -16,20 +16,29 @@ import { dirNames, frameRect, directionFor, frameAt } from './sheet.js';
 export { frameRect, directionFor, frameAt };
 export const SHEET_FORMAT = 'sprite-forge-voxel-sheet/2';
 
+// Effect colours for packs that lack them (the medieval armies have no smoke or orange).
+const EFFECT_COLOURS = { K: '#2a2018', s: 'rgba(20,14,8,0.28)', W: '#f4f6f8', y: '#ffe680', O: '#ff8a2a', S: 'rgba(196,194,184,0.8)' };
+/** Sizes: standard (1 pixel a voxel) and large (1.5), for games that show units at 1x. */
+export const SIZES = { standard: 1, large: 1.5 };
+const grow = (f, k) => (k === 1 ? f : { w: Math.ceil(f.w * k), h: Math.ceil(f.h * k), ox: Math.round(f.ox * k), oy: Math.round(f.oy * k) });
+
 export function prepare(model, template, pack, library = null) {
   if (model.template !== template.id) throw new Error(`${model.id} needs the ${model.template} template`);
   const { parts, anchors } = resolve(model, library);
-  const frame = model.frame || template.frame;
+  const k = SIZES[model.size] || 1;
+  const frame = grow(model.frame || template.frame, k);
+  const frames = Object.fromEntries(Object.entries({ ...(template.frames || {}), ...(model.frames || {}) }).map(([a, f]) => [a, grow(f, k)]));
   return {
     id: model.id, name: model.name, model, template,
     compiled: compile({ parts }),
     anchors: { ...(template.anchors || {}), ...anchors },
     skeleton: template.skeleton,
     ramps: rampsOf(pack.roles),
-    palette: pack.palette,
+    palette: { ...EFFECT_COLOURS, ...pack.palette },
     frame,
-    frames: { ...(template.frames || {}), ...(model.frames || {}) },
-    scale: model.scale || template.scale || 1,
+    frames,
+    scale: (model.scale || template.scale || 1) * k,
+    shadow: { rx: 8 * k, ry: 3 * k },
     directions: model.directions || template.directions || DIRECTIONS,
     timelines: { ...template.timelines, ...(model.timelines || {}) },
     speeds: { ...(template.speeds || {}), ...(model.speeds || {}) },
@@ -40,12 +49,18 @@ export function prepare(model, template, pack, library = null) {
 /** The frame box for one animation: its own if the template gives one, else the unit's. */
 export const frameOf = (u, anim) => u.frames[anim] || u.frame;
 
+/** One frame of one animation in one direction, for editors that redraw as you work. */
+export function renderOne(u, anim, dir, i, timeline = u.timelines[anim]) {
+  const poses = timelineFrames(timeline);
+  return renderFrame(u.compiled, u.skeleton, u.ramps, poses[Math.min(i, poses.length - 1)], { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow });
+}
+
 /** Every frame: { anim: [dir][i] = { w, h, rows, clipped } }. */
 export function renderUnit(u, { dirs = u.directions, anims = Object.keys(u.timelines) } = {}) {
   const out = {};
   for (const a of anims) {
     const poses = timelineFrames(u.timelines[a]);
-    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose) => renderFrame(u.compiled, u.skeleton, u.ramps, pose, { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors })));
+    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose) => renderFrame(u.compiled, u.skeleton, u.ramps, pose, { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow })));
   }
   return out;
 }

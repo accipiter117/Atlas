@@ -9,6 +9,8 @@
 //     parts: { slot: partId }, extra: [{ bone, shapes }] }
 // Slots paint in the library's order, so a later slot wins where two overlap (a helmet over the
 // head). Anchors are named points on a bone that effects come from (the muzzle of a rifle).
+// A unit may carry parts of its own (ownParts: { slot: { partId: part } }), made by editing a
+// library part in the Forge's 3D workshop; they are looked up before the library's.
 // The older format, sprite-forge-voxel/1, lists its pieces directly under parts and still works.
 
 export const PARTS_FORMAT = 'sprite-forge-voxel-parts/1';
@@ -24,7 +26,7 @@ export function resolve(model, library) {
   for (const slot of library.slots) {
     const id = chosen[slot];
     if (!id) continue;
-    const part = (library.parts[slot] || {})[id];
+    const part = ((model.ownParts || {})[slot] || {})[id] || (library.parts[slot] || {})[id];
     if (!part) throw new Error(`${model.id}: no ${slot} part called ${id}`);
     part.pieces.forEach((p, i) => parts.push({ id: `${slot}:${id}:${i}`, bone: p.bone, shapes: p.shapes }));
     Object.assign(anchors, part.anchors || {});
@@ -39,3 +41,31 @@ export function partList(library) {
   for (const slot of library.slots) for (const [id, p] of Object.entries(library.parts[slot] || {})) out.push({ slot, id, name: p.name || id, text: p.text || '' });
   return out;
 }
+
+/** The parts a unit can pick in one slot: its own first, then the library's. */
+export function partsFor(model, library, slot) {
+  return { ...(library.parts[slot] || {}), ...((model.ownParts || {})[slot] || {}) };
+}
+
+// ---- Mirroring left and right (y) ----
+// Voxel y fills [y, y + 1], so the mirror of cell y is cell -y, and a continuous y (a centre, a
+// rod's end) becomes 1 - y: the body's middle plane is y = 0.5.
+const flipCells = ([a, b]) => [0 - Math.max(a, b), 0 - Math.min(a, b)]; // 0 - v, never -0
+export function mirrorShape(sh) {
+  const o = JSON.parse(JSON.stringify(sh));
+  if (o.box) { const [y0, y1] = flipCells([o.box[1], o.box[4]]); o.box[1] = y0; o.box[4] = y1; }
+  if (o.ell) o.ell[1] = 1 - o.ell[1];
+  if (o.rod) { o.rod[1] = 1 - o.rod[1]; o.rod[4] = 1 - o.rod[4]; }
+  if (o.at) o.at[1] = 0 - Math.floor(o.at[1]);
+  if (o.cut) o.cut = mirrorShape(o.cut);
+  if (o.clip && o.clip.y) o.clip.y = flipCells(o.clip.y);
+  return o;
+}
+/** A part with every shape mirrored, its left-side bones swapped for right (thighL and thighR). */
+export function mirrorPart(part) {
+  const swap = (b) => (/L$/.test(b) ? b.replace(/L$/, 'R') : /R$/.test(b) ? b.replace(/R$/, 'L') : b);
+  const anchors = {};
+  for (const [k, a] of Object.entries(part.anchors || {})) anchors[k] = { ...a, bone: swap(a.bone), at: [a.at[0], 1 - a.at[1], a.at[2]], ...(a.dir ? { dir: [a.dir[0], 0 - a.dir[1], a.dir[2]] } : {}) };
+  return { ...JSON.parse(JSON.stringify(part)), pieces: part.pieces.map((p) => ({ bone: swap(p.bone), shapes: p.shapes.map(mirrorShape) })), ...(part.anchors ? { anchors } : {}) };
+}
+

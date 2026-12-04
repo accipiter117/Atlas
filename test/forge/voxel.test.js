@@ -6,14 +6,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
+import { inflateSync } from 'node:zlib';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compile } from '../../forge/voxel/core/shapes.js';
 import { timelineFrames, boneTransforms, apply } from '../../forge/voxel/core/skeleton.js';
 import { renderFrame, rampsOf, DIR_NAMES } from '../../forge/voxel/core/render.js';
-import { resolve, partList } from '../../forge/voxel/core/parts.js';
+import { resolve, partList, partsFor, mirrorPart, mirrorShape } from '../../forge/voxel/core/parts.js';
+import { pngInBrowser } from '../../forge/voxel/core/png.js';
+import { readText, commitFiles } from '../../forge/core/github.js';
 import { dirNames } from '../../forge/voxel/core/sheet.js';
-import { prepare, renderUnit, sheetOf, frameRect, frameOf, directionFor, frameAt, toRGBA } from '../../forge/voxel/core/unit.js';
+import { prepare, renderUnit, renderOne, sheetOf, frameRect, frameOf, directionFor, frameAt, toRGBA } from '../../forge/voxel/core/unit.js';
 import { unitFrom } from '../../forge/voxel/loader.js';
 import { pngOf } from '../../tools/gen/png.mjs';
 
@@ -22,6 +25,33 @@ const json = async (p) => JSON.parse(await readFile(join(repo, p), 'utf8'));
 const MODELS = (await readdir(join(repo, 'forge/voxel/models'))).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
 const library = await json('forge/voxel/parts/trench-soldier.json');
 const template = await json('forge/voxel/templates/trench-soldier.json');
+
+/** Decode a PNG to { w, h, data } RGBA (indexed or RGBA, 8 bits, any row filter). */
+function decodePng(buf) {
+  const u8 = new Uint8Array(buf); const dv = new DataView(u8.buffer, u8.byteOffset);
+  let o = 8; let w = 0; let hgt = 0; let type = 0; let plte = null; let trns = null; const idat = [];
+  while (o < u8.length) {
+    const len = dv.getUint32(o); const t = String.fromCharCode(...u8.subarray(o + 4, o + 8)); const d = u8.subarray(o + 8, o + 8 + len);
+    if (t === 'IHDR') { w = dv.getUint32(o + 8); hgt = dv.getUint32(o + 12); type = d[9]; }
+    if (t === 'PLTE') plte = d; if (t === 'tRNS') trns = d; if (t === 'IDAT') idat.push(d);
+    o += 12 + len;
+  }
+  const raw = inflateSync(Buffer.concat(idat)); const bpp = type === 3 ? 1 : 4; const stride = w * bpp;
+  const px = new Uint8Array(stride * hgt);
+  for (let y = 0; y < hgt; y++) {
+    const f = raw[y * (stride + 1)];
+    for (let x = 0; x < stride; x++) {
+      const v = raw[y * (stride + 1) + 1 + x]; const a = x >= bpp ? px[y * stride + x - bpp] : 0; const b = y ? px[(y - 1) * stride + x] : 0; const c = x >= bpp && y ? px[(y - 1) * stride + x - bpp] : 0;
+      const p = a + b - c; const pa = Math.abs(p - a); const pb = Math.abs(p - b); const pc = Math.abs(p - c);
+      px[y * stride + x] = (v + [0, a, b, (a + b) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? b : c][f]) & 255;
+    }
+  }
+  if (type !== 3) return { w, h: hgt, data: px };
+  const data = new Uint8Array(w * hgt * 4);
+  for (let i = 0; i < w * hgt; i++) { const k = px[i]; data.set([plte[k * 3], plte[k * 3 + 1], plte[k * 3 + 2], trns && k < trns.length ? trns[k] : 255], i * 4); }
+  return { w, h: hgt, data };
+}
+const sameImage = (a, b) => a.w === b.w && a.h === b.h && Buffer.from(a.data).equals(Buffer.from(b.data));
 
 async function unit(id, over = {}) {
   const model = { ...(await json(`forge/voxel/models/${id}.json`)), ...over };
@@ -94,9 +124,12 @@ for (const id of MODELS) {
     const { u, frames } = await framesOf(id);
     assert.deepEqual(renderUnit(u, { anims: ['walk'] }).walk, frames.walk);
     const { rows, index } = sheetOf(u, frames);
-    const png = pngOf(toRGBA(rows, u.palette));
+    const img = toRGBA(rows, u.palette);
     const committed = await readFile(join(repo, `forge/voxel/sheets/${id}.png`));
-    assert.ok(png.equals(committed), 'run node tools/gen/forge-voxel.mjs to rebuild the sheets');
+    // Pixels, not bytes: a sheet exported from the workshop in a browser squeezes differently.
+    const got = decodePng(committed);
+    const want = decodePng(pngOf(img));
+    assert.ok(sameImage(got, want), 'run node tools/gen/forge-voxel.mjs to rebuild the sheets');
     assert.equal(committed[25], 3, 'an indexed PNG');
     const committedIndex = await json(`forge/voxel/sheets/${id}.json`);
     assert.deepEqual({ ...index, image: committedIndex.image }, committedIndex);
@@ -209,4 +242,75 @@ test('PNGs: indexed when there are few colours, full colour otherwise', () => {
   assert.equal(pngOf(few)[25], 3);
   const many = { w: 300, h: 1, data: new Uint8ClampedArray(1200).map((_, i) => (i % 4 === 3 ? 255 : i % 4 === 1 ? Math.floor(i / 1024) : Math.floor(i / 4) % 256)) };
   assert.equal(pngOf(many)[25], 6);
+});
+
+test('a unit can carry its own copy of a part, and mirroring twice changes nothing', async () => {
+  const model = await json('forge/voxel/models/ww1-germany-rifleman.json');
+  const helmet = structuredClone(library.parts.headgear.stahlhelm);
+  helmet.pieces[0].shapes.push({ at: [0, 0, 46], c: 'K' });
+  const own = { ...model, ownParts: { headgear: { stahlhelm: helmet } } };
+  assert.equal(resolve(own, library).parts.find((p) => p.id.startsWith('headgear')).shapes.length, helmet.pieces[0].shapes.length);
+  assert.equal(partsFor(own, library, 'headgear').stahlhelm, helmet);
+  assert.ok(partsFor(own, library, 'headgear').adrian, 'the library parts are still offered');
+  for (const slot of library.slots) for (const p of Object.values(library.parts[slot])) assert.deepEqual(mirrorPart(mirrorPart(p)), JSON.parse(JSON.stringify(p)));
+  // A mirrored shape fills the mirror-image voxels: y becomes -y.
+  for (const sh of [{ box: [0, 2, 0, 1, 4, 1], c: '7' }, { ell: [0, 2.3, 5, 2, 1.5, 2], c: '7' }, { rod: [0, 1, 0, 4, 3.5, 2], r: 0.8, c: '7' }, { at: [1, 3, 2], c: '7' }]) {
+    const a = compile({ parts: [{ bone: 'b', shapes: [sh] }] }).voxels.map((v) => `${v.x},${-v.y},${v.z}`).sort();
+    const b = compile({ parts: [{ bone: 'b', shapes: [mirrorShape(sh)] }] }).voxels.map((v) => `${v.x},${v.y},${v.z}`).sort();
+    assert.deepEqual(b, a, JSON.stringify(sh));
+  }
+  // Left and right bones swap.
+  assert.deepEqual(mirrorPart(library.parts.legs.puttees).pieces.map((p) => p.bone), ['thighR', 'thighL', 'shinR', 'shinL']);
+});
+
+test('every part in the library fits in the frame on a soldier, in every army that lends its colours', async () => {
+  const base = await json('forge/voxel/models/ww1-germany-rifleman.json');
+  for (const p of partList(library)) {
+    const u = await unit('ww1-germany-rifleman', { parts: { ...base.parts, [p.slot]: p.id } });
+    const idle = renderUnit(u, { anims: ['idle'] }).idle;
+    assert.ok(idle.flat().every((f) => f.clipped === 0), `${p.slot} ${p.id}`);
+  }
+  // A medieval army has no smoke or orange of its own; the workshop fills them in.
+  const medieval = { ...(await json('forge/presets/packs/medieval.json')) };
+  const u = prepare(base, template, medieval, library);
+  for (const ch of ['O', 'S', 'y', 'W', 'K', 's']) assert.ok(u.palette[ch], ch);
+});
+
+test('large size: half as big again, still inside the frame, with a bigger shadow', async () => {
+  const std = await unit('ww1-france-poilu');
+  const big = await unit('ww1-france-poilu', { size: 'large' });
+  assert.deepEqual([big.frame.w, big.frame.h], [84, 90]);
+  assert.deepEqual([frameOf(big, 'death').w, frameOf(big, 'death').h], [114, 105]);
+  assert.equal(big.scale, 1.5);
+  const fr = renderUnit(big, { anims: ['idle', 'death'] });
+  assert.ok(Object.values(fr).flat(2).every((f) => f.clipped === 0));
+  const filled = (f) => f.rows.join('').replace(/[.s]/g, '').length;
+  assert.ok(filled(fr.idle[1][0]) > filled(renderOne(std, 'idle', 1, 0)) * 2);
+  assert.deepEqual(renderOne(std, 'walk', 3, 5).rows, (await framesOf('ww1-france-poilu')).frames.walk[3][5].rows);
+});
+
+test('PNGs written in the browser hold the same pixels as the tool\'s', async () => {
+  const { u, frames } = await framesOf('ww1-france-poilu');
+  const img = toRGBA(sheetOf(u, { idle: frames.idle }).rows, u.palette);
+  const browser = await pngInBrowser(img);
+  assert.ok(sameImage(decodePng(Buffer.from(browser)), decodePng(pngOf(img))));
+});
+
+test('export to a repo: images go as bytes, unchanged files are left alone, text files can be read', async () => {
+  const files = {};
+  const fake = async (url, opts = {}) => {
+    const path = decodeURIComponent(url.split('/contents/')[1].split('?')[0]);
+    if (opts.method === 'PUT') { files[path] = JSON.parse(opts.body).content; return { ok: true, status: 201, json: async () => ({ commit: { html_url: 'x' } }) }; }
+    if (!files[path]) return { ok: false, status: 404, json: async () => ({}) };
+    return { ok: true, status: 200, json: async () => ({ sha: 'abc', content: files[path].replace(/(.{60})/g, '$1\n') }) };
+  };
+  const target = { owner: 'o', repo: 'r', branch: 'main', token: 't' };
+  const png = new Uint8Array([137, 80, 78, 71, 0, 255, 1]);
+  const first = await commitFiles(target, [{ path: 'a/s.png', bytes: png }, { path: 'a/s.json', text: '{"é":1}' }], { fetchImpl: fake });
+  assert.deepEqual(first.map((r) => r.action), ['created', 'created']);
+  assert.deepEqual([...Buffer.from(files['a/s.png'], 'base64')], [...png]);
+  const again = await commitFiles(target, [{ path: 'a/s.png', bytes: png }, { path: 'a/s.json', text: '{"é":1}' }], { fetchImpl: fake });
+  assert.deepEqual(again.map((r) => r.action), ['unchanged', 'unchanged']);
+  assert.equal(await readText(target, 'a/s.json', { fetchImpl: fake }), '{"é":1}');
+  assert.equal(await readText(target, 'a/none.json', { fetchImpl: fake }), null);
 });

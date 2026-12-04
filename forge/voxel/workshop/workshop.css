@@ -1,0 +1,65 @@
+/* Sprite Forge 3D workshop: the Forge's layout and look, with a stage for the soldier. */
+
+.ws-title { cursor: default; }
+.ws .panel h4 { font: 600 13px var(--font-body); color: var(--ink-soft); margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* The stage: game size, 2x and zoomed, standing on the same ground line. */
+.ws-stage { background: #96846a; border: 2px solid var(--brass); border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; gap: 18px; padding: 10px; flex-wrap: wrap; }
+.ws-stage figure { margin: 0; text-align: center; }
+.ws-stage figcaption { font-size: 13px; color: #2a1f14; }
+.ws-stage canvas, .ws-ring canvas, .ws-strip, .ws-parts canvas { image-rendering: pixelated; display: block; margin: 0 auto; }
+.ws-big { max-width: 100%; height: auto; }
+.ws-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ws-controls input[type="range"] { flex: 1 1 160px; min-height: 44px; }
+.ws-frameno { color: var(--ink-soft); font-size: 14px; min-width: 7em; }
+
+/* Every facing: 2x buttons to turn him, and one strip at game size. */
+.ws-ring { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; background: #96846a; border-radius: 8px; padding: 6px; }
+.ws-ring.wide { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.ws-ring button { flex-direction: column; background: transparent; border: 2px solid transparent; color: #2a1f14; padding: 2px; min-width: 0; font-size: 12px; }
+.ws-ring button.on { border-color: var(--brass); background: rgba(255, 255, 255, 0.18); color: #2a1f14; }
+.ws-ring canvas { max-width: 100%; height: auto; }
+.ws-strip { background: #96846a; border-radius: 6px; margin-top: 6px; }
+
+/* Units and facts */
+.ws-units { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.ws-units .unit { justify-content: flex-start; text-align: left; }
+.ws-units .unit.on { border-color: var(--brass); background: var(--walnut-3); color: var(--ink); }
+.ws-facts p { margin: 0 0 6px; font-size: 14px; }
+
+/* Build */
+.ws-parts { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.ws-parts .part { background: #96846a; color: #2a1f14; }
+.ws-parts .part.on { outline: 3px solid var(--brass); }
+.ws-armies { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; max-height: 260px; overflow: auto; }
+.ws-armies .faction { justify-content: flex-start; gap: 6px; text-align: left; font-size: 13px; }
+.ws-armies .chips { display: inline-flex; gap: 1px; }
+.ws-armies .chips i { width: 8px; height: 18px; border-radius: 2px; display: inline-block; }
+
+/* Pose */
+.ws-keys, .ws-bones { gap: 4px; }
+.ws-bones { display: flex; flex-wrap: wrap; gap: 4px; }
+.ws-sliders { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.ws-slider { display: flex; flex-direction: column; font-size: 13px; }
+.ws-slider .row { align-items: center; }
+.ws-slider input[type="range"] { flex: 1; min-height: 44px; }
+.ws-slider input[type="number"] { width: 5em; }
+.ws-fx { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+/* Shapes */
+.ws-slotseg { flex-wrap: wrap; }
+.ws-shapes { display: flex; flex-direction: column; gap: 3px; max-height: 240px; overflow: auto; }
+.ws-shape { justify-content: flex-start; gap: 8px; text-align: left; }
+.ws-shape.on { border-color: var(--brass); background: var(--walnut-3); color: var(--ink); }
+.ws-shape small { color: var(--ink-soft); }
+.ws-dot { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #000; display: inline-block; flex: none; }
+.ws-shape-tools { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.ws-axis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.ws-axis > span { grid-column: 1 / -1; font-size: 13px; color: var(--ink-soft); }
+.ws-swatches .swatch { min-width: 44px; min-height: 44px; }
+
+@media (max-width: 1100px) {
+  .app.ws { grid-template-areas: "top" "centre" "right" "left"; }
+  .ws-ring { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ws-strip { max-width: 100%; height: auto; image-rendering: pixelated; }
+}
