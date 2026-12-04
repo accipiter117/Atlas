@@ -2,10 +2,94 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "ww1-france-gasman",
+      "name": "French poilu in a gas mask (1916)",
+      "template": "trench-soldier",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ww1-france-gunner",
+      "name": "French gunner with a Chauchat (1916)",
+      "template": "trench-soldier",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ww1-france-officer",
+      "name": "French officer (1916)",
+      "template": "trench-soldier",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "ww1-france-poilu",
       "name": "French poilu (1916)",
       "template": "trench-soldier",
       "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ww1-germany-gasman",
+      "name": "German rifleman in a gas mask (1916)",
+      "template": "trench-soldier",
+      "pack": "ww1-germany",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ww1-germany-gunner",
+      "name": "German gunner with an MG 08/15 (1917)",
+      "template": "trench-soldier",
+      "pack": "ww1-germany",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ww1-germany-officer",
+      "name": "German officer (1916)",
+      "template": "trench-soldier",
+      "pack": "ww1-germany",
       "anims": [
         "idle",
         "walk",

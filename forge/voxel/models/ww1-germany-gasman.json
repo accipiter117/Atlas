@@ -1,0 +1,20 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "ww1-germany-gasman",
+ "name": "German rifleman in a gas mask (1916)",
+ "template": "trench-soldier",
+ "pack": "ww1-germany",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
+ "text": "The German rifleman with his mask and filter on.",
+ "parts": {
+  "legs": "puttees",
+  "boots": "ankle-boots",
+  "kit": "pack-m1895",
+  "body": "tunic",
+  "head": "gasmask-filter",
+  "headgear": "stahlhelm",
+  "arms": "rifle-ready",
+  "weapon": "rifle-bayonet"
+ }
+}

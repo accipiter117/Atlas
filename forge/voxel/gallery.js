@@ -22,8 +22,13 @@ async function boot() {
   const now = () => performance.now();
 
   // ---- The field ----
-  const soldiers = units.map((u, i) => ({ u, x: 120 + i * 120, y: 110 + (i % 2) * 20, dir: i % 2 ? 4 : 0, anim: 'idle', t0: now(), target: null, then: null }));
-  let chosen = 0;
+  // Germans on the left facing east, the French on the right facing west, in loose files.
+  const sides = [units.filter((u) => u.id.includes('germany')), units.filter((u) => !u.id.includes('germany'))];
+  const others = units.filter((u) => !sides[0].includes(u) && !sides[1].includes(u));
+  const soldiers = [];
+  sides.forEach((list, s) => list.forEach((u, i) => soldiers.push({ u, x: s ? 250 - (i % 2) * 22 : 110 + (i % 2) * 22, y: 60 + i * 32, dir: s ? 4 : 0, anim: 'idle', t0: now(), target: null, then: null })));
+  others.forEach((u, i) => soldiers.push({ u, x: 180, y: 70 + i * 40, dir: 2, anim: 'idle', t0: now(), target: null, then: null }));
+  let chosen = soldiers.findIndex((s) => s.u.id === 'ww1-france-poilu'); if (chosen < 0) chosen = 0;
   const field = el('canvas', { class: 'vx-field', width: FIELD.w * FIELD.scale, height: FIELD.h * FIELD.scale, 'aria-label': 'The field. Tap the ground to march the chosen soldier there.' });
   const ground = groundPattern(FIELD.w, FIELD.h);
   const play = (s, anim, then = 'idle') => { s.anim = anim; s.t0 = now(); s.then = then; };
@@ -37,7 +42,9 @@ async function boot() {
     refresh();
   });
   const pick = soldiers.map((s, i) => el('button', { 'data-unit': s.u.id, onclick: () => { chosen = i; refresh(); } }, s.u.name.replace(/ \(.*\)/, '')));
-  const act = (label, fn) => el('button', { onclick: () => { fn(soldiers[chosen], soldiers[(chosen + 1) % soldiers.length]); refresh(); } }, label);
+  // The nearest soldier of the other side is the target.
+  const foe = (s) => soldiers.filter((o) => o.u.id.includes('germany') !== s.u.id.includes('germany') && o.anim !== 'death').sort((a, b) => Math.hypot(a.x - s.x, a.y - s.y) - Math.hypot(b.x - s.x, b.y - s.y))[0] || s;
+  const act = (label, fn) => el('button', { onclick: () => { fn(soldiers[chosen], foe(soldiers[chosen])); refresh(); } }, label);
   const actions = [
     act('Fire', (s, o) => { if (s.anim === 'death') return; s.target = null; face(s, o); play(s, 'shoot'); }),
     act('Hurt', (s) => { if (s.anim !== 'death') { s.target = null; play(s, 'hurt'); } }),

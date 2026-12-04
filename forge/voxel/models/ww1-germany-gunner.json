@@ -1,0 +1,151 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "ww1-germany-gunner",
+ "name": "German gunner with an MG 08/15 (1917)",
+ "template": "trench-soldier",
+ "pack": "ww1-germany",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
+ "text": "A German gunner with the MG 08/15, firing from the hip.",
+ "parts": {
+  "legs": "puttees",
+  "boots": "ankle-boots",
+  "body": "tunic",
+  "head": "face",
+  "headgear": "stahlhelm",
+  "arms": "rifle-ready",
+  "weapon": "mg0815"
+ },
+ "timelines": {
+  "shoot": {
+   "name": "Burst from the hip: brace, two kicks with flashes, smoke, lower",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "arms": [
+       0,
+       4,
+       -22,
+       0.5,
+       0,
+       0.8
+      ],
+      "chest": [
+       0,
+       2,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "arms": [
+       0,
+       1,
+       -20,
+       -0.4,
+       0,
+       1
+      ],
+      "chest": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "arms": [
+       0,
+       4,
+       -22,
+       0.5,
+       0,
+       0.8
+      ],
+      "chest": [
+       0,
+       2,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "arms": [
+       0,
+       1,
+       -20,
+       -0.4,
+       0,
+       1
+      ],
+      "chest": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "arms": [
+       0,
+       4,
+       -22,
+       0.5,
+       0,
+       0.8
+      ],
+      "chest": [
+       0,
+       2,
+       0
+      ]
+     }
+    },
+    {}
+   ],
+   "fx": {
+    "2": [
+     "flash"
+    ],
+    "3": [
+     "smoke:0"
+    ],
+    "4": [
+     "flash"
+    ],
+    "5": [
+     "smoke:1"
+    ],
+    "6": [
+     "smoke:2"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "ww1-france-gasman",
+ "name": "French poilu in a gas mask (1916)",
+ "template": "trench-soldier",
+ "pack": "ww1-france",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
+ "text": "The poilu with his M2 mask on.",
+ "parts": {
+  "legs": "puttees",
+  "boots": "ankle-boots",
+  "kit": "pack-m1893",
+  "body": "greatcoat",
+  "head": "gasmask-hood",
+  "headgear": "adrian",
+  "arms": "rifle-ready",
+  "weapon": "lebel"
+ }
+}

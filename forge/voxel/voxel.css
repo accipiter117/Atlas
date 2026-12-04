@@ -35,3 +35,4 @@
 .vx-ringstrip { image-rendering: pixelated; display: block; max-width: none; }
 .vx-top a + a { margin-left: 4px; }
 .vx-ring.wide { grid-template-columns: repeat(8, 1fr); }
+.vx-side .seg { flex-wrap: wrap; }

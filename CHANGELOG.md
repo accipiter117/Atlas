@@ -350,6 +350,13 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Over the Top roster (Dec 2026)
+- **Six more soldiers, so the 3D set covers every man in Over the Top:** a gasman, a gunner and an officer for each side, beside the French poilu and the German rifleman.
+- **New parts:** a German-style gas mask with a filter canister and a French-style M2 hood, both with white glass eyepieces that read at game size; a Chauchat with its half-moon magazine; an MG 08/15 with its water jacket and drum; a pistol held at the waist; and a kepi.
+- **Gunners fire a burst from the hip** (two kicks, two flashes) and **officers raise a pistol and fire once**, as animations of their own.
+- **A small size** (three quarters), the height of the side-view Forge soldiers, beside standard and large.
+- **The gallery stands the Germans on the left and the French on the right**, and Fire aims at the nearest enemy.
+
 ## Sprite Forge 3D, phase 3: the workshop (Dec 2026)
 - **A 3D workshop at forge/voxel/index.html**, reached from a new 3D button in the Sprite Forge. It shows the soldier zoomed, at 2x and at game size, every facing at once, and plays any animation.
 - **Build:** pick a part for each slot from pictures of the soldier wearing it, any of the 26 army colour schemes, standard or large size, 8 or 16 directions. Roll a random soldier, keeping any slot or the army.

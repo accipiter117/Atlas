@@ -1,0 +1,94 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "ww1-germany-gunner",
+  "name": "German gunner with an MG 08/15 (1917)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 56,
+        "h": 60
+      },
+      "origin": {
+        "x": 28,
+        "y": 52
+      }
+    },
+    "walk": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 480,
+      "frame": {
+        "w": 56,
+        "h": 60
+      },
+      "origin": {
+        "x": 28,
+        "y": 52
+      }
+    },
+    "shoot": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 960,
+      "frame": {
+        "w": 56,
+        "h": 60
+      },
+      "origin": {
+        "x": 28,
+        "y": 52
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 1440,
+      "frame": {
+        "w": 56,
+        "h": 60
+      },
+      "origin": {
+        "x": 28,
+        "y": 52
+      }
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 1920,
+      "frame": {
+        "w": 76,
+        "h": 70
+      },
+      "origin": {
+        "x": 38,
+        "y": 52
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
+  "size": {
+    "w": 760,
+    "h": 2480
+  },
+  "image": "ww1-germany-gunner.png"
+}

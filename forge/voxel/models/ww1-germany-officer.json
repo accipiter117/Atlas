@@ -1,0 +1,95 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "ww1-germany-officer",
+ "name": "German officer (1916)",
+ "template": "trench-soldier",
+ "pack": "ww1-germany",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
+ "text": "A German officer in a peaked cap with a pistol.",
+ "parts": {
+  "legs": "puttees",
+  "boots": "ankle-boots",
+  "body": "tunic",
+  "head": "face",
+  "headgear": "peaked-cap",
+  "arms": "pistol-ready",
+  "weapon": "pistol"
+ },
+ "timelines": {
+  "shoot": {
+   "name": "Pistol: raise, aim, fire, lower",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    4,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "arms": [
+       0,
+       -16,
+       -4
+      ],
+      "head": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.3,
+      0,
+      0
+     ],
+     "bones": {
+      "arms": [
+       0,
+       -24,
+       -4
+      ],
+      "head": [
+       0,
+       2,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "arms": [
+       0,
+       -16,
+       -4
+      ],
+      "head": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {}
+   ],
+   "fx": {
+    "3": [
+     "flash"
+    ],
+    "4": [
+     "smoke:0"
+    ],
+    "5": [
+     "smoke:1"
+    ]
+   }
+  }
+ }
+}

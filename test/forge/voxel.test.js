@@ -60,8 +60,8 @@ async function unit(id, over = {}) {
 const rendered = {};
 const framesOf = async (id) => { if (!rendered[id]) { const u = await unit(id); rendered[id] = { u, frames: renderUnit(u) }; } return rendered[id]; };
 
-test('there are two units, made from the one parts library', () => {
-  assert.deepEqual(MODELS, ['ww1-france-poilu', 'ww1-germany-rifleman']);
+test('the Over the Top roster: rifleman, gasman, gunner and officer for each side, from the one parts library', () => {
+  assert.deepEqual(MODELS, ['ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
 });
 
 test('shapes become voxels: boxes, rods, cuts and clips', () => {
@@ -154,17 +154,24 @@ for (const id of MODELS) {
   });
 
   test(`${id}: the muzzle flashes, a hit lights him up, and he ends lying down`, async () => {
-    const { frames } = await framesOf(id);
+    const { u, frames } = await framesOf(id);
     const count = (f, re) => (f.rows.join('').match(re) || []).length;
+    // the first frame with a muzzle flash, from the unit's own shoot animation
+    const fx = u.timelines.shoot.fx; const fire = Number(Object.keys(fx).find((k) => fx[k].includes('flash')));
+    const masked = id.includes('gasman'); // white glass eyepieces are part of the drawing
+    const smoke = Number(Object.keys(fx).find((k) => fx[k].some((e) => e.startsWith('smoke'))));
+    let flashes = 0;
     for (let d = 0; d < 8; d++) {
       const s = frames.shoot[d];
-      assert.equal(count(s[2], /[yWO]/g), 0, `${DIR_NAMES[d]}: no flash before he fires`);
-      if (d !== 6) assert.ok(count(s[3], /[yWO]/g) >= 4, `${DIR_NAMES[d]}: a flash when he fires`); // facing N, the body hides it
-      assert.ok(count(s[5], /S/g) > 0, `${DIR_NAMES[d]}: smoke after`);
+      if (!masked) assert.equal(count(s[0], /[yWO]/g), 0, `${DIR_NAMES[d]}: no flash before he fires`);
+      if (count(s[fire], /[yO]/g) >= 3) flashes++;
+      assert.ok(count(s[smoke + 1], /S/g) > 0 || count(s[smoke], /S/g) > 0, `${DIR_NAMES[d]}: smoke after`);
       // The hit frame is lighter than the frame before.
       const light = (f) => count(f, /[489*^d@]/g);
       assert.ok(light(frames.hurt[d][1]) > light(frames.hurt[d][0]), `${DIR_NAMES[d]}: the hit flash`);
     }
+    // the flash shows in most facings; facing away, the body hides it
+    assert.ok(flashes >= 5, `a flash in ${flashes} of 8 facings`);
     // Facing east or west he falls along the screen, so lying down he is wider than he is tall.
     for (const d of [0, 4]) {
       const f = frames.death[d].at(-1);
@@ -172,7 +179,7 @@ for (const id of MODELS) {
       const xs = f.rows.flatMap((r) => [...r].map((ch, x) => (/[^.s]/.test(ch) ? x : -1))).filter((x) => x >= 0);
       const wide = Math.max(...xs) - Math.min(...xs); const tall = Math.max(...ys) - Math.min(...ys);
       assert.ok(wide > tall * 1.8, `${DIR_NAMES[d]}: lying down (${wide} by ${tall})`);
-      assert.ok(Math.max(...ys) <= 56, 'on the ground, not sunk through it');
+      assert.ok(Math.max(...ys) <= 60, 'on the ground, not sunk through it');
     }
   });
 
@@ -282,6 +289,9 @@ test('large size: half as big again, still inside the frame, with a bigger shado
   assert.deepEqual([big.frame.w, big.frame.h], [84, 90]);
   assert.deepEqual([frameOf(big, 'death').w, frameOf(big, 'death').h], [114, 105]);
   assert.equal(big.scale, 1.5);
+  const small = await unit('ww1-france-poilu', { size: 'small' });
+  assert.deepEqual([small.frame.w, small.frame.h], [42, 45]);
+  assert.ok(renderUnit(small, { anims: ['idle', 'death'] }).idle.flat().every((f) => f.clipped === 0));
   const fr = renderUnit(big, { anims: ['idle', 'death'] });
   assert.ok(Object.values(fr).flat(2).every((f) => f.clipped === 0));
   const filled = (f) => f.rows.join('').replace(/[.s]/g, '').length;

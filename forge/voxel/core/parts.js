@@ -51,11 +51,12 @@ export function partsFor(model, library, slot) {
 // Voxel y fills [y, y + 1], so the mirror of cell y is cell -y, and a continuous y (a centre, a
 // rod's end) becomes 1 - y: the body's middle plane is y = 0.5.
 const flipCells = ([a, b]) => [0 - Math.max(a, b), 0 - Math.min(a, b)]; // 0 - v, never -0
+const flip = (v) => { const r = 1 - v; const q = Math.round(r * 1e9) / 1e9; return Math.abs(q - r) < 1e-12 ? q : r; }; // without floating-point crumbs
 export function mirrorShape(sh) {
   const o = JSON.parse(JSON.stringify(sh));
   if (o.box) { const [y0, y1] = flipCells([o.box[1], o.box[4]]); o.box[1] = y0; o.box[4] = y1; }
-  if (o.ell) o.ell[1] = 1 - o.ell[1];
-  if (o.rod) { o.rod[1] = 1 - o.rod[1]; o.rod[4] = 1 - o.rod[4]; }
+  if (o.ell) o.ell[1] = flip(o.ell[1]);
+  if (o.rod) { o.rod[1] = flip(o.rod[1]); o.rod[4] = flip(o.rod[4]); }
   if (o.at) o.at[1] = 0 - Math.floor(o.at[1]);
   if (o.cut) o.cut = mirrorShape(o.cut);
   if (o.clip && o.clip.y) o.clip.y = flipCells(o.clip.y);
@@ -65,7 +66,7 @@ export function mirrorShape(sh) {
 export function mirrorPart(part) {
   const swap = (b) => (/L$/.test(b) ? b.replace(/L$/, 'R') : /R$/.test(b) ? b.replace(/R$/, 'L') : b);
   const anchors = {};
-  for (const [k, a] of Object.entries(part.anchors || {})) anchors[k] = { ...a, bone: swap(a.bone), at: [a.at[0], 1 - a.at[1], a.at[2]], ...(a.dir ? { dir: [a.dir[0], 0 - a.dir[1], a.dir[2]] } : {}) };
+  for (const [k, a] of Object.entries(part.anchors || {})) anchors[k] = { ...a, bone: swap(a.bone), at: [a.at[0], flip(a.at[1]), a.at[2]], ...(a.dir ? { dir: [a.dir[0], 0 - a.dir[1], a.dir[2]] } : {}) };
   return { ...JSON.parse(JSON.stringify(part)), pieces: part.pieces.map((p) => ({ bone: swap(p.bone), shapes: p.shapes.map(mirrorShape) })), ...(part.anchors ? { anchors } : {}) };
 }
 

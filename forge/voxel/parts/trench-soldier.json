@@ -787,6 +787,160 @@
       ]
      }
     ]
+   },
+   "gasmask-filter": {
+    "name": "Gas mask with filter",
+    "text": "A rubberised face mask with round glass eyepieces and a filter canister on the snout, as the Germans wore.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         0.5,
+         32.5,
+         0.5,
+         0.5,
+         34
+        ],
+        "r": 1.2,
+        "c": "c"
+       },
+       {
+        "ell": [
+         1,
+         0.5,
+         36.6,
+         3.1,
+         2.9,
+         3.0
+        ],
+        "c": "c"
+       },
+       {
+        "box": [
+         3,
+         -2,
+         36,
+         4,
+         -1,
+         37
+        ],
+        "c": "W"
+       },
+       {
+        "box": [
+         3,
+         2,
+         36,
+         4,
+         3,
+         37
+        ],
+        "c": "W"
+       },
+       {
+        "rod": [
+         4,
+         0.5,
+         35,
+         6.2,
+         0.5,
+         33.4
+        ],
+        "r": 1.05,
+        "c": "@"
+       },
+       {
+        "at": [
+         6,
+         0,
+         33
+        ],
+        "c": "^"
+       }
+      ]
+     }
+    ]
+   },
+   "gasmask-hood": {
+    "name": "Gas mask hood",
+    "text": "A cloth mask with a flat snout and two round eyepieces, like the French M2.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         0.5,
+         32.5,
+         0.5,
+         0.5,
+         34
+        ],
+        "r": 1.2,
+        "c": "d"
+       },
+       {
+        "ell": [
+         1,
+         0.5,
+         36.6,
+         3.1,
+         2.9,
+         3.0
+        ],
+        "c": "d"
+       },
+       {
+        "box": [
+         3,
+         -2,
+         36,
+         4,
+         -1,
+         37
+        ],
+        "c": "W"
+       },
+       {
+        "box": [
+         3,
+         2,
+         36,
+         4,
+         3,
+         37
+        ],
+        "c": "W"
+       },
+       {
+        "ell": [
+         3.6,
+         0.5,
+         34.8,
+         1.4,
+         1.8,
+         1.3
+        ],
+        "c": "d"
+       },
+       {
+        "box": [
+         5,
+         0,
+         34,
+         5,
+         1,
+         35
+        ],
+        "c": "c"
+       }
+      ]
+     }
+    ]
    }
   },
   "headgear": {
@@ -1179,6 +1333,70 @@
       ]
      }
     ]
+   },
+   "kepi": {
+    "name": "Kepi",
+    "text": "The French officer's cap: a sloping crown, a band and a black peak.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.7,
+         0.5,
+         40,
+         3.2,
+         3.0,
+         1.8
+        ],
+        "c": "6",
+        "clip": {
+         "z": [
+          39,
+          41
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.5,
+         0.5,
+         39,
+         3.4,
+         3.3,
+         1.0
+        ],
+        "c": "g",
+        "clip": {
+         "z": [
+          38,
+          38
+         ]
+        }
+       },
+       {
+        "box": [
+         3,
+         -1,
+         38,
+         5,
+         2,
+         38
+        ],
+        "c": "a"
+       },
+       {
+        "at": [
+         3,
+         0,
+         40
+        ],
+        "c": "h"
+       }
+      ]
+     }
+    ]
    }
   },
   "arms": {
@@ -1252,6 +1470,87 @@
          9.5,
          2,
          26,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   },
+   "pistol-ready": {
+    "name": "Arms with a pistol held forward",
+    "text": "The right hand holds a pistol at the waist, ready to raise; the left arm hangs free.",
+    "pieces": [
+     {
+      "bone": "arms",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         3,
+         -7.5,
+         25
+        ],
+        "r": 0.95,
+        "c": "7"
+       },
+       {
+        "rod": [
+         3,
+         -7.5,
+         25,
+         8,
+         -5,
+         24.5
+        ],
+        "r": 0.9,
+        "c": "7"
+       },
+       {
+        "ell": [
+         8.5,
+         -5,
+         24.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         7.5,
+         25
+        ],
+        "r": 0.95,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1,
+         7.5,
+         25,
+         2,
+         7,
+         21
+        ],
+        "r": 0.9,
+        "c": "7"
+       },
+       {
+        "ell": [
+         2,
+         7,
+         20.5,
          1.1,
          1.1,
          1.1
@@ -1462,6 +1761,223 @@
       "at": [
        15.5,
        2,
+       28.4
+      ],
+      "dir": [
+       1,
+       0.4,
+       0.3
+      ]
+     }
+    }
+   },
+   "pistol": {
+    "name": "Pistol",
+    "pieces": [
+     {
+      "bone": "arms",
+      "shapes": [
+       {
+        "box": [
+         9,
+         -6,
+         25,
+         12,
+         -5,
+         25
+        ],
+        "c": "+"
+       },
+       {
+        "box": [
+         9,
+         -6,
+         24,
+         9,
+         -5,
+         24
+        ],
+        "c": "b"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "muzzle": {
+      "bone": "arms",
+      "at": [
+       12.6,
+       -5.2,
+       25.4
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "chauchat": {
+    "name": "Chauchat light machine gun",
+    "text": "The French automatic rifle, with its half-moon magazine under the body and a finned barrel jacket.",
+    "pieces": [
+     {
+      "bone": "arms",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         -5,
+         22,
+         3,
+         -3.5,
+         23.5
+        ],
+        "r": 1.1,
+        "c": "c"
+       },
+       {
+        "rod": [
+         3,
+         -3.5,
+         23.5,
+         10.5,
+         -0.3,
+         25.8
+        ],
+        "r": 1.05,
+        "c": "="
+       },
+       {
+        "rod": [
+         10.5,
+         -0.3,
+         25.8,
+         16,
+         1.9,
+         27.6
+        ],
+        "r": 0.75,
+        "c": "?"
+       },
+       {
+        "rod": [
+         16,
+         1.9,
+         27.6,
+         17.2,
+         2.4,
+         28
+        ],
+        "r": 0.45,
+        "c": "="
+       },
+       {
+        "ell": [
+         7,
+         -1.8,
+         22.6,
+         1.1,
+         0.6,
+         2.0
+        ],
+        "c": "+"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "muzzle": {
+      "bone": "arms",
+      "at": [
+       17.6,
+       2.5,
+       28.1
+      ],
+      "dir": [
+       1,
+       0.4,
+       0.3
+      ]
+     }
+    }
+   },
+   "mg0815": {
+    "name": "MG 08/15 light machine gun",
+    "text": "The German light machine gun: a heavy receiver, a fat water jacket round the barrel and an ammunition drum on the side.",
+    "pieces": [
+     {
+      "bone": "arms",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         -5,
+         22,
+         3,
+         -3.5,
+         23.5
+        ],
+        "r": 1.1,
+        "c": "c"
+       },
+       {
+        "rod": [
+         3,
+         -3.5,
+         23.5,
+         9,
+         -1.2,
+         25.4
+        ],
+        "r": 1.35,
+        "c": "="
+       },
+       {
+        "rod": [
+         9,
+         -1.2,
+         25.4,
+         16,
+         1.8,
+         27.6
+        ],
+        "r": 1.2,
+        "c": "?"
+       },
+       {
+        "rod": [
+         16,
+         1.8,
+         27.6,
+         17.8,
+         2.6,
+         28.3
+        ],
+        "r": 0.5,
+        "c": "="
+       },
+       {
+        "ell": [
+         5.5,
+         -5,
+         22.8,
+         1.4,
+         0.8,
+         1.4
+        ],
+        "c": "b"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "muzzle": {
+      "bone": "arms",
+      "at": [
+       18.2,
+       2.8,
        28.4
       ],
       "dir": [
