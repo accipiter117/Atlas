@@ -63,3 +63,14 @@
   .ws-ring { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ws-strip { max-width: 100%; height: auto; image-rendering: pixelated; }
 }
+
+/* The frame strip: every frame of the animation, key poses marked with a gold edge. */
+.ws-frames { display: flex; gap: 4px; overflow-x: auto; padding: 4px 0; }
+.ws-frames button { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 2px; background: #96846a; border: 2px solid transparent; border-radius: 6px; display: flex; flex-direction: column; align-items: center; }
+.ws-frames button.key { border-color: var(--gold, #c9a45c); }
+.ws-frames button.on { outline: 3px solid var(--ink, #f2e8d5); outline-offset: -1px; }
+.ws-frames canvas { image-rendering: pixelated; display: block; max-height: 64px; width: auto; }
+.ws-frames span { font-size: 12px; color: #2e2618; }
+.ws-colours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ws-colours label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.ws-colours input[type="color"] { width: 100%; min-height: 44px; padding: 0; border: 0; background: none; }

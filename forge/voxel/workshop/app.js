@@ -1,15 +1,15 @@
 // Sprite Forge 3D workshop: build voxel soldiers from parts, pose them, adjust their shapes
 // and export sprite sheets. The same renderer as the sheets (forge/voxel/core), live.
 
-import { W, loadAll, onChange, emit, model, prepared, undo, redo, save, timeline, openUnit, addUnit, removeUnit, slug } from './state.js';
+import { W, loadAll, onChange, emit, model, prepared, undo, redo, save, timeline, openUnit, addUnit, removeUnit, slug, keyFrames, bodyTypes, newModel } from './state.js';
 import { put, frameCount } from './draw.js';
 import { buildPanel } from './build.js';
 import { posePanel } from './pose.js';
 import { shapesPanel, shownModel } from './shapes.js';
 import { openExport } from './export.js';
-import { h, icon, toast, confirmBox, askText } from '../../ui/dom.js';
+import { h, icon, toast, confirmBox, askText, dialog } from '../../ui/dom.js';
 import { dirNames } from '../core/sheet.js';
-import { frameOf } from '../core/unit.js';
+import { frameOf, sideView } from '../core/unit.js';
 import { ANIM_NAMES, dirName } from './names.js';
 
 const TABS = { build: 'Build', pose: 'Pose', shapes: 'Shapes' };
@@ -52,18 +52,21 @@ function layout() {
   ui.play = h('button', { onclick: () => { W.playing = !W.playing; emit('view'); } });
   ui.scrub = h('input', { type: 'range', min: 0, max: 7, value: 0, 'aria-label': 'Frame', oninput: (e) => { W.frame = Number(e.target.value); W.playing = false; emit('view'); } });
   ui.frameNo = h('span.ws-frameno');
-  const controls = h('div.ws-controls', {}, ui.animSeg, ui.play,
+  ui.side = h('button', { 'aria-pressed': 'false', title: 'See the unit from the side, as a side-view game would show it', onclick: () => { W.side = !W.side; emit('view'); } }, 'Side view');
+  const controls = h('div.ws-controls', {}, ui.animSeg, ui.play, ui.side,
     h('button.icon-btn', { 'aria-label': 'Previous frame', title: 'Previous frame (,)', onclick: () => stepFrame(-1) }, icon('left')),
     ui.scrub,
     h('button.icon-btn', { 'aria-label': 'Next frame', title: 'Next frame (.)', onclick: () => stepFrame(1) }, icon('right')), ui.frameNo);
-  const centre = h('main.centre.ws-centre', {}, ui.stage, controls, h('section.panel', {}, h('h3', {}, 'Every facing ', h('small', {}, 'tap one to turn him')), ui.ring, ui.strip));
+  // Every frame of the animation in the facing shown: tap one to go to it; key poses are marked.
+  ui.frames = h('div.ws-frames', { role: 'group', 'aria-label': 'Frames' });
+  const centre = h('main.centre.ws-centre', {}, ui.stage, controls, ui.frames, h('section.panel', {}, h('h3', {}, 'Every facing ', h('small', {}, 'tap one to turn him')), ui.ring, ui.strip));
 
   // Left: the units in this browser, and facts about the open one.
   ui.units = h('div.ws-units');
   ui.facts = h('div.ws-facts');
   const left = h('aside.left', {},
     h('section.panel', {}, h('h3', {}, 'Units'), ui.units,
-      h('div.row.wrap', {}, h('button.small', { onclick: copyUnit }, 'Copy'), h('button.small', { onclick: renameUnit }, 'Rename'), ui.remove = h('button.small', { onclick: dropUnit }, 'Delete'))),
+      h('div.row.wrap', {}, h('button.small', { onclick: startUnit }, 'New'), h('button.small', { onclick: copyUnit }, 'Copy'), h('button.small', { onclick: renameUnit }, 'Rename'), ui.remove = h('button.small', { onclick: dropUnit }, 'Delete'))),
     h('section.panel', {}, h('h3', {}, 'About this unit'), ui.facts));
 
   ui.panels = { build: buildPanel(), pose: posePanel(), shapes: shapesPanel() };
@@ -93,6 +96,7 @@ function render(what) {
   }
   for (const b of ui.animSeg.children) b.classList.toggle('on', b.dataset.anim === W.anim);
   ui.play.textContent = W.playing ? 'Pause' : 'Play';
+  ui.side.classList.toggle('on', W.side); ui.side.setAttribute('aria-pressed', W.side ? 'true' : 'false');
   ui.scrub.max = n - 1; ui.scrub.value = W.frame;
   if (what === 'unit' || what === 'view') { units(); facts(u); }
   ring(u);
@@ -102,21 +106,42 @@ function render(what) {
 function draw() {
   const m = shownModel(); const u = prepared(m); const n = frameCount();
   const i = W.frame % n;
-  const fb = frameOf(u, W.anim);
+  const fb = frameOf(W.side ? sideView(u) : u, W.anim);
   for (const [c, k] of [[ui.big, 5], [ui.x2, 2], [ui.x1, 1]]) {
     if (c.width !== fb.w * k || c.height !== fb.h * k) { c.width = fb.w * k; c.height = fb.h * k; }
-    put(c.getContext('2d'), m, W.anim, W.dir, i, k, { footY: fb.oy * k });
+    const g = c.getContext('2d');
+    // Onion skin while posing: the frames either side, faint, under this one.
+    if (c === ui.big && W.onion && W.tab === 'pose' && n > 1) {
+      g.clearRect(0, 0, c.width, c.height);
+      for (const [j, a] of [[(i - 1 + n) % n, 0.3], [(i + 1) % n, 0.16]]) { g.globalAlpha = a; put(g, m, W.anim, W.dir, j, k, { footY: fb.oy * k, clear: false }); }
+      g.globalAlpha = 1; put(g, m, W.anim, W.dir, i, k, { footY: fb.oy * k, clear: false });
+    } else put(g, m, W.anim, W.dir, i, k, { footY: fb.oy * k });
   }
-  document.getElementById('ws-dir').textContent = `Zoomed, facing ${dirName(dirNames(u.directions)[W.dir]).toLowerCase()}`;
+  frameStrip(m, u, i, n, fb);
+  document.getElementById('ws-dir').textContent = W.side ? 'Zoomed, from the side' : `Zoomed, facing ${dirName(dirNames(u.directions)[W.dir]).toLowerCase()}`;
   ui.frameNo.textContent = `Frame ${i + 1} of ${n}`;
   // Every facing: 2x buttons, and a game-size strip.
-  const box = frameOf(u, W.anim);
+  const box = frameOf(W.side ? sideView(u) : u, W.anim);
   [...ui.ring.children].forEach((b, d) => { const c = b.querySelector('canvas'); if (c.width !== box.w * 2) { c.width = box.w * 2; c.height = box.h * 2; } put(c.getContext('2d'), m, W.anim, d, i, 2, { footY: box.oy * 2 + 4 * 2 }); b.classList.toggle('on', d === W.dir); });
   const sw = box.w * u.directions;
   if (ui.strip.width !== sw) { ui.strip.width = sw; ui.strip.height = box.h; }
   const g = ui.strip.getContext('2d'); g.clearRect(0, 0, ui.strip.width, ui.strip.height);
   const tmp = document.createElement('canvas'); tmp.width = box.w; tmp.height = box.h;
   for (let d = 0; d < u.directions; d++) { put(tmp.getContext('2d'), m, W.anim, d, i, 1, { footY: box.oy }); g.drawImage(tmp, d * box.w, 0); }
+}
+
+function frameStrip(m, u, i, n, box) {
+  const keys = new Set(keyFrames(timeline()));
+  const sig = `${n}|${box.w}x${box.h}`;
+  if (ui.frames.dataset.sig !== sig) {
+    ui.frames.dataset.sig = sig; ui.frames.textContent = '';
+    for (let j = 0; j < n; j++) ui.frames.append(h('button', { 'aria-label': `Frame ${j + 1}`, title: `Frame ${j + 1}`, onclick: () => { W.frame = j; W.playing = false; const k = keyFrames(timeline()).indexOf(j); if (k >= 0) W.key = k; emit('view'); } }, h('canvas', { width: box.w, height: box.h }), h('span', {}, j + 1)));
+  }
+  [...ui.frames.children].forEach((b, j) => {
+    b.classList.toggle('on', j === i); b.classList.toggle('key', keys.has(j));
+    b.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+    put(b.querySelector('canvas').getContext('2d'), m, W.anim, W.dir, j, 1, { footY: box.oy });
+  });
 }
 
 function ring(u) {
@@ -143,6 +168,18 @@ function facts(u) {
     h('p', {}, `Frame ${u.frame.w} by ${u.frame.h} pixels${m.size === 'large' ? ' (large size)' : ''}.`),
     m.ownParts ? h('p', {}, `Edited parts: ${Object.values(m.ownParts).flatMap((s) => Object.values(s).map((p) => p.name)).join(', ')}.`) : null,
     m.timelines ? h('p', {}, `Own moves: ${Object.keys(m.timelines).map((a) => ANIM_NAMES[a] || a).join(', ')}.`) : null].filter(Boolean));
+}
+
+/** A new unit on any body type: a soldier, a monster, a beast, a flyer, a sea creature or a boat. */
+function startUnit() {
+  const d = dialog('New unit');
+  const kind = h('select', {}, bodyTypes().map((b) => h('option', { value: b.id, selected: b.id === model().template }, b.title)));
+  const name = h('input', { type: 'text', value: 'New unit' });
+  const ok = () => { const n = name.value.trim() || 'New unit'; d.close(); addUnit(newModel(kind.value, n)); W.tab = 'build'; emit('view'); toast(`Made ${n}. Pick its parts in Build.`); };
+  d.body.append(h('label.field', {}, h('span', {}, 'Body'), kind), h('label.field', {}, h('span', {}, 'Name'), name),
+    h('p.hint', {}, 'It starts with the first part in each slot (no wings, rider or extras) and the first army\'s colours.'),
+    h('div.row.end', {}, h('button', { onclick: () => d.close() }, 'Cancel'), h('button.primary', { onclick: ok }, 'Make it')));
+  name.focus(); name.select();
 }
 
 async function copyUnit() {

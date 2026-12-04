@@ -2,16 +2,18 @@
 // and see every facing update as you drag. The first change copies the template's animation
 // into the unit, so other units keep theirs.
 
-import { W, edit, emit, timeline, ownTimeline, keyFrames, prepared, tpl } from './state.js';
+import { W, edit, emit, timeline, ownTimeline, keyFrames, prepared, tpl, mirrorPose } from './state.js';
+import { toast } from '../../ui/dom.js';
 import { h } from '../../ui/dom.js';
 
 const BONE_NAMES = { root: 'Whole body', pelvis: 'Hips', thighL: 'Left thigh', shinL: 'Left shin', thighR: 'Right thigh', shinR: 'Right shin', chest: 'Body', head: 'Head', arms: 'Arms and weapon', armR: 'Weapon arm', armL: 'Off arm',
   hips: 'Hindquarters', neck: 'Neck', tail: 'Tail', legFL: 'Left foreleg', legFL2: 'Left fore shin', legFR: 'Right foreleg', legFR2: 'Right fore shin', legBL: 'Left hind leg', legBL2: 'Left hind shin', legBR: 'Right hind leg', legBR2: 'Right hind shin',
   wingL: 'Left wing', wingL2: 'Left wing tip', wingR: 'Right wing', wingR2: 'Right wing tip', rider: 'Rider', riderArm: 'Rider\'s sword arm',
-  tail1: 'Tail fin', tail2: 'Tail', body: 'Body', waist: 'Waist', hull: 'Hull', mast: 'Mast', sail: 'Sail', oarsL: 'Left oars', oarsR: 'Right oars' };
+  tail1: 'Tail fin', tail2: 'Tail', body: 'Body', waist: 'Waist', hull: 'Hull', mast: 'Mast', sail: 'Sail', oarsL: 'Left oars', oarsR: 'Right oars', treads: 'Tracks', turret: 'Turret', gun: 'Gun' };
 const TURNS = [['Lean forward or back', 1], ['Tip to the side', 0], ['Turn left or right', 2]];
 const SHIFTS = [['Move forward or back', 3], ['Move left or right', 4], ['Move up or down', 5]];
-const FX = [['flash', 'Muzzle flash'], ['smoke:0', 'Smoke (puff)'], ['smoke:1', 'Smoke (rising)'], ['smoke:2', 'Smoke (fading)'], ['dust:0', 'Dust'], ['dust:1', 'Dust (settling)'], ['hit', 'Hit flash']];
+const FX = [['flash', 'Muzzle flash'], ['smoke:0', 'Smoke (puff)'], ['smoke:1', 'Smoke (rising)'], ['smoke:2', 'Smoke (fading)'], ['dust:0', 'Dust'], ['dust:1', 'Dust (settling)'], ['hit', 'Hit flash'],
+  ['fire:0', 'Flame'], ['frost:0', 'Frost glint'], ['splash:0', 'Splash (rising)'], ['splash:1', 'Splash (top)'], ['splash:2', 'Splash (falling)'], ['wave:0', 'Ripple'], ['wave:2', 'Ripple (wide)']];
 
 /** Make the open unit's own copy of the animation (once) and return it. */
 function own(m, anim = W.anim) {
@@ -37,10 +39,18 @@ export function posePanel() {
   const loops = h('input', { type: 'checkbox', onchange: (e) => edit((m) => { const t = own(m); if (e.target.checked) delete t.loop; else t.loop = false; delete t.at; }) });
   const even = h('input', { type: 'checkbox', onchange: (e) => edit((m) => { const t = own(m); if (e.target.checked) t.eased = false; else delete t.eased; }) });
   const fx = h('div.ws-fx');
+  // Copy a key pose (to paste into another key, animation or unit), paste it, or flip it left to right.
+  const onion = h('input', { type: 'checkbox', checked: W.onion, onchange: (e) => { W.onion = e.target.checked; emit('view'); } });
+  const clipBtns = h('div.row.wrap', {},
+    h('button.small', { onclick: () => { W.clip = structuredClone(timeline().keys[W.key]); toast(`Copied key ${W.key + 1}. Paste it into any key, animation or unit.`); emit('view'); } }, 'Copy pose'),
+    h('button.small', { 'data-paste': '', onclick: () => { if (W.clip) edit((m) => { own(m).keys[W.key] = structuredClone(W.clip); }); } }, 'Paste pose'),
+    h('button.small', { onclick: () => edit((m) => { const t = own(m); t.keys[W.key] = mirrorPose(t.keys[W.key]); }) }, 'Mirror pose'),
+    h('button.small', { title: 'Paste the copied pose mirrored: left becomes right (the second half of a walk)', 'data-paste': '', onclick: () => { if (W.clip) edit((m) => { own(m).keys[W.key] = mirrorPose(W.clip); }); } }, 'Paste mirrored'));
   const reset = h('button.small', { onclick: () => edit((m) => { delete m.timelines[W.anim]; if (!Object.keys(m.timelines).length) delete m.timelines; }) }, 'Put back the template\'s moves');
   const el = h('section.panel.ws-pose', {},
     h('h3', {}, 'Pose'), head,
-    h('h4', {}, 'Key poses'), keys,
+    h('h4', {}, 'Key poses'), keys, clipBtns,
+    h('label.check', {}, onion, ' Onion skin: show the frames either side, faintly'),
     h('label.field.inline', {}, h('span', {}, 'This key lands on frame'), keyAt),
     h('h4', {}, 'Joint'), bones, sliders,
     h('h4', {}, 'Timing'),
@@ -97,6 +107,8 @@ export function posePanel() {
       }) }), ` ${label}`));
     }
     reset.hidden = !ownTimeline();
+    for (const b of clipBtns.querySelectorAll('[data-paste]')) b.disabled = !W.clip;
+    onion.checked = W.onion;
   }
 
   // The sliders for one joint of one key, built once so dragging is never interrupted.

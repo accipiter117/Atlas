@@ -1,7 +1,7 @@
 // Sprite Forge 3D workshop: frames to canvases, and the frames to show.
 
-import { prepared, timeline, model, tpl } from './state.js';
-import { renderOne, toRGBA, frameOf } from '../core/unit.js';
+import { W, prepared, timeline, model, tpl } from './state.js';
+import { renderOne, toRGBA, frameOf, sideView } from '../core/unit.js';
 
 const canvases = new Map();
 /** A frame's letter rows as a 1x canvas (cached: the same rows draw the same picture). */
@@ -21,9 +21,11 @@ export function canvasOf(rows, palette) {
 const frames = new Map();
 /** One frame of the open unit (or another model), cached by the model and the frame asked for. */
 export function frameFor(m, anim, dir, i) {
-  const u = prepared(m);
+  // In side view every facing is the one side-on picture, facing right.
+  const u = W.side ? sideView(prepared(m)) : prepared(m);
+  if (W.side) dir = 0;
   const t = (m.timelines || {})[anim] || tpl(m).timelines[anim];
-  const key = `${JSON.stringify(m)}|${JSON.stringify(t)}|${anim}|${dir}|${i}`;
+  const key = `${W.side ? 'side' : 'iso'}|${JSON.stringify(m)}|${JSON.stringify(t)}|${anim}|${dir}|${i}`;
   let f = frames.get(key);
   if (!f) {
     if (frames.size > 1500) frames.delete(frames.keys().next().value);

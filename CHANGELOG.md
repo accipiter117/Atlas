@@ -350,6 +350,17 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: workshop tools, side view, vehicles and new WW1 moves (Dec 2026)
+- **Start a unit on any body**: New in the workshop makes a soldier, man-at-arms, beast, flyer, four-legged beast, sea creature, serpent, boat or vehicle from scratch.
+- **Own colours**: pick a colour per role for one unit (each shaded into five steps), or go back to its army's. A small size (three quarters) joins standard and large.
+- **Posing**: a strip of every frame with the key poses marked; onion skin; copy a pose and paste it into any key, animation or unit, mirror it, or paste it mirrored for the second half of a walk; effects for flames, frost, splashes and ripples.
+- **Shapes**: add a ball, rod, single voxel or cut-out as well as a box, on any bone; bring a shape to the front; start a new part of your own in any slot.
+- **Side view**: see any unit from the side, as a side-view game would, and export it that way.
+- **Game modules**: Export makes a JavaScript module of a unit or its whole army in the Woodland sprite format (the 2D Forge's functions plus every facing), isometric or side view, at any size.
+- **Contact sheets**: every animation of a unit, or every unit in its army, as one picture.
+- **Vehicles**: a new body for tanks and lorries, with a turning turret, a recoiling gun and running tracks, and a French light tank (1918) to show it.
+- **New WW1 moves for every soldier**: run, bayonet charge, reload, go prone and crawl.
+
 ## Sprite Forge 3D: Witcher monsters, beasts and boats (Dec 2026)
 - **Four new bodies for creatures**, each with idle, walk, attack, hurt and death in 8 facings: a hunched, long-armed beast; a winged flyer that hovers above its shadow and attacks in a clawed dive; a four-legged beast with optional wings and a rider; and sea creatures that rise out of the waves and dive back under.
 - **Monsters after Witcher lore, all original designs:** a nekker, a ghoul with a spiny back, a lanky drowner with a fish-like head, a water hag, a harpy (woman and bird of prey, ragged brown wings), a fleder (a bat-like lesser vampire), a griffin (eagle and lion), a siren (half woman, half fish, with fin-wings) and a sea serpent with a red frill.

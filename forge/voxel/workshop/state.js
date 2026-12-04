@@ -15,7 +15,7 @@ const getJSON = async (path) => { const r = await fetch(new URL(path, base)); if
 export const W = {
   templates: {}, libraries: {}, packs: {}, armies: [], builtIn: {},
   units: {}, unitId: null,
-  tab: 'build', dir: 1, anim: 'idle', frame: 0, playing: true, key: 0, bone: 'arms', slot: 'headgear', shape: 0, highlight: true,
+  tab: 'build', dir: 1, anim: 'idle', frame: 0, playing: true, key: 0, bone: 'arms', slot: 'headgear', shape: 0, highlight: true, onion: false, clip: null, newBone: null, side: false,
   locks: new Set(), undo: [], redo: [], savedAt: null,
 };
 
@@ -96,6 +96,29 @@ export function addUnit(m) {
   W.units[id] = { ...m, id };
   openUnit(id);
   return id;
+}
+/** The body types the workshop can start a unit from, with a plain name for each. */
+export const bodyTypes = () => Object.entries(W.templates).map(([id, t]) => ({ id, title: t.title || id }));
+/**
+ * A new unit on a body type: each slot takes its 'none' part where it has one (a creature
+ * starts without wings or a rider), else the first part; the first army's colours.
+ */
+export function newModel(templateId, name) {
+  const l = W.libraries[templateId];
+  const parts = {};
+  for (const s of l.slots) { const ids = Object.keys(l.parts[s] || {}); if (ids.length) parts[s] = ids.includes('none') ? 'none' : ids[0]; }
+  return { format: 'sprite-forge-voxel/2', id: slug(name), name, template: templateId, pack: W.armies[0].id, parts };
+}
+/** The mirror image of a pose: left and right bones swapped, sideways tips, turns and shifts reversed. */
+export function mirrorPose(p) {
+  const swap = (id) => (/L(\d?)$/.test(id) ? id.replace(/L(\d?)$/, 'R$1') : /R(\d?)$/.test(id) ? id.replace(/R(\d?)$/, 'L$1') : id);
+  const out = structuredClone(p);
+  if (p.bones) {
+    out.bones = {};
+    for (const [id, v] of Object.entries(p.bones)) { const m = v.slice(); m[0] = 0 - (m[0] || 0); if (m.length > 2) m[2] = 0 - m[2]; if (m.length > 4) m[4] = 0 - m[4]; out.bones[swap(id)] = m.map((q) => (q === 0 ? 0 : q)); }
+  }
+  if (p.root) { out.root = p.root.slice(); out.root[1] = 0 - out.root[1]; out.root = out.root.map((q) => (q === 0 ? 0 : q)); }
+  return out;
 }
 export function removeUnit(id) {
   delete W.units[id];

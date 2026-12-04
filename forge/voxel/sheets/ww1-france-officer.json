@@ -82,13 +82,83 @@
         "x": 38,
         "y": 52
       }
+    },
+    "run": {
+      "ms": 75,
+      "length": 8,
+      "loop": true,
+      "y": 2480,
+      "frame": {
+        "w": 56,
+        "h": 60
+      },
+      "origin": {
+        "x": 28,
+        "y": 52
+      }
+    },
+    "charge": {
+      "ms": 70,
+      "length": 8,
+      "loop": true,
+      "y": 2960,
+      "frame": {
+        "w": 56,
+        "h": 60
+      },
+      "origin": {
+        "x": 28,
+        "y": 52
+      }
+    },
+    "reload": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 3440,
+      "frame": {
+        "w": 56,
+        "h": 60
+      },
+      "origin": {
+        "x": 28,
+        "y": 52
+      }
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 3920,
+      "frame": {
+        "w": 96,
+        "h": 72
+      },
+      "origin": {
+        "x": 48,
+        "y": 52
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 4496,
+      "frame": {
+        "w": 96,
+        "h": 72
+      },
+      "origin": {
+        "x": 48,
+        "y": 52
+      }
     }
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
   "size": {
-    "w": 760,
-    "h": 2480
+    "w": 768,
+    "h": 5072
   },
   "image": "ww1-france-officer.png"
 }

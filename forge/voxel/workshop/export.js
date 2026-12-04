@@ -2,7 +2,8 @@
 // or a commit to a repo through the GitHub contents API (the same token as the 2D Forge).
 
 import { W, model, prepared } from './state.js';
-import { renderUnit, sheetOf, toRGBA, frameOf } from '../core/unit.js';
+import { renderUnit, sheetOf, toRGBA, frameOf, sideView } from '../core/unit.js';
+import { moduleEntry, gameModule } from '../core/module.js';
 import { pngInBrowser } from '../core/png.js';
 import { dirNames } from '../core/sheet.js';
 import { encodeGif } from '../../core/gif.js';
@@ -10,6 +11,7 @@ import { checkRepo, commitFiles, readText } from '../../core/github.js';
 import { tokenSteps } from '../../ui/exporter.js';
 import { h, dialog, download, confirmBox, toast } from '../../ui/dom.js';
 import { ANIM_NAMES, dirName } from './names.js';
+import { canvasOf } from './draw.js';
 
 const GH_KEY = 'sprite-forge-3d.github';
 const GROUNDS = { mud: '#96846a', grass: '#a8b078', none: '' };
@@ -51,6 +53,66 @@ export function gifOf(m, anim, dir, scale, background) {
   return encodeGif(list, { delayMs: u.speeds[anim] || 120, scale, background: background || null });
 }
 
+/** A contact sheet of the open unit: every animation in one facing, a row each, frames across. */
+export function unitSheet(m, dir, scale, background) {
+  const u = prepared(m); const all = renderUnit(u, { dirs: u.directions });
+  const anims = Object.keys(all); const label = 70;
+  const w = label + Math.max(...anims.map((a) => all[a][dir].length * frameOf(u, a).w)) * scale;
+  const h2 = anims.reduce((t, a) => t + frameOf(u, a).h * scale, 0) + 30;
+  const c = document.createElement('canvas'); c.width = w; c.height = h2;
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  if (background) { g.fillStyle = background; g.fillRect(0, 0, w, h2); }
+  g.fillStyle = '#2e2618'; g.font = 'bold 15px sans-serif'; g.fillText(`${m.name}, facing ${dirName(dirNames(u.directions)[dir]).toLowerCase()}`, 8, 20);
+  let y = 30;
+  for (const a of anims) {
+    const box = frameOf(u, a);
+    g.font = '13px sans-serif'; g.fillText(ANIM_NAMES[a] || a, 8, y + (box.oy * scale) - 4);
+    all[a][dir].forEach((f, i) => g.drawImage(canvasOf(f.rows, u.palette), label + i * box.w * scale, y, box.w * scale, box.h * scale));
+    y += box.h * scale;
+  }
+  return c;
+}
+
+/** The units of one army side by side (standing, and mid-attack), named, for a quick look at a whole roster. */
+export function armySheet(army, dir, scale, background) {
+  const list = Object.values(W.units).filter((m) => m.id.split('-').slice(0, 2).join('-') === army);
+  const cells = list.map((m) => {
+    const u = prepared(m); const atk = u.timelines.attack ? 'attack' : u.timelines.shoot ? 'shoot' : 'idle';
+    const fr = renderUnit(u, { anims: ['idle', atk] }); const mid = Math.floor(fr[atk][0].length / 2);
+    return { m, u, a: { f: fr.idle[dir % u.directions][0], box: frameOf(u, 'idle') }, b: { f: fr[atk][dir % u.directions][mid], box: frameOf(u, atk) } };
+  });
+  const cw = Math.max(...cells.map((x) => x.a.box.w + x.b.box.w)) * scale + 16; const ch = Math.max(...cells.map((x) => Math.max(x.a.box.h, x.b.box.h))) * scale + 26;
+  const cols = Math.min(4, cells.length); const rows = Math.ceil(cells.length / cols);
+  const c = document.createElement('canvas'); c.width = cols * cw; c.height = rows * ch;
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  if (background) { g.fillStyle = background; g.fillRect(0, 0, c.width, c.height); }
+  cells.forEach((x, i) => {
+    const X = (i % cols) * cw + 8; const Y = Math.floor(i / cols) * ch; const foot = Y + ch - 26 - 4 * scale;
+    for (const [k, p] of [[0, x.a], [1, x.b]]) g.drawImage(canvasOf(p.f.rows, x.u.palette), X + k * x.a.box.w * scale, foot - p.box.oy * scale, p.box.w * scale, p.box.h * scale);
+    g.fillStyle = '#2e2618'; g.font = '13px sans-serif'; g.fillText(x.m.name, X, Y + ch - 8);
+  });
+  return c;
+}
+const savePng = (name, canvas) => canvas.toBlob((b) => download(name, b));
+
+/** The army a unit belongs to: the first two parts of its id (witcher-hunt, ww1-france). */
+export const armyOf = (m) => m.id.split('-').slice(0, 2).join('-');
+/**
+ * A game module (the Woodland sprite format) for some units: each keyed by the rest of its id
+ * (witcher-hunt-hound becomes hound), at a size, isometric or seen from the side.
+ */
+export async function moduleFor(list, { title, side = false, size = 'small' } = {}) {
+  const entries = [];
+  for (const m of list) {
+    let u = prepared({ ...m, size: size === 'unit' ? m.size : size === 'standard' ? undefined : size });
+    if (side) u = sideView(u);
+    const frames = renderUnit(u); const { rows, index } = sheetOf(u, frames);
+    const png = await pngInBrowser(toRGBA(rows, u.palette));
+    entries.push(moduleEntry(m.id.split('-').slice(2).join('-') || m.id, u, frames, index, png, { side }));
+  }
+  return gameModule(title, entries, { side, source: 'made in the Sprite Forge 3D workshop, accipiter117/Atlas' });
+}
+
 export function openExport() {
   const m = model(); const u = prepared();
   const d = dialog(`Export ${m.name}`, { wide: true });
@@ -76,7 +138,34 @@ export function openExport() {
         h('label.field.inline', {}, h('span', {}, 'Animation'), anim), h('label.field.inline', {}, h('span', {}, 'Facing'), facing),
         h('label.field.inline', {}, h('span', {}, 'Scale'), scale), h('label.field.inline', {}, h('span', {}, 'Ground'), ground),
         h('button', { onclick: () => download(`${m.id}-${anim.value}.gif`, gifOf(m, anim.value, facing.value, Number(scale.value), GROUNDS[ground.value]), 'image/gif') }, 'Download GIF'))),
+    h('section.ex', {},
+      h('h4', {}, 'Contact sheets'),
+      h('p.hint', {}, 'Pictures to look over or share: every animation of this unit, or every unit in its army, in the facing and on the ground chosen above.'),
+      h('div.row.wrap', {},
+        h('button', { onclick: () => savePng(`${m.id}-all-animations.png`, unitSheet(m, facing.value === 'all' ? W.dir : Number(facing.value), Number(scale.value), GROUNDS[ground.value])) }, 'Every animation of this unit'),
+        h('button', { onclick: () => { const army = m.id.split('-').slice(0, 2).join('-'); savePng(`${army}-army.png`, armySheet(army, facing.value === 'all' ? W.dir : Number(facing.value), Number(scale.value), GROUNDS[ground.value])); } }, 'Every unit in this army'))),
+    moduleSection(m, out),
     repoSection(out), out);
+}
+
+function moduleSection(m, out) {
+  const which = h('select', { 'aria-label': 'Units in the module' }, h('option', { value: 'army' }, `Every unit in ${armyOf(m)}`), h('option', { value: 'one' }, 'This unit only'));
+  const view = h('select', { 'aria-label': 'View' }, h('option', { value: 'iso' }, 'Isometric, 8 facings'), h('option', { value: 'side' }, 'Side view, facing right'));
+  const size = h('select', { 'aria-label': 'Size' }, h('option', { value: 'small' }, 'Small (Woodland soldiers)'), h('option', { value: 'standard' }, 'Standard'), h('option', { value: 'unit' }, 'Each unit\'s own size'));
+  return h('section.ex', {},
+    h('h4', {}, 'Game module'),
+    h('p.hint', {}, 'One JavaScript file a game imports: the same functions as the 2D Forge\'s sprite modules, unit ids from the end of each unit\'s id (witcher-hunt-hound becomes hound), the sheets inside it. The side view suits a side-on map like the Woodland\'s.'),
+    h('div.row.wrap', {},
+      h('label.field.inline', {}, h('span', {}, 'Units'), which), h('label.field.inline', {}, h('span', {}, 'View'), view), h('label.field.inline', {}, h('span', {}, 'Size'), size),
+      h('button', { onclick: async () => {
+        out.textContent = 'Drawing every frame of every unit...';
+        const army = armyOf(m);
+        const list = which.value === 'one' ? [m] : Object.values(W.units).filter((x) => armyOf(x) === army);
+        const text = await moduleFor(list, { title: which.value === 'one' ? m.name : army, side: view.value === 'side', size: size.value });
+        const name = `voxel-${which.value === 'one' ? m.id : army}${view.value === 'side' ? '-side' : ''}.js`;
+        download(name, text, 'text/javascript');
+        out.textContent = `${name}: ${list.length} unit${list.length === 1 ? '' : 's'}, ${Math.round(text.length / 1024)} KB.`;
+      } }, 'Download game module')));
 }
 
 function repoSection(out) {

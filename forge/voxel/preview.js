@@ -7,7 +7,7 @@ import { dirNames } from './core/render.js';
 const GROUNDS = { Mud: '#96846a', Grass: '#a8b078' };
 const WORDS = { E: 'east', S: 'south', W: 'west', N: 'north' };
 const nameOf = (n) => { const w = [...n].map((c) => WORDS[c]); const t = w.length === 3 ? `${w[0]}-${w[1]}-${w[2]}` : w.join('-'); return t[0].toUpperCase() + t.slice(1); };
-const ANIM_NAMES = { idle: 'Idle', walk: 'Walk', shoot: 'Shoot', attack: 'Attack', hurt: 'Hurt', death: 'Death', rise: 'Rise', dive: 'Dive' };
+const ANIM_NAMES = { idle: 'Idle', walk: 'Walk', shoot: 'Shoot', attack: 'Attack', hurt: 'Hurt', death: 'Death', rise: 'Rise', dive: 'Dive', run: 'Run', charge: 'Charge', reload: 'Reload', prone: 'Go prone', crawl: 'Crawl' };
 
 const el = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);

@@ -69,11 +69,37 @@ function lengthen(sh, d) {
   for (let i = 0; i < 3; i++) r[i + 3] = Math.round((r[i + 3] + (v[i] / l) * d) * 100) / 100;
 }
 
+const NEW_SHAPES = { box: 'Add a box', ell: 'Add a ball', rod: 'Add a rod', at: 'Add one voxel', cut: 'Add a cut-out' };
+/** Where shape si of piece pi sits in the flat list. */
+const indexOf = (p, pi, si) => p.pieces.slice(0, pi).reduce((t, pc) => t + pc.shapes.length, 0) + si;
+/** A small new shape at the chosen bone's joint, on that bone's piece (made if the part has none). */
+function addShape(p, kind, colour = '7') {
+  const bone = tpl().skeleton.bones.find((b) => b.id === W.newBone) || tpl().skeleton.bones[0];
+  const [x, y, z] = bone.joint.map(Math.round);
+  let pi = p.pieces.findIndex((pc) => pc.bone === bone.id);
+  if (pi < 0) { p.pieces.push({ bone: bone.id, shapes: [] }); pi = p.pieces.length - 1; }
+  const c = colour || '7';
+  const sh = { box: { box: [x, y, z, x + 1, y + 1, z + 1], c }, ell: { ell: [x + 0.5, y + 0.5, z + 0.5, 1.5, 1.5, 1.5], c }, rod: { rod: [x, y, z, x + 3, y, z], r: 0.7, c }, at: { at: [x, y, z], c }, cut: { cut: { box: [x, y, z, x, y, z] } } }[kind];
+  p.pieces[pi].shapes.push(sh);
+  W.shape = indexOf(p, pi, p.pieces[pi].shapes.length - 1);
+}
+/** A part of the unit's own in the open slot, starting as one box: shape it from there. */
+function newPart() {
+  edit((m) => {
+    m.ownParts = m.ownParts || {}; m.ownParts[W.slot] = m.ownParts[W.slot] || {};
+    let n = 1; while (partsFor(m, lib(), W.slot)[`own-${n}`]) n++;
+    const p = { name: `My ${slotName(W.slot).toLowerCase()} ${n}`, text: 'Made in the workshop.', pieces: [] };
+    addShape(p, 'box', '7');
+    m.ownParts[W.slot][`own-${n}`] = p; m.parts[W.slot] = `own-${n}`;
+  });
+}
+
 export function shapesPanel() {
   const slots = h('div.seg.ws-slotseg');
   const head = h('p.hint');
   const list = h('div.ws-shapes');
   const tools = h('div.ws-shape-tools');
+  const adds = h('div.ws-shape-adds');
   const swatches = h('div.swatches.ws-swatches');
   const highlight = h('input', { type: 'checkbox', checked: W.highlight, onchange: (e) => { W.highlight = e.target.checked; emit('view'); } });
   const partBtns = h('div.row.wrap');
@@ -84,7 +110,8 @@ export function shapesPanel() {
     h('label.check', {}, highlight, ' Show the chosen shape in white'),
     h('h4', {}, 'Shapes in this part'), list,
     tools,
-    h('h4', {}, 'Colour'), swatches);
+    h('h4', {}, 'Colour'), swatches,
+    h('h4', {}, 'Add'), adds);
 
   function update() {
     const m = model();
@@ -130,13 +157,17 @@ export function shapesPanel() {
       tools.append(h('div.row.wrap', {},
         h('button.small', { onclick: () => editPart((p) => { const a = current().list[W.shape]; p.pieces[a.pi].shapes.splice(a.si + 1, 0, structuredClone(p.pieces[a.pi].shapes[a.si])); W.shape += 1; }) }, 'Copy shape'),
         h('button.small', { disabled: shapes.length <= 1, onclick: () => editPart((p) => { const a = current().list[W.shape]; p.pieces[a.pi].shapes.splice(a.si, 1); W.shape = Math.max(0, W.shape - 1); }) }, 'Remove shape'),
-        h('button.small', { onclick: () => editPart((p) => {
-          const a = current().list[W.shape]; const bone = tpl().skeleton.bones.find((b) => b.id === a.bone);
-          const [x, y, z] = bone.joint.map(Math.round);
-          p.pieces[a.pi].shapes.push({ box: [x, y, z, x + 1, y + 1, z + 1], c: a.sh.c || '7' });
-          W.shape = p.pieces.slice(0, a.pi + 1).reduce((t, pc) => t + pc.shapes.length, 0) - 1;
-        }) }, 'Add a box')));
+        h('button.small', { disabled: shapes.length <= 1, onclick: () => editPart((p) => { const a = current().list[W.shape]; const [sh] = p.pieces[a.pi].shapes.splice(a.si, 1); p.pieces[a.pi].shapes.push(sh); W.shape = indexOf(p, a.pi, p.pieces[a.pi].shapes.length - 1); }) }, 'Bring to front')));
     }
+    // Add a shape of any kind, on the chosen bone, or start a part of your own in this slot.
+    adds.textContent = '';
+    const boneIds = tpl().skeleton.bones.map((b) => b.id);
+    const at0 = shapes[W.shape];
+    if (!W.newBone || !boneIds.includes(W.newBone)) W.newBone = at0 ? at0.bone : boneIds[0];
+    const boneSel = h('select', { 'aria-label': 'Bone for new shapes', onchange: (e) => { W.newBone = e.target.value; } }, boneIds.map((b) => h('option', { value: b, selected: b === W.newBone }, b)));
+    adds.append(h('label.field.inline', {}, h('span', {}, 'New shapes go on the'), boneSel));
+    if (part) adds.append(h('div.row.wrap', {}, Object.entries(NEW_SHAPES).map(([kind, label]) => h('button.small', { onclick: () => editPart((p) => addShape(p, kind, at0?.sh?.c)) }, label))));
+    adds.append(h('button.small', { onclick: () => newPart() }, 'Start a new part in this slot'));
     // colours from the army's ramps
     swatches.textContent = '';
     const packRoles = (W.packs[m.pack] || {}).roles || {};

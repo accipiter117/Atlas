@@ -7,7 +7,7 @@ import { loadUnit, directionFor } from './loader.js';
 const FIELD = { w: 360, h: 200, scale: 2 }; // in art pixels; drawn at 2x
 const SPEED = 26; // art pixels a second on the ground
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ANIM_NAMES = { idle: 'Idle', walk: 'Walk', shoot: 'Shoot', attack: 'Attack', hurt: 'Hurt', death: 'Death', rise: 'Rise', dive: 'Dive' };
+const ANIM_NAMES = { idle: 'Idle', walk: 'Walk', shoot: 'Shoot', attack: 'Attack', hurt: 'Hurt', death: 'Death', rise: 'Rise', dive: 'Dive', run: 'Run', charge: 'Charge', reload: 'Reload', prone: 'Go prone', crawl: 'Crawl' };
 
 const el = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);

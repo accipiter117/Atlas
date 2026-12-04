@@ -19,10 +19,12 @@ forge/voxel/
 
 `forge/voxel/index.html` (the 3D button in the Sprite Forge) edits units without touching the files:
 
-- **Build**: a part per slot from pictures, an army's colours, standard or large size, 8 or 16 directions, and Roll for a random soldier with any slot or the army kept.
-- **Pose**: an animation's key poses, a slider for each way each joint turns or moves, when each key lands, frames, speed, looping, and the effects on each frame. Every facing redraws as you drag.
-- **Shapes**: move, resize or recolour a part's shapes, copy, remove or add one, or mirror the part.
-- **Export**: the unit file, the sprite sheet and its index, an animated GIF, or a commit to a repo (the unit file, the sheet, and the unit list the gallery reads).
+- **Units**: New starts a unit on any body (soldier, man-at-arms, hunched beast, flyer, four-legged beast, sea creature, serpent, boat); Copy, Rename and Delete as before.
+- **Build**: a part per slot from pictures, an army's colours or the unit's own (a colour per role, each shaded into five steps), small, standard or large size, 8 or 16 directions, and Roll for a random soldier with any slot or the army kept.
+- **Pose**: an animation's key poses, a slider for each way each joint turns or moves, when each key lands, frames, speed, looping, and the effects on each frame. Every facing redraws as you drag. Copy a pose and paste it into any key, animation or unit, mirror a pose or paste it mirrored (the second half of a walk), and turn on onion skin to see the frames either side.
+- **Shapes**: move, resize or recolour a part's shapes, copy, remove, reorder or add one (a box, a ball, a rod, one voxel or a cut-out, on any bone), start a new part of the unit's own in any slot, or mirror the part.
+- **The frame strip** under the player shows every frame of the animation, the key poses edged in gold; tap one to go to it. **Side view** shows the unit as a side-view game would.
+- **Export**: the unit file, the sprite sheet and its index, an animated GIF, contact sheets (every animation of the unit, or every unit in its army), a game module (below), or a commit to a repo (the unit file, the sheet, and the unit list the gallery reads).
 
 Work is kept in the browser's local storage until it is exported.
 
@@ -105,13 +107,14 @@ The trench soldier has idle, walk, shoot, hurt and death.
 
 | Template | For | Bones | Animations |
 | --- | --- | --- | --- |
-| `trench-soldier` | WW1 infantry (Over the Top) | pelvis, thighs and shins, chest, head, one `arms` bone holding the weapon in both hands | idle, walk, shoot, hurt, death |
+| `trench-soldier` | WW1 infantry (Over the Top) | pelvis, thighs and shins, chest, head, one `arms` bone holding the weapon in both hands | idle, walk, shoot, hurt, death, run, charge (bayonet levelled), reload, prone (goes down and holds, ready to fire), crawl |
 | `man-at-arms` | medieval foot soldiers (the Witcher armies) | the same, with the arms split into `armR` (the weapon) and `armL` (the shield) | idle, walk, attack, hurt, death |
 | `beast` | hunched, clawed monsters (nekker, ghoul, drowner, hag) | pelvis, bent legs, a chest leaning forward, head, two long arms | idle, walk, attack (a rake with both claws), hurt, death |
 | `flyer` | winged monsters on two legs (harpy, fleder) | the soldier's legs and body, with `wingL`/`wingR` and their tips `wingL2`/`wingR2` | idle (hovering), walk (flying), attack (a clawed dive), hurt, death (falls to the ground) |
 | `beast4` | four-legged beasts (hound, horse and rider, griffin) | `hips` and `chest`, neck, head, tail, two-part legs, optional wings and a `rider` with a `riderArm` | idle, walk (a trot), attack (a lunge), hurt, death (falls on its side) |
 | `sea` | a siren rising from the waves | a fish tail (`tail1`, `tail2`, `body`), `waist`, `chest`, head, arms and fin-wings | idle, walk (swimming), attack, hurt, death (sinks), rise, dive |
 | `serpent` | a sea serpent | ten body segments `s0` to `s9` and a head | idle, walk, attack, hurt, death, rise, dive |
+| `vehicle` | tanks and lorries | `hull`, `treads` (the track links or wheel spokes, stepped back and forth while driving), `turret`, `gun` | idle (turret scanning), walk (driving, dust), shoot (recoil, flash, smoke), hurt, death (turret thrown, the wreck burns) |
 | `boat` | barges and longships | `hull`, `mast`, `sail`, `oarsL`, `oarsR` | idle (riding the swell), walk (rowing), attack (a surge), hurt, death (sinks) |
 
 The man-at-arms has a taller frame (60 by 64) so a sword raised overhead fits, and its attack is a sword cut; units may replace it with their own (a spear thrust, a crossbow shot). Its parts library adds a `shield` slot after the weapon.
@@ -192,5 +195,14 @@ const poilu = await loadUnit('ww1-france-poilu');
 const dir = directionFor(dx, dy, poilu.dirs); // dx, dy: his movement on screen
 poilu.draw(ctx, 'walk', dir, poilu.frameAt('walk', msSinceHeStarted), x, y, 2); // feet at (x, y), 2x
 ```
+
+### A game module
+
+For games that use the 2D Forge's sprite modules (the Woodland format: `idleHref`, `walkHref`, `attackHref`, `hurtHref`, `deathHref`, `animHref`, `dims`, `unitIds` and the `_MS` and `_LEN` constants), Export makes a module from the open unit or its whole army: `core/module.js` builds it from rendered sheets, embedding them as PNGs. Unit ids are the end of each unit's id (`witcher-hunt-hound` is `hound`). It also has `dirHref(id, anim, dir, i)` for every facing, `directionFor(dx, dy)`, `riseHref` and `diveHref` for sea creatures, `unitInfo(id).map.water` and `.flying`, and `ready`, a promise for the images.
+
+- **Isometric**: facing right is the south-east view, with all 8 facings.
+- **Side view** (`sideView(u)` in `core/unit.js`): the camera drops from 30 degrees to 12, one facing, facing right, for a side-on map. The frames grow 15 percent taller at the top.
+
+Soldiers report the Woodland body box (24 by 32 at the small size); creatures and boats report what their first idle frame covers.
 
 `directionFor` turns movement on screen back into the ground plane (the isometric ground is squashed 2:1), so a man walking down-right at 2:1 faces south-east.

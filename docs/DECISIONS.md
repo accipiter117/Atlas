@@ -1099,3 +1099,9 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Flyers fly in every animation.** The rest pose stands on the ground for the workshop, but each timeline lifts the body, so the shadow stays on the ground and a dive visibly drops towards it.
 - **Monsters bring their own colours.** A creature's palette lives on its model as role base colours, so the 2D Forge's army packs stay as they are.
 
+## Sprite Forge 3D: workshop tools, side view, vehicles and new WW1 moves (Dec 2026)
+- **The side view is a camera, not a second model.** Dropping the camera from 30 to 12 degrees and keeping one facing gives a side-on sprite from the same parts and poses, so a unit made once serves isometric and side-view games alike.
+- **Game modules are built in the Forge's core.** The module builder that made the Root sprites by hand now lives in `forge/voxel/core/module.js` and behind a button in Export, so a game's sprites can be made without a chat in between.
+- **Tracks run by stepping, not turning.** The track links sit on their own bone that moves one voxel back and forth while driving: at sprite size that reads as running tracks, with no wheels to spin.
+- **New moves go on the template.** Run, charge, reload, prone and crawl were added to the trench soldier, so every WW1 soldier, the gunners and officers included, has them at once; units can still replace any of them.
+

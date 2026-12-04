@@ -9,7 +9,7 @@
 
 import { compile } from './shapes.js';
 import { timelineFrames } from './skeleton.js';
-import { renderFrame, rampsOf, DIRECTIONS } from './render.js';
+import { renderFrame, rampsOf, DIRECTIONS, SIDE_PITCH } from './render.js';
 import { resolve } from './parts.js';
 import { dirNames, frameRect, directionFor, frameAt } from './sheet.js';
 import { ramp } from '../../core/presets.js';
@@ -67,6 +67,15 @@ export function prepare(model, template, pack, library = null) {
   };
 }
 
+/**
+ * The same unit seen from the side (one facing: right), for side-view games such as the
+ * Woodland map: the camera drops to a low angle, so frames grow a little taller at the top.
+ */
+export function sideView(u) {
+  const tall = (f) => { const extra = Math.ceil(f.h * 0.15); return { ...f, h: f.h + extra, oy: f.oy + extra }; };
+  return { ...u, pitch: SIDE_PITCH, directions: 1, frame: tall(u.frame), frames: Object.fromEntries(Object.entries(u.frames).map(([a, f]) => [a, tall(f)])) };
+}
+
 /** The frame box for one animation: its own if the template gives one, else the unit's. */
 export const frameOf = (u, anim) => u.frames[anim] || u.frame;
 
@@ -74,7 +83,7 @@ export const frameOf = (u, anim) => u.frames[anim] || u.frame;
 export function renderOne(u, anim, dir, i, timeline = u.timelines[anim]) {
   const poses = timelineFrames(timeline);
   const n = Math.min(i, poses.length - 1);
-  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water });
+  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch });
 }
 /** Effects that run through every frame (a brazier's flame, a frost glow), flickering by frame. */
 const withAura = (u, pose, i) => (u.aura.length ? { ...pose, fx: [...(pose.fx || []), ...u.aura.map((a) => `${a}:${i % 3}`)] } : pose);
@@ -84,7 +93,7 @@ export function renderUnit(u, { dirs = u.directions, anims = Object.keys(u.timel
   const out = {};
   for (const a of anims) {
     const poses = timelineFrames(u.timelines[a]);
-    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water })));
+    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch })));
   }
   return out;
 }

@@ -1,0 +1,546 @@
+{
+ "format": "sprite-forge-voxel-template/1",
+ "id": "vehicle",
+ "title": "Vehicle (tanks, lorries)",
+ "text": "A vehicle: a hull on tracks or wheels, with a turret that turns and a gun that lifts and recoils. The tread links (or wheel spokes) sit on their own bone, which steps back and forth while driving so the tracks seem to run.",
+ "frame": {
+  "w": 96,
+  "h": 72,
+  "ox": 48,
+  "oy": 50
+ },
+ "frames": {
+  "death": {
+   "w": 100,
+   "h": 76,
+   "ox": 50,
+   "oy": 52
+  }
+ },
+ "scale": 1,
+ "directions": 8,
+ "shadow": {
+  "rx": 16,
+  "ry": 7
+ },
+ "anchors": {
+  "dust": {
+   "bone": "hull",
+   "at": [
+    -14,
+    0,
+    1
+   ]
+  },
+  "muzzle": {
+   "bone": "gun",
+   "at": [
+    15,
+    0,
+    17
+   ],
+   "dir": [
+    1,
+    0,
+    0
+   ]
+  },
+  "flame": {
+   "bone": "hull",
+   "at": [
+    -4,
+    0,
+    13
+   ]
+  },
+  "tip": {
+   "bone": "gun",
+   "at": [
+    15,
+    0,
+    17
+   ]
+  }
+ },
+ "speeds": {
+  "idle": 140,
+  "walk": 90,
+  "shoot": 80,
+  "hurt": 100,
+  "death": 110
+ },
+ "skeleton": {
+  "bones": [
+   {
+    "id": "hull",
+    "joint": [
+     0,
+     0,
+     4
+    ]
+   },
+   {
+    "id": "treads",
+    "parent": "hull",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "turret",
+    "parent": "hull",
+    "joint": [
+     2,
+     0,
+     13
+    ]
+   },
+   {
+    "id": "gun",
+    "parent": "turret",
+    "joint": [
+     6,
+     0,
+     17
+    ]
+   }
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle: engine running, the hull trembling, the turret scanning",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "turret": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0.2
+     ],
+     "bones": {
+      "turret": [
+       0,
+       0,
+       14
+      ],
+      "gun": [
+       0,
+       -3,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "turret": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0.2
+     ],
+     "bones": {
+      "turret": [
+       0,
+       0,
+       -14
+      ],
+      "gun": [
+       0,
+       2,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "walk": {
+   "name": "Drive: tracks running, the hull pitching over the ground, dust behind",
+   "frames": 8,
+   "eased": false,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0.3
+     ],
+     "bones": {
+      "hull": [
+       0,
+       -1.2,
+       0
+      ],
+      "treads": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       0,
+       0,
+       0
+      ],
+      "treads": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      -0.2
+     ],
+     "bones": {
+      "hull": [
+       0,
+       1.2,
+       0
+      ],
+      "treads": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       0,
+       0,
+       0
+      ],
+      "treads": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "1": [
+     "dust:0"
+    ],
+    "2": [
+     "dust:1"
+    ],
+    "5": [
+     "dust:0"
+    ],
+    "6": [
+     "dust:1"
+    ]
+   }
+  },
+  "shoot": {
+   "name": "Shoot: the turret steadies, the gun fires and recoils, the hull rocks",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    4,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "gun": [
+       0,
+       -4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       0,
+       -3,
+       0
+      ],
+      "gun": [
+       0,
+       -6,
+       0,
+       -2,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       0,
+       1,
+       0
+      ],
+      "gun": [
+       0,
+       -5,
+       0,
+       -1,
+       0,
+       0
+      ]
+     }
+    },
+    {}
+   ],
+   "fx": {
+    "3": [
+     "flash"
+    ],
+    "4": [
+     "smoke:0"
+    ],
+    "5": [
+     "smoke:1"
+    ],
+    "6": [
+     "smoke:2"
+    ]
+   }
+  },
+  "hurt": {
+   "name": "Hurt: a shell strikes, the hull jolts",
+   "frames": 4,
+   "loop": false,
+   "at": [
+    0,
+    1,
+    3
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.6,
+      0,
+      0.3
+     ],
+     "bones": {
+      "hull": [
+       4,
+       -2,
+       3
+      ],
+      "turret": [
+       0,
+       0,
+       6
+      ]
+     }
+    },
+    {}
+   ],
+   "fx": {
+    "1": [
+     "hit"
+    ],
+    "2": [
+     "smoke:0"
+    ]
+   }
+  },
+  "death": {
+   "name": "Death: knocked out, the turret is thrown off and the wreck burns",
+   "frames": 10,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    5,
+    9
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      0,
+      0,
+      0.6
+     ],
+     "bones": {
+      "hull": [
+       5,
+       -4,
+       0
+      ],
+      "turret": [
+       0,
+       0,
+       10,
+       0,
+       0,
+       3
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      -0.6
+     ],
+     "bones": {
+      "hull": [
+       -3,
+       3,
+       0
+      ],
+      "turret": [
+       50,
+       0,
+       30,
+       -2,
+       5,
+       -2
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      -1.2
+     ],
+     "bones": {
+      "hull": [
+       -4,
+       4,
+       2
+      ],
+      "turret": [
+       85,
+       0,
+       40,
+       -3,
+       8,
+       -10
+      ],
+      "gun": [
+       0,
+       30,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "hit"
+    ],
+    "1": [
+     "flash"
+    ],
+    "2": [
+     "smoke:0",
+     "fire:0"
+    ],
+    "3": [
+     "smoke:1",
+     "fire:1"
+    ],
+    "4": [
+     "smoke:2",
+     "fire:2"
+    ],
+    "5": [
+     "fire:0"
+    ],
+    "6": [
+     "fire:1",
+     "smoke:0"
+    ],
+    "7": [
+     "fire:2",
+     "smoke:1"
+    ],
+    "8": [
+     "fire:0",
+     "smoke:2"
+    ],
+    "9": [
+     "fire:1"
+    ]
+   }
+  }
+ }
+}

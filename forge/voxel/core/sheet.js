@@ -9,7 +9,7 @@
 
 export const DIR_NAMES_8 = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'];
 export const DIR_NAMES_16 = ['E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW', 'N', 'NNE', 'NE', 'ENE'];
-export const dirNames = (n) => (n === 16 ? DIR_NAMES_16 : n === 8 ? DIR_NAMES_8 : Array.from({ length: n }, (_, i) => `D${i}`));
+export const dirNames = (n) => (n === 16 ? DIR_NAMES_16 : n === 8 ? DIR_NAMES_8 : n === 1 ? ['E'] : Array.from({ length: n }, (_, i) => `D${i}`));
 
 /** Where a frame sits in the sheet: { x, y, w, h, ox, oy }. dir is a number or a name such as 'SW'. */
 export function frameRect(index, anim, dir, i) {

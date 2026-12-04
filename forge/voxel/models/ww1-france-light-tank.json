@@ -1,0 +1,21 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "ww1-france-light-tank",
+ "name": "French light tank (1918)",
+ "template": "vehicle",
+ "pack": "ww1-france",
+ "text": "A two-man light tank in the style of 1918: a short hull on long tracks with a tail skid, a round turret that turns, and a short gun. Painted in camouflage.",
+ "parts": {
+  "hull": "light-tank",
+  "turret": "cone"
+ },
+ "colours": {
+  "clothA": "#7a7a52",
+  "clothB": "#a89a6a",
+  "metal": "#5a5e5c",
+  "leather": "#3a3630",
+  "accent": "#9fb8c8"
+ }
+}

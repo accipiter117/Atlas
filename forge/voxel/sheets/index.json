@@ -687,7 +687,12 @@
         "walk",
         "shoot",
         "hurt",
-        "death"
+        "death",
+        "run",
+        "charge",
+        "reload",
+        "prone",
+        "crawl"
       ],
       "directions": 8
     },
@@ -695,6 +700,25 @@
       "id": "ww1-france-gunner",
       "name": "French gunner with a Chauchat (1916)",
       "template": "trench-soldier",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death",
+        "run",
+        "charge",
+        "reload",
+        "prone",
+        "crawl"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ww1-france-light-tank",
+      "name": "French light tank (1918)",
+      "template": "vehicle",
       "pack": "ww1-france",
       "anims": [
         "idle",
@@ -715,7 +739,12 @@
         "walk",
         "shoot",
         "hurt",
-        "death"
+        "death",
+        "run",
+        "charge",
+        "reload",
+        "prone",
+        "crawl"
       ],
       "directions": 8
     },
@@ -729,7 +758,12 @@
         "walk",
         "shoot",
         "hurt",
-        "death"
+        "death",
+        "run",
+        "charge",
+        "reload",
+        "prone",
+        "crawl"
       ],
       "directions": 8
     },
@@ -743,7 +777,12 @@
         "walk",
         "shoot",
         "hurt",
-        "death"
+        "death",
+        "run",
+        "charge",
+        "reload",
+        "prone",
+        "crawl"
       ],
       "directions": 8
     },
@@ -757,7 +796,12 @@
         "walk",
         "shoot",
         "hurt",
-        "death"
+        "death",
+        "run",
+        "charge",
+        "reload",
+        "prone",
+        "crawl"
       ],
       "directions": 8
     },
@@ -771,7 +815,12 @@
         "walk",
         "shoot",
         "hurt",
-        "death"
+        "death",
+        "run",
+        "charge",
+        "reload",
+        "prone",
+        "crawl"
       ],
       "directions": 8
     },
@@ -785,7 +834,12 @@
         "walk",
         "shoot",
         "hurt",
-        "death"
+        "death",
+        "run",
+        "charge",
+        "reload",
+        "prone",
+        "crawl"
       ],
       "directions": 8
     }

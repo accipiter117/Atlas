@@ -23,10 +23,10 @@ export const DIR_NAMES = DIR_NAMES_8;
 export { dirNames };
 
 const PITCH = 30; // camera tilt: a 2:1 isometric ground
-const SIN = Math.sin((PITCH * Math.PI) / 180); const COS = Math.cos((PITCH * Math.PI) / 180);
+/** The camera tilt for a side view: low, so the figure is seen from the side with a sliver of the tops showing. */
+export const SIDE_PITCH = 12;
 // Light comes from the top left of the screen and a little in front, the same as the side-view Forge.
 const LIGHT = (() => { const v = [-0.5, -0.5, 0.72]; const l = Math.hypot(...v); return v.map((x) => x / l); })();
-const VIEW = [0, -COS, SIN]; // towards the camera
 
 /**
  * Ramps from palette roles: { letter: { ramp, i } }, so a lit face can step lighter or darker
@@ -54,7 +54,10 @@ function shade(ch, ramps, b, lift = 0) {
  * Returns { w, h, rows: [string], clipped }.
  */
 export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
-  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null, water = false } = opts;
+  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null, water = false, pitch = PITCH } = opts;
+  // The camera: tilted down by pitch degrees (30 for the isometric view), looking along +y.
+  const SIN = Math.sin((pitch * Math.PI) / 180); const COS = Math.cos((pitch * Math.PI) / 180);
+  const VIEW = [0, -COS, SIN]; // towards the camera
   // stretch [sx, sy, sz]: a whole body made broader, deeper or shorter (dwarves, giants) after posing.
   const st = stretch ? (P) => [P[0] * stretch[0], P[1] * stretch[1], P[2] * stretch[2]] : (P) => P;
   const fx = pose.fx || [];
@@ -122,7 +125,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   }
   if (shadow) {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const ex = (x + 0.5 - frame.ox) / shadow.rx; const ey = (y + 0.5 - frame.oy) / shadow.ry;
+      const ex = (x + 0.5 - frame.ox) / shadow.rx; const ey = (y + 0.5 - frame.oy) / (pitch === PITCH ? shadow.ry : Math.max(0.8, shadow.ry * SIN * 2));
       if (ex * ex + ey * ey <= 1 && result[y * w + x] === '.') result[y * w + x] = 's';
     }
   }

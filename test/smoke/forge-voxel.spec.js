@@ -25,7 +25,7 @@ test('Sprite Forge 3D preview: pick a unit, turn, shoot, 16 directions, no error
   await expect(page).toHaveTitle('Sprite Forge 3D preview');
   await expect(page.locator('.vx-stage canvas')).toHaveCount(3);
   await expect(page.locator('.vx-ring canvas')).toHaveCount(8);
-  await expect(page.locator('.vx-facts')).toContainText('304 frames rendered');
+  await expect(page.locator('.vx-facts')).toContainText('624 frames rendered');
   const drawn = await page.locator('.vx-stage canvas').last().evaluate((c) => {
     const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0;
     for (let i = 3; i < d.length; i += 4) if (d[i]) n++;
@@ -52,7 +52,7 @@ test('Sprite Forge 3D gallery: units load from their sheets, march and fire', as
   const press = (loc) => (info.project.use.hasTouch ? loc.tap() : loc.click());
   await page.goto('/forge/voxel/gallery.html');
   await expect(page).toHaveTitle('Sprite Forge 3D gallery');
-  await expect(page.locator('.vx-card')).toHaveCount(8);
+  await expect(page.locator('.vx-card')).toHaveCount(9);
   await press(page.getByRole('button', { name: 'French poilu', exact: true }));
   const field = page.locator('.vx-field');
   const box = await field.boundingBox();
@@ -112,11 +112,25 @@ test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work a
   await page.getByRole('spinbutton', { name: 'Turn left or right (number)' }).fill('30');
   await page.getByRole('spinbutton', { name: 'Turn left or right (number)' }).press('Enter');
   await expect(page.locator('.ws-facts')).toContainText('Own moves: Shoot');
+  // The frame strip shows every frame, key poses marked; copy key 2's pose, paste it mirrored into key 3; onion skin on.
+  await expect(page.locator('.ws-frames button')).toHaveCount(8);
+  await expect(page.locator('.ws-frames button.key').first()).toBeVisible();
+  await press(page.getByRole('button', { name: 'Copy pose' }));
+  await press(page.getByRole('button', { name: /^Key 3/ }));
+  await press(page.getByRole('button', { name: 'Paste mirrored' }));
+  await page.getByLabel(/Onion skin/).check();
+  await press(page.getByRole('button', { name: 'Side view' }));
+  await expect(page.locator('#ws-dir')).toHaveText('Zoomed, from the side');
+  await press(page.getByRole('button', { name: 'Side view' }));
+  await press(page.locator('.ws-frames button').nth(2));
+  await expect(page.locator('.ws-frameno')).toHaveText('Frame 3 of 8');
   // Shapes: move the first shape of the body up.
   await press(page.getByRole('tab', { name: 'Shapes' }));
   await press(page.locator('.ws-slotseg button', { hasText: 'Body' }));
   await press(page.getByRole('button', { name: 'Move up' }));
   await expect(page.locator('.ws-facts')).toContainText('Edited parts');
+  await press(page.getByRole('button', { name: 'Add a ball' }));
+  await expect(page.locator('.ws-shape.on')).toContainText('Rounded');
   // Export: a GIF and the sheet.
   await press(page.getByRole('button', { name: 'Export' }));
   const gif = page.waitForEvent('download');
@@ -126,15 +140,24 @@ test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work a
   await press(page.getByRole('button', { name: 'Sprite sheet and index' }));
   expect((await sheet).suggestedFilename()).toMatch(/\.png$/);
   await expect(page.locator('.ex-out').last()).toContainText('KB');
+  const contact = page.waitForEvent('download');
+  await press(page.getByRole('button', { name: 'Every animation of this unit' }));
+  expect((await contact).suggestedFilename()).toMatch(/all-animations\.png$/);
+  // A game module of this unit alone, seen from the side.
+  await page.getByLabel('Units in the module').selectOption('one');
+  await page.getByLabel('View', { exact: true }).selectOption('side');
+  const mod = page.waitForEvent('download');
+  await press(page.getByRole('button', { name: 'Download game module' }));
+  expect((await mod).suggestedFilename()).toMatch(/-side\.js$/);
   await press(page.getByRole('button', { name: 'Close' }));
   // A copy of the unit, kept after a reload.
   await press(page.getByRole('button', { name: 'Copy', exact: true }));
   await page.locator('dialog input').fill('Trench raider');
   await press(page.locator('dialog').getByRole('button', { name: 'OK' }));
-  await expect(page.locator('.ws-units .unit')).toHaveCount(57);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(58);
   await page.waitForTimeout(500);
   await page.reload();
-  await expect(page.locator('.ws-units .unit')).toHaveCount(57);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(58);
   await expect(page.locator('.ws-title')).toHaveText('Trench raider');
   await big(page.locator('.ws-right button:visible'));
   await page.screenshot({ path: `test-results/forge-voxel-workshop-${info.project.name}.png` });
@@ -147,5 +170,17 @@ test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work a
   await expect(page.locator('.slot-tab', { hasText: 'Oars' })).toBeVisible();
   await expect(page.locator('.ws-ring canvas')).toHaveCount(8);
   await page.screenshot({ path: `test-results/forge-voxel-workshop-boat-${info.project.name}.png` });
+  // A new unit on any body: a flyer with its own colours and a part of its own.
+  await press(page.getByRole('button', { name: 'New', exact: true }));
+  await page.locator('dialog select').selectOption('flyer');
+  await page.locator('dialog input').fill('Storm harpy');
+  await press(page.locator('dialog').getByRole('button', { name: 'Make it' }));
+  await expect(page.locator('.ws-title')).toHaveText('Storm harpy');
+  await page.getByLabel('Main colour').fill('#3060a0');
+  await expect(page.getByRole('button', { name: 'Use the army\'s colours' })).toBeVisible();
+  await press(page.getByRole('tab', { name: 'Shapes' }));
+  await press(page.getByRole('button', { name: 'Start a new part in this slot' }));
+  await expect(page.locator('.ws-facts')).toContainText('Edited parts');
+  await page.screenshot({ path: `test-results/forge-voxel-workshop-new-${info.project.name}.png` });
   expect(errors).toEqual([]);
 });

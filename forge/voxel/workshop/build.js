@@ -6,7 +6,7 @@ import { put } from './draw.js';
 import { partsFor } from '../core/parts.js';
 import { h } from '../../ui/dom.js';
 
-const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon', shield: 'Off hand', extra: 'Extra', wings: 'Wings', tail: 'Tail', rider: 'Rider', hull: 'Hull', rig: 'Mast and sail', oars: 'Oars' };
+const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon', shield: 'Off hand', extra: 'Extra', wings: 'Wings', tail: 'Tail', rider: 'Rider', hull: 'Hull', rig: 'Mast and sail', oars: 'Oars', turret: 'Turret' };
 const OPTIONAL = new Set(['kit', 'headgear', 'shield']); // the creature slots offer a 'none' part of their own // slots a soldier can go without
 // Thumbnails zoom in on the part they show: [scale, where the feet go in a 112-pixel square].
 const ZOOM = { shield: [3, 150], headgear: [4, 198], head: [4, 190], arms: [3, 165], weapon: [3, 165], kit: [3, 160], body: [3, 150], legs: [3, 112], boots: [4, 104] };
@@ -19,7 +19,16 @@ export function buildPanel() {
   const lock = h('label.check', {}, h('input', { type: 'checkbox', onchange: (e) => { if (e.target.checked) W.locks.add(W.slot); else W.locks.delete(W.slot); emit('view'); } }), ' Keep this slot when rolling');
   const armies = h('div.factions.ws-armies');
   const armyLock = h('label.check', {}, h('input', { type: 'checkbox', onchange: (e) => { if (e.target.checked) W.locks.add('army'); else W.locks.delete('army'); } }), ' Keep the army when rolling');
-  const size = h('div.seg', {}, [['standard', 'Standard'], ['large', 'Large (1.5x)']].map(([v, label]) => h('button', { 'data-size': v, onclick: () => edit((m) => { if (v === 'standard') delete m.size; else m.size = v; }) }, label)));
+  // A unit's own colours: one base colour per role, each made into a five-step ramp (monsters, boats, or a one-off army).
+  const ROLE_NAMES = { skin: 'Skin or hide', clothA: 'Main colour', clothB: 'Second colour', metal: 'Metal, teeth, claws', leather: 'Leather, wood, hair', accent: 'Accent' };
+  const colours = h('div.ws-colours');
+  const plain = h('button.small', { onclick: () => edit((m) => { delete m.colours; }) }, 'Use the army\'s colours');
+  for (const [role, label] of Object.entries(ROLE_NAMES)) {
+    const input = h('input', { type: 'color', 'data-role': role, 'aria-label': label,
+      oninput: (e) => edit((m) => { m.colours = { ...(m.colours || {}), [role]: e.target.value }; }, `colour:${W.unitId}:${role}`) });
+    colours.append(h('label', {}, h('span', {}, label), input));
+  }
+  const size = h('div.seg', {}, [['small', 'Small (0.75x)'], ['standard', 'Standard'], ['large', 'Large (1.5x)']].map(([v, label]) => h('button', { 'data-size': v, onclick: () => edit((m) => { if (v === 'standard') delete m.size; else m.size = v; }) }, label)));
   const dirs = h('div.seg', {}, [8, 16].map((n) => h('button', { 'data-dirs': n, onclick: () => edit((m) => { if (n === 8) delete m.directions; else m.directions = n; }) }, `${n} directions`)));
   const el = h('section.panel.ws-build', {},
     h('h3', {}, 'Build'),
@@ -28,8 +37,9 @@ export function buildPanel() {
     h('p.hint', {}, 'Rolling picks new parts and colours for everything you have not kept.'),
     h('h4', {}, 'Parts'), slots, grid, lock,
     h('h4', {}, 'Army colours'), armies, armyLock,
+    h('h4', {}, 'Own colours'), h('p.hint', {}, 'Change any colour for this unit alone. Each one is shaded into five steps.'), colours, plain,
     h('h4', {}, 'Size'), size,
-    h('p.hint', {}, 'Large draws him half as big again, for games that show units at game size.'),
+    h('p.hint', {}, 'Small is the height of the side-view Forge soldiers; large draws him half as big again, for games that show units at game size.'),
     h('h4', {}, 'Directions'), dirs);
 
   function update() {
@@ -69,6 +79,9 @@ export function buildPanel() {
     }
     for (const b of armies.children) b.classList.toggle('on', b.dataset.army === m.pack);
     for (const b of size.children) b.classList.toggle('on', b.dataset.size === (m.size || 'standard'));
+    const pack = W.packs[m.pack] || {};
+    for (const input of colours.querySelectorAll('input')) { const r = input.dataset.role; const c = (m.colours || {})[r] || pack.roles?.[r]?.base || '#808080'; if (document.activeElement !== input) input.value = Array.isArray(c) ? c[2] : c; }
+    plain.hidden = !m.colours;
     for (const b of dirs.children) b.classList.toggle('on', Number(b.dataset.dirs) === (m.directions || 8));
   }
 

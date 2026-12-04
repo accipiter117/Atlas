@@ -70,13 +70,13 @@ const WITCHER = {
   skellige: ['berserker', 'jarl-berserk', 'jarl-plunder', 'jarl-sea', 'longship', 'raider', 'shieldmaiden'], witchers: ['elder', 'veteran', 'young'],
 };
 // Soldiers on the man-at-arms; beasts, flyers, sea creatures and boats on templates of their own.
-const TEMPLATE_OF = { hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat' };
+const TEMPLATE_OF = { 'light-tank': 'vehicle', hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat' };
 test('the units: the Over the Top roster and the Witcher campaign armies, monsters and boats, each from its template\'s parts library', async () => {
   assert.deepEqual(MODELS, [...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
-    'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
+    'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-light-tank', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
   for (const id of MODELS) {
     const m = await json(`forge/voxel/models/${id}.json`);
-    assert.equal(m.template, id.startsWith('ww1') ? 'trench-soldier' : TEMPLATE_OF[id.split('-').slice(2).join('-')] || 'man-at-arms', id);
+    assert.equal(m.template, TEMPLATE_OF[id.split('-').slice(2).join('-')] || (id.startsWith('ww1') ? 'trench-soldier' : 'man-at-arms'), id);
   }
   // The man-at-arms has the trench soldier's body with the arms split into a weapon arm and a shield arm.
   const ids = (t) => t.skeleton.bones.map((b) => b.id);
@@ -157,9 +157,10 @@ for (const id of MODELS) {
   test(`${id}: every frame stays inside its box and uses only palette colours`, async () => {
     const { u, frames } = await framesOf(id);
     const letters = new Set(['.', ...Object.keys(u.palette)]);
-    // Every unit has the five; sea creatures also rise out of the water and dive back under.
+    // Every unit has the five; WW1 soldiers also run, charge, reload, go prone and crawl; sea creatures rise out of the water and dive back under.
     assert.deepEqual(Object.keys(frames).slice(0, 5), id.startsWith('ww1') ? ['idle', 'walk', 'shoot', 'hurt', 'death'] : ['idle', 'walk', 'attack', 'hurt', 'death']);
-    assert.deepEqual(Object.keys(frames).slice(5), u.water && u.template.id !== 'boat' ? ['rise', 'dive'] : []);
+    const EXTRAS = { 'trench-soldier': ['run', 'charge', 'reload', 'prone', 'crawl'], sea: ['rise', 'dive'], serpent: ['rise', 'dive'] };
+    assert.deepEqual(Object.keys(frames).slice(5), EXTRAS[u.template.id] || []);
     for (const [anim, dirs] of Object.entries(frames)) {
       const box = frameOf(u, anim);
       assert.equal(dirs.length, 8, `${anim}: 8 directions`);
@@ -202,7 +203,7 @@ for (const id of MODELS) {
     if (u.water) { for (const d of [0, 4]) assert.ok(body(frames.death[d].at(-1)) < body(frames.idle[d][0]) * 0.25, `${DIR_NAMES[d]}: sunk`); return; }
     // Beasts on four legs and flyers lie with legs or wings in the air: lower than they stood, and on the ground.
     const span = (f) => { const ys = f.rows.map((r, y) => (/[^.s]/.test(r) ? y : -1)).filter((y) => y >= 0); return [Math.min(...ys), Math.max(...ys)]; };
-    if (['beast4', 'flyer'].includes(u.template.id)) {
+    if (['beast4', 'flyer', 'vehicle'].includes(u.template.id)) {
       for (const d of [0, 4]) { const [top, bottom] = span(frames.death[d].at(-1)); const [t0] = span(frames.idle[d][0]); assert.ok(top > t0 + 4, `${DIR_NAMES[d]}: down`); assert.ok(bottom <= frameOf(u, 'death').oy + 16, 'on the ground (a wing or leg may lie nearer)'); }
       return;
     }
@@ -263,7 +264,7 @@ test('the loader draws the right part of the sheet, and one-off animations hold 
   assert.equal(u.dirs, 8);
   assert.equal(frameAt(index, 'walk', index.anims.walk.ms * 9), 1);
   assert.equal(frameAt(index, 'death', 1e6), a.length - 1);
-  assert.deepEqual(u.anims, ['idle', 'walk', 'shoot', 'hurt', 'death']);
+  assert.deepEqual(u.anims, ['idle', 'walk', 'shoot', 'hurt', 'death', 'run', 'charge', 'reload', 'prone', 'crawl']);
   const sword = unitFrom(await json('forge/voxel/sheets/witcher-redania-infantry.json'), 'IMG');
   assert.deepEqual(sword.anims, ['idle', 'walk', 'attack', 'hurt', 'death']);
   const list = await json('forge/voxel/sheets/index.json');
@@ -307,7 +308,7 @@ test('a unit can carry its own copy of a part, and mirroring twice changes nothi
 });
 
 test('every part in each library fits in the frame on a soldier, in every army that lends its colours', async () => {
-  for (const [t, id] of [['trench-soldier', 'ww1-germany-rifleman'], ['man-at-arms', 'witcher-redania-infantry'], ['beast', 'witcher-monsters-ghoul'], ['flyer', 'witcher-monsters-fleder'], ['beast4', 'witcher-monsters-griffin'], ['sea', 'witcher-monsters-siren'], ['serpent', 'witcher-monsters-serpent'], ['boat', 'witcher-skellige-longship']]) {
+  for (const [t, id] of [['trench-soldier', 'ww1-germany-rifleman'], ['man-at-arms', 'witcher-redania-infantry'], ['beast', 'witcher-monsters-ghoul'], ['flyer', 'witcher-monsters-fleder'], ['beast4', 'witcher-monsters-griffin'], ['sea', 'witcher-monsters-siren'], ['serpent', 'witcher-monsters-serpent'], ['boat', 'witcher-skellige-longship'], ['vehicle', 'ww1-france-light-tank']]) {
     const base = await json(`forge/voxel/models/${id}.json`);
     for (const p of partList(libraries[t])) {
       const u = await unit(id, { parts: { ...base.parts, [p.slot]: p.id } });
@@ -379,4 +380,34 @@ test('stretch makes dwarves short and broad and jarls big; an aura burns on ever
   const lit = renderOne(zealot, 'idle', 1, 0).rows.join(''); const dark = renderOne(plain, 'idle', 1, 0).rows.join('');
   assert.notEqual(lit, dark);
   assert.notEqual(renderOne(zealot, 'idle', 1, 0).rows.join(''), renderOne(zealot, 'idle', 1, 1).rows.join(''));
+});
+
+test('a game module: the Woodland sprite functions, isometric or from the side, loads in a game (here in Node)', async () => {
+  const { moduleEntry, gameModule } = await import('../../forge/voxel/core/module.js');
+  const { sideView } = await import('../../forge/voxel/core/unit.js');
+  for (const side of [false, true]) {
+    const entries = [];
+    for (const id of ['witcher-redania-infantry', 'witcher-hunt-hound']) {
+      let u = await unit(id, { size: 'small' }); if (side) u = sideView(u);
+      const frames = renderUnit(u); const { rows, index } = sheetOf(u, frames);
+      entries.push(moduleEntry(id.split('-').slice(2).join('-'), u, frames, index, pngOf(toRGBA(rows, u.palette)), { side }));
+    }
+    const text = gameModule('Test', entries, { side });
+    const m = await import(`data:text/javascript;base64,${Buffer.from(text).toString('base64')}`);
+    assert.deepEqual(m.unitIds(), ['infantry', 'hound']);
+    assert.equal(m.DIRECTIONS, side ? 1 : 8);
+    const d = m.dims('infantry');
+    assert.deepEqual([d.bodyW, d.bodyH, d.px], [24, 32, 8], 'the Woodland soldier body at the small size');
+    assert.ok(d.ox >= 0 && d.oy >= 0 && d.w > 0 && d.h > 0);
+    assert.equal(m.animLen('infantry', 'attack'), 8);
+    assert.equal(m.unitInfo('hound').name, 'Hound of the Wild Hunt');
+    assert.equal(m.directionFor(10, 0), 0); assert.equal(m.directionFor(0, 0), -1);
+    assert.equal(m.idleHref('infantry', 0), null, 'no page to cut frames on in Node');
+    await m.ready;
+  }
+  // Side view: one facing, frames taller at the top for the lower camera.
+  const u = await unit('ww1-germany-rifleman'); const s = sideView(u);
+  assert.equal(s.directions, 1); assert.ok(frameOf(s, 'idle').h > frameOf(u, 'idle').h);
+  const f = renderUnit(s, { anims: ['idle'] }).idle;
+  assert.equal(f.length, 1); assert.ok(f[0][0].rows.some((r) => /[^.s]/.test(r)));
 });
