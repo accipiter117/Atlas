@@ -1,0 +1,26 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-skellige-jarl-sea",
+ "name": "The Sea-King",
+ "template": "man-at-arms",
+ "pack": "witcher-skellige",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "A tall jarl in sea blue with a gold circlet, a fur-collared cloak, a longsword and a round shield.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "leather-jerkin",
+  "head": "face-long-hair",
+  "headgear": "circlet",
+  "arms": "mail-arms",
+  "weapon": "longsword",
+  "shield": "round-painted",
+  "kit": "fur-cloak"
+ },
+ "stretch": [
+  1.12,
+  1.12,
+  1.1
+ ]
+}

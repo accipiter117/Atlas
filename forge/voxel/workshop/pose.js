@@ -5,7 +5,7 @@
 import { W, edit, emit, timeline, ownTimeline, keyFrames, prepared, tpl } from './state.js';
 import { h } from '../../ui/dom.js';
 
-const BONE_NAMES = { root: 'Whole body', pelvis: 'Hips', thighL: 'Left thigh', shinL: 'Left shin', thighR: 'Right thigh', shinR: 'Right shin', chest: 'Body', head: 'Head', arms: 'Arms and weapon', armR: 'Weapon arm', armL: 'Shield arm' };
+const BONE_NAMES = { root: 'Whole body', pelvis: 'Hips', thighL: 'Left thigh', shinL: 'Left shin', thighR: 'Right thigh', shinR: 'Right shin', chest: 'Body', head: 'Head', arms: 'Arms and weapon', armR: 'Weapon arm', armL: 'Off arm' };
 const TURNS = [['Lean forward or back', 1], ['Tip to the side', 0], ['Turn left or right', 2]];
 const SHIFTS = [['Move forward or back', 3], ['Move left or right', 4], ['Move up or down', 5]];
 const FX = [['flash', 'Muzzle flash'], ['smoke:0', 'Smoke (puff)'], ['smoke:1', 'Smoke (rising)'], ['smoke:2', 'Smoke (fading)'], ['dust:0', 'Dust'], ['dust:1', 'Dust (settling)'], ['hit', 'Hit flash']];

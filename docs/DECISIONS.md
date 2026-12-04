@@ -1087,3 +1087,9 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Colours were chosen against the army packs, not by name.** Redania's second colour is white, so gambesons use the army's main colour with darker quilting, and the crossbow uses the darkest metal and wood so it stands out on any coat.
 - **Monsters come after the armies.** Creatures with four legs or wings need new skeletons; the human armies proved the parts system first.
 
+## Sprite Forge 3D: the Witcher campaign armies (Dec 2026)
+- **One body template for every human army.** Dwarves, jarls and Hunt warriors are the man-at-arms stretched along its own axes, not new skeletons, so every animation and part works on them unchanged.
+- **Auras rather than per-animation effects** for things that always burn or glow, so a torch keeps burning while walking, being hit and lying dead without every timeline repeating it.
+- **The off hand is the shield slot.** Bows, bucklers and second blades go in the same slot as shields, so the arms and their animations stay the same; the workshop calls it the off hand.
+- **Drop-in modules for the Woodland game.** Each army is a module with the old sprite module's functions and unit ids, facing south-east for the old facing right, plus all eight facings, so the game can switch over one army at a time.
+

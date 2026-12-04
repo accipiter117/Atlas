@@ -2,8 +2,246 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "witcher-church-hunter",
+      "name": "Witch hunter",
+      "template": "man-at-arms",
+      "pack": "witcher-church",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-church-knight",
+      "name": "Knight of the Order of the Flaming Rose",
+      "template": "man-at-arms",
+      "pack": "witcher-church",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-church-priest",
+      "name": "Fire priest",
+      "template": "man-at-arms",
+      "pack": "witcher-church",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-church-zealot",
+      "name": "Faithful zealot",
+      "template": "man-at-arms",
+      "pack": "witcher-church",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-guilds-halberdier",
+      "name": "City watch halberdier",
+      "template": "man-at-arms",
+      "pack": "witcher-guilds",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-guilds-marksman",
+      "name": "Harbour marksman",
+      "template": "man-at-arms",
+      "pack": "witcher-guilds",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-guilds-sellsword",
+      "name": "Guild sellsword",
+      "template": "man-at-arms",
+      "pack": "witcher-guilds",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-hunt-brute",
+      "name": "Hunt brute",
+      "template": "man-at-arms",
+      "pack": "witcher-hunt",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-hunt-king",
+      "name": "The Hunt King",
+      "template": "man-at-arms",
+      "pack": "witcher-hunt",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-hunt-navigator",
+      "name": "Hunt navigator",
+      "template": "man-at-arms",
+      "pack": "witcher-hunt",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-hunt-rider",
+      "name": "Red Rider",
+      "template": "man-at-arms",
+      "pack": "witcher-hunt",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-mahakam-arbalest",
+      "name": "Mahakam arbalester",
+      "template": "man-at-arms",
+      "pack": "witcher-mahakam",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-mahakam-axeman",
+      "name": "Mahakam axeman",
+      "template": "man-at-arms",
+      "pack": "witcher-mahakam",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-mahakam-sapper",
+      "name": "Mahakam sapper",
+      "template": "man-at-arms",
+      "pack": "witcher-mahakam",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-nilfgaard-archer",
+      "name": "Nilfgaardian archer",
+      "template": "man-at-arms",
+      "pack": "witcher-nilfgaard",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "witcher-nilfgaard-crossbowman",
       "name": "Nilfgaardian crossbowman",
+      "template": "man-at-arms",
+      "pack": "witcher-nilfgaard",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-nilfgaard-heavy",
+      "name": "Nilfgaardian heavy infantry",
+      "template": "man-at-arms",
+      "pack": "witcher-nilfgaard",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-nilfgaard-officer",
+      "name": "Nilfgaardian officer",
       "template": "man-at-arms",
       "pack": "witcher-nilfgaard",
       "anims": [
@@ -30,10 +268,10 @@
       "directions": 8
     },
     {
-      "id": "witcher-nilfgaard-swordsman",
-      "name": "Nilfgaardian swordsman",
+      "id": "witcher-redania-crossbowman",
+      "name": "Redanian crossbowman",
       "template": "man-at-arms",
-      "pack": "witcher-nilfgaard",
+      "pack": "witcher-redania",
       "anims": [
         "idle",
         "walk",
@@ -44,8 +282,22 @@
       "directions": 8
     },
     {
-      "id": "witcher-redania-crossbowman",
-      "name": "Redanian crossbowman",
+      "id": "witcher-redania-infantry",
+      "name": "Redanian infantry",
+      "template": "man-at-arms",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-redania-knight",
+      "name": "Redanian knight",
       "template": "man-at-arms",
       "pack": "witcher-redania",
       "anims": [
@@ -72,10 +324,164 @@
       "directions": 8
     },
     {
-      "id": "witcher-redania-swordsman",
-      "name": "Redanian swordsman",
+      "id": "witcher-scoiatael-archer",
+      "name": "Scoia'tael archer",
       "template": "man-at-arms",
-      "pack": "witcher-redania",
+      "pack": "witcher-scoiatael",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-scoiatael-skirmisher",
+      "name": "Scoia'tael skirmisher",
+      "template": "man-at-arms",
+      "pack": "witcher-scoiatael",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-scoiatael-swordfighter",
+      "name": "Scoia'tael swordfighter",
+      "template": "man-at-arms",
+      "pack": "witcher-scoiatael",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-skellige-berserker",
+      "name": "Berserker",
+      "template": "man-at-arms",
+      "pack": "witcher-skellige",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-skellige-jarl-berserk",
+      "name": "The Bear-Jarl",
+      "template": "man-at-arms",
+      "pack": "witcher-skellige",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-skellige-jarl-plunder",
+      "name": "The Plunder-Lord",
+      "template": "man-at-arms",
+      "pack": "witcher-skellige",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-skellige-jarl-sea",
+      "name": "The Sea-King",
+      "template": "man-at-arms",
+      "pack": "witcher-skellige",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-skellige-raider",
+      "name": "Clan raider",
+      "template": "man-at-arms",
+      "pack": "witcher-skellige",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-skellige-shieldmaiden",
+      "name": "Shieldmaiden",
+      "template": "man-at-arms",
+      "pack": "witcher-skellige",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-witchers-elder",
+      "name": "Hollis, elder witcher",
+      "template": "man-at-arms",
+      "pack": "witcher-witchers",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-witchers-veteran",
+      "name": "Aldric, veteran witcher",
+      "template": "man-at-arms",
+      "pack": "witcher-witchers",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-witchers-young",
+      "name": "Mira, young witcher",
+      "template": "man-at-arms",
+      "pack": "witcher-witchers",
       "anims": [
         "idle",
         "walk",

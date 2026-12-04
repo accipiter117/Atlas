@@ -1,0 +1,21 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-skellige-raider",
+ "name": "Clan raider",
+ "template": "man-at-arms",
+ "pack": "witcher-skellige",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "An island raider in a blue tunic and furs, a nasal helm, an axe and a painted round shield.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "leather-jerkin",
+  "head": "face-long-hair",
+  "headgear": "nasal-helm",
+  "arms": "leather-arms",
+  "weapon": "axe",
+  "shield": "round-painted",
+  "kit": "fur-mantle"
+ }
+}

@@ -27,6 +27,14 @@ async function boot() {
   const themes = [...new Set(units.map((u) => armyOf(u).split('-')[0]))].sort((a, b) => (b === 'ww1') - (a === 'ww1'));
   let theme = themes.includes('ww1') ? 'ww1' : themes[0];
   let soldiers = []; let chosen = 0; let sideOf = () => 0;
+  // Which two armies of the setting face each other (a setting can have many).
+  const DEFAULT_SIDES = { ww1: ['ww1-germany', 'ww1-france'], witcher: ['witcher-redania', 'witcher-nilfgaard'] };
+  const armiesOf = (t) => [...new Set(units.filter((u) => armyOf(u).startsWith(`${t}-`)).map(armyOf))].sort();
+  const pickSides = {};
+  const ARMY_NAMES = { 'ww1-germany': 'Germany', 'ww1-france': 'France', 'witcher-redania': 'Redania', 'witcher-nilfgaard': 'Nilfgaard', 'witcher-scoiatael': 'Scoia\'tael', 'witcher-witchers': 'Witchers', 'witcher-guilds': 'Novigrad Guilds', 'witcher-church': 'Church of the Eternal Fire', 'witcher-mahakam': 'Mahakam', 'witcher-skellige': 'Skellige', 'witcher-hunt': 'The Wild Hunt' };
+  const armyName = (a) => ARMY_NAMES[a] || a.split('-').slice(1).join(' ').replace(/^./, (c) => c.toUpperCase());
+  const leftSel = el('select', { 'aria-label': 'Army on the left', onchange: () => { pickSides[theme][0] = leftSel.value; setTheme(theme); } });
+  const rightSel = el('select', { 'aria-label': 'Army on the right', onchange: () => { pickSides[theme][1] = rightSel.value; setTheme(theme); } });
   const attackOf = (u) => (u.index.anims.shoot ? 'shoot' : 'attack');
 
   // ---- The field ----
@@ -63,12 +71,15 @@ async function boot() {
 
   function setTheme(t) {
     theme = t;
-    const mine = units.filter((u) => armyOf(u).startsWith(`${t}-`));
-    // The two armies of the setting: the first on the left facing east, the second on the right facing west.
-    const armies = [...new Set(mine.map(armyOf))].sort().reverse();
+    const all = armiesOf(t);
+    if (!pickSides[t]) pickSides[t] = (DEFAULT_SIDES[t] || []).every((a) => all.includes(a)) ? [...DEFAULT_SIDES[t]] : [all[0], all[1] || all[0]];
+    const armies = pickSides[t];
+    for (const [sel, i] of [[leftSel, 0], [rightSel, 1]]) { sel.textContent = ''; sel.append(...all.map((a) => el('option', { value: a, selected: a === armies[i] }, armyName(a)))); }
+    const mine = units.filter((u) => armies.includes(armyOf(u)));
+    // The first army on the left facing east, the second on the right facing west.
     sideOf = (u) => armies.indexOf(armyOf(u));
     soldiers = [];
-    armies.forEach((army, s) => mine.filter((u) => armyOf(u) === army).forEach((u, i) => soldiers.push({ u, x: s ? 250 - (i % 2) * 22 : 110 + (i % 2) * 22, y: 60 + i * 32, dir: s ? 4 : 0, anim: 'idle', t0: now(), target: null, then: null })));
+    armies.forEach((army, s) => { const list = mine.filter((u) => armyOf(u) === army); const gap = Math.min(32, 130 / Math.max(1, list.length - 1)); list.forEach((u, i) => soldiers.push({ u, x: s ? 250 - (i % 2) * 24 : 110 + (i % 2) * 24, y: 50 + i * gap, dir: s ? 4 : 0, anim: 'idle', t0: now(), target: null, then: null })); });
     chosen = Math.max(0, soldiers.findIndex((x) => x.u.id === 'ww1-france-poilu'));
     pick = soldiers.map((x, i) => el('button', { 'data-unit': x.u.id, onclick: () => { chosen = i; refresh(); } }, x.u.name.replace(/ \(.*\)/, '')));
     pickBox.textContent = ''; pickBox.append(...pick);
@@ -90,7 +101,7 @@ async function boot() {
     el('header', { class: 'vx-top' }, el('h1', {}, 'Sprite Forge 3D gallery'),
       el('a', { href: 'preview.html' }, 'Preview'), el('a', { href: '../index.html' }, 'Back to the Forge'),
       el('p', { class: 'hint' }, 'Every unit here is loaded from its sprite sheet, the way a game would load it. Pick a setting and a soldier, then tap the ground to march him there, or make him attack the nearest enemy, flinch, fall or stand up again.')),
-    el('div', { class: 'seg vx-themes' }, themeBtns),
+    el('div', { class: 'row wrap vx-themes' }, el('div', { class: 'seg' }, themeBtns), el('label', {}, 'Left ', leftSel), el('label', {}, 'Right ', rightSel)),
     el('div', { class: 'vx-main' },
       el('div', {}, field, state),
       el('aside', { class: 'vx-side' },

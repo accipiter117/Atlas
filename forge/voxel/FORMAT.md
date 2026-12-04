@@ -95,7 +95,7 @@ A timeline is a few key poses. The Forge fills in the frames between them.
 - A pose turns bones by `[about x, about y, about z]` degrees, optionally followed by a shift `[dx, dy, dz]`, and may move the whole body with `"root": [dx, dy, dz]`.
 - `at` gives the frame each key lands on; without it keys are spread evenly. `eased: false` gives even motion (a walk) instead of easing into each key.
 - `loop: false` plays once; a game holds the last frame (a body stays down).
-- `fx` adds effects to single frames: `flash` and `smoke:0` to `smoke:2` at the muzzle, `dust:0` and `dust:1` on the ground under the `dust` anchor, and `hit`, which lights the whole figure for one frame (a hit with no blood).
+- `fx` adds effects to single frames: `flash` and `smoke:0` to `smoke:2` at the muzzle, `dust:0` and `dust:1` on the ground under the `dust` anchor, `hit`, which lights the whole figure for one frame (a hit with no blood), and `fire:0` to `fire:2` and `frost:0` to `frost:2` at the `flame` or `frost` anchor (a cast spell, a torch).
 
 The trench soldier has idle, walk, shoot, hurt and death.
 
@@ -149,7 +149,10 @@ A unit may also give:
 - `ownParts`: `{ slot: { partId: part } }`, its own copies of parts, looked up before the library's (the workshop's Shapes tab makes these, so an edited helmet changes only this unit);
 - `timelines` and `speeds`: its own animations (the workshop's Pose tab makes these);
 - `size`: `"large"` draws the unit half as big again, for games that show units at game size (frames, scale and shadow all grow by 1.5);
-- `frame`, `frames` or `directions` (8 or 16).
+- `frame`, `frames` or `directions` (8 or 16);
+- `stretch`: `[sx, sy, sz]`, the whole figure scaled along its own axes after posing: `[1.16, 1.16, 0.76]` makes a dwarf short and broad, `[1.12, 1.12, 1.1]` a big jarl. Frames and the shadow grow to fit;
+- `aura`: `["fire"]` or `["frost"]`, flames or ice glints that flicker on every frame of every animation, at the part's `flame` or `frost` anchor (or the weapon tip);
+- `anchors`: anchors of its own, `{ name: { bone, at } }`, beside the parts' anchors.
 
 `pack` is any Forge army pack in `forge/presets/packs/` that has the six palette roles. Packs without smoke or orange (the medieval armies) get the standard effect colours.
 

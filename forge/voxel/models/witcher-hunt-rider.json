@@ -1,0 +1,20 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-hunt-rider",
+ "name": "Red Rider",
+ "template": "man-at-arms",
+ "pack": "witcher-hunt",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "A warrior of the Hunt in spiked black plate with a spiked helm, a glowing visor and a longsword.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "spiked-plate",
+  "head": "face-spectral",
+  "headgear": "skull-helm",
+  "arms": "plate-arms",
+  "weapon": "longsword",
+  "kit": "cloak"
+ }
+}

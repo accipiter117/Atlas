@@ -1,0 +1,117 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-scoiatael-archer",
+ "name": "Scoia'tael archer",
+ "template": "man-at-arms",
+ "pack": "witcher-scoiatael",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "An elf in a green jerkin and hood with a longbow and a quiver.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "leather-jerkin",
+  "head": "face-elf",
+  "headgear": "hood",
+  "arms": "bow-arms",
+  "weapon": "arrow",
+  "shield": "longbow",
+  "kit": "back-quiver"
+ },
+ "timelines": {
+  "attack": {
+   "name": "Attack: raise the bow, draw, loose, lower",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armL": [
+       0,
+       -6,
+       0
+      ],
+      "armR": [
+       0,
+       -6,
+       0
+      ],
+      "head": [
+       0,
+       4,
+       -6
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armL": [
+       0,
+       -10,
+       -6
+      ],
+      "armR": [
+       0,
+       -8,
+       -6,
+       -5.5,
+       -1.2,
+       0.6
+      ],
+      "head": [
+       0,
+       4,
+       -8
+      ],
+      "chest": [
+       0,
+       -3,
+       10
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armL": [
+       0,
+       -11,
+       -6
+      ],
+      "armR": [
+       0,
+       -6,
+       14,
+       -1.6,
+       -1.6,
+       0.4
+      ],
+      "head": [
+       0,
+       4,
+       -8
+      ],
+      "chest": [
+       0,
+       -2,
+       8
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

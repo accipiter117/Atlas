@@ -1,0 +1,19 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-witchers-elder",
+ "name": "Hollis, elder witcher",
+ "template": "man-at-arms",
+ "pack": "witcher-witchers",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "An elder witcher, bald with a long white beard, a sword in hand and a second on his back.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "witcher-jacket",
+  "head": "face-elder",
+  "arms": "leather-arms",
+  "weapon": "longsword",
+  "kit": "back-sword"
+ }
+}

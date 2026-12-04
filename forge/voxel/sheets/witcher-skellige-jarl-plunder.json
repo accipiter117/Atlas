@@ -1,0 +1,94 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "witcher-skellige-jarl-plunder",
+  "name": "The Plunder-Lord",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 68,
+        "h": 72
+      },
+      "origin": {
+        "x": 34,
+        "y": 63
+      }
+    },
+    "walk": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 576,
+      "frame": {
+        "w": 68,
+        "h": 72
+      },
+      "origin": {
+        "x": 34,
+        "y": 63
+      }
+    },
+    "attack": {
+      "ms": 85,
+      "length": 8,
+      "loop": false,
+      "y": 1152,
+      "frame": {
+        "w": 68,
+        "h": 72
+      },
+      "origin": {
+        "x": 34,
+        "y": 63
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 1728,
+      "frame": {
+        "w": 68,
+        "h": 72
+      },
+      "origin": {
+        "x": 34,
+        "y": 63
+      }
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 2304,
+      "frame": {
+        "w": 90,
+        "h": 86
+      },
+      "origin": {
+        "x": 45,
+        "y": 63
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+  "size": {
+    "w": 900,
+    "h": 2992
+  },
+  "image": "witcher-skellige-jarl-plunder.png"
+}

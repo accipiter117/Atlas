@@ -1,0 +1,133 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-guilds-marksman",
+ "name": "Harbour marksman",
+ "template": "man-at-arms",
+ "pack": "witcher-guilds",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "A harbour marksman in a purple gambeson and a feathered cap, with a crossbow.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "gambeson",
+  "head": "face-beard",
+  "headgear": "flat-cap",
+  "arms": "cloth-arms-crossbow",
+  "weapon": "crossbow",
+  "kit": "quiver-pack"
+ },
+ "timelines": {
+  "attack": {
+   "name": "Attack: raise the crossbow, loose, lower",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    4,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       -6,
+       0,
+       0,
+       2.5
+      ],
+      "armL": [
+       0,
+       -6,
+       -6,
+       0,
+       0,
+       2.5
+      ],
+      "head": [
+       0,
+       8,
+       0
+      ],
+      "chest": [
+       0,
+       3,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.5,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -12,
+       -6,
+       -0.6,
+       0,
+       3
+      ],
+      "armL": [
+       0,
+       -12,
+       -6,
+       -0.6,
+       0,
+       3
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "chest": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       -6,
+       0,
+       0,
+       2.5
+      ],
+      "armL": [
+       0,
+       -6,
+       -6,
+       0,
+       0,
+       2.5
+      ],
+      "head": [
+       0,
+       8,
+       0
+      ],
+      "chest": [
+       0,
+       3,
+       0
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

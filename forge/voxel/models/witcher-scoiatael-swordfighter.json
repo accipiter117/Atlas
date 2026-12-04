@@ -1,0 +1,20 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-scoiatael-swordfighter",
+ "name": "Scoia'tael swordfighter",
+ "template": "man-at-arms",
+ "pack": "witcher-scoiatael",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "An elven swordfighter with a curved sabre and a small buckler.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "leather-jerkin",
+  "head": "face-elf",
+  "arms": "leather-arms",
+  "weapon": "sabre",
+  "shield": "buckler",
+  "kit": "back-quiver"
+ }
+}

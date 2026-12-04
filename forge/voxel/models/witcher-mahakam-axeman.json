@@ -1,0 +1,25 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-mahakam-axeman",
+ "name": "Mahakam axeman",
+ "template": "man-at-arms",
+ "pack": "witcher-mahakam",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "A dwarf in mail with a great braided beard, a bronze-banded helm, an axe and a painted round shield.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "mail-tabard",
+  "head": "face-dwarf",
+  "headgear": "dwarf-helm",
+  "arms": "mail-arms",
+  "weapon": "axe",
+  "shield": "round-painted"
+ },
+ "stretch": [
+  1.16,
+  1.16,
+  0.76
+ ]
+}

@@ -1,11 +1,11 @@
 {
  "format": "sprite-forge-voxel/2",
- "id": "witcher-nilfgaard-swordsman",
- "name": "Nilfgaardian swordsman",
+ "id": "witcher-nilfgaard-heavy",
+ "name": "Nilfgaardian heavy infantry",
  "template": "man-at-arms",
  "pack": "witcher-nilfgaard",
  "licence": "Original art by the owner of Atlas, MIT",
- "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
  "text": "Black and gold heavy infantry: a breastplate, a closed great helm with a gold cross, a short cloak and a sun shield.",
  "parts": {
   "legs": "mail-chausses",

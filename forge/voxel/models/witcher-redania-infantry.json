@@ -1,11 +1,11 @@
 {
  "format": "sprite-forge-voxel/2",
- "id": "witcher-redania-swordsman",
- "name": "Redanian swordsman",
+ "id": "witcher-redania-infantry",
+ "name": "Redanian infantry",
  "template": "man-at-arms",
  "pack": "witcher-redania",
  "licence": "Original art by the owner of Atlas, MIT",
- "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
  "text": "Mail and a red tabard, a kettle hat, an arming sword and a shield with a white stripe.",
  "parts": {
   "legs": "hose",

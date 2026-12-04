@@ -1,0 +1,19 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-church-hunter",
+ "name": "Witch hunter",
+ "template": "man-at-arms",
+ "pack": "witcher-church",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "A witch hunter in a long leather coat and a black wide-brimmed hat, with a longsword.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "long-coat",
+  "head": "face-moustache",
+  "headgear": "wide-hat",
+  "arms": "leather-arms",
+  "weapon": "longsword"
+ }
+}

@@ -26,8 +26,11 @@ export function prepare(model, template, pack, library = null) {
   if (model.template !== template.id) throw new Error(`${model.id} needs the ${model.template} template`);
   const { parts, anchors } = resolve(model, library);
   const k = SIZES[model.size] || 1;
-  const frame = grow(model.frame || template.frame, k);
-  const frames = Object.fromEntries(Object.entries({ ...(template.frames || {}), ...(model.frames || {}) }).map(([a, f]) => [a, grow(f, k)]));
+  // A stretched body (taller or broader) gets a frame grown to match, so nothing is cut off.
+  const stretch = model.stretch || null;
+  const kf = k * (stretch ? Math.max(1, ...stretch) : 1);
+  const frame = grow(model.frame || template.frame, kf);
+  const frames = Object.fromEntries(Object.entries({ ...(template.frames || {}), ...(model.frames || {}) }).map(([a, f]) => [a, grow(f, kf)]));
   return {
     id: model.id, name: model.name, model, template,
     compiled: compile({ parts }),
@@ -38,7 +41,9 @@ export function prepare(model, template, pack, library = null) {
     frame,
     frames,
     scale: (model.scale || template.scale || 1) * k,
-    shadow: { rx: 8 * k, ry: 3 * k },
+    shadow: { rx: 8 * k * (stretch ? stretch[0] : 1), ry: 3 * k * (stretch ? stretch[1] : 1) },
+    stretch,
+    aura: model.aura || template.aura || [],
     directions: model.directions || template.directions || DIRECTIONS,
     timelines: { ...template.timelines, ...(model.timelines || {}) },
     speeds: { ...(template.speeds || {}), ...(model.speeds || {}) },
@@ -52,15 +57,18 @@ export const frameOf = (u, anim) => u.frames[anim] || u.frame;
 /** One frame of one animation in one direction, for editors that redraw as you work. */
 export function renderOne(u, anim, dir, i, timeline = u.timelines[anim]) {
   const poses = timelineFrames(timeline);
-  return renderFrame(u.compiled, u.skeleton, u.ramps, poses[Math.min(i, poses.length - 1)], { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow });
+  const n = Math.min(i, poses.length - 1);
+  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch });
 }
+/** Effects that run through every frame (a brazier's flame, a frost glow), flickering by frame. */
+const withAura = (u, pose, i) => (u.aura.length ? { ...pose, fx: [...(pose.fx || []), ...u.aura.map((a) => `${a}:${i % 3}`)] } : pose);
 
 /** Every frame: { anim: [dir][i] = { w, h, rows, clipped } }. */
 export function renderUnit(u, { dirs = u.directions, anims = Object.keys(u.timelines) } = {}) {
   const out = {};
   for (const a of anims) {
     const poses = timelineFrames(u.timelines[a]);
-    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose) => renderFrame(u.compiled, u.skeleton, u.ramps, pose, { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow })));
+    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch })));
   }
   return out;
 }

@@ -6,7 +6,7 @@ import { put } from './draw.js';
 import { partsFor } from '../core/parts.js';
 import { h } from '../../ui/dom.js';
 
-const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon', shield: 'Shield' };
+const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon', shield: 'Off hand' };
 const OPTIONAL = new Set(['kit', 'headgear', 'shield']); // slots a soldier can go without
 // Thumbnails zoom in on the part they show: [scale, where the feet go in a 112-pixel square].
 const ZOOM = { shield: [3, 150], headgear: [4, 198], head: [4, 190], arms: [3, 165], weapon: [3, 165], kit: [3, 160], body: [3, 150], legs: [3, 112], boots: [4, 104] };

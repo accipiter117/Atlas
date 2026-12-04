@@ -63,12 +63,17 @@ test('Sprite Forge 3D gallery: units load from their sheets, march and fire', as
   await expect(page.locator('.vx-facts')).toContainText('German rifleman (1916): Shoot');
   await press(page.getByRole('button', { name: 'Fall' }));
   await expect(page.locator('.vx-facts')).toContainText('Death');
-  // The Witcher armies: a swordsman swings at the nearest enemy.
+  // The Witcher armies: Redania against Nilfgaard, and an infantryman swings at the nearest enemy.
   await press(page.getByRole('button', { name: 'Witcher armies' }));
-  await expect(page.locator('.vx-card')).toHaveCount(6);
-  await press(page.getByRole('button', { name: 'Redanian swordsman', exact: true }));
+  await expect(page.locator('.vx-card')).toHaveCount(9);
+  await press(page.getByRole('button', { name: 'Redanian infantry', exact: true }));
   await press(page.locator('.vx-side').getByRole('button', { name: 'Attack', exact: true }));
-  await expect(page.locator('.vx-facts')).toContainText('Redanian swordsman: Attack');
+  await expect(page.locator('.vx-facts')).toContainText('Redanian infantry: Attack');
+  // Any two of the nine armies can face each other.
+  await page.getByLabel('Army on the left').selectOption('witcher-skellige');
+  await page.getByLabel('Army on the right').selectOption('witcher-hunt');
+  await expect(page.locator('.vx-card')).toHaveCount(10);
+  await expect(page.getByRole('button', { name: 'The Hunt King', exact: true })).toBeVisible();
   await big(page.locator('.vx-side button:visible'));
   await page.screenshot({ path: `test-results/forge-voxel-gallery-${info.project.name}.png` });
   expect(errors).toEqual([]);
@@ -120,10 +125,10 @@ test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work a
   await press(page.getByRole('button', { name: 'Copy', exact: true }));
   await page.locator('dialog input').fill('Trench raider');
   await press(page.locator('dialog').getByRole('button', { name: 'OK' }));
-  await expect(page.locator('.ws-units .unit')).toHaveCount(15);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(44);
   await page.waitForTimeout(500);
   await page.reload();
-  await expect(page.locator('.ws-units .unit')).toHaveCount(15);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(44);
   await expect(page.locator('.ws-title')).toHaveText('Trench raider');
   await big(page.locator('.ws-right button:visible'));
   await page.screenshot({ path: `test-results/forge-voxel-workshop-${info.project.name}.png` });

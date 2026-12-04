@@ -1,0 +1,94 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "witcher-hunt-brute",
+  "name": "Hunt brute",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 72,
+        "h": 77
+      },
+      "origin": {
+        "x": 36,
+        "y": 67
+      }
+    },
+    "walk": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 616,
+      "frame": {
+        "w": 72,
+        "h": 77
+      },
+      "origin": {
+        "x": 36,
+        "y": 67
+      }
+    },
+    "attack": {
+      "ms": 85,
+      "length": 8,
+      "loop": false,
+      "y": 1232,
+      "frame": {
+        "w": 72,
+        "h": 77
+      },
+      "origin": {
+        "x": 36,
+        "y": 67
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 1848,
+      "frame": {
+        "w": 72,
+        "h": 77
+      },
+      "origin": {
+        "x": 36,
+        "y": 67
+      }
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 2464,
+      "frame": {
+        "w": 96,
+        "h": 92
+      },
+      "origin": {
+        "x": 48,
+        "y": 67
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+  "size": {
+    "w": 960,
+    "h": 3200
+  },
+  "image": "witcher-hunt-brute.png"
+}

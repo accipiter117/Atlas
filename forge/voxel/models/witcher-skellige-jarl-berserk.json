@@ -1,0 +1,120 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-skellige-jarl-berserk",
+ "name": "The Bear-Jarl",
+ "template": "man-at-arms",
+ "pack": "witcher-skellige",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "A huge jarl in a bear pelt, bare-chested, swinging a great axe.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "bare-chest",
+  "head": "face-long-hair",
+  "headgear": "bear-hood",
+  "arms": "two-hand-bare",
+  "weapon": "great-axe",
+  "kit": "fur-cloak"
+ },
+ "stretch": [
+  1.12,
+  1.12,
+  1.1
+ ],
+ "timelines": {
+  "attack": {
+   "name": "Attack: lift the weapon over the head in both hands, bring it down hard",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       0,
+       -95,
+       8
+      ],
+      "armL": [
+       0,
+       -95,
+       8
+      ],
+      "chest": [
+       0,
+       -8,
+       -8
+      ],
+      "head": [
+       0,
+       -4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.9,
+      0,
+      -0.4
+     ],
+     "bones": {
+      "armR": [
+       0,
+       45,
+       -6
+      ],
+      "armL": [
+       0,
+       45,
+       -6
+      ],
+      "chest": [
+       0,
+       14,
+       6
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.6,
+      0,
+      -0.2
+     ],
+     "bones": {
+      "armR": [
+       0,
+       35,
+       -4
+      ],
+      "armL": [
+       0,
+       35,
+       -4
+      ],
+      "chest": [
+       0,
+       10,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

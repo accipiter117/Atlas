@@ -1,0 +1,114 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-guilds-halberdier",
+ "name": "City watch halberdier",
+ "template": "man-at-arms",
+ "pack": "witcher-guilds",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "A city watchman in mail and a purple tabard, a morion helmet and a halberd.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "mail-tabard",
+  "head": "face",
+  "headgear": "morion",
+  "arms": "two-hand-mail",
+  "weapon": "halberd"
+ },
+ "timelines": {
+  "attack": {
+   "name": "Attack: lift the weapon over the head in both hands, bring it down hard",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       0,
+       -95,
+       8
+      ],
+      "armL": [
+       0,
+       -95,
+       8
+      ],
+      "chest": [
+       0,
+       -8,
+       -8
+      ],
+      "head": [
+       0,
+       -4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.9,
+      0,
+      -0.4
+     ],
+     "bones": {
+      "armR": [
+       0,
+       45,
+       -6
+      ],
+      "armL": [
+       0,
+       45,
+       -6
+      ],
+      "chest": [
+       0,
+       14,
+       6
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.6,
+      0,
+      -0.2
+     ],
+     "bones": {
+      "armR": [
+       0,
+       35,
+       -4
+      ],
+      "armL": [
+       0,
+       35,
+       -4
+      ],
+      "chest": [
+       0,
+       10,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

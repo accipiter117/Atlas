@@ -54,7 +54,9 @@ function shade(ch, ramps, b, lift = 0) {
  * Returns { w, h, rows: [string], clipped }.
  */
 export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
-  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {} } = opts;
+  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null } = opts;
+  // stretch [sx, sy, sz]: a whole body made broader, deeper or shorter (dwarves, giants) after posing.
+  const st = stretch ? (P) => [P[0] * stretch[0], P[1] * stretch[1], P[2] * stretch[2]] : (P) => P;
   const fx = pose.fx || [];
   const W = frame.w * S; const H = frame.h * S;
   const letters = new Array(W * H).fill(null); const depth = new Float32Array(W * H).fill(-Infinity);
@@ -69,7 +71,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
       const f = FACES[fi];
       const n = turn(m, f.n);
       if (n[0] * VIEW[0] + n[1] * VIEW[1] + n[2] * VIEW[2] <= 1e-6) continue;
-      const corners = f.q.map(([a, b, c]) => apply(m, [v.x + a, v.y + b, v.z + c]));
+      const corners = f.q.map(([a, b, c]) => st(apply(m, [v.x + a, v.y + b, v.z + c])));
       if (corners.every((c) => c[2] < -0.25)) continue; // below the ground (a body lying down)
       const pts = corners.map(px);
       const mid = corners.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4, s[2] + p[2] / 4], [0, 0, 0]);
@@ -120,10 +122,10 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   // Effects from anchor points, drawn over the figure unless the body is nearer.
   const where = (name, ground = false) => {
     const a = anchors[name]; if (!a || !total[a.bone]) return null;
-    const P = apply(total[a.bone], a.at); if (ground) P[2] = 0;
+    const P = st(apply(total[a.bone], a.at)); if (ground) P[2] = 0;
     const [sx, sy] = px(P);
     let d = [1, 0];
-    if (a.dir) { const Q = apply(total[a.bone], [a.at[0] + a.dir[0], a.at[1] + a.dir[1], a.at[2] + a.dir[2]]); const [qx, qy] = px(Q); const l = Math.hypot(qx - sx, qy - sy) || 1; d = [(qx - sx) / l, (qy - sy) / l]; }
+    if (a.dir) { const Q = st(apply(total[a.bone], [a.at[0] + a.dir[0], a.at[1] + a.dir[1], a.at[2] + a.dir[2]])); const [qx, qy] = px(Q); const l = Math.hypot(qx - sx, qy - sy) || 1; d = [(qx - sx) / l, (qy - sy) / l]; }
     return { x: sx / S, y: sy / S, near: -P[1] * COS + P[2] * SIN, d };
   };
   const put = (x, y, ch, near) => {
@@ -144,6 +146,11 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
       const m = where('muzzle'); if (!m) continue;
       const cx = m.x + m.d[0] * (2 + k); const cy = m.y + m.d[1] * (2 + k) - 1.5 - k * 2; const r = 1.4 + k * 0.6;
       for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r * r) put(x, y, 'S', m.near);
+    } else if (name === 'fire' || name === 'frost') {
+      // A small flame (brazier, torch, candle) or a flicker of frost at the 'flame' or 'frost' anchor.
+      const m = where(name === 'fire' ? 'flame' : 'frost') || where('tip'); if (!m) continue;
+      const pts = name === 'fire' ? FIRE[k % FIRE.length] : FROST[k % FROST.length];
+      for (const [dx, dy, ch] of pts) put(m.x + dx, m.y + dy, ch, m.near + 2);
     } else if (name === 'dust') {
       const m = where('dust', true); if (!m) continue;
       for (const side of [-1, 1]) {
@@ -156,6 +163,18 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   for (let y = 0; y < h; y++) rows.push(result.slice(y * w, (y + 1) * w).join(''));
   return { w, h, rows, clipped };
 }
+
+// Flames and frost, three flickers each: [dx, dy, letter] round the anchor (y up is negative).
+const FIRE = [
+  [[0, 0, 'O'], [1, 0, 'O'], [-1, 0, 'O'], [0, -1, 'y'], [1, -1, 'O'], [-1, -1, 'y'], [0, -2, 'y'], [0, -3, 'W'], [1, -2, 'O']],
+  [[0, 0, 'O'], [1, 0, 'O'], [-1, 0, 'O'], [0, -1, 'y'], [-1, -1, 'O'], [1, -1, 'y'], [0, -2, 'W'], [-1, -2, 'y'], [0, -3, 'y'], [-1, -4, 'O']],
+  [[0, 0, 'O'], [1, 0, 'y'], [-1, 0, 'O'], [0, -1, 'W'], [1, -1, 'O'], [-1, -1, 'O'], [0, -2, 'y'], [1, -3, 'y'], [1, -4, 'O']],
+];
+const FROST = [
+  [[0, 0, 'W'], [1, 0, 'i'], [-1, 0, 'i'], [0, -1, 'i'], [0, 1, 'h'], [2, -2, 'W'], [-2, -1, 'h']],
+  [[0, 0, 'i'], [1, -1, 'W'], [-1, 1, 'h'], [0, -2, 'i'], [-2, -2, 'W'], [2, 0, 'h']],
+  [[0, 0, 'W'], [-1, 0, 'i'], [1, 0, 'h'], [0, -1, 'W'], [1, -2, 'i'], [-1, -3, 'W']],
+];
 
 // The muzzle flash, in pixels round the muzzle: a white core, yellow round it, orange tips.
 const FLASH = [[0, 0, 'W'], [1, 0, 'y'], [-1, 0, 'y'], [0, 1, 'y'], [0, -1, 'y'], [1, 1, 'O'], [-1, -1, 'O'], [1, -1, 'O'], [-1, 1, 'O'], [0, -2, 'O'], [0, 2, 'O']];

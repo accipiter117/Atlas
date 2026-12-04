@@ -350,6 +350,13 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Witcher campaign armies (Dec 2026)
+- **35 Witcher soldiers on foot across nine armies, all original designs**, for every faction in the Woodland Witcher campaign: Redania, Nilfgaard, the Scoia'tael, the witchers, the Novigrad guilds, the Church of the Eternal Fire, Mahakam, Skellige and the Wild Hunt. Redania's and Nilfgaard's swordsmen are now their infantry and heavy infantry.
+- **New attacks:** a two-handed chop (halberds, great axes, picks), a bow draw and loose, a cast with a staff, and a stab with a blade in each hand.
+- **Units can be stretched** (short, broad dwarves; big jarls and Hunt brutes) and **can carry an aura** of flickering fire or frost on every frame (torches, braziers, the Hunt's ice staffs).
+- **Many new parts:** elf, witcher, elder, dwarf and spectral faces; braids and long hair; plumed, crested, spiked, crowned and dwarf helms, morions, wide hats, bear hoods and circlets; jerkins, robes, long coats, witcher jackets, spiked plate and bare chests; axes, maces, sabres, daggers, longswords, greatswords, halberds, great axes, picks, torches, staffs and longbows; bucklers, off-hand daggers and axes, and painted shields.
+- **The gallery can set any two armies of a setting against each other.**
+
 ## Sprite Forge 3D: medieval armies (Dec 2026)
 - **A second body template, the man-at-arms**, for medieval foot soldiers: the trench soldier's build with the arms split, so the sword arm and the shield arm move apart. Its animations are idle, walk, attack (a cut from over the shoulder), hurt and death.
 - **A medieval parts library:** hose and knee boots or mail leggings; mail with a tabard in the army's colour, a quilted gambeson, or a breastplate with gold edging; kettle hat, nasal helm, closed great helm with a gold cross, or a hood; an arming sword, a spear, or a crossbow; heater shields with a stripe or a sun, or a round shield; a short cloak and a bolt quiver.

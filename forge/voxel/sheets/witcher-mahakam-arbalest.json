@@ -1,0 +1,94 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "witcher-mahakam-arbalest",
+  "name": "Mahakam arbalester",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 70,
+        "h": 75
+      },
+      "origin": {
+        "x": 35,
+        "y": 65
+      }
+    },
+    "walk": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 600,
+      "frame": {
+        "w": 70,
+        "h": 75
+      },
+      "origin": {
+        "x": 35,
+        "y": 65
+      }
+    },
+    "attack": {
+      "ms": 85,
+      "length": 8,
+      "loop": false,
+      "y": 1200,
+      "frame": {
+        "w": 70,
+        "h": 75
+      },
+      "origin": {
+        "x": 35,
+        "y": 65
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 1800,
+      "frame": {
+        "w": 70,
+        "h": 75
+      },
+      "origin": {
+        "x": 35,
+        "y": 65
+      }
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 2400,
+      "frame": {
+        "w": 93,
+        "h": 89
+      },
+      "origin": {
+        "x": 46,
+        "y": 65
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+  "size": {
+    "w": 930,
+    "h": 3112
+  },
+  "image": "witcher-mahakam-arbalest.png"
+}

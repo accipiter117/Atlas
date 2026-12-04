@@ -1,0 +1,115 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-skellige-jarl-plunder",
+ "name": "The Plunder-Lord",
+ "template": "man-at-arms",
+ "pack": "witcher-skellige",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "A raiding lord in a long coat with a gold circlet, a sabre and a dagger.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "long-coat",
+  "head": "face-long-hair",
+  "headgear": "circlet",
+  "arms": "leather-arms",
+  "weapon": "sabre",
+  "shield": "parry-dagger",
+  "kit": "fur-cloak"
+ },
+ "stretch": [
+  1.12,
+  1.12,
+  1.1
+ ],
+ "timelines": {
+  "attack": {
+   "name": "Attack: stab with the right, then the left",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      0.8,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       12,
+       0,
+       4,
+       1,
+       0
+      ],
+      "chest": [
+       0,
+       8,
+       8
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       0,
+       0,
+       0,
+       0.5,
+       0,
+       0
+      ],
+      "chest": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.8,
+      0,
+      0
+     ],
+     "bones": {
+      "armL": [
+       0,
+       12,
+       0,
+       4,
+       -1,
+       0
+      ],
+      "chest": [
+       0,
+       8,
+       -8
+      ]
+     }
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       2,
+       0
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

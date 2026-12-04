@@ -63,8 +63,14 @@ async function unit(id, over = {}) {
 const rendered = {};
 const framesOf = async (id) => { if (!rendered[id]) { const u = await unit(id); rendered[id] = { u, frames: renderUnit(u) }; } return rendered[id]; };
 
-test('the units: the Over the Top roster and the first Witcher armies, each from its template\'s parts library', async () => {
-  assert.deepEqual(MODELS, ['witcher-nilfgaard-crossbowman', 'witcher-nilfgaard-spearman', 'witcher-nilfgaard-swordsman', 'witcher-redania-crossbowman', 'witcher-redania-spearman', 'witcher-redania-swordsman',
+const WITCHER = {
+  church: ['hunter', 'knight', 'priest', 'zealot'], guilds: ['halberdier', 'marksman', 'sellsword'], hunt: ['brute', 'king', 'navigator', 'rider'],
+  mahakam: ['arbalest', 'axeman', 'sapper'], nilfgaard: ['archer', 'crossbowman', 'heavy', 'officer', 'spearman'],
+  redania: ['crossbowman', 'infantry', 'knight', 'spearman'], scoiatael: ['archer', 'skirmisher', 'swordfighter'],
+  skellige: ['berserker', 'jarl-berserk', 'jarl-plunder', 'jarl-sea', 'raider', 'shieldmaiden'], witchers: ['elder', 'veteran', 'young'],
+};
+test('the units: the Over the Top roster and the nine Witcher campaign armies, each from its template\'s parts library', async () => {
+  assert.deepEqual(MODELS, [...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
     'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
   for (const id of MODELS) {
     const m = await json(`forge/voxel/models/${id}.json`);
@@ -167,6 +173,8 @@ for (const id of MODELS) {
   test(`${id}: ${id.startsWith('ww1') ? 'the muzzle flashes, ' : ''}a hit lights him up, and he ends lying down`, async () => {
     const { u, frames } = await framesOf(id);
     const gun = !!frames.shoot;
+    // A fire or frost aura flickers on every frame; the hit flash is judged without it.
+    const calm = u.aura?.length ? renderUnit({ ...u, aura: [] }, { anims: ['hurt'] }) : frames;
     const count = (f, re) => (f.rows.join('').match(re) || []).length;
     // the first frame with a muzzle flash, from the unit's own shoot animation
     const fx = gun ? u.timelines.shoot.fx : {}; const fire = Number(Object.keys(fx).find((k) => fx[k].includes('flash')));
@@ -179,8 +187,9 @@ for (const id of MODELS) {
       if (gun && count(s[fire], /[yO]/g) >= 3) flashes++;
       if (gun) assert.ok(count(s[smoke + 1], /S/g) > 0 || count(s[smoke], /S/g) > 0, `${DIR_NAMES[d]}: smoke after`);
       // The hit frame is lighter than the frame before.
-      const light = (f) => count(f, /[489*^d@]/g);
-      assert.ok(light(frames.hurt[d][1]) > light(frames.hurt[d][0]), `${DIR_NAMES[d]}: the hit flash`);
+      // How light the body is: the mean step along its colour ramps (0 darkest, 4 lightest).
+      const light = (f) => { let sum = 0; let n = 0; for (const ch of f.rows.join('')) for (const r of ['01234', '56789', '#$%&*', '+=?@^', '~abcd', 'efghi']) { const k = r.indexOf(ch); if (k >= 0) { sum += k; n++; } } return sum / n; };
+      assert.ok(light(calm.hurt[d][1]) > light(calm.hurt[d][0]) + 0.3, `${DIR_NAMES[d]}: the hit flash`);
     }
     // the flash shows in most facings; facing away, the body hides it
     if (gun) assert.ok(flashes >= 5, `a flash in ${flashes} of 8 facings`);
@@ -242,7 +251,7 @@ test('the loader draws the right part of the sheet, and one-off animations hold 
   assert.equal(frameAt(index, 'walk', index.anims.walk.ms * 9), 1);
   assert.equal(frameAt(index, 'death', 1e6), a.length - 1);
   assert.deepEqual(u.anims, ['idle', 'walk', 'shoot', 'hurt', 'death']);
-  const sword = unitFrom(await json('forge/voxel/sheets/witcher-redania-swordsman.json'), 'IMG');
+  const sword = unitFrom(await json('forge/voxel/sheets/witcher-redania-infantry.json'), 'IMG');
   assert.deepEqual(sword.anims, ['idle', 'walk', 'attack', 'hurt', 'death']);
   const list = await json('forge/voxel/sheets/index.json');
   assert.deepEqual(list.units.map((x) => x.id), MODELS);
@@ -285,7 +294,7 @@ test('a unit can carry its own copy of a part, and mirroring twice changes nothi
 });
 
 test('every part in each library fits in the frame on a soldier, in every army that lends its colours', async () => {
-  for (const [t, id] of [['trench-soldier', 'ww1-germany-rifleman'], ['man-at-arms', 'witcher-redania-swordsman']]) {
+  for (const [t, id] of [['trench-soldier', 'ww1-germany-rifleman'], ['man-at-arms', 'witcher-redania-infantry']]) {
     const base = await json(`forge/voxel/models/${id}.json`);
     for (const p of partList(libraries[t])) {
       const u = await unit(id, { parts: { ...base.parts, [p.slot]: p.id } });
@@ -344,4 +353,17 @@ test('export to a repo: images go as bytes, unchanged files are left alone, text
   assert.deepEqual(again.map((r) => r.action), ['unchanged', 'unchanged']);
   assert.equal(await readText(target, 'a/s.json', { fetchImpl: fake }), '{"é":1}');
   assert.equal(await readText(target, 'a/none.json', { fetchImpl: fake }), null);
+});
+
+test('stretch makes dwarves short and broad and jarls big; an aura burns on every frame', async () => {
+  const man = await unit('witcher-redania-infantry'); const dwarf = await unit('witcher-mahakam-axeman'); const jarl = await unit('witcher-skellige-jarl-sea');
+  const tall = (u) => { const f = renderOne(u, 'idle', 1, 0); const top = f.rows.findIndex((r) => /[^.]/.test(r)); return frameOf(u, 'idle').oy - top; };
+  assert.deepEqual(dwarf.stretch, [1.16, 1.16, 0.76]);
+  assert.ok(tall(dwarf) < tall(man) * 0.85, `a dwarf stands ${tall(dwarf)} against ${tall(man)}`);
+  assert.ok(tall(jarl) > tall(man), `a jarl stands ${tall(jarl)} against ${tall(man)}`);
+  const zealot = await unit('witcher-church-zealot'); assert.deepEqual(zealot.aura, ['fire']);
+  const plain = { ...zealot, aura: [] };
+  const lit = renderOne(zealot, 'idle', 1, 0).rows.join(''); const dark = renderOne(plain, 'idle', 1, 0).rows.join('');
+  assert.notEqual(lit, dark);
+  assert.notEqual(renderOne(zealot, 'idle', 1, 0).rows.join(''), renderOne(zealot, 'idle', 1, 1).rows.join(''));
 });

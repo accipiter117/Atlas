@@ -1,0 +1,20 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-nilfgaard-officer",
+ "name": "Nilfgaardian officer",
+ "template": "man-at-arms",
+ "pack": "witcher-nilfgaard",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "A breastplate edged in gold, an open helm with a gold crest, a longsword and a long black cloak.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "plate-tabard",
+  "head": "face-moustache",
+  "headgear": "crested-helm",
+  "arms": "plate-arms",
+  "weapon": "longsword",
+  "kit": "fur-cloak"
+ }
+}

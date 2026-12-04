@@ -1,0 +1,19 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-witchers-veteran",
+ "name": "Aldric, veteran witcher",
+ "template": "man-at-arms",
+ "pack": "witcher-witchers",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "A veteran witcher: a dark leather jacket with straps, a short beard and yellow eyes, a sword in hand and a second on his back.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "witcher-jacket",
+  "head": "face-witcher",
+  "arms": "leather-arms",
+  "weapon": "longsword",
+  "kit": "back-sword"
+ }
+}

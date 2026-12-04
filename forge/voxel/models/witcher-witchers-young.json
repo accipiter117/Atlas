@@ -1,0 +1,19 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-witchers-young",
+ "name": "Mira, young witcher",
+ "template": "man-at-arms",
+ "pack": "witcher-witchers",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "A young witcher with yellow eyes and a long white braid, a light sword in hand and a second on her back.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "witcher-jacket",
+  "head": "face-witcher-braid",
+  "arms": "leather-arms",
+  "weapon": "sabre",
+  "kit": "back-sword"
+ }
+}

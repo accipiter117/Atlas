@@ -1,0 +1,21 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "witcher-redania-knight",
+ "name": "Redanian knight",
+ "template": "man-at-arms",
+ "pack": "witcher-redania",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
+ "text": "A knight on foot: a breastplate over red, a plumed great helm, a longsword, a striped shield and a long cloak.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "plate-tabard",
+  "head": "face",
+  "headgear": "great-helm-plume",
+  "arms": "plate-arms",
+  "weapon": "longsword",
+  "shield": "heater-stripe",
+  "kit": "fur-cloak"
+ }
+}
