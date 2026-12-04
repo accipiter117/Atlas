@@ -5,13 +5,14 @@
 
 import { W, model, edit, emit, prepared, tpl, lib } from './state.js';
 import { partsFor, mirrorPart } from '../core/parts.js';
+import { ROLE_LETTERS } from '../core/unit.js';
 import { slotName } from './build.js';
 import { h, confirmBox } from '../../ui/dom.js';
 
 const KINDS = { box: 'Box', ell: 'Rounded', rod: 'Rod', at: 'One voxel', cut: 'Cut-out' };
 const AXES = [['Forward and back', 0, 'Back', 'Forward'], ['Left and right', 1, 'Right', 'Left'], ['Up and down', 2, 'Down', 'Up']];
 const kindOf = (sh) => Object.keys(KINDS).find((k) => sh[k]);
-const ROLE_ORDER = ['clothA', 'clothB', 'metal', 'leather', 'skin', 'accent'];
+const ROLE_ORDER = ['clothA', 'clothB', 'metal', 'leather', 'skin', 'accent', 'coat'];
 
 /** The part in the open slot, and its shapes in a flat list. */
 function current(m = model()) {
@@ -171,7 +172,7 @@ export function shapesPanel() {
     // colours from the army's ramps
     swatches.textContent = '';
     const packRoles = (W.packs[m.pack] || {}).roles || {};
-    const letters = [...ROLE_ORDER.flatMap((r) => [...(packRoles[r]?.letters || '')]), 'K'];
+    const letters = [...ROLE_ORDER.flatMap((r) => [...(packRoles[r]?.letters || ROLE_LETTERS[r])]), 'K'].filter((ch) => pal[ch]);
     for (const ch of letters) {
       const on = at && !at.sh.cut && at.sh.c === ch;
       swatches.append(h(`button.swatch${on ? '.on' : ''}`, { disabled: !at || !!at.sh.cut, title: ch === 'K' ? 'Outline ink' : `Colour ${ch}`, 'aria-label': ch === 'K' ? 'Outline ink' : `Colour ${ch}`, style: { background: pal[ch] }, onclick: () => editPart((p) => { shapeIn(p).c = ch; }) }));

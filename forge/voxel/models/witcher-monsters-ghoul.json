@@ -24,5 +24,6 @@
   1.12,
   1
  ],
- "mirror": true
+ "mirror": true,
+ "style": "rendered"
 }

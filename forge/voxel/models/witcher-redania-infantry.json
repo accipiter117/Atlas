@@ -16,5 +16,6 @@
   "arms": "mail-arms",
   "weapon": "arming-sword",
   "shield": "heater-stripe"
- }
+ },
+ "style": "rendered"
 }

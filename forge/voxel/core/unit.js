@@ -8,7 +8,7 @@
 // wider frame than standing). Nothing here touches the page, so the tests run it in Node.
 
 import { compile } from './shapes.js';
-import { timelineFrames, rotZ, apply } from './skeleton.js';
+import { timelineFrames, rotZ, apply, boneTransforms, turn } from './skeleton.js';
 import { renderFrame, rampsOf, DIRECTIONS, SIDE_PITCH } from './render.js';
 import { resolve } from './parts.js';
 import { dirNames, frameRect, directionFor, frameAt, mirrorPlan } from './sheet.js';
@@ -22,7 +22,8 @@ export const SHEET_FORMAT_3 = 'sprite-forge-voxel-sheet/3';
 // Effect colours for packs that lack them (the medieval armies have no smoke or orange).
 const EFFECT_COLOURS = { K: '#2a2018', s: 'rgba(20,14,8,0.28)', W: '#f4f6f8', y: '#ffe680', O: '#ff8a2a', S: 'rgba(196,194,184,0.8)', w: 'rgba(255,255,255,0.7)', x: '#bfe6f2', X: '#5aa7c8', e: '#ff3b30' };
 /** The six palette roles and their letters, dark to light (every voxel template uses these). */
-export const ROLE_LETTERS = { skin: '01234', clothA: '56789', clothB: '#$%&*', metal: '+=?@^', leather: '~abcd', accent: 'efghi' };
+export const ROLE_LETTERS = { skin: '01234', clothA: '56789', clothB: '#$%&*', metal: '+=?@^', leather: '~abcd', accent: 'efghi', coat: 'jklmn' };
+// coat: a mount's hide (a rider's horse), so it need not share the rider's skin.
 /** A unit's own colours (monsters, beasts, boats): { role: '#base' } for any of the six roles, each made into a ramp. */
 function ownColours(colours, pack) {
   const roles = { ...(pack.roles || {}) }; const palette = { ...(pack.palette || {}) };
@@ -122,10 +123,45 @@ export const frameOf = (u, anim) => u.frames[anim] || u.frame;
 
 /** One frame of one animation in one direction, for editors that redraw as you work. */
 export function renderOne(u, anim, dir, i, timeline = u.timelines[anim]) {
-  const poses = timelineFrames(timeline);
+  const poses = posesOf(u, anim, timeline);
   const n = Math.min(i, poses.length - 1);
   return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink });
 }
+/**
+ * An animation's poses, with secondary motion added: bones the template lists in `follow` (a
+ * cloak, a plume, a tail) are not posed by hand but swing after the body, lagging behind its
+ * movement and settling, and hang down when the body leans. template.moving gives how fast an
+ * animation travels forward (a walk in place still blows a cloak back).
+ *   follow: [{ bone, gain (degrees per voxel of movement), max, lag (0 to 1), up (points up, like a plume), hang (0 to 1: keep hanging down) }]
+ */
+export function posesOf(u, anim, timeline = u.timelines[anim]) {
+  const poses = timelineFrames(timeline);
+  const follow = u.template.follow; if (!follow || !poses.length) return poses;
+  const loop = timeline.loop !== false; const n = poses.length;
+  const moving = (u.template.moving || {})[anim] || 0;
+  const bones = Object.fromEntries(u.skeleton.bones.map((b) => [b.id, b]));
+  for (const f of follow) {
+    const b = bones[f.bone]; if (!b) continue;
+    const gain = f.gain ?? 8; const max = f.max ?? 45; const lag = f.lag ?? 0.45; const sign = f.up ? -1 : 1; const hang = f.hang ?? 0.8;
+    const at = poses.map((p) => { const T = boneTransforms(u.skeleton, p); const P = apply(T[f.bone], b.joint); const d = b.parent ? turn(T[b.parent], [0, 0, -1]) : [0, 0, -1]; return { P, tilt: (Math.atan2(-d[0], -d[2]) * 180) / Math.PI }; });
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const target = at.map((q, i) => {
+      const prev = at[i ? i - 1 : loop ? n - 1 : 0].P;
+      const vx = q.P[0] - prev[0] + moving; const vy = q.P[1] - prev[1]; const vz = q.P[2] - prev[2];
+      // Moving forward (or rising) swings it back; moving sideways swings it the other way.
+      return [clamp(-gain * vy * sign, -max, max), clamp(sign * gain * (vx + vz * 0.5), -max / 3, max) - hang * q.tilt * (f.up ? 0 : 1)];
+    });
+    // The lag: each frame moves only part of the way to where the motion pushes it.
+    const out = target.map((t) => t.slice()); let a = loop ? target[n - 1].slice() : target[0].slice();
+    for (let pass = 0; pass < (loop ? 3 : 1); pass++) for (let i = 0; i < n; i++) { a = [a[0] + (target[i][0] - a[0]) * (1 - lag), a[1] + (target[i][1] - a[1]) * (1 - lag)]; out[i] = a; }
+    poses.forEach((p, i) => {
+      const own = (p.bones || {})[f.bone] || [];
+      p.bones = { ...(p.bones || {}), [f.bone]: [(own[0] || 0) + out[i][0], (own[1] || 0) + out[i][1], own[2] || 0, ...own.slice(3)] };
+    });
+  }
+  return poses;
+}
+
 /** Effects that run through every frame (a brazier's flame, a frost glow), flickering by frame. */
 const withAura = (u, pose, i) => (u.aura.length ? { ...pose, fx: [...(pose.fx || []), ...u.aura.map((a) => `${a}:${i % 3}`)] } : pose);
 
@@ -133,7 +169,7 @@ const withAura = (u, pose, i) => (u.aura.length ? { ...pose, fx: [...(pose.fx ||
 export function renderUnit(u, { dirs = u.directions, anims = Object.keys(u.timelines) } = {}) {
   const out = {};
   for (const a of anims) {
-    const poses = timelineFrames(u.timelines[a]);
+    const poses = posesOf(u, a);
     out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink })));
   }
   return out;

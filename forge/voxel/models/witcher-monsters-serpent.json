@@ -22,5 +22,6 @@
   1.6,
   1.6
  ],
- "mirror": true
+ "mirror": true,
+ "style": "rendered"
 }

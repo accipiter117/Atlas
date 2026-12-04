@@ -16,5 +16,6 @@
   "weapon": "arming-sword",
   "shield": "round-painted",
   "kit": "fur-mantle"
- }
+ },
+ "style": "rendered"
 }

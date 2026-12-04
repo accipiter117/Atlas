@@ -6,7 +6,7 @@ import { put } from './draw.js';
 import { partsFor } from '../core/parts.js';
 import { h } from '../../ui/dom.js';
 
-const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon', shield: 'Off hand', extra: 'Extra', wings: 'Wings', tail: 'Tail', rider: 'Rider', hull: 'Hull', rig: 'Mast and sail', oars: 'Oars', turret: 'Turret', walls: 'Walls', roof: 'Roof', rubble: 'Rubble' };
+const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon', shield: 'Off hand', extra: 'Extra', wings: 'Wings', tail: 'Tail', rider: 'Rider', hull: 'Hull', rig: 'Mast and sail', oars: 'Oars', turret: 'Turret', walls: 'Walls', roof: 'Roof', rubble: 'Rubble', 'horse-legs': 'Horse legs', 'horse-body': 'Horse', 'horse-head': 'Horse head', 'horse-tail': 'Horse tail', tack: 'Saddle and tack' };
 const OPTIONAL = new Set(['kit', 'headgear', 'shield']); // the creature slots offer a 'none' part of their own // slots a soldier can go without
 // Thumbnails zoom in on the part they show: [scale, where the feet go in a 112-pixel square].
 const ZOOM = { shield: [3, 150], headgear: [4, 198], head: [4, 190], arms: [3, 165], weapon: [3, 165], kit: [3, 160], body: [3, 150], legs: [3, 112], boots: [4, 104] };
@@ -20,7 +20,7 @@ export function buildPanel() {
   const armies = h('div.factions.ws-armies');
   const armyLock = h('label.check', {}, h('input', { type: 'checkbox', onchange: (e) => { if (e.target.checked) W.locks.add('army'); else W.locks.delete('army'); } }), ' Keep the army when rolling');
   // A unit's own colours: one base colour per role, each made into a five-step ramp (monsters, boats, or a one-off army).
-  const ROLE_NAMES = { skin: 'Skin or hide', clothA: 'Main colour', clothB: 'Second colour', metal: 'Metal, teeth, claws', leather: 'Leather, wood, hair', accent: 'Accent' };
+  const ROLE_NAMES = { skin: 'Skin or hide', clothA: 'Main colour', clothB: 'Second colour', metal: 'Metal, teeth, claws', leather: 'Leather, wood, hair', accent: 'Accent', coat: 'Horse coat' };
   const colours = h('div.ws-colours');
   const plain = h('button.small', { onclick: () => edit((m) => { delete m.colours; }) }, 'Use the army\'s colours');
   for (const [role, label] of Object.entries(ROLE_NAMES)) {

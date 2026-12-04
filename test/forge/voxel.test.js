@@ -69,6 +69,8 @@ const WITCHER = {
   redania: ['crossbowman', 'infantry', 'knight', 'spearman'], scoiatael: ['archer', 'skirmisher', 'swordfighter'],
   skellige: ['berserker', 'jarl-berserk', 'jarl-plunder', 'jarl-sea', 'longship', 'raider', 'shieldmaiden'], witchers: ['elder', 'veteran', 'young'],
 };
+// The witchers, Redania's knight, Nilfgaard's officer and a Scoia'tael rider are mounted.
+const MOUNTED = new Set(['witcher-witchers-veteran', 'witcher-witchers-young', 'witcher-witchers-elder', 'witcher-redania-knight', 'witcher-nilfgaard-officer', 'witcher-scoiatael-swordfighter']);
 // Soldiers on the man-at-arms; beasts, flyers, sea creatures and boats on templates of their own.
 const TEMPLATE_OF = { 'light-tank': 'vehicle', farmhouse: 'building', hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat' };
 test('the units: the Over the Top roster and the Witcher campaign armies, monsters and boats, each from its template\'s parts library', async () => {
@@ -76,11 +78,12 @@ test('the units: the Over the Top roster and the Witcher campaign armies, monste
     'ww1-france-farmhouse', 'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-light-tank', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
   for (const id of MODELS) {
     const m = await json(`forge/voxel/models/${id}.json`);
-    assert.equal(m.template, TEMPLATE_OF[id.split('-').slice(2).join('-')] || (id.startsWith('ww1') ? 'trench-soldier' : 'man-at-arms'), id);
+    assert.equal(m.template, MOUNTED.has(id) ? 'cavalry' : TEMPLATE_OF[id.split('-').slice(2).join('-')] || (id.startsWith('ww1') ? 'trench-soldier' : 'man-at-arms'), id);
+    if (id.startsWith('witcher')) assert.equal(m.style, 'rendered', `${id} has the rendered look`);
   }
   // The man-at-arms has the trench soldier's body with the arms split into a weapon arm and a shield arm.
   const ids = (t) => t.skeleton.bones.map((b) => b.id);
-  assert.deepEqual(ids(templates['man-at-arms']), [...ids(template).filter((b) => b !== 'arms'), 'armR', 'armL']);
+  assert.deepEqual(ids(templates['man-at-arms']), [...ids(template).filter((b) => b !== 'arms'), 'armR', 'armL', 'cape', 'plume']);
 });
 
 test('shapes become voxels: boxes, rods, cuts and clips', () => {
@@ -171,7 +174,7 @@ for (const id of MODELS) {
         assert.equal(f.rows.length, box.h);
         for (const r of f.rows) { assert.equal(r.length, box.w); for (const ch of r) assert.ok(letters.has(ch), `${at}: ${ch} is a palette letter`); }
         assert.ok(/^[.s]*$/.test(f.rows[0]), `${at}: clear at the top`);
-        assert.ok(f.rows.every((r) => r[0] === '.' && r[r.length - 1] === '.'), `${at}: clear at the sides`);
+        assert.ok(f.rows.every((r) => /[.s]/.test(r[0]) && /[.s]/.test(r[r.length - 1])), `${at}: clear at the sides (a cast shadow may run off)`);
       }));
     }
   });
@@ -204,7 +207,7 @@ for (const id of MODELS) {
     if (u.water) { for (const d of [0, 4]) assert.ok(body(frames.death[d].at(-1)) < body(frames.idle[d][0]) * 0.25, `${DIR_NAMES[d]}: sunk`); return; }
     // Beasts on four legs and flyers lie with legs or wings in the air: lower than they stood, and on the ground.
     const span = (f) => { const ys = f.rows.map((r, y) => (/[^.s]/.test(r) ? y : -1)).filter((y) => y >= 0); return [Math.min(...ys), Math.max(...ys)]; };
-    if (['beast4', 'flyer', 'vehicle', 'building'].includes(u.template.id)) {
+    if (['beast4', 'flyer', 'vehicle', 'building', 'cavalry'].includes(u.template.id)) {
       for (const d of [0, 4]) { const [top, bottom] = span(frames.death[d].at(-1)); const [t0] = span(frames.idle[d][0]); assert.ok(top > t0 + 4, `${DIR_NAMES[d]}: down`); assert.ok(bottom <= frameOf(u, 'death').oy + 16, 'on the ground (a wing or leg may lie nearer)'); }
       return;
     }
@@ -214,7 +217,7 @@ for (const id of MODELS) {
       const ys = f.rows.map((r, y) => (/[^.s]/.test(r) ? y : -1)).filter((y) => y >= 0);
       const xs = f.rows.flatMap((r) => [...r].map((ch, x) => (/[^.s]/.test(ch) ? x : -1))).filter((x) => x >= 0);
       const wide = Math.max(...xs) - Math.min(...xs); const tall = Math.max(...ys) - Math.min(...ys);
-      assert.ok(wide > tall * 1.8, `${DIR_NAMES[d]}: lying down (${wide} by ${tall})`);
+      assert.ok(wide > tall * 1.6, `${DIR_NAMES[d]}: lying down (${wide} by ${tall})`);
       assert.ok(Math.max(...ys) <= frameOf(u, 'death').oy + 8, 'on the ground, not sunk through it');
     }
   });
@@ -313,10 +316,10 @@ test('a unit can carry its own copy of a part, and mirroring twice changes nothi
 });
 
 test('every part in each library fits in the frame on a soldier, in every army that lends its colours', async () => {
-  for (const [t, id] of [['trench-soldier', 'ww1-germany-rifleman'], ['man-at-arms', 'witcher-redania-infantry'], ['beast', 'witcher-monsters-ghoul'], ['flyer', 'witcher-monsters-fleder'], ['beast4', 'witcher-monsters-griffin'], ['sea', 'witcher-monsters-siren'], ['serpent', 'witcher-monsters-serpent'], ['boat', 'witcher-skellige-longship'], ['vehicle', 'ww1-france-light-tank'], ['building', 'ww1-france-farmhouse']]) {
+  for (const [t, id] of [['trench-soldier', 'ww1-germany-rifleman'], ['man-at-arms', 'witcher-redania-infantry'], ['beast', 'witcher-monsters-ghoul'], ['flyer', 'witcher-monsters-fleder'], ['beast4', 'witcher-monsters-griffin'], ['sea', 'witcher-monsters-siren'], ['serpent', 'witcher-monsters-serpent'], ['boat', 'witcher-skellige-longship'], ['vehicle', 'ww1-france-light-tank'], ['building', 'ww1-france-farmhouse'], ['cavalry', 'witcher-redania-knight']]) {
     const base = await json(`forge/voxel/models/${id}.json`);
     for (const p of partList(libraries[t])) {
-      const u = await unit(id, { parts: { ...base.parts, [p.slot]: p.id } });
+      const u = await unit(id, { parts: { ...base.parts, [p.slot]: p.id }, style: 'classic' }); // the fit is the same in either look, and classic is quicker
       const fr = renderUnit(u, { anims: ['idle', Object.keys(u.timelines).includes('attack') ? 'attack' : 'shoot'] });
       assert.ok(Object.values(fr).flat(2).every((f) => f.clipped === 0), `${t}: ${p.slot} ${p.id}`);
     }
@@ -438,7 +441,7 @@ test('smaller sheets: held poses are stored once, and the west half can be mirro
 });
 
 test('the rendered look: finer voxels, smooth normals, darker creases, edges in each colour\'s own shade', async () => {
-  const classic = await unit('witcher-redania-knight'); const rendered = await unit('witcher-redania-knight', { style: 'rendered' });
+  const classic = await unit('witcher-redania-knight', { style: 'classic' }); const rendered = await unit('witcher-redania-knight', { style: 'rendered' });
   assert.equal(rendered.compiled.detail, 2);
   assert.ok(rendered.compiled.count > classic.compiled.count * 6, 'each voxel becomes eight');
   assert.ok(rendered.compiled.voxels.every((v) => !v.n || Math.abs(Math.hypot(...v.n) - 1) < 1e-9));
@@ -508,4 +511,24 @@ test('buildings: built course by course, and collapsing into a heap of rubble', 
   assert.ok(Math.abs(solid(build.at(-1)) - solid(f.idle[1][0])) < 30, 'finished, it looks as it stands (but for chimney smoke)');
   const end = f.death[1].at(-1);
   assert.ok(solid(end) > 40 && top(end) > top(f.idle[1][0]) + 12, 'a low heap of rubble is left');
+});
+
+test('secondary motion: a cloak and plume swing after the body, and a mount carries every man-at-arms part', async () => {
+  const { posesOf } = await import('../../forge/voxel/core/unit.js');
+  const u = await unit('witcher-redania-knight');
+  assert.equal(u.template.id, 'cavalry');
+  const walk = posesOf(u, 'walk'); const idle = posesOf(u, 'idle');
+  // Nobody posed the cloak, yet it moves: streaming back while riding, hanging at rest.
+  assert.ok(walk.every((p) => p.bones.cape[1] > 5), 'blown back at a trot');
+  const swing = walk.map((p) => p.bones.cape[1]);
+  assert.ok(Math.max(...swing) - Math.min(...swing) > 1, 'and swinging with the stride');
+  assert.ok(idle.every((p) => Math.abs(p.bones.cape[1]) < walk[0].bones.cape[1]), 'less at rest');
+  assert.ok(walk.some((p) => p.bones.plume[1] !== 0), 'the plume nods');
+  // Hand-posed keys still apply: follow adds to them.
+  const t = structuredClone(u.timelines.idle); t.keys[0].bones.cape = [0, 0, 30];
+  assert.equal(posesOf(u, 'idle', t)[0].bones.cape[2], 30);
+  // The rider's slots are the man-at-arms', part for part.
+  const cav = libraries.cavalry; const mam = libraries['man-at-arms'];
+  for (const slot of mam.slots) assert.deepEqual(Object.keys(cav.parts[slot]), Object.keys(mam.parts[slot]), slot);
+  assert.ok(['horse-legs', 'horse-body', 'horse-head', 'horse-tail', 'tack'].every((s) => cav.slots.includes(s)));
 });

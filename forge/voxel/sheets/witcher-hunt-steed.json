@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/3",
+  "format": "sprite-forge-voxel-sheet/2",
   "unit": "witcher-hunt-steed",
   "name": "Spectral steed",
   "directions": [
@@ -53,17 +53,7 @@
       "origin": {
         "x": 50,
         "y": 77
-      },
-      "cols": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        0
-      ]
+      }
     },
     "hurt": {
       "ms": 100,
@@ -77,13 +67,7 @@
       "origin": {
         "x": 50,
         "y": 72
-      },
-      "cols": [
-        0,
-        1,
-        2,
-        0
-      ]
+      }
     },
     "death": {
       "ms": 105,

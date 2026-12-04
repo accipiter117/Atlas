@@ -414,7 +414,7 @@
     {
       "id": "witcher-nilfgaard-officer",
       "name": "Nilfgaardian officer",
-      "template": "man-at-arms",
+      "template": "cavalry",
       "pack": "witcher-nilfgaard",
       "anims": [
         "idle",
@@ -470,7 +470,7 @@
     {
       "id": "witcher-redania-knight",
       "name": "Redanian knight",
-      "template": "man-at-arms",
+      "template": "cavalry",
       "pack": "witcher-redania",
       "anims": [
         "idle",
@@ -525,8 +525,8 @@
     },
     {
       "id": "witcher-scoiatael-swordfighter",
-      "name": "Scoia'tael swordfighter",
-      "template": "man-at-arms",
+      "name": "Scoia'tael rider",
+      "template": "cavalry",
       "pack": "witcher-scoiatael",
       "anims": [
         "idle",
@@ -637,8 +637,8 @@
     },
     {
       "id": "witcher-witchers-elder",
-      "name": "Hollis, elder witcher",
-      "template": "man-at-arms",
+      "name": "Hollis, elder witcher, mounted",
+      "template": "cavalry",
       "pack": "witcher-witchers",
       "anims": [
         "idle",
@@ -651,8 +651,8 @@
     },
     {
       "id": "witcher-witchers-veteran",
-      "name": "Aldric, veteran witcher",
-      "template": "man-at-arms",
+      "name": "Aldric, veteran witcher, mounted",
+      "template": "cavalry",
       "pack": "witcher-witchers",
       "anims": [
         "idle",
@@ -665,8 +665,8 @@
     },
     {
       "id": "witcher-witchers-young",
-      "name": "Mira, young witcher",
-      "template": "man-at-arms",
+      "name": "Mira, young witcher, mounted",
+      "template": "cavalry",
       "pack": "witcher-witchers",
       "anims": [
         "idle",

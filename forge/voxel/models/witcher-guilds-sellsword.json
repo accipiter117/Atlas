@@ -16,5 +16,6 @@
   "arms": "cloth-arms",
   "weapon": "arming-sword",
   "shield": "buckler"
- }
+ },
+ "style": "rendered"
 }

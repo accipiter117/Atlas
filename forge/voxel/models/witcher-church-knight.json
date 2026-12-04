@@ -17,5 +17,6 @@
   "weapon": "longsword",
   "shield": "heater-flame",
   "kit": "fur-cloak"
- }
+ },
+ "style": "rendered"
 }

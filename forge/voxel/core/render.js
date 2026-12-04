@@ -41,10 +41,10 @@ export function rampsOf(roles, { min = { skin: 2 } } = {}) {
 function shade(ch, ramps, b, lift = 0, strong = false) {
   const r = ramps[ch];
   if (!r) return ch; // ink, effects and other fixed letters keep their colour
-  // Strong light (the rendered look): deeper shade on the side away from the light, and a glint
-  // where metal faces it squarely.
+  // Strong light (the rendered look): all five steps of the ramp, from deep shade on the side away
+  // from the light to a highlight where a surface faces it squarely (metal sooner: it glints).
   const step = lift || (strong
-    ? (b > 0.82 && r.metal ? 2 : b > 0.5 ? 1 : b > 0.05 ? 0 : b > -0.4 ? -1 : -2)
+    ? (b > (r.metal ? 0.7 : 0.8) ? 2 : b > 0.42 ? 1 : b > 0 ? 0 : b > -0.4 ? -1 : -2)
     : (b > 0.45 ? 1 : b > -0.15 ? 0 : b > -0.6 ? -1 : -2));
   return r.ramp[Math.max(r.min, Math.min(r.ramp.length - 1, r.i + step))];
 }
@@ -128,7 +128,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   const result = out.slice();
   // Edge styles: 'ink' (a dark outline, the Forge's look), 'self' (each edge a darker step of its
   // own colour, as pre-rendered RTS sprites had) or 'none'.
-  const darker = (ch, k) => { const r = ramps[ch]; return r ? r.ramp[Math.max(0, r.i - k)] : outline; };
+  const darker = (ch, k) => { const r = ramps[ch]; return r ? r.ramp[Math.max(r.min, r.i - k)] : outline; };
   if (edges && edgeStyle !== 'none') {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       if (!solid(x, y)) continue;

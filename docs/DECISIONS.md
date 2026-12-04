@@ -1116,3 +1116,8 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Turrets as layers with pivots.** The hull and turret are separate sheets; for each facing the index says where the turret's pivot lands, so 8 by 8 combinations cost 8 plus 8 frames.
 - **Buildings rise by hiding, not by moving.** A parts-free build bone sets the height above which voxels are hidden, so walls go up course by course; rubble waits below the ground and rises as the walls sink.
 
+## Sprite Forge 3D: secondary motion, richer parts, cavalry and the rendered Witcher roster (Dec 2026)
+- **Secondary motion is added to the poses, not keyed by hand.** Capes, plumes and tails follow their parent with a lag, so every existing animation gains it without being re-posed.
+- **Cavalry is its own template, not a beast4 with a rider.** A seated man-at-arms on the horse's chest means every man-at-arms part (helmets, swords, shields) fits a rider unchanged.
+- **Horses get their own colour role (coat)**, so a rider's army colours and the horse's hide are set separately.
+- **Faces stay small.** Eyes and brows read at sprite size; ears and mouths showed as red specks and were dropped.

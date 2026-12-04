@@ -1,12 +1,12 @@
 {
  "format": "sprite-forge-voxel/2",
  "id": "witcher-witchers-veteran",
- "name": "Aldric, veteran witcher",
- "template": "man-at-arms",
+ "name": "Aldric, veteran witcher, mounted",
+ "template": "cavalry",
  "pack": "witcher-witchers",
  "licence": "Original art by the owner of Atlas, MIT",
  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
- "text": "A veteran witcher: a dark leather jacket with straps, a short beard and yellow eyes, a sword in hand and a second on his back.",
+ "text": "A veteran witcher on a chestnut horse: dark leather jacket with straps, short beard and yellow eyes, a sword in hand and a second on his back.",
  "parts": {
   "legs": "hose",
   "boots": "shoes",
@@ -14,6 +14,15 @@
   "head": "face-witcher",
   "arms": "leather-arms",
   "weapon": "longsword",
-  "kit": "back-sword"
- }
+  "kit": "back-sword",
+  "horse-legs": "plain",
+  "horse-body": "plain",
+  "horse-head": "plain",
+  "horse-tail": "plain",
+  "tack": "saddle"
+ },
+ "colours": {
+  "coat": "#8a4a26"
+ },
+ "style": "rendered"
 }

@@ -2,11 +2,11 @@
  "format": "sprite-forge-voxel/2",
  "id": "witcher-redania-knight",
  "name": "Redanian knight",
- "template": "man-at-arms",
+ "template": "cavalry",
  "pack": "witcher-redania",
  "licence": "Original art by the owner of Atlas, MIT",
  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
- "text": "A knight on foot: a breastplate over red, a plumed great helm, a longsword, a striped shield and a long cloak.",
+ "text": "A Redanian knight on a white charger in a red and white caparison: breastplate, plumed great helm, longsword and striped shield.",
  "parts": {
   "legs": "mail-chausses",
   "boots": "shoes",
@@ -16,6 +16,15 @@
   "arms": "plate-arms",
   "weapon": "longsword",
   "shield": "heater-stripe",
-  "kit": "fur-cloak"
- }
+  "kit": "fur-cloak",
+  "horse-legs": "plain",
+  "horse-body": "caparison",
+  "horse-head": "chanfron",
+  "horse-tail": "plain",
+  "tack": "saddle"
+ },
+ "colours": {
+  "coat": "#d8d0c0"
+ },
+ "style": "rendered"
 }

@@ -15,5 +15,6 @@
   "headgear": "wide-hat",
   "arms": "leather-arms",
   "weapon": "longsword"
- }
+ },
+ "style": "rendered"
 }

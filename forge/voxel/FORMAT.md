@@ -58,8 +58,9 @@ Letters follow the Forge's palette roles, each a ramp from dark to light:
 | metal | `+ = ? @ ^` | helmets, barrels, bayonets |
 | leather | `~ a b c d` | boots, belts, packs, rifle stocks |
 | accent | `e f g h i` | buttons, badges, trim |
+| coat | `j k l m n` | a horse's hide (cavalry), set per unit in `colours.coat` |
 
-The renderer lights every face from the top left by stepping up or down its colour's ramp, so a part drawn once wears any army's colours: the same greatcoat is horizon blue in `ww1-france` and field grey in `ww1-germany`. Letters outside the ramps keep their colour: `K` is the outline ink, and `W`, `y`, `O` and `S` are the effect colours.
+The renderer lights every face from the top left by stepping up or down its colour's ramp (in the rendered look, strongly lit faces climb two steps and deep creases drop one, so all five shades are used), so a part drawn once wears any army's colours: the same greatcoat is horizon blue in `ww1-france` and field grey in `ww1-germany`. Letters outside the ramps keep their colour: `K` is the outline ink, and `W`, `y`, `O` and `S` are the effect colours.
 
 ## Templates
 
@@ -116,7 +117,12 @@ The trench soldier has idle, walk, shoot, hurt and death.
 | `serpent` | a sea serpent | ten body segments `s0` to `s9` and a head | idle, walk, attack, hurt, death, rise, dive |
 | `vehicle` | tanks and lorries | `hull`, `treads` (the track links or wheel spokes, stepped back and forth while driving), `turret`, `gun` | idle (turret scanning), walk (driving, dust), shoot (recoil, flash, smoke), hurt, death (turret thrown, the wreck burns) |
 | `building` | houses, farms, bunkers | `base` (walls), `roof`, `flag`, `rubble` (below ground until it falls), `build` (no parts: how far it is built) | idle (chimney smoke), walk is **Build** (course by course), attack is **Burning**, hurt, death (collapses into rubble) |
+| `cavalry` | a rider on a horse (mounted witchers, knights, officers) | the horse (`hHips`, `hChest`, `hNeck`, `hHead`, `hTail`, two-part legs `legFL`/`legFL2` and so on) with a man-at-arms seated on `hChest` | idle, walk (a trot), attack (a cut from the saddle), hurt, death (horse and rider fall) |
 | `boat` | barges and longships | `hull`, `mast`, `sail`, `oarsL`, `oarsR` | idle (riding the swell), walk (rowing), attack (a surge), hurt, death (sinks) |
+
+The cavalry parts library has every man-at-arms part (so any rider kit fits) plus horse legs, body (plain, caparison, barding), head (plain, chanfron, light mane), tail and tack, drawn in the coat letters.
+
+**Secondary motion.** A template's `follow` list makes loose parts trail the body: each entry names a `bone` (a cape, plume or tail), a `gain`, a `max` angle, a `lag` in frames and whether it swings `up` or `hangs`; `moving` gives each animation a speed (walk 1.1 for soldiers, 1.4 for beasts). `posesOf(u, anim)` adds the swing to the hand-posed keys, so a cloak flies out behind a running man and settles when he stops.
 
 The man-at-arms has a taller frame (60 by 64) so a sword raised overhead fits, and its attack is a sword cut; units may replace it with their own (a spear thrust, a crossbow shot). Its parts library adds a `shield` slot after the weapon.
 

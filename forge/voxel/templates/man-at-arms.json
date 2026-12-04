@@ -100,6 +100,24 @@
      6,
      30
     ]
+   },
+   {
+    "id": "cape",
+    "parent": "chest",
+    "joint": [
+     -3,
+     0.5,
+     31
+    ]
+   },
+   {
+    "id": "plume",
+    "parent": "head",
+    "joint": [
+     0,
+     0.5,
+     43
+    ]
    }
   ]
  },
@@ -751,5 +769,24 @@
     ]
    }
   }
+ },
+ "follow": [
+  {
+   "bone": "cape",
+   "gain": 9,
+   "max": 50,
+   "lag": 0.5,
+   "hang": 0.8
+  },
+  {
+   "bone": "plume",
+   "gain": 10,
+   "max": 35,
+   "lag": 0.55,
+   "up": true
+  }
+ ],
+ "moving": {
+  "walk": 1.1
  }
 }

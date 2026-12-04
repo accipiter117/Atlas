@@ -1,7 +1,7 @@
 {
-  "format": "sprite-forge-voxel-sheet/3",
+  "format": "sprite-forge-voxel-sheet/2",
   "unit": "witcher-witchers-young",
-  "name": "Mira, young witcher",
+  "name": "Mira, young witcher, mounted",
   "directions": [
     "E",
     "SE",
@@ -14,97 +14,81 @@
   ],
   "anims": {
     "idle": {
-      "ms": 160,
+      "ms": 150,
       "length": 8,
       "loop": true,
       "y": 0,
       "frame": {
-        "w": 60,
-        "h": 64
+        "w": 120,
+        "h": 104
       },
       "origin": {
-        "x": 30,
-        "y": 56
+        "x": 60,
+        "y": 76
       }
     },
     "walk": {
-      "ms": 110,
+      "ms": 85,
       "length": 8,
       "loop": true,
-      "y": 512,
+      "y": 832,
       "frame": {
-        "w": 60,
-        "h": 64
+        "w": 120,
+        "h": 104
       },
       "origin": {
-        "x": 30,
-        "y": 56
+        "x": 60,
+        "y": 76
       }
     },
     "attack": {
       "ms": 85,
       "length": 8,
       "loop": false,
-      "y": 1024,
+      "y": 1664,
       "frame": {
-        "w": 60,
-        "h": 64
+        "w": 120,
+        "h": 104
       },
       "origin": {
-        "x": 30,
-        "y": 56
-      },
-      "cols": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        0
-      ]
+        "x": 60,
+        "y": 76
+      }
     },
     "hurt": {
       "ms": 100,
       "length": 4,
       "loop": false,
-      "y": 1536,
+      "y": 2496,
       "frame": {
-        "w": 60,
-        "h": 64
+        "w": 120,
+        "h": 104
       },
       "origin": {
-        "x": 30,
-        "y": 56
-      },
-      "cols": [
-        0,
-        1,
-        2,
-        0
-      ]
+        "x": 60,
+        "y": 76
+      }
     },
     "death": {
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 2048,
+      "y": 3328,
       "frame": {
-        "w": 80,
-        "h": 76
+        "w": 132,
+        "h": 100
       },
       "origin": {
-        "x": 40,
-        "y": 56
+        "x": 66,
+        "y": 72
       }
     }
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; faction colours for a Witcher fan setting, original designs",
   "size": {
-    "w": 800,
-    "h": 2656
+    "w": 1320,
+    "h": 4128
   },
   "image": "witcher-witchers-young.png"
 }

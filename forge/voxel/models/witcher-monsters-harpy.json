@@ -21,5 +21,6 @@
   "leather": "#2c2220",
   "accent": "#a08c52"
  },
- "mirror": true
+ "mirror": true,
+ "style": "rendered"
 }

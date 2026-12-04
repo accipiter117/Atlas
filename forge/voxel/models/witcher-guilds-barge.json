@@ -19,5 +19,6 @@
   "skin": "#d9a070",
   "accent": "#d8b040"
  },
- "mirror": true
+ "mirror": true,
+ "style": "rendered"
 }

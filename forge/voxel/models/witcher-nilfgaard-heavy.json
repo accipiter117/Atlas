@@ -17,5 +17,6 @@
   "weapon": "arming-sword",
   "shield": "heater-sun",
   "kit": "cloak"
- }
+ },
+ "style": "rendered"
 }

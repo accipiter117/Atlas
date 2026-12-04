@@ -23,5 +23,6 @@
  "aura": [
   "frost"
  ],
- "mirror": true
+ "mirror": true,
+ "style": "rendered"
 }

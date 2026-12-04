@@ -16,5 +16,6 @@
   "arms": "plate-arms",
   "weapon": "longsword",
   "kit": "cloak"
- }
+ },
+ "style": "rendered"
 }

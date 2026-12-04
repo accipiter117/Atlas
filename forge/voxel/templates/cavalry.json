@@ -1,0 +1,1434 @@
+{
+ "format": "sprite-forge-voxel-template/1",
+ "id": "cavalry",
+ "title": "Cavalry (a rider on a horse)",
+ "text": "A man-at-arms on horseback: the horse's bones (hHips, hChest, hNeck, hHead, hTail and the legs) carry the rider's (the man-at-arms skeleton, seated on the horse's back), so every man-at-arms part fits the rider and horse parts dress the horse. x forward, y to the left, z up.",
+ "frame": {
+  "w": 120,
+  "h": 104,
+  "ox": 60,
+  "oy": 76
+ },
+ "frames": {
+  "death": {
+   "w": 132,
+   "h": 100,
+   "ox": 66,
+   "oy": 72
+  }
+ },
+ "scale": 1,
+ "directions": 8,
+ "shadow": {
+  "rx": 20,
+  "ry": 8
+ },
+ "anchors": {
+  "dust": {
+   "bone": "legFR2",
+   "at": [
+    7.5,
+    -3.75,
+    0
+   ]
+  },
+  "tip": {
+   "bone": "armR",
+   "at": [
+    6.2,
+    -10.2,
+    51.4
+   ]
+  }
+ },
+ "speeds": {
+  "idle": 150,
+  "walk": 85,
+  "attack": 85,
+  "hurt": 100,
+  "death": 110
+ },
+ "follow": [
+  {
+   "bone": "cape",
+   "gain": 9,
+   "max": 55,
+   "lag": 0.5,
+   "hang": 0.8
+  },
+  {
+   "bone": "plume",
+   "gain": 10,
+   "max": 35,
+   "lag": 0.55,
+   "up": true
+  },
+  {
+   "bone": "hTail",
+   "gain": 7,
+   "max": 40,
+   "lag": 0.5,
+   "hang": 0.3
+  }
+ ],
+ "moving": {
+  "walk": 2.2
+ },
+ "skeleton": {
+  "bones": [
+   {
+    "id": "hHips",
+    "joint": [
+     -9,
+     0,
+     21
+    ]
+   },
+   {
+    "id": "hChest",
+    "parent": "hHips",
+    "joint": [
+     0,
+     0,
+     21
+    ]
+   },
+   {
+    "id": "hNeck",
+    "parent": "hChest",
+    "joint": [
+     9,
+     0,
+     24
+    ]
+   },
+   {
+    "id": "hHead",
+    "parent": "hNeck",
+    "joint": [
+     15,
+     0,
+     33
+    ]
+   },
+   {
+    "id": "hTail",
+    "parent": "hHips",
+    "joint": [
+     -16.5,
+     0,
+     24
+    ]
+   },
+   {
+    "id": "legFL",
+    "parent": "hChest",
+    "joint": [
+     7.5,
+     3.75,
+     18
+    ]
+   },
+   {
+    "id": "legFL2",
+    "parent": "legFL",
+    "joint": [
+     7.5,
+     3.75,
+     9.75
+    ]
+   },
+   {
+    "id": "legBL",
+    "parent": "hHips",
+    "joint": [
+     -12,
+     3.75,
+     18
+    ]
+   },
+   {
+    "id": "legBL2",
+    "parent": "legBL",
+    "joint": [
+     -12.75,
+     3.75,
+     9.75
+    ]
+   },
+   {
+    "id": "legFR",
+    "parent": "hChest",
+    "joint": [
+     7.5,
+     -3.75,
+     18
+    ]
+   },
+   {
+    "id": "legFR2",
+    "parent": "legFR",
+    "joint": [
+     7.5,
+     -3.75,
+     9.75
+    ]
+   },
+   {
+    "id": "legBR",
+    "parent": "hHips",
+    "joint": [
+     -12,
+     -3.75,
+     18
+    ]
+   },
+   {
+    "id": "legBR2",
+    "parent": "legBR",
+    "joint": [
+     -12.75,
+     -3.75,
+     9.75
+    ]
+   },
+   {
+    "id": "pelvis",
+    "joint": [
+     -2,
+     0,
+     31
+    ],
+    "parent": "hChest"
+   },
+   {
+    "id": "thighL",
+    "joint": [
+     -1.5,
+     3,
+     31
+    ],
+    "parent": "pelvis"
+   },
+   {
+    "id": "shinL",
+    "joint": [
+     -1.2,
+     4,
+     23
+    ],
+    "parent": "thighL"
+   },
+   {
+    "id": "thighR",
+    "joint": [
+     -1.5,
+     -2,
+     31
+    ],
+    "parent": "pelvis"
+   },
+   {
+    "id": "shinR",
+    "joint": [
+     -1.2,
+     -3,
+     23
+    ],
+    "parent": "thighR"
+   },
+   {
+    "id": "chest",
+    "joint": [
+     -2,
+     0.5,
+     33
+    ],
+    "parent": "pelvis"
+   },
+   {
+    "id": "head",
+    "joint": [
+     -1.5,
+     0.5,
+     48
+    ],
+    "parent": "chest"
+   },
+   {
+    "id": "armR",
+    "joint": [
+     -2,
+     -5,
+     44
+    ],
+    "parent": "chest"
+   },
+   {
+    "id": "armL",
+    "joint": [
+     -2,
+     6,
+     44
+    ],
+    "parent": "chest"
+   },
+   {
+    "id": "cape",
+    "joint": [
+     -5,
+     0.5,
+     45
+    ],
+    "parent": "chest"
+   },
+   {
+    "id": "plume",
+    "joint": [
+     -2,
+     0.5,
+     57
+    ],
+    "parent": "head"
+   }
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle: the horse shifting its weight and tossing its head, the rider at ease",
+   "frames": 8,
+   "keys": [
+    {
+     "bones": {
+      "hNeck": [
+       0,
+       0,
+       4
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "hNeck": [
+       0,
+       -8,
+       -4
+      ],
+      "hHead": [
+       0,
+       6,
+       0
+      ],
+      "chest": [
+       0,
+       -2,
+       0
+      ],
+      "armR": [
+       0,
+       -4,
+       0
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.3
+     ]
+    },
+    {
+     "bones": {
+      "hNeck": [
+       0,
+       2,
+       -6
+      ],
+      "legFL": [
+       0,
+       -8,
+       0
+      ],
+      "legFL2": [
+       0,
+       20,
+       0
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "hNeck": [
+       0,
+       -4,
+       6
+      ],
+      "chest": [
+       0,
+       -2,
+       0
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.3
+     ]
+    }
+   ]
+  },
+  "walk": {
+   "name": "Ride: a trot, diagonal legs together, the rider rising and falling with it",
+   "frames": 8,
+   "eased": false,
+   "keys": [
+    {
+     "bones": {
+      "legFL": [
+       0,
+       -34,
+       0
+      ],
+      "legFL2": [
+       0,
+       12,
+       0
+      ],
+      "legBR": [
+       0,
+       -28,
+       0
+      ],
+      "legBR2": [
+       0,
+       6,
+       0
+      ],
+      "legFR": [
+       0,
+       24,
+       0
+      ],
+      "legFR2": [
+       0,
+       44,
+       0
+      ],
+      "legBL": [
+       0,
+       22,
+       0
+      ],
+      "legBL2": [
+       0,
+       -34,
+       0
+      ],
+      "hNeck": [
+       0,
+       4,
+       0
+      ],
+      "chest": [
+       0,
+       4,
+       0
+      ],
+      "pelvis": [
+       0,
+       0,
+       0
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.9
+     ]
+    },
+    {
+     "bones": {
+      "hNeck": [
+       0,
+       -2,
+       0
+      ],
+      "chest": [
+       0,
+       -2,
+       0
+      ],
+      "legFR": [
+       0,
+       -8,
+       0
+      ],
+      "legFR2": [
+       0,
+       60,
+       0
+      ],
+      "legBL": [
+       0,
+       -6,
+       0
+      ],
+      "legBL2": [
+       0,
+       -50,
+       0
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      -0.5
+     ]
+    },
+    {
+     "bones": {
+      "legFL": [
+       0,
+       24,
+       0
+      ],
+      "legFL2": [
+       0,
+       44,
+       0
+      ],
+      "legBR": [
+       0,
+       22,
+       0
+      ],
+      "legBR2": [
+       0,
+       -34,
+       0
+      ],
+      "legFR": [
+       0,
+       -34,
+       0
+      ],
+      "legFR2": [
+       0,
+       12,
+       0
+      ],
+      "legBL": [
+       0,
+       -28,
+       0
+      ],
+      "legBL2": [
+       0,
+       6,
+       0
+      ],
+      "hNeck": [
+       0,
+       4,
+       0
+      ],
+      "chest": [
+       0,
+       4,
+       0
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.9
+     ]
+    },
+    {
+     "bones": {
+      "hNeck": [
+       0,
+       -2,
+       0
+      ],
+      "chest": [
+       0,
+       -2,
+       0
+      ],
+      "legFL": [
+       0,
+       -8,
+       0
+      ],
+      "legFL2": [
+       0,
+       60,
+       0
+      ],
+      "legBR": [
+       0,
+       -6,
+       0
+      ],
+      "legBR2": [
+       0,
+       -50,
+       0
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      -0.5
+     ]
+    }
+   ]
+  },
+  "attack": {
+   "name": "Attack: the horse rears a little as the rider raises his weapon and cuts down to the side",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {
+     "bones": {
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "hHips": [
+       0,
+       -8,
+       0
+      ],
+      "legFL": [
+       0,
+       -40,
+       0
+      ],
+      "legFL2": [
+       0,
+       60,
+       0
+      ],
+      "legFR": [
+       0,
+       -30,
+       0
+      ],
+      "legFR2": [
+       0,
+       50,
+       0
+      ],
+      "armR": [
+       0,
+       -110,
+       15
+      ],
+      "chest": [
+       0,
+       -6,
+       10
+      ],
+      "head": [
+       0,
+       -4,
+       0
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "hHips": [
+       0,
+       3,
+       0
+      ],
+      "armR": [
+       0,
+       45,
+       -12
+      ],
+      "chest": [
+       0,
+       10,
+       -8
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      1.5,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "armR": [
+       0,
+       30,
+       -10
+      ],
+      "chest": [
+       0,
+       6,
+       -4
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "3": [
+     "dust:0"
+    ],
+    "4": [
+     "dust:1"
+    ]
+   }
+  },
+  "hurt": {
+   "name": "Hurt: struck, horse and rider flinch",
+   "frames": 4,
+   "loop": false,
+   "at": [
+    0,
+    1,
+    3
+   ],
+   "keys": [
+    {
+     "bones": {
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "hHips": [
+       0,
+       -6,
+       6
+      ],
+      "hNeck": [
+       0,
+       -24,
+       12
+      ],
+      "chest": [
+       0,
+       -16,
+       6
+      ],
+      "head": [
+       0,
+       -16,
+       0
+      ],
+      "armR": [
+       0,
+       -20,
+       0
+      ],
+      "armL": [
+       0,
+       -20,
+       0
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      -1.5,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "1": [
+     "hit"
+    ]
+   }
+  },
+  "death": {
+   "name": "Death: the horse goes down on its side and the rider is thrown from the saddle",
+   "frames": 10,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    5,
+    7,
+    9
+   ],
+   "keys": [
+    {
+     "bones": {
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "hNeck": [
+       0,
+       -30,
+       10
+      ],
+      "legFL": [
+       0,
+       -20,
+       0
+      ],
+      "legFR": [
+       0,
+       -10,
+       0
+      ],
+      "chest": [
+       0,
+       -20,
+       0
+      ],
+      "armR": [
+       0,
+       -40,
+       0
+      ],
+      "armL": [
+       0,
+       -30,
+       0
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "hHips": [
+       35,
+       6,
+       0
+      ],
+      "legFL": [
+       0,
+       -30,
+       0
+      ],
+      "legFL2": [
+       0,
+       50,
+       0
+      ],
+      "legBL": [
+       0,
+       20,
+       0
+      ],
+      "legBL2": [
+       0,
+       -40,
+       0
+      ],
+      "hNeck": [
+       0,
+       10,
+       0
+      ],
+      "chest": [
+       0,
+       -30,
+       -10
+      ],
+      "head": [
+       0,
+       -20,
+       0
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      0,
+      1,
+      -6
+     ]
+    },
+    {
+     "bones": {
+      "hHips": [
+       78,
+       4,
+       0
+      ],
+      "legFL": [
+       -10,
+       -20,
+       0
+      ],
+      "legBL": [
+       -10,
+       10,
+       0
+      ],
+      "legFR": [
+       10,
+       10,
+       0
+      ],
+      "legBR": [
+       10,
+       -10,
+       0
+      ],
+      "hNeck": [
+       0,
+       14,
+       0
+      ],
+      "hHead": [
+       0,
+       10,
+       0
+      ],
+      "chest": [
+       0,
+       -50,
+       -10
+      ],
+      "armR": [
+       0,
+       40,
+       20
+      ],
+      "armL": [
+       0,
+       30,
+       -20
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      0,
+      3,
+      -9
+     ]
+    },
+    {
+     "bones": {
+      "hHips": [
+       86,
+       2,
+       0
+      ],
+      "legFL": [
+       -14,
+       -16,
+       0
+      ],
+      "legBL": [
+       -14,
+       8,
+       0
+      ],
+      "legFR": [
+       14,
+       14,
+       0
+      ],
+      "legBR": [
+       14,
+       -6,
+       0
+      ],
+      "hNeck": [
+       0,
+       20,
+       6
+      ],
+      "hHead": [
+       0,
+       14,
+       0
+      ],
+      "chest": [
+       0,
+       -60,
+       -10
+      ],
+      "head": [
+       0,
+       -20,
+       10
+      ],
+      "armR": [
+       0,
+       60,
+       25
+      ],
+      "armL": [
+       0,
+       40,
+       -25
+      ],
+      "thighL": [
+       30,
+       -55,
+       0
+      ],
+      "thighR": [
+       -30,
+       -55,
+       0
+      ],
+      "shinL": [
+       0,
+       70,
+       0
+      ],
+      "shinR": [
+       0,
+       70,
+       0
+      ]
+     },
+     "root": [
+      0,
+      3,
+      -10
+     ]
+    }
+   ],
+   "fx": {
+    "0": [
+     "hit"
+    ],
+    "7": [
+     "dust:0"
+    ],
+    "8": [
+     "dust:1"
+    ]
+   }
+  }
+ }
+}

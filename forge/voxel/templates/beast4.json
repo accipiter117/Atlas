@@ -1013,5 +1013,17 @@
     ]
    }
   }
+ },
+ "follow": [
+  {
+   "bone": "tail",
+   "gain": 7,
+   "max": 40,
+   "lag": 0.5,
+   "hang": 0.3
+  }
+ ],
+ "moving": {
+  "walk": 1.4
  }
 }

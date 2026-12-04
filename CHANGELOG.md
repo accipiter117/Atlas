@@ -350,6 +350,13 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: secondary motion, richer parts, cavalry and the rendered Witcher roster (Dec 2026)
+- **Five shades per colour, all used**: in the rendered look, lit faces climb two steps up a colour's ramp and creases drop one, so metal glints and cloth folds read.
+- **Richer parts**: faces with eyes and brows, belts and pouches, cloaks and fur cloaks, helmet plumes and horse tack.
+- **Secondary motion**: cloaks, plumes and tails trail the body and swing as units move, set per template.
+- **Cavalry**: a new body for a rider on a horse, with its own horse coat colour and barding, caparisons and chanfrons.
+- **The whole Witcher campaign in the rendered look**, with the witchers, Redania's knight, Nilfgaard's officer and the Scoia'tael swordfighter now on horseback.
+
 ## Sprite Forge 3D: the rendered look, player colours, turrets and buildings (Dec 2026)
 - **A rendered look**, closer to the pre-rendered sprites of Age of Empires and Sudden Strike: voxels half the size, smooth shading from each shape's curve, darker creases, edges in each colour's own darker shade instead of a black outline, metal that glints, and shadows cast on the ground in the unit's own outline. Pick it per unit in Build; the classic look is unchanged.
 - **Player colours**: mark a colour to be painted in each player's own; the sheet gets a mask, the loader and game modules repaint it, and the workshop previews any colour.

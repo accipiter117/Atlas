@@ -9,7 +9,8 @@ import { h } from '../../ui/dom.js';
 const BONE_NAMES = { root: 'Whole body', pelvis: 'Hips', thighL: 'Left thigh', shinL: 'Left shin', thighR: 'Right thigh', shinR: 'Right shin', chest: 'Body', head: 'Head', arms: 'Arms and weapon', armR: 'Weapon arm', armL: 'Off arm',
   hips: 'Hindquarters', neck: 'Neck', tail: 'Tail', legFL: 'Left foreleg', legFL2: 'Left fore shin', legFR: 'Right foreleg', legFR2: 'Right fore shin', legBL: 'Left hind leg', legBL2: 'Left hind shin', legBR: 'Right hind leg', legBR2: 'Right hind shin',
   wingL: 'Left wing', wingL2: 'Left wing tip', wingR: 'Right wing', wingR2: 'Right wing tip', rider: 'Rider', riderArm: 'Rider\'s sword arm',
-  tail1: 'Tail fin', tail2: 'Tail', body: 'Body', waist: 'Waist', hull: 'Hull', mast: 'Mast', sail: 'Sail', oarsL: 'Left oars', oarsR: 'Right oars', treads: 'Tracks', turret: 'Turret', gun: 'Gun', base: 'Walls', roof: 'Roof', flag: 'Flag', rubble: 'Rubble', build: 'How far built' };
+  tail1: 'Tail fin', tail2: 'Tail', body: 'Body', waist: 'Waist', hull: 'Hull', mast: 'Mast', sail: 'Sail', oarsL: 'Left oars', oarsR: 'Right oars', treads: 'Tracks', turret: 'Turret', gun: 'Gun', base: 'Walls', roof: 'Roof', flag: 'Flag', rubble: 'Rubble', build: 'How far built', cape: 'Cloak (swings by itself)', plume: 'Plume (swings by itself)',
+  hHips: 'Horse hindquarters', hChest: 'Horse body', hNeck: 'Horse neck', hHead: 'Horse head', hTail: 'Horse tail (swings by itself)' };
 const TURNS = [['Lean forward or back', 1], ['Tip to the side', 0], ['Turn left or right', 2]];
 const SHIFTS = [['Move forward or back', 3], ['Move left or right', 4], ['Move up or down', 5]];
 const FX = [['flash', 'Muzzle flash'], ['smoke:0', 'Smoke (puff)'], ['smoke:1', 'Smoke (rising)'], ['smoke:2', 'Smoke (fading)'], ['dust:0', 'Dust'], ['dust:1', 'Dust (settling)'], ['hit', 'Hit flash'],

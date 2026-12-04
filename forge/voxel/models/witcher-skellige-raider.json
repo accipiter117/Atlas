@@ -17,5 +17,6 @@
   "weapon": "axe",
   "shield": "round-painted",
   "kit": "fur-mantle"
- }
+ },
+ "style": "rendered"
 }

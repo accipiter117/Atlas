@@ -19,5 +19,6 @@
   "metal": "#ece6dc",
   "leather": "#2a2228"
  },
- "mirror": true
+ "mirror": true,
+ "style": "rendered"
 }

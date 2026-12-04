@@ -20,5 +20,6 @@
   "leather": "#5a4632"
  },
  "size": "small",
- "mirror": true
+ "mirror": true,
+ "style": "rendered"
 }
