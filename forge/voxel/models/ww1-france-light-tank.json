@@ -18,5 +18,6 @@
   "leather": "#3a3630",
   "accent": "#9fb8c8"
  },
+ "layers": true,
  "mirror": true
 }

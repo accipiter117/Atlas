@@ -6,7 +6,7 @@ import { put } from './draw.js';
 import { partsFor } from '../core/parts.js';
 import { h } from '../../ui/dom.js';
 
-const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon', shield: 'Off hand', extra: 'Extra', wings: 'Wings', tail: 'Tail', rider: 'Rider', hull: 'Hull', rig: 'Mast and sail', oars: 'Oars', turret: 'Turret' };
+const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon', shield: 'Off hand', extra: 'Extra', wings: 'Wings', tail: 'Tail', rider: 'Rider', hull: 'Hull', rig: 'Mast and sail', oars: 'Oars', turret: 'Turret', walls: 'Walls', roof: 'Roof', rubble: 'Rubble' };
 const OPTIONAL = new Set(['kit', 'headgear', 'shield']); // the creature slots offer a 'none' part of their own // slots a soldier can go without
 // Thumbnails zoom in on the part they show: [scale, where the feet go in a 112-pixel square].
 const ZOOM = { shield: [3, 150], headgear: [4, 198], head: [4, 190], arms: [3, 165], weapon: [3, 165], kit: [3, 160], body: [3, 150], legs: [3, 112], boots: [4, 104] };
@@ -29,6 +29,11 @@ export function buildPanel() {
     colours.append(h('label', {}, h('span', {}, label), input));
   }
   const size = h('div.seg', {}, [['small', 'Small (0.75x)'], ['standard', 'Standard'], ['large', 'Large (1.5x)']].map(([v, label]) => h('button', { 'data-size': v, onclick: () => edit((m) => { if (v === 'standard') delete m.size; else m.size = v; }) }, label)));
+  const look = h('div.seg', { role: 'group', 'aria-label': 'Look' }, [['classic', 'Classic'], ['rendered', 'Rendered']].map(([v, label]) => h('button', { 'data-look': v, onclick: () => edit((m) => { if (v === 'classic') delete m.style; else m.style = v; }) }, label)));
+  const team = h('select', { 'aria-label': 'Player colour', onchange: (e) => edit((m) => { if (e.target.value) m.team = e.target.value; else delete m.team; }) },
+    [['', 'None'], ['clothA', 'Main colour'], ['clothB', 'Second colour'], ['accent', 'Accent']].map(([v, label]) => h('option', { value: v }, label)));
+  const tryTeam = h('input', { type: 'color', value: '#2a6ad0', 'aria-label': 'Try a player colour', oninput: (e) => { W.teamHex = e.target.value; emit('view'); } });
+  const tryOff = h('button.small', { onclick: () => { W.teamHex = ''; emit('view'); } }, 'Show its own colour');
   const mirror = h('input', { type: 'checkbox', onchange: (e) => edit((m) => { if (e.target.checked) m.mirror = true; else delete m.mirror; }) });
   const dirs = h('div.seg', {}, [8, 16].map((n) => h('button', { 'data-dirs': n, onclick: () => edit((m) => { if (n === 8) delete m.directions; else m.directions = n; }) }, `${n} directions`)));
   const el = h('section.panel.ws-build', {},
@@ -39,6 +44,11 @@ export function buildPanel() {
     h('h4', {}, 'Parts'), slots, grid, lock,
     h('h4', {}, 'Army colours'), armies, armyLock,
     h('h4', {}, 'Own colours'), h('p.hint', {}, 'Change any colour for this unit alone. Each one is shaded into five steps.'), colours, plain,
+    h('h4', {}, 'Player colour'), h('label.field.inline', {}, h('span', {}, 'Repainted per player'), team),
+    h('p.hint', {}, 'Games can paint this colour in each player\'s own, as Age of Empires does, so one sheet serves every side.'),
+    h('div.row.wrap', {}, h('label.field.inline', {}, h('span', {}, 'Try a player colour'), tryTeam), tryOff),
+    h('h4', {}, 'Look'), look,
+    h('p.hint', {}, 'Classic: crisp voxels with a dark outline. Rendered: finer voxels, smooth shading, darker creases and edges in each colour\'s own shade, like the pre-rendered sprites of Age of Empires.'),
     h('h4', {}, 'Size'), size,
     h('p.hint', {}, 'Small is the height of the side-view Forge soldiers; large draws him half as big again, for games that show units at game size.'),
     h('h4', {}, 'Directions'), dirs,
@@ -87,6 +97,9 @@ export function buildPanel() {
     plain.hidden = !m.colours;
     for (const b of dirs.children) b.classList.toggle('on', Number(b.dataset.dirs) === (m.directions || 8));
     mirror.checked = !!m.mirror;
+    if (document.activeElement !== team) team.value = m.team || '';
+    tryTeam.disabled = !m.team; tryOff.hidden = !W.teamHex;
+    for (const b of look.children) { const on = b.dataset.look === (m.style || 'classic'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   }
 
   function roll() {

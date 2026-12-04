@@ -34,14 +34,18 @@ const LIGHT = (() => { const v = [-0.5, -0.5, 0.72]; const l = Math.hypot(...v);
  */
 export function rampsOf(roles, { min = { skin: 2 } } = {}) {
   const out = {};
-  for (const [id, r] of Object.entries(roles)) [...r.letters].forEach((ch, i) => { out[ch] = { ramp: r.letters, i, min: min[id] || 0 }; });
+  for (const [id, r] of Object.entries(roles)) [...r.letters].forEach((ch, i) => { out[ch] = { ramp: r.letters, i, min: min[id] || 0, metal: id === 'metal' }; });
   return out;
 }
 
-function shade(ch, ramps, b, lift = 0) {
+function shade(ch, ramps, b, lift = 0, strong = false) {
   const r = ramps[ch];
   if (!r) return ch; // ink, effects and other fixed letters keep their colour
-  const step = lift || (b > 0.45 ? 1 : b > -0.15 ? 0 : b > -0.6 ? -1 : -2);
+  // Strong light (the rendered look): deeper shade on the side away from the light, and a glint
+  // where metal faces it squarely.
+  const step = lift || (strong
+    ? (b > 0.82 && r.metal ? 2 : b > 0.5 ? 1 : b > 0.05 ? 0 : b > -0.4 ? -1 : -2)
+    : (b > 0.45 ? 1 : b > -0.15 ? 0 : b > -0.6 ? -1 : -2));
   return r.ramp[Math.max(r.min, Math.min(r.ramp.length - 1, r.i + step))];
 }
 
@@ -54,7 +58,7 @@ function shade(ch, ramps, b, lift = 0) {
  * Returns { w, h, rows: [string], clipped }.
  */
 export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
-  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null, water = false, pitch = PITCH } = opts;
+  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null, water = false, sink = false, pitch = PITCH, edgeStyle = 'ink', castShadow = false } = opts;
   // The camera: tilted down by pitch degrees (30 for the isometric view), looking along +y.
   const SIN = Math.sin((pitch * Math.PI) / 180); const COS = Math.cos((pitch * Math.PI) / 180);
   const VIEW = [0, -COS, SIN]; // towards the camera
@@ -71,22 +75,34 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   // In water (sea monsters, boats) the surface is z = 0: voxels below it are hidden, and the
   // voxels that cross it leave foam where they break the surface.
   const foam = [];
+  const vs = 1 / (compiled.detail || 1); // finer voxels: each is 1/detail of a model unit
+  const casters = []; // voxel centres, for a shadow cast on the ground
+  // A building going up: a bone named 'build' (with no parts) sets how high the walls have risen.
+  // Moved down by d voxels, everything higher than 100 - d is hidden (at rest nothing is).
+  const builtTo = total.build ? 100 + total.build[11] : Infinity;
   for (const v of compiled.voxels) {
     const m = total[v.bone];
-    if (water) {
-      const c = st(apply(m, [v.x + 0.5, v.y + 0.5, v.z + 0.5]));
-      if (c[2] < 0) { if (c[2] > -1.2) foam.push(c); continue; }
+    if (castShadow) { const c = st(apply(m, [(v.x + 0.5) * vs, (v.y + 0.5) * vs, (v.z + 0.5) * vs])); if (c[2] > -0.5) casters.push(c); }
+    if (builtTo < Infinity && st(apply(m, [(v.x + 0.5) * vs, (v.y + 0.5) * vs, (v.z + 0.5) * vs]))[2] > builtTo) continue;
+    if (water || sink) {
+      // Below the surface: hidden (a sea creature, a building rising as it is built or sinking into ruin).
+      const c = st(apply(m, [(v.x + 0.5) * vs, (v.y + 0.5) * vs, (v.z + 0.5) * vs]));
+      if (c[2] < 0) { if (water && c[2] > -1.2) foam.push(c); continue; }
     }
     for (const fi of v.faces) {
       const f = FACES[fi];
       const n = turn(m, f.n);
       if (n[0] * VIEW[0] + n[1] * VIEW[1] + n[2] * VIEW[2] <= 1e-6) continue;
-      const corners = f.q.map(([a, b, c]) => st(apply(m, [v.x + a, v.y + b, v.z + c])));
+      const corners = f.q.map(([a, b, c]) => st(apply(m, [(v.x + a) * vs, (v.y + b) * vs, (v.z + c) * vs])));
       if (corners.every((c) => c[2] < -0.25)) continue; // below the ground (a body lying down)
       const pts = corners.map(px);
       const mid = corners.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4, s[2] + p[2] / 4], [0, 0, 0]);
       const near = -mid[1] * COS + mid[2] * SIN;
-      const ch = shade(v.c, ramps, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+      // Classic: lit by the cube face. Smooth: mostly by the shape's own normal, so round things shade round.
+      let b = n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2];
+      if (v.n) { const sn = turn(m, v.n); b = 0.7 * (sn[0] * LIGHT[0] + sn[1] * LIGHT[1] + sn[2] * LIGHT[2]) + 0.3 * b; }
+      let ch = shade(v.c, ramps, b, 0, !!v.n);
+      if (v.ao > 0.3) ch = shade(ch, ramps, 0, v.ao > 0.55 ? -2 : -1); // a crease: darker
       clipped += fillQuad(pts, near, ch, letters, depth, W, H);
     }
   }
@@ -110,20 +126,38 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   // Lines where a nearer part crosses a farther one (an arm across the body, the rifle).
   const solid = (x, y) => x >= 0 && y >= 0 && x < w && y < h && out[y * w + x] !== '.';
   const result = out.slice();
-  if (edges) {
+  // Edge styles: 'ink' (a dark outline, the Forge's look), 'self' (each edge a darker step of its
+  // own colour, as pre-rendered RTS sprites had) or 'none'.
+  const darker = (ch, k) => { const r = ramps[ch]; return r ? r.ramp[Math.max(0, r.i - k)] : outline; };
+  if (edges && edgeStyle !== 'none') {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       if (!solid(x, y)) continue;
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        if (solid(x + dx, y + dy) && od[(y + dy) * w + x + dx] - od[y * w + x] > edges) { result[y * w + x] = outline; break; }
+        if (solid(x + dx, y + dy) && od[(y + dy) * w + x + dx] - od[y * w + x] > edges) { result[y * w + x] = edgeStyle === 'self' ? darker(out[y * w + x], 1) : outline; break; }
       }
     }
   }
   // Outline round the figure, then the ground shadow underneath everything.
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     if (solid(x, y)) continue;
-    if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => solid(x + dx, y + dy))) result[y * w + x] = outline;
+    if (edgeStyle === 'none') continue;
+    const by = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([dx, dy]) => solid(x + dx, y + dy));
+    if (by) result[y * w + x] = edgeStyle === 'self' ? darker(out[(y + by[1]) * w + x + by[0]], 2) : outline;
   }
-  if (shadow) {
+  if (shadow && castShadow && casters.length) {
+    // A real shadow: every voxel dropped to the ground along the light (from the top left, high
+    // up), so the shadow has the unit's own outline. Heights over 14 count as 14, so a flyer's
+    // shadow stays under it.
+    const k = 0.45 / LIGHT[2];
+    const mark = new Uint8Array(w * h); const r = Math.max(0.5, vs * scale * 0.75);
+    for (const c of casters) {
+      const hgt = Math.min(Math.max(0, c[2]), 14);
+      const [sx, sy] = px([c[0] - LIGHT[0] * hgt * k, c[1] - LIGHT[1] * hgt * k, 0]);
+      const cx = sx / S; const cy = sy / S;
+      for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) if (x >= 0 && y >= 0 && x < w && y < h) mark[y * w + x] = 1;
+    }
+    for (let i = 0; i < w * h; i++) if (mark[i] && result[i] === '.') result[i] = 's';
+  } else if (shadow) {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const ex = (x + 0.5 - frame.ox) / shadow.rx; const ey = (y + 0.5 - frame.oy) / (pitch === PITCH ? shadow.ry : Math.max(0.8, shadow.ry * SIN * 2));
       if (ex * ex + ey * ey <= 1 && result[y * w + x] === '.') result[y * w + x] = 's';

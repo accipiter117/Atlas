@@ -13,6 +13,8 @@
 //     stored as 5, the way classic RTS games did it).
 //   anims[a].cols: for each frame, the column it is drawn from, so a held pose (the end of a
 //     death, a pause in a reload) is stored once: [0, 1, 2, 3, 3, 3].
+//   team: { role, letters, image }: player colours. image is a mask the size of the sheet, grey
+//     where the team colour shows (one grey per ramp step); recolour() paints a player's ramp there.
 
 export const DIR_NAMES_8 = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'];
 export const DIR_NAMES_16 = ['E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW', 'N', 'NNE', 'NE', 'ENE'];
@@ -59,3 +61,20 @@ export function frameAt(index, anim, ms) {
   const i = Math.floor(ms / a.ms);
   return a.loop ? i % a.length : Math.min(i, a.length - 1);
 }
+
+/** Five steps from dark to light round one colour (#rrggbb), for a player colour. */
+export function teamRamp(hex) {
+  const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255];
+  return [0.5, 0.72, 1, 1.3, 1.6].map((k) => c.map((v) => Math.round(k <= 1 ? v * k : v + (255 - v) * (k - 1) * 0.6)));
+}
+const GREY_STEP = (g) => Math.max(0, Math.min(4, Math.round((g - 40) / 50)));
+/**
+ * Paint a player colour into RGBA pixels (a sheet or a frame) where the team mask is set.
+ * pixels and mask: Uint8ClampedArray of the same size. Changes pixels in place.
+ */
+export function recolour(pixels, mask, hex) {
+  const ramp = teamRamp(hex);
+  for (let i = 0; i < mask.length; i += 4) { if (!mask[i + 3]) continue; const c = ramp[GREY_STEP(mask[i])]; pixels[i] = c[0]; pixels[i + 1] = c[1]; pixels[i + 2] = c[2]; }
+  return pixels;
+}
+

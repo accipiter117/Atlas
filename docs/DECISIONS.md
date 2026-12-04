@@ -1109,3 +1109,10 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Mirroring is per unit, not global.** Flipping the west half saves about 40 percent but swaps weapon hands and the side the light comes from. That is fine for creatures, boats and vehicles, and a judgement call for soldiers, so the unit (or the export) decides.
 - **Shared frames are always on.** They cost nothing to read. They saved only about 2 percent, because few frames repeat exactly; most held poses still differ by a flicker or a puff of smoke.
 
+## Sprite Forge 3D: the rendered look, player colours, turrets and buildings (Dec 2026)
+- **The rendered look is a style, not a replacement.** Every unit keeps the classic look until it is switched, so the existing armies and their committed sheets are untouched until Matthew chooses.
+- **Smooth shading comes from the shapes, not the cubes.** Each voxel's normal is worked out from the filled cells round it, so a helmet shades as a dome; 70 percent of the light comes from that and 30 from the cube face, which keeps the pixel-art crispness.
+- **Player colours as a mask, not a palette swap.** PNGs lose their palette once drawn on a canvas, so the sheet carries a grey mask (one grey per ramp step) and the game paints a ramp of the player's colour into it.
+- **Turrets as layers with pivots.** The hull and turret are separate sheets; for each facing the index says where the turret's pivot lands, so 8 by 8 combinations cost 8 plus 8 frames.
+- **Buildings rise by hiding, not by moving.** A parts-free build bone sets the height above which voxels are hidden, so walls go up course by course; rubble waits below the ground and rises as the walls sink.
+

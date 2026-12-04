@@ -61,10 +61,11 @@ function rawCells(shape) {
  * each voxel lists the faces that touch empty space (the only ones that can ever be seen),
  * as indexes into FACES.
  */
-export function compile(model) {
+export function compile(model, { detail = 1, smooth = false, ao = false } = {}) {
   const grid = new Map();
   for (const part of model.parts) {
-    for (const shape of part.shapes) {
+    for (const raw of part.shapes) {
+      const shape = detail === 1 ? raw : finer(raw, detail);
       if (shape.cut) { for (const [x, y, z] of cells({ ...shape.cut, clip: shape.cut.clip || shape.clip })) grid.delete(key(x, y, z)); continue; }
       for (const [x, y, z] of cells(shape)) grid.set(key(x, y, z), { x, y, z, c: shape.c, bone: part.bone });
     }
@@ -79,7 +80,45 @@ export function compile(model) {
       if (!n || n.bone !== v.bone) v.faces.push(i);
     });
   }
-  return { voxels: voxels.filter((v) => v.faces.length), count: voxels.length };
+  const shown = voxels.filter((v) => v.faces.length);
+  // Smooth shading: a normal for each voxel from the shape round it (pointing away from its
+  // filled neighbours), and how hemmed in it is (ambient occlusion: creases come out darker).
+  if (smooth || ao) {
+    const R = 2 * detail; const filled = (x, y, z, bone) => { const n = grid.get(key(x, y, z)); return n && n.bone === bone; };
+    for (const v of shown) {
+      let nx = 0; let ny = 0; let nz = 0; const near = [];
+      for (let dx = -R; dx <= R; dx++) for (let dy = -R; dy <= R; dy++) for (let dz = -R; dz <= R; dz++) {
+        if (!dx && !dy && !dz) continue; const d2 = dx * dx + dy * dy + dz * dz; if (d2 > R * R + 1) continue;
+        const f = filled(v.x + dx, v.y + dy, v.z + dz, v.bone);
+        if (!f) { nx += dx; ny += dy; nz += dz; } else near.push([dx, dy, dz]);
+      }
+      const l = Math.hypot(nx, ny, nz);
+      if (smooth && l > 0) v.n = [nx / l, ny / l, nz / l];
+      if (ao && l > 0) {
+        // Of the cells in the open half above the surface, how many are filled.
+        const n = [nx / l, ny / l, nz / l]; let open = 0; let shut = 0;
+        for (let dx = -R; dx <= R; dx++) for (let dy = -R; dy <= R; dy++) for (let dz = -R; dz <= R; dz++) {
+          const dot = dx * n[0] + dy * n[1] + dz * n[2]; if (dot <= 0.5 || dx * dx + dy * dy + dz * dz > R * R + 1) continue;
+          if (filled(v.x + dx, v.y + dy, v.z + dz, v.bone)) shut++; else open++;
+        }
+        v.ao = shut / Math.max(1, open + shut);
+      }
+    }
+  }
+  return { voxels: shown, count: voxels.length, detail };
+}
+
+/** A shape in finer voxels: every coordinate and size times `d` (each old voxel becomes d x d x d). */
+function finer(shape, d) {
+  const out = { ...shape };
+  const span = (a, b) => [Math.min(a, b) * d, Math.max(a, b) * d + d - 1];
+  if (shape.box) { const [x0, y0, z0, x1, y1, z1] = shape.box; const [a, b] = span(x0, x1); const [c, e] = span(y0, y1); const [f, g] = span(z0, z1); out.box = [a, c, f, b, e, g]; }
+  if (shape.ell) out.ell = shape.ell.map((v) => v * d);
+  if (shape.rod) { out.rod = shape.rod.map((v) => v * d); out.r = (shape.r ?? 0.6) * d; }
+  if (shape.at) { const [x, y, z] = shape.at.map(Math.floor); out.box = [x * d, y * d, z * d, x * d + d - 1, y * d + d - 1, z * d + d - 1]; delete out.at; }
+  if (shape.cut) out.cut = finer(shape.cut, d);
+  if (shape.clip) out.clip = Object.fromEntries(Object.entries(shape.clip).map(([k, [lo, hi]]) => [k, [lo * d, hi * d + d - 1]]));
+  return out;
 }
 
 // The six faces of a unit cube: outward normal and four corners (in order round the face).

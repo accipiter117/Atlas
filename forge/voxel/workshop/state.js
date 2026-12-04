@@ -15,7 +15,7 @@ const getJSON = async (path) => { const r = await fetch(new URL(path, base)); if
 export const W = {
   templates: {}, libraries: {}, packs: {}, armies: [], builtIn: {},
   units: {}, unitId: null,
-  tab: 'build', dir: 1, anim: 'idle', frame: 0, playing: true, key: 0, bone: 'arms', slot: 'headgear', shape: 0, highlight: true, onion: false, clip: null, newBone: null, side: false,
+  tab: 'build', dir: 1, anim: 'idle', frame: 0, playing: true, key: 0, bone: 'arms', slot: 'headgear', shape: 0, highlight: true, onion: false, clip: null, newBone: null, side: false, teamHex: '',
   locks: new Set(), undo: [], redo: [], savedAt: null,
 };
 

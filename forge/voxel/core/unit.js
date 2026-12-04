@@ -8,7 +8,7 @@
 // wider frame than standing). Nothing here touches the page, so the tests run it in Node.
 
 import { compile } from './shapes.js';
-import { timelineFrames } from './skeleton.js';
+import { timelineFrames, rotZ, apply } from './skeleton.js';
 import { renderFrame, rampsOf, DIRECTIONS, SIDE_PITCH } from './render.js';
 import { resolve } from './parts.js';
 import { dirNames, frameRect, directionFor, frameAt, mirrorPlan } from './sheet.js';
@@ -42,6 +42,9 @@ export function prepare(model, template, pack, library = null) {
   if (model.template !== template.id) throw new Error(`${model.id} needs the ${model.template} template`);
   const { parts, anchors } = resolve(model, library);
   if (model.colours) pack = ownColours(model.colours, pack);
+  // The look: 'classic' (cube-lit voxels with an ink outline) or 'rendered' (finer voxels, smooth
+  // shading, darker creases and edges in each colour's own darker step, like pre-rendered RTS sprites).
+  const style = styleOf(model.style || template.style);
   const k = SIZES[model.size] || 1;
   // A stretched body (taller or broader) gets a frame grown to match, so nothing is cut off.
   const stretch = model.stretch || null;
@@ -50,7 +53,10 @@ export function prepare(model, template, pack, library = null) {
   const frames = Object.fromEntries(Object.entries({ ...(template.frames || {}), ...(model.frames || {}) }).map(([a, f]) => [a, grow(f, kf)]));
   return {
     id: model.id, name: model.name, model, template,
-    compiled: compile({ parts }),
+    compiled: compiledOf(parts, style),
+    edgeStyle: style.edges,
+    castShadow: !!style.cast,
+    team: model.team || null,
     anchors: { ...(template.anchors || {}), ...anchors, ...(model.anchors || {}) },
     skeleton: template.skeleton,
     ramps: rampsOf(pack.roles),
@@ -60,6 +66,7 @@ export function prepare(model, template, pack, library = null) {
     scale: (model.scale || template.scale || 1) * k,
     shadow: template.shadow === false ? false : { rx: (template.shadow?.rx || 8) * k * (stretch ? stretch[0] : 1), ry: (template.shadow?.ry || 3) * k * (stretch ? stretch[1] : 1) },
     water: !!(model.water ?? template.water),
+    sink: !!template.sink,
     stretch,
     aura: model.aura || template.aura || [],
     directions: model.directions || template.directions || DIRECTIONS,
@@ -78,6 +85,38 @@ export function sideView(u) {
   return { ...u, pitch: SIDE_PITCH, directions: 1, frame: tall(u.frame), frames: Object.fromEntries(Object.entries(u.frames).map(([a, f]) => [a, tall(f)])) };
 }
 
+// Compiling is the slow part of the rendered look (smooth normals), and posing never changes it,
+// so the same parts in the same style compile once.
+const compiledCache = new Map();
+function compiledOf(parts, style) {
+  const key = JSON.stringify([parts, style]);
+  let c = compiledCache.get(key);
+  if (!c) { if (compiledCache.size > 40) compiledCache.delete(compiledCache.keys().next().value); c = compile({ parts }, style); compiledCache.set(key, c); }
+  return c;
+}
+
+/**
+ * A unit split in two layers, when its template names one (a tank's turret): the base without
+ * those bones' parts, the layer with only them, and for each facing where the layer's pivot
+ * (its bone's joint, on the ground) lands on screen, in pixels from the feet. A game draws the
+ * base facing one way and the layer facing another: layer frame at feet + pivot[base] - pivot[layer].
+ * Returns null for units without a split.
+ */
+export function layersOf(u) {
+  const split = u.template.split; if (!split) return null;
+  const bones = new Set(split.bones);
+  const pick = (keep) => ({ ...u.compiled, voxels: u.compiled.voxels.filter((v) => bones.has(v.bone) === keep) });
+  const joint = u.skeleton.bones.find((b) => b.id === split.pivot).joint;
+  const n = u.directions; const k = u.scale; const sx = u.stretch ? u.stretch[0] : 1; const sy = u.stretch ? u.stretch[1] : 1;
+  const SIN = Math.sin(((u.pitch || 30) * Math.PI) / 180);
+  const pivots = Array.from({ length: n }, (_, d) => { const P = apply(rotZ(-d * (360 / n)), [joint[0], joint[1], 0]); return [Math.round(P[0] * sx * k * 100) / 100 || 0, Math.round(-P[1] * sy * SIN * k * 100) / 100 || 0]; });
+  return { name: split.name, base: { ...u, compiled: pick(false) }, layer: { ...u, id: `${u.id}-${split.name}`, compiled: pick(true), shadow: false, castShadow: false }, pivots };
+}
+
+/** Named looks, or a custom { detail, smooth, ao, edges }. */
+export const STYLES = { classic: { detail: 1, smooth: false, ao: false, edges: 'ink' }, rendered: { detail: 2, smooth: true, ao: true, edges: 'self', cast: true } };
+export const styleOf = (s) => (typeof s === 'string' ? STYLES[s] || STYLES.classic : { ...STYLES.classic, ...(s || {}) });
+
 /** The frame box for one animation: its own if the template gives one, else the unit's. */
 export const frameOf = (u, anim) => u.frames[anim] || u.frame;
 
@@ -85,7 +124,7 @@ export const frameOf = (u, anim) => u.frames[anim] || u.frame;
 export function renderOne(u, anim, dir, i, timeline = u.timelines[anim]) {
   const poses = timelineFrames(timeline);
   const n = Math.min(i, poses.length - 1);
-  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch });
+  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink });
 }
 /** Effects that run through every frame (a brazier's flame, a frost glow), flickering by frame. */
 const withAura = (u, pose, i) => (u.aura.length ? { ...pose, fx: [...(pose.fx || []), ...u.aura.map((a) => `${a}:${i % 3}`)] } : pose);
@@ -95,7 +134,7 @@ export function renderUnit(u, { dirs = u.directions, anims = Object.keys(u.timel
   const out = {};
   for (const a of anims) {
     const poses = timelineFrames(u.timelines[a]);
-    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch })));
+    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink })));
   }
   return out;
 }
@@ -134,10 +173,26 @@ export function sheetOf(u, rendered, { share = true, mirror = !!u.model?.mirror 
     if (unique.length < cols.length) index.anims[a].cols = cols;
     for (const d of keep) for (let y = 0; y < h; y++) rows.push(unique.map((i) => rendered[a][d][i].rows[y]).join('').padEnd(width, '.'));
   }
-  if (plan || anims.some((a) => index.anims[a].cols)) index.format = SHEET_FORMAT_3;
+  if (u.team) index.team = { role: u.team, letters: ROLE_LETTERS[u.team] };
+  // What the animations mean on a body that is not a soldier (a building's walk is going up).
+  if (u.template.animNames) index.animNames = u.template.animNames;
+  if (plan || u.team || anims.some((a) => index.anims[a].cols)) index.format = SHEET_FORMAT_3;
   index.size = { w: width, h: rows.length };
   return { rows, index };
 }
+
+/**
+ * The player-colour mask of a sheet (rows from sheetOf): where the unit's team role shows, a grey
+ * for its step on the ramp (darkest to lightest: 40, 90, 140, 190, 240), clear everywhere else. A
+ * game recolours those pixels with a ramp of each player's colour (see TEAM_GREYS, teamRamp).
+ */
+export function teamMask(rows, role) {
+  const letters = ROLE_LETTERS[role]; const h = rows.length; const w = rows[0].length;
+  const out = new Uint8ClampedArray(w * h * 4);
+  rows.forEach((r, y) => { for (let x = 0; x < w; x++) { const k = letters.indexOf(r[x]); if (k < 0) continue; const g = TEAM_GREYS[k]; out.set([g, g, g, 255], (y * w + x) * 4); } });
+  return { w, h, data: out };
+}
+export const TEAM_GREYS = [40, 90, 140, 190, 240];
 
 /** Turn letter rows into RGBA bytes with the pack palette (soft colours keep their alpha). */
 export function toRGBA(rows, palette) {

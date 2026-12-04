@@ -52,7 +52,7 @@ test('Sprite Forge 3D gallery: units load from their sheets, march and fire', as
   const press = (loc) => (info.project.use.hasTouch ? loc.tap() : loc.click());
   await page.goto('/forge/voxel/gallery.html');
   await expect(page).toHaveTitle('Sprite Forge 3D gallery');
-  await expect(page.locator('.vx-card')).toHaveCount(9);
+  await expect(page.locator('.vx-card')).toHaveCount(10);
   await press(page.getByRole('button', { name: 'French poilu', exact: true }));
   const field = page.locator('.vx-field');
   const box = await field.boundingBox();
@@ -154,10 +154,10 @@ test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work a
   await press(page.getByRole('button', { name: 'Copy', exact: true }));
   await page.locator('dialog input').fill('Trench raider');
   await press(page.locator('dialog').getByRole('button', { name: 'OK' }));
-  await expect(page.locator('.ws-units .unit')).toHaveCount(58);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(59);
   await page.waitForTimeout(500);
   await page.reload();
-  await expect(page.locator('.ws-units .unit')).toHaveCount(58);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(59);
   await expect(page.locator('.ws-title')).toHaveText('Trench raider');
   await big(page.locator('.ws-right button:visible'));
   await page.screenshot({ path: `test-results/forge-voxel-workshop-${info.project.name}.png` });
@@ -178,6 +178,11 @@ test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work a
   await expect(page.locator('.ws-title')).toHaveText('Storm harpy');
   await page.getByLabel('Main colour').fill('#3060a0');
   await page.getByLabel('Mirror the west half in the sheet').check();
+  await page.getByLabel('Player colour', { exact: true }).selectOption('clothA');
+  await page.getByLabel('Try a player colour').fill('#c03030');
+  await expect(page.getByRole('button', { name: 'Show its own colour' })).toBeVisible();
+  await press(page.locator('[data-look="rendered"]'));
+  await expect(page.locator('[data-look="rendered"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByLabel('Mirror the west half in the sheet')).toBeChecked();
   await expect(page.getByRole('button', { name: 'Use the army\'s colours' })).toBeVisible();
   await press(page.getByRole('tab', { name: 'Shapes' }));

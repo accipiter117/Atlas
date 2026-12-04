@@ -7,7 +7,7 @@ import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pngOf } from './png.mjs';
-import { prepare, renderUnit, sheetOf, toRGBA, frameOf } from '../../forge/voxel/core/unit.js';
+import { prepare, renderUnit, sheetOf, toRGBA, frameOf, teamMask, layersOf } from '../../forge/voxel/core/unit.js';
 import { projectFromPack, mergePack } from '../../forge/core/presets.js';
 import { composeGrid, colourGrid, framesOf, frameSize } from '../../forge/core/engine.js';
 
@@ -40,7 +40,21 @@ for (const file of (await readdir(join(repo, 'forge/voxel/models'))).filter((f) 
   const rendered = renderUnit(u);
   const { rows, index } = sheetOf(u, rendered);
   index.image = `${model.id}.png`;
+  // A unit split in layers (a tank's turret), if it asks: the base and the layer as sheets of
+  // their own, so a game can turn the turret separately.
+  const split = model.layers ? layersOf(u) : null;
+  if (split) {
+    for (const [part, lu] of [['base', split.base], [split.name, split.layer]]) {
+      const r = sheetOf(lu, renderUnit(lu)); const id = `${model.id}-${part}`;
+      r.index.unit = id; r.index.image = `${id}.png`;
+      await writeFile(join(repo, `forge/voxel/sheets/${id}.png`), pngOf(toRGBA(r.rows, u.palette)));
+      await writeFile(join(repo, `forge/voxel/sheets/${id}.json`), `${JSON.stringify(r.index, null, 2)}\n`);
+    }
+    index.split = { name: split.name, base: `${model.id}-base`, layer: `${model.id}-${split.name}`, pivots: split.pivots };
+  }
   await writeFile(join(repo, `forge/voxel/sheets/${model.id}.png`), pngOf(toRGBA(rows, u.palette)));
+  // Player colours: a mask beside the sheet, grey where the team colour shows.
+  if (index.team) { index.team.image = `${model.id}-team.png`; await writeFile(join(repo, `forge/voxel/sheets/${index.team.image}`), pngOf(teamMask(rows, index.team.role))); }
   await writeFile(join(repo, `forge/voxel/sheets/${model.id}.json`), `${JSON.stringify(index, null, 2)}\n`);
   list.push({ id: model.id, name: model.name, template: model.template, pack: model.pack, anims: Object.keys(index.anims), directions: index.directions.length });
   const clipped = Object.values(rendered).flat(2).reduce((t, f) => t + f.clipped, 0);

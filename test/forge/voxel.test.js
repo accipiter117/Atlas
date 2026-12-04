@@ -70,10 +70,10 @@ const WITCHER = {
   skellige: ['berserker', 'jarl-berserk', 'jarl-plunder', 'jarl-sea', 'longship', 'raider', 'shieldmaiden'], witchers: ['elder', 'veteran', 'young'],
 };
 // Soldiers on the man-at-arms; beasts, flyers, sea creatures and boats on templates of their own.
-const TEMPLATE_OF = { 'light-tank': 'vehicle', hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat' };
+const TEMPLATE_OF = { 'light-tank': 'vehicle', farmhouse: 'building', hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat' };
 test('the units: the Over the Top roster and the Witcher campaign armies, monsters and boats, each from its template\'s parts library', async () => {
   assert.deepEqual(MODELS, [...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
-    'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-light-tank', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
+    'ww1-france-farmhouse', 'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-light-tank', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
   for (const id of MODELS) {
     const m = await json(`forge/voxel/models/${id}.json`);
     assert.equal(m.template, TEMPLATE_OF[id.split('-').slice(2).join('-')] || (id.startsWith('ww1') ? 'trench-soldier' : 'man-at-arms'), id);
@@ -151,14 +151,15 @@ for (const id of MODELS) {
     assert.ok(sameImage(got, want), 'run node tools/gen/forge-voxel.mjs to rebuild the sheets');
     assert.equal(committed[25], 3, 'an indexed PNG');
     const committedIndex = await json(`forge/voxel/sheets/${id}.json`);
-    assert.deepEqual({ ...index, image: committedIndex.image }, committedIndex);
+    // The generator adds the image names, and a split unit's layer sheets and pivots.
+    assert.deepEqual({ ...index, image: committedIndex.image, ...(committedIndex.split ? { split: committedIndex.split } : {}) }, committedIndex);
   });
 
   test(`${id}: every frame stays inside its box and uses only palette colours`, async () => {
     const { u, frames } = await framesOf(id);
     const letters = new Set(['.', ...Object.keys(u.palette)]);
     // Every unit has the five; WW1 soldiers also run, charge, reload, go prone and crawl; sea creatures rise out of the water and dive back under.
-    assert.deepEqual(Object.keys(frames).slice(0, 5), id.startsWith('ww1') ? ['idle', 'walk', 'shoot', 'hurt', 'death'] : ['idle', 'walk', 'attack', 'hurt', 'death']);
+    assert.deepEqual(Object.keys(frames).slice(0, 5), ['trench-soldier', 'vehicle'].includes(u.template.id) ? ['idle', 'walk', 'shoot', 'hurt', 'death'] : ['idle', 'walk', 'attack', 'hurt', 'death']);
     const EXTRAS = { 'trench-soldier': ['run', 'charge', 'reload', 'prone', 'crawl'], sea: ['rise', 'dive'], serpent: ['rise', 'dive'] };
     assert.deepEqual(Object.keys(frames).slice(5), EXTRAS[u.template.id] || []);
     for (const [anim, dirs] of Object.entries(frames)) {
@@ -203,7 +204,7 @@ for (const id of MODELS) {
     if (u.water) { for (const d of [0, 4]) assert.ok(body(frames.death[d].at(-1)) < body(frames.idle[d][0]) * 0.25, `${DIR_NAMES[d]}: sunk`); return; }
     // Beasts on four legs and flyers lie with legs or wings in the air: lower than they stood, and on the ground.
     const span = (f) => { const ys = f.rows.map((r, y) => (/[^.s]/.test(r) ? y : -1)).filter((y) => y >= 0); return [Math.min(...ys), Math.max(...ys)]; };
-    if (['beast4', 'flyer', 'vehicle'].includes(u.template.id)) {
+    if (['beast4', 'flyer', 'vehicle', 'building'].includes(u.template.id)) {
       for (const d of [0, 4]) { const [top, bottom] = span(frames.death[d].at(-1)); const [t0] = span(frames.idle[d][0]); assert.ok(top > t0 + 4, `${DIR_NAMES[d]}: down`); assert.ok(bottom <= frameOf(u, 'death').oy + 16, 'on the ground (a wing or leg may lie nearer)'); }
       return;
     }
@@ -312,7 +313,7 @@ test('a unit can carry its own copy of a part, and mirroring twice changes nothi
 });
 
 test('every part in each library fits in the frame on a soldier, in every army that lends its colours', async () => {
-  for (const [t, id] of [['trench-soldier', 'ww1-germany-rifleman'], ['man-at-arms', 'witcher-redania-infantry'], ['beast', 'witcher-monsters-ghoul'], ['flyer', 'witcher-monsters-fleder'], ['beast4', 'witcher-monsters-griffin'], ['sea', 'witcher-monsters-siren'], ['serpent', 'witcher-monsters-serpent'], ['boat', 'witcher-skellige-longship'], ['vehicle', 'ww1-france-light-tank']]) {
+  for (const [t, id] of [['trench-soldier', 'ww1-germany-rifleman'], ['man-at-arms', 'witcher-redania-infantry'], ['beast', 'witcher-monsters-ghoul'], ['flyer', 'witcher-monsters-fleder'], ['beast4', 'witcher-monsters-griffin'], ['sea', 'witcher-monsters-siren'], ['serpent', 'witcher-monsters-serpent'], ['boat', 'witcher-skellige-longship'], ['vehicle', 'ww1-france-light-tank'], ['building', 'ww1-france-farmhouse']]) {
     const base = await json(`forge/voxel/models/${id}.json`);
     for (const p of partList(libraries[t])) {
       const u = await unit(id, { parts: { ...base.parts, [p.slot]: p.id } });
@@ -434,4 +435,77 @@ test('smaller sheets: held poses are stored once, and the west half can be mirro
   unitFrom(m.index, 'IMG').draw(ctx, 'walk', 'W', 2, 100, 200, 2);
   assert.deepEqual(calls[1], ['translate', 100 + e.ox * 2, 200 - e.oy * 2]);
   assert.deepEqual(calls[2], ['scale', -1, 1]);
+});
+
+test('the rendered look: finer voxels, smooth normals, darker creases, edges in each colour\'s own shade', async () => {
+  const classic = await unit('witcher-redania-knight'); const rendered = await unit('witcher-redania-knight', { style: 'rendered' });
+  assert.equal(rendered.compiled.detail, 2);
+  assert.ok(rendered.compiled.count > classic.compiled.count * 6, 'each voxel becomes eight');
+  assert.ok(rendered.compiled.voxels.every((v) => !v.n || Math.abs(Math.hypot(...v.n) - 1) < 1e-9));
+  assert.ok(rendered.compiled.voxels.some((v) => v.ao > 0.3), 'some creases');
+  const a = renderOne(classic, 'idle', 1, 0); const b = renderOne(rendered, 'idle', 1, 0);
+  const inks = (f) => (f.rows.join('').match(/K/g) || []).length;
+  assert.ok(inks(b) < inks(a) / 4, `the ink outline gives way to darker shades (${inks(a)} to ${inks(b)})`);
+  // The figure stays the same size and stands on the same spot.
+  const box = (f) => { const ys = f.rows.map((r, y) => (/[^.s]/.test(r) ? y : -1)).filter((y) => y >= 0); return [Math.min(...ys), Math.max(...ys)]; };
+  const [t0, b0] = box(a); const [t1, b1] = box(b);
+  assert.ok(Math.abs(t0 - t1) <= 2 && Math.abs(b0 - b1) <= 2, `${t0}-${b0} against ${t1}-${b1}`);
+  // A custom look: no edges at all (the only ink left is painted on, like the helm's eye slit).
+  const bare = await unit('witcher-redania-knight', { style: { detail: 1, smooth: true, edges: 'none' } });
+  assert.ok(inks(renderOne(bare, 'idle', 1, 0)) < inks(a) / 10);
+});
+
+test('player colours: a mask where the team colour shows, repainted in any player\'s ramp', async () => {
+  const { teamMask, TEAM_GREYS } = await import('../../forge/voxel/core/unit.js');
+  const { recolour, teamRamp } = await import('../../forge/voxel/core/sheet.js');
+  const u = await unit('witcher-redania-infantry', { team: 'clothA' });
+  const frames = renderUnit(u, { anims: ['idle'] }); const { rows, index } = sheetOf(u, frames);
+  assert.deepEqual(index.team, { role: 'clothA', letters: '56789' });
+  assert.equal(index.format, 'sprite-forge-voxel-sheet/3');
+  const mask = teamMask(rows, 'clothA'); const base = toRGBA(rows, u.palette);
+  let painted = 0;
+  rows.forEach((r, y) => [...r].forEach((ch, x) => { const k = '56789'.indexOf(ch); const i = (y * mask.w + x) * 4; if (k >= 0) { painted++; assert.equal(mask.data[i], TEAM_GREYS[k]); } else assert.equal(mask.data[i + 3], 0); }));
+  assert.ok(painted > 100, 'the red tabard is team coloured');
+  const blue = recolour(Uint8ClampedArray.from(base.data), mask.data, '#2050c0');
+  const ramp = teamRamp('#2050c0');
+  for (let i = 0; i < blue.length; i += 4) {
+    if (!mask.data[i + 3]) assert.equal(blue[i], base.data[i]);
+    else assert.ok(ramp.some((c) => c[0] === blue[i] && c[1] === blue[i + 1] && c[2] === blue[i + 2]));
+  }
+  assert.ok(ramp.every((c, k) => !k || c[2] >= ramp[k - 1][2]), 'dark to light');
+});
+
+test('layers: a tank\'s hull and turret as two sheets, the turret drawn on its pivot facing its own way', async () => {
+  const { layersOf } = await import('../../forge/voxel/core/unit.js');
+  const { layered } = await import('../../forge/voxel/loader.js');
+  const u = await unit('ww1-france-light-tank'); const split = layersOf(u);
+  assert.equal(split.name, 'turret');
+  assert.ok(split.base.compiled.voxels.every((v) => !['turret', 'gun'].includes(v.bone)));
+  assert.ok(split.layer.compiled.voxels.length > 0 && split.layer.compiled.voxels.every((v) => ['turret', 'gun'].includes(v.bone)));
+  assert.equal(split.base.compiled.voxels.length + split.layer.compiled.voxels.length, u.compiled.voxels.length);
+  assert.deepEqual(split.pivots[0], [2, 0], 'the turret sits 2 voxels ahead of the middle, facing east');
+  // Hull and turret together, both facing the same way, make the whole tank's picture.
+  const whole = renderOne(u, 'idle', 1, 0).rows; const hull = renderOne(split.base, 'idle', 1, 0).rows; const top = renderOne(split.layer, 'idle', 1, 0).rows;
+  const solid = (r) => r.join('').replace(/[.s]/g, '').length;
+  assert.ok(solid(hull) < solid(whole) && solid(top) < solid(whole) && solid(hull) + solid(top) >= solid(whole));
+  // The committed index points to both sheets.
+  const index = await json('forge/voxel/sheets/ww1-france-light-tank.json');
+  assert.equal(index.split.base, 'ww1-france-light-tank-base');
+  // Drawing: hull facing east, turret facing south; the turret moves by the difference of pivots.
+  const calls = []; const fake = (name) => ({ draw: (...a) => calls.push([name, ...a.slice(1)]) });
+  layered(index.split, fake('base'), fake('layer')).draw({}, 'idle', 0, 2, 0, 100, 200, 2);
+  assert.deepEqual(calls[0], ['base', 'idle', 0, 0, 100, 200, 2]);
+  assert.deepEqual(calls[1], ['layer', 'idle', 2, 0, 100 + (2 - 0) * 2, 200 + (0 - 1) * 2, 2]);
+});
+
+test('buildings: built course by course, and collapsing into a heap of rubble', async () => {
+  const u = await unit('ww1-france-farmhouse'); const f = renderUnit(u, { anims: ['walk', 'death', 'idle'] });
+  const solid = (fr) => fr.rows.join('').replace(/[.sS]/g, '').length;
+  const top = (fr) => fr.rows.findIndex((r) => /[^.sS]/.test(r));
+  const build = f.walk[1];
+  assert.ok(solid(build[0]) < solid(build[9]) * 0.05, 'nothing built at first');
+  for (let i = 1; i < build.length; i++) assert.ok(solid(build[i]) >= solid(build[i - 1]) - 4, `frame ${i} has no less than the one before`);
+  assert.ok(Math.abs(solid(build.at(-1)) - solid(f.idle[1][0])) < 30, 'finished, it looks as it stands (but for chimney smoke)');
+  const end = f.death[1].at(-1);
+  assert.ok(solid(end) > 40 && top(end) > top(f.idle[1][0]) + 12, 'a low heap of rubble is left');
 });

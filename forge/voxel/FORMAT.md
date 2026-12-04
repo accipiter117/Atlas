@@ -115,6 +115,7 @@ The trench soldier has idle, walk, shoot, hurt and death.
 | `sea` | a siren rising from the waves | a fish tail (`tail1`, `tail2`, `body`), `waist`, `chest`, head, arms and fin-wings | idle, walk (swimming), attack, hurt, death (sinks), rise, dive |
 | `serpent` | a sea serpent | ten body segments `s0` to `s9` and a head | idle, walk, attack, hurt, death, rise, dive |
 | `vehicle` | tanks and lorries | `hull`, `treads` (the track links or wheel spokes, stepped back and forth while driving), `turret`, `gun` | idle (turret scanning), walk (driving, dust), shoot (recoil, flash, smoke), hurt, death (turret thrown, the wreck burns) |
+| `building` | houses, farms, bunkers | `base` (walls), `roof`, `flag`, `rubble` (below ground until it falls), `build` (no parts: how far it is built) | idle (chimney smoke), walk is **Build** (course by course), attack is **Burning**, hurt, death (collapses into rubble) |
 | `boat` | barges and longships | `hull`, `mast`, `sail`, `oarsL`, `oarsR` | idle (riding the swell), walk (rowing), attack (a surge), hurt, death (sinks) |
 
 The man-at-arms has a taller frame (60 by 64) so a sword raised overhead fits, and its attack is a sword cut; units may replace it with their own (a spear thrust, a crossbow shot). Its parts library adds a `shield` slot after the weapon.
@@ -164,6 +165,9 @@ A unit may also give:
 - `stretch`: `[sx, sy, sz]`, the whole figure scaled along its own axes after posing: `[1.16, 1.16, 0.76]` makes a dwarf short and broad, `[1.12, 1.12, 1.1]` a big jarl. Frames and the shadow grow to fit;
 - `aura`: `["fire"]` or `["frost"]`, flames or ice glints that flicker on every frame of every animation, at the part's `flame` or `frost` anchor (or the weapon tip);
 - `anchors`: anchors of its own, `{ name: { bone, at } }`, beside the parts' anchors;
+- `style`: the look, `"classic"` (cube-lit voxels, ink outline, round shadow) or `"rendered"` (voxels half the size, smooth shading from each shape's own curve, darker creases, edges in each colour's own darker shade instead of ink, metal that glints, and a shadow cast in the unit's own outline), or your own mix: `{ "detail": 2, "smooth": true, "ao": true, "edges": "self", "cast": true }` (`edges` is `ink`, `self` or `none`);
+- `team`: a role (`"clothA"`, `"clothB"` or `"accent"`) that games paint in each player's colour; the sheet gets a mask beside it (`<unit>-team.png`) and `team` in its index;
+- `layers: true`: on a template with a `split` (the vehicle's turret), also write the base and the layer as sheets of their own, so a game can turn the turret separately (`split` in the index gives their names and the turret's pivot for each facing; the loader's `u.layers.draw(ctx, anim, hullDir, turretDir, i, x, y, scale)` does the rest);
 - `colours`: its own palette, `{ role: "#base" }` for any of the six roles (or five colours, dark to light), so a monster, a beast or a boat needs no army pack of its own. Picking an army's colours in the workshop replaces them.
 
 `pack` is any Forge army pack in `forge/presets/packs/` that has the six palette roles. Packs without smoke or orange (the medieval armies) get the standard effect colours.
@@ -192,7 +196,7 @@ Each animation is a band of the sheet starting at pixel row `y`: one row of fram
 - `anims[a].cols`: the column each frame is drawn from. A frame identical to an earlier one in the same animation (a held pose) is stored once: `"cols": [0, 1, 2, 3, 4, 5, 6, 0]`.
 - `rows` and `mirror`: a unit with `"mirror": true` stores only the east half of its facings (`"rows": ["E", "SE", "S", "N", "NE"]`) and the game draws the rest flipped left to right (`"mirror": { "SW": "SE", "W": "E", "NW": "NE" }`), as Age of Empires did. About 40 percent smaller. A flipped facing holds its weapon in the other hand and is lit from the other side, so it is set per unit: on for the creatures, boats and the tank, off for soldiers. `frameRect` returns `flip: true` for those, with `ox` measured from the right edge.
 
-A sheet without either stays format 2.
+A sheet without either stays format 2. Format 3 may also carry `team` (player colours: the loader's `u.inColour('#2050c0')` repaints them), `split` (layers) and `animNames` (what the animations mean on that body: a building's walk is Build).
 
 ## In a game
 

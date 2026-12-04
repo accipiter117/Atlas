@@ -2,7 +2,7 @@
 // or a commit to a repo through the GitHub contents API (the same token as the 2D Forge).
 
 import { W, model, prepared } from './state.js';
-import { renderUnit, sheetOf, toRGBA, frameOf, sideView } from '../core/unit.js';
+import { renderUnit, sheetOf, toRGBA, frameOf, sideView, teamMask } from '../core/unit.js';
 import { moduleEntry, gameModule } from '../core/module.js';
 import { pngInBrowser } from '../core/png.js';
 import { dirNames } from '../core/sheet.js';
@@ -35,7 +35,8 @@ export async function sheetFiles(m = model()) {
   const frames = renderUnit(u);
   const { rows, index } = sheetOf(u, frames);
   index.image = `${m.id}.png`;
-  return { png: await pngInBrowser(toRGBA(rows, u.palette)), index: `${JSON.stringify(index, null, 2)}\n`, frames, u, size: index.size };
+  if (index.team) index.team.image = `${m.id}-team.png`;
+  return { team: index.team ? await pngInBrowser(teamMask(rows, index.team.role)) : null, png: await pngInBrowser(toRGBA(rows, u.palette)), index: `${JSON.stringify(index, null, 2)}\n`, frames, u, size: index.size };
 }
 
 /** GIF bytes: one facing, or every facing in a row. */
@@ -108,7 +109,8 @@ export async function moduleFor(list, { title, side = false, size = 'small', mir
     if (side) u = sideView(u);
     const frames = renderUnit(u); const { rows, index } = sheetOf(u, frames, mirror === 'unit' || side ? {} : { mirror: mirror === 'yes' });
     const png = await pngInBrowser(toRGBA(rows, u.palette));
-    entries.push(moduleEntry(m.id.split('-').slice(2).join('-') || m.id, u, frames, index, png, { side }));
+    const team = index.team ? await pngInBrowser(teamMask(rows, index.team.role)) : null;
+    entries.push(moduleEntry(m.id.split('-').slice(2).join('-') || m.id, u, frames, index, png, { side, team }));
   }
   return gameModule(title, entries, { side, source: 'made in the Sprite Forge 3D workshop, accipiter117/Atlas' });
 }
@@ -131,6 +133,7 @@ export function openExport() {
           const s = await sheetFiles();
           download(`${m.id}.png`, new Blob([s.png], { type: 'image/png' }));
           download(`${m.id}-index.json`, s.index, 'application/json');
+          if (s.team) download(`${m.id}-team.png`, new Blob([s.team], { type: 'image/png' }));
           out.textContent = `Sheet ${s.size.w} by ${s.size.h} pixels, ${Math.round(s.png.length / 1024)} KB. Rename the index to ${m.id}.json beside the sheet.`;
         } }, 'Sprite sheet and index')),
       h('h4', {}, 'Animated GIF'),
@@ -182,6 +185,7 @@ function repoSection(out) {
     if (s.sendSheet) {
       const f = await sheetFiles(m);
       list.push({ path: `${dir()}${m.id}.png`, bytes: f.png }, { path: `${dir()}${m.id}.json`, text: f.index });
+      if (f.team) list.push({ path: `${dir()}${m.id}-team.png`, bytes: f.team });
       if (s.sendList) {
         // the unit list the gallery reads, with this unit added or brought up to date
         const old = await readText(target(), `${dir()}index.json`);

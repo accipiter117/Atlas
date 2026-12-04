@@ -138,5 +138,44 @@
     "w": 1000,
     "h": 1820
   },
-  "image": "ww1-france-light-tank.png"
+  "image": "ww1-france-light-tank.png",
+  "split": {
+    "name": "turret",
+    "base": "ww1-france-light-tank-base",
+    "layer": "ww1-france-light-tank-turret",
+    "pivots": [
+      [
+        2,
+        0
+      ],
+      [
+        1.41,
+        0.71
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1.41,
+        0.71
+      ],
+      [
+        -2,
+        0
+      ],
+      [
+        -1.41,
+        -0.71
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1.41,
+        -0.71
+      ]
+    ]
+  }
 }

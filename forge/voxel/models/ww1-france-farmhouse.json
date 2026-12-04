@@ -1,0 +1,23 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "ww1-france-farmhouse",
+ "name": "French farmhouse",
+ "template": "building",
+ "pack": "ww1-france",
+ "text": "A Picardy farmhouse of whitewashed stone under a red tile roof, with a chimney and sandbags along the front: rises as it is built, burns, and collapses into rubble.",
+ "parts": {
+  "walls": "farmhouse",
+  "roof": "tiles",
+  "extra": "sandbags",
+  "rubble": "stone"
+ },
+ "colours": {
+  "clothA": "#a5482e",
+  "clothB": "#ddd6c4",
+  "leather": "#5c4a36",
+  "accent": "#3050a0"
+ },
+ "mirror": true
+}

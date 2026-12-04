@@ -90,9 +90,11 @@ function render(what) {
   for (const [id, p] of Object.entries(ui.panels)) { p.el.hidden = id !== W.tab; if (id === W.tab) p.update(what); }
   // animation buttons
   const anims = Object.keys(u.timelines);
-  if ([...ui.animSeg.children].map((b) => b.dataset.anim).join() !== anims.join()) {
+  if (ui.animSeg.dataset.sig !== `${u.template.id}|${anims.join()}`) {
+    ui.animSeg.dataset.sig = `${u.template.id}|${anims.join()}`;
     ui.animSeg.textContent = '';
-    ui.animSeg.append(...anims.map((a) => h('button', { 'data-anim': a, onclick: () => { W.anim = a; W.frame = 0; W.key = 0; emit('view'); } }, ANIM_NAMES[a] || a)));
+    const names = { ...ANIM_NAMES, ...(u.template.animNames || {}) };
+    ui.animSeg.append(...anims.map((a) => h('button', { 'data-anim': a, onclick: () => { W.anim = a; W.frame = 0; W.key = 0; emit('view'); } }, names[a] || a)));
   }
   for (const b of ui.animSeg.children) b.classList.toggle('on', b.dataset.anim === W.anim);
   ui.play.textContent = W.playing ? 'Pause' : 'Play';

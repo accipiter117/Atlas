@@ -350,6 +350,12 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the rendered look, player colours, turrets and buildings (Dec 2026)
+- **A rendered look**, closer to the pre-rendered sprites of Age of Empires and Sudden Strike: voxels half the size, smooth shading from each shape's curve, darker creases, edges in each colour's own darker shade instead of a black outline, metal that glints, and shadows cast on the ground in the unit's own outline. Pick it per unit in Build; the classic look is unchanged.
+- **Player colours**: mark a colour to be painted in each player's own; the sheet gets a mask, the loader and game modules repaint it, and the workshop previews any colour.
+- **Turrets that turn on their own**: a vehicle can be written as a hull and a turret, each in 8 facings, and the loader draws the turret on its pivot facing its own way.
+- **Buildings**: a new body that goes up course by course, smokes, burns, and collapses into rubble, and a French farmhouse to show it.
+
 ## Sprite Forge 3D: smaller sheets (Dec 2026)
 - **Mirrored facings**: a unit can store five facings and have games flip them for the other three, about 40 percent smaller. On for the monsters, beasts, boats and the tank; a tick box in Build and a choice in the game module export.
 - **Shared frames**: a frame that repeats within an animation is stored once.

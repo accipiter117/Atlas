@@ -23,6 +23,14 @@
   "rx": 16,
   "ry": 7
  },
+ "split": {
+  "name": "turret",
+  "bones": [
+   "turret",
+   "gun"
+  ],
+  "pivot": "turret"
+ },
  "anchors": {
   "dust": {
    "bone": "hull",

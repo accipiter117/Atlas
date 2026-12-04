@@ -678,6 +678,20 @@
       "directions": 8
     },
     {
+      "id": "ww1-france-farmhouse",
+      "name": "French farmhouse",
+      "template": "building",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "ww1-france-gasman",
       "name": "French poilu in a gas mask (1916)",
       "template": "trench-soldier",

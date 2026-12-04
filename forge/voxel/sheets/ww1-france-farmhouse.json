@@ -1,0 +1,120 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "ww1-france-farmhouse",
+  "name": "French farmhouse",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 180,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 96,
+        "h": 92
+      },
+      "origin": {
+        "x": 48,
+        "y": 66
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1,
+        3,
+        1,
+        2,
+        1
+      ]
+    },
+    "walk": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 460,
+      "frame": {
+        "w": 96,
+        "h": 92
+      },
+      "origin": {
+        "x": 48,
+        "y": 66
+      }
+    },
+    "attack": {
+      "ms": 100,
+      "length": 8,
+      "loop": true,
+      "y": 920,
+      "frame": {
+        "w": 96,
+        "h": 92
+      },
+      "origin": {
+        "x": 48,
+        "y": 66
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 1380,
+      "frame": {
+        "w": 96,
+        "h": 92
+      },
+      "origin": {
+        "x": 48,
+        "y": 66
+      }
+    },
+    "death": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 1840,
+      "frame": {
+        "w": 96,
+        "h": 92
+      },
+      "origin": {
+        "x": 48,
+        "y": 66
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
+  "animNames": {
+    "walk": "Build",
+    "attack": "Burning"
+  },
+  "size": {
+    "w": 960,
+    "h": 2300
+  },
+  "image": "ww1-france-farmhouse.png"
+}

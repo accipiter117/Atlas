@@ -85,7 +85,7 @@ async function boot() {
     pickBox.textContent = ''; pickBox.append(...pick);
     const anims = Object.keys(mine[0].index.anims);
     if (!anims.includes(ringAnim)) ringAnim = 'walk';
-    ringBtns = anims.map((a) => el('button', { 'data-anim': a, onclick: () => { ringAnim = a; refresh(); } }, ANIM_NAMES[a] || a));
+    ringBtns = anims.map((a) => el('button', { 'data-anim': a, onclick: () => { ringAnim = a; refresh(); } }, mine[0].index.animNames?.[a] || ANIM_NAMES[a] || a));
     ringSeg.textContent = ''; ringSeg.append(...ringBtns);
     rings = mine.map((u) => {
       const c = el('canvas', { class: 'vx-ringstrip', 'aria-label': `${u.name} in every direction` });
@@ -114,7 +114,7 @@ async function boot() {
     pick.forEach((b, i) => b.classList.toggle('on', i === chosen));
     ringBtns.forEach((b) => b.classList.toggle('on', b.dataset.anim === ringAnim));
     const s = soldiers[chosen];
-    state.textContent = `${s.u.name}: ${ANIM_NAMES[s.anim] || s.anim}, facing ${s.u.index.directions[s.dir]}.`;
+    state.textContent = `${s.u.name}: ${s.u.index.animNames?.[s.anim] || ANIM_NAMES[s.anim] || s.anim}, facing ${s.u.index.directions[s.dir]}.`;
   }
 
   let last = now();
