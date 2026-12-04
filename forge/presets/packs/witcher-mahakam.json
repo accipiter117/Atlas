@@ -1,0 +1,1015 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "witcher-mahakam",
+  "title": "Mahakam",
+  "template": "human-infantry",
+  "extends": "medieval",
+  "text": "The dwarves of Mahakam in slate steel, bronze and rust-brown leather: an axeman, an arbalester and a sapper with a candle on his cap.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas); faction colours for a Witcher fan setting, original designs",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#25262e",
+    "6": "#41454f",
+    "7": "#5d6670",
+    "8": "#7b898f",
+    "9": "#9da9ab",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#2f0b0c",
+    "$": "#5e2519",
+    "%": "#8a4e2a",
+    "&": "#b4813d",
+    "*": "#c6b169",
+    "+": "#64667e",
+    "=": "#83889b",
+    "?": "#a6acb6",
+    "@": "#c8cdd1",
+    "^": "#eaeced",
+    "~": "#130707",
+    "a": "#23130d",
+    "b": "#4e3520",
+    "c": "#776035",
+    "d": "#9d8f4b",
+    "e": "#582217",
+    "f": "#854a27",
+    "g": "#b07d3a",
+    "h": "#c5ae62",
+    "i": "#d3c892",
+    "H": "#b8562a",
+    "J": "#8a3e1e",
+    "N": "#2a2420",
+    "M": "#4a3e36",
+    "D": "#8d8a86",
+    "B": "#6b6864",
+    "Y": "#ffd35a",
+    "O": "#ff8a2a",
+    "T": "#b07a4e",
+    "t": "#8a5a36",
+    "j": "#c8936a",
+    "R": "#e0907a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#5d6670","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#8a4e2a","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#a6acb6","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#4e3520","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#b07d3a","letters":"efghi"}
+  },
+  "flat": "KsWwyqYO",
+  "keep": "swqYO",
+  "speeds": {"idle":150,"walk":110,"attack":95,"hurt":120},
+  "timelines": {
+    "idle": {
+      "name": "Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "walk": {
+      "name": "Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "swing": {
+      "name": "Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-9],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "jab": {
+      "name": "Spear jab",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-4,1],"deg":-8}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,0],"deg":0,"lines":3}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"lines":5,"spark":true}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"spark":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[1,0],"deg":-10}},
+        {"legs":"stand"}
+      ]
+    },
+    "hurt": {
+      "name": "Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "shoot": {
+      "name": "Bow: draw and loose",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"draw":0}},
+        {"legs":"stand","strike":{"hand":[1,-2],"deg":0,"draw":0.4}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":0.8}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":1}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":1}},
+        {"legs":"a","body":[0,0],"strike":{"hand":[1,-2],"deg":0,"draw":0,"arrow":6}},
+        {"legs":"a","strike":{"hand":[1,-2],"deg":0,"draw":0,"arrow":13}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"draw":0,"arrow":20}}
+      ]
+    },
+    "crossbow": {
+      "name": "Crossbow: aim, shoot, span",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-3],"deg":-6,"draw":0,"arrow":6}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":14}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":21}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":0}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":20,"draw":1}}
+      ]
+    },
+    "throw": {
+      "name": "Javelin throw",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-3,-5],"deg":-10}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-5,-7],"deg":-15}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-6,-7],"deg":-15}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-7],"deg":-10}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[3,-5],"deg":-8,"fly":5}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[3,-3],"deg":-4,"fly":10}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-1],"deg":0,"fly":15}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":0,"fly":0,"empty":true}}
+      ]
+    },
+    "rifle-fire": {
+      "name": "Rifle: aim and fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-1],"deg":-30}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-1,-3],"deg":-4,"fire":2}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[-2,-2],"deg":-8,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":-20}}
+      ]
+    },
+    "sniper-fire": {
+      "name": "Sniper: long aim, one shot",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-1,-3],"deg":-3,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[-1,-2],"deg":0,"smoke":3}}
+      ]
+    },
+    "lmg-burst": {
+      "name": "Machine gun: burst",
+      "kind": "attack",
+      "frames": [
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":-2}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":-2,"smoke":1}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":1,"smoke":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":10}}
+      ]
+    },
+    "smg-burst": {
+      "name": "Submachine gun: burst",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-3}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-4}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":20}}
+      ]
+    },
+    "pistol-fire": {
+      "name": "Pistol: aim and fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":30}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[1,-5],"deg":-15,"fire":1}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[1,-5],"deg":-15,"fire":1,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":30}}
+      ]
+    },
+    "grenade-throw": {
+      "name": "Grenade: throw",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-2],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-5,-8],"deg":0}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-6,-9],"deg":0}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-8],"deg":0,"fly":2,"lift":1}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[3,-5],"deg":0,"fly":7,"lift":6}},
+        {"legs":"a","strike":{"hand":[2,-2],"deg":0,"fly":13,"lift":6}},
+        {"legs":"a","strike":{"hand":[2,0],"deg":0,"fly":18,"lift":-4}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":0,"boom":20,"drop":12}}
+      ]
+    },
+    "rocket-fire": {
+      "name": "Rocket launcher: fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-15}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-4],"deg":0,"fire":2,"backblast":true}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-4],"deg":0,"shot":5,"backblast":true}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0,"shot":10,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0,"shot":15,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-10}}
+      ]
+    },
+    "flame": {
+      "name": "Flamethrower: burn",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"flame":4}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":9,"flicker":1}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":14}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":16,"flicker":1}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":16,"flicker":2}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"flame":10,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"smoke":3}}
+      ]
+    },
+    "bayonet": {
+      "name": "Bayonet charge",
+      "kind": "charge",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,0],"deg":-10,"bayonet":true}},
+        {"legs":"a","bob":-1,"strike":{"hand":[0,0],"deg":0,"bayonet":true}},
+        {"legs":"b","strike":{"hand":[1,0],"deg":0,"bayonet":true}},
+        {"legs":"a","bob":-1,"body":[1,0],"strike":{"hand":[2,0],"deg":0,"bayonet":true}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-1],"deg":-3,"bayonet":true,"lines":4}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-1],"deg":-2,"bayonet":true,"spark":true}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-1],"deg":0,"bayonet":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[0,0],"deg":-10,"bayonet":true}}
+      ]
+    },
+    "axeman-idle": {
+      "name": "Mahakam axeman: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,-1],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-3],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-3],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "axeman-walk": {
+      "name": "Mahakam axeman: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "axeman-attack": {
+      "name": "Mahakam axeman: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-6],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-8],"deg":-135},"tailPhase":0.6},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-8],"deg":-135},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-8],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-3],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,0],"deg":35,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "axeman-hurt": {
+      "name": "Mahakam axeman: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "arbalest-idle": {
+      "name": "Mahakam arbalester: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[-1,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[-1,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"body":[1,0]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"body":[1,0]},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"body":[1,0]},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"body":[1,0]},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "arbalest-walk": {
+      "name": "Mahakam arbalester: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "arbalest-attack": {
+      "name": "Mahakam arbalester: Crossbow: aim, shoot, span",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0,"draw":1}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-2],"deg":-6,"draw":0,"arrow":6}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"draw":0,"arrow":14}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0,"draw":0,"arrow":21}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":0}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":35,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":20,"draw":1}}
+      ]
+    },
+    "arbalest-hurt": {
+      "name": "Mahakam arbalester: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "sapper-idle": {
+      "name": "Mahakam sapper: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[11,1,"q"],[15,1,"q"],[12,-1,"q"],[14,-1,"q"],[13,-2,"q"],[12,2,"O"],[13,2,"Y"],[14,2,"O"],[12,1,"O"],[13,1,"Y"],[14,1,"O"],[13,0,"Y"],[13,-1,"O"]]},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[11,1,"q"],[15,1,"q"],[12,-1,"q"],[14,-1,"q"],[13,-2,"q"],[12,2,"O"],[13,2,"Y"],[14,2,"O"],[12,1,"O"],[13,1,"Y"],[14,1,"O"],[13,0,"Y"],[12,-1,"O"]]},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[11,1,"q"],[15,1,"q"],[12,-1,"q"],[14,-1,"q"],[13,-3,"q"],[12,2,"O"],[13,2,"Y"],[14,2,"O"],[12,1,"O"],[13,1,"Y"],[14,1,"O"],[13,0,"Y"],[13,-1,"O"]]},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[11,1,"q"],[15,1,"q"],[12,-1,"q"],[14,-1,"q"],[13,-2,"q"],[12,2,"O"],[13,2,"Y"],[14,2,"O"],[12,1,"O"],[13,1,"Y"],[14,1,"O"],[13,0,"Y"],[14,-1,"O"]]},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[11,0,"q"],[15,0,"q"],[12,-2,"q"],[14,-2,"q"],[13,-3,"q"],[12,1,"O"],[13,1,"Y"],[14,1,"O"],[12,0,"O"],[13,0,"Y"],[14,0,"O"],[13,-1,"Y"],[13,-2,"O"]]},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[11,0,"q"],[15,0,"q"],[12,-2,"q"],[14,-2,"q"],[13,-3,"q"],[12,1,"O"],[13,1,"Y"],[14,1,"O"],[12,0,"O"],[13,0,"Y"],[14,0,"O"],[13,-1,"Y"],[12,-2,"O"]]},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,1],"shield":0,"earUp":false,"blink":false,"body":[1,0],"fx":[[12,0,"q"],[16,0,"q"],[13,-2,"q"],[15,-2,"q"],[14,-4,"q"],[13,1,"O"],[14,1,"Y"],[15,1,"O"],[13,0,"O"],[14,0,"Y"],[15,0,"O"],[14,-1,"Y"],[14,-2,"O"]]},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,1],"shield":0,"earUp":false,"blink":false,"body":[1,0],"fx":[[12,1,"q"],[16,1,"q"],[13,-1,"q"],[15,-1,"q"],[14,-2,"q"],[13,2,"O"],[14,2,"Y"],[15,2,"O"],[13,1,"O"],[14,1,"Y"],[15,1,"O"],[14,0,"Y"],[15,-1,"O"]]},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,1],"shield":1,"earUp":false,"blink":false,"body":[1,0],"fx":[[12,1,"q"],[16,1,"q"],[13,-1,"q"],[15,-1,"q"],[14,-2,"q"],[13,2,"O"],[14,2,"Y"],[15,2,"O"],[13,1,"O"],[14,1,"Y"],[15,1,"O"],[14,0,"Y"],[14,-1,"O"]]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,1],"shield":1,"earUp":false,"blink":false,"body":[1,0],"fx":[[12,1,"q"],[16,1,"q"],[13,-1,"q"],[15,-1,"q"],[14,-2,"q"],[13,2,"O"],[14,2,"Y"],[15,2,"O"],[13,1,"O"],[14,1,"Y"],[15,1,"O"],[14,0,"Y"],[13,-1,"O"]]},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,1],"shield":1,"earUp":false,"blink":false,"body":[1,0],"fx":[[12,1,"q"],[16,1,"q"],[13,-1,"q"],[15,-1,"q"],[14,-3,"q"],[13,2,"O"],[14,2,"Y"],[15,2,"O"],[13,1,"O"],[14,1,"Y"],[15,1,"O"],[14,0,"Y"],[14,-1,"O"]]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,1],"shield":0,"earUp":true,"blink":false,"body":[1,0],"fx":[[12,1,"q"],[16,1,"q"],[13,-1,"q"],[15,-1,"q"],[14,-2,"q"],[13,2,"O"],[14,2,"Y"],[15,2,"O"],[13,1,"O"],[14,1,"Y"],[15,1,"O"],[14,0,"Y"],[15,-1,"O"]]},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[11,0,"q"],[15,0,"q"],[12,-2,"q"],[14,-2,"q"],[13,-3,"q"],[12,1,"O"],[13,1,"Y"],[14,1,"O"],[12,0,"O"],[13,0,"Y"],[14,0,"O"],[13,-1,"Y"],[13,-2,"O"]]},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[11,0,"q"],[15,0,"q"],[12,-2,"q"],[14,-2,"q"],[13,-3,"q"],[12,1,"O"],[13,1,"Y"],[14,1,"O"],[12,0,"O"],[13,0,"Y"],[14,0,"O"],[13,-1,"Y"],[12,-2,"O"]]},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true,"fx":[[11,1,"q"],[15,1,"q"],[12,-1,"q"],[14,-1,"q"],[13,-3,"q"],[12,2,"O"],[13,2,"Y"],[14,2,"O"],[12,1,"O"],[13,1,"Y"],[14,1,"O"],[13,0,"Y"],[13,-1,"O"]]},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[11,1,"q"],[15,1,"q"],[12,-1,"q"],[14,-1,"q"],[13,-2,"q"],[12,2,"O"],[13,2,"Y"],[14,2,"O"],[12,1,"O"],[13,1,"Y"],[14,1,"O"],[13,0,"Y"],[14,-1,"O"]]}
+      ]
+    },
+    "sapper-walk": {
+      "name": "Mahakam sapper: Mahakam sapper: walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","body":[1,0],"fx":[[12,1,"q"],[16,1,"q"],[13,-1,"q"],[15,-1,"q"],[14,-2,"q"],[13,2,"O"],[14,2,"Y"],[15,2,"O"],[13,1,"O"],[14,1,"Y"],[15,1,"O"],[14,0,"Y"],[13,-1,"O"]]},
+        {"legs":"stand","body":[1,0],"bob":1,"fx":[[12,2,"q"],[16,2,"q"],[13,0,"q"],[15,0,"q"],[14,-2,"q"],[13,3,"O"],[14,3,"Y"],[15,3,"O"],[13,2,"O"],[14,2,"Y"],[15,2,"O"],[14,1,"Y"],[14,0,"O"]]},
+        {"legs":"b","body":[1,0],"fx":[[12,1,"q"],[16,1,"q"],[13,-1,"q"],[15,-1,"q"],[14,-2,"q"],[13,2,"O"],[14,2,"Y"],[15,2,"O"],[13,1,"O"],[14,1,"Y"],[15,1,"O"],[14,0,"Y"],[15,-1,"O"]]},
+        {"legs":"stand","body":[1,0],"bob":1,"fx":[[12,2,"q"],[16,2,"q"],[13,0,"q"],[15,0,"q"],[14,-1,"q"],[13,3,"O"],[14,3,"Y"],[15,3,"O"],[13,2,"O"],[14,2,"Y"],[15,2,"O"],[14,1,"Y"],[14,0,"O"]]}
+      ]
+    },
+    "sapper-attack": {
+      "name": "Mahakam sapper: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-6],"deg":-115},"tailPhase":0,"fx":[[10,1,"q"],[14,1,"q"],[11,-1,"q"],[13,-1,"q"],[12,-2,"q"],[11,2,"O"],[12,2,"Y"],[13,2,"O"],[11,1,"O"],[12,1,"Y"],[13,1,"O"],[12,0,"Y"],[12,-1,"O"]]},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-8],"deg":-135},"tailPhase":0.6,"fx":[[9,0,"q"],[13,0,"q"],[10,-2,"q"],[12,-2,"q"],[11,-3,"q"],[10,1,"O"],[11,1,"Y"],[12,1,"O"],[10,0,"O"],[11,0,"Y"],[12,0,"O"],[11,-1,"Y"],[10,-2,"O"]]},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-8],"deg":-135},"tailPhase":0.6,"fx":[[9,0,"q"],[13,0,"q"],[10,-2,"q"],[12,-2,"q"],[11,-4,"q"],[10,1,"O"],[11,1,"Y"],[12,1,"O"],[10,0,"O"],[11,0,"Y"],[12,0,"O"],[11,-1,"Y"],[11,-2,"O"]]},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-8],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2,"fx":[[11,0,"q"],[15,0,"q"],[12,-2,"q"],[14,-2,"q"],[13,-3,"q"],[12,1,"O"],[13,1,"Y"],[14,1,"O"],[12,0,"O"],[13,0,"Y"],[14,0,"O"],[13,-1,"Y"],[14,-2,"O"]]},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-3],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8,"fx":[[13,1,"q"],[17,1,"q"],[14,-1,"q"],[16,-1,"q"],[15,-2,"q"],[14,2,"O"],[15,2,"Y"],[16,2,"O"],[14,1,"O"],[15,1,"Y"],[16,1,"O"],[15,0,"Y"],[15,-1,"O"]]},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4,"fx":[[15,1,"q"],[19,1,"q"],[16,-1,"q"],[18,-1,"q"],[17,-2,"q"],[16,2,"O"],[17,2,"Y"],[18,2,"O"],[16,1,"O"],[17,1,"Y"],[18,1,"O"],[17,0,"Y"],[16,-1,"O"]]},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,0],"deg":35,"spark":true},"tailPhase":3,"fx":[[15,1,"q"],[19,1,"q"],[16,-1,"q"],[18,-1,"q"],[17,-3,"q"],[16,2,"O"],[17,2,"Y"],[18,2,"O"],[16,1,"O"],[17,1,"Y"],[18,1,"O"],[17,0,"Y"],[17,-1,"O"]]},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6,"fx":[[12,1,"q"],[16,1,"q"],[13,-1,"q"],[15,-1,"q"],[14,-2,"q"],[13,2,"O"],[14,2,"Y"],[15,2,"O"],[13,1,"O"],[14,1,"Y"],[15,1,"O"],[14,0,"Y"],[15,-1,"O"]]}
+      ]
+    },
+    "sapper-hurt": {
+      "name": "Mahakam sapper: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0],"fx":[[10,1,"q"],[14,1,"q"],[11,-1,"q"],[13,-1,"q"],[12,-2,"q"],[11,2,"O"],[12,2,"Y"],[13,2,"O"],[11,1,"O"],[12,1,"Y"],[13,1,"O"],[12,0,"Y"],[11,-1,"O"]]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand","fx":[[11,1,"q"],[15,1,"q"],[12,-1,"q"],[14,-1,"q"],[13,-2,"q"],[12,2,"O"],[13,2,"Y"],[14,2,"O"],[12,1,"O"],[13,1,"Y"],[14,1,"O"],[13,0,"Y"],[14,-1,"O"]]}
+      ]
+    }
+  },
+  "parts": {
+    "head-dwarf-ginger": {
+      "name": "Dwarf, ginger beard to the belt",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 7,
+          "rows": [
+            "..........KKKKK.........",
+            ".........K22222K........",
+            "........K2222222K.......",
+            "........K1222E22K.......",
+            "........K122222R2K......",
+            "........KHHHHHHHHK......",
+            "........KHJHHHHHHK......",
+            "........KHHHHHHHHK......",
+            ".........KHHJHHHHK......",
+            ".........KHHHHHHK.......",
+            "..........KHHJHHK.......",
+            "..........KHHHHHK.......",
+            "...........KgKHK........",
+            "...........KgKHK........",
+            "............KHK.........",
+            ".............K.........."
+          ]
+        }
+      }
+    },
+    "head-dwarf-black": {
+      "name": "Dwarf, black braided beard",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 7,
+          "rows": [
+            "..........KKKKK.........",
+            ".........KTTTTTK........",
+            "........KTTTTTTTK.......",
+            "........KtTTTETTK.......",
+            "........KtTTTTTRTK......",
+            "........KMMMMMMMMK......",
+            "........KMNMMMMMMK......",
+            "........KMMMMMMMMK......",
+            ".........KMMNMMMMK......",
+            ".........KMMMMMMK.......",
+            "..........KMMNMMK.......",
+            "..........KMMMMMK.......",
+            "...........KgKMK........",
+            "...........KgKMK........",
+            "............KMK.........",
+            ".............K.........."
+          ]
+        }
+      }
+    },
+    "head-dwarf-grey": {
+      "name": "Dwarf, iron grey beard",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 7,
+          "rows": [
+            "..........KKKKK.........",
+            ".........K33333K........",
+            "........K3333333K.......",
+            "........K2333E33K.......",
+            "........K233333R3K......",
+            "........KDDDDDDDDK......",
+            "........KDBDDDDDDK......",
+            "........KDDDDDDDDK......",
+            ".........KDDBDDDDK......",
+            ".........KDDDDDDK.......",
+            "..........KDDBDDK.......",
+            "..........KDDDDDK.......",
+            "...........KDBDK........",
+            "...........KDDDK........",
+            "............KDK.........",
+            ".............K.........."
+          ]
+        }
+      }
+    },
+    "helm-dwarf-round": {
+      "name": "Round helm, bronze rim, nose guard",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": 4,
+          "rows": [
+            "...........KKKKK........",
+            "..........K@????K.......",
+            ".........K@??????K......",
+            ".........K???????=K.....",
+            "........KgggggggggK.....",
+            ".........KK....K?K......",
+            "...............K?K......",
+            "................K......."
+          ]
+        }
+      }
+    },
+    "cap-dwarf-flat": {
+      "name": "Flat cap, rust brown",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": 5,
+          "rows": [
+            "..........KKKKKK........",
+            ".........K&%%%%%K.......",
+            "........K%%%%%%%$K......",
+            "........KKKKKKKKKKK....."
+          ]
+        }
+      }
+    },
+    "cap-dwarf-miner": {
+      "name": "Leather miner's cap with a candle",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            ".............K..........",
+            "............KcK.........",
+            "............KcK.........",
+            "..........KKKgKK........",
+            ".........KbbbbbbK.......",
+            "........KbbbbbbbaK......",
+            "........KaaaaaaaaK......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "shield-dwarf-round": {
+      "name": "Small round shield, anvil and peak",
+      "slot": "shield",
+      "layers": {
+        "shield": {
+          "y": 16,
+          "rows": [
+            "..KKKKK.................",
+            ".KgggggK................",
+            "Kg77g77gK...............",
+            "Kg7ggg7gK...............",
+            "Kg7ggg7gK...............",
+            "Kg77777gK...............",
+            ".KgggggK................",
+            "..KKKKK................."
+          ]
+        }
+      }
+    },
+    "back-dwarf-boltcase": {
+      "name": "Bolt case on the back",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 12,
+          "rows": [
+            "....K^K^K...............",
+            "...KbbbbbK..............",
+            "...KbgggbK..............",
+            "...KbbbbbK..............",
+            "...KbbbbbK..............",
+            "...KbabbbK..............",
+            "...KbbbbbK..............",
+            "...KggggaK..............",
+            "....KKKKK..............."
+          ]
+        }
+      }
+    },
+    "back-dwarf-rope": {
+      "name": "Coil of rope and a tool sack",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 12,
+          "rows": [
+            "....KKKK................",
+            "...KccccK...............",
+            "..KcKKKKcK..............",
+            "..KcK..KcK..............",
+            "..KcKKKKcK..............",
+            "...KccccKK..............",
+            "...KbbbbbK..............",
+            "..KbbabbbK..............",
+            "..KbbbbbaK..............",
+            "...KKKKKK..............."
+          ]
+        }
+      }
+    },
+    "weapon-dwarf-axe": {
+      "name": "Big single-bladed axe",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 8,
+          "rows": [
+            "....................KKKK.",
+            "...................K???@K",
+            "..................KK==?^K",
+            "..................KaK=?^K",
+            "..................KaKK=@K",
+            "..................KaK.KK.",
+            "..................KaK....",
+            "..................KaK....",
+            "..................KaK....",
+            "..................KaK....",
+            "..................KaK....",
+            "..................KaK....",
+            "..................KaK....",
+            "..................KaK....",
+            "..................KaK....",
+            "..................KaK....",
+            "..................K~K....",
+            "...................K....."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "axe",
+          "hand": [19,20],
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"a","tip":"?","point":"^","pennant":"7"},
+          "skin": "2",
+          "reach": 10
+        }
+      }
+    },
+    "weapon-dwarf-arbalest": {
+      "name": "Heavy crossbow",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 14,
+          "rows": [
+            "......................K.",
+            ".....................K?K",
+            ".....................K?K",
+            ".....................K=K",
+            ".........KKKKKKKKKKKKK?K",
+            ".........KbbbbbgbbbabaK=",
+            ".........KaKKKKKKKKKKK?K",
+            ".........K~K.........K=K",
+            "..........K..........K?K",
+            ".....................K?K",
+            "......................K."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "crossbow",
+          "hand": [19,20],
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        }
+      }
+    },
+    "weapon-dwarf-pick": {
+      "name": "Miner's pick",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 8,
+          "rows": [
+            "..............KKK.....KKK",
+            "..............K=?KKKKK??K",
+            "...............K=???@??K.",
+            "................KKKbKKK..",
+            "..................KbK....",
+            "..................KbK....",
+            "..................KbK....",
+            "..................KbK....",
+            "..................KbK....",
+            "..................KbK....",
+            "..................KbK....",
+            "..................KbK....",
+            "..................KbK....",
+            "..................KbK....",
+            "..................KbK....",
+            "..................KbK....",
+            "..................KaK....",
+            "...................K....."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "hammer",
+          "hand": [19,20],
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"b","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        }
+      }
+    },
+    "body-dwarf-plate": {
+      "name": "Slate plate over mail, bronze buckle",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 14,
+          "rows": [
+            ".....KKKKKKKKKKKKKKK....",
+            "....K?=?=777gg777?=?=K..",
+            "....K=?=K77g77g76K?=?K..",
+            "....K==?K77777776K=?=K..",
+            "....K=?=K77777776K?=?K..",
+            "....K==?K77777776K=?=K..",
+            "....K122K77777776K221K..",
+            "....KKKKKbbbgbbbbKKKKK..",
+            "........K%%%%%%%%K......",
+            "........K%%%%%%%%K......",
+            "........KKKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "body-dwarf-jack": {
+      "name": "Rust padded jack, slate pauldrons",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 14,
+          "rows": [
+            ".....KKKKKKKKKKKKKKK....",
+            "....K7777%$%%%%%%7777K..",
+            "....K677K%%%%%%%$K777K..",
+            "....K677K%$%%%%%$K777K..",
+            "....K677K%%%%%%%$K777K..",
+            "....K677K%$%%%%%$K777K..",
+            "....K122K%%%%%%%$K221K..",
+            "....KKKKKbbbgbbbbKKKKK..",
+            "........K%%%%%%%%K......",
+            "........K%%%%%%%%K......",
+            "........KKKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "body-dwarf-miner": {
+      "name": "Leather jerkin, rust sleeves",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 14,
+          "rows": [
+            ".....KKKKKKKKKKKKKKK....",
+            "....K%%%%bbbbbbbb%%%%K..",
+            "....K$%%KbbbgbbbaK%%%K..",
+            "....K$%%KbbbbbbbaK%%%K..",
+            "....K$%%KbbbbbbbaK%%%K..",
+            "....K$%%KbbbbbbbaK%%%K..",
+            "....K122KbbbbbbbaK221K..",
+            "....KKKKKaaagaaaaKKKKK..",
+            "........K77777777K......",
+            "........K77777777K......",
+            "........KKKKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "legs-dwarf-steel": {
+      "name": "Short legs, steel and leather boots",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 25,
+            "rows": [
+              "........K66K.K77K.......",
+              "........K66K.K77K.......",
+              "........K66K.K77K.......",
+              "........K~~K.KaaK.......",
+              "........K~~~KKaaaK......",
+              "........KKKKKKKKKK......"
+            ]
+          },
+          "a": {
+            "y": 25,
+            "rows": [
+              "........K66K.K77K.......",
+              ".......K66K...K77K......",
+              ".......K66K...K77K......",
+              ".......K~~K...KaaK......",
+              "......K~~~K...KaaaK.....",
+              "......KKKKK...KKKKK....."
+            ]
+          },
+          "b": {
+            "y": 25,
+            "rows": [
+              "........K77K.K66K.......",
+              ".......K77K...K66K......",
+              ".......K77K...K66K......",
+              ".......KaaK...K~~K......",
+              "......KaaaK...K~~~K.....",
+              "......KKKKK...KKKKK....."
+            ]
+          }
+        }
+      }
+    },
+    "legs-dwarf-rust": {
+      "name": "Short legs, rust breeches",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 25,
+            "rows": [
+              "........K$$K.K%%K.......",
+              "........K$$K.K%%K.......",
+              "........K$$K.K%%K.......",
+              "........K~~K.KaaK.......",
+              "........K~~~KKaaaK......",
+              "........KKKKKKKKKK......"
+            ]
+          },
+          "a": {
+            "y": 25,
+            "rows": [
+              "........K$$K.K%%K.......",
+              ".......K$$K...K%%K......",
+              ".......K$$K...K%%K......",
+              ".......K~~K...KaaK......",
+              "......K~~~K...KaaaK.....",
+              "......KKKKK...KKKKK....."
+            ]
+          },
+          "b": {
+            "y": 25,
+            "rows": [
+              "........K%%K.K$$K.......",
+              ".......K%%K...K$$K......",
+              ".......K%%K...K$$K......",
+              ".......KaaK...K~~K......",
+              "......KaaaK...K~~~K.....",
+              "......KKKKK...KKKKK....."
+            ]
+          }
+        }
+      }
+    },
+    "shadow-dwarf": {
+      "name": "Shadow (broad)",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 31,
+          "rows": [
+            "......ssssssssssss......"
+          ]
+        }
+      }
+    }
+  },
+  "units": {
+    "axeman": {
+      "name": "Mahakam axeman",
+      "parts": [
+        "shadow-dwarf",
+        "legs-dwarf-steel",
+        "body-dwarf-plate",
+        "head-dwarf-ginger",
+        "helm-dwarf-round",
+        "shield-dwarf-round",
+        "weapon-dwarf-axe"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"axeman-idle","walk":"axeman-walk","attack":"axeman-attack","hurt":"axeman-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,20],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "arbalest": {
+      "name": "Mahakam arbalester",
+      "parts": [
+        "shadow-dwarf",
+        "back-dwarf-boltcase",
+        "legs-dwarf-rust",
+        "body-dwarf-jack",
+        "head-dwarf-black",
+        "cap-dwarf-flat",
+        "weapon-dwarf-arbalest"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"arbalest-idle","walk":"arbalest-walk","attack":"arbalest-attack","hurt":"arbalest-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,20],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "sapper": {
+      "name": "Mahakam sapper",
+      "parts": [
+        "shadow-dwarf",
+        "back-dwarf-rope",
+        "legs-dwarf-rust",
+        "body-dwarf-miner",
+        "head-dwarf-grey",
+        "cap-dwarf-miner",
+        "weapon-dwarf-pick"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"sapper-idle","walk":"sapper-walk","attack":"sapper-attack","hurt":"sapper-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,20],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+

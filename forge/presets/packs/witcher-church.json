@@ -1,0 +1,1263 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "witcher-church",
+  "title": "Church of the Eternal Fire",
+  "template": "human-infantry",
+  "extends": "medieval",
+  "text": "The Church of the Eternal Fire in cream with flame orange: a zealot with a torch, a knight of the Flaming Rose, a witch hunter with a lantern and a fire priest.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas); faction colours for a Witcher fan setting, original designs",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#c88e75",
+    "6": "#d8bda3",
+    "7": "#e9e1cf",
+    "8": "#f7f5ee",
+    "9": "#f6f5ee",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#6d0710",
+    "$": "#a11f0f",
+    "%": "#d2541c",
+    "&": "#e0974b",
+    "*": "#e4c884",
+    "+": "#64667e",
+    "=": "#83889b",
+    "?": "#a6acb6",
+    "@": "#c8cdd1",
+    "^": "#eaeced",
+    "~": "#130606",
+    "a": "#2f1710",
+    "b": "#5a3a22",
+    "c": "#836636",
+    "d": "#aa9a4c",
+    "e": "#8a3b11",
+    "f": "#ba741d",
+    "g": "#d9b23c",
+    "h": "#decd74",
+    "i": "#e7dda8",
+    "Y": "#ffd35a",
+    "O": "#ff8a2a",
+    "T": "#b07a4e",
+    "t": "#8a5a36",
+    "j": "#c8936a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#e9e1cf","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#d2541c","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#a6acb6","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#5a3a22","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#d9b23c","letters":"efghi"}
+  },
+  "flat": "KsWwyqYO",
+  "keep": "swqYO",
+  "speeds": {"idle":150,"walk":110,"attack":95,"hurt":120},
+  "timelines": {
+    "idle": {
+      "name": "Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "walk": {
+      "name": "Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "swing": {
+      "name": "Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-9],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "jab": {
+      "name": "Spear jab",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-4,1],"deg":-8}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,0],"deg":0,"lines":3}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"lines":5,"spark":true}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"spark":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[1,0],"deg":-10}},
+        {"legs":"stand"}
+      ]
+    },
+    "hurt": {
+      "name": "Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "shoot": {
+      "name": "Bow: draw and loose",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"draw":0}},
+        {"legs":"stand","strike":{"hand":[1,-2],"deg":0,"draw":0.4}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":0.8}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":1}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":1}},
+        {"legs":"a","body":[0,0],"strike":{"hand":[1,-2],"deg":0,"draw":0,"arrow":6}},
+        {"legs":"a","strike":{"hand":[1,-2],"deg":0,"draw":0,"arrow":13}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"draw":0,"arrow":20}}
+      ]
+    },
+    "crossbow": {
+      "name": "Crossbow: aim, shoot, span",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-3],"deg":-6,"draw":0,"arrow":6}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":14}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":21}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":0}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":20,"draw":1}}
+      ]
+    },
+    "throw": {
+      "name": "Javelin throw",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-3,-5],"deg":-10}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-5,-7],"deg":-15}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-6,-7],"deg":-15}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-7],"deg":-10}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[3,-5],"deg":-8,"fly":5}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[3,-3],"deg":-4,"fly":10}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-1],"deg":0,"fly":15}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":0,"fly":0,"empty":true}}
+      ]
+    },
+    "rifle-fire": {
+      "name": "Rifle: aim and fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-1],"deg":-30}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-1,-3],"deg":-4,"fire":2}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[-2,-2],"deg":-8,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":-20}}
+      ]
+    },
+    "sniper-fire": {
+      "name": "Sniper: long aim, one shot",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-1,-3],"deg":-3,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[-1,-2],"deg":0,"smoke":3}}
+      ]
+    },
+    "lmg-burst": {
+      "name": "Machine gun: burst",
+      "kind": "attack",
+      "frames": [
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":-2}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":-2,"smoke":1}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":1,"smoke":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":10}}
+      ]
+    },
+    "smg-burst": {
+      "name": "Submachine gun: burst",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-3}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-4}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":20}}
+      ]
+    },
+    "pistol-fire": {
+      "name": "Pistol: aim and fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":30}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[1,-5],"deg":-15,"fire":1}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[1,-5],"deg":-15,"fire":1,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":30}}
+      ]
+    },
+    "grenade-throw": {
+      "name": "Grenade: throw",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-2],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-5,-8],"deg":0}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-6,-9],"deg":0}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-8],"deg":0,"fly":2,"lift":1}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[3,-5],"deg":0,"fly":7,"lift":6}},
+        {"legs":"a","strike":{"hand":[2,-2],"deg":0,"fly":13,"lift":6}},
+        {"legs":"a","strike":{"hand":[2,0],"deg":0,"fly":18,"lift":-4}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":0,"boom":20,"drop":12}}
+      ]
+    },
+    "rocket-fire": {
+      "name": "Rocket launcher: fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-15}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-4],"deg":0,"fire":2,"backblast":true}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-4],"deg":0,"shot":5,"backblast":true}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0,"shot":10,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0,"shot":15,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-10}}
+      ]
+    },
+    "flame": {
+      "name": "Flamethrower: burn",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"flame":4}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":9,"flicker":1}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":14}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":16,"flicker":1}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":16,"flicker":2}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"flame":10,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"smoke":3}}
+      ]
+    },
+    "bayonet": {
+      "name": "Bayonet charge",
+      "kind": "charge",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,0],"deg":-10,"bayonet":true}},
+        {"legs":"a","bob":-1,"strike":{"hand":[0,0],"deg":0,"bayonet":true}},
+        {"legs":"b","strike":{"hand":[1,0],"deg":0,"bayonet":true}},
+        {"legs":"a","bob":-1,"body":[1,0],"strike":{"hand":[2,0],"deg":0,"bayonet":true}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-1],"deg":-3,"bayonet":true,"lines":4}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-1],"deg":-2,"bayonet":true,"spark":true}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-1],"deg":0,"bayonet":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[0,0],"deg":-10,"bayonet":true}}
+      ]
+    },
+    "zealot-idle": {
+      "name": "Faithful zealot: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,11,"O"],[6,11,"O"],[7,11,"O"],[5,10,"O"],[6,10,"Y"],[7,10,"O"],[6,9,"Y"],[6,8,"O"]]},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,11,"O"],[6,11,"O"],[7,11,"O"],[5,10,"O"],[6,10,"Y"],[7,10,"O"],[6,9,"Y"],[5,8,"O"],[5,9,"O"]]},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[5,11,"O"],[6,11,"O"],[7,11,"O"],[5,10,"O"],[6,10,"Y"],[7,10,"O"],[6,9,"Y"],[6,8,"O"],[6,7,"Y"]]},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,11,"O"],[6,11,"O"],[7,11,"O"],[5,10,"O"],[6,10,"Y"],[7,10,"O"],[6,9,"Y"],[7,8,"O"],[7,9,"O"]]},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":-2,"earUp":false,"blink":false,"fx":[[5,8,"O"],[6,8,"O"],[7,8,"O"],[5,7,"O"],[6,7,"Y"],[7,7,"O"],[6,6,"Y"],[6,5,"O"]]},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":-4,"earUp":false,"blink":false,"fx":[[5,6,"O"],[6,6,"O"],[7,6,"O"],[5,5,"O"],[6,5,"Y"],[7,5,"O"],[6,4,"Y"],[5,3,"O"],[5,4,"O"]]},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":-4,"earUp":false,"blink":false,"fx":[[5,6,"O"],[6,6,"O"],[7,6,"O"],[5,5,"O"],[6,5,"Y"],[7,5,"O"],[6,4,"Y"],[6,3,"O"],[6,2,"Y"]]},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":-4,"earUp":false,"blink":false,"fx":[[5,7,"O"],[6,7,"O"],[7,7,"O"],[5,6,"O"],[6,6,"Y"],[7,6,"O"],[6,5,"Y"],[7,4,"O"],[7,5,"O"]]},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":-4,"earUp":false,"blink":false,"fx":[[5,7,"O"],[6,7,"O"],[7,7,"O"],[5,6,"O"],[6,6,"Y"],[7,6,"O"],[6,5,"Y"],[6,4,"O"]]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":-2,"earUp":false,"blink":false,"fx":[[5,9,"O"],[6,9,"O"],[7,9,"O"],[5,8,"O"],[6,8,"Y"],[7,8,"O"],[6,7,"Y"],[5,6,"O"],[5,7,"O"]]},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[5,12,"O"],[6,12,"O"],[7,12,"O"],[5,11,"O"],[6,11,"Y"],[7,11,"O"],[6,10,"Y"],[6,9,"O"],[6,8,"Y"]]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[5,11,"O"],[6,11,"O"],[7,11,"O"],[5,10,"O"],[6,10,"Y"],[7,10,"O"],[6,9,"Y"],[7,8,"O"],[7,9,"O"]]},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,10,"O"],[6,10,"O"],[7,10,"O"],[5,9,"O"],[6,9,"Y"],[7,9,"O"],[6,8,"Y"],[6,7,"O"]]},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,10,"O"],[6,10,"O"],[7,10,"O"],[5,9,"O"],[6,9,"Y"],[7,9,"O"],[6,8,"Y"],[5,7,"O"],[5,8,"O"]]},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true,"fx":[[5,11,"O"],[6,11,"O"],[7,11,"O"],[5,10,"O"],[6,10,"Y"],[7,10,"O"],[6,9,"Y"],[6,8,"O"],[6,7,"Y"]]},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,11,"O"],[6,11,"O"],[7,11,"O"],[5,10,"O"],[6,10,"Y"],[7,10,"O"],[6,9,"Y"],[7,8,"O"],[7,9,"O"]]}
+      ]
+    },
+    "zealot-walk": {
+      "name": "Faithful zealot: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0,"fx":[[5,11,"O"],[6,11,"O"],[7,11,"O"],[5,10,"O"],[6,10,"Y"],[7,10,"O"],[6,9,"Y"],[5,8,"O"],[5,9,"O"]]},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6,"fx":[[5,10,"O"],[6,10,"O"],[7,10,"O"],[5,9,"O"],[6,9,"Y"],[7,9,"O"],[6,8,"Y"],[6,7,"O"],[6,6,"Y"]]},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1,"fx":[[5,11,"O"],[6,11,"O"],[7,11,"O"],[5,10,"O"],[6,10,"Y"],[7,10,"O"],[6,9,"Y"],[7,8,"O"],[7,9,"O"]]},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7,"fx":[[5,10,"O"],[6,10,"O"],[7,10,"O"],[5,9,"O"],[6,9,"Y"],[7,9,"O"],[6,8,"Y"],[6,7,"O"]]}
+      ]
+    },
+    "zealot-attack": {
+      "name": "Faithful zealot: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-7],"deg":-115},"tailPhase":0,"fx":[[4,11,"O"],[5,11,"O"],[6,11,"O"],[4,10,"O"],[5,10,"Y"],[6,10,"O"],[5,9,"Y"],[4,8,"O"],[4,9,"O"]]},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6,"fx":[[3,10,"O"],[4,10,"O"],[5,10,"O"],[3,9,"O"],[4,9,"Y"],[5,9,"O"],[4,8,"Y"],[4,7,"O"],[4,6,"Y"]]},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6,"fx":[[3,10,"O"],[4,10,"O"],[5,10,"O"],[3,9,"O"],[4,9,"Y"],[5,9,"O"],[4,8,"Y"],[5,7,"O"],[5,8,"O"]]},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-9],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2,"fx":[[5,10,"O"],[6,10,"O"],[7,10,"O"],[5,9,"O"],[6,9,"Y"],[7,9,"O"],[6,8,"Y"],[6,7,"O"]]},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8,"fx":[[7,11,"O"],[8,11,"O"],[9,11,"O"],[7,10,"O"],[8,10,"Y"],[9,10,"O"],[8,9,"Y"],[7,8,"O"],[7,9,"O"]]},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4,"fx":[[9,11,"O"],[10,11,"O"],[11,11,"O"],[9,10,"O"],[10,10,"Y"],[11,10,"O"],[10,9,"Y"],[10,8,"O"],[10,7,"Y"]]},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,3],"deg":55,"spark":true},"tailPhase":3,"fx":[[9,11,"O"],[10,11,"O"],[11,11,"O"],[9,10,"O"],[10,10,"Y"],[11,10,"O"],[10,9,"Y"],[11,8,"O"],[11,9,"O"]]},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6,"fx":[[6,11,"O"],[7,11,"O"],[8,11,"O"],[6,10,"O"],[7,10,"Y"],[8,10,"O"],[7,9,"Y"],[7,8,"O"]]}
+      ]
+    },
+    "zealot-hurt": {
+      "name": "Faithful zealot: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0],"fx":[[4,11,"O"],[5,11,"O"],[6,11,"O"],[4,10,"O"],[5,10,"Y"],[6,10,"O"],[5,9,"Y"],[4,8,"O"],[4,9,"O"]]},
+        {"legs":"stand","body":[-1,0],"fx":[[4,11,"O"],[5,11,"O"],[6,11,"O"],[4,10,"O"],[5,10,"Y"],[6,10,"O"],[5,9,"Y"],[5,8,"O"],[5,7,"Y"]]},
+        {"legs":"stand","flash":true,"fx":[[5,11,"O"],[6,11,"O"],[7,11,"O"],[5,10,"O"],[6,10,"Y"],[7,10,"O"],[6,9,"Y"],[7,8,"O"],[7,9,"O"]]},
+        {"legs":"stand","fx":[[5,11,"O"],[6,11,"O"],[7,11,"O"],[5,10,"O"],[6,10,"Y"],[7,10,"O"],[6,9,"Y"],[6,8,"O"]]}
+      ]
+    },
+    "knight-idle": {
+      "name": "Knight of the Order of the Flaming Rose: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[13,-3,"O"]]},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[12,-3,"O"],[12,-2,"O"]]},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[13,-3,"O"],[13,-4,"Y"]]},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[14,-3,"O"],[14,-2,"O"]]},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[12,-1,"g"],[13,-1,"g"],[14,-1,"g"],[12,-2,"O"],[13,-2,"Y"],[14,-2,"O"],[13,-3,"Y"],[13,-4,"O"]]},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[12,-1,"g"],[13,-1,"g"],[14,-1,"g"],[12,-2,"O"],[13,-2,"Y"],[14,-2,"O"],[13,-3,"Y"],[12,-4,"O"],[12,-3,"O"]]},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[12,-1,"g"],[13,-1,"g"],[14,-1,"g"],[12,-2,"O"],[13,-2,"Y"],[14,-2,"O"],[13,-3,"Y"],[13,-4,"O"],[13,-5,"Y"]]},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[14,-3,"O"],[14,-2,"O"]]},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[13,-3,"O"]]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[12,-3,"O"],[12,-2,"O"]]},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[13,-3,"O"],[13,-4,"Y"]]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[14,-3,"O"],[14,-2,"O"]]},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[12,-1,"g"],[13,-1,"g"],[14,-1,"g"],[12,-2,"O"],[13,-2,"Y"],[14,-2,"O"],[13,-3,"Y"],[13,-4,"O"]]},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[12,-1,"g"],[13,-1,"g"],[14,-1,"g"],[12,-2,"O"],[13,-2,"Y"],[14,-2,"O"],[13,-3,"Y"],[12,-4,"O"],[12,-3,"O"]]},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[13,-3,"O"],[13,-4,"Y"]]},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[14,-3,"O"],[14,-2,"O"]]}
+      ]
+    },
+    "knight-walk": {
+      "name": "Knight of the Order of the Flaming Rose: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[13,-3,"O"]]},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6,"fx":[[12,-1,"g"],[13,-1,"g"],[14,-1,"g"],[12,-2,"O"],[13,-2,"Y"],[14,-2,"O"],[13,-3,"Y"],[12,-4,"O"],[12,-3,"O"]]},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[13,-3,"O"],[13,-4,"Y"]]},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7,"fx":[[12,-1,"g"],[13,-1,"g"],[14,-1,"g"],[12,-2,"O"],[13,-2,"Y"],[14,-2,"O"],[13,-3,"Y"],[14,-4,"O"],[14,-3,"O"]]}
+      ]
+    },
+    "knight-attack": {
+      "name": "Knight of the Order of the Flaming Rose: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-7],"deg":-115},"tailPhase":0,"fx":[[11,0,"g"],[12,0,"g"],[13,0,"g"],[11,-1,"O"],[12,-1,"Y"],[13,-1,"O"],[12,-2,"Y"],[12,-3,"O"]]},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6,"fx":[[10,-1,"g"],[11,-1,"g"],[12,-1,"g"],[10,-2,"O"],[11,-2,"Y"],[12,-2,"O"],[11,-3,"Y"],[10,-4,"O"],[10,-3,"O"]]},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6,"fx":[[10,-1,"g"],[11,-1,"g"],[12,-1,"g"],[10,-2,"O"],[11,-2,"Y"],[12,-2,"O"],[11,-3,"Y"],[11,-4,"O"],[11,-5,"Y"]]},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-9],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2,"fx":[[12,-1,"g"],[13,-1,"g"],[14,-1,"g"],[12,-2,"O"],[13,-2,"Y"],[14,-2,"O"],[13,-3,"Y"],[14,-4,"O"],[14,-3,"O"]]},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8,"fx":[[14,0,"g"],[15,0,"g"],[16,0,"g"],[14,-1,"O"],[15,-1,"Y"],[16,-1,"O"],[15,-2,"Y"],[15,-3,"O"]]},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4,"fx":[[16,0,"g"],[17,0,"g"],[18,0,"g"],[16,-1,"O"],[17,-1,"Y"],[18,-1,"O"],[17,-2,"Y"],[16,-3,"O"],[16,-2,"O"]]},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,3],"deg":55,"spark":true},"tailPhase":3,"fx":[[16,0,"g"],[17,0,"g"],[18,0,"g"],[16,-1,"O"],[17,-1,"Y"],[18,-1,"O"],[17,-2,"Y"],[17,-3,"O"],[17,-4,"Y"]]},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6,"fx":[[13,0,"g"],[14,0,"g"],[15,0,"g"],[13,-1,"O"],[14,-1,"Y"],[15,-1,"O"],[14,-2,"Y"],[15,-3,"O"],[15,-2,"O"]]}
+      ]
+    },
+    "knight-hurt": {
+      "name": "Knight of the Order of the Flaming Rose: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0],"fx":[[11,0,"g"],[12,0,"g"],[13,0,"g"],[11,-1,"O"],[12,-1,"Y"],[13,-1,"O"],[12,-2,"Y"],[12,-3,"O"]]},
+        {"legs":"stand","body":[-1,0],"fx":[[11,0,"g"],[12,0,"g"],[13,0,"g"],[11,-1,"O"],[12,-1,"Y"],[13,-1,"O"],[12,-2,"Y"],[11,-3,"O"],[11,-2,"O"]]},
+        {"legs":"stand","flash":true,"fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[13,-3,"O"],[13,-4,"Y"]]},
+        {"legs":"stand","fx":[[12,0,"g"],[13,0,"g"],[14,0,"g"],[12,-1,"O"],[13,-1,"Y"],[14,-1,"O"],[13,-2,"Y"],[14,-3,"O"],[14,-2,"O"]]}
+      ]
+    },
+    "hunter-idle": {
+      "name": "Witch hunter: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,18,"Y"],[6,19,"O"],[8,19,"q"]]},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,18,"O"],[6,19,"Y"],[3,18,"q"]]},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[5,18,"Y"],[6,19,"O"],[8,19,"q"]]},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,18,"O"],[6,19,"Y"],[3,18,"q"]]},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":-2,"earUp":false,"blink":false,"fx":[[5,15,"Y"],[6,16,"O"],[8,16,"q"]]},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":-5,"earUp":false,"blink":false,"fx":[[5,12,"O"],[6,13,"Y"],[3,12,"q"]]},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":-5,"earUp":false,"blink":false,"fx":[[5,12,"Y"],[6,13,"O"],[8,13,"q"]]},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":-5,"earUp":false,"blink":false,"fx":[[5,13,"O"],[6,14,"Y"],[3,13,"q"]]},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":-5,"earUp":false,"blink":false,"fx":[[5,13,"Y"],[6,14,"O"],[8,14,"q"]]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":-5,"earUp":false,"blink":false,"fx":[[5,13,"O"],[6,14,"Y"],[3,13,"q"]]},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":-2,"earUp":false,"blink":false,"fx":[[5,16,"Y"],[6,17,"O"],[8,17,"q"]]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[5,18,"O"],[6,19,"Y"],[3,18,"q"]]},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,17,"Y"],[6,18,"O"],[8,18,"q"]]},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,17,"O"],[6,18,"Y"],[3,17,"q"]]},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true,"fx":[[5,18,"Y"],[6,19,"O"],[8,19,"q"]]},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,18,"O"],[6,19,"Y"],[3,18,"q"]]}
+      ]
+    },
+    "hunter-walk": {
+      "name": "Witch hunter: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0,"fx":[[5,18,"Y"],[6,19,"O"],[8,19,"q"]]},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6,"fx":[[5,17,"O"],[6,18,"Y"],[3,17,"q"]]},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1,"fx":[[5,18,"Y"],[6,19,"O"],[8,19,"q"]]},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7,"fx":[[5,17,"O"],[6,18,"Y"],[3,17,"q"]]}
+      ]
+    },
+    "hunter-attack": {
+      "name": "Witch hunter: Crossbow: aim, shoot, span",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1},"fx":[[5,18,"Y"],[6,19,"O"],[8,19,"q"]]},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1},"fx":[[5,18,"O"],[6,19,"Y"],[3,18,"q"]]},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-3],"deg":-6,"draw":0,"arrow":6},"fx":[[3,18,"Y"],[4,19,"O"],[6,19,"q"]]},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":14},"fx":[[4,18,"O"],[5,19,"Y"],[2,18,"q"]]},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":21},"fx":[[5,18,"Y"],[6,19,"O"],[8,19,"q"]]},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":0},"fx":[[5,19,"O"],[6,20,"Y"],[3,19,"q"]]},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":1},"fx":[[5,19,"Y"],[6,20,"O"],[8,20,"q"]]},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":20,"draw":1},"fx":[[5,18,"O"],[6,19,"Y"],[3,18,"q"]]}
+      ]
+    },
+    "hunter-hurt": {
+      "name": "Witch hunter: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0],"fx":[[4,18,"Y"],[5,19,"O"],[7,19,"q"]]},
+        {"legs":"stand","body":[-1,0],"fx":[[4,18,"O"],[5,19,"Y"],[2,18,"q"]]},
+        {"legs":"stand","flash":true,"fx":[[5,18,"Y"],[6,19,"O"],[8,19,"q"]]},
+        {"legs":"stand","fx":[[5,18,"O"],[6,19,"Y"],[3,18,"q"]]}
+      ]
+    },
+    "priest-idle": {
+      "name": "Fire priest: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,-6,"O"],[19,-6,"O"],[20,-6,"O"],[18,-7,"O"],[19,-7,"Y"],[20,-7,"O"],[19,-8,"Y"],[19,-9,"O"]]},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,-6,"O"],[19,-6,"O"],[20,-6,"O"],[18,-7,"O"],[19,-7,"Y"],[20,-7,"O"],[19,-8,"Y"],[18,-9,"O"],[18,-8,"O"]]},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[18,-6,"O"],[19,-6,"O"],[20,-6,"O"],[18,-7,"O"],[19,-7,"Y"],[20,-7,"O"],[19,-8,"Y"],[19,-9,"O"],[19,-10,"Y"],[17,-6,"O"],[21,-6,"O"],[18,-8,"O"],[20,-8,"Y"]]},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,-6,"O"],[19,-6,"O"],[20,-6,"O"],[18,-7,"O"],[19,-7,"Y"],[20,-7,"O"],[19,-8,"Y"],[20,-9,"O"],[20,-8,"O"]]},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,-7,"O"],[19,-7,"O"],[20,-7,"O"],[18,-8,"O"],[19,-8,"Y"],[20,-8,"O"],[19,-9,"Y"],[19,-10,"O"]]},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[4,10,"K"],[5,9,"K"],[6,9,"K"],[7,10,"K"],[5,10,"T"],[6,10,"j"],[4,11,"K"],[7,11,"K"],[5,11,"7"],[6,11,"7"],[4,12,"K"],[5,12,"6"],[6,12,"7"],[7,12,"K"],[18,-7,"O"],[19,-7,"O"],[20,-7,"O"],[18,-8,"O"],[19,-8,"Y"],[20,-8,"O"],[19,-9,"Y"],[18,-10,"O"],[18,-9,"O"]]},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[4,10,"K"],[5,9,"K"],[6,9,"K"],[7,10,"K"],[5,10,"T"],[6,10,"j"],[4,11,"K"],[7,11,"K"],[5,11,"7"],[6,11,"7"],[4,12,"K"],[5,12,"6"],[6,12,"7"],[7,12,"K"],[18,-7,"O"],[19,-7,"O"],[20,-7,"O"],[18,-8,"O"],[19,-8,"Y"],[20,-8,"O"],[19,-9,"Y"],[19,-10,"O"],[19,-11,"Y"],[17,-7,"O"],[21,-7,"O"],[18,-9,"O"],[20,-9,"Y"]]},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[4,11,"K"],[5,10,"K"],[6,10,"K"],[7,11,"K"],[5,11,"T"],[6,11,"j"],[4,12,"K"],[7,12,"K"],[5,12,"7"],[6,12,"7"],[4,13,"K"],[5,13,"6"],[6,13,"7"],[7,13,"K"],[18,-6,"O"],[19,-6,"O"],[20,-6,"O"],[18,-7,"O"],[19,-7,"Y"],[20,-7,"O"],[19,-8,"Y"],[20,-9,"O"],[20,-8,"O"]]},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[4,11,"K"],[5,10,"K"],[6,10,"K"],[7,11,"K"],[5,11,"T"],[6,11,"j"],[4,12,"K"],[7,12,"K"],[5,12,"7"],[6,12,"7"],[4,13,"K"],[5,13,"6"],[6,13,"7"],[7,13,"K"],[18,-7,"O"],[19,-7,"O"],[20,-7,"O"],[18,-8,"O"],[19,-8,"Y"],[20,-8,"O"],[19,-9,"Y"],[19,-10,"O"]]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[4,11,"K"],[5,10,"K"],[6,10,"K"],[7,11,"K"],[5,11,"T"],[6,11,"j"],[4,12,"K"],[7,12,"K"],[5,12,"7"],[6,12,"7"],[4,13,"K"],[5,13,"6"],[6,13,"7"],[7,13,"K"],[18,-7,"O"],[19,-7,"O"],[20,-7,"O"],[18,-8,"O"],[19,-8,"Y"],[20,-8,"O"],[19,-9,"Y"],[18,-10,"O"],[18,-9,"O"]]},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[4,11,"K"],[5,10,"K"],[6,10,"K"],[7,11,"K"],[5,11,"T"],[6,11,"j"],[4,12,"K"],[7,12,"K"],[5,12,"7"],[6,12,"7"],[4,13,"K"],[5,13,"6"],[6,13,"7"],[7,13,"K"],[18,-7,"O"],[19,-7,"O"],[20,-7,"O"],[18,-8,"O"],[19,-8,"Y"],[20,-8,"O"],[19,-9,"Y"],[19,-10,"O"],[19,-11,"Y"],[17,-7,"O"],[21,-7,"O"],[18,-9,"O"],[20,-9,"Y"]]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[4,11,"K"],[5,10,"K"],[6,10,"K"],[7,11,"K"],[5,11,"T"],[6,11,"j"],[4,12,"K"],[7,12,"K"],[5,12,"7"],[6,12,"7"],[4,13,"K"],[5,13,"6"],[6,13,"7"],[7,13,"K"],[18,-6,"O"],[19,-6,"O"],[20,-6,"O"],[18,-7,"O"],[19,-7,"Y"],[20,-7,"O"],[19,-8,"Y"],[20,-9,"O"],[20,-8,"O"]]},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[4,10,"K"],[5,9,"K"],[6,9,"K"],[7,10,"K"],[5,10,"T"],[6,10,"j"],[4,11,"K"],[7,11,"K"],[5,11,"7"],[6,11,"7"],[4,12,"K"],[5,12,"6"],[6,12,"7"],[7,12,"K"],[18,-7,"O"],[19,-7,"O"],[20,-7,"O"],[18,-8,"O"],[19,-8,"Y"],[20,-8,"O"],[19,-9,"Y"],[19,-10,"O"]]},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,-7,"O"],[19,-7,"O"],[20,-7,"O"],[18,-8,"O"],[19,-8,"Y"],[20,-8,"O"],[19,-9,"Y"],[18,-10,"O"],[18,-9,"O"]]},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true,"fx":[[18,-6,"O"],[19,-6,"O"],[20,-6,"O"],[18,-7,"O"],[19,-7,"Y"],[20,-7,"O"],[19,-8,"Y"],[19,-9,"O"],[19,-10,"Y"],[17,-6,"O"],[21,-6,"O"],[18,-8,"O"],[20,-8,"Y"]]},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,-6,"O"],[19,-6,"O"],[20,-6,"O"],[18,-7,"O"],[19,-7,"Y"],[20,-7,"O"],[19,-8,"Y"],[20,-9,"O"],[20,-8,"O"]]}
+      ]
+    },
+    "priest-walk": {
+      "name": "Fire priest: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0,"fx":[[19,-6,"O"],[20,-6,"O"],[21,-6,"O"],[19,-7,"O"],[20,-7,"Y"],[21,-7,"O"],[20,-8,"Y"],[20,-9,"O"]]},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6,"fx":[[18,-8,"O"],[19,-8,"O"],[20,-8,"O"],[18,-9,"O"],[19,-9,"Y"],[20,-9,"O"],[19,-10,"Y"],[18,-11,"O"],[18,-10,"O"]]},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1,"fx":[[17,-6,"O"],[18,-6,"O"],[19,-6,"O"],[17,-7,"O"],[18,-7,"Y"],[19,-7,"O"],[18,-8,"Y"],[18,-9,"O"],[18,-10,"Y"]]},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7,"fx":[[18,-8,"O"],[19,-8,"O"],[20,-8,"O"],[18,-9,"O"],[19,-9,"Y"],[20,-9,"O"],[19,-10,"Y"],[20,-11,"O"],[20,-10,"O"]]}
+      ]
+    },
+    "priest-attack": {
+      "name": "Fire priest: Flamethrower: burn",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-3],"deg":-60}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":-25}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flicker":1},"fx":[[32,15,"Y"],[33,15,"Y"],[34,15,"y"],[35,14,"O"],[35,15,"Y"],[36,14,"O"],[36,15,"Y"],[36,16,"O"],[37,15,"Y"],[37,16,"O"],[38,13,"Y"],[38,14,"y"],[38,15,"Y"],[38,16,"O"],[39,12,"O"],[39,13,"y"],[39,14,"Y"],[39,15,"Y"],[39,16,"O"],[40,12,"O"],[40,13,"Y"],[40,14,"Y"],[40,15,"Y"],[41,11,"O"],[41,12,"Y"],[41,13,"Y"],[41,14,"Y"],[41,15,"y"],[41,16,"Y"],[41,17,"O"]]},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0},"fx":[[32,15,"Y"],[33,15,"y"],[34,15,"Y"],[35,14,"O"],[35,15,"Y"],[35,16,"O"],[36,15,"Y"],[36,16,"O"],[37,14,"O"],[37,15,"y"],[38,12,"O"],[38,13,"y"],[38,14,"Y"],[38,15,"Y"],[38,16,"O"],[39,12,"O"],[39,13,"Y"],[39,14,"Y"],[39,15,"Y"],[40,13,"Y"],[40,14,"Y"],[40,15,"y"],[40,16,"O"],[41,12,"Y"],[41,13,"Y"],[41,14,"y"],[41,15,"Y"],[41,16,"Y"],[42,11,"O"],[42,12,"Y"],[42,13,"y"],[42,14,"Y"],[42,15,"Y"],[42,16,"Y"],[42,17,"O"],[43,11,"O"],[43,12,"y"],[43,13,"Y"],[43,14,"Y"],[43,15,"Y"],[43,16,"y"],[43,17,"O"],[44,9,"O"],[44,10,"y"],[44,11,"Y"],[44,12,"Y"],[44,13,"Y"],[44,14,"y"],[44,15,"Y"],[44,16,"Y"],[44,17,"O"],[45,10,"Y"],[45,11,"Y"],[45,12,"Y"],[45,13,"y"],[45,14,"Y"],[45,15,"Y"],[45,16,"Y"],[45,17,"O"]]},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flicker":1},"fx":[[32,15,"y"],[33,15,"Y"],[34,15,"Y"],[35,15,"Y"],[35,16,"O"],[36,14,"O"],[36,15,"y"],[37,14,"O"],[37,15,"Y"],[37,16,"O"],[38,12,"O"],[38,13,"Y"],[38,14,"Y"],[38,15,"Y"],[39,13,"Y"],[39,14,"Y"],[39,15,"y"],[39,16,"O"],[40,12,"O"],[40,13,"Y"],[40,14,"y"],[40,15,"Y"],[40,16,"O"],[41,11,"O"],[41,12,"Y"],[41,13,"y"],[41,14,"Y"],[41,15,"Y"],[41,16,"Y"],[41,17,"O"],[42,11,"O"],[42,12,"y"],[42,13,"Y"],[42,14,"Y"],[42,15,"Y"],[42,16,"y"],[42,17,"O"],[43,12,"Y"],[43,13,"Y"],[43,14,"Y"],[43,15,"y"],[43,16,"Y"],[44,10,"Y"],[44,11,"Y"],[44,12,"Y"],[44,13,"y"],[44,14,"Y"],[44,15,"Y"],[44,16,"Y"],[44,17,"O"],[45,9,"O"],[45,10,"Y"],[45,11,"Y"],[45,12,"y"],[45,13,"Y"],[45,14,"Y"],[45,15,"Y"],[45,16,"y"]]},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flicker":2},"fx":[[32,15,"Y"],[33,15,"Y"],[34,15,"Y"],[35,14,"O"],[35,15,"y"],[36,14,"O"],[36,15,"Y"],[36,16,"O"],[37,15,"Y"],[37,16,"O"],[38,13,"Y"],[38,14,"Y"],[38,15,"y"],[38,16,"O"],[39,12,"O"],[39,13,"Y"],[39,14,"y"],[39,15,"Y"],[39,16,"O"],[40,12,"O"],[40,13,"y"],[40,14,"Y"],[40,15,"Y"],[41,11,"O"],[41,12,"y"],[41,13,"Y"],[41,14,"Y"],[41,15,"Y"],[41,16,"y"],[41,17,"O"],[42,12,"Y"],[42,13,"Y"],[42,14,"Y"],[42,15,"y"],[42,16,"Y"],[43,11,"O"],[43,12,"Y"],[43,13,"Y"],[43,14,"y"],[43,15,"Y"],[43,16,"Y"],[43,17,"O"],[44,9,"O"],[44,10,"Y"],[44,11,"Y"],[44,12,"y"],[44,13,"Y"],[44,14,"Y"],[44,15,"Y"],[44,16,"y"],[45,9,"O"],[45,10,"Y"],[45,11,"y"],[45,12,"Y"],[45,13,"Y"],[45,14,"Y"],[45,15,"y"],[45,16,"Y"],[45,17,"O"]]},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"smoke":2},"fx":[[32,15,"Y"],[33,15,"Y"],[34,15,"y"],[35,14,"O"],[35,15,"Y"],[35,16,"O"],[36,15,"Y"],[36,16,"O"],[37,14,"O"],[37,15,"Y"],[38,12,"O"],[38,13,"Y"],[38,14,"y"],[38,15,"Y"],[38,16,"O"],[39,12,"O"],[39,13,"y"],[39,14,"Y"],[39,15,"Y"],[40,13,"Y"],[40,14,"Y"],[40,15,"Y"],[40,16,"O"],[41,12,"Y"],[41,13,"Y"],[41,14,"Y"],[41,15,"y"],[41,16,"Y"],[42,11,"O"],[42,12,"Y"],[42,13,"Y"],[42,14,"y"],[42,15,"Y"],[42,16,"Y"],[42,17,"O"]]},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"smoke":3}}
+      ]
+    },
+    "priest-hurt": {
+      "name": "Fire priest: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0],"fx":[[17,-6,"O"],[18,-6,"O"],[19,-6,"O"],[17,-7,"O"],[18,-7,"Y"],[19,-7,"O"],[18,-8,"Y"],[18,-9,"O"]]},
+        {"legs":"stand","body":[-1,0],"fx":[[17,-6,"O"],[18,-6,"O"],[19,-6,"O"],[17,-7,"O"],[18,-7,"Y"],[19,-7,"O"],[18,-8,"Y"],[17,-9,"O"],[17,-8,"O"]]},
+        {"legs":"stand","flash":true,"fx":[[18,-6,"O"],[19,-6,"O"],[20,-6,"O"],[18,-7,"O"],[19,-7,"Y"],[20,-7,"O"],[19,-8,"Y"],[19,-9,"O"],[19,-10,"Y"]]},
+        {"legs":"stand","fx":[[18,-6,"O"],[19,-6,"O"],[20,-6,"O"],[18,-7,"O"],[19,-7,"Y"],[20,-7,"O"],[19,-8,"Y"],[20,-9,"O"],[20,-8,"O"]]}
+      ]
+    }
+  },
+  "parts": {
+    "legs-robe-cream": {
+      "name": "Cream robe and sandals",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              "........K7777776K.......",
+              "........K77777776K......",
+              ".......K777777776K......",
+              "........KKKKKKKKKK......",
+              "........K2K...K2K.......",
+              "........K2K...K2K.......",
+              "........KbbK..KbbK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              "........K7777776K.......",
+              ".........K77777776K.....",
+              "........K777777776K.....",
+              "........KKKKKKKKKK......",
+              "........K2K...K2K.......",
+              ".......K2K.....K2K......",
+              ".......KbbK....KbbK....."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              "........K7777776K.......",
+              ".......K77777776K.......",
+              "......K777777776K.......",
+              "........KKKKKKKKKK......",
+              "........K2K...K2K.......",
+              ".......K2K.....K2K......",
+              ".......KbbK....KbbK....."
+            ]
+          }
+        }
+      }
+    },
+    "legs-coat-dark": {
+      "name": "Long dark coat and boots",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              "........Kaaaaaa~K.......",
+              "........Kaaaaaaa~K......",
+              ".......Kaaaaaaaa~K......",
+              "........KKKKKKKKKK......",
+              "........KaK...KaK.......",
+              "........KaK...KaK.......",
+              "........K~~K..K~~K......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              "........Kaaaaaa~K.......",
+              ".........Kaaaaaaa~K.....",
+              "........Kaaaaaaaa~K.....",
+              "........KKKKKKKKKK......",
+              "........KaK...KaK.......",
+              ".......KaK.....KaK......",
+              ".......K~~K....K~~K....."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              "........Kaaaaaa~K.......",
+              ".......Kaaaaaaa~K.......",
+              "......Kaaaaaaaa~K.......",
+              "........KKKKKKKKKK......",
+              "........KaK...KaK.......",
+              ".......KaK.....KaK......",
+              ".......K~~K....K~~K....."
+            ]
+          }
+        }
+      }
+    },
+    "legs-vestments": {
+      "name": "Vestments to the ground",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              "........K7777776K.......",
+              "........K77777776K......",
+              ".......K777777776K......",
+              ".......K7777777776K.....",
+              ".......K7777777776K.....",
+              ".......K7777777776K.....",
+              ".......KggggggggggK....."
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              "........K7777776K.......",
+              "........K77777776K......",
+              ".......K777777776K......",
+              ".......K7777777776K.....",
+              ".......K7777777776K.....",
+              "........K7777777776K....",
+              "........KggggggggggK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              "........K7777776K.......",
+              "........K77777776K......",
+              ".......K777777776K......",
+              ".......K7777777776K.....",
+              ".......K7777777776K.....",
+              "......K7777777776K......",
+              "......KggggggggggK......"
+            ]
+          }
+        }
+      }
+    },
+    "body-church-robe": {
+      "name": "Plain cream robe, rope belt",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".......KKK777777KKK.....",
+            "......K67777777777K.....",
+            "......K66K777777K77K....",
+            "......K66K777777K77K....",
+            "......K66K777776K777K...",
+            ".....K12KK777776K622K...",
+            ".....K11KK777776KK21K...",
+            "......KK.K777776K.KK....",
+            ".........K777776K.......",
+            ".........KcbbcccK.......",
+            ".........K777777K.......",
+            ".........K777777K.......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "body-church-surcoat": {
+      "name": "Cream surcoat over mail, flame emblem",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".......KKK=7777?KKK.....",
+            "......K=?=77%777?=K.....",
+            "......K?=K77%&77K?=K....",
+            "......K=?K7%&%77K=?K....",
+            "......K?=K77%776K?=?K...",
+            ".....K12KK777776K=22K...",
+            ".....K11KK777776KK21K...",
+            "......KK.K777776K.KK....",
+            ".........K777776K.......",
+            ".........KgghgggK.......",
+            ".........K777777K.......",
+            ".........K7%7%7%K.......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "body-church-coat": {
+      "name": "Dark coat over a cream shirt",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".......KKKa7777aKKK.....",
+            "......K~aaa7777~aaK.....",
+            "......K~~Ka7777~KaaK....",
+            "......K~~Ka7777~KaaK....",
+            "......K~~Ka7777~KaaaK...",
+            ".....K12KKa7777~K~22K...",
+            ".....K11KKa7777~KK21K...",
+            "......KK.Ka7777~K.KK....",
+            ".........Ka7777~K.......",
+            ".........KbbgbbbK.......",
+            ".........KaaaaaaK.......",
+            ".........KaaaaaaK.......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "body-church-vestments": {
+      "name": "Cream and gold vestments",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".......KKK77g777KKK.....",
+            "......K67777g77777K.....",
+            "......K66K77g&77K77K....",
+            "......K66K77g%77K77K....",
+            "......K66K77g776K777K...",
+            ".....K67KK77g776K622K...",
+            ".....K66KK77g776KK21K...",
+            "......KK.K77g776K.KK....",
+            ".........K77g776K.......",
+            ".........KgghgggK.......",
+            ".........K77g777K.......",
+            ".........K77g777K.......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "head-church-fair": {
+      "name": "Snarl, fair skin",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........KKKKK........",
+            "..........K33333K.......",
+            ".........K3333333K......",
+            ".........K2333E33K......",
+            ".........K23333333K.....",
+            ".........K2223232K......",
+            "..........K23232K.......",
+            "...........KKKKK........"
+          ]
+        }
+      }
+    },
+    "head-church-dark": {
+      "name": "Beard, dark skin",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........KKKKK........",
+            "..........KTTTTTK.......",
+            ".........KTTTTTTTK......",
+            ".........KtTTTETTK......",
+            ".........KtaTTTTTaK.....",
+            ".........KttaaaaaK......",
+            "..........KKaaaaK.......",
+            "...........KK~~K........"
+          ]
+        }
+      }
+    },
+    "hat-church-capotain": {
+      "name": "Tall-crowned hat with a flame badge",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -4,
+          "rows": [
+            "...........KKKKK........",
+            "..........KaaaaaK.......",
+            "..........KaaaaaK.......",
+            "..........Kaaaa~K.......",
+            "..........K%%Y%%K.......",
+            ".....KKKKKKaaaa~KKKKK...",
+            ".....K~aaaaaaaaaaaa~K...",
+            "......KKKKKKKKKKKKKK...."
+          ]
+        }
+      }
+    },
+    "mitre-church": {
+      "name": "Tall mitre, cream and gold",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -6,
+          "rows": [
+            ".............K..........",
+            "............K7K.........",
+            "...........K787K........",
+            "...........K7g7K........",
+            "..........K77g76K.......",
+            "..........K7%Y%6K.......",
+            "..........K77g76K.......",
+            "..........KgggggK.......",
+            "...........KKKKK........"
+          ]
+        }
+      }
+    },
+    "shield-church-flame": {
+      "name": "Kite shield, flame in a ring",
+      "slot": "shield",
+      "layers": {
+        "shield": {
+          "y": 11,
+          "rows": [
+            "...KKKKK................",
+            "..K77877K...............",
+            ".K777%776K..............",
+            ".K7gg&gg7K..............",
+            ".Kg7%&%7gK..............",
+            ".Kg7%%%7gK..............",
+            "..Kg777gK...............",
+            "..K7ggg6K...............",
+            "..K77776K...............",
+            "...K776K................",
+            "...K776K................",
+            "....K6K.................",
+            ".....K.................."
+          ]
+        }
+      }
+    },
+    "torch-church": {
+      "name": "Lit torch (off hand)",
+      "slot": "shield",
+      "layers": {
+        "shield": {
+          "y": 12,
+          "rows": [
+            ".....KaK................",
+            ".....KaK................",
+            ".....KbK................",
+            ".....KbK................",
+            ".....KbK................",
+            ".....KbK................",
+            ".....KbK................",
+            ".....KbK................",
+            "......K................."
+          ]
+        }
+      }
+    },
+    "lantern-church": {
+      "name": "Lantern (off hand)",
+      "slot": "shield",
+      "layers": {
+        "shield": {
+          "y": 16,
+          "rows": [
+            ".....KK.................",
+            "....KggK................",
+            "....KYOK................",
+            "....KOYK................",
+            "....KggK................",
+            ".....KK................."
+          ]
+        }
+      }
+    },
+    "staff-church-brazier": {
+      "name": "Staff with a burning brazier",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": -5,
+          "rows": [
+            "................KgggggK.",
+            ".................KgggK..",
+            "..................KgK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "flamer",
+          "gun": {"back":0,"wood":10,"len":12,"support":0,"nozzle":false},
+          "colours": {"shaft":"b","blade":"g","grip":"a","flame":"Y","flame2":"O","smoke":"w","edge":"g"},
+          "skin": "2"
+        }
+      }
+    },
+    "weapon-mace": {
+      "name": "Flanged mace",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 5,
+          "rows": [
+            "...................K....",
+            "..................K@K...",
+            ".................K@??K..",
+            ".................K?=?K..",
+            ".................K??=K..",
+            "..................K=K...",
+            "...................K....",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................K~K...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "mace",
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        }
+      }
+    },
+    "weapon-longsword": {
+      "name": "Longsword",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": -1,
+          "rows": [
+            "...................K....",
+            "..................K^K...",
+            "..................K@K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K=K...",
+            ".................KgggK..",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KgK...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "sword",
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        }
+      }
+    },
+    "weapon-crossbow": {
+      "name": "Crossbow",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 11,
+          "rows": [
+            ".......................K",
+            "......................K?",
+            "......................K?",
+            "..............KKKKKKKKK=",
+            ".............KbbbbbabaK?",
+            "..............KKKKKKKKK=",
+            "......................K?",
+            "......................K?",
+            ".......................K"
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "crossbow",
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        }
+      }
+    },
+    "legs-mail": {
+      "name": "Mail chausses",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".........K=K..K?K.......",
+              ".........K=K..K=K.......",
+              ".........K=K..K?K.......",
+              ".........K=K..K=K.......",
+              ".........K+K..K=K.......",
+              ".........K++K.K==K......",
+              ".........KKKK.KKKK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".........K=K..K?K.......",
+              "........K=K....K?K......",
+              "........K=K....K=K......",
+              ".......K=K......K=K.....",
+              ".......K+K......K=K.....",
+              "......K++K......K==K....",
+              "......KKKK......KKKK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".........K=K..K=K.......",
+              "........K=K....K=K......",
+              "........K?K....K=K......",
+              ".......K?K......K=K.....",
+              ".......K=K......K+K.....",
+              "......K==K......K++K....",
+              "......KKKK......KKKK...."
+            ]
+          }
+        }
+      }
+    },
+    "helm-great": {
+      "name": "Great helm",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": 1,
+          "rows": [
+            "..........KKKKKKK.......",
+            ".........K@@????=K......",
+            ".........K@??????=K.....",
+            ".........K???????=K.....",
+            ".........K?KKKKKKKK.....",
+            ".........K???????=K.....",
+            ".........K????K??=K.....",
+            ".........K=???K?==K.....",
+            ".........K========K.....",
+            "..........KKKKKKKK......"
+          ]
+        }
+      }
+    },
+    "hair-tonsure": {
+      "name": "Tonsure",
+      "slot": "hair",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........K222K........",
+            "..........Ka222aK.......",
+            ".........Kaa222aaK......",
+            ".........Ka~............",
+            ".........Ka~............"
+          ]
+        }
+      }
+    },
+    "head-snarl": {
+      "name": "Snarling",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........KKKKK........",
+            "..........K22222K.......",
+            ".........K222KK12K......",
+            ".........K1222E22K......",
+            ".........K12222222K.....",
+            ".........K11222KWK......",
+            "..........K12222K.......",
+            "...........KKKKK........"
+          ]
+        }
+      }
+    },
+    "shadow": {
+      "name": "Ground shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 31,
+          "rows": [
+            ".......ssssssssss......."
+          ]
+        }
+      }
+    }
+  },
+  "units": {
+    "zealot": {
+      "name": "Faithful zealot",
+      "parts": [
+        "shadow",
+        "legs-robe-cream",
+        "body-church-robe",
+        "head-snarl",
+        "hair-tonsure",
+        "torch-church",
+        "weapon-mace"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"zealot-idle","walk":"zealot-walk","attack":"zealot-attack","hurt":"zealot-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "knight": {
+      "name": "Knight of the Order of the Flaming Rose",
+      "parts": [
+        "shadow",
+        "legs-mail",
+        "body-church-surcoat",
+        "head-snarl",
+        "helm-great",
+        "shield-church-flame",
+        "weapon-longsword"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"knight-idle","walk":"knight-walk","attack":"knight-attack","hurt":"knight-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "hunter": {
+      "name": "Witch hunter",
+      "parts": [
+        "shadow",
+        "legs-coat-dark",
+        "body-church-coat",
+        "head-church-fair",
+        "hat-church-capotain",
+        "lantern-church",
+        "weapon-crossbow"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"hunter-idle","walk":"hunter-walk","attack":"hunter-attack","hurt":"hunter-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "priest": {
+      "name": "Fire priest",
+      "parts": [
+        "shadow",
+        "legs-vestments",
+        "body-church-vestments",
+        "head-church-dark",
+        "mitre-church",
+        "staff-church-brazier"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"priest-idle","walk":"priest-walk","attack":"priest-attack","hurt":"priest-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    }
+  }
+}
+

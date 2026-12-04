@@ -1,0 +1,2209 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "witcher-skellige",
+  "title": "Skellige",
+  "template": "human-infantry",
+  "extends": "medieval",
+  "text": "The island clans of Skellige in sea blue and fur: a raider, a shieldmaiden and a berserker, three Jarls (the Sea-King, the Bear-Jarl and the Plunder-Lord) and a longship.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas); faction colours for a Witcher fan setting, original designs",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#0d112e",
+    "6": "#1d315b",
+    "7": "#2f5d86",
+    "8": "#4492af",
+    "9": "#6ebbc1",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#291311",
+    "$": "#523225",
+    "%": "#7a5a3a",
+    "&": "#a08851",
+    "*": "#b6ac78",
+    "+": "#64667e",
+    "=": "#83889b",
+    "?": "#a6acb6",
+    "@": "#c8cdd1",
+    "^": "#eaeced",
+    "~": "#130606",
+    "a": "#2f1710",
+    "b": "#5a3a22",
+    "c": "#836636",
+    "d": "#aa9a4c",
+    "e": "#d1613b",
+    "f": "#d9a070",
+    "g": "#e3cda3",
+    "h": "#f0ebd3",
+    "i": "#f8f6ed",
+    "H": "#d9b96a",
+    "J": "#a8893e",
+    "I": "#b8562a",
+    "M": "#8a3e1e",
+    "D": "#3a2a20",
+    "B": "#241a14",
+    "T": "#a09d98",
+    "t": "#77746f",
+    "v": "#5e7894",
+    "X": "#1f6f6a",
+    "x": "#164f4b",
+    "R": "#8a1f1f",
+    "r": "#5e1414",
+    "O": "#c9a24a",
+    "o": "#9a7a30",
+    "N": "#24201c",
+    "n": "#3a332c",
+    "z": "#3f6f96",
+    "l": "#7fb0d4",
+    "j": "#e8f2f6"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#2f5d86","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#7a5a3a","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#a6acb6","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#5a3a22","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#e3cda3","letters":"efghi"}
+  },
+  "flat": "KsWwyqzlj",
+  "keep": "swqzlj",
+  "speeds": {"idle":150,"walk":110,"attack":95,"hurt":120},
+  "timelines": {
+    "idle": {
+      "name": "Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "walk": {
+      "name": "Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "swing": {
+      "name": "Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-9],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "jab": {
+      "name": "Spear jab",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-4,1],"deg":-8}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,0],"deg":0,"lines":3}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"lines":5,"spark":true}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"spark":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[1,0],"deg":-10}},
+        {"legs":"stand"}
+      ]
+    },
+    "hurt": {
+      "name": "Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "shoot": {
+      "name": "Bow: draw and loose",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"draw":0}},
+        {"legs":"stand","strike":{"hand":[1,-2],"deg":0,"draw":0.4}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":0.8}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":1}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":1}},
+        {"legs":"a","body":[0,0],"strike":{"hand":[1,-2],"deg":0,"draw":0,"arrow":6}},
+        {"legs":"a","strike":{"hand":[1,-2],"deg":0,"draw":0,"arrow":13}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"draw":0,"arrow":20}}
+      ]
+    },
+    "crossbow": {
+      "name": "Crossbow: aim, shoot, span",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-3],"deg":-6,"draw":0,"arrow":6}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":14}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":21}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":0}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":20,"draw":1}}
+      ]
+    },
+    "throw": {
+      "name": "Javelin throw",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-3,-5],"deg":-10}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-5,-7],"deg":-15}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-6,-7],"deg":-15}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-7],"deg":-10}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[3,-5],"deg":-8,"fly":5}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[3,-3],"deg":-4,"fly":10}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-1],"deg":0,"fly":15}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":0,"fly":0,"empty":true}}
+      ]
+    },
+    "rifle-fire": {
+      "name": "Rifle: aim and fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-1],"deg":-30}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-1,-3],"deg":-4,"fire":2}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[-2,-2],"deg":-8,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":-20}}
+      ]
+    },
+    "sniper-fire": {
+      "name": "Sniper: long aim, one shot",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-1,-3],"deg":-3,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[-1,-2],"deg":0,"smoke":3}}
+      ]
+    },
+    "lmg-burst": {
+      "name": "Machine gun: burst",
+      "kind": "attack",
+      "frames": [
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":-2}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":-2,"smoke":1}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":1,"smoke":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":10}}
+      ]
+    },
+    "smg-burst": {
+      "name": "Submachine gun: burst",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-3}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-4}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":20}}
+      ]
+    },
+    "pistol-fire": {
+      "name": "Pistol: aim and fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":30}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[1,-5],"deg":-15,"fire":1}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[1,-5],"deg":-15,"fire":1,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":30}}
+      ]
+    },
+    "grenade-throw": {
+      "name": "Grenade: throw",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-2],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-5,-8],"deg":0}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-6,-9],"deg":0}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-8],"deg":0,"fly":2,"lift":1}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[3,-5],"deg":0,"fly":7,"lift":6}},
+        {"legs":"a","strike":{"hand":[2,-2],"deg":0,"fly":13,"lift":6}},
+        {"legs":"a","strike":{"hand":[2,0],"deg":0,"fly":18,"lift":-4}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":0,"boom":20,"drop":12}}
+      ]
+    },
+    "rocket-fire": {
+      "name": "Rocket launcher: fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-15}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-4],"deg":0,"fire":2,"backblast":true}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-4],"deg":0,"shot":5,"backblast":true}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0,"shot":10,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0,"shot":15,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-10}}
+      ]
+    },
+    "flame": {
+      "name": "Flamethrower: burn",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"flame":4}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":9,"flicker":1}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":14}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":16,"flicker":1}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":16,"flicker":2}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"flame":10,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"smoke":3}}
+      ]
+    },
+    "bayonet": {
+      "name": "Bayonet charge",
+      "kind": "charge",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,0],"deg":-10,"bayonet":true}},
+        {"legs":"a","bob":-1,"strike":{"hand":[0,0],"deg":0,"bayonet":true}},
+        {"legs":"b","strike":{"hand":[1,0],"deg":0,"bayonet":true}},
+        {"legs":"a","bob":-1,"body":[1,0],"strike":{"hand":[2,0],"deg":0,"bayonet":true}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-1],"deg":-3,"bayonet":true,"lines":4}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-1],"deg":-2,"bayonet":true,"spark":true}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-1],"deg":0,"bayonet":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[0,0],"deg":-10,"bayonet":true}}
+      ]
+    },
+    "raider-idle": {
+      "name": "Clan raider: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[-1,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[-3,2],"shield":1,"earUp":false,"blink":false,"fx":[[13,16,"w"],[12,15,"w"],[14,15,"w"]]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[-1,0],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[-3,2],"shield":1,"earUp":false,"blink":false,"fx":[[13,16,"w"],[12,15,"w"],[14,15,"w"]]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[-1,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "raider-walk": {
+      "name": "Clan raider: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "raider-attack": {
+      "name": "Clan raider: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-9],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "raider-hurt": {
+      "name": "Clan raider: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "shieldmaiden-idle": {
+      "name": "Shieldmaiden: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.5890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.7671458676442586,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.945243112740431,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":-1,"weapon":[0,2],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.123340357836604,"bob":0,"weapon":[0,2],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":0,"weapon":[0,2],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.301437602932776,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":6.479534848028948,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":7.0685834705770345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":7.657632093125121,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":8.246680715673207,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":8.835729338221292,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "shieldmaiden-walk": {
+      "name": "Shieldmaiden: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "shieldmaiden-attack": {
+      "name": "Shieldmaiden: Spear jab",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-4,1],"deg":-8}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,0],"deg":0,"lines":3}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"lines":5,"spark":true}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"spark":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[1,0],"deg":-10}},
+        {"legs":"stand"}
+      ]
+    },
+    "shieldmaiden-hurt": {
+      "name": "Shieldmaiden: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "berserker-idle": {
+      "name": "Berserker: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":-1,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"body":[0,0]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":-1,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"body":[-1,0]},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"body":[0,0]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "berserker-walk": {
+      "name": "Berserker: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "berserker-attack": {
+      "name": "Berserker: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-2,0],"bob":-2,"strike":{"hand":[-6,-11],"deg":-150},"tailPhase":0.6},
+        {"legs":"stand","body":[-2,0],"bob":-2,"strike":{"hand":[-6,-11],"deg":-150},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-9],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[5,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[5,0],"strike":{"hand":[5,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "berserker-hurt": {
+      "name": "Berserker: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "jarl-sea-idle": {
+      "name": "The Sea-King: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,2,"K"],[19,2,"K"],[20,2,"K"],[21,3,"K"],[18,3,"2"],[19,3,"2"],[20,3,"3"],[18,4,"%"],[19,4,"K"],[17,5,"%"],[17,6,"%"]]},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,2,"K"],[19,2,"K"],[20,2,"K"],[21,3,"K"],[18,3,"2"],[19,3,"2"],[20,3,"3"],[18,4,"%"],[19,4,"K"],[17,5,"%"],[17,6,"%"]]},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,3,"K"],[19,3,"K"],[20,3,"K"],[21,4,"K"],[18,4,"2"],[19,4,"2"],[20,4,"3"],[18,5,"%"],[19,5,"K"],[17,6,"%"],[17,7,"%"]]},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[18,3,"K"],[19,3,"K"],[20,3,"K"],[21,4,"K"],[18,4,"2"],[19,4,"2"],[20,4,"3"],[18,5,"%"],[19,5,"K"],[17,6,"%"],[17,7,"%"]]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[18,3,"K"],[19,3,"K"],[20,3,"K"],[21,4,"K"],[18,4,"2"],[19,4,"2"],[20,4,"3"],[18,5,"%"],[19,5,"K"],[17,6,"%"],[17,7,"%"]]},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[18,3,"K"],[19,3,"K"],[20,3,"K"],[21,4,"K"],[18,4,"2"],[19,4,"2"],[20,4,"3"],[18,5,"%"],[19,5,"K"],[17,6,"%"],[17,7,"%"]]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[18,3,"K"],[19,3,"K"],[20,3,"K"],[21,4,"K"],[18,4,"2"],[19,4,"2"],[20,4,"3"],[18,5,"%"],[19,5,"K"],[17,6,"%"],[17,7,"%"]]},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "jarl-sea-walk": {
+      "name": "The Sea-King: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "jarl-sea-attack": {
+      "name": "The Sea-King: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-3,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-3,0],"bob":-1,"strike":{"hand":[-6,-10],"deg":-135},"tailPhase":0.6},
+        {"legs":"stand","body":[-3,0],"bob":-1,"strike":{"hand":[-6,-10],"deg":-135},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-10],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[4,0],"strike":{"hand":[6,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[4,0],"strike":{"hand":[6,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[3,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "jarl-sea-hurt": {
+      "name": "The Sea-King: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "jarl-berserk-idle": {
+      "name": "The Bear-Jarl: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-2],"shield":1,"earUp":false,"blink":false,"fx":[[19,7,"W"],[18,7,"W"]]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-2],"shield":1,"earUp":false,"blink":false,"fx":[[19,7,"W"],[18,7,"W"]]},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-2],"shield":1,"earUp":false,"blink":false,"fx":[[19,7,"W"],[18,7,"W"]]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "jarl-berserk-walk": {
+      "name": "The Bear-Jarl: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "jarl-berserk-attack": {
+      "name": "The Bear-Jarl: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-3,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-3,0],"bob":-2,"strike":{"hand":[-7,-12],"deg":-155},"tailPhase":0.6},
+        {"legs":"stand","body":[-3,0],"bob":-2,"strike":{"hand":[-7,-12],"deg":-155},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-10],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[5,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[6,0],"strike":{"hand":[6,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[6,0],"strike":{"hand":[6,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[3,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "jarl-berserk-hurt": {
+      "name": "The Bear-Jarl: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "jarl-plunder-idle": {
+      "name": "The Plunder-Lord: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,16,"O"],[7,16,"O"]]},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,13,"o"],[7,13,"O"]]},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,12,"O"],[7,12,"O"]]},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,13,"o"],[7,13,"O"]]},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,16,"O"],[7,16,"O"]]},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[6,16,"o"],[7,16,"O"]]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[6,14,"O"],[7,14,"O"]]},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[6,13,"o"],[7,13,"O"]]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[6,14,"O"],[7,14,"O"]]},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,15,"o"],[7,15,"O"]]},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "jarl-plunder-walk": {
+      "name": "The Plunder-Lord: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "jarl-plunder-attack": {
+      "name": "The Plunder-Lord: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-3,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-3,0],"bob":-1,"strike":{"hand":[-6,-10],"deg":-135},"tailPhase":0.6},
+        {"legs":"stand","body":[-3,0],"bob":-1,"strike":{"hand":[-6,-10],"deg":-135},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-10],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[4,0],"strike":{"hand":[6,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[4,0],"strike":{"hand":[6,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[3,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "jarl-plunder-hurt": {
+      "name": "The Plunder-Lord: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "longship-idle": {
+      "name": "Skellige longship: Skellige longship: idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","bob":0},
+        {"legs":"a","bob":0},
+        {"legs":"b","bob":0,"alt":{"back":"r1"}},
+        {"legs":"a","bob":0,"alt":{"back":"r1"}},
+        {"legs":"stand","bob":-1,"alt":{"back":"r2"}},
+        {"legs":"a","bob":-1,"alt":{"back":"r2"}},
+        {"legs":"b","bob":-1,"alt":{"back":"r1"}},
+        {"legs":"a","bob":-1,"alt":{"back":"r1"}},
+        {"legs":"stand","bob":0},
+        {"legs":"a","bob":0},
+        {"legs":"b","bob":0,"alt":{"back":"r1"}},
+        {"legs":"a","bob":0,"alt":{"back":"r1"}},
+        {"legs":"stand","bob":-1,"alt":{"back":"r2"}},
+        {"legs":"a","bob":-1,"alt":{"back":"r2"}},
+        {"legs":"b","bob":-1,"alt":{"back":"r1"}},
+        {"legs":"a","bob":-1,"alt":{"back":"r1"}}
+      ]
+    },
+    "longship-walk": {
+      "name": "Skellige longship: Skellige longship: walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"alt":{"weapon":"fore"},"fx":[[67,18,"j"],[68,19,"j"],[66,20,"l"],[69,20,"j"]]},
+        {"legs":"b","bob":-1,"alt":{"weapon":"back","back":"r1"},"fx":[[68,18,"j"],[68,19,"j"],[67,20,"l"],[68,20,"j"]]},
+        {"legs":"a","bob":0,"alt":{"weapon":"fore"},"fx":[[67,18,"j"],[68,19,"j"],[66,20,"l"],[69,20,"j"]]},
+        {"legs":"stand","bob":-1,"alt":{"weapon":"back","back":"r1"},"fx":[[68,18,"j"],[68,19,"j"],[67,20,"l"],[68,20,"j"]]}
+      ]
+    },
+    "longship-attack": {
+      "name": "Skellige longship: Skellige longship: attack",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[0,0],"alt":{"weapon":"back"}},
+        {"legs":"a","body":[-1,0],"alt":{"weapon":"back"}},
+        {"legs":"b","body":[-2,0],"alt":{"weapon":"back"}},
+        {"legs":"a","body":[-2,0],"alt":{"weapon":"back"}},
+        {"legs":"stand","body":[1,0],"alt":{"weapon":"fore"}},
+        {"legs":"a","body":[2,0],"alt":{"weapon":"fore"},"fx":[[69,14,"j"],[70,13,"l"],[71,15,"j"],[68,13,"j"],[72,14,"l"]]},
+        {"legs":"b","body":[1,0],"alt":{"weapon":"fore"},"fx":[[69,14,"j"],[70,13,"l"],[71,15,"j"],[68,13,"j"],[72,14,"l"]]},
+        {"legs":"a","body":[0,0],"alt":{"weapon":"fore"}}
+      ]
+    },
+    "longship-hurt": {
+      "name": "Skellige longship: Skellige longship: hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"a","body":[-1,0],"bob":1},
+        {"legs":"b","flash":true},
+        {"legs":"stand"}
+      ]
+    }
+  },
+  "parts": {
+    "shield-skellige": {
+      "name": "Round shield, quartered blue and bone",
+      "slot": "shield",
+      "layers": {
+        "shield": {
+          "y": 12,
+          "rows": [
+            "....KKKK................",
+            "...KbbbbK...............",
+            "..Kb77ggbK..............",
+            ".Kb777gggbK.............",
+            ".Kb77@?ggbK.............",
+            ".Kbgg?=77bK.............",
+            ".Kbggg777bK.............",
+            "..Kbgg77bK..............",
+            "...KbbbbK...............",
+            "....KKKK................"
+          ]
+        }
+      }
+    },
+    "helm-skellige-open": {
+      "name": "Open helmet with a cheek guard",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": 0,
+          "rows": [
+            "...........KKKKKK.......",
+            "..........K@????=K......",
+            ".........K@??????=K.....",
+            ".........K=========K....",
+            ".........K???K..........",
+            ".........K???K..........",
+            ".........K?=K...........",
+            "..........KK............"
+          ]
+        }
+      }
+    },
+    "head-skellige-raider": {
+      "name": "Blond braided beard",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........KKKKK........",
+            "..........K22222K.......",
+            ".........K2222222K......",
+            ".........K1222E22K......",
+            ".........K12222222K.....",
+            ".........K1HHHHHHK......",
+            "..........KHHJHHHK......",
+            "...........KHHHHK.......",
+            "............KHJHK.......",
+            ".............KHK........",
+            ".............KgK........",
+            "..............K........."
+          ]
+        }
+      }
+    },
+    "head-skellige-maiden": {
+      "name": "Fair face",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........KKKKK........",
+            "..........K33333K.......",
+            ".........K3333333K......",
+            ".........K2333E33K......",
+            ".........K23343343K.....",
+            ".........K2243323K......",
+            "..........K23333K.......",
+            "...........KKKKK........"
+          ]
+        }
+      }
+    },
+    "hair-skellige-red": {
+      "name": "Red hair",
+      "slot": "hair",
+      "layers": {
+        "body": {
+          "y": 1,
+          "rows": [
+            "...........KKKKK........",
+            "..........KIIIIIK.......",
+            ".........KIIIIIIIK......",
+            "........KIIMII..........",
+            "........KIIM............",
+            "........KIIM............",
+            "........KIIM............",
+            "........KIMK............",
+            ".........KK............."
+          ]
+        }
+      }
+    },
+    "braid-skellige-red": {
+      "name": "Long red braid",
+      "slot": "tail",
+      "layers": {
+        "tail": {
+          "y": 8,
+          "rows": [
+            "........KK..............",
+            ".......KIMK.............",
+            ".......KIK..............",
+            "......KMIK..............",
+            "......KIK...............",
+            "......KIMK..............",
+            ".......KIK..............",
+            ".......KMK..............",
+            ".......KgK..............",
+            "........K..............."
+          ]
+        }
+      }
+    },
+    "hood-skellige-bear": {
+      "name": "Bear-head hood",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -2,
+          "rows": [
+            "..........KK.KK.........",
+            ".........K%$K%$K........",
+            ".........K%%%%%%KKK.....",
+            "........K%%%%%%%%%%K....",
+            "........K%%%K%%%%%%%K...",
+            "........K%%%%%%%&&&&K...",
+            "........K$%%%KWKWKKK....",
+            "........K$%%K...........",
+            "........K$%%K...........",
+            "........K$%K............",
+            ".........KK............."
+          ]
+        }
+      }
+    },
+    "head-skellige-berserk": {
+      "name": "War paint, dark beard",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........KKKKK........",
+            "..........K11111K.......",
+            ".........K1111111K......",
+            ".........K0vvvEvvK......",
+            ".........K01111111K.....",
+            ".........K0DDDDDDK......",
+            "..........KDDBDDDK......",
+            "...........KDDDDK.......",
+            "............KKKK........"
+          ]
+        }
+      }
+    },
+    "body-skellige-tunic": {
+      "name": "Sea-blue tunic, fur sleeves",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".......KKK%%%%%%KKK.....",
+            "......K$%%777777%%K.....",
+            "......K$$K777777K%%K....",
+            "......K$$K777777K%%K....",
+            "......K$$K777776K%%%K...",
+            ".....K12KK777776K$22K...",
+            ".....K11KK777776KK21K...",
+            "......KK.K777776K.KK....",
+            ".........K777776K.......",
+            ".........KbbgbbbK.......",
+            ".........K777777K.......",
+            ".........K77g7g7K.......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "body-skellige-maiden": {
+      "name": "Blue dress-tunic, bone trim, fur mantle",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".......KKK%%%%%%KKK.....",
+            "......K%%7777777%%K.....",
+            "......K66K77g777K77K....",
+            "......K66K777777K77K....",
+            "......K66K77g776K777K...",
+            ".....K12KK777776K622K...",
+            ".....K11KK77g776KK21K...",
+            "......KK.K777776K.KK....",
+            ".........K777776K.......",
+            ".........KbbgbbbK.......",
+            ".........K777777K.......",
+            ".........K777777K.......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "body-skellige-bare": {
+      "name": "Bare chest, tattoos, fur mantle",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K222K.........",
+            ".......KKK%222%%KKK.....",
+            "......K$%%2222v2%%K.....",
+            "......K$$K2v22v2K%%K....",
+            "......K$$K22v222K%%K....",
+            "......K$$K2v2221K%%%K...",
+            ".....K12KK222221K$22K...",
+            ".....K11KK222v21KK21K...",
+            "......KK.K22v221K.KK....",
+            ".........K222221K.......",
+            ".........KbbgbbbK.......",
+            ".........K777777K.......",
+            ".........K777777K.......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "weapon-skellige-greataxe": {
+      "name": "Two-handed axe",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": -2,
+          "rows": [
+            "....................KKKK",
+            "...................K??@K",
+            "..................K???^K",
+            ".................K????^K",
+            ".................KKKbK^K",
+            "..................KKbK@K",
+            "...................KbKKK",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KaK...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "axe",
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2",
+          "reach": 11
+        }
+      }
+    },
+    "weapon-axe": {
+      "name": "Bearded axe",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 4,
+          "rows": [
+            "...................KKKK.",
+            "..................K?@@^K",
+            "..................KaK??K",
+            "..................KaK=?K",
+            "..................KaKK=K",
+            "..................KaK.KK",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................K~K...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "axe",
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        }
+      }
+    },
+    "weapon-spear": {
+      "name": "Spear",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": -6,
+          "rows": [
+            "...................K....",
+            "..................K^K...",
+            "..................K@K...",
+            ".................K??=K..",
+            "..................K?K...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "spear",
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        }
+      }
+    },
+    "legs-wraps": {
+      "name": "Leg wraps and sandals",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".........K$K..K%K.......",
+              ".........K$K..K%K.......",
+              ".........K$K..K%K.......",
+              ".........K$K..K%K.......",
+              ".........KaK..KbK.......",
+              ".........KaaK.KbbK......",
+              ".........KKKK.KKKK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".........K$K..K%K.......",
+              "........K$K....K%K......",
+              "........K$K....K%K......",
+              ".......K$K......K%K.....",
+              ".......KaK......KbK.....",
+              "......KaaK......KbbK....",
+              "......KKKK......KKKK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".........K%K..K$K.......",
+              "........K%K....K$K......",
+              "........K%K....K$K......",
+              ".......K%K......K$K.....",
+              ".......KbK......KaK.....",
+              "......KbbK......KaaK....",
+              "......KKKK......KKKK...."
+            ]
+          }
+        }
+      }
+    },
+    "legs-boots": {
+      "name": "Tall boots",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".........K$K..K%K.......",
+              ".........K$K..K%K.......",
+              ".........K$K..K%K.......",
+              ".........K$K..K%K.......",
+              ".........KaK..KbK.......",
+              ".........KaaK.KbbK......",
+              ".........KKKK.KKKK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".........K$K..K%K.......",
+              "........K$K....K%K......",
+              "........K$K....K%K......",
+              ".......K$K......K%K.....",
+              ".......KaK......KbK.....",
+              "......KaaK......KbbK....",
+              "......KKKK......KKKK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".........K%K..K$K.......",
+              "........K%K....K$K......",
+              "........K%K....K$K......",
+              ".......K%K......K$K.....",
+              ".......KbK......KaK.....",
+              "......KbbK......KaaK....",
+              "......KKKK......KKKK...."
+            ]
+          }
+        }
+      }
+    },
+    "legs-hose": {
+      "name": "Hose and boots",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".........K6K..K7K.......",
+              ".........K6K..K7K.......",
+              ".........K6K..K7K.......",
+              ".........K6K..K7K.......",
+              ".........K~K..KbK.......",
+              ".........K~~K.KbbK......",
+              ".........KKKK.KKKK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".........K6K..K7K.......",
+              "........K6K....K7K......",
+              "........K6K....K7K......",
+              ".......K6K......K7K.....",
+              ".......K~K......KbK.....",
+              "......K~~K......KbbK....",
+              "......KKKK......KKKK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".........K7K..K6K.......",
+              "........K7K....K6K......",
+              "........K7K....K6K......",
+              ".......K7K......K6K.....",
+              ".......KbK......K~K.....",
+              "......KbbK......K~~K....",
+              "......KKKK......KKKK...."
+            ]
+          }
+        }
+      }
+    },
+    "shadow": {
+      "name": "Ground shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 31,
+          "rows": [
+            ".......ssssssssss......."
+          ]
+        }
+      }
+    },
+    "weapon-skellige-spear-high": {
+      "name": "Long spear held high",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": -9,
+          "rows": [
+            "...................K....",
+            "..................K^K...",
+            "..................K@K...",
+            ".................K??=K..",
+            "..................K?K...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "spear",
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        }
+      }
+    },
+    "jarl-sea-shadow": {
+      "name": "The Sea-King: shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 33,
+          "rows": [
+            ".......ssssssssssssss......."
+          ]
+        }
+      }
+    },
+    "jarl-sea-back": {
+      "name": "The Sea-King: back",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 11,
+          "rows": [
+            "......KXXXXXXXXXXXXXXK........",
+            "......KXXXXXXXXXXXXXXK........",
+            ".....KxXXXXXXXXXXXXXK.........",
+            ".....KxXXXXXXXXXXXXXK.........",
+            ".....KxXXXXXXXXXXXXXK.........",
+            ".....KxXXXXXXXXXXXXXK.........",
+            "....KxXXXXXXXXXXXXXXK.........",
+            "....KxXXXXXXXXXXXXXXK.........",
+            "....KxXXXXXXXXXXXXXXK.........",
+            "....KxXXXXXXXXXXXXXXK.........",
+            "...KxXXXXXXXXXXXXXXXK.........",
+            "...KxXXXXXXXXXXXXXXXK.........",
+            "...KxXXXXXXXXXXXXXXXK.........",
+            "...KxXXXXXXXXXXXXXXXK.........",
+            "..KxXXXXXXXXXXXXXXXXK.........",
+            "..KxXXXXXXXXXXXXXXXXK.........",
+            "..KxXXXXXXXXXXXXXXXXK.........",
+            "..KxXXXXXXXXXXXXXXXXK.........",
+            ".KxXXXXXXXXXXXXXXXXXK.........",
+            "..KKKKKKKKKKKKKKKKKK.........."
+          ]
+        }
+      }
+    },
+    "jarl-sea-legs": {
+      "name": "The Sea-King: legs",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 26,
+            "rows": [
+              "..........K$$K.K%%K.........",
+              "..........K$$K.K%%K.........",
+              "..........K$$K.K%%K.........",
+              "..........K$$K.K%%K.........",
+              "..........KaaK.KbbK.........",
+              "..........KaaaKKbbbK........",
+              "...........KKK..KKK........."
+            ]
+          },
+          "a": {
+            "y": 26,
+            "rows": [
+              "..........K$$K.K%%K.........",
+              ".........K$$K...K%%K........",
+              ".........K$$K...K%%K........",
+              "........K$$K.....K%%K.......",
+              "........KaaK.....KbbKK......",
+              ".......KaaaK......KbbbK.....",
+              "........KKK........KKK......"
+            ]
+          },
+          "b": {
+            "y": 26,
+            "rows": [
+              "..........K$$K.K%%K.........",
+              ".........K$$K...K%%K........",
+              ".........K$$K...K%%K........",
+              "........K$$K.....K%%K.......",
+              "........KaaK.....KbbKK......",
+              ".......KaaaK......KbbbK.....",
+              "........KKK........KKK......"
+            ]
+          }
+        }
+      }
+    },
+    "jarl-sea-body": {
+      "name": "The Sea-King: body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 0,
+          "rows": [
+            ".............KKKKKK.........",
+            "............KTTTTTTK........",
+            "...........KTTtTTTTTK.......",
+            "...........KTtK22222K.......",
+            "...........KTK222222K.......",
+            "...........KtK222E222K......",
+            "...........KKTT22T22TKK.....",
+            "...........KTTTTTTTTTK......",
+            "...........KTTtTTTTTTK......",
+            "...........KTTTTTTTTTK......",
+            "............KTTTTtTTK.......",
+            ".......KKKKKKTTTTTTTKK......",
+            ".....KK%%%%%KTTtTTTTK%KK....",
+            "....K$%%%%%%KTTTTTTTK%%$K...",
+            "....K$%%K777KTTTTTTTK%%$K...",
+            "....K$%%K777KTTTTTTTKOOoK...",
+            "....K$%%K7777KTTTTTKK%%$K...",
+            "....K$%%K7777KTTtTTKK222K...",
+            "....K222K7777KTTTTTKK221K...",
+            "....K122K77777KKKKK6KKKK....",
+            ".....KKKK77777777776K.......",
+            "........K77777777776K.......",
+            "........KbbbbbObbbbbbK......",
+            "........K777777777777K......",
+            "........K777777777777K......",
+            "........K777777777777K......",
+            ".........KKKKKKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "jarl-sea-shield": {
+      "name": "The Sea-King: shield",
+      "slot": "shield",
+      "layers": {
+        "shield": {
+          "y": 14,
+          "rows": [
+            "...KKKbKKK....",
+            "..KbbbXbbbK...",
+            ".KbXXXXXXXbK..",
+            "KbXXXXXXXXXbK.",
+            "KbXXXXXXXXXbK.",
+            "KbXXXgggXXXbK.",
+            "bXXggX?XggXXbK",
+            "KbgXXgXgXXgbK.",
+            "KbXXXXgXXXXbK.",
+            "KbXXXXXXXXXbK.",
+            ".KbXXXXXXXbK..",
+            "..KbbbXbbbK...",
+            "...KKKbKKK....",
+            "......K......."
+          ]
+        }
+      }
+    },
+    "jarl-sea-weapon": {
+      "name": "The Sea-King: weapon",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 0,
+          "rows": [
+            ".......................K....",
+            "......................K^K...",
+            "......................K@K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K=K...",
+            "....................KgggggK.",
+            "......................KaK...",
+            "......................KaK...",
+            "......................KaK...",
+            "......................KgK...",
+            ".......................K...."
+          ]
+        }
+      }
+    },
+    "jarl-berserk-shadow": {
+      "name": "The Bear-Jarl: shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 33,
+          "rows": [
+            ".......ssssssssssssss......."
+          ]
+        }
+      }
+    },
+    "jarl-berserk-back": {
+      "name": "The Bear-Jarl: back",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 11,
+          "rows": [
+            "......KRRRRRRRRRRRRRRK........",
+            "......KRRRRRRRRRRRRRRK........",
+            ".....KrRRRRRRRRRRRRRK.........",
+            ".....KrRRRRRRRRRRRRRK.........",
+            ".....KrRRRRRRRRRRRRRK.........",
+            ".....KrRRRRRRRRRRRRRK.........",
+            "....KrRRRRRRRRRRRRRRK.........",
+            "....KrRRRRRRRRRRRRRRK.........",
+            "....KrRRRRRRRRRRRRRRK.........",
+            "....KrRRRRRRRRRRRRRRK.........",
+            "...KrRRRRRRRRRRRRRRRK.........",
+            "...KrRRRRRRRRRRRRRRRK.........",
+            "...KrRRRRRRRRRRRRRRRK.........",
+            "...KrRRRRRRRRRRRRRRRK.........",
+            "..KrRRRRRRRRRRRRRRRRK.........",
+            "..KrRRRRRRRRRRRRRRRRK.........",
+            "..KrRRRRRRRRRRRRRRRRK.........",
+            "..KrRRRRRRRRRRRRRRRRK.........",
+            ".KrRRRRRRRRRRRRRRRRRK.........",
+            "..KKKKKKKKKKKKKKKKKK.........."
+          ]
+        }
+      }
+    },
+    "jarl-berserk-legs": {
+      "name": "The Bear-Jarl: legs",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 26,
+            "rows": [
+              "..........K$$K.K%%K.........",
+              "..........K$$K.K%%K.........",
+              "..........K$$K.K%%K.........",
+              "..........K$$K.K%%K.........",
+              "..........KaaK.KbbK.........",
+              "..........KaaaKKbbbK........",
+              "...........KKK..KKK........."
+            ]
+          },
+          "a": {
+            "y": 26,
+            "rows": [
+              "..........K$$K.K%%K.........",
+              ".........K$$K...K%%K........",
+              ".........K$$K...K%%K........",
+              "........K$$K.....K%%K.......",
+              "........KaaK.....KbbKK......",
+              ".......KaaaK......KbbbK.....",
+              "........KKK........KKK......"
+            ]
+          },
+          "b": {
+            "y": 26,
+            "rows": [
+              "..........K$$K.K%%K.........",
+              ".........K$$K...K%%K........",
+              ".........K$$K...K%%K........",
+              "........K$$K.....K%%K.......",
+              "........KaaK.....KbbKK......",
+              ".......KaaaK......KbbbK.....",
+              "........KKK........KKK......"
+            ]
+          }
+        }
+      }
+    },
+    "jarl-berserk-body": {
+      "name": "The Bear-Jarl: body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": -5,
+          "rows": [
+            "...............KKKK.........",
+            "..............KTTTTKK.......",
+            ".............KTTTKTTTK......",
+            "............KTTTTTTTTTK.....",
+            "............KTTTTWKWKK......",
+            "...........KKKKKKKKKK.......",
+            "..........K@????????=K......",
+            ".........K@??????????=K.....",
+            ".........K============K.....",
+            "..........K??K222222K.......",
+            "..........K??K222E222K......",
+            "...........KKDD22D22DKK.....",
+            "...........KDDDDDDDDDK......",
+            "...........KDDBDDDDDDK......",
+            "...........KDDDDDDDDDK......",
+            "............KDDDDBDDK.......",
+            ".......KKKKKKDDDDDDDKK......",
+            ".....KK=?%&=KDDBDDDDK=KK....",
+            "....K$=?=%=?=KKKKKKK=?=$K...",
+            "....K$?=K?=?=?=?=?==K=?$K...",
+            "....K$=?K=?=?=?=?=?=K?=$K...",
+            "....K$?=K?=?=?=?=?==K=?$K...",
+            "....K$=?K=?=?=?=?=?=K111K...",
+            "....K111K?=?=?=?=?==K110K...",
+            "....K011K=?=?=?=?=?=KKKK....",
+            ".....KKKK?=?=?=?=?==K.......",
+            "........K=?=?=?=?=?=K.......",
+            "........KbbbbbgbbbbbbK......",
+            "........K%%%%%%%%%%%%K......",
+            "........K%%%%%%%%%%%%K......",
+            "........K%%%%%%%%%%%%K......",
+            ".........KKKKKKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "jarl-berserk-weapon": {
+      "name": "The Bear-Jarl: weapon",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": -4,
+          "rows": [
+            "........................KKKKK",
+            ".......................K??@^K",
+            "......................K????^K",
+            ".....................K?????^K",
+            ".....................K?KbK?^K",
+            ".....................KKKbKK^K",
+            "......................KKbK?@K",
+            ".......................KbKKKK",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KbK....",
+            "......................KaK....",
+            ".......................K....."
+          ]
+        }
+      }
+    },
+    "jarl-plunder-shadow": {
+      "name": "The Plunder-Lord: shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 33,
+          "rows": [
+            ".......ssssssssssssss......."
+          ]
+        }
+      }
+    },
+    "jarl-plunder-back": {
+      "name": "The Plunder-Lord: back",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 11,
+          "rows": [
+            "......KNNNNNNNNNNNNNNK........",
+            "......KNNNNNNNNNNNNNNK........",
+            ".....KONNNNNNNNNNNNNK.........",
+            ".....KONNNNNNNNNNNNNK.........",
+            ".....KONNNNNNNNNNNNNK.........",
+            ".....KONNNNNNNNNNNNNK.........",
+            "....KONNNNNNNNNNNNNNK.........",
+            "....KONNNNNNNNNNNNNNK.........",
+            "....KONNNNNNNNNNNNNNK.........",
+            "....KONNNNNNNNNNNNNNK.........",
+            "...KONNNNNNNNNNNNNNNK.........",
+            "...KONNNNNNNNNNNNNNNK.........",
+            "...KONNNNNNNNNNNNNNNK.........",
+            "...KONNNNNNNNNNNNNNNK.........",
+            "..KONNNNNNNNNNNNNNNNK.........",
+            "..KONNNNNNNNNNNNNNNNK.........",
+            "..KONNNNNNNNNNNNNNNNK.........",
+            "..KONNNNNNNNNNNNNNNNK.........",
+            ".KOOOOOOOOOOOOOOOOOOK.........",
+            "..KKKKKKKKKKKKKKKKKK.........."
+          ]
+        }
+      }
+    },
+    "jarl-plunder-legs": {
+      "name": "The Plunder-Lord: legs",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 26,
+            "rows": [
+              "..........K$$K.K%%K.........",
+              "..........K$$K.K%%K.........",
+              "..........K$$K.K%%K.........",
+              "..........K$$K.K%%K.........",
+              "..........KaaK.KbbK.........",
+              "..........KaaaKKbbbK........",
+              "...........KKK..KKK........."
+            ]
+          },
+          "a": {
+            "y": 26,
+            "rows": [
+              "..........K$$K.K%%K.........",
+              ".........K$$K...K%%K........",
+              ".........K$$K...K%%K........",
+              "........K$$K.....K%%K.......",
+              "........KaaK.....KbbKK......",
+              ".......KaaaK......KbbbK.....",
+              "........KKK........KKK......"
+            ]
+          },
+          "b": {
+            "y": 26,
+            "rows": [
+              "..........K$$K.K%%K.........",
+              ".........K$$K...K%%K........",
+              ".........K$$K...K%%K........",
+              "........K$$K.....K%%K.......",
+              "........KaaK.....KbbKK......",
+              ".......KaaaK......KbbbK.....",
+              "........KKK........KKK......"
+            ]
+          }
+        }
+      }
+    },
+    "jarl-plunder-body": {
+      "name": "The Plunder-Lord: body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 0,
+          "rows": [
+            ".............KKKKKK.........",
+            "............KIIIIIIK........",
+            "...........KIIMIIIIIK.......",
+            "...........KIMK22222K.......",
+            "...........KIK222222K.......",
+            "...........KK2222E222K......",
+            "...........KIII22W22IKK.....",
+            "...........KIIIWWWWIIK......",
+            "...........KIIMIIIIIIK......",
+            "...........KIIIIIIIIIK......",
+            "............KIIIIMIIK.......",
+            ".......KKKKKKIIIIIIIKK......",
+            ".....KKnnnnnKIIMIIIIKnKK....",
+            "....KNnnnnOnnKKKKKKKnnnNK...",
+            "....KNnnK%%O%%%%O%%$KnnNK...",
+            "....KNnnK%%%O%%O%%%$KnnNK...",
+            "....KNnnK%%%%OO%%%%$KnnNK...",
+            "....KNnnK%%o%%%%o%%$K222K...",
+            "....K222K%%%O%%O%%%$K2O1K...",
+            "....K1O2K%%%%OO%%%%$KKKK....",
+            ".....KKKK%%%%%O%%%%$K.......",
+            "........K%%%%%%%%%%$K.......",
+            "........KbbbbbObbbbbbK......",
+            "........K%%%%%%%%%%%%K......",
+            "........K%%%%%%%%%%%%K......",
+            "........K%%%%%%%%%%%%K......",
+            ".........KKKKKKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "jarl-plunder-shield": {
+      "name": "The Plunder-Lord: shield",
+      "slot": "shield",
+      "layers": {
+        "shield": {
+          "y": 20,
+          "rows": [
+            "..KbbbbK....",
+            ".KfgggggK...",
+            ".KfggOggK...",
+            ".KfgggggK...",
+            ".KfgggOgK...",
+            ".KfgfgggK...",
+            ".KfgggggK...",
+            "..KKKKKK...."
+          ]
+        }
+      }
+    },
+    "jarl-plunder-weapon": {
+      "name": "The Plunder-Lord: weapon",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 0,
+          "rows": [
+            ".......................K....",
+            "......................K^K...",
+            "......................K@K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K?K...",
+            "......................K=K...",
+            "....................KgggggK.",
+            "......................KaK...",
+            "......................KaK...",
+            "......................KaK...",
+            "......................KgK...",
+            ".......................K...."
+          ]
+        }
+      }
+    },
+    "longship-wake": {
+      "name": "Longship: wake",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 24,
+          "rows": [
+            "..ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+          ]
+        }
+      }
+    },
+    "longship-sail": {
+      "name": "Longship: sail",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": -10,
+          "rows": [
+            "...................................K....................................",
+            "......................KKKKKKKKKKKKKbKKKKKKKKKKKKK.......................",
+            ".....................KaaaaaaaaaaaaaaaaaaaaaaaaaaaK......................",
+            "......................K777ggg777ggg777ggg777ggg7K.......................",
+            "......................K777ggg777ggg777ggg777ggg7K.......................",
+            "......................K777ggg777ggg777ggg777ggg7K.......................",
+            "......................K777ggg777ggg777ggg777ggg7K.......................",
+            "......................K777ggg777ggg777ggg777ggg7K.......................",
+            "......................K777ggg777ggg777ggg777ggg7K.......................",
+            "......................K777ggg777ggg777ggg777ggg7K.......................",
+            "......................K777ggg777ggg777ggg777ggg7K.......................",
+            "......................K777ggg777ggg777ggg777ggg7K.......................",
+            "......................K777ggg777ggg777ggg777ggg7K.......................",
+            "......................K777ggg777ggg777ggg777ggg7K.......................",
+            "......................K666fff666fff666fff666fff6K.......................",
+            "......................K666fff666fff666fff666fff6K.......................",
+            "......................K666fff666fff666fff666fff6K.......................",
+            "......................K666fff666fff666fff666fff6K.......................",
+            ".......................KKKKKKKKKKKKbKKKKKKKKKKKK........................",
+            "..................................KbK...................................",
+            "..................................KbK...................................",
+            "..................................KbK...................................",
+            "..................................KbK...................................",
+            "..................................KbK...................................",
+            "..................................KbK...................................",
+            "...................................K...................................."
+          ]
+        }
+      }
+    },
+    "longship-sea": {
+      "name": "Longship: sea",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 21,
+            "rows": [
+              ".zzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzz.",
+              ".zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz.",
+              ".zzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzz."
+            ],
+            "x": -3
+          },
+          "a": {
+            "y": 21,
+            "rows": [
+              ".zzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzz.",
+              ".zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz.",
+              ".zzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzz."
+            ],
+            "x": -3
+          },
+          "b": {
+            "y": 21,
+            "rows": [
+              ".zzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllzzzzzllz.",
+              ".zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz.",
+              ".zzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlzzzzzzzzlz."
+            ],
+            "x": -3
+          }
+        }
+      }
+    },
+    "longship-hull": {
+      "name": "Longship: hull, crew and shields",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 4,
+          "rows": [
+            "..................................................................KKKK....",
+            ".................................................................KccbcK...",
+            "..KKK...........................................................KcbKKbcK..",
+            ".KcbcK..........................................................KbKKKKbK..",
+            ".KbKbK..........................................................KbKKbKbK..",
+            ".KbKbK...........KKK.........KKK.........KKK.........KKK.........KbbKKbK..",
+            "..KKbK..........K???K.......K???K.......K???K.......K???K.........KKKbcK..",
+            "...KbcK.........K232K.......K232K.......K232K.......K232K.........K.KbcK..",
+            "...KbcKK...KKK...KKK...KKK...KKK...KKK...KKK...KKK...KKK.......KKKcKKbccK.",
+            "....KbccKKK776K.KggfK.K776K.KggfK.K776K.KggfK.K776K.KggfK...KKKcccbK.KbcK.",
+            "...KbKbbccK7?6KKKg?fKKK7?6KKKg?fKKK7?6KKKg?fKKK7?6KKKg?fKKKKcccbbbbK.KbcK.",
+            "...KbbbbbbK666KcKfffKcK666KcKfffKcK666KcKfffKcK666KcKfffKcccbbbbbbbK..KK..",
+            "...KbbbbbbbKKKbbbKKKbbbKKKbbbKKKbbbKKKbbbKKKbbbKKKbbbKKKbbbbbbbbbbbK......",
+            "...Kbb77777777777777777777777777777777777777777777777777777777777bbK......",
+            "...KbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbK......",
+            "...KbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbK......",
+            "...KaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaK......",
+            "....KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "longship-oars": {
+      "name": "Longship: oars",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 18,
+          "rows": [
+            "..............c.......c.......c.......c.......c.......c.................",
+            "..............c.......c.......c.......c.......c.......c.................",
+            "..............c.......c.......c.......c.......c.......c.................",
+            "..............c.......c.......c.......c.......c.......c.................",
+            "..............c.......c.......c.......c.......c.......c.................",
+            "..............c.......c.......c.......c.......c.......c.................",
+            "..............c.......c.......c.......c.......c.......c................."
+          ]
+        }
+      }
+    }
+  },
+  "units": {
+    "raider": {
+      "name": "Clan raider",
+      "parts": [
+        "shadow",
+        "legs-wraps",
+        "body-skellige-tunic",
+        "head-skellige-raider",
+        "helm-skellige-open",
+        "shield-skellige",
+        "weapon-axe"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"raider-idle","walk":"raider-walk","attack":"raider-attack","hurt":"raider-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "shieldmaiden": {
+      "name": "Shieldmaiden",
+      "parts": [
+        "shadow",
+        "braid-skellige-red",
+        "legs-boots",
+        "body-skellige-maiden",
+        "head-skellige-maiden",
+        "hair-skellige-red",
+        "shield-skellige",
+        "weapon-skellige-spear-high"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"shieldmaiden-idle","walk":"shieldmaiden-walk","attack":"shieldmaiden-attack","hurt":"shieldmaiden-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "berserker": {
+      "name": "Berserker",
+      "parts": [
+        "shadow",
+        "legs-hose",
+        "body-skellige-bare",
+        "head-skellige-berserk",
+        "hood-skellige-bear",
+        "weapon-skellige-greataxe"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"berserker-idle","walk":"berserker-walk","attack":"berserker-attack","hurt":"berserker-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "jarl-sea": {
+      "name": "The Sea-King",
+      "parts": [
+        "jarl-sea-shadow",
+        "jarl-sea-back",
+        "jarl-sea-legs",
+        "jarl-sea-body",
+        "jarl-sea-shield",
+        "jarl-sea-weapon"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"jarl-sea-idle","walk":"jarl-sea-walk","attack":"jarl-sea-attack","hurt":"jarl-sea-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [23,17],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        },
+        "grid": {"w":28,"h":34,"ox":7,"oy":12,"right":24,"bottom":0,"px":8}
+      }
+    },
+    "jarl-berserk": {
+      "name": "The Bear-Jarl",
+      "parts": [
+        "jarl-berserk-shadow",
+        "jarl-berserk-back",
+        "jarl-berserk-legs",
+        "jarl-berserk-body",
+        "jarl-berserk-weapon"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"jarl-berserk-idle","walk":"jarl-berserk-walk","attack":"jarl-berserk-attack","hurt":"jarl-berserk-hurt"},
+        "strike": {
+          "kind": "axe",
+          "hand": [23,17],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "reach": 12
+        },
+        "grid": {"w":28,"h":34,"ox":7,"oy":12,"right":24,"bottom":0,"px":8}
+      }
+    },
+    "jarl-plunder": {
+      "name": "The Plunder-Lord",
+      "parts": [
+        "jarl-plunder-shadow",
+        "jarl-plunder-back",
+        "jarl-plunder-legs",
+        "jarl-plunder-body",
+        "jarl-plunder-shield",
+        "jarl-plunder-weapon"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"jarl-plunder-idle","walk":"jarl-plunder-walk","attack":"jarl-plunder-attack","hurt":"jarl-plunder-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [23,17],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"O","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        },
+        "grid": {"w":28,"h":34,"ox":7,"oy":12,"right":24,"bottom":0,"px":8}
+      }
+    },
+    "longship": {
+      "name": "Skellige longship",
+      "parts": [
+        "longship-wake",
+        "longship-sail",
+        "longship-sea",
+        "longship-hull",
+        "longship-oars"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"longship-idle","walk":"longship-walk","attack":"longship-attack","hurt":"longship-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        },
+        "grid": {"w":72,"h":28,"ox":6,"oy":12,"right":16,"bottom":0,"px":8},
+        "alt": {
+          "back": {
+            "r1": {
+              "y": -10,
+              "rows": [
+                "...................................K....................................",
+                "......................KKKKKKKKKKKKKbKKKKKKKKKKKKK.......................",
+                ".....................KaaaaaaaaaaaaaaaaaaaaaaaaaaaK......................",
+                "......................K777ggg777ggg777ggg777ggg7K.......................",
+                "......................K777ggg777ggg777ggg777ggg7K.......................",
+                "......................K777ggg777ggg777ggg777ggg77K......................",
+                "......................K777ggg777ggg777ggg777ggg77K......................",
+                "......................K777ggg777ggg777ggg777ggg77K......................",
+                "......................K777ggg777ggg777ggg777ggg77K......................",
+                "......................K777ggg777ggg777ggg777ggg77K......................",
+                "......................K777ggg777ggg777ggg777ggg77K......................",
+                "......................K777ggg777ggg777ggg777ggg77K......................",
+                "......................K777ggg777ggg777ggg777ggg77K......................",
+                "......................K777ggg777ggg777ggg777ggg77K......................",
+                "......................K666fff666fff666fff666fff66K......................",
+                "......................K666fff666fff666fff666fff66K......................",
+                "......................K666fff666fff666fff666fff6K.......................",
+                "......................K666fff666fff666fff666fff6K.......................",
+                ".......................KKKKKKKKKKKKbKKKKKKKKKKKK........................",
+                "..................................KbK...................................",
+                "..................................KbK...................................",
+                "..................................KbK...................................",
+                "..................................KbK...................................",
+                "..................................KbK...................................",
+                "..................................KbK...................................",
+                "...................................K...................................."
+              ]
+            },
+            "r2": {
+              "y": -10,
+              "rows": [
+                "...................................K....................................",
+                "......................KKKKKKKKKKKKKbKKKKKKKKKKKKK.......................",
+                ".....................KaaaaaaaaaaaaaaaaaaaaaaaaaaaK......................",
+                "......................K777ggg777ggg777ggg777ggg7K.......................",
+                "......................K777ggg777ggg777ggg777ggg7KK......................",
+                "......................K777ggg777ggg777ggg777ggg777K.....................",
+                "......................K777ggg777ggg777ggg777ggg777K.....................",
+                "......................K777ggg777ggg777ggg777ggg777K.....................",
+                "......................K777ggg777ggg777ggg777ggg777K.....................",
+                "......................K777ggg777ggg777ggg777ggg777K.....................",
+                "......................K777ggg777ggg777ggg777ggg777K.....................",
+                "......................K777ggg777ggg777ggg777ggg777K.....................",
+                "......................K777ggg777ggg777ggg777ggg777K.....................",
+                "......................K777ggg777ggg777ggg777ggg777K.....................",
+                "......................K666fff666fff666fff666fff667K.....................",
+                "......................K666fff666fff666fff666fff667K.....................",
+                "......................K666fff666fff666fff666fff6KK......................",
+                "......................K666fff666fff666fff666fff6K.......................",
+                ".......................KKKKKKKKKKKKbKKKKKKKKKKKK........................",
+                "..................................KbK...................................",
+                "..................................KbK...................................",
+                "..................................KbK...................................",
+                "..................................KbK...................................",
+                "..................................KbK...................................",
+                "..................................KbK...................................",
+                "...................................K...................................."
+              ]
+            }
+          },
+          "weapon": {
+            "back": {
+              "y": 18,
+              "rows": [
+                "..............c.......c.......c.......c.......c.......c.................",
+                ".............c.......c.......c.......c.......c.......c..................",
+                ".............c.......c.......c.......c.......c.......c..................",
+                "............c.......c.......c.......c.......c.......c...................",
+                "............c.......c.......c.......c.......c.......c...................",
+                "...........c.......c.......c.......c.......c.......c....................",
+                "...........c.......c.......c.......c.......c.......c...................."
+              ]
+            },
+            "fore": {
+              "y": 18,
+              "rows": [
+                "..............c.......c.......c.......c.......c.......c.................",
+                "...............c.......c.......c.......c.......c.......c................",
+                "...............c.......c.......c.......c.......c.......c................",
+                "................c.......c.......c.......c.......c.......c...............",
+                "................c.......c.......c.......c.......c.......c...............",
+                ".................c.......c.......c.......c.......c.......c..............",
+                ".................c.......c.......c.......c.......c.......c.............."
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

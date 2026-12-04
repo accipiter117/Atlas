@@ -304,6 +304,51 @@
       "template": "scenery",
       "text": "Trees for a Witcher-style world map, gently swaying: broadleaf (two shapes), ancient giants, birch, conifers (two heights), dead trees and swamp willows, through spring, summer, autumn (gold, rust and late green) and winter.",
       "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-guilds",
+      "title": "Novigrad Guilds",
+      "file": "packs/witcher-guilds.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "The merchant guilds of Novigrad in purple and brass: a sellsword for hire, a harbour marksman, a city watch halberdier and a river barge.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-church",
+      "title": "Church of the Eternal Fire",
+      "file": "packs/witcher-church.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "The Church of the Eternal Fire in cream with flame orange: a zealot with a torch, a knight of the Flaming Rose, a witch hunter with a lantern and a fire priest.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-mahakam",
+      "title": "Mahakam",
+      "file": "packs/witcher-mahakam.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "The dwarves of Mahakam in slate steel, bronze and rust-brown leather: an axeman, an arbalester and a sapper with a candle on his cap.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-skellige",
+      "title": "Skellige",
+      "file": "packs/witcher-skellige.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "The island clans of Skellige in sea blue and fur: a raider, a shieldmaiden and a berserker, three Jarls (the Sea-King, the Bear-Jarl and the Plunder-Lord) and a longship.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-hunt",
+      "title": "The Wild Hunt",
+      "file": "packs/witcher-hunt.json",
+      "template": "human-infantry",
+      "build": true,
+      "text": "Spectral riders out of the winter rifts in black iron and frost blue: the Red Rider, a navigator, a brute, a hound and the Hunt King, each with a death that vanishes into frost.",
+      "licence": "Original art by the owner of Atlas, MIT"
     }
   ]
 }

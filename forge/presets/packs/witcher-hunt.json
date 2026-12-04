@@ -1,0 +1,3128 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "witcher-hunt",
+  "title": "The Wild Hunt",
+  "template": "human-infantry",
+  "extends": "medieval",
+  "text": "Spectral riders out of the winter rifts in black iron and frost blue: the Red Rider, a navigator, a brute, a hound and the Hunt King, each with a death that vanishes into frost.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas); faction colours for a Witcher fan setting, original designs",
+  "palette": {
+    "0": "#7b82af",
+    "1": "#a3aec5",
+    "2": "#c9d3dc",
+    "3": "#eef2f4",
+    "4": "#f0f4f5",
+    "5": "#0b0b0f",
+    "6": "#0b0b0f",
+    "7": "#1c1f26",
+    "8": "#374048",
+    "9": "#52636a",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#0b0b0f",
+    "$": "#1f2028",
+    "%": "#3a3f4a",
+    "&": "#56616b",
+    "*": "#72858c",
+    "+": "#373846",
+    "=": "#535867",
+    "?": "#6f7a88",
+    "@": "#919da3",
+    "^": "#b3bdbf",
+    "~": "#0f0b0b",
+    "a": "#0f0c0b",
+    "b": "#2a2420",
+    "c": "#4c453b",
+    "d": "#6d6957",
+    "e": "#254aff",
+    "f": "#629cff",
+    "g": "#9fd6ff",
+    "h": "#def6fe",
+    "i": "#e8fcfd",
+    "X": "#9fd6ff",
+    "r": "#e8f6ff",
+    "v": "#bfe6ff",
+    "R": "#9a2222"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#c9d3dc","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#1c1f26","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#3a3f4a","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#6f7a88","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#2a2420","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#9fd6ff","letters":"efghi"}
+  },
+  "flat": "KsWwyqXrv",
+  "keep": "swqXrvR",
+  "speeds": {"idle":150,"walk":110,"attack":95,"hurt":120,"death":130},
+  "timelines": {
+    "idle": {
+      "name": "Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "walk": {
+      "name": "Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "swing": {
+      "name": "Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-9],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "jab": {
+      "name": "Spear jab",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-4,1],"deg":-8}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,0],"deg":0,"lines":3}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"lines":5,"spark":true}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"spark":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[1,0],"deg":-10}},
+        {"legs":"stand"}
+      ]
+    },
+    "hurt": {
+      "name": "Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "shoot": {
+      "name": "Bow: draw and loose",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"draw":0}},
+        {"legs":"stand","strike":{"hand":[1,-2],"deg":0,"draw":0.4}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":0.8}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":1}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":1}},
+        {"legs":"a","body":[0,0],"strike":{"hand":[1,-2],"deg":0,"draw":0,"arrow":6}},
+        {"legs":"a","strike":{"hand":[1,-2],"deg":0,"draw":0,"arrow":13}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"draw":0,"arrow":20}}
+      ]
+    },
+    "crossbow": {
+      "name": "Crossbow: aim, shoot, span",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-3],"deg":-6,"draw":0,"arrow":6}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":14}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":21}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":0}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":20,"draw":1}}
+      ]
+    },
+    "throw": {
+      "name": "Javelin throw",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-3,-5],"deg":-10}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-5,-7],"deg":-15}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-6,-7],"deg":-15}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-7],"deg":-10}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[3,-5],"deg":-8,"fly":5}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[3,-3],"deg":-4,"fly":10}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-1],"deg":0,"fly":15}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":0,"fly":0,"empty":true}}
+      ]
+    },
+    "rifle-fire": {
+      "name": "Rifle: aim and fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-1],"deg":-30}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-1,-3],"deg":-4,"fire":2}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[-2,-2],"deg":-8,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":-20}}
+      ]
+    },
+    "sniper-fire": {
+      "name": "Sniper: long aim, one shot",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-1,-3],"deg":-3,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[-1,-2],"deg":0,"smoke":3}}
+      ]
+    },
+    "lmg-burst": {
+      "name": "Machine gun: burst",
+      "kind": "attack",
+      "frames": [
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":-2}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":-2,"smoke":1}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":1,"smoke":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":10}}
+      ]
+    },
+    "smg-burst": {
+      "name": "Submachine gun: burst",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-3}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-4}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":20}}
+      ]
+    },
+    "pistol-fire": {
+      "name": "Pistol: aim and fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":30}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[1,-5],"deg":-15,"fire":1}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[1,-5],"deg":-15,"fire":1,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":30}}
+      ]
+    },
+    "grenade-throw": {
+      "name": "Grenade: throw",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-2],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-5,-8],"deg":0}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-6,-9],"deg":0}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-8],"deg":0,"fly":2,"lift":1}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[3,-5],"deg":0,"fly":7,"lift":6}},
+        {"legs":"a","strike":{"hand":[2,-2],"deg":0,"fly":13,"lift":6}},
+        {"legs":"a","strike":{"hand":[2,0],"deg":0,"fly":18,"lift":-4}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":0,"boom":20,"drop":12}}
+      ]
+    },
+    "rocket-fire": {
+      "name": "Rocket launcher: fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-15}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-4],"deg":0,"fire":2,"backblast":true}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-4],"deg":0,"shot":5,"backblast":true}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0,"shot":10,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0,"shot":15,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-10}}
+      ]
+    },
+    "flame": {
+      "name": "Flamethrower: burn",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"flame":4}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":9,"flicker":1}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":14}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":16,"flicker":1}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":16,"flicker":2}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"flame":10,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"smoke":3}}
+      ]
+    },
+    "bayonet": {
+      "name": "Bayonet charge",
+      "kind": "charge",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,0],"deg":-10,"bayonet":true}},
+        {"legs":"a","bob":-1,"strike":{"hand":[0,0],"deg":0,"bayonet":true}},
+        {"legs":"b","strike":{"hand":[1,0],"deg":0,"bayonet":true}},
+        {"legs":"a","bob":-1,"body":[1,0],"strike":{"hand":[2,0],"deg":0,"bayonet":true}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-1],"deg":-3,"bayonet":true,"lines":4}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-1],"deg":-2,"bayonet":true,"spark":true}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-1],"deg":0,"bayonet":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[0,0],"deg":-10,"bayonet":true}}
+      ]
+    },
+    "rider-idle": {
+      "name": "Red Rider: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[18,7,"v"],[19,6,"r"]]},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[19,7,"v"],[20,6,"v"],[21,5,"r"]]},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[21,5,"v"],[22,4,"r"],[23,3,"v"]]},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[18,7,"v"],[19,6,"r"]]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[19,7,"v"],[20,6,"v"],[21,5,"r"]]},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[21,5,"v"],[22,4,"r"],[23,3,"v"]]},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "rider-walk": {
+      "name": "Red Rider: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "rider-attack": {
+      "name": "Red Rider: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-9],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "rider-hurt": {
+      "name": "Red Rider: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "navigator-idle": {
+      "name": "Hunt navigator: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[17,-5,"X"],[21,-5,"X"],[19,-8,"X"],[19,-2,"X"]]},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[17,-5,"X"],[21,-5,"X"],[19,-8,"X"],[19,-2,"X"]]},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[18,-6,"v"],[20,-6,"v"]]},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,-6,"v"],[20,-6,"v"]]},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[17,-6,"X"],[21,-6,"X"],[19,-9,"X"],[19,-3,"X"]]},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[17,-6,"X"],[21,-6,"X"],[19,-9,"X"],[19,-3,"X"]]},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,-7,"v"],[20,-7,"v"]]},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,-6,"v"],[20,-6,"v"]]},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[17,-6,"X"],[21,-6,"X"],[19,-9,"X"],[19,-3,"X"]]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[17,-6,"X"],[21,-6,"X"],[19,-9,"X"],[19,-3,"X"]]},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[18,-7,"v"],[20,-7,"v"]]},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[18,-6,"v"],[20,-6,"v"]]},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[17,-6,"X"],[21,-6,"X"],[19,-9,"X"],[19,-3,"X"]]},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[17,-6,"X"],[21,-6,"X"],[19,-9,"X"],[19,-3,"X"]]},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true,"fx":[[18,-6,"v"],[20,-6,"v"]]},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,-6,"v"],[20,-6,"v"]]}
+      ]
+    },
+    "navigator-walk": {
+      "name": "Hunt navigator: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0,"fx":[[18,-5,"X"],[22,-5,"X"],[20,-8,"X"],[20,-2,"X"]]},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6,"fx":[[17,-7,"X"],[21,-7,"X"],[19,-10,"X"],[19,-4,"X"]]},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1,"fx":[[17,-6,"v"],[19,-6,"v"]]},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7,"fx":[[18,-8,"v"],[20,-8,"v"]]}
+      ]
+    },
+    "navigator-attack": {
+      "name": "Hunt navigator: Flamethrower: burn",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-3],"deg":-60}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":-25}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flicker":1},"fx":[[32,15,"v"],[33,15,"v"],[34,15,"r"],[35,14,"X"],[35,15,"v"],[36,14,"X"],[36,15,"v"],[36,16,"X"],[37,15,"v"],[37,16,"X"],[38,14,"v"],[38,15,"r"],[38,16,"v"],[38,17,"X"],[39,13,"X"],[39,14,"r"],[39,15,"v"],[39,16,"v"],[39,17,"X"],[40,13,"X"],[40,14,"v"],[40,15,"v"],[40,16,"v"],[41,12,"X"],[41,13,"v"],[41,14,"v"],[41,15,"v"],[41,16,"r"],[41,17,"v"],[41,18,"X"]]},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0},"fx":[[32,15,"v"],[33,15,"r"],[34,15,"v"],[35,14,"X"],[35,15,"v"],[35,16,"X"],[36,15,"v"],[36,16,"X"],[37,14,"X"],[37,15,"r"],[38,13,"X"],[38,14,"r"],[38,15,"v"],[38,16,"v"],[38,17,"X"],[39,13,"X"],[39,14,"v"],[39,15,"v"],[39,16,"v"],[40,14,"v"],[40,15,"v"],[40,16,"r"],[40,17,"X"],[41,13,"v"],[41,14,"v"],[41,15,"r"],[41,16,"v"],[41,17,"v"],[42,12,"X"],[42,13,"v"],[42,14,"r"],[42,15,"v"],[42,16,"v"],[42,17,"v"],[42,18,"X"],[43,12,"X"],[43,13,"r"],[43,14,"v"],[43,15,"v"],[43,16,"v"],[43,17,"r"],[43,18,"X"],[44,11,"X"],[44,12,"r"],[44,13,"v"],[44,14,"v"],[44,15,"v"],[44,16,"r"],[44,17,"v"],[44,18,"v"],[44,19,"X"],[45,12,"v"],[45,13,"v"],[45,14,"v"],[45,15,"r"],[45,16,"v"],[45,17,"v"],[45,18,"v"],[45,19,"X"]]},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flicker":1},"fx":[[32,15,"r"],[33,15,"v"],[34,15,"v"],[35,15,"v"],[35,16,"X"],[36,14,"X"],[36,15,"r"],[37,14,"X"],[37,15,"v"],[37,16,"X"],[38,13,"X"],[38,14,"v"],[38,15,"v"],[38,16,"v"],[39,14,"v"],[39,15,"v"],[39,16,"r"],[39,17,"X"],[40,13,"X"],[40,14,"v"],[40,15,"r"],[40,16,"v"],[40,17,"X"],[41,12,"X"],[41,13,"v"],[41,14,"r"],[41,15,"v"],[41,16,"v"],[41,17,"v"],[41,18,"X"],[42,12,"X"],[42,13,"r"],[42,14,"v"],[42,15,"v"],[42,16,"v"],[42,17,"r"],[42,18,"X"],[43,13,"v"],[43,14,"v"],[43,15,"v"],[43,16,"r"],[43,17,"v"],[44,12,"v"],[44,13,"v"],[44,14,"v"],[44,15,"r"],[44,16,"v"],[44,17,"v"],[44,18,"v"],[44,19,"X"],[45,11,"X"],[45,12,"v"],[45,13,"v"],[45,14,"r"],[45,15,"v"],[45,16,"v"],[45,17,"v"],[45,18,"r"]]},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flicker":2},"fx":[[32,15,"v"],[33,15,"v"],[34,15,"v"],[35,14,"X"],[35,15,"r"],[36,14,"X"],[36,15,"v"],[36,16,"X"],[37,15,"v"],[37,16,"X"],[38,14,"v"],[38,15,"v"],[38,16,"r"],[38,17,"X"],[39,13,"X"],[39,14,"v"],[39,15,"r"],[39,16,"v"],[39,17,"X"],[40,13,"X"],[40,14,"r"],[40,15,"v"],[40,16,"v"],[41,12,"X"],[41,13,"r"],[41,14,"v"],[41,15,"v"],[41,16,"v"],[41,17,"r"],[41,18,"X"],[42,13,"v"],[42,14,"v"],[42,15,"v"],[42,16,"r"],[42,17,"v"],[43,12,"X"],[43,13,"v"],[43,14,"v"],[43,15,"r"],[43,16,"v"],[43,17,"v"],[43,18,"X"],[44,11,"X"],[44,12,"v"],[44,13,"v"],[44,14,"r"],[44,15,"v"],[44,16,"v"],[44,17,"v"],[44,18,"r"],[45,11,"X"],[45,12,"v"],[45,13,"r"],[45,14,"v"],[45,15,"v"],[45,16,"v"],[45,17,"r"],[45,18,"v"],[45,19,"X"]]},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"smoke":2},"fx":[[32,15,"v"],[33,15,"v"],[34,15,"r"],[35,14,"X"],[35,15,"v"],[35,16,"X"],[36,15,"v"],[36,16,"X"],[37,14,"X"],[37,15,"v"],[38,13,"X"],[38,14,"v"],[38,15,"r"],[38,16,"v"],[38,17,"X"],[39,13,"X"],[39,14,"r"],[39,15,"v"],[39,16,"v"],[40,14,"v"],[40,15,"v"],[40,16,"v"],[40,17,"X"],[41,13,"v"],[41,14,"v"],[41,15,"v"],[41,16,"r"],[41,17,"v"],[42,12,"X"],[42,13,"v"],[42,14,"v"],[42,15,"r"],[42,16,"v"],[42,17,"v"],[42,18,"X"]]},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"smoke":3}}
+      ]
+    },
+    "navigator-hurt": {
+      "name": "Hunt navigator: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0],"fx":[[16,-5,"X"],[20,-5,"X"],[18,-8,"X"],[18,-2,"X"]]},
+        {"legs":"stand","body":[-1,0],"fx":[[16,-5,"X"],[20,-5,"X"],[18,-8,"X"],[18,-2,"X"]]},
+        {"legs":"stand","flash":true,"fx":[[18,-6,"v"],[20,-6,"v"]]},
+        {"legs":"stand","fx":[[18,-6,"v"],[20,-6,"v"]]}
+      ]
+    },
+    "brute-idle": {
+      "name": "Hunt brute: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[1,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[2,0],"shield":0,"earUp":false,"blink":false,"fx":[[18,29,"v"],[17,28,"r"]]},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[3,0],"shield":1,"earUp":false,"blink":false,"fx":[[17,29,"v"],[16,28,"r"]]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[2,0],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[1,0],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "brute-walk": {
+      "name": "Hunt brute: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "brute-attack": {
+      "name": "Hunt brute: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-6,-11],"deg":-150},"tailPhase":0.6},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-6,-11],"deg":-150},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-9],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[5,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[5,0],"strike":{"hand":[5,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "brute-hurt": {
+      "name": "Hunt brute: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "hound-idle": {
+      "name": "Hound of the Hunt: Hound of the Hunt: idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","bob":0,"tailPhase":0,"fx":[[32,8,"v"],[33,7,"r"]]},
+        {"legs":"stand","bob":0,"tailPhase":0.4,"fx":[[32,9,"v"],[33,7,"r"]]},
+        {"legs":"stand","bob":0,"tailPhase":0.8,"fx":[[32,8,"v"],[33,7,"r"]]},
+        {"legs":"stand","bob":0,"tailPhase":1.2000000000000002,"fx":[]},
+        {"legs":"stand","bob":-1,"tailPhase":1.6,"fx":[]},
+        {"legs":"stand","bob":-1,"tailPhase":2,"fx":[]},
+        {"legs":"stand","bob":-1,"tailPhase":2.4000000000000004,"fx":[]},
+        {"legs":"stand","bob":0,"tailPhase":2.8000000000000003,"fx":[]},
+        {"legs":"stand","bob":0,"tailPhase":3.2,"fx":[[32,8,"v"],[33,7,"r"]]},
+        {"legs":"stand","bob":0,"tailPhase":3.6,"fx":[[32,9,"v"],[33,7,"r"]]},
+        {"legs":"stand","bob":0,"body":[1,0],"tailPhase":4,"fx":[[33,8,"v"],[34,7,"r"]]},
+        {"legs":"stand","bob":0,"body":[1,0],"tailPhase":4.4,"fx":[]},
+        {"legs":"stand","bob":-1,"tailPhase":4.800000000000001,"fx":[]},
+        {"legs":"stand","bob":-1,"tailPhase":5.2,"fx":[]},
+        {"legs":"stand","bob":-1,"tailPhase":5.6000000000000005,"fx":[]},
+        {"legs":"stand","bob":0,"tailPhase":6,"fx":[]}
+      ]
+    },
+    "hound-walk": {
+      "name": "Hound of the Hunt: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a"},
+        {"legs":"stand","bob":-1},
+        {"legs":"b"},
+        {"legs":"stand","bob":-1}
+      ]
+    },
+    "hound-attack": {
+      "name": "Hound of the Hunt: Bite or charge",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","body":[-2,0],"bob":-1},
+        {"legs":"stand","body":[-2,0],"bob":-1},
+        {"legs":"a","body":[3,0],"alt":{"body":"bite"},"fx":[[36,9,"r"],[37,7,"v"],[37,11,"v"]]},
+        {"legs":"a","body":[3,0],"alt":{"body":"bite"},"fx":[[36,9,"r"],[37,7,"v"],[37,11,"v"]]},
+        {"legs":"stand","body":[2,0]},
+        {"legs":"stand","body":[1,0]},
+        {"legs":"stand"}
+      ]
+    },
+    "hound-hurt": {
+      "name": "Hound of the Hunt: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "king-idle": {
+      "name": "The Hunt King: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,8,"v"],[22,2,"r"]]},
+        {"legs":"stand","tailPhase":0.39,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[4,6,"r"],[24,0,"v"]]},
+        {"legs":"stand","tailPhase":0.78,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[3,4,"v"],[9,-6,"r"]]},
+        {"legs":"stand","tailPhase":1.17,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,10,"r"],[25,4,"v"]]},
+        {"legs":"stand","tailPhase":1.56,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,7,"v"],[22,1,"r"]]},
+        {"legs":"stand","tailPhase":1.9500000000000002,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[4,5,"r"],[24,-1,"v"]]},
+        {"legs":"stand","tailPhase":2.34,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[3,3,"v"],[9,-7,"r"]]},
+        {"legs":"stand","tailPhase":2.73,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,10,"r"],[25,4,"v"]]},
+        {"legs":"stand","tailPhase":3.12,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[5,8,"v"],[22,2,"r"]]},
+        {"legs":"stand","tailPhase":3.5100000000000002,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[4,6,"r"],[24,0,"v"]]},
+        {"legs":"stand","tailPhase":3.9000000000000004,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[3,4,"v"],[9,-6,"r"]]},
+        {"legs":"stand","tailPhase":4.29,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"fx":[[6,10,"r"],[25,4,"v"]]},
+        {"legs":"stand","tailPhase":4.68,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[5,7,"v"],[22,1,"r"]]},
+        {"legs":"stand","tailPhase":5.07,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[4,5,"r"],[24,-1,"v"]]},
+        {"legs":"stand","tailPhase":5.46,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true,"fx":[[3,4,"v"],[9,-6,"r"]]},
+        {"legs":"stand","tailPhase":5.8500000000000005,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,10,"r"],[25,4,"v"]]}
+      ]
+    },
+    "king-walk": {
+      "name": "The Hunt King: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "king-attack": {
+      "name": "The Hunt King: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-3,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-3,0],"bob":-1,"strike":{"hand":[-6,-11],"deg":-150},"tailPhase":0.6},
+        {"legs":"stand","body":[-3,0],"bob":-1,"strike":{"hand":[-6,-11],"deg":-150},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-10],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2,"fx":[[20,-2,"X"],[19,-4,"v"],[19,-6,"X"]]},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8,"fx":[[37,5,"X"],[38,4,"v"],[39,2,"X"]]},
+        {"legs":"a","body":[4,0],"strike":{"hand":[6,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4,"fx":[[43,19,"X"],[45,19,"v"],[47,20,"X"]]},
+        {"legs":"a","body":[4,0],"strike":{"hand":[6,3],"deg":55,"spark":true,"smear":[-5,55]},"tailPhase":3,"fx":[[42,24,"X"],[44,25,"v"],[46,26,"X"]]},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[3,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "king-hurt": {
+      "name": "The Hunt King: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":false,"body":[-1,0],"alt":{"body":"blue"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":false,"alt":{"body":"blue"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"stand"}
+      ]
+    },
+    "steed-idle": {
+      "name": "Spectral steed: Spectral steed: idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","bob":0,"tailPhase":0,"fx":[[13,32,"v"],[14,31,"r"],[17,32,"v"],[16,31,"X"],[25,32,"v"],[26,31,"X"],[29,32,"v"],[28,31,"r"]]},
+        {"legs":"stand","bob":0,"tailPhase":0.4,"fx":[[14,32,"v"],[13,31,"X"],[16,32,"v"],[17,31,"X"],[26,32,"v"],[25,31,"r"],[28,32,"v"],[29,31,"X"]]},
+        {"legs":"stand","bob":0,"tailPhase":0.8,"fx":[[13,32,"v"],[14,31,"X"],[17,32,"v"],[16,31,"r"],[25,32,"v"],[26,31,"X"],[29,32,"v"],[28,31,"X"]]},
+        {"legs":"stand","bob":0,"tailPhase":1.2000000000000002,"fx":[[14,32,"v"],[13,31,"r"],[16,32,"v"],[17,31,"X"],[26,32,"v"],[25,31,"X"],[28,32,"v"],[29,31,"r"]]},
+        {"legs":"stand","bob":-1,"tailPhase":1.6,"fx":[[13,32,"v"],[14,31,"X"],[17,32,"v"],[16,31,"X"],[25,32,"v"],[26,31,"r"],[29,32,"v"],[28,31,"X"]]},
+        {"legs":"stand","bob":-1,"tailPhase":2,"fx":[[14,32,"v"],[13,31,"X"],[16,32,"v"],[17,31,"r"],[26,32,"v"],[25,31,"X"],[28,32,"v"],[29,31,"X"]]},
+        {"legs":"stand","bob":-1,"tailPhase":2.4000000000000004,"fx":[[13,32,"v"],[14,31,"r"],[17,32,"v"],[16,31,"X"],[25,32,"v"],[26,31,"X"],[29,32,"v"],[28,31,"r"]]},
+        {"legs":"stand","bob":0,"tailPhase":2.8000000000000003,"fx":[[14,32,"v"],[13,31,"X"],[16,32,"v"],[17,31,"X"],[26,32,"v"],[25,31,"r"],[28,32,"v"],[29,31,"X"]]},
+        {"legs":"stand","bob":0,"tailPhase":3.2,"fx":[[13,32,"v"],[14,31,"X"],[17,32,"v"],[16,31,"r"],[25,32,"v"],[26,31,"X"],[29,32,"v"],[28,31,"X"]]},
+        {"legs":"stand","bob":0,"tailPhase":3.6,"body":[0,-1],"fx":[[14,32,"v"],[13,31,"r"],[16,32,"v"],[17,31,"X"],[26,32,"v"],[25,31,"X"],[28,32,"v"],[29,31,"r"]]},
+        {"legs":"stand","bob":0,"tailPhase":4,"body":[0,-1],"fx":[[13,32,"v"],[14,31,"X"],[17,32,"v"],[16,31,"X"],[25,32,"v"],[26,31,"r"],[29,32,"v"],[28,31,"X"]]},
+        {"legs":"stand","bob":0,"tailPhase":4.4,"body":[0,-1],"fx":[[14,32,"v"],[13,31,"X"],[16,32,"v"],[17,31,"r"],[26,32,"v"],[25,31,"X"],[28,32,"v"],[29,31,"X"]]},
+        {"legs":"stand","bob":-1,"tailPhase":4.800000000000001,"fx":[[13,32,"v"],[14,31,"r"],[17,32,"v"],[16,31,"X"],[25,32,"v"],[26,31,"X"],[29,32,"v"],[28,31,"r"]]},
+        {"legs":"stand","bob":-1,"tailPhase":5.2,"fx":[[14,32,"v"],[13,31,"X"],[16,32,"v"],[17,31,"X"],[26,32,"v"],[25,31,"r"],[28,32,"v"],[29,31,"X"]]},
+        {"legs":"stand","bob":-1,"tailPhase":5.6000000000000005,"fx":[[13,32,"v"],[14,31,"X"],[17,32,"v"],[16,31,"r"],[25,32,"v"],[26,31,"X"],[29,32,"v"],[28,31,"X"]]},
+        {"legs":"stand","bob":0,"tailPhase":6,"fx":[[14,32,"v"],[13,31,"r"],[16,32,"v"],[17,31,"X"],[26,32,"v"],[25,31,"X"],[28,32,"v"],[29,31,"r"]]}
+      ]
+    },
+    "steed-walk": {
+      "name": "Spectral steed: Spectral steed: walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","tailPhase":0,"fx":[[9,32,"v"],[10,31,"r"],[15,32,"v"],[14,31,"X"],[28,32,"v"],[29,31,"X"],[33,32,"v"],[32,31,"r"]]},
+        {"legs":"stand","bob":-1,"tailPhase":1.5,"fx":[[14,32,"v"],[13,31,"X"],[16,32,"v"],[17,31,"X"],[26,32,"v"],[25,31,"r"],[28,32,"v"],[29,31,"X"]]},
+        {"legs":"b","tailPhase":3,"fx":[[15,32,"v"],[16,31,"X"],[20,32,"v"],[19,31,"r"],[23,32,"v"],[24,31,"X"],[26,32,"v"],[25,31,"X"]]},
+        {"legs":"stand","bob":-1,"tailPhase":4.5,"fx":[[14,32,"v"],[13,31,"r"],[16,32,"v"],[17,31,"X"],[26,32,"v"],[25,31,"X"],[28,32,"v"],[29,31,"r"]]}
+      ]
+    },
+    "steed-attack": {
+      "name": "Spectral steed: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-4,-6],"deg":-115},"tailPhase":0,"fx":[[13,32,"v"],[14,31,"r"],[17,32,"v"],[16,31,"X"],[25,32,"v"],[26,31,"X"],[29,32,"v"],[28,31,"r"]]},
+        {"legs":"stand","body":[-4,0],"bob":-1,"strike":{"hand":[-8,-6],"deg":-135},"tailPhase":0.6,"fx":[[14,32,"v"],[13,31,"X"],[16,32,"v"],[17,31,"X"],[26,32,"v"],[25,31,"r"],[28,32,"v"],[29,31,"X"]]},
+        {"legs":"stand","body":[-4,0],"bob":-1,"strike":{"hand":[-8,-6],"deg":-135},"tailPhase":0.6,"fx":[[13,32,"v"],[14,31,"X"],[17,32,"v"],[16,31,"r"],[25,32,"v"],[26,31,"X"],[29,32,"v"],[28,31,"X"]]},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-6],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2,"fx":[[10,32,"v"],[9,31,"r"],[14,32,"v"],[15,31,"X"],[29,32,"v"],[28,31,"X"],[32,32,"v"],[33,31,"r"]]},
+        {"legs":"a","body":[4,0],"strike":{"hand":[6,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8,"fx":[[9,32,"v"],[10,31,"X"],[15,32,"v"],[14,31,"X"],[28,32,"v"],[29,31,"r"],[33,32,"v"],[32,31,"X"]]},
+        {"legs":"a","body":[6,0],"strike":{"hand":[8,2],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4,"fx":[[10,32,"v"],[9,31,"X"],[14,32,"v"],[15,31,"r"],[29,32,"v"],[28,31,"X"],[32,32,"v"],[33,31,"X"]]},
+        {"legs":"a","body":[6,0],"strike":{"hand":[8,3],"deg":55,"spark":true},"tailPhase":3,"fx":[[9,32,"v"],[10,31,"r"],[15,32,"v"],[14,31,"X"],[28,32,"v"],[29,31,"X"],[33,32,"v"],[32,31,"r"]]},
+        {"legs":"stand","body":[2,0],"strike":{"hand":[4,2],"deg":30},"tailPhase":3.6,"fx":[[14,32,"v"],[13,31,"X"],[16,32,"v"],[17,31,"X"],[26,32,"v"],[25,31,"r"],[28,32,"v"],[29,31,"X"]]}
+      ]
+    },
+    "steed-hurt": {
+      "name": "Spectral steed: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-2,0],"fx":[[13,32,"v"],[14,31,"r"],[17,32,"v"],[16,31,"X"],[25,32,"v"],[26,31,"X"],[29,32,"v"],[28,31,"r"]]},
+        {"legs":"stand","body":[-2,0],"fx":[[14,32,"v"],[13,31,"X"],[16,32,"v"],[17,31,"X"],[26,32,"v"],[25,31,"r"],[28,32,"v"],[29,31,"X"]]},
+        {"legs":"stand","flash":true,"fx":[[13,32,"v"],[14,31,"X"],[17,32,"v"],[16,31,"r"],[25,32,"v"],[26,31,"X"],[29,32,"v"],[28,31,"X"]]},
+        {"legs":"stand","fx":[[14,32,"v"],[13,31,"r"],[16,32,"v"],[17,31,"X"],[26,32,"v"],[25,31,"X"],[28,32,"v"],[29,31,"r"]]}
+      ]
+    },
+    "rider-death": {
+      "name": "Red Rider: death",
+      "kind": "death",
+      "frames": [
+        {"legs":"none","alt":{"body":"death0"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death1"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death2"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death3"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death4"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death5"},"hide":["shadow","back","tail","legs","shield","weapon"]}
+      ]
+    },
+    "navigator-death": {
+      "name": "Hunt navigator: death",
+      "kind": "death",
+      "frames": [
+        {"legs":"none","alt":{"body":"death0"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death1"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death2"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death3"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death4"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death5"},"hide":["shadow","back","tail","legs","shield","weapon"]}
+      ]
+    },
+    "brute-death": {
+      "name": "Hunt brute: death",
+      "kind": "death",
+      "frames": [
+        {"legs":"none","alt":{"body":"death0"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death1"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death2"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death3"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death4"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death5"},"hide":["shadow","back","tail","legs","shield","weapon"]}
+      ]
+    },
+    "hound-death": {
+      "name": "Hound of the Hunt: death",
+      "kind": "death",
+      "frames": [
+        {"legs":"none","alt":{"body":"death0"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death1"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death2"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death3"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death4"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death5"},"hide":["shadow","back","tail","legs","shield","weapon"]}
+      ]
+    },
+    "king-death": {
+      "name": "The Hunt King: death",
+      "kind": "death",
+      "frames": [
+        {"legs":"none","alt":{"body":"death0"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death1"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death2"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death3"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death4"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death5"},"hide":["shadow","back","tail","legs","shield","weapon"]}
+      ]
+    },
+    "steed-death": {
+      "name": "Spectral steed: death",
+      "kind": "death",
+      "frames": [
+        {"legs":"none","alt":{"body":"death0"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death1"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death2"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death3"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death4"},"hide":["shadow","back","tail","legs","shield","weapon"]},
+        {"legs":"none","alt":{"body":"death5"},"hide":["shadow","back","tail","legs","shield","weapon"]}
+      ]
+    }
+  },
+  "parts": {
+    "helm-hunt-skull": {
+      "name": "Spiked skull helm",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -6,
+          "rows": [
+            ".............K..........",
+            "............KrK.........",
+            "............K@K.........",
+            "...........K@?=K........",
+            "...........K??=K........",
+            "..........K7777=K.......",
+            ".........K8777777K......",
+            "........K877777777K.....",
+            "........K77777777=K.....",
+            "........K7KKKKKKK=K.....",
+            "........K77K7XXK7=K.....",
+            "........K777777==K......",
+            "........K7K?K?K?K.......",
+            ".........K?K?K?K........",
+            "..........KKKKK........."
+          ]
+        }
+      }
+    },
+    "body-hunt-plate": {
+      "name": "Black iron plate, red sash, a frost rune",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".......KKK%7777?KKK.....",
+            "......K$%%77X77R%%K.....",
+            "......K$$K7X77R7K%%K....",
+            "......K$$K777R77K%%K....",
+            "......K$$K77R776K%%%K...",
+            ".....K12KK7R7776K$22K...",
+            ".....K11KKRR7776KK21K...",
+            "......KK.KR7X776K.KK....",
+            ".........K777776K.......",
+            ".........KbbgbbbK.......",
+            ".........K777777K.......",
+            ".........K777777K.......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "legs-hunt-iron": {
+      "name": "Black iron greaves",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".........K6K..K8K.......",
+              ".........K6K..K8K.......",
+              ".........K6K..K8K.......",
+              ".........K6K..K8K.......",
+              ".........K5K..K7K.......",
+              ".........K55K.K77K......",
+              ".........KKKK.KKKK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".........K6K..K8K.......",
+              "........K6K....K8K......",
+              "........K6K....K8K......",
+              ".......K6K......K8K.....",
+              ".......K5K......K7K.....",
+              "......K55K......K77K....",
+              "......KKKK......KKKK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".........K8K..K6K.......",
+              "........K8K....K6K......",
+              "........K8K....K6K......",
+              ".......K8K......K6K.....",
+              ".......K7K......K5K.....",
+              "......K77K......K55K....",
+              "......KKKK......KKKK...."
+            ]
+          }
+        }
+      }
+    },
+    "cloak-hunt-ragged": {
+      "name": "Ragged cloak to the knees",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 10,
+          "rows": [
+            ".........KKKKKK.........",
+            "........K%%%%%%K........",
+            ".......K%%%%%%$K........",
+            ".......K%%%%%%$K........",
+            "......K%%%%%%%$K........",
+            "......K%%%%%%%$K........",
+            "......K%%%%%%%$K........",
+            ".....K%%%%%%%%$K........",
+            ".....K%%%%%%%%$K........",
+            ".....K%%%%%%%%$K........",
+            "....K%%%%%%%%%$K........",
+            "....K%%$%%%%%%$K........",
+            "....K%$%%%$%%%$K........",
+            "....K$K%$K%%$K$K........",
+            "....K.K$K.K$K.KK........",
+            ".......K...K............"
+          ]
+        }
+      }
+    },
+    "weapon-hunt-curved": {
+      "name": "Long curved blade with a frost edge",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 0,
+          "rows": [
+            ".....................K..",
+            "....................KrKK",
+            ".....................K?X",
+            "....................K?XK",
+            "....................K?XK",
+            "....................K?XK",
+            "....................K?XK",
+            "....................K?XK",
+            "...................K?XK.",
+            "...................K?XK.",
+            "...................K?XK.",
+            "...................K?XK.",
+            "...................K?XK.",
+            "..................K?XK..",
+            "..................K?XK..",
+            ".................KK?XK..",
+            "................K=====K.",
+            ".................KKaKK..",
+            "..................KaK...",
+            "..................K=K...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "sword",
+          "colours": {"blade":"?","edge":"X","guard":"=","grip":"a","shaft":"b","tip":"?","point":"r","pennant":"7"},
+          "skin": "2"
+        }
+      }
+    },
+    "hood-hunt": {
+      "name": "Deep hood",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": 0,
+          "rows": [
+            "...........KKKKK........",
+            "..........K%%%%%K.......",
+            ".........K%&%%%%%K......",
+            "........K%&%%%%%%%K.....",
+            "........K%%K66666%K.....",
+            "........K%%K6X666K......",
+            "........K%%K66666K......",
+            "........K$%%K222K.......",
+            "........K$%%%KKKK.......",
+            ".........K$%%K..........",
+            "..........KKK..........."
+          ]
+        }
+      }
+    },
+    "body-hunt-robe": {
+      "name": "Storm-grey robe with glowing runes",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K%%%K.........",
+            ".......KKK%%X%%%KKK.....",
+            "......K$%%%%%%%%%%K.....",
+            "......K$$K%%X%%%K%%K....",
+            "......K$$K%%%X%%K%%K....",
+            "......K$$K%%X%%$K%%%K...",
+            ".....K12KK%%%%%$K$22K...",
+            ".....K11KK%%X%%$KK21K...",
+            "......KK.K%X%%%$K.KK....",
+            ".........K%%X%%$K.......",
+            ".........K776777K.......",
+            ".........K%%%%%%K.......",
+            ".........K%%X%%%K.......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "legs-hunt-robe": {
+      "name": "Robe to the ground, frost hem",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              "........K%%%%%%$K.......",
+              "........K%%%%%%%$K......",
+              ".......K%%%%%%%%$K......",
+              ".......K%%%%%%%%%$K.....",
+              ".......K%%%%%%%%%$K.....",
+              ".......K%%%%%%%%%$K.....",
+              ".......KXXXXXXXXXXK....."
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              "........K%%%%%%$K.......",
+              "........K%%%%%%%$K......",
+              ".......K%%%%%%%%$K......",
+              ".......K%%%%%%%%%$K.....",
+              ".......K%%%%%%%%%$K.....",
+              "........K%%%%%%%%%$K....",
+              "........KXXXXXXXXXXK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              "........K%%%%%%$K.......",
+              "........K%%%%%%%$K......",
+              ".......K%%%%%%%%$K......",
+              ".......K%%%%%%%%%$K.....",
+              ".......K%%%%%%%%%$K.....",
+              "......K%%%%%%%%%$K......",
+              "......KXXXXXXXXXXK......"
+            ]
+          }
+        }
+      }
+    },
+    "staff-hunt-crystal": {
+      "name": "Staff with a pale crystal",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": -6,
+          "rows": [
+            "...................K....",
+            "..................KrK...",
+            ".................KXrXK..",
+            ".................KXXvK..",
+            "..................KXK...",
+            "..................K=K...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "flamer",
+          "gun": {"back":0,"wood":10,"len":12,"support":0,"nozzle":false},
+          "colours": {"shaft":"b","blade":"X","grip":"a","flame":"v","flame2":"X","smoke":"v","edge":"r"},
+          "skin": "2"
+        }
+      }
+    },
+    "helm-hunt-horned": {
+      "name": "Horned skull helm",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -3,
+          "rows": [
+            ".....KK.........KK......",
+            ".....KrK.......KrK......",
+            "......KvK.KKKKKvK.......",
+            ".......KK@?????KK.......",
+            "........K@??????K.......",
+            "........K???????=K......",
+            "........K?KKKKKK=K......",
+            "........K?K?XXK?=K......",
+            "........K??????==K......",
+            "........K?K?K?K?K.......",
+            ".........K?K?K?K........",
+            "..........KKKKK........."
+          ]
+        }
+      }
+    },
+    "body-hunt-pauldrons": {
+      "name": "Black plate with heavy pauldrons",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 8,
+          "rows": [
+            "......K.............K.....",
+            ".....KrKK..........KrKK...",
+            "....K@??=KK777K...K@??=K..",
+            "...K@????=K7777?KK@????=K.",
+            "...K??????K77777?K??????K.",
+            "....KKKKKK77X777K?KKKKKK..",
+            "......K==K77X777K??K......",
+            "......K==K7X7X76K???K.....",
+            ".....K12KK777776K=22K.....",
+            ".....K11KK777776KK21K.....",
+            "......KK.K777776K.KK......",
+            ".........K777776K.........",
+            ".........KbbgbbbK.........",
+            ".........K777777K.........",
+            ".........K777777K.........",
+            ".........KKKKKKKK........."
+          ]
+        }
+      }
+    },
+    "weapon-hunt-maul": {
+      "name": "Huge spiked mace, held low",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 14,
+          "rows": [
+            "...................K........",
+            "..................KbK.......",
+            "..................KbK.......",
+            "...................KbK......",
+            "...................KbK......",
+            "...................KbK......",
+            "...................KbK......",
+            "....................KbK.....",
+            "....................KbK.....",
+            "...................KK@KK....",
+            "..................K@???@K...",
+            "..................K?===?K...",
+            ".................K@?=X=?@K..",
+            "..................K?===?K...",
+            "..................K@???@K...",
+            "...................KK@KK....",
+            ".....................K......"
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "mace",
+          "colours": {"blade":"?","edge":"X","guard":"=","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        }
+      }
+    },
+    "head-hunt-pale": {
+      "name": "Pale face",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........KKKKK........",
+            "..........K22222K.......",
+            ".........K2222222K......",
+            ".........K1222E22K......",
+            ".........K12222222K.....",
+            ".........K1122222K......",
+            "..........K12222K.......",
+            "...........KKKKK........"
+          ]
+        }
+      }
+    },
+    "shadow": {
+      "name": "Shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 31,
+          "rows": [
+            ".......ssssssssss......."
+          ]
+        }
+      }
+    },
+    "hound-shadow": {
+      "name": "Hound: shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 22,
+          "rows": [
+            "......sssssssssssssssssss......."
+          ]
+        }
+      }
+    },
+    "hound-tail": {
+      "name": "Hound: tail",
+      "slot": "tail",
+      "layers": {
+        "tail": {
+          "y": 4,
+          "rows": [
+            "K.........",
+            "vKK.......",
+            "666K......",
+            "666KKK....",
+            "666777K...",
+            "KK7777K...",
+            "..KKKK...."
+          ]
+        }
+      }
+    },
+    "hound-legs": {
+      "name": "Hound: legs",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 14,
+            "rows": [
+              "........K..K.......K..K...........",
+              ".......K6KK7K.....K6KK7K..........",
+              ".......K6KK7K.....K6KK7K..........",
+              ".......K6KK7K.....K6KK7K..........",
+              ".......K6KK7K.....K6KK7K..........",
+              ".......K6KK7K.....K6KK7K..........",
+              ".......K6KK7K.....K6KK7K..........",
+              ".......K66K77K....K66K77K.........",
+              "........KK.KK......KK.KK.........."
+            ]
+          },
+          "a": {
+            "y": 14,
+            "rows": [
+              ".......K...K......K...K...........",
+              "......K6K.K7K....K6K.K7K..........",
+              "......K6K.K7K....K6K..K7K.........",
+              ".....K6K...K7K..K6K...K7K.........",
+              ".....K6K...K7K..K6K....K7K........",
+              ".....K6K...K7K..K6K....K7K........",
+              "....K6K.....K7KK6K......K7K.......",
+              "....K66K....K77K66K.....K77K......",
+              ".....KK......KK.KK.......KK......."
+            ]
+          },
+          "b": {
+            "y": 14,
+            "rows": [
+              ".........K.K........KK............",
+              "........K6K7K......K67K...........",
+              "........K6K7K......K67K...........",
+              ".........K7K.......K76K...........",
+              ".........K7K.......K76K...........",
+              ".........K7K.......K76K...........",
+              "........K7K6K.....K7KK6K..........",
+              "........K7766K....K77K66K.........",
+              ".........KKKK......KK.KK.........."
+            ]
+          }
+        }
+      }
+    },
+    "hound-body": {
+      "name": "Hound: body",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 0,
+          "rows": [
+            ".........................K........",
+            "........................KvK.......",
+            ".......................K77K.......",
+            ".......................K77KKKK....",
+            "........K..K..K..K..K.K7777777K...",
+            ".......KrKKrKKrKKrKKrKK7777XX7KK..",
+            ".......KvKKvKKvKKvKK777777777777K.",
+            "......KKKK7777777777777777777777K.",
+            ".....K77777777777777777777777777K.",
+            ".....K7777777777777777777K6r6r6K..",
+            ".....K7777775757577777777KKKKKK...",
+            ".....K7777775757577777777K........",
+            ".....K77777757575777777KK.........",
+            ".....K77777666666677777K..........",
+            ".....K66666KKKKKKK66666K..........",
+            "......KKKKK.......KKKKK..........."
+          ]
+        }
+      }
+    },
+    "king-shadow": {
+      "name": "Hunt King: shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 33,
+          "rows": [
+            "......ssssssssssssssss......"
+          ]
+        }
+      }
+    },
+    "king-cloak": {
+      "name": "Hunt King: cloak",
+      "slot": "tail",
+      "layers": {
+        "tail": {
+          "y": 10,
+          "rows": [
+            "......K%%%%%%%%%%%%%%K........",
+            "......K%%%%%%%%%%%%%%K........",
+            ".....KX%%%%%%%%%%%%%K.........",
+            ".....KX%%%%%%%%%%%%%K.........",
+            ".....KX%%%%%%%%%%%%%K.........",
+            "....KX%%%%%%%%%%%%%%K.........",
+            "....KX%%%%%%%%%%%%%%K.........",
+            "....KX%%%%%%%%%%%%%%K.........",
+            "...KX%%%%%%%%%%%%%%%K.........",
+            "...KX%%%%%%%%%%%%%%%K.........",
+            "...KX%%%%%%%%%%%%%%%K.........",
+            "..KX%%%%%%%%%%%%%%%%K.........",
+            "..KX%%%%%%%%%%%%%%%%K.........",
+            "..KX%%%%%%%%%%%%%%%%K.........",
+            ".KX%%%%%%%%%%%%%%%%%K.........",
+            ".KX%%%%%%%%%%%%%%%%%K.........",
+            ".KX%%%%%%%%%%%%%%%%%K.........",
+            "KX%%%%%%%%%%%%%%%%%%K.........",
+            "KX%%%%%%%%%%%%%%%%%%K.........",
+            "KX%%%%%%%%%%%%%%%%%%K.........",
+            "KX%%%%%%%%%%%%%%%%%%K.........",
+            "KXvv%vv%vv%vv%vv%vv%K.........",
+            ".KKKKKKKKKKKKKKKKKKK.........."
+          ]
+        }
+      }
+    },
+    "king-legs": {
+      "name": "Hunt King: legs",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 26,
+            "rows": [
+              "..........K66K.K77K.........",
+              "..........K66K.K77K.........",
+              "..........K66K.K77K.........",
+              "..........K66K.K77K.........",
+              "..........K55K.K66K.........",
+              "..........K555KK666K........",
+              "...........KKK..KKK........."
+            ]
+          },
+          "a": {
+            "y": 26,
+            "rows": [
+              "..........K66K.K77K.........",
+              ".........K66K...K77K........",
+              ".........K66K...K77K........",
+              "........K66K.....K77K.......",
+              "........K55K.....K66KK......",
+              ".......K555K......K666K.....",
+              "........KKK........KKK......"
+            ]
+          },
+          "b": {
+            "y": 26,
+            "rows": [
+              "..........K66K.K77K.........",
+              ".........K66K...K77K........",
+              ".........K66K...K77K........",
+              "........K66K.....K77K.......",
+              "........K55K.....K66KK......",
+              ".......K555K......K666K.....",
+              "........KKK........KKK......"
+            ]
+          }
+        }
+      }
+    },
+    "king-body": {
+      "name": "Hunt King: body and crown",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": -8,
+          "rows": [
+            "...............KrK.............",
+            "..............KKvKK............",
+            ".............KrKvKrK...........",
+            "............KKvKvKvKK..........",
+            "...........KrKvKXKvKrK.........",
+            "...........KvKXKXKXKvK.........",
+            "...........KXKXKXKXKXK.........",
+            "............KKKKKKK.K..........",
+            "............K877777K...........",
+            "...........K87777777K..........",
+            "...........K877777777K.........",
+            "...........K7777777777K........",
+            "...........K7KKKKKXXKK.........",
+            "...........K7777777777K........",
+            "...........K777777=7=K.........",
+            "............K77777=7K..........",
+            ".............KKKKKKK...........",
+            "...............................",
+            ".....KKKKK..............KKKKK..",
+            "....KvvvvvKKKKKKKKKKKK.KvvvvvK.",
+            "...K8=====8K8888888888K8=====8K",
+            "...K=======K8888888888K=======K",
+            "....KKKKKKK777X77776K88KKKKKKK.",
+            "....K688K77777X77776K886K......",
+            "....K688K7777X7X7776K886K......",
+            "....K688K77777777776K222K......",
+            "....K222K77777X77776K221K......",
+            "....K122K77777777776KKKK.......",
+            ".....KKKK77777777776K..........",
+            "........K77777777776K..........",
+            "........KbbbbbXbbbbbbK.........",
+            "........K778777778777K.........",
+            "........K777777777777K.........",
+            "........K777777777777K.........",
+            ".........KKKKKKKKKKKK.........."
+          ]
+        }
+      }
+    },
+    "king-sword": {
+      "name": "Hunt King: sword",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": -4,
+          "rows": [
+            "......................KrK...",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            "......................K?XK..",
+            ".....................KK?XK..",
+            "....................K=====K.",
+            ".....................KKaKK..",
+            "......................KaK...",
+            "......................KaK...",
+            "......................K=K...",
+            ".......................K...."
+          ]
+        }
+      }
+    },
+    "steed-shadow": {
+      "name": "Spectral steed: shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 35,
+          "rows": [
+            "........ssssssssssssssssssssssssss......"
+          ]
+        }
+      }
+    },
+    "steed-tail": {
+      "name": "Spectral steed: tail",
+      "slot": "tail",
+      "layers": {
+        "tail": {
+          "y": 13,
+          "rows": [
+            "......KKKK..",
+            ".....K%%%%K.",
+            "...KKK%%%%K.",
+            "..K%%%%%%%K.",
+            "..K%%%%%KK..",
+            "..K%%%%%K...",
+            "..K%%%%%K...",
+            ".K$$$%%%K...",
+            ".K$$$KKK....",
+            ".K$$$K......",
+            ".K$$$K......",
+            "..KKK......."
+          ]
+        }
+      }
+    },
+    "steed-legs": {
+      "name": "Spectral steed: legs",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 22,
+            "rows": [
+              "............K6KK7K......K6KK7K..............",
+              "............K6KK7K......K6KK7K..............",
+              "............K6KK7K......K6KK7K..............",
+              "............K6KK7K......K6KK7K..............",
+              "............K6KK7K......K6KK7K..............",
+              "............K6KK7K......K6KK7K..............",
+              "............K6KK7K......K6KK7K..............",
+              "............K6KK7K......K6KK7K..............",
+              "............K6KK7K......K6KK7K..............",
+              "............K6KK7K......K6KK7K..............",
+              "............K6KK7K......K6KK7K..............",
+              "............KXXKXXK.....KXXKXXK.............",
+              ".............KK.KK.......KK.KK.............."
+            ]
+          },
+          "a": {
+            "y": 22,
+            "rows": [
+              "............K6KK7K......K6KK7K..............",
+              "............K6KK7K......K6KK7K..............",
+              "...........K6K.K7K.......K6KK7K.............",
+              "...........K6KK7K........K6KK7K.............",
+              "..........K6K.K7K........K6K.K7K............",
+              "..........K6K.K7K.........K6KK7K............",
+              "..........K6K.K7K.........K6KK7K............",
+              ".........K6K..K7K.........K6K.K7K...........",
+              ".........K6K.K7K..........K6K.K7K...........",
+              "........K6K..K7K...........K6K.K7K..........",
+              "........K6K..K7K...........K6K.K7K..........",
+              "........KXXK.KXXK..........KXXKKXXK.........",
+              ".........KK...KK............KK..KK.........."
+            ]
+          },
+          "b": {
+            "y": 22,
+            "rows": [
+              "............K6KK7K......K6KK7K..............",
+              "............K6KK7K......K6KK7K..............",
+              "............K6K.K7K.....K6K7K...............",
+              ".............K6KK7K....K6KK7K...............",
+              ".............K6KK7K....K6KK7K...............",
+              ".............K6K.K7K...K6KK7K...............",
+              ".............K6K.K7K...K6K7K................",
+              ".............K6K.K7K...K6K7K................",
+              "..............K6KK7K..K6KK7K................",
+              "..............K6K.K7K.K6K7K.................",
+              "..............K6K.K7K.K6K7K.................",
+              "..............KXXKKXXKKXXXXK................",
+              "...............KK..KK..KKKK................."
+            ]
+          }
+        }
+      }
+    },
+    "steed-body": {
+      "name": "Spectral steed: horse and rider",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": -2,
+          "rows": [
+            "..................KK?KK.....................",
+            ".................K77777K....................",
+            ".................K7KKXXK..........K.........",
+            ".................K77777K.........KvK........",
+            ".................K7====K........K77K........",
+            "................K777777K........K77KKKK.....",
+            ".............KKKK7777R7K.......K7777777K....",
+            "............K%%%%777R77K.......K777XX77K....",
+            "............K%%%%7XR777KKKK....K%777777KK...",
+            "...........KK%%%%7R77788888K..K$777777777K..",
+            "..........K$$$%%%77777888822KK%K777777777K..",
+            "..........K$$$%%%7X7777KKK22K$K77777777K7K..",
+            "..........K$$$%%%777777K..KK%K77777776r6rK..",
+            ".........K$$$$%%%777777K..K$K77777777KKKK...",
+            ".........KK$$$%%%777777KKK%K77777777K.......",
+            "........K7$$$$77777666777$777777777K........",
+            ".......K77777777777666777777777777K.........",
+            "......K777777777%7%666%7%77777777K..........",
+            "......K777777777%7%666%7%7777777K...........",
+            "......K777777777%7%66667%7777777K...........",
+            "......K777777777%7%7%667%7777777K...........",
+            "......K777777777%7%7%667%7777777K...........",
+            ".......K77777777777777777777777K............",
+            "........KK6666666666666666666KK.............",
+            "..........KKKKKKKKKKKKKKKKKKK..............."
+          ]
+        }
+      }
+    },
+    "steed-blade": {
+      "name": "Spectral steed: rider's blade",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": -11,
+          "rows": [
+            ".............................K..............",
+            "............................KrKK............",
+            ".............................K?XK...........",
+            "............................K?XK............",
+            "............................K?XK............",
+            "............................K?XK............",
+            "............................K?XK............",
+            "............................K?XK............",
+            "............................K?XK............",
+            "...........................K?XK.............",
+            "...........................K?XK.............",
+            "...........................K?XK.............",
+            "...........................K?XK.............",
+            "...........................K?XK.............",
+            "...........................K?XK.............",
+            "..........................K?XK..............",
+            "..........................K?XK..............",
+            ".........................KK?XK..............",
+            "........................K=====K.............",
+            ".........................KKKKK.............."
+          ]
+        }
+      }
+    }
+  },
+  "units": {
+    "rider": {
+      "name": "Red Rider",
+      "parts": [
+        "shadow",
+        "cloak-hunt-ragged",
+        "legs-hunt-iron",
+        "body-hunt-plate",
+        "head-hunt-pale",
+        "helm-hunt-skull",
+        "weapon-hunt-curved"
+      ],
+      "settings": {
+        "lid": "K",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"rider-idle","walk":"rider-walk","attack":"rider-attack","hurt":"rider-hurt","death":"rider-death"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        },
+        "eye": "X",
+        "alt": {
+          "body": {
+            "death0": {
+              "x": 4,
+              "y": -6,
+              "rows": [
+                ".........K..........",
+                "........KrK.........",
+                "........KXK.........",
+                ".......K@?=K........",
+                ".......K?v=K........",
+                "......K7777=K.......",
+                ".....KX777X77K...K..",
+                "....K8vXv7Xv77K.KvKK",
+                "....K7777777X=K..KvX",
+                "....KvKKKKKKKXK.K?rK",
+                "....KX7K7rXK7=K.K?XK",
+                "....K7vX777==K..KvXK",
+                "....KvK?K?K?K2K.K?rK",
+                ".....K?K?KXK2K..K?XK",
+                "......KKKKK2K..K?vK.",
+                ".......KKKKK...KvXK.",
+                ".....KK77XK....KXvK.",
+                "...KKKv7Xv7?KKKKXXK.",
+                "..K$vX7XrX7XvXKK?XK.",
+                "..K$$K7XXXRXKXK?XK..",
+                "..K$XK777R77KXK?XK..",
+                "..KXvK77v7v6KKK?XK..",
+                ".KX2KK7v7vX6K=XX==K.",
+                ".K1vKKvR7776KKKaKK..",
+                ".KKK%KRXX77vK.KaK...",
+                ".KXX%K77v776K.K=K...",
+                "K%%%%KbbgbbvK..K....",
+                "K%%$%K777777K.......",
+                "KX$%%K7X7777K.......",
+                "K$K%$KKKKKKKK.......",
+                "K.K$KKvKK.K8K.......",
+                "...K.K6K..KvK.......",
+                ".....K6K..K8K.......",
+                ".....K6K..K8K.......",
+                ".....K5K..KvK.......",
+                ".....KvXK.Kv7K......",
+                ".....KKKK.KKKK......"
+              ]
+            },
+            "death1": {
+              "x": 4,
+              "y": -9,
+              "rows": [
+                "...............X...........",
+                "..............X.X..........",
+                "...........................",
+                "...........................",
+                "...........................",
+                "...........X.r.............",
+                ".......K@?=............X...",
+                ".......K?v=K...............",
+                "......K77.7=K....X.........",
+                ".....K......rK...KX.......r",
+                ".....8v7v7X.7.r....K.......",
+                "....K7.7.77.X=K..KvX.......",
+                "....KvK....K.=K.KXr..r.....",
+                "......7K...K.=K.K?X........",
+                "....K7.7.77==K..KvX........",
+                ".....v..K?K?K2..K.rK.......",
+                ".....K?K?K?.2K...?XK.......",
+                "......KKKKK.K..K.vK........",
+                ".......KKKrK...KvXK........",
+                ".....KK77.K....KX..........",
+                "...KKKv7Xv7?KK.KXXK........",
+                "..K$.X7XrX.XvXKK.XK........",
+                "..K$$K7X..RXKXK?XK.........",
+                "..K$..777R77KXK.XK.........",
+                "..KXvK77v7v6KKK?XK.........",
+                ".KX2KK7v7vX6K=XX==K........",
+                ".K1vKKvR7776KKKaKK.........",
+                ".KKK%KRXX77vK.KaK..........",
+                ".KXX%K77v776K.K=K..........",
+                "K%%%%KbbgbbbK..K...........",
+                "K%%$%K777777K..............",
+                "KX$%%K7X7777K..............",
+                "K$K%$KKKKKKKK..............",
+                "K.K$KKvKK.K8K..............",
+                "...K.K6K..K8K..............",
+                ".....K6K..K8K..............",
+                ".....K6K..K8K..............",
+                ".....K5K..KvK..............",
+                ".....KvXK.Kv7K.............",
+                ".....KKKK.KKKK............."
+              ]
+            },
+            "death2": {
+              "x": 4,
+              "y": -11,
+              "rows": [
+                "..................X...........",
+                ".................X.X..........",
+                "..............................",
+                ".................X............",
+                "..............................",
+                "..............X.r.............",
+                "................X........XX...",
+                "........................r.....",
+                ".............X...rX.X.........",
+                "...........K...r.....X.......r",
+                "......K...v......r..r.........",
+                "...................X..........",
+                ".......7........r...XX..r.....",
+                ".........7...........r........",
+                ".....XK......rK.K.X.....X.....",
+                "......7.......K..v.......X....",
+                ".............r................",
+                "........K?K.....K.vK..........",
+                ".....K..?X..2r...?............",
+                "........K...X..K..............",
+                ".......KK..K...KX.K.r......r..",
+                "......KXv.......X...X.........",
+                "...K..vX7X.vKK..v.............",
+                "..K$...vvX.X..KK...X..........",
+                "...vX..X.rRXKr.X.K............",
+                "...$...7X.v..X..rK..X.........",
+                "....$.7.R....K.rX.............",
+                ".KXvK..Rr.vvKv=..X.X..........",
+                ".K..K...r7.vK..aK.............",
+                ".KK..K...7v6K..XK.............",
+                "..%..K7X.r.6....K.............",
+                ".%...Kbvg.bb..XK..............",
+                "..v....7.v.7K.................",
+                ".%.%.K7..v.v..................",
+                ".v...KKKK.KKK.................",
+                "K.K..K..K..X..................",
+                "...K.K6....X..................",
+                ".....K6K..KvK.................",
+                "......6...K...................",
+                ".....K5...KXK.................",
+                ".....KX5K.K7vK................",
+                "......KKK.KKK................."
+              ]
+            },
+            "death3": {
+              "x": 5,
+              "y": -12,
+              "rows": [
+                "...................X.X..........",
+                "................................",
+                "...................X............",
+                "................................",
+                "................X.r.............",
+                "..................X........XX...",
+                "..........................r.....",
+                "...............X...rX.X.........",
+                ".................r.....X.......r",
+                "................X..r..rr........",
+                ".....................X..........",
+                "..................r...XX..r.....",
+                ".......................r........",
+                "...............r....X.....X.....",
+                ".................r.........X....",
+                "..............Xr......rX........",
+                ".................X..............",
+                "...........XX..r.....X..........",
+                "..............X......r..........",
+                "............X......X..r......r..",
+                ".........XX.......X..XX.........",
+                ".............X........X.........",
+                ".....................X..........",
+                "...........r.r.r.r..r...........",
+                ".................r..r.Xr........",
+                "............X....r..............",
+                "..........r..........X..........",
+                "..........r.......r.............",
+                ".............v.......X..........",
+                "K..........r..X.................",
+                "K...............X...............",
+                "....r........r....r.............",
+                "..................X.............",
+                "................................",
+                "v...............................",
+                ".....K.K...K....................",
+                ".......K..v.....................",
+                "............r...................",
+                "....KXK...v....X................",
+                ".........K......................",
+                "....Kv..........................",
+                ".....XX...vX...................."
+              ]
+            },
+            "death4": {
+              "x": 12,
+              "y": -12,
+              "rows": [
+                "...............X............",
+                "............................",
+                "............X.r.............",
+                "..............X........XX...",
+                "......................r.....",
+                "...........X...rX.X.........",
+                ".............r.....X.......r",
+                "............X..r..rr........",
+                ".................X..........",
+                "..............r...XX..r.....",
+                "...................r........",
+                "...........r....X.....X.....",
+                ".............r.........X....",
+                "..........Xr......rX........",
+                ".............X..............",
+                ".......XX..r.....X..........",
+                "..........X......r..........",
+                "........X......X..r......r..",
+                ".....XX.......X..XX.........",
+                ".........X........X.........",
+                ".................X..........",
+                ".......r.r.r.r..r...........",
+                ".............r..r.Xr........",
+                "........X....r..............",
+                "......r..........X..........",
+                "......r.......r.............",
+                ".................X..........",
+                ".......r..X.................",
+                "............X...............",
+                "r........r....r.............",
+                "..............X.............",
+                "............................",
+                "............................",
+                ".............X..............",
+                "............................",
+                "........r...................",
+                "...........X................"
+              ]
+            },
+            "death5": {"y":0,"rows":[]}
+          }
+        }
+      }
+    },
+    "navigator": {
+      "name": "Hunt navigator",
+      "parts": [
+        "shadow",
+        "legs-hunt-robe",
+        "body-hunt-robe",
+        "hood-hunt",
+        "staff-hunt-crystal"
+      ],
+      "settings": {
+        "lid": "K",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"navigator-idle","walk":"navigator-walk","attack":"navigator-attack","hurt":"navigator-hurt","death":"navigator-death"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        },
+        "eye": "X",
+        "alt": {
+          "body": {
+            "death0": {
+              "x": 5,
+              "y": -6,
+              "rows": [
+                "..............K..",
+                ".............KrK.",
+                "............KXrvK",
+                "............KrXvK",
+                ".............KrK.",
+                ".............KXK.",
+                "......KKKKK..KbK.",
+                ".....KXv%XvK.KbK.",
+                "....K%&%%%%XKKbK.",
+                "...Kvv%%v%X%XKbK.",
+                "...KX%K6X666%KXK.",
+                "...K%vK6X666KKbK.",
+                "...KvXK6666vKKbK.",
+                "...Kv%%KXXvK.KbK.",
+                "...K$%%%KKKK.KbK.",
+                "....K$v%K....KbK.",
+                ".....KKKXK...KbK.",
+                "..KKKv%rv%%KKKXK.",
+                ".K$vX%XXX%XvXKvK.",
+                ".K$$K%%rX%XKXKbK.",
+                ".K$XK%%%X%%KXKbK.",
+                ".KXvK%%v%v$K%KbK.",
+                "KX2KK%v%vX$K$KXK.",
+                "K1vKKv%X%%$KKKbK.",
+                ".KK.K%r%%%vK.KbK.",
+                "....K%%v%%$K.KbK.",
+                "....K77677vK.KvK.",
+                "....K%%%%%%K.KbK.",
+                "....K%XX%%%K.KbK.",
+                "....KKKKKKKK.KbK.",
+                "...K%v%%XX$K.KbK.",
+                "...Kv%%%Xvv$KKXK.",
+                "..K%%%%%%%%$KKbK.",
+                "..KvX%v%v%%%$KbK.",
+                "..K%%%%%v%v%$KXK.",
+                "..Kv%vX%v%v%$KbK.",
+                "..KXXXXXXrXXXKbK.",
+                "..............K.."
+              ]
+            },
+            "death1": {
+              "x": 5,
+              "y": -6,
+              "rows": [
+                "..............K.......r",
+                ".............KrK...r...",
+                "............rXr.K......",
+                "............KrXvK......",
+                ".............Kr........",
+                ".............KX.X......",
+                "...........r..bK.X.....",
+                ".....K%v%X.K.rb....X...",
+                "....K.&.%%.XKKbK.......",
+                "...Kvv....X.%KbKX...r..",
+                ".....%K...6.%K.K.......",
+                "...K%.K.X666rKbK.......",
+                "....v..6666vK.bK.....r.",
+                "...Kv%%KX2.K.Kb........",
+                ".....%%%KK...Kb........",
+                ".....$v%Kr...KbK.......",
+                ".....KKK.K.....K.......",
+                "..KKKv%rv%%KK.XK.......",
+                ".K$.X%XXX.Xv.Kb........",
+                ".K$$K%%..%XKXKbK.......",
+                ".K$..%%%X%%KXK.K.......",
+                ".KXvK%%v%v$K%KbK.......",
+                "KX2KK%v%vX$K$KXK.......",
+                "K1vKKv%X%%$KKKbK.......",
+                ".KK.K%r%%%vK.KbK.......",
+                "....K%%v%%$K.KbK.......",
+                "....K776777K.KvK.......",
+                "....K%%%%%%K.KbK.......",
+                "....K%XX%%%K.KbK.......",
+                "....KKKKKKKK.KbK.......",
+                "...K%v%%XX$K.KbK.......",
+                "...Kv%%%Xv%$KKbK.......",
+                "..K%%%%%%%%$KKbK.......",
+                "..K%X%v%v%%%$KbK.......",
+                "..K%%%%%v%v%$KXK.......",
+                "..Kv%vX%v%v%$KbK.......",
+                "..KXXXXXXrXXXKbK.......",
+                "..............K........"
+              ]
+            },
+            "death2": {
+              "x": 5,
+              "y": -9,
+              "rows": [
+                "...................X.X....",
+                ".........................r",
+                "......................r...",
+                "...............r..........",
+                "..........................",
+                ".......................r..",
+                "............X...rX.XX.....",
+                "..............r.....X.....",
+                "..............=.r..rr.X...",
+                "..................X.......",
+                "......%........r...XX..r..",
+                "........%...........r.....",
+                "....Xv......rK.r.X.....X..",
+                ".....%.......K..........r.",
+                ".............K............",
+                ".......X66.....K..........",
+                "....X..KX..Kr.............",
+                ".......%...X..b...........",
+                "......vv......XK...r......",
+                ".....KXK.......X...X......",
+                "..K..vXXX.vKK..K..........",
+                ".K$...vvX.X..Kb...X.......",
+                "..vX..%.r%XKr.X...........",
+                "..$...%X.v....rK...X......",
+                "...$.%.X....X.rK..........",
+                "KXvK..%v.vvKvK....X.......",
+                "K..K...X%.vK..bK.......r..",
+                ".K..K....v$K..XK......r...",
+                "....K%X.v.$....K.....X....",
+                "....K7v6.77..XbK..........",
+                "......%.v.%K..br..........",
+                "....K%..v.v..Kb...r.......",
+                "....KKKK.KXK.Kb...........",
+                "....v..%..X..KXK..........",
+                "....v%.%..X..KbK..........",
+                "..K%v%%.%%v$K.b...........",
+                "...v.%...X..$KX...........",
+                "..K.%%..X%X%$K.K..........",
+                "..KX%X%Xv%%v.KvK..........",
+                "...X.XXrrrrr.KX..........."
+              ]
+            },
+            "death3": {
+              "x": 7,
+              "y": -11,
+              "rows": [
+                "....................X.X....",
+                "..........................r",
+                ".......................r...",
+                "................r....X.....",
+                "...........................",
+                "........................r..",
+                ".............X...rX.XX.....",
+                "...............r.....X.....",
+                "..............X..r..rr.X...",
+                "...................X.......",
+                "................r...XX..r..",
+                ".....................r.....",
+                ".............r..r.X.....X..",
+                "...............r.........r.",
+                "............X.......rX.....",
+                "...........................",
+                ".........XX..r.....X.......",
+                "............X......r.......",
+                "..........X......X..r......",
+                ".......XX.......X..XX......",
+                "...........X........X......",
+                "...................X.......",
+                ".........r.r.r.r..r........",
+                "...............r..r.Xr.....",
+                "...............r...........",
+                "........X..........X.......",
+                "................r.......r..",
+                "...................X...r...",
+                "............X.........X....",
+                "..............X............",
+                "..K........r....r..........",
+                "..............r.X..r.......",
+                "...........X...............",
+                "...........KX..............",
+                "...K.K...X.................",
+                "........v..........X.......",
+                "..........r................",
+                "..XXv...v...XX.............",
+                ".......X..X................",
+                "K.vv.......................",
+                "...XX....X.................",
+                ".r....r....K..............."
+              ]
+            },
+            "death4": {
+              "x": 17,
+              "y": -12,
+              "rows": [
+                "...................r",
+                "................r...",
+                ".........r....X.....",
+                "....................",
+                ".................r..",
+                "......X...rX.XX.....",
+                "........r.....X.....",
+                ".......X..r..rr.X...",
+                "............X.......",
+                ".........r...XX..r..",
+                "..............r.....",
+                "......r..r.X.....X..",
+                "........r.........r.",
+                ".....X.......rX.....",
+                "....................",
+                "..XX..r.....X.......",
+                ".....X......r.......",
+                "...X......X..r......",
+                "XX.......X..XX......",
+                "....X........X......",
+                "............X.......",
+                "..r.r.r.r..r........",
+                "........r..r.Xr.....",
+                "........r...........",
+                ".X..........X.......",
+                ".........r.......r..",
+                "............X...r...",
+                ".....X.........X....",
+                ".......X............",
+                "....r....r..........",
+                ".......r.X..r.......",
+                "....X...............",
+                ".....X..............",
+                "..X.....X...........",
+                "............X.......",
+                ".X.r................",
+                "......X............."
+              ]
+            },
+            "death5": {"y":0,"rows":[]}
+          }
+        }
+      }
+    },
+    "brute": {
+      "name": "Hunt brute",
+      "parts": [
+        "shadow",
+        "legs-hunt-iron",
+        "body-hunt-pauldrons",
+        "head-hunt-pale",
+        "helm-hunt-horned",
+        "weapon-hunt-maul"
+      ],
+      "settings": {
+        "lid": "K",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"brute-idle","walk":"brute-walk","attack":"brute-attack","hurt":"brute-hurt","death":"brute-death"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        },
+        "eye": "X",
+        "alt": {
+          "body": {
+            "death0": {
+              "x": 3,
+              "y": -3,
+              "rows": [
+                "..KK.........KK........",
+                "..KrK.......KvK........",
+                "...KvK.KKKKKvK.........",
+                "....KKXX???XKK.........",
+                ".....K@vXv?XvK.........",
+                ".....K???????XK........",
+                ".....KvKKKKKK=K........",
+                ".....KXK?XrK?=K........",
+                ".....K?vX???==K........",
+                ".....KvK?K?K?K2K.......",
+                "......K?K?KXK2K........",
+                "...K...KKKKK2K...K.....",
+                "..KrKK..KKKKK...KvKK...",
+                ".K@??vKK77XK...K@XvvK..",
+                "Kv????XK7Xv7?KKXXX??=..",
+                "KXX??vXKXXX7XvK?v????..",
+                ".KKKKKK77rX7XKXKKKKKK..",
+                "...K=XK77X777KX?K......",
+                "...KXvK7XvXv6K?KbK.....",
+                "..KX2KK7v7vX6K=KXK.....",
+                "..K1vKKv77776KKXKbK....",
+                "...KK.K7X777vK.KKXK....",
+                "......K77v776K..KbK....",
+                "......KbbgbbvK..KvK....",
+                "......K777777K...KXK...",
+                "......K7X7777K...KXK...",
+                "......KKKKKKKK..KK@KK..",
+                "......KvK..K8K.K@XX?@K.",
+                "......K6K..KvK.KX===?K.",
+                "......K6K..K8KKv?=v=?@K",
+                "......K6K..K8K.K?X=X?K.",
+                "......K5K..KvK.KXvv?@K.",
+                "......KvXK.Kv7K.KK@KK..",
+                "......KKKK.KKKK...K...."
+              ]
+            },
+            "death1": {
+              "x": 3,
+              "y": -5,
+              "rows": [
+                ".........r..............",
+                "............X.r.........",
+                "...K.......X.KK.........",
+                "............K.K.........",
+                "...K.K.KKK.KvK..X.X.....",
+                "......X......r.....X....",
+                "......@v?v?X...r........",
+                ".....K?.?.??.XK.........",
+                ".....KvK......K...X...r.",
+                ".......K....?.K.........",
+                ".....K?.?X?.==K.........",
+                "......v..X?K?K2........r",
+                "......K?K?K..2K.........",
+                ".......KKKKK............",
+                "..K.KK..KKKrK...KvKK....",
+                ".K@.?vKK77.K.....X......",
+                "Kv????XK7Xv7?KK.XX??=...",
+                "KXX??.XKXXX.Xv.??.X?....",
+                "..KKKKK77..7XKXKKKKKK...",
+                "...K=..77X777.X?........",
+                "...KXvK7XvX.6K?KbK......",
+                "..KX2KK7v7vX6K=KXK......",
+                "..K1vKKv77776KKXKbK.....",
+                "...KK.K7X777vK.KKXK.....",
+                "......K77v776K..KbK.....",
+                "......KbbgbbbK..KvK.....",
+                "......K777777K...KXK....",
+                "......K7X7777K...KXK....",
+                "......KKKKKKKK..KK@KK...",
+                "......KvK..K8K.K@XX?@K..",
+                "......K6K..K8K.K?===?K..",
+                "......K6K..K8KKv?=v=?@K.",
+                "......K6K..K8K.K?X=X?K..",
+                "......K5K..KvK.KXvv?@K..",
+                "......KvXK.Kv7K.KK@KK...",
+                "......KKKK.KKKK...K....."
+              ]
+            },
+            "death2": {
+              "x": 3,
+              "y": -7,
+              "rows": [
+                "............r...............",
+                "...............X.r..r.......",
+                "...........r..X.............",
+                "............................",
+                "..............X...rX.X......",
+                "............K.K.r.....X.....",
+                "...........K......r..r......",
+                "....................X.......",
+                ".................r...XX..r..",
+                "............................",
+                "......XK....X.r....X.....X..",
+                ".......K....X.............r.",
+                "..............r.............",
+                ".........K?K.X..............",
+                "......K..?X...r.............",
+                ".........X...X..............",
+                "..K......K..K...K..K.r......",
+                ".....=.KXv.......X...X......",
+                "..v....K.7X.vKK..v..X.......",
+                "K..X?...vvX.X..v?...X.......",
+                "..K.KK..7.r7XKr.K.K.K.......",
+                "....=...7r.v....r....X......",
+                ".....=.7.7....X.rK..........",
+                "..KXvK..7v.vvKvK....X.......",
+                "..K..K...77.vK..Kb.......r..",
+                "...K..K....v6K..KXK.....r...",
+                "......K7X...6....XK....X....",
+                "......Kbvg.bb..XKvK.........",
+                "........7.v.7K.....K.......X",
+                "......K7..v.v.....bK........",
+                "......KKKK.KKK..K.X.K......X",
+                "......K.....X..KXX??@.....X.",
+                "......K6....X..K?=.=?.......",
+                "......K6K..KvKK.?.....K.....",
+                ".......6...K...KX.=v?.......",
+                "......K5...KXK.K.?..........",
+                "......KX5K.K7vK.KK@KK.......",
+                ".......KKK.KKK....K........."
+              ]
+            },
+            "death3": {
+              "x": 9,
+              "y": -9,
+              "rows": [
+                ".........r...............",
+                "............X.r..r.......",
+                "........r..X.............",
+                ".........................",
+                "...........X...rX.X......",
+                ".............r.....X.....",
+                "............X..r..r......",
+                ".................X.......",
+                "..............r...XX..r..",
+                ".........................",
+                ".........X.r....X.....X..",
+                ".........X...r..X......r.",
+                "..........Xr.......X.....",
+                "..........X..............",
+                ".......XX..r.....X.......",
+                "......X...X......r.......",
+                "........X......X..r.....X",
+                ".....XX.......X..XX......",
+                ".........X........X......",
+                ".................X.......",
+                ".......r.r.r.r..r........",
+                ".............r..r.Xr.....",
+                ".............r...........",
+                "......X..........X.......",
+                "..............r.......r..",
+                ".................X...r...",
+                "..........X.........X....",
+                "............X......r.....",
+                "K........r....r.........X",
+                "..............X....X.....",
+                "........................X",
+                ".......................X.",
+                ".K.K...K.........X....r..",
+                "......v..................",
+                "........r................",
+                "KXK...v...XX.............",
+                ".....K.......vv..........",
+                "Kv.......................",
+                ".XX...vX.....K...........",
+                "............K............"
+              ]
+            },
+            "death4": {
+              "x": 17,
+              "y": -11,
+              "rows": [
+                "....r...............",
+                ".......X.r..r.......",
+                "...r..X.............",
+                "....................",
+                "......X...rX.X......",
+                "........r.....X.....",
+                ".......X..r..r......",
+                "............X.......",
+                ".........r...XX..r..",
+                "....................",
+                "....X.r....X.....X..",
+                "....X...r..X......r.",
+                ".....Xr.......X.....",
+                ".....X..............",
+                "..XX..r.....X.......",
+                ".X...X......r.......",
+                "...X......X..r.....X",
+                "XX.......X..XX......",
+                "....X........X......",
+                "............X.......",
+                "..r.r.r.r..r........",
+                "........r..r.Xr.....",
+                "........r...........",
+                ".X..........X.......",
+                ".........r.......r..",
+                "............X...r...",
+                ".....X.........X....",
+                ".......X......r.....",
+                "....r....r.........X",
+                ".........X....X.....",
+                "...................X",
+                "..................X.",
+                "........X...X....r..",
+                "....................",
+                "...r................",
+                "......X............."
+              ]
+            },
+            "death5": {"y":0,"rows":[]}
+          }
+        }
+      }
+    },
+    "hound": {
+      "name": "Hound of the Hunt",
+      "parts": [
+        "hound-shadow",
+        "hound-tail",
+        "hound-legs",
+        "hound-body"
+      ],
+      "settings": {
+        "lid": "K",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"hound-idle","walk":"hound-walk","attack":"hound-attack","hurt":"hound-hurt","death":"hound-death"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        },
+        "eye": "X",
+        "grid": {"w":32,"h":24,"ox":6,"oy":8,"right":14,"bottom":0,"px":8},
+        "alt": {
+          "body": {
+            "bite": {
+              "y": 0,
+              "rows": [
+                ".........................K........",
+                "........................KvK.......",
+                ".......................K77K.......",
+                ".......................K77KKKK....",
+                "........K..K..K..K..K.K7777777K...",
+                ".......KrKKrKKrKKrKKrKK7777XX7KK..",
+                ".......KvKKvKKvKKvKK777777777777K.",
+                "......KKKK7777777777777777777777K.",
+                ".....K7777777777777777777777KKKK..",
+                ".....K7777777777777777777KKKrKrK..",
+                ".....K7777775757577777777KK77r77K.",
+                ".....K7777775757577777777KK77777K.",
+                ".....K77777757575777777KK..KKKKK..",
+                ".....K77777666666677777K..........",
+                ".....K66666KKKKKKK66666K..........",
+                "......KKKKK.......KKKKK..........."
+              ]
+            },
+            "death0": {
+              "x": 0,
+              "y": 0,
+              "rows": [
+                ".........................K.......",
+                "........................KvK......",
+                ".......................K77K......",
+                ".......................K77KKKK...",
+                "K.......K..K..K..K..K.K7777v7vK..",
+                "vKK....KrKKrKKrKKrKKrKK77v7XXvKK.",
+                "666K...KvKKvKKvKKvKK77XXvX77777vK",
+                "6vXKKKKKKK777XXv7777X77777v77777K",
+                "6XX77K7v7777777777777v777X7Xv777K",
+                "KK7v7K777X7v7777Xv77v7777Kvvvv6K.",
+                "..KKKK77v7775XXXX777Xvv77KKKKKK..",
+                ".....K777Xv7Xv57X7XXX7777K.......",
+                ".....K77vX7XXX5XvX7v777KK........",
+                ".....Kv77X76XX6XXXv77v7K.........",
+                ".....Kv6XX6KKKKKKK66666K.........",
+                "......KKKKK7K.....KKKKKK.........",
+                ".......K6KKvK.....KXKK7K.........",
+                ".......K6KK7K.....K6KKXK.........",
+                ".......K6KKXK.....K6KK7K.........",
+                ".......K6KK7K.....K6KK7K.........",
+                ".......K6KK7K.....KvKKvK.........",
+                ".......K66K77K....K66K7XK........",
+                "........KK.KK......KK.KK........."
+              ]
+            },
+            "death1": {
+              "x": 0,
+              "y": -4,
+              "rows": [
+                ".................................r.",
+                "...................................",
+                "...................................",
+                "...................X.X.........X...",
+                "................r........K....r...X",
+                ".......rr...............K..........",
+                ".......................K7.K....X...",
+                ".....................X..7rKKKK.....",
+                "............X....K....K.....7vK....",
+                ".......KrK.rXK.KKrKKXKK.7v7X.vK....",
+                "666K...K.K..XKvKKv.K7.XXv.r..77vr..",
+                "6.XKKKKKKK777X..7777.77777.777..K..",
+                ".XX....v..77777..777.v7777.7777.K..",
+                "KK.v7K777.7v77r7Xv77v7777Kvvvv6....",
+                "..KKKK.7v7775.X.X7.7X...7..KKKK....",
+                ".....K777Xv7Xv57X7.XX7777K.........",
+                ".....K77.X7XXX.XvX77.77KK..........",
+                ".....Kv77X76.X6X6Xv77v7K...........",
+                ".....Kv6X.6KKKKKKK6.666K...........",
+                "......KKKKK7K.....KKKKKK...........",
+                ".......K6KKvK.....KXKK7K...........",
+                ".......K6KK7K.....K6KKXK...........",
+                ".......K6KKXK.....K6KK7K...........",
+                ".......K6KK7K.....K6KK7K...........",
+                ".......K6KK7K.....KvKKvK...........",
+                ".......K66K77K....K66K77K..........",
+                "........KK.KK......KK.KK..........."
+              ]
+            },
+            "death2": {
+              "x": 0,
+              "y": -6,
+              "rows": [
+                "....................................r.",
+                "......................................",
+                "......................................",
+                "......................X.X.......r.X...",
+                "...............r...r.............r...X",
+                "..........rr..........................",
+                ".......................X.......X..X...",
+                "....................r...XX..r.........",
+                "...............X.........r............",
+                "........r.r...XX.r..r.XX...XXK........",
+                "...............X.............rr....r..",
+                ".................r.......7.r.v.......X",
+                ".6v.....X...KKv.X...v...........K.....",
+                "...KK....K..7X...r...7......77........",
+                "..6....7....7...r..7...v...7.77.K.....",
+                "K..7.K.....vv..X...XX.7.rKX.6..r......",
+                "........7.7XvX...............KX.......",
+                ".....K.X..vX5X.v5X..v..X7.....rX......",
+                "......X7...vvX.X..v7..................",
+                ".....K.vX..6..6Xvr.X.X.K......X.......",
+                ".....K.6...KK.K..K..X6.KX.............",
+                "........K.K.K.......KK................",
+                ".......KXK.7K.....K.KK................",
+                "........v.K.K......6K.......r.........",
+                "........6KK........XKKvK..............",
+                ".........KKXK.....K6KKvK..X...........",
+                ".......KvKKvK.....K6KK7K..............",
+                ".......K...7.K.....6.KvvK.............",
+                "........KK..K......K..KK.............."
+              ]
+            },
+            "death3": {
+              "x": 9,
+              "y": -8,
+              "rows": [
+                "..............................r.",
+                "................................",
+                "................................",
+                "................X.X.......r.X...",
+                ".........r...r.............rr..X",
+                "....rr..........................",
+                ".................X.......X..X...",
+                "..............r...XX..r.....X...",
+                ".........X.........r............",
+                "..r.r...XX.r..r.XX...XX.......X.",
+                ".........X...r.........rr...rr..",
+                "..........Xr......rX...........X",
+                "..X.......X..X..................",
+                ".......XX..r....................",
+                "..........r............X........",
+                "........X.....XX..r.....Xr......",
+                ".....XXX......r..X......X.......",
+                ".........X........r.....rX......",
+                "................................",
+                ".........r.r.r..........X.......",
+                "..................X.............",
+                ".............r..................",
+                "......X.........r...............",
+                "......................r.........",
+                ".........K.......X..............",
+                ".......r...r........X...........",
+                "..........X.....................",
+                "K...........K...................",
+                "...K.......KK.K.................",
+                ".............vv.................",
+                ".............KK................."
+              ]
+            },
+            "death4": {
+              "x": 14,
+              "y": -7,
+              "rows": [
+                "..............X.X.......r.X...",
+                ".......r...r.............rr..X",
+                "..rr..........................",
+                "...............X.......X..X...",
+                "............r...XX..r.....X...",
+                ".......X.........r............",
+                "r.r...XX.r..r.XX...XX.......X.",
+                ".......X...r.........rr...rr..",
+                "........Xr......rX...........X",
+                "X.......X..X..................",
+                ".....XX..r....................",
+                "........r............X........",
+                "......X.....XX..r.....Xr......",
+                "...XXX......r..X......X.......",
+                ".......X........r.....rX......",
+                "..............................",
+                ".......r.r.r..........X.......",
+                "................X.............",
+                "...........r..................",
+                "....X.........r...............",
+                "....................r.........",
+                "...............X..............",
+                ".....r...r........X..........."
+              ]
+            },
+            "death5": {"y":0,"rows":[]}
+          }
+        }
+      }
+    },
+    "king": {
+      "name": "The Hunt King",
+      "parts": [
+        "king-shadow",
+        "king-cloak",
+        "king-legs",
+        "king-body",
+        "king-sword"
+      ],
+      "settings": {
+        "lid": "K",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"king-idle","walk":"king-walk","attack":"king-attack","hurt":"king-hurt","death":"king-death"},
+        "strike": {
+          "kind": "sword",
+          "hand": [23,17],
+          "reach": 14,
+          "colours": {"blade":"?","edge":"X","guard":"=","grip":"a","shaft":"b","tip":"?","point":"r","pennant":"7"},
+          "skin": "2"
+        },
+        "eye": "X",
+        "grid": {"w":28,"h":34,"ox":7,"oy":12,"right":24,"bottom":0,"px":8},
+        "alt": {
+          "body": {
+            "death0": {
+              "x": 0,
+              "y": -8,
+              "rows": [
+                "...............KvK.............",
+                "..............KKvKK............",
+                ".............KvKvKXK...........",
+                "............KKXKXKXKK..........",
+                "...........KXKvKXKvKXKKvK......",
+                "...........KvKXKXKvKXKKvvK.....",
+                "...........KXKvKXKvKvKKvvK.....",
+                "............KKKKKKK.K.KvvK.....",
+                "............KXvXXXvK..KXXK.....",
+                "...........KXXvXXvvvK.KvXK.....",
+                "...........KXXvvXXXvXKKvvK.....",
+                "...........KXvvvvXXXvvKXvK.....",
+                "...........KvKKKKKvvKKKXvK.....",
+                "...........KvXvvvvXvvvKXXK.....",
+                "...........KvXXvvXvvvKKvXK.....",
+                "............KvvvvvXXK.KvvK.....",
+                ".............KKKKKKK..KvXK.....",
+                "......................KXXK.....",
+                ".....KKKKKXvvvvXvvvXvKKvXKKKK..",
+                "....KvXvvXKKKKKKKKKKKKKvXKvXvK.",
+                "...KXXvXvXXKvvvvvvvvvXKXvKXXXXK",
+                "...KvvvvvvXKvvXvvvvvvvKXvKXvXvK",
+                "....KKKKKKKXvvvvXvXXKKKXvKKKKK.",
+                "....KvXvKXvvvXvXvvvXKvvvXXK....",
+                "....KXvvKXvXvvvvXvXXKKKvKK.....",
+                "....KXvvKvvvXXXvvXvXKXKXK......",
+                "...KKvvvKXvXvvvXXvvvKvKXK......",
+                "...KKvXvKvXvvvXXXXXXKKKXK......",
+                "...KvKKKKvvvXvXXvvXXK..K.......",
+                "..KvvvvXKXvXXvvvvXvXK..........",
+                "..KvvXvXKvXvXvvvvvvXvK.........",
+                "..KXXvXvKXvXvvvvvvXXvK.........",
+                ".KvXvXXXKvvvXvXvvvvvvK.........",
+                ".KvvXvXvKvXvvXvvvvXXXK.........",
+                ".KvvvXvvXKKKKKKKKKKKK..........",
+                "KXXXvvvvvvKXvKvKvXKvK..........",
+                "KXvXvXXvvXKvvKXKXXKXK..........",
+                "KvvXvXXvvXKXvKXKvXKvK..........",
+                "KvvvXXvvvvKvvKvKvvKvK..........",
+                "KvXXXvXvvvKvXvKKvXXKK..........",
+                ".KKKKKKKKKKKKKKKKKKK..........."
+              ]
+            },
+            "death1": {
+              "x": 0,
+              "y": -4,
+              "rows": [
+                "............KrK...............",
+                "...........KKvKK..............",
+                "..........KrKvKrK.............",
+                "..........KKvKvKvKK...........",
+                ".........KrKvKXKvKrKKrK.......",
+                ".........KvKXKXKXKvKK?XK......",
+                ".........KXKXKXKXKXKK?XK......",
+                "..........KKKKKKK.K.K?XK......",
+                "..........K877777K..K?XK......",
+                ".........K87777777K.K?XK......",
+                ".........K877777777KK?XK......",
+                ".........K7777777777K?XK......",
+                ".........K7KKKKKXXKKK?XK......",
+                ".........K7777777777K?XK......",
+                ".........K777777=7=KK?XK......",
+                "..........K77777=7K.K?XK......",
+                "............KKKKKKK..K?XK.....",
+                ".....................K?XK.....",
+                "....KKKKK%%%%%%%%%%%KK?XKKKK..",
+                "...KvvvvvKKKKKKKKKKKKK?XKvvvK.",
+                "..K8=====8K8888888888K?XK===8K",
+                "..K=======K8888888888K?XK====K",
+                "...KKKKKKK777X77776KKK?XKKKKK.",
+                "...K688K77777X77776K=====K....",
+                "...K688K7777X7X7776KKKaKK.....",
+                "...K688K77777777776K2KaK......",
+                "..KK222K77777X77776K2KaK......",
+                "..KK122K77777777776KKK=K......",
+                "...KXKKKK77777777776K..K......",
+                "..KX%%%%K77777777776K.........",
+                "..KX%%%%KbbbbbXbbbbbbK........",
+                "KX%%%%%%%%K66K%K77K%KK........",
+                "KKKKKKKKKKKKKKKKKKKKKK........",
+                ".KX%%%%%K777777777777K........"
+              ]
+            },
+            "death2": {
+              "x": 0,
+              "y": -4,
+              "rows": [
+                "............KrK...............",
+                "...........KKvKK..............",
+                "..........KrKvKrK.............",
+                "..........KKvKvKvKK...........",
+                ".........KrKvKXKvKrKKrK.......",
+                ".........KvKXKXKXKvKK?XK......",
+                ".........KXKrKXKXKXKK?rK......",
+                "..........KKKKKKK.K.K?XK......",
+                "..........K877777K..K?XK......",
+                ".........K877r77r7K.K?XK......",
+                ".........K8777r7777KK?XK......",
+                ".........K77r7777777K?XK......",
+                ".........KrKKKKKXXKKK?XK......",
+                ".........K7777777777KrXK......",
+                ".........K777777=7=KK?XK......",
+                "..........K7777r=rK.K?XK......",
+                "............KKKKKKK..K?XK.....",
+                ".....................K?XK.....",
+                "....KKKKK%%r%%%%r%%%KK?XKKKK..",
+                "...KvrvvvKKKKKKKKKKKKKrXKvvvK.",
+                "..K8===r=8Kr88888888rK?XK===rK",
+                "..K==r====K888888rr88K?XK====K",
+                "...KKKKKKK777X77r76KKK?rKKKKK.",
+                "...K688K7777rXr7776K=====K....",
+                "...K688K7777r7X777rKKKaKK.....",
+                "...K688K77r77777776K2KaK......",
+                "..KK222Kr7777r77776K2KaK......",
+                "..KK12rK77777777776KKK=K......",
+                "...KrKKKK77777777r76K..K......",
+                "..KX%%%%K77777rr7776K.........",
+                "..Kr%%%%KbbbbrXbbbbbrK........",
+                "KX%%%%%%%rKr6K%K77K%KK........",
+                "KKKKKKKKKKKKKKKKKKKKKK........",
+                ".KX%r%%rK77777777777rK........"
+              ]
+            },
+            "death3": {
+              "x": 3,
+              "y": -2,
+              "rows": [
+                "......KvK.............KrK......",
+                "......KvK.......K.....KvvK.....",
+                "......KrK.......vKvK..KrrK.....",
+                ".......KK.......rrKK..KrvK.....",
+                ".........Kvrrrr.rrvKKvvK.......",
+                "........Krvrrvr.KvrrKvrK.......",
+                "........Krvvrrv..vrrrrrK.......",
+                "........KrKvKrr.....KrvK.......",
+                "..........KrrKK................",
+                "..........Krvrr................",
+                "...........Kvrv....KvrK........",
+                "...........rrKKKK..KrrK........",
+                "...................KrrKK.......",
+                "............Kvvvv..KrrKK.......",
+                ".......Kvvr..KKKK......KKKK....",
+                "Kv.....vvvKvrvrr.....Kvvvvv....",
+                "Kr....K.vvKrKKKK..rrrKrrrr.....",
+                ".Kvvr...KKvr......vrvKKKKv.....",
+                ".Krvv...rrvr......rrvrK.......K",
+                ".KKKK.......vvvv..rvvKvr...rK..",
+                ".vvrK.......vrrv....rKvr...vK..",
+                ".rvvK....rvvrvrr...rvrKv...K...",
+                ".rvvK....vrrrrrr...vvrKv.......",
+                ".rvrK....rvrr......vrrK........",
+                "KK.......rrvr.rrvr.vvrK........",
+                "KK.......rrrv.vvrv.............",
+                "....rKKK......rvvv..K..K.......",
+                "....rrvrrr....vKrK..K..........",
+                ".KKKKvrrrrKKKK......vKK........",
+                "..KrvvKKKKKvrrKKKK..KvK........",
+                "......rvKr....rrvv.............",
+                ".........KKKK..................",
+                ".........vvrv.................."
+              ]
+            },
+            "death4": {
+              "x": 3,
+              "y": -6,
+              "rows": [
+                "..................r.............",
+                "..................Xr.....r......",
+                "...................X....X.......",
+                "................r.........X.X.X.",
+                "........................r.XX.r..",
+                "....................rr.....X..r.",
+                ".................rXX..rr....rX..",
+                "....................r...........",
+                "................XrXrX...........",
+                "................rX....r.r.......",
+                ".............................X.r",
+                "......................X.X...Xrr.",
+                ".....................XX.r...rX..",
+                "...XX.......X................r..",
+                "............X..........rXXX.....",
+                ".......................X........",
+                ".......................XX...r...",
+                ".......................X....XX..",
+                "...........................XX...",
+                ".......................X..r.r...",
+                "...rXrX.........................",
+                "....X.r....................rrX..",
+                "......X...................r.X...",
+                "......X................X.X.r....",
+                ".......................r.X.XX...",
+                "..rX..................rXX.......",
+                "XrXX...................Xr....X..",
+                "................................",
+                "................................",
+                "..............rr..XXXX..........",
+                "..............Xr.rrXXr.........."
+              ]
+            },
+            "death5": {"y":0,"rows":[]},
+            "blue": {
+              "x": 0,
+              "y": -8,
+              "rows": [
+                "...............KvK.............",
+                "..............KKvKK............",
+                ".............KvKvKXK...........",
+                "............KKXKXKXKK..........",
+                "...........KXKvKXKvKXKKvK......",
+                "...........KvKXKXKvKXKKvvK.....",
+                "...........KXKvKXKvKvKKvvK.....",
+                "............KKKKKKK.K.KvvK.....",
+                "............KXvXXXvK..KXXK.....",
+                "...........KXXvXXvvvK.KvXK.....",
+                "...........KXXvvXXXvXKKvvK.....",
+                "...........KXvvvvXXXvvKXvK.....",
+                "...........KvKKKKKvvKKKXvK.....",
+                "...........KvXvvvvXvvvKXXK.....",
+                "...........KvXXvvXvvvKKvXK.....",
+                "............KvvvvvXXK.KvvK.....",
+                ".............KKKKKKK..KvXK.....",
+                "......................KXXK.....",
+                ".....KKKKKXvvvvXvvvXvKKvXKKKK..",
+                "....KvXvvXKKKKKKKKKKKKKvXKvXvK.",
+                "...KXXvXvXXKvvvvvvvvvXKXvKXXXXK",
+                "...KvvvvvvXKvvXvvvvvvvKXvKXvXvK",
+                "....KKKKKKKXvvvvXvXXKKKXvKKKKK.",
+                "....KvXvKXvvvXvXvvvXKvvvXXK....",
+                "....KXvvKXvXvvvvXvXXKKKvKK.....",
+                "....KXvvKvvvXXXvvXvXKXKXK......",
+                "...KKvvvKXvXvvvXXvvvKvKXK......",
+                "...KKvXvKvXvvvXXXXXXKKKXK......",
+                "...KvKKKKvvvXvXXvvXXK..K.......",
+                "..KvvvvXKXvXXvvvvXvXK..........",
+                "..KvvXvXKvXvXvvvvvvXvK.........",
+                "..KXXvXvKXvXvvvvvvXXvK.........",
+                ".KvXvXXXKvvvXvXvvvvvvK.........",
+                ".KvvXvXvKvXvvXvvvvXXXK.........",
+                ".KvvvXvvXKKKKKKKKKKKK..........",
+                "KXXXvvvvvvKXvKvKvXKvK..........",
+                "KXvXvXXvvXKvvKXKXXKXK..........",
+                "KvvXvXXvvXKXvKXKvXKvK..........",
+                "KvvvXXvvvvKvvKvKvvKvK..........",
+                "KvXXXvXvvvKvXvKKvXXKK..........",
+                ".KKKKKKKKKKKKKKKKKKK..........."
+              ]
+            }
+          }
+        }
+      }
+    },
+    "steed": {
+      "name": "Spectral steed",
+      "parts": [
+        "steed-shadow",
+        "steed-tail",
+        "steed-legs",
+        "steed-body",
+        "steed-blade"
+      ],
+      "settings": {
+        "lid": "K",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"steed-idle","walk":"steed-walk","attack":"steed-attack","hurt":"steed-hurt","death":"steed-death"},
+        "strike": {
+          "kind": "sword",
+          "hand": [27,8],
+          "reach": 12,
+          "colours": {"blade":"?","edge":"X","guard":"=","grip":"a","shaft":"b","tip":"?","point":"r","pennant":"7"},
+          "skin": "2"
+        },
+        "eye": "X",
+        "grid": {"w":40,"h":36,"ox":6,"oy":14,"right":22,"bottom":0,"px":8},
+        "alt": {
+          "body": {
+            "death0": {
+              "x": 1,
+              "y": -11,
+              "rows": [
+                "............................K............",
+                "...........................KvKK..........",
+                "............................K?XK.........",
+                "...........................KXvK..........",
+                "...........................K?XK..........",
+                "...........................KXXK..........",
+                "...........................K?vK..........",
+                "...........................K?XK..........",
+                "...........................K?XK..........",
+                ".................KK?KK....KXXK...........",
+                "................K7XXvXK...K?rK...........",
+                "................K7KKXXK...KXvK...K.......",
+                "................K777v7K...K?XK..KvK......",
+                "................K7==vvK...K?XK.K77K......",
+                "...............KXv777XK...K?vK.K77KKKK...",
+                "............KKKK77XXR7K..KvXK.K7v7X7vvK..",
+                "...........K%%%%7v7Rv7K..K?XK.KXv7XX77K..",
+                "...........K%%%v7vR77XKKKK?XK.K%777777KK.",
+                "..........KKXXv%7R7X788K=v===K$v7777X77XK",
+                ".........K$$$%%%7777v888KKKKK%K7vXXX7777K",
+                ".........Kv$$%%XvX7v77KKKvvKvK777v777XK7K",
+                ".........K$$XXXX777XvvK..KK%K7v77v77Xv6rK",
+                "........Kv$Xv%%X7XXX77K..K$Kvv7XXvXvKKKK.",
+                "........KKXXX%XvX7v777KKK%K7777Xv77K.....",
+                ".....KKKX$$XX7XXXv66v777$777777X77K......",
+                "....KvKXX7777777X7666777777X77v77K.......",
+                "..KKKKXv777v7v7%7%666%vv777v7X7vK........",
+                ".K%%%K77v7v7vX7%7XX66%7X777XX77K.........",
+                ".KvX%Kv77v77777v7X66vX7v77777X7K.........",
+                ".K%%%KX7v7X777vvX%7X667X77X7777K.........",
+                ".K%%%KX7777v777%7%7%667%X777v77K.........",
+                "K$v$%%K7X77777v7XvvvXv7v77v777K..........",
+                "KvX$KKKKK666666X6666X6Xv66XXKK...........",
+                "K$$$K....KKKKKKKKKKKKKKKKKKKK............",
+                "K$$$K......K6KKXK......K6KK7K............",
+                ".KKK.......KXKK7K......K6KK7K............",
+                "...........KXKK7K......KvKK7K............",
+                "...........K6KK7K......K6KKXK............",
+                "...........KvKK7K......K6KKvK............",
+                "...........KvKK7K......K6KK7K............",
+                "...........KvKK7K......KvKKvK............",
+                "...........K6KK7K......K6KK7K............",
+                "...........KvKK7K......K6KKvK............",
+                "...........K6KK7K......K6KK7K............",
+                "...........KXXKXXK.....KvXKvXK...........",
+                "............KK.KK.......KK.KK............"
+              ]
+            },
+            "death1": {
+              "x": 1,
+              "y": -14,
+              "rows": [
+                "...................................r......",
+                "..........................................",
+                "..................................rX......",
+                "............................K.............",
+                "...........................KvK............",
+                ".............................?.K..........",
+                "...........................K?.....r.......",
+                "............................?.K...........",
+                "..........................rKX.K...........",
+                ".......................r...X?v............",
+                ".............................XK...........",
+                "............................?XK.........r.",
+                ".................KK........?XK...........r",
+                "................K7X.XXK....?r.............",
+                "................K.KKX.....K.v....X.......r",
+                ".................77.v7KX..K.XK..K.K.......",
+                "................K7==vvK...K?XKXK.7K.......",
+                "................7v77XX....K?vK.K77KK......",
+                "..............KK77.XR7K..K.XK..7v7X7vvK...",
+                "............%%%%777Xv7...K?XK.KX.7XX.7rX..",
+                "...........K%%%v7XR7.XKK.r.XK.Kr..77.7KK..",
+                "..........KKX%.%7R7.788K=.===..v7777.7.XK.",
+                ".........K$$$%.%777.v888K.KKK%.rv.XX7777K.",
+                ".........Kv$$.%XvX7v77KKKvvKvK.77v777X..K.",
+                ".........K$$.X.X7.7X......K%K77..v77X.6rK.",
+                "........Kv$Xv%%X7.XX77K...$Kvv7..vXvKKKK..",
+                "........KKXXX.XvX77.77.KK%K7777Xv77K......",
+                ".....KKKX$$..7X7Xv66v777$777.X7X77K.......",
+                "....KvK..7777777X7.66777777.77v77K........",
+                "..KKKKXv777v7v7%7%666%7v777v7X77K.........",
+                ".K%%%K77v7v7vX7%7XX66%7X.77XX77K..........",
+                ".KvX%Kv77v77777v7X66v.7%7777777K..........",
+                ".K%%%KX777X777vvX%7X667X77X7777K..........",
+                ".K%%%KX7777v777%7%7%667%X777v77K..........",
+                "K$v$%%K7X77777777vvvXv7v77v777K...........",
+                "KvX$KKKKK66666666666X66v66XXKK............",
+                "K$$$K....KKKKKKKKKKKKKKKKKKKK.............",
+                "K$$$K......K6KKXK......K6KK7K.............",
+                ".KKK.......KXKK7K......K6KK7K.............",
+                "...........KXKK7K......KvKK7K.............",
+                "...........K6KK7K......K6KKXK.............",
+                "...........KvKK7K......K6KKvK.............",
+                "...........KvKK7K......K6KK7K.............",
+                "...........KvKK7K......KvKKvK.............",
+                "...........K6KK7K......K6KK7K.............",
+                "...........KvKK7K......K6KKvK.............",
+                "...........K6KK7K......K6KK7K.............",
+                "...........KXXKXXK.....KvXKvXK............",
+                "............KK.KK.......KK.KK............."
+              ]
+            },
+            "death2": {
+              "x": 1,
+              "y": -14,
+              "rows": [
+                ".....................................rX..........",
+                ".................................................",
+                ".................................................",
+                "............................K....................",
+                "..................................Xr.r...........",
+                "...................................XX............",
+                ".............................r.X.....X...........",
+                "..........................r...X..................",
+                "....................................r............",
+                ".............................X.............r.....",
+                "...........................r................r....",
+                ".......................XX...?.....X........r.....",
+                "..................K.....X...vK..r...X..X..X.r....",
+                "..................7....r..XX.....................",
+                "....................X............X...........r...",
+                "..................vr...XX..r.....................",
+                "...................=....r...r...................X",
+                "................r7.7.XX...XXvK..7........rX......",
+                ".................X..v.......rr.X.Xr........r.....",
+                "..............%..7.......KX.K.......Xv...r..X....",
+                "...........K%%.....v.vKK......KX..r..............",
+                "...........K...%..7.7..K..X==..........vK........",
+                "...........$...X..7...v...KKK%.7v..7XX...........",
+                "..........vv..X...XX.7.rKX.K..r..7......K........",
+                ".........KXv.......X...X....KXX...v....r.........",
+                ".........vX$X.v%X..v..K...$K.rX.X7.v.XK..........",
+                "..........vvX.X..v7...X.K.K..7.X...K.............",
+                "......KKX.$.r7Xvr.X.X.7..7X.....r.K..............",
+                "....K.K...7X.v..X.rX6.7X..v..Xr7v..r.............",
+                "...K...7.7.7....X.r6...%.X.X....K................",
+                "...X%KvX..7rXvv%v%..X.X....7Xv7..................",
+                ".K..%.rrr..r7.vv..6r...v7XXrX7..X................",
+                ".K.vvK..7....v7%X.XXX.7%...7.vX..................",
+                ".Kv..K..X7X...7.7..X6v7%.X.v7X.K.................",
+                "K.$.%...vrv7.77..77v77vv7.777vKr.................",
+                "..X..K....6...6X6.6r.vv..Xv6KX...................",
+                ".v..K....K..K.K.KKK.KKr.KKK.K....r...............",
+                "K...K......K.KK7........X.K.KX...r...............",
+                ".K.K.......K..K.K........K.vK.r..................",
+                "...........K..K.........6K.7K.....X..............",
+                "............6KK.K.......X.KvKr...................",
+                ".............K..K..........7.......r.............",
+                "............XKK7..........K.K.......r............",
+                "...........KvKKv....Xr.KvK..K....X...............",
+                "...........KXK.X........vKK.K....................",
+                "...........KXKK.K......KvKK.K....................",
+                "............6KK7K......KXKKXK....................",
+                "...........KX...........rX.v.K...................",
+                "............KK.KK.......KK.KK...................."
+              ]
+            },
+            "death3": {
+              "x": 1,
+              "y": -12,
+              "rows": [
+                ".....................................Xr.r...........",
+                "......................................XX............",
+                "................................r.X.....X...........",
+                ".............................r...X..................",
+                "...........................X...........r............",
+                "...............................XX.............r.....",
+                "..............................r......X.........r....",
+                "..........................XX.........X........r.....",
+                "...........................X.......r...X..X..X.r....",
+                "..........................rr.X......................",
+                ".........................X.......r..X...........r...",
+                "......................r...XX..r.....X...............",
+                "...........................r.......................X",
+                "...................r....XX...XX.......X.X...rX......",
+                ".....................r.........rr....r.....r..r.....",
+                "..................X.......rX...........X....r..X....",
+                ".....................X...........r...r......X.......",
+                ".........................X......................X...",
+                "..................X......r.....X....r...X...r.......",
+                "................X......X..r.....Xr..................",
+                ".............XX.......X..XX.....X...................",
+                ".................X........X.....rX.Xr...X...........",
+                ".............X...........X..........................",
+                "..........XX...r.r.r.r..r..........r................",
+                ".....................r..r.Xr.....r.r..r.............",
+                "...........r....X....r................r.............",
+                "..............rX.........X..........................",
+                ".........rrr..r.......r.......r....X................",
+                ".........................X.........X................",
+                ".......................r....X.......................",
+                "....X.......r..............r......r.................",
+                "........r.............r.........X...................",
+                "....................rXX..r..........r...............",
+                "..X.............................X...r...............",
+                "....K............K....K..........r.r................",
+                "K..........K.........................X..............",
+                "..............K..........K.v...rrr..................",
+                "........................v.......X.....r.............",
+                "..............K....X................r..r............",
+                ".............K..K......Xr..v........X...............",
+                "...................XX...............................",
+                "...............X..X....XX...........................",
+                "............X.............K.K.......................",
+                "..............K..........K..........................",
+                "...........................v........................",
+                "........................v...........................",
+                ".............K..........K..........................."
+              ]
+            },
+            "death4": {
+              "x": 11,
+              "y": -14,
+              "rows": [
+                "..............................Xr.r...........",
+                "...............................XX............",
+                ".........................r.X.....X...........",
+                "......................r...X..................",
+                "....................X...........r............",
+                "........................XX.............r.....",
+                ".......................r......X.........r....",
+                "...................XX.........X........r.....",
+                "....................X.......r...X..X..X.r....",
+                "...................rr.X......................",
+                "..................X.......r..X...........r...",
+                "...............r...XX..r.....X...............",
+                "....................r.......................X",
+                "............r....XX...XX.......X.X...rX......",
+                "..............r.........rr....r.....r..r.....",
+                "...........X.......rX...........X....r..X....",
+                "..............X...........r...r......X.......",
+                "..................X......................X...",
+                "...........X......r.....X....r...X...r.......",
+                ".........X......X..r.....Xr..................",
+                "......XX.......X..XX.....X...................",
+                "..........X........X.....rX.Xr...X...........",
+                "......X...........X..........................",
+                "...XX...r.r.r.r..r..........r................",
+                "..............r..r.Xr.....r.r..r.............",
+                "....r....X....r................r.............",
+                ".......rX.........X..........................",
+                "..rrr..r.......r.......r....X................",
+                "..................X.........X................",
+                "................r....X.......................",
+                ".....r..............r......r.................",
+                "rr.............r.........X...................",
+                ".............rXX..r..........r...............",
+                ".........................X...r...............",
+                "..........................r.r................",
+                "..............X............X..X..............",
+                "........................rrr..................",
+                ".........................X.....r.............",
+                "............X..r.............r..r............",
+                "................Xr.......X...X...............",
+                "............XX...............................",
+                "...........X....X............................",
+                ".............................................",
+                ".............................................",
+                ".............................................",
+                ".............................................",
+                ".............................................",
+                ".............................................",
+                "..............X.............................."
+              ]
+            },
+            "death5": {"y":0,"rows":[]}
+          }
+        }
+      }
+    }
+  }
+}
+

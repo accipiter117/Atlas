@@ -1,0 +1,1287 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "witcher-guilds",
+  "title": "Novigrad Guilds",
+  "template": "human-infantry",
+  "extends": "medieval",
+  "text": "The merchant guilds of Novigrad in purple and brass: a sellsword for hire, a harbour marksman, a city watch halberdier and a river barge.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas); faction colours for a Witcher fan setting, original designs",
+  "palette": {
+    "0": "#ad2a22",
+    "1": "#d2613a",
+    "2": "#d9a070",
+    "3": "#e3cda3",
+    "4": "#f0ebd3",
+    "5": "#0d0818",
+    "6": "#2f1a44",
+    "7": "#5a2d6e",
+    "8": "#8d4296",
+    "9": "#b462ac",
+    "K": "#2a2018",
+    "s": "rgba(20,14,8,0.28)",
+    "W": "#f4f6f8",
+    "w": "rgba(255,255,255,0.65)",
+    "q": "rgba(255,244,200,0.9)",
+    "y": "#ffe680",
+    "#": "#c87a59",
+    "$": "#d4af89",
+    "%": "#e3d6b8",
+    "&": "#f4f1e5",
+    "*": "#f7f5ee",
+    "+": "#64667e",
+    "=": "#83889b",
+    "?": "#a6acb6",
+    "@": "#c8cdd1",
+    "^": "#eaeced",
+    "~": "#160908",
+    "a": "#42241a",
+    "b": "#6b4a2e",
+    "c": "#927844",
+    "d": "#b1a462",
+    "e": "#7c381c",
+    "f": "#a96a2d",
+    "g": "#c9a24a",
+    "h": "#d3c57d",
+    "i": "#e0d8ad",
+    "V": "#3f6f96",
+    "v": "#7fb0d4",
+    "O": "#e8f2f6",
+    "T": "#b07a4e",
+    "t": "#8a5a36",
+    "j": "#c8936a"
+  },
+  "roles": {
+    "skin": {"name":"Skin or fur","base":"#d9a070","letters":"01234"},
+    "clothA": {"name":"Cloth A (main colour)","base":"#5a2d6e","letters":"56789"},
+    "clothB": {"name":"Cloth B (second colour)","base":"#e3d6b8","letters":"#$%&*"},
+    "metal": {"name":"Metal","base":"#a6acb6","letters":"+=?@^"},
+    "leather": {"name":"Leather and wood","base":"#6b4a2e","letters":"~abcd"},
+    "accent": {"name":"Accent (trim, badges)","base":"#c9a24a","letters":"efghi"}
+  },
+  "flat": "KsWwyqVvO",
+  "keep": "swqVvO",
+  "speeds": {"idle":150,"walk":110,"attack":95,"hurt":120},
+  "timelines": {
+    "idle": {
+      "name": "Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "walk": {
+      "name": "Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "swing": {
+      "name": "Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-9],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "jab": {
+      "name": "Spear jab",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-4,1],"deg":-8}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,0],"deg":0,"lines":3}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"lines":5,"spark":true}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"spark":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[1,0],"deg":-10}},
+        {"legs":"stand"}
+      ]
+    },
+    "hurt": {
+      "name": "Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "shoot": {
+      "name": "Bow: draw and loose",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"draw":0}},
+        {"legs":"stand","strike":{"hand":[1,-2],"deg":0,"draw":0.4}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":0.8}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":1}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[1,-2],"deg":0,"draw":1}},
+        {"legs":"a","body":[0,0],"strike":{"hand":[1,-2],"deg":0,"draw":0,"arrow":6}},
+        {"legs":"a","strike":{"hand":[1,-2],"deg":0,"draw":0,"arrow":13}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"draw":0,"arrow":20}}
+      ]
+    },
+    "crossbow": {
+      "name": "Crossbow: aim, shoot, span",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-3],"deg":-6,"draw":0,"arrow":6}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":14}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":21}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":0}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":20,"draw":1}}
+      ]
+    },
+    "throw": {
+      "name": "Javelin throw",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-3,-5],"deg":-10}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-5,-7],"deg":-15}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-6,-7],"deg":-15}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-7],"deg":-10}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[3,-5],"deg":-8,"fly":5}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[3,-3],"deg":-4,"fly":10}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-1],"deg":0,"fly":15}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":0,"fly":0,"empty":true}}
+      ]
+    },
+    "rifle-fire": {
+      "name": "Rifle: aim and fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-1],"deg":-30}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-1,-3],"deg":-4,"fire":2}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[-2,-2],"deg":-8,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":-20}}
+      ]
+    },
+    "sniper-fire": {
+      "name": "Sniper: long aim, one shot",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-1,-3],"deg":-3,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[-1,-2],"deg":0,"smoke":3}}
+      ]
+    },
+    "lmg-burst": {
+      "name": "Machine gun: burst",
+      "kind": "attack",
+      "frames": [
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":-2}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":-2,"smoke":1}},
+        {"legs":"a","body":[-1,0],"strike":{"hand":[0,-1],"deg":0,"fire":1,"smoke":2}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":10}}
+      ]
+    },
+    "smg-burst": {
+      "name": "Submachine gun: burst",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-3}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-4}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-2],"deg":0,"fire":1,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":0,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":20}}
+      ]
+    },
+    "pistol-fire": {
+      "name": "Pistol: aim and fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":30}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[1,-5],"deg":-15,"fire":1}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0,"smoke":1}},
+        {"legs":"stand","strike":{"hand":[1,-5],"deg":-15,"fire":1,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[2,-4],"deg":0,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":30}}
+      ]
+    },
+    "grenade-throw": {
+      "name": "Grenade: throw",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,-2],"deg":0}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-5,-8],"deg":0}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-6,-9],"deg":0}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,-8],"deg":0,"fly":2,"lift":1}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[3,-5],"deg":0,"fly":7,"lift":6}},
+        {"legs":"a","strike":{"hand":[2,-2],"deg":0,"fly":13,"lift":6}},
+        {"legs":"a","strike":{"hand":[2,0],"deg":0,"fly":18,"lift":-4}},
+        {"legs":"stand","strike":{"hand":[0,0],"deg":0,"boom":20,"drop":12}}
+      ]
+    },
+    "rocket-fire": {
+      "name": "Rocket launcher: fire",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-15}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-4],"deg":0,"fire":2,"backblast":true}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-4],"deg":0,"shot":5,"backblast":true}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0,"shot":10,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,-4],"deg":0,"shot":15,"smoke":3}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":-10}}
+      ]
+    },
+    "flame": {
+      "name": "Flamethrower: burn",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"flame":4}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":9,"flicker":1}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":14}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":16,"flicker":1}},
+        {"legs":"a","strike":{"hand":[0,-1],"deg":0,"flame":16,"flicker":2}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"flame":10,"smoke":2}},
+        {"legs":"stand","strike":{"hand":[0,-1],"deg":0,"smoke":3}}
+      ]
+    },
+    "bayonet": {
+      "name": "Bayonet charge",
+      "kind": "charge",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[-1,0],"deg":-10,"bayonet":true}},
+        {"legs":"a","bob":-1,"strike":{"hand":[0,0],"deg":0,"bayonet":true}},
+        {"legs":"b","strike":{"hand":[1,0],"deg":0,"bayonet":true}},
+        {"legs":"a","bob":-1,"body":[1,0],"strike":{"hand":[2,0],"deg":0,"bayonet":true}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-1],"deg":-3,"bayonet":true,"lines":4}},
+        {"legs":"a","body":[3,0],"strike":{"hand":[4,-1],"deg":-2,"bayonet":true,"spark":true}},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-1],"deg":0,"bayonet":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[0,0],"deg":-10,"bayonet":true}}
+      ]
+    },
+    "sellsword-idle": {
+      "name": "Guild sellsword: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,14,"h"],[6,15,"f"]]},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,10,"g"],[6,11,"f"]]},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,8,"h"],[6,9,"f"]]},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,7,"g"],[6,8,"f"]]},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"fx":[[6,9,"h"],[6,10,"f"]]},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[6,12,"g"],[6,13,"f"]]},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false,"fx":[[6,15,"h"],[6,16,"f"]]},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "sellsword-walk": {
+      "name": "Guild sellsword: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "sellsword-attack": {
+      "name": "Guild sellsword: Sword swing",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-2,-7],"deg":-115},"tailPhase":0},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"stand","body":[-2,0],"bob":-1,"strike":{"hand":[-5,-9],"deg":-135},"tailPhase":0.6},
+        {"legs":"a","body":[0,0],"bob":-1,"strike":{"hand":[0,-9],"deg":-80,"smear":[-125,-80]},"tailPhase":1.2},
+        {"legs":"a","body":[2,0],"strike":{"hand":[4,-4],"deg":-20,"smear":[-80,-20]},"tailPhase":1.8},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,1],"deg":35,"smear":[-30,35],"spark":true},"tailPhase":2.4},
+        {"legs":"a","body":[4,0],"strike":{"hand":[5,3],"deg":55,"spark":true},"tailPhase":3},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[2,1],"deg":30},"tailPhase":3.6}
+      ]
+    },
+    "sellsword-hurt": {
+      "name": "Guild sellsword: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "marksman-idle": {
+      "name": "Harbour marksman: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[1,-1],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[1,-1],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[1,-1],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[0,-1],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false,"alt":{"body":"tip"}},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"alt":{"body":"tip"}},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false,"alt":{"body":"tip"}},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "marksman-walk": {
+      "name": "Harbour marksman: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "marksman-attack": {
+      "name": "Harbour marksman: Crossbow: aim, shoot, span",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":1}},
+        {"legs":"stand","body":[-2,0],"strike":{"hand":[-1,-3],"deg":-6,"draw":0,"arrow":6}},
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":14}},
+        {"legs":"stand","strike":{"hand":[0,-3],"deg":0,"draw":0,"arrow":21}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":0}},
+        {"legs":"stand","bob":1,"strike":{"hand":[-1,0],"deg":60,"draw":1}},
+        {"legs":"stand","strike":{"hand":[0,-2],"deg":20,"draw":1}}
+      ]
+    },
+    "marksman-hurt": {
+      "name": "Harbour marksman: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "halberdier-idle": {
+      "name": "City watch halberdier: Idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.39269908169872414,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":0.7853981633974483,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":1.1780972450961724,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.5707963267948966,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":1.9634954084936207,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.356194490192345,"bob":-1,"weapon":[-1,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":2.748893571891069,"bob":0,"weapon":[-2,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.141592653589793,"bob":0,"weapon":[-2,0],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.5342917352885173,"bob":0,"weapon":[-2,0],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":3.9269908169872414,"bob":0,"weapon":[-1,0],"shield":1,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":4.319689898685965,"bob":0,"weapon":[0,0],"shield":0,"earUp":true,"blink":false},
+        {"legs":"stand","tailPhase":4.71238898038469,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.105088062083414,"bob":-1,"weapon":[0,0],"shield":0,"earUp":false,"blink":false},
+        {"legs":"stand","tailPhase":5.497787143782138,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":true},
+        {"legs":"stand","tailPhase":5.890486225480862,"bob":0,"weapon":[0,0],"shield":0,"earUp":false,"blink":false}
+      ]
+    },
+    "halberdier-walk": {
+      "name": "City watch halberdier: Walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"weapon":[1,0],"tailPhase":0},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":1.6},
+        {"legs":"b","bob":0,"weapon":[-1,0],"tailPhase":3.1},
+        {"legs":"stand","bob":-1,"weapon":[0,-1],"tailPhase":4.7}
+      ]
+    },
+    "halberdier-attack": {
+      "name": "City watch halberdier: Spear jab",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[-1,0],"strike":{"hand":[-4,1],"deg":-8}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"stand","body":[-4,0],"strike":{"hand":[-7,1],"deg":-5}},
+        {"legs":"a","body":[1,0],"strike":{"hand":[2,0],"deg":0,"lines":3}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"lines":5,"spark":true}},
+        {"legs":"a","body":[4,0],"strike":{"hand":[7,0],"deg":0,"spark":true}},
+        {"legs":"stand","body":[1,0],"strike":{"hand":[1,0],"deg":-10}},
+        {"legs":"stand"}
+      ]
+    },
+    "halberdier-hurt": {
+      "name": "City watch halberdier: Hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0]},
+        {"legs":"stand","body":[-1,0]},
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    },
+    "barge-idle": {
+      "name": "Guild barge: Guild barge: idle",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","bob":0},
+        {"legs":"a","bob":0,"alt":{"back":"r1"}},
+        {"legs":"b","bob":0,"alt":{"back":"r2"}},
+        {"legs":"a","bob":0,"alt":{"back":"r1"}},
+        {"legs":"stand","bob":-1},
+        {"legs":"a","bob":-1,"alt":{"back":"r1"}},
+        {"legs":"b","bob":-1,"alt":{"back":"r2"}},
+        {"legs":"a","bob":-1,"alt":{"back":"r1"}},
+        {"legs":"stand","bob":0},
+        {"legs":"a","bob":0,"alt":{"back":"r1"}},
+        {"legs":"b","bob":0,"alt":{"back":"r2"}},
+        {"legs":"a","bob":0,"alt":{"back":"r1"}},
+        {"legs":"stand","bob":-1},
+        {"legs":"a","bob":-1,"alt":{"back":"r1"}},
+        {"legs":"b","bob":-1,"alt":{"back":"r2"}},
+        {"legs":"a","bob":-1,"alt":{"back":"r1"}}
+      ]
+    },
+    "barge-walk": {
+      "name": "Guild barge: Guild barge: walk",
+      "kind": "walk",
+      "frames": [
+        {"legs":"a","bob":0,"fx":[[47,17,"O"],[48,18,"O"],[46,19,"v"],[49,19,"O"]],"alt":{"back":"r1"}},
+        {"legs":"b","bob":-1,"fx":[[48,17,"O"],[48,18,"O"],[47,19,"v"],[48,19,"O"]],"alt":{"back":"r2"}},
+        {"legs":"a","bob":0,"fx":[[47,17,"O"],[48,18,"O"],[46,19,"v"],[49,19,"O"]],"alt":{"back":"r1"}},
+        {"legs":"stand","bob":-1,"fx":[[48,17,"O"],[48,18,"O"],[47,19,"v"],[48,19,"O"]]}
+      ]
+    },
+    "barge-attack": {
+      "name": "Guild barge: Guild barge: attack",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand","body":[0,0],"alt":{"back":"r1"}},
+        {"legs":"a","body":[-1,0],"alt":{"back":"r2"}},
+        {"legs":"b","body":[-2,0],"alt":{"back":"r1"}},
+        {"legs":"a","body":[-2,0]},
+        {"legs":"stand","body":[1,0],"alt":{"back":"r1"}},
+        {"legs":"a","body":[2,0],"fx":[[47,13,"O"],[48,12,"v"],[49,14,"O"],[46,12,"O"],[50,13,"v"]],"alt":{"back":"r2"}},
+        {"legs":"b","body":[1,0],"fx":[[47,13,"O"],[48,12,"v"],[49,14,"O"],[46,12,"O"],[50,13,"v"]],"alt":{"back":"r1"}},
+        {"legs":"a","body":[0,0]}
+      ]
+    },
+    "barge-hurt": {
+      "name": "Guild barge: Guild barge: hurt",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true,"body":[-1,0],"alt":{"back":"r1"}},
+        {"legs":"a","body":[-1,0],"bob":1,"alt":{"back":"r2"}},
+        {"legs":"b","flash":true,"alt":{"back":"r1"}},
+        {"legs":"stand"}
+      ]
+    }
+  },
+  "parts": {
+    "body-guild-doublet": {
+      "name": "Guild doublet with armband",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".......KKK%7777%KKK.....",
+            "......K$%%77h777%%K.....",
+            "......K$$K77g777K%%K....",
+            "......K$$K777777KggK....",
+            "......K$$K777776Kff%K...",
+            ".....K12KK777776K$22K...",
+            ".....K11KK777776KK21K...",
+            "......KK.K777776K.KK....",
+            ".........K777776K.......",
+            ".........KbbgbbbK.......",
+            ".........K7777bgK.......",
+            ".........K7777abK.......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "body-guild-jerkin": {
+      "name": "Guild jerkin",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".......KKK%%%77%KKK.....",
+            "......K$%%77g777%%K.....",
+            "......K$$K777777K%%K....",
+            "......K$$K77g777K%%K....",
+            "......K$$K777776K%%%K...",
+            ".....K12KK77g776K$22K...",
+            ".....K11KK777776KK21K...",
+            "......KK.K77g776K.KK....",
+            ".........K777776K.......",
+            ".........KbbgbbbK.......",
+            ".........K666666K.......",
+            ".........K666666K.......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "body-guild-tabard": {
+      "name": "Watch tabard over mail",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 10,
+          "rows": [
+            "..........K777K.........",
+            ".......KKK=gggg?KKK.....",
+            "......K=?=777777?=K.....",
+            "......K?=K77gg77K?=K....",
+            "......K=?K77hg77K=?K....",
+            "......K?=K777776K?=?K...",
+            ".....K12KK777776K=22K...",
+            ".....K11KK777776KK21K...",
+            "......KK.K777776K.KK....",
+            ".........K777776K.......",
+            ".........KbbgbbbK.......",
+            ".........K777777K.......",
+            ".........K777777K.......",
+            ".........KKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "head-guild-dark": {
+      "name": "Stubble, dark skin",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........KKKKK........",
+            "..........KTTTTTK.......",
+            ".........KTTTTTTTK......",
+            ".........KtTTTETTK......",
+            ".........KtTTTTTTTK.....",
+            ".........KtttTtTtK......",
+            "..........KtTtTtK.......",
+            "...........KKKKK........"
+          ]
+        }
+      }
+    },
+    "head-guild-light": {
+      "name": "Plain, fair skin",
+      "slot": "head",
+      "layers": {
+        "body": {
+          "y": 2,
+          "rows": [
+            "...........KKKKK........",
+            "..........K33333K.......",
+            ".........K3333333K......",
+            ".........K2333E33K......",
+            ".........K23333333K.....",
+            ".........K2233333K......",
+            "..........K23333K.......",
+            "...........KKKKK........"
+          ]
+        }
+      }
+    },
+    "hat-guild-beret": {
+      "name": "Soft purple cap",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": 1,
+          "rows": [
+            "...........KKKKKK.......",
+            "..........K888g87K......",
+            ".........K77777776K.....",
+            "........K66666666K......"
+          ]
+        }
+      }
+    },
+    "hat-guild-brim": {
+      "name": "Wide hat, purple and brass",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -2,
+          "rows": [
+            "...........KKKKK........",
+            "..........K87777K.......",
+            "..........K77776K.......",
+            ".........KgggggggK......",
+            "......KKK777777777KK....",
+            ".....K8777777777776K....",
+            "......KKKKKKKKKKKKK....."
+          ]
+        }
+      }
+    },
+    "helm-guild-morion": {
+      "name": "Morion with brass crest",
+      "slot": "helmet",
+      "layers": {
+        "body": {
+          "y": -3,
+          "rows": [
+            "...........KKK..........",
+            "..........KgggK.........",
+            ".........KK@g?KK........",
+            "........K@?????=K.......",
+            "......K.K@??????K.K.....",
+            "......K=KKKKKKKKK=K.....",
+            ".......K=???????=K......",
+            "........KKKKKKKKK......."
+          ]
+        }
+      }
+    },
+    "back-guild-bolts": {
+      "name": "Bolt case at the hip",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 17,
+          "rows": [
+            "......K^K^K.............",
+            ".....KbbbbK.............",
+            ".....KbabbK.............",
+            ".....KbbbbK.............",
+            ".....KbabbK.............",
+            ".....KggggK.............",
+            "......KKKK.............."
+          ]
+        }
+      }
+    },
+    "weapon-guild-low": {
+      "name": "Long sword held low",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 13,
+          "rows": [
+            "...................K....",
+            "..................KgK...",
+            "..................KaK...",
+            "..................KaK...",
+            "..................KaK...",
+            ".................KgggK..",
+            "..................K=K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K?K...",
+            "..................K@K...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "sword",
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        }
+      }
+    },
+    "weapon-crossbow": {
+      "name": "Crossbow",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": 11,
+          "rows": [
+            ".......................K",
+            "......................K?",
+            "......................K?",
+            "..............KKKKKKKKK=",
+            ".............KbbbbbabaK?",
+            "..............KKKKKKKKK=",
+            "......................K?",
+            "......................K?",
+            ".......................K"
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "crossbow",
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2"
+        }
+      }
+    },
+    "weapon-halberd": {
+      "name": "Halberd",
+      "slot": "weapon",
+      "layers": {
+        "weapon": {
+          "y": -7,
+          "rows": [
+            "...................K....",
+            "..................K^K...",
+            "..................K@K...",
+            "................KKK?KKK.",
+            "................K=K?@^K.",
+            ".................KK???K.",
+            "..................K??K..",
+            "..................KbKK..",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "..................KbK...",
+            "...................K...."
+          ]
+        }
+      },
+      "settings": {
+        "strike": {
+          "kind": "axe",
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"},
+          "skin": "2",
+          "reach": 9
+        }
+      }
+    },
+    "legs-boots": {
+      "name": "Tall boots",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".........K$K..K%K.......",
+              ".........K$K..K%K.......",
+              ".........K$K..K%K.......",
+              ".........K$K..K%K.......",
+              ".........KaK..KbK.......",
+              ".........KaaK.KbbK......",
+              ".........KKKK.KKKK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".........K$K..K%K.......",
+              "........K$K....K%K......",
+              "........K$K....K%K......",
+              ".......K$K......K%K.....",
+              ".......KaK......KbK.....",
+              "......KaaK......KbbK....",
+              "......KKKK......KKKK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".........K%K..K$K.......",
+              "........K%K....K$K......",
+              "........K%K....K$K......",
+              ".......K%K......K$K.....",
+              ".......KbK......KaK.....",
+              "......KbbK......KaaK....",
+              "......KKKK......KKKK...."
+            ]
+          }
+        }
+      }
+    },
+    "legs-hose": {
+      "name": "Hose and boots",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".........K6K..K7K.......",
+              ".........K6K..K7K.......",
+              ".........K6K..K7K.......",
+              ".........K6K..K7K.......",
+              ".........K~K..KbK.......",
+              ".........K~~K.KbbK......",
+              ".........KKKK.KKKK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".........K6K..K7K.......",
+              "........K6K....K7K......",
+              "........K6K....K7K......",
+              ".......K6K......K7K.....",
+              ".......K~K......KbK.....",
+              "......K~~K......KbbK....",
+              "......KKKK......KKKK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".........K7K..K6K.......",
+              "........K7K....K6K......",
+              "........K7K....K6K......",
+              ".......K7K......K6K.....",
+              ".......KbK......K~K.....",
+              "......KbbK......K~~K....",
+              "......KKKK......KKKK...."
+            ]
+          }
+        }
+      }
+    },
+    "legs-striped": {
+      "name": "Striped hose",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 24,
+            "rows": [
+              ".........K$K..K%K.......",
+              ".........K$K..K%K.......",
+              ".........K$K..K%K.......",
+              ".........K$K..K%K.......",
+              ".........K~K..KbK.......",
+              ".........K~~K.KbbK......",
+              ".........KKKK.KKKK......"
+            ]
+          },
+          "a": {
+            "y": 24,
+            "rows": [
+              ".........K$K..K%K.......",
+              "........K$K....K%K......",
+              "........K$K....K%K......",
+              ".......K$K......K%K.....",
+              ".......K~K......KbK.....",
+              "......K~~K......KbbK....",
+              "......KKKK......KKKK...."
+            ]
+          },
+          "b": {
+            "y": 24,
+            "rows": [
+              ".........K%K..K$K.......",
+              "........K%K....K$K......",
+              "........K%K....K$K......",
+              ".......K%K......K$K.....",
+              ".......KbK......K~K.....",
+              "......KbbK......K~~K....",
+              "......KKKK......KKKK...."
+            ]
+          }
+        }
+      }
+    },
+    "back-cape": {
+      "name": "Short cape",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": 10,
+          "rows": [
+            ".........KKKKKK.........",
+            "........K777777K........",
+            ".......K7787777K........",
+            ".......K7777776K........",
+            "......K77777776K........",
+            "......K77777776K........",
+            "......K76776776K........",
+            "......KKKKKKKKK........."
+          ]
+        }
+      }
+    },
+    "shadow": {
+      "name": "Ground shadow",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 31,
+          "rows": [
+            ".......ssssssssss......."
+          ]
+        }
+      }
+    },
+    "barge-wake": {
+      "name": "Barge: wake",
+      "slot": "shadow",
+      "layers": {
+        "shadow": {
+          "y": 24,
+          "rows": [
+            "..ssssssssssssssssssssssssssssssssssssssssssss.."
+          ]
+        }
+      }
+    },
+    "barge-sail": {
+      "name": "Barge: sail",
+      "slot": "back",
+      "layers": {
+        "back": {
+          "y": -6,
+          "rows": [
+            ".....................K..........................",
+            ".............KKKKKKKKbKKKKKKKKK.................",
+            "............KaaaaaaaaaaaaaaaaaaK................",
+            ".............K7777777777777777K.................",
+            ".............K7777777777777777K.................",
+            ".............K7777788888777777K.................",
+            ".............K7777788g88777777K.................",
+            ".............K7777788888777777K.................",
+            ".............K7777777777777777K.................",
+            ".............KggggggggggggggggK.................",
+            ".............KggggggggggggggggK.................",
+            ".............K6666666666666666K.................",
+            ".............K6666666666666666K.................",
+            "..............K66666666666666K..................",
+            "..............K66666666666666K..................",
+            "..............K66666666666666K..................",
+            "..............K66666666666666K..................",
+            "...............KKKKKKbKKKKKKK...................",
+            "....................KbK.........................",
+            "....................KbK.........................",
+            "....................KbK.........................",
+            "....................KbK........................."
+          ]
+        }
+      }
+    },
+    "barge-water": {
+      "name": "Barge: water",
+      "slot": "legs",
+      "layers": {
+        "legs": {
+          "stand": {
+            "y": 21,
+            "rows": [
+              ".VvvVVVVVvvVVVVVvvVVVVVvvVVVVVvvVVVVVvvVVVVVvvVVVVV.",
+              ".VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV.",
+              ".VVVVVVVvVVVVVVVVvVVVVVVVVvVVVVVVVVvVVVVVVVVvVVVVVV."
+            ],
+            "x": -2
+          },
+          "a": {
+            "y": 21,
+            "rows": [
+              ".VVVVVvvVVVVVvvVVVVVvvVVVVVvvVVVVVvvVVVVVvvVVVVVvvV.",
+              ".VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV.",
+              ".VVVVvVVVVVVVVvVVVVVVVVvVVVVVVVVvVVVVVVVVvVVVVVVVVv."
+            ],
+            "x": -2
+          },
+          "b": {
+            "y": 21,
+            "rows": [
+              ".VVvvVVVVVvvVVVVVvvVVVVVvvVVVVVvvVVVVVvvVVVVVvvVVVV.",
+              ".VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV.",
+              ".VvVVVVVVVVvVVVVVVVVvVVVVVVVVvVVVVVVVVvVVVVVVVVvVVV."
+            ],
+            "x": -2
+          }
+        }
+      }
+    },
+    "barge-hull": {
+      "name": "Barge: hull and crew",
+      "slot": "torso",
+      "layers": {
+        "body": {
+          "y": 4,
+          "rows": [
+            "......KKK.......................................",
+            ".....K666K......................................",
+            "....K67776K.....................................",
+            ".....K222K......................................",
+            ".....K2E2K......................................",
+            "....K%%%%KK.....................................",
+            "....K%%%%b2K...............KKKKK................",
+            "....KK%bbKK...............KabbbbKKKKKK..........",
+            "..KKbbb77K................KbaccbKbbgbbKKKK......",
+            ".KbbKK7K7K................KbcacbKbcccb7887KKKK..",
+            ".KcbbKK.K.................KbccabKbcccb77g7bccbK.",
+            "KbbbbKKKKKKKKKKKKKKKKKKKKKKbbbbaKbbbbb7777bbbbbK",
+            ".KKccccccccccccccccccccccccccccccccccccccccccKcK",
+            ".K77777777777777777777777777777777777777777777K.",
+            ".KggggggggggggggggggggggggggggggggggggggggggggK.",
+            "..KbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbK..",
+            "...KaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaK...",
+            "....KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK...."
+          ]
+        }
+      }
+    }
+  },
+  "units": {
+    "sellsword": {
+      "name": "Guild sellsword",
+      "parts": [
+        "shadow",
+        "legs-boots",
+        "body-guild-doublet",
+        "head-guild-dark",
+        "hat-guild-beret",
+        "weapon-guild-low"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"sellsword-idle","walk":"sellsword-walk","attack":"sellsword-attack","hurt":"sellsword-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        }
+      }
+    },
+    "marksman": {
+      "name": "Harbour marksman",
+      "parts": [
+        "shadow",
+        "back-guild-bolts",
+        "legs-striped",
+        "body-guild-jerkin",
+        "head-moustache",
+        "hat-guild-brim",
+        "weapon-crossbow"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"marksman-idle","walk":"marksman-walk","attack":"marksman-attack","hurt":"marksman-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        },
+        "alt": {
+          "body": {
+            "tip": {
+              "y": -1,
+              "rows": [
+                "............KKKKK.......",
+                "...........K87777K......",
+                "...........K77776K......",
+                "..........KgggggggK.....",
+                ".......KKK777777777KK...",
+                "......K8777777777776K...",
+                ".......KKKKKKKKKKKKK....",
+                ".........K12222222K.....",
+                ".........K1122~aa~......",
+                "..........K12222K.......",
+                "...........KKKKK........",
+                "..........K777K.........",
+                ".......KKK%%%77%KKK.....",
+                "......K$%%77g777%%K.....",
+                "......K$$K777777K%%K....",
+                "......K$$K77g777K%%K....",
+                "......K$$K777776K%%%K...",
+                ".....K12KK77g776K$22K...",
+                ".....K11KK777776KK21K...",
+                "......KK.K77g776K.KK....",
+                ".........K777776K.......",
+                ".........KbbgbbbK.......",
+                ".........K666666K.......",
+                ".........K666666K.......",
+                ".........KKKKKKKK......."
+              ]
+            }
+          }
+        }
+      }
+    },
+    "halberdier": {
+      "name": "City watch halberdier",
+      "parts": [
+        "shadow",
+        "back-cape",
+        "legs-hose",
+        "body-guild-tabard",
+        "head-guild-light",
+        "helm-guild-morion",
+        "weapon-halberd"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"halberdier-idle","walk":"halberdier-walk","attack":"halberdier-attack","hurt":"halberdier-hurt"},
+        "strike": {"reach":11}
+      }
+    },
+    "barge": {
+      "name": "Guild barge",
+      "parts": [
+        "barge-wake",
+        "barge-sail",
+        "barge-water",
+        "barge-hull"
+      ],
+      "settings": {
+        "lid": "1",
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"barge-idle","walk":"barge-walk","attack":"barge-attack","hurt":"barge-hurt"},
+        "strike": {
+          "kind": "sword",
+          "hand": [19,16],
+          "skin": "2",
+          "pennant": false,
+          "colours": {"blade":"?","edge":"^","guard":"g","grip":"a","shaft":"b","tip":"?","point":"^","pennant":"7"}
+        },
+        "grid": {"w":48,"h":28,"ox":6,"oy":8,"right":16,"bottom":0,"px":8},
+        "alt": {
+          "back": {
+            "r1": {
+              "y": -6,
+              "rows": [
+                ".....................K..........................",
+                ".............KKKKKKKKbKKKKKKKKK.................",
+                "............KaaaaaaaaaaaaaaaaaaK................",
+                ".............K7777777777777777K.................",
+                ".............K7777777777777777K.................",
+                ".............K77777888887777777K................",
+                ".............K7777788g887777777K................",
+                ".............K77777888887777777K................",
+                ".............K77777777777777777K................",
+                ".............KgggggggggggggggggK................",
+                ".............KgggggggggggggggggK................",
+                ".............K66666666666666666K................",
+                ".............K66666666666666666K................",
+                "..............K666666666666666K.................",
+                "..............K666666666666666K.................",
+                "..............K66666666666666K..................",
+                "..............K66666666666666K..................",
+                "...............KKKKKKbKKKKKKK...................",
+                "....................KbK.........................",
+                "....................KbK.........................",
+                "....................KbK.........................",
+                "....................KbK........................."
+              ]
+            },
+            "r2": {
+              "y": -6,
+              "rows": [
+                ".....................K..........................",
+                ".............KKKKKKKKbKKKKKKKKK.................",
+                "............KaaaaaaaaaaaaaaaaaaK................",
+                ".............K7777777777777777K.................",
+                ".............K7777777777777777KK................",
+                ".............K777778888877777777K...............",
+                ".............K7777788g8877777777K...............",
+                ".............K777778888877777777K...............",
+                ".............K777777777777777777K...............",
+                ".............KggggggggggggggggggK...............",
+                ".............KggggggggggggggggggK...............",
+                ".............K666666666666666666K...............",
+                ".............K666666666666666666K...............",
+                "..............K6666666666666666K................",
+                "..............K6666666666666666K................",
+                "..............K66666666666666KK.................",
+                "..............K66666666666666K..................",
+                "...............KKKKKKbKKKKKKK...................",
+                "....................KbK.........................",
+                "....................KbK.........................",
+                "....................KbK.........................",
+                "....................KbK........................."
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
