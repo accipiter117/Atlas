@@ -19,8 +19,8 @@ const palettes = await readJson(index.palettes);
 const templates = Object.fromEntries(await Promise.all(index.templates.map(async (t) => [t.id, await readJson(t.file)])));
 const hue = (hex) => rgbToHsl(hexToRgb(hex))[0];
 
-test('the preset index lists eight templates, the palettes and the Woodland pack, and every file is there', async () => {
-  assert.deepEqual(index.templates.map((t) => t.id), ['small-beast', 'human-infantry', 'heavy', 'quadruped', 'monster', 'rider', 'vehicle', 'boat']);
+test('the preset index lists nine templates, the palettes and the Woodland pack, and every file is there', async () => {
+  assert.deepEqual(index.templates.map((t) => t.id), ['small-beast', 'human-infantry', 'heavy', 'quadruped', 'monster', 'rider', 'vehicle', 'boat', 'scenery']);
   for (const t of Object.values(templates)) {
     assert.equal(t.format, 'sprite-forge-template/1', t.id);
     assert.ok(t.size.w > 0 && t.size.h > 0 && t.anchors.foot < t.size.h, t.id);

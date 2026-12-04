@@ -68,6 +68,10 @@ export function buildSprites() {
   return FRAMES;
 }
 export const hasSprite = (f) => !!PROJECT.units[f];
+/** One frame as rows of CSS colours (null where empty), for a game that paints into its own pixels. */
+export function framePixels(f, anim, i = 0) { const fr = framesOf(PROJECT, f, anim); const pose = fr[((i % fr.length) + fr.length) % fr.length]; return colourGrid(PROJECT, composeGrid(PROJECT, f, pose).grid, pose.flash); }
+/** A unit's extra notes from its pack (scenery keeps where its banner, smoke or mill sails go). */
+export const unitInfo = (f) => ({ name: PROJECT.units[f]?.name, map: PROJECT.units[f]?.map || {} });
 export const unitIds = () => Object.keys(PROJECT.units);
 export const animLen = (f, anim) => framesOf(PROJECT, f, anim).length;
 

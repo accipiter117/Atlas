@@ -1,0 +1,156 @@
+{
+  "format": "sprite-forge-template/1",
+  "id": "scenery",
+  "name": "Map scenery",
+  "text": "Buildings, mountains and trees for a world map: a sway layer (a banner or a tree crown) and the main drawing. Each piece has its own size.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "size": {
+    "w": 32,
+    "h": 32
+  },
+  "margins": {
+    "ox": 2,
+    "oy": 10,
+    "right": 2,
+    "bottom": 0
+  },
+  "px": 8,
+  "anchors": {
+    "headTop": [
+      16,
+      0
+    ],
+    "hand": [
+      24,
+      16
+    ],
+    "hip": [
+      16,
+      20
+    ],
+    "back": [
+      16,
+      16
+    ],
+    "legs": 28,
+    "foot": 30
+  },
+  "slots": [
+    {
+      "id": "shadow",
+      "layer": "shadow",
+      "name": "Shadow"
+    },
+    {
+      "id": "rear",
+      "layer": "back",
+      "name": "Behind (trunk, back wall)"
+    },
+    {
+      "id": "sway",
+      "layer": "tail",
+      "name": "Sway (banner or tree crown)"
+    },
+    {
+      "id": "main",
+      "layer": "body",
+      "name": "Main drawing"
+    },
+    {
+      "id": "front",
+      "layer": "shield",
+      "name": "In front"
+    }
+  ],
+  "weaponKinds": [],
+  "speeds": {
+    "idle": 160,
+    "walk": 160,
+    "attack": 160,
+    "hurt": 120
+  },
+  "timelines": {
+    "still": {
+      "name": "Sway",
+      "kind": "idle",
+      "frames": [
+        {
+          "legs": "stand",
+          "tailPhase": 0
+        },
+        {
+          "legs": "stand",
+          "tailPhase": 0.8
+        },
+        {
+          "legs": "stand",
+          "tailPhase": 1.6
+        },
+        {
+          "legs": "stand",
+          "tailPhase": 2.4
+        },
+        {
+          "legs": "stand",
+          "tailPhase": 3.1
+        },
+        {
+          "legs": "stand",
+          "tailPhase": 2.4
+        },
+        {
+          "legs": "stand",
+          "tailPhase": 1.6
+        },
+        {
+          "legs": "stand",
+          "tailPhase": 0.8
+        }
+      ]
+    },
+    "hold": {
+      "name": "Hold",
+      "kind": "walk",
+      "frames": [
+        {
+          "legs": "stand"
+        }
+      ]
+    },
+    "nudge": {
+      "name": "Nudge",
+      "kind": "attack",
+      "frames": [
+        {
+          "legs": "stand"
+        },
+        {
+          "legs": "stand",
+          "bob": -1
+        },
+        {
+          "legs": "stand"
+        }
+      ]
+    },
+    "knock": {
+      "name": "Knock",
+      "kind": "hurt",
+      "frames": [
+        {
+          "legs": "stand",
+          "flash": true
+        },
+        {
+          "legs": "stand"
+        }
+      ]
+    }
+  },
+  "anims": {
+    "idle": "still",
+    "walk": "hold",
+    "attack": "nudge",
+    "hurt": "knock"
+  }
+}

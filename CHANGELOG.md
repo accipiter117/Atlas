@@ -1,5 +1,15 @@
 # Changelog
 
+## Sprite Forge: map scenery (buildings, mountains and trees)
+
+What you can try (Packs):
+- **A new template, Map scenery**, for pieces of a world map rather than soldiers: a shadow, something behind (a trunk or a back wall), a sway layer (a banner or a tree crown that moves in the idle animation) and the main drawing. Every piece has its own size.
+- **Map buildings (58 pieces)**: three capitals (grey, red roofs, cold northern stone), two city castles, a baron's castle, a fort, a mage tower, a temple, a white palace with blue roofs, a vineyard villa, a ruined witcher keep, ruins and elven ruins, elven spires, a dryads' great tree with a lit hall in its roots, a dwarven gate with a glowing forge, a prison camp, an island fortress, a turf-roofed longhouse, five houses, a windmill, a well and a haystack. Each comes in summer and under snow, and chimneys smoke in the idle animation.
+- **Map mountains (111 pieces)**: a rock colour per range (dragon, blue, kestrel, mahakam, amell, tochair, fiery with ember glints, skellige), four sizes each, bare, snow-capped or deep in snow; Mount Gorgon on its own; rolling hills in every season.
+- **Map trees (30 pieces)**: broadleaf in two shapes, ancient giants, birch, two conifers, dead trees and swamp willows, through spring (blossom), summer, autumn (gold, rust and late green) and winter (bare branches, snow).
+- Everything is drawn in code from simple shapes by tools/gen/forge-scenery.mjs, so it is all original; open a pack to repaint any piece by hand. The pieces are drawn at twice the detail of the Witcher world map, which now uses them (accipiter117/Root, world/).
+- **Exported sprites.js modules gain framePixels(id, anim, frame)** (a frame as rows of colours, for a game that paints into its own pixels) and **unitInfo(id)** (a piece's notes, such as where its banner and smoke go).
+
 ## Sprite Forge: a straight back sword, and white hair for Mira
 
 - **The witchers' second sword stands straight up behind the back shoulder** (on the left as you look at them): a vertical grip and pommel above the shoulder, a straight crossguard at right angles, the scabbard straight down the back.

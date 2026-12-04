@@ -1,0 +1,1706 @@
+{
+  "format": "sprite-forge-pack/1",
+  "id": "witcher-trees",
+  "title": "Map trees",
+  "template": "scenery",
+  "text": "Trees for a Witcher-style world map, gently swaying: broadleaf (two shapes), ancient giants, birch, conifers (two heights), dead trees and swamp willows, through spring, summer, autumn (gold, rust and late green) and winter.",
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas) in code from simple shapes; original designs, not copies of any book, game or artwork",
+  "palette": {
+    "K": "#1d1c15",
+    "s": "rgba(14,10,6,0.32)",
+    "W": "#eef2f5",
+    "U": "#d3dae0",
+    "T": "#4a3624",
+    "t": "#6a4c32",
+    "b": "#e6e2d6",
+    "c": "#2a2620",
+    "D": "#3e342c",
+    "d": "#55483c",
+    "A": "#5a8a3e",
+    "a": "#466c31",
+    "B": "#36552a",
+    "C": "#4a6e38",
+    "e": "#3a5a32",
+    "g": "#2c4628",
+    "F": "#d29a32",
+    "f": "#b56a24",
+    "G": "#8a3a1e",
+    "H": "#c0782a",
+    "h": "#9a4a20",
+    "I": "#6e3418",
+    "L": "#9aa040",
+    "l": "#7a8034",
+    "M": "#5a6028",
+    "N": "#2f5536",
+    "n": "#22402a",
+    "O": "#183022",
+    "P": "#d9b6c4",
+    "p": "#f0e8dc",
+    "Q": "#d8c35a",
+    "q": "#b8a240",
+    "R": "#6f7a4a",
+    "r": "#566038"
+  },
+  "flat": "KsWU",
+  "keep": "swq",
+  "open": "Ks",
+  "outline": "K",
+  "shading": true,
+  "speeds": {"idle":220,"walk":160,"attack":160,"hurt":120},
+  "timelines": {
+    "still": {
+      "name": "Sway",
+      "kind": "idle",
+      "frames": [
+        {"legs":"stand","tailPhase":0},
+        {"legs":"stand","tailPhase":0.8},
+        {"legs":"stand","tailPhase":1.6},
+        {"legs":"stand","tailPhase":2.4},
+        {"legs":"stand","tailPhase":3.1},
+        {"legs":"stand","tailPhase":2.4},
+        {"legs":"stand","tailPhase":1.6},
+        {"legs":"stand","tailPhase":0.8}
+      ]
+    },
+    "hold": {
+      "name": "Hold",
+      "kind": "walk",
+      "frames": [
+        {"legs":"stand"}
+      ]
+    },
+    "nudge": {
+      "name": "Nudge",
+      "kind": "attack",
+      "frames": [
+        {"legs":"stand"},
+        {"legs":"stand","bob":-1},
+        {"legs":"stand"}
+      ]
+    },
+    "knock": {
+      "name": "Knock",
+      "kind": "hurt",
+      "frames": [
+        {"legs":"stand","flash":true},
+        {"legs":"stand"}
+      ]
+    }
+  },
+  "parts": {
+    "broad-0-spring-back": {
+      "name": "Broadleaf (spring): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 8,
+          "rows": [
+            "......KK......",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            "......KK......"
+          ]
+        }
+      }
+    },
+    "broad-0-spring-tail": {
+      "name": "Broadleaf (spring): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            ".......K.K....",
+            "...KKKKAKAKK..",
+            "..KAAAAAAaaaK.",
+            ".KAAAAAAaaaaK.",
+            ".KAAAApaapPaBK",
+            "KAAAAAaaaaaBBK",
+            "KAAAaaaaaaBBBK",
+            ".KAaaaaapBBBBK",
+            ".KaaaaaaBBBBBK",
+            "..KaaaaBBBBBBK",
+            "...KaaBBBBBKK.",
+            "....KKKBKKK...",
+            ".......K......"
+          ]
+        }
+      }
+    },
+    "broad-1-spring-back": {
+      "name": "Round broadleaf (spring): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 7,
+          "rows": [
+            ".....KK.....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            ".....KK....."
+          ]
+        }
+      }
+    },
+    "broad-1-spring-tail": {
+      "name": "Round broadleaf (spring): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "...KAAAKK...",
+            "..KKAAAAaKK.",
+            ".KAAAAAaaaaK",
+            ".KAPAAaaaaBK",
+            ".KApAaPaaBBK",
+            ".KAAaaaaaBBB",
+            ".KAaaaaaBpBB",
+            ".KaaaaaBBBBK",
+            "..KaaaBBBBBK",
+            "...KaBBBBBK.",
+            "...KBBBKBK..",
+            "....KKK.K..."
+          ]
+        }
+      }
+    },
+    "old-spring-back": {
+      "name": "Ancient tree (spring): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 14,
+          "rows": [
+            "..........KKK.........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            "........KttTTTK.......",
+            ".........KKKKK........"
+          ]
+        }
+      }
+    },
+    "old-spring-tail": {
+      "name": "Ancient tree (spring): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 2,
+          "rows": [
+            "...........K..........",
+            ".......KKKKAKKKK......",
+            "....KKKAAAAAAAaaKK....",
+            "..KKAAAAAAAAAaaaaaK...",
+            ".KAAAAAAAAAAaaaaaaaK..",
+            "KAAAAAAAAAaaaaaaaaaaK.",
+            "KAAAAAAAAaaaaaaaaaBBBK",
+            "KAAAAAAAaaaaaaaaaBBBBB",
+            ".KAAAAaaaaPapaaaBBBBBB",
+            ".KAAAaaaaaaaaaPBBBBBBB",
+            ".KAAaaaaaaapaBBBBBBBBB",
+            "..KaaaaaaaaaBBBBBBBBBB",
+            "..KaaaaaaaBBBBBBBBBBBK",
+            "..KaaaaaaBBBBBBBBBBBK.",
+            "...KaaaaBBBBBBBBKKKK..",
+            "....KKKKKKKBKKKK......",
+            "...........K.........."
+          ]
+        }
+      }
+    },
+    "birch-spring-back": {
+      "name": "Birch (spring): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 4,
+          "rows": [
+            ".....K....",
+            "....KbK...",
+            "....KcK...",
+            "....KbK...",
+            "....KbK...",
+            "....KcK...",
+            "....KbK...",
+            "....KbK...",
+            "....KcK...",
+            "....KbK...",
+            "....KbK...",
+            "....KcK...",
+            ".....K...."
+          ]
+        }
+      }
+    },
+    "birch-spring-tail": {
+      "name": "Birch (spring): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "....KAK...",
+            "...KAAaK..",
+            "..KAAaaaK.",
+            ".KAAAaaaK.",
+            ".KAAaaaBBK",
+            ".KAaaaBBK.",
+            ".KaaaBBBK.",
+            "..KaaBBBK.",
+            "...KKBBK..",
+            ".....KK..."
+          ]
+        }
+      }
+    },
+    "willow-spring-back": {
+      "name": "Swamp willow (spring): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 6,
+          "rows": [
+            ".......KK......",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            ".......KK......"
+          ]
+        }
+      }
+    },
+    "willow-spring-tail": {
+      "name": "Swamp willow (spring): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "....KKKKKKK....",
+            "...KRRRRRrrK...",
+            "..KRRRRRrrrrK..",
+            ".KRRRRrrrrrrBK.",
+            "KRRRrrrrrrBBBBK",
+            "KRrrrrrrBBBBBK.",
+            ".KBrBrBBBBBBBK.",
+            ".KrKrBrBrBrKrK.",
+            ".KBKBKBBBKBKBK.",
+            ".KrKrKrKrKrKrK.",
+            ".KBKBKKKBKBKK..",
+            ".KrKK..KrKK....",
+            "..K.....K......"
+          ]
+        }
+      }
+    },
+    "broad-0-summer-back": {
+      "name": "Broadleaf (summer): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 8,
+          "rows": [
+            "......KK......",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            "......KK......"
+          ]
+        }
+      }
+    },
+    "broad-0-summer-tail": {
+      "name": "Broadleaf (summer): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            ".......K.K....",
+            "...KKKKCKCKK..",
+            "..KCCCCCCeeeK.",
+            ".KCCCCCCeeeeK.",
+            ".KCCCCCeeeeegK",
+            "KCCCCCeeeeeggK",
+            "KCCCeeeeeegggK",
+            ".KCeeeeeeggggK",
+            ".KeeeeeegggggK",
+            "..KeeeeggggggK",
+            "...KeegggggKK.",
+            "....KKKgKKK...",
+            ".......K......"
+          ]
+        }
+      }
+    },
+    "broad-1-summer-back": {
+      "name": "Round broadleaf (summer): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 7,
+          "rows": [
+            ".....KK.....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            ".....KK....."
+          ]
+        }
+      }
+    },
+    "broad-1-summer-tail": {
+      "name": "Round broadleaf (summer): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "...KCCCKK...",
+            "..KKCCCCeKK.",
+            ".KCCCCCeeeeK",
+            ".KCCCCeeeegK",
+            ".KCCCeeeeggK",
+            ".KCCeeeeeggg",
+            ".KCeeeeegggg",
+            ".KeeeeeggggK",
+            "..KeeegggggK",
+            "...KegggggK.",
+            "...KgggKgK..",
+            "....KKK.K..."
+          ]
+        }
+      }
+    },
+    "old-summer-back": {
+      "name": "Ancient tree (summer): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 14,
+          "rows": [
+            "..........KKK.........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            "........KttTTTK.......",
+            ".........KKKKK........"
+          ]
+        }
+      }
+    },
+    "old-summer-tail": {
+      "name": "Ancient tree (summer): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 2,
+          "rows": [
+            "...........K..........",
+            ".......KKKKCKKKK......",
+            "....KKKCCCCCCCeeKK....",
+            "..KKCCCCCCCCCeeeeeK...",
+            ".KCCCCCCCCCCeeeeeeeK..",
+            "KCCCCCCCCCeeeeeeeeeeK.",
+            "KCCCCCCCCeeeeeeeeegggK",
+            "KCCCCCCCeeeeeeeeeggggg",
+            ".KCCCCeeeeeeeeeegggggg",
+            ".KCCCeeeeeeeeegggggggg",
+            ".KCCeeeeeeeeeggggggggg",
+            "..Keeeeeeeeegggggggggg",
+            "..KeeeeeeegggggggggggK",
+            "..KeeeeeegggggggggggK.",
+            "...KeeeeggggggggKKKK..",
+            "....KKKKKKKgKKKK......",
+            "...........K.........."
+          ]
+        }
+      }
+    },
+    "birch-summer-back": {
+      "name": "Birch (summer): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 4,
+          "rows": [
+            ".....K....",
+            "....KbK...",
+            "....KcK...",
+            "....KbK...",
+            "....KbK...",
+            "....KcK...",
+            "....KbK...",
+            "....KbK...",
+            "....KcK...",
+            "....KbK...",
+            "....KbK...",
+            "....KcK...",
+            ".....K...."
+          ]
+        }
+      }
+    },
+    "birch-summer-tail": {
+      "name": "Birch (summer): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "....KCK...",
+            "...KCCeK..",
+            "..KCCeeeK.",
+            ".KCCCeeeK.",
+            ".KCCeeeggK",
+            ".KCeeeggK.",
+            ".KeeegggK.",
+            "..KeegggK.",
+            "...KKggK..",
+            ".....KK..."
+          ]
+        }
+      }
+    },
+    "willow-summer-back": {
+      "name": "Swamp willow (summer): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 6,
+          "rows": [
+            ".......KK......",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            ".......KK......"
+          ]
+        }
+      }
+    },
+    "willow-summer-tail": {
+      "name": "Swamp willow (summer): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "....KKKKKKK....",
+            "...KRRRRRrrK...",
+            "..KRRRRRrrrrK..",
+            ".KRRRRrrrrrrBK.",
+            "KRRRrrrrrrBBBBK",
+            "KRrrrrrrBBBBBK.",
+            ".KBrBrBBBBBBBK.",
+            ".KrKrBrBrBrKrK.",
+            ".KBKBKBBBKBKBK.",
+            ".KrKrKrKrKrKrK.",
+            ".KBKBKKKBKBKK..",
+            ".KrKK..KrKK....",
+            "..K.....K......"
+          ]
+        }
+      }
+    },
+    "broad-0-autumn-back": {
+      "name": "Broadleaf (autumn): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 8,
+          "rows": [
+            "......KK......",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            "......KK......"
+          ]
+        }
+      }
+    },
+    "broad-0-autumn-tail": {
+      "name": "Broadleaf (autumn): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            ".......K.K....",
+            "...KKKKFKFKK..",
+            "..KFFFFFFfffK.",
+            ".KFFFFFFffffK.",
+            ".KFFFFFfffffGK",
+            "KFFFFFfffffGGK",
+            "KFFFffffffGGGK",
+            ".KFffffffGGGGK",
+            ".KffffffGGGGGK",
+            "..KffffGGGGGGK",
+            "...KffGGGGGKK.",
+            "....KKKGKKK...",
+            ".......K......"
+          ]
+        }
+      }
+    },
+    "broad-1-autumn-back": {
+      "name": "Round broadleaf (autumn): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 7,
+          "rows": [
+            ".....KK.....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            ".....KK....."
+          ]
+        }
+      }
+    },
+    "broad-1-autumn-tail": {
+      "name": "Round broadleaf (autumn): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "...KFFFKK...",
+            "..KKFFFFfKK.",
+            ".KFFFFFffffK",
+            ".KFFFFffffGK",
+            ".KFFFffffGGK",
+            ".KFFfffffGGG",
+            ".KFfffffGGGG",
+            ".KfffffGGGGK",
+            "..KfffGGGGGK",
+            "...KfGGGGGK.",
+            "...KGGGKGK..",
+            "....KKK.K..."
+          ]
+        }
+      }
+    },
+    "old-autumn-back": {
+      "name": "Ancient tree (autumn): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 14,
+          "rows": [
+            "..........KKK.........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            "........KttTTTK.......",
+            ".........KKKKK........"
+          ]
+        }
+      }
+    },
+    "old-autumn-tail": {
+      "name": "Ancient tree (autumn): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 2,
+          "rows": [
+            "...........K..........",
+            ".......KKKKFKKKK......",
+            "....KKKFFFFFFFffKK....",
+            "..KKFFFFFFFFFfffffK...",
+            ".KFFFFFFFFFFfffffffK..",
+            "KFFFFFFFFFffffffffffK.",
+            "KFFFFFFFFfffffffffGGGK",
+            "KFFFFFFFfffffffffGGGGG",
+            ".KFFFFffffffffffGGGGGG",
+            ".KFFFfffffffffGGGGGGGG",
+            ".KFFfffffffffGGGGGGGGG",
+            "..KfffffffffGGGGGGGGGG",
+            "..KfffffffGGGGGGGGGGGK",
+            "..KffffffGGGGGGGGGGGK.",
+            "...KffffGGGGGGGGKKKK..",
+            "....KKKKKKKGKKKK......",
+            "...........K.........."
+          ]
+        }
+      }
+    },
+    "birch-autumn-back": {
+      "name": "Birch (autumn): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 4,
+          "rows": [
+            ".....K....",
+            "....KbK...",
+            "....KcK...",
+            "....KbK...",
+            "....KbK...",
+            "....KcK...",
+            "....KbK...",
+            "....KbK...",
+            "....KcK...",
+            "....KbK...",
+            "....KbK...",
+            "....KcK...",
+            ".....K...."
+          ]
+        }
+      }
+    },
+    "birch-autumn-tail": {
+      "name": "Birch (autumn): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "....KQK...",
+            "...KQQqK..",
+            "..KQQqqqK.",
+            ".KQQQqqqK.",
+            ".KQQqqqffK",
+            ".KQqqqffK.",
+            ".KqqqfffK.",
+            "..KqqfffK.",
+            "...KKffK..",
+            ".....KK..."
+          ]
+        }
+      }
+    },
+    "willow-autumn-back": {
+      "name": "Swamp willow (autumn): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 6,
+          "rows": [
+            ".......KK......",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            ".......KK......"
+          ]
+        }
+      }
+    },
+    "willow-autumn-tail": {
+      "name": "Swamp willow (autumn): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "....KKKKKKK....",
+            "...KLLLLLllK...",
+            "..KLLLLLllllK..",
+            ".KLLLLllllllMK.",
+            "KLLLllllllMMMMK",
+            "KLllllllMMMMMK.",
+            ".KMlMlMMMMMMMK.",
+            ".KlKlMlMlMlKlK.",
+            ".KMKMKMMMKMKMK.",
+            ".KlKlKlKlKlKlK.",
+            ".KMKMKKKMKMKK..",
+            ".KlKK..KlKK....",
+            "..K.....K......"
+          ]
+        }
+      }
+    },
+    "broad-0-winter-back": {
+      "name": "Broadleaf (winter): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 0,
+          "rows": [
+            "......K..K....",
+            "....KKtKKWK...",
+            "...KtKtKKtWK..",
+            "...KtKtKKttK..",
+            "....KttKttK...",
+            ".....KtKtK....",
+            "......KtK.....",
+            "......KTK.....",
+            "......KTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            "......KK......"
+          ]
+        }
+      }
+    },
+    "broad-1-winter-back": {
+      "name": "Round broadleaf (winter): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 0,
+          "rows": [
+            "...KKWKtKK..",
+            "..KWKtKtKtK.",
+            "..KtKtKtttK.",
+            "...KttKtKK..",
+            "....KtKtK...",
+            ".....KtK....",
+            ".....KTK....",
+            ".....KTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            ".....KK....."
+          ]
+        }
+      }
+    },
+    "old-winter-back": {
+      "name": "Ancient tree (winter): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 2,
+          "rows": [
+            "........K.K..KK.......",
+            ".......KWKtKKWWK......",
+            "......KKtKtKKttK.K....",
+            ".....KWKttK.KttKKtK...",
+            "....KWtKKtK.KtK.KtK...",
+            "....KtttKtK.KtKKttK...",
+            ".....KKtttK.KtttttK...",
+            ".......KKKTKKTKKKK....",
+            ".........KTKTK........",
+            "..........KTTK........",
+            "..........KTK.........",
+            "..........KTK.........",
+            "..........KTK.........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            ".........KtTTK........",
+            "........KttTTTK.......",
+            ".........KKKKK........"
+          ]
+        }
+      }
+    },
+    "birch-winter-back": {
+      "name": "Birch (winter): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 2,
+          "rows": [
+            ".....K.K..",
+            "...KKWKbK.",
+            "..KbKKbK..",
+            "...KbbKbK.",
+            "..KbKcbK..",
+            "...KbbK...",
+            "....KbK...",
+            "....KcK...",
+            "....KbK...",
+            "....KbK...",
+            "....KcK...",
+            "....KbK...",
+            "....KbK...",
+            "....KcK...",
+            ".....K...."
+          ]
+        }
+      }
+    },
+    "willow-winter-back": {
+      "name": "Swamp willow (winter): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 3,
+          "rows": [
+            ".......W.......",
+            "..d.d.d.d.d.d..",
+            "..d.d.d.d.d.d..",
+            "..d.d.dKd.d.d..",
+            "..d.d.dTdKd.d..",
+            "..d.d.KTdKd....",
+            "..d...KTdK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
+            ".......KK......"
+          ]
+        }
+      }
+    },
+    "broad-0-autumn-rust-back": {
+      "name": "Broadleaf (autumn, rust): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 8,
+          "rows": [
+            "......KK......",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            "......KK......"
+          ]
+        }
+      }
+    },
+    "broad-0-autumn-rust-tail": {
+      "name": "Broadleaf (autumn, rust): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            ".......K......",
+            "....KKKHKKKK..",
+            "...KHHHHHhhhK.",
+            "..KHHHHHhhhhhK",
+            ".KHHHHHhhhhhIK",
+            ".KHHHHhhhhhIIK",
+            "KHHHhhhhhhIIIK",
+            "KHHhhhhhhIIIIK",
+            ".KhhhhhhIIIIIK",
+            ".KhhhhhIIIIIK.",
+            "..KhhhIIIIIK..",
+            "...KKIIIKKK...",
+            ".....KKK......"
+          ]
+        }
+      }
+    },
+    "broad-1-autumn-rust-back": {
+      "name": "Round broadleaf (autumn, rust): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 7,
+          "rows": [
+            ".....KK.....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            ".....KK....."
+          ]
+        }
+      }
+    },
+    "broad-1-autumn-rust-tail": {
+      "name": "Round broadleaf (autumn, rust): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "...KKKHKKK..",
+            "..KHHHHHhhK.",
+            ".KHHHHHhhhhK",
+            ".KHHHHhhhhIK",
+            ".KHHHhhhhIIK",
+            ".KHHhhhhhIIK",
+            ".KHhhhhhIIIK",
+            ".KhhhhhIIIIK",
+            ".KhhhhIIIIK.",
+            "..KhhIIIIK..",
+            "...KKIIIIK..",
+            ".....KKKK..."
+          ]
+        }
+      }
+    },
+    "broad-0-autumn-late-back": {
+      "name": "Broadleaf (autumn, late): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 8,
+          "rows": [
+            "......KK......",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            ".....KtTK.....",
+            "......KK......"
+          ]
+        }
+      }
+    },
+    "broad-0-autumn-late-tail": {
+      "name": "Broadleaf (autumn, late): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            ".......K......",
+            "....KKKLKKKK..",
+            "...KLLLLLlllK.",
+            "..KLLLLLlllllK",
+            ".KLLLLLlllllMK",
+            ".KLLLLlllllMMK",
+            "KLLLllllllMMMK",
+            "KLLllllllMMMMK",
+            ".KllllllMMMMMK",
+            ".KlllllMMMMMK.",
+            "..KlllMMMMMK..",
+            "...KKMMMKKK...",
+            ".....KKK......"
+          ]
+        }
+      }
+    },
+    "broad-1-autumn-late-back": {
+      "name": "Round broadleaf (autumn, late): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 7,
+          "rows": [
+            ".....KK.....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            "....KtTK....",
+            ".....KK....."
+          ]
+        }
+      }
+    },
+    "broad-1-autumn-late-tail": {
+      "name": "Round broadleaf (autumn, late): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "...KKKLKKK..",
+            "..KLLLLLllK.",
+            ".KLLLLLllllK",
+            ".KLLLLllllMK",
+            ".KLLLllllMMK",
+            ".KLLlllllMMK",
+            ".KLlllllMMMK",
+            ".KlllllMMMMK",
+            ".KllllMMMMK.",
+            "..KllMMMMK..",
+            "...KKMMMMK..",
+            ".....KKKK..."
+          ]
+        }
+      }
+    },
+    "pine-0-green-back": {
+      "name": "Conifer (green): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 15,
+          "rows": [
+            ".....K.....",
+            "....KTK....",
+            "....KTK....",
+            ".....K....."
+          ]
+        }
+      }
+    },
+    "pine-0-green-tail": {
+      "name": "Conifer (green): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 1,
+          "rows": [
+            ".....K.....",
+            "....KNK....",
+            "...KNnK....",
+            "...KNNnK...",
+            "...KNNnK...",
+            "..KNNnnK...",
+            "..KNNNOOK..",
+            "..KNNnnK...",
+            "..KNNNnnK..",
+            ".KNNNnnnK..",
+            ".KNNNNOOOK.",
+            "..KNNNnnK..",
+            ".KNNNnnnK..",
+            "KNNNNnnnnK.",
+            "KNNNNNOOOOK",
+            ".KKKKKKKKK."
+          ]
+        }
+      }
+    },
+    "pine-1-green-back": {
+      "name": "Tall conifer (green): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 20,
+          "rows": [
+            ".....K.....",
+            "....KTK....",
+            "....KTK....",
+            ".....K....."
+          ]
+        }
+      }
+    },
+    "pine-1-green-tail": {
+      "name": "Tall conifer (green): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 2,
+          "rows": [
+            ".....K.....",
+            "....KNK....",
+            "....KNK....",
+            "...KNnK....",
+            "...KNnK....",
+            "...KNNnK...",
+            "...KNNOK...",
+            "...KNNnK...",
+            "...KNNnK...",
+            "..KNNnnK...",
+            "..KNNNOOK..",
+            "..KNNnnK...",
+            "..KNNNnnK..",
+            ".KNNNnnnK..",
+            ".KNNNNOOOK.",
+            "..KNNNnnK..",
+            ".KNNNnnnK..",
+            "KNNNNnnnnK.",
+            "KNNNNNOOOOK",
+            ".KKKKKKKKK."
+          ]
+        }
+      }
+    },
+    "dead-green-back": {
+      "name": "Dead tree (green): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 3,
+          "rows": [
+            ".....KK.KK......",
+            "....KdDKDDK.....",
+            ".....KdDddK.....",
+            "......KKdDK.....",
+            ".....KdKDDK.....",
+            "......KDDK......",
+            "......KdDK......",
+            ".......KDK......",
+            ".......KdK......",
+            ".......KDK......",
+            ".......KDK......",
+            ".......KDK......",
+            ".......KDK......",
+            ".......KDK......",
+            "........K......."
+          ]
+        }
+      }
+    },
+    "pine-0-snow-back": {
+      "name": "Conifer (snow): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 15,
+          "rows": [
+            ".....K.....",
+            "....KTK....",
+            "....KTK....",
+            ".....K....."
+          ]
+        }
+      }
+    },
+    "pine-0-snow-tail": {
+      "name": "Conifer (snow): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 1,
+          "rows": [
+            ".....K.....",
+            "....KWK....",
+            "...KNnK....",
+            "...KNNnK...",
+            "...KNNnK...",
+            "..KNNWnK...",
+            "..KNNNOOK..",
+            "..KNNnnK...",
+            "..KNNNnnK..",
+            ".KNNWnWnK..",
+            ".KNNNNOOOK.",
+            "..KNNNnnK..",
+            ".KNNNnnnK..",
+            "KNNWNWnWnK.",
+            "KNNNNNOOOOK",
+            ".KKKKKKKKK."
+          ]
+        }
+      }
+    },
+    "pine-1-snow-back": {
+      "name": "Tall conifer (snow): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 20,
+          "rows": [
+            ".....K.....",
+            "....KTK....",
+            "....KTK....",
+            ".....K....."
+          ]
+        }
+      }
+    },
+    "pine-1-snow-tail": {
+      "name": "Tall conifer (snow): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 2,
+          "rows": [
+            ".....K.....",
+            "....KWK....",
+            "....KNK....",
+            "...KNnK....",
+            "...KNnK....",
+            "...KNNnK...",
+            "...KNNOK...",
+            "...KNNnK...",
+            "...KNNnK...",
+            "..KNNWnK...",
+            "..KNNNOOK..",
+            "..KNNnnK...",
+            "..KNNNnnK..",
+            ".KNNWnWnK..",
+            ".KNNNNOOOK.",
+            "..KNNNnnK..",
+            ".KNNNnnnK..",
+            "KNNWNWnWnK.",
+            "KNNNNNOOOOK",
+            ".KKKKKKKKK."
+          ]
+        }
+      }
+    },
+    "dead-snow-back": {
+      "name": "Dead tree (snow): back",
+      "slot": "rear",
+      "layers": {
+        "back": {
+          "y": 2,
+          "rows": [
+            ".....K..KK......",
+            "....KWKKWWK.....",
+            "....KdDKDDK.....",
+            ".....KdDddK.....",
+            ".....KWKdDK.....",
+            ".....KdKDDK.....",
+            "......KDDK......",
+            "......KdWK......",
+            ".......KDK......",
+            ".......KdK......",
+            ".......KDK......",
+            ".......KDK......",
+            ".......KDK......",
+            ".......KDK......",
+            ".......KDK......",
+            "........K......."
+          ]
+        }
+      }
+    }
+  },
+  "units": {
+    "broad-0-spring": {
+      "name": "Broadleaf (spring)",
+      "parts": [
+        "broad-0-spring-back",
+        "broad-0-spring-tail"
+      ],
+      "settings": {
+        "grid": {"w":14,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "broad-1-spring": {
+      "name": "Round broadleaf (spring)",
+      "parts": [
+        "broad-1-spring-back",
+        "broad-1-spring-tail"
+      ],
+      "settings": {
+        "grid": {"w":12,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "old-spring": {
+      "name": "Ancient tree (spring)",
+      "parts": [
+        "old-spring-back",
+        "old-spring-tail"
+      ],
+      "settings": {
+        "grid": {"w":22,"h":26,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "birch-spring": {
+      "name": "Birch (spring)",
+      "parts": [
+        "birch-spring-back",
+        "birch-spring-tail"
+      ],
+      "settings": {
+        "grid": {"w":10,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "willow-spring": {
+      "name": "Swamp willow (spring)",
+      "parts": [
+        "willow-spring-back",
+        "willow-spring-tail"
+      ],
+      "settings": {
+        "grid": {"w":15,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "broad-0-summer": {
+      "name": "Broadleaf (summer)",
+      "parts": [
+        "broad-0-summer-back",
+        "broad-0-summer-tail"
+      ],
+      "settings": {
+        "grid": {"w":14,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "broad-1-summer": {
+      "name": "Round broadleaf (summer)",
+      "parts": [
+        "broad-1-summer-back",
+        "broad-1-summer-tail"
+      ],
+      "settings": {
+        "grid": {"w":12,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "old-summer": {
+      "name": "Ancient tree (summer)",
+      "parts": [
+        "old-summer-back",
+        "old-summer-tail"
+      ],
+      "settings": {
+        "grid": {"w":22,"h":26,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "birch-summer": {
+      "name": "Birch (summer)",
+      "parts": [
+        "birch-summer-back",
+        "birch-summer-tail"
+      ],
+      "settings": {
+        "grid": {"w":10,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "willow-summer": {
+      "name": "Swamp willow (summer)",
+      "parts": [
+        "willow-summer-back",
+        "willow-summer-tail"
+      ],
+      "settings": {
+        "grid": {"w":15,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "broad-0-autumn": {
+      "name": "Broadleaf (autumn)",
+      "parts": [
+        "broad-0-autumn-back",
+        "broad-0-autumn-tail"
+      ],
+      "settings": {
+        "grid": {"w":14,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "broad-1-autumn": {
+      "name": "Round broadleaf (autumn)",
+      "parts": [
+        "broad-1-autumn-back",
+        "broad-1-autumn-tail"
+      ],
+      "settings": {
+        "grid": {"w":12,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "old-autumn": {
+      "name": "Ancient tree (autumn)",
+      "parts": [
+        "old-autumn-back",
+        "old-autumn-tail"
+      ],
+      "settings": {
+        "grid": {"w":22,"h":26,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "birch-autumn": {
+      "name": "Birch (autumn)",
+      "parts": [
+        "birch-autumn-back",
+        "birch-autumn-tail"
+      ],
+      "settings": {
+        "grid": {"w":10,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "willow-autumn": {
+      "name": "Swamp willow (autumn)",
+      "parts": [
+        "willow-autumn-back",
+        "willow-autumn-tail"
+      ],
+      "settings": {
+        "grid": {"w":15,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "broad-0-winter": {
+      "name": "Broadleaf (winter)",
+      "parts": [
+        "broad-0-winter-back"
+      ],
+      "settings": {
+        "grid": {"w":14,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "broad-1-winter": {
+      "name": "Round broadleaf (winter)",
+      "parts": [
+        "broad-1-winter-back"
+      ],
+      "settings": {
+        "grid": {"w":12,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "old-winter": {
+      "name": "Ancient tree (winter)",
+      "parts": [
+        "old-winter-back"
+      ],
+      "settings": {
+        "grid": {"w":22,"h":26,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "birch-winter": {
+      "name": "Birch (winter)",
+      "parts": [
+        "birch-winter-back"
+      ],
+      "settings": {
+        "grid": {"w":10,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "willow-winter": {
+      "name": "Swamp willow (winter)",
+      "parts": [
+        "willow-winter-back"
+      ],
+      "settings": {
+        "grid": {"w":15,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "broad-0-autumn-rust": {
+      "name": "Broadleaf (autumn, rust)",
+      "parts": [
+        "broad-0-autumn-rust-back",
+        "broad-0-autumn-rust-tail"
+      ],
+      "settings": {
+        "grid": {"w":14,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "broad-1-autumn-rust": {
+      "name": "Round broadleaf (autumn, rust)",
+      "parts": [
+        "broad-1-autumn-rust-back",
+        "broad-1-autumn-rust-tail"
+      ],
+      "settings": {
+        "grid": {"w":12,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "broad-0-autumn-late": {
+      "name": "Broadleaf (autumn, late)",
+      "parts": [
+        "broad-0-autumn-late-back",
+        "broad-0-autumn-late-tail"
+      ],
+      "settings": {
+        "grid": {"w":14,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "broad-1-autumn-late": {
+      "name": "Round broadleaf (autumn, late)",
+      "parts": [
+        "broad-1-autumn-late-back",
+        "broad-1-autumn-late-tail"
+      ],
+      "settings": {
+        "grid": {"w":12,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "pine-0-green": {
+      "name": "Conifer (green)",
+      "parts": [
+        "pine-0-green-back",
+        "pine-0-green-tail"
+      ],
+      "settings": {
+        "grid": {"w":11,"h":19,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "pine-1-green": {
+      "name": "Tall conifer (green)",
+      "parts": [
+        "pine-1-green-back",
+        "pine-1-green-tail"
+      ],
+      "settings": {
+        "grid": {"w":11,"h":24,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "dead-green": {
+      "name": "Dead tree (green)",
+      "parts": [
+        "dead-green-back"
+      ],
+      "settings": {
+        "grid": {"w":16,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "pine-0-snow": {
+      "name": "Conifer (snow)",
+      "parts": [
+        "pine-0-snow-back",
+        "pine-0-snow-tail"
+      ],
+      "settings": {
+        "grid": {"w":11,"h":19,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "pine-1-snow": {
+      "name": "Tall conifer (snow)",
+      "parts": [
+        "pine-1-snow-back",
+        "pine-1-snow-tail"
+      ],
+      "settings": {
+        "grid": {"w":11,"h":24,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    },
+    "dead-snow": {
+      "name": "Dead tree (snow)",
+      "parts": [
+        "dead-snow-back"
+      ],
+      "settings": {
+        "grid": {"w":16,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
+        "ear": {"maxRow":-1,"minX":99},
+        "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
+        "map": {}
+      }
+    }
+  }
+}
+

@@ -72,6 +72,15 @@
         "w": 48,
         "h": 28
       }
+    },
+    {
+      "id": "scenery",
+      "name": "Map scenery",
+      "file": "templates/scenery.json",
+      "size": {
+        "w": 32,
+        "h": 32
+      }
     }
   ],
   "palettes": "palettes.json",
@@ -270,6 +279,30 @@
       "template": "human-infantry",
       "build": true,
       "text": "Imperial Japanese infantry in khaki with star helmets, neck-flap field caps and puttees.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-buildings",
+      "title": "Map buildings",
+      "file": "packs/witcher-buildings.json",
+      "template": "scenery",
+      "text": "Buildings for a Witcher-style world map: capitals, castles, forts, mage towers, temples, a palace, villas, a ruined witcher keep, ruins, elven spires, a dryad great tree, a dwarven gate, a prison camp, Skellige halls and village houses, each in summer and under snow.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-mountains",
+      "title": "Map mountains",
+      "file": "packs/witcher-mountains.json",
+      "template": "scenery",
+      "text": "Mountain peaks for a Witcher-style world map, a rock colour per range (dragon, blue, kestrel, mahakam, amell, tochair, fiery, skellige), in four sizes, each bare, snow-capped or deep in snow; Mount Gorgon on its own; and rolling hills in every season.",
+      "licence": "Original art by the owner of Atlas, MIT"
+    },
+    {
+      "id": "witcher-trees",
+      "title": "Map trees",
+      "file": "packs/witcher-trees.json",
+      "template": "scenery",
+      "text": "Trees for a Witcher-style world map, gently swaying: broadleaf (two shapes), ancient giants, birch, conifers (two heights), dead trees and swamp willows, through spring, summer, autumn (gold, rust and late green) and winter.",
       "licence": "Original art by the owner of Atlas, MIT"
     }
   ]

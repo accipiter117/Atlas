@@ -869,3 +869,9 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **tools/gen/forge-art.mjs now draws the tapered torso (TORSO_V) and stick legs (LEGS_STICK) by default**, so medieval, Witcher and world war soldiers share one build. Torso decoration that falls on the outline or outside the body (drawn for the old, wider hem) is dropped rather than breaking the outline. The world war packs regenerate unchanged.
 - **The witchers' back sword stands straight up behind the back shoulder**, with a vertical grip, a straight crossguard at right angles and the scabbard straight down the back, so the second sword reads clearly at game size without a separate engine feature.
 - **Mira, not Ciri.** Matthew dropped the idea of making Mira into Ciri and asked for white hair as the generic witcher-mutation trait. Mira gets a white braid in her own two palette letters and stays an original character: her own name, a single long braid, yellow cat eyes, no scar.
+
+## Sprite Forge: map scenery (Dec 2026)
+- Buildings, mountains and trees are Forge pieces on a new Map scenery template, so they can be repainted in the editor like soldiers. Lakes, rivers, coasts, fields and marshes stay drawn by code in the game, because they have to follow the shape of the land.
+- Pieces are drawn at twice the world map's detail (one sprite pixel is half a map pixel), so a capital covers about the same ground as before but holds up when zoomed in.
+- Seasons are separate pieces (a snowy building, a tree per season) rather than palette swaps at run time, which keeps the game side a plain copy of pixels.
+- Exported modules gain framePixels and unitInfo so a game can paint pieces into its own pixel buffer (the world map paints thousands of trees) without making an image per frame.

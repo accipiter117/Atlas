@@ -20,9 +20,9 @@ test('Sprite Forge presets: templates, palette roles, factions, Lospec and packs
   await page.reload();
   await expect(page.getByRole('tab', { name: 'Build' })).toBeVisible();
 
-  // New set: eight templates; human infantry in the blue palette.
+  // New set: nine templates (the last is map scenery); human infantry in the blue palette.
   await page.getByRole('button', { name: 'New set' }).click();
-  await expect(page.locator('.cards .card')).toHaveCount(8);
+  await expect(page.locator('.cards .card')).toHaveCount(9);
   await expect(page.locator('.factions .faction')).toHaveCount(12);
   await page.locator('dialog [data-template="human-infantry"]').click();
   await page.locator('dialog [data-faction="blue"]').click();
