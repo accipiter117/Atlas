@@ -20,5 +20,6 @@
   "metal": "#ece4cc",
   "leather": "#2c2220",
   "accent": "#a08c52"
- }
+ },
+ "mirror": true
 }

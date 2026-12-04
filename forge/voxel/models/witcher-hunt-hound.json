@@ -22,5 +22,6 @@
  },
  "aura": [
   "frost"
- ]
+ ],
+ "mirror": true
 }

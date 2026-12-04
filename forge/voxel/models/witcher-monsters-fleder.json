@@ -18,5 +18,6 @@
   "clothA": "#3a2f3a",
   "metal": "#ece6dc",
   "leather": "#2a2228"
- }
+ },
+ "mirror": true
 }

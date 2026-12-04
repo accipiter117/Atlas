@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/2",
+  "format": "sprite-forge-voxel-sheet/3",
   "unit": "ww1-germany-officer",
   "name": "German officer (1916)",
   "directions": [
@@ -53,7 +53,17 @@
       "origin": {
         "x": 28,
         "y": 52
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
     },
     "hurt": {
       "ms": 100,
@@ -67,7 +77,13 @@
       "origin": {
         "x": 28,
         "y": 52
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
     },
     "death": {
       "ms": 110,
@@ -123,7 +139,17 @@
       "origin": {
         "x": 28,
         "y": 52
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        2,
+        1,
+        0
+      ]
     },
     "prone": {
       "ms": 100,
@@ -151,7 +177,17 @@
       "origin": {
         "x": 48,
         "y": 52
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
     }
   },
   "licence": "Original art by the owner of Atlas, MIT",

@@ -11,11 +11,13 @@ import { compile } from './shapes.js';
 import { timelineFrames } from './skeleton.js';
 import { renderFrame, rampsOf, DIRECTIONS, SIDE_PITCH } from './render.js';
 import { resolve } from './parts.js';
-import { dirNames, frameRect, directionFor, frameAt } from './sheet.js';
+import { dirNames, frameRect, directionFor, frameAt, mirrorPlan } from './sheet.js';
 import { ramp } from '../../core/presets.js';
 
 export { frameRect, directionFor, frameAt };
 export const SHEET_FORMAT = 'sprite-forge-voxel-sheet/2';
+/** The same, with mirrored facings or shared frames (see sheet.js). */
+export const SHEET_FORMAT_3 = 'sprite-forge-voxel-sheet/3';
 
 // Effect colours for packs that lack them (the medieval armies have no smoke or orange).
 const EFFECT_COLOURS = { K: '#2a2018', s: 'rgba(20,14,8,0.28)', W: '#f4f6f8', y: '#ffe680', O: '#ff8a2a', S: 'rgba(196,194,184,0.8)', w: 'rgba(255,255,255,0.7)', x: '#bfe6f2', X: '#5aa7c8', e: '#ff3b30' };
@@ -98,19 +100,41 @@ export function renderUnit(u, { dirs = u.directions, anims = Object.keys(u.timel
   return out;
 }
 
-/** The sheet as rows of palette letters, plus its index. */
-export function sheetOf(u, rendered) {
+/**
+ * The sheet as rows of palette letters, plus its index. Two savings (sheet format 3):
+ * share: a frame that repeats in an animation (a held pose) is stored once (on by default);
+ * mirror: keep only the east half of the facings and let the game mirror the rest (the unit's
+ * own `mirror: true`, or pass it). A mirrored facing swaps the hands and the light's side.
+ */
+export function sheetOf(u, rendered, { share = true, mirror = !!u.model?.mirror } = {}) {
   const anims = Object.keys(rendered);
   const dirs = rendered[anims[0]].length;
-  const width = Math.max(...anims.map((a) => rendered[a][0].length * frameOf(u, a).w));
+  const names = dirNames(dirs);
+  const plan = mirror && (dirs === 8 || dirs === 16) ? mirrorPlan(dirs) : null;
+  const keep = plan ? plan.keep : names.map((_, d) => d);
+  // For each animation, the columns it needs: frames identical in every kept facing share one.
+  const layout = {};
+  for (const a of anims) {
+    const n = rendered[a][0].length; const seen = new Map(); const cols = []; const unique = [];
+    for (let i = 0; i < n; i++) {
+      const key = share ? keep.map((d) => rendered[a][d][i].rows.join('')).join('|') : String(i);
+      if (!seen.has(key)) { seen.set(key, unique.length); unique.push(i); }
+      cols.push(seen.get(key));
+    }
+    layout[a] = { cols, unique };
+  }
+  const width = Math.max(...anims.map((a) => layout[a].unique.length * frameOf(u, a).w));
   const rows = [];
-  const index = { format: SHEET_FORMAT, unit: u.id, name: u.name, directions: dirNames(dirs), anims: {}, ...u.credits };
+  const index = { format: SHEET_FORMAT, unit: u.id, name: u.name, directions: names, anims: {}, ...u.credits };
+  if (plan) { index.rows = keep.map((d) => names[d]); index.mirror = plan.mirror; }
   for (const a of anims) {
     const { w, h, ox, oy } = frameOf(u, a);
-    const t = u.timelines[a];
-    index.anims[a] = { ms: u.speeds[a] || 120, length: rendered[a][0].length, loop: t.loop !== false, y: rows.length, frame: { w, h }, origin: { x: ox, y: oy } };
-    for (let d = 0; d < dirs; d++) for (let y = 0; y < h; y++) rows.push(rendered[a][d].map((f) => f.rows[y]).join('').padEnd(width, '.'));
+    const t = u.timelines[a]; const { cols, unique } = layout[a];
+    index.anims[a] = { ms: u.speeds[a] || 120, length: cols.length, loop: t.loop !== false, y: rows.length, frame: { w, h }, origin: { x: ox, y: oy } };
+    if (unique.length < cols.length) index.anims[a].cols = cols;
+    for (const d of keep) for (let y = 0; y < h; y++) rows.push(unique.map((i) => rendered[a][d][i].rows[y]).join('').padEnd(width, '.'));
   }
+  if (plan || anims.some((a) => index.anims[a].cols)) index.format = SHEET_FORMAT_3;
   index.size = { w: width, h: rows.length };
   return { rows, index };
 }

@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/2",
+  "format": "sprite-forge-voxel-sheet/3",
   "unit": "ww1-france-light-tank",
   "name": "French light tank (1918)",
   "directions": [
@@ -25,13 +25,23 @@
       "origin": {
         "x": 48,
         "y": 50
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1,
+        0,
+        3,
+        4,
+        3
+      ]
     },
     "walk": {
       "ms": 90,
       "length": 8,
       "loop": true,
-      "y": 576,
+      "y": 360,
       "frame": {
         "w": 96,
         "h": 72
@@ -39,13 +49,23 @@
       "origin": {
         "x": 48,
         "y": 50
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        2,
+        6
+      ]
     },
     "shoot": {
       "ms": 80,
       "length": 8,
       "loop": false,
-      "y": 1152,
+      "y": 720,
       "frame": {
         "w": 96,
         "h": 72
@@ -53,13 +73,23 @@
       "origin": {
         "x": 48,
         "y": 50
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
     },
     "hurt": {
       "ms": 100,
       "length": 4,
       "loop": false,
-      "y": 1728,
+      "y": 1080,
       "frame": {
         "w": 96,
         "h": 72
@@ -67,13 +97,19 @@
       "origin": {
         "x": 48,
         "y": 50
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
     },
     "death": {
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 2304,
+      "y": 1440,
       "frame": {
         "w": 100,
         "h": 76
@@ -86,9 +122,21 @@
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
   "size": {
     "w": 1000,
-    "h": 2912
+    "h": 1820
   },
   "image": "ww1-france-light-tank.png"
 }

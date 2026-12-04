@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/2",
+  "format": "sprite-forge-voxel-sheet/3",
   "unit": "witcher-monsters-harpy",
   "name": "Harpy",
   "directions": [
@@ -31,7 +31,7 @@
       "ms": 80,
       "length": 8,
       "loop": true,
-      "y": 640,
+      "y": 400,
       "frame": {
         "w": 90,
         "h": 80
@@ -45,7 +45,7 @@
       "ms": 80,
       "length": 10,
       "loop": false,
-      "y": 1280,
+      "y": 800,
       "frame": {
         "w": 104,
         "h": 96
@@ -53,13 +53,25 @@
       "origin": {
         "x": 46,
         "y": 80
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        0
+      ]
     },
     "hurt": {
       "ms": 100,
       "length": 4,
       "loop": false,
-      "y": 2048,
+      "y": 1280,
       "frame": {
         "w": 90,
         "h": 80
@@ -67,13 +79,19 @@
       "origin": {
         "x": 45,
         "y": 72
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
     },
     "death": {
       "ms": 100,
       "length": 10,
       "loop": false,
-      "y": 2688,
+      "y": 1680,
       "frame": {
         "w": 100,
         "h": 96
@@ -86,9 +104,21 @@
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
   "size": {
-    "w": 1040,
-    "h": 3456
+    "w": 1000,
+    "h": 2160
   },
   "image": "witcher-monsters-harpy.png"
 }

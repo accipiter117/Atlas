@@ -29,6 +29,7 @@ export function buildPanel() {
     colours.append(h('label', {}, h('span', {}, label), input));
   }
   const size = h('div.seg', {}, [['small', 'Small (0.75x)'], ['standard', 'Standard'], ['large', 'Large (1.5x)']].map(([v, label]) => h('button', { 'data-size': v, onclick: () => edit((m) => { if (v === 'standard') delete m.size; else m.size = v; }) }, label)));
+  const mirror = h('input', { type: 'checkbox', onchange: (e) => edit((m) => { if (e.target.checked) m.mirror = true; else delete m.mirror; }) });
   const dirs = h('div.seg', {}, [8, 16].map((n) => h('button', { 'data-dirs': n, onclick: () => edit((m) => { if (n === 8) delete m.directions; else m.directions = n; }) }, `${n} directions`)));
   const el = h('section.panel.ws-build', {},
     h('h3', {}, 'Build'),
@@ -40,7 +41,9 @@ export function buildPanel() {
     h('h4', {}, 'Own colours'), h('p.hint', {}, 'Change any colour for this unit alone. Each one is shaded into five steps.'), colours, plain,
     h('h4', {}, 'Size'), size,
     h('p.hint', {}, 'Small is the height of the side-view Forge soldiers; large draws him half as big again, for games that show units at game size.'),
-    h('h4', {}, 'Directions'), dirs);
+    h('h4', {}, 'Directions'), dirs,
+    h('label.check', {}, mirror, ' Mirror the west half in the sheet'),
+    h('p.hint', {}, 'Stores five facings and lets the game flip them for the other three: sheets about 40 percent smaller. The flipped ones hold weapons in the other hand and are lit from the other side, so it suits creatures, boats and vehicles best.'));
 
   function update() {
     const m = model();
@@ -83,6 +86,7 @@ export function buildPanel() {
     for (const input of colours.querySelectorAll('input')) { const r = input.dataset.role; const c = (m.colours || {})[r] || pack.roles?.[r]?.base || '#808080'; if (document.activeElement !== input) input.value = Array.isArray(c) ? c[2] : c; }
     plain.hidden = !m.colours;
     for (const b of dirs.children) b.classList.toggle('on', Number(b.dataset.dirs) === (m.directions || 8));
+    mirror.checked = !!m.mirror;
   }
 
   function roll() {

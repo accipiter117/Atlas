@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/2",
+  "format": "sprite-forge-voxel-sheet/3",
   "unit": "witcher-skellige-longship",
   "name": "Skellige longship",
   "directions": [
@@ -31,7 +31,7 @@
       "ms": 110,
       "length": 8,
       "loop": true,
-      "y": 768,
+      "y": 480,
       "frame": {
         "w": 120,
         "h": 96
@@ -45,7 +45,7 @@
       "ms": 90,
       "length": 8,
       "loop": false,
-      "y": 1536,
+      "y": 960,
       "frame": {
         "w": 120,
         "h": 96
@@ -59,7 +59,7 @@
       "ms": 100,
       "length": 4,
       "loop": false,
-      "y": 2304,
+      "y": 1440,
       "frame": {
         "w": 120,
         "h": 96
@@ -67,13 +67,19 @@
       "origin": {
         "x": 60,
         "y": 64
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
     },
     "death": {
       "ms": 120,
       "length": 10,
       "loop": false,
-      "y": 3072,
+      "y": 1920,
       "frame": {
         "w": 120,
         "h": 96
@@ -86,9 +92,21 @@
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
   "size": {
     "w": 1200,
-    "h": 3840
+    "h": 2400
   },
   "image": "witcher-skellige-longship.png"
 }

@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/2",
+  "format": "sprite-forge-voxel-sheet/3",
   "unit": "witcher-monsters-ghoul",
   "name": "Ghoul",
   "directions": [
@@ -31,7 +31,7 @@
       "ms": 95,
       "length": 8,
       "loop": true,
-      "y": 472,
+      "y": 295,
       "frame": {
         "w": 63,
         "h": 59
@@ -45,7 +45,7 @@
       "ms": 80,
       "length": 8,
       "loop": false,
-      "y": 944,
+      "y": 590,
       "frame": {
         "w": 72,
         "h": 63
@@ -53,13 +53,23 @@
       "origin": {
         "x": 31,
         "y": 52
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
     },
     "hurt": {
       "ms": 100,
       "length": 4,
       "loop": false,
-      "y": 1448,
+      "y": 905,
       "frame": {
         "w": 63,
         "h": 59
@@ -67,13 +77,19 @@
       "origin": {
         "x": 29,
         "y": 49
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
     },
     "death": {
       "ms": 105,
       "length": 10,
       "loop": false,
-      "y": 1920,
+      "y": 1200,
       "frame": {
         "w": 81,
         "h": 63
@@ -86,9 +102,21 @@
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
   "size": {
     "w": 810,
-    "h": 2424
+    "h": 1515
   },
   "image": "witcher-monsters-ghoul.png"
 }

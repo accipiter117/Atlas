@@ -18,5 +18,6 @@
   "metal": "#9aa0a8",
   "skin": "#d9a070",
   "accent": "#d8b040"
- }
+ },
+ "mirror": true
 }

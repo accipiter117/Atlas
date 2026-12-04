@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/2",
+  "format": "sprite-forge-voxel-sheet/3",
   "unit": "witcher-monsters-siren",
   "name": "Siren",
   "directions": [
@@ -31,7 +31,7 @@
       "ms": 100,
       "length": 8,
       "loop": true,
-      "y": 840,
+      "y": 525,
       "frame": {
         "w": 120,
         "h": 105
@@ -39,13 +39,23 @@
       "origin": {
         "x": 60,
         "y": 78
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ]
     },
     "attack": {
       "ms": 85,
       "length": 9,
       "loop": false,
-      "y": 1680,
+      "y": 1050,
       "frame": {
         "w": 130,
         "h": 115
@@ -53,13 +63,24 @@
       "origin": {
         "x": 60,
         "y": 83
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0
+      ]
     },
     "hurt": {
       "ms": 100,
       "length": 4,
       "loop": false,
-      "y": 2600,
+      "y": 1625,
       "frame": {
         "w": 120,
         "h": 105
@@ -67,13 +88,19 @@
       "origin": {
         "x": 60,
         "y": 78
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
     },
     "death": {
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 3440,
+      "y": 2150,
       "frame": {
         "w": 120,
         "h": 105
@@ -87,7 +114,7 @@
       "ms": 95,
       "length": 8,
       "loop": false,
-      "y": 4280,
+      "y": 2675,
       "frame": {
         "w": 120,
         "h": 105
@@ -101,7 +128,7 @@
       "ms": 95,
       "length": 8,
       "loop": false,
-      "y": 5120,
+      "y": 3200,
       "frame": {
         "w": 120,
         "h": 105
@@ -114,9 +141,21 @@
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
   "size": {
     "w": 1200,
-    "h": 5960
+    "h": 3725
   },
   "image": "witcher-monsters-siren.png"
 }

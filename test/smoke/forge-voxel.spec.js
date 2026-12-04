@@ -177,6 +177,8 @@ test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work a
   await press(page.locator('dialog').getByRole('button', { name: 'Make it' }));
   await expect(page.locator('.ws-title')).toHaveText('Storm harpy');
   await page.getByLabel('Main colour').fill('#3060a0');
+  await page.getByLabel('Mirror the west half in the sheet').check();
+  await expect(page.getByLabel('Mirror the west half in the sheet')).toBeChecked();
   await expect(page.getByRole('button', { name: 'Use the army\'s colours' })).toBeVisible();
   await press(page.getByRole('tab', { name: 'Shapes' }));
   await press(page.getByRole('button', { name: 'Start a new part in this slot' }));

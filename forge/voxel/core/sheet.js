@@ -6,18 +6,40 @@
 //     anims: { anim: { ms, length, loop, y, frame: { w, h }, origin: { x, y } } } }
 // Each animation is a band of the sheet starting at pixel row y: one row of frames per
 // direction, clockwise on screen from facing right. origin is the ground point under the feet.
+//
+// Format 3 adds two savings, both optional:
+//   rows: the directions that have a row in the sheet, in order. The others are drawn as the
+//     mirror image of the row named in mirror: { W: 'E', SW: 'SE', NW: 'NE' } (8 directions
+//     stored as 5, the way classic RTS games did it).
+//   anims[a].cols: for each frame, the column it is drawn from, so a held pose (the end of a
+//     death, a pause in a reload) is stored once: [0, 1, 2, 3, 3, 3].
 
 export const DIR_NAMES_8 = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'];
 export const DIR_NAMES_16 = ['E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW', 'N', 'NNE', 'NE', 'ENE'];
 export const dirNames = (n) => (n === 16 ? DIR_NAMES_16 : n === 8 ? DIR_NAMES_8 : n === 1 ? ['E'] : Array.from({ length: n }, (_, i) => `D${i}`));
 
-/** Where a frame sits in the sheet: { x, y, w, h, ox, oy }. dir is a number or a name such as 'SW'. */
+/**
+ * Where a frame sits in the sheet: { x, y, w, h, ox, oy, flip }. dir is a number or a name such
+ * as 'SW'. flip: draw it mirrored left to right (ox is then measured from the right edge).
+ */
 export function frameRect(index, anim, dir, i) {
   const a = index.anims[anim];
   if (!a) throw new Error(`${index.unit} has no ${anim} animation`);
-  const d = typeof dir === 'string' ? index.directions.indexOf(dir) : dir;
+  const name = typeof dir === 'string' ? dir : index.directions[dir];
+  const rows = index.rows || index.directions;
+  let row = rows.indexOf(name); let flip = false;
+  if (row < 0 && index.mirror && index.mirror[name]) { row = rows.indexOf(index.mirror[name]); flip = true; }
+  if (row < 0) throw new Error(`${index.unit} has no ${name} facing`);
   const n = a.loop ? ((i % a.length) + a.length) % a.length : Math.max(0, Math.min(a.length - 1, i));
-  return { x: n * a.frame.w, y: a.y + d * a.frame.h, w: a.frame.w, h: a.frame.h, ox: a.origin.x, oy: a.origin.y };
+  const col = a.cols ? a.cols[n] : n;
+  return { x: col * a.frame.w, y: a.y + row * a.frame.h, w: a.frame.w, h: a.frame.h, ox: flip ? a.frame.w - a.origin.x : a.origin.x, oy: a.origin.y, flip };
+}
+
+/** Which directions a mirrored sheet keeps (the east half), and which it draws by mirroring. */
+export function mirrorPlan(n) {
+  const names = dirNames(n); const keep = []; const mirror = {};
+  names.forEach((name, d) => { const m = (((n / 2 - d) % n) + n) % n; if (d <= n / 4 || d >= (3 * n) / 4) keep.push(d); else mirror[name] = names[m]; });
+  return { keep, mirror };
 }
 
 /**

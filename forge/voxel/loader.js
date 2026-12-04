@@ -42,7 +42,11 @@ export function unitFrom(index, image) {
     /** Draw a frame with its ground point at (x, y), at a whole-number scale. */
     draw(ctx, anim, dir, i, x, y, scale = 1) {
       const f = frameRect(index, anim, dir, i);
-      ctx.drawImage(image, f.x, f.y, f.w, f.h, Math.round(x - f.ox * scale), Math.round(y - f.oy * scale), f.w * scale, f.h * scale);
+      const left = Math.round(x - f.ox * scale); const top = Math.round(y - f.oy * scale);
+      if (!f.flip) { ctx.drawImage(image, f.x, f.y, f.w, f.h, left, top, f.w * scale, f.h * scale); return; }
+      // A mirrored facing: the stored frame drawn flipped left to right.
+      ctx.save(); ctx.translate(left + f.w * scale, top); ctx.scale(-1, 1);
+      ctx.drawImage(image, f.x, f.y, f.w, f.h, 0, 0, f.w * scale, f.h * scale); ctx.restore();
     },
   };
 }

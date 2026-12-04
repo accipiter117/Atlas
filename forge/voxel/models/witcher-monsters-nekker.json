@@ -19,5 +19,6 @@
   "metal": "#e8e2cc",
   "leather": "#5a4632"
  },
- "size": "small"
+ "size": "small",
+ "mirror": true
 }

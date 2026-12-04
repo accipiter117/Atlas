@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/2",
+  "format": "sprite-forge-voxel-sheet/3",
   "unit": "witcher-mahakam-sapper",
   "name": "Mahakam sapper",
   "directions": [
@@ -67,7 +67,13 @@
       "origin": {
         "x": 35,
         "y": 65
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
     },
     "death": {
       "ms": 110,

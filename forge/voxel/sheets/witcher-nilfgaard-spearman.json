@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/2",
+  "format": "sprite-forge-voxel-sheet/3",
   "unit": "witcher-nilfgaard-spearman",
   "name": "Nilfgaardian spearman",
   "directions": [
@@ -53,7 +53,17 @@
       "origin": {
         "x": 30,
         "y": 56
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
     },
     "hurt": {
       "ms": 100,
@@ -67,7 +77,13 @@
       "origin": {
         "x": 30,
         "y": 56
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
     },
     "death": {
       "ms": 110,

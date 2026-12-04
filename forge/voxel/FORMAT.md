@@ -187,6 +187,13 @@ A unit may also give:
 
 Each animation is a band of the sheet starting at pixel row `y`: one row of frames per direction, clockwise on screen from facing right. A sheet is never part of a game's first load.
 
+**Format 3** saves space two ways, and `frameRect` and the loader handle both:
+
+- `anims[a].cols`: the column each frame is drawn from. A frame identical to an earlier one in the same animation (a held pose) is stored once: `"cols": [0, 1, 2, 3, 4, 5, 6, 0]`.
+- `rows` and `mirror`: a unit with `"mirror": true` stores only the east half of its facings (`"rows": ["E", "SE", "S", "N", "NE"]`) and the game draws the rest flipped left to right (`"mirror": { "SW": "SE", "W": "E", "NW": "NE" }`), as Age of Empires did. About 40 percent smaller. A flipped facing holds its weapon in the other hand and is lit from the other side, so it is set per unit: on for the creatures, boats and the tank, off for soldiers. `frameRect` returns `flip: true` for those, with `ox` measured from the right edge.
+
+A sheet without either stays format 2.
+
 ## In a game
 
 ```js

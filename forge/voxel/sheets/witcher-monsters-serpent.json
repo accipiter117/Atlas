@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/2",
+  "format": "sprite-forge-voxel-sheet/3",
   "unit": "witcher-monsters-serpent",
   "name": "Sea serpent",
   "directions": [
@@ -31,7 +31,7 @@
       "ms": 90,
       "length": 8,
       "loop": true,
-      "y": 1152,
+      "y": 720,
       "frame": {
         "w": 176,
         "h": 144
@@ -45,7 +45,7 @@
       "ms": 85,
       "length": 9,
       "loop": false,
-      "y": 2304,
+      "y": 1440,
       "frame": {
         "w": 192,
         "h": 160
@@ -59,7 +59,7 @@
       "ms": 100,
       "length": 4,
       "loop": false,
-      "y": 3584,
+      "y": 2240,
       "frame": {
         "w": 176,
         "h": 144
@@ -67,13 +67,19 @@
       "origin": {
         "x": 88,
         "y": 96
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
     },
     "death": {
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 4736,
+      "y": 2960,
       "frame": {
         "w": 176,
         "h": 144
@@ -87,7 +93,7 @@
       "ms": 95,
       "length": 8,
       "loop": false,
-      "y": 5888,
+      "y": 3680,
       "frame": {
         "w": 176,
         "h": 144
@@ -101,7 +107,7 @@
       "ms": 95,
       "length": 8,
       "loop": false,
-      "y": 7040,
+      "y": 4400,
       "frame": {
         "w": 176,
         "h": 144
@@ -114,9 +120,21 @@
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
   "size": {
     "w": 1760,
-    "h": 8192
+    "h": 5120
   },
   "image": "witcher-monsters-serpent.png"
 }

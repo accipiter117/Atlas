@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/2",
+  "format": "sprite-forge-voxel-sheet/3",
   "unit": "witcher-monsters-nekker",
   "name": "Nekker",
   "directions": [
@@ -31,7 +31,7 @@
       "ms": 95,
       "length": 8,
       "loop": true,
-      "y": 312,
+      "y": 195,
       "frame": {
         "w": 42,
         "h": 39
@@ -45,7 +45,7 @@
       "ms": 80,
       "length": 8,
       "loop": false,
-      "y": 624,
+      "y": 390,
       "frame": {
         "w": 48,
         "h": 42
@@ -53,13 +53,23 @@
       "origin": {
         "x": 21,
         "y": 35
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
     },
     "hurt": {
       "ms": 100,
       "length": 4,
       "loop": false,
-      "y": 960,
+      "y": 600,
       "frame": {
         "w": 42,
         "h": 39
@@ -67,13 +77,19 @@
       "origin": {
         "x": 20,
         "y": 33
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
     },
     "death": {
       "ms": 105,
       "length": 10,
       "loop": false,
-      "y": 1272,
+      "y": 795,
       "frame": {
         "w": 54,
         "h": 42
@@ -86,9 +102,21 @@
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
   "size": {
     "w": 540,
-    "h": 1608
+    "h": 1005
   },
   "image": "witcher-monsters-nekker.png"
 }

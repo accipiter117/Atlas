@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/2",
+  "format": "sprite-forge-voxel-sheet/3",
   "unit": "witcher-hunt-hound",
   "name": "Hound of the Wild Hunt",
   "directions": [
@@ -31,7 +31,7 @@
       "ms": 90,
       "length": 8,
       "loop": true,
-      "y": 608,
+      "y": 380,
       "frame": {
         "w": 84,
         "h": 76
@@ -45,7 +45,7 @@
       "ms": 85,
       "length": 8,
       "loop": false,
-      "y": 1216,
+      "y": 760,
       "frame": {
         "w": 92,
         "h": 80
@@ -59,7 +59,7 @@
       "ms": 100,
       "length": 4,
       "loop": false,
-      "y": 1856,
+      "y": 1160,
       "frame": {
         "w": 84,
         "h": 76
@@ -67,13 +67,19 @@
       "origin": {
         "x": 42,
         "y": 60
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
     },
     "death": {
       "ms": 105,
       "length": 10,
       "loop": false,
-      "y": 2464,
+      "y": 1540,
       "frame": {
         "w": 96,
         "h": 70
@@ -86,9 +92,21 @@
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
   "size": {
     "w": 960,
-    "h": 3024
+    "h": 1890
   },
   "image": "witcher-hunt-hound.png"
 }

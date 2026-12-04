@@ -1105,3 +1105,7 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Tracks run by stepping, not turning.** The track links sit on their own bone that moves one voxel back and forth while driving: at sprite size that reads as running tracks, with no wheels to spin.
 - **New moves go on the template.** Run, charge, reload, prone and crawl were added to the trench soldier, so every WW1 soldier, the gunners and officers included, has them at once; units can still replace any of them.
 
+## Sprite Forge 3D: smaller sheets (Dec 2026)
+- **Mirroring is per unit, not global.** Flipping the west half saves about 40 percent but swaps weapon hands and the side the light comes from. That is fine for creatures, boats and vehicles, and a judgement call for soldiers, so the unit (or the export) decides.
+- **Shared frames are always on.** They cost nothing to read. They saved only about 2 percent, because few frames repeat exactly; most held poses still differ by a flicker or a puff of smoke.
+

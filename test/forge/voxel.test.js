@@ -15,7 +15,7 @@ import { renderFrame, rampsOf, DIR_NAMES } from '../../forge/voxel/core/render.j
 import { resolve, partList, partsFor, mirrorPart, mirrorShape } from '../../forge/voxel/core/parts.js';
 import { pngInBrowser } from '../../forge/voxel/core/png.js';
 import { readText, commitFiles } from '../../forge/core/github.js';
-import { dirNames } from '../../forge/voxel/core/sheet.js';
+import { dirNames, mirrorPlan } from '../../forge/voxel/core/sheet.js';
 import { prepare, renderUnit, renderOne, sheetOf, frameRect, frameOf, directionFor, frameAt, toRGBA } from '../../forge/voxel/core/unit.js';
 import { unitFrom } from '../../forge/voxel/loader.js';
 import { pngOf } from '../../tools/gen/png.mjs';
@@ -221,7 +221,9 @@ for (const id of MODELS) {
   test(`${id}: the sheet and its index agree`, async () => {
     const { u, frames } = await framesOf(id);
     const { rows, index } = sheetOf(u, frames);
-    assert.equal(index.format, 'sprite-forge-voxel-sheet/2');
+    // Format 3 when frames are shared or facings mirrored, else 2.
+    assert.equal(index.format, index.mirror || Object.values(index.anims).some((a) => a.cols) ? 'sprite-forge-voxel-sheet/3' : 'sprite-forge-voxel-sheet/2');
+    assert.equal(!!index.mirror, !!u.model.mirror);
     assert.equal(index.size.h, rows.length);
     assert.ok(rows.every((r) => r.length === index.size.w));
     assert.deepEqual(index.directions, DIR_NAMES);
@@ -231,7 +233,9 @@ for (const id of MODELS) {
         const r = frameRect(index, anim, d, i);
         assert.ok(r.x + r.w <= index.size.w && r.y + r.h <= index.size.h);
         const cut = rows.slice(r.y, r.y + r.h).map((row) => row.slice(r.x, r.x + r.w));
-        assert.deepEqual(cut, frames[anim][d][i].rows, `${anim} ${d} ${i}`);
+        // A mirrored facing is its east-half partner, drawn flipped by the game.
+        const src = r.flip ? DIR_NAMES.indexOf(index.mirror[DIR_NAMES[d]]) : d;
+        assert.deepEqual(cut, frames[anim][src][i].rows, `${anim} ${d} ${i}`);
       }
     }
   });
@@ -410,4 +414,24 @@ test('a game module: the Woodland sprite functions, isometric or from the side, 
   assert.equal(s.directions, 1); assert.ok(frameOf(s, 'idle').h > frameOf(u, 'idle').h);
   const f = renderUnit(s, { anims: ['idle'] }).idle;
   assert.equal(f.length, 1); assert.ok(f[0][0].rows.some((r) => /[^.s]/.test(r)));
+});
+
+test('smaller sheets: held poses are stored once, and the west half can be mirrored from the east', async () => {
+  const u = await unit('ww1-france-poilu'); const frames = renderUnit(u);
+  const plain = sheetOf(u, frames, { share: false }); const shared = sheetOf(u, frames);
+  assert.equal(plain.index.format, 'sprite-forge-voxel-sheet/2');
+  assert.ok(shared.index.size.w <= plain.index.size.w);
+  for (const [a, x] of Object.entries(shared.index.anims)) if (x.cols) x.cols.forEach((c, i) => assert.deepEqual(frames[a][1][x.cols.indexOf(c)].rows, frames[a][1][i].rows, `${a} ${i} shares a column with an identical frame`));
+  const m = sheetOf(u, frames, { mirror: true });
+  assert.deepEqual(m.index.rows, ['E', 'SE', 'S', 'N', 'NE']);
+  assert.deepEqual(m.index.mirror, { SW: 'SE', W: 'E', NW: 'NE' });
+  assert.equal(m.rows.length * 8, shared.rows.length * 5, 'five rows of facings instead of eight');
+  const r = frameRect(m.index, 'walk', 'W', 2); const e = frameRect(m.index, 'walk', 'E', 2);
+  assert.equal(r.flip, true); assert.equal(r.y, e.y); assert.equal(r.ox, r.w - e.ox);
+  assert.deepEqual(mirrorPlan(16).keep, [0, 1, 2, 3, 4, 12, 13, 14, 15]);
+  // The loader draws a mirrored facing flipped, its feet still at (x, y).
+  const calls = []; const ctx = { save: () => calls.push('save'), restore: () => calls.push('restore'), translate: (...a) => calls.push(['translate', ...a]), scale: (...a) => calls.push(['scale', ...a]), drawImage: (...a) => calls.push(['draw', ...a]) };
+  unitFrom(m.index, 'IMG').draw(ctx, 'walk', 'W', 2, 100, 200, 2);
+  assert.deepEqual(calls[1], ['translate', 100 + e.ox * 2, 200 - e.oy * 2]);
+  assert.deepEqual(calls[2], ['scale', -1, 1]);
 });

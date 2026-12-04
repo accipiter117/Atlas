@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: smaller sheets (Dec 2026)
+- **Mirrored facings**: a unit can store five facings and have games flip them for the other three, about 40 percent smaller. On for the monsters, beasts, boats and the tank; a tick box in Build and a choice in the game module export.
+- **Shared frames**: a frame that repeats within an animation is stored once.
+- The loader, `frameRect` and game modules read both (sheet format 3).
+
 ## Sprite Forge 3D: workshop tools, side view, vehicles and new WW1 moves (Dec 2026)
 - **Start a unit on any body**: New in the workshop makes a soldier, man-at-arms, beast, flyer, four-legged beast, sea creature, serpent, boat or vehicle from scratch.
 - **Own colours**: pick a colour per role for one unit (each shaded into five steps), or go back to its army's. A small size (three quarters) joins standard and large.

@@ -101,12 +101,12 @@ export const armyOf = (m) => m.id.split('-').slice(0, 2).join('-');
  * A game module (the Woodland sprite format) for some units: each keyed by the rest of its id
  * (witcher-hunt-hound becomes hound), at a size, isometric or seen from the side.
  */
-export async function moduleFor(list, { title, side = false, size = 'small' } = {}) {
+export async function moduleFor(list, { title, side = false, size = 'small', mirror = 'unit' } = {}) {
   const entries = [];
   for (const m of list) {
     let u = prepared({ ...m, size: size === 'unit' ? m.size : size === 'standard' ? undefined : size });
     if (side) u = sideView(u);
-    const frames = renderUnit(u); const { rows, index } = sheetOf(u, frames);
+    const frames = renderUnit(u); const { rows, index } = sheetOf(u, frames, mirror === 'unit' || side ? {} : { mirror: mirror === 'yes' });
     const png = await pngInBrowser(toRGBA(rows, u.palette));
     entries.push(moduleEntry(m.id.split('-').slice(2).join('-') || m.id, u, frames, index, png, { side }));
   }
@@ -151,17 +151,18 @@ export function openExport() {
 function moduleSection(m, out) {
   const which = h('select', { 'aria-label': 'Units in the module' }, h('option', { value: 'army' }, `Every unit in ${armyOf(m)}`), h('option', { value: 'one' }, 'This unit only'));
   const view = h('select', { 'aria-label': 'View' }, h('option', { value: 'iso' }, 'Isometric, 8 facings'), h('option', { value: 'side' }, 'Side view, facing right'));
+  const facings = h('select', { 'aria-label': 'Facings' }, h('option', { value: 'unit' }, 'As each unit is set'), h('option', { value: 'yes' }, 'Mirror the west half (smaller)'), h('option', { value: 'no' }, 'All 8 drawn'));
   const size = h('select', { 'aria-label': 'Size' }, h('option', { value: 'small' }, 'Small (Woodland soldiers)'), h('option', { value: 'standard' }, 'Standard'), h('option', { value: 'unit' }, 'Each unit\'s own size'));
   return h('section.ex', {},
     h('h4', {}, 'Game module'),
     h('p.hint', {}, 'One JavaScript file a game imports: the same functions as the 2D Forge\'s sprite modules, unit ids from the end of each unit\'s id (witcher-hunt-hound becomes hound), the sheets inside it. The side view suits a side-on map like the Woodland\'s.'),
     h('div.row.wrap', {},
-      h('label.field.inline', {}, h('span', {}, 'Units'), which), h('label.field.inline', {}, h('span', {}, 'View'), view), h('label.field.inline', {}, h('span', {}, 'Size'), size),
+      h('label.field.inline', {}, h('span', {}, 'Units'), which), h('label.field.inline', {}, h('span', {}, 'View'), view), h('label.field.inline', {}, h('span', {}, 'Size'), size), h('label.field.inline', {}, h('span', {}, 'Facings'), facings),
       h('button', { onclick: async () => {
         out.textContent = 'Drawing every frame of every unit...';
         const army = armyOf(m);
         const list = which.value === 'one' ? [m] : Object.values(W.units).filter((x) => armyOf(x) === army);
-        const text = await moduleFor(list, { title: which.value === 'one' ? m.name : army, side: view.value === 'side', size: size.value });
+        const text = await moduleFor(list, { title: which.value === 'one' ? m.name : army, side: view.value === 'side', size: size.value, mirror: facings.value });
         const name = `voxel-${which.value === 'one' ? m.id : army}${view.value === 'side' ? '-side' : ''}.js`;
         download(name, text, 'text/javascript');
         out.textContent = `${name}: ${list.length} unit${list.length === 1 ? '' : 's'}, ${Math.round(text.length / 1024)} KB.`;

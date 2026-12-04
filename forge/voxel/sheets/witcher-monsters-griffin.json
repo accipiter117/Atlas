@@ -1,5 +1,5 @@
 {
-  "format": "sprite-forge-voxel-sheet/2",
+  "format": "sprite-forge-voxel-sheet/3",
   "unit": "witcher-monsters-griffin",
   "name": "Griffin",
   "directions": [
@@ -31,7 +31,7 @@
       "ms": 90,
       "length": 8,
       "loop": true,
-      "y": 960,
+      "y": 600,
       "frame": {
         "w": 138,
         "h": 120
@@ -45,7 +45,7 @@
       "ms": 85,
       "length": 10,
       "loop": false,
-      "y": 1920,
+      "y": 1200,
       "frame": {
         "w": 150,
         "h": 125
@@ -53,13 +53,25 @@
       "origin": {
         "x": 63,
         "y": 105
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        0
+      ]
     },
     "hurt": {
       "ms": 100,
       "length": 4,
       "loop": false,
-      "y": 2920,
+      "y": 1825,
       "frame": {
         "w": 138,
         "h": 120
@@ -67,13 +79,19 @@
       "origin": {
         "x": 69,
         "y": 100
-      }
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
     },
     "death": {
       "ms": 105,
       "length": 10,
       "loop": false,
-      "y": 3880,
+      "y": 2425,
       "frame": {
         "w": 138,
         "h": 100
@@ -86,9 +104,21 @@
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
   "size": {
-    "w": 1500,
-    "h": 4680
+    "w": 1380,
+    "h": 2925
   },
   "image": "witcher-monsters-griffin.png"
 }
