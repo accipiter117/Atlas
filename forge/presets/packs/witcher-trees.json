@@ -13,6 +13,8 @@
     "U": "#d3dae0",
     "T": "#4a3624",
     "t": "#6a4c32",
+    "u": "#7d6c5a",
+    "v": "#9c8c78",
     "b": "#e6e2d6",
     "c": "#2a2620",
     "D": "#3e342c",
@@ -94,7 +96,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 8,
+          "y": 10,
           "rows": [
             "......KK......",
             ".....KtTK.....",
@@ -114,7 +116,7 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 2,
           "rows": [
             ".......K.K....",
             "...KKKKAKAKK..",
@@ -138,7 +140,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 7,
+          "y": 9,
           "rows": [
             ".....KK.....",
             "....KtTK....",
@@ -158,8 +160,9 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 1,
           "rows": [
+            "....KKK.....",
             "...KAAAKK...",
             "..KKAAAAaKK.",
             ".KAAAAAaaaaK",
@@ -181,7 +184,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 14,
+          "y": 16,
           "rows": [
             "..........KKK.........",
             ".........KtTTK........",
@@ -204,7 +207,7 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 2,
+          "y": 4,
           "rows": [
             "...........K..........",
             ".......KKKKAKKKK......",
@@ -232,12 +235,10 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 4,
+          "y": 6,
           "rows": [
             ".....K....",
             "....KbK...",
-            "....KcK...",
-            "....KbK...",
             "....KbK...",
             "....KcK...",
             "....KbK...",
@@ -246,6 +247,8 @@
             "....KbK...",
             "....KbK...",
             "....KcK...",
+            "....KbK...",
+            "....KbK...",
             ".....K...."
           ]
         }
@@ -256,8 +259,9 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 1,
           "rows": [
+            ".....K....",
             "....KAK...",
             "...KAAaK..",
             "..KAAaaaK.",
@@ -277,7 +281,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 6,
+          "y": 8,
           "rows": [
             ".......KK......",
             "......KTTK.....",
@@ -298,7 +302,7 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 2,
           "rows": [
             "....KKKKKKK....",
             "...KRRRRRrrK...",
@@ -322,7 +326,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 8,
+          "y": 10,
           "rows": [
             "......KK......",
             ".....KtTK.....",
@@ -342,7 +346,7 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 2,
           "rows": [
             ".......K.K....",
             "...KKKKCKCKK..",
@@ -366,7 +370,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 7,
+          "y": 9,
           "rows": [
             ".....KK.....",
             "....KtTK....",
@@ -386,8 +390,9 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 1,
           "rows": [
+            "....KKK.....",
             "...KCCCKK...",
             "..KKCCCCeKK.",
             ".KCCCCCeeeeK",
@@ -409,7 +414,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 14,
+          "y": 16,
           "rows": [
             "..........KKK.........",
             ".........KtTTK........",
@@ -432,7 +437,7 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 2,
+          "y": 4,
           "rows": [
             "...........K..........",
             ".......KKKKCKKKK......",
@@ -460,12 +465,10 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 4,
+          "y": 6,
           "rows": [
             ".....K....",
             "....KbK...",
-            "....KcK...",
-            "....KbK...",
             "....KbK...",
             "....KcK...",
             "....KbK...",
@@ -474,6 +477,8 @@
             "....KbK...",
             "....KbK...",
             "....KcK...",
+            "....KbK...",
+            "....KbK...",
             ".....K...."
           ]
         }
@@ -484,8 +489,9 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 1,
           "rows": [
+            ".....K....",
             "....KCK...",
             "...KCCeK..",
             "..KCCeeeK.",
@@ -505,7 +511,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 6,
+          "y": 8,
           "rows": [
             ".......KK......",
             "......KTTK.....",
@@ -526,7 +532,7 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 2,
           "rows": [
             "....KKKKKKK....",
             "...KRRRRRrrK...",
@@ -550,7 +556,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 8,
+          "y": 10,
           "rows": [
             "......KK......",
             ".....KtTK.....",
@@ -570,7 +576,7 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 2,
           "rows": [
             ".......K.K....",
             "...KKKKFKFKK..",
@@ -594,7 +600,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 7,
+          "y": 9,
           "rows": [
             ".....KK.....",
             "....KtTK....",
@@ -614,8 +620,9 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 1,
           "rows": [
+            "....KKK.....",
             "...KFFFKK...",
             "..KKFFFFfKK.",
             ".KFFFFFffffK",
@@ -637,7 +644,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 14,
+          "y": 16,
           "rows": [
             "..........KKK.........",
             ".........KtTTK........",
@@ -660,7 +667,7 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 2,
+          "y": 4,
           "rows": [
             "...........K..........",
             ".......KKKKFKKKK......",
@@ -688,12 +695,10 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 4,
+          "y": 6,
           "rows": [
             ".....K....",
             "....KbK...",
-            "....KcK...",
-            "....KbK...",
             "....KbK...",
             "....KcK...",
             "....KbK...",
@@ -702,6 +707,8 @@
             "....KbK...",
             "....KbK...",
             "....KcK...",
+            "....KbK...",
+            "....KbK...",
             ".....K...."
           ]
         }
@@ -712,8 +719,9 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 1,
           "rows": [
+            ".....K....",
             "....KQK...",
             "...KQQqK..",
             "..KQQqqqK.",
@@ -733,7 +741,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 6,
+          "y": 8,
           "rows": [
             ".......KK......",
             "......KTTK.....",
@@ -754,7 +762,7 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 2,
           "rows": [
             "....KKKKKKK....",
             "...KLLLLLllK...",
@@ -778,17 +786,13 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 0,
+          "y": 6,
           "rows": [
-            "......K..K....",
-            "....KKtKKWK...",
-            "...KtKtKKtWK..",
-            "...KtKtKKttK..",
-            "....KttKttK...",
-            ".....KtKtK....",
-            "......KtK.....",
+            ".......K......",
             "......KTK.....",
-            "......KTK.....",
+            ".....KTTTK....",
+            "....KTTTTTK...",
+            ".....KTTTK....",
             ".....KtTK.....",
             ".....KtTK.....",
             ".....KtTK.....",
@@ -801,21 +805,40 @@
         }
       }
     },
+    "broad-0-winter-tail": {
+      "name": "Broadleaf (winter): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "........W.....",
+            ".....uW.u.....",
+            "...W.Wuu......",
+            "..uuuuuvvuu.u.",
+            "..WvuW.t.uvuu.",
+            "WWuu.t.t.Wuvu.",
+            "uuuvtt.t.tWuvu",
+            ".Wuttt.t.tt.uv",
+            ".uv.t....t..v.",
+            "..........tt.."
+          ]
+        }
+      }
+    },
     "broad-1-winter-back": {
       "name": "Round broadleaf (winter): back",
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 0,
+          "y": 4,
           "rows": [
-            "...KKWKtKK..",
-            "..KWKtKtKtK.",
-            "..KtKtKtttK.",
-            "...KttKtKK..",
-            "....KtKtK...",
-            ".....KtK....",
-            ".....KTK....",
-            ".....KTK....",
+            ".....KK.....",
+            "....KWWK....",
+            "....KTTWK...",
+            "...KWTTTK...",
+            "...KTTTTK...",
+            "....KTTTK...",
             "....KtTK....",
             "....KtTK....",
             "....KtTK....",
@@ -828,26 +851,40 @@
         }
       }
     },
+    "broad-1-winter-tail": {
+      "name": "Round broadleaf (winter): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "....W.W.....",
+            "...Wu.uW.W..",
+            "..uuuuvuvuu.",
+            "uW.vu.uuuW..",
+            ".uuut.ttWvuW",
+            ".uvtWtttttuu",
+            "..utttttttu.",
+            ".vv.t...t.u."
+          ]
+        }
+      }
+    },
     "old-winter-back": {
       "name": "Ancient tree (winter): back",
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 2,
+          "y": 9,
           "rows": [
-            "........K.K..KK.......",
-            ".......KWKtKKWWK......",
-            "......KKtKtKKttK.K....",
-            ".....KWKttK.KttKKtK...",
-            "....KWtKKtK.KtK.KtK...",
-            "....KtttKtK.KtKKttK...",
-            ".....KKtttK.KtttttK...",
-            ".......KKKTKKTKKKK....",
-            ".........KTKTK........",
-            "..........KTTK........",
-            "..........KTK.........",
-            "..........KTK.........",
-            "..........KTK.........",
+            "...........K..........",
+            ".........KKWKK........",
+            "........KTKTKWK.......",
+            ".......KKTWTKTKK......",
+            "......KTKKTTKTKTK.....",
+            ".......KTKTTTKTK......",
+            "........KTTTTTK.......",
+            ".........KTTTK........",
             ".........KtTTK........",
             ".........KtTTK........",
             ".........KtTTK........",
@@ -856,9 +893,31 @@
             ".........KtTTK........",
             ".........KtTTK........",
             ".........KtTTK........",
-            ".........KtTTK........",
-            "........KttTTTK.......",
-            ".........KKKKK........"
+            ".........KtTTWK.......",
+            ".........KtTTTK.......",
+            "..........KKKK........"
+          ]
+        }
+      }
+    },
+    "old-winter-tail": {
+      "name": "Ancient tree (winter): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 3,
+          "rows": [
+            ".......W...W..........",
+            ".......u..WuW..u......",
+            "......uu.uuuu..u.u....",
+            "....u..vvvu...uuvu....",
+            "...WuvvtW.t....u.u....",
+            "..uvu...tWt...t...uuuW",
+            "..uu....ttt.t.t....vuu",
+            "..uut...tttW.tt...t...",
+            "..u..ttW.t.t.t..tt..uv",
+            "......tt........t.....",
+            ".......t.......t......"
           ]
         }
       }
@@ -868,14 +927,12 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 2,
+          "y": 4,
           "rows": [
-            ".....K.K..",
-            "...KKWKbK.",
-            "..KbKKbK..",
-            "...KbbKbK.",
-            "..KbKcbK..",
-            "...KbbK...",
+            "....WW....",
+            "....ccc...",
+            "....ccc...",
+            "....KcK...",
             "....KbK...",
             "....KcK...",
             "....KbK...",
@@ -884,7 +941,27 @@
             "....KbK...",
             "....KbK...",
             "....KcK...",
+            "....KbK...",
+            "....KbK...",
             ".....K...."
+          ]
+        }
+      }
+    },
+    "birch-winter-tail": {
+      "name": "Birch (winter): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 0,
+          "rows": [
+            "......u...",
+            ".W.uuu..u.",
+            ".uWvvuvu..",
+            ".uuvucuvv.",
+            "..uucccvvu",
+            ".uucccccuu",
+            "..uc...cu."
           ]
         }
       }
@@ -894,15 +971,12 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 3,
+          "y": 8,
           "rows": [
-            ".......W.......",
-            "..d.d.d.d.d.d..",
-            "..d.d.d.d.d.d..",
-            "..d.d.dKd.d.d..",
-            "..d.d.dTdKd.d..",
-            "..d.d.KTdKd....",
-            "..d...KTdK.....",
+            ".......KK......",
+            "......KTTK.....",
+            "......KTTK.....",
+            "......KTTK.....",
             "......KTTK.....",
             "......KTTK.....",
             "......KTTK.....",
@@ -913,12 +987,33 @@
         }
       }
     },
+    "willow-winter-tail": {
+      "name": "Swamp willow (winter): tail",
+      "slot": "sway",
+      "layers": {
+        "tail": {
+          "y": 4,
+          "rows": [
+            "......W........",
+            "...W..TTTW.....",
+            "...TTTu.uTTT...",
+            "..T.u.v.v.u.T..",
+            "..u.v.u.u.v.u..",
+            "..v.u.v.v.u.v..",
+            "..u.v...u.v.u..",
+            "..v.u...v.u.v..",
+            "..u............",
+            "..v............"
+          ]
+        }
+      }
+    },
     "broad-0-autumn-rust-back": {
       "name": "Broadleaf (autumn, rust): back",
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 8,
+          "y": 10,
           "rows": [
             "......KK......",
             ".....KtTK.....",
@@ -938,7 +1033,7 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 2,
           "rows": [
             ".......K......",
             "....KKKHKKKK..",
@@ -962,7 +1057,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 7,
+          "y": 9,
           "rows": [
             ".....KK.....",
             "....KtTK....",
@@ -982,8 +1077,9 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 1,
           "rows": [
+            "......K.....",
             "...KKKHKKK..",
             "..KHHHHHhhK.",
             ".KHHHHHhhhhK",
@@ -1005,7 +1101,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 8,
+          "y": 10,
           "rows": [
             "......KK......",
             ".....KtTK.....",
@@ -1025,7 +1121,7 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 2,
           "rows": [
             ".......K......",
             "....KKKLKKKK..",
@@ -1049,7 +1145,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 7,
+          "y": 9,
           "rows": [
             ".....KK.....",
             "....KtTK....",
@@ -1069,8 +1165,9 @@
       "slot": "sway",
       "layers": {
         "tail": {
-          "y": 0,
+          "y": 1,
           "rows": [
+            "......K.....",
             "...KKKLKKK..",
             "..KLLLLLllK.",
             ".KLLLLLllllK",
@@ -1180,7 +1277,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 3,
+          "y": 5,
           "rows": [
             ".....KK.KK......",
             "....KdDKDDK.....",
@@ -1294,7 +1391,7 @@
       "slot": "rear",
       "layers": {
         "back": {
-          "y": 2,
+          "y": 4,
           "rows": [
             ".....K..KK......",
             "....KWKKWWK.....",
@@ -1325,7 +1422,7 @@
         "broad-0-spring-tail"
       ],
       "settings": {
-        "grid": {"w":14,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":14,"h":19,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1338,7 +1435,7 @@
         "broad-1-spring-tail"
       ],
       "settings": {
-        "grid": {"w":12,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":12,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1351,7 +1448,7 @@
         "old-spring-tail"
       ],
       "settings": {
-        "grid": {"w":22,"h":26,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":22,"h":28,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1364,7 +1461,7 @@
         "birch-spring-tail"
       ],
       "settings": {
-        "grid": {"w":10,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":10,"h":19,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1377,7 +1474,7 @@
         "willow-spring-tail"
       ],
       "settings": {
-        "grid": {"w":15,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":15,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1390,7 +1487,7 @@
         "broad-0-summer-tail"
       ],
       "settings": {
-        "grid": {"w":14,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":14,"h":19,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1403,7 +1500,7 @@
         "broad-1-summer-tail"
       ],
       "settings": {
-        "grid": {"w":12,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":12,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1416,7 +1513,7 @@
         "old-summer-tail"
       ],
       "settings": {
-        "grid": {"w":22,"h":26,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":22,"h":28,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1429,7 +1526,7 @@
         "birch-summer-tail"
       ],
       "settings": {
-        "grid": {"w":10,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":10,"h":19,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1442,7 +1539,7 @@
         "willow-summer-tail"
       ],
       "settings": {
-        "grid": {"w":15,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":15,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1455,7 +1552,7 @@
         "broad-0-autumn-tail"
       ],
       "settings": {
-        "grid": {"w":14,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":14,"h":19,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1468,7 +1565,7 @@
         "broad-1-autumn-tail"
       ],
       "settings": {
-        "grid": {"w":12,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":12,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1481,7 +1578,7 @@
         "old-autumn-tail"
       ],
       "settings": {
-        "grid": {"w":22,"h":26,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":22,"h":28,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1494,7 +1591,7 @@
         "birch-autumn-tail"
       ],
       "settings": {
-        "grid": {"w":10,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":10,"h":19,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1507,7 +1604,7 @@
         "willow-autumn-tail"
       ],
       "settings": {
-        "grid": {"w":15,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":15,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1516,10 +1613,11 @@
     "broad-0-winter": {
       "name": "Broadleaf (winter)",
       "parts": [
-        "broad-0-winter-back"
+        "broad-0-winter-back",
+        "broad-0-winter-tail"
       ],
       "settings": {
-        "grid": {"w":14,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":14,"h":19,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1528,10 +1626,11 @@
     "broad-1-winter": {
       "name": "Round broadleaf (winter)",
       "parts": [
-        "broad-1-winter-back"
+        "broad-1-winter-back",
+        "broad-1-winter-tail"
       ],
       "settings": {
-        "grid": {"w":12,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":12,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1540,10 +1639,11 @@
     "old-winter": {
       "name": "Ancient tree (winter)",
       "parts": [
-        "old-winter-back"
+        "old-winter-back",
+        "old-winter-tail"
       ],
       "settings": {
-        "grid": {"w":22,"h":26,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":22,"h":28,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1552,10 +1652,11 @@
     "birch-winter": {
       "name": "Birch (winter)",
       "parts": [
-        "birch-winter-back"
+        "birch-winter-back",
+        "birch-winter-tail"
       ],
       "settings": {
-        "grid": {"w":10,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":10,"h":19,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1564,10 +1665,11 @@
     "willow-winter": {
       "name": "Swamp willow (winter)",
       "parts": [
-        "willow-winter-back"
+        "willow-winter-back",
+        "willow-winter-tail"
       ],
       "settings": {
-        "grid": {"w":15,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":15,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1580,7 +1682,7 @@
         "broad-0-autumn-rust-tail"
       ],
       "settings": {
-        "grid": {"w":14,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":14,"h":19,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1593,7 +1695,7 @@
         "broad-1-autumn-rust-tail"
       ],
       "settings": {
-        "grid": {"w":12,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":12,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1606,7 +1708,7 @@
         "broad-0-autumn-late-tail"
       ],
       "settings": {
-        "grid": {"w":14,"h":17,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":14,"h":19,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1619,7 +1721,7 @@
         "broad-1-autumn-late-tail"
       ],
       "settings": {
-        "grid": {"w":12,"h":16,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":12,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1657,7 +1759,7 @@
         "dead-green-back"
       ],
       "settings": {
-        "grid": {"w":16,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":16,"h":20,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}
@@ -1695,7 +1797,7 @@
         "dead-snow-back"
       ],
       "settings": {
-        "grid": {"w":16,"h":18,"ox":2,"oy":10,"right":2,"bottom":0},
+        "grid": {"w":16,"h":20,"ox":2,"oy":10,"right":2,"bottom":0},
         "ear": {"maxRow":-1,"minX":99},
         "anims": {"idle":"still","walk":"hold","attack":"nudge","hurt":"knock"},
         "map": {}

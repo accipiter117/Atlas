@@ -59,6 +59,7 @@ class Grid {
     }
     this.set(cx, baseY - h, 'K');
   }
+  line(x0, y0, x1, y1, ch) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); for (let i = 0; i <= n; i++) this.set(x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n, ch); }
   disc(cx, cy, rx, ry, ch) { for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) this.set(x, y, ch); }
   // An ink edge round everything drawn so far (outside cells next to a drawn one).
   outline(ch = 'K', skip = 's') {
@@ -452,6 +453,7 @@ function buildMountains() {
 const TP = {
   K: '#1d1c15', s: 'rgba(14,10,6,0.32)', W: '#eef2f5', U: '#d3dae0',
   T: '#4a3624', t: '#6a4c32', // bark
+  u: '#7d6c5a', v: '#9c8c78', // bare twigs
   b: '#e6e2d6', c: '#2a2620', // birch bark and its marks
   D: '#3e342c', d: '#55483c', // dead wood
   // canopy: light, mid, dark per season
@@ -472,22 +474,37 @@ function blob(g, cx, cy, rx, ry, pal, seed, bumps = 7) {
   for (let k = 0; k < bumps; k++) { const a = r() * Math.PI * 2; g.disc(cx + Math.cos(a) * rx * 0.7, cy + Math.sin(a) * ry * 0.7, rx * 0.45, ry * 0.45, pal[1]); }
   g.map((ch, x, y) => (ch === pal[1] ? ((x - cx) / rx + (y - cy) / ry < -0.55 ? pal[0] : (x - cx) / rx + (y - cy) / ry > 0.45 ? pal[2] : pal[1]) : ch));
 }
+// A tree in winter: a trunk, limbs forking out to where the crown would be, and a fringe of
+// fine twigs round its outline, so it still reads as a round tree. The outer limbs and twigs
+// sit in the sway layer, so the bare crown still moves in the wind; snow lies along the tops.
+function bareCrown(trunk, crown, cx, top, rx, ry, seed, bark = ['T', 't'], twig = ['u', 'v'], cy = top - ry + 1) {
+  const r = rng(seed);
+  const angles = [-155, -122, -90, -58, -25];
+  for (const deg of angles) {
+    const a = (deg + (r() - 0.5) * 14) * Math.PI / 180;
+    const ex = cx + Math.cos(a) * rx * (0.85 + r() * 0.15); const ey = cy + Math.sin(a) * ry * (0.85 + r() * 0.15);
+    const mx = cx + (ex - cx) * 0.55; const my = top + (ey - top) * 0.55;
+    trunk.line(cx, top, mx, my, bark[0]); crown.line(mx, my, ex, ey, bark[1]);
+    for (const da of [-0.55, 0.5]) { const b = a + da + (r() - 0.5) * 0.3; const len = 1.5 + r() * 2; crown.line(ex, ey, ex + Math.cos(b) * len, ey + Math.sin(b) * len, twig[0]); }
+    if (r() < 0.8) { const b = a + (r() < 0.5 ? -0.9 : 0.9); crown.line(mx, my, mx + Math.cos(b) * 2.5, my + Math.sin(b) * 2.5, bark[1]); }
+  }
+  for (let k = 0; k < 64; k++) { // the twig fringe round the upper outline
+    const a = Math.PI * (1.02 + r() * 0.96); const f = 0.88 + r() * 0.18;
+    const x = Math.round(cx + Math.cos(a) * rx * f); const y = Math.round(cy + Math.sin(a) * ry * f);
+    if (r() < 0.7) crown.set(x, y, r() < 0.5 ? twig[0] : twig[1]);
+  }
+  return (snowy) => { if (!snowy) return; for (const g of [trunk, crown]) { const add = []; for (let y = 1; y < g.h; y++) for (let x = 0; x < g.w; x++) if (g.c[y][x] !== '.' && g.c[y - 1][x] === '.' && r() < 0.35) add.push([x, y - 1]); for (const [x, y] of add) g.set(x, y, 'W'); } };
+}
 function broadleaf(w, h, season, seed, big, palKey) {
   const trunk = new Grid(w, h); const crown = new Grid(w, h); const base = h - 2; const cx = Math.floor(w / 2);
   const tw = big ? 3 : 2; const th = big ? 9 : 6;
   for (let y = base - th; y <= base; y++) for (let i = 0; i < tw; i++) trunk.set(cx - Math.floor(tw / 2) + i, y, i === 0 ? 't' : 'T');
   if (big) { trunk.set(cx - 2, base, 't'); trunk.set(cx + 2, base, 'T'); }
-  if (season === 'winter') { // bare branches forking up and out, a little snow along them
-    const r = rng(seed);
-    const fork = (x, y, ang, len, depth) => {
-      let px = x; let py = y;
-      for (let k = 0; k < len; k++) { px += Math.cos(ang) * 0.9; py += Math.sin(ang) * 0.9; trunk.set(px, py, depth > 1 ? 'T' : 't'); }
-      if (depth > 0) { fork(px, py, ang - 0.45 - r() * 0.2, len * 0.7, depth - 1); fork(px, py, ang + 0.45 + r() * 0.2, len * 0.7, depth - 1); }
-      else trunk.set(px, py - 1, r() < 0.6 ? 'W' : 't');
-    };
-    fork(cx, base - th + 1, -Math.PI / 2, big ? 5 : 3.5, big ? 3 : 2);
-    trunk.outline();
-    return { back: trunk };
+  if (season === 'winter') {
+    const snow = bareCrown(trunk, crown, cx, base - th, (w - 3) / 2, big ? 7 : 5, seed, ['T', 't'], ['u', 'v'], base - th - (big ? 5 : 3));
+    snow(true);
+    for (let y = base - th; y <= base; y++) trunk.set(cx - Math.floor(tw / 2) - 1, y, 'K'); trunk.outline();
+    return { back: trunk, tail: crown };
   }
   trunk.outline();
   const pal = CANOPY[palKey || season];
@@ -512,7 +529,7 @@ function conifer(w, h, snowy, tall) {
 function birch(w, h, season, seed) {
   const trunk = new Grid(w, h); const crown = new Grid(w, h); const base = h - 2; const cx = Math.floor(w / 2);
   for (let y = base - 10; y <= base; y++) trunk.set(cx, y, y % 3 === 0 ? 'c' : 'b');
-  if (season === 'winter') { for (let k = 0; k < 4; k++) { trunk.set(cx + (k % 2 ? 1 : -1), base - 8 - k, 'b'); trunk.set(cx + (k % 2 ? 2 : -2), base - 9 - k, 'b'); } trunk.set(cx, base - 12, 'W'); trunk.outline(); return { back: trunk }; }
+  if (season === 'winter') { trunk.outline(); const snow = bareCrown(trunk, crown, cx, base - 10, (w - 3) / 2, 4, seed, ['c', 'c'], ['u', 'v'], base - 11); snow(true); return { back: trunk, tail: crown }; }
   trunk.outline();
   blob(crown, cx, base - 11, (w - 4) / 2, 4, season === 'summer' ? ['C', 'e', 'g'] : season === 'spring' ? ['A', 'a', 'B'] : ['Q', 'q', 'f'], seed, 5);
   crown.outline();
@@ -530,7 +547,7 @@ function willow(w, h, season, seed) {
   const trunk = new Grid(w, h); const crown = new Grid(w, h); const base = h - 2; const cx = Math.floor(w / 2);
   for (let y = base - 7; y <= base; y++) { trunk.set(cx, y, 'T'); trunk.set(cx + 1, y, 'T'); }
   trunk.outline();
-  if (season === 'winter') { for (let x = 2; x < w - 2; x += 2) { trunk.set(x, base - 10, 'd'); for (let k = 0; k < 3 + (x % 3); k++) trunk.set(x, base - 9 + k, 'd'); } trunk.set(cx, base - 11, 'W'); return { back: trunk }; }
+  if (season === 'winter') { for (let x = 2; x < w - 2; x++) crown.set(x, base - 11 + Math.round(Math.abs(x - cx) * 0.3), 'T'); for (let x = 2; x < w - 2; x += 2) for (let k = 1; k < 5 + (x % 3); k++) crown.set(x, base - 11 + Math.round(Math.abs(x - cx) * 0.3) + k, k % 2 ? 'u' : 'v'); for (let x = 3; x < w - 3; x += 3) crown.set(x, base - 12 + Math.round(Math.abs(x - cx) * 0.3), 'W'); return { back: trunk, tail: crown }; }
   const pal = season === 'autumn' ? ['L', 'l', 'M'] : ['R', 'r', 'B'];
   blob(crown, cx, base - 10, (w - 3) / 2, 3.5, pal, seed, 5);
   for (let x = 2; x < w - 2; x += 2) for (let k = 0; k < 4 + (x % 3); k++) crown.set(x, base - 8 + k, k % 2 ? pal[1] : pal[2]);
@@ -542,18 +559,18 @@ function buildTrees() {
   stillTimelines(pack);
   const seasons = ['spring', 'summer', 'autumn', 'winter'];
   for (const sn of seasons) {
-    piece(pack, `broad-0-${sn}`, `Broadleaf (${sn})`, 14, 17, broadleaf(14, 17, sn, 11));
-    piece(pack, `broad-1-${sn}`, `Round broadleaf (${sn})`, 12, 16, broadleaf(12, 16, sn, 12));
-    piece(pack, `old-${sn}`, `Ancient tree (${sn})`, 22, 26, broadleaf(22, 26, sn, 13, true));
-    piece(pack, `birch-${sn}`, `Birch (${sn})`, 10, 17, birch(10, 17, sn, 14));
-    piece(pack, `willow-${sn}`, `Swamp willow (${sn})`, 15, 16, willow(15, 16, sn, 15));
+    piece(pack, `broad-0-${sn}`, `Broadleaf (${sn})`, 14, 19, broadleaf(14, 19, sn, 11));
+    piece(pack, `broad-1-${sn}`, `Round broadleaf (${sn})`, 12, 18, broadleaf(12, 18, sn, 12));
+    piece(pack, `old-${sn}`, `Ancient tree (${sn})`, 22, 28, broadleaf(22, 28, sn, 13, true));
+    piece(pack, `birch-${sn}`, `Birch (${sn})`, 10, 19, birch(10, 19, sn, 14));
+    piece(pack, `willow-${sn}`, `Swamp willow (${sn})`, 15, 18, willow(15, 18, sn, 15));
   }
-  for (const k of ['rust', 'late']) { piece(pack, `broad-0-autumn-${k}`, `Broadleaf (autumn, ${k})`, 14, 17, broadleaf(14, 17, 'autumn', 21, false, k)); piece(pack, `broad-1-autumn-${k}`, `Round broadleaf (autumn, ${k})`, 12, 16, broadleaf(12, 16, 'autumn', 22, false, k)); }
+  for (const k of ['rust', 'late']) { piece(pack, `broad-0-autumn-${k}`, `Broadleaf (autumn, ${k})`, 14, 19, broadleaf(14, 19, 'autumn', 21, false, k)); piece(pack, `broad-1-autumn-${k}`, `Round broadleaf (autumn, ${k})`, 12, 18, broadleaf(12, 18, 'autumn', 22, false, k)); }
   for (const snowy of [false, true]) {
     const s = snowy ? 'snow' : 'green';
     piece(pack, `pine-0-${s}`, `Conifer (${s})`, 11, 19, conifer(11, 19, snowy, false));
     piece(pack, `pine-1-${s}`, `Tall conifer (${s})`, 11, 24, conifer(11, 24, snowy, true));
-    piece(pack, `dead-${s}`, `Dead tree (${s})`, 16, 18, deadTree(16, 18, snowy, 31));
+    piece(pack, `dead-${s}`, `Dead tree (${s})`, 16, 20, deadTree(16, 20, snowy, 31));
   }
   return pack;
 }

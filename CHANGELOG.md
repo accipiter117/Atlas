@@ -1,5 +1,10 @@
 # Changelog
 
+## Forge scenery: clearer winter trees (Dec 2026)
+- Bare broadleaf trees in winter now have a proper crown of limbs and fine twigs with snow on the branches, so they read as trees rather than brown smudges. Part of the crown sits on the sway layer, so they still move in the wind.
+- Winter birch has dark limbs on its pale trunk, and the winter willow keeps swaying strands.
+- Tree pieces have taller grids so the crowns are no longer clipped at the top.
+
 ## Sprite Forge: map scenery (buildings, mountains and trees)
 
 What you can try (Packs):
