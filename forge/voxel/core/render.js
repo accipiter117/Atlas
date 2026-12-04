@@ -54,7 +54,7 @@ function shade(ch, ramps, b, lift = 0) {
  * Returns { w, h, rows: [string], clipped }.
  */
 export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
-  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null } = opts;
+  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null, water = false } = opts;
   // stretch [sx, sy, sz]: a whole body made broader, deeper or shorter (dwarves, giants) after posing.
   const st = stretch ? (P) => [P[0] * stretch[0], P[1] * stretch[1], P[2] * stretch[2]] : (P) => P;
   const fx = pose.fx || [];
@@ -65,8 +65,15 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   const total = {}; for (const [id, m] of Object.entries(bones)) total[id] = mul(heading, m);
   const px = (P) => [(frame.ox + P[0] * scale) * S, (frame.oy - (P[2] * COS + P[1] * SIN) * scale) * S];
   let clipped = 0;
+  // In water (sea monsters, boats) the surface is z = 0: voxels below it are hidden, and the
+  // voxels that cross it leave foam where they break the surface.
+  const foam = [];
   for (const v of compiled.voxels) {
     const m = total[v.bone];
+    if (water) {
+      const c = st(apply(m, [v.x + 0.5, v.y + 0.5, v.z + 0.5]));
+      if (c[2] < 0) { if (c[2] > -1.2) foam.push(c); continue; }
+    }
     for (const fi of v.faces) {
       const f = FACES[fi];
       const n = turn(m, f.n);
@@ -119,6 +126,13 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
       if (ex * ex + ey * ey <= 1 && result[y * w + x] === '.') result[y * w + x] = 's';
     }
   }
+  // Foam round the waterline: a ring of white and pale blue where the body breaks the surface.
+  if (water) {
+    for (const c of foam) {
+      const [sx, sy] = px([c[0], c[1], 0]); const fx0 = sx / S; const fy0 = sy / S;
+      for (const [dx, dy, ch] of FOAM) { const x = Math.floor(fx0 + dx); const y = Math.floor(fy0 + dy); if (x >= 0 && y >= 0 && x < w && y < h && (result[y * w + x] === '.' || result[y * w + x] === 's')) result[y * w + x] = ch; }
+    }
+  }
   // Effects from anchor points, drawn over the figure unless the body is nearer.
   const where = (name, ground = false) => {
     const a = anchors[name]; if (!a || !total[a.bone]) return null;
@@ -151,6 +165,18 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
       const m = where(name === 'fire' ? 'flame' : 'frost') || where('tip'); if (!m) continue;
       const pts = name === 'fire' ? FIRE[k % FIRE.length] : FROST[k % FROST.length];
       for (const [dx, dy, ch] of pts) put(m.x + dx, m.y + dy, ch, m.near + 2);
+    } else if (name === 'wave') {
+      // Ripples spreading on the water round the 'ripple' anchor (or the feet): rings growing with k.
+      const m = where('ripple', true) || { x: frame.ox, y: frame.oy };
+      const rx = (6 + k * 3) * scale; const ry = rx * 0.42;
+      for (let y = Math.floor(m.y - ry - 1); y <= m.y + ry + 1; y++) for (let x = Math.floor(m.x - rx - 1); x <= m.x + rx + 1; x++) {
+        const e = ((x + 0.5 - m.x) / rx) ** 2 + ((y + 0.5 - m.y) / ry) ** 2;
+        if (e > 0.8 && e <= 1.15 && (x + y + k) % 3 !== 0) put(x, y, k < 2 ? 'w' : 'x', -Infinity);
+      }
+    } else if (name === 'splash') {
+      // Water thrown up at the 'splash' anchor (on the surface): droplets rising, then falling, with k.
+      const m = where('splash', true) || { x: frame.ox, y: frame.oy, near: Infinity };
+      for (const [dx, dy, ch] of SPLASH[k % SPLASH.length]) put(m.x + dx * scale, m.y + dy * scale, ch, Infinity);
     } else if (name === 'dust') {
       const m = where('dust', true); if (!m) continue;
       for (const side of [-1, 1]) {
@@ -174,6 +200,15 @@ const FROST = [
   [[0, 0, 'W'], [1, 0, 'i'], [-1, 0, 'i'], [0, -1, 'i'], [0, 1, 'h'], [2, -2, 'W'], [-2, -1, 'h']],
   [[0, 0, 'i'], [1, -1, 'W'], [-1, 1, 'h'], [0, -2, 'i'], [-2, -2, 'W'], [2, 0, 'h']],
   [[0, 0, 'W'], [-1, 0, 'i'], [1, 0, 'h'], [0, -1, 'W'], [1, -2, 'i'], [-1, -3, 'W']],
+];
+
+// Foam round a body breaking the water: [dx, dy, letter] round each point on the waterline.
+const FOAM = [[0, 0, 'W'], [1, 0, 'W'], [-1, 0, 'x'], [0, 1, 'x'], [2, 0, 'x'], [-2, 1, 'w'], [1, 1, 'w']];
+// Splashes, three moments: rising spray, the top, falling drops.
+const SPLASH = [
+  [[0, 0, 'W'], [-2, 0, 'x'], [2, 0, 'x'], [-1, -1, 'W'], [1, -1, 'W'], [0, -2, 'x'], [-3, -2, 'w'], [3, -2, 'w'], [-4, 0, 'W'], [4, 0, 'W']],
+  [[-1, -2, 'W'], [1, -3, 'W'], [-3, -4, 'x'], [3, -4, 'x'], [0, -5, 'w'], [-5, -2, 'W'], [5, -2, 'W'], [-2, 0, 'x'], [2, 0, 'x'], [-6, 0, 'w'], [6, 0, 'w']],
+  [[-4, -2, 'x'], [4, -2, 'x'], [-6, 0, 'W'], [6, 0, 'W'], [-2, -1, 'w'], [2, -1, 'w'], [0, 0, 'x'], [-7, 1, 'w'], [7, 1, 'w']],
 ];
 
 // The muzzle flash, in pixels round the muzzle: a white core, yellow round it, orange tips.

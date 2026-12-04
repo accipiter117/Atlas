@@ -1,0 +1,23 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-monsters-nekker",
+ "name": "Nekker",
+ "template": "beast",
+ "pack": "witcher-monsters",
+ "text": "A small, pack-hunting burrower: hunched and brown-grey, with a big head, a wide toothy mouth and long clawed arms.",
+ "parts": {
+  "legs": "hind-legs",
+  "body": "hunched",
+  "head": "nekker",
+  "arms": "claws",
+  "extra": "none"
+ },
+ "colours": {
+  "skin": "#7d6a4c",
+  "metal": "#e8e2cc",
+  "leather": "#5a4632"
+ },
+ "size": "small"
+}

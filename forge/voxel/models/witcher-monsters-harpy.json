@@ -1,0 +1,24 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-monsters-harpy",
+ "name": "Harpy",
+ "template": "flyer",
+ "pack": "witcher-monsters",
+ "text": "A carrion hybrid of woman and bird of prey: a gaunt face under wild dark hair, ragged brown wings and long talons. Hunts in flocks and steals shiny things.",
+ "parts": {
+  "legs": "talons",
+  "body": "harpy",
+  "wings": "feathered",
+  "head": "harpy"
+ },
+ "colours": {
+  "skin": "#d2c2ae",
+  "clothA": "#5e4432",
+  "clothB": "#a98c6a",
+  "metal": "#ece4cc",
+  "leather": "#2c2220",
+  "accent": "#a08c52"
+ }
+}

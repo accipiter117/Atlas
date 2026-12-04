@@ -78,6 +78,8 @@ The renderer lights every face from the top left by stepping up or down its colo
 - `frame` is the box every frame is drawn in; `ox, oy` is the ground point under the feet. `frames` gives an animation a bigger box of its own (a man lying full length needs more room than a man standing).
 - `directions` is 8 (E, SE, S, SW, W, NW, N, NE) or 16. Models may override it.
 - Bones are listed parents first. Each turns about its `joint`.
+- `shadow`: `false` for no ground shadow (things in water), or `{ "rx", "ry" }` for a bigger one (a horse).
+- `water: true`: the surface of the sea is z = 0. Voxels below it are hidden and foam is drawn where the body breaks the surface. Sea templates add `rise` and `dive` animations.
 - `anchors` are named points on a bone that effects start from. Parts may add their own (a rifle's `muzzle`, with a `dir` to point the flash along the barrel).
 
 ## Animations
@@ -95,7 +97,7 @@ A timeline is a few key poses. The Forge fills in the frames between them.
 - A pose turns bones by `[about x, about y, about z]` degrees, optionally followed by a shift `[dx, dy, dz]`, and may move the whole body with `"root": [dx, dy, dz]`.
 - `at` gives the frame each key lands on; without it keys are spread evenly. `eased: false` gives even motion (a walk) instead of easing into each key.
 - `loop: false` plays once; a game holds the last frame (a body stays down).
-- `fx` adds effects to single frames: `flash` and `smoke:0` to `smoke:2` at the muzzle, `dust:0` and `dust:1` on the ground under the `dust` anchor, `hit`, which lights the whole figure for one frame (a hit with no blood), and `fire:0` to `fire:2` and `frost:0` to `frost:2` at the `flame` or `frost` anchor (a cast spell, a torch).
+- `fx` adds effects to single frames: `flash` and `smoke:0` to `smoke:2` at the muzzle, `dust:0` and `dust:1` on the ground under the `dust` anchor, `hit`, which lights the whole figure for one frame (a hit with no blood), `fire:0` to `fire:2` and `frost:0` to `frost:2` at the `flame` or `frost` anchor (a cast spell, a torch), and on water `wave:0` to `wave:3` (ripples spreading round the `ripple` anchor) and `splash:0` to `splash:2` (spray thrown up at the `splash` anchor).
 
 The trench soldier has idle, walk, shoot, hurt and death.
 
@@ -105,6 +107,12 @@ The trench soldier has idle, walk, shoot, hurt and death.
 | --- | --- | --- | --- |
 | `trench-soldier` | WW1 infantry (Over the Top) | pelvis, thighs and shins, chest, head, one `arms` bone holding the weapon in both hands | idle, walk, shoot, hurt, death |
 | `man-at-arms` | medieval foot soldiers (the Witcher armies) | the same, with the arms split into `armR` (the weapon) and `armL` (the shield) | idle, walk, attack, hurt, death |
+| `beast` | hunched, clawed monsters (nekker, ghoul, drowner, hag) | pelvis, bent legs, a chest leaning forward, head, two long arms | idle, walk, attack (a rake with both claws), hurt, death |
+| `flyer` | winged monsters on two legs (harpy, fleder) | the soldier's legs and body, with `wingL`/`wingR` and their tips `wingL2`/`wingR2` | idle (hovering), walk (flying), attack (a clawed dive), hurt, death (falls to the ground) |
+| `beast4` | four-legged beasts (hound, horse and rider, griffin) | `hips` and `chest`, neck, head, tail, two-part legs, optional wings and a `rider` with a `riderArm` | idle, walk (a trot), attack (a lunge), hurt, death (falls on its side) |
+| `sea` | a siren rising from the waves | a fish tail (`tail1`, `tail2`, `body`), `waist`, `chest`, head, arms and fin-wings | idle, walk (swimming), attack, hurt, death (sinks), rise, dive |
+| `serpent` | a sea serpent | ten body segments `s0` to `s9` and a head | idle, walk, attack, hurt, death, rise, dive |
+| `boat` | barges and longships | `hull`, `mast`, `sail`, `oarsL`, `oarsR` | idle (riding the swell), walk (rowing), attack (a surge), hurt, death (sinks) |
 
 The man-at-arms has a taller frame (60 by 64) so a sword raised overhead fits, and its attack is a sword cut; units may replace it with their own (a spear thrust, a crossbow shot). Its parts library adds a `shield` slot after the weapon.
 
@@ -152,7 +160,8 @@ A unit may also give:
 - `frame`, `frames` or `directions` (8 or 16);
 - `stretch`: `[sx, sy, sz]`, the whole figure scaled along its own axes after posing: `[1.16, 1.16, 0.76]` makes a dwarf short and broad, `[1.12, 1.12, 1.1]` a big jarl. Frames and the shadow grow to fit;
 - `aura`: `["fire"]` or `["frost"]`, flames or ice glints that flicker on every frame of every animation, at the part's `flame` or `frost` anchor (or the weapon tip);
-- `anchors`: anchors of its own, `{ name: { bone, at } }`, beside the parts' anchors.
+- `anchors`: anchors of its own, `{ name: { bone, at } }`, beside the parts' anchors;
+- `colours`: its own palette, `{ role: "#base" }` for any of the six roles (or five colours, dark to light), so a monster, a beast or a boat needs no army pack of its own. Picking an army's colours in the workshop replaces them.
 
 `pack` is any Forge army pack in `forge/presets/packs/` that has the six palette roles. Packs without smoke or orange (the medieval armies) get the standard effect colours.
 

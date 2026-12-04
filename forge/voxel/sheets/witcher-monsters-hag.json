@@ -1,0 +1,94 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "witcher-monsters-hag",
+  "name": "Water hag",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 70,
+        "h": 65
+      },
+      "origin": {
+        "x": 33,
+        "y": 55
+      }
+    },
+    "walk": {
+      "ms": 95,
+      "length": 8,
+      "loop": true,
+      "y": 520,
+      "frame": {
+        "w": 70,
+        "h": 65
+      },
+      "origin": {
+        "x": 33,
+        "y": 55
+      }
+    },
+    "attack": {
+      "ms": 80,
+      "length": 8,
+      "loop": false,
+      "y": 1040,
+      "frame": {
+        "w": 80,
+        "h": 70
+      },
+      "origin": {
+        "x": 35,
+        "y": 58
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 1600,
+      "frame": {
+        "w": 70,
+        "h": 65
+      },
+      "origin": {
+        "x": 33,
+        "y": 55
+      }
+    },
+    "death": {
+      "ms": 105,
+      "length": 10,
+      "loop": false,
+      "y": 2120,
+      "frame": {
+        "w": 90,
+        "h": 70
+      },
+      "origin": {
+        "x": 43,
+        "y": 55
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 900,
+    "h": 2680
+  },
+  "image": "witcher-monsters-hag.png"
+}

@@ -58,6 +58,20 @@
       "directions": 8
     },
     {
+      "id": "witcher-guilds-barge",
+      "name": "Guild barge",
+      "template": "boat",
+      "pack": "witcher-guilds",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "witcher-guilds-halberdier",
       "name": "City watch halberdier",
       "template": "man-at-arms",
@@ -114,6 +128,20 @@
       "directions": 8
     },
     {
+      "id": "witcher-hunt-hound",
+      "name": "Hound of the Wild Hunt",
+      "template": "beast4",
+      "pack": "witcher-hunt",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "witcher-hunt-king",
       "name": "The Hunt King",
       "template": "man-at-arms",
@@ -145,6 +173,20 @@
       "id": "witcher-hunt-rider",
       "name": "Red Rider",
       "template": "man-at-arms",
+      "pack": "witcher-hunt",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-hunt-steed",
+      "name": "Spectral steed",
+      "template": "beast4",
       "pack": "witcher-hunt",
       "anims": [
         "idle",
@@ -194,6 +236,136 @@
         "attack",
         "hurt",
         "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-monsters-drowner",
+      "name": "Drowner",
+      "template": "beast",
+      "pack": "witcher-monsters",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-monsters-fleder",
+      "name": "Fleder",
+      "template": "flyer",
+      "pack": "witcher-monsters",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-monsters-ghoul",
+      "name": "Ghoul",
+      "template": "beast",
+      "pack": "witcher-monsters",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-monsters-griffin",
+      "name": "Griffin",
+      "template": "beast4",
+      "pack": "witcher-monsters",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-monsters-hag",
+      "name": "Water hag",
+      "template": "beast",
+      "pack": "witcher-monsters",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-monsters-harpy",
+      "name": "Harpy",
+      "template": "flyer",
+      "pack": "witcher-monsters",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-monsters-nekker",
+      "name": "Nekker",
+      "template": "beast",
+      "pack": "witcher-monsters",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-monsters-serpent",
+      "name": "Sea serpent",
+      "template": "serpent",
+      "pack": "witcher-monsters",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death",
+        "rise",
+        "dive"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-monsters-siren",
+      "name": "Siren",
+      "template": "sea",
+      "pack": "witcher-monsters",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death",
+        "rise",
+        "dive"
       ],
       "directions": 8
     },
@@ -411,6 +583,20 @@
       "id": "witcher-skellige-jarl-sea",
       "name": "The Sea-King",
       "template": "man-at-arms",
+      "pack": "witcher-skellige",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-skellige-longship",
+      "name": "Skellige longship",
+      "template": "boat",
       "pack": "witcher-skellige",
       "anims": [
         "idle",

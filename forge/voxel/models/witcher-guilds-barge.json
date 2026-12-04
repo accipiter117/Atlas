@@ -1,0 +1,22 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-guilds-barge",
+ "name": "Guild barge",
+ "template": "boat",
+ "pack": "witcher-guilds",
+ "text": "A Novigrad merchant barge: broad and flat, a cabin at the stern, crates and barrels amidships, three sweeps a side and a small purple sail bearing the guild\u2019s gold mark.",
+ "parts": {
+  "hull": "barge",
+  "rig": "barge",
+  "oars": "barge"
+ },
+ "colours": {
+  "leather": "#7a5a3a",
+  "clothA": "#6a3a8a",
+  "metal": "#9aa0a8",
+  "skin": "#d9a070",
+  "accent": "#d8b040"
+ }
+}

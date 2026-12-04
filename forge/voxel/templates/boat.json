@@ -1,0 +1,726 @@
+{
+ "format": "sprite-forge-voxel-template/1",
+ "id": "boat",
+ "title": "Boat (barges, longships)",
+ "text": "A boat on the water: a hull with a mast, a sail and a bank of oars each side. The surface is z = 0; the hull below it is hidden, with foam along the waterline.",
+ "frame": {
+  "w": 120,
+  "h": 96,
+  "ox": 60,
+  "oy": 64
+ },
+ "frames": {
+  "death": {
+   "w": 120,
+   "h": 96,
+   "ox": 60,
+   "oy": 64
+  }
+ },
+ "scale": 1,
+ "directions": 8,
+ "shadow": false,
+ "water": true,
+ "anchors": {
+  "splash": {
+   "bone": "hull",
+   "at": [
+    22,
+    0,
+    0
+   ]
+  },
+  "ripple": {
+   "bone": "hull",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  "tip": {
+   "bone": "hull",
+   "at": [
+    24,
+    0,
+    4
+   ]
+  }
+ },
+ "speeds": {
+  "idle": 160,
+  "walk": 110,
+  "attack": 90,
+  "hurt": 100,
+  "death": 120
+ },
+ "skeleton": {
+  "bones": [
+   {
+    "id": "hull",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "mast",
+    "parent": "hull",
+    "joint": [
+     0,
+     0,
+     3
+    ]
+   },
+   {
+    "id": "sail",
+    "parent": "mast",
+    "joint": [
+     0,
+     0,
+     24
+    ]
+   },
+   {
+    "id": "oarsL",
+    "parent": "hull",
+    "joint": [
+     0,
+     5,
+     3
+    ]
+   },
+   {
+    "id": "oarsR",
+    "parent": "hull",
+    "joint": [
+     0,
+     -5,
+     3
+    ]
+   }
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle: riding the swell, rocking gently, the sail stirring",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       2.5,
+       1,
+       0
+      ],
+      "sail": [
+       0,
+       0,
+       3
+      ],
+      "oarsL": [
+       -6,
+       0,
+       0
+      ],
+      "oarsR": [
+       6,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0.4
+     ],
+     "bones": {
+      "hull": [
+       0,
+       -1.5,
+       0
+      ],
+      "sail": [
+       0,
+       0,
+       0
+      ],
+      "oarsL": [
+       -6,
+       0,
+       0
+      ],
+      "oarsR": [
+       6,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       -2.5,
+       1,
+       0
+      ],
+      "sail": [
+       0,
+       0,
+       -3
+      ],
+      "oarsL": [
+       -6,
+       0,
+       0
+      ],
+      "oarsR": [
+       6,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      -0.4
+     ],
+     "bones": {
+      "hull": [
+       0,
+       1.5,
+       0
+      ],
+      "sail": [
+       0,
+       0,
+       0
+      ],
+      "oarsL": [
+       -6,
+       0,
+       0
+      ],
+      "oarsR": [
+       6,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "wave:0"
+    ],
+    "2": [
+     "wave:1"
+    ],
+    "4": [
+     "wave:2"
+    ],
+    "6": [
+     "wave:3"
+    ]
+   }
+  },
+  "walk": {
+   "name": "Row: the oars sweeping together, the bow lifting on each stroke",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0.3
+     ],
+     "bones": {
+      "hull": [
+       1,
+       -2,
+       0
+      ],
+      "oarsL": [
+       -14,
+       0,
+       -22
+      ],
+      "oarsR": [
+       14,
+       0,
+       22
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       0,
+       0,
+       0
+      ],
+      "oarsL": [
+       -4,
+       0,
+       0
+      ],
+      "oarsR": [
+       4,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      -0.3
+     ],
+     "bones": {
+      "hull": [
+       -1,
+       1.5,
+       0
+      ],
+      "oarsL": [
+       -14,
+       0,
+       22
+      ],
+      "oarsR": [
+       14,
+       0,
+       -22
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       0,
+       0,
+       0
+      ],
+      "oarsL": [
+       10,
+       0,
+       0
+      ],
+      "oarsR": [
+       -10,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "wave:0"
+    ],
+    "1": [
+     "wave:1"
+    ],
+    "2": [
+     "wave:2"
+    ],
+    "3": [
+     "wave:3"
+    ],
+    "4": [
+     "wave:0"
+    ],
+    "5": [
+     "wave:1"
+    ],
+    "6": [
+     "wave:2"
+    ],
+    "7": [
+     "wave:3"
+    ]
+   }
+  },
+  "attack": {
+   "name": "Attack: a hard surge forward, the bow driving into a burst of spray",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    7
+   ],
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       0,
+       0,
+       0
+      ],
+      "oarsL": [
+       -6,
+       0,
+       0
+      ],
+      "oarsR": [
+       6,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -1.5,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       0,
+       3,
+       0
+      ],
+      "oarsL": [
+       -14,
+       0,
+       30
+      ],
+      "oarsR": [
+       14,
+       0,
+       -30
+      ]
+     }
+    },
+    {
+     "root": [
+      5,
+      0,
+      0.5
+     ],
+     "bones": {
+      "hull": [
+       0,
+       -5,
+       0
+      ],
+      "oarsL": [
+       -14,
+       0,
+       -30
+      ],
+      "oarsR": [
+       14,
+       0,
+       30
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       0,
+       0,
+       0
+      ],
+      "oarsL": [
+       -6,
+       0,
+       0
+      ],
+      "oarsR": [
+       6,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "4": [
+     "splash:0"
+    ],
+    "5": [
+     "splash:1",
+     "wave:0"
+    ],
+    "6": [
+     "splash:2",
+     "wave:1"
+    ],
+    "7": [
+     "wave:2"
+    ]
+   }
+  },
+  "hurt": {
+   "name": "Hurt: struck, the hull shudders and heels over",
+   "frames": 4,
+   "loop": false,
+   "at": [
+    0,
+    1,
+    3
+   ],
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       0,
+       0,
+       0
+      ],
+      "oarsL": [
+       -6,
+       0,
+       0
+      ],
+      "oarsR": [
+       6,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -1,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       9,
+       -2,
+       0
+      ],
+      "oarsL": [
+       20,
+       0,
+       10
+      ],
+      "oarsR": [
+       -20,
+       0,
+       -10
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       0,
+       0,
+       0
+      ],
+      "oarsL": [
+       -6,
+       0,
+       0
+      ],
+      "oarsR": [
+       6,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "1": [
+     "hit",
+     "splash:0"
+    ]
+   }
+  },
+  "death": {
+   "name": "Death: holed, she heels over, the bow goes down and she sinks",
+   "frames": 10,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    5,
+    9
+   ],
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       0,
+       0,
+       0
+      ],
+      "oarsL": [
+       -6,
+       0,
+       0
+      ],
+      "oarsR": [
+       6,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -1,
+      0,
+      0
+     ],
+     "bones": {
+      "hull": [
+       12,
+       -2,
+       0
+      ],
+      "oarsL": [
+       20,
+       0,
+       10
+      ],
+      "oarsR": [
+       -20,
+       0,
+       -10
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      -4
+     ],
+     "bones": {
+      "hull": [
+       22,
+       10,
+       0
+      ],
+      "sail": [
+       0,
+       0,
+       10
+      ],
+      "oarsL": [
+       30,
+       0,
+       20
+      ],
+      "oarsR": [
+       -30,
+       0,
+       -20
+      ]
+     }
+    },
+    {
+     "root": [
+      1,
+      0,
+      -16
+     ],
+     "bones": {
+      "hull": [
+       30,
+       18,
+       0
+      ],
+      "sail": [
+       0,
+       0,
+       14
+      ],
+      "oarsL": [
+       30,
+       0,
+       20
+      ],
+      "oarsR": [
+       -30,
+       0,
+       -20
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "hit"
+    ],
+    "2": [
+     "splash:0"
+    ],
+    "3": [
+     "splash:1",
+     "wave:0"
+    ],
+    "5": [
+     "wave:1"
+    ],
+    "7": [
+     "wave:2"
+    ],
+    "9": [
+     "wave:3"
+    ]
+   }
+  }
+ }
+}

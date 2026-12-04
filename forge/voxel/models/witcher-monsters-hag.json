@@ -1,0 +1,34 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-monsters-hag",
+ "name": "Water hag",
+ "template": "beast",
+ "pack": "witcher-monsters",
+ "text": "A bent, muddy old crone of the marshes: long stringy hair, a hooked nose, a sack dress and long claws.",
+ "parts": {
+  "legs": "hind-legs-rags",
+  "body": "hunched-sack",
+  "head": "hag",
+  "arms": "claws-thin",
+  "extra": "mud"
+ },
+ "colours": {
+  "skin": "#7c8a6a",
+  "clothB": "#8a7a5e",
+  "metal": "#e6dfc6",
+  "leather": [
+   "#141a12",
+   "#26301f",
+   "#3c4a33",
+   "#56664a",
+   "#738366"
+  ]
+ },
+ "stretch": [
+  1.08,
+  1.08,
+  1.25
+ ]
+}

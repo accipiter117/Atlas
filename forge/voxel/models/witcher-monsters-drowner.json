@@ -1,0 +1,29 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-monsters-drowner",
+ "name": "Drowner",
+ "template": "beast",
+ "pack": "witcher-monsters",
+ "text": "A lanky, waterlogged corpse-eater: grey-green skin, a fish-like head with a fin, webbed claws and a torn shirt.",
+ "parts": {
+  "legs": "hind-legs-lanky",
+  "body": "hunched-rags",
+  "head": "drowner",
+  "arms": "claws-thin",
+  "extra": "fins"
+ },
+ "colours": {
+  "skin": "#5f7f78",
+  "clothA": "#3f6e70",
+  "clothB": "#8a8468",
+  "metal": "#dce6dc",
+  "leather": "#3a4a3a"
+ },
+ "stretch": [
+  1,
+  1,
+  1.3
+ ]
+}

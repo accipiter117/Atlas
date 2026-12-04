@@ -1,0 +1,30 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-hunt-steed",
+ "name": "Spectral steed",
+ "template": "beast4",
+ "pack": "witcher-hunt",
+ "text": "A huge black warhorse of the Hunt under spiked barding, ridden by a warrior in a horned skull helm with a raised sword.",
+ "parts": {
+  "legs": "horse",
+  "body": "horse",
+  "tail": "horse",
+  "head": "horse",
+  "wings": "none",
+  "rider": "hunt"
+ },
+ "colours": {
+  "skin": "#34313a",
+  "clothA": "#6a2a2a",
+  "metal": "#747a88",
+  "leather": "#141216",
+  "accent": "#9fd0e4"
+ },
+ "stretch": [
+  1.2,
+  1.15,
+  1.2
+ ]
+}

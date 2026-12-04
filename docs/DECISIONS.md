@@ -1093,3 +1093,9 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **The off hand is the shield slot.** Bows, bucklers and second blades go in the same slot as shields, so the arms and their animations stay the same; the workshop calls it the off hand.
 - **Drop-in modules for the Woodland game.** Each army is a module with the old sprite module's functions and unit ids, facing south-east for the old facing right, plus all eight facings, so the game can switch over one army at a time.
 
+## Sprite Forge 3D: Witcher monsters, beasts and boats (Dec 2026)
+- **A few body plans, not one per creature.** Four templates (hunched beast, winged flyer, four-legged beast, sea creature) plus a serpent and a boat cover every creature; differences in size come from stretch, and in look from parts and colours.
+- **Water is a rule of the renderer, not painted on.** The sea's surface is z = 0: voxels below it are hidden and foam is drawn where the body crosses it, so a serpent's coils, a siren and a sinking ship all break the surface correctly in every facing and every frame.
+- **Flyers fly in every animation.** The rest pose stands on the ground for the workshop, but each timeline lifts the body, so the shadow stays on the ground and a dive visibly drops towards it.
+- **Monsters bring their own colours.** A creature's palette lives on its model as role base colours, so the 2D Forge's army packs stay as they are.
+

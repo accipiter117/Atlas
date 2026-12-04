@@ -1,0 +1,22 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-skellige-longship",
+ "name": "Skellige longship",
+ "template": "boat",
+ "pack": "witcher-skellige",
+ "text": "A Skellige war longship: a long, low hull with a carved dragon prow, round shields in clan colours along the sides, six oars a side and a red and white striped sail.",
+ "parts": {
+  "hull": "longship",
+  "rig": "longship",
+  "oars": "longship"
+ },
+ "colours": {
+  "leather": "#6b4a2e",
+  "clothA": "#a8302a",
+  "clothB": "#ece2cc",
+  "metal": "#9aa0a8",
+  "skin": "#d9a070"
+ }
+}

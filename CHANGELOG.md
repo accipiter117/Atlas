@@ -350,6 +350,13 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Witcher monsters, beasts and boats (Dec 2026)
+- **Four new bodies for creatures**, each with idle, walk, attack, hurt and death in 8 facings: a hunched, long-armed beast; a winged flyer that hovers above its shadow and attacks in a clawed dive; a four-legged beast with optional wings and a rider; and sea creatures that rise out of the waves and dive back under.
+- **Monsters after Witcher lore, all original designs:** a nekker, a ghoul with a spiny back, a lanky drowner with a fish-like head, a water hag, a harpy (woman and bird of prey, ragged brown wings), a fleder (a bat-like lesser vampire), a griffin (eagle and lion), a siren (half woman, half fish, with fin-wings) and a sea serpent with a red frill.
+- **The Wild Hunt's spectral hound and steed with its rider**, and **two boats**: a Skellige longship with a dragon prow, shields and a striped sail, and a Novigrad guild barge.
+- **Water:** anything below the sea's surface is hidden, foam rings the waterline, and ripples and spray mark rising, striking and sinking.
+- **Units can carry their own colours**, so creatures need no army pack.
+
 ## Sprite Forge 3D: the Witcher campaign armies (Dec 2026)
 - **35 Witcher soldiers on foot across nine armies, all original designs**, for every faction in the Woodland Witcher campaign: Redania, Nilfgaard, the Scoia'tael, the witchers, the Novigrad guilds, the Church of the Eternal Fire, Mahakam, Skellige and the Wild Hunt. Redania's and Nilfgaard's swordsmen are now their infantry and heavy infantry.
 - **New attacks:** a two-handed chop (halberds, great axes, picks), a bow draw and loose, a cast with a staff, and a stab with a blade in each hand.

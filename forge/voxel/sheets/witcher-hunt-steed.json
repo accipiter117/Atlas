@@ -1,0 +1,94 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "witcher-hunt-steed",
+  "name": "Spectral steed",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 101,
+        "h": 92
+      },
+      "origin": {
+        "x": 50,
+        "y": 72
+      }
+    },
+    "walk": {
+      "ms": 90,
+      "length": 8,
+      "loop": true,
+      "y": 736,
+      "frame": {
+        "w": 101,
+        "h": 92
+      },
+      "origin": {
+        "x": 50,
+        "y": 72
+      }
+    },
+    "attack": {
+      "ms": 85,
+      "length": 8,
+      "loop": false,
+      "y": 1472,
+      "frame": {
+        "w": 111,
+        "h": 96
+      },
+      "origin": {
+        "x": 50,
+        "y": 77
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 2240,
+      "frame": {
+        "w": 101,
+        "h": 92
+      },
+      "origin": {
+        "x": 50,
+        "y": 72
+      }
+    },
+    "death": {
+      "ms": 105,
+      "length": 10,
+      "loop": false,
+      "y": 2976,
+      "frame": {
+        "w": 116,
+        "h": 84
+      },
+      "origin": {
+        "x": 58,
+        "y": 67
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 1160,
+    "h": 3648
+  },
+  "image": "witcher-hunt-steed.png"
+}

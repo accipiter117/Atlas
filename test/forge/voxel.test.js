@@ -25,7 +25,7 @@ const json = async (p) => JSON.parse(await readFile(join(repo, p), 'utf8'));
 const MODELS = (await readdir(join(repo, 'forge/voxel/models'))).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
 const library = await json('forge/voxel/parts/trench-soldier.json');
 const template = await json('forge/voxel/templates/trench-soldier.json');
-const TEMPLATES = ['trench-soldier', 'man-at-arms'];
+const TEMPLATES = (await readdir(join(repo, 'forge/voxel/templates'))).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
 const libraries = Object.fromEntries(await Promise.all(TEMPLATES.map(async (t) => [t, await json(`forge/voxel/parts/${t}.json`)])));
 const templates = Object.fromEntries(await Promise.all(TEMPLATES.map(async (t) => [t, await json(`forge/voxel/templates/${t}.json`)])));
 
@@ -64,17 +64,19 @@ const rendered = {};
 const framesOf = async (id) => { if (!rendered[id]) { const u = await unit(id); rendered[id] = { u, frames: renderUnit(u) }; } return rendered[id]; };
 
 const WITCHER = {
-  church: ['hunter', 'knight', 'priest', 'zealot'], guilds: ['halberdier', 'marksman', 'sellsword'], hunt: ['brute', 'king', 'navigator', 'rider'],
-  mahakam: ['arbalest', 'axeman', 'sapper'], nilfgaard: ['archer', 'crossbowman', 'heavy', 'officer', 'spearman'],
+  church: ['hunter', 'knight', 'priest', 'zealot'], guilds: ['barge', 'halberdier', 'marksman', 'sellsword'], hunt: ['brute', 'hound', 'king', 'navigator', 'rider', 'steed'],
+  mahakam: ['arbalest', 'axeman', 'sapper'], monsters: ['drowner', 'fleder', 'ghoul', 'griffin', 'hag', 'harpy', 'nekker', 'serpent', 'siren'], nilfgaard: ['archer', 'crossbowman', 'heavy', 'officer', 'spearman'],
   redania: ['crossbowman', 'infantry', 'knight', 'spearman'], scoiatael: ['archer', 'skirmisher', 'swordfighter'],
-  skellige: ['berserker', 'jarl-berserk', 'jarl-plunder', 'jarl-sea', 'raider', 'shieldmaiden'], witchers: ['elder', 'veteran', 'young'],
+  skellige: ['berserker', 'jarl-berserk', 'jarl-plunder', 'jarl-sea', 'longship', 'raider', 'shieldmaiden'], witchers: ['elder', 'veteran', 'young'],
 };
-test('the units: the Over the Top roster and the nine Witcher campaign armies, each from its template\'s parts library', async () => {
+// Soldiers on the man-at-arms; beasts, flyers, sea creatures and boats on templates of their own.
+const TEMPLATE_OF = { hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat' };
+test('the units: the Over the Top roster and the Witcher campaign armies, monsters and boats, each from its template\'s parts library', async () => {
   assert.deepEqual(MODELS, [...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
     'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
   for (const id of MODELS) {
     const m = await json(`forge/voxel/models/${id}.json`);
-    assert.equal(m.template, id.startsWith('ww1') ? 'trench-soldier' : 'man-at-arms', id);
+    assert.equal(m.template, id.startsWith('ww1') ? 'trench-soldier' : TEMPLATE_OF[id.split('-').slice(2).join('-')] || 'man-at-arms', id);
   }
   // The man-at-arms has the trench soldier's body with the arms split into a weapon arm and a shield arm.
   const ids = (t) => t.skeleton.bones.map((b) => b.id);
@@ -155,7 +157,9 @@ for (const id of MODELS) {
   test(`${id}: every frame stays inside its box and uses only palette colours`, async () => {
     const { u, frames } = await framesOf(id);
     const letters = new Set(['.', ...Object.keys(u.palette)]);
-    assert.deepEqual(Object.keys(frames), id.startsWith('ww1') ? ['idle', 'walk', 'shoot', 'hurt', 'death'] : ['idle', 'walk', 'attack', 'hurt', 'death']);
+    // Every unit has the five; sea creatures also rise out of the water and dive back under.
+    assert.deepEqual(Object.keys(frames).slice(0, 5), id.startsWith('ww1') ? ['idle', 'walk', 'shoot', 'hurt', 'death'] : ['idle', 'walk', 'attack', 'hurt', 'death']);
+    assert.deepEqual(Object.keys(frames).slice(5), u.water && u.template.id !== 'boat' ? ['rise', 'dive'] : []);
     for (const [anim, dirs] of Object.entries(frames)) {
       const box = frameOf(u, anim);
       assert.equal(dirs.length, 8, `${anim}: 8 directions`);
@@ -193,6 +197,15 @@ for (const id of MODELS) {
     }
     // the flash shows in most facings; facing away, the body hides it
     if (gun) assert.ok(flashes >= 5, `a flash in ${flashes} of 8 facings`);
+    // In water a dying creature or a holed boat sinks: almost nothing is left above the surface.
+    const body = (f) => f.rows.join('').replace(/[.swxW]/g, '').length;
+    if (u.water) { for (const d of [0, 4]) assert.ok(body(frames.death[d].at(-1)) < body(frames.idle[d][0]) * 0.25, `${DIR_NAMES[d]}: sunk`); return; }
+    // Beasts on four legs and flyers lie with legs or wings in the air: lower than they stood, and on the ground.
+    const span = (f) => { const ys = f.rows.map((r, y) => (/[^.s]/.test(r) ? y : -1)).filter((y) => y >= 0); return [Math.min(...ys), Math.max(...ys)]; };
+    if (['beast4', 'flyer'].includes(u.template.id)) {
+      for (const d of [0, 4]) { const [top, bottom] = span(frames.death[d].at(-1)); const [t0] = span(frames.idle[d][0]); assert.ok(top > t0 + 4, `${DIR_NAMES[d]}: down`); assert.ok(bottom <= frameOf(u, 'death').oy + 16, 'on the ground (a wing or leg may lie nearer)'); }
+      return;
+    }
     // Facing east or west he falls along the screen, so lying down he is wider than he is tall.
     for (const d of [0, 4]) {
       const f = frames.death[d].at(-1);
@@ -294,7 +307,7 @@ test('a unit can carry its own copy of a part, and mirroring twice changes nothi
 });
 
 test('every part in each library fits in the frame on a soldier, in every army that lends its colours', async () => {
-  for (const [t, id] of [['trench-soldier', 'ww1-germany-rifleman'], ['man-at-arms', 'witcher-redania-infantry']]) {
+  for (const [t, id] of [['trench-soldier', 'ww1-germany-rifleman'], ['man-at-arms', 'witcher-redania-infantry'], ['beast', 'witcher-monsters-ghoul'], ['flyer', 'witcher-monsters-fleder'], ['beast4', 'witcher-monsters-griffin'], ['sea', 'witcher-monsters-siren'], ['serpent', 'witcher-monsters-serpent'], ['boat', 'witcher-skellige-longship']]) {
     const base = await json(`forge/voxel/models/${id}.json`);
     for (const p of partList(libraries[t])) {
       const u = await unit(id, { parts: { ...base.parts, [p.slot]: p.id } });

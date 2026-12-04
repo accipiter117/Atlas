@@ -12,12 +12,26 @@ import { timelineFrames } from './skeleton.js';
 import { renderFrame, rampsOf, DIRECTIONS } from './render.js';
 import { resolve } from './parts.js';
 import { dirNames, frameRect, directionFor, frameAt } from './sheet.js';
+import { ramp } from '../../core/presets.js';
 
 export { frameRect, directionFor, frameAt };
 export const SHEET_FORMAT = 'sprite-forge-voxel-sheet/2';
 
 // Effect colours for packs that lack them (the medieval armies have no smoke or orange).
-const EFFECT_COLOURS = { K: '#2a2018', s: 'rgba(20,14,8,0.28)', W: '#f4f6f8', y: '#ffe680', O: '#ff8a2a', S: 'rgba(196,194,184,0.8)' };
+const EFFECT_COLOURS = { K: '#2a2018', s: 'rgba(20,14,8,0.28)', W: '#f4f6f8', y: '#ffe680', O: '#ff8a2a', S: 'rgba(196,194,184,0.8)', w: 'rgba(255,255,255,0.7)', x: '#bfe6f2', X: '#5aa7c8', e: '#ff3b30' };
+/** The six palette roles and their letters, dark to light (every voxel template uses these). */
+export const ROLE_LETTERS = { skin: '01234', clothA: '56789', clothB: '#$%&*', metal: '+=?@^', leather: '~abcd', accent: 'efghi' };
+/** A unit's own colours (monsters, beasts, boats): { role: '#base' } for any of the six roles, each made into a ramp. */
+function ownColours(colours, pack) {
+  const roles = { ...(pack.roles || {}) }; const palette = { ...(pack.palette || {}) };
+  for (const [id, base] of Object.entries(colours)) {
+    const letters = ROLE_LETTERS[id]; if (!letters) throw new Error(`No palette role called ${id}`);
+    const steps = Array.isArray(base) ? base : ramp(base);
+    [...letters].forEach((ch, i) => { palette[ch] = steps[i]; });
+    roles[id] = { name: id, base: Array.isArray(base) ? base[2] : base, letters };
+  }
+  return { roles, palette };
+}
 /** Sizes: small (0.75, the height of the side-view Forge soldiers), standard (1 pixel a voxel) and large (1.5, for games that show units at 1x). */
 export const SIZES = { small: 0.75, standard: 1, large: 1.5 };
 const grow = (f, k) => (k === 1 ? f : { w: Math.ceil(f.w * k), h: Math.ceil(f.h * k), ox: Math.round(f.ox * k), oy: Math.round(f.oy * k) });
@@ -25,6 +39,7 @@ const grow = (f, k) => (k === 1 ? f : { w: Math.ceil(f.w * k), h: Math.ceil(f.h 
 export function prepare(model, template, pack, library = null) {
   if (model.template !== template.id) throw new Error(`${model.id} needs the ${model.template} template`);
   const { parts, anchors } = resolve(model, library);
+  if (model.colours) pack = ownColours(model.colours, pack);
   const k = SIZES[model.size] || 1;
   // A stretched body (taller or broader) gets a frame grown to match, so nothing is cut off.
   const stretch = model.stretch || null;
@@ -34,14 +49,15 @@ export function prepare(model, template, pack, library = null) {
   return {
     id: model.id, name: model.name, model, template,
     compiled: compile({ parts }),
-    anchors: { ...(template.anchors || {}), ...anchors },
+    anchors: { ...(template.anchors || {}), ...anchors, ...(model.anchors || {}) },
     skeleton: template.skeleton,
     ramps: rampsOf(pack.roles),
     palette: { ...EFFECT_COLOURS, ...pack.palette },
     frame,
     frames,
     scale: (model.scale || template.scale || 1) * k,
-    shadow: { rx: 8 * k * (stretch ? stretch[0] : 1), ry: 3 * k * (stretch ? stretch[1] : 1) },
+    shadow: template.shadow === false ? false : { rx: (template.shadow?.rx || 8) * k * (stretch ? stretch[0] : 1), ry: (template.shadow?.ry || 3) * k * (stretch ? stretch[1] : 1) },
+    water: !!(model.water ?? template.water),
     stretch,
     aura: model.aura || template.aura || [],
     directions: model.directions || template.directions || DIRECTIONS,
@@ -58,7 +74,7 @@ export const frameOf = (u, anim) => u.frames[anim] || u.frame;
 export function renderOne(u, anim, dir, i, timeline = u.timelines[anim]) {
   const poses = timelineFrames(timeline);
   const n = Math.min(i, poses.length - 1);
-  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch });
+  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water });
 }
 /** Effects that run through every frame (a brazier's flame, a frost glow), flickering by frame. */
 const withAura = (u, pose, i) => (u.aura.length ? { ...pose, fx: [...(pose.fx || []), ...u.aura.map((a) => `${a}:${i % 3}`)] } : pose);
@@ -68,7 +84,7 @@ export function renderUnit(u, { dirs = u.directions, anims = Object.keys(u.timel
   const out = {};
   for (const a of anims) {
     const poses = timelineFrames(u.timelines[a]);
-    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch })));
+    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water })));
   }
   return out;
 }

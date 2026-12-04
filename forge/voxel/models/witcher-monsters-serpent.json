@@ -1,0 +1,25 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-monsters-serpent",
+ "name": "Sea serpent",
+ "template": "serpent",
+ "pack": "witcher-monsters",
+ "text": "A sea dragon of the Great Sea off Skellige: long coils of dark green scale, a red spinal frill, a horned head and a fanged jaw. It rolls through the waves and rears up to strike at ships.",
+ "parts": {
+  "body": "serpent",
+  "head": "serpent"
+ },
+ "colours": {
+  "skin": "#2f5a62",
+  "clothA": "#a8382a",
+  "clothB": "#c8c49a",
+  "metal": "#ece4cc"
+ },
+ "stretch": [
+  1.6,
+  1.6,
+  1.6
+ ]
+}

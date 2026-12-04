@@ -72,8 +72,14 @@ test('Sprite Forge 3D gallery: units load from their sheets, march and fire', as
   // Any two of the nine armies can face each other.
   await page.getByLabel('Army on the left').selectOption('witcher-skellige');
   await page.getByLabel('Army on the right').selectOption('witcher-hunt');
-  await expect(page.locator('.vx-card')).toHaveCount(10);
+  await expect(page.locator('.vx-card')).toHaveCount(13);
   await expect(page.getByRole('button', { name: 'The Hunt King', exact: true })).toBeVisible();
+  // The monsters, from four new bodies: a harpy dives at the nearest enemy.
+  await page.getByLabel('Army on the left').selectOption('witcher-monsters');
+  await expect(page.locator('.vx-card')).toHaveCount(15);
+  await press(page.getByRole('button', { name: 'Harpy', exact: true }));
+  await press(page.locator('.vx-side').getByRole('button', { name: 'Attack', exact: true }));
+  await expect(page.locator('.vx-facts')).toContainText('Harpy: Attack');
   await big(page.locator('.vx-side button:visible'));
   await page.screenshot({ path: `test-results/forge-voxel-gallery-${info.project.name}.png` });
   expect(errors).toEqual([]);
@@ -125,12 +131,21 @@ test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work a
   await press(page.getByRole('button', { name: 'Copy', exact: true }));
   await page.locator('dialog input').fill('Trench raider');
   await press(page.locator('dialog').getByRole('button', { name: 'OK' }));
-  await expect(page.locator('.ws-units .unit')).toHaveCount(44);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(57);
   await page.waitForTimeout(500);
   await page.reload();
-  await expect(page.locator('.ws-units .unit')).toHaveCount(44);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(57);
   await expect(page.locator('.ws-title')).toHaveText('Trench raider');
   await big(page.locator('.ws-right button:visible'));
   await page.screenshot({ path: `test-results/forge-voxel-workshop-${info.project.name}.png` });
+  // The creatures open in the workshop too, each with its own slots: a griffin's wings, a longship's oars.
+  await press(page.getByRole('tab', { name: 'Build' }));
+  await press(page.locator('.ws-units .unit', { hasText: 'Griffin' }).first());
+  await expect(page.locator('.ws-title')).toHaveText('Griffin');
+  await expect(page.locator('.slot-tab', { hasText: 'Wings' })).toBeVisible();
+  await press(page.locator('.ws-units .unit', { hasText: 'Skellige longship' }).first());
+  await expect(page.locator('.slot-tab', { hasText: 'Oars' })).toBeVisible();
+  await expect(page.locator('.ws-ring canvas')).toHaveCount(8);
+  await page.screenshot({ path: `test-results/forge-voxel-workshop-boat-${info.project.name}.png` });
   expect(errors).toEqual([]);
 });

@@ -6,8 +6,8 @@ import { put } from './draw.js';
 import { partsFor } from '../core/parts.js';
 import { h } from '../../ui/dom.js';
 
-const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon', shield: 'Off hand' };
-const OPTIONAL = new Set(['kit', 'headgear', 'shield']); // slots a soldier can go without
+const SLOT_NAMES = { legs: 'Legs', boots: 'Boots', kit: 'Kit', body: 'Body', head: 'Head', headgear: 'Headgear', arms: 'Arms', weapon: 'Weapon', shield: 'Off hand', extra: 'Extra', wings: 'Wings', tail: 'Tail', rider: 'Rider', hull: 'Hull', rig: 'Mast and sail', oars: 'Oars' };
+const OPTIONAL = new Set(['kit', 'headgear', 'shield']); // the creature slots offer a 'none' part of their own // slots a soldier can go without
 // Thumbnails zoom in on the part they show: [scale, where the feet go in a 112-pixel square].
 const ZOOM = { shield: [3, 150], headgear: [4, 198], head: [4, 190], arms: [3, 165], weapon: [3, 165], kit: [3, 160], body: [3, 150], legs: [3, 112], boots: [4, 104] };
 export const slotName = (s) => SLOT_NAMES[s] || s;
@@ -63,7 +63,7 @@ export function buildPanel() {
       armies.textContent = '';
       for (const a of W.armies) {
         const p = W.packs[a.id];
-        armies.append(h('button.faction', { 'data-army': a.id, onclick: () => edit((x) => { x.pack = a.id; }) },
+        armies.append(h('button.faction', { 'data-army': a.id, onclick: () => edit((x) => { x.pack = a.id; delete x.colours; }) },
           h('span.chips', {}, ['clothA', 'clothB', 'metal', 'leather', 'accent'].map((r) => h('i', { style: { background: p.roles[r].base } }))), h('span', {}, a.title)));
       }
     }
@@ -81,7 +81,7 @@ export function buildPanel() {
         // optional slots are left empty now and then
         if (OPTIONAL.has(s) && Math.random() < 0.15) delete m.parts[s]; else m.parts[s] = pick(ids);
       }
-      if (!W.locks.has('army')) m.pack = pick(W.armies).id;
+      if (!W.locks.has('army')) { m.pack = pick(W.armies).id; delete m.colours; }
     });
   }
   return { el, update };

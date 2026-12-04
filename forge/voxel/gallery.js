@@ -7,7 +7,7 @@ import { loadUnit, directionFor } from './loader.js';
 const FIELD = { w: 360, h: 200, scale: 2 }; // in art pixels; drawn at 2x
 const SPEED = 26; // art pixels a second on the ground
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ANIM_NAMES = { idle: 'Idle', walk: 'Walk', shoot: 'Shoot', attack: 'Attack', hurt: 'Hurt', death: 'Death' };
+const ANIM_NAMES = { idle: 'Idle', walk: 'Walk', shoot: 'Shoot', attack: 'Attack', hurt: 'Hurt', death: 'Death', rise: 'Rise', dive: 'Dive' };
 
 const el = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -31,7 +31,7 @@ async function boot() {
   const DEFAULT_SIDES = { ww1: ['ww1-germany', 'ww1-france'], witcher: ['witcher-redania', 'witcher-nilfgaard'] };
   const armiesOf = (t) => [...new Set(units.filter((u) => armyOf(u).startsWith(`${t}-`)).map(armyOf))].sort();
   const pickSides = {};
-  const ARMY_NAMES = { 'ww1-germany': 'Germany', 'ww1-france': 'France', 'witcher-redania': 'Redania', 'witcher-nilfgaard': 'Nilfgaard', 'witcher-scoiatael': 'Scoia\'tael', 'witcher-witchers': 'Witchers', 'witcher-guilds': 'Novigrad Guilds', 'witcher-church': 'Church of the Eternal Fire', 'witcher-mahakam': 'Mahakam', 'witcher-skellige': 'Skellige', 'witcher-hunt': 'The Wild Hunt' };
+  const ARMY_NAMES = { 'ww1-germany': 'Germany', 'ww1-france': 'France', 'witcher-redania': 'Redania', 'witcher-nilfgaard': 'Nilfgaard', 'witcher-scoiatael': 'Scoia\'tael', 'witcher-witchers': 'Witchers', 'witcher-guilds': 'Novigrad Guilds', 'witcher-church': 'Church of the Eternal Fire', 'witcher-mahakam': 'Mahakam', 'witcher-skellige': 'Skellige', 'witcher-hunt': 'The Wild Hunt', 'witcher-monsters': 'Monsters' };
   const armyName = (a) => ARMY_NAMES[a] || a.split('-').slice(1).join(' ').replace(/^./, (c) => c.toUpperCase());
   const leftSel = el('select', { 'aria-label': 'Army on the left', onchange: () => { pickSides[theme][0] = leftSel.value; setTheme(theme); } });
   const rightSel = el('select', { 'aria-label': 'Army on the right', onchange: () => { pickSides[theme][1] = rightSel.value; setTheme(theme); } });

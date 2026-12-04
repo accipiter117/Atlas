@@ -1,0 +1,27 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-monsters-ghoul",
+ "name": "Ghoul",
+ "template": "beast",
+ "pack": "witcher-monsters",
+ "text": "A corpse-eater the size of a man bent double: pale grey hide, a spiny back, a long toothy skull and red eyes.",
+ "parts": {
+  "legs": "hind-legs",
+  "body": "hunched-ridge",
+  "head": "ghoul",
+  "arms": "claws-long",
+  "extra": "none"
+ },
+ "colours": {
+  "skin": "#77786c",
+  "metal": "#e4dccb",
+  "leather": "#3a3a34"
+ },
+ "stretch": [
+  1.12,
+  1.12,
+  1
+ ]
+}

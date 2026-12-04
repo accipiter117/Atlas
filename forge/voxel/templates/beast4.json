@@ -1,0 +1,1017 @@
+{
+ "format": "sprite-forge-voxel-template/1",
+ "id": "beast4",
+ "title": "Four-legged beast (hounds, horses, griffins)",
+ "text": "A four-legged animal: hips behind, chest in front, a neck and head, a tail, and optional wings and a rider. x forward, y to the left, z up.",
+ "frame": {
+  "w": 84,
+  "h": 76,
+  "ox": 42,
+  "oy": 60
+ },
+ "frames": {
+  "death": {
+   "w": 96,
+   "h": 70,
+   "ox": 48,
+   "oy": 56
+  },
+  "attack": {
+   "w": 92,
+   "h": 80,
+   "ox": 42,
+   "oy": 64
+  }
+ },
+ "scale": 1,
+ "directions": 8,
+ "shadow": {
+  "rx": 13,
+  "ry": 5
+ },
+ "anchors": {
+  "dust": {
+   "bone": "legFR2",
+   "at": [
+    6,
+    -2.5,
+    0
+   ]
+  },
+  "tip": {
+   "bone": "head",
+   "at": [
+    15,
+    0,
+    22
+   ]
+  },
+  "frost": {
+   "bone": "head",
+   "at": [
+    15,
+    0,
+    22
+   ]
+  }
+ },
+ "speeds": {
+  "idle": 150,
+  "walk": 90,
+  "attack": 85,
+  "hurt": 100,
+  "death": 105
+ },
+ "skeleton": {
+  "bones": [
+   {
+    "id": "hips",
+    "joint": [
+     -6,
+     0,
+     14
+    ]
+   },
+   {
+    "id": "chest",
+    "parent": "hips",
+    "joint": [
+     0,
+     0,
+     14
+    ]
+   },
+   {
+    "id": "neck",
+    "parent": "chest",
+    "joint": [
+     6,
+     0,
+     16
+    ]
+   },
+   {
+    "id": "head",
+    "parent": "neck",
+    "joint": [
+     10,
+     0,
+     22
+    ]
+   },
+   {
+    "id": "tail",
+    "parent": "hips",
+    "joint": [
+     -11,
+     0,
+     16
+    ]
+   },
+   {
+    "id": "legFL",
+    "parent": "chest",
+    "joint": [
+     5,
+     2.5,
+     12
+    ]
+   },
+   {
+    "id": "legFL2",
+    "parent": "legFL",
+    "joint": [
+     5,
+     2.5,
+     6.5
+    ]
+   },
+   {
+    "id": "legFR",
+    "parent": "chest",
+    "joint": [
+     5,
+     -2.5,
+     12
+    ]
+   },
+   {
+    "id": "legFR2",
+    "parent": "legFR",
+    "joint": [
+     5,
+     -2.5,
+     6.5
+    ]
+   },
+   {
+    "id": "legBL",
+    "parent": "hips",
+    "joint": [
+     -8,
+     2.5,
+     12
+    ]
+   },
+   {
+    "id": "legBL2",
+    "parent": "legBL",
+    "joint": [
+     -8.5,
+     2.5,
+     6.5
+    ]
+   },
+   {
+    "id": "legBR",
+    "parent": "hips",
+    "joint": [
+     -8,
+     -2.5,
+     12
+    ]
+   },
+   {
+    "id": "legBR2",
+    "parent": "legBR",
+    "joint": [
+     -8.5,
+     -2.5,
+     6.5
+    ]
+   },
+   {
+    "id": "wingL",
+    "parent": "chest",
+    "joint": [
+     2,
+     3.5,
+     17
+    ]
+   },
+   {
+    "id": "wingL2",
+    "parent": "wingL",
+    "joint": [
+     1,
+     13,
+     17
+    ]
+   },
+   {
+    "id": "wingR",
+    "parent": "chest",
+    "joint": [
+     2,
+     -3.5,
+     17
+    ]
+   },
+   {
+    "id": "wingR2",
+    "parent": "wingR",
+    "joint": [
+     1,
+     -13,
+     17
+    ]
+   },
+   {
+    "id": "rider",
+    "parent": "chest",
+    "joint": [
+     -1,
+     0,
+     19
+    ]
+   },
+   {
+    "id": "riderArm",
+    "parent": "rider",
+    "joint": [
+     -1,
+     -3.5,
+     30
+    ]
+   }
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle: breathing, the head lifting and the tail swishing",
+   "frames": 8,
+   "keys": [
+    {
+     "bones": {
+      "tail": [
+       0,
+       0,
+       12
+      ]
+     }
+    },
+    {
+     "bones": {
+      "neck": [
+       0,
+       -6,
+       4
+      ],
+      "head": [
+       0,
+       4,
+       0
+      ],
+      "tail": [
+       0,
+       -6,
+       -10
+      ],
+      "chest": [
+       0,
+       -1,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.3
+     ]
+    },
+    {
+     "bones": {
+      "tail": [
+       0,
+       0,
+       -14
+      ],
+      "neck": [
+       0,
+       2,
+       -4
+      ]
+     }
+    },
+    {
+     "bones": {
+      "neck": [
+       0,
+       -4,
+       0
+      ],
+      "tail": [
+       0,
+       -6,
+       10
+      ],
+      "head": [
+       0,
+       -4,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.3
+     ]
+    }
+   ]
+  },
+  "walk": {
+   "name": "Walk: a trot, diagonal legs together, the head nodding",
+   "frames": 8,
+   "eased": false,
+   "keys": [
+    {
+     "bones": {
+      "legFL": [
+       0,
+       -30,
+       0
+      ],
+      "legFL2": [
+       0,
+       10,
+       0
+      ],
+      "legBR": [
+       0,
+       -26,
+       0
+      ],
+      "legBR2": [
+       0,
+       4,
+       0
+      ],
+      "legFR": [
+       0,
+       24,
+       0
+      ],
+      "legFR2": [
+       0,
+       40,
+       0
+      ],
+      "legBL": [
+       0,
+       22,
+       0
+      ],
+      "legBL2": [
+       0,
+       -30,
+       0
+      ],
+      "neck": [
+       0,
+       4,
+       0
+      ],
+      "tail": [
+       0,
+       -10,
+       6
+      ],
+      "riderArm": [
+       0,
+       -6,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.6
+     ]
+    },
+    {
+     "bones": {
+      "legFL": [
+       0,
+       0,
+       0
+      ],
+      "legBR": [
+       0,
+       0,
+       0
+      ],
+      "legFR": [
+       0,
+       -8,
+       0
+      ],
+      "legFR2": [
+       0,
+       60,
+       0
+      ],
+      "legBL": [
+       0,
+       -6,
+       0
+      ],
+      "legBL2": [
+       0,
+       -50,
+       0
+      ],
+      "neck": [
+       0,
+       -2,
+       0
+      ],
+      "tail": [
+       0,
+       -4,
+       0
+      ],
+      "riderArm": [
+       0,
+       0,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      -0.4
+     ]
+    },
+    {
+     "bones": {
+      "legFR": [
+       0,
+       -30,
+       0
+      ],
+      "legFR2": [
+       0,
+       10,
+       0
+      ],
+      "legBL": [
+       0,
+       -26,
+       0
+      ],
+      "legBL2": [
+       0,
+       4,
+       0
+      ],
+      "legFL": [
+       0,
+       24,
+       0
+      ],
+      "legFL2": [
+       0,
+       40,
+       0
+      ],
+      "legBR": [
+       0,
+       22,
+       0
+      ],
+      "legBR2": [
+       0,
+       -30,
+       0
+      ],
+      "neck": [
+       0,
+       4,
+       0
+      ],
+      "tail": [
+       0,
+       -10,
+       -6
+      ],
+      "riderArm": [
+       0,
+       -6,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.6
+     ]
+    },
+    {
+     "bones": {
+      "legFR": [
+       0,
+       0,
+       0
+      ],
+      "legBL": [
+       0,
+       0,
+       0
+      ],
+      "legFL": [
+       0,
+       -8,
+       0
+      ],
+      "legFL2": [
+       0,
+       60,
+       0
+      ],
+      "legBR": [
+       0,
+       -6,
+       0
+      ],
+      "legBR2": [
+       0,
+       -50,
+       0
+      ],
+      "neck": [
+       0,
+       -2,
+       0
+      ],
+      "tail": [
+       0,
+       -4,
+       0
+      ],
+      "riderArm": [
+       0,
+       0,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      -0.4
+     ]
+    }
+   ]
+  },
+  "attack": {
+   "name": "Attack: gather back on the haunches, then lunge forward, head and forelegs striking",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "hips": [
+       0,
+       -14,
+       0
+      ],
+      "legBL": [
+       0,
+       -10,
+       0
+      ],
+      "legBR": [
+       0,
+       -10,
+       0
+      ],
+      "legBL2": [
+       0,
+       -20,
+       0
+      ],
+      "legBR2": [
+       0,
+       -20,
+       0
+      ],
+      "legFL": [
+       0,
+       -40,
+       0
+      ],
+      "legFL2": [
+       0,
+       60,
+       0
+      ],
+      "legFR": [
+       0,
+       -30,
+       0
+      ],
+      "legFR2": [
+       0,
+       50,
+       0
+      ],
+      "neck": [
+       0,
+       -20,
+       0
+      ],
+      "head": [
+       0,
+       10,
+       0
+      ],
+      "riderArm": [
+       0,
+       -120,
+       -10
+      ],
+      "tail": [
+       0,
+       -20,
+       0
+      ]
+     },
+     "root": [
+      -2,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "hips": [
+       0,
+       4,
+       0
+      ],
+      "legBL": [
+       0,
+       30,
+       0
+      ],
+      "legBR": [
+       0,
+       34,
+       0
+      ],
+      "legFL": [
+       0,
+       -55,
+       0
+      ],
+      "legFL2": [
+       0,
+       10,
+       0
+      ],
+      "legFR": [
+       0,
+       -50,
+       0
+      ],
+      "legFR2": [
+       0,
+       20,
+       0
+      ],
+      "neck": [
+       0,
+       22,
+       0
+      ],
+      "head": [
+       0,
+       10,
+       0
+      ],
+      "riderArm": [
+       0,
+       45,
+       -10
+      ],
+      "tail": [
+       0,
+       10,
+       0
+      ]
+     },
+     "root": [
+      5,
+      0,
+      1
+     ]
+    },
+    {
+     "bones": {
+      "hips": [
+       0,
+       2,
+       0
+      ],
+      "legFL": [
+       0,
+       -20,
+       0
+      ],
+      "legFR": [
+       0,
+       -10,
+       0
+      ],
+      "neck": [
+       0,
+       16,
+       0
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "riderArm": [
+       0,
+       35,
+       0
+      ]
+     },
+     "root": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    {}
+   ],
+   "fx": {
+    "4": [
+     "dust:0"
+    ],
+    "5": [
+     "dust:1"
+    ]
+   }
+  },
+  "hurt": {
+   "name": "Hurt: struck, it flinches and shies away",
+   "frames": 4,
+   "loop": false,
+   "at": [
+    0,
+    1,
+    3
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "hips": [
+       0,
+       -6,
+       6
+      ],
+      "neck": [
+       0,
+       -24,
+       12
+      ],
+      "head": [
+       0,
+       -10,
+       0
+      ],
+      "tail": [
+       0,
+       -20,
+       0
+      ],
+      "riderArm": [
+       0,
+       -30,
+       0
+      ]
+     },
+     "root": [
+      -1.5,
+      0,
+      0
+     ]
+    },
+    {}
+   ],
+   "fx": {
+    "1": [
+     "hit"
+    ]
+   }
+  },
+  "death": {
+   "name": "Death: struck, the legs buckle and it falls on its side",
+   "frames": 10,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    5,
+    7,
+    9
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "neck": [
+       0,
+       -30,
+       10
+      ],
+      "head": [
+       0,
+       -10,
+       0
+      ],
+      "legFL": [
+       0,
+       -20,
+       0
+      ],
+      "legFR": [
+       0,
+       -10,
+       0
+      ],
+      "riderArm": [
+       0,
+       -40,
+       0
+      ]
+     },
+     "root": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "hips": [
+       35,
+       6,
+       0
+      ],
+      "legFL": [
+       0,
+       -30,
+       0
+      ],
+      "legFL2": [
+       0,
+       50,
+       0
+      ],
+      "legBL": [
+       0,
+       20,
+       0
+      ],
+      "legBL2": [
+       0,
+       -40,
+       0
+      ],
+      "neck": [
+       0,
+       10,
+       0
+      ],
+      "tail": [
+       0,
+       0,
+       20
+      ]
+     },
+     "root": [
+      0,
+      1,
+      -4
+     ]
+    },
+    {
+     "bones": {
+      "hips": [
+       78,
+       4,
+       0
+      ],
+      "legFL": [
+       -10,
+       -20,
+       0
+      ],
+      "legBL": [
+       -10,
+       10,
+       0
+      ],
+      "legFR": [
+       10,
+       10,
+       0
+      ],
+      "legBR": [
+       10,
+       -10,
+       0
+      ],
+      "neck": [
+       0,
+       14,
+       0
+      ],
+      "head": [
+       0,
+       10,
+       0
+      ]
+     },
+     "root": [
+      0,
+      2,
+      -6
+     ]
+    },
+    {
+     "bones": {
+      "hips": [
+       86,
+       2,
+       0
+      ],
+      "legFL": [
+       -14,
+       -16,
+       0
+      ],
+      "legBL": [
+       -14,
+       8,
+       0
+      ],
+      "legFR": [
+       14,
+       14,
+       0
+      ],
+      "legBR": [
+       14,
+       -6,
+       0
+      ],
+      "neck": [
+       0,
+       20,
+       6
+      ],
+      "head": [
+       0,
+       14,
+       0
+      ],
+      "tail": [
+       0,
+       10,
+       30
+      ]
+     },
+     "root": [
+      0,
+      2,
+      -6.5
+     ]
+    }
+   ],
+   "fx": {
+    "0": [
+     "hit"
+    ],
+    "7": [
+     "dust:0"
+    ],
+    "8": [
+     "dust:1"
+    ]
+   }
+  }
+ }
+}

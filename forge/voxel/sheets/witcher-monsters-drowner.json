@@ -1,0 +1,94 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "witcher-monsters-drowner",
+  "name": "Drowner",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 73,
+        "h": 68
+      },
+      "origin": {
+        "x": 34,
+        "y": 57
+      }
+    },
+    "walk": {
+      "ms": 95,
+      "length": 8,
+      "loop": true,
+      "y": 544,
+      "frame": {
+        "w": 73,
+        "h": 68
+      },
+      "origin": {
+        "x": 34,
+        "y": 57
+      }
+    },
+    "attack": {
+      "ms": 80,
+      "length": 8,
+      "loop": false,
+      "y": 1088,
+      "frame": {
+        "w": 84,
+        "h": 73
+      },
+      "origin": {
+        "x": 36,
+        "y": 60
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 1672,
+      "frame": {
+        "w": 73,
+        "h": 68
+      },
+      "origin": {
+        "x": 34,
+        "y": 57
+      }
+    },
+    "death": {
+      "ms": 105,
+      "length": 10,
+      "loop": false,
+      "y": 2216,
+      "frame": {
+        "w": 94,
+        "h": 73
+      },
+      "origin": {
+        "x": 44,
+        "y": 57
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 940,
+    "h": 2800
+  },
+  "image": "witcher-monsters-drowner.png"
+}

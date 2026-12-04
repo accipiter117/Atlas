@@ -1,0 +1,22 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-monsters-fleder",
+ "name": "Fleder",
+ "template": "flyer",
+ "pack": "witcher-monsters",
+ "text": "A lesser vampire like a great bat: wiry grey fur, leathery wings, tall ears, long fangs and red eyes.",
+ "parts": {
+  "legs": "bat-claws",
+  "body": "bat",
+  "wings": "bat",
+  "head": "fleder"
+ },
+ "colours": {
+  "skin": "#5d5660",
+  "clothA": "#3a2f3a",
+  "metal": "#ece6dc",
+  "leather": "#2a2228"
+ }
+}

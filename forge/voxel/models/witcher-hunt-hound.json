@@ -1,0 +1,26 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-hunt-hound",
+ "name": "Hound of the Wild Hunt",
+ "template": "beast4",
+ "pack": "witcher-hunt",
+ "text": "A spectral war hound of the Hunt: gaunt and slate grey, ice spikes along its back, glowing blue eyes and frost on its breath.",
+ "parts": {
+  "legs": "hound",
+  "body": "hound",
+  "tail": "hound",
+  "head": "hound",
+  "wings": "none",
+  "rider": "none"
+ },
+ "colours": {
+  "skin": "#4a5260",
+  "metal": "#9fd0e4",
+  "leather": "#1e2228"
+ },
+ "aura": [
+  "frost"
+ ]
+}
