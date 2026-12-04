@@ -1,0 +1,74 @@
+// Renders every Sprite Forge 3D (voxel) model to a sprite sheet and its index:
+//   forge/voxel/sheets/<model>.png and <model>.json
+// and, with --shots, the comparison images in docs/shots/forge/voxel/.
+// Run: node tools/gen/forge-voxel.mjs [--shots]
+
+import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { pngOf } from './png.mjs';
+import { prepare, renderUnit, sheetOf, toRGBA } from '../../forge/voxel/core/unit.js';
+import { projectFromPack, mergePack } from '../../forge/core/presets.js';
+import { composeGrid, colourGrid, framesOf, frameSize } from '../../forge/core/engine.js';
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const json = async (p) => JSON.parse(await readFile(join(repo, p), 'utf8'));
+
+/** Paint letter rows onto a background colour, scaled up, at (x, y) in art pixels. */
+function paint(canvas, rows, palette, x0, y0, S) {
+  const { w, data } = canvas;
+  const img = toRGBA(rows, palette);
+  for (let y = 0; y < img.h; y++) for (let x = 0; x < img.w; x++) {
+    const i = (y * img.w + x) * 4; const a = img.data[i + 3] / 255; if (!a) continue;
+    for (let yy = 0; yy < S; yy++) for (let xx = 0; xx < S; xx++) {
+      const o = (((y0 + y) * S + yy) * w + (x0 + x) * S + xx) * 4;
+      for (let k = 0; k < 3; k++) data[o + k] = Math.round(img.data[i + k] * a + data[o + k] * (1 - a));
+    }
+  }
+}
+const blank = (w, h, S, bg) => { const c = { w: w * S, h: h * S, data: new Uint8ClampedArray(w * S * h * S * 4) }; for (let i = 0; i < c.w * c.h; i++) c.data.set([...bg, 255], i * 4); return c; };
+
+const shots = process.argv.includes('--shots');
+await mkdir(join(repo, 'forge/voxel/sheets'), { recursive: true });
+for (const file of (await readdir(join(repo, 'forge/voxel/models'))).filter((f) => f.endsWith('.json'))) {
+  const model = await json(`forge/voxel/models/${file}`);
+  const template = await json(`forge/voxel/templates/${model.template}.json`);
+  const pack = await json(`forge/presets/packs/${model.pack}.json`);
+  const u = prepare(model, template, pack);
+  const rendered = renderUnit(u);
+  const { rows, index } = sheetOf(u, rendered);
+  index.image = `${model.id}.png`;
+  await writeFile(join(repo, `forge/voxel/sheets/${model.id}.png`), pngOf(toRGBA(rows, u.palette)));
+  await writeFile(join(repo, `forge/voxel/sheets/${model.id}.json`), `${JSON.stringify(index, null, 2)}\n`);
+  const clipped = Object.values(rendered).flat(2).reduce((t, f) => t + f.clipped, 0);
+  console.log(`${model.id}: sheet ${index.size.w} x ${index.size.h}, ${Object.keys(index.anims).join(', ')}, clipped samples ${clipped}`);
+  if (!shots) continue;
+
+  // The 8-direction ring (idle first frame, then walk mid-stride), at 1x and 2x, beside the
+  // side-view Forge soldier of the same faction, on Over the Top's mud and grass colours.
+  await mkdir(join(repo, 'docs/shots/forge/voxel'), { recursive: true });
+  const loadPack = async (id) => { const pk = await json(`forge/presets/packs/${id}.json`); return pk.extends ? mergePack(await loadPack(pk.extends), pk) : pk; };
+  const merged = await loadPack(model.pack);
+  const side = projectFromPack(merged, await json(`forge/presets/templates/${merged.template}.json`));
+  const sideId = side.units.rifleman ? 'rifleman' : Object.keys(side.units)[0];
+  const sideSize = frameSize(side, sideId);
+  // The side-view frame in colours, turned into letter rows with a palette of its own.
+  const sideColours = colourGrid(side, composeGrid(side, sideId, framesOf(side, sideId, 'idle')[0]).grid, false);
+  const sidePal = {}; const byColour = {};
+  const sideRows = sideColours.map((r) => r.map((col) => {
+    if (!col) return '.';
+    if (!byColour[col]) { byColour[col] = String.fromCharCode(0x100 + Object.keys(sidePal).length); sidePal[byColour[col]] = col; }
+    return byColour[col];
+  }).join(''));
+  const { w, h } = u.frame;
+  for (const S of [1, 2]) {
+    for (const [bgName, bg] of [['mud', [150, 132, 104]], ['grass', [168, 176, 120]]]) {
+      const W = w * 8 + sideSize.cw + 6; const H = h * 2;
+      const c = blank(W, H, S, bg);
+      for (let d = 0; d < 8; d++) { paint(c, rendered.idle[d][0].rows, u.palette, d * w, 0, S); paint(c, rendered.walk[d][2].rows, u.palette, d * w, h, S); }
+      // the side-view soldier, feet on the same line as the first row
+      paint(c, sideRows, sidePal, w * 8 + 4, u.frame.oy + 2 - side.grid.oy - side.grid.h, S);
+      await writeFile(join(repo, `docs/shots/forge/voxel/ring-${bgName}-${S}x.png`), pngOf(c));
+    }
+  }
+}

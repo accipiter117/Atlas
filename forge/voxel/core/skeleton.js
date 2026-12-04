@@ -1,0 +1,72 @@
+// Sprite Forge 3D (voxel) mode: the skeleton, poses and in-between frames.
+//
+// A skeleton is a list of bones, each with a parent and a joint (the point it turns about, in
+// model space at rest). A pose gives some bones a turn in degrees, [about x, about y, about z],
+// and may move the whole body with `root: [dx, dy, dz]` (bob, lunge). Bones a pose leaves out
+// stay at rest. A timeline is a few key poses; the Forge fills in the frames between them.
+
+// ---- Small 3D maths: a transform is [r00, r01, r02, tx, r10, r11, r12, ty, r20, r21, r22, tz] ----
+export const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
+export function mul(a, b) {
+  const o = new Array(12);
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) o[r * 4 + c] = a[r * 4] * b[c] + a[r * 4 + 1] * b[4 + c] + a[r * 4 + 2] * b[8 + c];
+    o[r * 4 + 3] = a[r * 4] * b[3] + a[r * 4 + 1] * b[7] + a[r * 4 + 2] * b[11] + a[r * 4 + 3];
+  }
+  return o;
+}
+export const apply = (m, [x, y, z]) => [m[0] * x + m[1] * y + m[2] * z + m[3], m[4] * x + m[5] * y + m[6] * z + m[7], m[8] * x + m[9] * y + m[10] * z + m[11]];
+export const turn = (m, [x, y, z]) => [m[0] * x + m[1] * y + m[2] * z, m[4] * x + m[5] * y + m[6] * z, m[8] * x + m[9] * y + m[10] * z];
+export const move = (x, y, z) => [1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, z];
+const rad = (d) => (d * Math.PI) / 180;
+export function rotX(d) { const c = Math.cos(rad(d)); const s = Math.sin(rad(d)); return [1, 0, 0, 0, 0, c, -s, 0, 0, s, c, 0]; }
+export function rotY(d) { const c = Math.cos(rad(d)); const s = Math.sin(rad(d)); return [c, 0, s, 0, 0, 1, 0, 0, -s, 0, c, 0]; }
+export function rotZ(d) { const c = Math.cos(rad(d)); const s = Math.sin(rad(d)); return [c, -s, 0, 0, s, c, 0, 0, 0, 0, 1, 0]; }
+/** Turn about a joint: [rx, ry, rz] degrees, applied about z, then y, then x. */
+export function about(joint, [rx = 0, ry = 0, rz = 0] = []) {
+  const [x, y, z] = joint;
+  return mul(move(x, y, z), mul(rotX(rx), mul(rotY(ry), mul(rotZ(rz), move(-x, -y, -z)))));
+}
+
+/** Where every bone is in this pose: { bone: transform from rest to posed, in model space }. */
+export function boneTransforms(skeleton, pose = {}) {
+  const out = {};
+  const root = pose.root ? move(...pose.root) : IDENTITY;
+  for (const b of skeleton.bones) { // parents come before children in the list
+    const parent = b.parent ? out[b.parent] : root;
+    out[b.id] = mul(parent, about(b.joint, (pose.bones || {})[b.id]));
+  }
+  return out;
+}
+
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => t * t * (3 - 2 * t);
+/** A pose part way from a to b (t from 0 to 1), eased so motion settles into each key pose. */
+export function blend(a, b, t, eased = true) {
+  const k = eased ? ease(t) : t;
+  const bones = {};
+  for (const id of new Set([...Object.keys(a.bones || {}), ...Object.keys(b.bones || {})])) {
+    const p = (a.bones || {})[id] || [0, 0, 0]; const q = (b.bones || {})[id] || [0, 0, 0];
+    bones[id] = [0, 1, 2].map((i) => lerp(p[i] || 0, q[i] || 0, k));
+  }
+  const ra = a.root || [0, 0, 0]; const rb = b.root || [0, 0, 0];
+  return { bones, root: [0, 1, 2].map((i) => lerp(ra[i], rb[i], k)), ...(t < 0.5 ? extras(a) : extras(b)) };
+}
+const extras = (p) => { const o = { ...p }; delete o.bones; delete o.root; return o; };
+
+/**
+ * The poses of every frame of a timeline: { keys: [pose, ...], frames, loop, eased }.
+ * Keys are spread evenly over the frames; a looping timeline blends the last key back to the first.
+ */
+export function timelineFrames(t) {
+  const keys = t.keys; const n = t.frames || keys.length; const loop = t.loop !== false;
+  const spans = loop ? keys.length : keys.length - 1;
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const pos = spans ? (i / (loop ? n : Math.max(1, n - 1))) * spans : 0;
+    const k = Math.min(Math.floor(pos), keys.length - 1); const f = pos - k;
+    const a = keys[k]; const b = keys[(k + 1) % keys.length];
+    out.push(f < 1e-6 || (!loop && k === keys.length - 1) ? blend(a, a, 0) : blend(a, b, f, t.eased !== false));
+  }
+  return out;
+}

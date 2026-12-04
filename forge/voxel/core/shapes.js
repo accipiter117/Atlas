@@ -1,0 +1,93 @@
+// Sprite Forge 3D (voxel) mode: shapes to voxels.
+//
+// A model is a list of parts. Each part hangs on one bone of the skeleton and is a list of
+// simple shapes in palette letters, painted in order (later shapes win):
+//   { box: [x0, y0, z0, x1, y1, z1], c }       a solid box, corners included
+//   { ell: [cx, cy, cz, rx, ry, rz], c }       an ellipsoid (rounded body, head, helmet)
+//   { rod: [x0, y0, z0, x1, y1, z1], r, c }    a rounded rod between two points (limbs, rifle)
+//   { cut: <any shape above> }                  removes voxels (the hollow under a helmet brim)
+//   { at: [x, y, z], c }                        one voxel
+// Any shape may add `clip: { x: [lo, hi], y: [lo, hi], z: [lo, hi] }` to keep only voxels inside
+// those ranges (a belt as a band of the body, a helmet rim as a ring).
+// Model space: x forward, y to the unit's left, z up, the ground at z = 0, feet round x = y = 0.
+// Voxel (x, y, z) fills the unit cube from (x, y, z) to (x + 1, y + 1, z + 1).
+
+const key = (x, y, z) => `${x},${y},${z}`;
+
+function cells(shape) {
+  const all = rawCells(shape);
+  const k = shape.clip;
+  if (!k) return all;
+  const ok = (v, r) => !r || (v >= r[0] && v <= r[1]);
+  return all.filter(([x, y, z]) => ok(x, k.x) && ok(y, k.y) && ok(z, k.z));
+}
+
+function rawCells(shape) {
+  const out = [];
+  if (shape.at) { out.push(shape.at.map(Math.floor)); return out; }
+  if (shape.box) {
+    const [x0, y0, z0, x1, y1, z1] = shape.box;
+    for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) for (let z = Math.min(z0, z1); z <= Math.max(z0, z1); z++) out.push([x, y, z]);
+    return out;
+  }
+  if (shape.ell) {
+    const [cx, cy, cz, rx, ry, rz] = shape.ell;
+    for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
+      const dx = (x + 0.5 - cx) / rx; const dy = (y + 0.5 - cy) / ry; const dz = (z + 0.5 - cz) / rz;
+      if (dx * dx + dy * dy + dz * dz <= 1) out.push([x, y, z]);
+    }
+    return out;
+  }
+  if (shape.rod) {
+    const [x0, y0, z0, x1, y1, z1] = shape.rod; const r = shape.r ?? 0.6;
+    const vx = x1 - x0; const vy = y1 - y0; const vz = z1 - z0; const len2 = vx * vx + vy * vy + vz * vz || 1;
+    for (let x = Math.floor(Math.min(x0, x1) - r - 1); x <= Math.ceil(Math.max(x0, x1) + r); x++) {
+      for (let y = Math.floor(Math.min(y0, y1) - r - 1); y <= Math.ceil(Math.max(y0, y1) + r); y++) {
+        for (let z = Math.floor(Math.min(z0, z1) - r - 1); z <= Math.ceil(Math.max(z0, z1) + r); z++) {
+          const px = x + 0.5 - x0; const py = y + 0.5 - y0; const pz = z + 0.5 - z0;
+          const t = Math.max(0, Math.min(1, (px * vx + py * vy + pz * vz) / len2));
+          const dx = px - vx * t; const dy = py - vy * t; const dz = pz - vz * t;
+          if (dx * dx + dy * dy + dz * dz <= r * r) out.push([x, y, z]);
+        }
+      }
+    }
+    return out;
+  }
+  throw new Error(`Unknown shape: ${JSON.stringify(shape)}`);
+}
+
+/**
+ * Compile a model's parts into voxels. Returns { voxels: [{ x, y, z, c, bone }], faces }:
+ * each voxel lists the faces that touch empty space (the only ones that can ever be seen),
+ * as indexes into FACES.
+ */
+export function compile(model) {
+  const grid = new Map();
+  for (const part of model.parts) {
+    for (const shape of part.shapes) {
+      if (shape.cut) { for (const [x, y, z] of cells({ ...shape.cut, clip: shape.cut.clip || shape.clip })) grid.delete(key(x, y, z)); continue; }
+      for (const [x, y, z] of cells(shape)) grid.set(key(x, y, z), { x, y, z, c: shape.c, bone: part.bone });
+    }
+  }
+  const voxels = [...grid.values()];
+  for (const v of voxels) {
+    v.faces = [];
+    FACES.forEach((f, i) => {
+      const n = grid.get(key(v.x + f.n[0], v.y + f.n[1], v.z + f.n[2]));
+      // A face hidden by a voxel on the same bone stays hidden in every pose; one on another
+      // bone (where a limb meets the body) may come into view when the limb moves.
+      if (!n || n.bone !== v.bone) v.faces.push(i);
+    });
+  }
+  return { voxels: voxels.filter((v) => v.faces.length), count: voxels.length };
+}
+
+// The six faces of a unit cube: outward normal and four corners (in order round the face).
+export const FACES = [
+  { n: [1, 0, 0], q: [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]] },
+  { n: [-1, 0, 0], q: [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]] },
+  { n: [0, 1, 0], q: [[0, 1, 0], [0, 1, 1], [1, 1, 1], [1, 1, 0]] },
+  { n: [0, -1, 0], q: [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]] },
+  { n: [0, 0, 1], q: [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]] },
+  { n: [0, 0, -1], q: [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]] },
+];

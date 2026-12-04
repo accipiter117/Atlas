@@ -1,0 +1,28 @@
+/* Sprite Forge 3D preview: the Forge's workshop look, one column. */
+
+.vx { max-width: 1100px; margin: 0 auto; padding: 12px; }
+.vx-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.vx-top h1 { font: 700 22px var(--font-display); color: var(--brass); margin: 0 8px 0 0; letter-spacing: 0.04em; }
+.vx-top .hint { flex-basis: 100%; }
+.vx-main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; align-items: start; }
+.vx-stage { background: var(--ground, #96846a); border: 2px solid var(--brass); border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; gap: 24px; padding: 16px; min-height: 380px; }
+.vx-stage canvas, .vx-ring canvas { image-rendering: pixelated; display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.vx-main > div { min-width: 0; }
+.vx-stage figure { margin: 0; text-align: center; }
+.vx-stage figcaption { font-size: 13px; color: #2a1f14; }
+.vx-ring { background: var(--ground, #96846a); border-radius: 8px; padding: 8px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; margin-top: 12px; }
+.vx-ring button { background: transparent; border: 2px solid transparent; flex-direction: column; padding: 2px; color: #2a1f14; font-size: 12px; }
+.vx-ring button.on { border-color: var(--brass); background: rgba(255, 255, 255, 0.18); color: #2a1f14; }
+.vx-top a { color: var(--brass); }
+.vx-side { display: flex; flex-direction: column; gap: 8px; }
+.vx-dial { width: 180px; height: 180px; position: relative; margin: 4px auto; border-radius: 50%; background: var(--walnut); border: 2px solid var(--brass); touch-action: none; }
+.vx-dial button { position: absolute; width: 44px; height: 44px; min-width: 44px; padding: 0; transform: translate(-50%, -50%); border-radius: 50%; font-size: 13px; }
+.vx-dial .hub { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--brass); }
+.vx-facts { font-size: 14px; color: var(--ink-soft); }
+.vx-facts b { color: var(--ink); }
+@media (max-width: 900px) {
+  .vx-main { grid-template-columns: minmax(0, 1fr); }
+  .vx-ring { grid-template-columns: repeat(4, 1fr); }
+  .vx-stage { flex-wrap: wrap; gap: 12px; min-height: 0; }
+  .vx-stage figure:last-child { flex-basis: 100%; }
+}

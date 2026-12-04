@@ -1,0 +1,132 @@
+// Sprite Forge 3D (voxel) mode: the renderer.
+//
+// Turns a posed voxel model into one isometric pixel-art frame, in palette letters:
+//   1. pose the skeleton, then turn the whole model to face one of 8 directions;
+//   2. draw every visible cube face with a depth buffer, at a few samples per pixel;
+//   3. light each face from the top left by stepping along its colour's palette ramp
+//      (so every pixel is already a palette colour: nothing to snap afterwards);
+//   4. shrink to the final pixels (the most common letter wins), then add the dark outline
+//      round the figure, lines where a near part crosses a far one, and a soft ground shadow.
+// The output is the same every time for the same model and pose, in Node and in the browser.
+
+import { FACES } from './shapes.js';
+import { boneTransforms, mul, apply, turn, rotZ } from './skeleton.js';
+
+export const DIRECTIONS = 8;
+/** Direction names, clockwise on screen from facing right. */
+export const DIR_NAMES = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'];
+
+const PITCH = 30; // camera tilt: a 2:1 isometric ground
+const SIN = Math.sin((PITCH * Math.PI) / 180); const COS = Math.cos((PITCH * Math.PI) / 180);
+// Light comes from the top left of the screen and a little in front, the same as the side-view Forge.
+const LIGHT = (() => { const v = [-0.5, -0.5, 0.72]; const l = Math.hypot(...v); return v.map((x) => x / l); })();
+const VIEW = [0, -COS, SIN]; // towards the camera
+
+/**
+ * Ramps from palette roles: { letter: { ramp, i } }, so a lit face can step lighter or darker
+ * within its own colour. roles: { id: { letters: 'dark..light' } }; min: lowest step per role (skin stops at its base: the skin ramp's darks run red).
+ */
+export function rampsOf(roles, { min = { skin: 2 } } = {}) {
+  const out = {};
+  for (const [id, r] of Object.entries(roles)) [...r.letters].forEach((ch, i) => { out[ch] = { ramp: r.letters, i, min: min[id] || 0 }; });
+  return out;
+}
+
+function shade(ch, ramps, b) {
+  const r = ramps[ch];
+  if (!r) return ch; // ink, effects and other fixed letters keep their colour
+  const step = b > 0.45 ? 1 : b > -0.15 ? 0 : b > -0.6 ? -1 : -2;
+  return r.ramp[Math.max(r.min, Math.min(r.ramp.length - 1, r.i + step))];
+}
+
+/**
+ * Render one frame. compiled: from compile(); skeleton; ramps: from rampsOf();
+ * opts: { dir (0..7), frame: { w, h, ox, oy } (ox, oy = the ground point under the feet),
+ * scale (pixels per voxel, default 1), samples (per pixel side, default 4), edges (inner lines),
+ * shadow: { rx, ry } or false, outline letter }.
+ * Returns { w, h, rows: [string], clipped }.
+ */
+export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
+  const { dir = 0, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K' } = opts;
+  const W = frame.w * S; const H = frame.h * S;
+  const letters = new Array(W * H).fill(null); const depth = new Float32Array(W * H).fill(-Infinity);
+  const bones = boneTransforms(skeleton, pose);
+  const heading = rotZ(-dir * (360 / DIRECTIONS));
+  const total = {}; for (const [id, m] of Object.entries(bones)) total[id] = mul(heading, m);
+  const px = (P) => [(frame.ox + P[0] * scale) * S, (frame.oy - (P[2] * COS + P[1] * SIN) * scale) * S];
+  let clipped = 0;
+  for (const v of compiled.voxels) {
+    const m = total[v.bone];
+    for (const fi of v.faces) {
+      const f = FACES[fi];
+      const n = turn(m, f.n);
+      if (n[0] * VIEW[0] + n[1] * VIEW[1] + n[2] * VIEW[2] <= 1e-6) continue;
+      const corners = f.q.map(([a, b, c]) => apply(m, [v.x + a, v.y + b, v.z + c]));
+      const pts = corners.map(px);
+      const mid = corners.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4, s[2] + p[2] / 4], [0, 0, 0]);
+      const near = -mid[1] * COS + mid[2] * SIN;
+      const ch = shade(v.c, ramps, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+      clipped += fillQuad(pts, near, ch, letters, depth, W, H);
+    }
+  }
+  // Shrink: the most common letter among a pixel's samples, if enough of the pixel is covered.
+  const w = frame.w; const h = frame.h;
+  const out = new Array(w * h).fill('.'); const od = new Float32Array(w * h).fill(-Infinity);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const count = new Map(); let filled = 0; const best = new Map();
+    for (let sy = 0; sy < S; sy++) for (let sx = 0; sx < S; sx++) {
+      const i = (y * S + sy) * W + x * S + sx; const ch = letters[i];
+      if (ch === null) continue;
+      filled++; count.set(ch, (count.get(ch) || 0) + 1); best.set(ch, Math.max(best.get(ch) ?? -Infinity, depth[i]));
+    }
+    if (filled < S * S * 0.4) continue;
+    let pick = null; let n = -1;
+    for (const [ch, c] of count) if (c > n || (c === n && best.get(ch) > best.get(pick))) { pick = ch; n = c; }
+    out[y * w + x] = pick; od[y * w + x] = best.get(pick);
+  }
+  // Lines where a nearer part crosses a farther one (an arm across the body, the rifle).
+  const solid = (x, y) => x >= 0 && y >= 0 && x < w && y < h && out[y * w + x] !== '.';
+  const result = out.slice();
+  if (edges) {
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (!solid(x, y)) continue;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        if (solid(x + dx, y + dy) && od[(y + dy) * w + x + dx] - od[y * w + x] > edges) { result[y * w + x] = outline; break; }
+      }
+    }
+  }
+  // Outline round the figure, then the ground shadow underneath everything.
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (solid(x, y)) continue;
+    if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => solid(x + dx, y + dy))) result[y * w + x] = outline;
+  }
+  if (shadow) {
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const ex = (x + 0.5 - frame.ox) / shadow.rx; const ey = (y + 0.5 - frame.oy) / shadow.ry;
+      if (ex * ex + ey * ey <= 1 && result[y * w + x] === '.') result[y * w + x] = 's';
+    }
+  }
+  const rows = [];
+  for (let y = 0; y < h; y++) rows.push(result.slice(y * w, (y + 1) * w).join(''));
+  return { w, h, rows, clipped };
+}
+
+// Fill a convex quad (four screen points, in samples) at one depth. Returns how many of its
+// samples fell outside the frame (to warn about clipping).
+function fillQuad(p, near, ch, letters, depth, W, H) {
+  const xs = p.map((q) => q[0]); const ys = p.map((q) => q[1]);
+  const x0 = Math.floor(Math.min(...xs)); const x1 = Math.ceil(Math.max(...xs));
+  const y0 = Math.floor(Math.min(...ys)); const y1 = Math.ceil(Math.max(...ys));
+  // The winding can be either way round once projected; accept both.
+  const edge = (a, b, x, y) => (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
+  let out = 0;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    const cx = x + 0.5; const cy = y + 0.5;
+    const e = [edge(p[0], p[1], cx, cy), edge(p[1], p[2], cx, cy), edge(p[2], p[3], cx, cy), edge(p[3], p[0], cx, cy)];
+    if (!(e.every((v) => v >= 0) || e.every((v) => v <= 0))) continue;
+    if (x < 0 || y < 0 || x >= W || y >= H) { out++; continue; }
+    const i = y * W + x;
+    if (near > depth[i]) { depth[i] = near; letters[i] = ch; }
+  }
+  return out;
+}

@@ -1053,4 +1053,11 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Wear is worked out in the gun's own space** (src/render/gunWear.js), not the world's: the viewmodel moves with the camera, so world-space noise would slide across the gun. One matrix (the gun's inverse) is shared by every worn material and updated each frame.
 - **Edges are found from facing**: the gun's chamfered faces are the ones not square to its axes, so bare metal shows where a face turns, with noise so it is patchy. Scratches run along the barrel and are kept off faces pointing down the barrel, where they turned into dots.
 - Wear amounts are per material in viewmodel.js beside the colours they modify, as with the rest of the gun's look (presentation, not tuning). Before and after: docs/shots/fps10/.
+## Sprite Forge 3D, phase 1 (Dec 2026)
+- **Our own small renderer, no 3D library.** Plain JS that runs the same in Node and the browser: shapes become voxels, voxels are posed on a skeleton and projected by a fixed isometric camera (30 degree pitch). A library such as three.js would add hundreds of KB and a second way of drawing, for a job that needs a few hundred lines.
+- **Models are lists of shapes, not voxel grids.** A unit is a JSON file of boxes, ellipsoids, rods and cuts per bone, with optional clips, so Claude can write and edit models in text and they stay small and readable in a diff.
+- **8 directions, rendered from the one model.** East, south-east, south and so on round to north-east, one sheet row per animation and facing; directionFor(dx, dy) turns movement on screen into a facing for the game.
+- **Lighting steps within the palette's ramps.** Each surface is lit from the top left and moved up or down its colour's ramp (lit, base, shade, deep shade), and colours outside any ramp keep their colour. Every pixel is a palette letter, so palette swaps and recolouring work as they do for the side-view sprites.
+- **Skin never goes below step 2 of its ramp**, because the darkest skin steps are red and turned faces into smudges at game size.
+- **Sheets are generated files outside the first load.** A test rebuilds the rifleman and checks the committed sheet byte for byte, so the model, the renderer and the sheet cannot drift apart.
 

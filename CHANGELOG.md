@@ -350,6 +350,13 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D, phase 1: a voxel soldier in 8 directions (Dec 2026)
+- **A new voxel mode for Age of Empires and Sudden Strike style units.** A soldier is built in code as a small 3D model from simple shapes (boxes, rounded blobs, rods), posed on a skeleton and rendered into isometric pixel sprites facing 8 ways.
+- **The first unit is a WW1 German rifleman** in the Over the Top look: a round field grey tunic, legs apart in puttees, a steel helmet, a rifle with bayonet held out in front. He has idle (breathing and a glance to the side) and walk, 8 frames each, in all 8 directions.
+- **A preview page, forge/voxel/preview.html**: turn him with a dial or the ring of 8 facings, play idle or walk, see him at game size, 2x and zoomed, on mud or grass. The whole sheet renders in the browser in about a third of a second.
+- **The renderer lights every surface from the top left** in three tones taken from the army's palette, adds a dark outline, inner edge lines and a ground shadow, and only ever uses palette colours, so armies can be repainted the same way as the side-view sprites.
+- **Sheets are built by tools/gen/forge-voxel.mjs** into forge/voxel/sheets/ (one row per animation and facing, with a JSON index giving frame size, origin, speeds and credits). The rifleman's sheet is 448 by 960 pixels and about 28 KB, and none of it is in the first load.
+- Comparison images of the 8 facings beside the side-view German soldier are in docs/shots/forge/voxel/.
 
 ## Forge scenery: clearer winter trees (Dec 2026)
 - Bare broadleaf trees in winter now have a proper crown of limbs and fine twigs with snow on the branches, so they read as trees rather than brown smudges. Part of the crown sits on the sway layer, so they still move in the wind.
