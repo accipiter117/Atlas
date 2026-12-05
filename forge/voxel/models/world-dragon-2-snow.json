@@ -1,0 +1,43 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-dragon-2-snow",
+ "name": "Dragon Mountains peak 3 (deep snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Dragon Mountains peak 3, deep snow, for the world map.",
+ "parts": {
+  "rock": "dragon-2"
+ },
+ "colours": {
+  "clothB": "#5e5c60",
+  "clothA": "#3e3c44",
+  "coat": "#3e4c32",
+  "leather": "#5a5048",
+  "metal": "#8e8c90",
+  "accent": "#c8a040",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "frame": {
+  "w": 53,
+  "h": 48,
+  "ox": 26,
+  "oy": 41
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "snow": {
+  "above": 16,
+  "flat": -1
+ }
+}

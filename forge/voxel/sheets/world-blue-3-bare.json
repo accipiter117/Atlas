@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-blue-3-bare",
+  "name": "Blue Mountains peak 4 (bare)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 69,
+        "h": 56
+      },
+      "origin": {
+        "x": 34,
+        "y": 48
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 56,
+      "frame": {
+        "w": 69,
+        "h": 56
+      },
+      "origin": {
+        "x": 34,
+        "y": 48
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 69,
+    "h": 112
+  },
+  "image": "world-blue-3-bare.png"
+}

@@ -1,0 +1,39 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-hill-0-autumn",
+ "name": "Hill 1 (autumn)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A grassy hill in autumn, for the world map.",
+ "parts": {
+  "rock": "hill-0"
+ },
+ "colours": {
+  "coat": "#8a7a3a",
+  "clothB": "#8a8478",
+  "leather": "#6e5a40",
+  "accent": "#d8c050",
+  "clothA": "#5e5c60",
+  "metal": "#9a9a9a",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "frame": {
+  "w": 31,
+  "h": 22,
+  "ox": 15,
+  "oy": 18
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ]
+}

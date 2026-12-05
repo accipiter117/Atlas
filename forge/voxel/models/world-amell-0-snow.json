@@ -1,0 +1,43 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-amell-0-snow",
+ "name": "Amell peak 1 (deep snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Amell peak 1, deep snow, for the world map.",
+ "parts": {
+  "rock": "amell-0"
+ },
+ "colours": {
+  "clothB": "#6a5240",
+  "clothA": "#4e3c30",
+  "coat": "#4c5232",
+  "leather": "#6e5440",
+  "metal": "#a08670",
+  "accent": "#c8a040",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "frame": {
+  "w": 45,
+  "h": 36,
+  "ox": 22,
+  "oy": 30
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "snow": {
+  "above": 10.5,
+  "flat": -1
+ }
+}

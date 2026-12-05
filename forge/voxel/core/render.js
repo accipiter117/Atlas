@@ -26,7 +26,8 @@ const PITCH = 30; // camera tilt: a 2:1 isometric ground
 /** The camera tilt for a side view: low, so the figure is seen from the side with a sliver of the tops showing. */
 export const SIDE_PITCH = 12;
 // Light comes from the top left of the screen and a little in front, the same as the side-view Forge.
-const LIGHT = (() => { const v = [-0.5, -0.5, 0.72]; const l = Math.hypot(...v); return v.map((x) => x / l); })();
+const norm = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
+const LIGHT0 = norm([-0.5, -0.5, 0.72]);
 
 /**
  * Ramps from palette roles: { letter: { ramp, i } }, so a lit face can step lighter or darker
@@ -58,7 +59,9 @@ function shade(ch, ramps, b, lift = 0, strong = false) {
  * Returns { w, h, rows: [string], clipped }.
  */
 export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
-  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null, water = false, sink = false, pitch = PITCH, edgeStyle = 'ink', castShadow = false, yaw = 0 } = opts;
+  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null, water = false, sink = false, pitch = PITCH, edgeStyle = 'ink', castShadow = false, yaw = 0, light = null } = opts;
+  // light: [x, y, z] towards the light, for a piece that wants it lower and more from the left (scenery).
+  const LIGHT = light ? norm(light) : LIGHT0;
   // The camera: tilted down by pitch degrees (30 for the isometric view), looking along +y.
   const SIN = Math.sin((pitch * Math.PI) / 180); const COS = Math.cos((pitch * Math.PI) / 180);
   const VIEW = [0, -COS, SIN]; // towards the camera

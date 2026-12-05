@@ -25,7 +25,7 @@ const json = async (p) => JSON.parse(await readFile(join(repo, p), 'utf8'));
 const MODELS = (await readdir(join(repo, 'forge/voxel/models'))).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
 // Woodland pieces (buildings, tokens, markers, flags, build effects) stand still, seen from one side;
 // the two brawling figures of the insurgency token are ordinary units.
-const isPiece = (id) => id.startsWith('woodland-') && !id.startsWith('woodland-brawl');
+const isPiece = (id) => (id.startsWith('woodland-') && !id.startsWith('woodland-brawl')) || id.startsWith('world-');
 const UNITS = MODELS.filter((id) => !isPiece(id)); const PIECES = MODELS.filter(isPiece);
 const library = await json('forge/voxel/parts/trench-soldier.json');
 const template = await json('forge/voxel/templates/trench-soldier.json');
@@ -549,13 +549,20 @@ const WOODLAND = {
 };
 test('Woodland pieces: every one the brief asks for, each with a snow twin (the rift, the White Frost and the flags have none)', () => {
   const want = [...WOODLAND.flags, ...[...WOODLAND.buildings, ...WOODLAND.tokens, ...WOODLAND.markers, ...WOODLAND.fx].flatMap((k) => [k, `${k}-snow`]), 'rift', 'frost'].map((k) => `woodland-${k}`).sort();
-  assert.deepEqual(PIECES, want);
+  assert.deepEqual(PIECES.filter((id) => id.startsWith('woodland-')), want);
+});
+const LOOKS9 = ['dragon', 'blue', 'kestrel', 'mahakam', 'amell', 'tochair', 'fiery', 'skellige'];
+test('world map mountains and hills: the ids the world map asks for, every range in four peak shapes and three snow states', () => {
+  const want = [...LOOKS9.flatMap((l) => [0, 1, 2, 3].flatMap((k) => ['bare', 'cap', 'snow'].map((s) => `${l}-${k}-${s}`))), ...['bare', 'cap', 'snow'].map((s) => `gorgon-${s}`),
+    ...[0, 1, 2].flatMap((k) => ['spring', 'summer', 'autumn', 'winter'].map((s) => `hill-${k}-${s}`))].map((k) => `world-${k}`).sort();
+  assert.deepEqual(PIECES.filter((id) => id.startsWith('world-')), want);
 });
 for (const id of PIECES) {
   test(`${id}: one facing, inside its frame, matching the committed sheet, with its spots`, async () => {
     const { u, frames } = await framesOf(id);
-    const key = id.slice('woodland-'.length);
-    const anims = key.startsWith('fx-build') ? ['build'] : key.startsWith('fx-destroy') ? ['destroy'] : ['idle'];
+    const key = id.replace(/^(woodland|world)-/, '');
+    const world = id.startsWith('world-');
+    const anims = world ? ['walk', 'idle'] : key.startsWith('fx-build') ? ['build'] : key.startsWith('fx-destroy') ? ['destroy'] : ['idle'];
     assert.deepEqual(Object.keys(frames), anims);
     for (const [a, dirs] of Object.entries(frames)) {
       assert.equal(dirs.length, 1, 'seen from one side only; a game mirrors it');
@@ -564,14 +571,14 @@ for (const id of PIECES) {
     const { rows } = sheetOf(u, frames);
     assert.ok(sameImage(decodePng(await readFile(join(repo, `forge/voxel/sheets/${id}.png`))), decodePng(pngOf(toRGBA(rows, u.palette)))), 'run node tools/gen/forge-voxel.mjs');
     const spots = spotsOf(u);
-    const faction = !key.startsWith('flag') && !key.startsWith('fx-') && !key.startsWith('ruin') && !['rift', 'frost', 'bounty', 'bounty-snow'].includes(key);
+    const faction = !world && !key.startsWith('flag') && !key.startsWith('fx-') && !key.startsWith('ruin') && !['rift', 'frost', 'bounty', 'bounty-snow'].includes(key);
     assert.equal(!!spots.flag, faction, faction ? 'a faction piece marks where its flag is pinned' : 'no flag');
     // Every spot falls inside the frame.
     const box = frameOf(u, anims[0]);
     for (const p of Object.values(spots).flatMap((v) => (Array.isArray(v[0]) ? v : [v]))) assert.ok(box.ox + p[0] >= 0 && box.ox + p[0] < box.w && box.oy + p[1] >= 0 && box.oy + p[1] <= box.h, `${JSON.stringify(p)} inside`);
     // Snow lies on the snow twins (white letters P Q R T U), and never on the plain ones.
     const snowy = (rows.join('').match(/[PQRTU]/g) || []).length;
-    if (key.endsWith('-snow')) assert.ok(snowy > 40, `${snowy} snow pixels`); else assert.equal(snowy, 0);
+    if (/-(snow|cap|winter)$/.test(key)) assert.ok(snowy > (world ? 2 : 40), `${snowy} snow pixels`); else assert.equal(snowy, 0);
   });
 }
 test('flags: the cloth blows right or left from the pole, the emblem the same way round in both, waving through 8 frames', async () => {

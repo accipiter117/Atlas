@@ -1,0 +1,43 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-skellige-1-snow",
+ "name": "Skellige peak 2 (deep snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Skellige peak 2, deep snow, for the world map.",
+ "parts": {
+  "rock": "skellige-1"
+ },
+ "colours": {
+  "clothB": "#4e5452",
+  "clothA": "#363c3a",
+  "coat": "#405838",
+  "leather": "#4a4a40",
+  "metal": "#7a8480",
+  "accent": "#c8a040",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "frame": {
+  "w": 53,
+  "h": 42,
+  "ox": 26,
+  "oy": 35
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "snow": {
+  "above": 12.9,
+  "flat": -1
+ }
+}

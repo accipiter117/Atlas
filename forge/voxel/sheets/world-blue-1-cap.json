@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-blue-1-cap",
+  "name": "Blue Mountains peak 2 (snow-capped)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 52,
+        "h": 42
+      },
+      "origin": {
+        "x": 26,
+        "y": 35
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 42,
+      "frame": {
+        "w": 52,
+        "h": 42
+      },
+      "origin": {
+        "x": 26,
+        "y": 35
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 52,
+    "h": 84
+  },
+  "image": "world-blue-1-cap.png"
+}

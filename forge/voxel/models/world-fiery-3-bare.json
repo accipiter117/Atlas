@@ -1,0 +1,39 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-fiery-3-bare",
+ "name": "Fiery Mountains peak 4 (bare)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Fiery Mountains peak 4, bare, for the world map.",
+ "parts": {
+  "rock": "fiery-3"
+ },
+ "colours": {
+  "clothB": "#6a3c30",
+  "clothA": "#4a2a24",
+  "coat": "#5a5236",
+  "leather": "#5a3a2e",
+  "metal": "#9a6250",
+  "accent": "#c8a040",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "frame": {
+  "w": 81,
+  "h": 56,
+  "ox": 40,
+  "oy": 46
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-gorgon-bare",
+ "name": "Mount Gorgon (bare)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Mount Gorgon, bare, for the world map.",
+ "parts": {
+  "rock": "gorgon"
+ },
+ "colours": {
+  "clothB": "#625e5c",
+  "clothA": "#45403e",
+  "coat": "#3e4c32",
+  "leather": "#5a5048",
+  "metal": "#929090",
+  "accent": "#c8a040",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "frame": {
+  "w": 142,
+  "h": 98,
+  "ox": 71,
+  "oy": 84
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ]
+}

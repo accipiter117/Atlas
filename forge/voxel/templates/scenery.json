@@ -1,0 +1,106 @@
+{
+ "format": "sprite-forge-voxel-template/1",
+ "id": "scenery",
+ "title": "Scenery (mountains, hills, trees)",
+ "text": "World map scenery seen from the front (the camera looks straight across the map, tilted down 30 degrees), one facing, drawn a voxel to a pixel. A mountain is a heightfield of voxel columns; a tree leans on its sway bone. walk is the still picture the map paints; idle is a tree's sway (rest, lean one way, lean the other).",
+ "frame": {
+  "w": 48,
+  "h": 40,
+  "ox": 24,
+  "oy": 34
+ },
+ "scale": 1,
+ "directions": 1,
+ "yaw": 0,
+ "light": [
+  -0.85,
+  -0.25,
+  0.6
+ ],
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "sink": true,
+ "shadow": false,
+ "anchors": {
+  "muzzle": {
+   "bone": "base",
+   "at": [
+    0,
+    0,
+    10
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ]
+  },
+  "flame": {
+   "bone": "base",
+   "at": [
+    0,
+    0,
+    10
+   ]
+  }
+ },
+ "speeds": {
+  "idle": 200,
+  "walk": 200
+ },
+ "skeleton": {
+  "bones": [
+   {
+    "id": "base",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "sway",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "timelines": {
+  "walk": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  },
+  "idle": {
+   "name": "Idle",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ }
+}

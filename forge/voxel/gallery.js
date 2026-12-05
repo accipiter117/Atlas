@@ -18,8 +18,8 @@ const el = (tag, attrs = {}, ...kids) => {
 
 async function boot() {
   const list = await (await fetch(new URL('sheets/index.json', import.meta.url))).json();
-  // Woodland pieces (buildings, flags, markers) and their figures stand still: they are not armies.
-  const units = await Promise.all(list.units.filter((u) => !u.id.startsWith('woodland-')).map((u) => loadUnit(u.id)));
+  // Woodland pieces (buildings, flags, markers), their figures and world map scenery stand still: they are not armies.
+  const units = await Promise.all(list.units.filter((u) => !u.id.startsWith('woodland-') && !u.id.startsWith('world-')).map((u) => loadUnit(u.id)));
   const now = () => performance.now();
 
   // ---- Match-ups: the armies of one setting, two sides facing each other ----

@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: world map mountains and hills (Dec 2026)
+- **Every mountain and hill on the Witcher world map in 3D**: eight ranges (Dragon, Blue, Kestrel, Mahakam, Amell, Tir Tochair, Fiery, Skellige) in four peak shapes each and three snow states, Mount Gorgon, and three hills in four seasons, under the ids the world map already uses.
+- **Mountains from heightfields**, faceted or rounded by range, with a tree line, scrub, rock bands, moss on Skellige and lava on the Fiery Mountains.
+- **Snow caps**: snow can lie only above a height, and slide off steep faces.
+
 ## Sprite Forge 3D: Woodland buildings, tokens, flags and markers (Dec 2026)
 - **Faction buildings and forts for the Witcher campaign**: fifteen buildings (a Nilfgaardian lumber camp, forge, barracks and the Imperial Palace; a Redanian watchtower; three Scoia'tael hideouts; three guild trading houses; the Temple of the Eternal Fire; a dwarven forge and trading hall; a Skellige longhall) and a fort for each of the seven factions, each with life of its own (smoke, glowing hearths, burning braziers, a swinging sign, a bobbing boat, a hoist).
 - **Tokens and markers**: timber with a tree felled now and then, an elf beating up a militiaman, raider galleys circling, a raiding fire, a mine head with its winch turning; six ruins, a Wild Hunt rift, the White Frost and a bounty board.

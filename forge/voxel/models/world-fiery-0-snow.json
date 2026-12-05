@@ -1,0 +1,43 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-fiery-0-snow",
+ "name": "Fiery Mountains peak 1 (deep snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Fiery Mountains peak 1, deep snow, for the world map.",
+ "parts": {
+  "rock": "fiery-0"
+ },
+ "colours": {
+  "clothB": "#6a3c30",
+  "clothA": "#4a2a24",
+  "coat": "#5a5236",
+  "leather": "#5a3a2e",
+  "metal": "#9a6250",
+  "accent": "#c8a040",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "frame": {
+  "w": 45,
+  "h": 36,
+  "ox": 22,
+  "oy": 30
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "snow": {
+  "above": 10.4,
+  "flat": -1
+ }
+}

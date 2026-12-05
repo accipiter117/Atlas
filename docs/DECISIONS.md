@@ -1130,3 +1130,8 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Flags are lit strip by strip, not smoothly.** Smooth normals across the six cloth strips made a stripe at every join; flat light per strip shows the wave as bands instead.
 - **The insurgency token is two units, not a piece.** An elf and a militiaman on the man-at-arms body fight far better than figures built from a few shapes, so the module puts their frames together.
 
+## Sprite Forge 3D: world map mountains and hills (Dec 2026)
+- **Scenery keeps the world map's pixel sizes.** The world map paints sprites pixel for pixel at two device pixels an art pixel, so each new peak is drawn to the size of the one it replaces rather than the faction pieces' `px: 4` scheme.
+- **Mountains face the camera and are lit from lower left.** Seen square on, a heightfield has no staircase; with the standard light nearly every visible slope was lit and the ranges read as pale mush, so scenery takes a lower light from the left and a peak's right face falls into shade, as the hand-drawn pack had.
+- **Snow caps by height, not by every top.** Snow on every column top whitened whole ranges; caps lie above two thirds of the height, deep snow above two fifths.
+

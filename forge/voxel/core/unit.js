@@ -59,13 +59,14 @@ export function prepare(model, template, pack, library = null) {
   const frames = Object.fromEntries(Object.entries({ ...(template.frames || {}), ...(model.frames || {}) }).map(([a, f]) => [a, grow(f, kf)]));
   return {
     id: model.id, name: model.name, model, template,
-    compiled: compiledOf(parts, style, !!model.snow),
+    compiled: compiledOf(parts, style, model.snow || false),
     edgeStyle: style.edges,
     castShadow: !!style.cast,
     team: model.team || null,
     anchors: { ...(template.anchors || {}), ...anchors, ...(model.anchors || {}) },
     skeleton: model.joints ? { ...template.skeleton, bones: template.skeleton.bones.map((b) => (model.joints[b.id] ? { ...b, joint: model.joints[b.id] } : b)) } : template.skeleton,
     yaw: model.yaw ?? template.yaw ?? 0,
+    light: model.light ?? template.light ?? null,
     ramps: rampsOf(pack.roles),
     palette: { ...EFFECT_COLOURS, ...pack.palette },
     frame,
@@ -100,7 +101,7 @@ const compiledCache = new Map();
 function compiledOf(parts, style, snow = false) {
   const key = JSON.stringify([parts, style, snow]);
   let c = compiledCache.get(key);
-  if (!c) { if (compiledCache.size > 40) compiledCache.delete(compiledCache.keys().next().value); c = compile({ parts }, style); if (snow) c = snowed(c); compiledCache.set(key, c); }
+  if (!c) { if (compiledCache.size > 40) compiledCache.delete(compiledCache.keys().next().value); c = compile({ parts }, style); if (snow) c = snowed(c, snow); compiledCache.set(key, c); }
   return c;
 }
 // Lights, glass, flames and water never take snow.
@@ -108,13 +109,19 @@ const NO_SNOW = new Set(['x', 'X', 'y', 'O', 'W', 'w', 'e', 'S', 's', 'D', 'K'])
 /**
  * The winter version of compiled parts: every voxel with open sky above it on its own bone (a
  * roof, a log pile's top, a wall's coping) turns to snow, and so does the one under it on wide
- * flat tops, so snow lies a little thick. Walls and undersides keep their colours.
+ * flat tops, so snow lies a little thick. Walls and undersides keep their colours. snow may be
+ * { above: z } to cap only what stands higher than z (a snow-capped peak), and flat: k to leave
+ * steep faces bare (only where the shape's normal points up by k or more).
  */
-function snowed(c) {
+function snowed(c, snow) {
   const at = new Set(c.voxels.map((v) => `${v.bone}|${v.x},${v.y},${v.z}`));
   const has = (v, dz) => at.has(`${v.bone}|${v.x},${v.y},${v.z + dz}`);
+  // { above: z }: snow only higher than z (a snow-capped peak).
+  const above = typeof snow === 'object' && Number.isFinite(snow.above) ? snow.above * (c.detail || 1) : -Infinity;
+  // { flat: k }: snow only where the surface faces up at least that much (it slides off cliffs).
+  const flat = typeof snow === 'object' && Number.isFinite(snow.flat) ? snow.flat : -Infinity;
   const voxels = c.voxels.map((v) => {
-    if (NO_SNOW.has(v.c)) return v;
+    if (NO_SNOW.has(v.c) || v.z < above || (v.n && v.n[2] < flat)) return v;
     const top = !has(v, 1); const under = !top && !has(v, 2) && has(v, -1);
     return top || (under && (c.detail || 1) > 1) ? { ...v, c: 'R' } : v;
   });
@@ -171,7 +178,7 @@ export const frameOf = (u, anim) => u.frames[anim] || u.frame;
 export function renderOne(u, anim, dir, i, timeline = u.timelines[anim]) {
   const poses = posesOf(u, anim, timeline);
   const n = Math.min(i, poses.length - 1);
-  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw });
+  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light });
 }
 /**
  * An animation's poses, with secondary motion added: bones the template lists in `follow` (a
@@ -216,7 +223,7 @@ export function renderUnit(u, { dirs = u.directions, anims = Object.keys(u.timel
   const out = {};
   for (const a of anims) {
     const poses = posesOf(u, a);
-    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw })));
+    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light })));
   }
   return out;
 }

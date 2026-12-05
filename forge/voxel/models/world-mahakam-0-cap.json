@@ -1,0 +1,43 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-mahakam-0-cap",
+ "name": "Mahakam peak 1 (snow-capped)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Mahakam peak 1, snow-capped, for the world map.",
+ "parts": {
+  "rock": "mahakam-0"
+ },
+ "colours": {
+  "clothB": "#5e544b",
+  "clothA": "#463e36",
+  "coat": "#4a5236",
+  "leather": "#6e5e4c",
+  "metal": "#a49686",
+  "accent": "#c8a040",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "frame": {
+  "w": 48,
+  "h": 36,
+  "ox": 24,
+  "oy": 29
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "snow": {
+  "above": 16.5,
+  "flat": 0
+ }
+}

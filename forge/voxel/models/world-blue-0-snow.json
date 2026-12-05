@@ -1,0 +1,43 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-blue-0-snow",
+ "name": "Blue Mountains peak 1 (deep snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Blue Mountains peak 1, deep snow, for the world map.",
+ "parts": {
+  "rock": "blue-0"
+ },
+ "colours": {
+  "clothB": "#56616e",
+  "clothA": "#3e4854",
+  "coat": "#3e5240",
+  "leather": "#5a5a5a",
+  "metal": "#9aa8b6",
+  "accent": "#c8a040",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "frame": {
+  "w": 39,
+  "h": 36,
+  "ox": 19,
+  "oy": 31
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "snow": {
+  "above": 10.8,
+  "flat": -1
+ }
+}

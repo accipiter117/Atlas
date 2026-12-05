@@ -1674,6 +1674,1227 @@
       "directions": 1
     },
     {
+      "id": "world-amell-0-bare",
+      "name": "Amell peak 1 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-amell-0-cap",
+      "name": "Amell peak 1 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-amell-0-snow",
+      "name": "Amell peak 1 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-amell-1-bare",
+      "name": "Amell peak 2 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-amell-1-cap",
+      "name": "Amell peak 2 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-amell-1-snow",
+      "name": "Amell peak 2 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-amell-2-bare",
+      "name": "Amell peak 3 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-amell-2-cap",
+      "name": "Amell peak 3 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-amell-2-snow",
+      "name": "Amell peak 3 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-amell-3-bare",
+      "name": "Amell peak 4 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-amell-3-cap",
+      "name": "Amell peak 4 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-amell-3-snow",
+      "name": "Amell peak 4 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-blue-0-bare",
+      "name": "Blue Mountains peak 1 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-blue-0-cap",
+      "name": "Blue Mountains peak 1 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-blue-0-snow",
+      "name": "Blue Mountains peak 1 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-blue-1-bare",
+      "name": "Blue Mountains peak 2 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-blue-1-cap",
+      "name": "Blue Mountains peak 2 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-blue-1-snow",
+      "name": "Blue Mountains peak 2 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-blue-2-bare",
+      "name": "Blue Mountains peak 3 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-blue-2-cap",
+      "name": "Blue Mountains peak 3 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-blue-2-snow",
+      "name": "Blue Mountains peak 3 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-blue-3-bare",
+      "name": "Blue Mountains peak 4 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-blue-3-cap",
+      "name": "Blue Mountains peak 4 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-blue-3-snow",
+      "name": "Blue Mountains peak 4 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dragon-0-bare",
+      "name": "Dragon Mountains peak 1 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dragon-0-cap",
+      "name": "Dragon Mountains peak 1 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dragon-0-snow",
+      "name": "Dragon Mountains peak 1 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dragon-1-bare",
+      "name": "Dragon Mountains peak 2 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dragon-1-cap",
+      "name": "Dragon Mountains peak 2 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dragon-1-snow",
+      "name": "Dragon Mountains peak 2 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dragon-2-bare",
+      "name": "Dragon Mountains peak 3 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dragon-2-cap",
+      "name": "Dragon Mountains peak 3 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dragon-2-snow",
+      "name": "Dragon Mountains peak 3 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dragon-3-bare",
+      "name": "Dragon Mountains peak 4 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dragon-3-cap",
+      "name": "Dragon Mountains peak 4 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dragon-3-snow",
+      "name": "Dragon Mountains peak 4 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fiery-0-bare",
+      "name": "Fiery Mountains peak 1 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fiery-0-cap",
+      "name": "Fiery Mountains peak 1 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fiery-0-snow",
+      "name": "Fiery Mountains peak 1 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fiery-1-bare",
+      "name": "Fiery Mountains peak 2 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fiery-1-cap",
+      "name": "Fiery Mountains peak 2 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fiery-1-snow",
+      "name": "Fiery Mountains peak 2 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fiery-2-bare",
+      "name": "Fiery Mountains peak 3 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fiery-2-cap",
+      "name": "Fiery Mountains peak 3 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fiery-2-snow",
+      "name": "Fiery Mountains peak 3 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fiery-3-bare",
+      "name": "Fiery Mountains peak 4 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fiery-3-cap",
+      "name": "Fiery Mountains peak 4 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fiery-3-snow",
+      "name": "Fiery Mountains peak 4 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-gorgon-bare",
+      "name": "Mount Gorgon (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-gorgon-cap",
+      "name": "Mount Gorgon (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-gorgon-snow",
+      "name": "Mount Gorgon (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hill-0-autumn",
+      "name": "Hill 1 (autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hill-0-spring",
+      "name": "Hill 1 (spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hill-0-summer",
+      "name": "Hill 1 (summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hill-0-winter",
+      "name": "Hill 1 (winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hill-1-autumn",
+      "name": "Hill 2 (autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hill-1-spring",
+      "name": "Hill 2 (spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hill-1-summer",
+      "name": "Hill 2 (summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hill-1-winter",
+      "name": "Hill 2 (winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hill-2-autumn",
+      "name": "Hill 3 (autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hill-2-spring",
+      "name": "Hill 3 (spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hill-2-summer",
+      "name": "Hill 3 (summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hill-2-winter",
+      "name": "Hill 3 (winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-kestrel-0-bare",
+      "name": "Kestrel Mountains peak 1 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-kestrel-0-cap",
+      "name": "Kestrel Mountains peak 1 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-kestrel-0-snow",
+      "name": "Kestrel Mountains peak 1 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-kestrel-1-bare",
+      "name": "Kestrel Mountains peak 2 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-kestrel-1-cap",
+      "name": "Kestrel Mountains peak 2 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-kestrel-1-snow",
+      "name": "Kestrel Mountains peak 2 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-kestrel-2-bare",
+      "name": "Kestrel Mountains peak 3 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-kestrel-2-cap",
+      "name": "Kestrel Mountains peak 3 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-kestrel-2-snow",
+      "name": "Kestrel Mountains peak 3 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-kestrel-3-bare",
+      "name": "Kestrel Mountains peak 4 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-kestrel-3-cap",
+      "name": "Kestrel Mountains peak 4 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-kestrel-3-snow",
+      "name": "Kestrel Mountains peak 4 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mahakam-0-bare",
+      "name": "Mahakam peak 1 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mahakam-0-cap",
+      "name": "Mahakam peak 1 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mahakam-0-snow",
+      "name": "Mahakam peak 1 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mahakam-1-bare",
+      "name": "Mahakam peak 2 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mahakam-1-cap",
+      "name": "Mahakam peak 2 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mahakam-1-snow",
+      "name": "Mahakam peak 2 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mahakam-2-bare",
+      "name": "Mahakam peak 3 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mahakam-2-cap",
+      "name": "Mahakam peak 3 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mahakam-2-snow",
+      "name": "Mahakam peak 3 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mahakam-3-bare",
+      "name": "Mahakam peak 4 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mahakam-3-cap",
+      "name": "Mahakam peak 4 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mahakam-3-snow",
+      "name": "Mahakam peak 4 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-skellige-0-bare",
+      "name": "Skellige peak 1 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-skellige-0-cap",
+      "name": "Skellige peak 1 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-skellige-0-snow",
+      "name": "Skellige peak 1 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-skellige-1-bare",
+      "name": "Skellige peak 2 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-skellige-1-cap",
+      "name": "Skellige peak 2 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-skellige-1-snow",
+      "name": "Skellige peak 2 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-skellige-2-bare",
+      "name": "Skellige peak 3 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-skellige-2-cap",
+      "name": "Skellige peak 3 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-skellige-2-snow",
+      "name": "Skellige peak 3 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-skellige-3-bare",
+      "name": "Skellige peak 4 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-skellige-3-cap",
+      "name": "Skellige peak 4 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-skellige-3-snow",
+      "name": "Skellige peak 4 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-tochair-0-bare",
+      "name": "Tir Tochair peak 1 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-tochair-0-cap",
+      "name": "Tir Tochair peak 1 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-tochair-0-snow",
+      "name": "Tir Tochair peak 1 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-tochair-1-bare",
+      "name": "Tir Tochair peak 2 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-tochair-1-cap",
+      "name": "Tir Tochair peak 2 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-tochair-1-snow",
+      "name": "Tir Tochair peak 2 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-tochair-2-bare",
+      "name": "Tir Tochair peak 3 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-tochair-2-cap",
+      "name": "Tir Tochair peak 3 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-tochair-2-snow",
+      "name": "Tir Tochair peak 3 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-tochair-3-bare",
+      "name": "Tir Tochair peak 4 (bare)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-tochair-3-cap",
+      "name": "Tir Tochair peak 4 (snow-capped)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-tochair-3-snow",
+      "name": "Tir Tochair peak 4 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "ww1-france-farmhouse",
       "name": "French farmhouse",
       "template": "building",

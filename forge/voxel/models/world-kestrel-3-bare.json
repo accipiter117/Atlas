@@ -1,0 +1,39 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-kestrel-3-bare",
+ "name": "Kestrel Mountains peak 4 (bare)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Kestrel Mountains peak 4, bare, for the world map.",
+ "parts": {
+  "rock": "kestrel-3"
+ },
+ "colours": {
+  "clothB": "#625a50",
+  "clothA": "#4a433b",
+  "coat": "#4e5c3a",
+  "leather": "#8a7e6a",
+  "metal": "#8a8070",
+  "accent": "#c8a040",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "frame": {
+  "w": 64,
+  "h": 56,
+  "ox": 32,
+  "oy": 49
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ]
+}

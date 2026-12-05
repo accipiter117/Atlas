@@ -1,0 +1,39 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-tochair-2-bare",
+ "name": "Tir Tochair peak 3 (bare)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Tir Tochair peak 3, bare, for the world map.",
+ "parts": {
+  "rock": "tochair-2"
+ },
+ "colours": {
+  "clothB": "#9a7a4c",
+  "clothA": "#7a603c",
+  "coat": "#68743a",
+  "leather": "#9c7c4e",
+  "metal": "#d6b884",
+  "accent": "#c8a040",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "frame": {
+  "w": 66,
+  "h": 48,
+  "ox": 33,
+  "oy": 40
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ]
+}

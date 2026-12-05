@@ -1,0 +1,43 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-tochair-1-cap",
+ "name": "Tir Tochair peak 2 (snow-capped)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Tir Tochair peak 2, snow-capped, for the world map.",
+ "parts": {
+  "rock": "tochair-1"
+ },
+ "colours": {
+  "clothB": "#9a7a4c",
+  "clothA": "#7a603c",
+  "coat": "#68743a",
+  "leather": "#9c7c4e",
+  "metal": "#d6b884",
+  "accent": "#c8a040",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "frame": {
+  "w": 59,
+  "h": 42,
+  "ox": 29,
+  "oy": 35
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "snow": {
+  "above": 20.6,
+  "flat": 0
+ }
+}

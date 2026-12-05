@@ -120,6 +120,7 @@ The trench soldier has idle, walk, shoot, hurt and death.
 | `vehicle` | tanks and lorries | `hull`, `treads` (the track links or wheel spokes, stepped back and forth while driving), `turret`, `gun` | idle (turret scanning), walk (driving, dust), shoot (recoil, flash, smoke), hurt, death (turret thrown, the wreck burns) |
 | `building` | houses, farms, bunkers | `base` (walls), `roof`, `flag`, `rubble` (below ground until it falls), `build` (no parts: how far it is built) | idle (chimney smoke), walk is **Build** (course by course), attack is **Burning**, hurt, death (collapses into rubble) |
 | `piece` | Woodland buildings, forts, tokens, markers and build effects | `base` (most of it), and `spin`, `spin2`, `arm`, `sway`, `sway2`, `drop`, `fig`, `fig2` and `ring` for the parts that live (a winch wheel, a crane jib, a hanging sign, a felled tree, scaffolding faces), each piece setting their joints | idle only (or `build`, `destroy` for the effects) |
+| `scenery` | world map mountains, hills and trees, drawn a voxel to a pixel and seen from the front (no turn) with a lower light from the left | `base`, and `sway` for a tree's lean | walk (the still picture the map paints) and idle (a tree's sway: rest, lean, lean the other way) |
 | `flag` | a faction flag on a short pole | `pole` and six cloth strips `c0` (by the pole) to `c5` (the flying end), each turning a little more than the last so a wave runs along it | idle (waving) |
 | `cavalry` | a rider on a horse (mounted witchers, knights, officers) | the horse (`hHips`, `hChest`, `hNeck`, `hHead`, `hTail`, two-part legs `legFL`/`legFL2` and so on) with a man-at-arms seated on `hChest` | idle, walk (a trot), attack (a cut from the saddle), hurt, death (horse and rider fall) |
 | `boat` | barges and longships | `hull`, `mast`, `sail`, `oarsL`, `oarsR` | idle (riding the swell), walk (rowing), attack (a surge), hurt, death (sinks) |
@@ -182,11 +183,12 @@ A unit may also give:
 
 Pieces (the `piece` and `flag` templates, and anything else) may also give:
 
-- `snow: true`: the winter version. Every voxel with open sky above it on its own bone (a roof, a log pile, a wall's coping) turns to snow, a little thick on wide tops; walls, undersides, glass, flames and water keep their colours;
+- `snow: true`: the winter version (or `{ "above": z, "flat": k }`: only higher than z, a snow-capped peak, and only where the surface faces up by k or more, so cliffs stay bare). Every voxel with open sky above it on its own bone (a roof, a log pile, a wall's coping) turns to snow, a little thick on wide tops; walls, undersides, glass, flames and water keep their colours;
 - `spots`: `{ name: [x, y, z] }` in model space (or a list of points), the places a game animates or pins things to: `flag`, `smoke`, `glow`. `spotsOf(u)` in `core/unit.js` turns them into `[x, y]` art pixels from the foot, y negative going up, seen facing right;
 - `joints`: `{ bone: [x, y, z] }`, joints of its own for the template's bones (a winch wheel turns about its axle wherever the piece puts it);
 - `yaw`: a set turn in degrees (the `piece` template turns every piece 45 degrees and has one facing, so it is seen from the south east);
 - `anims`: only these animations (`["build"]` for an effect that is nothing but a build);
+- `light`: `[x, y, z]` towards the light, for a piece that wants it lower and more from the left (the `scenery` template, so a peak's right face falls into shade);
 - `shadow` and `pitch`: its own ground shadow (`false` for none) and camera angle (the `flag` template looks from 12 degrees, nearly side on, so the emblem reads).
 
 `pack` is any Forge army pack in `forge/presets/packs/` that has the six palette roles. Packs without smoke or orange (the medieval armies) get the standard effect colours.

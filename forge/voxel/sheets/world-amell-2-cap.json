@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-amell-2-cap",
+  "name": "Amell peak 3 (snow-capped)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 68,
+        "h": 48
+      },
+      "origin": {
+        "x": 34,
+        "y": 40
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 48,
+      "frame": {
+        "w": 68,
+        "h": 48
+      },
+      "origin": {
+        "x": 34,
+        "y": 40
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 68,
+    "h": 96
+  },
+  "image": "world-amell-2-cap.png"
+}
