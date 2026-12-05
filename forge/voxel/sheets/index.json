@@ -2,6 +2,26 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "ironlegion-infantry",
+      "name": "Iron Legion infantryman",
+      "template": "trench-soldier",
+      "pack": "ww1-germany",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death",
+        "run",
+        "charge",
+        "reload",
+        "prone",
+        "crawl",
+        "rise"
+      ],
+      "directions": 8
+    },
+    {
       "id": "witcher-church-hunter",
       "name": "Witch hunter",
       "template": "man-at-arms",

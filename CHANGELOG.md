@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Iron Legion infantryman (Dec 2026)
+- **A new army's first unit**, from Matthew's brief: an alternate-history infantryman in a flared steel helmet and a full gas mask with red eyepieces and a hose to its filter box, a high-collared charcoal tunic with a reinforced chest and shoulders, webbing, ammunition pouches and a compact pack, a crimson armband with a white disc, tall marching boots and a black bullpup assault rifle. Every trench-soldier move, plus rising from prone.
+- **New trench-soldier parts** any unit can use: straight field trousers, tall marching boots, the Iron Legion tunic, a compact pack, the gas mask with hose, armoured sleeves with an armband, and the bullpup rifle.
+
 ## Sprite Forge 3D: world map extras (Dec 2026)
 - **Water**: the Sedna whirlpool spiralling, plank and stone bridges both ways, jetties, fishing boats rocking with a white or red sail, and a water mill with its wheel turning.
 - **Novigrad**: the Hierarch's keep with its four turrets, the cathedral and its spire, the harbour with warehouses and cranes, town houses in four roof colours, quay walls, and city wall pieces (straight, corner, gatehouse).

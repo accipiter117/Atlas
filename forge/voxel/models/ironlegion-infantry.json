@@ -1,0 +1,192 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+ "id": "ironlegion-infantry",
+ "name": "Iron Legion infantryman",
+ "template": "trench-soldier",
+ "pack": "ww1-germany",
+ "text": "A disciplined, heavily equipped infantryman of the Iron Legion, an alternate-history army that kept evolving after the Second World War: a flared steel helmet, a full gas mask with red eyepieces and a hose to its filter box, a high-collared charcoal tunic with a reinforced chest, webbing and pouches, a crimson armband with a white disc, and a black bullpup assault rifle.",
+ "parts": {
+  "legs": "legion-trousers",
+  "boots": "marching-boots",
+  "kit": "legion-pack",
+  "body": "legion-tunic",
+  "head": "gasmask-legion",
+  "headgear": "stahlhelm",
+  "arms": "rifle-ready-legion",
+  "weapon": "bullpup"
+ },
+ "colours": {
+  "clothA": "#3b3d42",
+  "clothB": "#80858a",
+  "metal": "#4c5054",
+  "leather": "#2a2522",
+  "accent": "#a01e26"
+ },
+ "style": "rendered",
+ "timelines": {
+  "rise": {
+   "name": "Rise: up from prone to a knee, then standing with the rifle ready",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    7
+   ],
+   "keys": [
+    {
+     "bones": {
+      "pelvis": [
+       0,
+       84,
+       0
+      ],
+      "thighL": [
+       0,
+       -4,
+       -6
+      ],
+      "thighR": [
+       0,
+       -2,
+       6
+      ],
+      "shinL": [
+       0,
+       6,
+       0
+      ],
+      "shinR": [
+       0,
+       4,
+       0
+      ],
+      "chest": [
+       0,
+       4,
+       0
+      ],
+      "head": [
+       0,
+       -74,
+       0
+      ],
+      "arms": [
+       0,
+       -92,
+       -4,
+       0,
+       0,
+       3
+      ]
+     },
+     "root": [
+      3,
+      0,
+      -13.5
+     ]
+    },
+    {
+     "bones": {
+      "pelvis": [
+       0,
+       45,
+       0
+      ],
+      "thighL": [
+       0,
+       -50,
+       0
+      ],
+      "shinL": [
+       0,
+       60,
+       0
+      ],
+      "thighR": [
+       0,
+       -10,
+       0
+      ],
+      "shinR": [
+       0,
+       60,
+       0
+      ],
+      "chest": [
+       0,
+       10,
+       0
+      ],
+      "head": [
+       0,
+       -40,
+       0
+      ],
+      "arms": [
+       0,
+       -30,
+       -6
+      ]
+     },
+     "root": [
+      2,
+      0,
+      -11
+     ]
+    },
+    {
+     "bones": {
+      "thighL": [
+       0,
+       -70,
+       0
+      ],
+      "shinL": [
+       0,
+       80,
+       0
+      ],
+      "thighR": [
+       0,
+       20,
+       0
+      ],
+      "shinR": [
+       0,
+       100,
+       0
+      ],
+      "chest": [
+       0,
+       12,
+       0
+      ],
+      "arms": [
+       0,
+       20,
+       -10
+      ]
+     },
+     "root": [
+      0.5,
+      0,
+      -5
+     ]
+    },
+    {}
+   ]
+  }
+ },
+ "frames": {
+  "rise": {
+   "w": 96,
+   "h": 72,
+   "ox": 48,
+   "oy": 52
+  }
+ }
+}
