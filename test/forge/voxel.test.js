@@ -552,7 +552,7 @@ test('Woodland pieces: every one the brief asks for, each with a snow twin (the 
   assert.deepEqual(PIECES.filter((id) => id.startsWith('woodland-')), want);
 });
 const LOOKS9 = ['dragon', 'blue', 'kestrel', 'mahakam', 'amell', 'tochair', 'fiery', 'skellige'];
-test('world map scenery: the ids the world map asks for, every range in four peak shapes and three snow states, hills and trees in every season, the map buildings and farms', () => {
+test('world map scenery: the ids the world map asks for, every range in four peak shapes and three snow states, hills and trees in every season, the map buildings and farms, and the extras', () => {
   const want = [...LOOKS9.flatMap((l) => [0, 1, 2, 3].flatMap((k) => ['bare', 'cap', 'snow'].map((s) => `${l}-${k}-${s}`))), ...['bare', 'cap', 'snow'].map((s) => `gorgon-${s}`),
     ...[0, 1, 2].flatMap((k) => ['spring', 'summer', 'autumn', 'winter'].map((s) => `hill-${k}-${s}`)),
     ...['broad-0', 'broad-1'].flatMap((t) => ['spring', 'summer', 'autumn', 'autumn-rust', 'autumn-late', 'winter'].map((s) => `${t}-${s}`)),
@@ -560,7 +560,9 @@ test('world map scenery: the ids the world map asks for, every range in four pea
     'pine-0-green', 'pine-0-snow', 'pine-1-green', 'pine-1-snow', 'dead-green', 'dead-snow',
     ...['capital', 'capital-red', 'capital-north', 'city', 'city-red', 'palace', 'manor', 'fort', 'mage-tower', 'temple', 'villa', 'witcher-keep', 'ruins', 'elven-ruins', 'elven-spires', 'great-tree', 'dwarf-gate', 'prison', 'sk-castle', 'longhouse',
       'house', 'house-slate', 'townhouse', 'townhouse-blue', 'cottage', 'hut', 'windmill', 'well', 'hay', 'farmstead'].flatMap((b) => [b, `${b}-snow`]),
-    ...['spring', 'summer', 'autumn', 'winter'].flatMap((s) => ['wheat', 'greens', 'plough'].flatMap((c) => ['s', 'l'].map((z) => `farm-${c}-${z}-${s}`)))].map((k) => `world-${k}`).sort();
+    ...['spring', 'summer', 'autumn', 'winter'].flatMap((s) => ['wheat', 'greens', 'plough'].flatMap((c) => ['s', 'l'].map((z) => `farm-${c}-${z}-${s}`))),
+    // the extras: water features, Novigrad, landmarks and ground props, the living layer
+    'sedna-whirlpool', 'bridge-wood-h', 'bridge-wood-h-snow', 'bridge-wood-v', 'bridge-wood-v-snow', 'bridge-stone-h', 'bridge-stone-h-snow', 'bridge-stone-v', 'bridge-stone-v-snow', 'jetty-h', 'jetty-h-snow', 'jetty-v', 'jetty-v-snow', 'fishing-boat-white', 'fishing-boat-red', 'water-mill', 'water-mill-snow', 'novigrad-keep', 'novigrad-keep-snow', 'novigrad-cathedral', 'novigrad-cathedral-snow', 'novigrad-harbour', 'novigrad-harbour-snow', 'novigrad-house-red', 'novigrad-house-red-snow', 'novigrad-house-blue', 'novigrad-house-blue-snow', 'novigrad-house-slate', 'novigrad-house-slate-snow', 'novigrad-house-brown', 'novigrad-house-brown-snow', 'quay-straight', 'quay-straight-snow', 'quay-corner', 'quay-corner-snow', 'citywall-straight', 'citywall-straight-snow', 'citywall-corner', 'citywall-corner-snow', 'citywall-gatehouse', 'citywall-gatehouse-snow', 'bald-mountain', 'bald-mountain-snow', 'hanged-tree', 'hanged-tree-snow', 'signpost', 'signpost-snow', 'shrine', 'shrine-snow', 'reeds', 'reeds-snow', 'bog-pool', 'bog-pool-snow', 'stump', 'stump-snow', 'dune', 'dry-rock', 'dry-shrub', 'orchard-spring', 'orchard-summer', 'orchard-autumn', 'orchard-winter', 'meadow-spring', 'meadow-summer', 'vines-spring', 'vines-summer', 'vines-autumn', 'vines-winter', 'paddock', 'paddock-snow', 'ship-cog', 'ship-carrack', 'ship-longship', 'crow', 'gull', 'dragon'].map((k) => `world-${k}`).sort();
   assert.deepEqual(PIECES.filter((id) => id.startsWith('world-')), want);
 });
 for (const id of PIECES) {
@@ -568,7 +570,7 @@ for (const id of PIECES) {
     const { u, frames } = await framesOf(id);
     const key = id.replace(/^(woodland|world)-/, '');
     const world = id.startsWith('world-');
-    const anims = world ? ['walk', 'idle'] : key.startsWith('fx-build') ? ['build'] : key.startsWith('fx-destroy') ? ['destroy'] : ['idle'];
+    const anims = world ? (key === 'dragon' ? ['walk', 'idle', 'attack'] : ['walk', 'idle']) : key.startsWith('fx-build') ? ['build'] : key.startsWith('fx-destroy') ? ['destroy'] : ['idle'];
     assert.deepEqual(Object.keys(frames), anims);
     for (const [a, dirs] of Object.entries(frames)) {
       assert.equal(dirs.length, 1, 'seen from one side only; a game mirrors it');
@@ -579,7 +581,7 @@ for (const id of PIECES) {
     const spots = spotsOf(u);
     const faction = !world && !key.startsWith('flag') && !key.startsWith('fx-') && !key.startsWith('ruin') && !['rift', 'frost', 'bounty', 'bounty-snow'].includes(key);
     // World map castles mark where the map flies its banner; faction pieces where their flag is pinned.
-    if (world) assert.equal(!!spots.flag, /^(capital|city|palace|manor|fort|sk-castle)/.test(key));
+    if (world) assert.equal(!!spots.flag, /^(capital|city(-|$)|palace|manor|fort(-|$)|sk-castle|novigrad-keep)/.test(key));
     else assert.equal(!!spots.flag, faction, faction ? 'a faction piece marks where its flag is pinned' : 'no flag');
     // Every spot falls inside the frame.
     const box = frameOf(u, anims[0]);

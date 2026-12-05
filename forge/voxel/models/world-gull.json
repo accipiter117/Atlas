@@ -1,0 +1,93 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-gull",
+ "name": "Gull",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A gull in flight, flapping, facing right.",
+ "parts": {
+  "rock": "gull"
+ },
+ "colours": {
+  "leather": "#e8ecee",
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": false
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 20,
+ "fit": [
+  7,
+  5
+ ],
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 2,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "wingL": [
+       -50,
+       0,
+       0
+      ],
+      "wingR": [
+       50,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "wingL": [
+       35,
+       0,
+       0
+      ],
+      "wingR": [
+       -35,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "eased": false
+  }
+ },
+ "shadow": false,
+ "scale": 0.833,
+ "frame": {
+  "w": 14,
+  "h": 13,
+  "ox": 6,
+  "oy": 6
+ }
+}

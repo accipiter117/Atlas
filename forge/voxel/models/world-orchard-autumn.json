@@ -1,0 +1,45 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-orchard-autumn",
+ "name": "Orchard tree (autumn)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A small fruit tree in autumn.",
+ "parts": {
+  "rock": "orchard-autumn"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#d0702a",
+  "coat": "#8a7a34",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  10,
+  12
+ ],
+ "scale": 1,
+ "frame": {
+  "w": 18,
+  "h": 19,
+  "ox": 9,
+  "oy": 14
+ }
+}

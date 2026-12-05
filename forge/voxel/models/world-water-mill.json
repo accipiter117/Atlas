@@ -1,0 +1,124 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-water-mill",
+ "name": "Water mill",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A timber mill on the river bank, its wheel turning in the water.",
+ "parts": {
+  "rock": "water-mill"
+ },
+ "colours": {
+  "clothB": "#c6b692",
+  "clothA": "#967636",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 30,
+ "fit": [
+  28,
+  26
+ ],
+ "spots": {
+  "smoke": [
+   -6,
+   3,
+   12
+  ]
+ },
+ "joints": {
+  "spin": [
+   2.5,
+   -6,
+   4
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 4,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       45,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       90,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       135,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "eased": false
+  }
+ },
+ "scale": 1.083,
+ "frame": {
+  "w": 31,
+  "h": 34,
+  "ox": 19,
+  "oy": 22
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-shrine-snow",
+  "name": "Roadside shrine (snow)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 16,
+        "h": 19
+      },
+      "origin": {
+        "x": 7,
+        "y": 13
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 19,
+      "frame": {
+        "w": 16,
+        "h": 19
+      },
+      "origin": {
+        "x": 7,
+        "y": 13
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 16,
+    "h": 38
+  },
+  "image": "world-shrine-snow.png"
+}

@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-dune",
+  "name": "Sand dune",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 37,
+        "h": 17
+      },
+      "origin": {
+        "x": 18,
+        "y": 9
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 17,
+      "frame": {
+        "w": 37,
+        "h": 17
+      },
+      "origin": {
+        "x": 18,
+        "y": 9
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 37,
+    "h": 34
+  },
+  "image": "world-dune.png"
+}

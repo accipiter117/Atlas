@@ -1,0 +1,53 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-bald-mountain-snow",
+ "name": "Bald Mountain (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A ring of standing stones on a bare hilltop, a flat altar stone in the middle. Under snow.",
+ "parts": {
+  "rock": "bald-mountain"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#7a7a4a",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  34,
+  20
+ ],
+ "spots": {
+  "glow": [
+   0,
+   2,
+   6
+  ]
+ },
+ "snow": true,
+ "scale": 1,
+ "frame": {
+  "w": 42,
+  "h": 27,
+  "ox": 21,
+  "oy": 18
+ }
+}

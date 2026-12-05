@@ -1,0 +1,45 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-hanged-tree",
+ "name": "Hanged Man's Tree",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A great dead tree on a bare rise, a frayed noose hanging from one bough.",
+ "parts": {
+  "rock": "hanged-tree"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "leather": "#4a3e34",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  20,
+  26
+ ],
+ "scale": 1.333,
+ "frame": {
+  "w": 28,
+  "h": 32,
+  "ox": 12,
+  "oy": 25
+ }
+}

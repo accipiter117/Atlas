@@ -1,0 +1,46 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-reeds-snow",
+ "name": "Reeds (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A clump of reeds and bulrushes. Under snow.",
+ "parts": {
+  "rock": "reeds"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "leather": "#6a4a2a",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#6e7a3c",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  12,
+  10
+ ],
+ "snow": true,
+ "scale": 1.111,
+ "frame": {
+  "w": 20,
+  "h": 18,
+  "ox": 10,
+  "oy": 12
+ }
+}

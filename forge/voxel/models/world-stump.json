@@ -1,0 +1,45 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-stump",
+ "name": "Dead stump",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A rotten tree stump with a broken branch.",
+ "parts": {
+  "rock": "stump"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "leather": "#5a4a3a",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  8,
+  7
+ ],
+ "scale": 1,
+ "frame": {
+  "w": 15,
+  "h": 15,
+  "ox": 7,
+  "oy": 9
+ }
+}

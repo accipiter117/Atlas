@@ -1,0 +1,46 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-shrine-snow",
+ "name": "Roadside shrine (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A little roadside shrine: a stone pillar with a roofed niche and a candle burning. Under snow.",
+ "parts": {
+  "rock": "shrine"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#8a3626",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 25,
+ "fit": [
+  8,
+  14
+ ],
+ "snow": true,
+ "scale": 0.8,
+ "frame": {
+  "w": 16,
+  "h": 19,
+  "ox": 7,
+  "oy": 13
+ }
+}

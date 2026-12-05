@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-citywall-straight-snow",
+  "name": "City wall (snow)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 31,
+        "h": 24
+      },
+      "origin": {
+        "x": 15,
+        "y": 17
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 24,
+      "frame": {
+        "w": 31,
+        "h": 24
+      },
+      "origin": {
+        "x": 15,
+        "y": 17
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 31,
+    "h": 48
+  },
+  "image": "world-citywall-straight-snow.png"
+}

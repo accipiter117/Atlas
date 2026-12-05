@@ -1,0 +1,53 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-novigrad-keep-snow",
+ "name": "Hierarch's keep (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A great square keep with four slender turrets at its corners, behind a curtain wall with two towers and a gate. Under snow.",
+ "parts": {
+  "rock": "novigrad-keep"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#8a3626",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 20,
+ "fit": [
+  78,
+  112
+ ],
+ "spots": {
+  "flag": [
+   0,
+   2,
+   42
+  ]
+ },
+ "snow": true,
+ "scale": 1.733,
+ "frame": {
+  "w": 86,
+  "h": 99,
+  "ox": 44,
+  "oy": 82
+ }
+}

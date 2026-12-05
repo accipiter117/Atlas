@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-dry-shrub",
+  "name": "Dry shrub",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 16,
+        "h": 14
+      },
+      "origin": {
+        "x": 8,
+        "y": 9
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 14,
+      "frame": {
+        "w": 16,
+        "h": 14
+      },
+      "origin": {
+        "x": 8,
+        "y": 9
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 16,
+    "h": 28
+  },
+  "image": "world-dry-shrub.png"
+}

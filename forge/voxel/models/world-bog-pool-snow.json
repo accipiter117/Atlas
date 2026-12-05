@@ -1,0 +1,46 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-bog-pool-snow",
+ "name": "Bog pool (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A dark pool of bog water edged with moss. Under snow.",
+ "parts": {
+  "rock": "bog-pool"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "leather": "#2a3a3a",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#5a6a3a",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  18,
+  8
+ ],
+ "snow": true,
+ "scale": 1.125,
+ "frame": {
+  "w": 26,
+  "h": 15,
+  "ox": 13,
+  "oy": 7
+ }
+}

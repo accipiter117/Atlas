@@ -1144,3 +1144,7 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Buildings turn a little; mountains don't.** A 25 to 30 degree turn shows a building's side and depth; ranges and fields face the camera.
 - **Deeper colours for small buildings.** At ten or twenty pixels the rendered look's strong light washed roofs to pastel; base colours sit a step darker so red roofs stay red on the map.
 
+## Sprite Forge 3D: world map extras (Dec 2026)
+- **Map ships carry their sails face on.** Seen side on a square sail is a sliver; as the hand-drawn ships did, the sails face the viewer, and they are the player-colour role so each owner's ships fly their colours.
+- **Very thin rods vanish when a piece is fitted small.** Fence rails, vine stakes and flagpoles need a radius of about half a voxel to survive scaling down to a few pixels.
+

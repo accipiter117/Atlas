@@ -1,0 +1,104 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-sedna-whirlpool",
+ "name": "The Sedna whirlpool",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A great whirlpool in the sea: foam spiralling in round a dark eye.",
+ "parts": {
+  "rock": "sedna-whirlpool"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "leather": "#1a3a4a",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": false
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  56,
+  40
+ ],
+ "joints": {
+  "spin": [
+   0,
+   0,
+   0
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       0,
+       0,
+       -40
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       0,
+       0,
+       -80
+      ]
+     }
+    }
+   ],
+   "eased": false
+  }
+ },
+ "shadow": false,
+ "scale": 1.143,
+ "frame": {
+  "w": 75,
+  "h": 36,
+  "ox": 39,
+  "oy": 17
+ }
+}

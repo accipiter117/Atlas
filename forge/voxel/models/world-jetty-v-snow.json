@@ -1,0 +1,46 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-jetty-v-snow",
+ "name": "Jetty (towards the viewer) (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A timber jetty on posts running out towards the viewer. Under snow.",
+ "parts": {
+  "rock": "jetty-v"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  10,
+  18
+ ],
+ "snow": true,
+ "scale": 1.25,
+ "frame": {
+  "w": 18,
+  "h": 21,
+  "ox": 9,
+  "oy": 8
+ }
+}

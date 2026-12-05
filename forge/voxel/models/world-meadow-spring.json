@@ -1,0 +1,45 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-meadow-spring",
+ "name": "Flower meadow (spring)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A patch of meadow thick with spring flowers.",
+ "parts": {
+  "rock": "meadow-spring"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#e8b8d0",
+  "coat": "#5e8a3e",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  16,
+  7
+ ],
+ "scale": 1.143,
+ "frame": {
+  "w": 25,
+  "h": 14,
+  "ox": 12,
+  "oy": 7
+ }
+}

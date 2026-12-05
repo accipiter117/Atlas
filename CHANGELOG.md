@@ -350,6 +350,12 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: world map extras (Dec 2026)
+- **Water**: the Sedna whirlpool spiralling, plank and stone bridges both ways, jetties, fishing boats rocking with a white or red sail, and a water mill with its wheel turning.
+- **Novigrad**: the Hierarch's keep with its four turrets, the cathedral and its spire, the harbour with warehouses and cranes, town houses in four roof colours, quay walls, and city wall pieces (straight, corner, gatehouse).
+- **Landmarks and ground**: Bald Mountain's stone ring, the Hanged Man's Tree, signposts, roadside shrines, reeds, bog pools, stumps, dunes, dry rocks and shrubs, orchard trees through the seasons, flower meadows, vine rows and a paddock with horses.
+- **The living layer**: a cog, a carrack and a longship whose sails take the owner's colour and fill as they sail, crows and gulls flapping, and a dragon on the wing that now and then breathes fire.
+
 ## Sprite Forge 3D: world map buildings and farms (Dec 2026)
 - **The 29 world map buildings in 3D**, each with its snow version, under the map's own ids and sizes: capitals and cities, the palace, a manor, fort, mage tower, temple, villa, the witcher keep, ruins and elven ruins, elven spires, the great tree, the dwarven gate, the prison, a Skellige castle, longhouse, houses, townhouses, cottage, hut, windmill, well and haystack. Each keeps its live spots for banners, smoke, mill sails and forge glow.
 - **Farms**: fenced fields of wheat, greens and ploughed earth in two sizes and four seasons (some with a scarecrow), and a farmstead.

@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-jetty-v-snow",
+  "name": "Jetty (towards the viewer) (snow)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 18,
+        "h": 21
+      },
+      "origin": {
+        "x": 9,
+        "y": 8
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 21,
+      "frame": {
+        "w": 18,
+        "h": 21
+      },
+      "origin": {
+        "x": 9,
+        "y": 8
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 18,
+    "h": 42
+  },
+  "image": "world-jetty-v-snow.png"
+}

@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-bridge-wood-v",
+  "name": "Plank bridge (front to back)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 19,
+        "h": 33
+      },
+      "origin": {
+        "x": 9,
+        "y": 19
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 33,
+      "frame": {
+        "w": 19,
+        "h": 33
+      },
+      "origin": {
+        "x": 9,
+        "y": 19
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 19,
+    "h": 66
+  },
+  "image": "world-bridge-wood-v.png"
+}

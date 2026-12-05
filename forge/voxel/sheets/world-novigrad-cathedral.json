@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-novigrad-cathedral",
+  "name": "Cathedral",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 50,
+        "h": 94
+      },
+      "origin": {
+        "x": 24,
+        "y": 82
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 94,
+      "frame": {
+        "w": 50,
+        "h": 94
+      },
+      "origin": {
+        "x": 24,
+        "y": 82
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 50,
+    "h": 188
+  },
+  "image": "world-novigrad-cathedral.png"
+}

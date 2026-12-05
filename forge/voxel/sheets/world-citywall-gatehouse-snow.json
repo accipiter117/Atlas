@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-citywall-gatehouse-snow",
+  "name": "City gatehouse (snow)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 35,
+        "h": 32
+      },
+      "origin": {
+        "x": 17,
+        "y": 24
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 32,
+      "frame": {
+        "w": 35,
+        "h": 32
+      },
+      "origin": {
+        "x": 17,
+        "y": 24
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 35,
+    "h": 64
+  },
+  "image": "world-citywall-gatehouse-snow.png"
+}

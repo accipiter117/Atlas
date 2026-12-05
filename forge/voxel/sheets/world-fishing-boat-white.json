@@ -1,0 +1,51 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "world-fishing-boat-white",
+  "name": "Fishing boat (white sail)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 23,
+        "h": 21
+      },
+      "origin": {
+        "x": 11,
+        "y": 15
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 4,
+      "loop": true,
+      "y": 21,
+      "frame": {
+        "w": 23,
+        "h": 21
+      },
+      "origin": {
+        "x": 11,
+        "y": 15
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 69,
+    "h": 42
+  },
+  "image": "world-fishing-boat-white.png"
+}

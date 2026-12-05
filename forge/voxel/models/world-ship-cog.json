@@ -1,0 +1,92 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-ship-cog",
+ "name": "Cog",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A round-bellied cog with a single square sail and castles fore and aft. The sail takes the owner's colour; it fills and slackens as she sails, facing right.",
+ "parts": {
+  "rock": "ship-cog"
+ },
+ "colours": {
+  "clothA": "#d8d0bc",
+  "clothB": "#e6e0d0",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#b8402e",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 15,
+ "fit": [
+  36,
+  30
+ ],
+ "joints": {
+  "sail": [
+   0,
+   0,
+   2
+  ]
+ },
+ "team": "clothA",
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 2,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sail": [
+       6,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sail": [
+       -2,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "eased": true
+  }
+ },
+ "shadow": false,
+ "water": true,
+ "scale": 1.667,
+ "frame": {
+  "w": 42,
+  "h": 39,
+  "ox": 19,
+  "oy": 31
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-quay-straight-snow",
+  "name": "Quay wall (snow)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 32,
+        "h": 15
+      },
+      "origin": {
+        "x": 15,
+        "y": 8
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 15,
+      "frame": {
+        "w": 32,
+        "h": 15
+      },
+      "origin": {
+        "x": 15,
+        "y": 8
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 32,
+    "h": 30
+  },
+  "image": "world-quay-straight-snow.png"
+}

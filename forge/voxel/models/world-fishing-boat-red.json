@@ -1,0 +1,106 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-fishing-boat-red",
+ "name": "Fishing boat (red sail)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A small fishing boat with one sail, rocking on the water.",
+ "parts": {
+  "rock": "fishing-boat-red"
+ },
+ "colours": {
+  "clothA": "#a3262b",
+  "leather": "#5e4028",
+  "clothB": "#8a857a",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 10,
+ "fit": [
+  14,
+  14
+ ],
+ "joints": {
+  "sail": [
+   0,
+   0,
+   1
+  ],
+  "base": [
+   0,
+   0,
+   0
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 4,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "base": [
+       4,
+       0,
+       0
+      ],
+      "sail": [
+       4,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "base": [
+       -4,
+       0,
+       0
+      ],
+      "sail": [
+       -4,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "eased": true
+  }
+ },
+ "shadow": false,
+ "water": true,
+ "scale": 1.167,
+ "frame": {
+  "w": 23,
+  "h": 21,
+  "ox": 11,
+  "oy": 15
+ }
+}

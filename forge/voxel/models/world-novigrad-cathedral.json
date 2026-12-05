@@ -1,0 +1,45 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-novigrad-cathedral",
+ "name": "Cathedral",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A pale cathedral with tall blue windows and a soaring slate spire topped with a gilded star.",
+ "parts": {
+  "rock": "novigrad-cathedral"
+ },
+ "colours": {
+  "clothB": "#c2beb2",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 20,
+ "fit": [
+  42,
+  104
+ ],
+ "scale": 1.448,
+ "frame": {
+  "w": 50,
+  "h": 94,
+  "ox": 24,
+  "oy": 82
+ }
+}

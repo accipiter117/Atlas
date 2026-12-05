@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-gull",
+  "name": "Gull",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 14,
+        "h": 13
+      },
+      "origin": {
+        "x": 6,
+        "y": 6
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 2,
+      "loop": true,
+      "y": 13,
+      "frame": {
+        "w": 14,
+        "h": 13
+      },
+      "origin": {
+        "x": 6,
+        "y": 6
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 28,
+    "h": 26
+  },
+  "image": "world-gull.png"
+}

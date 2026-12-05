@@ -1,0 +1,45 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-bridge-stone-h",
+ "name": "Stone bridge (left to right)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A stone bridge spanning a river, left to right.",
+ "parts": {
+  "rock": "bridge-stone-h"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  28,
+  14
+ ],
+ "scale": 0.903,
+ "frame": {
+  "w": 36,
+  "h": 19,
+  "ox": 18,
+  "oy": 12
+ }
+}
