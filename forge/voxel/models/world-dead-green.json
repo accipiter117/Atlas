@@ -1,0 +1,120 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-dead-green",
+ "name": "Dead tree",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Dead tree, for the world map.",
+ "parts": {
+  "rock": "dead"
+ },
+ "colours": {
+  "leather": "#5a4e44",
+  "clothB": "#d8d4c8",
+  "metal": "#8a8a86",
+  "clothA": "#5e5c60",
+  "skin": "#8a7a6a"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": false
+ },
+ "frame": {
+  "w": 26,
+  "h": 28,
+  "ox": 13,
+  "oy": 24
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "joints": {
+  "sway": [
+   0,
+   0,
+   0
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Sway: rest, lean one way, lean the other (frame 3 holds the second lean)",
+   "frames": 4,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       7,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       -7,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       -7,
+       0
+      ]
+     }
+    }
+   ],
+   "at": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "eased": false,
+   "loop": true
+  }
+ },
+ "shadow": {
+  "rx": 3,
+  "ry": 1.2
+ }
+}

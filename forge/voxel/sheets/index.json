@@ -1806,6 +1806,50 @@
       "directions": 1
     },
     {
+      "id": "world-birch-autumn",
+      "name": "Birch (autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-birch-spring",
+      "name": "Birch (spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-birch-summer",
+      "name": "Birch (summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-birch-winter",
+      "name": "Birch (winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-blue-0-bare",
       "name": "Blue Mountains peak 1 (bare)",
       "template": "scenery",
@@ -1929,6 +1973,160 @@
     {
       "id": "world-blue-3-snow",
       "name": "Blue Mountains peak 4 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-broad-0-autumn",
+      "name": "Broadleaf (autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-broad-0-autumn-late",
+      "name": "Broadleaf (autumn-late)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-broad-0-autumn-rust",
+      "name": "Broadleaf (autumn-rust)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-broad-0-spring",
+      "name": "Broadleaf (spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-broad-0-summer",
+      "name": "Broadleaf (summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-broad-0-winter",
+      "name": "Broadleaf (winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-broad-1-autumn",
+      "name": "Round broadleaf (autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-broad-1-autumn-late",
+      "name": "Round broadleaf (autumn-late)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-broad-1-autumn-rust",
+      "name": "Round broadleaf (autumn-rust)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-broad-1-spring",
+      "name": "Round broadleaf (spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-broad-1-summer",
+      "name": "Round broadleaf (summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-broad-1-winter",
+      "name": "Round broadleaf (winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dead-green",
+      "name": "Dead tree",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dead-snow",
+      "name": "Dead tree (snow)",
       "template": "scenery",
       "pack": "ww1-france",
       "anims": [
@@ -2631,6 +2829,94 @@
       "directions": 1
     },
     {
+      "id": "world-old-autumn",
+      "name": "Ancient tree (autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-old-spring",
+      "name": "Ancient tree (spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-old-summer",
+      "name": "Ancient tree (summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-old-winter",
+      "name": "Ancient tree (winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-pine-0-green",
+      "name": "Pine",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-pine-0-snow",
+      "name": "Pine (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-pine-1-green",
+      "name": "Tall pine",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-pine-1-snow",
+      "name": "Tall pine (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-skellige-0-bare",
       "name": "Skellige peak 1 (bare)",
       "template": "scenery",
@@ -2886,6 +3172,50 @@
     {
       "id": "world-tochair-3-snow",
       "name": "Tir Tochair peak 4 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-willow-autumn",
+      "name": "Willow (autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-willow-spring",
+      "name": "Willow (spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-willow-summer",
+      "name": "Willow (summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-willow-winter",
+      "name": "Willow (winter)",
       "template": "scenery",
       "pack": "ww1-france",
       "anims": [

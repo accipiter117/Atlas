@@ -1,0 +1,122 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-birch-spring",
+ "name": "Birch (spring)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Birch, spring, for the world map.",
+ "parts": {
+  "rock": "birch-spring"
+ },
+ "colours": {
+  "leather": "#5e4a36",
+  "clothB": "#e4e0d4",
+  "metal": "#8a8a86",
+  "clothA": "#5e5c60",
+  "skin": "#8a7a6a",
+  "coat": "#6a8c3e",
+  "accent": "#cfa9b6"
+ },
+ "style": {
+  "detail": 1,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": false
+ },
+ "frame": {
+  "w": 20,
+  "h": 27,
+  "ox": 10,
+  "oy": 23
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "joints": {
+  "sway": [
+   0,
+   0,
+   0
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Sway: rest, lean one way, lean the other (frame 3 holds the second lean)",
+   "frames": 4,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       7,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       -7,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       -7,
+       0
+      ]
+     }
+    }
+   ],
+   "at": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "eased": false,
+   "loop": true
+  }
+ },
+ "shadow": {
+  "rx": 3,
+  "ry": 1.2
+ }
+}

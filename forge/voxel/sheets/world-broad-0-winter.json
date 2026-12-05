@@ -1,0 +1,51 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "world-broad-0-winter",
+  "name": "Broadleaf (winter)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 24,
+        "h": 27
+      },
+      "origin": {
+        "x": 12,
+        "y": 23
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 4,
+      "loop": true,
+      "y": 27,
+      "frame": {
+        "w": 24,
+        "h": 27
+      },
+      "origin": {
+        "x": 12,
+        "y": 23
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 72,
+    "h": 54
+  },
+  "image": "world-broad-0-winter.png"
+}

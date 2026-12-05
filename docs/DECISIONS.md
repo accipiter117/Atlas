@@ -1135,3 +1135,7 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Mountains face the camera and are lit from lower left.** Seen square on, a heightfield has no staircase; with the standard light nearly every visible slope was lit and the ranges read as pale mush, so scenery takes a lower light from the left and a peak's right face falls into shade, as the hand-drawn pack had.
 - **Snow caps by height, not by every top.** Snow on every column top whitened whole ranges; caps lie above two thirds of the height, deep snow above two fifths.
 
+## Sprite Forge 3D: world map trees (Dec 2026)
+- **Trees take a small ground shadow, not a cast one.** Cast shadows from every tree made forests read as dark masses on the map; a tree's own shading carries the depth.
+- **Sway frames serve both maps.** The world map leans trees with idle frames 1 and 2, the game map with 1 and 3, so frame 3 repeats frame 2's lean.
+

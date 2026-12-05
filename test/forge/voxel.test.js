@@ -552,9 +552,12 @@ test('Woodland pieces: every one the brief asks for, each with a snow twin (the 
   assert.deepEqual(PIECES.filter((id) => id.startsWith('woodland-')), want);
 });
 const LOOKS9 = ['dragon', 'blue', 'kestrel', 'mahakam', 'amell', 'tochair', 'fiery', 'skellige'];
-test('world map mountains and hills: the ids the world map asks for, every range in four peak shapes and three snow states', () => {
+test('world map scenery: the ids the world map asks for, every range in four peak shapes and three snow states, hills and trees in every season', () => {
   const want = [...LOOKS9.flatMap((l) => [0, 1, 2, 3].flatMap((k) => ['bare', 'cap', 'snow'].map((s) => `${l}-${k}-${s}`))), ...['bare', 'cap', 'snow'].map((s) => `gorgon-${s}`),
-    ...[0, 1, 2].flatMap((k) => ['spring', 'summer', 'autumn', 'winter'].map((s) => `hill-${k}-${s}`))].map((k) => `world-${k}`).sort();
+    ...[0, 1, 2].flatMap((k) => ['spring', 'summer', 'autumn', 'winter'].map((s) => `hill-${k}-${s}`)),
+    ...['broad-0', 'broad-1'].flatMap((t) => ['spring', 'summer', 'autumn', 'autumn-rust', 'autumn-late', 'winter'].map((s) => `${t}-${s}`)),
+    ...['old', 'birch', 'willow'].flatMap((t) => ['spring', 'summer', 'autumn', 'winter'].map((s) => `${t}-${s}`)),
+    'pine-0-green', 'pine-0-snow', 'pine-1-green', 'pine-1-snow', 'dead-green', 'dead-snow'].map((k) => `world-${k}`).sort();
   assert.deepEqual(PIECES.filter((id) => id.startsWith('world-')), want);
 });
 for (const id of PIECES) {
@@ -578,7 +581,8 @@ for (const id of PIECES) {
     for (const p of Object.values(spots).flatMap((v) => (Array.isArray(v[0]) ? v : [v]))) assert.ok(box.ox + p[0] >= 0 && box.ox + p[0] < box.w && box.oy + p[1] >= 0 && box.oy + p[1] <= box.h, `${JSON.stringify(p)} inside`);
     // Snow lies on the snow twins (white letters P Q R T U), and never on the plain ones.
     const snowy = (rows.join('').match(/[PQRTU]/g) || []).length;
-    if (/-(snow|cap|winter)$/.test(key)) assert.ok(snowy > (world ? 2 : 40), `${snowy} snow pixels`); else assert.equal(snowy, 0);
+    // Scenery's snow is lighter (a bare winter tree has a little along its branches).
+    if (/-(snow|cap|winter)$/.test(key)) assert.ok(snowy > (world ? 0 : 40), `${snowy} snow pixels`); else assert.equal(snowy, 0);
   });
 }
 test('flags: the cloth blows right or left from the pole, the emblem the same way round in both, waving through 8 frames', async () => {

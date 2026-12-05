@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: world map trees (Dec 2026)
+- **All 30 world map trees in 3D** under their own ids: two broadleaf shapes, an ancient tree, birch and willow through the seasons (spring blossom, summer, three shades of autumn, bare winter limbs with snow along them), two pines green and snowy, and a dead tree.
+- **Crowns built of leafy clumps** round real branches, with a three-pose sway (rest, lean one way, lean the other) for gusts of wind.
+
 ## Sprite Forge 3D: world map mountains and hills (Dec 2026)
 - **Every mountain and hill on the Witcher world map in 3D**: eight ranges (Dragon, Blue, Kestrel, Mahakam, Amell, Tir Tochair, Fiery, Skellige) in four peak shapes each and three snow states, Mount Gorgon, and three hills in four seasons, under the ids the world map already uses.
 - **Mountains from heightfields**, faceted or rounded by range, with a tree line, scrub, rock bands, moss on Skellige and lava on the Fiery Mountains.

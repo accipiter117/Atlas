@@ -1,0 +1,51 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "world-pine-1-green",
+  "name": "Tall pine",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 21,
+        "h": 32
+      },
+      "origin": {
+        "x": 10,
+        "y": 28
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 4,
+      "loop": true,
+      "y": 32,
+      "frame": {
+        "w": 21,
+        "h": 32
+      },
+      "origin": {
+        "x": 10,
+        "y": 28
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 63,
+    "h": 64
+  },
+  "image": "world-pine-1-green.png"
+}
