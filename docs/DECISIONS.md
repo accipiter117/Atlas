@@ -1148,3 +1148,6 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Map ships carry their sails face on.** Seen side on a square sail is a sliver; as the hand-drawn ships did, the sails face the viewer, and they are the player-colour role so each owner's ships fly their colours.
 - **Very thin rods vanish when a piece is fitted small.** Fence rails, vine stakes and flagpoles need a radius of about half a voxel to survive scaling down to a few pixels.
 
+## Sprite Forge 3D: the detailed Iron Legion infantryman (Dec 2026)
+- **Detail needs pixels, not just voxels.** At the small size a rendered voxel is already under half a pixel, so finer modelling alone can't show; the unit moves to the large size (body 48 x 64) and its module uses 4 map units per art pixel, so it fills the same space on the map at twice the resolution.
+- **Straps follow the body.** Harness straps are rods through points sampled on the chest's surface, so they wrap the tunic instead of cutting through it.

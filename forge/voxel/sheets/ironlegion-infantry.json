@@ -19,40 +19,40 @@
       "loop": true,
       "y": 0,
       "frame": {
-        "w": 56,
-        "h": 60
+        "w": 84,
+        "h": 90
       },
       "origin": {
-        "x": 28,
-        "y": 52
+        "x": 42,
+        "y": 78
       }
     },
     "walk": {
       "ms": 110,
       "length": 8,
       "loop": true,
-      "y": 480,
+      "y": 720,
       "frame": {
-        "w": 56,
-        "h": 60
+        "w": 84,
+        "h": 90
       },
       "origin": {
-        "x": 28,
-        "y": 52
+        "x": 42,
+        "y": 78
       }
     },
     "shoot": {
       "ms": 90,
       "length": 8,
       "loop": false,
-      "y": 960,
+      "y": 1440,
       "frame": {
-        "w": 56,
-        "h": 60
+        "w": 84,
+        "h": 90
       },
       "origin": {
-        "x": 28,
-        "y": 52
+        "x": 42,
+        "y": 78
       },
       "cols": [
         0,
@@ -69,14 +69,14 @@
       "ms": 100,
       "length": 4,
       "loop": false,
-      "y": 1440,
+      "y": 2160,
       "frame": {
-        "w": 56,
-        "h": 60
+        "w": 84,
+        "h": 90
       },
       "origin": {
-        "x": 28,
-        "y": 52
+        "x": 42,
+        "y": 78
       },
       "cols": [
         0,
@@ -89,56 +89,56 @@
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 1920,
+      "y": 2880,
       "frame": {
-        "w": 76,
-        "h": 70
+        "w": 114,
+        "h": 105
       },
       "origin": {
-        "x": 38,
-        "y": 52
+        "x": 57,
+        "y": 78
       }
     },
     "run": {
       "ms": 75,
       "length": 8,
       "loop": true,
-      "y": 2480,
+      "y": 3720,
       "frame": {
-        "w": 56,
-        "h": 60
+        "w": 84,
+        "h": 90
       },
       "origin": {
-        "x": 28,
-        "y": 52
+        "x": 42,
+        "y": 78
       }
     },
     "charge": {
       "ms": 70,
       "length": 8,
       "loop": true,
-      "y": 2960,
+      "y": 4440,
       "frame": {
-        "w": 56,
-        "h": 60
+        "w": 84,
+        "h": 90
       },
       "origin": {
-        "x": 28,
-        "y": 52
+        "x": 42,
+        "y": 78
       }
     },
     "reload": {
       "ms": 120,
       "length": 8,
       "loop": false,
-      "y": 3440,
+      "y": 5160,
       "frame": {
-        "w": 56,
-        "h": 60
+        "w": 84,
+        "h": 90
       },
       "origin": {
-        "x": 28,
-        "y": 52
+        "x": 42,
+        "y": 78
       },
       "cols": [
         0,
@@ -155,28 +155,28 @@
       "ms": 100,
       "length": 8,
       "loop": false,
-      "y": 3920,
+      "y": 5880,
       "frame": {
-        "w": 96,
-        "h": 72
+        "w": 144,
+        "h": 108
       },
       "origin": {
-        "x": 48,
-        "y": 52
+        "x": 72,
+        "y": 78
       }
     },
     "crawl": {
       "ms": 150,
       "length": 8,
       "loop": true,
-      "y": 4496,
+      "y": 6744,
       "frame": {
-        "w": 96,
-        "h": 72
+        "w": 144,
+        "h": 108
       },
       "origin": {
-        "x": 48,
-        "y": 52
+        "x": 72,
+        "y": 78
       },
       "cols": [
         0,
@@ -193,22 +193,22 @@
       "ms": 120,
       "length": 8,
       "loop": false,
-      "y": 5072,
+      "y": 7608,
       "frame": {
-        "w": 96,
-        "h": 72
+        "w": 144,
+        "h": 108
       },
       "origin": {
-        "x": 48,
-        "y": 52
+        "x": 72,
+        "y": 78
       }
     }
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
   "size": {
-    "w": 768,
-    "h": 5648
+    "w": 1152,
+    "h": 8472
   },
   "image": "ironlegion-infantry.png"
 }

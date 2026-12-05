@@ -13,7 +13,7 @@
   "kit": "legion-pack",
   "body": "legion-tunic",
   "head": "gasmask-legion",
-  "headgear": "stahlhelm",
+  "headgear": "legion-helmet",
   "arms": "rifle-ready-legion",
   "weapon": "bullpup"
  },
@@ -22,9 +22,11 @@
   "clothB": "#80858a",
   "metal": "#4c5054",
   "leather": "#2a2522",
+  "coat": "#4d3c2b",
   "accent": "#a01e26"
  },
  "style": "rendered",
+ "size": "large",
  "timelines": {
   "rise": {
    "name": "Rise: up from prone to a knee, then standing with the rifle ready",
