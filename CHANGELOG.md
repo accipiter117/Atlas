@@ -350,6 +350,9 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Iron Legion chest plate and pauldrons (Dec 2026)
+- **Armour where the uniform was plain**: a gunmetal chest plate over the upper chest with a dark rim, a raised centre ridge and four rivets, riveted two-plate pauldrons on both shoulders, and a buckled chest strap across the harness.
+
 ## Sprite Forge 3D: Iron Legion close combat and burst fire (Dec 2026)
 - **New attacks** for the Iron Legion infantryman: a grenade thrown overarm (the rifle drops to his left hand), prone fire (a three-round burst lying flat), and a knife fight (a lunging thrust, a slash across and a second thrust). His standing fire is now a burst of four.
 - **A longer, heavier rifle** with a vented handguard, and **a sharper look**: a deep crimson armband with a solid white disc, larger red eyepieces inside the same steel rims, and a darker field grey so the uniform has no near-white highlights.
