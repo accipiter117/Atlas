@@ -1151,3 +1151,8 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 ## Sprite Forge 3D: the detailed Iron Legion infantryman (Dec 2026)
 - **Detail needs pixels, not just voxels.** At the small size a rendered voxel is already under half a pixel, so finer modelling alone can't show; the unit moves to the large size (body 48 x 64) and its module uses 4 map units per art pixel, so it fills the same space on the map at twice the resolution.
 - **Straps follow the body.** Harness straps are rods through points sampled on the chest's surface, so they wrap the tunic instead of cutting through it.
+
+
+## Sprite Forge 3D: the Iron Legion's darker kit and Stahlhelm (Dec 2026)
+- **The rendered look lifts every colour**, so a base colour has to sit well below the shade wanted on screen: the Iron Legion's metal and webbing bases are near black to come out dark grey and dark brown.
+- **Smoke may hide when a soldier faces away.** A flared helmet covers the muzzle from behind, so the muzzle-smoke test asks for smoke in at least seven of the eight facings.

@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Iron Legion's darker kit and Stahlhelm (Dec 2026)
+- **A proper Stahlhelm**: a dome running into a skirt that flares out over the ears and neck, with a short visor, in place of the round dome and flat brim.
+- **Darker kit, lighter uniform**: helmet and metal fittings in dark gunmetal, webbing, pouches, canteen and pack in dark leather and canvas, so the equipment stands out against the grey uniform.
+
 ## Sprite Forge 3D: the detailed Iron Legion infantryman (Dec 2026)
 - **Twice the pixels.** The Iron Legion infantryman is now drawn at the large size, a 48 x 64 body in place of 24 x 32, so the finer voxels of the rendered look reach the screen.
 - **More kit**: a Y-harness with D-rings, six ammunition pouches, a belt buckle, a covered canteen, a utility pouch, a bayonet in its scabbard, an entrenching tool, a pack with a buckled flap and a mess tin, a stitched chest panel with buttoned pockets, collar tabs and epaulettes, cargo pockets and knee pads, boots with thick soles, lacing and buckled straps, a helmet with vent lugs, rivets and a chinstrap, steel-rimmed eyepieces, a head harness and a ribbed hose, and a rifle with a ribbed magazine, sights, trigger guard, folded bipod, flash hider and sling.

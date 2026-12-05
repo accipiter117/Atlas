@@ -195,12 +195,12 @@ for (const id of UNITS) {
     const fx = gun ? u.timelines.shoot.fx : {}; const fire = Number(Object.keys(fx).find((k) => fx[k].includes('flash')));
     const masked = id.includes('gasman') || id.startsWith('ironlegion'); // white glass eyepieces (or a white armband disc) are part of the drawing
     const smoke = Number(Object.keys(fx).find((k) => fx[k].some((e) => e.startsWith('smoke'))));
-    let flashes = 0;
+    let flashes = 0; let smoky = 0;
     for (let d = 0; d < 8; d++) {
       const s = gun ? frames.shoot[d] : null;
       if (gun && !masked) assert.equal(count(s[0], /[yWO]/g), 0, `${DIR_NAMES[d]}: no flash before he fires`);
       if (gun && count(s[fire], /[yO]/g) >= 3) flashes++;
-      if (gun) assert.ok(count(s[smoke + 1], /S/g) > 0 || count(s[smoke], /S/g) > 0, `${DIR_NAMES[d]}: smoke after`);
+      if (gun && (count(s[smoke + 1], /S/g) > 0 || count(s[smoke], /S/g) > 0)) smoky++;
       // The hit frame is lighter than the frame before.
       // How light the body is: the mean step along its colour ramps (0 darkest, 4 lightest).
       const light = (f) => { let sum = 0; let n = 0; for (const ch of f.rows.join('')) for (const r of ['01234', '56789', '#$%&*', '+=?@^', '~abcd', 'efghi']) { const k = r.indexOf(ch); if (k >= 0) { sum += k; n++; } } return sum / n; };
@@ -208,6 +208,8 @@ for (const id of UNITS) {
     }
     // the flash shows in most facings; facing away, the body hides it
     if (gun) assert.ok(flashes >= 5, `a flash in ${flashes} of 8 facings`);
+    // smoke after the shot in every facing but, at most, the one where he faces away (a big helmet can hide it)
+    if (gun) assert.ok(smoky >= 7, `smoke in ${smoky} of 8 facings`);
     // In water a dying creature or a holed boat sinks: almost nothing is left above the surface.
     const body = (f) => f.rows.join('').replace(/[.swxW]/g, '').length;
     if (u.water) { for (const d of [0, 4]) assert.ok(body(frames.death[d].at(-1)) < body(frames.idle[d][0]) * 0.25, `${DIR_NAMES[d]}: sunk`); return; }

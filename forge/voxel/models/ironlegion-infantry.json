@@ -20,9 +20,9 @@
  "colours": {
   "clothA": "#3b3d42",
   "clothB": "#80858a",
-  "metal": "#4c5054",
+  "metal": "#2f3337",
   "leather": "#2a2522",
-  "coat": "#4d3c2b",
+  "coat": "#2f2721",
   "accent": "#a01e26"
  },
  "style": "rendered",
