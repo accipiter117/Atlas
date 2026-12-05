@@ -119,11 +119,49 @@
         "y": 78
       }
     },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 4440,
+      "frame": {
+        "w": 144,
+        "h": 108
+      },
+      "origin": {
+        "x": 72,
+        "y": 78
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 5304,
+      "frame": {
+        "w": 144,
+        "h": 108
+      },
+      "origin": {
+        "x": 72,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
     "order": {
       "ms": 80,
       "length": 10,
       "loop": false,
-      "y": 4440,
+      "y": 6168,
       "frame": {
         "w": 84,
         "h": 90
@@ -144,13 +182,52 @@
         4,
         0
       ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 6888,
+      "frame": {
+        "w": 144,
+        "h": 108
+      },
+      "origin": {
+        "x": 72,
+        "y": 78
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 9,
+      "loop": false,
+      "y": 7752,
+      "frame": {
+        "w": 144,
+        "h": 108
+      },
+      "origin": {
+        "x": 72,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        3,
+        0
+      ]
     }
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
   "size": {
-    "w": 1140,
-    "h": 5160
+    "w": 1152,
+    "h": 8616
   },
   "image": "ironlegion-officer-pistol.png"
 }

@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Iron Legion heavy trooper, and prone work for the officers (Dec 2026)
+- **A third Iron Legion unit**, from Matthew's brief: a heavy trooper in a powered exoskeleton. A fully enclosed gunmetal helmet with large bright red lenses, a reinforced jaw and two small breathing pipes; a sculpted light-steel breastplate and broad pauldrons with dark rims; a dark-steel frame over a charcoal undersuit with hip and knee actuators, struts, pistons and a power pack; gunmetal faulds, forearms and gauntlets; heavy mechanical boots; the marking painted on the left arm; the bullpup rifle in all black. A planted idle that shifts its weight, heavier steps, a three-round burst.
+- **Reload, prone, crawl and prone fire for every officer and the heavy**: the rifle officer and the heavy gain crawl and prone fire; the pistol officer goes prone with his pistol held out ahead, crawls, fires three shots lying down and rises.
+
 ## Sprite Forge 3D: the Iron Legion officer with a pistol, and orders (Dec 2026)
 - **A pistol-only officer** (`ironlegion-officer-pistol`): no rifle, a service pistol holstered on his right hip. He stands and marches with his hands clasped behind his back, draws to fire three one-handed shots and holsters again, runs with his arms pumping, and throws his arms out as he falls.
 - **Orders** for both officers: the right arm snaps up to point with a jab of command (the rifle officer drops his rifle to his left hand first).

@@ -2,6 +2,26 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "ironlegion-heavy",
+      "name": "Iron Legion heavy trooper",
+      "template": "trench-soldier",
+      "pack": "ww1-germany",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death",
+        "run",
+        "reload",
+        "prone",
+        "crawl",
+        "rise",
+        "proneShoot"
+      ],
+      "directions": 8
+    },
+    {
       "id": "ironlegion-infantry",
       "name": "Iron Legion infantryman",
       "template": "trench-soldier",
@@ -38,8 +58,10 @@
         "run",
         "reload",
         "prone",
+        "crawl",
         "rise",
-        "order"
+        "order",
+        "proneShoot"
       ],
       "directions": 8
     },
@@ -55,7 +77,11 @@
         "hurt",
         "death",
         "run",
-        "order"
+        "prone",
+        "crawl",
+        "order",
+        "rise",
+        "proneShoot"
       ],
       "directions": 8
     },
