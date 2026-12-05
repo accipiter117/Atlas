@@ -78,7 +78,7 @@ const MOUNTED = new Set(['witcher-witchers-veteran', 'witcher-witchers-young', '
 // Soldiers on the man-at-arms; beasts, flyers, sea creatures and boats on templates of their own.
 const TEMPLATE_OF = { 'light-tank': 'vehicle', farmhouse: 'building', hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat' };
 test('the units: the Over the Top roster and the Witcher campaign armies, monsters and boats, each from its template\'s parts library', async () => {
-  assert.deepEqual(UNITS, ['ironlegion-infantry', ...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
+  assert.deepEqual(UNITS, ['ironlegion-infantry', 'ironlegion-officer', ...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
     'woodland-brawl-elf', 'woodland-brawl-elf-snow', 'woodland-brawl-soldier', 'woodland-brawl-soldier-snow',
     'ww1-france-farmhouse', 'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-light-tank', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
   for (const id of UNITS) {
@@ -170,7 +170,9 @@ for (const id of UNITS) {
     assert.deepEqual(Object.keys(frames).slice(0, 5), ['trench-soldier', 'vehicle'].includes(u.template.id) ? ['idle', 'walk', 'shoot', 'hurt', 'death'] : ['idle', 'walk', 'attack', 'hurt', 'death']);
     const EXTRAS = { 'trench-soldier': ['run', 'charge', 'reload', 'prone', 'crawl'], sea: ['rise', 'dive'], serpent: ['rise', 'dive'] };
     // A unit may add moves of its own after the template's (the Iron Legion infantryman rises from prone).
-    assert.deepEqual(Object.keys(frames).slice(5), [...(EXTRAS[u.template.id] || []), ...Object.keys(u.model.timelines || {}).filter((a) => !(a in u.template.timelines))]);
+    // A unit may also keep only some of them (model.anims: the Iron Legion officer neither charges nor crawls).
+    const extras = [...(EXTRAS[u.template.id] || []), ...Object.keys(u.model.timelines || {}).filter((a) => !(a in u.template.timelines))];
+    assert.deepEqual(Object.keys(frames).slice(5), u.model.anims ? extras.filter((a) => u.model.anims.includes(a)) : extras);
     for (const [anim, dirs] of Object.entries(frames)) {
       const box = frameOf(u, anim);
       assert.equal(dirs.length, 8, `${anim}: 8 directions`);

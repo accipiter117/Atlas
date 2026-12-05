@@ -1,0 +1,483 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+ "id": "ironlegion-officer",
+ "name": "Iron Legion officer",
+ "template": "trench-soldier",
+ "pack": "ww1-germany",
+ "text": "A senior officer of the Iron Legion, his dress uniform grown into armour: a peaked helmet, red-lensed goggles over a compact respirator, a cropped armoured jacket with gold epaulettes, medals and a crimson sash, breeches and tall boots, the faction marking painted on his arm, and the Legion's black bullpup rifle.",
+ "parts": {
+  "legs": "officer-breeches",
+  "boots": "officer-boots",
+  "body": "officer-jacket",
+  "head": "officer-respirator",
+  "headgear": "officer-peaked-helmet",
+  "arms": "rifle-ready-officer",
+  "weapon": "bullpup-plain"
+ },
+ "colours": {
+  "clothA": "#2e3034",
+  "clothB": "#62676d",
+  "metal": "#2f3337",
+  "leather": "#1f1c1a",
+  "coat": "#a8822a",
+  "accent": "#7e121b",
+  "skin": "#d8462a"
+ },
+ "style": "rendered",
+ "size": "large",
+ "timelines": {
+  "idle": {
+   "name": "Idle: upright and composed, rifle across the chest, a slow breath",
+   "frames": 8,
+   "keys": [
+    {
+     "bones": {
+      "chest": [
+       0,
+       -3,
+       0
+      ],
+      "head": [
+       0,
+       -4,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       -3.6,
+       0,
+       0,
+       0,
+       0.12
+      ],
+      "head": [
+       0,
+       -4.5,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.1
+     ]
+    }
+   ]
+  },
+  "rise": {
+   "name": "Rise: up from prone to a knee, then standing with the rifle ready",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    7
+   ],
+   "keys": [
+    {
+     "bones": {
+      "pelvis": [
+       0,
+       84,
+       0
+      ],
+      "thighL": [
+       0,
+       -4,
+       -6
+      ],
+      "thighR": [
+       0,
+       -2,
+       6
+      ],
+      "shinL": [
+       0,
+       6,
+       0
+      ],
+      "shinR": [
+       0,
+       4,
+       0
+      ],
+      "chest": [
+       0,
+       4,
+       0
+      ],
+      "head": [
+       0,
+       -74,
+       0
+      ],
+      "arms": [
+       0,
+       -92,
+       -4,
+       0,
+       0,
+       3
+      ]
+     },
+     "root": [
+      3,
+      0,
+      -13.5
+     ]
+    },
+    {
+     "bones": {
+      "pelvis": [
+       0,
+       45,
+       0
+      ],
+      "thighL": [
+       0,
+       -50,
+       0
+      ],
+      "shinL": [
+       0,
+       60,
+       0
+      ],
+      "thighR": [
+       0,
+       -10,
+       0
+      ],
+      "shinR": [
+       0,
+       60,
+       0
+      ],
+      "chest": [
+       0,
+       10,
+       0
+      ],
+      "head": [
+       0,
+       -40,
+       0
+      ],
+      "arms": [
+       0,
+       -30,
+       -6
+      ]
+     },
+     "root": [
+      2,
+      0,
+      -11
+     ]
+    },
+    {
+     "bones": {
+      "thighL": [
+       0,
+       -70,
+       0
+      ],
+      "shinL": [
+       0,
+       80,
+       0
+      ],
+      "thighR": [
+       0,
+       20,
+       0
+      ],
+      "shinR": [
+       0,
+       100,
+       0
+      ],
+      "chest": [
+       0,
+       12,
+       0
+      ],
+      "arms": [
+       0,
+       20,
+       -10
+      ]
+     },
+     "root": [
+      0.5,
+      0,
+      -5
+     ]
+    },
+    {}
+   ]
+  },
+  "shoot": {
+   "name": "Shoot: raise, aim, a burst of 3 (flash and recoil each), smoke, lower",
+   "frames": 13,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    12
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "arms": [
+       0,
+       12,
+       -22,
+       1,
+       0,
+       2.5
+      ],
+      "head": [
+       0,
+       8,
+       0
+      ],
+      "chest": [
+       0,
+       3,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.35,
+      0,
+      0
+     ],
+     "bones": {
+      "arms": [
+       0,
+       8,
+       -22,
+       0.1,
+       0,
+       2.9
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "chest": [
+       0,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "arms": [
+       0,
+       12,
+       -22,
+       1,
+       0,
+       2.5
+      ],
+      "head": [
+       0,
+       8,
+       0
+      ],
+      "chest": [
+       0,
+       3,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.35,
+      0,
+      0
+     ],
+     "bones": {
+      "arms": [
+       0,
+       8,
+       -22,
+       0.1,
+       0,
+       2.9
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "chest": [
+       0,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "arms": [
+       0,
+       12,
+       -22,
+       1,
+       0,
+       2.5
+      ],
+      "head": [
+       0,
+       8,
+       0
+      ],
+      "chest": [
+       0,
+       3,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.35,
+      0,
+      0
+     ],
+     "bones": {
+      "arms": [
+       0,
+       8,
+       -22,
+       0.1,
+       0,
+       2.9
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "chest": [
+       0,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "arms": [
+       0,
+       12,
+       -22,
+       1,
+       0,
+       2.5
+      ],
+      "head": [
+       0,
+       8,
+       0
+      ],
+      "chest": [
+       0,
+       3,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "arms": [
+       0,
+       12,
+       -22,
+       1,
+       0,
+       2.5
+      ],
+      "head": [
+       0,
+       8,
+       0
+      ],
+      "chest": [
+       0,
+       3,
+       0
+      ]
+     }
+    },
+    {}
+   ],
+   "fx": {
+    "3": [
+     "flash"
+    ],
+    "5": [
+     "flash"
+    ],
+    "7": [
+     "flash"
+    ],
+    "8": [
+     "smoke:0"
+    ],
+    "9": [
+     "smoke:1"
+    ],
+    "10": [
+     "smoke:2"
+    ]
+   }
+  }
+ },
+ "frames": {
+  "rise": {
+   "w": 96,
+   "h": 72,
+   "ox": 48,
+   "oy": 52
+  }
+ },
+ "anims": [
+  "idle",
+  "walk",
+  "shoot",
+  "hurt",
+  "death",
+  "run",
+  "reload",
+  "prone",
+  "rise"
+ ],
+ "speeds": {
+  "walk": 125,
+  "shoot": 75
+ }
+}

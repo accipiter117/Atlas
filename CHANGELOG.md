@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Iron Legion officer (Dec 2026)
+- **A second Iron Legion unit**, from Matthew's brief: an officer whose dress uniform has become armour. A peaked-cap helmet with a gold chin cord, red-lensed goggles over a compact respirator, a cropped armoured jacket with a segmented grey breastplate, angular gold epaulettes, a ribbon bar and medals, a crimson sash tied with gold tassels, breeches with puffed thighs and tall polished boots, the faction marking painted on his left arm, and the Legion's bullpup rifle. A composed, upright idle, a slower march and a three-round burst; no charge or crawl.
+- **Tests respect `anims`**: a unit that keeps only some of its template's moves is checked against those.
+
 ## Sprite Forge 3D: Iron Legion chest plate and pauldrons (Dec 2026)
 - **Armour where the uniform was plain**: a gunmetal chest plate over the upper chest with a dark rim, a raised centre ridge and four rivets, riveted two-plate pauldrons on both shoulders, and a buckled chest strap across the harness.
 

@@ -17,6 +17,27 @@
         "reload",
         "prone",
         "crawl",
+        "rise",
+        "proneShoot",
+        "throw",
+        "knife"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ironlegion-officer",
+      "name": "Iron Legion officer",
+      "template": "trench-soldier",
+      "pack": "ww1-germany",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death",
+        "run",
+        "reload",
+        "prone",
         "rise"
       ],
       "directions": 8
