@@ -64,7 +64,9 @@ export function prepare(model, template, pack, library = null) {
     castShadow: !!style.cast,
     team: model.team || null,
     anchors: { ...(template.anchors || {}), ...anchors, ...(model.anchors || {}) },
-    skeleton: model.joints ? { ...template.skeleton, bones: template.skeleton.bones.map((b) => (model.joints[b.id] ? { ...b, joint: model.joints[b.id] } : b)) } : template.skeleton,
+    // model.joints moves a template bone's joint; model.bones adds bones of its own (a right arm
+    // that moves apart from the rifle, a grenade), each after its parent.
+    skeleton: model.joints || model.bones ? { ...template.skeleton, bones: [...template.skeleton.bones.map((b) => (model.joints?.[b.id] ? { ...b, joint: model.joints[b.id] } : b)), ...(model.bones || [])] } : template.skeleton,
     yaw: model.yaw ?? template.yaw ?? 0,
     light: model.light ?? template.light ?? null,
     ramps: rampsOf(pack.roles),

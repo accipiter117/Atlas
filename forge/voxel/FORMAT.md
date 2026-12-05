@@ -186,6 +186,7 @@ Pieces (the `piece` and `flag` templates, and anything else) may also give:
 - `snow: true`: the winter version (or `{ "above": z, "flat": k }`: only higher than z, a snow-capped peak, and only where the surface faces up by k or more, so cliffs stay bare). Every voxel with open sky above it on its own bone (a roof, a log pile, a wall's coping) turns to snow, a little thick on wide tops; walls, undersides, glass, flames and water keep their colours;
 - `spots`: `{ name: [x, y, z] }` in model space (or a list of points), the places a game animates or pins things to: `flag`, `smoke`, `glow`. `spotsOf(u)` in `core/unit.js` turns them into `[x, y]` art pixels from the foot, y negative going up, seen facing right;
 - `joints`: `{ bone: [x, y, z] }`, joints of its own for the template's bones (a winch wheel turns about its axle wherever the piece puts it);
+- `bones`: `[{ id, parent, joint }]`, bones of its own added after the template's, each after its parent (the Iron Legion's right arm, which leaves the rifle to throw or stab, and a grenade and a knife hung out of sight inside the body until a key pose puts them in the hand);
 - `yaw`: a set turn in degrees (the `piece` template turns every piece 45 degrees and has one facing, so it is seen from the south east);
 - `anims`: only these animations (`["build"]` for an effect that is nothing but a build);
 - `fit`: `[w, h]` pixels the drawing must fill (without its shadow); `tools/gen` scales the model and sizes its frame to match (the world map buildings are fitted to the sprites they replace);

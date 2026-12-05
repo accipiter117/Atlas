@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Iron Legion close combat and burst fire (Dec 2026)
+- **New attacks** for the Iron Legion infantryman: a grenade thrown overarm (the rifle drops to his left hand), prone fire (a three-round burst lying flat), and a knife fight (a lunging thrust, a slash across and a second thrust). His standing fire is now a burst of four.
+- **A longer, heavier rifle** with a vented handguard, and **a sharper look**: a deep crimson armband with a solid white disc, larger red eyepieces inside the same steel rims, and a darker field grey so the uniform has no near-white highlights.
+- **Bones of a model's own**: a model can add bones after the template's (`bones` in FORMAT.md), so one arm can leave the rifle and a grenade or knife can appear in the hand.
+
 ## Sprite Forge 3D: the Iron Legion's darker kit and Stahlhelm (Dec 2026)
 - **A proper Stahlhelm**: a dome running into a skirt that flares out over the ears and neck, with a short visor, in place of the round dome and flat brim.
 - **Darker kit, lighter uniform**: helmet and metal fittings in dark gunmetal, webbing, pouches, canteen and pack in dark leather and canvas, so the equipment stands out against the grey uniform.

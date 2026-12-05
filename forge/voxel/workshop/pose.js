@@ -6,7 +6,7 @@ import { W, edit, emit, timeline, ownTimeline, keyFrames, prepared, tpl, mirrorP
 import { toast } from '../../ui/dom.js';
 import { h } from '../../ui/dom.js';
 
-const BONE_NAMES = { root: 'Whole body', pelvis: 'Hips', thighL: 'Left thigh', shinL: 'Left shin', thighR: 'Right thigh', shinR: 'Right shin', chest: 'Body', head: 'Head', arms: 'Arms and weapon', armR: 'Weapon arm', armL: 'Off arm',
+const BONE_NAMES = { root: 'Whole body', pelvis: 'Hips', thighL: 'Left thigh', shinL: 'Left shin', thighR: 'Right thigh', shinR: 'Right shin', chest: 'Body', head: 'Head', arms: 'Arms and weapon', armR: 'Weapon arm', grenade: 'Grenade', knife: 'Knife', armL: 'Off arm',
   hips: 'Hindquarters', neck: 'Neck', tail: 'Tail', legFL: 'Left foreleg', legFL2: 'Left fore shin', legFR: 'Right foreleg', legFR2: 'Right fore shin', legBL: 'Left hind leg', legBL2: 'Left hind shin', legBR: 'Right hind leg', legBR2: 'Right hind shin',
   wingL: 'Left wing', wingL2: 'Left wing tip', wingR: 'Right wing', wingR2: 'Right wing tip', rider: 'Rider', riderArm: 'Rider\'s sword arm',
   tail1: 'Tail fin', tail2: 'Tail', body: 'Body', waist: 'Waist', hull: 'Hull', mast: 'Mast', sail: 'Sail', oarsL: 'Left oars', oarsR: 'Right oars', treads: 'Tracks', turret: 'Turret', gun: 'Gun', base: 'Walls', roof: 'Roof', flag: 'Flag', rubble: 'Rubble', build: 'How far built', cape: 'Cloak (swings by itself)', plume: 'Plume (swings by itself)',

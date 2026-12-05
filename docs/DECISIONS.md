@@ -1156,3 +1156,7 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 ## Sprite Forge 3D: the Iron Legion's darker kit and Stahlhelm (Dec 2026)
 - **The rendered look lifts every colour**, so a base colour has to sit well below the shade wanted on screen: the Iron Legion's metal and webbing bases are near black to come out dark grey and dark brown.
 - **Smoke may hide when a soldier faces away.** A flared helmet covers the muzzle from behind, so the muzzle-smoke test asks for smoke in at least seven of the eight facings.
+
+## Sprite Forge 3D: Iron Legion close combat and burst fire (Dec 2026)
+- **Things that appear in the hand hang inside the body.** A grenade or a knife is a bone of the chest, resting out of sight inside it; a key pose moves it to the fist, worked out from the arm's turn, and the next key puts it away. Every frame of these attacks is a key, so nothing slides between hand and hiding place.
+- **Arm poses are solved, not guessed.** The throw and the knife fight give where the fist and elbow should be, and the arm's turn is searched for to land them there.
