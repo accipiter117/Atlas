@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Iron Legion officer with a pistol, and orders (Dec 2026)
+- **A pistol-only officer** (`ironlegion-officer-pistol`): no rifle, a service pistol holstered on his right hip. He stands and marches with his hands clasped behind his back, draws to fire three one-handed shots and holsters again, runs with his arms pumping, and throws his arms out as he falls.
+- **Orders** for both officers: the right arm snaps up to point with a jab of command (the rifle officer drops his rifle to his left hand first).
+
 ## Sprite Forge 3D: the Iron Legion officer (Dec 2026)
 - **A second Iron Legion unit**, from Matthew's brief: an officer whose dress uniform has become armour. A peaked-cap helmet with a gold chin cord, red-lensed goggles over a compact respirator, a cropped armoured jacket with a segmented grey breastplate, angular gold epaulettes, a ribbon bar and medals, a crimson sash tied with gold tassels, breeches with puffed thighs and tall polished boots, the faction marking painted on his left arm, and the Legion's bullpup rifle. A composed, upright idle, a slower march and a three-round burst; no charge or crawl.
 - **Tests respect `anims`**: a unit that keeps only some of its template's moves is checked against those.

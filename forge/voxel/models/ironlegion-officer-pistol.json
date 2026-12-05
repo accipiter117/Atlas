@@ -1,0 +1,1328 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+ "id": "ironlegion-officer-pistol",
+ "name": "Iron Legion officer (pistol)",
+ "template": "trench-soldier",
+ "pack": "ww1-germany",
+ "text": "The Iron Legion officer with only a service pistol, holstered on his hip: he stands and marches with his hands clasped behind his back, draws to fire one-handed, and points to give orders.",
+ "parts": {
+  "legs": "officer-breeches",
+  "boots": "officer-boots",
+  "body": "officer-jacket",
+  "head": "officer-respirator",
+  "headgear": "officer-peaked-helmet",
+  "arms": "hands-behind-back",
+  "weapon": "officer-pistol"
+ },
+ "colours": {
+  "clothA": "#2e3034",
+  "clothB": "#62676d",
+  "metal": "#2f3337",
+  "leather": "#1f1c1a",
+  "coat": "#a8822a",
+  "accent": "#7e121b",
+  "skin": "#d8462a"
+ },
+ "style": "rendered",
+ "size": "large",
+ "bones": [
+  {
+   "id": "armL",
+   "parent": "chest",
+   "joint": [
+    0,
+    6,
+    30
+   ]
+  },
+  {
+   "id": "armR",
+   "parent": "chest",
+   "joint": [
+    0,
+    -5,
+    30
+   ]
+  },
+  {
+   "id": "pistol",
+   "parent": "chest",
+   "joint": [
+    -0.5,
+    0.5,
+    25
+   ]
+  }
+ ],
+ "timelines": {
+  "idle": {
+   "name": "Idle: upright, hands clasped behind the back, a slow breath and a glance",
+   "frames": 8,
+   "keys": [
+    {
+     "bones": {
+      "chest": [
+       0,
+       -3,
+       0
+      ],
+      "head": [
+       0,
+       -4,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       -3.6,
+       0,
+       0,
+       0,
+       0.12
+      ],
+      "head": [
+       0,
+       -4.5,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.1
+     ]
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       -3,
+       0
+      ],
+      "head": [
+       0,
+       -4,
+       24
+      ]
+     }
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       -3.6,
+       0,
+       0,
+       0,
+       0.12
+      ],
+      "head": [
+       0,
+       -4.5,
+       8
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.1
+     ]
+    }
+   ]
+  },
+  "walk": {
+   "name": "Walk: a deliberate march, hands clasped behind the back",
+   "frames": 8,
+   "eased": false,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      -0.6
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       0,
+       6
+      ],
+      "thighL": [
+       0,
+       -28,
+       0
+      ],
+      "shinL": [
+       0,
+       8,
+       0
+      ],
+      "thighR": [
+       0,
+       24,
+       0
+      ],
+      "shinR": [
+       0,
+       18,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       -10
+      ],
+      "head": [
+       0,
+       -2,
+       4
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0.7
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       0,
+       0
+      ],
+      "thighL": [
+       0,
+       6,
+       0
+      ],
+      "thighR": [
+       0,
+       -14,
+       0
+      ],
+      "shinR": [
+       0,
+       50,
+       0
+      ],
+      "chest": [
+       0,
+       5,
+       0
+      ],
+      "head": [
+       0,
+       -1,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      -0.6
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       0,
+       -6
+      ],
+      "thighR": [
+       0,
+       -28,
+       0
+      ],
+      "shinR": [
+       0,
+       8,
+       0
+      ],
+      "thighL": [
+       0,
+       24,
+       0
+      ],
+      "shinL": [
+       0,
+       18,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       10
+      ],
+      "head": [
+       0,
+       -2,
+       -4
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0.7
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       0,
+       0
+      ],
+      "thighR": [
+       0,
+       6,
+       0
+      ],
+      "thighL": [
+       0,
+       -14,
+       0
+      ],
+      "shinL": [
+       0,
+       50,
+       0
+      ],
+      "chest": [
+       0,
+       5,
+       0
+      ],
+      "head": [
+       0,
+       -1,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "shoot": {
+   "name": "Shoot: draws the pistol, aims one-handed, fires three (flash and kick each), holsters it",
+   "frames": 14,
+   "loop": false,
+   "eased": false,
+   "at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       -54,
+       -14,
+       -45
+      ],
+      "pistol": [
+       0,
+       70,
+       0,
+       2.24,
+       -7.33,
+       -4.37
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       -67,
+       -53,
+       -91
+      ],
+      "chest": [
+       0,
+       -1,
+       -4
+      ],
+      "pistol": [
+       0,
+       20,
+       0,
+       9.07,
+       -4.28,
+       0.61
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       13,
+       -120,
+       11
+      ],
+      "chest": [
+       0,
+       -2,
+       -8
+      ],
+      "head": [
+       0,
+       0,
+       -6
+      ],
+      "pistol": [
+       0,
+       -4,
+       0,
+       9.43,
+       -1.71,
+       4.78
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       22,
+       -120,
+       10
+      ],
+      "chest": [
+       0,
+       -3,
+       -8
+      ],
+      "head": [
+       0,
+       -1,
+       -6
+      ],
+      "pistol": [
+       0,
+       -14,
+       0,
+       9.4,
+       -1.66,
+       5.46
+      ]
+     },
+     "root": [
+      -0.2,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "armR": [
+       13,
+       -120,
+       11
+      ],
+      "chest": [
+       0,
+       -2,
+       -8
+      ],
+      "head": [
+       0,
+       0,
+       -6
+      ],
+      "pistol": [
+       0,
+       -4,
+       0,
+       9.43,
+       -1.71,
+       4.78
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       22,
+       -120,
+       10
+      ],
+      "chest": [
+       0,
+       -3,
+       -8
+      ],
+      "head": [
+       0,
+       -1,
+       -6
+      ],
+      "pistol": [
+       0,
+       -14,
+       0,
+       9.4,
+       -1.66,
+       5.46
+      ]
+     },
+     "root": [
+      -0.2,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "armR": [
+       13,
+       -120,
+       11
+      ],
+      "chest": [
+       0,
+       -2,
+       -8
+      ],
+      "head": [
+       0,
+       0,
+       -6
+      ],
+      "pistol": [
+       0,
+       -4,
+       0,
+       9.43,
+       -1.71,
+       4.78
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       22,
+       -120,
+       10
+      ],
+      "chest": [
+       0,
+       -3,
+       -8
+      ],
+      "head": [
+       0,
+       -1,
+       -6
+      ],
+      "pistol": [
+       0,
+       -14,
+       0,
+       9.4,
+       -1.66,
+       5.46
+      ]
+     },
+     "root": [
+      -0.2,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "armR": [
+       13,
+       -120,
+       11
+      ],
+      "chest": [
+       0,
+       -2,
+       -8
+      ],
+      "head": [
+       0,
+       0,
+       -6
+      ],
+      "pistol": [
+       0,
+       -4,
+       0,
+       9.43,
+       -1.71,
+       4.78
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       13,
+       -120,
+       11
+      ],
+      "chest": [
+       0,
+       -2,
+       -8
+      ],
+      "head": [
+       0,
+       0,
+       -6
+      ],
+      "pistol": [
+       0,
+       -4,
+       0,
+       9.43,
+       -1.71,
+       4.78
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       -67,
+       -53,
+       -91
+      ],
+      "pistol": [
+       0,
+       30,
+       0,
+       9.07,
+       -4.28,
+       0.61
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       -54,
+       -14,
+       -45
+      ],
+      "pistol": [
+       0,
+       70,
+       0,
+       2.24,
+       -7.33,
+       -4.37
+      ]
+     }
+    },
+    {}
+   ],
+   "fx": {
+    "4": [
+     "flash"
+    ],
+    "6": [
+     "flash"
+    ],
+    "8": [
+     "flash"
+    ],
+    "9": [
+     "smoke:0"
+    ],
+    "10": [
+     "smoke:1"
+    ],
+    "11": [
+     "smoke:2"
+    ]
+   }
+  },
+  "hurt": {
+   "name": "Hurt: struck (a white flash), knocked back, recover",
+   "frames": 4,
+   "loop": false,
+   "at": [
+    0,
+    1,
+    3
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -1,
+      0,
+      0
+     ],
+     "bones": {
+      "chest": [
+       0,
+       -10,
+       0
+      ],
+      "head": [
+       0,
+       -14,
+       0
+      ]
+     }
+    },
+    {}
+   ],
+   "fx": {
+    "1": [
+     "hit"
+    ]
+   }
+  },
+  "death": {
+   "name": "Death: struck, the knees go, falls back and lies still",
+   "frames": 10,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    7,
+    9
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -1,
+      0,
+      0
+     ],
+     "bones": {
+      "chest": [
+       0,
+       -14,
+       0
+      ],
+      "head": [
+       0,
+       -16,
+       0
+      ],
+      "arms": [
+       0,
+       -20,
+       0
+      ],
+      "armR": [
+       -35,
+       -20,
+       0
+      ],
+      "armL": [
+       35,
+       -20,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -1,
+      0,
+      -6
+     ],
+     "bones": {
+      "thighL": [
+       0,
+       -50,
+       0
+      ],
+      "shinL": [
+       0,
+       80,
+       0
+      ],
+      "thighR": [
+       0,
+       -40,
+       0
+      ],
+      "shinR": [
+       0,
+       75,
+       0
+      ],
+      "chest": [
+       0,
+       -10,
+       0
+      ],
+      "head": [
+       0,
+       -10,
+       0
+      ],
+      "arms": [
+       0,
+       15,
+       10
+      ],
+      "armR": [
+       -35,
+       -20,
+       0
+      ],
+      "armL": [
+       35,
+       -20,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      2,
+      0,
+      -9
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -55,
+       0
+      ],
+      "thighL": [
+       0,
+       -20,
+       0
+      ],
+      "shinL": [
+       0,
+       40,
+       0
+      ],
+      "thighR": [
+       0,
+       -15,
+       0
+      ],
+      "shinR": [
+       0,
+       35,
+       0
+      ],
+      "chest": [
+       0,
+       -8,
+       0
+      ],
+      "head": [
+       0,
+       -12,
+       0
+      ],
+      "arms": [
+       0,
+       45,
+       20
+      ],
+      "armR": [
+       -35,
+       -20,
+       0
+      ],
+      "armL": [
+       35,
+       -20,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      4,
+      0,
+      -10.5
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -88,
+       0
+      ],
+      "thighL": [
+       0,
+       6,
+       0
+      ],
+      "shinL": [
+       0,
+       4,
+       0
+      ],
+      "thighR": [
+       0,
+       2,
+       0
+      ],
+      "shinR": [
+       0,
+       10,
+       0
+      ],
+      "chest": [
+       0,
+       -2,
+       0
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "arms": [
+       0,
+       80,
+       25
+      ],
+      "armR": [
+       -35,
+       -20,
+       0
+      ],
+      "armL": [
+       35,
+       -20,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "hit"
+    ],
+    "8": [
+     "dust:0"
+    ],
+    "9": [
+     "dust:1"
+    ]
+   }
+  },
+  "run": {
+   "name": "Run: leaning forward, long strides, arms pumping at his sides",
+   "frames": 8,
+   "eased": false,
+   "keys": [
+    {
+     "bones": {
+      "pelvis": [
+       0,
+       0,
+       8
+      ],
+      "thighL": [
+       0,
+       -44,
+       0
+      ],
+      "shinL": [
+       0,
+       14,
+       0
+      ],
+      "thighR": [
+       0,
+       34,
+       0
+      ],
+      "shinR": [
+       0,
+       40,
+       0
+      ],
+      "chest": [
+       0,
+       14,
+       -10
+      ],
+      "head": [
+       0,
+       -12,
+       4
+      ],
+      "armR": [
+       -56,
+       14,
+       -45
+      ],
+      "armL": [
+       -125,
+       -170,
+       -90
+      ]
+     },
+     "root": [
+      0,
+      0,
+      -0.9
+     ]
+    },
+    {
+     "bones": {
+      "thighL": [
+       0,
+       4,
+       0
+      ],
+      "thighR": [
+       0,
+       -26,
+       0
+      ],
+      "shinR": [
+       0,
+       80,
+       0
+      ],
+      "chest": [
+       0,
+       12,
+       0
+      ],
+      "head": [
+       0,
+       -11,
+       0
+      ],
+      "armR": [
+       -56,
+       14,
+       -45
+      ],
+      "armL": [
+       -125,
+       -170,
+       -90
+      ]
+     },
+     "root": [
+      0,
+      0,
+      1.4
+     ]
+    },
+    {
+     "bones": {
+      "pelvis": [
+       0,
+       0,
+       -8
+      ],
+      "thighR": [
+       0,
+       -44,
+       0
+      ],
+      "shinR": [
+       0,
+       14,
+       0
+      ],
+      "thighL": [
+       0,
+       34,
+       0
+      ],
+      "shinL": [
+       0,
+       40,
+       0
+      ],
+      "chest": [
+       0,
+       14,
+       10
+      ],
+      "head": [
+       0,
+       -12,
+       -4
+      ],
+      "armR": [
+       125,
+       -170,
+       90
+      ],
+      "armL": [
+       57,
+       15,
+       46
+      ]
+     },
+     "root": [
+      0,
+      0,
+      -0.9
+     ]
+    },
+    {
+     "bones": {
+      "thighR": [
+       0,
+       4,
+       0
+      ],
+      "thighL": [
+       0,
+       -26,
+       0
+      ],
+      "shinL": [
+       0,
+       80,
+       0
+      ],
+      "chest": [
+       0,
+       12,
+       0
+      ],
+      "head": [
+       0,
+       -11,
+       0
+      ],
+      "armR": [
+       125,
+       -170,
+       90
+      ],
+      "armL": [
+       57,
+       15,
+       46
+      ]
+     },
+     "root": [
+      0,
+      0,
+      1.4
+     ]
+    }
+   ]
+  },
+  "order": {
+   "name": "Order: the right arm snaps up to point, a jab of command, then back behind him",
+   "frames": 10,
+   "loop": false,
+   "eased": false,
+   "at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       64,
+       -148,
+       62
+      ],
+      "chest": [
+       0,
+       -3,
+       -6
+      ],
+      "head": [
+       0,
+       -6,
+       -4
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       34,
+       -169,
+       32
+      ],
+      "chest": [
+       0,
+       -4,
+       -10
+      ],
+      "head": [
+       0,
+       -8,
+       -8
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       30,
+       -167,
+       30
+      ],
+      "chest": [
+       0,
+       -2,
+       -10
+      ],
+      "head": [
+       0,
+       -8,
+       -8
+      ]
+     },
+     "root": [
+      0.15,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "armR": [
+       34,
+       -169,
+       32
+      ],
+      "chest": [
+       0,
+       -4,
+       -10
+      ],
+      "head": [
+       0,
+       -8,
+       -8
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       30,
+       -167,
+       30
+      ],
+      "chest": [
+       0,
+       -2,
+       -10
+      ],
+      "head": [
+       0,
+       -8,
+       -8
+      ]
+     },
+     "root": [
+      0.15,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "armR": [
+       34,
+       -169,
+       32
+      ],
+      "chest": [
+       0,
+       -4,
+       -10
+      ],
+      "head": [
+       0,
+       -8,
+       -8
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       34,
+       -169,
+       32
+      ],
+      "chest": [
+       0,
+       -4,
+       -10
+      ],
+      "head": [
+       0,
+       -8,
+       -8
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       114,
+       190,
+       90
+      ],
+      "chest": [
+       0,
+       -2,
+       -4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ },
+ "anims": [
+  "idle",
+  "walk",
+  "shoot",
+  "hurt",
+  "death",
+  "run",
+  "order"
+ ],
+ "speeds": {
+  "walk": 125,
+  "shoot": 75,
+  "order": 80
+ }
+}

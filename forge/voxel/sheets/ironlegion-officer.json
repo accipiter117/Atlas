@@ -179,13 +179,39 @@
         "x": 72,
         "y": 78
       }
+    },
+    "order": {
+      "ms": 80,
+      "length": 10,
+      "loop": false,
+      "y": 6888,
+      "frame": {
+        "w": 84,
+        "h": 90
+      },
+      "origin": {
+        "x": 42,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        2,
+        4,
+        0
+      ]
     }
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
   "size": {
     "w": 1152,
-    "h": 6888
+    "h": 7608
   },
   "image": "ironlegion-officer.png"
 }

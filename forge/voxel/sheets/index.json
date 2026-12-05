@@ -38,7 +38,24 @@
         "run",
         "reload",
         "prone",
-        "rise"
+        "rise",
+        "order"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ironlegion-officer-pistol",
+      "name": "Iron Legion officer (pistol)",
+      "template": "trench-soldier",
+      "pack": "ww1-germany",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death",
+        "run",
+        "order"
       ],
       "directions": 8
     },
