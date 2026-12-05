@@ -1,0 +1,46 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-farm-wheat-s-winter",
+ "name": "Wheat field (small, winter)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Wheat field in winter, fenced on three sides, for the game map.",
+ "parts": {
+  "rock": "farm-wheat-s-winter"
+ },
+ "colours": {
+  "coat": "#6a6052",
+  "leather": "#5e4028",
+  "clothB": "#b8a478",
+  "clothA": "#4a545e",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "skin": "#e0d8c0"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  22,
+  18
+ ],
+ "snow": true,
+ "scale": 0.957,
+ "frame": {
+  "w": 31,
+  "h": 26,
+  "ox": 15,
+  "oy": 15
+ }
+}

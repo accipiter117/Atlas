@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-hay-snow",
+  "name": "Haystack (snow)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 16,
+        "h": 15
+      },
+      "origin": {
+        "x": 8,
+        "y": 9
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 15,
+      "frame": {
+        "w": 16,
+        "h": 15
+      },
+      "origin": {
+        "x": 8,
+        "y": 9
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 16,
+    "h": 30
+  },
+  "image": "world-hay-snow.png"
+}

@@ -1,0 +1,55 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-witcher-keep-snow",
+ "name": "Witcher keep (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "An old keep high on a rock, its walls and towers broken in places, a great square tower standing over it. Under snow.",
+ "parts": {
+  "rock": "witcher-keep"
+ },
+ "colours": {
+  "clothB": "#7c7e82",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#6e6a66",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 30,
+ "fit": [
+  58,
+  56
+ ],
+ "spots": {
+  "smoke": [
+   [
+    1,
+    4,
+    21
+   ]
+  ]
+ },
+ "snow": true,
+ "scale": 1.436,
+ "frame": {
+  "w": 63,
+  "h": 65,
+  "ox": 31,
+  "oy": 49
+ }
+}

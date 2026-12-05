@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-farm-wheat-s-autumn",
+  "name": "Wheat field (small, autumn)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 31,
+        "h": 26
+      },
+      "origin": {
+        "x": 15,
+        "y": 15
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 26,
+      "frame": {
+        "w": 31,
+        "h": 26
+      },
+      "origin": {
+        "x": 15,
+        "y": 15
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 31,
+    "h": 52
+  },
+  "image": "world-farm-wheat-s-autumn.png"
+}

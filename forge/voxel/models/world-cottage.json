@@ -1,0 +1,54 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-cottage",
+ "name": "Cottage",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A small cottage with a red tile roof and a chimney.",
+ "parts": {
+  "rock": "cottage"
+ },
+ "colours": {
+  "clothB": "#c6b692",
+  "clothA": "#8a3626",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 30,
+ "fit": [
+  18,
+  18
+ ],
+ "spots": {
+  "smoke": [
+   [
+    -2.5,
+    1,
+    8
+   ]
+  ]
+ },
+ "scale": 1.2,
+ "frame": {
+  "w": 25,
+  "h": 26,
+  "ox": 12,
+  "oy": 18
+ }
+}

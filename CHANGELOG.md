@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: world map buildings and farms (Dec 2026)
+- **The 29 world map buildings in 3D**, each with its snow version, under the map's own ids and sizes: capitals and cities, the palace, a manor, fort, mage tower, temple, villa, the witcher keep, ruins and elven ruins, elven spires, the great tree, the dwarven gate, the prison, a Skellige castle, longhouse, houses, townhouses, cottage, hut, windmill, well and haystack. Each keeps its live spots for banners, smoke, mill sails and forge glow.
+- **Farms**: fenced fields of wheat, greens and ploughed earth in two sizes and four seasons (some with a scarecrow), and a farmstead.
+- **Pieces fitted to a size**: a model can give the pixel size it must fill, and the Forge scales it and sizes its frame.
+
 ## Sprite Forge 3D: world map trees (Dec 2026)
 - **All 30 world map trees in 3D** under their own ids: two broadleaf shapes, an ancient tree, birch and willow through the seasons (spring blossom, summer, three shades of autumn, bare winter limbs with snow along them), two pines green and snowy, and a dead tree.
 - **Crowns built of leafy clumps** round real branches, with a three-pose sway (rest, lean one way, lean the other) for gusts of wind.

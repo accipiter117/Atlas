@@ -1,0 +1,55 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-longhouse-snow",
+ "name": "Longhouse (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A long Skellige house with a turf roof and carved gable beams. Under snow.",
+ "parts": {
+  "rock": "longhouse"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#5e7a3a",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 15,
+ "fit": [
+  30,
+  16
+ ],
+ "spots": {
+  "smoke": [
+   [
+    0,
+    0.5,
+    10
+   ]
+  ]
+ },
+ "snow": true,
+ "scale": 0.968,
+ "frame": {
+  "w": 39,
+  "h": 23,
+  "ox": 19,
+  "oy": 15
+ }
+}

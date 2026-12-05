@@ -1,0 +1,54 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-mage-tower",
+ "name": "Mage tower",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A slender white mage tower on a round stone foot, its windows glowing blue, a tall blue cone roof.",
+ "parts": {
+  "rock": "mage-tower"
+ },
+ "colours": {
+  "clothB": "#c2beb2",
+  "clothA": "#2c4c88",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 30,
+ "fit": [
+  16,
+  56
+ ],
+ "spots": {
+  "smoke": [
+   [
+    0,
+    0,
+    44
+   ]
+  ]
+ },
+ "scale": 1.333,
+ "frame": {
+  "w": 24,
+  "h": 64,
+  "ox": 12,
+  "oy": 56
+ }
+}

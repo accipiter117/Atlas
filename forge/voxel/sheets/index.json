@@ -2114,6 +2114,138 @@
       "directions": 1
     },
     {
+      "id": "world-capital",
+      "name": "Capital castle",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-capital-north",
+      "name": "Northern capital",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-capital-north-snow",
+      "name": "Northern capital (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-capital-red",
+      "name": "Capital castle, red roofs",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-capital-red-snow",
+      "name": "Capital castle, red roofs (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-capital-snow",
+      "name": "Capital castle (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-city",
+      "name": "City",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-city-red",
+      "name": "City, red roofs",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-city-red-snow",
+      "name": "City, red roofs (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-city-snow",
+      "name": "City (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-cottage",
+      "name": "Cottage",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-cottage-snow",
+      "name": "Cottage (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-dead-green",
       "name": "Dead tree",
       "template": "scenery",
@@ -2268,6 +2400,358 @@
       "directions": 1
     },
     {
+      "id": "world-dwarf-gate",
+      "name": "Dwarven gate",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-dwarf-gate-snow",
+      "name": "Dwarven gate (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-elven-ruins",
+      "name": "Elven ruins",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-elven-ruins-snow",
+      "name": "Elven ruins (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-elven-spires",
+      "name": "Elven spires",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-elven-spires-snow",
+      "name": "Elven spires (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-greens-l-autumn",
+      "name": "Field of greens (large, autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-greens-l-spring",
+      "name": "Field of greens (large, spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-greens-l-summer",
+      "name": "Field of greens (large, summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-greens-l-winter",
+      "name": "Field of greens (large, winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-greens-s-autumn",
+      "name": "Field of greens (small, autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-greens-s-spring",
+      "name": "Field of greens (small, spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-greens-s-summer",
+      "name": "Field of greens (small, summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-greens-s-winter",
+      "name": "Field of greens (small, winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-plough-l-autumn",
+      "name": "Ploughed field (large, autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-plough-l-spring",
+      "name": "Ploughed field (large, spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-plough-l-summer",
+      "name": "Ploughed field (large, summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-plough-l-winter",
+      "name": "Ploughed field (large, winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-plough-s-autumn",
+      "name": "Ploughed field (small, autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-plough-s-spring",
+      "name": "Ploughed field (small, spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-plough-s-summer",
+      "name": "Ploughed field (small, summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-plough-s-winter",
+      "name": "Ploughed field (small, winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-wheat-l-autumn",
+      "name": "Wheat field (large, autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-wheat-l-spring",
+      "name": "Wheat field (large, spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-wheat-l-summer",
+      "name": "Wheat field (large, summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-wheat-l-winter",
+      "name": "Wheat field (large, winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-wheat-s-autumn",
+      "name": "Wheat field (small, autumn)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-wheat-s-spring",
+      "name": "Wheat field (small, spring)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-wheat-s-summer",
+      "name": "Wheat field (small, summer)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farm-wheat-s-winter",
+      "name": "Wheat field (small, winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farmstead",
+      "name": "Farmstead",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-farmstead-snow",
+      "name": "Farmstead (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-fiery-0-bare",
       "name": "Fiery Mountains peak 1 (bare)",
       "template": "scenery",
@@ -2400,6 +2884,28 @@
       "directions": 1
     },
     {
+      "id": "world-fort",
+      "name": "Fort",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-fort-snow",
+      "name": "Fort (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-gorgon-bare",
       "name": "Mount Gorgon (bare)",
       "template": "scenery",
@@ -2424,6 +2930,50 @@
     {
       "id": "world-gorgon-snow",
       "name": "Mount Gorgon (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-great-tree",
+      "name": "Great tree",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-great-tree-snow",
+      "name": "Great tree (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hay",
+      "name": "Haystack",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hay-snow",
+      "name": "Haystack (snow)",
       "template": "scenery",
       "pack": "ww1-france",
       "anims": [
@@ -2565,6 +3115,72 @@
       "directions": 1
     },
     {
+      "id": "world-house",
+      "name": "House",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-house-slate",
+      "name": "House, slate roof",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-house-slate-snow",
+      "name": "House, slate roof (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-house-snow",
+      "name": "House (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hut",
+      "name": "Hut",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-hut-snow",
+      "name": "Hut (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-kestrel-0-bare",
       "name": "Kestrel Mountains peak 1 (bare)",
       "template": "scenery",
@@ -2688,6 +3304,50 @@
     {
       "id": "world-kestrel-3-snow",
       "name": "Kestrel Mountains peak 4 (deep snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-longhouse",
+      "name": "Longhouse",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-longhouse-snow",
+      "name": "Longhouse (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mage-tower",
+      "name": "Mage tower",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-mage-tower-snow",
+      "name": "Mage tower (snow)",
       "template": "scenery",
       "pack": "ww1-france",
       "anims": [
@@ -2829,6 +3489,28 @@
       "directions": 1
     },
     {
+      "id": "world-manor",
+      "name": "Manor",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-manor-snow",
+      "name": "Manor (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-old-autumn",
       "name": "Ancient tree (autumn)",
       "template": "scenery",
@@ -2873,6 +3555,28 @@
       "directions": 1
     },
     {
+      "id": "world-palace",
+      "name": "Palace",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-palace-snow",
+      "name": "Palace (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-pine-0-green",
       "name": "Pine",
       "template": "scenery",
@@ -2908,6 +3612,72 @@
     {
       "id": "world-pine-1-snow",
       "name": "Tall pine (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-prison",
+      "name": "Prison",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-prison-snow",
+      "name": "Prison (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-ruins",
+      "name": "Ruins",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-ruins-snow",
+      "name": "Ruins (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-sk-castle",
+      "name": "Skellige castle",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-sk-castle-snow",
+      "name": "Skellige castle (snow)",
       "template": "scenery",
       "pack": "ww1-france",
       "anims": [
@@ -3049,6 +3819,28 @@
       "directions": 1
     },
     {
+      "id": "world-temple",
+      "name": "Temple",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-temple-snow",
+      "name": "Temple (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-tochair-0-bare",
       "name": "Tir Tochair peak 1 (bare)",
       "template": "scenery",
@@ -3181,6 +3973,94 @@
       "directions": 1
     },
     {
+      "id": "world-townhouse",
+      "name": "Townhouse",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-townhouse-blue",
+      "name": "Townhouse, blue roof",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-townhouse-blue-snow",
+      "name": "Townhouse, blue roof (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-townhouse-snow",
+      "name": "Townhouse (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-villa",
+      "name": "Villa",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-villa-snow",
+      "name": "Villa (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-well",
+      "name": "Well",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-well-snow",
+      "name": "Well (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-willow-autumn",
       "name": "Willow (autumn)",
       "template": "scenery",
@@ -3216,6 +4096,50 @@
     {
       "id": "world-willow-winter",
       "name": "Willow (winter)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-windmill",
+      "name": "Windmill",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-windmill-snow",
+      "name": "Windmill (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-witcher-keep",
+      "name": "Witcher keep",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-witcher-keep-snow",
+      "name": "Witcher keep (snow)",
       "template": "scenery",
       "pack": "ww1-france",
       "anims": [

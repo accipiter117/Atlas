@@ -1,0 +1,45 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-townhouse-blue",
+ "name": "Townhouse, blue roof",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A tall white town house under a steep blue roof.",
+ "parts": {
+  "rock": "townhouse-blue"
+ },
+ "colours": {
+  "clothB": "#c2beb2",
+  "clothA": "#2c4c88",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 25,
+ "fit": [
+  16,
+  32
+ ],
+ "scale": 1.143,
+ "frame": {
+  "w": 25,
+  "h": 35,
+  "ox": 11,
+  "oy": 27
+ }
+}

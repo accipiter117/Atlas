@@ -552,12 +552,15 @@ test('Woodland pieces: every one the brief asks for, each with a snow twin (the 
   assert.deepEqual(PIECES.filter((id) => id.startsWith('woodland-')), want);
 });
 const LOOKS9 = ['dragon', 'blue', 'kestrel', 'mahakam', 'amell', 'tochair', 'fiery', 'skellige'];
-test('world map scenery: the ids the world map asks for, every range in four peak shapes and three snow states, hills and trees in every season', () => {
+test('world map scenery: the ids the world map asks for, every range in four peak shapes and three snow states, hills and trees in every season, the map buildings and farms', () => {
   const want = [...LOOKS9.flatMap((l) => [0, 1, 2, 3].flatMap((k) => ['bare', 'cap', 'snow'].map((s) => `${l}-${k}-${s}`))), ...['bare', 'cap', 'snow'].map((s) => `gorgon-${s}`),
     ...[0, 1, 2].flatMap((k) => ['spring', 'summer', 'autumn', 'winter'].map((s) => `hill-${k}-${s}`)),
     ...['broad-0', 'broad-1'].flatMap((t) => ['spring', 'summer', 'autumn', 'autumn-rust', 'autumn-late', 'winter'].map((s) => `${t}-${s}`)),
     ...['old', 'birch', 'willow'].flatMap((t) => ['spring', 'summer', 'autumn', 'winter'].map((s) => `${t}-${s}`)),
-    'pine-0-green', 'pine-0-snow', 'pine-1-green', 'pine-1-snow', 'dead-green', 'dead-snow'].map((k) => `world-${k}`).sort();
+    'pine-0-green', 'pine-0-snow', 'pine-1-green', 'pine-1-snow', 'dead-green', 'dead-snow',
+    ...['capital', 'capital-red', 'capital-north', 'city', 'city-red', 'palace', 'manor', 'fort', 'mage-tower', 'temple', 'villa', 'witcher-keep', 'ruins', 'elven-ruins', 'elven-spires', 'great-tree', 'dwarf-gate', 'prison', 'sk-castle', 'longhouse',
+      'house', 'house-slate', 'townhouse', 'townhouse-blue', 'cottage', 'hut', 'windmill', 'well', 'hay', 'farmstead'].flatMap((b) => [b, `${b}-snow`]),
+    ...['spring', 'summer', 'autumn', 'winter'].flatMap((s) => ['wheat', 'greens', 'plough'].flatMap((c) => ['s', 'l'].map((z) => `farm-${c}-${z}-${s}`)))].map((k) => `world-${k}`).sort();
   assert.deepEqual(PIECES.filter((id) => id.startsWith('world-')), want);
 });
 for (const id of PIECES) {
@@ -575,7 +578,9 @@ for (const id of PIECES) {
     assert.ok(sameImage(decodePng(await readFile(join(repo, `forge/voxel/sheets/${id}.png`))), decodePng(pngOf(toRGBA(rows, u.palette)))), 'run node tools/gen/forge-voxel.mjs');
     const spots = spotsOf(u);
     const faction = !world && !key.startsWith('flag') && !key.startsWith('fx-') && !key.startsWith('ruin') && !['rift', 'frost', 'bounty', 'bounty-snow'].includes(key);
-    assert.equal(!!spots.flag, faction, faction ? 'a faction piece marks where its flag is pinned' : 'no flag');
+    // World map castles mark where the map flies its banner; faction pieces where their flag is pinned.
+    if (world) assert.equal(!!spots.flag, /^(capital|city|palace|manor|fort|sk-castle)/.test(key));
+    else assert.equal(!!spots.flag, faction, faction ? 'a faction piece marks where its flag is pinned' : 'no flag');
     // Every spot falls inside the frame.
     const box = frameOf(u, anims[0]);
     for (const p of Object.values(spots).flatMap((v) => (Array.isArray(v[0]) ? v : [v]))) assert.ok(box.ox + p[0] >= 0 && box.ox + p[0] < box.w && box.oy + p[1] >= 0 && box.oy + p[1] <= box.h, `${JSON.stringify(p)} inside`);

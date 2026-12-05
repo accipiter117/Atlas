@@ -1,0 +1,60 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-sk-castle-snow",
+ "name": "Skellige castle (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A Skellige castle on a green rise: grey walls and towers with steep green roofs, a tall hall in the middle. Under snow.",
+ "parts": {
+  "rock": "sk-castle"
+ },
+ "colours": {
+  "clothB": "#7c7e82",
+  "clothA": "#4e7a4a",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#b8402e",
+  "coat": "#5e7a3a",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 30,
+ "fit": [
+  48,
+  44
+ ],
+ "spots": {
+  "flag": [
+   8,
+   4,
+   35
+  ],
+  "smoke": [
+   [
+    2,
+    4,
+    21
+   ]
+  ]
+ },
+ "snow": true,
+ "scale": 1.048,
+ "frame": {
+  "w": 53,
+  "h": 53,
+  "ox": 26,
+  "oy": 38
+ }
+}

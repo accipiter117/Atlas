@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-farm-greens-l-winter",
+  "name": "Field of greens (large, winter)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 41,
+        "h": 30
+      },
+      "origin": {
+        "x": 20,
+        "y": 17
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 30,
+      "frame": {
+        "w": 41,
+        "h": 30
+      },
+      "origin": {
+        "x": 20,
+        "y": 17
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 41,
+    "h": 60
+  },
+  "image": "world-farm-greens-l-winter.png"
+}

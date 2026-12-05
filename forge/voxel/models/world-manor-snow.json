@@ -1,0 +1,60 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-manor-snow",
+ "name": "Manor (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A stone manor house with a round tower, a garden wall and trees. Under snow.",
+ "parts": {
+  "rock": "manor"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#8a3626",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 30,
+ "fit": [
+  40,
+  40
+ ],
+ "spots": {
+  "flag": [
+   7,
+   0,
+   29
+  ],
+  "smoke": [
+   [
+    -7.5,
+    2.5,
+    17
+   ]
+  ]
+ },
+ "snow": true,
+ "scale": 1.25,
+ "frame": {
+  "w": 42,
+  "h": 48,
+  "ox": 24,
+  "oy": 35
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-temple",
+ "name": "Temple",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A stone chapel with a tall bell tower and a round window over the door.",
+ "parts": {
+  "rock": "temple"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#e8d070",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 25,
+ "fit": [
+  30,
+  40
+ ],
+ "scale": 1.364,
+ "frame": {
+  "w": 39,
+  "h": 45,
+  "ox": 19,
+  "oy": 34
+ }
+}

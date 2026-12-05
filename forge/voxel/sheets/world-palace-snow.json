@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-palace-snow",
+  "name": "Palace (snow)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 73,
+        "h": 68
+      },
+      "origin": {
+        "x": 35,
+        "y": 51
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 68,
+      "frame": {
+        "w": 73,
+        "h": 68
+      },
+      "origin": {
+        "x": 35,
+        "y": 51
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 73,
+    "h": 136
+  },
+  "image": "world-palace-snow.png"
+}

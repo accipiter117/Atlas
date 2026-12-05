@@ -188,6 +188,7 @@ Pieces (the `piece` and `flag` templates, and anything else) may also give:
 - `joints`: `{ bone: [x, y, z] }`, joints of its own for the template's bones (a winch wheel turns about its axle wherever the piece puts it);
 - `yaw`: a set turn in degrees (the `piece` template turns every piece 45 degrees and has one facing, so it is seen from the south east);
 - `anims`: only these animations (`["build"]` for an effect that is nothing but a build);
+- `fit`: `[w, h]` pixels the drawing must fill (without its shadow); `tools/gen` scales the model and sizes its frame to match (the world map buildings are fitted to the sprites they replace);
 - `light`: `[x, y, z]` towards the light, for a piece that wants it lower and more from the left (the `scenery` template, so a peak's right face falls into shade);
 - `shadow` and `pitch`: its own ground shadow (`false` for none) and camera angle (the `flag` template looks from 12 degrees, nearly side on, so the emblem reads).
 

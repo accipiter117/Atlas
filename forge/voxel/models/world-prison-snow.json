@@ -1,0 +1,55 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-prison-snow",
+ "name": "Prison (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A grim walled prison: high walls with corner towers, a barred gate and a square block in the middle. Under snow.",
+ "parts": {
+  "rock": "prison"
+ },
+ "colours": {
+  "clothB": "#555351",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 30,
+ "fit": [
+  46,
+  28
+ ],
+ "spots": {
+  "smoke": [
+   [
+    -11.5,
+    1.5,
+    14
+   ]
+  ]
+ },
+ "snow": true,
+ "scale": 0.966,
+ "frame": {
+  "w": 44,
+  "h": 37,
+  "ox": 22,
+  "oy": 24
+ }
+}

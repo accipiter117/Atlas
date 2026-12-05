@@ -1,0 +1,53 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-fort-snow",
+ "name": "Fort (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A square stone watch tower with battlements inside a low walled yard. Under snow.",
+ "parts": {
+  "rock": "fort"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#8a3626",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 25,
+ "fit": [
+  24,
+  36
+ ],
+ "spots": {
+  "flag": [
+   0,
+   0,
+   30
+  ]
+ },
+ "snow": true,
+ "scale": 1.059,
+ "frame": {
+  "w": 32,
+  "h": 45,
+  "ox": 16,
+  "oy": 34
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-elven-ruins-snow",
+ "name": "Elven ruins (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Slender pale columns broken at different heights on an old stone floor, one lintel still standing, ivy on them. Under snow.",
+ "parts": {
+  "rock": "elven-ruins"
+ },
+ "colours": {
+  "clothB": "#c2beb2",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 15,
+ "fit": [
+  34,
+  20
+ ],
+ "snow": true,
+ "scale": 1,
+ "frame": {
+  "w": 37,
+  "h": 28,
+  "ox": 18,
+  "oy": 19
+ }
+}

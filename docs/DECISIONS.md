@@ -1139,3 +1139,8 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Trees take a small ground shadow, not a cast one.** Cast shadows from every tree made forests read as dark masses on the map; a tree's own shading carries the depth.
 - **Sway frames serve both maps.** The world map leans trees with idle frames 1 and 2, the game map with 1 and 3, so frame 3 repeats frame 2's lean.
 
+## Sprite Forge 3D: world map buildings and farms (Dec 2026)
+- **Buildings are fitted to the old sizes, not modelled to them.** Each model is drawn at a natural scale and then scaled so its drawing fills the old sprite's size, so a dozen castles and houses could be designed freely and still drop in.
+- **Buildings turn a little; mountains don't.** A 25 to 30 degree turn shows a building's side and depth; ranges and fields face the camera.
+- **Deeper colours for small buildings.** At ten or twenty pixels the rendered look's strong light washed roofs to pastel; base colours sit a step darker so red roofs stay red on the map.
+

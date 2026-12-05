@@ -1,0 +1,64 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-dwarf-gate",
+ "name": "Dwarven gate",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A great carved gate in the mountainside, bronze doors glowing with forge light, chimneys smoking out of the rock.",
+ "parts": {
+  "rock": "dwarf-gate"
+ },
+ "colours": {
+  "clothB": "#555351",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#b0783a",
+  "coat": "#6e6a66",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  40,
+  32
+ ],
+ "spots": {
+  "forge": [
+   0,
+   -3,
+   1
+  ],
+  "smoke": [
+   [
+    -8.5,
+    1.5,
+    16
+   ],
+   [
+    7.5,
+    1.5,
+    16
+   ]
+  ]
+ },
+ "scale": 1.111,
+ "frame": {
+  "w": 48,
+  "h": 32,
+  "ox": 25,
+  "oy": 24
+ }
+}

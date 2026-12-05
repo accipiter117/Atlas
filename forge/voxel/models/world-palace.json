@@ -1,0 +1,59 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-palace",
+ "name": "Palace",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A white palace of slender towers with blue cone roofs, a central pavilion and a long gallery, a garden before it.",
+ "parts": {
+  "rock": "palace"
+ },
+ "colours": {
+  "clothB": "#c2beb2",
+  "clothA": "#2c4c88",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 30,
+ "fit": [
+  66,
+  60
+ ],
+ "spots": {
+  "flag": [
+   0,
+   -3,
+   36
+  ],
+  "smoke": [
+   [
+    6,
+    4,
+    18
+   ]
+  ]
+ },
+ "scale": 1.463,
+ "frame": {
+  "w": 73,
+  "h": 68,
+  "ox": 35,
+  "oy": 51
+ }
+}

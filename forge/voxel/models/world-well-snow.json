@@ -1,0 +1,46 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-well-snow",
+ "name": "Well (snow)",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A village well: a round stone wall, two posts and a little roof. Under snow.",
+ "parts": {
+  "rock": "well"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#967636",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 20,
+ "fit": [
+  10,
+  13
+ ],
+ "snow": true,
+ "scale": 1.111,
+ "frame": {
+  "w": 18,
+  "h": 21,
+  "ox": 8,
+  "oy": 14
+ }
+}

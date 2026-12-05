@@ -1,0 +1,45 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-hay",
+ "name": "Haystack",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "A round haystack.",
+ "parts": {
+  "rock": "hay"
+ },
+ "colours": {
+  "clothB": "#8a857a",
+  "clothA": "#967636",
+  "leather": "#b09048",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 0,
+ "fit": [
+  10,
+  7
+ ],
+ "scale": 1,
+ "frame": {
+  "w": 16,
+  "h": 15,
+  "ox": 8,
+  "oy": 9
+ }
+}

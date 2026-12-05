@@ -1,0 +1,45 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "world-elven-spires",
+ "name": "Elven spires",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "text": "Tall white elven spires rising from a terrace, their high windows glowing.",
+ "parts": {
+  "rock": "elven-spires"
+ },
+ "colours": {
+  "clothB": "#c2beb2",
+  "clothA": "#4a545e",
+  "leather": "#5e4028",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c6b692"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "anims": [
+  "walk",
+  "idle"
+ ],
+ "yaw": 30,
+ "fit": [
+  44,
+  48
+ ],
+ "scale": 1.116,
+ "frame": {
+  "w": 43,
+  "h": 56,
+  "ox": 21,
+  "oy": 44
+ }
+}
