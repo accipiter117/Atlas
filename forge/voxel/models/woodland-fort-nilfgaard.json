@@ -1,0 +1,60 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-fort-nilfgaard",
+ "name": "Nilfgaardian stronghold",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A square stone keep, severe and disciplined, with round corner turrets, a thin band of gold and an iron-bound gate.",
+ "parts": {
+  "build": "fort-nilfgaard"
+ },
+ "colours": {
+  "clothB": "#3c3b42",
+  "clothA": "#56616c",
+  "leather": "#59402a",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 88,
+  "h": 112,
+  "ox": 44,
+  "oy": 86
+ },
+ "spots": {
+  "flag": [
+   0,
+   0,
+   25
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 4,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ }
+}

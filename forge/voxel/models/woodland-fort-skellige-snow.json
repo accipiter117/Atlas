@@ -1,0 +1,61 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-fort-skellige-snow",
+ "name": "Skellige hillfort (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A ringfort of stacked stone capped with turf, high on a grassy mound, a round house with a peaked roof inside and a gap for a gate. Under snow.",
+ "parts": {
+  "build": "fort-skellige"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#8e8b84",
+  "clothA": "#6a5a3a",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#b8402e",
+  "coat": "#5e7a3a",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 88,
+  "h": 112,
+  "ox": 44,
+  "oy": 86
+ },
+ "spots": {
+  "flag": [
+   -2,
+   1,
+   15
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 4,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ }
+}

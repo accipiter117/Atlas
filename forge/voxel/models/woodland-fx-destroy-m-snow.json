@@ -1,0 +1,169 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-fx-destroy-m-snow",
+ "name": "Destroy (building size) (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A piece destroyed at building size: it collapses in dust and smoke and leaves a heap of rubble (hide the piece from frame 2; the last frame holds).",
+ "parts": {
+  "build": "fx-destroy"
+ },
+ "colours": {
+  "clothB": "#8e8b84",
+  "clothA": "#a4503a",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "size": "standard",
+ "timelines": {
+  "destroy": {
+   "name": "Destroy: the building collapses in dust and smoke, leaving rubble",
+   "frames": 10,
+   "loop": false,
+   "eased": true,
+   "at": [
+    0,
+    2,
+    5,
+    9
+   ],
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       2
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       5
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       6
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "cloud@a1:0",
+     "cloud@a4:0",
+     "dust:0"
+    ],
+    "1": [
+     "cloud@a1:1",
+     "cloud@a2:0",
+     "cloud@a3:0",
+     "cloud@a4:1",
+     "dust:1"
+    ],
+    "2": [
+     "cloud@a1:2",
+     "cloud@a2:1",
+     "cloud@a3:1",
+     "cloud@a4:2",
+     "dust:2"
+    ],
+    "3": [
+     "cloud@a1:3",
+     "cloud@a2:2",
+     "cloud@a3:2",
+     "cloud@a4:3",
+     "dust:3"
+    ],
+    "4": [
+     "cloud@a1:4",
+     "cloud@a2:3",
+     "cloud@a3:3",
+     "cloud@a4:4"
+    ],
+    "5": [
+     "cloud@a1:5",
+     "cloud@a2:4",
+     "cloud@a3:4",
+     "cloud@a4:4"
+    ],
+    "6": [
+     "cloud@a1:5",
+     "cloud@a2:5",
+     "cloud@a3:4",
+     "smoke@a2:1",
+     "smoke@a1:0"
+    ],
+    "7": [
+     "cloud@a2:5",
+     "smoke@a2:2",
+     "smoke@a1:1"
+    ],
+    "8": [
+     "smoke@a2:3",
+     "smoke@a1:2"
+    ],
+    "9": []
+   }
+  }
+ },
+ "anims": [
+  "destroy"
+ ],
+ "snow": true
+}

@@ -1,0 +1,136 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-ske-raiders-snow",
+ "name": "Raider galleys (ice)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "Coastal blockade: three small raider galleys circling on the water, ice floes drifting round them. A water piece.",
+ "parts": {
+  "build": "ske-raiders-snow"
+ },
+ "colours": {
+  "clothB": "#e8e2d2",
+  "clothA": "#a8302a",
+  "leather": "#59402a",
+  "metal": "#6e7174",
+  "accent": "#b8402e",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a",
+  "snow": [
+   "#7f8fa6",
+   "#a9b8cb",
+   "#d3dde8",
+   "#eaf0f6",
+   "#fbfdff"
+  ]
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 64,
+  "h": 84,
+  "ox": 32,
+  "oy": 64
+ },
+ "water": true,
+ "spots": {
+  "flag": [
+   0,
+   0,
+   2
+  ],
+  "water": [
+   0,
+   0,
+   0
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle: the galleys circle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       0,
+       0,
+       40
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       0,
+       0,
+       80
+      ]
+     }
+    }
+   ],
+   "eased": false,
+   "fx": {
+    "0": [
+     "wave:0"
+    ],
+    "1": [
+     "wave:1"
+    ],
+    "2": [
+     "wave:2"
+    ],
+    "3": [
+     "wave:0"
+    ],
+    "4": [
+     "wave:1"
+    ],
+    "5": [
+     "wave:2"
+    ],
+    "6": [
+     "wave:0"
+    ],
+    "7": [
+     "wave:1"
+    ]
+   }
+  }
+ },
+ "anchors": {
+  "ripple": {
+   "bone": "base",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

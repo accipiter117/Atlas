@@ -1,0 +1,98 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-gld-house-village",
+ "name": "Guild trading post",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A riverside trading post: a timber store under thatch, a jetty out over the water, barrels and crates waiting on the bank, a little boat moored alongside.",
+ "parts": {
+  "build": "gld-house-village"
+ },
+ "colours": {
+  "clothB": "#ddd0b2",
+  "clothA": "#b8984e",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#9a3a8a",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "spots": {
+  "flag": [
+   -6,
+   4,
+   16
+  ],
+  "water": [
+   8,
+   -8,
+   0
+  ]
+ },
+ "joints": {
+  "sway": [
+   7,
+   -8,
+   0
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle: the boat bobs at the jetty",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       4,
+       0,
+       0,
+       0,
+       0,
+       0.3
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       -4,
+       0,
+       0,
+       0,
+       0,
+       -0.2
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "wave:0"
+    ],
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [
+     "wave:1"
+    ],
+    "5": [],
+    "6": [],
+    "7": []
+   }
+  }
+ }
+}

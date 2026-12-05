@@ -1,0 +1,139 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-mah-shaft-snow",
+ "name": "Tunnel to the Deep Halls (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A mine head: a timber frame over the shaft with a winch wheel turning, cart rails running out to a loaded cart, and a lantern glowing on a post. Under snow.",
+ "parts": {
+  "build": "mah-shaft"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#8e8b84",
+  "clothA": "#6e5640",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#b0783a",
+  "coat": "#7a756c",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 64,
+  "h": 84,
+  "ox": 32,
+  "oy": 64
+ },
+ "spots": {
+  "flag": [
+   0,
+   0,
+   19
+  ],
+  "glow": [
+   -5.5,
+   -6,
+   5
+  ]
+ },
+ "joints": {
+  "spin": [
+   0,
+   0,
+   15
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       0,
+       90,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       0,
+       180,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       0,
+       270,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "fire:0"
+    ],
+    "1": [
+     "fire:1"
+    ],
+    "2": [
+     "fire:2"
+    ],
+    "3": [
+     "fire:0"
+    ],
+    "4": [
+     "fire:1"
+    ],
+    "5": [
+     "fire:2"
+    ],
+    "6": [
+     "fire:0"
+    ],
+    "7": [
+     "fire:1"
+    ]
+   }
+  }
+ }
+}

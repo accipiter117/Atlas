@@ -1,0 +1,61 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-fort-guilds-snow",
+ "name": "Guild strongroom (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A walled warehouse: thick stone walls with corner towers round a timber store, and an iron-bound gate. Under snow.",
+ "parts": {
+  "build": "fort-guilds"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#b8a684",
+  "clothA": "#56616c",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#9a3a8a",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 88,
+  "h": 112,
+  "ox": 44,
+  "oy": 86
+ },
+ "spots": {
+  "flag": [
+   -1,
+   1,
+   18
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 4,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ }
+}

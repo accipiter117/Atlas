@@ -1,0 +1,74 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-sco-camp-town-snow",
+ "name": "Scoia'tael hideout (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "An old barn with gaps in its planks and holes in its thatch, a cellar hatch in the yard, and a lookout platform up in a tree beside it. Under snow.",
+ "parts": {
+  "build": "sco-camp-town"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#8e8b84",
+  "clothA": "#b8984e",
+  "leather": "#59402a",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "spots": {
+  "flag": [
+   9,
+   6,
+   16
+  ]
+ },
+ "joints": {
+  "sway": [
+   9,
+   6,
+   0
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle: the lookout tree stirs",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       1.5,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       -1.5,
+       -1,
+       0
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

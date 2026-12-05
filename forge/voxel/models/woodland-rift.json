@@ -1,0 +1,210 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-rift",
+ "name": "Wild Hunt rift",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A Wild Hunt rift: the region's fate is hidden until it opens. A swirling disc of blue and white light ringed by standing stones, frost spreading on the ground, snow blowing out.",
+ "parts": {
+  "build": "rift"
+ },
+ "colours": {
+  "clothB": "#6a7280",
+  "clothA": "#a4503a",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#a8d8f0",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 72,
+  "h": 88,
+  "ox": 36,
+  "oy": 68
+ },
+ "joints": {
+  "spin": [
+   0,
+   0,
+   11
+  ]
+ },
+ "anchors": {
+  "q1": {
+   "bone": "base",
+   "at": [
+    1,
+    -4,
+    14
+   ]
+  },
+  "q2": {
+   "bone": "base",
+   "at": [
+    1,
+    3,
+    8
+   ]
+  },
+  "q3": {
+   "bone": "base",
+   "at": [
+    1,
+    -5,
+    7
+   ]
+  },
+  "q4": {
+   "bone": "base",
+   "at": [
+    1,
+    4,
+    15
+   ]
+  },
+  "q5": {
+   "bone": "base",
+   "at": [
+    3,
+    -7,
+    12
+   ]
+  },
+  "q6": {
+   "bone": "base",
+   "at": [
+    3,
+    6,
+    10
+   ]
+  }
+ },
+ "spots": {
+  "glow": [
+   0,
+   0,
+   11
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle: the rift swirls, snow blowing out",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       120,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "spin": [
+       240,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "eased": false,
+   "fx": {
+    "0": [
+     "frost@q1:0",
+     "frost@q2:1",
+     "frost@q3:2",
+     "frost@q4:0",
+     "frost@q5:1",
+     "frost@q6:0"
+    ],
+    "1": [
+     "frost@q1:1",
+     "frost@q2:2",
+     "frost@q3:0",
+     "frost@q4:1",
+     "frost@q5:2",
+     "frost@q6:1"
+    ],
+    "2": [
+     "frost@q1:2",
+     "frost@q2:0",
+     "frost@q3:1",
+     "frost@q4:2",
+     "frost@q5:0",
+     "frost@q6:2"
+    ],
+    "3": [
+     "frost@q1:0",
+     "frost@q2:1",
+     "frost@q3:2",
+     "frost@q4:0",
+     "frost@q5:1",
+     "frost@q6:0"
+    ],
+    "4": [
+     "frost@q1:1",
+     "frost@q2:2",
+     "frost@q3:0",
+     "frost@q4:1",
+     "frost@q5:2",
+     "frost@q6:1"
+    ],
+    "5": [
+     "frost@q1:2",
+     "frost@q2:0",
+     "frost@q3:1",
+     "frost@q4:2",
+     "frost@q5:0",
+     "frost@q6:2"
+    ],
+    "6": [
+     "frost@q1:0",
+     "frost@q2:1",
+     "frost@q3:2",
+     "frost@q4:0",
+     "frost@q5:1",
+     "frost@q6:0"
+    ],
+    "7": [
+     "frost@q1:1",
+     "frost@q2:2",
+     "frost@q3:0",
+     "frost@q4:1",
+     "frost@q5:2",
+     "frost@q6:1"
+    ]
+   }
+  }
+ }
+}

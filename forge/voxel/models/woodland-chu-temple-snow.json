@@ -1,0 +1,135 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-chu-temple-snow",
+ "name": "Temple of the Eternal Fire (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A white stone temple with a columned porch, and on its steps a great brazier burning day and night; small fire bowls line the path. Under snow.",
+ "parts": {
+  "build": "chu-temple"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#c2baa6",
+  "clothA": "#a4503a",
+  "leather": "#7a5434",
+  "metal": "#b0783a",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "spots": {
+  "flag": [
+   -4,
+   1,
+   21
+  ],
+  "glow": [
+   [
+    10.5,
+    1,
+    9
+   ],
+   [
+    -6,
+    -9,
+    4
+   ],
+   [
+    2,
+    -9,
+    4
+   ]
+  ],
+  "smoke": [
+   10.5,
+   1,
+   13
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ],
+   "fx": {
+    "0": [
+     "smoke:0",
+     "fire:0",
+     "fire:1",
+     "fire@flame2:2",
+     "fire@flame3:0"
+    ],
+    "1": [
+     "smoke:1",
+     "fire:1",
+     "fire:2",
+     "fire@flame2:0",
+     "fire@flame3:1"
+    ],
+    "2": [
+     "smoke:2",
+     "fire:2",
+     "fire:0",
+     "fire@flame2:1",
+     "fire@flame3:2"
+    ],
+    "3": [
+     "smoke:0",
+     "fire:0",
+     "fire:1",
+     "fire@flame2:2",
+     "fire@flame3:0"
+    ],
+    "4": [
+     "smoke:1",
+     "fire:1",
+     "fire:2",
+     "fire@flame2:0",
+     "fire@flame3:1"
+    ],
+    "5": [
+     "smoke:2",
+     "fire:2",
+     "fire:0",
+     "fire@flame2:1",
+     "fire@flame3:2"
+    ],
+    "6": [
+     "smoke:0",
+     "fire:0",
+     "fire:1",
+     "fire@flame2:2",
+     "fire@flame3:0"
+    ],
+    "7": [
+     "smoke:1",
+     "fire:1",
+     "fire:2",
+     "fire@flame2:0",
+     "fire@flame3:1"
+    ]
+   }
+  }
+ }
+}

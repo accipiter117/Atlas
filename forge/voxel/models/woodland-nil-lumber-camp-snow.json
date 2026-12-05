@@ -1,0 +1,105 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-nil-lumber-camp-snow",
+ "name": "Nilfgaardian lumber camp (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A lumber camp: a sawpit trestle with a log on it, piles of cut logs, a timber crane swinging a log, and a workers' hut with a smoking chimney. Under snow.",
+ "parts": {
+  "build": "nil-lumber-camp"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#8e8b84",
+  "clothA": "#6e5640",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#c9a46e"
+ },
+ "style": "rendered",
+ "spots": {
+  "flag": [
+   -8,
+   6,
+   15
+  ],
+  "smoke": [
+   -10.5,
+   8.5,
+   16
+  ]
+ },
+ "joints": {
+  "arm": [
+   8,
+   8,
+   13
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "arm": [
+       0,
+       0,
+       14
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "arm": [
+       0,
+       0,
+       -14
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "smoke:0"
+    ],
+    "1": [
+     "smoke:1"
+    ],
+    "2": [
+     "smoke:2"
+    ],
+    "3": [
+     "smoke:0"
+    ],
+    "4": [
+     "smoke:1"
+    ],
+    "5": [
+     "smoke:2"
+    ],
+    "6": [
+     "smoke:0"
+    ],
+    "7": [
+     "smoke:1"
+    ]
+   }
+  }
+ }
+}

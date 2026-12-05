@@ -1,0 +1,111 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-fort-church-snow",
+ "name": "Church chapterhouse (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A fortified chapel with battlements and buttresses, and a tall bell tower whose bell swings in its open belfry. Under snow.",
+ "parts": {
+  "build": "fort-church"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#cfc8b6",
+  "clothA": "#a4503a",
+  "leather": "#7a5434",
+  "metal": "#b0783a",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 88,
+  "h": 112,
+  "ox": 44,
+  "oy": 86
+ },
+ "spots": {
+  "flag": [
+   8,
+   -1,
+   38
+  ],
+  "glow": [
+   14,
+   -8,
+   4
+  ]
+ },
+ "joints": {
+  "sway": [
+   8,
+   -1,
+   25
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       18,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       -18,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "fire:0"
+    ],
+    "1": [
+     "fire:1"
+    ],
+    "2": [
+     "fire:2"
+    ],
+    "3": [
+     "fire:0"
+    ],
+    "4": [
+     "fire:1"
+    ],
+    "5": [
+     "fire:2"
+    ],
+    "6": [
+     "fire:0"
+    ],
+    "7": [
+     "fire:1"
+    ]
+   }
+  }
+ }
+}

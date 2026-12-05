@@ -31,7 +31,7 @@ const blank = (w, h, S, bg) => { const c = { w: w * S, h: h * S, data: new Uint8
 const shots = process.argv.includes('--shots');
 await mkdir(join(repo, 'forge/voxel/sheets'), { recursive: true });
 const list = [];
-for (const file of (await readdir(join(repo, 'forge/voxel/models'))).filter((f) => f.endsWith('.json')).sort()) {
+for (const file of (await readdir(join(repo, 'forge/voxel/models'))).filter((f) => f.endsWith('.json')).sort((a, b) => (a.slice(0, -5) < b.slice(0, -5) ? -1 : 1))) {
   const model = await json(`forge/voxel/models/${file}`);
   const template = await json(`forge/voxel/templates/${model.template}.json`);
   const pack = await json(`forge/presets/packs/${model.pack}.json`);

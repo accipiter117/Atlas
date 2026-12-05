@@ -1121,3 +1121,12 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Cavalry is its own template, not a beast4 with a rider.** A seated man-at-arms on the horse's chest means every man-at-arms part (helmets, swords, shields) fits a rider unchanged.
 - **Horses get their own colour role (coat)**, so a rider's army colours and the horse's hide are set separately.
 - **Faces stay small.** Eyes and brows read at sprite size; ears and mouths showed as red specks and were dropped.
+
+## Sprite Forge 3D: Woodland buildings, tokens, flags and markers (Dec 2026)
+- **Pieces are drawn at double detail and say so.** At the map's 8 map units an art pixel a building is only 20 pixels across, too small for an emblem or a timber frame to read; at 4 units an art pixel (`px: 4` in `dims`) the game places them at the same size with twice the detail.
+- **Ownership is a flag, not a colour.** Buildings are coloured for what they are so they sit with the scenery; a separate waving flag carries the faction's emblem, and the game pins it at the piece's `flag` spot. Flags have a true left and right because a mirrored emblem reads wrong.
+- **Snow is computed, not drawn.** Every voxel with open sky above it turns to snow, so every piece gets a winter twin for free and stays in step with its summer self.
+- **One facing, mirrored by the game.** Buildings and markers do not walk or turn, so one south-east view (the model turned 45 degrees) is enough.
+- **Flags are lit strip by strip, not smoothly.** Smooth normals across the six cloth strips made a stripe at every join; flat light per strip shows the wave as bands instead.
+- **The insurgency token is two units, not a piece.** An elf and a militiaman on the man-at-arms body fight far better than figures built from a few shapes, so the module puts their frames together.
+

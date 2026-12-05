@@ -1,0 +1,118 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-mah-forge-snow",
+ "name": "Dwarven forge (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A squat stone forge built into the rock face, its arched door glowing with the fire inside, bellows working beside it and smoke climbing out of a chimney cut through the rock. Under snow.",
+ "parts": {
+  "build": "mah-forge"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#5e5c5a",
+  "clothA": "#56616c",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#b0783a",
+  "coat": "#7a756c",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "spots": {
+  "flag": [
+   -3,
+   6,
+   17
+  ],
+  "smoke": [
+   0.5,
+   3.5,
+   22
+  ],
+  "glow": [
+   -2,
+   -4,
+   2
+  ]
+ },
+ "joints": {
+  "sway": [
+   -12,
+   -6,
+   1.8
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       -8,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       6,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "smoke:0",
+     "fire:0"
+    ],
+    "1": [
+     "smoke:1",
+     "fire:1"
+    ],
+    "2": [
+     "smoke:2",
+     "fire:2"
+    ],
+    "3": [
+     "smoke:0",
+     "fire:0"
+    ],
+    "4": [
+     "smoke:1",
+     "fire:1"
+    ],
+    "5": [
+     "smoke:2",
+     "fire:2"
+    ],
+    "6": [
+     "smoke:0",
+     "fire:0"
+    ],
+    "7": [
+     "smoke:1",
+     "fire:1"
+    ]
+   }
+  }
+ }
+}

@@ -154,10 +154,10 @@ test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work a
   await press(page.getByRole('button', { name: 'Copy', exact: true }));
   await page.locator('dialog input').fill('Trench raider');
   await press(page.locator('dialog').getByRole('button', { name: 'OK' }));
-  await expect(page.locator('.ws-units .unit')).toHaveCount(59);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(157);
   await page.waitForTimeout(500);
   await page.reload();
-  await expect(page.locator('.ws-units .unit')).toHaveCount(59);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(157);
   await expect(page.locator('.ws-title')).toHaveText('Trench raider');
   await big(page.locator('.ws-right button:visible'));
   await page.screenshot({ path: `test-results/forge-voxel-workshop-${info.project.name}.png` });
@@ -189,5 +189,21 @@ test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work a
   await press(page.getByRole('button', { name: 'Start a new part in this slot' }));
   await expect(page.locator('.ws-facts')).toContainText('Edited parts');
   await page.screenshot({ path: `test-results/forge-voxel-workshop-new-${info.project.name}.png` });
+  expect(errors).toEqual([]);
+});
+
+test('Sprite Forge 3D workshop: a Woodland piece opens seen from one side and lays snow on its tops; a flag opens too', async ({ page }, info) => {
+  const errors = watch(page);
+  const press = (loc) => (info.project.use.hasTouch ? loc.tap() : loc.click());
+  await page.goto('/forge/voxel/index.html');
+  await expect(page.locator('.ws-units .unit').first()).toBeVisible();
+  await press(page.locator('.ws-units').getByRole('button', { name: 'Tunnel to the Deep Halls', exact: true }));
+  await expect(page.locator('.ws-ring canvas')).toHaveCount(1);
+  await expect(page.getByLabel('Snow on every top')).not.toBeChecked();
+  await press(page.getByLabel('Snow on every top'));
+  await expect(page.getByLabel('Snow on every top')).toBeChecked();
+  await press(page.locator('.ws-units').getByRole('button', { name: 'Skellige flag (left)', exact: true }));
+  await expect(page.locator('.ws-ring canvas')).toHaveCount(1);
+  await page.screenshot({ path: `test-results/forge-voxel-workshop-piece-${info.project.name}.png` });
   expect(errors).toEqual([]);
 });

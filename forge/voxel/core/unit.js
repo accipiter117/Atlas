@@ -20,10 +20,12 @@ export const SHEET_FORMAT = 'sprite-forge-voxel-sheet/2';
 export const SHEET_FORMAT_3 = 'sprite-forge-voxel-sheet/3';
 
 // Effect colours for packs that lack them (the medieval armies have no smoke or orange).
-const EFFECT_COLOURS = { K: '#2a2018', s: 'rgba(20,14,8,0.28)', W: '#f4f6f8', y: '#ffe680', O: '#ff8a2a', S: 'rgba(196,194,184,0.8)', w: 'rgba(255,255,255,0.7)', x: '#bfe6f2', X: '#5aa7c8', e: '#ff3b30' };
+const EFFECT_COLOURS = { K: '#2a2018', s: 'rgba(20,14,8,0.28)', W: '#f4f6f8', y: '#ffe680', O: '#ff8a2a', S: 'rgba(196,194,184,0.8)', w: 'rgba(255,255,255,0.7)', x: '#bfe6f2', X: '#5aa7c8', e: '#ff3b30', D: 'rgba(150,134,112,0.85)' };
 /** The six palette roles and their letters, dark to light (every voxel template uses these). */
-export const ROLE_LETTERS = { skin: '01234', clothA: '56789', clothB: '#$%&*', metal: '+=?@^', leather: '~abcd', accent: 'efghi', coat: 'jklmn' };
+export const ROLE_LETTERS = { skin: '01234', clothA: '56789', clothB: '#$%&*', metal: '+=?@^', leather: '~abcd', accent: 'efghi', coat: 'jklmn', snow: 'PQRTU' };
 // coat: a mount's hide (a rider's horse), so it need not share the rider's skin.
+// snow: lying on a piece's tops in its winter version (model.snow), white with a cold shadow.
+const SNOW = ['#7f8fa6', '#a9b8cb', '#d3dde8', '#eaf0f6', '#fbfdff'];
 /** A unit's own colours (monsters, beasts, boats): { role: '#base' } for any of the six roles, each made into a ramp. */
 function ownColours(colours, pack) {
   const roles = { ...(pack.roles || {}) }; const palette = { ...(pack.palette || {}) };
@@ -39,10 +41,13 @@ function ownColours(colours, pack) {
 export const SIZES = { small: 0.75, standard: 1, large: 1.5 };
 const grow = (f, k) => (k === 1 ? f : { w: Math.ceil(f.w * k), h: Math.ceil(f.h * k), ox: Math.round(f.ox * k), oy: Math.round(f.oy * k) });
 
+const onlyAnims = (t, list) => (list ? Object.fromEntries(list.map((a) => [a, t[a]])) : t);
+const shadowOf = (sh, k, stretch) => (sh === false ? false : { rx: (sh?.rx || 8) * k * (stretch ? stretch[0] : 1), ry: (sh?.ry || 3) * k * (stretch ? stretch[1] : 1) });
 export function prepare(model, template, pack, library = null) {
   if (model.template !== template.id) throw new Error(`${model.id} needs the ${model.template} template`);
   const { parts, anchors } = resolve(model, library);
   if (model.colours) pack = ownColours(model.colours, pack);
+  if (model.snow) pack = ownColours({ snow: (model.colours && model.colours.snow) || SNOW }, pack);
   // The look: 'classic' (cube-lit voxels with an ink outline) or 'rendered' (finer voxels, smooth
   // shading, darker creases and edges in each colour's own darker step, like pre-rendered RTS sprites).
   const style = styleOf(model.style || template.style);
@@ -54,24 +59,27 @@ export function prepare(model, template, pack, library = null) {
   const frames = Object.fromEntries(Object.entries({ ...(template.frames || {}), ...(model.frames || {}) }).map(([a, f]) => [a, grow(f, kf)]));
   return {
     id: model.id, name: model.name, model, template,
-    compiled: compiledOf(parts, style),
+    compiled: compiledOf(parts, style, !!model.snow),
     edgeStyle: style.edges,
     castShadow: !!style.cast,
     team: model.team || null,
     anchors: { ...(template.anchors || {}), ...anchors, ...(model.anchors || {}) },
-    skeleton: template.skeleton,
+    skeleton: model.joints ? { ...template.skeleton, bones: template.skeleton.bones.map((b) => (model.joints[b.id] ? { ...b, joint: model.joints[b.id] } : b)) } : template.skeleton,
+    yaw: model.yaw ?? template.yaw ?? 0,
     ramps: rampsOf(pack.roles),
     palette: { ...EFFECT_COLOURS, ...pack.palette },
     frame,
     frames,
     scale: (model.scale || template.scale || 1) * k,
-    shadow: template.shadow === false ? false : { rx: (template.shadow?.rx || 8) * k * (stretch ? stretch[0] : 1), ry: (template.shadow?.ry || 3) * k * (stretch ? stretch[1] : 1) },
+    shadow: shadowOf(model.shadow ?? template.shadow, k, stretch),
+    pitch: model.pitch ?? template.pitch,
     water: !!(model.water ?? template.water),
     sink: !!template.sink,
     stretch,
     aura: model.aura || template.aura || [],
     directions: model.directions || template.directions || DIRECTIONS,
-    timelines: { ...template.timelines, ...(model.timelines || {}) },
+    // model.anims: only these animations (an effect that is just a build, say), else every one.
+    timelines: onlyAnims({ ...template.timelines, ...(model.timelines || {}) }, model.anims),
     speeds: { ...(template.speeds || {}), ...(model.speeds || {}) },
     credits: { licence: model.licence, credits: model.credits },
   };
@@ -89,11 +97,49 @@ export function sideView(u) {
 // Compiling is the slow part of the rendered look (smooth normals), and posing never changes it,
 // so the same parts in the same style compile once.
 const compiledCache = new Map();
-function compiledOf(parts, style) {
-  const key = JSON.stringify([parts, style]);
+function compiledOf(parts, style, snow = false) {
+  const key = JSON.stringify([parts, style, snow]);
   let c = compiledCache.get(key);
-  if (!c) { if (compiledCache.size > 40) compiledCache.delete(compiledCache.keys().next().value); c = compile({ parts }, style); compiledCache.set(key, c); }
+  if (!c) { if (compiledCache.size > 40) compiledCache.delete(compiledCache.keys().next().value); c = compile({ parts }, style); if (snow) c = snowed(c); compiledCache.set(key, c); }
   return c;
+}
+// Lights, glass, flames and water never take snow.
+const NO_SNOW = new Set(['x', 'X', 'y', 'O', 'W', 'w', 'e', 'S', 's', 'D', 'K']);
+/**
+ * The winter version of compiled parts: every voxel with open sky above it on its own bone (a
+ * roof, a log pile's top, a wall's coping) turns to snow, and so does the one under it on wide
+ * flat tops, so snow lies a little thick. Walls and undersides keep their colours.
+ */
+function snowed(c) {
+  const at = new Set(c.voxels.map((v) => `${v.bone}|${v.x},${v.y},${v.z}`));
+  const has = (v, dz) => at.has(`${v.bone}|${v.x},${v.y},${v.z + dz}`);
+  const voxels = c.voxels.map((v) => {
+    if (NO_SNOW.has(v.c)) return v;
+    const top = !has(v, 1); const under = !top && !has(v, 2) && has(v, -1);
+    return top || (under && (c.detail || 1) > 1) ? { ...v, c: 'R' } : v;
+  });
+  return { ...c, voxels };
+}
+/**
+ * Spots a game animates on a piece (where its flag is pinned, its chimney smokes, its forge
+ * glows), from model.spots { name: [x, y, z] in model space }: [x, y] in art pixels from the
+ * piece's foot (bottom middle), y negative going up, seen the way the piece is drawn facing right.
+ */
+export function spotsOf(u) {
+  const spots = u.model.spots || {}; const n = u.directions; const d = n === 1 ? 0 : 1;
+  const SIN = Math.sin(((u.pitch || 30) * Math.PI) / 180); const COS = Math.cos(((u.pitch || 30) * Math.PI) / 180);
+  const T = rotZ(-d * (360 / n) - (u.yaw || 0));
+  return Object.fromEntries(Object.entries(spots).map(([name, list]) => {
+    const one = (p) => { const P = apply(T, p); return [Math.round(P[0] * u.scale) || 0, Math.round(-(P[2] * COS + P[1] * SIN) * u.scale) || 0]; };
+    return [name, Array.isArray(list[0]) ? list.map(one) : one(list)];
+  }));
+}
+/**
+ * A piece seen only from the south east (buildings, tokens, markers): one facing, the model
+ * turned 45 degrees, so a game shows it facing right and mirrors it for facing left.
+ */
+export function pieceView(u) {
+  return { ...u, directions: 1, yaw: 45 };
 }
 
 /**
@@ -125,7 +171,7 @@ export const frameOf = (u, anim) => u.frames[anim] || u.frame;
 export function renderOne(u, anim, dir, i, timeline = u.timelines[anim]) {
   const poses = posesOf(u, anim, timeline);
   const n = Math.min(i, poses.length - 1);
-  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink });
+  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw });
 }
 /**
  * An animation's poses, with secondary motion added: bones the template lists in `follow` (a
@@ -170,7 +216,7 @@ export function renderUnit(u, { dirs = u.directions, anims = Object.keys(u.timel
   const out = {};
   for (const a of anims) {
     const poses = posesOf(u, a);
-    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink })));
+    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw })));
   }
   return out;
 }

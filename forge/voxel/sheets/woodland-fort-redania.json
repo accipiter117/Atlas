@@ -1,0 +1,37 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "woodland-fort-redania",
+  "name": "Redanian bastion",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 4,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 88,
+        "h": 112
+      },
+      "origin": {
+        "x": 44,
+        "y": 86
+      },
+      "cols": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 88,
+    "h": 112
+  },
+  "image": "woodland-fort-redania.png"
+}

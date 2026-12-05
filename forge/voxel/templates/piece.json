@@ -1,0 +1,160 @@
+{
+ "format": "sprite-forge-voxel-template/1",
+ "id": "piece",
+ "title": "Piece (building, token, marker)",
+ "text": "A piece that stands on a map: a faction's building, a token, a ruin or a marker. Seen only from the south east (a game mirrors it for facing left), in the rendered look. Most of it sits on the base bone; spin, arm, sway, drop and fig bones turn or move the parts that live (a mill wheel, a crane, a hanging sign, a falling tree, two figures), each piece setting their joints. Anything below the ground is hidden, so a part can rise out of it. Snow versions lay snow on every top.",
+ "frame": {
+  "w": 80,
+  "h": 104,
+  "ox": 40,
+  "oy": 82
+ },
+ "scale": 1.3,
+ "directions": 1,
+ "yaw": 45,
+ "style": "rendered",
+ "sink": true,
+ "shadow": false,
+ "anchors": {
+  "muzzle": {
+   "bone": "base",
+   "at": [
+    0,
+    0,
+    20
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ]
+  },
+  "flame": {
+   "bone": "base",
+   "at": [
+    0,
+    0,
+    10
+   ]
+  },
+  "dust": {
+   "bone": "base",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "speeds": {
+  "idle": 150
+ },
+ "skeleton": {
+  "bones": [
+   {
+    "id": "base",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "spin",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "spin2",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "arm",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "sway",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "sway2",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "drop",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "fig",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "fig2",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "ring",
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ }
+}

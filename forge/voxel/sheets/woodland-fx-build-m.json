@@ -1,0 +1,31 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "woodland-fx-build-m",
+  "name": "Build (building size)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "build": {
+      "ms": 120,
+      "length": 12,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 80,
+        "h": 104
+      },
+      "origin": {
+        "x": 40,
+        "y": 82
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 960,
+    "h": 104
+  },
+  "image": "woodland-fx-build-m.png"
+}

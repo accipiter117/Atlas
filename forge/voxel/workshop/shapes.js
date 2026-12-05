@@ -12,7 +12,7 @@ import { h, confirmBox } from '../../ui/dom.js';
 const KINDS = { box: 'Box', ell: 'Rounded', rod: 'Rod', at: 'One voxel', cut: 'Cut-out' };
 const AXES = [['Forward and back', 0, 'Back', 'Forward'], ['Left and right', 1, 'Right', 'Left'], ['Up and down', 2, 'Down', 'Up']];
 const kindOf = (sh) => Object.keys(KINDS).find((k) => sh[k]);
-const ROLE_ORDER = ['clothA', 'clothB', 'metal', 'leather', 'skin', 'accent', 'coat'];
+const ROLE_ORDER = ['clothA', 'clothB', 'metal', 'leather', 'skin', 'accent', 'coat', 'snow'];
 
 /** The part in the open slot, and its shapes in a flat list. */
 function current(m = model()) {

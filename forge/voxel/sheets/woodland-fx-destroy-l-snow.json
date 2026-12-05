@@ -1,0 +1,31 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "woodland-fx-destroy-l-snow",
+  "name": "Destroy (palace size) (snow)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "destroy": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 120,
+        "h": 156
+      },
+      "origin": {
+        "x": 60,
+        "y": 123
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 1200,
+    "h": 156
+  },
+  "image": "woodland-fx-destroy-l-snow.png"
+}

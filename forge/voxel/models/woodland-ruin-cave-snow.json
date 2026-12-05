@@ -1,0 +1,54 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-ruin-cave-snow",
+ "name": "Cave mouth (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A dark cave mouth opening in a hump of rock, ferns at its lip, bones scattered at the entrance. Under snow.",
+ "parts": {
+  "build": "ruin-cave"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#d8d0c0",
+  "clothA": "#4e7a32",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#7a756c",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 72,
+  "h": 88,
+  "ox": 36,
+  "oy": 68
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 4,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ }
+}

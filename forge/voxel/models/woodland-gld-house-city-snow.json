@@ -1,0 +1,114 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-gld-house-city-snow",
+ "name": "Guild counting-house (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A grand stone counting-house three storeys high under a slate roof with a dormer, a crane beam over its warehouse doors lifting a crate, goods stacked outside. Under snow.",
+ "parts": {
+  "build": "gld-house-city"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#b8a684",
+  "clothA": "#56616c",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#9a3a8a",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "spots": {
+  "flag": [
+   -3,
+   2,
+   29
+  ]
+ },
+ "joints": {
+  "drop": [
+   10.5,
+   1,
+   14
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle: a crate swings up on the hoist",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       4,
+       0,
+       0,
+       0,
+       0,
+       3
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       6
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       -4,
+       0,
+       0,
+       0,
+       0,
+       3
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

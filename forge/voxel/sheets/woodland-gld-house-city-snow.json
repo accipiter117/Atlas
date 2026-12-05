@@ -1,0 +1,31 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "woodland-gld-house-city-snow",
+  "name": "Guild counting-house (snow)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 80,
+        "h": 104
+      },
+      "origin": {
+        "x": 40,
+        "y": 82
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 640,
+    "h": 104
+  },
+  "image": "woodland-gld-house-city-snow.png"
+}

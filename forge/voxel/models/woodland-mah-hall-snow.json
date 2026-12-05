@@ -1,0 +1,99 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-mah-hall-snow",
+ "name": "Dwarven trading hall (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A sturdy dwarven hall of thick dressed stone under a low stone-slab roof, a carved bronze door, crates and ingots of gold and iron stacked out front. Under snow.",
+ "parts": {
+  "build": "mah-hall"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#5e5c5a",
+  "clothA": "#4a4e52",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#b0783a",
+  "coat": "#4e7a32",
+  "skin": "#7a756c"
+ },
+ "style": "rendered",
+ "spots": {
+  "flag": [
+   -3,
+   2.5,
+   20
+  ],
+  "smoke": [
+   -9,
+   8,
+   21
+  ],
+  "glow": [
+   -13,
+   -7,
+   3
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ],
+   "fx": {
+    "0": [
+     "smoke:0",
+     "fire:0"
+    ],
+    "1": [
+     "smoke:1",
+     "fire:1"
+    ],
+    "2": [
+     "smoke:2",
+     "fire:2"
+    ],
+    "3": [
+     "smoke:0",
+     "fire:0"
+    ],
+    "4": [
+     "smoke:1",
+     "fire:1"
+    ],
+    "5": [
+     "smoke:2",
+     "fire:2"
+    ],
+    "6": [
+     "smoke:0",
+     "fire:0"
+    ],
+    "7": [
+     "smoke:1",
+     "fire:1"
+    ]
+   }
+  }
+ }
+}

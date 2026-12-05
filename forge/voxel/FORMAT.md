@@ -59,8 +59,9 @@ Letters follow the Forge's palette roles, each a ramp from dark to light:
 | leather | `~ a b c d` | boots, belts, packs, rifle stocks |
 | accent | `e f g h i` | buttons, badges, trim |
 | coat | `j k l m n` | a horse's hide (cavalry), set per unit in `colours.coat` |
+| snow | `P Q R T U` | snow lying on a piece's tops (laid on by `snow: true`, white with a cold shadow) |
 
-The renderer lights every face from the top left by stepping up or down its colour's ramp (in the rendered look, strongly lit faces climb two steps and deep creases drop one, so all five shades are used), so a part drawn once wears any army's colours: the same greatcoat is horizon blue in `ww1-france` and field grey in `ww1-germany`. Letters outside the ramps keep their colour: `K` is the outline ink, and `W`, `y`, `O` and `S` are the effect colours.
+The renderer lights every face from the top left by stepping up or down its colour's ramp (in the rendered look, strongly lit faces climb two steps and deep creases drop one, so all five shades are used), so a part drawn once wears any army's colours: the same greatcoat is horizon blue in `ww1-france` and field grey in `ww1-germany`. Letters outside the ramps keep their colour: `K` is the outline ink, and `W`, `y`, `O`, `S` and `D` (dust) are the effect colours.
 
 ## Templates
 
@@ -100,7 +101,8 @@ A timeline is a few key poses. The Forge fills in the frames between them.
 - A pose turns bones by `[about x, about y, about z]` degrees, optionally followed by a shift `[dx, dy, dz]`, and may move the whole body with `"root": [dx, dy, dz]`.
 - `at` gives the frame each key lands on; without it keys are spread evenly. `eased: false` gives even motion (a walk) instead of easing into each key.
 - `loop: false` plays once; a game holds the last frame (a body stays down).
-- `fx` adds effects to single frames: `flash` and `smoke:0` to `smoke:2` at the muzzle, `dust:0` and `dust:1` on the ground under the `dust` anchor, `hit`, which lights the whole figure for one frame (a hit with no blood), `fire:0` to `fire:2` and `frost:0` to `frost:2` at the `flame` or `frost` anchor (a cast spell, a torch), and on water `wave:0` to `wave:3` (ripples spreading round the `ripple` anchor) and `splash:0` to `splash:2` (spray thrown up at the `splash` anchor).
+- `fx` adds effects to single frames: `flash` and `smoke:0` to `smoke:2` at the muzzle, `dust:0` and `dust:1` on the ground under the `dust` anchor, `hit`, which lights the whole figure for one frame (a hit with no blood), `fire:0` to `fire:2` and `frost:0` to `frost:2` at the `flame` or `frost` anchor (a cast spell, a torch), and on water `wave:0` to `wave:3` (ripples spreading round the `ripple` anchor) and `splash:0` to `splash:2` (spray thrown up at the `splash` anchor). `cloud:0` to `cloud:6` is a billowing cloud of dust and smoke on the ground that grows with the number (a building falling), sized with the unit.
+- Any effect can be sent to another anchor with `@`: `smoke@chimney2:1`, `fire@brazier:0`, `cloud@a3:4`. A piece with two chimneys or three fire bowls names an anchor for each.
 
 The trench soldier has idle, walk, shoot, hurt and death.
 
@@ -117,6 +119,8 @@ The trench soldier has idle, walk, shoot, hurt and death.
 | `serpent` | a sea serpent | ten body segments `s0` to `s9` and a head | idle, walk, attack, hurt, death, rise, dive |
 | `vehicle` | tanks and lorries | `hull`, `treads` (the track links or wheel spokes, stepped back and forth while driving), `turret`, `gun` | idle (turret scanning), walk (driving, dust), shoot (recoil, flash, smoke), hurt, death (turret thrown, the wreck burns) |
 | `building` | houses, farms, bunkers | `base` (walls), `roof`, `flag`, `rubble` (below ground until it falls), `build` (no parts: how far it is built) | idle (chimney smoke), walk is **Build** (course by course), attack is **Burning**, hurt, death (collapses into rubble) |
+| `piece` | Woodland buildings, forts, tokens, markers and build effects | `base` (most of it), and `spin`, `spin2`, `arm`, `sway`, `sway2`, `drop`, `fig`, `fig2` and `ring` for the parts that live (a winch wheel, a crane jib, a hanging sign, a felled tree, scaffolding faces), each piece setting their joints | idle only (or `build`, `destroy` for the effects) |
+| `flag` | a faction flag on a short pole | `pole` and six cloth strips `c0` (by the pole) to `c5` (the flying end), each turning a little more than the last so a wave runs along it | idle (waving) |
 | `cavalry` | a rider on a horse (mounted witchers, knights, officers) | the horse (`hHips`, `hChest`, `hNeck`, `hHead`, `hTail`, two-part legs `legFL`/`legFL2` and so on) with a man-at-arms seated on `hChest` | idle, walk (a trot), attack (a cut from the saddle), hurt, death (horse and rider fall) |
 | `boat` | barges and longships | `hull`, `mast`, `sail`, `oarsL`, `oarsR` | idle (riding the swell), walk (rowing), attack (a surge), hurt, death (sinks) |
 
@@ -176,6 +180,15 @@ A unit may also give:
 - `layers: true`: on a template with a `split` (the vehicle's turret), also write the base and the layer as sheets of their own, so a game can turn the turret separately (`split` in the index gives their names and the turret's pivot for each facing; the loader's `u.layers.draw(ctx, anim, hullDir, turretDir, i, x, y, scale)` does the rest);
 - `colours`: its own palette, `{ role: "#base" }` for any of the six roles (or five colours, dark to light), so a monster, a beast or a boat needs no army pack of its own. Picking an army's colours in the workshop replaces them.
 
+Pieces (the `piece` and `flag` templates, and anything else) may also give:
+
+- `snow: true`: the winter version. Every voxel with open sky above it on its own bone (a roof, a log pile, a wall's coping) turns to snow, a little thick on wide tops; walls, undersides, glass, flames and water keep their colours;
+- `spots`: `{ name: [x, y, z] }` in model space (or a list of points), the places a game animates or pins things to: `flag`, `smoke`, `glow`. `spotsOf(u)` in `core/unit.js` turns them into `[x, y]` art pixels from the foot, y negative going up, seen facing right;
+- `joints`: `{ bone: [x, y, z] }`, joints of its own for the template's bones (a winch wheel turns about its axle wherever the piece puts it);
+- `yaw`: a set turn in degrees (the `piece` template turns every piece 45 degrees and has one facing, so it is seen from the south east);
+- `anims`: only these animations (`["build"]` for an effect that is nothing but a build);
+- `shadow` and `pitch`: its own ground shadow (`false` for none) and camera angle (the `flag` template looks from 12 degrees, nearly side on, so the emblem reads).
+
 `pack` is any Forge army pack in `forge/presets/packs/` that has the six palette roles. Packs without smoke or orange (the medieval armies) get the standard effect colours.
 
 ## Sheets
@@ -220,6 +233,8 @@ For games that use the 2D Forge's sprite modules (the Woodland format: `idleHref
 - **Isometric**: facing right is the south-east view, with all 8 facings.
 - **Side view** (`sideView(u)` in `core/unit.js`): the camera drops from 30 degrees to 12, one facing, facing right, for a side-on map. The frames grow 15 percent taller at the top.
 
-Soldiers report the Woodland body box (24 by 32 at the small size); creatures and boats report what their first idle frame covers.
+- **Pieces** (`gameModule(title, entries, { pieces: true, px: 4 })`): one facing, the south-east view, mirrored by the game for facing left. `px` is the map units an art pixel covers (8 for units like the Woodland sprites; 4 for pieces drawn at double detail). `moduleEntry(key, u, frames, index, png, { map: spotsOf(u) })` puts a piece's spots in `unitInfo(id).map`.
+
+Soldiers report the Woodland body box (24 by 32 at the small size); creatures, boats and pieces report what their first idle frame covers (an effect with no idle, the middle frame of its animation).
 
 `directionFor` turns movement on screen back into the ground plane (the isometric ground is squashed 2:1), so a man walking down-right at 2:1 faces south-east.

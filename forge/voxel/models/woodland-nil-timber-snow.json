@@ -1,0 +1,175 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-nil-timber-snow",
+ "name": "Nilfgaardian timber (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "Timber stockpiled for building: a stack of cut logs on bearers, an axe in a stump, and behind it, now and then, a pine is felled and crashes down. Under snow.",
+ "parts": {
+  "build": "nil-timber"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#8e8b84",
+  "clothA": "#6e5640",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#2f5a34",
+  "skin": "#c9a46e"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 64,
+  "h": 84,
+  "ox": 32,
+  "oy": 64
+ },
+ "spots": {
+  "flag": [
+   6,
+   -4,
+   5
+  ]
+ },
+ "joints": {
+  "drop": [
+   -3,
+   7,
+   1.6
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle: logs stacked, and now and then a tree behind is felled",
+   "frames": 16,
+   "loop": true,
+   "at": [
+    0,
+    7,
+    10,
+    12,
+    13,
+    14
+   ],
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       -88,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       -88,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       -88,
+       0,
+       0,
+       0,
+       0,
+       -6
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "drop": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       -16
+      ]
+     }
+    }
+   ],
+   "eased": false,
+   "fx": {
+    "10": [
+     "dust@fall:1"
+    ],
+    "11": [
+     "dust@fall:2"
+    ],
+    "12": [
+     "dust@fall:0"
+    ]
+   }
+  }
+ }
+}

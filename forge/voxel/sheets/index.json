@@ -678,6 +678,1002 @@
       "directions": 8
     },
     {
+      "id": "woodland-bounty",
+      "name": "Bounty notice",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-bounty-snow",
+      "name": "Bounty notice (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-brawl-elf",
+      "name": "Scoia'tael brawler",
+      "template": "man-at-arms",
+      "pack": "witcher-scoiatael",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "woodland-brawl-elf-snow",
+      "name": "Scoia'tael brawler (snow)",
+      "template": "man-at-arms",
+      "pack": "witcher-scoiatael",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "woodland-brawl-soldier",
+      "name": "Militiaman",
+      "template": "man-at-arms",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "woodland-brawl-soldier-snow",
+      "name": "Militiaman (snow)",
+      "template": "man-at-arms",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "woodland-chu-temple",
+      "name": "Temple of the Eternal Fire",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-chu-temple-snow",
+      "name": "Temple of the Eternal Fire (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-church",
+      "name": "Church of the Eternal Fire flag",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-church-left",
+      "name": "Church of the Eternal Fire flag (left)",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-guilds",
+      "name": "Novigrad Guilds flag",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-guilds-left",
+      "name": "Novigrad Guilds flag (left)",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-mahakam",
+      "name": "Mahakam flag",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-mahakam-left",
+      "name": "Mahakam flag (left)",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-nilfgaard",
+      "name": "Nilfgaard flag",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-nilfgaard-left",
+      "name": "Nilfgaard flag (left)",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-redania",
+      "name": "Redania flag",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-redania-left",
+      "name": "Redania flag (left)",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-scoiatael",
+      "name": "Scoia'tael flag",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-scoiatael-left",
+      "name": "Scoia'tael flag (left)",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-skellige",
+      "name": "Skellige flag",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-flag-skellige-left",
+      "name": "Skellige flag (left)",
+      "template": "flag",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-church",
+      "name": "Church chapterhouse",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-church-snow",
+      "name": "Church chapterhouse (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-guilds",
+      "name": "Guild strongroom",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-guilds-snow",
+      "name": "Guild strongroom (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-mahakam",
+      "name": "Dwarven bulwark",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-mahakam-snow",
+      "name": "Dwarven bulwark (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-nilfgaard",
+      "name": "Nilfgaardian stronghold",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-nilfgaard-snow",
+      "name": "Nilfgaardian stronghold (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-redania",
+      "name": "Redanian bastion",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-redania-snow",
+      "name": "Redanian bastion (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-scoiatael",
+      "name": "Scoia'tael hideout fort",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-scoiatael-snow",
+      "name": "Scoia'tael hideout fort (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-skellige",
+      "name": "Skellige hillfort",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fort-skellige-snow",
+      "name": "Skellige hillfort (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-frost",
+      "name": "White Frost",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fx-build-l",
+      "name": "Build (palace size)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "build"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fx-build-l-snow",
+      "name": "Build (palace size) (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "build"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fx-build-m",
+      "name": "Build (building size)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "build"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fx-build-m-snow",
+      "name": "Build (building size) (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "build"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fx-build-s",
+      "name": "Build (token size)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "build"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fx-build-s-snow",
+      "name": "Build (token size) (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "build"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fx-destroy-l",
+      "name": "Destroy (palace size)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "destroy"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fx-destroy-l-snow",
+      "name": "Destroy (palace size) (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "destroy"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fx-destroy-m",
+      "name": "Destroy (building size)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "destroy"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fx-destroy-m-snow",
+      "name": "Destroy (building size) (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "destroy"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fx-destroy-s",
+      "name": "Destroy (token size)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "destroy"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-fx-destroy-s-snow",
+      "name": "Destroy (token size) (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "destroy"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-gld-house-city",
+      "name": "Guild counting-house",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-gld-house-city-snow",
+      "name": "Guild counting-house (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-gld-house-town",
+      "name": "Guild merchant house",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-gld-house-town-snow",
+      "name": "Guild merchant house (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-gld-house-village",
+      "name": "Guild trading post",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-gld-house-village-snow",
+      "name": "Guild trading post (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-mah-forge",
+      "name": "Dwarven forge",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-mah-forge-snow",
+      "name": "Dwarven forge (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-mah-hall",
+      "name": "Dwarven trading hall",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-mah-hall-snow",
+      "name": "Dwarven trading hall (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-mah-shaft",
+      "name": "Tunnel to the Deep Halls",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-mah-shaft-snow",
+      "name": "Tunnel to the Deep Halls (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-nil-barracks",
+      "name": "Nilfgaardian barracks",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-nil-barracks-snow",
+      "name": "Nilfgaardian barracks (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-nil-forge",
+      "name": "Nilfgaardian forge",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-nil-forge-snow",
+      "name": "Nilfgaardian forge (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-nil-lumber-camp",
+      "name": "Nilfgaardian lumber camp",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-nil-lumber-camp-snow",
+      "name": "Nilfgaardian lumber camp (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-nil-palace",
+      "name": "Imperial Palace",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-nil-palace-snow",
+      "name": "Imperial Palace (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-nil-timber",
+      "name": "Nilfgaardian timber",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-nil-timber-snow",
+      "name": "Nilfgaardian timber (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-red-outpost",
+      "name": "Redanian watchtower",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-red-outpost-snow",
+      "name": "Redanian watchtower (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-rift",
+      "name": "Wild Hunt rift",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ruin-castle",
+      "name": "Ruined castle walls",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ruin-castle-snow",
+      "name": "Ruined castle walls (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ruin-cave",
+      "name": "Cave mouth",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ruin-cave-snow",
+      "name": "Cave mouth (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ruin-farm",
+      "name": "Ruined farmhouse",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ruin-farm-snow",
+      "name": "Ruined farmhouse (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ruin-mine",
+      "name": "Collapsed mine",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ruin-mine-snow",
+      "name": "Collapsed mine (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ruin-shrine",
+      "name": "Overgrown elven shrine",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ruin-shrine-snow",
+      "name": "Overgrown elven shrine (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ruin-tower",
+      "name": "Broken watchtower",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ruin-tower-snow",
+      "name": "Broken watchtower (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-sco-camp-city",
+      "name": "Scoia'tael ruin hideout",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-sco-camp-city-snow",
+      "name": "Scoia'tael ruin hideout (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-sco-camp-town",
+      "name": "Scoia'tael hideout",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-sco-camp-town-snow",
+      "name": "Scoia'tael hideout (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-sco-camp-village",
+      "name": "Scoia'tael forest camp",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-sco-camp-village-snow",
+      "name": "Scoia'tael forest camp (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ske-fire",
+      "name": "Raiding fire",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ske-fire-snow",
+      "name": "Raiding fire (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ske-longhall",
+      "name": "Skellige longhall",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ske-longhall-snow",
+      "name": "Skellige longhall (snow)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ske-raiders",
+      "name": "Raider galleys",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "woodland-ske-raiders-snow",
+      "name": "Raider galleys (ice)",
+      "template": "piece",
+      "pack": "ww1-france",
+      "anims": [
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "ww1-france-farmhouse",
       "name": "French farmhouse",
       "template": "building",

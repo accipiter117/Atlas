@@ -1,0 +1,53 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-ruin-mine",
+ "name": "Collapsed mine",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A mine entrance caved in: its timber frame broken, rocks spilling out over the cart rails, an overturned cart beside them.",
+ "parts": {
+  "build": "ruin-mine"
+ },
+ "colours": {
+  "clothB": "#8e8b84",
+  "clothA": "#4e7a32",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#7a756c",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 72,
+  "h": 88,
+  "ox": 36,
+  "oy": 68
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 4,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ }
+}

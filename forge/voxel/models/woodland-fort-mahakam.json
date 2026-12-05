@@ -1,0 +1,106 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-fort-mahakam",
+ "name": "Dwarven bulwark",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A thick wall of dressed stone built into the rock, battlemented, its great bronze doors carved and set deep, fire bowls burning before them.",
+ "parts": {
+  "build": "fort-mahakam"
+ },
+ "colours": {
+  "clothB": "#5e5c5a",
+  "clothA": "#56616c",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#b0783a",
+  "coat": "#7a756c",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 88,
+  "h": 112,
+  "ox": 44,
+  "oy": 86
+ },
+ "spots": {
+  "flag": [
+   0,
+   0,
+   17
+  ],
+  "glow": [
+   [
+    -6,
+    -6,
+    4
+   ],
+   [
+    6,
+    -6,
+    4
+   ]
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ],
+   "fx": {
+    "0": [
+     "fire:0",
+     "fire@flame2:1"
+    ],
+    "1": [
+     "fire:1",
+     "fire@flame2:2"
+    ],
+    "2": [
+     "fire:2",
+     "fire@flame2:0"
+    ],
+    "3": [
+     "fire:0",
+     "fire@flame2:1"
+    ],
+    "4": [
+     "fire:1",
+     "fire@flame2:2"
+    ],
+    "5": [
+     "fire:2",
+     "fire@flame2:0"
+    ],
+    "6": [
+     "fire:0",
+     "fire@flame2:1"
+    ],
+    "7": [
+     "fire:1",
+     "fire@flame2:2"
+    ]
+   }
+  }
+ }
+}

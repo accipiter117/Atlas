@@ -1,0 +1,86 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-sco-camp-city-snow",
+ "name": "Scoia'tael ruin hideout (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A ruined elven arch of weathered stone, broken at one side and grown over with ivy, used as a hideout: a hide awning against it, bows and quivers leaning on it, a bedroll, a low fire. Under snow.",
+ "parts": {
+  "build": "sco-camp-city"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#a49c88",
+  "clothA": "#8a6a4a",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "spots": {
+  "flag": [
+   -0.5,
+   -7,
+   17
+  ],
+  "glow": [
+   1,
+   0,
+   1
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ],
+   "fx": {
+    "0": [
+     "fire:0"
+    ],
+    "1": [
+     "fire:1"
+    ],
+    "2": [
+     "fire:2"
+    ],
+    "3": [
+     "fire:0"
+    ],
+    "4": [
+     "fire:1"
+    ],
+    "5": [
+     "fire:2"
+    ],
+    "6": [
+     "fire:0"
+    ],
+    "7": [
+     "fire:1"
+    ]
+   }
+  }
+ }
+}

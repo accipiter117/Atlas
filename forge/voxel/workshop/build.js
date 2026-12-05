@@ -20,7 +20,7 @@ export function buildPanel() {
   const armies = h('div.factions.ws-armies');
   const armyLock = h('label.check', {}, h('input', { type: 'checkbox', onchange: (e) => { if (e.target.checked) W.locks.add('army'); else W.locks.delete('army'); } }), ' Keep the army when rolling');
   // A unit's own colours: one base colour per role, each made into a five-step ramp (monsters, boats, or a one-off army).
-  const ROLE_NAMES = { skin: 'Skin or hide', clothA: 'Main colour', clothB: 'Second colour', metal: 'Metal, teeth, claws', leather: 'Leather, wood, hair', accent: 'Accent', coat: 'Horse coat' };
+  const ROLE_NAMES = { skin: 'Skin or hide', clothA: 'Main colour', clothB: 'Second colour', metal: 'Metal, teeth, claws', leather: 'Leather, wood, hair', accent: 'Accent', coat: 'Horse coat', snow: 'Snow' };
   const colours = h('div.ws-colours');
   const plain = h('button.small', { onclick: () => edit((m) => { delete m.colours; }) }, 'Use the army\'s colours');
   for (const [role, label] of Object.entries(ROLE_NAMES)) {
@@ -35,6 +35,7 @@ export function buildPanel() {
   const tryTeam = h('input', { type: 'color', value: '#2a6ad0', 'aria-label': 'Try a player colour', oninput: (e) => { W.teamHex = e.target.value; emit('view'); } });
   const tryOff = h('button.small', { onclick: () => { W.teamHex = ''; emit('view'); } }, 'Show its own colour');
   const mirror = h('input', { type: 'checkbox', onchange: (e) => edit((m) => { if (e.target.checked) m.mirror = true; else delete m.mirror; }) });
+  const snow = h('input', { type: 'checkbox', onchange: (e) => edit((m) => { if (e.target.checked) m.snow = true; else delete m.snow; }) });
   const dirs = h('div.seg', {}, [8, 16].map((n) => h('button', { 'data-dirs': n, onclick: () => edit((m) => { if (n === 8) delete m.directions; else m.directions = n; }) }, `${n} directions`)));
   const el = h('section.panel.ws-build', {},
     h('h3', {}, 'Build'),
@@ -53,6 +54,7 @@ export function buildPanel() {
     h('p.hint', {}, 'Small is the height of the side-view Forge soldiers; large draws him half as big again, for games that show units at game size.'),
     h('h4', {}, 'Directions'), dirs,
     h('label.check', {}, mirror, ' Mirror the west half in the sheet'),
+    h('label.check', {}, snow, ' Snow on every top (a winter version)'),
     h('p.hint', {}, 'Stores five facings and lets the game flip them for the other three: sheets about 40 percent smaller. The flipped ones hold weapons in the other hand and are lit from the other side, so it suits creatures, boats and vehicles best.'));
 
   function update() {
@@ -72,7 +74,8 @@ export function buildPanel() {
     if (OPTIONAL.has(W.slot)) options.push([null, { name: 'None' }]);
     for (const [id, p] of options) {
       const c = h('canvas', { width: 112, height: 112 });
-      const trial = { ...m, parts: { ...m.parts, [W.slot]: id } };
+      // Pictures to pick from are drawn in the quick classic look, without snow: the unit itself shows the real look.
+      const trial = { ...m, parts: { ...m.parts, [W.slot]: id }, style: 'classic' }; delete trial.snow;
       const [k, footY] = ZOOM[W.slot] || [2, 104];
       put(c.getContext('2d'), trial, 'idle', 1, 0, k, { footY });
       const on = (m.parts[W.slot] || null) === id;
@@ -97,6 +100,7 @@ export function buildPanel() {
     plain.hidden = !m.colours;
     for (const b of dirs.children) b.classList.toggle('on', Number(b.dataset.dirs) === (m.directions || 8));
     mirror.checked = !!m.mirror;
+    snow.checked = !!m.snow;
     if (document.activeElement !== team) team.value = m.team || '';
     tryTeam.disabled = !m.team; tryOff.hidden = !W.teamHex;
     for (const b of look.children) { const on = b.dataset.look === (m.style || 'classic'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }

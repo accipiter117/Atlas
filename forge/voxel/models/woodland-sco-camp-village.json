@@ -1,0 +1,132 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-sco-camp-village",
+ "name": "Scoia'tael forest camp",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A camp hidden under the trees: lean-tos of branches and hides round a small campfire, a quiver hung on a stake, ferns all round.",
+ "parts": {
+  "build": "sco-camp-village"
+ },
+ "colours": {
+  "clothB": "#8e8b84",
+  "clothA": "#8a6a4a",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "spots": {
+  "flag": [
+   -8,
+   -5,
+   0
+  ],
+  "glow": [
+   0,
+   -7,
+   1
+  ],
+  "smoke": [
+   0,
+   -7,
+   5
+  ]
+ },
+ "joints": {
+  "sway": [
+   -6,
+   6,
+   0
+  ],
+  "sway2": [
+   6,
+   10,
+   0
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       2,
+       1,
+       0
+      ],
+      "sway2": [
+       -1,
+       2,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       -2,
+       -1,
+       0
+      ],
+      "sway2": [
+       1,
+       -2,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "smoke:0",
+     "fire:0"
+    ],
+    "1": [
+     "smoke:1",
+     "fire:1"
+    ],
+    "2": [
+     "smoke:2",
+     "fire:2"
+    ],
+    "3": [
+     "smoke:0",
+     "fire:0"
+    ],
+    "4": [
+     "smoke:1",
+     "fire:1"
+    ],
+    "5": [
+     "smoke:2",
+     "fire:2"
+    ],
+    "6": [
+     "smoke:0",
+     "fire:0"
+    ],
+    "7": [
+     "smoke:1",
+     "fire:1"
+    ]
+   }
+  }
+ }
+}

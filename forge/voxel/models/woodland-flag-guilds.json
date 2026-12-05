@@ -1,0 +1,27 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-flag-guilds",
+ "name": "Novigrad Guilds flag",
+ "template": "flag",
+ "pack": "ww1-france",
+ "text": "The Novigrad Guilds flag: a gold merchant's balance on purple, waving on a short pole (blowing right).",
+ "parts": {
+  "pole": "plain",
+  "cloth": "guilds"
+ },
+ "colours": {
+  "clothA": "#5c2f78",
+  "accent": "#e0b440",
+  "leather": "#6a4a2c",
+  "metal": "#8a8a86"
+ },
+ "style": {
+  "detail": 2,
+  "smooth": false,
+  "ao": false,
+  "edges": "self",
+  "cast": false
+ }
+}

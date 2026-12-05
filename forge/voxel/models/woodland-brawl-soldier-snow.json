@@ -1,0 +1,27 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-brawl-soldier-snow",
+ "name": "Militiaman (snow)",
+ "template": "man-at-arms",
+ "pack": "witcher-redania",
+ "text": "A plain militiaman in a drab gambeson and kettle hat, no faction's colours (for the insurgency token).",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "gambeson",
+  "head": "face-moustache",
+  "headgear": "kettle-hat",
+  "arms": "cloth-arms"
+ },
+ "style": "rendered",
+ "colours": {
+  "clothA": "#7a6e56",
+  "clothB": "#5e574a",
+  "metal": "#8a8c8c",
+  "leather": "#5a4430",
+  "accent": "#8a7a5a"
+ },
+ "snow": true
+}

@@ -1,0 +1,19 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-brawl-elf",
+ "name": "Scoia'tael brawler",
+ "template": "man-at-arms",
+ "pack": "witcher-scoiatael",
+ "text": "An elf in a leather jerkin and headband, fighting with bare fists (for the insurgency token).",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "leather-jerkin",
+  "head": "face-elf",
+  "headgear": "headband",
+  "arms": "leather-arms"
+ },
+ "style": "rendered"
+}

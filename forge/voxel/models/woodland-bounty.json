@@ -1,0 +1,163 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-bounty",
+ "name": "Bounty notice",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A small wooden notice board under a little roof, a lantern hanging from it, several parchments nailed up and stirring in the wind.",
+ "parts": {
+  "build": "bounty"
+ },
+ "colours": {
+  "clothB": "#e0d2a8",
+  "clothA": "#6e5640",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 72,
+  "h": 88,
+  "ox": 36,
+  "oy": 68
+ },
+ "spots": {
+  "glow": [
+   2,
+   6.5,
+   7
+  ]
+ },
+ "joints": {
+  "sway": [
+   0.7,
+   -3,
+   9.5
+  ],
+  "sway2": [
+   0.7,
+   0,
+   9.5
+  ],
+  "fig": [
+   0.7,
+   3,
+   9
+  ],
+  "fig2": [
+   0.7,
+   -1.5,
+   5.5
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       0,
+       -30
+      ],
+      "sway2": [
+       0,
+       0,
+       10
+      ],
+      "fig": [
+       0,
+       0,
+       -15
+      ],
+      "fig2": [
+       0,
+       0,
+       25
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       0,
+       -5
+      ],
+      "sway2": [
+       0,
+       0,
+       -25
+      ],
+      "fig": [
+       0,
+       0,
+       -35
+      ],
+      "fig2": [
+       0,
+       0,
+       5
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       0,
+       0,
+       -20
+      ],
+      "sway2": [
+       0,
+       0,
+       0
+      ],
+      "fig": [
+       0,
+       0,
+       -10
+      ],
+      "fig2": [
+       0,
+       0,
+       15
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [],
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [],
+    "7": []
+   }
+  }
+ }
+}

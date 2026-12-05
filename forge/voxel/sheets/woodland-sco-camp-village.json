@@ -1,0 +1,41 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "woodland-sco-camp-village",
+  "name": "Scoia'tael forest camp",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 80,
+        "h": 104
+      },
+      "origin": {
+        "x": 40,
+        "y": 82
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        1
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 560,
+    "h": 104
+  },
+  "image": "woodland-sco-camp-village.png"
+}

@@ -16,13 +16,17 @@ import { resolve, partList, partsFor, mirrorPart, mirrorShape } from '../../forg
 import { pngInBrowser } from '../../forge/voxel/core/png.js';
 import { readText, commitFiles } from '../../forge/core/github.js';
 import { dirNames, mirrorPlan } from '../../forge/voxel/core/sheet.js';
-import { prepare, renderUnit, renderOne, sheetOf, frameRect, frameOf, directionFor, frameAt, toRGBA } from '../../forge/voxel/core/unit.js';
+import { prepare, renderUnit, renderOne, sheetOf, frameRect, frameOf, directionFor, frameAt, toRGBA, spotsOf } from '../../forge/voxel/core/unit.js';
 import { unitFrom } from '../../forge/voxel/loader.js';
 import { pngOf } from '../../tools/gen/png.mjs';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const json = async (p) => JSON.parse(await readFile(join(repo, p), 'utf8'));
 const MODELS = (await readdir(join(repo, 'forge/voxel/models'))).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
+// Woodland pieces (buildings, tokens, markers, flags, build effects) stand still, seen from one side;
+// the two brawling figures of the insurgency token are ordinary units.
+const isPiece = (id) => id.startsWith('woodland-') && !id.startsWith('woodland-brawl');
+const UNITS = MODELS.filter((id) => !isPiece(id)); const PIECES = MODELS.filter(isPiece);
 const library = await json('forge/voxel/parts/trench-soldier.json');
 const template = await json('forge/voxel/templates/trench-soldier.json');
 const TEMPLATES = (await readdir(join(repo, 'forge/voxel/templates'))).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
@@ -74,9 +78,10 @@ const MOUNTED = new Set(['witcher-witchers-veteran', 'witcher-witchers-young', '
 // Soldiers on the man-at-arms; beasts, flyers, sea creatures and boats on templates of their own.
 const TEMPLATE_OF = { 'light-tank': 'vehicle', farmhouse: 'building', hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat' };
 test('the units: the Over the Top roster and the Witcher campaign armies, monsters and boats, each from its template\'s parts library', async () => {
-  assert.deepEqual(MODELS, [...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
+  assert.deepEqual(UNITS, [...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
+    'woodland-brawl-elf', 'woodland-brawl-elf-snow', 'woodland-brawl-soldier', 'woodland-brawl-soldier-snow',
     'ww1-france-farmhouse', 'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-light-tank', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
-  for (const id of MODELS) {
+  for (const id of UNITS) {
     const m = await json(`forge/voxel/models/${id}.json`);
     assert.equal(m.template, MOUNTED.has(id) ? 'cavalry' : TEMPLATE_OF[id.split('-').slice(2).join('-')] || (id.startsWith('ww1') ? 'trench-soldier' : 'man-at-arms'), id);
     if (id.startsWith('witcher')) assert.equal(m.style, 'rendered', `${id} has the rendered look`);
@@ -141,7 +146,7 @@ test('poses: in-betweens, key timing, shifts, and effects on single frames', asy
   assert.deepEqual(death[9].bones.pelvis, template.timelines.death.keys[4].bones.pelvis);
 });
 
-for (const id of MODELS) {
+for (const id of UNITS) {
   test(`${id}: the same pixels every time, matching the committed sheet`, async () => {
     const { u, frames } = await framesOf(id);
     assert.deepEqual(renderUnit(u, { anims: ['walk'] }).walk, frames.walk);
@@ -531,4 +536,89 @@ test('secondary motion: a cloak and plume swing after the body, and a mount carr
   const cav = libraries.cavalry; const mam = libraries['man-at-arms'];
   for (const slot of mam.slots) assert.deepEqual(Object.keys(cav.parts[slot]), Object.keys(mam.parts[slot]), slot);
   assert.ok(['horse-legs', 'horse-body', 'horse-head', 'horse-tail', 'tack'].every((s) => cav.slots.includes(s)));
+});
+
+// ---- Woodland pieces: buildings, forts, tokens, markers, flags and the build and destroy effects.
+const FACTIONS7 = ['nilfgaard', 'redania', 'scoiatael', 'guilds', 'church', 'mahakam', 'skellige'];
+const WOODLAND = {
+  flags: FACTIONS7.flatMap((f) => [`flag-${f}`, `flag-${f}-left`]),
+  buildings: ['nil-lumber-camp', 'nil-forge', 'nil-barracks', 'nil-palace', 'red-outpost', 'sco-camp-village', 'sco-camp-town', 'sco-camp-city', 'gld-house-village', 'gld-house-town', 'gld-house-city', 'chu-temple', 'mah-forge', 'mah-hall', 'ske-longhall', ...FACTIONS7.map((f) => `fort-${f}`)],
+  tokens: ['nil-timber', 'ske-raiders', 'ske-fire', 'mah-shaft'], // the insurgency token is two units put together when the module is made
+  markers: ['ruin-farm', 'ruin-tower', 'ruin-castle', 'ruin-cave', 'ruin-mine', 'ruin-shrine', 'bounty'],
+  fx: ['build', 'destroy'].flatMap((k) => ['s', 'm', 'l'].map((s) => `fx-${k}-${s}`)),
+};
+test('Woodland pieces: every one the brief asks for, each with a snow twin (the rift, the White Frost and the flags have none)', () => {
+  const want = [...WOODLAND.flags, ...[...WOODLAND.buildings, ...WOODLAND.tokens, ...WOODLAND.markers, ...WOODLAND.fx].flatMap((k) => [k, `${k}-snow`]), 'rift', 'frost'].map((k) => `woodland-${k}`).sort();
+  assert.deepEqual(PIECES, want);
+});
+for (const id of PIECES) {
+  test(`${id}: one facing, inside its frame, matching the committed sheet, with its spots`, async () => {
+    const { u, frames } = await framesOf(id);
+    const key = id.slice('woodland-'.length);
+    const anims = key.startsWith('fx-build') ? ['build'] : key.startsWith('fx-destroy') ? ['destroy'] : ['idle'];
+    assert.deepEqual(Object.keys(frames), anims);
+    for (const [a, dirs] of Object.entries(frames)) {
+      assert.equal(dirs.length, 1, 'seen from one side only; a game mirrors it');
+      dirs[0].forEach((f, i) => assert.equal(f.clipped, 0, `${a} ${i}: nothing past the edge`));
+    }
+    const { rows } = sheetOf(u, frames);
+    assert.ok(sameImage(decodePng(await readFile(join(repo, `forge/voxel/sheets/${id}.png`))), decodePng(pngOf(toRGBA(rows, u.palette)))), 'run node tools/gen/forge-voxel.mjs');
+    const spots = spotsOf(u);
+    const faction = !key.startsWith('flag') && !key.startsWith('fx-') && !key.startsWith('ruin') && !['rift', 'frost', 'bounty', 'bounty-snow'].includes(key);
+    assert.equal(!!spots.flag, faction, faction ? 'a faction piece marks where its flag is pinned' : 'no flag');
+    // Every spot falls inside the frame.
+    const box = frameOf(u, anims[0]);
+    for (const p of Object.values(spots).flatMap((v) => (Array.isArray(v[0]) ? v : [v]))) assert.ok(box.ox + p[0] >= 0 && box.ox + p[0] < box.w && box.oy + p[1] >= 0 && box.oy + p[1] <= box.h, `${JSON.stringify(p)} inside`);
+    // Snow lies on the snow twins (white letters P Q R T U), and never on the plain ones.
+    const snowy = (rows.join('').match(/[PQRTU]/g) || []).length;
+    if (key.endsWith('-snow')) assert.ok(snowy > 40, `${snowy} snow pixels`); else assert.equal(snowy, 0);
+  });
+}
+test('flags: the cloth blows right or left from the pole, the emblem the same way round in both, waving through 8 frames', async () => {
+  for (const f of FACTIONS7) {
+    const right = await framesOf(`woodland-flag-${f}`); const left = await framesOf(`woodland-flag-${f}-left`);
+    const side = (fr, u) => { let l = 0; let r = 0; fr.rows.forEach((row) => [...row].forEach((ch, x) => { if ('56789'.includes(ch)) { if (x > u.frame.ox) r++; else l++; } })); return [l, r]; };
+    const [rl, rr] = side(right.frames.idle[0][0], right.u); const [ll, lr] = side(left.frames.idle[0][0], left.u);
+    assert.ok(rr > rl * 5 && ll > lr * 5, `${f}: blows right, then left`);
+    assert.equal(right.frames.idle[0].length, 8);
+    assert.notDeepEqual(right.frames.idle[0][0].rows, right.frames.idle[0][4].rows, 'it waves');
+    // Both carry the emblem drawn the same way: the parts list the same grid of emblem voxels, column for column.
+    const lib = libraries.flag.parts.cloth; const grid = (p) => p.pieces.flatMap((pc) => pc.shapes).filter((s) => s.c === 'g').map((s) => `${Math.abs(s.at[0])},${s.at[2]}`);
+    const g = (p, side) => grid(p).map((k) => { const [x, z] = k.split(',').map(Number); return `${side > 0 ? x : 14 - x},${z}`; }).sort();
+    assert.deepEqual(g(lib[f], 1), g(lib[`${f}-left`], -1), `${f}: the emblem reads the same way`);
+  }
+});
+test('pieces: spots are measured from the foot, effects can be sent to any anchor, a dust cloud grows, and a model can keep only some animations', async () => {
+  const u = await unit('woodland-nil-forge');
+  // A spot on the ground at the origin is the foot; straight up goes up the screen.
+  const at = (p) => spotsOf({ ...u, model: { ...u.model, spots: { p } } }).p;
+  assert.deepEqual(at([0, 0, 0]), [0, 0]);
+  assert.deepEqual(at([0, 0, 10]), [0, -Math.round(10 * Math.cos(Math.PI / 6) * u.scale)]);
+  assert.equal(u.directions, 1); assert.equal(u.yaw, 45);
+  // smoke@name draws the smoke at that anchor instead of the muzzle.
+  const ramps = rampsOf({ clothA: { letters: '56789' } });
+  const c = compile({ parts: [{ bone: 'b', shapes: [{ box: [-2, -2, 0, 2, 2, 2], c: '7' }] }] });
+  const sk = { bones: [{ id: 'b', joint: [0, 0, 0] }] };
+  const opts = { frame: { w: 60, h: 60, ox: 30, oy: 50 }, shadow: false, anchors: { muzzle: { bone: 'b', at: [0, 0, 2], dir: [0, 0, 1] }, high: { bone: 'b', at: [0, 0, 30], dir: [0, 0, 1] } } };
+  const top = (f) => f.rows.findIndex((r) => r.includes('S'));
+  assert.ok(top(renderFrame(c, sk, ramps, { fx: ['smoke@high:0'] }, opts)) < top(renderFrame(c, sk, ramps, { fx: ['smoke:0'] }, opts)) - 15);
+  const cloud = (k) => (renderFrame(c, sk, ramps, { fx: [`cloud:${k}`] }, { ...opts, anchors: { dust: { bone: 'b', at: [0, 0, 0] } } }).rows.join('').match(/[SD]/g) || []).length;
+  assert.ok(cloud(0) > 0 && cloud(4) > cloud(1) * 3, 'the cloud grows');
+  const fx = await unit('woodland-fx-destroy-m');
+  assert.deepEqual(Object.keys(fx.timelines), ['destroy']);
+  // Joints a piece sets itself replace the template's.
+  const shaft = await unit('woodland-mah-shaft');
+  assert.deepEqual(shaft.skeleton.bones.find((b) => b.id === 'spin').joint, [0, 0, 15]);
+});
+test('pieces become a game module: one facing, 4 map units an art pixel, spots in unitInfo', async () => {
+  const { moduleEntry, gameModule } = await import('../../forge/voxel/core/module.js');
+  const { u, frames } = await framesOf('woodland-nil-forge');
+  const { rows, index } = sheetOf(u, frames);
+  const e = moduleEntry('nil-forge', u, frames, index, pngOf(toRGBA(rows, u.palette)), { map: spotsOf(u) });
+  const text = gameModule('Pieces', [e], { pieces: true, px: 4 });
+  assert.match(text, /const FACING = 0; const DIRS = 1; const PX_ART = 4;/);
+  assert.match(text, /export const PX = PX_ART;/);
+  assert.deepEqual(e.info.flag, spotsOf(u).flag);
+  // Units keep 8 map units an art pixel and all 8 facings.
+  assert.match(gameModule('Units', [e]), /const FACING = 1; const DIRS = 8; const PX_ART = 8;/);
 });

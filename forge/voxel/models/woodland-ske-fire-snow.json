@@ -1,0 +1,153 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-ske-fire-snow",
+ "name": "Raiding fire (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A building ablaze: charred walls and beams, the roof burning through, flames leaping and smoke pouring up. Under snow.",
+ "parts": {
+  "build": "ske-fire"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#5a4e44",
+  "clothA": "#5a4a3a",
+  "leather": "#59402a",
+  "metal": "#6e7174",
+  "accent": "#b8402e",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 64,
+  "h": 84,
+  "ox": 32,
+  "oy": 64
+ },
+ "spots": {
+  "flag": [
+   8,
+   5,
+   0
+  ],
+  "smoke": [
+   -2,
+   0,
+   14
+  ],
+  "glow": [
+   0,
+   0,
+   6
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ],
+   "fx": {
+    "0": [
+     "smoke@s1:0",
+     "smoke@s2:1",
+     "fire@f1:0",
+     "fire@f2:1",
+     "fire@f3:2",
+     "fire@f4:0",
+     "fire@f2:1",
+     "smoke@s1:2"
+    ],
+    "1": [
+     "smoke@s1:1",
+     "smoke@s2:2",
+     "fire@f1:1",
+     "fire@f2:2",
+     "fire@f3:0",
+     "fire@f4:1",
+     "fire@f2:2",
+     "smoke@s1:0"
+    ],
+    "2": [
+     "smoke@s1:2",
+     "smoke@s2:0",
+     "fire@f1:2",
+     "fire@f2:0",
+     "fire@f3:1",
+     "fire@f4:2",
+     "fire@f2:0",
+     "smoke@s1:1"
+    ],
+    "3": [
+     "smoke@s1:0",
+     "smoke@s2:1",
+     "fire@f1:0",
+     "fire@f2:1",
+     "fire@f3:2",
+     "fire@f4:0",
+     "fire@f2:1",
+     "smoke@s1:2"
+    ],
+    "4": [
+     "smoke@s1:1",
+     "smoke@s2:2",
+     "fire@f1:1",
+     "fire@f2:2",
+     "fire@f3:0",
+     "fire@f4:1",
+     "fire@f2:2",
+     "smoke@s1:0"
+    ],
+    "5": [
+     "smoke@s1:2",
+     "smoke@s2:0",
+     "fire@f1:2",
+     "fire@f2:0",
+     "fire@f3:1",
+     "fire@f4:2",
+     "fire@f2:0",
+     "smoke@s1:1"
+    ],
+    "6": [
+     "smoke@s1:0",
+     "smoke@s2:1",
+     "fire@f1:0",
+     "fire@f2:1",
+     "fire@f3:2",
+     "fire@f4:0",
+     "fire@f2:1",
+     "smoke@s1:2"
+    ],
+    "7": [
+     "smoke@s1:1",
+     "smoke@s2:2",
+     "fire@f1:1",
+     "fire@f2:2",
+     "fire@f3:0",
+     "fire@f4:1",
+     "fire@f2:2",
+     "smoke@s1:0"
+    ]
+   }
+  }
+ }
+}

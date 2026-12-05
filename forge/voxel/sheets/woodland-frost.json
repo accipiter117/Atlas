@@ -1,0 +1,31 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "woodland-frost",
+  "name": "White Frost",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 72,
+        "h": 88
+      },
+      "origin": {
+        "x": 36,
+        "y": 68
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 576,
+    "h": 88
+  },
+  "image": "woodland-frost.png"
+}

@@ -58,7 +58,7 @@ function shade(ch, ramps, b, lift = 0, strong = false) {
  * Returns { w, h, rows: [string], clipped }.
  */
 export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
-  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null, water = false, sink = false, pitch = PITCH, edgeStyle = 'ink', castShadow = false } = opts;
+  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null, water = false, sink = false, pitch = PITCH, edgeStyle = 'ink', castShadow = false, yaw = 0 } = opts;
   // The camera: tilted down by pitch degrees (30 for the isometric view), looking along +y.
   const SIN = Math.sin((pitch * Math.PI) / 180); const COS = Math.cos((pitch * Math.PI) / 180);
   const VIEW = [0, -COS, SIN]; // towards the camera
@@ -68,7 +68,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   const W = frame.w * S; const H = frame.h * S;
   const letters = new Array(W * H).fill(null); const depth = new Float32Array(W * H).fill(-Infinity);
   const bones = boneTransforms(skeleton, pose);
-  const heading = rotZ(-dir * (360 / dirs));
+  const heading = rotZ(-dir * (360 / dirs) - yaw); // yaw: a set turn (a piece seen only from the south east)
   const total = {}; for (const [id, m] of Object.entries(bones)) total[id] = mul(heading, m);
   const px = (P) => [(frame.ox + P[0] * scale) * S, (frame.oy - (P[2] * COS + P[1] * SIN) * scale) * S];
   let clipped = 0;
@@ -187,19 +187,31 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
     result[i] = ch;
   };
   for (const e of fx) {
-    const [name, step = '0'] = e.split(':'); const k = Number(step);
+    // name@anchor:k draws the effect at another anchor (a second chimney, a second brazier).
+    const [full, step = '0'] = e.split(':'); const k = Number(step); const [name, at = null] = full.split('@');
+    const own = { smoke: 'muzzle', fire: 'flame', frost: 'frost', dust: 'dust', flash: 'muzzle', cloud: 'dust' };
+    const whereFx = (n, g) => where(at && own[name] === n ? at : n, g);
     if (name === 'flash') {
-      const m = where('muzzle'); if (!m) continue;
+      const m = whereFx('muzzle'); if (!m) continue;
       const f = [m.x + m.d[0] * 1.5, m.y + m.d[1] * 1.5];
       for (const [dx, dy, ch] of FLASH) put(f[0] + dx, f[1] + dy, ch, m.near);
       for (let t = 2; t <= 4; t++) put(f[0] + m.d[0] * t, f[1] + m.d[1] * t, t < 4 ? 'y' : 'O', m.near);
     } else if (name === 'smoke') {
-      const m = where('muzzle'); if (!m) continue;
+      const m = whereFx('muzzle'); if (!m) continue;
       const cx = m.x + m.d[0] * (2 + k); const cy = m.y + m.d[1] * (2 + k) - 1.5 - k * 2; const r = 1.4 + k * 0.6;
       for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r * r) put(x, y, 'S', m.near);
+    } else if (name === 'cloud') {
+      // A billowing cloud of dust and smoke (a building falling), growing and rising with k: pale on
+      // top, dusty underneath, sized with the piece.
+      const m = whereFx('dust'); if (!m) continue;
+      const r = (2.5 + k * 2) * scale; const cx = m.x; const cy = m.y - r * 0.8;
+      for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r * 1.3); x <= cx + r * 1.3; x++) {
+        const e = ((x + 0.5 - cx) / (r * 1.3)) ** 2 + ((y + 0.5 - cy) / r) ** 2; const lump = Math.sin(x * 1.7 + k) + Math.cos(y * 1.3 - k);
+        if (e <= 1 - (lump > 1.2 ? 0.12 : 0)) put(x, y, y > cy + r * 0.25 ? 'D' : 'S', Infinity);
+      }
     } else if (name === 'fire' || name === 'frost') {
       // A small flame (brazier, torch, candle) or a flicker of frost at the 'flame' or 'frost' anchor.
-      const m = where(name === 'fire' ? 'flame' : 'frost') || where('tip'); if (!m) continue;
+      const m = whereFx(name === 'fire' ? 'flame' : 'frost') || where('tip'); if (!m) continue;
       const pts = name === 'fire' ? FIRE[k % FIRE.length] : FROST[k % FROST.length];
       for (const [dx, dy, ch] of pts) put(m.x + dx, m.y + dy, ch, m.near + 2);
     } else if (name === 'wave') {
@@ -215,7 +227,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
       const m = where('splash', true) || { x: frame.ox, y: frame.oy, near: Infinity };
       for (const [dx, dy, ch] of SPLASH[k % SPLASH.length]) put(m.x + dx * scale, m.y + dy * scale, ch, Infinity);
     } else if (name === 'dust') {
-      const m = where('dust', true); if (!m) continue;
+      const m = whereFx('dust', true); if (!m) continue;
       for (const side of [-1, 1]) {
         const cx = m.x + side * (3 + k * 2); const cy = m.y - k; const rx = 1.6 + k * 0.6; const ry = 1 + k * 0.4;
         for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) if (((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1) put(x, y, 'S', Infinity);

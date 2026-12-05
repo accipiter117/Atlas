@@ -1,0 +1,80 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "woodland-fort-scoiatael-snow",
+ "name": "Scoia'tael hideout fort (snow)",
+ "template": "piece",
+ "pack": "ww1-france",
+ "text": "A hidden platform high in a great tree, walled with planks, a ladder up the trunk, and a barricade of sharpened stakes and logs across the approach. Under snow.",
+ "parts": {
+  "build": "fort-scoiatael"
+ },
+ "snow": true,
+ "colours": {
+  "clothB": "#8e8b84",
+  "clothA": "#8a6a4a",
+  "leather": "#7a5434",
+  "metal": "#6e7174",
+  "accent": "#caa040",
+  "coat": "#4e7a32",
+  "skin": "#5e5c5a"
+ },
+ "style": "rendered",
+ "frame": {
+  "w": 88,
+  "h": 112,
+  "ox": 44,
+  "oy": 86
+ },
+ "spots": {
+  "flag": [
+   3,
+   8,
+   18
+  ]
+ },
+ "joints": {
+  "sway": [
+   -2,
+   4,
+   0
+  ]
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle: the tree stirs",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       1,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {
+      "sway": [
+       -1,
+       -1,
+       0
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

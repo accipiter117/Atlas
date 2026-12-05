@@ -350,6 +350,14 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Woodland buildings, tokens, flags and markers (Dec 2026)
+- **Faction buildings and forts for the Witcher campaign**: fifteen buildings (a Nilfgaardian lumber camp, forge, barracks and the Imperial Palace; a Redanian watchtower; three Scoia'tael hideouts; three guild trading houses; the Temple of the Eternal Fire; a dwarven forge and trading hall; a Skellige longhall) and a fort for each of the seven factions, each with life of its own (smoke, glowing hearths, burning braziers, a swinging sign, a bobbing boat, a hoist).
+- **Tokens and markers**: timber with a tree felled now and then, an elf beating up a militiaman, raider galleys circling, a raiding fire, a mine head with its winch turning; six ruins, a Wild Hunt rift, the White Frost and a bounty board.
+- **Faction flags** waving on short poles, each with a simple emblem in two clear colours and a true left and right.
+- **Snow versions of everything**, laid on by a tick: snow on every roof and top.
+- **Build and destroy effects** in three sizes: scaffolding that rises and drops away, and a collapse in a cloud of dust that leaves rubble.
+- **A piece body** seen from one side, with spots (flag, smoke, glow) a game can pin things to, and game modules drawn at double detail.
+
 ## Sprite Forge 3D: secondary motion, richer parts, cavalry and the rendered Witcher roster (Dec 2026)
 - **Five shades per colour, all used**: in the rendered look, lit faces climb two steps up a colour's ramp and creases drop one, so metal glints and cloth folds read.
 - **Richer parts**: faces with eyes and brows, belts and pouches, cloaks and fur cloaks, helmet plumes and horse tack.
