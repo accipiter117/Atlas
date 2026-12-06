@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Iron Legion combat engineer (Dec 2026)
+- **New unit, `ironlegion-engineer`**: a stocky combat engineer at the infantryman's scale. A soft charcoal sidecap folded into a low triangle (no helmet), a compact rubber respirator with two orange-red lenses, a heavy charcoal jacket with a field-grey reinforced chest panel, padded shoulders and forearm guards, knee pads, a heavy belt with four tool pouches, a wrench and pliers, chest straps, a compact demolition pack with a short shovel, a canister and a coil of wire, and the crimson armband with a white disc.
+- **Weapon**: a short, chunky black combat shotgun with a gunmetal receiver, a fat box magazine, a thick barrel over a magazine tube and a pump grip, held across the chest in both hands.
+- **Animations**: idle, walk, shoot (one heavy blast with a big flash and a hard kick, then a pump), hurt, death, run, reload (feeding shells in one by one), prone, crawl, rise, prone fire, grenade throw, knife and giving orders.
+
 ## Sprite Forge 3D: Iron Legion neck lip and sniper's prone elbows (Dec 2026)
 - **Infantryman's helmet**: a small neck guard back on, a short lip a few pixels deep over the neck only, no wider than the neck.
 - **Sniper lying down**: both elbows planted on the ground either side of the rifle, forearms up to the stock and fore-end, in prone fire, go prone, crawl and rise.

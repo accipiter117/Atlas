@@ -2,6 +2,29 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "ironlegion-engineer",
+      "name": "Iron Legion combat engineer",
+      "template": "trench-soldier",
+      "pack": "ww1-germany",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death",
+        "run",
+        "reload",
+        "prone",
+        "crawl",
+        "rise",
+        "proneShoot",
+        "throw",
+        "knife",
+        "order"
+      ],
+      "directions": 8
+    },
+    {
       "id": "ironlegion-heavy",
       "name": "Iron Legion heavy trooper",
       "template": "trench-soldier",

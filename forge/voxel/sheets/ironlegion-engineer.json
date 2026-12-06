@@ -1,0 +1,332 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "ironlegion-engineer",
+  "name": "Iron Legion combat engineer",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 84,
+        "h": 90
+      },
+      "origin": {
+        "x": 42,
+        "y": 78
+      }
+    },
+    "walk": {
+      "ms": 115,
+      "length": 8,
+      "loop": true,
+      "y": 720,
+      "frame": {
+        "w": 84,
+        "h": 90
+      },
+      "origin": {
+        "x": 42,
+        "y": 78
+      }
+    },
+    "shoot": {
+      "ms": 90,
+      "length": 12,
+      "loop": false,
+      "y": 1440,
+      "frame": {
+        "w": 84,
+        "h": 90
+      },
+      "origin": {
+        "x": 42,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        1,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 2160,
+      "frame": {
+        "w": 84,
+        "h": 90
+      },
+      "origin": {
+        "x": 42,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 2880,
+      "frame": {
+        "w": 114,
+        "h": 105
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      }
+    },
+    "run": {
+      "ms": 75,
+      "length": 8,
+      "loop": true,
+      "y": 3720,
+      "frame": {
+        "w": 84,
+        "h": 90
+      },
+      "origin": {
+        "x": 42,
+        "y": 78
+      }
+    },
+    "reload": {
+      "ms": 110,
+      "length": 12,
+      "loop": false,
+      "y": 4440,
+      "frame": {
+        "w": 84,
+        "h": 90
+      },
+      "origin": {
+        "x": 42,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        1,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 5160,
+      "frame": {
+        "w": 144,
+        "h": 108
+      },
+      "origin": {
+        "x": 72,
+        "y": 78
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 6024,
+      "frame": {
+        "w": 144,
+        "h": 108
+      },
+      "origin": {
+        "x": 72,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 6888,
+      "frame": {
+        "w": 144,
+        "h": 108
+      },
+      "origin": {
+        "x": 72,
+        "y": 78
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 5,
+      "loop": false,
+      "y": 7752,
+      "frame": {
+        "w": 144,
+        "h": 108
+      },
+      "origin": {
+        "x": 72,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 8616,
+      "frame": {
+        "w": 84,
+        "h": 90
+      },
+      "origin": {
+        "x": 42,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 9336,
+      "frame": {
+        "w": 84,
+        "h": 90
+      },
+      "origin": {
+        "x": 42,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 10056,
+      "frame": {
+        "w": 84,
+        "h": 90
+      },
+      "origin": {
+        "x": 42,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 1176,
+    "h": 10776
+  },
+  "image": "ironlegion-engineer.png"
+}
