@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Iron Legion heavy back armour and brass, sniper colours (Dec 2026)
+- **Heavy trooper**: a dark-steel cuirass wraps round to cover his back, faulds go all the way round, and plates cover the backs of the thighs and calves, so from behind he reads as armour rather than undersuit. The torso part had dropped out of the build in the last rework, so its power pack, three-lame pauldrons, breastplate details and back ammo cans appear for the first time here. Spent cases are bright gold and fly well out to his right; each of the four has its own hiding place in the receiver (sharing one meant only one was ever drawn).
+- **Sniper**: the smock now dark grey and the trousers light grey; a canteen, an entrenching tool, a satchel and a knife on his belt.
+
 ## Sprite Forge 3D: the Iron Legion sniper and heavy trooper reworked (Dec 2026)
 - **Sniper**: the smock in the Legion's lighter grey over dark legs; a cloth hood, narrow and peaked, flat along the top under a seam ridge, with creases and a back that falls to the shoulders; a thicker, longer rifle with a big slotted muzzle brake; lying down, the rifle runs along the body with the butt in his right shoulder and the bipod on the ground, so it no longer cuts through the floor.
 - **Heavy trooper**: armour and helmet in the infantry's dark steel over a light grey undersuit; the marking painted on the left upper-arm plate as a crimson panel with a white disc; ammo pouches on the thighs, canisters on the shins, ammo cans across the lower back and boxes on both hips; a thicker rifle with an ammo box beneath and a belt of brass rounds hanging from the feed; fire is two seconds of sustained fire with spent brass thrown out to the right, and the belt swings as he fires, walks and runs.
