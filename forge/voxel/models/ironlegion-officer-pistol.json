@@ -8,8 +8,8 @@
  "pack": "ww1-germany",
  "text": "The Iron Legion officer with only a service pistol, holstered on his hip: he stands and marches with his hands clasped behind his back, draws to fire one-handed, and points to give orders.",
  "parts": {
-  "legs": "officer-breeches",
-  "boots": "officer-boots",
+  "legs": "officer-breeches-straight",
+  "boots": "officer-boots-straight",
   "body": "officer-jacket",
   "head": "officer-respirator",
   "headgear": "officer-peaked-helmet",
@@ -4380,5 +4380,17 @@
     }
    ]
   }
- ]
+ ],
+ "joints": {
+  "shinL": [
+   0.8,
+   3,
+   9
+  ],
+  "shinR": [
+   0.8,
+   -2,
+   9
+  ]
+ }
 }

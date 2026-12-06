@@ -8,8 +8,8 @@
  "pack": "ww1-germany",
  "text": "The Iron Legion's marksman: a lean soldier in a loose, hooded charcoal smock, his face lost in shadow but for three glowing orange-red lenses in a triangle, with a long, thin black precision rifle and a crimson armband.",
  "parts": {
-  "legs": "sniper-trousers",
-  "boots": "sniper-boots",
+  "legs": "sniper-trousers-straight",
+  "boots": "sniper-boots-straight",
   "kit": "sniper-skirt",
   "body": "sniper-smock",
   "head": "sniper-face",
@@ -5462,5 +5462,17 @@
     }
    ]
   }
- ]
+ ],
+ "joints": {
+  "shinL": [
+   0.8,
+   3,
+   9
+  ],
+  "shinR": [
+   0.8,
+   -2,
+   9
+  ]
+ }
 }

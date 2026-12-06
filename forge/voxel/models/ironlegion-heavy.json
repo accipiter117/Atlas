@@ -8,8 +8,8 @@
  "pack": "ww1-germany",
  "text": "The Iron Legion's heavy trooper: a soldier encased in a powered exoskeleton under light-steel armour, with a sculpted breastplate, broad pauldrons, a fully enclosed helmet with bright red lenses, powered legs and gauntlets, and the Legion's black bullpup rifle.",
  "parts": {
-  "legs": "heavy-exo-legs",
-  "boots": "heavy-exo-boots",
+  "legs": "heavy-exo-legs-straight",
+  "boots": "heavy-exo-boots-straight",
   "body": "heavy-exo-torso",
   "head": "heavy-helmet",
   "headgear": "heavy-helmet-shell",
@@ -5807,5 +5807,17 @@
     }
    ]
   }
- ]
+ ],
+ "joints": {
+  "shinL": [
+   0.8,
+   3,
+   9
+  ],
+  "shinR": [
+   0.8,
+   -2,
+   9
+  ]
+ }
 }

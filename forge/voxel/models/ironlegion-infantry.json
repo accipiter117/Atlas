@@ -8,8 +8,8 @@
  "pack": "ww1-germany",
  "text": "A disciplined, heavily equipped infantryman of the Iron Legion, an alternate-history army that kept evolving after the Second World War: a flared steel helmet, a full gas mask with red eyepieces and a hose to its filter box, a high-collared charcoal tunic with a reinforced chest, webbing and pouches, a crimson armband with a white disc, and a black bullpup assault rifle.",
  "parts": {
-  "legs": "legion-trousers",
-  "boots": "marching-boots",
+  "legs": "legion-trousers-straight",
+  "boots": "marching-boots-straight",
   "kit": "legion-pack",
   "body": "legion-tunic",
   "head": "gasmask-legion",
@@ -3225,5 +3225,17 @@
     }
    ]
   }
- ]
+ ],
+ "joints": {
+  "shinL": [
+   0.8,
+   3,
+   9
+  ],
+  "shinR": [
+   0.8,
+   -2,
+   9
+  ]
+ }
 }

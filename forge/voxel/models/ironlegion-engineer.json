@@ -8,8 +8,8 @@
  "pack": "ww1-germany",
  "text": "The Iron Legion's combat engineer: a stocky soldier in dark grey dungarees over a light grey top with the sleeves rolled to the elbow, cargo fatigues over his boots, a soft sidecap, goggles and a compact respirator, a tool belt with a wrench and pliers, a big tech pack with a medic satchel, a crimson armband, and a long automatic combat shotgun with a drum magazine.",
  "parts": {
-  "legs": "engineer-fatigues",
-  "boots": "marching-boots",
+  "legs": "engineer-fatigues-straight",
+  "boots": "marching-boots-straight",
   "kit": "engineer-pack",
   "body": "engineer-dungarees",
   "head": "engineer-respirator",
@@ -4747,5 +4747,17 @@
     }
    ]
   }
- ]
+ ],
+ "joints": {
+  "shinL": [
+   0.8,
+   3,
+   9
+  ],
+  "shinR": [
+   0.8,
+   -2,
+   9
+  ]
+ }
 }

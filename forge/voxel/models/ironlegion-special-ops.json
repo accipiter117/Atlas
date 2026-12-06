@@ -8,8 +8,8 @@
  "pack": "ww1-germany",
  "text": "The Iron Legion's special operations trooper: a lean commando in a near-black fitted suit with crisp grey segmented armour, a compact gunmetal helmet with comms ear cups, a boom mic and a projecting optic of four orange-red lenses in one row, a black chest rig with magazine pouches, a knife and a radio, a drop-leg holster, a radio pack with a whip antenna, a crimson-painted arm plate with a white disc, and a long suppressed assault rifle.",
  "parts": {
-  "legs": "specops-legs",
-  "boots": "marching-boots",
+  "legs": "specops-legs-straight",
+  "boots": "marching-boots-straight",
   "kit": "specops-radio",
   "body": "specops-armour",
   "head": "specops-undersuit",
@@ -5815,5 +5815,17 @@
     }
    ]
   }
- ]
+ ],
+ "joints": {
+  "shinL": [
+   0.8,
+   3,
+   9
+  ],
+  "shinR": [
+   0.8,
+   -2,
+   9
+  ]
+ }
 }

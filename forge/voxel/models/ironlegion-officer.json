@@ -8,8 +8,8 @@
  "pack": "ww1-germany",
  "text": "A senior officer of the Iron Legion, his dress uniform grown into armour: a peaked helmet, red-lensed goggles over a compact respirator, a cropped armoured jacket with gold epaulettes, medals and a crimson sash, breeches and tall boots, the faction marking painted on his arm, and the Legion's black bullpup rifle.",
  "parts": {
-  "legs": "officer-breeches",
-  "boots": "officer-boots",
+  "legs": "officer-breeches-straight",
+  "boots": "officer-boots-straight",
   "body": "officer-jacket",
   "head": "officer-respirator",
   "headgear": "officer-peaked-helmet",
@@ -3228,5 +3228,17 @@
     }
    ]
   }
- ]
+ ],
+ "joints": {
+  "shinL": [
+   0.8,
+   3,
+   9
+  ],
+  "shinR": [
+   0.8,
+   -2,
+   9
+  ]
+ }
 }

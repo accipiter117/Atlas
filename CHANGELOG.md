@@ -350,6 +350,9 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the straight stance for the whole Iron Legion (Dec 2026)
+- **Every Iron Legion unit** (infantryman, officer, pistol officer, heavy trooper, sniper, engineer, special ops) now stands like the Directorate infantryman: legs straight down from the hips with a gap up to the pelvis, boots under the knees, the knee joints moved to match. Each unit gets straight-stance copies of its trousers and boots.
+
 ## Sprite Forge 3D: a straighter stance for the Directorate infantryman (Dec 2026)
 - **Directorate infantryman**: legs straight down from the hips instead of splayed in an inverted V, with a clear gap between them up to the pelvis; the boots brought in under the knees and the knee joints moved to match.
 
