@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Commonwealth Federation special operations trooper (Dec 2026)
+- **New unit, `commonwealth-special-ops`**: an SAS-style commando, a touch taller and leaner than the line (body 49 x 67), in a dark olive suit with muted green segmented chest, shoulder, forearm and thigh plates; a high-cut helmet with side rails, ear protection, a battery pack and strobe, and twin night-vision tubes flipped up with subdued green lenses; a black balaclava; a sand chest rig with four magazine pouches, a radio, a tourniquet pouch; a black belt with utility and med pouches; a sand comms pack with two antennas; an ivory star on the left arm.
+- **Weapon**: a suppressed carbine with a sand collapsible stock and handguard, a gunmetal receiver, an angled grip, a long black suppressor, a prism optic and a laser module with green lenses.
+- **Animations**: idle, walk, shoot (a controlled five-round suppressed burst), hurt, death, run, reload, prone, crawl, rise, prone fire, crouch, crouch walk, crouch rise, crouch fire, grenade throw, knife and giving orders. Straight stance; no red or orange optics.
+
 ## Sprite Forge 3D: the Commonwealth Federation senior officer (Dec 2026)
 - **New faction, new unit, `commonwealth-officer`**: a battlefield commander in a tailored khaki service tunic (a structured collar with small navy tabs, brass buttons, four buttoned pockets, a ribbon bar and one medal, navy shoulder boards with brass pips, navy cuffs), a reinforced British-style peaked cap (wide khaki crown, navy band, stiff black peak, brass cord, ivory star badge, comms earpiece and mic), a clear mature face with grey brows and a grey moustache, a dark Sam Browne belt with its cross strap and brass buckle, a leather map case, a compact radio, brown gloves, olive drab trousers into brown boots, and an ivory star on a navy patch on the left arm.
 - **Weapon**: a compact gunmetal service pistol with a composite grip, in a brown holster on the right hip.

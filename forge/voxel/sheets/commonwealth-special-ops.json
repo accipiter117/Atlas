@@ -1,0 +1,416 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "commonwealth-special-ops",
+  "name": "Commonwealth Federation special operations trooper",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      }
+    },
+    "walk": {
+      "ms": 115,
+      "length": 8,
+      "loop": true,
+      "y": 1000,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      }
+    },
+    "shoot": {
+      "ms": 70,
+      "length": 17,
+      "loop": false,
+      "y": 2000,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        4,
+        2,
+        2,
+        1,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 3000,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 4000,
+      "frame": {
+        "w": 150,
+        "h": 119
+      },
+      "origin": {
+        "x": 75,
+        "y": 87
+      }
+    },
+    "run": {
+      "ms": 70,
+      "length": 8,
+      "loop": true,
+      "y": 4952,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      }
+    },
+    "reload": {
+      "ms": 95,
+      "length": 9,
+      "loop": false,
+      "y": 5952,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        4,
+        1,
+        5,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 6952,
+      "frame": {
+        "w": 203,
+        "h": 156
+      },
+      "origin": {
+        "x": 101,
+        "y": 97
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 8200,
+      "frame": {
+        "w": 203,
+        "h": 156
+      },
+      "origin": {
+        "x": 101,
+        "y": 97
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 9448,
+      "frame": {
+        "w": 203,
+        "h": 156
+      },
+      "origin": {
+        "x": 101,
+        "y": 97
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 9,
+      "loop": false,
+      "y": 10696,
+      "frame": {
+        "w": 203,
+        "h": 156
+      },
+      "origin": {
+        "x": 101,
+        "y": 97
+      },
+      "cols": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    "crouch": {
+      "ms": 120,
+      "length": 5,
+      "loop": false,
+      "y": 11944,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      }
+    },
+    "crouchWalk": {
+      "ms": 125,
+      "length": 8,
+      "loop": true,
+      "y": 12944,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "crouchRise": {
+      "ms": 120,
+      "length": 5,
+      "loop": false,
+      "y": 13944,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      }
+    },
+    "crouchShoot": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 14944,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      },
+      "cols": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 15944,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 16944,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 17944,
+      "frame": {
+        "w": 150,
+        "h": 125
+      },
+      "origin": {
+        "x": 75,
+        "y": 103
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 2100,
+    "h": 18944
+  },
+  "image": "commonwealth-special-ops.png"
+}
