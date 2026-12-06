@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Commonwealth Federation senior officer (Dec 2026)
+- **New faction, new unit, `commonwealth-officer`**: a battlefield commander in a tailored khaki service tunic (a structured collar with small navy tabs, brass buttons, four buttoned pockets, a ribbon bar and one medal, navy shoulder boards with brass pips, navy cuffs), a reinforced British-style peaked cap (wide khaki crown, navy band, stiff black peak, brass cord, ivory star badge, comms earpiece and mic), a clear mature face with grey brows and a grey moustache, a dark Sam Browne belt with its cross strap and brass buckle, a leather map case, a compact radio, brown gloves, olive drab trousers into brown boots, and an ivory star on a navy patch on the left arm.
+- **Weapon**: a compact gunmetal service pistol with a composite grip, in a brown holster on the right hip.
+- **Animations**: the pistol officer's rig: idle with hands behind his back, walk, shoot (draws, three shots one-handed, holsters), hurt, death, run, a new pistol reload (magazine out, a fresh one from the belt, the slide racked), prone, crawl, rise, prone fire, order, grenade throw and knife. Straight stance.
+
 ## Sprite Forge 3D: Directorate refinement pass (Dec 2026)
 - **Infantryman**: the khaki shoulder pads made smaller and neater; the olive webbing and pouches a shade lighter so they stand apart from the green tunic and the brown leather. Nothing else changed.
 - **Heavy trooper**: the machine gun made far easier to read. A dark gunmetal body with lit steel edges (no longer the same grey as the shoulder plates), steel fins on the barrel jacket, a longer barrel with a lit top and a banded flash hider, a taller carry handle, a bigger olive ammo box with a red stencil and a chunkier brass belt into the feed; held a little lower and further out from the armour.
