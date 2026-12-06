@@ -350,6 +350,9 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Commonwealth special ops, slimmer lower body (Dec 2026)
+- **`commonwealth-special-ops`**: slimmer thighs, knees, shins and sabatons, side struts tucked in, a narrower waist band with two flush bays in place of four. Upper body, animations and frame sizes unchanged.
+
 ## Sprite Forge 3D: Commonwealth officer and special ops, final refinement (Dec 2026)
 - **`commonwealth-officer`**: the back unit, waist plates, pouches and harness are gone. He now has a tailored waist with navy side panels, a slim navy belt with gold piping and buckle, a short tailored skirt, officer-grade shoulder armour with navy boards, gold piping and rank bars, comms nodes in the collar, a navy command band with gold piping on the helmet, and the pistol holstered on the belt.
 - **`commonwealth-special-ops`**: flush sensor modules on the helmet sides, a central armoured chest plate, shoulders of three overlapping lames with a mechanical link, a larger forearm interface, three articulated shin plates and slim sabatons in place of the big boots, a systems unit moulded into the suit, a clearer rifle (black receiver, gunmetal upper, integrated gunmetal suppressor, twin-lens optic), and a larger ivory star.
