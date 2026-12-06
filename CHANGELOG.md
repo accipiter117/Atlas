@@ -350,6 +350,12 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Iron Legion lenses, masks and the engineer's rack (Dec 2026)
+- **Special ops**: four lenses as big as the infantryman's, side by side on a wide arc round the front of the helmet; the helmet cut back above them; a triangular metal respirator over the mouth with grille slots and a filter nub.
+- **Engineer's head**: pale skin as the base, the sidecap sitting higher on top, goggles on one black band round the head, and an infantry-style gas mask snout with a ribbed hose down to a filter box on the left hip.
+- **Engineer's build**: shoulders sit a little further back, thicker upper arms, wider dungarees with a tummy pocket, and a darker mid grey top for contrast with his skin.
+- **Engineer's rack**: after firing and at the end of the reload he brings the shotgun up and pulls the pump right back with a jolt through the body.
+
 ## Sprite Forge 3D: Iron Legion engineer and special ops reworked (Dec 2026)
 - **Engineer**: pale skin at the back and sides of the head under the sidecap, with short dark hair and the goggle and respirator straps; dark grey dungarees over a light grey top, sleeves rolled to the elbow showing pale forearms; baggy cargo fatigues over the boots with turned-up cuffs; a bigger framed tech pack with a tech box, gauge, canister, tool roll, wire, shovel and antenna, and a medic satchel.
 - **Engineer's weapon**: a long automatic combat shotgun with a boxy receiver, carry rail, drum magazine and vented shroud, fired from the shoulder: one blast spitting a tongue of flame, then he racks it. The reload thumbs in four shells and racks it (about 2.5 seconds).
