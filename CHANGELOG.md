@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the People's Directorate infantryman (Dec 2026)
+- **New faction, new unit, `directorate-infantry`**: the standard infantryman of the People's Directorate. A sturdy soldier in a thick forest green padded tunic with quilting seams, a high collar and khaki quilted shoulder pads; a rounded steel helmet with a flared rim, a reinforced brow, side plates and a comms box with a mic; a clear face over a khaki half-mask; an olive chest rig with three magazine pouches on brown leather straps, a brown belt with pouches; green trousers bloused into heavy boots, leather knee pads with steel plates; a field pack with a blanket roll and a small radio; a dark red shield patch with a bright red angular star on the left arm.
+- **Weapon**: a rugged assault rifle with a Soviet outline and its own design: olive composite stock and handguard, a gunmetal receiver with a ribbed cover, a curved magazine, a gas tube, a tall front sight, a slanted brake and an ammo counter light.
+- **Animations**: idle, walk, shoot (a burst of three from the shoulder), hurt, death, run, reload, prone, crawl, rise, prone fire (elbows planted, the rifle off the ground), grenade throw, knife and giving orders.
+
 ## Sprite Forge 3D: Iron Legion respirator, antenna and goggle straps (Dec 2026)
 - **Special ops**: the triangular respirator turned point up, with two filter nubs at the base corners; the radio antenna thicker and seated in a mount on the pack, so it stays joined in every pose.
 - **Engineer**: the goggles get a bridge between the lenses and a band from their rims round the head; the forehead filled up to the cap, and the cap brought in, so no dark line shows across the forehead.
