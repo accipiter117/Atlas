@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Commonwealth officer and special ops, final refinement (Dec 2026)
+- **`commonwealth-officer`**: the back unit, waist plates, pouches and harness are gone. He now has a tailored waist with navy side panels, a slim navy belt with gold piping and buckle, a short tailored skirt, officer-grade shoulder armour with navy boards, gold piping and rank bars, comms nodes in the collar, a navy command band with gold piping on the helmet, and the pistol holstered on the belt.
+- **`commonwealth-special-ops`**: flush sensor modules on the helmet sides, a central armoured chest plate, shoulders of three overlapping lames with a mechanical link, a larger forearm interface, three articulated shin plates and slim sabatons in place of the big boots, a systems unit moulded into the suit, a clearer rifle (black receiver, gunmetal upper, integrated gunmetal suppressor, twin-lens optic), and a larger ivory star.
+- Proportions, palette, animations and frame sizes unchanged.
+
 ## Sprite Forge 3D: Commonwealth officer and special ops, far-future redesign (Dec 2026)
 - **`commonwealth-officer`**: an armoured command helmet with a khaki crown band, steel brow and armoured peak; an armoured command jacket with chest, abdominal and waist plates and gold rank in the shoulder armour; a back command unit, a forearm display, armoured legs; a modernised pistol with an electronic sight.
 - **`commonwealth-special-ops`**: a fully enclosed helmet with a wraparound green visor; a segmented exosuit with mechanical elbows, knees and ankles, armoured boots and an integrated systems pack; a far-future suppressed rifle with an electronic sight and rangefinder.
