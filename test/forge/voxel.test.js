@@ -194,7 +194,7 @@ for (const id of UNITS) {
     const calm = u.aura?.length ? renderUnit({ ...u, aura: [] }, { anims: ['hurt'] }) : frames;
     const count = (f, re) => (f.rows.join('').match(re) || []).length;
     // the first frame with a muzzle flash, from the unit's own shoot animation
-    const fx = gun ? u.timelines.shoot.fx : {}; const fire = Number(Object.keys(fx).find((k) => fx[k].includes('flash') || fx[k].includes('spark'))); const small = (fx[fire] || []).includes('spark'); // a suppressed muzzle shows a smaller flash
+    const fx = gun ? u.timelines.shoot.fx : {}; const fire = Number(Object.keys(fx).find((k) => fx[k].includes('flash') || fx[k].includes('spark') || fx[k].includes('blast'))); const small = (fx[fire] || []).includes('spark'); // a suppressed muzzle shows a smaller flash
     const masked = id.includes('gasman') || id.startsWith('ironlegion'); // white glass eyepieces (or a white armband disc) are part of the drawing
     const smoke = Number(Object.keys(fx).find((k) => fx[k].some((e) => e.startsWith('smoke'))));
     let flashes = 0; let smoky = 0;

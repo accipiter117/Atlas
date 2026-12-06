@@ -55,7 +55,7 @@ function shade(ch, ramps, b, lift = 0, strong = false) {
  * opts: { dir (0 to dirs - 1), dirs (8 or 16), frame: { w, h, ox, oy } (ox, oy = the ground point
  * under the feet), scale (pixels per voxel, default 1), samples (per pixel side, default 4),
  * edges (inner lines), shadow: { rx, ry } or false, outline letter, anchors: { name: { bone, at, dir } } }.
- * The pose may carry fx: ['flash', 'spark', 'smoke:0', 'dust:1', 'hit'] ('spark' is a small, suppressed flash).
+ * The pose may carry fx: ['flash', 'spark', 'smoke:0', 'dust:1', 'hit'] ('spark' is a small, suppressed flash; 'blast' a shotgun's tongue of flame).
  * Returns { w, h, rows: [string], clipped }.
  */
 export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
@@ -192,13 +192,27 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   for (const e of fx) {
     // name@anchor:k draws the effect at another anchor (a second chimney, a second brazier).
     const [full, step = '0'] = e.split(':'); const k = Number(step); const [name, at = null] = full.split('@');
-    const own = { smoke: 'muzzle', fire: 'flame', frost: 'frost', dust: 'dust', flash: 'muzzle', spark: 'muzzle', cloud: 'dust' };
+    const own = { smoke: 'muzzle', fire: 'flame', frost: 'frost', dust: 'dust', flash: 'muzzle', spark: 'muzzle', blast: 'muzzle', cloud: 'dust' };
     const whereFx = (n, g) => where(at && own[name] === n ? at : n, g);
     if (name === 'flash') {
       const m = whereFx('muzzle'); if (!m) continue;
       const f = [m.x + m.d[0] * 1.5, m.y + m.d[1] * 1.5];
       for (const [dx, dy, ch] of FLASH) put(f[0] + dx, f[1] + dy, ch, m.near);
       for (let t = 2; t <= 4; t++) put(f[0] + m.d[0] * t, f[1] + m.d[1] * t, t < 4 ? 'y' : 'O', m.near);
+    } else if (name === 'blast') {
+      // A shotgun blast: the flash, and a tongue of flame spat out along the barrel, widening and then
+      // tapering; blast:1 is the dying flame a frame later, shorter and cooler.
+      const m = whereFx('muzzle'); if (!m) continue;
+      const f = [m.x + m.d[0] * 1.5, m.y + m.d[1] * 1.5]; const px = -m.d[1]; const py = m.d[0];
+      if (k === 0) for (const [dx, dy, ch] of FLASH) put(f[0] + dx, f[1] + dy, ch, m.near);
+      const len = (k === 0 ? 11 : 6) * scale;
+      for (let t = 1.5; t <= len; t += 0.5) {
+        const u = t / len; const w = (k === 0 ? 2.6 : 1.6) * scale * Math.sin(Math.PI * Math.min(1, u * 1.15)) + 0.4;
+        for (let sd = -w; sd <= w; sd += 0.5) {
+          const e = Math.abs(sd) / w; const ch = k === 0 ? (e < 0.35 && u < 0.6 ? 'W' : e < 0.75 ? 'y' : 'O') : (e < 0.4 ? 'y' : 'O');
+          put(f[0] + m.d[0] * t + px * sd, f[1] + m.d[1] * t + py * sd, ch, m.near);
+        }
+      }
     } else if (name === 'spark') {
       // A restrained flash (a suppressed muzzle): a small bright point and two glints, no plume.
       const m = whereFx('muzzle'); if (!m) continue;

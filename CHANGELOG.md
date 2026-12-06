@@ -350,6 +350,13 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Iron Legion engineer and special ops reworked (Dec 2026)
+- **Engineer**: pale skin at the back and sides of the head under the sidecap, with short dark hair and the goggle and respirator straps; dark grey dungarees over a light grey top, sleeves rolled to the elbow showing pale forearms; baggy cargo fatigues over the boots with turned-up cuffs; a bigger framed tech pack with a tech box, gauge, canister, tool roll, wire, shovel and antenna, and a medic satchel.
+- **Engineer's weapon**: a long automatic combat shotgun with a boxy receiver, carry rail, drum magazine and vented shroud, fired from the shoulder: one blast spitting a tongue of flame, then he racks it. The reload thumbs in four shells and racks it (about 2.5 seconds).
+- **Special ops**: rebuilt and a touch taller (stretch 1.12, body 54 x 72). Near-black suit under crisp grey segmented plates with lit edges, thigh plates, shin guards, a drop-leg holster, a chest rig with a knife, grenades on the belt, a helmet with comms ear cups, a boom mic and a projecting optic with four big lenses split by dark dividers. Every shot now comes from the shoulder.
+- **Lying down**: both units plant their elbows and keep the weapon off the ground in go prone, crawl, rise and prone fire.
+- **New effect, `blast`**: a shotgun's tongue of flame (`blast:1` is the dying flame).
+
 ## Sprite Forge 3D: Iron Legion special operations trooper (Dec 2026)
 - **New unit, `ironlegion-special-ops`**: a lean commando in a very dark fitted combat suit with light segmented armour (chest plate, abdomen, small shoulder plates, forearm guards, knee plates), a compact enclosed gunmetal helmet with an integrated respirator, side plates and a comms unit, and a panoramic optic of four orange-red lenses side by side in one housing. A slim harness with magazine pouches, a chest radio, a small belt and a flat radio pack. The faction marking is painted on a left upper-arm plate, crimson with a white disc.
 - **Weapon**: a slim black assault rifle with a skeletal stock, a gunmetal receiver, a long integrated suppressor, a curved magazine and a compact optic.
