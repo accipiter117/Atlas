@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Commonwealth officer and special ops, far-future redesign (Dec 2026)
+- **`commonwealth-officer`**: an armoured command helmet with a khaki crown band, steel brow and armoured peak; an armoured command jacket with chest, abdominal and waist plates and gold rank in the shoulder armour; a back command unit, a forearm display, armoured legs; a modernised pistol with an electronic sight.
+- **`commonwealth-special-ops`**: a fully enclosed helmet with a wraparound green visor; a segmented exosuit with mechanical elbows, knees and ankles, armoured boots and an integrated systems pack; a far-future suppressed rifle with an electronic sight and rangefinder.
+- Palette, animations and frame sizes unchanged.
+
 ## Sprite Forge 3D: the Commonwealth Federation special operations trooper (Dec 2026)
 - **New unit, `commonwealth-special-ops`**: an SAS-style commando, a touch taller and leaner than the line (body 49 x 67), in a dark olive suit with muted green segmented chest, shoulder, forearm and thigh plates; a high-cut helmet with side rails, ear protection, a battery pack and strobe, and twin night-vision tubes flipped up with subdued green lenses; a black balaclava; a sand chest rig with four magazine pouches, a radio, a tourniquet pouch; a black belt with utility and med pouches; a sand comms pack with two antennas; an ivory star on the left arm.
 - **Weapon**: a suppressed carbine with a sand collapsible stock and handguard, a gunmetal receiver, an angled grip, a long black suppressor, a prism optic and a laser module with green lenses.

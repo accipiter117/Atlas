@@ -8,21 +8,21 @@
  "pack": "ww2-britain",
  "text": "The Commonwealth Federation's special operations trooper: an SAS-style commando in a dark olive suit with muted green segmented plates, a high-cut helmet with side rails, ear protection and twin night-vision tubes flipped up, a black balaclava, a sand chest rig with magazine pouches, a radio and a tourniquet pouch, a sand comms pack with two antennas, an ivory star on the left arm, and a suppressed carbine with a prism optic and a laser module.",
  "parts": {
-  "legs": "cspec-legs",
-  "boots": "directorate-boots",
-  "kit": "cspec-pack",
-  "body": "cspec-suit",
-  "head": "cspec-balaclava",
-  "headgear": "cspec-helmet",
-  "arms": "cspec-arms-free",
-  "weapon": "cspec-carbine"
+  "legs": "cspec2-legs",
+  "boots": "cspec2-boots",
+  "kit": "cspec2-systems",
+  "body": "cspec2-exosuit",
+  "head": "cspec2-under",
+  "headgear": "cspec2-helmet",
+  "arms": "cspec2-arms-free",
+  "weapon": "cspec2-rifle"
  },
  "colours": {
   "clothA": "#47462f",
   "clothB": "#5e6a48",
-  "metal": "#454a4e",
+  "metal": "#5f666c",
   "leather": "#151617",
-  "coat": "#9c8b62",
+  "coat": "#22304e",
   "accent": "#e4dcc6",
   "skin": "#b9876a",
   "snow": "#5fd39c"
