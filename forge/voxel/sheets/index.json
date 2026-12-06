@@ -144,6 +144,33 @@
       "directions": 8
     },
     {
+      "id": "ironlegion-special-ops",
+      "name": "Iron Legion special operations trooper",
+      "template": "trench-soldier",
+      "pack": "ww1-germany",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death",
+        "run",
+        "reload",
+        "prone",
+        "crawl",
+        "rise",
+        "proneShoot",
+        "crouch",
+        "crouchWalk",
+        "crouchRise",
+        "crouchShoot",
+        "throw",
+        "knife",
+        "order"
+      ],
+      "directions": 8
+    },
+    {
       "id": "witcher-church-hunter",
       "name": "Witch hunter",
       "template": "man-at-arms",

@@ -350,6 +350,12 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Iron Legion special operations trooper (Dec 2026)
+- **New unit, `ironlegion-special-ops`**: a lean commando in a very dark fitted combat suit with light segmented armour (chest plate, abdomen, small shoulder plates, forearm guards, knee plates), a compact enclosed gunmetal helmet with an integrated respirator, side plates and a comms unit, and a panoramic optic of four orange-red lenses side by side in one housing. A slim harness with magazine pouches, a chest radio, a small belt and a flat radio pack. The faction marking is painted on a left upper-arm plate, crimson with a white disc.
+- **Weapon**: a slim black assault rifle with a skeletal stock, a gunmetal receiver, a long integrated suppressor, a curved magazine and a compact optic.
+- **Animations**: idle, walk, shoot (four controlled, suppressed shots with a light kick), hurt, death, run, a quick reload, prone, crawl, crouch, crouchWalk, crouchRise, crouchShoot, rise, prone fire, grenade throw, knife and giving orders.
+- **New effect, `spark`**: a small, restrained muzzle flash for suppressed weapons.
+
 ## Sprite Forge 3D: Iron Legion combat engineer (Dec 2026)
 - **New unit, `ironlegion-engineer`**: a stocky combat engineer at the infantryman's scale. A soft charcoal sidecap folded into a low triangle (no helmet), a compact rubber respirator with two orange-red lenses, a heavy charcoal jacket with a field-grey reinforced chest panel, padded shoulders and forearm guards, knee pads, a heavy belt with four tool pouches, a wrench and pliers, chest straps, a compact demolition pack with a short shovel, a canister and a coil of wire, and the crimson armband with a white disc.
 - **Weapon**: a short, chunky black combat shotgun with a gunmetal receiver, a fat box magazine, a thick barrel over a magazine tube and a pump grip, held across the chest in both hands.

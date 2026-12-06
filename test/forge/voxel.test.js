@@ -78,7 +78,7 @@ const MOUNTED = new Set(['witcher-witchers-veteran', 'witcher-witchers-young', '
 // Soldiers on the man-at-arms; beasts, flyers, sea creatures and boats on templates of their own.
 const TEMPLATE_OF = { 'light-tank': 'vehicle', farmhouse: 'building', hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat' };
 test('the units: the Over the Top roster and the Witcher campaign armies, monsters and boats, each from its template\'s parts library', async () => {
-  assert.deepEqual(UNITS, ['ironlegion-engineer', 'ironlegion-heavy', 'ironlegion-infantry', 'ironlegion-officer', 'ironlegion-officer-pistol', 'ironlegion-sniper', ...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
+  assert.deepEqual(UNITS, ['ironlegion-engineer', 'ironlegion-heavy', 'ironlegion-infantry', 'ironlegion-officer', 'ironlegion-officer-pistol', 'ironlegion-sniper', 'ironlegion-special-ops', ...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
     'woodland-brawl-elf', 'woodland-brawl-elf-snow', 'woodland-brawl-soldier', 'woodland-brawl-soldier-snow',
     'ww1-france-farmhouse', 'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-light-tank', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
   for (const id of UNITS) {
@@ -194,14 +194,14 @@ for (const id of UNITS) {
     const calm = u.aura?.length ? renderUnit({ ...u, aura: [] }, { anims: ['hurt'] }) : frames;
     const count = (f, re) => (f.rows.join('').match(re) || []).length;
     // the first frame with a muzzle flash, from the unit's own shoot animation
-    const fx = gun ? u.timelines.shoot.fx : {}; const fire = Number(Object.keys(fx).find((k) => fx[k].includes('flash')));
+    const fx = gun ? u.timelines.shoot.fx : {}; const fire = Number(Object.keys(fx).find((k) => fx[k].includes('flash') || fx[k].includes('spark'))); const small = (fx[fire] || []).includes('spark'); // a suppressed muzzle shows a smaller flash
     const masked = id.includes('gasman') || id.startsWith('ironlegion'); // white glass eyepieces (or a white armband disc) are part of the drawing
     const smoke = Number(Object.keys(fx).find((k) => fx[k].some((e) => e.startsWith('smoke'))));
     let flashes = 0; let smoky = 0;
     for (let d = 0; d < 8; d++) {
       const s = gun ? frames.shoot[d] : null;
       if (gun && !masked) assert.equal(count(s[0], /[yWO]/g), 0, `${DIR_NAMES[d]}: no flash before he fires`);
-      if (gun && count(s[fire], /[yO]/g) >= 3) flashes++;
+      if (gun && count(s[fire], /[yO]/g) >= (small ? 2 : 3)) flashes++;
       if (gun && (count(s[smoke + 1], /S/g) > 0 || count(s[smoke], /S/g) > 0)) smoky++;
       // The hit frame is lighter than the frame before.
       // How light the body is: the mean step along its colour ramps (0 darkest, 4 lightest).
