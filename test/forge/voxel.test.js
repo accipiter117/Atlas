@@ -78,7 +78,7 @@ const MOUNTED = new Set(['witcher-witchers-veteran', 'witcher-witchers-young', '
 // Soldiers on the man-at-arms; beasts, flyers, sea creatures and boats on templates of their own.
 const TEMPLATE_OF = { 'light-tank': 'vehicle', farmhouse: 'building', hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat' };
 test('the units: the Over the Top roster and the Witcher campaign armies, monsters and boats, each from its template\'s parts library', async () => {
-  assert.deepEqual(UNITS, ['directorate-infantry', 'ironlegion-engineer', 'ironlegion-heavy', 'ironlegion-infantry', 'ironlegion-officer', 'ironlegion-officer-pistol', 'ironlegion-sniper', 'ironlegion-special-ops', ...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
+  assert.deepEqual(UNITS, ['directorate-heavy', 'directorate-infantry', 'ironlegion-engineer', 'ironlegion-heavy', 'ironlegion-infantry', 'ironlegion-officer', 'ironlegion-officer-pistol', 'ironlegion-sniper', 'ironlegion-special-ops', ...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
     'woodland-brawl-elf', 'woodland-brawl-elf-snow', 'woodland-brawl-soldier', 'woodland-brawl-soldier-snow',
     'ww1-france-farmhouse', 'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-light-tank', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
   for (const id of UNITS) {

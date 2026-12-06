@@ -1,0 +1,348 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "directorate-heavy",
+  "name": "People's Directorate heavy trooper",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 170,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 188,
+        "h": 164
+      },
+      "origin": {
+        "x": 94,
+        "y": 133
+      }
+    },
+    "walk": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 1312,
+      "frame": {
+        "w": 188,
+        "h": 164
+      },
+      "origin": {
+        "x": 94,
+        "y": 133
+      }
+    },
+    "shoot": {
+      "ms": 100,
+      "length": 20,
+      "loop": false,
+      "y": 2624,
+      "frame": {
+        "w": 188,
+        "h": 164
+      },
+      "origin": {
+        "x": 94,
+        "y": 133
+      },
+      "cols": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        5,
+        2,
+        6,
+        4,
+        5,
+        2,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 3936,
+      "frame": {
+        "w": 188,
+        "h": 164
+      },
+      "origin": {
+        "x": 94,
+        "y": 133
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 5248,
+      "frame": {
+        "w": 196,
+        "h": 156
+      },
+      "origin": {
+        "x": 98,
+        "y": 113
+      }
+    },
+    "run": {
+      "ms": 100,
+      "length": 8,
+      "loop": true,
+      "y": 6496,
+      "frame": {
+        "w": 188,
+        "h": 164
+      },
+      "origin": {
+        "x": 94,
+        "y": 133
+      }
+    },
+    "reload": {
+      "ms": 130,
+      "length": 13,
+      "loop": false,
+      "y": 7808,
+      "frame": {
+        "w": 188,
+        "h": 164
+      },
+      "origin": {
+        "x": 94,
+        "y": 133
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        5,
+        5,
+        2,
+        1,
+        6,
+        7,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 9120,
+      "frame": {
+        "w": 254,
+        "h": 196
+      },
+      "origin": {
+        "x": 127,
+        "y": 121
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 10688,
+      "frame": {
+        "w": 254,
+        "h": 196
+      },
+      "origin": {
+        "x": 127,
+        "y": 121
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 12256,
+      "frame": {
+        "w": 254,
+        "h": 196
+      },
+      "origin": {
+        "x": 127,
+        "y": 121
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 12,
+      "loop": false,
+      "y": 13824,
+      "frame": {
+        "w": 254,
+        "h": 196
+      },
+      "origin": {
+        "x": 127,
+        "y": 121
+      },
+      "cols": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 15392,
+      "frame": {
+        "w": 188,
+        "h": 164
+      },
+      "origin": {
+        "x": 94,
+        "y": 133
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 16704,
+      "frame": {
+        "w": 188,
+        "h": 164
+      },
+      "origin": {
+        "x": 94,
+        "y": 133
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 18016,
+      "frame": {
+        "w": 188,
+        "h": 164
+      },
+      "origin": {
+        "x": 94,
+        "y": 133
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 2632,
+    "h": 19328
+  },
+  "image": "directorate-heavy.png"
+}

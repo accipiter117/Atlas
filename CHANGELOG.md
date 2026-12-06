@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the People's Directorate heavy trooper (Dec 2026)
+- **New unit, `directorate-heavy`**: a man in a green industrial exoskeleton (stretched wide, body 60 x 76): an olive undersuit inside an angular green chest plate with worn steel edges, scratches and brass rivets, segmented belly plates, oversized two-layer steel shoulder plates (the left painted with a red square and a bright angular star), green forearm guards, thigh plates and greaves, steel knee plates, black joints, pistons and struts with brass fittings, a waist ring, an armoured collar, heavy armoured feet, and a big power unit with cooling fins and two exhaust stacks. An enclosed rounded green helmet with a steel band, a thick steel brow, a dark visor slot with two narrow amber lenses, a steel grille and cheek vents.
+- **Weapon**: a belt-fed heavy machine gun with a spade-grip block, a big gunmetal receiver with a feed cover and carry handle, an olive ammo box feeding a brass belt, a finned barrel jacket, a thick barrel, a folded bipod and a flash hider, held at the hip.
+- **Animations**: idle (the frame settling), a slow heavy walk, a lumbering run, two seconds of sustained fire from the hip, hurt, a heavy death onto the power unit, a reload through the feed cover and ammo box, prone, crawl, rise, prone fire, grenade throw, knife and giving orders. Straight stance from the start.
+
 ## Sprite Forge 3D: the straight stance for the whole Iron Legion (Dec 2026)
 - **Every Iron Legion unit** (infantryman, officer, pistol officer, heavy trooper, sniper, engineer, special ops) now stands like the Directorate infantryman: legs straight down from the hips with a gap up to the pelvis, boots under the knees, the knee joints moved to match. Each unit gets straight-stance copies of its trousers and boots.
 
