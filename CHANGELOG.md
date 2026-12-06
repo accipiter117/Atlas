@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Pacific Imperial Compact combat engineer (Dec 2026)
+- **New unit, `pacific-engineer`**: a touch stockier than the Compact sniper (body 50 x 64), in the same navy suit with slate segmented plates and ivory trim; an angular titanium helmet with a flat crown and ivory stripe, big layered side plates, a comms box and a boom mic; compact amber goggles and a small respirator; a black X harness with three compact field charges; a belt with tool pouches, a compact wrench and a cutting tool; a wrist diagnostic unit; reinforced gloves; a technical pack with a control panel and a gold-banded canister; the ivory compass-sun on the left arm.
+- **Weapon**: a compact combat shotgun with a skeletal stock, a boxy titanium receiver, a short magazine, a short barrel over a tube, a pump forend and a compact sight.
+- **Animations**: idle, walk, shoot (one discharge with a big flash and a hard kick, then a pump), hurt, death, run, reload (four shells and a pump), prone, crawl, rise, prone fire, grenade throw, knife and giving orders. Straight stance.
+
 ## Sprite Forge 3D: the Pacific Imperial Compact sniper (Dec 2026)
 - **New faction, new unit, `pacific-sniper`**: a lean marksman, a touch taller (body 48 x 68), in a fitted midnight navy suit with slate grey segmented plates at the chest, abdomen, shoulders, forearms and thighs, restrained ivory trim, titanium knee plates and black composite boots; a compact angular titanium helmet (flat-topped crown, sharp brow, angular side plates, squared tail, sensor pod with a gold-tipped aerial) with a panoramic amber visor and a compact respirator; a chest sensor unit, a slim belt with a muted gold buckle, a slim recon pack; an ivory compass-sun of eight rays on the left arm.
 - **Weapon**: a long precision rifle with a black composite skeletal stock, a titanium receiver, a long thin barrel with a brake, a big scope with an amber objective, a targeting module and a folded bipod.
