@@ -350,6 +350,12 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: grenades, knives and orders for every Iron Legion unit (Dec 2026)
+- **All four units** (infantryman, officer, officer with a pistol, heavy trooper) now throw a grenade, fight with a knife and give an order.
+- **Knife fight, slower and clearer**: a long, bright-bladed knife; the rifle slung across the back; a lunging stab with the right hand, a punch with the left, a slash across with the right, a second left punch, then the knife put away (about two and a half seconds).
+- **Order**: the right arm comes up at a right angle, upper arm level with the shoulder and forearm straight up, then snaps forward to point with a jab; twice, a little over two seconds.
+- **Each arm on its own bone** for every unit, with the rifle on the arms bone, so one hand can punch while the other holds a knife; the knife and grenade are a unit's own extra pieces, hung inside the body until a hand takes them.
+
 ## Sprite Forge 3D: the Iron Legion heavy trooper reworked (Dec 2026)
 - **Bigger and cleaner**: a fifth bigger than the other Iron Legion units (body 58 x 77), with darker steel and fewer small bumps on the big plates, so they read as clean shapes instead of speckle.
 - **More armour detail**: panel lines and vent slots on the breastplate, pauldrons of three rimmed lames with rivets, ribbed forearm plates, a crest and comms pods on the helmet.

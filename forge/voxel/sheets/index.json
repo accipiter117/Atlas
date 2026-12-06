@@ -17,7 +17,10 @@
         "prone",
         "crawl",
         "rise",
-        "proneShoot"
+        "proneShoot",
+        "throw",
+        "knife",
+        "order"
       ],
       "directions": 8
     },
@@ -40,7 +43,8 @@
         "rise",
         "proneShoot",
         "throw",
-        "knife"
+        "knife",
+        "order"
       ],
       "directions": 8
     },
@@ -61,7 +65,9 @@
         "crawl",
         "rise",
         "order",
-        "proneShoot"
+        "proneShoot",
+        "throw",
+        "knife"
       ],
       "directions": 8
     },
@@ -81,7 +87,9 @@
         "crawl",
         "order",
         "rise",
-        "proneShoot"
+        "proneShoot",
+        "throw",
+        "knife"
       ],
       "directions": 8
     },

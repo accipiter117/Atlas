@@ -236,8 +236,8 @@
       ]
     },
     "throw": {
-      "ms": 90,
-      "length": 10,
+      "ms": 95,
+      "length": 12,
       "loop": false,
       "y": 9336,
       "frame": {
@@ -254,16 +254,18 @@
         2,
         3,
         4,
+        4,
         5,
         6,
         7,
         8,
+        9,
         0
       ]
     },
     "knife": {
-      "ms": 85,
-      "length": 13,
+      "ms": 115,
+      "length": 22,
       "loop": false,
       "y": 10056,
       "frame": {
@@ -278,15 +280,61 @@
         0,
         1,
         2,
+        2,
         3,
+        4,
         4,
         5,
         6,
+        7,
         7,
         8,
         9,
         10,
         11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 10776,
+      "frame": {
+        "w": 84,
+        "h": 90
+      },
+      "origin": {
+        "x": 42,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
         0
       ]
     }
@@ -294,8 +342,8 @@
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
   "size": {
-    "w": 1152,
-    "h": 10776
+    "w": 1176,
+    "h": 11496
   },
   "image": "ironlegion-infantry.png"
 }

@@ -218,13 +218,116 @@
         3,
         0
       ]
+    },
+    "throw": {
+      "ms": 105,
+      "length": 12,
+      "loop": false,
+      "y": 10352,
+      "frame": {
+        "w": 101,
+        "h": 108
+      },
+      "origin": {
+        "x": 50,
+        "y": 94
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 127,
+      "length": 22,
+      "loop": false,
+      "y": 11216,
+      "frame": {
+        "w": 101,
+        "h": 108
+      },
+      "origin": {
+        "x": 50,
+        "y": 94
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 110,
+      "length": 21,
+      "loop": false,
+      "y": 12080,
+      "frame": {
+        "w": 101,
+        "h": 108
+      },
+      "origin": {
+        "x": 50,
+        "y": 94
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
     }
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
   "size": {
-    "w": 1384,
-    "h": 10352
+    "w": 1414,
+    "h": 12944
   },
   "image": "ironlegion-heavy.png"
 }
