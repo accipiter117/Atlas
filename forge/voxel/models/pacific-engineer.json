@@ -8,12 +8,12 @@
  "pack": "ww2-japan",
  "text": "The Pacific Imperial Compact's combat engineer: a slightly stockier soldier in the Compact's fitted navy suit with slate segmented plates and ivory trim, an angular titanium helmet with big layered side plates, a comms box and boom mic, compact amber goggles and a small respirator, a black harness with three field charges, a belt with tool pouches, a compact wrench and a cutting tool, a wrist diagnostic unit, a technical pack with a gold-banded canister, the ivory compass-sun on the left arm, and a compact combat shotgun.",
  "parts": {
-  "legs": "psniper-legs",
+  "legs": "pengineer-kozane",
   "boots": "directorate-boots",
-  "kit": "pengineer-pack",
+  "kit": "pengineer-bigpack",
   "body": "pengineer-suit",
-  "head": "pengineer-goggles",
-  "headgear": "pengineer-helmet",
+  "head": "pengineer-slit",
+  "headgear": "pengineer-kasa",
   "arms": "pengineer-arms-free",
   "weapon": "pengineer-shotgun"
  },
@@ -24,7 +24,7 @@
   "leather": "#121318",
   "coat": "#262f45",
   "accent": "#ded6bc",
-  "skin": "#ff9a3c",
+  "skin": "#5cc99c",
   "snow": "#8f7a46"
  },
  "style": "rendered",
@@ -48,9 +48,9 @@
  },
  "frame": {
   "w": 96,
-  "h": 80,
+  "h": 90,
   "ox": 48,
-  "oy": 66
+  "oy": 74
  },
  "timelines": {
   "idle": {

@@ -350,6 +350,12 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Compact sniper and engineer redesigned (Dec 2026)
+- **Sniper, a futuristic ninja**: the helmet replaced by a tight, layered navy head wrap tied at the back with a knot and two tails, covering the face, with one large horizontal lens across the eyes glowing a subdued electric blue; a futuristic mino cape of layered dark navy, slate and near-black synthetic strips over the shoulders and back, ragged at the hem and open at the front; the rifle unchanged.
+- **Engineer, a battlefield technician**: the helmet replaced by a huge, shallow conical kasa almost as wide as the shoulders (ribbed navy panels, a dark rim, a titanium cap with an ivory ring, a chin strap), a dark face covering with one narrow visor slit glowing a muted green; kozane leg armour of small overlapping titanium and slate plates in laced rows down the thighs and shins; a large technical pack with a diagnostic screen, compartments, canisters, cables, a wrench and an antenna.
+- **No orange or red optics on the Compact**: every lens, screen and light on both units now glows blue or green.
+- Animations, frames and the straight stance unchanged.
+
 ## Sprite Forge 3D: the Pacific Imperial Compact combat engineer (Dec 2026)
 - **New unit, `pacific-engineer`**: a touch stockier than the Compact sniper (body 50 x 64), in the same navy suit with slate segmented plates and ivory trim; an angular titanium helmet with a flat crown and ivory stripe, big layered side plates, a comms box and a boom mic; compact amber goggles and a small respirator; a black X harness with three compact field charges; a belt with tool pouches, a compact wrench and a cutting tool; a wrist diagnostic unit; reinforced gloves; a technical pack with a control panel and a gold-banded canister; the ivory compass-sun on the left arm.
 - **Weapon**: a compact combat shotgun with a skeletal stock, a boxy titanium receiver, a short magazine, a short barrel over a tube, a pump forend and a compact sight.

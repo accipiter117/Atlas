@@ -10,10 +10,10 @@
  "parts": {
   "legs": "psniper-legs",
   "boots": "directorate-boots",
-  "kit": "psniper-pack",
+  "kit": "psniper-mino",
   "body": "psniper-suit",
-  "head": "psniper-visor",
-  "headgear": "psniper-helmet",
+  "head": "psniper-lens",
+  "headgear": "psniper-wrap",
   "arms": "psniper-arms-free",
   "weapon": "psniper-rifle"
  },
@@ -24,7 +24,7 @@
   "leather": "#121318",
   "coat": "#262f45",
   "accent": "#ded6bc",
-  "skin": "#ff9a3c",
+  "skin": "#43b6ef",
   "snow": "#8f7a46"
  },
  "style": "rendered",
