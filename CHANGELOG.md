@@ -350,6 +350,9 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: a straighter stance for the Directorate infantryman (Dec 2026)
+- **Directorate infantryman**: legs straight down from the hips instead of splayed in an inverted V, with a clear gap between them up to the pelvis; the boots brought in under the knees and the knee joints moved to match.
+
 ## Sprite Forge 3D: the People's Directorate infantryman (Dec 2026)
 - **New faction, new unit, `directorate-infantry`**: the standard infantryman of the People's Directorate. A sturdy soldier in a thick forest green padded tunic with quilting seams, a high collar and khaki quilted shoulder pads; a rounded steel helmet with a flared rim, a reinforced brow, side plates and a comms box with a mic; a clear face over a khaki half-mask; an olive chest rig with three magazine pouches on brown leather straps, a brown belt with pouches; green trousers bloused into heavy boots, leather knee pads with steel plates; a field pack with a blanket roll and a small radio; a dark red shield patch with a bright red angular star on the left arm.
 - **Weapon**: a rugged assault rifle with a Soviet outline and its own design: olive composite stock and handguard, a gunmetal receiver with a ribbed cover, a curved magazine, a gas tube, a tall front sight, a slanted brake and an ammo counter light.

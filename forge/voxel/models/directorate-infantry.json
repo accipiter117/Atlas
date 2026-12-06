@@ -9,7 +9,7 @@
  "text": "The People's Directorate's standard infantryman: a sturdy soldier in a thick forest green padded tunic with a high collar and khaki shoulder pads, a rounded steel helmet with a reinforced brow and side plates, a clear face over a khaki half-mask, olive webbing with magazine pouches on brown leather, olive drab trousers tucked into heavy boots with knee pads, a field pack with a blanket roll and a radio, a red star patch on the left arm, and a rugged assault rifle.",
  "parts": {
   "legs": "directorate-trousers",
-  "boots": "marching-boots",
+  "boots": "directorate-boots",
   "kit": "directorate-pack",
   "body": "directorate-tunic",
   "head": "directorate-face",
@@ -28,6 +28,18 @@
  },
  "style": "rendered",
  "size": "large",
+ "joints": {
+  "shinL": [
+   0.8,
+   3,
+   9
+  ],
+  "shinR": [
+   0.8,
+   -2,
+   9
+  ]
+ },
  "frame": {
   "w": 96,
   "h": 80,
