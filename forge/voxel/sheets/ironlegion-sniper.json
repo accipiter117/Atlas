@@ -20,39 +20,39 @@
       "y": 0,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       }
     },
     "walk": {
       "ms": 125,
       "length": 8,
       "loop": true,
-      "y": 792,
+      "y": 912,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       }
     },
     "shoot": {
       "ms": 85,
       "length": 12,
       "loop": false,
-      "y": 1584,
+      "y": 1824,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       },
       "cols": [
         0,
@@ -73,14 +73,14 @@
       "ms": 100,
       "length": 4,
       "loop": false,
-      "y": 2376,
+      "y": 2736,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       },
       "cols": [
         0,
@@ -93,7 +93,7 @@
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 3168,
+      "y": 3648,
       "frame": {
         "w": 126,
         "h": 108
@@ -107,28 +107,28 @@
       "ms": 75,
       "length": 8,
       "loop": true,
-      "y": 4032,
+      "y": 4512,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       }
     },
     "reload": {
       "ms": 120,
       "length": 10,
       "loop": false,
-      "y": 4824,
+      "y": 5424,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       },
       "cols": [
         0,
@@ -147,7 +147,7 @@
       "ms": 100,
       "length": 8,
       "loop": false,
-      "y": 5616,
+      "y": 6336,
       "frame": {
         "w": 195,
         "h": 150
@@ -161,7 +161,7 @@
       "ms": 150,
       "length": 8,
       "loop": true,
-      "y": 6816,
+      "y": 7536,
       "frame": {
         "w": 195,
         "h": 150
@@ -185,28 +185,28 @@
       "ms": 120,
       "length": 6,
       "loop": false,
-      "y": 8016,
+      "y": 8736,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       }
     },
     "crouchWalk": {
       "ms": 135,
       "length": 8,
       "loop": true,
-      "y": 8808,
+      "y": 9648,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       },
       "cols": [
         0,
@@ -223,28 +223,28 @@
       "ms": 120,
       "length": 6,
       "loop": false,
-      "y": 9600,
+      "y": 10560,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       }
     },
     "crouchShoot": {
       "ms": 85,
       "length": 9,
       "loop": false,
-      "y": 10392,
+      "y": 11472,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       },
       "cols": [
         0,
@@ -262,7 +262,7 @@
       "ms": 120,
       "length": 8,
       "loop": false,
-      "y": 11184,
+      "y": 12384,
       "frame": {
         "w": 195,
         "h": 150
@@ -276,7 +276,7 @@
       "ms": 120,
       "length": 9,
       "loop": false,
-      "y": 12384,
+      "y": 13584,
       "frame": {
         "w": 195,
         "h": 150
@@ -301,14 +301,14 @@
       "ms": 95,
       "length": 12,
       "loop": false,
-      "y": 13584,
+      "y": 14784,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       },
       "cols": [
         0,
@@ -329,14 +329,14 @@
       "ms": 115,
       "length": 22,
       "loop": false,
-      "y": 14376,
+      "y": 15696,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       },
       "cols": [
         0,
@@ -367,14 +367,14 @@
       "ms": 100,
       "length": 21,
       "loop": false,
-      "y": 15168,
+      "y": 16608,
       "frame": {
         "w": 126,
-        "h": 99
+        "h": 114
       },
       "origin": {
         "x": 63,
-        "y": 81
+        "y": 96
       },
       "cols": [
         0,
@@ -405,7 +405,7 @@
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
   "size": {
     "w": 1764,
-    "h": 15960
+    "h": 17520
   },
   "image": "ironlegion-sniper.png"
 }

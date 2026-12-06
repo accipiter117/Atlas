@@ -350,6 +350,13 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Iron Legion helmets, aiming and prone fixes (Dec 2026)
+- **Infantryman's helmet**: a fuller, flatter-topped dome, a smaller neck flare, and sides that come down to the cheeks so only the masked face is open.
+- **Officer's cap**: the crown rises higher at the front and the peak is broad, black and polished, with a gold-trimmed edge, so it reads as a peaked cap from the front.
+- **Sniper**: every shot (standing, kneeling and prone) is taken from the shoulder, butt in the shoulder and the scope at his eye, with the arms kept on the shoulders as they follow the rifle.
+- **Heavy trooper**: lying down, the rifle runs along his body off the ground, butt in the shoulder, and prone fire is a sustained burst; reload drops the spent brass belt to the floor while his left hand fetches a fresh one from the hip box and feeds it in.
+- **Posing a rifle**: a helper finds the rifle's turn and place from where its butt and muzzle should be, then solves each arm to keep its shoulder fixed and its hand on the rifle.
+
 ## Sprite Forge 3D: Iron Legion heavy back armour and brass, sniper colours (Dec 2026)
 - **Heavy trooper**: a dark-steel cuirass wraps round to cover his back, faulds go all the way round, and plates cover the backs of the thighs and calves, so from behind he reads as armour rather than undersuit. The torso part had dropped out of the build in the last rework, so its power pack, three-lame pauldrons, breastplate details and back ammo cans appear for the first time here. Spent cases are bright gold and fly well out to his right; each of the four has its own hiding place in the receiver (sharing one meant only one was ever drawn).
 - **Sniper**: the smock now dark grey and the trousers light grey; a canteen, an entrenching tool, a satchel and a knife on his belt.
