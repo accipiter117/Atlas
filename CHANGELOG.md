@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Iron Legion respirator, antenna and goggle straps (Dec 2026)
+- **Special ops**: the triangular respirator turned point up, with two filter nubs at the base corners; the radio antenna thicker and seated in a mount on the pack, so it stays joined in every pose.
+- **Engineer**: the goggles get a bridge between the lenses and a band from their rims round the head; the forehead filled up to the cap, and the cap brought in, so no dark line shows across the forehead.
+
 ## Sprite Forge 3D: Iron Legion lenses, masks and the engineer's rack (Dec 2026)
 - **Special ops**: four lenses as big as the infantryman's, side by side on a wide arc round the front of the helmet; the helmet cut back above them; a triangular metal respirator over the mouth with grille slots and a filter nub.
 - **Engineer's head**: pale skin as the base, the sidecap sitting higher on top, goggles on one black band round the head, and an infantry-style gas mask snout with a ribbed hose down to a filter box on the left hip.
