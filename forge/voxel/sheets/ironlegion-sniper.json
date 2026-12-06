@@ -1,0 +1,407 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "ironlegion-sniper",
+  "name": "Iron Legion sniper",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 170,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      }
+    },
+    "walk": {
+      "ms": 125,
+      "length": 8,
+      "loop": true,
+      "y": 768,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      }
+    },
+    "shoot": {
+      "ms": 85,
+      "length": 12,
+      "loop": false,
+      "y": 1536,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6,
+        2,
+        2,
+        7,
+        8
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 2304,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 3072,
+      "frame": {
+        "w": 126,
+        "h": 108
+      },
+      "origin": {
+        "x": 63,
+        "y": 78
+      }
+    },
+    "run": {
+      "ms": 75,
+      "length": 8,
+      "loop": true,
+      "y": 3936,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      }
+    },
+    "reload": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 4704,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        3,
+        3,
+        4,
+        2,
+        1,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 5472,
+      "frame": {
+        "w": 174,
+        "h": 144
+      },
+      "origin": {
+        "x": 87,
+        "y": 90
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 6624,
+      "frame": {
+        "w": 174,
+        "h": 144
+      },
+      "origin": {
+        "x": 87,
+        "y": 90
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "crouch": {
+      "ms": 120,
+      "length": 6,
+      "loop": false,
+      "y": 7776,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      }
+    },
+    "crouchWalk": {
+      "ms": 135,
+      "length": 8,
+      "loop": true,
+      "y": 8544,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "crouchRise": {
+      "ms": 120,
+      "length": 6,
+      "loop": false,
+      "y": 9312,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      }
+    },
+    "crouchShoot": {
+      "ms": 85,
+      "length": 9,
+      "loop": false,
+      "y": 10080,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      },
+      "cols": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 10848,
+      "frame": {
+        "w": 174,
+        "h": 144
+      },
+      "origin": {
+        "x": 87,
+        "y": 90
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 5,
+      "loop": false,
+      "y": 12000,
+      "frame": {
+        "w": 174,
+        "h": 144
+      },
+      "origin": {
+        "x": 87,
+        "y": 90
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 13152,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 13920,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 14688,
+      "frame": {
+        "w": 114,
+        "h": 96
+      },
+      "origin": {
+        "x": 57,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 1596,
+    "h": 15456
+  },
+  "image": "ironlegion-sniper.png"
+}

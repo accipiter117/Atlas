@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Iron Legion sniper (Dec 2026)
+- **A fifth Iron Legion unit**, from Matthew's brief: a lean marksman in a loose, hooded charcoal smock. A deep hood whose brim reaches forward over a face lost in shadow, three glowing orange-red lenses in a triangle (two side by side, one above the middle), draping shoulders and long folds, reinforced elbows, near-black trousers and heavy boots, a belt with small pouches, a crimson armband with a white disc, and a long, thin black precision rifle with a telescopic sight, a bolt, a muzzle brake and a folded bipod.
+- **Animations**: a hunched idle with the head low, careful walking, one powerful shot with a hard kick through the shoulders and the hood thrown back, a deliberate bolt reload, crouch, crouch walk, crouch rise and a shot from the knee, prone, crawl, prone fire and rise, and the grenade, knife and order every Iron Legion unit has. Wider frames keep the long rifle in view.
+
 ## Sprite Forge 3D: grenades, knives and orders for every Iron Legion unit (Dec 2026)
 - **All four units** (infantryman, officer, officer with a pistol, heavy trooper) now throw a grenade, fight with a knife and give an order.
 - **Knife fight, slower and clearer**: a long, bright-bladed knife; the rifle slung across the back; a lunging stab with the right hand, a punch with the left, a slash across with the right, a second left punch, then the knife put away (about two and a half seconds).
