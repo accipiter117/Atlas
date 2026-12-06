@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Iron Legion sniper and heavy trooper reworked (Dec 2026)
+- **Sniper**: the smock in the Legion's lighter grey over dark legs; a cloth hood, narrow and peaked, flat along the top under a seam ridge, with creases and a back that falls to the shoulders; a thicker, longer rifle with a big slotted muzzle brake; lying down, the rifle runs along the body with the butt in his right shoulder and the bipod on the ground, so it no longer cuts through the floor.
+- **Heavy trooper**: armour and helmet in the infantry's dark steel over a light grey undersuit; the marking painted on the left upper-arm plate as a crimson panel with a white disc; ammo pouches on the thighs, canisters on the shins, ammo cans across the lower back and boxes on both hips; a thicker rifle with an ammo box beneath and a belt of brass rounds hanging from the feed; fire is two seconds of sustained fire with spent brass thrown out to the right, and the belt swings as he fires, walks and runs.
+
 ## Sprite Forge 3D: the Iron Legion sniper (Dec 2026)
 - **A fifth Iron Legion unit**, from Matthew's brief: a lean marksman in a loose, hooded charcoal smock. A deep hood whose brim reaches forward over a face lost in shadow, three glowing orange-red lenses in a triangle (two side by side, one above the middle), draping shoulders and long folds, reinforced elbows, near-black trousers and heavy boots, a belt with small pouches, a crimson armband with a white disc, and a long, thin black precision rifle with a telescopic sight, a bolt, a muzzle brake and a folded bipod.
 - **Animations**: a hunched idle with the head low, careful walking, one powerful shot with a hard kick through the shoulders and the hood thrown back, a deliberate bolt reload, crouch, crouch walk, crouch rise and a shot from the knee, prone, crawl, prone fire and rise, and the grenade, knife and order every Iron Legion unit has. Wider frames keep the long rifle in view.
