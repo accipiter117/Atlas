@@ -83,8 +83,19 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   // A building going up: a bone named 'build' (with no parts) sets how high the walls have risen.
   // Moved down by d voxels, everything higher than 100 - d is hidden (at rest nothing is).
   const builtTo = total.build ? 100 + total.build[11] : Infinity;
+  // A bone scaled to nothing (a portal not yet open) is not drawn; a scaled bone's normals are made whole again.
+  const size = {}; for (const [id, m] of Object.entries(bones)) size[id] = Math.min(Math.hypot(m[0], m[4], m[8]), Math.hypot(m[1], m[5], m[9]), Math.hypot(m[2], m[6], m[10]));
+  // Gates (bones named 'gate' and 'gate2', with no parts): everything behind the plane across x at the
+  // gate's joint (gate) or beyond it (gate2) is hidden, except bones whose names begin with 'fx' (the
+  // portal itself): a ship sailing out of a portal, or into one. At rest the joints sit far away.
+  const gate = bones.gate ? apply(bones.gate, skeleton.bones.find((b) => b.id === 'gate').joint)[0] : -Infinity;
+  const gate2 = bones.gate2 ? apply(bones.gate2, skeleton.bones.find((b) => b.id === 'gate2').joint)[0] : Infinity;
+  const gated = gate > -Infinity || gate2 < Infinity;
   for (const v of compiled.voxels) {
     const m = total[v.bone];
+    if (size[v.bone] < 0.04) continue;
+    if (gated && !v.bone.startsWith('fx')) { const gx = apply(bones[v.bone], [(v.x + 0.5) * vs, (v.y + 0.5) * vs, (v.z + 0.5) * vs])[0]; if (gx < gate || gx > gate2) continue; }
+    const sc = size[v.bone] < 0.999 || size[v.bone] > 1.001;
     if (castShadow) { const c = st(apply(m, [(v.x + 0.5) * vs, (v.y + 0.5) * vs, (v.z + 0.5) * vs])); if (c[2] > -0.5) casters.push(c); }
     if (builtTo < Infinity && st(apply(m, [(v.x + 0.5) * vs, (v.y + 0.5) * vs, (v.z + 0.5) * vs]))[2] > builtTo) continue;
     if (water || sink) {
@@ -94,7 +105,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
     }
     for (const fi of v.faces) {
       const f = FACES[fi];
-      const n = turn(m, f.n);
+      let n = turn(m, f.n); if (sc) { const l = Math.hypot(...n) || 1; n = n.map((q) => q / l); }
       if (n[0] * VIEW[0] + n[1] * VIEW[1] + n[2] * VIEW[2] <= 1e-6) continue;
       const corners = f.q.map(([a, b, c]) => st(apply(m, [(v.x + a) * vs, (v.y + b) * vs, (v.z + c) * vs])));
       if (corners.every((c) => c[2] < -0.25)) continue; // below the ground (a body lying down)
@@ -103,7 +114,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
       const near = -mid[1] * COS + mid[2] * SIN;
       // Classic: lit by the cube face. Smooth: mostly by the shape's own normal, so round things shade round.
       let b = n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2];
-      if (v.n) { const sn = turn(m, v.n); b = 0.7 * (sn[0] * LIGHT[0] + sn[1] * LIGHT[1] + sn[2] * LIGHT[2]) + 0.3 * b; }
+      if (v.n) { let sn = turn(m, v.n); if (sc) { const l = Math.hypot(...sn) || 1; sn = sn.map((q) => q / l); } b = 0.7 * (sn[0] * LIGHT[0] + sn[1] * LIGHT[1] + sn[2] * LIGHT[2]) + 0.3 * b; }
       let ch = shade(v.c, ramps, b, 0, !!v.n);
       if (v.ao > 0.3) ch = shade(ch, ramps, 0, v.ao > 0.55 ? -2 : -1); // a crease: darker
       clipped += fillQuad(pts, near, ch, letters, depth, W, H);
@@ -160,7 +171,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
       for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) if (x >= 0 && y >= 0 && x < w && y < h) mark[y * w + x] = 1;
     }
     for (let i = 0; i < w * h; i++) if (mark[i] && result[i] === '.') result[i] = 's';
-  } else if (shadow) {
+  } else if (shadow && !(castShadow && !casters.length)) { // a cast shadow with nothing left to cast (a ship gone through its portal) is no shadow
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const ex = (x + 0.5 - frame.ox) / shadow.rx; const ey = (y + 0.5 - frame.oy) / (pitch === PITCH ? shadow.ry : Math.max(0.8, shadow.ry * SIN * 2));
       if (ex * ex + ey * ey <= 1 && result[y * w + x] === '.') result[y * w + x] = 's';
@@ -192,7 +203,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   for (const e of fx) {
     // name@anchor:k draws the effect at another anchor (a second chimney, a second brazier).
     const [full, step = '0'] = e.split(':'); const k = Number(step); const [name, at = null] = full.split('@');
-    const own = { smoke: 'muzzle', fire: 'flame', frost: 'frost', dust: 'dust', flash: 'muzzle', spark: 'muzzle', blast: 'muzzle', cloud: 'dust' };
+    const own = { smoke: 'muzzle', fire: 'flame', frost: 'frost', dust: 'dust', flash: 'muzzle', spark: 'muzzle', blast: 'muzzle', cloud: 'dust', snow: 'snow' };
     const whereFx = (n, g) => where(at && own[name] === n ? at : n, g);
     if (name === 'flash') {
       const m = whereFx('muzzle'); if (!m) continue;
@@ -248,6 +259,15 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
       // Water thrown up at the 'splash' anchor (on the surface): droplets rising, then falling, with k.
       const m = where('splash', true) || { x: frame.ox, y: frame.oy, near: Infinity };
       for (const [dx, dy, ch] of SPLASH[k % SPLASH.length]) put(m.x + dx * scale, m.y + dy * scale, ch, Infinity);
+    } else if (name === 'snow') {
+      // Snow blowing off something cold (the 'snow' anchor, or send it elsewhere with @): flakes drifting
+      // back and up from it, a little further each step; snow:0 to snow:11 makes one seamless loop.
+      const m = where(at || 'snow'); if (!m) continue;
+      for (let f = 0; f < 9; f++) {
+        const seed = (f * 37 + 11) % 23; const t = ((k + seed) % 12) / 12;
+        const x = m.x - (2 + t * 16 + (seed % 5)) * scale; const y = m.y - (t * 7 + (seed % 4) - 1) * scale + Math.sin((k + f) * 1.3) * 0.8;
+        put(x, y, t < 0.5 && f % 3 === 0 ? 'W' : t > 0.8 ? 'w' : 'x', m.near - 4);
+      }
     } else if (name === 'dust') {
       const m = whereFx('dust', true); if (!m) continue;
       for (const side of [-1, 1]) {

@@ -68,7 +68,7 @@ const rendered = {};
 const framesOf = async (id) => { if (!rendered[id]) { const u = await unit(id); rendered[id] = { u, frames: renderUnit(u) }; } return rendered[id]; };
 
 const WITCHER = {
-  church: ['hunter', 'knight', 'priest', 'zealot'], guilds: ['barge', 'halberdier', 'marksman', 'sellsword'], hunt: ['brute', 'hound', 'king', 'navigator', 'rider', 'steed'],
+  church: ['hunter', 'knight', 'priest', 'zealot'], guilds: ['barge', 'halberdier', 'marksman', 'sellsword'], hunt: ['brute', 'hound', 'king', 'naglfar', 'naglfar-portal', 'navigator', 'rider', 'steed'],
   mahakam: ['arbalest', 'axeman', 'sapper'], monsters: ['drowner', 'fleder', 'ghoul', 'griffin', 'hag', 'harpy', 'nekker', 'serpent', 'siren'], nilfgaard: ['archer', 'crossbowman', 'heavy', 'officer', 'spearman'],
   redania: ['crossbowman', 'infantry', 'knight', 'spearman'], scoiatael: ['archer', 'skirmisher', 'swordfighter'],
   skellige: ['berserker', 'jarl-berserk', 'jarl-plunder', 'jarl-sea', 'longship', 'raider', 'shieldmaiden'], witchers: ['elder', 'veteran', 'young'],
@@ -76,7 +76,7 @@ const WITCHER = {
 // The witchers, Redania's knight, Nilfgaard's officer and a Scoia'tael rider are mounted.
 const MOUNTED = new Set(['witcher-witchers-veteran', 'witcher-witchers-young', 'witcher-witchers-elder', 'witcher-redania-knight', 'witcher-nilfgaard-officer', 'witcher-scoiatael-swordfighter']);
 // Soldiers on the man-at-arms; beasts, flyers, sea creatures and boats on templates of their own.
-const TEMPLATE_OF = { 'light-tank': 'vehicle', farmhouse: 'building', hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat' };
+const TEMPLATE_OF = { 'light-tank': 'vehicle', farmhouse: 'building', hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat', naglfar: 'ghostship', 'naglfar-portal': 'ghostship' };
 test('the units: the Over the Top roster and the Witcher campaign armies, monsters and boats, each from its template\'s parts library', async () => {
   assert.deepEqual(UNITS, ['commonwealth-officer', 'commonwealth-special-ops', 'directorate-heavy', 'directorate-infantry', 'ironlegion-engineer', 'ironlegion-heavy', 'ironlegion-infantry', 'ironlegion-officer', 'ironlegion-officer-pistol', 'ironlegion-sniper', 'ironlegion-special-ops', 'pacific-engineer', 'pacific-sniper', ...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
     'woodland-brawl-elf', 'woodland-brawl-elf-snow', 'woodland-brawl-soldier', 'woodland-brawl-soldier-snow',
@@ -149,7 +149,8 @@ test('poses: in-betweens, key timing, shifts, and effects on single frames', asy
 for (const id of UNITS) {
   test(`${id}: the same pixels every time, matching the committed sheet`, async () => {
     const { u, frames } = await framesOf(id);
-    assert.deepEqual(renderUnit(u, { anims: ['walk'] }).walk, frames.walk);
+    const again = frames.walk ? 'walk' : Object.keys(frames)[0]; // a portal has no walk
+    assert.deepEqual(renderUnit(u, { anims: [again] })[again], frames[again]);
     const { rows, index } = sheetOf(u, frames);
     const img = toRGBA(rows, u.palette);
     const committed = await readFile(join(repo, `forge/voxel/sheets/${id}.png`));
@@ -167,11 +168,13 @@ for (const id of UNITS) {
     const { u, frames } = await framesOf(id);
     const letters = new Set(['.', ...Object.keys(u.palette)]);
     // Every unit has the five; WW1 soldiers also run, charge, reload, go prone and crawl; sea creatures rise out of the water and dive back under.
-    assert.deepEqual(Object.keys(frames).slice(0, 5), ['trench-soldier', 'vehicle'].includes(u.template.id) ? ['idle', 'walk', 'shoot', 'hurt', 'death'] : ['idle', 'walk', 'attack', 'hurt', 'death']);
-    const EXTRAS = { 'trench-soldier': ['run', 'charge', 'reload', 'prone', 'crawl'], sea: ['rise', 'dive'], serpent: ['rise', 'dive'] };
+    // The ghost ship comes and goes through a portal and unloads riders; its portal only swirls, opens and closes.
+    const SHIP = { ghostship: u.model.anims ? u.model.anims : ['idle', 'walk', 'arrive', 'depart', 'deploy', 'hurt', 'death'] }[u.template.id];
+    assert.deepEqual(Object.keys(frames).slice(0, 5), SHIP ? SHIP.slice(0, 5) : ['trench-soldier', 'vehicle'].includes(u.template.id) ? ['idle', 'walk', 'shoot', 'hurt', 'death'] : ['idle', 'walk', 'attack', 'hurt', 'death']);
+    const EXTRAS = { 'trench-soldier': ['run', 'charge', 'reload', 'prone', 'crawl'], sea: ['rise', 'dive'], serpent: ['rise', 'dive'], ghostship: (SHIP || []).slice(5) };
     // A unit may add moves of its own after the template's (the Iron Legion infantryman rises from prone).
     // A unit may also keep only some of them (model.anims: the Iron Legion officer neither charges nor crawls).
-    const extras = [...(EXTRAS[u.template.id] || []), ...Object.keys(u.model.timelines || {}).filter((a) => !(a in u.template.timelines))];
+    const extras = SHIP ? SHIP.slice(5) : [...(EXTRAS[u.template.id] || []), ...Object.keys(u.model.timelines || {}).filter((a) => !(a in u.template.timelines))];
     assert.deepEqual(Object.keys(frames).slice(5), u.model.anims ? extras.filter((a) => u.model.anims.includes(a)) : extras);
     for (const [anim, dirs] of Object.entries(frames)) {
       const box = frameOf(u, anim);
@@ -189,6 +192,7 @@ for (const id of UNITS) {
 
   test(`${id}: ${id.startsWith('ww1') ? 'the muzzle flashes, ' : ''}a hit lights him up, and he ends lying down`, async () => {
     const { u, frames } = await framesOf(id);
+    if (!frames.hurt) return; // a portal is never hit
     const gun = !!frames.shoot;
     // A fire or frost aura flickers on every frame; the hit flash is judged without it.
     const calm = u.aura?.length ? renderUnit({ ...u, aura: [] }, { anims: ['hurt'] }) : frames;
@@ -214,6 +218,8 @@ for (const id of UNITS) {
     if (gun) assert.ok(smoky >= 7, `smoke in ${smoky} of 8 facings`);
     // In water a dying creature or a holed boat sinks: almost nothing is left above the surface.
     const body = (f) => f.rows.join('').replace(/[.swxW]/g, '').length;
+    // The ghost ship breaks up and sinks into its mist: the hull and masts are gone, the mist and a few shards stay.
+    if (u.template.id === 'ghostship') { const tall = (f) => { const ys = f.rows.map((r, y) => (/[^.swxW]/.test(r) ? y : -1)).filter((y) => y >= 0); return Math.max(...ys) - Math.min(...ys); }; for (const d of [0, 4]) assert.ok(tall(frames.death[d].at(-1)) < tall(frames.idle[d][0]) * 0.5, `${DIR_NAMES[d]}: sunk into the mist`); return; }
     if (u.water) { for (const d of [0, 4]) assert.ok(body(frames.death[d].at(-1)) < body(frames.idle[d][0]) * 0.25, `${DIR_NAMES[d]}: sunk`); return; }
     // Beasts on four legs and flyers lie with legs or wings in the air: lower than they stood, and on the ground.
     const span = (f) => { const ys = f.rows.map((r, y) => (/[^.s]/.test(r) ? y : -1)).filter((y) => y >= 0); return [Math.min(...ys), Math.max(...ys)]; };

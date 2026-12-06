@@ -350,6 +350,12 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Naglfar, the Wild Hunt's ship, and its portal (Dec 2026)
+- **New template, `ghostship`**, with `witcher-hunt-naglfar` (body 72 x 44 art pixels at 8 map units a pixel) and `witcher-hunt-naglfar-portal` (14 x 15, a token): a long, low hull of black overlapping plates bristling with spikes and claw ribs, a tall hooked prow, three masts with torn frosted sails, pale runes, glowing slits and cold lanterns, six small riders of the Hunt, a bank of freezing mist with snow blowing off it and a crust of ice. Original design.
+- **Animations**: idle, walk (sailing, with a wake of broken ice and spray), arrive (bursts out of a portal), depart (sails into one), deploy (the gangway drops, light spills out, three riders come down), hurt (a white flash and falling ice) and death (breaks apart and sinks into the mist), in all 8 facings. The portal: idle, open and close, the same from every facing.
+- **Renderer**: a pose may scale a bone (`[sx, sy, sz]` after the shift; scaled to nothing, it is not drawn); `gate` and `gate2` bones hide the ship behind or beyond a portal's plane; a `snow` effect blows flakes off an anchor; a model's `face` draws one facing in every direction; a cast shadow with nothing to cast is no shadow.
+- **Game modules** gain `arriveHref`, `departHref` and `deployHref`.
+
 ## Sprite Forge 3D: Commonwealth special ops, slimmer lower body (Dec 2026)
 - **`commonwealth-special-ops`**: slimmer thighs, knees, shins and sabatons, side struts tucked in, a narrower waist band with two flush bays in place of four. Upper body, animations and frame sizes unchanged.
 

@@ -1,0 +1,118 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-hunt-naglfar",
+ "name": "Naglfar",
+ "template": "ghostship",
+ "pack": "witcher-hunt",
+ "text": "Naglfar, the Wild Hunt's flagship: a huge, long, low warship of black overlapping plates bristling with spikes and claw ribs, a tall hooked prow, three masts with torn dark sails rimed with frost, pale runes and cold lanterns, a few armoured riders on deck, riding a bank of freezing mist with snow blowing off it and ice spreading round it. It sails the sea lanes and glides over land alike, and comes and goes through a portal.",
+ "parts": {
+  "hull": "naglfar",
+  "rig": "naglfar",
+  "crew": "naglfar",
+  "lights": "naglfar",
+  "gangway": "naglfar",
+  "mist": "naglfar",
+  "portal": "naglfar"
+ },
+ "colours": {
+  "leather": [
+   "#08090c",
+   "#13171d",
+   "#222931",
+   "#36404c",
+   "#52606f"
+  ],
+  "metal": [
+   "#2c323a",
+   "#46505b",
+   "#6a7581",
+   "#929daa",
+   "#c2cad3"
+  ],
+  "clothA": [
+   "#15181d",
+   "#21252c",
+   "#2f343d",
+   "#424954",
+   "#5b6370"
+  ],
+  "clothB": [
+   "#3a4859",
+   "#53647a",
+   "#71849b",
+   "#95a7ba",
+   "#bccad8"
+  ],
+  "accent": [
+   "#2f6f9a",
+   "#4b95c2",
+   "#79bde0",
+   "#aee0f4",
+   "#e8f8ff"
+  ],
+  "coat": [
+   "#2f5671",
+   "#457394",
+   "#6595b4",
+   "#92bcd4",
+   "#c4e0ee"
+  ],
+  "snow": [
+   "#7f8fa6",
+   "#a9b8cb",
+   "#d3dde8",
+   "#eaf0f6",
+   "#fbfdff"
+  ],
+  "skin": [
+   "#3a0c10",
+   "#5a1418",
+   "#7a1e22",
+   "#9e2a2c",
+   "#bf3a36"
+  ]
+ },
+ "size": "standard",
+ "style": "rendered",
+ "spots": {
+  "deck": [
+   -10,
+   -15.5,
+   0
+  ],
+  "glow": [
+   [
+    -41.5,
+    0,
+    25.5
+   ],
+   [
+    40.5,
+    0,
+    35.2
+   ],
+   [
+    -18.8,
+    9.9,
+    12.2
+   ],
+   [
+    -18.8,
+    -9.9,
+    12.2
+   ],
+   [
+    15.2,
+    10.2,
+    12.2
+   ],
+   [
+    15.2,
+    -10.2,
+    12.2
+   ]
+  ]
+ }
+}

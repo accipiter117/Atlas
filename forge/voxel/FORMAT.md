@@ -98,10 +98,11 @@ A timeline is a few key poses. The Forge fills in the frames between them.
 }
 ```
 
-- A pose turns bones by `[about x, about y, about z]` degrees, optionally followed by a shift `[dx, dy, dz]`, and may move the whole body with `"root": [dx, dy, dz]`.
+- A pose turns bones by `[about x, about y, about z]` degrees, optionally followed by a shift `[dx, dy, dz]` and a scale `[sx, sy, sz]` about the joint (1 is full size; a bone scaled to nothing is not drawn: a portal tearing open from a slit, a light spilling out), and may move the whole body with `"root": [dx, dy, dz]`.
+- Two bones with no parts hide things: `gate` hides everything behind the plane across x at its joint, `gate2` everything beyond it, except bones whose names begin with `fx`, so a ship can sail out of a portal or into one (their joints rest far away).
 - `at` gives the frame each key lands on; without it keys are spread evenly. `eased: false` gives even motion (a walk) instead of easing into each key.
 - `loop: false` plays once; a game holds the last frame (a body stays down).
-- `fx` adds effects to single frames: `flash`, `spark` (a small, suppressed flash), `blast:0` and `blast:1` (a shotgun spitting a tongue of flame, then its dying flame) and `smoke:0` to `smoke:2` at the muzzle, `dust:0` and `dust:1` on the ground under the `dust` anchor, `hit`, which lights the whole figure for one frame (a hit with no blood), `fire:0` to `fire:2` and `frost:0` to `frost:2` at the `flame` or `frost` anchor (a cast spell, a torch), and on water `wave:0` to `wave:3` (ripples spreading round the `ripple` anchor) and `splash:0` to `splash:2` (spray thrown up at the `splash` anchor). `cloud:0` to `cloud:6` is a billowing cloud of dust and smoke on the ground that grows with the number (a building falling), sized with the unit.
+- `fx` adds effects to single frames: `flash`, `spark` (a small, suppressed flash), `blast:0` and `blast:1` (a shotgun spitting a tongue of flame, then its dying flame) and `smoke:0` to `smoke:2` at the muzzle, `dust:0` and `dust:1` on the ground under the `dust` anchor, `hit`, which lights the whole figure for one frame (a hit with no blood), `fire:0` to `fire:2` and `frost:0` to `frost:2` at the `flame` or `frost` anchor (a cast spell, a torch), and on water `wave:0` to `wave:3` (ripples spreading round the `ripple` anchor) and `splash:0` to `splash:2` (spray thrown up at the `splash` anchor). `snow:0` to `snow:11` is snow blowing off the `snow` anchor (one seamless loop). `cloud:0` to `cloud:6` is a billowing cloud of dust and smoke on the ground that grows with the number (a building falling), sized with the unit.
 - Any effect can be sent to another anchor with `@`: `smoke@chimney2:1`, `fire@brazier:0`, `cloud@a3:4`. A piece with two chimneys or three fire bowls names an anchor for each.
 
 The trench soldier has idle, walk, shoot, hurt and death.
@@ -123,6 +124,7 @@ The trench soldier has idle, walk, shoot, hurt and death.
 | `scenery` | world map mountains, hills and trees, drawn a voxel to a pixel and seen from the front (no turn) with a lower light from the left | `base`, and `sway` for a tree's lean | walk (the still picture the map paints) and idle (a tree's sway: rest, lean, lean the other way) |
 | `flag` | a faction flag on a short pole | `pole` and six cloth strips `c0` (by the pole) to `c5` (the flying end), each turning a little more than the last so a wave runs along it | idle (waving) |
 | `cavalry` | a rider on a horse (mounted witchers, knights, officers) | the horse (`hHips`, `hChest`, `hNeck`, `hHead`, `hTail`, two-part legs `legFL`/`legFL2` and so on) with a man-at-arms seated on `hChest` | idle, walk (a trot), attack (a cut from the saddle), hurt, death (horse and rider fall) |
+| `ghostship` | the Wild Hunt's Naglfar and its portal | `carry` (moves it all), `ship` (bob), `fore` and `aft` (the hull's halves, to break apart), three masts and four sail bones, `ramp` and `figR` (the gangway and riders), `mist`, `mist2`, `ice`, two wake bones, and `fx` bones for the portal, spray, shards, splinters and the door's light | idle, walk (sailing over sea or land), arrive (out of a portal), depart (into one), deploy (riders down the gangway), hurt, death (breaks up and sinks into the mist) |
 | `boat` | barges and longships | `hull`, `mast`, `sail`, `oarsL`, `oarsR` | idle (riding the swell), walk (rowing), attack (a surge), hurt, death (sinks) |
 
 The cavalry parts library has every man-at-arms part (so any rider kit fits) plus horse legs, body (plain, caparison, barding), head (plain, chanfron, light mane), tail and tack, drawn in the coat letters.
@@ -191,6 +193,7 @@ Pieces (the `piece` and `flag` templates, and anything else) may also give:
 - `anims`: only these animations (`["build"]` for an effect that is nothing but a build);
 - `fit`: `[w, h]` pixels the drawing must fill (without its shadow); `tools/gen` scales the model and sizes its frame to match (the world map buildings are fitted to the sprites they replace);
 - `light`: `[x, y, z]` towards the light, for a piece that wants it lower and more from the left (the `scenery` template, so a peak's right face falls into shade);
+- `face`: one facing drawn in every direction (`1`, the south-east view), for a piece that always faces the viewer, such as a portal;
 - `shadow` and `pitch`: its own ground shadow (`false` for none) and camera angle (the `flag` template looks from 12 degrees, nearly side on, so the emblem reads).
 
 `pack` is any Forge army pack in `forge/presets/packs/` that has the six palette roles. Packs without smoke or orange (the medieval armies) get the standard effect colours.

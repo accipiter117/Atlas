@@ -81,6 +81,8 @@ export function prepare(model, template, pack, library = null) {
     stretch,
     aura: model.aura || template.aura || [],
     directions: model.directions || template.directions || DIRECTIONS,
+    // face: one facing drawn in every direction (a portal that always faces the viewer), so a game can ask for any.
+    face: Number.isInteger(model.face) ? model.face : null,
     // model.anims: only these animations (an effect that is just a build, say), else every one.
     timelines: onlyAnims({ ...template.timelines, ...(model.timelines || {}) }, model.anims),
     speeds: { ...(template.speeds || {}), ...(model.speeds || {}) },
@@ -180,7 +182,7 @@ export const frameOf = (u, anim) => u.frames[anim] || u.frame;
 export function renderOne(u, anim, dir, i, timeline = u.timelines[anim]) {
   const poses = posesOf(u, anim, timeline);
   const n = Math.min(i, poses.length - 1);
-  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light });
+  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir: u.face ?? dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light });
 }
 /**
  * An animation's poses, with secondary motion added: bones the template lists in `follow` (a
@@ -225,6 +227,7 @@ export function renderUnit(u, { dirs = u.directions, anims = Object.keys(u.timel
   const out = {};
   for (const a of anims) {
     const poses = posesOf(u, a);
+    if (u.face != null) { const one = poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: u.face, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light })); out[a] = Array.from({ length: dirs }, () => one); continue; }
     out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light })));
   }
   return out;

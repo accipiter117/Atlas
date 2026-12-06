@@ -1,0 +1,122 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "witcher-hunt-naglfar",
+  "name": "Naglfar",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 12,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 160,
+        "h": 116
+      },
+      "origin": {
+        "x": 80,
+        "y": 76
+      }
+    },
+    "walk": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 928,
+      "frame": {
+        "w": 160,
+        "h": 116
+      },
+      "origin": {
+        "x": 80,
+        "y": 76
+      }
+    },
+    "arrive": {
+      "ms": 90,
+      "length": 14,
+      "loop": false,
+      "y": 1856,
+      "frame": {
+        "w": 160,
+        "h": 116
+      },
+      "origin": {
+        "x": 80,
+        "y": 76
+      }
+    },
+    "depart": {
+      "ms": 90,
+      "length": 12,
+      "loop": false,
+      "y": 2784,
+      "frame": {
+        "w": 160,
+        "h": 116
+      },
+      "origin": {
+        "x": 80,
+        "y": 76
+      }
+    },
+    "deploy": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 3712,
+      "frame": {
+        "w": 160,
+        "h": 116
+      },
+      "origin": {
+        "x": 80,
+        "y": 76
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 4640,
+      "frame": {
+        "w": 160,
+        "h": 116
+      },
+      "origin": {
+        "x": 80,
+        "y": 76
+      }
+    },
+    "death": {
+      "ms": 120,
+      "length": 12,
+      "loop": false,
+      "y": 5568,
+      "frame": {
+        "w": 160,
+        "h": 116
+      },
+      "origin": {
+        "x": 80,
+        "y": 76
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 2240,
+    "h": 6496
+  },
+  "image": "witcher-hunt-naglfar.png"
+}

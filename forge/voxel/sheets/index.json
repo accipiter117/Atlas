@@ -467,6 +467,34 @@
       "directions": 8
     },
     {
+      "id": "witcher-hunt-naglfar",
+      "name": "Naglfar",
+      "template": "ghostship",
+      "pack": "witcher-hunt",
+      "anims": [
+        "idle",
+        "walk",
+        "arrive",
+        "depart",
+        "deploy",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-hunt-naglfar-portal",
+      "name": "Portal of the Hunt",
+      "template": "ghostship",
+      "pack": "witcher-hunt",
+      "anims": [
+        "idle",
+        "open",
+        "close"
+      ],
+      "directions": 8
+    },
+    {
       "id": "witcher-hunt-navigator",
       "name": "Hunt navigator",
       "template": "man-at-arms",
