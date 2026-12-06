@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Iron Legion neck lip and sniper's prone elbows (Dec 2026)
+- **Infantryman's helmet**: a small neck guard back on, a short lip a few pixels deep over the neck only, no wider than the neck.
+- **Sniper lying down**: both elbows planted on the ground either side of the rifle, forearms up to the stock and fore-end, in prone fire, go prone, crawl and rise.
+
 ## Sprite Forge 3D: Iron Legion neck guard, pistol and aiming fixes (Dec 2026)
 - **Infantryman's helmet**: the neck guard cut back to a short, gentle flare that stops about level with the ears; the sides still come down to the cheeks.
 - **Pistol officer**: a pistol nearly twice the size, and an elbow, so his arm goes straight out at shoulder height and he fires dead ahead.
