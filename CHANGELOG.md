@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Directorate refinement pass (Dec 2026)
+- **Infantryman**: the khaki shoulder pads made smaller and neater; the olive webbing and pouches a shade lighter so they stand apart from the green tunic and the brown leather. Nothing else changed.
+- **Heavy trooper**: the machine gun made far easier to read. A dark gunmetal body with lit steel edges (no longer the same grey as the shoulder plates), steel fins on the barrel jacket, a longer barrel with a lit top and a banded flash hider, a taller carry handle, a bigger olive ammo box with a red stencil and a chunkier brass belt into the feed; held a little lower and further out from the armour.
+
 ## Sprite Forge 3D: the Compact sniper and engineer redesigned (Dec 2026)
 - **Sniper, a futuristic ninja**: the helmet replaced by a tight, layered navy head wrap tied at the back with a knot and two tails, covering the face, with one large horizontal lens across the eyes glowing a subdued electric blue; a futuristic mino cape of layered dark navy, slate and near-black synthetic strips over the shoulders and back, ragged at the hem and open at the front; the rifle unchanged.
 - **Engineer, a battlefield technician**: the helmet replaced by a huge, shallow conical kasa almost as wide as the shoulders (ribbed navy panels, a dark rim, a titanium cap with an ivory ring, a chin strap), a dark face covering with one narrow visor slit glowing a muted green; kozane leg armour of small overlapping titanium and slate plates in laced rows down the thighs and shins; a large technical pack with a diagnostic screen, compartments, canisters, cables, a wrench and an antenna.
