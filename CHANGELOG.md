@@ -350,6 +350,13 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Iron Legion heavy trooper reworked (Dec 2026)
+- **Bigger and cleaner**: a fifth bigger than the other Iron Legion units (body 58 x 77), with darker steel and fewer small bumps on the big plates, so they read as clean shapes instead of speckle.
+- **More armour detail**: panel lines and vent slots on the breastplate, pauldrons of three rimmed lames with rivets, ribbed forearm plates, a crest and comms pods on the helmet.
+- **A busier power pack**: two banded steel cells, a grille, a red lamp and a gauge, cooling fins, exhaust stacks, a whip antenna and cables to the shoulders.
+- **A bigger rifle**: the bullpup scaled up for him, with a banded barrel shroud, a muzzle brake and a longer magazine.
+- **A clearer marking**: a larger crimson field and white disc lower on the left upper arm. The idle no longer swings his legs; he dies lying on his pack.
+
 ## Sprite Forge 3D: the Iron Legion heavy trooper, and prone work for the officers (Dec 2026)
 - **A third Iron Legion unit**, from Matthew's brief: a heavy trooper in a powered exoskeleton. A fully enclosed gunmetal helmet with large bright red lenses, a reinforced jaw and two small breathing pipes; a sculpted light-steel breastplate and broad pauldrons with dark rims; a dark-steel frame over a charcoal undersuit with hip and knee actuators, struts, pistons and a power pack; gunmetal faulds, forearms and gauntlets; heavy mechanical boots; the marking painted on the left arm; the bullpup rifle in all black. A planted idle that shifts its weight, heavier steps, a three-round burst.
 - **Reload, prone, crawl and prone fire for every officer and the heavy**: the rifle officer and the heavy gain crawl and prone fire; the pistol officer goes prone with his pistol held out ahead, crawls, fires three shots lying down and rises.

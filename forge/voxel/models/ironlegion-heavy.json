@@ -19,7 +19,7 @@
  "colours": {
   "clothA": "#2b2d31",
   "clothB": "#3b4047",
-  "metal": "#959ba1",
+  "metal": "#7f868d",
   "coat": "#4c5259",
   "leather": "#1d1b1a",
   "accent": "#7e121b",
@@ -27,21 +27,18 @@
  },
  "style": "rendered",
  "size": "large",
+ "stretch": [
+  1.2,
+  1.2,
+  1.2
+ ],
  "timelines": {
   "idle": {
-   "name": "Idle: planted, rifle ready, a slow shift of weight from foot to foot and the frame settling",
+   "name": "Idle: feet planted, rifle ready, the frame settling and the upper body shifting, a look either way",
    "frames": 8,
    "keys": [
     {
      "bones": {
-      "pelvis": [
-       0,
-       0,
-       0,
-       0,
-       0.15,
-       0
-      ],
       "chest": [
        0,
        1,
@@ -56,17 +53,9 @@
       -0.12
      ],
      "bones": {
-      "pelvis": [
-       3,
-       0,
-       0,
-       0,
-       0.3,
-       0
-      ],
       "chest": [
-       -2,
-       1,
+       -1.5,
+       1.5,
        -3
       ],
       "head": [
@@ -78,14 +67,6 @@
     },
     {
      "bones": {
-      "pelvis": [
-       0,
-       0,
-       0,
-       0,
-       -0.15,
-       0
-      ],
       "chest": [
        0,
        1,
@@ -100,17 +81,9 @@
       -0.12
      ],
      "bones": {
-      "pelvis": [
-       -3,
-       0,
-       0,
-       0,
-       -0.3,
-       0
-      ],
       "chest": [
-       2,
-       1,
+       1.5,
+       1.5,
        3
       ],
       "head": [
@@ -314,6 +287,198 @@
      }
     }
    ]
+  },
+  "death": {
+   "name": "Death: a heavy collapse backwards, landing on his power pack",
+   "frames": 10,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    7,
+    9
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -1,
+      0,
+      0
+     ],
+     "bones": {
+      "chest": [
+       0,
+       -14,
+       0
+      ],
+      "head": [
+       0,
+       -16,
+       0
+      ],
+      "arms": [
+       0,
+       -20,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -1,
+      0,
+      -6
+     ],
+     "bones": {
+      "thighL": [
+       0,
+       -50,
+       0
+      ],
+      "shinL": [
+       0,
+       80,
+       0
+      ],
+      "thighR": [
+       0,
+       -40,
+       0
+      ],
+      "shinR": [
+       0,
+       75,
+       0
+      ],
+      "chest": [
+       0,
+       -10,
+       0
+      ],
+      "head": [
+       0,
+       -10,
+       0
+      ],
+      "arms": [
+       0,
+       15,
+       10
+      ]
+     }
+    },
+    {
+     "root": [
+      2,
+      0,
+      -6.4
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -55,
+       0
+      ],
+      "thighL": [
+       0,
+       -20,
+       0
+      ],
+      "shinL": [
+       0,
+       40,
+       0
+      ],
+      "thighR": [
+       0,
+       -15,
+       0
+      ],
+      "shinR": [
+       0,
+       35,
+       0
+      ],
+      "chest": [
+       0,
+       -8,
+       0
+      ],
+      "head": [
+       0,
+       -12,
+       0
+      ],
+      "arms": [
+       0,
+       45,
+       20
+      ]
+     }
+    },
+    {
+     "root": [
+      4,
+      0,
+      -6.1
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -88,
+       0
+      ],
+      "thighL": [
+       0,
+       6,
+       0
+      ],
+      "shinL": [
+       0,
+       4,
+       0
+      ],
+      "thighR": [
+       0,
+       2,
+       0
+      ],
+      "shinR": [
+       0,
+       10,
+       0
+      ],
+      "chest": [
+       0,
+       -2,
+       0
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "arms": [
+       0,
+       80,
+       25
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "hit"
+    ],
+    "8": [
+     "dust:0"
+    ],
+    "9": [
+     "dust:1"
+    ]
+   }
   },
   "rise": {
    "name": "Rise: pushes himself up on the exoskeleton, to a knee, then standing",
