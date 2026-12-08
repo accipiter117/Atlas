@@ -2,6 +2,38 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "bard-old",
+      "name": "The Court Bard (old)",
+      "template": "ruler",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle",
+        "dance",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "bard-young",
+      "name": "The Court Bard (young)",
+      "template": "ruler",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle",
+        "dance",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
       "id": "commonwealth-officer",
       "name": "Commonwealth Federation senior officer",
       "template": "trench-soldier",

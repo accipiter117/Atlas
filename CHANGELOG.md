@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the court bard, young and old (Dec 2026)
+- **`bard-young` and `bard-old`**, on the ruler template: an original court bard and troubadour in a parti-coloured mustard and plum doublet and hose, a dagged hem with bells, a two-tailed belled cap, a short cape, curled-toe boots and a round-backed lute. The old bard is the same man decades on: white hair and pointed beard, a rounder middle, faded colours, a stiffer jig.
+- **Animations**: idle (strumming, swaying, tapping a foot), dance (a jig while he strums, 16 frames), bow, walk, sing, hurt and kneel, in all 8 facings.
+
 ## Sprite Forge 3D: the crowned heads of the Continent (Dec 2026)
 - **New template, `ruler`**, and twelve original rulers for Woodland's Witcher campaign, keyed to a title and their realm's heraldry, not to any known character: `ruler-nilfgaard`, `ruler-redania`, `ruler-temeria`, `ruler-kaedwen`, `ruler-aedirn`, `ruler-kovir`, `ruler-skellige`, `ruler-elves`, `ruler-dryads`, `ruler-mahakam`, `ruler-guilds`, `ruler-church`, each with a `-snow` twin (idle only, snow on the shoulders and crown).
 - **Animations**: idle (16 frames, each ruler's own habit), walk (8), command (10, each ruler's own gesture, holding the last frame), speak (6, looping), hurt (4) and kneel (8, holding the last frame), in all 8 facings, at the Woodland units' size.
