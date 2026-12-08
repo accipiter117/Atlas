@@ -1,0 +1,138 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "ruler-redania",
+  "name": "The King of Redania",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 66,
+        "h": 74
+      },
+      "origin": {
+        "x": 33,
+        "y": 59
+      }
+    },
+    "walk": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 592,
+      "frame": {
+        "w": 66,
+        "h": 74
+      },
+      "origin": {
+        "x": 33,
+        "y": 59
+      }
+    },
+    "command": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 1184,
+      "frame": {
+        "w": 66,
+        "h": 74
+      },
+      "origin": {
+        "x": 33,
+        "y": 59
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "speak": {
+      "ms": 140,
+      "length": 6,
+      "loop": true,
+      "y": 1776,
+      "frame": {
+        "w": 66,
+        "h": 74
+      },
+      "origin": {
+        "x": 33,
+        "y": 59
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        2
+      ]
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 2368,
+      "frame": {
+        "w": 66,
+        "h": 74
+      },
+      "origin": {
+        "x": 33,
+        "y": 59
+      }
+    },
+    "kneel": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 2960,
+      "frame": {
+        "w": 66,
+        "h": 74
+      },
+      "origin": {
+        "x": 33,
+        "y": 59
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        5,
+        5
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 1056,
+    "h": 3552
+  },
+  "image": "ruler-redania.png"
+}

@@ -1,0 +1,56 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "ruler-nilfgaard-snow",
+  "name": "The Emperor in the Sun (snow)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 64,
+        "h": 71
+      },
+      "origin": {
+        "x": 32,
+        "y": 57
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        2,
+        1,
+        0,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 832,
+    "h": 568
+  },
+  "image": "ruler-nilfgaard-snow.png"
+}

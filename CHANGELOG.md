@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the crowned heads of the Continent (Dec 2026)
+- **New template, `ruler`**, and twelve original rulers for Woodland's Witcher campaign, keyed to a title and their realm's heraldry, not to any known character: `ruler-nilfgaard`, `ruler-redania`, `ruler-temeria`, `ruler-kaedwen`, `ruler-aedirn`, `ruler-kovir`, `ruler-skellige`, `ruler-elves`, `ruler-dryads`, `ruler-mahakam`, `ruler-guilds`, `ruler-church`, each with a `-snow` twin (idle only, snow on the shoulders and crown).
+- **Animations**: idle (16 frames, each ruler's own habit), walk (8), command (10, each ruler's own gesture, holding the last frame), speak (6, looping), hurt (4) and kneel (8, holding the last frame), in all 8 facings, at the Woodland units' size.
+- **Game modules** gain `commandHref`, `speakHref` and `kneelHref`.
+
 ## Sprite Forge 3D: Naglfar, the Wild Hunt's ship, and its portal (Dec 2026)
 - **New template, `ghostship`**, with `witcher-hunt-naglfar` (body 72 x 44 art pixels at 8 map units a pixel) and `witcher-hunt-naglfar-portal` (14 x 15, a token): a long, low hull of black overlapping plates bristling with spikes and claw ribs, a tall hooked prow, three masts with torn frosted sails, pale runes, glowing slits and cold lanterns, six small riders of the Hunt, a bank of freezing mist with snow blowing off it and a crust of ice. Original design.
 - **Animations**: idle, walk (sailing, with a wake of broken ice and spray), arrive (bursts out of a portal), depart (sails into one), deploy (the gangway drops, light spills out, three riders come down), hurt (a white flash and falling ice) and death (breaks apart and sinks into the mist), in all 8 facings. The portal: idle, open and close, the same from every facing.

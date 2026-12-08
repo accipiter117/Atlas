@@ -78,11 +78,12 @@ const MOUNTED = new Set(['witcher-witchers-veteran', 'witcher-witchers-young', '
 // Soldiers on the man-at-arms; beasts, flyers, sea creatures and boats on templates of their own.
 const TEMPLATE_OF = { 'light-tank': 'vehicle', farmhouse: 'building', hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat', naglfar: 'ghostship', 'naglfar-portal': 'ghostship' };
 test('the units: the Over the Top roster and the Witcher campaign armies, monsters and boats, each from its template\'s parts library', async () => {
-  assert.deepEqual(UNITS, ['commonwealth-officer', 'commonwealth-special-ops', 'directorate-heavy', 'directorate-infantry', 'ironlegion-engineer', 'ironlegion-heavy', 'ironlegion-infantry', 'ironlegion-officer', 'ironlegion-officer-pistol', 'ironlegion-sniper', 'ironlegion-special-ops', 'pacific-engineer', 'pacific-sniper', ...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
+  assert.deepEqual(UNITS, ['commonwealth-officer', 'commonwealth-special-ops', 'directorate-heavy', 'directorate-infantry', 'ironlegion-engineer', 'ironlegion-heavy', 'ironlegion-infantry', 'ironlegion-officer', 'ironlegion-officer-pistol', 'ironlegion-sniper', 'ironlegion-special-ops', 'pacific-engineer', 'pacific-sniper', 'ruler-aedirn', 'ruler-aedirn-snow', 'ruler-church', 'ruler-church-snow', 'ruler-dryads', 'ruler-dryads-snow', 'ruler-elves', 'ruler-elves-snow', 'ruler-guilds', 'ruler-guilds-snow', 'ruler-kaedwen', 'ruler-kaedwen-snow', 'ruler-kovir', 'ruler-kovir-snow', 'ruler-mahakam', 'ruler-mahakam-snow', 'ruler-nilfgaard', 'ruler-nilfgaard-snow', 'ruler-redania', 'ruler-redania-snow', 'ruler-skellige', 'ruler-skellige-snow', 'ruler-temeria', 'ruler-temeria-snow', ...Object.entries(WITCHER).flatMap(([f, ids]) => ids.map((id) => `witcher-${f}-${id}`)),
     'woodland-brawl-elf', 'woodland-brawl-elf-snow', 'woodland-brawl-soldier', 'woodland-brawl-soldier-snow',
     'ww1-france-farmhouse', 'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-light-tank', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
   for (const id of UNITS) {
     const m = await json(`forge/voxel/models/${id}.json`);
+    if (id.startsWith('ruler-')) { assert.equal(m.template, 'ruler', id); assert.equal(m.style, 'rendered'); continue; }
     assert.equal(m.template, MOUNTED.has(id) ? 'cavalry' : TEMPLATE_OF[id.split('-').slice(2).join('-')] || (/^(ww1|ironlegion|directorate|pacific|commonwealth)/.test(id) ? 'trench-soldier' : 'man-at-arms'), id);
     if (id.startsWith('witcher')) assert.equal(m.style, 'rendered', `${id} has the rendered look`);
   }
@@ -169,7 +170,7 @@ for (const id of UNITS) {
     const letters = new Set(['.', ...Object.keys(u.palette)]);
     // Every unit has the five; WW1 soldiers also run, charge, reload, go prone and crawl; sea creatures rise out of the water and dive back under.
     // The ghost ship comes and goes through a portal and unloads riders; its portal only swirls, opens and closes.
-    const SHIP = { ghostship: u.model.anims ? u.model.anims : ['idle', 'walk', 'arrive', 'depart', 'deploy', 'hurt', 'death'] }[u.template.id];
+    const SHIP = { ghostship: u.model.anims ? u.model.anims : ['idle', 'walk', 'arrive', 'depart', 'deploy', 'hurt', 'death'], ruler: u.model.anims || ['idle', 'walk', 'command', 'speak', 'hurt', 'kneel'] }[u.template.id]; // rulers command, speak and kneel; their snow twins only idle
     assert.deepEqual(Object.keys(frames).slice(0, 5), SHIP ? SHIP.slice(0, 5) : ['trench-soldier', 'vehicle'].includes(u.template.id) ? ['idle', 'walk', 'shoot', 'hurt', 'death'] : ['idle', 'walk', 'attack', 'hurt', 'death']);
     const EXTRAS = { 'trench-soldier': ['run', 'charge', 'reload', 'prone', 'crawl'], sea: ['rise', 'dive'], serpent: ['rise', 'dive'], ghostship: (SHIP || []).slice(5) };
     // A unit may add moves of its own after the template's (the Iron Legion infantryman rises from prone).
@@ -218,6 +219,7 @@ for (const id of UNITS) {
     if (gun) assert.ok(smoky >= 7, `smoke in ${smoky} of 8 facings`);
     // In water a dying creature or a holed boat sinks: almost nothing is left above the surface.
     const body = (f) => f.rows.join('').replace(/[.swxW]/g, '').length;
+    if (u.template.id === 'ruler') { for (const d of [0, 4]) { const top = (f) => f.rows.findIndex((r) => /[^.s]/.test(r)); assert.ok(top(frames.kneel[d].at(-1)) > top(frames.idle[d][0]) + 3, `${DIR_NAMES[d]}: kneeling, lower than standing`); } return; }
     // The ghost ship breaks up and sinks into its mist: the hull and masts are gone, the mist and a few shards stay.
     if (u.template.id === 'ghostship') { const tall = (f) => { const ys = f.rows.map((r, y) => (/[^.swxW]/.test(r) ? y : -1)).filter((y) => y >= 0); return Math.max(...ys) - Math.min(...ys); }; for (const d of [0, 4]) assert.ok(tall(frames.death[d].at(-1)) < tall(frames.idle[d][0]) * 0.5, `${DIR_NAMES[d]}: sunk into the mist`); return; }
     if (u.water) { for (const d of [0, 4]) assert.ok(body(frames.death[d].at(-1)) < body(frames.idle[d][0]) * 0.25, `${DIR_NAMES[d]}: sunk`); return; }

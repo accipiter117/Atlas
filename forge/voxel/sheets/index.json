@@ -313,6 +313,306 @@
       "directions": 8
     },
     {
+      "id": "ruler-aedirn",
+      "name": "The Princess of Aedirn",
+      "template": "ruler",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-aedirn-snow",
+      "name": "The Princess of Aedirn (snow)",
+      "template": "ruler",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-church",
+      "name": "The Hierarch of the Eternal Fire",
+      "template": "ruler",
+      "pack": "witcher-church",
+      "anims": [
+        "idle",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-church-snow",
+      "name": "The Hierarch of the Eternal Fire (snow)",
+      "template": "ruler",
+      "pack": "witcher-church",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-dryads",
+      "name": "The Lady of Brokilon",
+      "template": "ruler",
+      "pack": "witcher-scoiatael",
+      "anims": [
+        "idle",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-dryads-snow",
+      "name": "The Lady of Brokilon (snow)",
+      "template": "ruler",
+      "pack": "witcher-scoiatael",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-elves",
+      "name": "The King of the Free Elves",
+      "template": "ruler",
+      "pack": "witcher-scoiatael",
+      "anims": [
+        "idle",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-elves-snow",
+      "name": "The King of the Free Elves (snow)",
+      "template": "ruler",
+      "pack": "witcher-scoiatael",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-guilds",
+      "name": "The Guildmaster of Novigrad",
+      "template": "ruler",
+      "pack": "witcher-guilds",
+      "anims": [
+        "idle",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-guilds-snow",
+      "name": "The Guildmaster of Novigrad (snow)",
+      "template": "ruler",
+      "pack": "witcher-guilds",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-kaedwen",
+      "name": "The King of Kaedwen",
+      "template": "ruler",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-kaedwen-snow",
+      "name": "The King of Kaedwen (snow)",
+      "template": "ruler",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-kovir",
+      "name": "The Queen of Kovir and Poviss",
+      "template": "ruler",
+      "pack": "witcher-guilds",
+      "anims": [
+        "idle",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-kovir-snow",
+      "name": "The Queen of Kovir and Poviss (snow)",
+      "template": "ruler",
+      "pack": "witcher-guilds",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-mahakam",
+      "name": "The Elder of Mahakam",
+      "template": "ruler",
+      "pack": "witcher-mahakam",
+      "anims": [
+        "idle",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-mahakam-snow",
+      "name": "The Elder of Mahakam (snow)",
+      "template": "ruler",
+      "pack": "witcher-mahakam",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-nilfgaard",
+      "name": "The Emperor in the Sun",
+      "template": "ruler",
+      "pack": "witcher-nilfgaard",
+      "anims": [
+        "idle",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-nilfgaard-snow",
+      "name": "The Emperor in the Sun (snow)",
+      "template": "ruler",
+      "pack": "witcher-nilfgaard",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-redania",
+      "name": "The King of Redania",
+      "template": "ruler",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-redania-snow",
+      "name": "The King of Redania (snow)",
+      "template": "ruler",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-skellige",
+      "name": "The Jarl of Skellige",
+      "template": "ruler",
+      "pack": "witcher-skellige",
+      "anims": [
+        "idle",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-skellige-snow",
+      "name": "The Jarl of Skellige (snow)",
+      "template": "ruler",
+      "pack": "witcher-skellige",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-temeria",
+      "name": "The Queen of Temeria",
+      "template": "ruler",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle",
+        "walk",
+        "command",
+        "speak",
+        "hurt",
+        "kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "ruler-temeria-snow",
+      "name": "The Queen of Temeria (snow)",
+      "template": "ruler",
+      "pack": "witcher-redania",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
       "id": "witcher-church-hunter",
       "name": "Witch hunter",
       "template": "man-at-arms",

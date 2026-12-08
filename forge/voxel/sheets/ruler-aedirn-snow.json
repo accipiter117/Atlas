@@ -1,0 +1,38 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "ruler-aedirn-snow",
+  "name": "The Princess of Aedirn (snow)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 59,
+        "h": 65
+      },
+      "origin": {
+        "x": 29,
+        "y": 52
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 944,
+    "h": 520
+  },
+  "image": "ruler-aedirn-snow.png"
+}

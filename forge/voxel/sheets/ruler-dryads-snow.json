@@ -1,0 +1,56 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "ruler-dryads-snow",
+  "name": "The Lady of Brokilon (snow)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 54,
+        "h": 60
+      },
+      "origin": {
+        "x": 27,
+        "y": 48
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        11,
+        13,
+        14
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 810,
+    "h": 480
+  },
+  "image": "ruler-dryads-snow.png"
+}

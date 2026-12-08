@@ -1,0 +1,156 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "ruler-guilds",
+  "name": "The Guildmaster of Novigrad",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 61,
+        "h": 68
+      },
+      "origin": {
+        "x": 30,
+        "y": 54
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        11,
+        10,
+        13
+      ]
+    },
+    "walk": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 544,
+      "frame": {
+        "w": 61,
+        "h": 68
+      },
+      "origin": {
+        "x": 30,
+        "y": 54
+      }
+    },
+    "command": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 1088,
+      "frame": {
+        "w": 61,
+        "h": 68
+      },
+      "origin": {
+        "x": 30,
+        "y": 54
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "speak": {
+      "ms": 140,
+      "length": 6,
+      "loop": true,
+      "y": 1632,
+      "frame": {
+        "w": 61,
+        "h": 68
+      },
+      "origin": {
+        "x": 30,
+        "y": 54
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        2
+      ]
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 2176,
+      "frame": {
+        "w": 61,
+        "h": 68
+      },
+      "origin": {
+        "x": 30,
+        "y": 54
+      }
+    },
+    "kneel": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 2720,
+      "frame": {
+        "w": 61,
+        "h": 68
+      },
+      "origin": {
+        "x": 30,
+        "y": 54
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        5,
+        5
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+  "size": {
+    "w": 854,
+    "h": 3264
+  },
+  "image": "ruler-guilds.png"
+}
