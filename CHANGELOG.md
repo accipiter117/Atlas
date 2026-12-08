@@ -350,6 +350,9 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Gorm, hunchbacked and dual-wielding (Dec 2026)
+- **`witcher-witchers-brute`** and **`-mounted`**: a great hump over the shoulders, the small bald head lower and sunk forward between them, even thicker arms bare from short leather sleeves (studded bracers at the wrists, a scar), and a longsword in each fist (`longswords-dual`) in place of the sword on the back. On foot, his death flings both arms out so the blades lie on the ground.
+
 ## Sprite Forge 3D: Gorm, a hulking witcher (Dec 2026)
 - **`witcher-witchers-brute`** (on foot, man-at-arms) and **`witcher-witchers-brute-mounted`** (on a dark bay horse, cavalry): the witcher school's dark leather jacket, straps, studded pauldrons and two swords on a gorilla's build: a barrel chest, huge arms and fists, thick legs, a small bald head set low on a thick neck, pale skin, scars and yellow cat's eyes. New parts in both libraries (`witcher-jacket-broad`, `face-witcher-brute`, `leather-arms-huge`, `longsword-huge-fist`, `back-sword-broad`; on foot also `hose-heavy` and `boots-heavy`).
 
