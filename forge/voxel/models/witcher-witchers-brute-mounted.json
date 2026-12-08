@@ -1,0 +1,29 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-witchers-brute-mounted",
+ "name": "Gorm, hulking witcher, mounted",
+ "template": "cavalry",
+ "pack": "witcher-witchers",
+ "text": "A hulking witcher on a big dark bay horse, built like a gorilla: a barrel chest and huge arms in the school's dark leather jacket, straps and studded pauldrons, a small bald head on a thick neck, pale skin, scars and yellow cat's eyes, a longsword in his fist and a second across his back.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "witcher-jacket-broad",
+  "head": "face-witcher-brute",
+  "arms": "leather-arms-huge",
+  "weapon": "longsword-huge-fist",
+  "kit": "back-sword-broad",
+  "horse-legs": "plain",
+  "horse-body": "plain",
+  "horse-head": "plain",
+  "horse-tail": "plain",
+  "tack": "saddle"
+ },
+ "colours": {
+  "skin": "#b39784",
+  "coat": "#3e2a1e"
+ },
+ "style": "rendered"
+}

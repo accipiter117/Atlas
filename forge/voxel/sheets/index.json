@@ -1307,6 +1307,34 @@
       "directions": 8
     },
     {
+      "id": "witcher-witchers-brute",
+      "name": "Gorm, hulking witcher",
+      "template": "man-at-arms",
+      "pack": "witcher-witchers",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-witchers-brute-mounted",
+      "name": "Gorm, hulking witcher, mounted",
+      "template": "cavalry",
+      "pack": "witcher-witchers",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "witcher-witchers-elder",
       "name": "Hollis, elder witcher, mounted",
       "template": "cavalry",

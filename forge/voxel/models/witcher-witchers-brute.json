@@ -1,0 +1,23 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-witchers-brute",
+ "name": "Gorm, hulking witcher",
+ "template": "man-at-arms",
+ "pack": "witcher-witchers",
+ "text": "A hulking witcher built like a gorilla: a barrel chest and huge arms in the school's dark leather jacket, straps and studded pauldrons, a small bald head on a thick neck, pale skin, scars and yellow cat's eyes, a longsword in his fist and a second across his back.",
+ "parts": {
+  "legs": "hose-heavy",
+  "boots": "boots-heavy",
+  "body": "witcher-jacket-broad",
+  "head": "face-witcher-brute",
+  "arms": "leather-arms-huge",
+  "weapon": "longsword-huge-fist",
+  "kit": "back-sword-broad"
+ },
+ "colours": {
+  "skin": "#b39784"
+ },
+ "style": "rendered"
+}

@@ -350,6 +350,9 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Gorm, a hulking witcher (Dec 2026)
+- **`witcher-witchers-brute`** (on foot, man-at-arms) and **`witcher-witchers-brute-mounted`** (on a dark bay horse, cavalry): the witcher school's dark leather jacket, straps, studded pauldrons and two swords on a gorilla's build: a barrel chest, huge arms and fists, thick legs, a small bald head set low on a thick neck, pale skin, scars and yellow cat's eyes. New parts in both libraries (`witcher-jacket-broad`, `face-witcher-brute`, `leather-arms-huge`, `longsword-huge-fist`, `back-sword-broad`; on foot also `hose-heavy` and `boots-heavy`).
+
 ## Sprite Forge 3D: the court bard, young and old (Dec 2026)
 - **`bard-young` and `bard-old`**, on the ruler template: an original court bard and troubadour in a parti-coloured mustard and plum doublet and hose, a dagged hem with bells, a two-tailed belled cap, a short cape, curled-toe boots and a round-backed lute. The old bard is the same man decades on: white hair and pointed beard, a rounder middle, faded colours, a stiffer jig.
 - **Animations**: idle (strumming, swaying, tapping a foot), dance (a jig while he strums, 16 frames), bow, walk, sing, hurt and kneel, in all 8 facings.
