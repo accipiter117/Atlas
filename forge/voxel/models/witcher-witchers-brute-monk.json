@@ -1,0 +1,238 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-witchers-brute-monk",
+ "name": "Gorm, in a monk's habit",
+ "template": "man-at-arms",
+ "pack": "witcher-witchers",
+ "text": "The same hulking, hunchbacked witcher in a monk's brown habit: the hood drawn over his small bald head, the face in its shadow and the yellow cat's eyes showing, a rope belt, wide sleeves to the elbow and enormous bare forearms, a longsword in each fist.",
+ "parts": {
+  "legs": "hose-heavy",
+  "boots": "boots-heavy",
+  "body": "monk-habit-broad",
+  "head": "face-witcher-brute",
+  "headgear": "hood-monk-brute",
+  "arms": "monk-arms-huge",
+  "weapon": "longswords-dual"
+ },
+ "colours": {
+  "skin": "#b39784",
+  "clothB": "#4e3220"
+ },
+ "style": "rendered",
+ "timelines": {
+  "death": {
+   "name": "Death: struck, the knees go, falls back and lies still, the two swords flung out to his sides",
+   "frames": 10,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    7,
+    9
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -1,
+      0,
+      0
+     ],
+     "bones": {
+      "chest": [
+       0,
+       -14,
+       0
+      ],
+      "head": [
+       0,
+       -16,
+       0
+      ],
+      "armR": [
+       0,
+       -20,
+       0
+      ],
+      "armL": [
+       0,
+       -14,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -1,
+      0,
+      -6
+     ],
+     "bones": {
+      "thighL": [
+       0,
+       -50,
+       0
+      ],
+      "shinL": [
+       0,
+       80,
+       0
+      ],
+      "thighR": [
+       0,
+       -40,
+       0
+      ],
+      "shinR": [
+       0,
+       75,
+       0
+      ],
+      "chest": [
+       0,
+       -10,
+       0
+      ],
+      "head": [
+       0,
+       -10,
+       0
+      ],
+      "armR": [
+       0,
+       15,
+       10
+      ],
+      "armL": [
+       0,
+       10.5,
+       7
+      ]
+     }
+    },
+    {
+     "root": [
+      2,
+      0,
+      -9
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -55,
+       0
+      ],
+      "thighL": [
+       0,
+       -20,
+       0
+      ],
+      "shinL": [
+       0,
+       40,
+       0
+      ],
+      "thighR": [
+       0,
+       -15,
+       0
+      ],
+      "shinR": [
+       0,
+       35,
+       0
+      ],
+      "chest": [
+       0,
+       -8,
+       0
+      ],
+      "head": [
+       0,
+       -12,
+       0
+      ],
+      "armR": [
+       0,
+       -11,
+       20
+      ],
+      "armL": [
+       0,
+       -9,
+       14
+      ]
+     }
+    },
+    {
+     "root": [
+      4,
+      0,
+      -10.5
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -88,
+       0
+      ],
+      "thighL": [
+       0,
+       6,
+       0
+      ],
+      "shinL": [
+       0,
+       4,
+       0
+      ],
+      "thighR": [
+       0,
+       2,
+       0
+      ],
+      "shinR": [
+       0,
+       10,
+       0
+      ],
+      "chest": [
+       0,
+       -2,
+       0
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "armR": [
+       0,
+       -20,
+       25
+      ],
+      "armL": [
+       0,
+       -16,
+       17.5
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "hit"
+    ],
+    "8": [
+     "dust:0"
+    ],
+    "9": [
+     "dust:1"
+    ]
+   }
+  }
+ }
+}

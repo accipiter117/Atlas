@@ -71,10 +71,10 @@ const WITCHER = {
   church: ['hunter', 'knight', 'priest', 'zealot'], guilds: ['barge', 'halberdier', 'marksman', 'sellsword'], hunt: ['brute', 'hound', 'king', 'naglfar', 'naglfar-portal', 'navigator', 'rider', 'steed'],
   mahakam: ['arbalest', 'axeman', 'sapper'], monsters: ['drowner', 'fleder', 'ghoul', 'griffin', 'hag', 'harpy', 'nekker', 'serpent', 'siren'], nilfgaard: ['archer', 'crossbowman', 'heavy', 'officer', 'spearman'],
   redania: ['crossbowman', 'infantry', 'knight', 'spearman'], scoiatael: ['archer', 'skirmisher', 'swordfighter'],
-  skellige: ['berserker', 'jarl-berserk', 'jarl-plunder', 'jarl-sea', 'longship', 'raider', 'shieldmaiden'], witchers: ['brute', 'brute-mounted', 'elder', 'veteran', 'young'],
+  skellige: ['berserker', 'jarl-berserk', 'jarl-plunder', 'jarl-sea', 'longship', 'raider', 'shieldmaiden'], witchers: ['brute', 'brute-monk', 'brute-monk-mounted', 'brute-mounted', 'elder', 'veteran', 'young'],
 };
 // The witchers, Redania's knight, Nilfgaard's officer and a Scoia'tael rider are mounted.
-const MOUNTED = new Set(['witcher-witchers-brute-mounted', 'witcher-witchers-veteran', 'witcher-witchers-young', 'witcher-witchers-elder', 'witcher-redania-knight', 'witcher-nilfgaard-officer', 'witcher-scoiatael-swordfighter']);
+const MOUNTED = new Set(['witcher-witchers-brute-mounted', 'witcher-witchers-brute-monk-mounted', 'witcher-witchers-veteran', 'witcher-witchers-young', 'witcher-witchers-elder', 'witcher-redania-knight', 'witcher-nilfgaard-officer', 'witcher-scoiatael-swordfighter']);
 // Soldiers on the man-at-arms; beasts, flyers, sea creatures and boats on templates of their own.
 const TEMPLATE_OF = { 'light-tank': 'vehicle', farmhouse: 'building', hound: 'beast4', steed: 'beast4', griffin: 'beast4', nekker: 'beast', ghoul: 'beast', drowner: 'beast', hag: 'beast', harpy: 'flyer', fleder: 'flyer', siren: 'sea', serpent: 'serpent', barge: 'boat', longship: 'boat', naglfar: 'ghostship', 'naglfar-portal': 'ghostship' };
 test('the units: the Over the Top roster and the Witcher campaign armies, monsters and boats, each from its template\'s parts library', async () => {
@@ -235,7 +235,7 @@ for (const id of UNITS) {
       const ys = f.rows.map((r, y) => (/[^.s]/.test(r) ? y : -1)).filter((y) => y >= 0);
       const xs = f.rows.flatMap((r) => [...r].map((ch, x) => (/[^.s]/.test(ch) ? x : -1))).filter((x) => x >= 0);
       const wide = Math.max(...xs) - Math.min(...xs); const tall = Math.max(...ys) - Math.min(...ys);
-      assert.ok(wide > tall * (id === 'witcher-witchers-brute' ? 1.3 : 1.6), `${DIR_NAMES[d]}: lying down (${wide} by ${tall})`); // the hulking witcher is as deep in the chest lying down as he is wide
+      assert.ok(wide > tall * (id.startsWith('witcher-witchers-brute') ? 1.3 : 1.6), `${DIR_NAMES[d]}: lying down (${wide} by ${tall})`); // the hulking witcher is as deep in the chest lying down as he is wide
       assert.ok(Math.max(...ys) <= frameOf(u, 'death').oy + 8, 'on the ground, not sunk through it');
     }
   });

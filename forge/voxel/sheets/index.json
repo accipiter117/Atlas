@@ -1321,6 +1321,34 @@
       "directions": 8
     },
     {
+      "id": "witcher-witchers-brute-monk",
+      "name": "Gorm, in a monk's habit",
+      "template": "man-at-arms",
+      "pack": "witcher-witchers",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "witcher-witchers-brute-monk-mounted",
+      "name": "Gorm, in a monk's habit, mounted",
+      "template": "cavalry",
+      "pack": "witcher-witchers",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "witcher-witchers-brute-mounted",
       "name": "Gorm, hulking witcher, mounted",
       "template": "cavalry",

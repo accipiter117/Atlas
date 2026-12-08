@@ -1,0 +1,30 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after creatures of Witcher folklore, not copies of any game's artwork",
+ "id": "witcher-witchers-brute-monk-mounted",
+ "name": "Gorm, in a monk's habit, mounted",
+ "template": "cavalry",
+ "pack": "witcher-witchers",
+ "text": "The same hulking, hunchbacked witcher in a monk's brown habit: the hood drawn over his small bald head, the face in its shadow and the yellow cat's eyes showing, a rope belt, wide sleeves to the elbow and enormous bare forearms, a longsword in each fist. He rides a big dark bay horse.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "monk-habit-broad-seated",
+  "head": "face-witcher-brute",
+  "headgear": "hood-monk-brute",
+  "arms": "monk-arms-huge",
+  "weapon": "longswords-dual",
+  "horse-legs": "plain",
+  "horse-body": "plain",
+  "horse-head": "plain",
+  "horse-tail": "plain",
+  "tack": "saddle"
+ },
+ "colours": {
+  "skin": "#b39784",
+  "clothB": "#4e3220",
+  "coat": "#3e2a1e"
+ },
+ "style": "rendered"
+}

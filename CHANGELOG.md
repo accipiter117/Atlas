@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Gorm's bandoliers, and Gorm in a monk's habit (Dec 2026)
+- **`witcher-witchers-brute`** and **`-mounted`**: two heavy equipment belts crossed over the chest and back, hung with pouches, potion vials and throwing knives, and pouches on the belt, in place of the thin straps.
+- **`witcher-witchers-brute-monk`** and **`-monk-mounted`**: the same hunchbacked build in a hooded brown monk's habit: the hood drawn over his small bald head with the yellow eyes showing from its shadow, the cowl over the hump, a knotted rope belt, wide sleeves to the elbow and bare forearms, a longsword in each fist; the habit falls to the ankles on foot and gathers over the saddle mounted.
+
 ## Sprite Forge 3D: Gorm, hunchbacked and dual-wielding (Dec 2026)
 - **`witcher-witchers-brute`** and **`-mounted`**: a great hump over the shoulders, the small bald head lower and sunk forward between them, even thicker arms bare from short leather sleeves (studded bracers at the wrists, a scar), and a longsword in each fist (`longswords-dual`) in place of the sword on the back. On foot, his death flings both arms out so the blades lie on the ground.
 
