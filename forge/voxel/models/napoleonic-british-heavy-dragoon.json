@@ -1,0 +1,66 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+ "id": "napoleonic-british-heavy-dragoon",
+ "name": "British heavy dragoon",
+ "template": "line-cavalry",
+ "pack": "ww1-britain",
+ "text": "A British heavy dragoon of 1815 on a big bay: the brass helmet with its black horsehair crest, a red coatee closed with gold-laced loops, white breeches and jacked boots, white gauntlets, the long straight heavy cavalry sword, a pistol in the holster.",
+ "parts": {
+  "horse-legs": "bay",
+  "horse-body": "heavy-bay",
+  "horse-tail": "bay",
+  "horse-head": "bay",
+  "hand": "pistol-lance",
+  "tack": "shabraque",
+  "legs": "breeches-boots",
+  "body": "coatee-heavy-dragoon",
+  "arms": "sleeves-heavy-dragoon",
+  "head": "face-dragoon",
+  "headgear": "heavy-helmet",
+  "sword": "heavy-sword"
+ },
+ "colours": {
+  "skin": "#e4bea0",
+  "clothA": "#a3242a",
+  "clothB": "#e6e2d6",
+  "coat": "#e8e4d8",
+  "accent": "#1f2a44",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#2e2a28",
+   "#6b4a2c",
+   "#8f6a44"
+  ],
+  "metal": "#9aa3ab",
+  "snow": "#c9a23a"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large",
+ "anims": [
+  "idle",
+  "walk",
+  "trot",
+  "gallop",
+  "charge",
+  "attention",
+  "fire",
+  "reload",
+  "draw-sword",
+  "sheathe-sword",
+  "sword-thrust",
+  "sword-slash",
+  "hurt",
+  "death",
+  "death-fall",
+  "death-slump"
+ ]
+}

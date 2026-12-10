@@ -1,0 +1,44 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+ "id": "napoleonic-british-highlander",
+ "name": "British Highlander",
+ "template": "line-infantry",
+ "pack": "ww1-britain",
+ "text": "A Highland infantryman of 1815: the red coatee with yellow facings, a dark tartan kilt with a white sporran, red and white diced hose, and the black feather bonnet with its diced band and white hackle.",
+ "parts": {
+  "legs": "kilt",
+  "body": "coatee-british",
+  "kit": "pack-british",
+  "head": "face-highlander",
+  "weapon": "musket",
+  "arms": "sleeves-british",
+  "headgear": "feather-bonnet"
+ },
+ "colours": {
+  "skin": "#e4bea0",
+  "clothA": "#a3242a",
+  "clothB": "#22382c",
+  "coat": "#e8e4d8",
+  "accent": "#d9b63a",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#2e2a28",
+   "#6e4c30",
+   "#8c6640"
+  ],
+  "metal": "#8f969c",
+  "snow": "#c49a3a",
+  "trim": "#2f5a32"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large"
+}

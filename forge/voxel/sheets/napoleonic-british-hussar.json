@@ -1,0 +1,314 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "napoleonic-british-hussar",
+  "name": "British hussar",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 225,
+        "h": 198
+      },
+      "origin": {
+        "x": 113,
+        "y": 150
+      }
+    },
+    "walk": {
+      "ms": 120,
+      "length": 8,
+      "loop": true,
+      "y": 1584,
+      "frame": {
+        "w": 225,
+        "h": 198
+      },
+      "origin": {
+        "x": 113,
+        "y": 150
+      }
+    },
+    "trot": {
+      "ms": 90,
+      "length": 8,
+      "loop": true,
+      "y": 3168,
+      "frame": {
+        "w": 225,
+        "h": 198
+      },
+      "origin": {
+        "x": 113,
+        "y": 150
+      }
+    },
+    "gallop": {
+      "ms": 70,
+      "length": 8,
+      "loop": true,
+      "y": 4752,
+      "frame": {
+        "w": 225,
+        "h": 198
+      },
+      "origin": {
+        "x": 113,
+        "y": 150
+      }
+    },
+    "charge": {
+      "ms": 70,
+      "length": 8,
+      "loop": true,
+      "y": 6336,
+      "frame": {
+        "w": 246,
+        "h": 198
+      },
+      "origin": {
+        "x": 123,
+        "y": 150
+      }
+    },
+    "attention": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 7920,
+      "frame": {
+        "w": 225,
+        "h": 198
+      },
+      "origin": {
+        "x": 113,
+        "y": 150
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "fire": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 9504,
+      "frame": {
+        "w": 225,
+        "h": 198
+      },
+      "origin": {
+        "x": 113,
+        "y": 150
+      }
+    },
+    "reload": {
+      "ms": 140,
+      "length": 16,
+      "loop": false,
+      "y": 11088,
+      "frame": {
+        "w": 225,
+        "h": 198
+      },
+      "origin": {
+        "x": 113,
+        "y": 150
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        10,
+        11,
+        12,
+        0
+      ]
+    },
+    "draw-sword": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 12672,
+      "frame": {
+        "w": 225,
+        "h": 198
+      },
+      "origin": {
+        "x": 113,
+        "y": 150
+      }
+    },
+    "sheathe-sword": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 14256,
+      "frame": {
+        "w": 225,
+        "h": 198
+      },
+      "origin": {
+        "x": 113,
+        "y": 150
+      }
+    },
+    "sword-thrust": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 15840,
+      "frame": {
+        "w": 246,
+        "h": 198
+      },
+      "origin": {
+        "x": 123,
+        "y": 150
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    "sword-slash": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 17424,
+      "frame": {
+        "w": 225,
+        "h": 198
+      },
+      "origin": {
+        "x": 113,
+        "y": 150
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 19008,
+      "frame": {
+        "w": 225,
+        "h": 198
+      },
+      "origin": {
+        "x": 113,
+        "y": 150
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 20592,
+      "frame": {
+        "w": 246,
+        "h": 198
+      },
+      "origin": {
+        "x": 123,
+        "y": 150
+      }
+    },
+    "death-fall": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 22176,
+      "frame": {
+        "w": 246,
+        "h": 198
+      },
+      "origin": {
+        "x": 123,
+        "y": 150
+      }
+    },
+    "death-slump": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 23760,
+      "frame": {
+        "w": 225,
+        "h": 198
+      },
+      "origin": {
+        "x": 113,
+        "y": 150
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+  "size": {
+    "w": 3600,
+    "h": 25344
+  },
+  "image": "napoleonic-british-hussar.png"
+}

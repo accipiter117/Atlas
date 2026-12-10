@@ -1,0 +1,38 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the guns of 1815",
+ "id": "napoleonic-british-9pdr",
+ "name": "British 9-pounder",
+ "template": "field-gun",
+ "pack": "ww1-britain",
+ "text": "A British 9-pounder of 1815, unlimbered: a bronze barrel on a grey-blue block-trail carriage with black ironwork, between two spoked wheels.",
+ "parts": {
+  "gun": "block-trail"
+ },
+ "colours": {
+  "clothA": "#55626e",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#2e2a28",
+   "#6b4a2c",
+   "#8f6a44"
+  ],
+  "snow": "#b8893a",
+  "skin": "#e4bea0",
+  "clothB": "#7d7f80",
+  "coat": "#e8e4d8",
+  "accent": "#a5262a",
+  "metal": "#9aa3ab",
+  "trim": "#d9b63a"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large"
+}

@@ -30,7 +30,8 @@
    "#8c6640"
   ],
   "metal": "#8f969c",
-  "snow": "#c49a3a"
+  "snow": "#c49a3a",
+  "trim": "#2f5a32"
  },
  "style": {
   "detail": 3,

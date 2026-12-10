@@ -22,7 +22,8 @@ export const SHEET_FORMAT_3 = 'sprite-forge-voxel-sheet/3';
 // Effect colours for packs that lack them (the medieval armies have no smoke or orange).
 const EFFECT_COLOURS = { K: '#2a2018', s: 'rgba(20,14,8,0.28)', W: '#f4f6f8', y: '#ffe680', O: '#ff8a2a', S: 'rgba(196,194,184,0.8)', w: 'rgba(255,255,255,0.7)', x: '#bfe6f2', X: '#5aa7c8', e: '#ff3b30', D: 'rgba(150,134,112,0.85)' };
 /** The six palette roles and their letters, dark to light (every voxel template uses these). */
-export const ROLE_LETTERS = { skin: '01234', clothA: '56789', clothB: '#$%&*', metal: '+=?@^', leather: '~abcd', accent: 'efghi', coat: 'jklmn', snow: 'PQRTU' };
+export const ROLE_LETTERS = { skin: '01234', clothA: '56789', clothB: '#$%&*', metal: '+=?@^', leather: '~abcd', accent: 'efghi', coat: 'jklmn', snow: 'PQRTU', trim: 'oprtv' };
+// trim: a second accent for uniforms with two (a light company's green tuft beside yellow facings, a hussar's busby bag).
 // coat: a mount's hide (a rider's horse), so it need not share the rider's skin.
 // snow: lying on a piece's tops in its winter version (model.snow), white with a cold shadow.
 const SNOW = ['#7f8fa6', '#a9b8cb', '#d3dde8', '#eaf0f6', '#fbfdff'];

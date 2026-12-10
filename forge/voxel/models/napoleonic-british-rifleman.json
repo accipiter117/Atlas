@@ -1,0 +1,44 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+ "id": "napoleonic-british-rifleman",
+ "name": "British rifleman",
+ "template": "line-infantry",
+ "pack": "ww1-britain",
+ "text": "A British rifleman of 1815: the dark green jacket with three rows of buttons and black braid, black facings and black belts, dark green trousers, the Belgic shako with a dark green tuft and bugle horn, a powder horn, and the short Baker rifle with its sword bayonet.",
+ "parts": {
+  "legs": "trousers-green",
+  "body": "jacket-rifles",
+  "kit": "pack-rifles",
+  "arms": "sleeves-rifles",
+  "head": "face-british",
+  "headgear": "belgic-shako-rifles",
+  "weapon": "baker-rifle"
+ },
+ "colours": {
+  "skin": "#e4bea0",
+  "clothA": "#23392a",
+  "clothB": "#2a3a30",
+  "coat": "#1c1c1c",
+  "accent": "#1a1a1a",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#2e2a28",
+   "#6e4c30",
+   "#8c6640"
+  ],
+  "metal": "#8f969c",
+  "snow": "#c49a3a",
+  "trim": "#1f3a26"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large"
+}

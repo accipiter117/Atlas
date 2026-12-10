@@ -61,6 +61,7 @@ Letters follow the Forge's palette roles, each a ramp from dark to light:
 | accent | `e f g h i` | buttons, badges, trim |
 | coat | `j k l m n` | a horse's hide (cavalry), set per unit in `colours.coat` |
 | snow | `P Q R T U` | snow lying on a piece's tops (laid on by `snow: true`, white with a cold shadow) |
+| trim | `o p r t v` | a second accent, set per unit in `colours.trim` (a light company's green tuft beside yellow facings, a hussar's busby bag, a plume) |
 
 The renderer lights every face from the top left by stepping up or down its colour's ramp (in the rendered look, strongly lit faces climb two steps and deep creases drop one, so all five shades are used), so a part drawn once wears any army's colours: the same greatcoat is horizon blue in `ww1-france` and field grey in `ww1-germany`. Letters outside the ramps keep their colour: `K` is the outline ink, and `W`, `y`, `O`, `S` and `D` (dust) are the effect colours.
 

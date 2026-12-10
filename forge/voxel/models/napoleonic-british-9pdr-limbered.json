@@ -1,0 +1,44 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the guns of 1815",
+ "id": "napoleonic-british-9pdr-limbered",
+ "name": "British 9-pounder, limbered",
+ "template": "gun-limber",
+ "pack": "ww1-britain",
+ "text": "A British 9-pounder on the move: the grey-blue limber and the gun hooked on behind, drawn by a pair of bays, a Royal Artillery driver in a Tarleton helmet on the near horse.",
+ "parts": {
+  "team": "pair-bay",
+  "carriage": "limber-and-gun",
+  "legs": "overalls-grey",
+  "body": "jacket-light-dragoon",
+  "arms": "sleeves-light-dragoon",
+  "head": "face-dragoon",
+  "headgear": "tarleton"
+ },
+ "colours": {
+  "clothA": "#1f2a44",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#2e2a28",
+   "#6b4a2c",
+   "#8f6a44"
+  ],
+  "snow": "#b8893a",
+  "skin": "#e4bea0",
+  "clothB": "#7d7f80",
+  "coat": "#e8e4d8",
+  "accent": "#a5262a",
+  "metal": "#9aa3ab",
+  "trim": "#55626e"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large"
+}

@@ -1,0 +1,44 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+ "id": "napoleonic-british-sapper",
+ "name": "British sapper and miner",
+ "template": "line-infantry",
+ "pack": "ww1-britain",
+ "text": "A Royal Sapper and Miner of 1815: the red coatee with dark blue facings, grey trousers, the Belgic shako, a musket, and a shovel and pick strapped across his knapsack.",
+ "parts": {
+  "legs": "trousers-grey",
+  "body": "coatee-british",
+  "kit": "pack-sapper",
+  "head": "face-british",
+  "weapon": "musket",
+  "arms": "sleeves-british",
+  "headgear": "belgic-shako"
+ },
+ "colours": {
+  "skin": "#e4bea0",
+  "clothA": "#a3242a",
+  "clothB": "#7d7f80",
+  "coat": "#e8e4d8",
+  "accent": "#1f2a44",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#2e2a28",
+   "#6e4c30",
+   "#8c6640"
+  ],
+  "metal": "#8f969c",
+  "snow": "#c49a3a",
+  "trim": "#2f5a32"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large"
+}
