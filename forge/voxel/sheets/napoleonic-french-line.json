@@ -1,0 +1,400 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "napoleonic-french-line",
+  "name": "French line fusilier",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 60,
+        "h": 80
+      },
+      "origin": {
+        "x": 30,
+        "y": 66
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0,
+        5,
+        6,
+        7,
+        8,
+        7,
+        6,
+        5
+      ]
+    },
+    "attention": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 640,
+      "frame": {
+        "w": 60,
+        "h": 80
+      },
+      "origin": {
+        "x": 30,
+        "y": 66
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "march": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 1280,
+      "frame": {
+        "w": 60,
+        "h": 80
+      },
+      "origin": {
+        "x": 30,
+        "y": 66
+      }
+    },
+    "march-port": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 1920,
+      "frame": {
+        "w": 64,
+        "h": 80
+      },
+      "origin": {
+        "x": 32,
+        "y": 66
+      }
+    },
+    "walk": {
+      "ms": 120,
+      "length": 8,
+      "loop": true,
+      "y": 2560,
+      "frame": {
+        "w": 72,
+        "h": 74
+      },
+      "origin": {
+        "x": 36,
+        "y": 60
+      }
+    },
+    "run": {
+      "ms": 80,
+      "length": 8,
+      "loop": true,
+      "y": 3152,
+      "frame": {
+        "w": 76,
+        "h": 74
+      },
+      "origin": {
+        "x": 38,
+        "y": 60
+      }
+    },
+    "fire": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 3744,
+      "frame": {
+        "w": 96,
+        "h": 74
+      },
+      "origin": {
+        "x": 48,
+        "y": 60
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "fire-kneel": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 4336,
+      "frame": {
+        "w": 96,
+        "h": 74
+      },
+      "origin": {
+        "x": 48,
+        "y": 60
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "reload": {
+      "ms": 150,
+      "length": 24,
+      "loop": false,
+      "y": 4928,
+      "frame": {
+        "w": 64,
+        "h": 86
+      },
+      "origin": {
+        "x": 32,
+        "y": 72
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        17,
+        15,
+        19,
+        20,
+        0
+      ]
+    },
+    "fix-bayonet": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 5616,
+      "frame": {
+        "w": 64,
+        "h": 82
+      },
+      "origin": {
+        "x": 32,
+        "y": 68
+      }
+    },
+    "bayonet": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 6272,
+      "frame": {
+        "w": 104,
+        "h": 74
+      },
+      "origin": {
+        "x": 52,
+        "y": 60
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    "grenade": {
+      "ms": 140,
+      "length": 20,
+      "loop": false,
+      "y": 6864,
+      "frame": {
+        "w": 96,
+        "h": 84
+      },
+      "origin": {
+        "x": 48,
+        "y": 70
+      }
+    },
+    "prone": {
+      "ms": 110,
+      "length": 8,
+      "loop": false,
+      "y": 7536,
+      "frame": {
+        "w": 100,
+        "h": 80
+      },
+      "origin": {
+        "x": 50,
+        "y": 66
+      }
+    },
+    "prone-fire": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 8176,
+      "frame": {
+        "w": 96,
+        "h": 74
+      },
+      "origin": {
+        "x": 48,
+        "y": 60
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        6
+      ]
+    },
+    "crawl": {
+      "ms": 120,
+      "length": 8,
+      "loop": true,
+      "y": 8768,
+      "frame": {
+        "w": 96,
+        "h": 74
+      },
+      "origin": {
+        "x": 48,
+        "y": 60
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1,
+        0,
+        3,
+        4,
+        3
+      ]
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 9360,
+      "frame": {
+        "w": 60,
+        "h": 74
+      },
+      "origin": {
+        "x": 30,
+        "y": 60
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 9952,
+      "frame": {
+        "w": 96,
+        "h": 74
+      },
+      "origin": {
+        "x": 48,
+        "y": 60
+      }
+    },
+    "death-back": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 10544,
+      "frame": {
+        "w": 96,
+        "h": 74
+      },
+      "origin": {
+        "x": 48,
+        "y": 60
+      }
+    },
+    "death-kneel": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 11136,
+      "frame": {
+        "w": 96,
+        "h": 74
+      },
+      "origin": {
+        "x": 48,
+        "y": 60
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+  "size": {
+    "w": 1920,
+    "h": 11728
+  },
+  "image": "napoleonic-french-line.png"
+}

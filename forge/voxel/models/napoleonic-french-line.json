@@ -1,0 +1,36 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+ "id": "napoleonic-french-line",
+ "name": "French line fusilier",
+ "template": "line-infantry",
+ "pack": "ww1-france",
+ "text": "A French line fusilier of 1815: the imperial blue habit-veste with white lapels and red collar and cuffs, white trousers and black gaiters, the 1812 shako with its brass eagle plate and pompom, white crossbelts, a calfskin knapsack with the greatcoat rolled on top, and the Charleville musket with its socket bayonet.",
+ "parts": {
+  "legs": "trousers-white-gaiters",
+  "body": "habit-veste",
+  "kit": "pack-french",
+  "arms": "sleeves-french",
+  "head": "face-french",
+  "headgear": "shako-1812",
+  "weapon": "musket"
+ },
+ "colours": {
+  "skin": "#dfb898",
+  "clothA": "#1e2c5a",
+  "clothB": "#e6e2d6",
+  "coat": "#ece8de",
+  "accent": "#b0262a",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#5a4028",
+   "#8a6a44",
+   "#a88660"
+  ],
+  "metal": "#8f969c",
+  "snow": "#c9a23a"
+ },
+ "style": "rendered"
+}

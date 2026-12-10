@@ -350,6 +350,12 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Napoleonic line infantry, the Waterloo pilot (Dec 2026)
+- **`line-infantry`**, a new template for Napoleonic foot: elbows and hands, a musket that is its own bone (with its ramrod and socket bayonet), and the small things that pass through the hands (a paper cartridge, the drawn ramrod, a loose bayonet, a grenade and a slow match, a drawn sword). The poses are generated with arm reach (IK), so both hands stay on the musket through the whole drill.
+- Musket drill (19 moves): at ease, attention, march at the shoulder, march with the musket across the body, walk at the trail, run, standing and kneeling fire (present, aim, the pan flashes, fire, smoke), the slow reload (prime, bite the cartridge, pour, draw the rod, ram twice, return it), fix bayonet, bayonet thrust, grenade (the fuse lit slowly from the match before the throw), prone, prone fire, crawl, hurt and three deaths (forward, on the back, to the knees and over).
+- Officers' sword drill (16 moves): at ease and attention with a hand on the hilt, march at the carry, walk, run, draw and sheathe, thrust, slash, a sword-raised command, prone, crawl, hurt and the three deaths.
+- **`napoleonic-british-line`**, **`napoleonic-french-line`**, **`napoleonic-british-officer`** and **`napoleonic-french-officer`**, in the 1815 uniforms: the Belgic shako and red coatee, the 1812 shako and habit-veste. Colours by role, so later nations reuse the parts: cloth A the coat, cloth B the trousers, the coat role the white of belts and lapels, accent the facings, snow the brass.
+
 ## Sprite Forge 3D: Gorm's bandoliers, and Gorm in a monk's habit (Dec 2026)
 - **`witcher-witchers-brute`** and **`-mounted`**: two heavy equipment belts crossed over the chest and back, hung with pouches, potion vials and throwing knives, and pouches on the belt, in place of the thin straps.
 - **`witcher-witchers-brute-monk`** and **`-monk-mounted`**: the same hunchbacked build in a hooded brown monk's habit: the hood drawn over his small bald head with the yellow eyes showing from its shadow, the cowl over the hump, a knotted rope belt, wide sleeves to the elbow and bare forearms, a longsword in each fist; the habit falls to the ankles on foot and gathers over the saddle mounted.
