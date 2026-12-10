@@ -56,6 +56,7 @@ export function mirrorShape(sh) {
   const o = JSON.parse(JSON.stringify(sh));
   if (o.box) { const [y0, y1] = flipCells([o.box[1], o.box[4]]); o.box[1] = y0; o.box[4] = y1; }
   if (o.ell) o.ell[1] = flip(o.ell[1]);
+  if (o.rbox) { o.rbox[1] = flip(o.rbox[1]); o.rbox[4] = flip(o.rbox[4]); }
   if (o.rod) { o.rod[1] = flip(o.rod[1]); o.rod[4] = flip(o.rod[4]); }
   if (o.at) o.at[1] = 0 - Math.floor(o.at[1]);
   if (o.cut) o.cut = mirrorShape(o.cut);

@@ -32,5 +32,12 @@
   "metal": "#8f969c",
   "snow": "#c49a3a"
  },
- "style": "rendered"
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large"
 }

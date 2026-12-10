@@ -19,12 +19,12 @@
       "loop": true,
       "y": 0,
       "frame": {
-        "w": 60,
-        "h": 80
+        "w": 90,
+        "h": 120
       },
       "origin": {
-        "x": 30,
-        "y": 66
+        "x": 45,
+        "y": 99
       },
       "cols": [
         0,
@@ -49,14 +49,14 @@
       "ms": 150,
       "length": 8,
       "loop": true,
-      "y": 640,
+      "y": 960,
       "frame": {
-        "w": 60,
-        "h": 80
+        "w": 90,
+        "h": 120
       },
       "origin": {
-        "x": 30,
-        "y": 66
+        "x": 45,
+        "y": 99
       },
       "cols": [
         0,
@@ -73,84 +73,84 @@
       "ms": 110,
       "length": 8,
       "loop": true,
-      "y": 1280,
+      "y": 1920,
       "frame": {
-        "w": 60,
-        "h": 80
+        "w": 90,
+        "h": 120
       },
       "origin": {
-        "x": 30,
-        "y": 66
+        "x": 45,
+        "y": 99
       }
     },
     "walk": {
       "ms": 120,
       "length": 8,
       "loop": true,
-      "y": 1920,
+      "y": 2880,
       "frame": {
-        "w": 72,
-        "h": 74
+        "w": 108,
+        "h": 111
       },
       "origin": {
-        "x": 36,
-        "y": 60
+        "x": 54,
+        "y": 90
       }
     },
     "run": {
       "ms": 80,
       "length": 8,
       "loop": true,
-      "y": 2512,
+      "y": 3768,
       "frame": {
-        "w": 76,
-        "h": 74
+        "w": 114,
+        "h": 111
       },
       "origin": {
-        "x": 38,
-        "y": 60
+        "x": 57,
+        "y": 90
       }
     },
     "draw-sword": {
       "ms": 100,
       "length": 8,
       "loop": false,
-      "y": 3104,
+      "y": 4656,
       "frame": {
-        "w": 72,
-        "h": 76
+        "w": 108,
+        "h": 114
       },
       "origin": {
-        "x": 36,
-        "y": 62
+        "x": 54,
+        "y": 93
       }
     },
     "sheathe-sword": {
       "ms": 100,
       "length": 8,
       "loop": false,
-      "y": 3712,
+      "y": 5568,
       "frame": {
-        "w": 72,
-        "h": 76
+        "w": 108,
+        "h": 114
       },
       "origin": {
-        "x": 36,
-        "y": 62
+        "x": 54,
+        "y": 93
       }
     },
     "sword-thrust": {
       "ms": 90,
       "length": 8,
       "loop": false,
-      "y": 4320,
+      "y": 6480,
       "frame": {
-        "w": 96,
-        "h": 76
+        "w": 144,
+        "h": 114
       },
       "origin": {
-        "x": 48,
-        "y": 62
+        "x": 72,
+        "y": 93
       },
       "cols": [
         0,
@@ -167,14 +167,14 @@
       "ms": 90,
       "length": 8,
       "loop": false,
-      "y": 4928,
+      "y": 7392,
       "frame": {
-        "w": 92,
-        "h": 80
+        "w": 138,
+        "h": 120
       },
       "origin": {
-        "x": 46,
-        "y": 66
+        "x": 69,
+        "y": 99
       },
       "cols": [
         0,
@@ -191,14 +191,14 @@
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 5568,
+      "y": 8352,
       "frame": {
-        "w": 84,
-        "h": 82
+        "w": 126,
+        "h": 123
       },
       "origin": {
-        "x": 42,
-        "y": 68
+        "x": 63,
+        "y": 102
       },
       "cols": [
         0,
@@ -217,14 +217,14 @@
       "ms": 90,
       "length": 4,
       "loop": false,
-      "y": 6224,
+      "y": 9336,
       "frame": {
-        "w": 60,
-        "h": 74
+        "w": 90,
+        "h": 111
       },
       "origin": {
-        "x": 30,
-        "y": 60
+        "x": 45,
+        "y": 90
       },
       "cols": [
         0,
@@ -237,70 +237,70 @@
       "ms": 100,
       "length": 10,
       "loop": false,
-      "y": 6816,
+      "y": 10224,
       "frame": {
-        "w": 96,
-        "h": 74
+        "w": 144,
+        "h": 111
       },
       "origin": {
-        "x": 48,
-        "y": 60
+        "x": 72,
+        "y": 90
       }
     },
     "death-back": {
       "ms": 100,
       "length": 10,
       "loop": false,
-      "y": 7408,
+      "y": 11112,
       "frame": {
-        "w": 96,
-        "h": 74
+        "w": 144,
+        "h": 111
       },
       "origin": {
-        "x": 48,
-        "y": 60
+        "x": 72,
+        "y": 90
       }
     },
     "death-kneel": {
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 8000,
+      "y": 12000,
       "frame": {
-        "w": 96,
-        "h": 74
+        "w": 144,
+        "h": 111
       },
       "origin": {
-        "x": 48,
-        "y": 60
+        "x": 72,
+        "y": 90
       }
     },
     "prone": {
       "ms": 110,
       "length": 8,
       "loop": false,
-      "y": 8592,
+      "y": 12888,
       "frame": {
-        "w": 100,
-        "h": 80
+        "w": 150,
+        "h": 120
       },
       "origin": {
-        "x": 50,
-        "y": 66
+        "x": 75,
+        "y": 99
       }
     },
     "crawl": {
       "ms": 120,
       "length": 8,
       "loop": true,
-      "y": 9232,
+      "y": 13848,
       "frame": {
-        "w": 96,
-        "h": 74
+        "w": 144,
+        "h": 111
       },
       "origin": {
-        "x": 48,
-        "y": 60
+        "x": 72,
+        "y": 90
       },
       "cols": [
         0,
@@ -317,8 +317,8 @@
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
   "size": {
-    "w": 960,
-    "h": 9824
+    "w": 1440,
+    "h": 14736
   },
   "image": "napoleonic-french-officer.png"
 }

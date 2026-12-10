@@ -9,7 +9,7 @@ import { ROLE_LETTERS } from '../core/unit.js';
 import { slotName } from './build.js';
 import { h, confirmBox } from '../../ui/dom.js';
 
-const KINDS = { box: 'Box', ell: 'Rounded', rod: 'Rod', at: 'One voxel', cut: 'Cut-out' };
+const KINDS = { box: 'Box', ell: 'Rounded', rbox: 'Rounded box', rod: 'Rod', at: 'One voxel', cut: 'Cut-out' };
 const AXES = [['Forward and back', 0, 'Back', 'Forward'], ['Left and right', 1, 'Right', 'Left'], ['Up and down', 2, 'Down', 'Up']];
 const kindOf = (sh) => Object.keys(KINDS).find((k) => sh[k]);
 const ROLE_ORDER = ['clothA', 'clothB', 'metal', 'leather', 'skin', 'accent', 'coat', 'snow'];
@@ -49,6 +49,7 @@ function move(sh, axis, d) {
   const t = sh.cut || sh;
   if (t.box) { t.box[axis] += d; t.box[axis + 3] += d; }
   if (t.ell) t.ell[axis] += d;
+  if (t.rbox) { t.rbox[axis] += d; t.rbox[axis + 3] += d; }
   if (t.rod) { t.rod[axis] += d; t.rod[axis + 3] += d; }
   if (t.at) t.at[axis] += d;
   const k = ['x', 'y', 'z'][axis];
@@ -61,6 +62,7 @@ function resize(sh, axis, d) {
     t.box[axis] = lo; t.box[axis + 3] = d > 0 ? hi + 1 : Math.max(lo, hi - 1);
   }
   if (t.ell) t.ell[axis + 3] = Math.max(0.5, t.ell[axis + 3] + d * 0.5);
+  if (t.rbox) { const lo = Math.min(t.rbox[axis], t.rbox[axis + 3]); const hi = Math.max(t.rbox[axis], t.rbox[axis + 3]); t.rbox[axis] = lo; t.rbox[axis + 3] = Math.max(lo + 0.5, hi + d * 0.5); }
 }
 function thicken(sh, d) { const t = sh.cut || sh; t.r = Math.max(0.35, Math.round(((t.r ?? 0.6) + d * 0.15) * 100) / 100); }
 function lengthen(sh, d) {
@@ -147,7 +149,7 @@ export function shapesPanel() {
         const row = h('div.ws-axis', {}, h('span', {}, label),
           h('button.small', { onclick: op((sh) => move(sh, axis, -1), `${g}:m${axis}`), 'aria-label': `Move ${less.toLowerCase()}` }, less),
           h('button.small', { onclick: op((sh) => move(sh, axis, 1), `${g}:m${axis}`), 'aria-label': `Move ${more.toLowerCase()}` }, more));
-        if (kind === 'box' || kind === 'ell') row.append(h('button.small', { onclick: op((sh) => resize(sh, axis, -1), `${g}:s${axis}`) }, 'Smaller'), h('button.small', { onclick: op((sh) => resize(sh, axis, 1), `${g}:s${axis}`) }, 'Bigger'));
+        if (kind === 'box' || kind === 'ell' || kind === 'rbox') row.append(h('button.small', { onclick: op((sh) => resize(sh, axis, -1), `${g}:s${axis}`) }, 'Smaller'), h('button.small', { onclick: op((sh) => resize(sh, axis, 1), `${g}:s${axis}`) }, 'Bigger'));
         tools.append(row);
       }
       if (kind === 'rod') {

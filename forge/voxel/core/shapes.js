@@ -5,6 +5,7 @@
 //   { box: [x0, y0, z0, x1, y1, z1], c }       a solid box, corners included
 //   { ell: [cx, cy, cz, rx, ry, rz], c }       an ellipsoid (rounded body, head, helmet)
 //   { rod: [x0, y0, z0, x1, y1, z1], r, c }    a rounded rod between two points (limbs, rifle)
+//   { rbox: [x0, y0, z0, x1, y1, z1], r, c }   a box with rounded edges, to the fraction (a pack, a cartridge box)
 //   { cut: <any shape above> }                  removes voxels (the hollow under a helmet brim)
 //   { at: [x, y, z], c }                        one voxel
 // Any shape may add `clip: { x: [lo, hi], y: [lo, hi], z: [lo, hi] }` to keep only voxels inside
@@ -35,6 +36,20 @@ function rawCells(shape) {
     for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
       const dx = (x + 0.5 - cx) / rx; const dy = (y + 0.5 - cy) / ry; const dz = (z + 0.5 - cz) / rz;
       if (dx * dx + dy * dy + dz * dz <= 1) out.push([x, y, z]);
+    }
+    return out;
+  }
+  if (shape.rbox) {
+    // Measured at voxel centres like an ellipsoid, so it keeps fractional sizes at any detail:
+    // every point within r of the box shrunk by r on each side.
+    const [a0, b0, c0, a1, b1, c1] = shape.rbox;
+    const lo = [Math.min(a0, a1), Math.min(b0, b1), Math.min(c0, c1)]; const hi = [Math.max(a0, a1), Math.max(b0, b1), Math.max(c0, c1)];
+    const r = Math.max(0, Math.min(shape.r ?? 0.5, ...[0, 1, 2].map((i) => (hi[i] - lo[i]) / 2)));
+    const ilo = lo.map((v) => v + r); const ihi = hi.map((v) => v - r);
+    for (let x = Math.floor(lo[0]); x < Math.ceil(hi[0]); x++) for (let y = Math.floor(lo[1]); y < Math.ceil(hi[1]); y++) for (let z = Math.floor(lo[2]); z < Math.ceil(hi[2]); z++) {
+      const p = [x + 0.5, y + 0.5, z + 0.5]; let d2 = 0;
+      for (let i = 0; i < 3; i++) { const e = p[i] < ilo[i] ? ilo[i] - p[i] : p[i] > ihi[i] ? p[i] - ihi[i] : 0; d2 += e * e; }
+      if (p.every((v, i) => v >= lo[i] && v <= hi[i]) && d2 <= r * r + 1e-9) out.push([x, y, z]);
     }
     return out;
   }
@@ -114,6 +129,7 @@ function finer(shape, d) {
   const span = (a, b) => [Math.min(a, b) * d, Math.max(a, b) * d + d - 1];
   if (shape.box) { const [x0, y0, z0, x1, y1, z1] = shape.box; const [a, b] = span(x0, x1); const [c, e] = span(y0, y1); const [f, g] = span(z0, z1); out.box = [a, c, f, b, e, g]; }
   if (shape.ell) out.ell = shape.ell.map((v) => v * d);
+  if (shape.rbox) { out.rbox = shape.rbox.map((v) => v * d); out.r = (shape.r ?? 0.5) * d; }
   if (shape.rod) { out.rod = shape.rod.map((v) => v * d); out.r = (shape.r ?? 0.6) * d; }
   if (shape.at) { const [x, y, z] = shape.at.map(Math.floor); out.box = [x * d, y * d, z * d, x * d + d - 1, y * d + d - 1, z * d + d - 1]; delete out.at; }
   if (shape.cut) out.cut = finer(shape.cut, d);

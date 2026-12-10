@@ -41,6 +41,7 @@ A part is a list of shapes in palette letters, painted in order (later shapes wi
 | `{ "box": [x0, y0, z0, x1, y1, z1], "c": "7" }` | a solid box, corners included |
 | `{ "ell": [cx, cy, cz, rx, ry, rz], "c": "7" }` | an ellipsoid (body, head, helmet) |
 | `{ "rod": [x0, y0, z0, x1, y1, z1], "r": 1, "c": "d" }` | a rounded rod between two points (limbs, rifles) |
+| `{ "rbox": [x0, y0, z0, x1, y1, z1], "r": 0.5, "c": "a" }` | a box with edges rounded by `r`, measured to the fraction like an ellipsoid (a pack, a cartridge box, a shako plate); a `box` fills whole voxels from corner to corner |
 | `{ "at": [x, y, z], "c": "K" }` | one voxel (an eye, a button) |
 | `{ "cut": <shape> }` | removes voxels (the hollow under a brim) |
 

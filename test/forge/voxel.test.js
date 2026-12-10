@@ -83,7 +83,7 @@ test('the units: the Over the Top roster and the Witcher campaign armies, monste
     'ww1-france-farmhouse', 'ww1-france-gasman', 'ww1-france-gunner', 'ww1-france-light-tank', 'ww1-france-officer', 'ww1-france-poilu', 'ww1-germany-gasman', 'ww1-germany-gunner', 'ww1-germany-officer', 'ww1-germany-rifleman']);
   for (const id of UNITS) {
     const m = await json(`forge/voxel/models/${id}.json`);
-    if (id.startsWith('napoleonic-')) { assert.equal(m.template, 'line-infantry', id); assert.equal(m.style, 'rendered'); continue; }
+    if (id.startsWith('napoleonic-')) { assert.equal(m.template, 'line-infantry', id); assert.ok(m.style.detail >= 3 && m.size === 'large', `${id}: drawn fine, at the large size`); continue; }
     if (id.startsWith('ruler-') || id.startsWith('bard-')) { assert.equal(m.template, 'ruler', id); assert.equal(m.style, 'rendered'); continue; }
     assert.equal(m.template, MOUNTED.has(id) ? 'cavalry' : TEMPLATE_OF[id.split('-').slice(2).join('-')] || (/^(ww1|ironlegion|directorate|pacific|commonwealth)/.test(id) ? 'trench-soldier' : 'man-at-arms'), id);
     if (id.startsWith('witcher')) assert.equal(m.style, 'rendered', `${id} has the rendered look`);
@@ -653,4 +653,16 @@ test('pieces become a game module: one facing, 4 map units an art pixel, spots i
   assert.deepEqual(e.info.flag, spotsOf(u).flag);
   // Units keep 8 map units an art pixel and all 8 facings.
   assert.match(gameModule('Units', [e]), /const FACING = 1; const DIRS = 8; const PX_ART = 8;/);
+});
+
+test('a rounded box keeps its fractional size at every detail, rounds its edges, and mirrors', () => {
+  const cells = (sh, detail = 1) => compile({ parts: [{ id: 'p', bone: 'b', shapes: [sh] }] }, { detail }).count;
+  // A sharp rounded box (r 0) fills the same whole voxels as a box of those cells.
+  assert.equal(cells({ rbox: [0, 0, 0, 4, 3, 2], r: 0, c: 'a' }), 4 * 3 * 2);
+  // Rounding takes the corners off: fewer voxels than the sharp one.
+  assert.ok(cells({ rbox: [0, 0, 0, 6, 6, 6], r: 2, c: 'a' }) < 216);
+  // Half a voxel thick is half as many voxels in each direction at detail 2, where a box would round up to a whole one.
+  assert.equal(cells({ rbox: [0, 0, 0, 2, 2, 0.5], r: 0, c: 'a' }, 2), 4 * 4 * 1);
+  assert.equal(cells({ box: [0, 0, 0, 1, 1, 0], c: 'a' }, 2), 4 * 4 * 2);
+  assert.deepEqual(mirrorShape({ rbox: [0, -1, 0, 1, 2.5, 1], r: 0.3, c: 'a' }).rbox, [0, 2, 0, 1, -1.5, 1]);
 });

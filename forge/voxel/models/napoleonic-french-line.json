@@ -25,12 +25,19 @@
   "leather": [
    "#0e0d0d",
    "#1c1a1b",
-   "#5a4028",
+   "#2e2a28",
    "#8a6a44",
    "#a88660"
   ],
   "metal": "#8f969c",
   "snow": "#c9a23a"
  },
- "style": "rendered"
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large"
 }

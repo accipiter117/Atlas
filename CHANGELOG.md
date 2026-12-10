@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: rounded boxes, and finer Napoleonic infantry (Dec 2026)
+- A new shape, **`rbox`**: a box with rounded edges, measured to the fraction like an ellipsoid, so a pack or a plate no longer snaps to whole voxels. The workshop lists it as "Rounded box" and can move and resize it; mirroring flips it.
+- The four Napoleonic soldiers are drawn at the large size and at detail 3, with no square blocks left: rounded packs, cartridge boxes and shoes; faces with ears, eyes, brows, cheeks and a mouth; hands with a thumb and fingers; coat tails with turnbacks behind; shoulder straps and tufts; buttoned gaiters; a haversack and canteen. Shakos gain peaks, the Belgic shako a raised false front, cords and tassel, the French shako chevrons, chinscale bosses and a cockade. The musket has a comb, butt plate, lock with cock and frizzen, trigger guard, barrel bands and a white sling; the officers' swords a knuckle bow; the British officer a sword belt and a knotted sash, the French a gorget.
+
 ## Sprite Forge 3D: Napoleonic line infantry, the Waterloo pilot (Dec 2026)
 - **`line-infantry`**, a new template for Napoleonic foot: elbows and hands, a musket that is its own bone (with its ramrod and socket bayonet), and the small things that pass through the hands (a paper cartridge, the drawn ramrod, a loose bayonet, a grenade and a slow match, a drawn sword). The poses are generated with arm reach (IK), so both hands stay on the musket through the whole drill.
 - Musket drill (19 moves): at ease, attention, march at the shoulder, march with the musket across the body, walk at the trail, run, standing and kneeling fire (present, aim, the pan flashes, fire, smoke), the slow reload (prime, bite the cartridge, pour, draw the rod, ram twice, return it), fix bayonet, bayonet thrust, grenade (the fuse lit slowly from the match before the throw), prone, prone fire, crawl, hurt and three deaths (forward, on the back, to the knees and over).
