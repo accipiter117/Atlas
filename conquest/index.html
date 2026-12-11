@@ -259,7 +259,14 @@ function animBattle(f,t,al,dl){
 const LVLS=[[1,'full/'],[2,''],[4,'quarter/']];
 function pickLevel(u,D){let best=null;for(const[L,pre]of LVLS){const im=IMG[`art/units/${pre}${u}.png`];if(!im)continue;const m=Math.max(1,Math.round(D*L)),err=Math.abs(Math.log(m/L/D)),c={L,im,m,err};if(err<=.25)return c;if(!best||err<best.err)best=c}return best}
 function drawUnit(u,anim,dir,fi,x,y,sc,alpha){const c=pickLevel(u,sc*dpr/2),A=UNITS.units[u].lv[c.L][anim],col=A.seq[Math.max(0,Math.min(A.seq.length-1,fi))],s=c.m/dpr;
-  if(alpha!==undefined)ctx.globalAlpha=alpha;ctx.drawImage(c.im,col*A.w,A.y+dir*A.h,A.w,A.h,Math.round((x-A.ox*s)*dpr)/dpr,Math.round((y-A.oy*s)*dpr)/dpr,A.w*s,A.h*s);ctx.globalAlpha=1}
+  if(alpha!==undefined)ctx.globalAlpha=alpha;const m=ctx.getTransform(),ox=m.e/dpr,oy=m.f/dpr,straight=m.b===0&&m.c===0,sx=straight?Math.round((ox+x-A.ox*s)*dpr)/dpr-ox:x-A.ox*s,sy=straight?Math.round((oy+y-A.oy*s)*dpr)/dpr-oy:y-A.oy*s;
+  ctx.drawImage(c.im,col*A.w,A.y+dir*A.h,A.w,A.h,sx,sy,A.w*s,A.h*s);ctx.globalAlpha=1}
+// The cast shadow: the soldier's outline in black, laid down on the ground and stretched away from the light.
+const SIL={};
+function silhouette(u){const key=`art/units/quarter/${u}.png`,im=IMG[key];if(!im)return null;if(SIL[u])return SIL[u];const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#0b1209';g.fillRect(0,0,c.width,c.height);return SIL[u]=c}
+function drawShadow(u,anim,dir,fi,q,sc,al){const im=silhouette(u);if(!im)return;const A=UNITS.units[u].lv['4'][anim],col=A.seq[Math.max(0,Math.min(A.seq.length-1,fi))],s=sc*2;
+  ctx.save();ctx.translate(q.x,q.y);if(Math.abs(q.a)>.03)ctx.rotate(q.a);ctx.transform(1,0,-.85,-.3,0,0);ctx.globalAlpha=.26*al;ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(im,col*A.w,A.y+dir*A.h,A.w,A.h,-A.ox*s,-A.oy*s,A.w*s,A.h*s);ctx.imageSmoothingEnabled=false;ctx.restore()}
 function drawFlag(x,y,sc,tier,col){if(tier<5)return;const px=x+7*sc,top=y-(tier===10?52:44)*sc,fw=(tier===10?11:8)*sc,fh=(tier===10?6:4.5)*sc;
   ctx.fillStyle='#2a2018';ctx.fillRect(px,top,Math.max(1,1.2*sc),(tier===10?30:22)*sc);ctx.fillStyle=col;ctx.fillRect(px+1.2*sc,top,fw,fh);
   if(tier===10){ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(px+1.2*sc,top+fh*.4,fw,Math.max(1,fh*.22))}}
@@ -282,7 +289,7 @@ function draw(){
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#183a48';ctx.fillRect(0,0,cv.width,cv.height);
   ctx.setTransform(dpr*cam.s,0,0,dpr*cam.s,dpr*cam.x,dpr*cam.y);ctx.imageSmoothingEnabled=cam.s*dpr<1;
   ctx.drawImage(LIVE.comp,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
-  drawActors((x,y)=>({x:x*cam.s+cam.x,y:y*cam.s+cam.y,v:1}),cam.s);
+  drawActors((x,y)=>({x:x*cam.s+cam.x,y:y*cam.s+cam.y,v:1,a:0,kk:cam.s,dk:y}),cam.s);
 }
 // Everything that stands on the map (arrow, soldiers, runners, tracers, plates, floating numbers), in screen
 // pixels through a projection P(mapX,mapY) -> {x,y,v} (v below 0 is the far side of the globe) at k screen px per map px.
@@ -296,24 +303,28 @@ function drawActors(P,k){
         const h=Math.max(12,14*k);ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-Math.cos(ang-.45)*h,ey-Math.sin(ang-.45)*h);ctx.lineTo(ex-Math.cos(ang+.45)*h,ey-Math.sin(ang+.45)*h);ctx.closePath();ctx.fill()}}}
   drawLiveLow(P,k,now);
   ctx.imageSmoothingEnabled=false;
-  const zs=.8*Math.max(1,Math.min(1.8,.8/k))*k,list=[];
+  // each soldier is sized by the ground scale where he stands (perspective on the globe), stands up off the
+  // surface (leaning out towards the globe's edge) and casts a long shadow away from the top left light
+  const zsAt=kk=>.8*Math.max(1,Math.min(1.8,.8/kk))*kk,list=[];
   for(const T of world.T){const t=T.id,o=G.owner[t],act=AN.act[t],face=AN.face[t]??[1,2,3][Math.floor(hsh(t+7)*3)],pop=AN.pop[t]&&now-AN.pop[t]<320?1+.22*Math.sin((now-AN.pop[t])/320*Math.PI):1;
-    for(const s of stackOf(t)){const q=P(s.x,s.y);if(vis(q.v))list.push({y:q.y,q,k:0,s,t,o,act,face,pop})}}
-  for(let i=AN.runners.length-1;i>=0;i--){const r=AN.runners[i];if(now>r.t0+r.dur){AN.runners.splice(i,1);continue}const p=Math.max(0,(now-r.t0)/r.dur);let x=r.x0+(r.x1-r.x0)*p;x=((x%W)+W)%W;const q=P(x,r.y0+(r.y1-r.y0)*p);if(vis(q.v))list.push({y:q.y,q,k:1,r,p})}
-  for(let i=AN.corpses.length-1;i>=0;i--){const c=AN.corpses[i];if(now>c.t0+2400){AN.corpses.splice(i,1);continue}const q=P(c.x,c.y);if(vis(q.v))list.push({y:q.y,q,k:2,c})}
+    for(const s of stackOf(t)){const q=P(s.x,s.y);if(vis(q.v))list.push({q,k:0,s,t,o,act,face,pop})}}
+  for(let i=AN.runners.length-1;i>=0;i--){const r=AN.runners[i];if(now>r.t0+r.dur){AN.runners.splice(i,1);continue}const p=Math.max(0,(now-r.t0)/r.dur);let x=r.x0+(r.x1-r.x0)*p;x=((x%W)+W)%W;const q=P(x,r.y0+(r.y1-r.y0)*p);if(vis(q.v))list.push({q,k:1,r,p})}
+  for(let i=AN.corpses.length-1;i>=0;i--){const c=AN.corpses[i];if(now>c.t0+2400){AN.corpses.splice(i,1);continue}const q=P(c.x,c.y);if(vis(q.v))list.push({q,k:2,c})}
   for(let i=AN.groups.length-1;i>=0;i--){const g=AN.groups[i];if(now>=g.end){AN.incoming[g.t]=Math.max(0,(AN.incoming[g.t]||0)-g.n);AN.pop[g.t]=now;AN.groups.splice(i,1)}}
-  list.sort((a,b)=>a.y-b.y);
-  for(const e of list){const{q}=e,al=fade(q.v);ctx.globalAlpha=al;
-    if(e.k===0){const{s,o,act,face,pop}=e,sc=zs*TSC[s.tier]*pop,col=COLORS[G.players[o].c];let anim='idle',fi;
+  list.sort((a,b)=>a.q.dk-b.q.dk||a.q.y-b.q.y);
+  for(const e of list){const{q}=e,zs=zsAt(q.kk);
+    if(e.k===0){const{s,act,face,pop}=e,sc=zs*TSC[s.tier]*pop;let anim='idle',fi;
       if(act&&act.a==='shoot'){const A=UNITS.units[s.u].anims.shoot,el=now-act.t0-s.i*55;if(el<A.seq.length*A.ms){anim='shoot';fi=Math.max(0,Math.floor(el/A.ms))}}
-      if(anim==='idle'){const A=UNITS.units[s.u].anims.idle;fi=Math.floor((now+s.ph)/A.ms)%A.seq.length}
-      ctx.fillStyle=col;ctx.globalAlpha=.55*al;ctx.beginPath();ctx.ellipse(q.x,q.y,7*sc,2.6*sc,0,0,7);ctx.fill();
-      drawUnit(s.u,anim,face,fi,q.x,q.y,sc,al);ctx.globalAlpha=al;drawFlag(q.x,q.y,sc,s.tier,col)}
-    else if(e.k===1){const{r}=e,sc=zs*TSC[r.tier],A=UNITS.units[r.u].anims.run;
-      ctx.fillStyle=COLORS[G.players[r.o].c];ctx.globalAlpha=.5*al;ctx.beginPath();ctx.ellipse(q.x,q.y,7*sc,2.6*sc,0,0,7);ctx.fill();
-      drawUnit(r.u,'run',r.dir,Math.floor((now-r.t0)/A.ms)%A.seq.length,q.x,q.y,sc,al);ctx.globalAlpha=al;drawFlag(q.x,q.y,sc,r.tier,COLORS[G.players[r.o].c])}
-    else{const{c}=e,A=UNITS.units[c.u].anims.death,el=now-c.t0;
-      if(el<0)drawUnit(c.u,'idle',c.dir,0,q.x,q.y,zs,al);else drawUnit(c.u,'death',c.dir,Math.min(A.seq.length-1,Math.floor(el/A.ms)),q.x,q.y,zs,al*(el>1500?Math.max(0,1-(el-1500)/900):1))}}
+      if(anim==='idle'){const A=UNITS.units[s.u].anims.idle;fi=Math.floor((now+s.ph)/A.ms)%A.seq.length}e.anim=anim;e.fi=fi;e.sc=sc;e.u=s.u;e.dir=face}
+    else if(e.k===1){const{r}=e,A=UNITS.units[r.u].anims.run;e.anim='run';e.fi=Math.floor((now-r.t0)/A.ms)%A.seq.length;e.sc=zs*TSC[r.tier];e.u=r.u;e.dir=r.dir}
+    else{const{c}=e,A=UNITS.units[c.u].anims.death,el=now-c.t0;e.u=c.u;e.dir=c.dir;e.sc=zs;e.anim=el<0?'idle':'death';e.fi=el<0?0:Math.min(A.seq.length-1,Math.floor(el/A.ms));e.al=el>1500?Math.max(0,1-(el-1500)/900):1}
+    e.al=(e.al??1)*fade(q.v)}
+  for(const e of list)if(e.anim!=='death'||e.fi<4)drawShadow(e.u,e.anim,e.dir,e.fi,e.q,e.sc,e.al*(e.k===2?.6:1));
+  for(const e of list){const{q}=e,sc=e.sc,al=e.al;ctx.save();ctx.translate(q.x,q.y);if(Math.abs(q.a)>.03)ctx.rotate(q.a);
+    if(e.k!==2){const col=COLORS[G.players[e.k===0?e.o:e.r.o].c];ctx.fillStyle=col;ctx.globalAlpha=.5*al;ctx.beginPath();ctx.ellipse(0,0,7*sc,2.6*sc,0,0,7);ctx.fill();
+      drawUnit(e.u,e.anim,e.dir,e.fi,0,0,sc,al);ctx.globalAlpha=al;drawFlag(0,0,sc,e.k===0?e.s.tier:e.r.tier,col)}
+    else drawUnit(e.u,e.anim,e.dir,e.fi,0,0,sc,al);
+    ctx.restore()}
   ctx.globalAlpha=1;
   ctx.lineWidth=1.3;ctx.strokeStyle='rgba(255,236,160,.9)';
   for(let i=AN.tracers.length-1;i>=0;i--){const t=AN.tracers[i],el=now-t.t0;if(el>110){AN.tracers.splice(i,1);continue}if(el<0)continue;
@@ -407,50 +418,58 @@ function glbView(){const v=camView();return{cx:v.w/2,cy:v.top+(Math.max(160,v.h-
 function glbHomeR(){const v=glbView();return Math.min(v.w*.44,v.avail*.47)}
 const mapToLL=(x,y)=>[EARTH.lon0+x/W*360,EARTH.lat0-y/H*(EARTH.lat0-EARTH.lat1)];
 function llToMap(lon,lat){let x=(lon-EARTH.lon0)/360*W;x=((x%W)+W)%W;return[x,(EARTH.lat0-lat)/(EARTH.lat0-EARTH.lat1)*H]}
-function gproj(x,y){const[lon,lat]=mapToLL(x,y),v=glbView(),l=(lon-GLB.lam)*D2R,p=lat*D2R,p0=GLB.phi*D2R,cp=Math.cos(p);
-  return{x:v.cx+GLB.R*cp*Math.sin(l),y:v.cy-GLB.R*(Math.cos(p0)*Math.sin(p)-Math.sin(p0)*cp*Math.cos(l)),v:Math.sin(p0)*Math.sin(p)+Math.cos(p0)*cp*Math.cos(l)}}
-function gunproj(sx,sy){const v=glbView(),x=sx-v.cx,y=v.cy-sy,rho=Math.hypot(x,y);if(rho>=GLB.R)return null;if(rho<1e-6)return[GLB.lam,GLB.phi];
-  const c=Math.asin(rho/GLB.R),p0=GLB.phi*D2R;return[GLB.lam+Math.atan2(x*Math.sin(c),rho*Math.cos(c)*Math.cos(p0)-y*Math.sin(c)*Math.sin(p0))/D2R,Math.asin(Math.cos(c)*Math.sin(p0)+y*Math.sin(c)*Math.cos(p0)/rho)/D2R]}
-const screenOf=(x,y)=>GLB.on&&GLB.gl?gproj(x,y):{x:x*cam.s+cam.x,y:y*cam.s+cam.y,v:1};
+// A perspective camera: it hangs 3.4 globe radii out at the whole-world view and swoops closer as you zoom,
+// so the horizon curves away and nearer soldiers stand taller than far ones.
+function glbD(R=GLB.R){return 1+2.4/Math.pow(Math.max(1,R/glbHomeR()),.6)}
+// the closest the globe may come: about the same ground detail as the flat map's closest zoom
+function capR(R){for(let i=0;i<4;i++){const d=glbD(R),k=R*Math.sqrt(d*d-1)/(d-1)*(EARTH.lat0-EARTH.lat1)/H*D2R;if(k>6.5)R*=6.5/k}return R}
+function rotFwd(lon,lat){const l=(lon-GLB.lam)*D2R,p=lat*D2R,p0=GLB.phi*D2R,cp=Math.cos(p);return[cp*Math.sin(l),Math.cos(p0)*Math.sin(p)-Math.sin(p0)*cp*Math.cos(l),Math.sin(p0)*Math.sin(p)+Math.cos(p0)*cp*Math.cos(l)]}
+function gproj(x,y){const v=glbView(),[lon,lat]=mapToLL(x,y),[X,Y,Z]=rotFwd(lon,lat),d=glbD(),f=GLB.R*Math.sqrt(d*d-1),s=f/(d-Z),e=1.05,s2=f/(d-Z*e);
+  const sr=f/Math.sqrt(d*d-1),lean=Math.max(-1,Math.min(1,X*s/sr))*.3*Math.max(0,Math.abs(X*s/sr)-.35)/.65;void e;void s2;
+  return{x:v.cx+X*s,y:v.cy-Y*s,v:(Z-1/d)/(1-1/d),a:lean,kk:s*(EARTH.lat0-EARTH.lat1)/H*D2R,dk:Z}}
+function gunproj(sx,sy){const v=glbView(),d=glbD(),f=GLB.R*Math.sqrt(d*d-1),dx=(sx-v.cx)/f,dy=(v.cy-sy)/f,L=Math.hypot(dx,dy,1),ux=dx/L,uy=dy/L,uz=-1/L;
+  const b=d*uz,disc=b*b-(d*d-1);if(disc<0)return null;const t=-b-Math.sqrt(disc),X=ux*t,Y=uy*t,Z=d+uz*t,p0=GLB.phi*D2R;
+  return[GLB.lam+Math.atan2(X,Z*Math.cos(p0)-Y*Math.sin(p0))/D2R,Math.asin(Math.max(-1,Math.min(1,Y*Math.cos(p0)+Z*Math.sin(p0))))/D2R]}
+const screenOf=(x,y)=>GLB.on&&GLB.gl?gproj(x,y):{x:x*cam.s+cam.x,y:y*cam.s+cam.y,v:1,a:0,kk:cam.s,dk:y};
 function glbInit(){
   if(GLB.gl)return true;const c=$('#globe'),gl=c.getContext('webgl',{antialias:true});if(!gl)return false;
   const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s};
   const pr=gl.createProgram();
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
-  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 ctr;uniform float R,lam,phi;uniform vec3 lim;uniform sampler2D tex;
-void main(){vec2 d=(gl_FragCoord.xy-ctr)/R;float rho=length(d);
- if(rho>1.){float g=exp(-(rho-1.)*16.);vec3 bg=mix(vec3(.02,.04,.07),vec3(.04,.09,.13),gl_FragCoord.y/ (ctr.y*2.));gl_FragColor=vec4(mix(bg,vec3(.38,.62,.86),g*.5),1.);return;}
- float c=asin(rho),sc=sin(c),cc=cos(c);float lat=rho<1e-5?phi:asin(cc*sin(phi)+d.y*sc*cos(phi)/rho);
- float lon=lam+atan(d.x*sc,rho*cc*cos(phi)-d.y*sc*sin(phi));float lond=degrees(lon),latd=degrees(lat);
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 ctr;uniform float R,lam,phi,dist,foc;uniform vec3 lim;uniform sampler2D tex;
+void main(){vec2 q=(gl_FragCoord.xy-ctr)/foc;vec3 dir=normalize(vec3(q,-1.));float b=dist*dir.z,disc=b*b-(dist*dist-1.);
+ if(disc<0.){float m=sqrt(max(0.,dist*dist-b*b));float g=exp(-(m-1.)*(9.+R/60.));vec3 bg=mix(vec3(.02,.04,.07),vec3(.04,.09,.13),gl_FragCoord.y/(ctr.y*2.));gl_FragColor=vec4(mix(bg,vec3(.38,.62,.86),g*.55),1.);return;}
+ float t=-b-sqrt(disc);vec3 n=vec3(0.,0.,dist)+dir*t;
+ float lat=asin(clamp(n.y*cos(phi)+n.z*sin(phi),-1.,1.)),lon=lam+atan(n.x,n.z*cos(phi)-n.y*sin(phi));float lond=degrees(lon),latd=degrees(lat);
  float u=fract((lond-lim.x)/360.),v=(lim.y-latd)/(lim.y-lim.z);vec3 col;
  float nz=fract(sin(dot(floor(vec2(lond*1.6,latd*1.6)),vec2(12.9898,78.233)))*43758.5453);vec3 ice=vec3(.86,.9,.93)-nz*.07;
  if(v<0.){vec3 sea=vec3(.09,.23,.29),pack=vec3(.62,.71,.77)-nz*.09;col=mix(sea,pack,clamp(smoothstep(80.,86.,latd)*.75+(nz-.4)*.6,0.,.92));}
  else if(v>1.){col=latd<-66.+(nz-.5)*2.5?ice:texture2D(tex,vec2(u,.999)).rgb;}else{col=texture2D(tex,vec2(u,v)).rgb;col=mix(col,vec3(.6,.69,.75),clamp(1.-(lim.y-latd)/3.,0.,1.)*.5);}
- vec3 n=vec3(d.x,d.y,sqrt(max(0.,1.-rho*rho)));float l=clamp(dot(n,normalize(vec3(-.45,.55,.7))),0.,1.);
- col*=.45+.68*l;col=mix(col,vec3(.45,.7,.95),pow(rho,7.)*.4);gl_FragColor=vec4(col,1.);}`));
+ float l=clamp(dot(n,normalize(vec3(-.45,.55,.7))),0.,1.),rim=1.-clamp(dot(n,-dir),0.,1.);
+ col*=.45+.68*l;col=mix(col,vec3(.45,.7,.95),pow(rim,3.)*.45);gl_FragColor=vec4(col,1.);}`));
   gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
   GLB.tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,GLB.tex);
   for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.NEAREST]])gl.texParameteri(gl.TEXTURE_2D,k,v);
-  GLB.loc={};for(const n of['ctr','R','lam','phi','lim','tex'])GLB.loc[n]=gl.getUniformLocation(pr,n);
+  GLB.loc={};for(const n of['ctr','R','lam','phi','lim','tex','dist','foc'])GLB.loc[n]=gl.getUniformLocation(pr,n);
   GLB.gl=gl;GLB.texDirty=true;return true;
 }
 function drawGlobe(){
   if(baseDirty){paintOverlay();composeAll();baseDirty=false}if(GLB.texDirty){LIVE.full=true;GLB.texDirty=false}liveUpload(GLB.gl);
   const gl=GLB.gl,c=$('#globe'),v=glbView();if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
   gl.viewport(0,0,c.width,c.height);const L=GLB.loc;gl.uniform2f(L.ctr,v.cx*dpr,c.height-v.cy*dpr);gl.uniform1f(L.R,GLB.R*dpr);
-  gl.uniform1f(L.lam,GLB.lam*D2R);gl.uniform1f(L.phi,GLB.phi*D2R);gl.uniform3f(L.lim,EARTH.lon0,EARTH.lat0,EARTH.lat1);gl.uniform1i(L.tex,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  {const d=glbD();gl.uniform1f(L.dist,d);gl.uniform1f(L.foc,GLB.R*Math.sqrt(d*d-1)*dpr)}gl.uniform1f(L.lam,GLB.lam*D2R);gl.uniform1f(L.phi,GLB.phi*D2R);gl.uniform3f(L.lim,EARTH.lon0,EARTH.lat0,EARTH.lat1);gl.uniform1i(L.tex,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(dpr,0,0,dpr,0,0);
   drawActors(gproj,GLB.R*2*Math.PI/W);
 }
 const wrapDeg=a=>((a+540)%360)-180;
-function glbClamp(){const h=glbHomeR();GLB.R=Math.max(h*.6,Math.min(h*7,GLB.R));GLB.phi=Math.max(-78,Math.min(84,GLB.phi));GLB.lam=wrapDeg(GLB.lam)}
-function glbGoal(lam,phi,R){GLB.goal={lam,phi:Math.max(-70,Math.min(80,phi)),R,n:0};if(reduceMotion)glbStep(1)}
+function glbClamp(){const h=glbHomeR();GLB.R=capR(Math.max(h*.6,GLB.R));GLB.phi=Math.max(-78,Math.min(84,GLB.phi));GLB.lam=wrapDeg(GLB.lam)}
+function glbGoal(lam,phi,R){GLB.goal={lam,phi:Math.max(-70,Math.min(80,phi)),R:capR(R),n:0};if(reduceMotion)glbStep(1)}
 function glbStep(k){const g=GLB.goal;if(!g)return;GLB.lam+=wrapDeg(g.lam-GLB.lam)*k;GLB.phi+=(g.phi-GLB.phi)*k;GLB.R=Math.exp(Math.log(GLB.R)+(Math.log(g.R)-Math.log(GLB.R))*k);glbClamp();
   if(++g.n>240||(Math.abs(wrapDeg(g.lam-GLB.lam))<.05&&Math.abs(g.phi-GLB.phi)<.05&&Math.abs(GLB.R-g.R)<.5))GLB.goal=null}
 function glbFrame(b,max){const[l0,a0]=mapToLL(b[0],b[1]),[l1,a1]=mapToLL(b[2],b[3]),deg=Math.max(l1-l0,(a0-a1)*1.25)+10,v=glbView(),h=glbHomeR();
-  const R=Math.max(h*1.1,Math.min(h*(max||4)*1.4,(Math.min(v.w,v.avail)*.42)/Math.sin(Math.min(150,deg)*D2R/2)));glbGoal((l0+l1)/2,(a0+a1)/2,R)}
+  const R=Math.max(h*1.8,Math.min(h*(max||4)*2.4,1.45*(Math.min(v.w,v.avail)*.42)/Math.sin(Math.min(150,deg)*D2R/2)));glbGoal((l0+l1)/2,(a0+a1)/2,R)}
 function glbKeys(dt){if(!GLB.keys.size)return;const rate=75/Math.pow(GLB.R/glbHomeR(),.8)*dt;GLB.goal=null;
   if(GLB.keys.has('ArrowLeft'))GLB.lam-=rate;if(GLB.keys.has('ArrowRight'))GLB.lam+=rate;if(GLB.keys.has('ArrowUp'))GLB.phi+=rate;if(GLB.keys.has('ArrowDown'))GLB.phi-=rate;glbClamp()}
 function flatKeys(dt){if(!GLB.keys.size)return;const sp=600*dt;CAMF.goal=null;
@@ -775,7 +794,7 @@ function tapCore(t){
 /* ---------- canvas, camera, input ---------- */
 const cv=$('#map'),ctx=cv.getContext('2d');let dpr=1;const cam={s:1,x:0,y:0,min:.3};
 function fitCam(){const r=cv.getBoundingClientRect(),fit=Math.min(r.width/W,r.height/H);cam.min=fit*.9;cam.s=r.width>=760?fit:Math.min(Math.max(r.width/W,r.height/H),fit*3);cam.x=(r.width-W*cam.s)/2;cam.y=(r.height-H*cam.s)/2;clampCam()}
-function clampCam(){const r=cv.getBoundingClientRect();cam.s=Math.max(cam.min,Math.min(cam.min*6,cam.s));
+function clampCam(){const r=cv.getBoundingClientRect();cam.s=Math.max(cam.min,Math.min(cam.min*12,cam.s));
   const cl=(v,len,vw)=>len<=vw?(vw-len)/2:Math.min(0,Math.max(vw-len,v));cam.x=cl(cam.x,W*cam.s,r.width);cam.y=cl(cam.y,H*cam.s,r.height);dirty=true}
 function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(2.5,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);if(!resize.done){fitCam();resize.done=1}else clampCam()}
 new ResizeObserver(()=>{if(world)resize()}).observe($('#mapwrap'));
@@ -788,12 +807,12 @@ cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const p=po
   if(ptr.size>=2&&pinch&&GLB.on&&GLB.gl){const[a,b]=[...ptr.values()];GLB.goal=null;GLB.R=pinch.R*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d;glbClamp()}
   else if(drag&&GLB.on&&GLB.gl){const dx=p.x-drag.x,dy=p.y-drag.y;if(Math.hypot(dx,dy)>8)drag.moved=true;if(drag.moved){GLB.goal=null;GLB.lam=drag.lam-dx/GLB.R/D2R;GLB.phi=drag.phi+dy/GLB.R/D2R;glbClamp()}}
   else if(ptr.size>=2&&pinch){const[a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-    const ns=Math.max(cam.min,Math.min(cam.min*6,pinch.s*d/pinch.d)),wx=(pinch.mx-pinch.ox)/pinch.s,wy=(pinch.my-pinch.oy)/pinch.s;cam.s=ns;cam.x=mx-wx*ns;cam.y=my-wy*ns;CAMF.goal=null;clampCam()}
+    const ns=Math.max(cam.min,Math.min(cam.min*12,pinch.s*d/pinch.d)),wx=(pinch.mx-pinch.ox)/pinch.s,wy=(pinch.my-pinch.oy)/pinch.s;cam.s=ns;cam.x=mx-wx*ns;cam.y=my-wy*ns;CAMF.goal=null;clampCam()}
   else if(drag){const dx=p.x-drag.x,dy=p.y-drag.y;if(Math.hypot(dx,dy)>8)drag.moved=true;if(drag.moved){CAMF.goal=null;cam.x=drag.ox+dx;cam.y=drag.oy+dy;clampCam()}}});
 const up=e=>{if(!ptr.has(e.pointerId))return;const p=pos(e);ptr.delete(e.pointerId);
-  if(ptr.size===0){if(drag&&!drag.moved){const n=performance.now(),L=CAMF.lastTap;if(L&&n-L.t<320&&Math.hypot(L.x-p.x,L.y-p.y)<30){CAMF.lastTap=null;userCam();if(GLB.on&&GLB.gl){const ll=gunproj(p.x,p.y);if(ll)glbGoal(ll[0],ll[1],GLB.R*1.8)}else camGoal((p.x-cam.x)/cam.s,(p.y-cam.y)/cam.s,cam.s*1.9,p.x,p.y)}else{CAMF.lastTap={t:n,x:p.x,y:p.y};tap(pick(p.x,p.y))}}else if(drag&&drag.moved)userCam();drag=null;pinch=null}else if(ptr.size===1){const q=[...ptr.values()][0];drag={...q,ox:cam.x,oy:cam.y,lam:GLB.lam,phi:GLB.phi,moved:true};pinch=null}};
+  if(ptr.size===0){if(drag&&!drag.moved){const n=performance.now(),L=CAMF.lastTap;if(L&&n-L.t<320&&Math.hypot(L.x-p.x,L.y-p.y)<30){CAMF.lastTap=null;userCam();if(GLB.on&&GLB.gl){const ll=gunproj(p.x,p.y);if(ll)glbGoal(ll[0],ll[1],GLB.R*2.2)}else camGoal((p.x-cam.x)/cam.s,(p.y-cam.y)/cam.s,cam.s*2.3,p.x,p.y)}else{CAMF.lastTap={t:n,x:p.x,y:p.y};tap(pick(p.x,p.y))}}else if(drag&&drag.moved)userCam();drag=null;pinch=null}else if(ptr.size===1){const q=[...ptr.values()][0];drag={...q,ox:cam.x,oy:cam.y,lam:GLB.lam,phi:GLB.phi,moved:true};pinch=null}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);drag=null;pinch=null});
-cv.addEventListener('wheel',e=>{e.preventDefault();userCam();if(GLB.on&&GLB.gl){GLB.R*=Math.exp(-e.deltaY*.0015);glbClamp();return}const p=pos(e),ns=Math.max(cam.min,Math.min(cam.min*6,cam.s*Math.exp(-e.deltaY*.0015))),wx=(p.x-cam.x)/cam.s,wy=(p.y-cam.y)/cam.s;cam.s=ns;cam.x=p.x-wx*ns;cam.y=p.y-wy*ns;clampCam()},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();userCam();if(GLB.on&&GLB.gl){GLB.R*=Math.exp(-e.deltaY*.0015);glbClamp();return}const p=pos(e),ns=Math.max(cam.min,Math.min(cam.min*12,cam.s*Math.exp(-e.deltaY*.0015))),wx=(p.x-cam.x)/cam.s,wy=(p.y-cam.y)/cam.s;cam.s=ns;cam.x=p.x-wx*ns;cam.y=p.y-wy*ns;clampCam()},{passive:false});
 /* ---------- sound effects (synthesised in the browser, no audio files) ---------- */
 const SFX=(()=>{
   let ac=null,master=null,nb=null,on=true;const last={};
@@ -842,12 +861,12 @@ try{CAMF.follow=localStorage.getItem('conquest-follow')!=='off'}catch(e){}
 function camView(){const r=cv.getBoundingClientRect(),mob=r.width<760,ph=$('#panel').offsetHeight||0;
   return{w:r.width,h:r.height,top:58,bot:mob?ph+($('#players').offsetHeight||0)+10:ph+24}}
 function homeS(){const r=cv.getBoundingClientRect(),fit=Math.min(r.width/W,r.height/H);return r.width>=760?fit:Math.min(Math.max(r.width/W,r.height/H),fit*3)}
-function camGoal(wx,wy,s,sx,sy){s=Math.max(cam.min,Math.min(cam.min*6,s));CAMF.goal={wx,wy,s,sx,sy,n:0};if(reduceMotion)camStep(1)}
+function camGoal(wx,wy,s,sx,sy){s=Math.max(cam.min,Math.min(cam.min*12,s));CAMF.goal={wx,wy,s,sx,sy,n:0};if(reduceMotion)camStep(1)}
 function goHome(){CAMF.focus=null;if(GLB.on&&GLB.gl){glbGoal(GLB.lam,22,glbHomeR());return}const v=camView();camGoal(W/2,H/2,homeS(),v.w/2,v.h/2)}
 function boxOf(ts){let b=null;for(const t of ts){const B=world.T[t].box;if(!b){b=[...B];continue}
   if(Math.abs((B[0]+B[2])/2-(b[0]+b[2])/2)>W/2){b=[...B];continue}b=[Math.min(b[0],B[0]),Math.min(b[1],B[1]),Math.max(b[2],B[2]),Math.max(b[3],B[3])]}return b}
 function frameTs(ts,o={}){ts=ts.filter(t=>t>=0);if(!ts.length||!world)return;const b=boxOf(ts),v=camView(),bw=Math.max(b[2]-b[0],150),bh=Math.max(b[3]-b[1],110),avail=Math.max(140,v.h-v.top-v.bot);
-  const hs=homeS();let s=Math.min((v.w-90)/bw,(avail-50)/bh);s=Math.max(hs*1.15,Math.min(hs*(o.max||4),s));
+  const hs=homeS();let s=Math.min((v.w-90)/bw,(avail-50)/bh)*1.45;s=Math.max(hs*1.7,Math.min(hs*(o.max||4)*1.7,s));
   CAMF.focus=b;if(GLB.on&&GLB.gl){glbFrame(b,o.max);return}camGoal((b[0]+b[2])/2,(b[1]+b[3])/2,s,v.w/2,v.top+avail/2)}
 function follow(ts,o){if(!CAMF.follow||!G||instantAnim()||performance.now()<CAMF.userUntil)return;frameTs(ts,o)}
 function camStep(k){const g=CAMF.goal;if(!g)return;const cx=(g.sx-cam.x)/cam.s,cy=(g.sy-cam.y)/cam.s,ns=Math.exp(Math.log(cam.s)+(Math.log(g.s)-Math.log(cam.s))*k),nx=cx+(g.wx-cx)*k,ny=cy+(g.wy-cy)*k;

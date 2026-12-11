@@ -33,8 +33,8 @@ ADJ = {
  'wus':['alberta','ontario','eus','camerica'],'eus':['wus','ontario','quebec','camerica'],
  'camerica':['wus','eus','venezuela'],'venezuela':['camerica','peru','brazil'],'peru':['venezuela','brazil','argentina'],
  'brazil':['venezuela','peru','argentina','nafrica'],'argentina':['peru','brazil'],
- 'iceland':['greenland','gb','scandinavia'],'gb':['iceland','scandinavia','neurope','weurope'],
- 'scandinavia':['iceland','gb','neurope','ukraine'],'neurope':['gb','scandinavia','ukraine','seurope','weurope'],
+ 'iceland':['greenland','gb'],'gb':['iceland','scandinavia','neurope','weurope'],
+ 'scandinavia':['gb','neurope','ukraine'],'neurope':['gb','scandinavia','ukraine','seurope','weurope'],
  'weurope':['gb','neurope','seurope','nafrica'],'seurope':['weurope','neurope','ukraine','mideast','egypt','nafrica'],
  'ukraine':['scandinavia','neurope','seurope','mideast','afghanistan','ural'],
  'nafrica':['brazil','weurope','seurope','egypt','eafrica','congo'],'egypt':['nafrica','seurope','mideast','eafrica'],
@@ -70,8 +70,8 @@ put('mideast','Turkey','Syria','Iraq','Iran','Saudi Arabia','Jordan','Israel','P
 put('egypt','Egypt','Libya')
 put('nafrica','Morocco','W. Sahara','Algeria','Tunisia','Mauritania','Mali','Niger','Chad','Senegal','Gambia','Guinea','Guinea-Bissau','Sierra Leone','Liberia',"Côte d'Ivoire",'Burkina Faso','Ghana','Togo','Benin','Nigeria')
 put('eafrica','Sudan','S. Sudan','Ethiopia','Eritrea','Djibouti','Somalia','Somaliland','Kenya','Uganda','Tanzania','Rwanda','Burundi')
-put('congo','Dem. Rep. Congo','Congo','Gabon','Eq. Guinea','Cameroon','Central African Rep.','Angola','São Tomé and Principe')
-put('safrica','South Africa','Namibia','Botswana','Zimbabwe','Mozambique','Zambia','Malawi','Lesotho','eSwatini')
+put('congo','Dem. Rep. Congo','Congo','Gabon','Eq. Guinea','Cameroon','Central African Rep.','São Tomé and Principe')
+put('safrica','South Africa','Angola','Namibia','Botswana','Zimbabwe','Mozambique','Zambia','Malawi','Lesotho','eSwatini')
 put('madagascar','Madagascar','Comoros')
 put('india','India','Pakistan','Nepal','Bhutan','Bangladesh','Sri Lanka','Siachen Glacier')
 put('china','China','Taiwan','North Korea','South Korea','Hong Kong','Macao')
