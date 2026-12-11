@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Commonwealth Federation heavy weapons specialist (Dec 2026)
+- An athletic, mobile Commonwealth gunner, less armoured than the Directorate machine gunner: a reinforced khaki chest rig of stone-grey hard cases, articulated forearm guards, a boxy targeting optic on the helmet and a compact ammunition container on his back.
+- His advanced support weapon is carried at the hip on a jointed stabilising arm that runs down to a mount on his right hip, fed from the container through a flexible armoured chute; both are drawn to meet the body in the hip pose. A long controlled burst from the hip; reload swaps a cassette at the container and guides the feed home.
+
 ## Sprite Forge 3D: the Commonwealth Federation infantryman (Dec 2026)
 - The first of the Commonwealth's six new units, and their shared base (`cf_coal.py` in the generator; parts `cfc-legs` and `cfc-arms`): an olive drab field uniform under stone-grey composite armour with deep navy fittings, khaki modular webbing, ivory stars on navy discs, and a high-cut composite helmet with a protective brow, side rails and navy ear pods.
 - The Federation infantryman is the balanced all-rounder: a compact blue-green sensor optic on a boom, his face visible above a lower-face protector, a comms unit on the shoulder, an assault pack with a rolled shelter, and a reliable advanced assault rifle with an integrated optic.
