@@ -87,11 +87,12 @@ for look, snow, big, pts in RANGES:
             if look not in ('hill',) and rs.uniform() < .3:
                 peaks.append((x + rs.uniform(-12, 12), y + rs.uniform(5, 11), look, snow, max(0, big - 1)))
 # keep only peaks whose whole base stands on land (volcanoes on narrow islands are let off a little)
+SCALE = .62  # Dec 2026: scenery at 62 percent of Woodland's pieces so the map reads through it
 BASEW = {'dragon': 42, 'blue': 39, 'kestrel': 48, 'mahakam': 48, 'amell': 45, 'tochair': 48, 'fiery': 45, 'skellige': 47, 'hill': 31, 'gorgon': 60}
 def standable(x, y, look):
     xi, yi = int(x), int(y)
     if not (0 <= xi < W and 0 <= yi < H) or not land[yi, xi]: return False
-    half = BASEW[look] * .85 * (.22 if look == 'fiery' else .42)
+    half = BASEW[look] * SCALE * (.22 if look == 'fiery' else .42)
     if landD[yi, xi] < (2.5 if look == 'fiery' else max(4, half * .55)): return False
     return all(land[yi, int(min(W - 1, max(0, xi + dx)))] for dx in (-half, half))
 peaks = [pk for pk in peaks if standable(pk[0], pk[1], pk[2])]
@@ -175,10 +176,10 @@ img[coast & ~warm & (biome != 'snow')] = hexc('#6c695f')
 base = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), 'RGB').convert('RGBA')
 meta = {'mountains': json.load(open(os.path.join(SHEETS, 'mountains.json'))), 'trees': json.load(open(os.path.join(SHEETS, 'trees.json')))}
 cache = {}
-SCALE = .85  # Dec 2026: scenery 15 percent smaller than Woodland's pieces
-def shrink(im):
+def shrink(im, k=None):
+    k = SCALE if k is None else k
     im = im.convert('RGBA'); a = np.array(im)
-    w, h = max(1, round(im.width * SCALE)), max(1, round(im.height * SCALE))
+    w, h = max(1, round(im.width * k)), max(1, round(im.height * k))
     pal = np.unique(a.reshape(-1, 4), axis=0).astype(np.float32)
     b = np.array(im.resize((w, h), Image.BOX)).reshape(-1, 4).astype(np.float32)
     d = ((b[:, None, :] - pal[None, :, :]) ** 2 * np.array([1, 1, 1, 3])).sum(-1)
@@ -256,17 +257,38 @@ for y, x, kind, sid, flip in pieces:
 q = lambda im: im.quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE)
 q(base.convert('RGB')).save('art/ground.png', optimize=True)
 for p in range(3): trees[p].save(f'art/trees-{p}.png', optimize=True)
+# Half-size copies for the zoomed-out flat map: shrunk once here and snapped back onto their own colours,
+# so the far view is crisp pixels instead of the browser blurring the full map down on every frame.
+def half(im, path, rgb=False):
+    im = im.convert('RGBA'); a = np.array(im)
+    small = np.array(im.resize((im.width // 2, im.height // 2), Image.BOX)).reshape(-1, 4).astype(np.float32)
+    small[:, 3] = np.where(small[:, 3] < 110, 0, 255)
+    src = q(Image.fromarray(a[..., :3], 'RGB')).convert('RGB')
+    pal = np.unique(np.array(src).reshape(-1, 3), axis=0).astype(np.float32)
+    out = np.empty((len(small), 3), np.float32)
+    for i in range(0, len(small), 60000):
+        d = ((small[i:i + 60000, None, :3] - pal[None]) ** 2).sum(-1); out[i:i + 60000] = pal[np.argmin(d, 1)]
+    res = np.concatenate([out, small[:, 3:]], 1).reshape(im.height // 2, im.width // 2, 4).astype(np.uint8)
+    (q(Image.fromarray(res[..., :3], 'RGB')) if rgb else Image.fromarray(res, 'RGBA')).save(path, optimize=True)
+half(base, 'art/ground-h.png', rgb=True)
+for p in range(3): half(trees[p], f'art/trees-h-{p}.png')
 full = base.copy(); full.alpha_composite(trees[0]); q(full.convert('RGB')).save('art/earth.png', optimize=True)
 # shelf-pack the piece frames into one sheet
 SW, cx, cy, rowh, meta = 1024, 0, 0, 0, []
 for key in order:
     im = frames[key]['im']
-    if cx + im.width > SW: cx, cy, rowh = 0, cy + rowh + 1, 0
+    if cx + im.width > SW: cx, cy, rowh = 0, cy + rowh + 2 + (cy + rowh) % 2, 0
     meta.append([cx, cy, im.width, im.height, frames[key]['ox'], frames[key]['oy']]); frames[key]['at'] = (cx, cy)
-    cx += im.width + 1; rowh = max(rowh, im.height)
+    cx += im.width + 2; cx += cx % 2; rowh = max(rowh, im.height)
 sheet = Image.new('RGBA', (SW, cy + rowh + 1))
 for key in order: sheet.paste(frames[key]['im'], frames[key]['at'])
 sheet.save('art/pieces.png', optimize=True)
-json.dump({'volcanoes': volcanoes, 'frames': meta, 'pieces': PIECES}, open('data/scenery.json', 'w'), separators=(',', ':'))
+# and a half-size sheet of the same frames (each shrunk and snapped on its own) for the far globe
+sheetH, metaH = Image.new('RGBA', (SW // 2, sheet.height // 2 + 1)), []
+for key in order:
+    sm = shrink(frames[key]['im'], .5); x, y = frames[key]['at']; sheetH.paste(sm, (x // 2, y // 2))
+    metaH.append([x // 2, y // 2, sm.width, sm.height, frames[key]['ox'] / 2, frames[key]['oy'] / 2])
+sheetH.save('art/pieces-h.png', optimize=True)
+json.dump({'volcanoes': volcanoes, 'frames': meta, 'framesH': metaH, 'pieces': PIECES}, open('data/scenery.json', 'w'), separators=(',', ':'))
 print('piece frames', len(order), 'sheet', sheet.size, os.path.getsize('art/pieces.png'), 'scenery', os.path.getsize('data/scenery.json'))
 print('pieces', len(pieces), 'volcanoes', len(volcanoes), {f: os.path.getsize('art/' + f) for f in ['ground.png', 'earth.png', 'trees-0.png', 'trees-1.png', 'trees-2.png']})
