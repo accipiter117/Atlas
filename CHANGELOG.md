@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the People's Directorate machine gunner (Dec 2026)
+- A stocky Directorate support gunner, less bulky than the heavy trooper: the steel helmet with olive ear defenders and a narrow smoked shooting visor, thick leather shoulder reinforcement and khaki forearm guards, two bandoliers of brass rounds crossed over his chest, an ammo box on his hip and a spare barrel case across his back.
+- His futuristic belt-fed machine gun has a long receiver with a carry handle, a brass belt hanging from the feed tray, a perforated heat shield and a folded bipod. Unlike the heavy's hip-fired gun it goes to the shoulder: feet braced, a long burst with the muzzle climbing. Reload: the feed cover up, a fresh belt from the hip box, the cover slammed, the handle racked.
+
 ## Sprite Forge 3D: the People's Directorate grenadier (Dec 2026)
 - A compact Directorate assault soldier: the rounded steel helmet with round dark-glass goggles down over his eyes, a bandolier of five chunky grenade canisters (steel grey, red bands, steel caps) across his upper chest and four more on the belt, and a pack with a spare drum strapped across the top.
 - His weapon is a mass-produced automatic grenade launcher with a big drum magazine, a thick banded barrel and wide muzzle, a front grip and a compact sight. Firing: three heavy thumps a beat apart with a hard kick each; reloading: the drum knocked off and the spare taken from his pack. Grenade, knife and order as for the other soldiers.
