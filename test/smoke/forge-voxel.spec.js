@@ -154,10 +154,10 @@ test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work a
   await press(page.getByRole('button', { name: 'Copy', exact: true }));
   await page.locator('dialog input').fill('Trench raider');
   await press(page.locator('dialog').getByRole('button', { name: 'OK' }));
-  await expect(page.locator('.ws-units .unit')).toHaveCount(530);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(531);
   await page.waitForTimeout(500);
   await page.reload();
-  await expect(page.locator('.ws-units .unit')).toHaveCount(530);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(531);
   await expect(page.locator('.ws-title')).toHaveText('Trench raider');
   await big(page.locator('.ws-right button:visible'));
   await page.screenshot({ path: `test-results/forge-voxel-workshop-${info.project.name}.png` });

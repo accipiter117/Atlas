@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Pacific Imperial Compact samurai heavy trooper (Dec 2026)
+- The heaviest Compact infantryman, on the Directorate heavy trooper's exosuit rig and drill but built like samurai armour rather than dressed as a samurai: laced rows of navy and slate plates across the chest, a skirt of hanging plate panels, layered sode shoulder guards and plated legs over dark titanium joints, a helmet on the kabuto silhouette (ribbed bowl, wide flared neck guard, turned-back side flaps, face plate, narrow blue visor, no horns) and a power unit with a short navy fin.
+- His heavy electromagnetic shotgun has twin coil-wound barrels and a power drum. From the hip he fires three heavy blasts a beat apart instead of the Directorate heavy's sustained stream.
+
 ## Sprite Forge 3D: the Pacific Imperial Compact ninja infiltrator (Dec 2026)
 - A lean Compact stealth operative, clearly apart from the sniper (no grass cape, no single big lens): a close-fitting navy hood and face cover with one narrow green sensor band, a fitted stealth suit with black composite panels and small adaptive camouflage tiles, a short split mantle over the shoulders, flat concealed compartments, a compact sabotage charge and a cutting tool, and a suppressed carbine.
 - He uses the Commonwealth special ops trooper's rig and drill, so he crouches, crouch-walks and fires from a crouch as well as the usual moves, all with quiet suppressed shots.
