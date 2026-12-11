@@ -182,22 +182,25 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,r=Math.random){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 /* ---------- the Earth map, sprites and animation ---------- */
-let EARTH=null,UNITS=null;const IMG={};let tid=null,ovl=null,octx=null,ovImg=null,landList=null,landT=null,landD=null,landC=null;
+let EARTH=null,UNITS=null,SCENERY={};const IMG={};let tid=null,ovl=null,octx=null,ovImg=null,landList=null,landT=null,landD=null,landC=null;
 function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('Could not load '+src));i.src=src})}
 async function loadWorld(progress){
-  const[e,u]=await Promise.all([fetch('data/earth.json').then(r=>r.json()),fetch('data/units.json').then(r=>r.json())]);
-  EARTH=e;UNITS=u;
-  const names=['art/earth.png','art/territories.png',...Object.keys(u.units).map(k=>`art/units/${k}.png`)];let done=0;
+  const[e,u,sc]=await Promise.all([fetch('data/earth.json').then(r=>r.json()),fetch('data/units.json').then(r=>r.json()),fetch('data/scenery.json').then(r=>r.json()).catch(()=>({}))]);
+  EARTH=e;UNITS=u;SCENERY=sc;
+  const names=['art/ground.png','art/trees-0.png','art/trees-1.png','art/trees-2.png','art/crow.png','art/gull.png','art/territories.png',...Object.keys(u.units).map(k=>`art/units/${k}.png`)];let done=0;
   const imgs=await Promise.all(names.map(n=>loadImg(n).then(i=>{progress&&progress(++done,names.length);return i})));
   names.forEach((n,i)=>IMG[n]=imgs[i]);
   const c=document.createElement('canvas');c.width=W;c.height=H;const cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(IMG['art/territories.png'],0,0);
-  const d=cx.getImageData(0,0,W,H).data;tid=new Int16Array(N);for(let i=0;i<N;i++){const v=d[i*4];tid[i]=v>0&&v<255?v-1:-1}
+  const d=cx.getImageData(0,0,W,H).data;tid=new Int16Array(N);const seaMask=new Uint8Array(N);for(let i=0;i<N;i++){const v=d[i*4];tid[i]=v>0&&v<255?v-1:-1;seaMask[i]=v===0?1:0}
   const contOf=new Int8Array(N).fill(-1);for(let i=0;i<N;i++)if(tid[i]>=0)contOf[i]=e.territories[tid[i]].cont;
   const dT=distField(tid),dC=distField(contOf);let L=0;for(let i=0;i<N;i++)if(tid[i]>=0)L++;
   landList=new Int32Array(L);landT=new Int16Array(L);landD=new Float32Array(L);landC=new Uint8Array(L);
   for(let i=0,j=0;i<N;i++)if(tid[i]>=0){landList[j]=i;landT[j]=tid[i];landD[j]=dT[i];landC[j]=dC[i]<1.5?1:0;j++}
   ovl=document.createElement('canvas');ovl.width=W;ovl.height=H;octx=ovl.getContext('2d');ovImg=octx.createImageData(W,H);
   world={T:e.territories.map(t=>({...t,bx:t.ax,by:t.ay-22})),conts:e.continents,adj:e.adj,lanes:e.lanes,terr:tid};
+  liveInit(seaMask);
+  // the full and quarter size soldiers load in the background; until then the half size is used
+  for(const k of Object.keys(u.units))for(const lv of['full','quarter']){const n=`art/units/${lv}/${k}.png`;loadImg(n).then(i=>IMG[n]=i).catch(()=>{})}
 }
 function distField(k){
   const d=new Float32Array(N).fill(1e6),D=1.414;
@@ -250,8 +253,13 @@ function animBattle(f,t,al,dl){
   for(const q of AN.tracers)if(q.t0>=now&&!q.s){q.s=1;const P=q.o===G.owner[f]?sa:sb;setTimeout(()=>SFX.shot(shotKind((P[0]||{}).u||'')),q.t0-now)}
   for(const c of AN.corpses)if(c.t0>=now&&!c.s){c.s=1;setTimeout(()=>SFX.death(),c.t0-now+120)}
 }
-function drawUnit(u,anim,dir,fi,x,y,sc,alpha){const A=UNITS.units[u].anims[anim],col=A.seq[Math.max(0,Math.min(A.seq.length-1,fi))];
-  if(alpha!==undefined)ctx.globalAlpha=alpha;ctx.drawImage(IMG[`art/units/${u}.png`],col*A.w,A.y+dir*A.h,A.w,A.h,x-A.ox*sc,y-A.oy*sc,A.w*sc,A.h*sc);ctx.globalAlpha=1}
+// Soldiers are drawn at a whole-number scale of one of three baked sizes (full, half, quarter), so every
+// art pixel becomes a crisp block of screen pixels: the largest size that lands within a quarter of the
+// wanted size wins, and the corner is snapped to a device pixel.
+const LVLS=[[1,'full/'],[2,''],[4,'quarter/']];
+function pickLevel(u,D){let best=null;for(const[L,pre]of LVLS){const im=IMG[`art/units/${pre}${u}.png`];if(!im)continue;const m=Math.max(1,Math.round(D*L)),err=Math.abs(Math.log(m/L/D)),c={L,im,m,err};if(err<=.25)return c;if(!best||err<best.err)best=c}return best}
+function drawUnit(u,anim,dir,fi,x,y,sc,alpha){const c=pickLevel(u,sc*dpr/2),A=UNITS.units[u].lv[c.L][anim],col=A.seq[Math.max(0,Math.min(A.seq.length-1,fi))],s=c.m/dpr;
+  if(alpha!==undefined)ctx.globalAlpha=alpha;ctx.drawImage(c.im,col*A.w,A.y+dir*A.h,A.w,A.h,Math.round((x-A.ox*s)*dpr)/dpr,Math.round((y-A.oy*s)*dpr)/dpr,A.w*s,A.h*s);ctx.globalAlpha=1}
 function drawFlag(x,y,sc,tier,col){if(tier<5)return;const px=x+7*sc,top=y-(tier===10?52:44)*sc,fw=(tier===10?11:8)*sc,fh=(tier===10?6:4.5)*sc;
   ctx.fillStyle='#2a2018';ctx.fillRect(px,top,Math.max(1,1.2*sc),(tier===10?30:22)*sc);ctx.fillStyle=col;ctx.fillRect(px+1.2*sc,top,fw,fh);
   if(tier===10){ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(px+1.2*sc,top+fh*.4,fw,Math.max(1,fh*.22))}}
@@ -270,13 +278,10 @@ function pick(sx,sy){let b=-1,bd=16*16;
   if(b>=0)return b;if(GLB.on&&GLB.gl){const ll=gunproj(sx,sy);if(!ll)return-1;const[mx,my]=llToMap(ll[0],ll[1]).map(Math.floor);if(my<0||my>=H)return-1;return world.terr[my*W+mx]}const mx=Math.floor((sx-cam.x)/cam.s),my=Math.floor((sy-cam.y)/cam.s);if(mx<0||my<0||mx>=W||my>=H)return-1;return world.terr[my*W+mx]}
 function draw(){
   if(GLB.on&&GLB.gl){drawGlobe();return}
-  if(baseDirty){paintOverlay();baseDirty=false;GLB.texDirty=true}
+  if(baseDirty){paintOverlay();composeAll();baseDirty=false}
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#183a48';ctx.fillRect(0,0,cv.width,cv.height);
   ctx.setTransform(dpr*cam.s,0,0,dpr*cam.s,dpr*cam.x,dpr*cam.y);ctx.imageSmoothingEnabled=cam.s*dpr<1;
-  ctx.drawImage(IMG['art/earth.png'],0,0);ctx.drawImage(ovl,0,0);
-  ctx.lineWidth=Math.max(1.5,2/cam.s);ctx.setLineDash([6,5]);ctx.strokeStyle='rgba(236,226,196,.75)';ctx.lineCap='round';
-  for(const q of world.lanes){const[a,b]=q.p;ctx.beginPath();if(q.wrap){const y=(a[1]+b[1])/2;ctx.moveTo(a[0],a[1]);ctx.lineTo(0,y);ctx.moveTo(b[0],b[1]);ctx.lineTo(W,y)}else{ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}ctx.stroke()}
-  ctx.setLineDash([]);ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.drawImage(LIVE.comp,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
   drawActors((x,y)=>({x:x*cam.s+cam.x,y:y*cam.s+cam.y,v:1}),cam.s);
 }
 // Everything that stands on the map (arrow, soldiers, runners, tracers, plates, floating numbers), in screen
@@ -289,6 +294,7 @@ function drawActors(P,k){
       if(len>24){const ex=B.x-Math.cos(ang)*o,ey=B.y-Math.sin(ang)*o;ctx.strokeStyle='rgba(255,210,122,.95)';ctx.fillStyle='rgba(255,210,122,.95)';ctx.lineWidth=Math.max(3,4*k);
         ctx.beginPath();ctx.moveTo(A.x+Math.cos(ang)*o,A.y+Math.sin(ang)*o);ctx.lineTo(ex-Math.cos(ang)*10,ey-Math.sin(ang)*10);ctx.stroke();
         const h=Math.max(12,14*k);ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-Math.cos(ang-.45)*h,ey-Math.sin(ang-.45)*h);ctx.lineTo(ex-Math.cos(ang+.45)*h,ey-Math.sin(ang+.45)*h);ctx.closePath();ctx.fill()}}}
+  drawLiveLow(P,k,now);
   ctx.imageSmoothingEnabled=false;
   const zs=.8*Math.max(1,Math.min(1.8,.8/k))*k,list=[];
   for(const T of world.T){const t=T.id,o=G.owner[t],act=AN.act[t],face=AN.face[t]??[1,2,3][Math.floor(hsh(t+7)*3)],pop=AN.pop[t]&&now-AN.pop[t]<320?1+.22*Math.sin((now-AN.pop[t])/320*Math.PI):1;
@@ -313,6 +319,7 @@ function drawActors(P,k){
   for(let i=AN.tracers.length-1;i>=0;i--){const t=AN.tracers[i],el=now-t.t0;if(el>110){AN.tracers.splice(i,1);continue}if(el<0)continue;
     const p=el/110,a=P(t.x0,t.y0),b=P(t.x1,t.y1);if(!vis(a.v)||!vis(b.v))continue;const u=p*.7,w=Math.min(1,p*.7+.3);
     ctx.beginPath();ctx.moveTo(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u);ctx.lineTo(a.x+(b.x-a.x)*w,a.y+(b.y-a.y)*w);ctx.stroke()}
+  drawLiveHigh(P,k,now);
   const sel=G.pm?G.pm.f:UI.ai?UI.ai.f:UI.sel;ctx.textAlign='center';ctx.textBaseline='middle';
   for(const T of world.T){const q=P(T.ax,T.ay+16);if(!vis(q.v))continue;const x=q.x,y=q.y,o=G.players[G.owner[T.id]],txt=String(shown(T.id));ctx.globalAlpha=fade(q.v);
     ctx.font="700 13px 'Barlow Condensed',sans-serif";const w=Math.max(22,ctx.measureText(txt).width+12);
@@ -326,6 +333,71 @@ function drawActors(P,k){
     ctx.globalAlpha=1-t;ctx.font="700 20px 'Barlow Condensed'";ctx.fillStyle=f.color;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.lineWidth=3;
     const y=q.y-18-t*26;ctx.strokeText(f.text,q.x,y);ctx.fillText(f.text,q.x,y);ctx.globalAlpha=1}
 }
+
+/* ---------- the living map: wind in the woods, glinting water, clouds, birds, boats and smoke ---------- */
+const LIVE={on:!reduceMotion,T:60,TX:40,TY:15,poses:null,hasTrees:null,tick:-1,last:0,comp:null,cctx:null,full:true,dirty:[],tileC:null,glints:[],clouds:[],flocks:[],gulls:[],ships:[],volc:[]};
+try{const v=localStorage.getItem('conquest-live');if(v)LIVE.on=v==='on'}catch(e){}
+const GUSTS=[{x0:0,v:55,w:170,y:300,h:260},{x0:1300,v:40,w:130,y:650,h:220},{x0:2100,v:70,w:150,y:150,h:180}];
+function liveInit(seaMask){
+  const L=LIVE;L.comp=document.createElement('canvas');L.comp.width=W;L.comp.height=H;L.cctx=L.comp.getContext('2d');
+  L.tileC=document.createElement('canvas');L.tileC.width=L.T;L.tileC.height=L.T;L.poses=new Uint8Array(L.TX*L.TY);L.hasTrees=new Uint8Array(L.TX*L.TY);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(IMG['art/trees-0.png'],0,0);const d=g.getImageData(0,0,W,H).data;
+  for(let i=3;i<d.length;i+=16)if(d[i]>0){const p=(i-3)/4,x=p%W,y=(p/W)|0;L.hasTrees[((y/L.T)|0)*L.TX+((x/L.T)|0)]=1}
+  const r=rng(2026),sea=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&seaMask[(y|0)*W+(x|0)];
+  const open=(x,y,rad)=>{for(let a=0;a<6.3;a+=.9)if(!sea(x+Math.cos(a)*rad,y+Math.sin(a)*rad))return false;return true};
+  while(L.glints.length<320){const x=r()*W,y=r()*H;if(sea(x,y)&&open(x,y,8))L.glints.push({x,y,ph:r()*6.3,sp:.6+r()*1.4})}
+  for(let i=0;i<12;i++)L.clouds.push({...cloudSprite(r,i),x:r()*W,y:30+r()*(H-160),v:5+r()*7});
+  for(let i=0;i<5;i++){const n=5+Math.floor(r()*4),dir=r()<.5?1:-1;L.flocks.push({x:r()*W,y:80+r()*(H-200),vx:dir*(20+r()*10),vy:(r()-.5)*4,birds:Array.from({length:n},(_,k)=>({dx:-k*7*dir+(r()-.5)*3,dy:(k%2?1:-1)*Math.ceil(k/2)*4,ph:r()*4}))})}
+  while(L.gulls.length<22){const x=r()*W,y=r()*H;if(sea(x,y)&&!open(x,y,26))L.gulls.push({cx:x,cy:y,rad:6+r()*12,ph:r()*6.3,sp:.35+r()*.35})}
+  for(const q of world.lanes)if(!q.wrap)L.ships.push({lane:q,t:r(),v:7+r()*5,dir:1});
+  L.volc=(SCENERY.volcanoes||[]).map(([x,y])=>({x,y,ph:r()*4}));
+}
+function cloudSprite(r,i){const w=60+Math.floor(r()*70),h=22+Math.floor(r()*16),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+  const blobs=Array.from({length:4+Math.floor(r()*4)},()=>({x:6+r()*(w-12),y:h*.45+r()*h*.25,rad:h*.22+r()*h*.28}));
+  const img=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let inn=false,top=1e9;for(const b of blobs){const d=Math.hypot(x-b.x,(y-b.y)*1.25);if(d<b.rad){inn=true;top=Math.min(top,b.y-b.rad)}}
+    if(!inn)continue;const p=(y*w+x)*4,shade=y>h*.62?1:y<top+3?2:0,col=[[226,232,236],[190,201,209],[247,249,250]][shade];img.data[p]=col[0];img.data[p+1]=col[1];img.data[p+2]=col[2];img.data[p+3]=255}
+  g.putImageData(img,0,0);const sh=document.createElement('canvas');sh.width=w;sh.height=h;const sg=sh.getContext('2d');sg.drawImage(c,0,0);sg.globalCompositeOperation='source-in';sg.fillStyle='#000';sg.fillRect(0,0,w,h);return{spr:c,sh,w,h}}
+function composeRect(x,y,w,h){const L=LIVE,c=L.cctx;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.clearRect(x,y,w,h);
+  c.drawImage(IMG['art/ground.png'],x,y,w,h,x,y,w,h);const T=L.T;
+  for(let ty=Math.floor(y/T);ty<Math.ceil((y+h)/T);ty++)for(let tx=Math.floor(x/T);tx<Math.ceil((x+w)/T);tx++){const i=ty*L.TX+tx;if(!L.hasTrees[i])continue;c.drawImage(IMG[`art/trees-${L.poses[i]}.png`],tx*T,ty*T,T,T,tx*T,ty*T,T,T)}
+  c.drawImage(ovl,x,y,w,h,x,y,w,h);
+  c.lineWidth=2.4;c.setLineDash([7,6]);c.strokeStyle='rgba(236,226,196,.8)';c.lineCap='round';
+  for(const q of world.lanes){const[a,b]=q.p;c.beginPath();if(q.wrap){const yy=(a[1]+b[1])/2;c.moveTo(a[0],a[1]);c.lineTo(0,yy);c.moveTo(b[0],b[1]);c.lineTo(W,yy)}else{c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1])}c.stroke()}
+  c.restore()}
+function composeAll(){composeRect(0,0,W,H);LIVE.full=true;LIVE.dirty=[]}
+function windPose(tx,ty,tick){const x=tx*LIVE.T+30,y=ty*LIVE.T+30,t=tick*.22;let g=0;
+  for(const G of GUSTS){const gx=((G.x0+G.v*t)%(W+800))-400,d=x-gx;g=Math.max(g,Math.exp(-d*d/(2*G.w*G.w))*Math.exp(-((y-G.y)**2)/(2*G.h*G.h)))}
+  const h=hsh(tx*73+ty*311);if(g>.3)return[1,0,2,0][(tick+Math.floor(h*4))%4];
+  const slot=Math.floor((tick+h*40)/8);return hsh(tx*13+ty*7+slot*101)<.07?[0,1,0,2][(tick+Math.floor(h*4))%4]:0}
+function liveTick(now){const L=LIVE;if(!L.comp)return;if(!L.on){if(L.poses.some(p=>p)){L.poses.fill(0);composeAll()}return}
+  if(now-L.last<220)return;L.last=now;L.tick++;
+  for(let ty=0;ty<L.TY;ty++)for(let tx=0;tx<L.TX;tx++){const i=ty*L.TX+tx;if(!L.hasTrees[i])continue;const p=windPose(tx,ty,L.tick);
+    if(p!==L.poses[i]){L.poses[i]=p;composeRect(tx*L.T,ty*L.T-36,L.T,L.T+36);L.dirty.push(i)}}}
+function liveUpload(gl){const L=LIVE;gl.bindTexture(gl.TEXTURE_2D,GLB.tex);
+  if(L.full){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,L.comp);L.full=false;L.dirty=[];return}
+  const g=L.tileC.getContext('2d'),T=L.T;for(const i of new Set(L.dirty)){const tx=i%L.TX,ty=(i/L.TX)|0;for(const oy of[0,-1]){const y=(ty+oy)*T;if(y<0)continue;g.clearRect(0,0,T,T);g.drawImage(L.comp,tx*T,y,T,T,0,0,T,T);gl.texSubImage2D(gl.TEXTURE_2D,0,tx*T,y,gl.RGBA,gl.UNSIGNED_BYTE,L.tileC)}}L.dirty=[]}
+function pxR(q,k,dx,dy,w,h,col){ctx.fillStyle=col;ctx.fillRect(q.x+dx*k,q.y+dy*k,Math.max(1,w*k),Math.max(1,h*k))}
+function drawLiveLow(P,k,now){const L=LIVE;if(!L.on||!L.comp)return;const t=now/1000,vis=v=>v>.08;
+  ctx.fillStyle='#a9dde4';for(const g of L.glints){const b=Math.pow(Math.max(0,Math.sin(t*g.sp+g.ph)),8);if(b<.06)continue;const q=P(g.x,g.y);if(!vis(q.v))continue;ctx.globalAlpha=b*.85*Math.min(1,q.v*3);ctx.fillRect(q.x-1.5*k,q.y,Math.max(1,3*k),Math.max(1,k))}
+  ctx.globalAlpha=1;
+  for(const s of L.ships){const[a,b]=s.lane.p,len=Math.hypot(b[0]-a[0],b[1]-a[1]);s.t+=s.dir*s.v*(1/60)/len;if(s.t>1){s.t=1;s.dir=-1}if(s.t<0){s.t=0;s.dir=1}
+    const x=a[0]+(b[0]-a[0])*s.t,y=a[1]+(b[1]-a[1])*s.t,q=P(x,y);if(!vis(q.v))continue;const f=Math.sign((b[0]-a[0])*s.dir)||1,o=G.owner[s.lane.a],col=COLORS[G.players[o].c];ctx.globalAlpha=Math.min(1,q.v*3);
+    for(let w=1;w<5;w++)pxR(q,k,-f*(4+w*2),1+(w%2),1,1,'rgba(210,235,240,.55)');
+    pxR(q,k,-4,0,9,2,'#2c2a28');pxR(q,k,-3,-1,7,1,'#7d8288');pxR(q,k,f>0?0:-3,-3,3,2,'#dcd8cc');pxR(q,k,f>0?1:-2,-5,1,2,'#2c2a28');pxR(q,k,f>0?2:-4,-5,2,1,col)}
+  ctx.globalAlpha=1;
+  for(const v of L.volc){for(let n=0;n<5;n++){const age=((t*.25+v.ph+n/5)%1),q=P(v.x+age*14,v.y-age*30);if(!vis(q.v))continue;const s=(2+age*5)*k;ctx.globalAlpha=(1-age)*.55*Math.min(1,q.v*3);ctx.fillStyle=age<.15?'#c9733a':'#8f8b86';ctx.fillRect(q.x-s/2,q.y-s/2,s,s)}}
+  ctx.globalAlpha=1}
+function drawLiveHigh(P,k,now){const L=LIVE;if(!L.on||!L.comp)return;const t=now/1000,dt=1/60,vis=v=>v>.08;ctx.imageSmoothingEnabled=false;
+  const bird=(im,x,y,fr,flip,q)=>{const s=Math.max(.5,k*.9);ctx.save();ctx.translate(Math.round(q.x),Math.round(q.y));if(flip)ctx.scale(-1,1);ctx.drawImage(im,fr*14,0,14,13,-6*s,-6*s,14*s,13*s);ctx.restore()};
+  for(const f of L.flocks){f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.x>W+60)f.x=-60;if(f.x<-60)f.x=W+60;if(f.y<40||f.y>H-60)f.vy=-f.vy;
+    for(const b of f.birds){const x=((f.x+b.dx)%W+W)%W,y=f.y+b.dy,q=P(x,y);if(!vis(q.v))continue;ctx.globalAlpha=.18*Math.min(1,q.v*3);const sq=P(x+10,y+22);ctx.fillStyle='#000';ctx.fillRect(sq.x-1.5*k,sq.y,3*k,Math.max(1,k));ctx.globalAlpha=Math.min(1,q.v*3);
+      bird(IMG['art/crow.png'],x,y,Math.floor(t*5+b.ph)%2,f.vx<0,q)}}
+  for(const g of L.gulls){const a=t*g.sp+g.ph,x=g.cx+Math.cos(a)*g.rad,y=g.cy+Math.sin(a)*g.rad*.6,q=P(x,y);if(!vis(q.v))continue;ctx.globalAlpha=Math.min(1,q.v*3);bird(IMG['art/gull.png'],x,y,Math.floor(t*4+g.ph)%2,Math.sin(a)>0,q)}
+  const ca=Math.max(0,Math.min(.72,1.25-k*.75));
+  if(ca>.02)for(const c of L.clouds){c.x=(c.x+c.v*dt)%W;const q=P(c.x,c.y),sq=P(c.x+40,c.y+55);if(!vis(q.v))continue;const s=k*2,vf=Math.min(1,q.v*2.5);
+    if(vis(sq.v)){ctx.globalAlpha=ca*.28*vf;ctx.drawImage(c.sh,sq.x-c.w*s/2,sq.y-c.h*s/2,c.w*s,c.h*s)}
+    ctx.globalAlpha=ca*vf;ctx.drawImage(c.spr,q.x-c.w*s/2,q.y-c.h*s/2,c.w*s,c.h*s)}
+  ctx.globalAlpha=1}
 
 /* ---------- 3D globe view (WebGL, no libraries) ---------- */
 const GLB={on:false,lam:15,phi:22,R:300,goal:null,keys:new Set(),gl:null,tex:null,prog:null,comp:null,texDirty:true,loc:null};
@@ -362,14 +434,10 @@ void main(){vec2 d=(gl_FragCoord.xy-ctr)/R;float rho=length(d);
   GLB.tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,GLB.tex);
   for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.NEAREST]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   GLB.loc={};for(const n of['ctr','R','lam','phi','lim','tex'])GLB.loc[n]=gl.getUniformLocation(pr,n);
-  GLB.comp=document.createElement('canvas');GLB.comp.width=W;GLB.comp.height=H;GLB.gl=gl;GLB.texDirty=true;return true;
+  GLB.gl=gl;GLB.texDirty=true;return true;
 }
-function glbCompose(){const g=GLB.comp.getContext('2d');g.drawImage(IMG['art/earth.png'],0,0);g.drawImage(ovl,0,0);
-  g.lineWidth=2.4;g.setLineDash([7,6]);g.strokeStyle='rgba(236,226,196,.8)';g.lineCap='round';
-  for(const q of world.lanes){const[a,b]=q.p;g.beginPath();if(q.wrap){const y=(a[1]+b[1])/2;g.moveTo(a[0],a[1]);g.lineTo(0,y);g.moveTo(b[0],b[1]);g.lineTo(W,y)}else{g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1])}g.stroke()}
-  g.setLineDash([]);const gl=GLB.gl;gl.bindTexture(gl.TEXTURE_2D,GLB.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,GLB.comp);GLB.texDirty=false}
 function drawGlobe(){
-  if(baseDirty){paintOverlay();baseDirty=false;GLB.texDirty=true}if(GLB.texDirty)glbCompose();
+  if(baseDirty){paintOverlay();composeAll();baseDirty=false}if(GLB.texDirty){LIVE.full=true;GLB.texDirty=false}liveUpload(GLB.gl);
   const gl=GLB.gl,c=$('#globe'),v=glbView();if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
   gl.viewport(0,0,c.width,c.height);const L=GLB.loc;gl.uniform2f(L.ctr,v.cx*dpr,c.height-v.cy*dpr);gl.uniform1f(L.R,GLB.R*dpr);
   gl.uniform1f(L.lam,GLB.lam*D2R);gl.uniform1f(L.phi,GLB.phi*D2R);gl.uniform3f(L.lim,EARTH.lon0,EARTH.lat0,EARTH.lat1);gl.uniform1i(L.tex,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
@@ -394,7 +462,7 @@ function setGlobe(on){
   CAMF.goal=null;GLB.goal=null;if(on){GLB.R=glbHomeR();GLB.texDirty=true}goHome();
 }
 let lastT=performance.now();
-function loop(){const n=performance.now(),dt=Math.min(.1,(n-lastT)/1000);lastT=n;if(world&&G&&IMG['art/earth.png']){if(GLB.on&&GLB.gl){if(GLB.goal)glbStep(1-Math.exp(-dt*6.5));glbKeys(dt)}else{if(CAMF.goal)camStep(1-Math.exp(-dt*6.5));flatKeys(dt)}if(AN.runners.some(r=>n>=r.t0))SFX.march();draw()}requestAnimationFrame(loop)}
+function loop(){const n=performance.now(),dt=Math.min(.1,(n-lastT)/1000);lastT=n;if(world&&G&&LIVE.comp){liveTick(n);if(GLB.on&&GLB.gl){if(GLB.goal)glbStep(1-Math.exp(-dt*6.5));glbKeys(dt)}else{if(CAMF.goal)camStep(1-Math.exp(-dt*6.5));flatKeys(dt)}if(AN.runners.some(r=>n>=r.t0))SFX.march();draw()}requestAnimationFrame(loop)}
 
 /* ---------- state ---------- */
 let world=null,G=null,cfg=null,dirty=true,baseDirty=true;
@@ -857,7 +925,7 @@ function renderCards(){
 }
 function openMenu(){
   openModal(`<h3>Campaign</h3><div class="row" style="display:grid;gap:8px">
-  <button class="btn" data-act="diplo">Diplomacy</button><button class="btn" data-act="conts">Continents and bonuses</button><button class="btn" data-act="home">Show the whole world</button><button class="btn" data-act="globe">View: ${GLB.on?'3D globe':'flat map'}</button><button class="btn" data-act="follow">Camera follows the action: ${CAMF.follow?'on':'off'}</button><button class="btn" data-act="sound">Sound: ${SFX.on?'on':'off'}</button><button class="btn" data-act="log">Battle log</button><button class="btn" data-act="rules">How to play</button>
+  <button class="btn" data-act="diplo">Diplomacy</button><button class="btn" data-act="conts">Continents and bonuses</button><button class="btn" data-act="home">Show the whole world</button><button class="btn" data-act="globe">View: ${GLB.on?'3D globe':'flat map'}</button><button class="btn" data-act="live">Living map (wind, clouds, birds, boats): ${LIVE.on?'on':'off'}</button><button class="btn" data-act="follow">Camera follows the action: ${CAMF.follow?'on':'off'}</button><button class="btn" data-act="sound">Sound: ${SFX.on?'on':'off'}</button><button class="btn" data-act="log">Battle log</button><button class="btn" data-act="rules">How to play</button>
   <button class="btn" data-act="speed">AI speed: ${G?G.speed:'normal'}</button><button class="btn red" data-act="quit">${UI.confirmQuit?'Tap again to abandon':'New campaign'}</button><button class="btn pri" data-act="close">Back to the map</button></div>`,'menu');
 }
 function openConts(){
@@ -1003,6 +1071,7 @@ document.addEventListener('click',e=>{
     case'sound':SFX.toggle();refresh();if(UI.modal==='menu')openMenu();break;
     case'follow':CAMF.follow=!CAMF.follow;try{localStorage.setItem('conquest-follow',CAMF.follow?'on':'off')}catch(e){}openMenu();break;
     case'home':closeModal();goHome();break;
+    case'live':LIVE.on=!LIVE.on;try{localStorage.setItem('conquest-live',LIVE.on?'on':'off')}catch(e){}openMenu();break;
     case'globe':setGlobe(!GLB.on);if(UI.modal==='menu')openMenu();break;
     case'diplo':openDiplo();break;
     case'dealWith':openDeal(+b.dataset.p);break;
@@ -1051,7 +1120,7 @@ renderSlots();
 try{$('#contBtn').hidden=!localStorage.getItem(KEY)}catch(e){}
 $('#gen').hidden=false;loadWorld((d,n)=>{$('#gen').textContent=`Loading the armies ${d} of ${n}`}).then(()=>{$('#gen').hidden=true;$('#prevImg').src='art/earth.png';renderSlots()}).catch(e=>{$('#gen').textContent='The map could not load. '+e.message});
 requestAnimationFrame(loop);
-window.__conquest={get G(){return G},get world(){return world},scr:t=>{const r=cv.getBoundingClientRect(),T=world.T[t],q=screenOf(T.ax,T.ay);return[r.left+q.x,r.top+q.y]},setGlobe};
+window.__conquest={get G(){return G},get world(){return world},get live(){return LIVE},scr:t=>{const r=cv.getBoundingClientRect(),T=world.T[t],q=screenOf(T.ax,T.ay);return[r.left+q.x,r.top+q.y]},setGlobe};
 }
 </script>
 </body>

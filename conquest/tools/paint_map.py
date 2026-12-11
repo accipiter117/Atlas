@@ -186,11 +186,26 @@ for gy in range(0, H, 5):
         else: sid = ['broad-1-summer', 'pine-0-green'][rs.randint(0, 2)]
         pieces.append((y, x, 'trees', sid, rs.uniform() < .5))
 pieces.sort()
+# Ground (terrain and mountains) and three tree layers, one per sway pose (rest, lean one way, lean the
+# other), so the game can sway the woods tile by tile in the wind. earth.png is ground plus resting trees.
+trees = [Image.new('RGBA', (W, H)) for _ in range(3)]
+volcanoes = []
+def put(layer, im, x, y, ox, oy, md):
+    X, Y = int(x - ox), int(y - oy)
+    if 0 <= X and X + md['w'] <= W and 0 <= Y and Y + md['h'] <= H: layer.alpha_composite(im, (X, Y))
 for y, x, kind, sid, flip in pieces:
     im, md = sprite(kind, sid)
-    if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT); ox = md['w'] - md['ox']
-    else: ox = md['ox']
-    base.alpha_composite(im, (int(x - ox), int(y - md['oy']))) if 0 <= x - ox and x - ox + md['w'] <= W and 0 <= y - md['oy'] and y - md['oy'] + md['h'] <= H else None
-out = base.convert('RGB').quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE)
-out.save('art/earth.png', optimize=True)
-print('pieces', len(pieces), 'size', os.path.getsize('art/earth.png'))
+    ox = md['w'] - md['ox'] if flip else md['ox']
+    if kind == 'mountains':
+        put(base, im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im, x, y, ox, md['oy'], md)
+        if sid.startswith('fiery'): volcanoes.append([int(x), int(y - md['oy'] * .8)])
+    else:
+        for p in range(3):
+            pim = Image.open(os.path.join(SHEETS, f'treepose-{sid}-{p}.png'))
+            put(trees[p], pim.transpose(Image.FLIP_LEFT_RIGHT) if flip else pim, x, y, ox, md['oy'], md)
+q = lambda im: im.quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE)
+q(base.convert('RGB')).save('art/ground.png', optimize=True)
+for p in range(3): trees[p].save(f'art/trees-{p}.png', optimize=True)
+full = base.copy(); full.alpha_composite(trees[0]); q(full.convert('RGB')).save('art/earth.png', optimize=True)
+json.dump({'volcanoes': volcanoes}, open('data/scenery.json', 'w'), separators=(',', ':'))
+print('pieces', len(pieces), 'volcanoes', len(volcanoes), {f: os.path.getsize('art/' + f) for f in ['ground.png', 'earth.png', 'trees-0.png', 'trees-1.png', 'trees-2.png']})

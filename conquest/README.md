@@ -16,8 +16,9 @@ Play it: https://accipiter117.github.io/Atlas/conquest/
 ## Files
 
 - `index.html`: the whole game (HTML, CSS and script in one page).
-- `art/earth.png`: the painted map. `art/territories.png`: which territory each map pixel belongs to (0 is sea, 255 is land outside the game).
-- `art/units/*.png` with `data/units.json`: each unit's idle, run, shoot and death animations in 8 facings, at half size.
+- `art/ground.png`: the painted map without its trees. `art/trees-0.png`, `trees-1.png`, `trees-2.png`: the trees at rest, leaning one way and leaning the other, so the woods can sway in the wind tile by tile. `art/earth.png`: ground plus resting trees, for the setup screen. `art/territories.png`: which territory each map pixel belongs to (0 is sea, 255 is land outside the game). `data/scenery.json`: where the volcanoes smoke.
+- `art/crow.png`, `art/gull.png`: birds for the living map.
+- `art/units/full/*.png`, `art/units/*.png` (half) and `art/units/quarter/*.png` with `data/units.json`: each unit's idle, run, shoot and death animations in 8 facings at three sizes. The game draws soldiers at a whole-number scale of whichever size fits the zoom, so the pixels stay sharp. The full and quarter sizes load in the background after the game starts.
 - `data/earth.json`: territories, continents, borders, sea lanes and the spots where soldiers stand.
 - `tools/`: the Python scripts that made the files above (`build_map.py`, then `paint_map.py`, then `bake_units.py`). They only need running again to change the map or add units.
 
@@ -25,4 +26,5 @@ Play it: https://accipiter117.github.io/Atlas/conquest/
 
 - Country shapes: Natural Earth (public domain), through the world-atlas package.
 - Soldiers: Sprite Forge 3D sci-fi armies (original art, MIT, accipiter117).
-- Mountains and trees: the Woodland world map pieces from accipiter117/Root (original art, MIT), with Woodland's colour palette for water, grass, sand and snow.
+- Mountains, trees (with their sway frames), crows and gulls: the Woodland world map pieces from accipiter117/Root (original art, MIT), with Woodland's colour palette for water, grass, sand and snow.
+- Clouds, boats, water glints and volcano smoke are drawn by the game's own code.
