@@ -1,0 +1,368 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "directorate-engineer",
+  "name": "People's Directorate combat engineer",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 156,
+        "h": 132
+      },
+      "origin": {
+        "x": 78,
+        "y": 108
+      }
+    },
+    "walk": {
+      "ms": 118,
+      "length": 8,
+      "loop": true,
+      "y": 1056,
+      "frame": {
+        "w": 156,
+        "h": 132
+      },
+      "origin": {
+        "x": 78,
+        "y": 108
+      }
+    },
+    "shoot": {
+      "ms": 75,
+      "length": 13,
+      "loop": false,
+      "y": 2112,
+      "frame": {
+        "w": 156,
+        "h": 132
+      },
+      "origin": {
+        "x": 78,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        4,
+        5,
+        2,
+        1,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 3168,
+      "frame": {
+        "w": 156,
+        "h": 132
+      },
+      "origin": {
+        "x": 78,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 4224,
+      "frame": {
+        "w": 156,
+        "h": 122
+      },
+      "origin": {
+        "x": 78,
+        "y": 89
+      }
+    },
+    "run": {
+      "ms": 75,
+      "length": 8,
+      "loop": true,
+      "y": 5200,
+      "frame": {
+        "w": 156,
+        "h": 132
+      },
+      "origin": {
+        "x": 78,
+        "y": 108
+      }
+    },
+    "reload": {
+      "ms": 100,
+      "length": 11,
+      "loop": false,
+      "y": 6256,
+      "frame": {
+        "w": 156,
+        "h": 132
+      },
+      "origin": {
+        "x": 78,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        2,
+        4,
+        1,
+        5,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 7312,
+      "frame": {
+        "w": 203,
+        "h": 156
+      },
+      "origin": {
+        "x": 101,
+        "y": 97
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 8560,
+      "frame": {
+        "w": 203,
+        "h": 156
+      },
+      "origin": {
+        "x": 101,
+        "y": 97
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 9808,
+      "frame": {
+        "w": 203,
+        "h": 156
+      },
+      "origin": {
+        "x": 101,
+        "y": 97
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 9,
+      "loop": false,
+      "y": 11056,
+      "frame": {
+        "w": 203,
+        "h": 156
+      },
+      "origin": {
+        "x": 101,
+        "y": 97
+      },
+      "cols": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 12304,
+      "frame": {
+        "w": 156,
+        "h": 132
+      },
+      "origin": {
+        "x": 78,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 13360,
+      "frame": {
+        "w": 156,
+        "h": 132
+      },
+      "origin": {
+        "x": 78,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 14416,
+      "frame": {
+        "w": 156,
+        "h": 132
+      },
+      "origin": {
+        "x": 78,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    },
+    "repair": {
+      "ms": 95,
+      "length": 16,
+      "loop": false,
+      "y": 15472,
+      "frame": {
+        "w": 156,
+        "h": 132
+      },
+      "origin": {
+        "x": 78,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        4,
+        5,
+        4,
+        5,
+        4,
+        5,
+        3,
+        2,
+        1,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 2184,
+    "h": 16528
+  },
+  "image": "directorate-engineer.png"
+}

@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the People's Directorate combat engineer (Dec 2026)
+- A rugged Directorate pioneer: the forest green padded uniform with brown leather reinforcing the sleeves, the steel helmet with a dark welding shield hinged up over the brow, two olive demolition charges with red tape on the belt, and a big industrial tool pack with bolted steel compartment doors, a cable reel, a diagnostic box with a pale green screen and a heavy wrench. A powered cutter rides on top of the pack.
+- He carries the Directorate rifle and shares the infantryman's drill (fire, reload, prone, crawl, rise, prone fire, grenade, knife, order), plus a new **repair** animation: the rifle slung, he takes the cutter off his pack, braces and cuts with sparks flying off the disc, then stows it. The sparks use a model-level `tool` anchor on the cutter.
+
 ## Sprite Forge 3D: the People's Directorate anti-armour specialist (Dec 2026)
 - The first of eighteen new Coalition units. A sturdy Directorate soldier in the forest green padded tunic under two steel chest plates, layered steel shoulder plates and steel forearm guards, a heavy olive support harness with a leather rest on the right shoulder, the steel helmet with a targeting monocular on a hinged arm, and two spare rounds standing in a frame on his back.
 - His weapon is a big, rugged guided launcher: a thick banded olive tube with a flared venturi, a protruding warhead, a boxy targeting unit, a pistol grip and a front grip, and a power module with a ready light.
