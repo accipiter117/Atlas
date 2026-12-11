@@ -1,5 +1,6 @@
 # Bakes the faction sprite sheets (Sprite Forge 3D, MIT, accipiter117) into atlases with only the
-# animations Conquest plays: idle, run, shoot and death, all 8 facings, at three sizes so the game can
+# animations Conquest plays (standing, walking, running, firing, falling, lying prone, crawling, giving
+# orders, crouching, throwing and charging), all 8 facings, at three sizes so the game can
 # always draw a soldier at a whole-number scale of one of them (sharp pixels at every zoom):
 # art/units/full/<unit>.png (original size), art/units/<unit>.png (half) and art/units/quarter/<unit>.png.
 # Index: data/units.json. Run: python3 tools/bake_units.py <scifi folder>
@@ -13,7 +14,7 @@ FACTIONS = [
  ('directorate', "People's Directorate", 'peoples-directorate', ['directorate-infantry', 'directorate-heavy']),
  ('pacific', 'Pacific Imperial Compact', 'pacific-compact', ['pacific-sniper', 'pacific-engineer']),
  ('commonwealth', 'Commonwealth Federation', 'commonwealth-federation', ['commonwealth-officer', 'commonwealth-special-ops'])]
-ANIMS = ['idle', 'run', 'shoot', 'death']
+ANIMS = ['idle', 'walk', 'run', 'shoot', 'death', 'hurt', 'reload', 'prone', 'crawl', 'rise', 'proneShoot', 'order', 'crouch', 'crouchWalk', 'crouchShoot', 'crouchRise', 'throw', 'charge']
 
 def snap(img, pal):
     # Shrinking blends neighbouring pixels into new in-between colours, which reads as blur. Snap every
@@ -29,6 +30,7 @@ def bake(im, sheet, K, path):
         pal = PAL
         blocks, meta, y = [], {}, 0
         for a in ANIMS:
+            if a not in sheet['anims']: continue
             A = sheet['anims'][a]; fw, fh = A['frame']['w'], A['frame']['h']
             seq = A.get('cols', list(range(A['length']))); ncol = max(seq) + 1
             nw, nh = (fw + K - 1) // K, (fh + K - 1) // K

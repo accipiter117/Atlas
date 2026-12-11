@@ -187,7 +187,7 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
 async function loadWorld(progress){
   const[e,u,sc]=await Promise.all([fetch('data/earth.json').then(r=>r.json()),fetch('data/units.json').then(r=>r.json()),fetch('data/scenery.json').then(r=>r.json()).catch(()=>({}))]);
   EARTH=e;UNITS=u;SCENERY=sc;
-  const names=['art/bare.png','art/pieces.png','art/ground.png','art/trees-0.png','art/trees-1.png','art/trees-2.png','art/crow.png','art/gull.png','art/territories.png',...Object.keys(u.units).map(k=>`art/units/${k}.png`)];let done=0;
+  const names=['art/bare.png','art/pieces.png','art/ground.png','art/trees-0.png','art/trees-1.png','art/trees-2.png','art/crow.png','art/gull.png','art/territories.png',...Object.keys(u.units).map(k=>`art/units/quarter/${k}.png`),...u.factions.map(f=>`art/units/${f.units[0]}.png`)];let done=0;
   const imgs=await Promise.all(names.map(n=>loadImg(n).then(i=>{progress&&progress(++done,names.length);return i})));
   names.forEach((n,i)=>IMG[n]=imgs[i]);
   const c=document.createElement('canvas');c.width=W;c.height=H;const cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(IMG['art/territories.png'],0,0);
@@ -199,8 +199,9 @@ async function loadWorld(progress){
   ovl=document.createElement('canvas');ovl.width=W;ovl.height=H;octx=ovl.getContext('2d');ovImg=octx.createImageData(W,H);
   world={T:e.territories.map(t=>({...t,bx:t.ax,by:t.ay-22})),conts:e.continents,adj:e.adj,lanes:e.lanes,terr:tid};
   liveInit(seaMask);piecesInit();
-  // the full and quarter size soldiers load in the background; until then the half size is used
-  for(const k of Object.keys(u.units))for(const lv of['full','quarter']){const n=`art/units/${lv}/${k}.png`;loadImg(n).then(i=>IMG[n]=i).catch(()=>{})}
+  // the half and full size soldiers load in the background, half first; until then the quarter size is used
+  const later=[...Object.keys(u.units).map(k=>`art/units/${k}.png`),...Object.keys(u.units).map(k=>`art/units/full/${k}.png`)].filter(n=>!IMG[n]);
+  (async()=>{for(const n of later){try{IMG[n]=await loadImg(n)}catch(e){/* keep the smaller size */}}})()
 }
 function distField(k){
   const d=new Float32Array(N).fill(1e6),D=1.414;
@@ -221,7 +222,7 @@ function paintOverlay(){
 }
 const dirOf=(dx,dy)=>((Math.round(Math.atan2(dy,dx)/(Math.PI/4))%8)+8)%8;
 const hsh=n=>{n=(n^61)^(n>>>16);n=n+(n<<3);n=n^(n>>>4);n=Math.imul(n,0x27d4eb2d);n=n^(n>>>15);return(n>>>0)/4294967296};
-const AN={incoming:{},face:{},act:{},pop:{},runners:[],groups:[],corpses:[],tracers:[]};
+const AN={incoming:{},face:{},act:{},pop:{},runners:[],groups:[],corpses:[],tracers:[],nades:[],booms:[]};
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const instantAnim=()=>reduceMotion||!G||(cur().type==='ai'&&(UI.skip||SPEEDS[G.speed]===0));
 const factionUnits=o=>UNITS.factions[G.players[o].c].units;
@@ -241,16 +242,109 @@ function animMove(f,t,n){
     AN.runners.push({u:us[Math.floor(Math.random()*us.length)],tier,o,x0:s[0],y0:s[1],x1:ex,y1:e[1],t0:now+i*90,dur,dir:dirOf(ex-s[0],e[1]-s[1])})});
   AN.face[t]=dirOf(B.ax+shift-A.ax,B.ay-A.ay);return tot;
 }
+// Soldiers at work. Each kind of soldier has its own habits, drawn from the faction sheets' full set of
+// animations: riflemen patrol and check their weapons, officers give orders, snipers go prone and crawl,
+// special forces sneak about crouched. All of it is worked out from the clock and the soldier's own number,
+// so it is presentation only and never touches the game.
+const kindOf=u=>/officer/.test(u)?'officer':/sniper/.test(u)?'sniper':/heavy/.test(u)?'heavy':/engineer/.test(u)?'engineer':/special/.test(u)?'special':'infantry';
+const hasA=(u,a)=>!!UNITS.units[u].anims[a];
+const aDur=(u,a,sp=1)=>{const A=UNITS.units[u].anims[a];return A.seq.length*A.ms*sp};
+function aFrame(u,a,el,sp=1){const A=UNITS.units[u].anims[a],d=A.ms*sp,n=A.seq.length,f=Math.floor(Math.max(0,el)/d);return A.loop?f%n:Math.min(n-1,f)}
+const inTerr=(t,x,y)=>{const xi=((Math.floor(x)%W)+W)%W,yi=Math.floor(y);return yi>=0&&yi<H&&world.terr[yi*W+xi]===t};
+function pathOk(t,a,b){for(let k=1;k<=6;k++){const p=k/6;if(!inTerr(t,a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p))return false}return true}
+// a spot this soldier can walk to: another slot in the same territory, or failing that a few steps away
+function spotFor(t,s,h,maxD){const S=world.T[t].slots,A=[s.x,s.y];
+  for(let k=0;k<3;k++){const o=S[Math.floor(hsh(h*1e6+k)*S.length)];let B=[o[0],o[1]];const d=Math.hypot(B[0]-A[0],B[1]-A[1]);if(d<5)continue;
+    if(d>maxD)B=[A[0]+(B[0]-A[0])*maxD/d,A[1]+(B[1]-A[1])*maxD/d];if(pathOk(t,A,B))return B}
+  for(let k=0;k<4;k++){const a=hsh(h*7e5+k)*6.283,r=maxD*.5,B=[A[0]+Math.cos(a)*r,A[1]+Math.sin(a)*r*.7];if(pathOk(t,A,B))return B}
+  return null}
+// Life at rest, in 12 second rounds. A round is a list of steps {a: animation, d: ms, from, to, hold, dir}.
+const LIFE={P:12000,cache:new Map()};
+function lifeRound(t,s,c){const key=t+':'+s.i+':'+s.u+':'+c,hit=LIFE.cache.get(key);if(hit)return hit;if(LIFE.cache.size>3000)LIFE.cache.clear();
+  const u=s.u,kind=kindOf(u),h=hsh(c*7919+t*131+s.i*977+(s.ph|0)),h2=hsh(c*31+t*7+s.i*53+1),big=s.tier>=10,A=[s.x,s.y],P=LIFE.P,st=[];
+  const d0=(h2*8)|0,look=()=>{for(let k=0;k<4;k++)st.push({a:'idle',d:P/4,from:A,dir:(d0+[0,1,-1,2][(hsh(c+k*9+s.i)*4)|0]+8)%8})};
+  let act;
+  if(kind==='officer')act=h<.45?'order':h<.75?'patrol':'look';
+  else if(big)act=h<.45?'patrol':'look';
+  else if(kind==='sniper')act=h<.5?'crawl':h<.75?(hasA(u,'crouchRise')?'sneak':'patrol'):'look';
+  else if(kind==='special')act=h<.4&&hasA(u,'crouchRise')?'sneak':h<.75?'patrol':'look';
+  else if(kind==='heavy')act=h<.35&&hasA(u,'reload')?'reload':h<.7?'patrol':'look';
+  else act=h<.55?'patrol':h<.7&&hasA(u,'reload')?'reload':'look';
+  const w0=400+h2*2400;
+  if(act==='order'){const B=spotFor(t,s,h,40)||[A[0]+12,A[1]],dir=dirOf(B[0]-A[0],B[1]-A[1]),od=aDur(u,'order');
+    st.push({a:'idle',d:w0,from:A,dir},{a:'order',d:od,from:A,dir,hold:1},{a:'idle',d:P-w0-od,from:A,dir:(dir+1+((h2*3)|0))%8})}
+  else if(act==='reload'){const dir=d0,rd=aDur(u,'reload');st.push({a:'idle',d:w0+1500,from:A,dir},{a:'reload',d:rd,from:A,dir,hold:1},{a:'idle',d:P-w0-1500-rd,from:A,dir:(dir+2)%8})}
+  else if(act==='patrol'||act==='sneak'||act==='crawl'){
+    const sneak=act==='sneak',crawl=act==='crawl',v=crawl?6:sneak?9:kind==='heavy'?11:15,B=spotFor(t,s,h,crawl?14:sneak?22:30);
+    if(!B)look();else{const d=Math.hypot(B[0]-A[0],B[1]-A[1]),wd=d/v*1000,go=dirOf(B[0]-A[0],B[1]-A[1]),back=(go+4)%8;
+      if(crawl){const pd=aDur(u,'prone'),rd=aDur(u,'rise'),wb=d/15*1000,hold=Math.max(400,P-w0-pd-wd-rd-wb);
+        st.push({a:'idle',d:w0,from:A,dir:go},{a:'prone',d:pd,from:A,dir:go,hold:1},{a:'crawl',d:wd,from:A,to:B,dir:go},{a:'prone',d:hold,from:B,dir:(go+[0,1,7][(h2*3)|0])%8,hold:1,frozen:1},{a:'rise',d:rd,from:B,dir:back,hold:1},{a:'walk',d:wb,from:B,to:A,dir:back})}
+      else if(sneak){const cd=aDur(u,'crouch'),rd=aDur(u,'crouchRise'),hold=Math.max(400,P-w0-2*wd-cd-rd);
+        st.push({a:'idle',d:w0,from:A,dir:go},{a:'crouch',d:cd,from:A,dir:go,hold:1},{a:'crouchWalk',d:wd,from:A,to:B,dir:go},{a:'crouch',d:hold,from:B,dir:(go+1)%8,hold:1,frozen:1},{a:'crouchWalk',d:wd,from:B,to:A,dir:back},{a:'crouchRise',d:rd,from:A,dir:back,hold:1})}
+      else{const pause=Math.max(600,(P-w0-2*wd)*.55);st.push({a:'idle',d:w0,from:A,dir:back},{a:'walk',d:wd,from:A,to:B,dir:go},{a:'idle',d:pause,from:B,dir:(go+[0,2,6][(h2*3)|0])%8},{a:'walk',d:wd,from:B,to:A,dir:back},{a:'idle',d:Math.max(0,P-w0-2*wd-pause),from:A,dir:(back+[0,1,7][(h*3)|0])%8})}}}
+  else look();
+  LIFE.cache.set(key,st);return st}
+function playSteps(u,st,el){let t0=0;for(const p of st){if(el<t0+p.d||p===st[st.length-1]){const e=el-t0,k=p.d>0?Math.min(1,Math.max(0,e/p.d)):1,x=p.to?p.from[0]+(p.to[0]-p.from[0])*k:p.from[0],y=p.to?p.from[1]+(p.to[1]-p.from[1])*k:p.from[1];
+      const a=hasA(u,p.a)?p.a:p.a==='crawl'||p.a==='crouchWalk'?'walk':'idle';
+      return{x,y,anim:a,fi:p.frozen?UNITS.units[u].anims[a].seq.length-1:aFrame(u,a,a==='idle'?el:e),dir:p.dir}}t0+=p.d}}
+function lifePose(t,s,now){const o=now+s.ph*13,c=Math.floor(o/LIFE.P);return playSteps(s.u,lifeRound(t,s,c),o-c*LIFE.P)}
+// Battle: every soldier gets a role from his kind (stand and fire, charge, go prone, crouch, throw a
+// grenade, give orders, fire then reload), steps out towards the enemy, spreads sideways and picks his own
+// target, so a firefight reads as a fight rather than a block of identical sprites.
+const BATTLE_D=2600;
+function rolePick(u,big,h){const k=kindOf(u),W8=big?{stand:.5,charge:.3,order:k==='officer'?.6:0}:
+    {infantry:{stand:.3,charge:.25,prone:.2,throw:.17,reload:.08},officer:{order:.6,stand:.25,prone:.15},sniper:{prone:.65,crouch:.35,stand:.1},
+     heavy:{stand:.65,reload:.35},engineer:{throw:.4,stand:.35,prone:.25},special:{crouch:.4,throw:.3,charge:.3}}[k];
+  const need={prone:['prone','proneShoot','rise'],crouch:['crouch','crouchShoot','crouchRise'],throw:['throw'],order:['order'],reload:['reload']};
+  const ok=Object.entries(W8).filter(([r,w])=>w>0&&(need[r]||[]).every(a=>hasA(u,a)));let sum=ok.reduce((a,[,w])=>a+w,0),x=h*sum;
+  for(const[r,w]of ok){if((x-=w)<0)return r}return 'stand'}
+function battlePlan(x,foe,st,now,cont){const A=world.T[x],B=world.T[foe];let dx=B.ax-A.ax;if(Math.abs(dx)>W/2)dx-=Math.sign(dx)*W;const dy=B.ay-A.ay,L=Math.hypot(dx,dy)||1,nx=dx/L,ny=dy/L;
+  return st.map(s=>{const h=hsh(s.i*131+x*977+foe*31+(s.u.length*7)),h2=hsh(s.i*17+x*3+foe),h3=hsh(s.i*7+foe*911+x),role=rolePick(s.u,s.tier>=10,h);
+    const adv={stand:3+h2*6,charge:13+h2*8,prone:2+h2*4,crouch:4+h2*5,throw:3+h2*3,order:h2*2,reload:3+h2*4}[role],lat=(h3-.5)*12;
+    return{u:s.u,role,stg:cont?h2*120:h2*320,ex:s.x+nx*adv-ny*lat,ey:s.y+ny*adv+nx*lat,hx:s.x,hy:s.y,tgt:h3,cont,hurt:-1e9}})}
+// the steps of one soldier's part in a round of fire, from the start of the round
+function battleSteps(p){const u=p.u,sp=.75,s=[];const S=(a,hold,move)=>s.push({a,d:aDur(u,a,sp),hold,move});
+  switch(p.role){case'charge':s.push({a:hasA(u,'charge')?'charge':'run',d:p.cont?0:450,move:1});S('shoot');break;
+    case'prone':if(!p.cont)S('prone',1);S('proneShoot');break;
+    case'crouch':if(!p.cont)S('crouch',1);S('crouchShoot');break;
+    case'throw':S('throw');if(hasA(u,'reload'))S('reload');break;
+    case'order':S('order');S('shoot');break;
+    case'reload':S('shoot');S('reload');break;
+    default:S('shoot')}
+  return s}
+const BATTLE_FIRE={shoot:1,proneShoot:1,crouchShoot:1};
+function battlePose(p,now,t0){const el=now-t0-p.stg,u=p.u,end=BATTLE_D-p.stg,back=end-650,inn=p.cont?1:Math.min(1,Math.max(0,el/350));
+  const dir=p.dir,low=p.role==='prone'?'prone':p.role==='crouch'?'crouch':null,riseA=low==='prone'?'rise':'crouchRise';
+  if(el<0)return{x:p.cont?p.ex:p.hx,y:p.cont?p.ey:p.hy,anim:p.cont&&low?low:'idle',fi:p.cont&&low?UNITS.units[u].anims[low].seq.length-1:aFrame(u,'idle',now),dir};
+  if(el>=back){const k=Math.min(1,(el-back)/650);if(low&&k<.5)return{x:p.ex,y:p.ey,anim:riseA,fi:aFrame(u,riseA,(el-back),.55),dir};
+    return{x:p.ex+(p.hx-p.ex)*k,y:p.ey+(p.hy-p.ey)*k,anim:'walk',fi:aFrame(u,'walk',el),dir:(dir+4)%8}}
+  let x=p.hx+(p.ex-p.hx)*inn,y=p.hy+(p.ey-p.hy)*inn,t=0;
+  for(const q of p.steps){if(el<t+q.d){const e=el-t;if(q.move){const k=Math.min(1,e/Math.max(1,q.d));x=p.hx+(p.ex-p.hx)*k;y=p.hy+(p.ey-p.hy)*k}
+      if(el>=p.hurt&&el<p.hurt+380&&!low&&q.a==='shoot')return{x,y,anim:'hurt',fi:aFrame(u,'hurt',el-p.hurt),dir};return{x,y,anim:q.a,fi:aFrame(u,q.a,e,q.move?1:.75),dir}}t+=q.d}
+  if(low)return{x,y,anim:low,fi:UNITS.units[u].anims[low].seq.length-1,dir};
+  if(el>=p.hurt&&el<p.hurt+380)return{x,y,anim:'hurt',fi:aFrame(u,'hurt',el-p.hurt),dir};
+  return{x,y,anim:'idle',fi:aFrame(u,'idle',now),dir}}
 function animBattle(f,t,al,dl){
   if(instantAnim())return;const now=performance.now(),A=world.T[f],B=world.T[t];
   let dx=B.ax-A.ax;if(Math.abs(dx)>W/2)dx-=Math.sign(dx)*W;const dy=B.ay-A.ay;
-  AN.face[f]=dirOf(dx,dy);AN.face[t]=dirOf(-dx,-dy);AN.act[f]={a:'shoot',t0:now};AN.act[t]={a:'shoot',t0:now+120};
-  const sa=stackOf(f),sb=stackOf(t);
-  const kill=(x,st,n)=>{for(let k=0;k<Math.min(n,st.length);k++){const s=st[st.length-1-k];AN.corpses.push({u:s.u,o:G.owner[x],x:s.x,y:s.y,dir:AN.face[x],t0:now+300+k*140})}};
-  kill(f,sa,al);kill(t,sb,dl);
-  const shot=(P,Q,o,t0)=>{for(let k=0;k<5;k++){const a=P[(k*2)%Math.max(1,P.length)],b=Q[(k*3+1)%Math.max(1,Q.length)];if(a&&b)AN.tracers.push({x0:a.x,y0:a.y-13,x1:b.x+Math.random()*8-4,y1:b.y-11,t0:t0+k*95+Math.random()*50,o})}};
-  shot(sa,sb,G.owner[f],now+80);shot(sb,sa,G.owner[t],now+220);
-  for(const q of AN.tracers)if(q.t0>=now&&!q.s){q.s=1;const P=q.o===G.owner[f]?sa:sb;setTimeout(()=>SFX.shot(shotKind((P[0]||{}).u||'')),q.t0-now)}
+  AN.face[f]=dirOf(dx,dy);AN.face[t]=dirOf(-dx,-dy);
+  const sa=stackOf(f),sb=stackOf(t),on=x=>AN.act[x]&&AN.act[x].a==='battle'&&now-AN.act[x].t0<BATTLE_D;
+  const pa=battlePlan(f,t,sa,now,on(f)),pb=battlePlan(t,f,sb,now+140,on(t));
+  const aim=(P,Q)=>{for(const p of P){const q=Q.length?Q[Math.floor(p.tgt*Q.length)]:null;p.tq=q;p.dir=q?dirOf(q.ex-p.ex,q.ey-p.ey):AN.face[f];p.steps=battleSteps(p)}};aim(pa,pb);aim(pb,pa);
+  AN.act[f]={a:'battle',t0:now,plan:pa};AN.act[t]={a:'battle',t0:now+140,plan:pb};
+  // corpses fall where the dead men stood in the line
+  const kill=(x,P,n,t0)=>{for(let k=0;k<Math.min(n,P.length);k++){const p=P[P.length-1-k],at=t0+520+k*160;p.dies=at;AN.corpses.push({u:p.u,o:G.owner[x],x:p.ex,y:p.ey,dir:p.dir,t0:at})}};
+  kill(f,pa,al,now);kill(t,pb,dl,now+140);
+  // shots and grenades follow each soldier's own steps
+  const fire=(P,o,t0)=>{let n=0;for(const p of P){if(!p.tq)continue;let ts=t0+p.stg;const muz=p.role==='prone'?4:p.role==='crouch'?9:13;
+    for(const q of p.steps){if(BATTLE_FIRE[q.a]&&n<14){const shots=q.a==='shoot'&&kindOf(p.u)==='heavy'?3:q.a==='shoot'?2:1;
+        for(let k=0;k<shots;k++){const at=ts+q.d*(.25+k*.22),tq=p.tq;AN.tracers.push({x0:p.ex,y0:p.ey-muz,x1:tq.ex+Math.random()*6-3,y1:tq.ey-(tq.role==='prone'?3:tq.role==='crouch'?8:11),t0:at,o,u:p.u});n++;
+          if(hsh(at|0)<.3&&!tq.dies)tq.hurt=Math.max(tq.hurt,at+110-(t0===now?now+140:now)-tq.stg)}}
+      if(q.a==='throw'){const at=ts+q.d*.55,tq=p.tq;AN.nades.push({x0:p.ex,y0:p.ey-16,x1:tq.ex+(Math.random()*10-5),y1:tq.ey+(Math.random()*6-3),t0:at,dur:560})}
+      ts+=q.d}}};
+  fire(pa,G.owner[f],now);fire(pb,G.owner[t],now+140);
+  for(const q of AN.tracers)if(q.t0>=now&&!q.s){q.s=1;setTimeout(()=>SFX.shot(shotKind(q.u||'')),q.t0-now)}
+  for(const g of AN.nades)if(!g.s){g.s=1;setTimeout(()=>SFX.boom(),g.t0+g.dur-now)}
   for(const c of AN.corpses)if(c.t0>=now&&!c.s){c.s=1;setTimeout(()=>SFX.death(),c.t0-now+120)}
 }
 // Soldiers are drawn at a whole-number scale of one of three baked sizes (full, half, quarter), so every
@@ -307,16 +401,18 @@ function drawActors(P,k,globe){
   // surface (leaning out towards the globe's edge) and casts a long shadow away from the top left light
   const zsAt=kk=>.8*Math.max(1,Math.min(1.8,.8/kk))*kk,list=[];
   for(const T of world.T){const t=T.id,o=G.owner[t],act=AN.act[t],face=AN.face[t]??[1,2,3][Math.floor(hsh(t+7)*3)],pop=AN.pop[t]&&now-AN.pop[t]<320?1+.22*Math.sin((now-AN.pop[t])/320*Math.PI):1;
-    for(const s of stackOf(t)){const q=P(s.x,s.y);if(vis(q.v))list.push({q,k:0,s,t,o,act,face,pop})}}
+    const fight=act&&act.a==='battle'&&now-act.t0<BATTLE_D+200,alive=LIVE.on&&!reduceMotion;
+    for(const s of stackOf(t)){const bp=fight&&act.plan[s.i]&&act.plan[s.i].u===s.u?act.plan[s.i]:null,
+        ps=bp?battlePose(bp,now,act.t0):alive?lifePose(t,s,now):null,q=ps?P(((ps.x%W)+W)%W,ps.y):P(s.x,s.y);
+      if(vis(q.v))list.push({q,k:0,s,t,o,act,face,pop,ps})}}
   for(let i=AN.runners.length-1;i>=0;i--){const r=AN.runners[i];if(now>r.t0+r.dur){AN.runners.splice(i,1);continue}const p=Math.max(0,(now-r.t0)/r.dur);let x=r.x0+(r.x1-r.x0)*p;x=((x%W)+W)%W;const q=P(x,r.y0+(r.y1-r.y0)*p);if(vis(q.v))list.push({q,k:1,r,p})}
   for(let i=AN.corpses.length-1;i>=0;i--){const c=AN.corpses[i];if(now>c.t0+2400){AN.corpses.splice(i,1);continue}const q=P(c.x,c.y);if(vis(q.v))list.push({q,k:2,c})}
   for(let i=AN.groups.length-1;i>=0;i--){const g=AN.groups[i];if(now>=g.end){AN.incoming[g.t]=Math.max(0,(AN.incoming[g.t]||0)-g.n);AN.pop[g.t]=now;AN.groups.splice(i,1)}}
   if(globe)addPieces(list);
   list.sort((a,b)=>a.q.dk-b.q.dk||a.q.y-b.q.y);
   for(const e of list){if(e.k===3){e.al=fade(e.q.v);continue}const{q}=e,zs=zsAt(q.kk);
-    if(e.k===0){const{s,act,face,pop}=e,sc=zs*TSC[s.tier]*pop;let anim='idle',fi;
-      if(act&&act.a==='shoot'){const A=UNITS.units[s.u].anims.shoot,el=now-act.t0-s.i*55;if(el<A.seq.length*A.ms){anim='shoot';fi=Math.max(0,Math.floor(el/A.ms))}}
-      if(anim==='idle'){const A=UNITS.units[s.u].anims.idle;fi=Math.floor((now+s.ph)/A.ms)%A.seq.length}e.anim=anim;e.fi=fi;e.sc=sc;e.u=s.u;e.dir=face}
+    if(e.k===0){const{s,face,pop,ps}=e,sc=zs*TSC[s.tier]*pop;e.sc=sc;e.u=s.u;
+      if(ps){e.anim=ps.anim;e.fi=ps.fi;e.dir=ps.dir}else{e.anim='idle';e.fi=aFrame(s.u,'idle',now+s.ph);e.dir=face}}
     else if(e.k===1){const{r}=e,A=UNITS.units[r.u].anims.run;e.anim='run';e.fi=Math.floor((now-r.t0)/A.ms)%A.seq.length;e.sc=zs*TSC[r.tier];e.u=r.u;e.dir=r.dir}
     else{const{c}=e,A=UNITS.units[c.u].anims.death,el=now-c.t0;e.u=c.u;e.dir=c.dir;e.sc=zs;e.anim=el<0?'idle':'death';e.fi=el<0?0:Math.min(A.seq.length-1,Math.floor(el/A.ms));e.al=el>1500?Math.max(0,1-(el-1500)/900):1}
     e.al=(e.al??1)*fade(q.v)}
@@ -324,7 +420,7 @@ function drawActors(P,k,globe){
   for(const e of list)if(e.k!==3&&(e.anim!=='death'||e.fi<4))drawShadow(e.u,e.anim,e.dir,e.fi,e.q,e.sc,e.al*(e.k===2?.6:1));
   for(const e of list){if(e.k===3)continue;const{q}=e,sc=e.sc,al=e.al;ctx.save();ctx.translate(q.x,q.y);if(Math.abs(q.a)>.03)ctx.rotate(q.a);
     if(e.k!==2){const col=COLORS[G.players[e.k===0?e.o:e.r.o].c];ctx.fillStyle=col;ctx.globalAlpha=.5*al;ctx.beginPath();ctx.ellipse(0,0,7*sc,2.6*sc,0,0,7);ctx.fill();
-      drawUnit(e.u,e.anim,e.dir,e.fi,0,0,sc,al);ctx.globalAlpha=al;drawFlag(0,0,sc,e.k===0?e.s.tier:e.r.tier,col)}
+      drawUnit(e.u,e.anim,e.dir,e.fi,0,0,sc,al);ctx.globalAlpha=al;if(!/prone|crawl|crouch|death|rise/.test(e.anim))drawFlag(0,0,sc,e.k===0?e.s.tier:e.r.tier,col)}
     else drawUnit(e.u,e.anim,e.dir,e.fi,0,0,sc,al);
     ctx.restore()}
   ctx.globalAlpha=1;
@@ -332,6 +428,14 @@ function drawActors(P,k,globe){
   for(let i=AN.tracers.length-1;i>=0;i--){const t=AN.tracers[i],el=now-t.t0;if(el>110){AN.tracers.splice(i,1);continue}if(el<0)continue;
     const p=el/110,a=P(t.x0,t.y0),b=P(t.x1,t.y1);if(!vis(a.v)||!vis(b.v))continue;const u=p*.7,w=Math.min(1,p*.7+.3);
     ctx.beginPath();ctx.moveTo(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u);ctx.lineTo(a.x+(b.x-a.x)*w,a.y+(b.y-a.y)*w);ctx.stroke()}
+  // grenades lob in an arc and burst in a puff of fire and smoke
+  for(let i=AN.nades.length-1;i>=0;i--){const g=AN.nades[i],el=now-g.t0;if(el>g.dur){AN.booms.push({x:g.x1,y:g.y1,t0:g.t0+g.dur});AN.nades.splice(i,1);continue}if(el<0)continue;
+    const p=el/g.dur,q=P(g.x0+(g.x1-g.x0)*p,g.y0+(g.y1-g.y0)*p-Math.sin(p*Math.PI)*22);if(!vis(q.v))continue;const z=Math.max(1.5,1.6*k);ctx.fillStyle='#1d221c';ctx.fillRect(q.x-z/2,q.y-z/2,z,z)}
+  for(let i=AN.booms.length-1;i>=0;i--){const b=AN.booms[i],el=(now-b.t0)/700;if(el>1){AN.booms.splice(i,1);continue}if(el<0)continue;const q=P(b.x,b.y);if(!vis(q.v))continue;
+    for(let n=0;n<9;n++){const a=n*2.39+b.t0,r=(2+el*10)*k*(.5+hsh(n+b.t0|0)*.7),z=Math.max(1,(3.4-el*2)*k),x=q.x+Math.cos(a)*r,y=q.y-el*7*k+Math.sin(a)*r*.6;
+      ctx.globalAlpha=(1-el)*.9;ctx.fillStyle=el<.25?(n%2?'#ffd27a':'#ff8a3a'):'#7d7770';ctx.fillRect(x-z/2,y-z/2,z,z)}
+    if(el<.2){ctx.globalAlpha=1-el*5;ctx.fillStyle='#fff3c4';const z=5*k;ctx.fillRect(q.x-z/2,q.y-z*.8,z,z)}}
+  ctx.globalAlpha=1;
   drawLiveHigh(P,k,now);
   const sel=G.pm?G.pm.f:UI.ai?UI.ai.f:UI.sel;ctx.textAlign='center';ctx.textBaseline='middle';
   for(const T of world.T){const q=P(T.ax,T.ay+16);if(!vis(q.v))continue;const x=q.x,y=q.y,o=G.players[G.owner[T.id]],txt=String(shown(T.id));ctx.globalAlpha=fade(q.v);
@@ -363,6 +467,9 @@ function liveInit(seaMask){
   for(let i=0;i<5;i++){const n=5+Math.floor(r()*4),dir=r()<.5?1:-1;L.flocks.push({x:r()*W,y:80+r()*(H-200),vx:dir*(20+r()*10),vy:(r()-.5)*4,birds:Array.from({length:n},(_,k)=>({dx:-k*7*dir+(r()-.5)*3,dy:(k%2?1:-1)*Math.ceil(k/2)*4,ph:r()*4}))})}
   while(L.gulls.length<22){const x=r()*W,y=r()*H;if(sea(x,y)&&!open(x,y,26))L.gulls.push({cx:x,cy:y,rad:6+r()*12,ph:r()*6.3,sp:.35+r()*.35})}
   for(const q of world.lanes)if(!q.wrap)L.ships.push({lane:q,t:r(),v:7+r()*5,dir:1});
+  // ocean traffic: freighters, tankers and sailing ships out on the open sea, steering clear of land
+  L.sea=seaMask;L.fleet=[];let tries=0;
+  while(L.fleet.length<34&&tries++<20000){const x=r()*W,y=70+r()*(H-170);if(sea(x,y)&&open(x,y,34)){const a=r()*6.283;L.fleet.push({x,y,a,v:5+r()*5,type:Math.floor(r()*3),turn:r()<.5?1:-1,wob:r()*6.3,c:r()})}}
   L.volc=(SCENERY.volcanoes||[]).map(([x,y])=>({x,y,ph:r()*4}));
 }
 function cloudSprite(r,i){const w=60+Math.floor(r()*70),h=22+Math.floor(r()*16),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
@@ -390,13 +497,24 @@ function liveUpload(gl){const L=LIVE;gl.bindTexture(gl.TEXTURE_2D,GLB.tex);
   if(L.full){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,L.comp);L.full=false;L.dirty=[];return}
   const g=L.tileC.getContext('2d'),T=L.T;for(const i of new Set(L.dirty)){const tx=i%L.TX,ty=(i/L.TX)|0;for(const oy of[0,-1]){const y=(ty+oy)*T;if(y<0)continue;g.clearRect(0,0,T,T);g.drawImage(L.comp,tx*T,y,T,T,0,0,T,T);gl.texSubImage2D(gl.TEXTURE_2D,0,tx*T,y,gl.RGBA,gl.UNSIGNED_BYTE,L.tileC)}}L.dirty=[]}
 function pxR(q,k,dx,dy,w,h,col){ctx.fillStyle=col;ctx.fillRect(q.x+dx*k,q.y+dy*k,Math.max(1,w*k),Math.max(1,h*k))}
-function drawLiveLow(P,k,now){const L=LIVE;if(!L.on||!L.comp)return;const t=now/1000,vis=v=>v>.08;
+function drawLiveLow(P,k,now){const L=LIVE,K=k;if(!L.on||!L.comp)return;const t=now/1000,vis=v=>v>.08;
   ctx.fillStyle='#a9dde4';for(const g of L.glints){const b=Math.pow(Math.max(0,Math.sin(t*g.sp+g.ph)),8);if(b<.06)continue;const q=P(g.x,g.y);if(!vis(q.v))continue;ctx.globalAlpha=b*.85*Math.min(1,q.v*3);ctx.fillRect(q.x-1.5*k,q.y,Math.max(1,3*k),Math.max(1,k))}
   ctx.globalAlpha=1;
   for(const s of L.ships){const[a,b]=s.lane.p,len=Math.hypot(b[0]-a[0],b[1]-a[1]);s.t+=s.dir*s.v*(1/60)/len;if(s.t>1){s.t=1;s.dir=-1}if(s.t<0){s.t=0;s.dir=1}
     const x=a[0]+(b[0]-a[0])*s.t,y=a[1]+(b[1]-a[1])*s.t,q=P(x,y);if(!vis(q.v))continue;const f=Math.sign((b[0]-a[0])*s.dir)||1,o=G.owner[s.lane.a],col=COLORS[G.players[o].c];ctx.globalAlpha=Math.min(1,q.v*3);
     for(let w=1;w<5;w++)pxR(q,k,-f*(4+w*2),1+(w%2),1,1,'rgba(210,235,240,.55)');
     pxR(q,k,-4,0,9,2,'#2c2a28');pxR(q,k,-3,-1,7,1,'#7d8288');pxR(q,k,f>0?0:-3,-3,3,2,'#dcd8cc');pxR(q,k,f>0?1:-2,-5,1,2,'#2c2a28');pxR(q,k,f>0?2:-4,-5,2,1,col)}
+  ctx.globalAlpha=1;
+  const seaAt=(x,y)=>{const xi=((Math.floor(x)%W)+W)%W,yi=Math.floor(y);return yi>=0&&yi<H&&L.sea[yi*W+xi]};
+  for(const s of L.fleet){s.wob+=.004;const ah=s.a+Math.sin(s.wob)*.002;let clear=true;
+    for(const d of[14,28,42])if(!seaAt(s.x+Math.cos(s.a)*d,s.y+Math.sin(s.a)*d)){clear=false;break}
+    if(!clear||s.y<60||s.y>H-110)s.a+=.035*s.turn;else s.a=ah;
+    s.x=((s.x+Math.cos(s.a)*s.v/60)%W+W)%W;s.y+=Math.sin(s.a)*s.v/60;
+    const q=P(s.x,s.y);if(!vis(q.v))continue;const f=Math.cos(s.a)>=0?1:-1,k=K*1.35;ctx.globalAlpha=Math.min(1,q.v*3);
+    for(let w=1;w<7;w++)pxR(q,k,-f*(5+w*2.4),1+(w%2),1,1,`rgba(210,235,240,${.6-w*.07})`);
+    if(s.type===0){pxR(q,k,-6,0,13,2,'#33302c');pxR(q,k,-5,-1,11,1,'#6b7077');for(let n=0;n<4;n++)pxR(q,k,f>0?-4+n*2:1-n*2,-2,2,1,['#b4553c','#3c6e9c','#c99b3a','#5e8a4e'][(n+Math.floor(s.c*4))%4]);pxR(q,k,f>0?-6:4,-4,2,3,'#e7e2d6');pxR(q,k,f>0?-6:4,-5,2,1,'#2c2a28')}
+    else if(s.type===1){pxR(q,k,-7,0,15,2,'#5b2b22');pxR(q,k,-6,-1,13,1,'#3a3d40');pxR(q,k,f>0?-1:0,-1,1,1,'#8c8f93');pxR(q,k,f>0?-7:5,-4,3,3,'#e7e2d6');pxR(q,k,f>0?-7:5,-5,1,1,'#b4553c')}
+    else{pxR(q,k,-4,0,8,2,'#5a3d26');for(let n=0;n<5;n++)pxR(q,k,f>0?-1-n*.4:-1,-2-n,f>0?1+n*.8:1+n*.8,1,'#efe9dc');pxR(q,k,0,-7,1,7,'#3b2a1c');pxR(q,k,1,-8,2,1,'#b4553c')}}
   ctx.globalAlpha=1;
   for(const v of L.volc){for(let n=0;n<5;n++){const age=((t*.25+v.ph+n/5)%1),q=P(v.x+age*14,v.y-age*30);if(!vis(q.v))continue;const s=(2+age*5)*k;ctx.globalAlpha=(1-age)*.55*Math.min(1,q.v*3);ctx.fillStyle=age<.15?'#c9733a':'#8f8b86';ctx.fillRect(q.x-s/2,q.y-s/2,s,s)}}
   ctx.globalAlpha=1}
@@ -881,6 +999,7 @@ const SFX=(()=>{
       else if(kind==='engineer'){burst(.22,{type:'lowpass',f:900,gain:.38,rate:.7})}
       else{burst(.08,{f:1300,gain:.24});burst(.2,{type:'lowpass',f:260,gain:.12})}},
     death(){if(!lim('death',90))return;burst(.22,{type:'lowpass',f:170,gain:.38});tone(240,.3,{type:'sawtooth',gain:.035,slide:-140,lp:700})},
+    boom(){if(!lim('boom',120))return;burst(.5,{type:'lowpass',f:420,sweep:90,gain:.5});tone(70,.4,{type:'sine',gain:.25,slide:-30})},
     march(){if(!lim('march',230))return;burst(.04,{type:'lowpass',f:320,gain:.16});burst(.04,{type:'lowpass',f:270,gain:.12,delay:.115})},
     capture(){[523,659,784].forEach((f,i)=>tone(f,.2,{type:'square',gain:.05,lp:2400,delay:i*.09}))},
     card(){burst(.22,{type:'bandpass',f:1200,sweep:5000,q:.9,gain:.14})},
@@ -981,7 +1100,7 @@ function renderCards(){
 }
 function openMenu(){
   openModal(`<h3>Campaign</h3><div class="row" style="display:grid;gap:8px">
-  <button class="btn" data-act="diplo">Diplomacy</button><button class="btn" data-act="conts">Continents and bonuses</button><button class="btn" data-act="home">Show the whole world</button><button class="btn" data-act="globe">View: ${GLB.on?'3D globe':'flat map'}</button><button class="btn" data-act="live">Living map (wind, clouds, birds, boats): ${LIVE.on?'on':'off'}</button><button class="btn" data-act="follow">Camera follows the action: ${CAMF.follow?'on':'off'}</button><button class="btn" data-act="sound">Sound: ${SFX.on?'on':'off'}</button><button class="btn" data-act="log">Battle log</button><button class="btn" data-act="rules">How to play</button>
+  <button class="btn" data-act="diplo">Diplomacy</button><button class="btn" data-act="conts">Continents and bonuses</button><button class="btn" data-act="home">Show the whole world</button><button class="btn" data-act="globe">View: ${GLB.on?'3D globe':'flat map'}</button><button class="btn" data-act="live">Living map (wind, boats, birds, soldiers at ease): ${LIVE.on?'on':'off'}</button><button class="btn" data-act="follow">Camera follows the action: ${CAMF.follow?'on':'off'}</button><button class="btn" data-act="sound">Sound: ${SFX.on?'on':'off'}</button><button class="btn" data-act="log">Battle log</button><button class="btn" data-act="rules">How to play</button>
   <button class="btn" data-act="speed">AI speed: ${G?G.speed:'normal'}</button><button class="btn red" data-act="quit">${UI.confirmQuit?'Tap again to abandon':'New campaign'}</button><button class="btn pri" data-act="close">Back to the map</button></div>`,'menu');
 }
 function openConts(){
@@ -1176,7 +1295,7 @@ renderSlots();
 try{$('#contBtn').hidden=!localStorage.getItem(KEY)}catch(e){}
 $('#gen').hidden=false;loadWorld((d,n)=>{$('#gen').textContent=`Loading the armies ${d} of ${n}`}).then(()=>{$('#gen').hidden=true;$('#prevImg').src='art/earth.png';renderSlots()}).catch(e=>{$('#gen').textContent='The map could not load. '+e.message});
 requestAnimationFrame(loop);
-window.__conquest={get G(){return G},get world(){return world},get live(){return LIVE},scr:t=>{const r=cv.getBoundingClientRect(),T=world.T[t],q=screenOf(T.ax,T.ay);return[r.left+q.x,r.top+q.y]},setGlobe};
+window.__conquest={frame:ts=>frameTs(ts),animBattle:(f,t,a,d)=>{animBattle(f,t,a,d);G.armies[f]-=a;G.armies[t]-=d},get G(){return G},get world(){return world},get live(){return LIVE},scr:t=>{const r=cv.getBoundingClientRect(),T=world.T[t],q=screenOf(T.ax,T.ay);return[r.left+q.x,r.top+q.y]},setGlobe};
 }
 </script>
 </body>
