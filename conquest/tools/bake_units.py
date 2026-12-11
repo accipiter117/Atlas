@@ -26,27 +26,47 @@ def snap(img, pal):
         out[i:i + 200000] = pal[np.argmin(d, 1)]
     return Image.fromarray(out.reshape(img.height, img.width, 4).astype(np.uint8), 'RGBA')
 
+FULL_ANIMS = ['idle', 'walk', 'run', 'shoot', 'death', 'hurt']  # the close-up size only needs the everyday moves
+
+def trim_box(im, A):
+    # the smallest box (on a grid of 4 so every size lines up) that holds this animation in every frame and facing
+    fw, fh = A['frame']['w'], A['frame']['h']; ncol = max(A.get('cols', list(range(A['length'])))) + 1
+    al = np.array(im.crop((0, A['y'], ncol * fw, A['y'] + 8 * fh)))[..., 3]
+    m = (al > 0).reshape(8, fh, ncol, fw).any(axis=(0, 2))
+    ys, xs = np.where(m)
+    if not len(xs): return 0, 0, 4, 4
+    x0, y0 = (xs.min() // 4) * 4, (ys.min() // 4) * 4
+    x1, y1 = min(fw, -(-(xs.max() + 1) // 4) * 4), min(fh, -(-(ys.max() + 1) // 4) * 4)
+    return int(x0), int(y0), int(x1), int(y1)
+
 def bake(im, sheet, K, path):
+        # Frames are trimmed to what the soldier actually fills and the animation blocks shelf-packed,
+        # which keeps the sheets (and the memory the browser decodes them into) about a third the size.
         pal = PAL
-        blocks, meta, y = [], {}, 0
+        blocks, meta = [], {}
         for a in ANIMS:
-            if a not in sheet['anims']: continue
+            if a not in sheet['anims'] or (K == 1 and a not in FULL_ANIMS): continue
             A = sheet['anims'][a]; fw, fh = A['frame']['w'], A['frame']['h']
+            x0, y0, x1, y1 = trim_box(im, A)
             seq = A.get('cols', list(range(A['length']))); ncol = max(seq) + 1
-            nw, nh = (fw + K - 1) // K, (fh + K - 1) // K
+            tw, th = x1 - x0, y1 - y0
+            nw, nh = (tw + K - 1) // K, (th + K - 1) // K
             blk = Image.new('RGBA', (nw * ncol, nh * 8))
             for d in range(8):
                 for c in range(ncol):
-                    fr = im.crop((c * fw, A['y'] + d * fh, c * fw + fw, A['y'] + d * fh + fh))
+                    fr = im.crop((c * fw + x0, A['y'] + d * fh + y0, c * fw + x1, A['y'] + d * fh + y1))
                     if K > 1: fr = fr.resize((nw, nh), Image.BOX)
                     blk.paste(fr, (c * nw, d * nh))
             if K > 1: blk = snap(blk, pal)
-            blocks.append(blk)
-            meta[a] = {'y': y, 'w': nw, 'h': nh, 'ox': A['origin']['x'] / K, 'oy': A['origin']['y'] / K, 'n': ncol, 'seq': seq, 'ms': A['ms'], 'loop': A['loop']}
-            y += nh * 8
-        atlas = Image.new('RGBA', (max(b.width for b in blocks), y))
-        yy = 0
-        for b in blocks: atlas.paste(b, (0, yy)); yy += b.height
+            blocks.append((a, blk))
+            meta[a] = {'w': nw, 'h': nh, 'ox': (A['origin']['x'] - x0) / K, 'oy': (A['origin']['y'] - y0) / K, 'n': ncol, 'seq': seq, 'ms': A['ms'], 'loop': A['loop']}
+        SW = max(max(b.width for _, b in blocks), 2048 // K)
+        cx = cy = rowh = 0
+        for a, b in sorted(blocks, key=lambda t: -t[1].height):
+            if cx + b.width > SW: cx, cy, rowh = 0, cy + rowh, 0
+            meta[a]['x'], meta[a]['y'] = cx, cy; cx += b.width; rowh = max(rowh, b.height)
+        atlas = Image.new('RGBA', (SW, cy + rowh))
+        for a, b in blocks: atlas.paste(b, (meta[a]['x'], meta[a]['y']))
         if len(atlas.getcolors(1 << 20) or range(999)) > 256:
             atlas = atlas.quantize(colors=255, method=Image.FASTOCTREE, dither=Image.NONE)
         atlas.save(path, optimize=True)

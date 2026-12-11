@@ -125,6 +125,7 @@ button,select,input{font:inherit;color:inherit}
     <div class="pi" style="margin-top:-6px">Earth: 42 territories on six continents. North America +5, South America +2, Europe +5, Africa +3, Asia +7, Australia +2.</div>
     <div class="card2"><h2>Commanders</h2><div id="slots" style="display:grid;gap:8px"></div></div>
     <div class="card2"><h2>Diplomacy</h2><label class="row" style="gap:10px"><input type="checkbox" id="alliedChk" style="width:22px;height:22px"> Allied victory: allies who outlast everyone share the win</label><div class="pi">AI commanders each get a temperament (honourable, opportunist, warmonger or cautious) and will propose pacts, joint wars and demands.</div></div>
+    <div class="card2"><h2>Card sets</h2><select id="cardSel" aria-label="How card sets are valued"><option value="classic" selected>Escalating: 4, 6, 8, 10, 12, 15, then +5 (classic)</option><option value="exp">Exponential: each set half as much again, 4, 6, 9, 14, 20, 30 and on to 100</option><option value="fixed">Fixed by set: Shields 4, Spears 6, Crowns 8, one of each 10</option><option value="flat">Flat: every set 7, however many are traded</option></select><div class="pi">Escalating and exponential values climb each time anyone trades, so games speed up; fixed and flat keep cards steady for a slower, map-driven game.</div></div>
     <div class="card2"><h2>AI speed</h2><select id="speedSel"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option><option value="instant">Instant</option></select></div>
     <div class="row"><button class="btn pri grow" data-act="start">Start campaign</button><button class="btn" id="contBtn" data-act="continue" hidden>Continue saved game</button></div>
   </div>
@@ -183,7 +184,8 @@ function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^
 function shuffle(a,r=Math.random){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 /* ---------- the Earth map, sprites and animation ---------- */
 let EARTH=null,UNITS=null,SCENERY={};const IMG={};let tid=null,ovl=null,octx=null,ovImg=null,landList=null,landT=null,landD=null,landC=null;
-function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('Could not load '+src));i.src=src})}
+// images are decoded off the main thread before use, so a big sheet never stalls a frame when first drawn
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>res(i));i.onerror=()=>rej(new Error('Could not load '+src));i.src=src})}
 async function loadWorld(progress){
   const[e,u,sc]=await Promise.all([fetch('data/earth.json').then(r=>r.json()),fetch('data/units.json').then(r=>r.json()),fetch('data/scenery.json').then(r=>r.json()).catch(()=>({}))]);
   EARTH=e;UNITS=u;SCENERY=sc;
@@ -199,9 +201,10 @@ async function loadWorld(progress){
   ovl=document.createElement('canvas');ovl.width=W;ovl.height=H;octx=ovl.getContext('2d');ovImg=octx.createImageData(W,H);
   world={T:e.territories.map(t=>({...t,bx:t.ax,by:t.ay-22})),conts:e.continents,adj:e.adj,lanes:e.lanes,terr:tid};
   liveInit(seaMask);piecesInit();
-  // the half and full size soldiers load in the background, half first; until then the quarter size is used
-  const later=[...Object.keys(u.units).map(k=>`art/units/${k}.png`),...Object.keys(u.units).map(k=>`art/units/full/${k}.png`)].filter(n=>!IMG[n]);
-  (async()=>{for(const n of later){try{IMG[n]=await loadImg(n)}catch(e){/* keep the smaller size */}}})()
+  // the half size soldiers load in the background (decoded off the main thread so the map never stalls);
+  // until then the quarter size is used. The close-up size loads only when wanted (wantFull).
+  const later=Object.keys(u.units).map(k=>`art/units/${k}.png`).filter(n=>!IMG[n]);
+  (async()=>{for(const n of later){try{const i=await loadImg(n);try{await i.decode()}catch(e){/* drawn as is */}IMG[n]=i}catch(e){/* keep the smaller size */}}})()
 }
 function distField(k){
   const d=new Float32Array(N).fill(1e6),D=1.414;
@@ -351,16 +354,21 @@ function animBattle(f,t,al,dl){
 // art pixel becomes a crisp block of screen pixels: the largest size that lands within a quarter of the
 // wanted size wins, and the corner is snapped to a device pixel.
 const LVLS=[[1,'full/'],[2,''],[4,'quarter/']];
-function pickLevel(u,D){let best=null;for(const[L,pre]of LVLS){const im=IMG[`art/units/${pre}${u}.png`];if(!im)continue;const m=Math.max(1,Math.round(D*L)),err=Math.abs(Math.log(m/L/D)),c={L,im,m,err};if(err<=.25||(L===1&&D>=.72))return c;if(!best||err<best.err)best=c}return best}
-function drawUnit(u,anim,dir,fi,x,y,sc,alpha){const c=pickLevel(u,sc*dpr/2),A=UNITS.units[u].lv[c.L][anim],col=A.seq[Math.max(0,Math.min(A.seq.length-1,fi))],s=c.m/dpr;
+// The close-up sheets are big, so each is fetched (and decoded off the main thread) only the first time a
+// soldier of that kind is drawn close enough to want it; until then the half size stands in.
+const WANT=new Set();
+function wantFull(u){const n=`art/units/full/${u}.png`;if(WANT.has(n))return;WANT.add(n);loadImg(n).then(async i=>{try{await i.decode()}catch(e){/* drawn as is */}IMG[n]=i}).catch(()=>{})}
+function pickLevel(u,D,anim){let best=null;if(D>=.72&&!IMG[`art/units/full/${u}.png`]&&UNITS.units[u].lv['1'][anim])wantFull(u);
+  for(const[L,pre]of LVLS){const im=IMG[`art/units/${pre}${u}.png`];if(!im||(anim&&!UNITS.units[u].lv[L][anim]))continue;const m=Math.max(1,Math.round(D*L)),err=Math.abs(Math.log(m/L/D)),c={L,im,m,err};if(err<=.25||(L===1&&D>=.72))return c;if(!best||err<best.err)best=c}return best}
+function drawUnit(u,anim,dir,fi,x,y,sc,alpha){const c=pickLevel(u,sc*dpr/2,anim);if(!c)return;const A=UNITS.units[u].lv[c.L][anim],col=A.seq[Math.max(0,Math.min(A.seq.length-1,fi))],s=c.m/dpr;
   if(alpha!==undefined)ctx.globalAlpha=alpha;const m=ctx.getTransform(),ox=m.e/dpr,oy=m.f/dpr,straight=m.b===0&&m.c===0,sx=straight?Math.round((ox+x-A.ox*s)*dpr)/dpr-ox:x-A.ox*s,sy=straight?Math.round((oy+y-A.oy*s)*dpr)/dpr-oy:y-A.oy*s;
-  ctx.drawImage(c.im,col*A.w,A.y+dir*A.h,A.w,A.h,sx,sy,A.w*s,A.h*s);ctx.globalAlpha=1}
+  ctx.drawImage(c.im,A.x+col*A.w,A.y+dir*A.h,A.w,A.h,sx,sy,A.w*s,A.h*s);ctx.globalAlpha=1}
 // The cast shadow: the soldier's outline in black, laid down on the ground and stretched away from the light.
 const SIL={};
 function silhouette(u){const key=`art/units/quarter/${u}.png`,im=IMG[key];if(!im)return null;if(SIL[u])return SIL[u];const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#0b1209';g.fillRect(0,0,c.width,c.height);return SIL[u]=c}
 function drawShadow(u,anim,dir,fi,q,sc,al){const im=silhouette(u);if(!im)return;const A=UNITS.units[u].lv['4'][anim],col=A.seq[Math.max(0,Math.min(A.seq.length-1,fi))],s=sc*2;
   ctx.save();ctx.translate(q.x,q.y);if(Math.abs(q.a)>.03)ctx.rotate(q.a);ctx.transform(1,0,-.85,-.3,0,0);ctx.globalAlpha=.26*al;ctx.imageSmoothingEnabled=true;
-  ctx.drawImage(im,col*A.w,A.y+dir*A.h,A.w,A.h,-A.ox*s,-A.oy*s,A.w*s,A.h*s);ctx.imageSmoothingEnabled=false;ctx.restore()}
+  ctx.drawImage(im,A.x+col*A.w,A.y+dir*A.h,A.w,A.h,-A.ox*s,-A.oy*s,A.w*s,A.h*s);ctx.imageSmoothingEnabled=false;ctx.restore()}
 function drawFlag(x,y,sc,tier,col){if(tier<5)return;const px=x+7*sc,top=y-(tier===10?52:44)*sc,fw=(tier===10?11:8)*sc,fh=(tier===10?6:4.5)*sc;
   ctx.fillStyle='#2a2018';ctx.fillRect(px,top,Math.max(1,1.2*sc),(tier===10?30:22)*sc);ctx.fillStyle=col;ctx.fillRect(px+1.2*sc,top,fw,fh);
   if(tier===10){ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(px+1.2*sc,top+fh*.4,fw,Math.max(1,fh*.22))}}
@@ -663,9 +671,18 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms));
 function reachable(s){const o=G.owner[s],seen=new Set([s]),st=[s];while(st.length){const v=st.pop();for(const w of world.adj[v])if(G.owner[w]===o&&!seen.has(w)){seen.add(w);st.push(w)}}return seen}
 const ownsCont=(p,c)=>{const ts=world.conts[c].terrs;return ts.length>0&&ts.every(t=>G.owner[t]===p)};
 function calcReinf(p){const n=owned(p).length,base=Math.max(3,Math.floor(n/3)),cs=world.conts.filter(c=>ownsCont(p,c.id));return{n,base,cs,total:base+cs.reduce((s,c)=>s+c.bonus,0)}}
-const tradeValue=k=>k<6?[4,6,8,10,12,15][k]:15+5*(k-5);
+// Card sets, valued by the rule picked at setup. set is the three cards (needed for the fixed rule);
+// without it, the value of the next set under the climbing rules.
+const CARD_MODE={classic:'Escalating',exp:'Exponential',fixed:'Fixed by set',flat:'Flat'};
+function tradeValue(k,set){const m=G&&G.cardMode||'classic';
+  if(m==='exp')return Math.min(100,Math.round(4*Math.pow(1.5,k)));
+  if(m==='flat')return 7;
+  if(m==='fixed'){if(!set)return null;const ks=set.filter(c=>c.k!==3).map(c=>c.k),wild=3-ks.length,kinds=new Set(ks).size;
+    if(kinds>1||(wild>0&&ks.length<=1))return 10;return[4,6,8][ks[0]]}
+  return k<6?[4,6,8,10,12,15][k]:15+5*(k-5)}
+const cardRule=()=>({classic:'Sets grow each time anyone trades: 4, 6, 8, 10, 12, 15, then +5.',exp:'Sets grow by half each time anyone trades: 4, 6, 9, 14, 20, 30, 46, 68, then 100.',fixed:'Three Shields 4, three Spears 6, three Crowns 8, one of each 10. A Star stands in for any card.',flat:'Every set is worth 7.'})[G&&G.cardMode||'classic'];
 function validSet(cs){if(cs.length!==3)return false;const ks=cs.map(c=>c.k);if(ks.includes(3))return true;return(ks[0]===ks[1]&&ks[1]===ks[2])||new Set(ks).size===3}
-function bestSet(cards,p){let best=null,bs=-1e9;for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++)for(let k=j+1;k<cards.length;k++){const s=[cards[i],cards[j],cards[k]];if(!validSet(s))continue;const sc=(s.some(c=>c.t>=0&&G.owner[c.t]===p)?2:0)-s.filter(c=>c.k===3).length;if(sc>bs){bs=sc;best=[i,j,k]}}return best}
+function bestSet(cards,p){let best=null,bs=-1e9;for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++)for(let k=j+1;k<cards.length;k++){const s=[cards[i],cards[j],cards[k]];if(!validSet(s))continue;const sc=(s.some(c=>c.t>=0&&G.owner[c.t]===p)?2:0)-s.filter(c=>c.k===3).length+(G.cardMode==='fixed'?tradeValue(0,s):0);if(sc>bs){bs=sc;best=[i,j,k]}}return best}
 function log(text,p){G.log.unshift({text,c:p?COLORS[p.c]:null});if(G.log.length>300)G.log.pop()}
 function fx(t,text,color='#fff'){const T=world.T[t];fxs.push({x:T.bx,y:T.by,text,color,t0:performance.now()});dirty=true}
 function save(){try{if(G&&!G.over)localStorage.setItem(KEY,JSON.stringify({cfg,G}));else localStorage.removeItem(KEY)}catch(e){}}
@@ -674,7 +691,7 @@ function clearSel(){UI.sel=-1;UI.tgt=-1;UI.dice=null;baseDirty=dirty=true}
 
 function newGame(players,speed){
   const n=world.T.length,np=players.length;
-  G={turn:1,cur:0,phase:'reinforce',reinforce:0,conquered:false,trades:0,over:false,token:Math.random(),undo:[],returnToAttack:false,speed,pm:null,
+  G={turn:1,cur:0,phase:'reinforce',reinforce:0,conquered:false,trades:0,cardMode:cfg.cards||'classic',over:false,token:Math.random(),undo:[],returnToAttack:false,speed,pm:null,
     alliedVictory:!!cfg.allied,players:players.map((s,i)=>({id:i,name:s.name,c:s.c,type:s.type,diff:s.diff,alive:true,cards:[],stats:{cap:0,lost:0}})),owner:[],armies:[],deck:[],discard:[],log:[]};
   ensureDiplo();{const ks=shuffle(Object.keys(PERS));G.players.filter(p=>p.type==='ai').forEach((p,i)=>p.pers=ks[i%4])}
   const first=Math.floor(Math.random()*np);
@@ -696,7 +713,7 @@ function startTurn(){
 }
 function trade(pid,idx){
   const P=G.players[pid],set=idx.map(i=>P.cards[i]);P.cards=P.cards.filter((c,i)=>!idx.includes(i));G.discard.push(...set);
-  const v=tradeValue(G.trades++);G.reinforce+=v;log(`${P.name} trades cards for ${v} armies`,P);
+  const v=tradeValue(G.trades++,set);G.reinforce+=v;log(`${P.name} trades cards for ${v} armies`,P);
   const b=set.find(c=>c.t>=0&&G.owner[c.t]===pid);if(b){G.armies[b.t]+=2;fx(b.t,'+2','#ffd27a')}
   return v;
 }
@@ -1106,9 +1123,9 @@ function renderCards(){
   const mine=p.id===G.cur&&G.phase==='reinforce'&&!UI.busy,sel=[...UI.cardSel].map(i=>p.cards[i]).filter(Boolean),ok=mine&&validSet(sel);
   const forced=mine&&p.cards.length>=5;
   $('#mbox').innerHTML=`<h3>${esc(p.name)}'s cards</h3>
-  <div class="pi">Trade three of a kind, one of each, or any two with a Star. Next set is worth <b style="color:var(--brass)">${tradeValue(G.trades)}</b> armies, plus 2 on a pictured territory you hold.${forced?' You hold 5 or more cards and must trade.':''}${mine?'':' Cards can be traded during your deploy phase.'}</div>
+  <div class="pi">Trade three of a kind, one of each, or any two with a Star. ${G.cardMode==='fixed'?cardRule():`Next set is worth <b style="color:var(--brass)">${tradeValue(G.trades)}</b> armies.`} Plus 2 on a pictured territory you hold.${forced?' You hold 5 or more cards and must trade.':''}${mine?'':' Cards can be traded during your deploy phase.'}</div>
   <div class="cards">${p.cards.map((c,i)=>`<div class="cd${UI.cardSel.has(i)?' sel':''}${c.t>=0&&G.owner[c.t]===p.id?' own':''}" data-act="card" data-i="${i}">${ICON[c.k]}<b>${CARD_N[c.k]}</b>${c.t>=0?esc(tname(c.t)):'Wild'}</div>`).join('')||'<div class="pi">No cards yet. Capture a territory on your turn to earn one.</div>'}</div>
-  <div class="row">${mine?`<button class="btn pri grow" data-act="trade" ${ok?'':'disabled'}>Trade for ${tradeValue(G.trades)}</button><button class="btn" data-act="autoSet" ${bestSet(p.cards,p.id)?'':'disabled'}>Best set</button>`:''}<button class="btn" data-act="close" ${forced?'disabled':''}>Close</button></div>`;
+  <div class="row">${mine?`<button class="btn pri grow" data-act="trade" ${ok?'':'disabled'}>Trade${ok?` for ${tradeValue(G.trades,sel)}`:''}</button><button class="btn" data-act="autoSet" ${bestSet(p.cards,p.id)?'':'disabled'}>Best set</button>`:''}<button class="btn" data-act="close" ${forced?'disabled':''}>Close</button></div>`;
 }
 function openMenu(){
   openModal(`<h3>Campaign</h3><div class="row" style="display:grid;gap:8px">
@@ -1125,7 +1142,7 @@ function openRules(){openModal(`<h3>How to play</h3><div class="lst" style="disp
 <p><b>Goal.</b> Capture every territory on the map.</p>
 <p><b>Deploy.</b> Each turn you get one army per three territories (minimum 3), plus bonuses for whole continents and any card sets you trade.</p>
 <p><b>Attack.</b> Pick a territory with 2+ armies, then a neighbouring enemy. You roll up to 3 dice, the defender up to 2. Highest dice are compared in pairs and ties go to the defender. Blitz keeps rolling until you win or run out. Dashed lines are sea lanes and count as borders.</p>
-<p><b>Cards.</b> Capture at least one territory in a turn to earn a card. Sets grow in value each time anyone trades: 4, 6, 8, 10, 12, 15, then +5. Knock a player out and you take their cards.</p>
+<p><b>Cards.</b> Capture at least one territory in a turn to earn a card. ${G?`${CARD_MODE[G.cardMode||'classic']} card sets: ${cardRule()}`:'Card sets are valued by the rule picked at setup.'} Knock a player out and you take their cards.</p>
 <p><b>Diplomacy.</b> Offer pacts, alliances, joint wars, armies, cards or territories. AI commanders weigh the deal against their temperament, their opinion of you, your reputation and who is winning. You cannot attack a pact or alliance partner; breaking a treaty wrecks your reputation and your attack only starts next turn.</p>
 <p><b>Fortify.</b> Once per turn, move troops between two of your territories joined by a chain of your own land.</p>
 <p><b>Armies on the map.</b> Each soldier is 1 strength up to 9. From 10, each big soldier with a banner stands for 10 and the small ones make up the rest. The plate under each stack shows the exact total.</p>
@@ -1210,7 +1227,7 @@ function renderSlots(){
     <div><div class="fn" style="color:${COLORS[i]}">${esc(CNAMES[i])}</div><input id="nm${i}" value="${esc(s.type==='human'?(s.name||('Player '+(i+1))):AI_NAMES[i])}" ${s.type==='human'?'':'disabled'} aria-label="${esc(CNAMES[i])} commander name" maxlength="18"></div>
     <select id="ty${i}" data-i="${i}" aria-label="${esc(CNAMES[i])} commander">${[['human','Human'],['easy','AI easy'],['normal','AI normal'],['hard','AI hard'],['off','Closed']].map(([v,l])=>`<option value="${v}"${s.type===v?' selected':''}>${l}</option>`).join('')}</select></div>`).join('');
   if(UNITS)slots.forEach((s,i)=>{const c=$('#por'+i),x=c.getContext('2d'),u=UNITS.factions[i].units[0],A=UNITS.units[u].anims.idle,im=IMG[`art/units/${u}.png`];
-    x.imageSmoothingEnabled=false;const sc=1.15;x.drawImage(im,0,A.y+2*A.h,A.w,A.h,28-A.ox*sc,52-A.oy*sc,A.w*sc,A.h*sc)});
+    x.imageSmoothingEnabled=false;const sc=1.15;x.drawImage(im,A.x,A.y+2*A.h,A.w,A.h,28-A.ox*sc,52-A.oy*sc,A.w*sc,A.h*sc)});
 }
 $('#slots').addEventListener('change',e=>{const i=+e.target.dataset.i;if(e.target.tagName==='SELECT'){slots[i].type=e.target.value;renderSlots()}});
 $('#slots').addEventListener('input',e=>{if(e.target.tagName==='INPUT'){const i=+e.target.id.slice(2);slots[i].name=e.target.value}});
@@ -1218,7 +1235,7 @@ function startFromSetup(){
   if(!world){toast('The map is still loading');return}
   const ps=[];slots.forEach((s,i)=>{if(s.type==='off')return;ps.push({name:s.type==='human'?((s.name||'').trim()||'Player '+(i+1)):AI_NAMES[i],c:i,type:s.type==='human'?'human':'ai',diff:s.type})});
   if(ps.length<2){toast('Open at least two commander slots');return}
-  cfg={allied:$('#alliedChk').checked};$('#setup').style.display='none';resize.done=0;resize();newGame(ps,$('#speedSel').value);if(GLB.on)setGlobe(true);
+  cfg={allied:$('#alliedChk').checked,cards:$('#cardSel').value};$('#setup').style.display='none';resize.done=0;resize();newGame(ps,$('#speedSel').value);if(GLB.on)setGlobe(true);
 }
 function continueSaved(){
   if(!world){toast('The map is still loading');return}
