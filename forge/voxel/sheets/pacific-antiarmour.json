@@ -1,0 +1,329 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "pacific-antiarmour",
+  "name": "Pacific Imperial Compact anti-armour specialist",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 161,
+        "h": 127
+      },
+      "origin": {
+        "x": 80,
+        "y": 104
+      }
+    },
+    "walk": {
+      "ms": 112,
+      "length": 8,
+      "loop": true,
+      "y": 1016,
+      "frame": {
+        "w": 161,
+        "h": 127
+      },
+      "origin": {
+        "x": 80,
+        "y": 104
+      }
+    },
+    "shoot": {
+      "ms": 85,
+      "length": 9,
+      "loop": false,
+      "y": 2032,
+      "frame": {
+        "w": 192,
+        "h": 136
+      },
+      "origin": {
+        "x": 96,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 3120,
+      "frame": {
+        "w": 161,
+        "h": 127
+      },
+      "origin": {
+        "x": 80,
+        "y": 104
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 4136,
+      "frame": {
+        "w": 161,
+        "h": 121
+      },
+      "origin": {
+        "x": 80,
+        "y": 88
+      }
+    },
+    "run": {
+      "ms": 75,
+      "length": 8,
+      "loop": true,
+      "y": 5104,
+      "frame": {
+        "w": 161,
+        "h": 127
+      },
+      "origin": {
+        "x": 80,
+        "y": 104
+      }
+    },
+    "reload": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 6120,
+      "frame": {
+        "w": 161,
+        "h": 127
+      },
+      "origin": {
+        "x": 80,
+        "y": 104
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        3,
+        5,
+        6,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 7136,
+      "frame": {
+        "w": 201,
+        "h": 155
+      },
+      "origin": {
+        "x": 100,
+        "y": 96
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 8376,
+      "frame": {
+        "w": 201,
+        "h": 155
+      },
+      "origin": {
+        "x": 100,
+        "y": 96
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 9616,
+      "frame": {
+        "w": 201,
+        "h": 155
+      },
+      "origin": {
+        "x": 100,
+        "y": 96
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 7,
+      "loop": false,
+      "y": 10856,
+      "frame": {
+        "w": 201,
+        "h": 155
+      },
+      "origin": {
+        "x": 100,
+        "y": 96
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 12096,
+      "frame": {
+        "w": 161,
+        "h": 127
+      },
+      "origin": {
+        "x": 80,
+        "y": 104
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 13112,
+      "frame": {
+        "w": 161,
+        "h": 127
+      },
+      "origin": {
+        "x": 80,
+        "y": 104
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 14128,
+      "frame": {
+        "w": 161,
+        "h": 127
+      },
+      "origin": {
+        "x": 80,
+        "y": 104
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 2254,
+    "h": 15144
+  },
+  "image": "pacific-antiarmour.png"
+}

@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Pacific Imperial Compact anti-armour specialist (Dec 2026)
+- A lean Compact technical specialist, deliberately unlike the Directorate's bulky launcher man: a crossed compact harness, a small sensor unit on his right shoulder, a slim targeting monocle over the right eye, spare power cells on the belt and modules on the pack.
+- His weapon is a slim, expensive electromagnetic launcher carried on the shoulder: twin titanium rails around a slate housing with a glowing blue channel, an integrated optic and a detachable power module. Firing: the rails charge with a spark, one sharp shot with a short kick and a wisp from the rear vent. Reload: the spent power module drops out and a fresh cell from his belt clicks home.
+
 ## Sprite Forge 3D: the Pacific Imperial Compact drone operator (Dec 2026)
 - A Compact technical specialist: the angular helmet with a wide green sensor visor and an antenna array, a chest control hub cabled to his arms, a control backpack with an empty drone cradle and a relay mast, a big interface on his left forearm and a compact carbine.
 - His recon drone is a small four-rotor quad with a green sensor eye on its own root-level `drone` bone, so it bobs and turns beside his shoulder in every animation and drifts forward when he fires. A new **drone** animation sends it out: he raises and taps the forearm interface, the drone flies out ahead, sweeps left and right blinking as it marks a target (at a model-level `scan` anchor), then returns to his shoulder.
