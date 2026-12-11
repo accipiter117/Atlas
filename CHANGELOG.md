@@ -9,6 +9,9 @@ What you can try (accipiter117.github.io/Atlas/conquest/):
 - **The map** is painted with Woodland's palette and the Root world map mountains and trees, over Natural Earth country shapes (public domain).
 - **Diplomacy** (pacts, alliances, joint wars, tribute, trades) and the laptop sidebar with hover details and keyboard shortcuts.
 - The service worker now leaves `conquest/` alone, as it does `forge/`.
+- **Sound**: dice, gunfire that matches the soldier (rifle, machine gun, sniper, shotgun), falls, marching, captures, cards, turns and deals, all made in the browser with no audio files. Mute with the speaker button or S.
+- **Camera**: clicking a territory zooms in on it (or on both sides of a battle), a double-click zooms further, and clicking the sea or away from the zoomed area pulls back out. The camera follows other commanders' moves; this can be switched off in the menu.
+- **Compact HUD**: the map now fills the screen, with a small turn pill, round icon buttons, a mini commander list, a news ticker and a floating orders card.
 
 ## Forge scenery: clearer winter trees (Dec 2026)
 - Bare broadleaf trees in winter now have a proper crown of limbs and fine twigs with snow on the branches, so they read as trees rather than brown smudges. Part of the crown sits on the sway layer, so they still move in the wind.

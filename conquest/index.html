@@ -28,71 +28,77 @@ button,select,input{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-#app{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"top" "pl" "map" "pn"}
-#top{grid-area:top}#players{grid-area:pl}#mapwrap{grid-area:map}#panel{grid-area:pn}
-#side{display:contents}#feed,#keys{display:none}
-.tag{font:600 12px 'Barlow Condensed';padding:1px 7px;border-radius:999px;background:#284556;color:#cfe0e6;margin-left:4px;white-space:nowrap}
+#app{position:fixed;inset:0;overflow:hidden}
+#mapwrap{position:absolute;inset:0;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.glass{background:rgba(11,28,39,.84);border:1px solid rgba(232,176,74,.28);box-shadow:0 6px 18px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tag{font:600 11px 'Barlow Condensed';padding:0 6px;border-radius:999px;background:#284556;color:#cfe0e6;margin-left:4px;white-space:nowrap}
 .tag.ally{background:#2f7a55;color:#fff}.tag.pact{background:#3a6a8a;color:#fff}.tag.broken{background:#8a2f2a;color:#fff}
 #tip{position:absolute;pointer-events:none;background:rgba(8,22,31,.94);border:1px solid rgba(232,176,74,.45);border-radius:9px;padding:6px 10px;font-size:13px;line-height:1.35;display:none;z-index:5;max-width:260px}
 #tip b{font:700 15px 'Barlow Condensed'}
-@media (min-width:960px){
- #app{grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top" "map side"}
- #side{display:flex;flex-direction:column;grid-area:side;border-left:1px solid rgba(232,176,74,.3);background:#0c1f2c;min-height:0}
- #players{flex-direction:column;overflow:visible;padding:10px}
- .pc{width:100%;padding:7px 10px}
- #panel{border-top:1px solid var(--line);border-bottom:1px solid var(--line);min-height:150px}
- #feed{display:grid;align-content:start;gap:5px;flex:1;overflow:auto;padding:10px 12px;font-size:13px;color:#c5d3d7}
- #feed div{display:flex;gap:7px;align-items:baseline}
- #keys{display:block;padding:8px 12px;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
- #keys kbd{font:600 12px 'Barlow Condensed';background:#1b3746;border-radius:4px;padding:0 5px;color:var(--ink)}
-}
-#top{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0d2230;border-bottom:1px solid var(--line)}
-#who{display:flex;align-items:center;gap:8px;font:700 18px 'Barlow Condensed';flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
-#phases{display:flex;gap:2px;background:#081720;border-radius:999px;padding:3px}
-.ph{font:600 14px 'Barlow Condensed';padding:4px 10px;border-radius:999px;color:var(--mut)}
+#hudTL{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 10px;border-radius:999px;z-index:6;max-width:calc(100% - 210px)}
+#who{display:flex;align-items:center;gap:7px;font:700 16px 'Barlow Condensed';overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+#phases{display:flex;gap:1px;background:#081720;border-radius:999px;padding:2px;flex:none}
+.ph{font:600 13px 'Barlow Condensed';padding:3px 9px;border-radius:999px;color:var(--mut)}
 .ph.on{background:var(--brass);color:#1d1504}
-#players{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;background:#0c1f2b;scrollbar-width:none}
-.pc{flex:none;display:flex;align-items:center;gap:7px;padding:4px 10px 4px 7px;border-radius:9px;background:#132b39;border:1px solid transparent;font:500 14px 'Barlow Condensed'}
+#hudTR{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:6}
+.ib{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);padding:0}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.ib .n{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:9px;background:var(--brass);color:#1d1504;font:700 11px/17px 'Barlow Condensed';text-align:center;padding:0 4px}
+.ib .n:empty{display:none}
+.ib.off{color:#7d8f95}
+#players{position:absolute;top:58px;left:10px;display:flex;flex-direction:column;gap:4px;z-index:5;max-width:230px}
+.pc{display:flex;align-items:center;gap:7px;padding:3px 9px 3px 7px;border-radius:9px;font:500 13px/1.15 'Barlow Condensed';border-color:transparent}
 .pc.cur{border-color:var(--brass)}
-.pc.dead{opacity:.35;text-decoration:line-through}
-.pc small{display:block;color:var(--mut);font-size:12px}
-#mapwrap{position:relative;overflow:hidden}
-#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-@media (max-width:520px){.ph{padding:4px 6px;font-size:13px}#who{font-size:16px}#diploBtn{padding:0 8px}}
-.sh{display:none}@media (max-width:520px){.lg{display:none}.sh{display:inline}}
+.pc.dead{opacity:.4;text-decoration:line-through}
+.pc small{display:block;color:var(--mut);font-size:11px}
+#ticker{position:absolute;left:50%;transform:translateX(-50%);top:12px;z-index:5;font:600 14px 'Barlow Condensed';padding:5px 14px;border-radius:999px;white-space:nowrap;max-width:min(560px,calc(100% - 520px));overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .3s;pointer-events:none}
+#ticker.on{opacity:1}
+@media (max-width:760px){
+ #players{top:auto;bottom:calc(var(--panelH,120px) + 8px);left:8px;right:8px;max-width:none;flex-direction:row;overflow-x:auto;scrollbar-width:none}
+ .pc{flex:none}
+ #ticker{display:none}
+ #hudTL{max-width:calc(100% - 190px)}
+ #who span{display:none}
+ .ib{width:38px;height:38px}
+}
 </style>
 <div id="app">
-  <div id="top">
-    <div id="who"></div>
-    <div id="phases"><span class="ph" data-p="reinforce">Deploy</span><span class="ph" data-p="attack">Attack</span><span class="ph" data-p="fortify">Fortify</span></div>
-    <button class="btn sm" id="diploBtn" data-act="diplo"><span class="lg">Diplomacy</span><span class="sh">Deals</span></button><button class="btn sm" id="cardsBtn" data-act="cards">Cards</button>
-    <button class="btn sm" id="menuBtn" data-act="menu" aria-label="Menu">☰</button>
-  </div>
   <div id="mapwrap"><canvas id="map"></canvas><div id="tip"></div></div>
-  <div id="side">
+  <div id="hudTL" class="glass"><div id="who"></div><div id="phases"><span class="ph" data-p="reinforce">Deploy</span><span class="ph" data-p="attack">Attack</span><span class="ph" data-p="fortify">Fortify</span></div></div>
+  <div id="hudTR">
+    <button class="ib glass" id="diploBtn" data-act="diplo" aria-label="Diplomacy" title="Diplomacy (D)"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5"/></svg></button>
+    <button class="ib glass" id="cardsBtn" data-act="cards" aria-label="Cards" title="Cards (C)"><svg viewBox="0 0 24 24"><rect x="7" y="4" width="11" height="15" rx="2"/><path d="M4.5 7.5v11a2 2 0 0 0 2 2h8"/></svg><span class="n"></span></button>
+    <button class="ib glass" id="soundBtn" data-act="sound" aria-label="Sound on" title="Sound (S)"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg></button>
+    <button class="ib glass" id="menuBtn" data-act="menu" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
   <div id="players"></div>
+  <div id="ticker" class="glass"></div>
 <style>
-#panel{background:linear-gradient(#13293a,#0d1f2b);border-top:1px solid rgba(232,176,74,.35);padding:10px 12px 12px;display:grid;gap:8px;min-height:118px}
-.pt{font:700 19px/1.15 'Barlow Condensed';display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pt .big{font-size:26px;color:var(--brass)}
-.pi{color:var(--mut);font-size:14px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#panel{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(560px,calc(100% - 20px));border-radius:16px;padding:9px 12px;display:grid;gap:6px;z-index:6}
+#panel:empty{display:none}
+.pt{font:700 17px/1.15 'Barlow Condensed';display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pt .big{font-size:22px;color:var(--brass)}
+.pi{color:var(--mut);font-size:13px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .row .grow{flex:1}
-.step{display:flex;align-items:center;gap:6px}
-.step output{min-width:44px;text-align:center;font:700 24px 'Barlow Condensed'}
-.dice{display:flex;gap:5px;align-items:center}
-.die{width:30px;height:30px;border-radius:7px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+#panel .btn{min-height:40px;padding:0 14px;font-size:16px}
+#panel .btn.sm{min-height:36px;padding:0 10px;font-size:15px}
+.step{display:flex;align-items:center;gap:4px}
+.step output{min-width:36px;text-align:center;font:700 20px 'Barlow Condensed'}
+.dice{display:flex;gap:4px;align-items:center}
+.die{width:26px;height:26px;border-radius:6px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
 .die i{border-radius:50%}
 .die.a{background:#d6473a}.die.a i.on{background:#fff}
 .die.d{background:#eef1ea}.die.d i.on{background:#1b2b35}
 .die.x{opacity:.35}
-.vs{font:700 14px 'Barlow Condensed';color:var(--mut);margin:0 4px}
+.die.roll{animation:dr .32s ease-out}@keyframes dr{0%{transform:rotate(-40deg) scale(.7)}60%{transform:rotate(12deg) scale(1.08)}100%{transform:none}}
+.vs{font:700 13px 'Barlow Condensed';color:var(--mut);margin:0 3px}
+@media (max-width:760px){#panel{bottom:0;width:100%;border-radius:14px 14px 0 0}}
 </style>
-  <div id="panel"></div>
-  <div id="feed"></div>
-  <div id="keys"><kbd>A</kbd> attack <kbd>B</kbd> blitz <kbd>Enter</kbd> confirm <kbd>E</kbd> end phase <kbd>+</kbd><kbd>−</kbd> amount <kbd>D</kbd> diplomacy <kbd>C</kbd> cards <kbd>Esc</kbd> clear. Right-click clears too.</div>
-  </div>
+  <div id="panel" class="glass"></div>
 </div>
 
 <style>
@@ -239,6 +245,8 @@ function animBattle(f,t,al,dl){
   kill(f,sa,al);kill(t,sb,dl);
   const shot=(P,Q,o,t0)=>{for(let k=0;k<5;k++){const a=P[(k*2)%Math.max(1,P.length)],b=Q[(k*3+1)%Math.max(1,Q.length)];if(a&&b)AN.tracers.push({x0:a.x,y0:a.y-13,x1:b.x+Math.random()*8-4,y1:b.y-11,t0:t0+k*95+Math.random()*50,o})}};
   shot(sa,sb,G.owner[f],now+80);shot(sb,sa,G.owner[t],now+220);
+  for(const q of AN.tracers)if(q.t0>=now&&!q.s){q.s=1;const P=q.o===G.owner[f]?sa:sb;setTimeout(()=>SFX.shot(shotKind((P[0]||{}).u||'')),q.t0-now)}
+  for(const c of AN.corpses)if(c.t0>=now&&!c.s){c.s=1;setTimeout(()=>SFX.death(),c.t0-now+120)}
 }
 function drawUnit(u,anim,dir,fi,x,y,sc,alpha){const A=UNITS.units[u].anims[anim],col=A.seq[Math.max(0,Math.min(A.seq.length-1,fi))];
   if(alpha!==undefined)ctx.globalAlpha=alpha;ctx.drawImage(IMG[`art/units/${u}.png`],col*A.w,A.y+dir*A.h,A.w,A.h,x-A.ox*sc,y-A.oy*sc,A.w*sc,A.h*sc);ctx.globalAlpha=1}
@@ -311,7 +319,8 @@ function draw(){
     ctx.globalAlpha=1-k;ctx.font="700 20px 'Barlow Condensed'";ctx.fillStyle=f.color;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.lineWidth=3;
     const x=f.x*cam.s+cam.x,y=f.y*cam.s+cam.y-18-k*26;ctx.strokeText(f.text,x,y);ctx.fillText(f.text,x,y);ctx.globalAlpha=1}
 }
-function loop(){if(world&&G&&IMG['art/earth.png'])draw();requestAnimationFrame(loop)}
+let lastT=performance.now();
+function loop(){const n=performance.now(),dt=Math.min(.1,(n-lastT)/1000);lastT=n;if(world&&G&&IMG['art/earth.png']){if(CAMF.goal)camStep(1-Math.exp(-dt*6.5));if(AN.runners.some(r=>n>=r.t0))SFX.march();draw()}requestAnimationFrame(loop)}
 
 /* ---------- state ---------- */
 let world=null,G=null,cfg=null,dirty=true,baseDirty=true;
@@ -353,6 +362,7 @@ function startTurn(){
   G.ply++;G.asked={};G.hit={};const r=calcReinf(p.id);let tot=r.total+p.credit;const paid=Math.min(p.debt,tot);tot-=paid;p.debt-=paid;G.rb={credit:p.credit,paid};p.credit=0;G.reinforce=tot;clearSel();UI.ai=null;
   log(`${p.name} receives ${r.total} armies`,p);save();refresh();
   if(p.type==='ai'){runAI();return}
+  SFX.turn();goHome();
   const go=()=>showDispatches(()=>{if(p.cards.length>=5)openCards(true)});
   if(G.players.filter(q=>q.alive&&q.type==='human').length>1){$('#passName').textContent=p.name;$('#passName').style.color=COLORS[p.c];$('#pass').classList.add('on');UI.passGo=go}else go();
 }
@@ -362,14 +372,14 @@ function trade(pid,idx){
   const b=set.find(c=>c.t>=0&&G.owner[c.t]===pid);if(b){G.armies[b.t]+=2;fx(b.t,'+2','#ffd27a')}
   return v;
 }
-function place(t,n){G.armies[t]+=n;G.reinforce-=n;fx(t,'+'+n,'#bff5c9');AN.pop[t]=performance.now();dirty=true}
+function place(t,n){G.armies[t]+=n;G.reinforce-=n;fx(t,'+'+n,'#bff5c9');AN.pop[t]=performance.now();if(!instantAnim())SFX.deploy();dirty=true}
 function afterDeploy(){if(G.reinforce>0)return;G.undo=[];G.phase='attack';G.returnToAttack=false;clearSel()}
 const dice=n=>Array.from({length:n},()=>1+Math.floor(Math.random()*6)).sort((a,b)=>b-a);
 function roll(f,t){
   const a=G.owner[f],d=G.owner[t],na=Math.min(3,G.armies[f]-1),nd=Math.min(2,G.armies[t]);
   const A=dice(na),D=dice(nd);let al=0,dl=0;
   for(let i=0;i<Math.min(na,nd);i++){if(A[i]>D[i])dl++;else al++}
-  animBattle(f,t,al,dl);
+  if(!instantAnim())SFX.dice();animBattle(f,t,al,dl);
   G.armies[f]-=al;G.armies[t]-=dl;G.players[a].stats.lost+=al;G.players[d].stats.lost+=dl;
   UI.dice={A,D,al,dl};const hk=a+'-'+d;if(!G.hit[hk]){G.hit[hk]=1;opAdd(d,a,-8);G.players.forEach(p=>{if(p.id!==a&&p.id!==d&&rel(p.id,d)?.t==='ally')opAdd(p.id,a,-5)})}if(al)fx(f,'-'+al,'#ff8a7a');if(dl)fx(t,'-'+dl,'#ff8a7a');
   if(G.armies[t]===0){G.owner[t]=a;G.conquered=true;G.players[a].stats.cap++;opAdd(d,a,-4);G.pm={f,t,min:Math.min(na,G.armies[f]-1),max:G.armies[f]-1,prev:d};baseDirty=true}
@@ -377,7 +387,7 @@ function roll(f,t){
 }
 function finishMove(n){
   const{f,t,prev}=G.pm;G.pm=null;G.armies[f]-=n;G.armies[t]+=n;G.lastMove=animMove(f,t,n);
-  const me=G.players[G.owner[t]];log(`${me.name} captures ${tname(t)}`,me);baseDirty=dirty=true;
+  const me=G.players[G.owner[t]];log(`${me.name} captures ${tname(t)}`,me);if(!instantAnim())SFX.capture();baseDirty=dirty=true;
   if(!owned(prev).length){
     const P=G.players[prev];P.alive=false;me.cards.push(...P.cards);P.cards=[];
     log(`${P.name} has been eliminated`,P);toast(`${P.name} eliminated`);
@@ -389,11 +399,11 @@ function finishMove(n){
 function drawCard(){if(!G.deck.length){G.deck=shuffle(G.discard);G.discard=[]}return G.deck.pop()}
 function endTurn(){
   const p=cur();
-  if(G.conquered){const c=drawCard();if(c){p.cards.push(c);if(p.type==='human')toast('You earned a card')}}
+  if(G.conquered){const c=drawCard();if(c){p.cards.push(c);if(p.type==='human'){toast('You earned a card');SFX.card()}}}
   let n=G.cur;do{n=(n+1)%G.players.length}while(!G.players[n].alive);
   if(n<=G.cur){G.turn++;newRound()}G.cur=n;startTurn();
 }
-function gameOver(ws){const p=ws[0];
+function gameOver(ws){const p=ws[0];SFX.win();
   G.over=true;G.phase='over';clearSel();UI.ai=null;save();refresh();
   const rows=G.players.map(q=>`<tr><td><span class="dot" style="display:inline-block;background:${COLORS[q.c]}"></span> ${esc(q.name)}</td><td class="n">${q.stats.cap}</td><td class="n">${q.stats.lost}</td></tr>`).join('');
   openModal(`<h3>${ws.length>1?esc(ws.map(w=>w.name).join(' and '))+' share the world':esc(p.name)+' conquers the world'}</h3><div class="pi">Victory after ${G.turn} rounds.</div><table class="tbl"><tr><th>Commander</th><th class="n">Captured</th><th class="n">Armies lost</th></tr>${rows}</table><div class="row"><button class="btn pri grow" data-act="newgame">New campaign</button><button class="btn" data-act="close">View map</button></div>`);
@@ -411,7 +421,7 @@ async function aiReinforce(pid,diff){
   if(diff==='hard')plan=[[sc[0].t,total]];
   else if(diff==='normal'&&sc.length>1){const a=Math.ceil(total*.7);plan=[[sc[0].t,a],[sc[1].t,total-a]]}
   else{plan=[];const k=Math.min(3,sc.length);for(let i=0;i<k;i++)plan.push([sc[i].t,Math.floor(total/k)+(i<total%k?1:0)])}
-  for(const[t,n]of plan){if(n<=0)continue;place(t,n);UI.aiMsg=`deploys ${n} to ${tname(t)}`;refresh();await wait(380)}
+  for(const[t,n]of plan){if(n<=0)continue;follow([t],{max:2.6});await wait(CAMF.follow?350:0);place(t,n);UI.aiMsg=`deploys ${n} to ${tname(t)}`;refresh();await wait(380)}
 }
 async function aiAttack(pid,diff,ok){
   const th={easy:1.9,normal:1.25,hard:1}[diff];
@@ -425,7 +435,7 @@ async function aiAttack(pid,diff,ok){
         if(world.conts[c].terrs.every(t=>t===n||G.owner[t]===pid))s+=2;if(ownsCont(o,c))s+=1.2;if(owned(o).length<=3)s+=1.5;s+=-G.op[pid][o]/40+(o===leader()?1:0)+(jointWar(pid,o)?2:0)+((G.grudge[pid+'-'+o]||0)>=G.turn?1.5:0);
         if(s>bs){bs=s;best=[f,n]}}}
     if(!best)break;if(diff==='easy'&&Math.random()<.25)break;
-    const[f,t]=best;UI.ai={f,t};UI.aiMsg=`attacks ${tname(t)} from ${tname(f)}`;baseDirty=true;refresh();await wait(420);
+    const[f,t]=best;follow([f,t]);UI.ai={f,t};UI.aiMsg=`attacks ${tname(t)} from ${tname(f)}`;baseDirty=true;refresh();await wait(420);
     while(ok()&&G.armies[f]>=2&&G.owner[t]!==pid){roll(f,t);refresh();await wait(520);if(G.armies[t]>0&&G.armies[f]>=2&&(G.armies[f]-1)/G.armies[t]<th*.55)break}
     if(!ok())return;
     if(G.pm){const{min,max}=G.pm;const ef=enemyNbs(f).length,et=world.adj[t].some(n=>G.owner[n]!==pid);
@@ -439,7 +449,7 @@ async function aiFortify(pid){
   const interior=owned(pid).filter(t=>G.armies[t]>1&&!enemyNbs(t).length).sort((a,b)=>G.armies[b]-G.armies[a]);
   for(const s of interior){let best=-1,bs=-1e9;
     for(const t of reachable(s)){const en=enemyNbs(t);if(!en.length)continue;const th=Math.max(...en.map(n=>G.armies[n]))-G.armies[t];if(th>bs){bs=th;best=t}}
-    if(best>=0){const n=G.armies[s]-1;G.armies[s]-=n;G.armies[best]+=n;const d=animMove(s,best,n);UI.ai={f:s,t:best};UI.aiMsg=`marches ${n} to ${tname(best)}`;baseDirty=true;refresh();await wait(Math.max(500,Math.min(2400,d)));return}}
+    if(best>=0){const n=G.armies[s]-1;G.armies[s]-=n;G.armies[best]+=n;const d=animMove(s,best,n);follow([s,best]);UI.ai={f:s,t:best};UI.aiMsg=`marches ${n} to ${tname(best)}`;baseDirty=true;refresh();await wait(Math.max(500,Math.min(2400,d)));return}}
 }
 async function runAI(){
   const tok=G.token,p=cur(),pid=p.id,ok=()=>G&&G.token===tok&&!G.over&&G.cur===pid;UI.skip=false;
@@ -542,10 +552,10 @@ function applyDeal(d){
   opAdd(d.from,d.to,4);opAdd(d.to,d.from,4);
   const bal=d.give.armies+d.give.cards.length*2.5+(d.give.terr>=0?3:0)-(d.get.armies+(d.get.card?2.5:0)+(d.get.terr>=0?3:0));
   if(bal>0)opAdd(d.to,d.from,bal*2);else if(bal<0)opAdd(d.from,d.to,bal);
-  log(`${A.name} and ${B.name} agree: ${describe(d,-1).join('; ')}`,A);
+  log(`${A.name} and ${B.name} agree: ${describe(d,-1).join('; ')}`,A);if(A.type==='human'||B.type==='human')SFX.deal();
   baseDirty=dirty=true;checkWin();return null}
 function breakTreaty(a,b){const r=treaty(a,b);if(!r)return;const kind=r.t==='ally'?'alliance':'pact';
-  G.rel[rk(a,b)]={t:'broken',by:a,ply:G.ply};G.rep[a]=Math.max(0,G.rep[a]-30);opAdd(b,a,-60);
+  G.rel[rk(a,b)]={t:'broken',by:a,ply:G.ply};SFX.betray();G.rep[a]=Math.max(0,G.rep[a]-30);opAdd(b,a,-60);
   G.players.forEach(p=>{if(p.id!==a&&p.id!==b)opAdd(p.id,a,-15)});
   G.wars=G.wars.filter(w=>!((w.a===a&&w.b===b)||(w.a===b&&w.b===a)));
   log(`${pname(a)} breaks the ${kind} with ${pname(b)}`,G.players[a]);toast(`${pname(a)} breaks the ${kind} with ${pname(b)}`);
@@ -602,7 +612,8 @@ function confirmMove(){
   if(res==='forced'){G.phase='reinforce';G.returnToAttack=true;G.reinforce=0;openCards(true)}
   save();refresh();
 }
-function tap(t){
+function tap(t){const before=UI.sel+','+UI.tgt;tapCore(t);if(t>=0)SFX.tap();camAfterTap(t,UI.sel+','+UI.tgt!==before);CAMF.userUntil=performance.now()+2500}
+function tapCore(t){
   if(t<0){if(!UI.busy&&!G?.pm){clearSel();UI.info=''}refresh();return}
   const T=world.T[t],c=world.conts[T.cont],o=G?G.players[G.owner[t]]:null;
   UI.info=`${T.name} · ${c.name} (+${c.bonus})${o?` · ${o.name}, ${G.armies[t]} ${G.armies[t]===1?'army':'armies'}`:''}`;
@@ -633,12 +644,78 @@ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const p=
   else if(ptr.size===2){const[a,b]=[...ptr.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:cam.s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,ox:cam.x,oy:cam.y};if(drag)drag.moved=true}});
 cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const p=pos(e);ptr.set(e.pointerId,p);
   if(ptr.size>=2&&pinch){const[a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-    const ns=Math.max(cam.min,Math.min(cam.min*6,pinch.s*d/pinch.d)),wx=(pinch.mx-pinch.ox)/pinch.s,wy=(pinch.my-pinch.oy)/pinch.s;cam.s=ns;cam.x=mx-wx*ns;cam.y=my-wy*ns;clampCam()}
-  else if(drag){const dx=p.x-drag.x,dy=p.y-drag.y;if(Math.hypot(dx,dy)>8)drag.moved=true;if(drag.moved){cam.x=drag.ox+dx;cam.y=drag.oy+dy;clampCam()}}});
+    const ns=Math.max(cam.min,Math.min(cam.min*6,pinch.s*d/pinch.d)),wx=(pinch.mx-pinch.ox)/pinch.s,wy=(pinch.my-pinch.oy)/pinch.s;cam.s=ns;cam.x=mx-wx*ns;cam.y=my-wy*ns;CAMF.goal=null;clampCam()}
+  else if(drag){const dx=p.x-drag.x,dy=p.y-drag.y;if(Math.hypot(dx,dy)>8)drag.moved=true;if(drag.moved){CAMF.goal=null;cam.x=drag.ox+dx;cam.y=drag.oy+dy;clampCam()}}});
 const up=e=>{if(!ptr.has(e.pointerId))return;const p=pos(e);ptr.delete(e.pointerId);
-  if(ptr.size===0){if(drag&&!drag.moved)tap(pick(p.x,p.y));drag=null;pinch=null}else if(ptr.size===1){const q=[...ptr.values()][0];drag={...q,ox:cam.x,oy:cam.y,moved:true};pinch=null}};
+  if(ptr.size===0){if(drag&&!drag.moved){const n=performance.now(),L=CAMF.lastTap;if(L&&n-L.t<320&&Math.hypot(L.x-p.x,L.y-p.y)<30){CAMF.lastTap=null;userCam();camGoal((p.x-cam.x)/cam.s,(p.y-cam.y)/cam.s,cam.s*1.9,p.x,p.y)}else{CAMF.lastTap={t:n,x:p.x,y:p.y};tap(pick(p.x,p.y))}}else if(drag&&drag.moved)userCam();drag=null;pinch=null}else if(ptr.size===1){const q=[...ptr.values()][0];drag={...q,ox:cam.x,oy:cam.y,moved:true};pinch=null}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);drag=null;pinch=null});
-cv.addEventListener('wheel',e=>{e.preventDefault();const p=pos(e),ns=Math.max(cam.min,Math.min(cam.min*6,cam.s*Math.exp(-e.deltaY*.0015))),wx=(p.x-cam.x)/cam.s,wy=(p.y-cam.y)/cam.s;cam.s=ns;cam.x=p.x-wx*ns;cam.y=p.y-wy*ns;clampCam()},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();userCam();const p=pos(e),ns=Math.max(cam.min,Math.min(cam.min*6,cam.s*Math.exp(-e.deltaY*.0015))),wx=(p.x-cam.x)/cam.s,wy=(p.y-cam.y)/cam.s;cam.s=ns;cam.x=p.x-wx*ns;cam.y=p.y-wy*ns;clampCam()},{passive:false});
+/* ---------- sound effects (synthesised in the browser, no audio files) ---------- */
+const SFX=(()=>{
+  let ac=null,master=null,nb=null,on=true;const last={};
+  try{on=localStorage.getItem('conquest-sound')!=='off'}catch(e){}
+  function A(){if(!on||document.hidden)return null;if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();master=ac.createGain();master.gain.value=.55;
+    const comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ac.destination)}
+    if(ac.state==='suspended')ac.resume().catch(()=>{});return ac}
+  function noise(a){if(!nb){nb=a.createBuffer(1,a.sampleRate,a.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return nb}
+  function tone(f,dur,o={}){const a=A();if(!a)return;const t=a.currentTime+(o.delay||0),os=a.createOscillator(),g=a.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);
+    if(o.slide)os.frequency.exponentialRampToValueAtTime(Math.max(30,f+o.slide),t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.gain??.2,t+(o.attack||.005));g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    let node=os;if(o.lp){const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.lp;os.connect(fl);node=fl}node.connect(g);g.connect(master);os.start(t);os.stop(t+dur+.05)}
+  function burst(dur,o={}){const a=A();if(!a)return;const t=a.currentTime+(o.delay||0),s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=noise(a);s.playbackRate.value=o.rate||1;
+    f.type=o.type||'highpass';f.frequency.setValueAtTime(o.f||1000,t);if(o.sweep)f.frequency.exponentialRampToValueAtTime(o.sweep,t+dur);f.Q.value=o.q||.8;
+    g.gain.setValueAtTime(o.gain??.25,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random()*.5);s.stop(t+dur+.02)}
+  const lim=(k,ms)=>{const n=performance.now();if(last[k]&&n-last[k]<ms)return false;last[k]=n;return true};
+  return{
+    get on(){return on},
+    toggle(){on=!on;try{localStorage.setItem('conquest-sound',on?'on':'off')}catch(e){}if(on)this.action()},
+    unlock(){if(on)A()},
+    click(){if(lim('click',40))tone(1250,.035,{type:'triangle',gain:.09})},
+    tap(){if(lim('tap',40))tone(820,.04,{type:'sine',gain:.08})},
+    action(){tone(520,.08,{type:'triangle',gain:.13});tone(780,.1,{type:'triangle',gain:.11,delay:.06})},
+    deny(){tone(170,.12,{type:'square',gain:.05,lp:900})},
+    deploy(){if(!lim('deploy',70))return;burst(.14,{type:'lowpass',f:380,gain:.4});tone(620,.12,{gain:.06,delay:.04})},
+    dice(){if(!lim('dice',180))return;for(let i=0;i<7;i++)burst(.035,{type:'bandpass',f:2000+Math.random()*2200,q:4,gain:.28,delay:i*.04+Math.random()*.02});burst(.06,{type:'bandpass',f:1100,q:2,gain:.32,delay:.33})},
+    shot(kind){if(!lim('shot',38))return;
+      if(kind==='heavy'){burst(.16,{type:'lowpass',f:1100,gain:.32});burst(.1,{type:'lowpass',f:700,gain:.22,delay:.07})}
+      else if(kind==='sniper'){burst(.07,{f:1800,gain:.34});burst(.6,{type:'lowpass',f:500,gain:.12,delay:.03})}
+      else if(kind==='engineer'){burst(.22,{type:'lowpass',f:900,gain:.38,rate:.7})}
+      else{burst(.08,{f:1300,gain:.24});burst(.2,{type:'lowpass',f:260,gain:.12})}},
+    death(){if(!lim('death',90))return;burst(.22,{type:'lowpass',f:170,gain:.38});tone(240,.3,{type:'sawtooth',gain:.035,slide:-140,lp:700})},
+    march(){if(!lim('march',230))return;burst(.04,{type:'lowpass',f:320,gain:.16});burst(.04,{type:'lowpass',f:270,gain:.12,delay:.115})},
+    capture(){[523,659,784].forEach((f,i)=>tone(f,.2,{type:'square',gain:.05,lp:2400,delay:i*.09}))},
+    card(){burst(.22,{type:'bandpass',f:1200,sweep:5000,q:.9,gain:.14})},
+    turn(){tone(196,.32,{type:'sawtooth',gain:.07,lp:1100});tone(262,.5,{type:'sawtooth',gain:.07,lp:1100,delay:.26})},
+    deal(){tone(880,.7,{gain:.1});tone(1320,.55,{gain:.05,delay:.02});tone(660,.8,{gain:.06,delay:.12})},
+    betray(){tone(330,.45,{type:'sawtooth',gain:.07,slide:-180,lp:900});burst(.3,{type:'lowpass',f:200,gain:.2})},
+    win(){[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,.32,{type:'square',gain:.06,lp:2600,delay:i*.13}))}
+  };
+})();
+const shotKind=u=>/heavy/.test(u)?'heavy':/sniper/.test(u)?'sniper':/engineer/.test(u)?'engineer':'rifle';
+
+/* ---------- camera: focus on what you pick, follow the action ---------- */
+const CAMF={goal:null,focus:null,userUntil:0,follow:true,lastTap:null};
+try{CAMF.follow=localStorage.getItem('conquest-follow')!=='off'}catch(e){}
+function camView(){const r=cv.getBoundingClientRect(),mob=r.width<760,ph=$('#panel').offsetHeight||0;
+  return{w:r.width,h:r.height,top:58,bot:mob?ph+($('#players').offsetHeight||0)+10:ph+24}}
+function homeS(){const r=cv.getBoundingClientRect(),fit=Math.min(r.width/W,r.height/H);return r.width>=760?fit:Math.min(Math.max(r.width/W,r.height/H),fit*3)}
+function camGoal(wx,wy,s,sx,sy){s=Math.max(cam.min,Math.min(cam.min*6,s));CAMF.goal={wx,wy,s,sx,sy,n:0};if(reduceMotion)camStep(1)}
+function goHome(){CAMF.focus=null;const v=camView();camGoal(W/2,H/2,homeS(),v.w/2,v.h/2)}
+function boxOf(ts){let b=null;for(const t of ts){const B=world.T[t].box;if(!b){b=[...B];continue}
+  if(Math.abs((B[0]+B[2])/2-(b[0]+b[2])/2)>W/2){b=[...B];continue}b=[Math.min(b[0],B[0]),Math.min(b[1],B[1]),Math.max(b[2],B[2]),Math.max(b[3],B[3])]}return b}
+function frameTs(ts,o={}){ts=ts.filter(t=>t>=0);if(!ts.length||!world)return;const b=boxOf(ts),v=camView(),bw=Math.max(b[2]-b[0],150),bh=Math.max(b[3]-b[1],110),avail=Math.max(140,v.h-v.top-v.bot);
+  const hs=homeS();let s=Math.min((v.w-90)/bw,(avail-50)/bh);s=Math.max(hs*1.15,Math.min(hs*(o.max||4),s));
+  CAMF.focus=b;camGoal((b[0]+b[2])/2,(b[1]+b[3])/2,s,v.w/2,v.top+avail/2)}
+function follow(ts,o){if(!CAMF.follow||!G||instantAnim()||performance.now()<CAMF.userUntil)return;frameTs(ts,o)}
+function camStep(k){const g=CAMF.goal;if(!g)return;const cx=(g.sx-cam.x)/cam.s,cy=(g.sy-cam.y)/cam.s,ns=Math.exp(Math.log(cam.s)+(Math.log(g.s)-Math.log(cam.s))*k),nx=cx+(g.wx-cx)*k,ny=cy+(g.wy-cy)*k;
+  cam.s=ns;cam.x=g.sx-nx*ns;cam.y=g.sy-ny*ns;clampCam();if(++g.n>240||(Math.abs(ns-g.s)<g.s*.002&&Math.hypot(nx-g.wx,ny-g.wy)<1))CAMF.goal=null}
+function userCam(){CAMF.goal=null;CAMF.userUntil=performance.now()+2500}
+function camAfterTap(t,changed){
+  if(t<0){goHome();return}
+  if(changed){if(UI.sel>=0&&UI.tgt>=0)frameTs([UI.sel,UI.tgt]);else if(UI.sel>=0)frameTs([UI.sel,...(G&&G.phase==='attack'?attackNbs(UI.sel):[])],{max:3.4});else frameTs([t],{max:3});return}
+  const b=CAMF.focus;if(b){const T=world.T[t];if(T.ax<b[0]-20||T.ax>b[2]+20||T.ay<b[1]-20||T.ay>b[3]+20){if(G&&!G.pm&&!UI.busy){clearSel();UI.info=''}refresh();goHome();return}}
+  frameTs([t],{max:3});
+}
+
 /* ---------- HUD ---------- */
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const die=(v,c,x)=>`<div class="die ${c}${x?' x':''}">${[...Array(9)].map((_,i)=>`<i class="${PIPS[v].includes(i)?'on':''}"></i>`).join('')}</div>`;
@@ -653,9 +730,9 @@ function refresh(){
   $('#who').innerHTML=G.over?'Campaign over':`${dotHTML(p)}<span>${esc(p.name)}</span>`;
   document.querySelectorAll('.ph').forEach(el=>el.classList.toggle('on',el.dataset.p===G.phase));
   const viewer=p.type==='human'?p:G.players.find(q=>q.type==='human');
-  $('#cardsBtn').textContent=`Cards ${viewer?viewer.cards.length:0}`;$('#cardsBtn').hidden=!viewer;
-  $('#players').innerHTML=G.players.map(q=>{const own=owned(q.id),arm=own.reduce((s,t)=>s+G.armies[t],0);
-    const vw=humanViewer();return`<div class="pc${q.id===G.cur&&!G.over?' cur':''}${q.alive?'':' dead'}">${dotHTML(q)}<div>${esc(q.name)}${vw&&vw.id!==q.id&&q.alive?relTag(vw.id,q.id):''}${q.type==='ai'&&q.pers?`<span class="pi" style="font-size:12px"> · ${PERS[q.pers].n}</span>`:''}<small>${own.length} lands · ${arm} armies · ${q.cards.length} card${q.cards.length===1?'':'s'}</small></div></div>`}).join('');
+  $('#cardsBtn .n').textContent=viewer&&viewer.cards.length?viewer.cards.length:'';$('#cardsBtn').hidden=!viewer;
+  $('#players').innerHTML=G.players.map(q=>{const own=owned(q.id),arm=own.reduce((s,t)=>s+G.armies[t],0),vw=humanViewer();
+    return`<div class="pc glass${q.id===G.cur&&!G.over?' cur':''}${q.alive?'':' dead'}" title="${esc(q.name)}${q.type==='ai'&&q.pers?', '+PERS[q.pers].n:''}">${dotHTML(q)}<div>${esc(q.name)}${vw&&vw.id!==q.id&&q.alive?relTag(vw.id,q.id):''}<small>${own.length} lands · ${arm} armies${q.cards.length?` · ${q.cards.length} card${q.cards.length===1?'':'s'}`:''}</small></div></div>`}).join('');
   const info=UI.info?`<div class="pi">${esc(UI.info)}</div>`:'';
   let h='';
   if(G.over){h=`<div class="pt">Campaign over</div><div class="row"><button class="btn pri" data-act="newgame">New campaign</button></div>`}
@@ -677,7 +754,9 @@ function refresh(){
     else h=`<div class="pt">Fortify</div><div class="pi">${UI.sel>=0?'Tap a connected territory of yours to reinforce.':'Move troops once between connected territories, or end your turn.'}</div>${info}<div class="row"><button class="btn pri" data-act="endTurn">End turn</button></div>`;
   }
   $('#panel').innerHTML=h;
-  $('#feed').innerHTML=G.log.slice(0,40).map(l=>`<div>${l.c?`<span class="dot" style="width:9px;height:9px;background:${l.c}"></span>`:''}<span>${esc(l.text)}</span></div>`).join('');
+  const L0=G.log[0];if(L0&&L0!==UI.lastLog){UI.lastLog=L0;const tk=$('#ticker');tk.innerHTML=`${L0.c?`<span class="dot" style="display:inline-block;width:9px;height:9px;margin-right:6px;background:${L0.c}"></span>`:''}${esc(L0.text)}`;tk.classList.add('on');clearTimeout(UI.tkH);UI.tkH=setTimeout(()=>tk.classList.remove('on'),3500)}
+  $('#soundBtn').classList.toggle('off',!SFX.on);$('#soundBtn').setAttribute('aria-label',SFX.on?'Sound on':'Sound off');$('#soundBtn .w').style.display=SFX.on?'':'none';$('#soundBtn .x').style.display=SFX.on?'none':'';
+  requestAnimationFrame(()=>document.documentElement.style.setProperty('--panelH',($('#panel').offsetHeight||0)+'px'));
   $('#diploBtn').hidden=!humanViewer();
   if(UI.modal==='cards')renderCards();if(UI.modal==='diplo')renderDiplo();
 }
@@ -702,7 +781,7 @@ function renderCards(){
 }
 function openMenu(){
   openModal(`<h3>Campaign</h3><div class="row" style="display:grid;gap:8px">
-  <button class="btn" data-act="diplo">Diplomacy</button><button class="btn" data-act="conts">Continents and bonuses</button><button class="btn" data-act="log">Battle log</button><button class="btn" data-act="rules">How to play</button>
+  <button class="btn" data-act="diplo">Diplomacy</button><button class="btn" data-act="conts">Continents and bonuses</button><button class="btn" data-act="home">Show the whole world</button><button class="btn" data-act="follow">Camera follows the action: ${CAMF.follow?'on':'off'}</button><button class="btn" data-act="sound">Sound: ${SFX.on?'on':'off'}</button><button class="btn" data-act="log">Battle log</button><button class="btn" data-act="rules">How to play</button>
   <button class="btn" data-act="speed">AI speed: ${G?G.speed:'normal'}</button><button class="btn red" data-act="quit">${UI.confirmQuit?'Tap again to abandon':'New campaign'}</button><button class="btn pri" data-act="close">Back to the map</button></div>`,'menu');
 }
 function openConts(){
@@ -719,7 +798,8 @@ function openRules(){openModal(`<h3>How to play</h3><div class="lst" style="disp
 <p><b>Diplomacy.</b> Offer pacts, alliances, joint wars, armies, cards or territories. AI commanders weigh the deal against their temperament, their opinion of you, your reputation and who is winning. You cannot attack a pact or alliance partner; breaking a treaty wrecks your reputation and your attack only starts next turn.</p>
 <p><b>Fortify.</b> Once per turn, move troops between two of your territories joined by a chain of your own land.</p>
 <p><b>Armies on the map.</b> Each soldier is 1 strength, a bigger soldier with a pennant is 5, and the biggest with a banner is 10. The plate under each stack shows the exact total.</p>
-<p><b>Map.</b> Drag to pan, pinch or scroll to zoom (names appear when you zoom in), tap a territory to select.</p></div><button class="btn" data-act="menu">Back</button>`,'rules')}
+<p><b>Map and camera.</b> Click or tap a territory to zoom in on it; double-click to zoom in further; click the sea or somewhere away from the zoomed area to pull back out. The camera follows other commanders' moves (switch this off in the menu). Drag to pan and scroll or pinch to zoom at any time.</p>
+<p><b>Keys.</b> A attack, B blitz, Enter confirm, E end phase, + and - amount, M max, U undo, D diplomacy, C cards, S sound, H whole world, Esc clear.</p></div><button class="btn" data-act="menu">Back</button>`,'rules')}
 
 
 /* ---------- diplomacy screens ---------- */
@@ -770,7 +850,7 @@ function sendDeal(){
   if(G.players[d.to].type==='human'){G.inbox.push({to:d.to,kind:'deal',deal:d});log(`${P.name} sends a proposal to ${pname(d.to)}`,P);toast('Proposal sent');save();openDiplo();return}
   const ev=evaluate(d),ok=ev.score>=thr(d.to);
   if(ok){const e=applyDeal(d);UI.reply={ok:!e,text:e||pickReason(ev,true)};if(!e){UI.deal=blankDeal(me,d.to);UI.cardPick=new Set()}}
-  else{opAdd(d.to,me,-2);const pe=PERS[G.players[d.to].pers],gap=thr(d.to)-ev.score,n=Math.ceil(gap/pe.greed);UI.reply={ok:false,text:pickReason(ev,false),counter:gap<=9?n:0};log(`${pname(d.to)} rejects ${P.name}'s proposal`,G.players[d.to])}
+  else{opAdd(d.to,me,-2);SFX.deny();const pe=PERS[G.players[d.to].pers],gap=thr(d.to)-ev.score,n=Math.ceil(gap/pe.greed);UI.reply={ok:false,text:pickReason(ev,false),counter:gap<=9?n:0};log(`${pname(d.to)} rejects ${P.name}'s proposal`,G.players[d.to])}
   save();refresh();if(UI.modal==='deal')renderDeal();
 }
 function showDispatches(next){
@@ -818,7 +898,8 @@ function backToSetup(){if(G)G.token=-1;G=null;closeModal();$('#setup').style.dis
 
 /* ---------- actions ---------- */
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
+  SFX.unlock();const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
+  if(!['roll','blitz','deploy','sound','card'].includes(a))(['confirmMove','fortify','endAttack','endTurn','trade','dSend','start','continue','passGo','inAcc'].includes(a)?SFX.action():SFX.click());else if(a==='card')SFX.tap();
   switch(a){
     case'start':startFromSetup();break;
     case'continue':continueSaved();break;
@@ -833,7 +914,7 @@ document.addEventListener('click',e=>{
     case'back':UI.tgt=-1;UI.dice=null;refresh();break;
     case'confirmMove':confirmMove();break;
     case'endAttack':G.phase='fortify';clearSel();save();refresh();break;
-    case'fortify':{const n=Math.min(UI.amount,G.armies[UI.sel]-1);G.armies[UI.sel]-=n;G.armies[UI.tgt]+=n;animMove(UI.sel,UI.tgt,n);endTurn();break}
+    case'fortify':{const n=Math.min(UI.amount,G.armies[UI.sel]-1),a=UI.sel,b2=UI.tgt;G.armies[a]-=n;G.armies[b2]+=n;animMove(a,b2,n);frameTs([a,b2]);CAMF.userUntil=performance.now()+1800;endTurn();break}
     case'endTurn':endTurn();break;
     case'skipAI':UI.skip=true;break;
     case'cards':openCards(false);break;
@@ -842,6 +923,9 @@ document.addEventListener('click',e=>{
     case'trade':{const v=trade(G.cur,[...UI.cardSel].sort((x,y)=>x-y));UI.cardSel=new Set();toast(`+${v} armies`);if(cur().cards.length<5)closeModal();save();refresh();break}
     case'close':if(UI.modal==='cards'&&UI.forced&&cur().cards.length>=5)break;closeModal();UI.confirmQuit=false;refresh();break;
     case'menu':openMenu();break;
+    case'sound':SFX.toggle();refresh();if(UI.modal==='menu')openMenu();break;
+    case'follow':CAMF.follow=!CAMF.follow;try{localStorage.setItem('conquest-follow',CAMF.follow?'on':'off')}catch(e){}openMenu();break;
+    case'home':closeModal();goHome();break;
     case'diplo':openDiplo();break;
     case'dealWith':openDeal(+b.dataset.p);break;
     case'breakT':{const q=+b.dataset.p;if(UI.confirmBreak===q){breakTreaty(G.cur,q);UI.confirmBreak=-1;save();refresh()}else UI.confirmBreak=q;renderDiplo();break}
@@ -866,15 +950,15 @@ $('#mbox').addEventListener('change',e=>{if(!UI.deal||UI.modal!=='deal')return;c
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&UI.modal!=='dispatch'&&!(UI.modal==='cards'&&G&&cur().type==='human'&&G.phase==='reinforce'&&cur().cards.length>=5)){closeModal();UI.confirmQuit=false}});
 window.addEventListener('keydown',e=>{
   if(e.target.matches&&e.target.matches('input,select,textarea'))return;
-  if(e.key==='Escape'){if(UI.modal){if(UI.modal==='dispatch'||(UI.modal==='cards'&&UI.forced&&G&&cur().cards.length>=5))return;closeModal();refresh()}else if(G&&!G.pm&&!UI.busy){clearSel();UI.info='';refresh()}return}
+  if(e.key==='Escape'){if(UI.modal){if(UI.modal==='dispatch'||(UI.modal==='cards'&&UI.forced&&G&&cur().cards.length>=5))return;closeModal();refresh()}else if(G&&!G.pm&&!UI.busy){clearSel();UI.info='';refresh();goHome()}return}
   if(!G||UI.modal||$('#pass').classList.contains('on')||$('#setup').style.display!=='none')return;
   const k=e.key.toLowerCase(),click=a=>{const b=$(`#panel [data-act=${a}]`);if(b&&!b.disabled){b.click();return true}return false};
   if(k==='a')click('roll');else if(k==='b')click('blitz');else if(k==='e')click('endAttack')||click('endTurn');
   else if(k==='enter'||k===' '){e.preventDefault();click('deploy')||click('confirmMove')||click('fortify')||click('roll')}
   else if(k==='+'||k==='=')click('inc');else if(k==='-'||k==='_')click('dec');else if(k==='m')click('max');else if(k==='u')click('undo');
-  else if(k==='d'&&humanViewer())openDiplo();else if(k==='c'&&humanViewer())openCards(false);
+  else if(k==='d'&&humanViewer())openDiplo();else if(k==='s'){SFX.toggle();refresh()}else if(k==='h')goHome();else if(k==='c'&&humanViewer())openCards(false);
 });
-cv.addEventListener('contextmenu',e=>{e.preventDefault();if(G&&!G.pm&&!UI.busy){clearSel();refresh()}});
+cv.addEventListener('contextmenu',e=>{e.preventDefault();if(G&&!G.pm&&!UI.busy){clearSel();UI.info='';refresh()}goHome()});
 cv.addEventListener('pointermove',e=>{const tip=$('#tip');if(e.pointerType!=='mouse'||!world||!G||ptr.size){tip.style.display='none';return}
   const p=pos(e),t=pick(p.x,p.y);cv.style.cursor=t>=0?'pointer':'grab';if(t<0){tip.style.display='none';return}
   const T=world.T[t],c=world.conts[T.cont],o=G.players[G.owner[t]],vw=humanViewer();
