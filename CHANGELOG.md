@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the People's Directorate mortar specialist (Dec 2026)
+- An equipment-laden Directorate support soldier: the steel helmet with goggles pushed up, a tall steel-framed backpack with five mortar rounds standing nose up in the top and the ribbed baseplate and folded bipod strapped behind it, a rangefinder tablet on his left forearm, and a compact portable mortar tube carried low.
+- Firing: he drops to one knee and plants the tube, reaches back over his shoulder for a round, holds it over the muzzle, lets it go and turns his head away; a flash and smoke out of the tube. His reload is a bearing taken on the forearm rangefinder. No prone fire (a mortar is not fired lying down); prone, crawl, rise, grenade, knife and order as for the other soldiers.
+
 ## Sprite Forge 3D: the People's Directorate machine gunner (Dec 2026)
 - A stocky Directorate support gunner, less bulky than the heavy trooper: the steel helmet with olive ear defenders and a narrow smoked shooting visor, thick leather shoulder reinforcement and khaki forearm guards, two bandoliers of brass rounds crossed over his chest, an ammo box on his hip and a spare barrel case across his back.
 - His futuristic belt-fed machine gun has a long receiver with a carry handle, a brass belt hanging from the feed tray, a perforated heat shield and a folded bipod. Unlike the heavy's hip-fired gun it goes to the shoulder: feet braced, a long burst with the muzzle climbing. Reload: the feed cover up, a fresh belt from the hip box, the cover slammed, the handle racked.

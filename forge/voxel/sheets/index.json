@@ -223,6 +223,28 @@
       "directions": 8
     },
     {
+      "id": "directorate-mortar",
+      "name": "People's Directorate mortar specialist",
+      "template": "trench-soldier",
+      "pack": "ww2-soviet",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death",
+        "run",
+        "reload",
+        "prone",
+        "crawl",
+        "rise",
+        "throw",
+        "knife",
+        "order"
+      ],
+      "directions": 8
+    },
+    {
       "id": "directorate-officer",
       "name": "People's Directorate officer",
       "template": "trench-soldier",

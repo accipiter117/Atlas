@@ -1,0 +1,313 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "directorate-mortar",
+  "name": "People's Directorate mortar specialist",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 164,
+        "h": 145
+      },
+      "origin": {
+        "x": 82,
+        "y": 118
+      }
+    },
+    "walk": {
+      "ms": 125,
+      "length": 8,
+      "loop": true,
+      "y": 1160,
+      "frame": {
+        "w": 164,
+        "h": 145
+      },
+      "origin": {
+        "x": 82,
+        "y": 118
+      }
+    },
+    "shoot": {
+      "ms": 110,
+      "length": 14,
+      "loop": false,
+      "y": 2320,
+      "frame": {
+        "w": 164,
+        "h": 158
+      },
+      "origin": {
+        "x": 82,
+        "y": 118
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        2,
+        1,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 3584,
+      "frame": {
+        "w": 164,
+        "h": 145
+      },
+      "origin": {
+        "x": 82,
+        "y": 118
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 4744,
+      "frame": {
+        "w": 164,
+        "h": 127
+      },
+      "origin": {
+        "x": 82,
+        "y": 91
+      }
+    },
+    "run": {
+      "ms": 75,
+      "length": 8,
+      "loop": true,
+      "y": 5760,
+      "frame": {
+        "w": 164,
+        "h": 145
+      },
+      "origin": {
+        "x": 82,
+        "y": 118
+      }
+    },
+    "reload": {
+      "ms": 120,
+      "length": 12,
+      "loop": false,
+      "y": 6920,
+      "frame": {
+        "w": 164,
+        "h": 145
+      },
+      "origin": {
+        "x": 82,
+        "y": 118
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        4,
+        5,
+        2,
+        3,
+        0,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 8080,
+      "frame": {
+        "w": 205,
+        "h": 158
+      },
+      "origin": {
+        "x": 102,
+        "y": 98
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 9344,
+      "frame": {
+        "w": 205,
+        "h": 158
+      },
+      "origin": {
+        "x": 102,
+        "y": 98
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 10608,
+      "frame": {
+        "w": 205,
+        "h": 158
+      },
+      "origin": {
+        "x": 102,
+        "y": 98
+      }
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 11872,
+      "frame": {
+        "w": 164,
+        "h": 145
+      },
+      "origin": {
+        "x": 82,
+        "y": 118
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 13032,
+      "frame": {
+        "w": 164,
+        "h": 145
+      },
+      "origin": {
+        "x": 82,
+        "y": 118
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 14192,
+      "frame": {
+        "w": 164,
+        "h": 145
+      },
+      "origin": {
+        "x": 82,
+        "y": 118
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 2296,
+    "h": 15352
+  },
+  "image": "directorate-mortar.png"
+}
