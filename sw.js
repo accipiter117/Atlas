@@ -461,6 +461,6 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes('/forge/')) return;
+  if (url.pathname.includes('/forge/') || url.pathname.includes('/conquest/')) return;
   event.respondWith(url.pathname.includes('/assets/') ? cacheFirst(request) : networkFirst(request));
 });

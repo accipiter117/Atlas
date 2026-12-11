@@ -1,0 +1,196 @@
+# Paints Conquest's pixel-art Earth (art/earth.png) in the Woodland world map style: the same
+# water, grass, sand and snow palette as Root's world painter, with Root's Sprite Forge mountain
+# and tree pieces (MIT, accipiter117) stood on the land. One art pixel per map unit; light from
+# the top left. Run after build_map.py: python3 tools/paint_map.py <folder of extracted sheets>
+import json, sys, os
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+SHEETS = sys.argv[1]
+E = json.load(open('data/earth.json'))
+W, H = E['w'], E['h']
+tmap = np.array(Image.open('art/territories.png'))
+land = tmap > 0
+rs = np.random.RandomState(7)
+ys, xs = np.mgrid[0:H, 0:W]
+lon = E['lon0'] + (xs + .5) / W * 360
+lat = E['lat0'] - (ys + .5) / H * (E['lat0'] - E['lat1'])
+def px(lo, la): return (lo - E['lon0']) / 360 * W, (E['lat0'] - la) / (E['lat0'] - E['lat1']) * H
+def noise(gw, gh, order=3):
+    return ndimage.zoom(rs.uniform(0, 1, (gh, gw)), (H / gh, W / gw), order=order)[:H, :W]
+def fbm(base, octs=4):
+    s = np.zeros((H, W)); a = 1; t = 0
+    for o in range(octs):
+        s += a * noise(base * 2 ** o, max(2, int(base * 2 ** o * H / W))); t += a; a *= .5
+    return s / t
+def hexc(h): h = h.lstrip('#'); return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+def pal(*cs): return np.array([hexc(c) for c in cs], np.float32)
+
+n1, n2, n3, n4 = fbm(24), fbm(40), fbm(90, 3), fbm(160, 2)
+dither = rs.uniform(0, 1, (H, W))
+seaD = ndimage.distance_transform_edt(~land)
+landD = ndimage.distance_transform_edt(land)
+
+def blob(spots, jit=.6):
+    v = np.full((H, W), -9.0)
+    for lo, la, rl, rb in spots:
+        v = np.maximum(v, 1 - np.sqrt(((lon - lo) / rl) ** 2 + ((lat - la) / rb) ** 2))
+    return v + (n2 - .5) * jit * 2 + (n4 - .5) * .7
+desert = blob([(10, 23, 26, 9), (47, 22, 12, 7), (58, 30, 9, 4), (71, 27, 4.5, 3), (83, 39, 8, 3), (104, 43, 11, 4),
+               (130, -25, 14, 7), (-70, -23, 2.5, 6), (46, 7, 6, 4), (17, -24, 5, 6)])
+dry = blob([(-113, 34, 7, 5), (-68, -44, 5, 7), (65, 46, 16, 5), (-102, 40, 6, 8), (35, 15, 12, 4), (133, -21, 18, 9),
+            (100, 38, 18, 7), (-40, -10, 4, 5), (75, 21, 6, 5), (20, -18, 10, 5)])
+rain = blob([(-62, -4, 14, 8), (20, 0, 11, 5), (115, 0, 22, 8), (-85, 13, 6, 6), (-5, 7, 10, 3), (100, 15, 6, 8), (145, -6, 6, 4), (49, -18, 2, 6)])
+late = lat + (n1 - .5) * 6
+tundra = (late > 66) | ((late > 60) & (lon > 120)) | ((late > 59) & (lon < -60) & (lon > -100))
+ice = ((tmap == 3) & (seaD > 10)) | (late > 79)
+boreal = ~tundra & (late > 50) & ((lon < -50) | (lon > 0))
+trop = np.abs(lat) < 20
+
+# mountain ranges: (look, snow, size bias, [(lon,lat)...])
+RANGES = [
+ ('blue', 'cap', 1, [(-152, 62), (-146, 61.5), (-140, 61)]), ('blue', 'snow', 0, [(-156, 68), (-148, 68.5), (-142, 69)]),
+ ('blue', 'cap', 1, [(-128, 58), (-122, 53), (-116, 49), (-112, 45), (-108, 41), (-106, 37), (-107, 33)]),
+ ('kestrel', 'cap', 0, [(-122, 47), (-121, 42), (-119, 37)]), ('amell', 'bare', 0, [(-106, 28), (-103, 24), (-100, 20), (-97, 17)]),
+ ('hill', 'summer', 1, [(-84, 34), (-80, 37), (-77, 40), (-73, 43), (-69, 46)]),
+ ('kestrel', 'cap', 1, [(-75, 10), (-77, 3), (-79, -2), (-76, -10), (-71, -16), (-69, -22), (-70, -30), (-71, -38), (-72, -46), (-73, -52)]),
+ ('hill', 'summer', 0, [(-47, -15), (-44, -19), (-46, -22)]),
+ ('blue', 'snow', 1, [(6, 45.5), (9, 46.3), (12, 47), (15, 47.2)]), ('blue', 'cap', 0, [(-1, 43), (2, 42.6)]),
+ ('hill', 'summer', 1, [(19, 49), (23, 48), (25, 46), (24, 45.5)]), ('hill', 'summer', 0, [(16, 44), (19, 42.5)]),
+ ('skellige', 'cap', 0, [(6, 59), (8, 61), (12, 63), (15, 66), (18, 68), (21, 69.5)]), ('skellige', 'bare', 0, [(-5, 57), (-4, 57.6)]),
+ ('blue', 'snow', 1, [(40, 43.5), (44, 42.7), (48, 41.5)]), ('mahakam', 'cap', 0, [(59, 51), (59, 55), (59.5, 59), (60, 63), (62, 66), (65, 68)]),
+ ('amell', 'bare', 1, [(-8, 31), (-4, 32.5), (0, 34), (5, 36), (9, 36.3)]), ('tochair', 'bare', 1, [(38, 13), (39, 9), (38, 6)]),
+ ('gorgon', 'cap', 0, [(37.3, -3.1)]), ('amell', 'bare', 0, [(29, -29), (30, -26)]),
+ ('amell', 'bare', 1, [(45, 35), (48, 33), (52, 30), (56, 27.5)]), ('amell', 'cap', 0, [(31, 37), (35, 37.5)]),
+ ('dragon', 'snow', 1, [(66, 35), (70, 36.5), (73, 38)]),
+ ('dragon', 'snow', 2, [(73, 35), (77, 33), (80, 30.5), (84, 28.5), (88, 27.8), (92, 27.8), (95, 28.5)]),
+ ('dragon', 'cap', 1, [(78, 36), (85, 36), (92, 36), (98, 35)]), ('blue', 'cap', 1, [(70, 42), (76, 42), (80, 42.5), (86, 43), (92, 43)]),
+ ('mahakam', 'cap', 0, [(85, 50), (88, 49.5), (92, 48), (96, 47)]), ('mahakam', 'cap', 0, [(95, 52), (100, 51.5)]),
+ ('blue', 'snow', 0, [(125, 64), (130, 67), (135, 69)]), ('fiery', 'cap', 0, [(158, 54), (160, 56), (161, 58)]),
+ ('fiery', 'cap', 0, [(137, 36), (138.5, 35.5), (140, 38), (142, 43)]), ('fiery', 'bare', 0, [(101, -1), (105, -6), (110, -7.5), (115, -8.3)]),
+ ('hill', 'summer', 1, [(145, -16), (147, -22), (150, -28), (149, -33), (147, -37)]), ('kestrel', 'bare', 0, [(138, -4), (143, -5.5), (146, -6.5)]),
+ ('tochair', 'bare', 0, [(36, 28), (39, 22), (42, 17), (44, 14)]), ('amell', 'bare', 0, [(6, 23), (18, 21)]),
+ ('hill', 'summer', 0, [(98, 47.5), (102, 47)]), ('hill', 'summer', 0, [(74, 16), (76, 11)])]
+rock = np.zeros((H, W), bool)
+peaks = []
+for look, snow, big, pts in RANGES:
+    P = [px(*p) for p in pts]
+    if len(P) == 1:
+        peaks.append((P[0][0], P[0][1], look, snow, big)); continue
+    for (x0, y0), (x1, y1) in zip(P, P[1:]):
+        L = np.hypot(x1 - x0, y1 - y0); n = max(1, int(L / 17))
+        for k in range(n):
+            t = (k + rs.uniform(0, .6)) / n
+            x = x0 + (x1 - x0) * t + rs.uniform(-6, 6); y = y0 + (y1 - y0) * t + rs.uniform(-5, 5)
+            peaks.append((x, y, look, snow, big))
+            if look not in ('hill',) and rs.uniform() < .55:
+                peaks.append((x + rs.uniform(-12, 12), y + rs.uniform(5, 11), look, snow, max(0, big - 1)))
+for x, y, *_ in peaks:
+    xi, yi = int(x), int(y)
+    rock[max(0, yi - 9):yi + 8, max(0, xi - 14):xi + 15] = True
+rock &= land
+
+GRASS = pal('#5b6941', '#53613b', '#626f46', '#4d5a37')
+FOREST = pal('#4a5434', '#434d30', '#55593a', '#4d5634')
+JUNGLE = pal('#3e5a2e', '#365229', '#44632f', '#3a552b')
+SAVANNA = pal('#8a8350', '#7e7a4a', '#948c56', '#857e4c')
+STEPPE = pal('#7a7a4c', '#71724a', '#828050', '#6c6c46')
+SAND = pal('#cdbb8c', '#c3b07f', '#d6c697', '#b9a676')
+TUNDRA = pal('#77746a', '#6c695f', '#817d72', '#6b7058')
+SNOW = pal('#e4e9ec', '#d4dbe0', '#c6ced4', '#dbe7ec')
+ROCKY = pal('#6a675f', '#5e5b54', '#77746a', '#625f57')
+DEEP = pal('#183a48', '#1b3f4e', '#1a3c4a'); MID = pal('#22505c', '#245460'); SHAL = pal('#2f6a72', '#33707a')
+
+idx = np.clip(((n3 * .6 + dither * .4) * 4).astype(int), 0, 3)
+img = np.zeros((H, W, 3), np.float32)
+def fill(mask, P):
+    k = idx[mask] % len(P); img[mask] = P[k]
+biome = np.full((H, W), 'grass', dtype=object)
+forestM = land & ((n2 > .52) | boreal) & ~tundra
+biome[forestM] = 'forest'
+biome[land & trop & ~(rain > 0)] = 'savanna'
+biome[land & (dry > 0)] = 'steppe'
+biome[land & (rain > 0)] = 'jungle'
+biome[land & (desert > 0)] = 'desert'
+biome[land & tundra] = 'tundra'
+biome[land & ice] = 'snow'
+biome[rock & ~ice] = 'rocky'
+for b, P in (('grass', GRASS), ('forest', FOREST), ('jungle', JUNGLE), ('savanna', SAVANNA), ('steppe', STEPPE),
+             ('desert', SAND), ('tundra', TUNDRA), ('snow', SNOW), ('rocky', ROCKY)):
+    fill(land & (biome == b), P)
+# dunes in the sand seas
+dm = land & (biome == 'desert') & (desert > .25)
+dune = np.sin(xs * .35 + ys * .12 + n1 * 12)
+img[dm & (dune > .8)] = hexc('#e2d4a6'); img[dm & (dune < -.85)] = hexc('#b09c6c')
+# snow dusting on tundra
+tm = land & (biome == 'tundra') & (dither > .78); img[tm] = SNOW[1]
+# light from the top left
+hill = fbm(60, 3)
+g = np.roll(np.roll(hill, 2, 0), 2, 1) - np.roll(np.roll(hill, -2, 0), -2, 1)
+img[land] *= (1 + np.clip(g[land] * 6, -.1, .1))[:, None]
+# water
+sea = ~land
+t = np.clip(seaD / 60, 0, 1)
+img[sea & (seaD > 26)] = DEEP[idx[sea & (seaD > 26)] % 3]
+m = sea & (seaD <= 26) & (seaD > 6); img[m] = MID[idx[m] % 2]
+m = sea & (seaD <= 6) & (seaD > 1.5); img[m] = SHAL[idx[m] % 2]
+m = sea & (seaD <= 1.5); img[m] = np.where((dither[m] < .5)[:, None], hexc('#4a8a8e'), hexc('#3f7f85'))
+# wave glints in open water
+wv = sea & (seaD > 10) & (rs.uniform(0, 1, (H, W)) < .006)
+for y, x in np.argwhere(wv):
+    img[y, x:x + 3][(sea[y, x:x + 3])] = hexc('#2f6a72')
+# graticule every 30 degrees, faint
+for lo in range(-150, 181, 30):
+    x = int(px(lo, 0)[0])
+    if 0 <= x < W: img[sea[:, x], x] *= 1.08
+for la in range(-30, 61, 30):
+    y = int(px(0, la)[1]); img[y, sea[y]] *= 1.08
+# beach or rocky shore
+coast = land & (seaD == 0) & (landD <= 1.5)
+warm = np.abs(lat) < 42
+img[coast & warm & (biome != 'snow')] = hexc('#cdbb8c')
+img[coast & ~warm & (biome != 'snow')] = hexc('#6c695f')
+
+base = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), 'RGB').convert('RGBA')
+meta = {'mountains': json.load(open(os.path.join(SHEETS, 'mountains.json'))), 'trees': json.load(open(os.path.join(SHEETS, 'trees.json')))}
+cache = {}
+def sprite(kind, sid):
+    if (kind, sid) not in cache:
+        cache[(kind, sid)] = (Image.open(os.path.join(SHEETS, f'{kind}-{sid}.png')), meta[kind][sid])
+    return cache[(kind, sid)]
+pieces = []
+for x, y, look, snow, big in peaks:
+    xi, yi = int(x), int(y)
+    if not (0 <= xi < W and 0 <= yi < H) or not land[yi, xi]: continue
+    if look == 'gorgon': sid = f'gorgon-{snow}'
+    elif look == 'hill': sid = f'hill-{min(2, big + rs.randint(0, 2))}-{"winter" if lat[yi, xi] > 58 else snow}'
+    else: sid = f'{look}-{min(3, big + rs.randint(0, 2))}-{snow}'
+    pieces.append((yi, xi, 'mountains', sid, rs.uniform() < .5))
+# trees by biome on jittered grids
+TREES = {'forest': (8, .6), 'jungle': (6, .85), 'savanna': (20, .35), 'tundra': (17, .18), 'grass': (14, .12)}
+for gy in range(0, H, 5):
+    for gx in range(0, W, 5):
+        x = gx + rs.randint(0, 5); y = gy + rs.randint(0, 5)
+        if x >= W or y >= H or not land[y, x] or landD[y, x] < 3 or rock[y, x]: continue
+        b = biome[y, x]
+        if b not in TREES: continue
+        sp, pr = TREES[b]
+        if (gx // 5) % max(1, sp // 5) or (gy // 5) % max(1, sp // 5) or rs.uniform() > pr: continue
+        if b == 'forest':
+            if boreal[y, x]: sid = f'pine-{rs.randint(0, 2)}-{"snow" if lat[y, x] > 60 else "green"}'
+            else: sid = ['broad-0-summer', 'broad-1-summer', 'birch-summer', 'old-summer', 'broad-0-autumn'][rs.randint(0, 5) if rs.uniform() < .9 else 4]
+        elif b == 'jungle': sid = ['broad-1-summer', 'broad-0-summer', 'willow-summer'][rs.randint(0, 3)]
+        elif b == 'savanna': sid = ['broad-0-summer', 'old-summer', 'dead-green'][0 if rs.uniform() < .6 else rs.randint(1, 3)]
+        elif b == 'tundra': sid = ['pine-0-snow', 'dead-snow'][rs.randint(0, 2)]
+        else: sid = ['broad-1-summer', 'pine-0-green'][rs.randint(0, 2)]
+        pieces.append((y, x, 'trees', sid, rs.uniform() < .5))
+pieces.sort()
+for y, x, kind, sid, flip in pieces:
+    im, md = sprite(kind, sid)
+    if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT); ox = md['w'] - md['ox']
+    else: ox = md['ox']
+    base.alpha_composite(im, (int(x - ox), int(y - md['oy']))) if 0 <= x - ox and x - ox + md['w'] <= W and 0 <= y - md['oy'] and y - md['oy'] + md['h'] <= H else None
+out = base.convert('RGB').quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE)
+out.save('art/earth.png', optimize=True)
+print('pieces', len(pieces), 'size', os.path.getsize('art/earth.png'))

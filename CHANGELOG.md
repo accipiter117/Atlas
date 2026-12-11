@@ -1,5 +1,15 @@
 # Changelog
 
+## Conquest: a world conquest game beside Atlas (Dec 2026)
+
+What you can try (accipiter117.github.io/Atlas/conquest/):
+- **A separate page, `conquest/`**, like the Sprite Forge: a turn-based world conquest game on a pixel-art Earth with 42 territories on six continents, sea lanes, and Alaska linked to Kamchatka across the map edge. It does not touch the Atlas engine, rules or saves.
+- **Four factions** from the Sprite Forge sci-fi armies (Iron Legion, People's Directorate, Pacific Imperial Compact, Commonwealth Federation), each a human or an easy, normal or hard computer commander.
+- **Soldiers on the map**: one per point of strength, a bigger one with a pennant for 5 and the biggest with a banner for 10. They shoot and fall when dice are rolled and run across the map when troops move.
+- **The map** is painted with Woodland's palette and the Root world map mountains and trees, over Natural Earth country shapes (public domain).
+- **Diplomacy** (pacts, alliances, joint wars, tribute, trades) and the laptop sidebar with hover details and keyboard shortcuts.
+- The service worker now leaves `conquest/` alone, as it does `forge/`.
+
 ## Forge scenery: clearer winter trees (Dec 2026)
 - Bare broadleaf trees in winter now have a proper crown of limbs and fine twigs with snow on the branches, so they read as trees rather than brown smudges. Part of the crown sits on the sway layer, so they still move in the wind.
 - Winter birch has dark limbs on its pale trunk, and the winter willow keeps swaying strands.
