@@ -350,6 +350,11 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the People's Directorate anti-armour specialist (Dec 2026)
+- The first of eighteen new Coalition units. A sturdy Directorate soldier in the forest green padded tunic under two steel chest plates, layered steel shoulder plates and steel forearm guards, a heavy olive support harness with a leather rest on the right shoulder, the steel helmet with a targeting monocular on a hinged arm, and two spare rounds standing in a frame on his back.
+- His weapon is a big, rugged guided launcher: a thick banded olive tube with a flared venturi, a protruding warhead, a boxy targeting unit, a pistol grip and a front grip, and a power module with a ready light.
+- Firing: the launcher comes up onto the shoulder, a small flash at the muzzle and a jet of flame and a cloud of smoke out of the back (effects at a new `back` anchor), a hard kick, and the warhead is gone. Reloading: he reaches over his shoulder for a spare round, seats it in the muzzle and slaps the module. Prone fire, crawl, rise, grenade, knife and order as for the other soldiers.
+
 ## Sprite Forge 3D: Napoleonic fixes: powder smoke, muskets at the shoulder, pistols, cavalry arms, the wrecked gun (Dec 2026)
 - A new effect, **`puffs:0` to `puffs:7`** (and `puffs*3` for a cannon): powder smoke as small white puffs that are thrown out of the muzzle, then drift back past the shooter and rise, thinning away, in place of an oval. A root-level `smoke` bone with no shapes holds where the shot was fired, so the smoke hangs in the air while the soldier returns to the port or the gun rolls back.
 - Muskets are fired from the shoulder: the body bladed to the right, the butt in the shoulder's pocket, the cheek on the stock, the right elbow up; kneeling and prone the same. Firing animations run to twelve frames so the smoke can drift away.

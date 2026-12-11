@@ -1,0 +1,321 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "directorate-antiarmour",
+  "name": "People's Directorate anti-armour specialist",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 166,
+        "h": 137
+      },
+      "origin": {
+        "x": 83,
+        "y": 111
+      }
+    },
+    "walk": {
+      "ms": 125,
+      "length": 8,
+      "loop": true,
+      "y": 1096,
+      "frame": {
+        "w": 166,
+        "h": 137
+      },
+      "origin": {
+        "x": 83,
+        "y": 111
+      }
+    },
+    "shoot": {
+      "ms": 90,
+      "length": 10,
+      "loop": false,
+      "y": 2192,
+      "frame": {
+        "w": 198,
+        "h": 144
+      },
+      "origin": {
+        "x": 99,
+        "y": 114
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 3344,
+      "frame": {
+        "w": 166,
+        "h": 137
+      },
+      "origin": {
+        "x": 83,
+        "y": 111
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 4440,
+      "frame": {
+        "w": 166,
+        "h": 128
+      },
+      "origin": {
+        "x": 83,
+        "y": 92
+      }
+    },
+    "run": {
+      "ms": 75,
+      "length": 8,
+      "loop": true,
+      "y": 5464,
+      "frame": {
+        "w": 166,
+        "h": 137
+      },
+      "origin": {
+        "x": 83,
+        "y": 111
+      }
+    },
+    "reload": {
+      "ms": 110,
+      "length": 12,
+      "loop": false,
+      "y": 6560,
+      "frame": {
+        "w": 166,
+        "h": 137
+      },
+      "origin": {
+        "x": 83,
+        "y": 111
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        10
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 7656,
+      "frame": {
+        "w": 207,
+        "h": 159
+      },
+      "origin": {
+        "x": 103,
+        "y": 99
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 8928,
+      "frame": {
+        "w": 207,
+        "h": 159
+      },
+      "origin": {
+        "x": 103,
+        "y": 99
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 10200,
+      "frame": {
+        "w": 207,
+        "h": 159
+      },
+      "origin": {
+        "x": 103,
+        "y": 99
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 11472,
+      "frame": {
+        "w": 207,
+        "h": 159
+      },
+      "origin": {
+        "x": 103,
+        "y": 99
+      },
+      "cols": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 12744,
+      "frame": {
+        "w": 166,
+        "h": 137
+      },
+      "origin": {
+        "x": 83,
+        "y": 111
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 13840,
+      "frame": {
+        "w": 166,
+        "h": 137
+      },
+      "origin": {
+        "x": 83,
+        "y": 111
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 14936,
+      "frame": {
+        "w": 166,
+        "h": 137
+      },
+      "origin": {
+        "x": 83,
+        "y": 111
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 2324,
+    "h": 16032
+  },
+  "image": "directorate-antiarmour.png"
+}
