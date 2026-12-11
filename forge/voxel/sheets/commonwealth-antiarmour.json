@@ -1,0 +1,330 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "commonwealth-antiarmour",
+  "name": "Commonwealth Federation anti-armour trooper",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 163,
+        "h": 132
+      },
+      "origin": {
+        "x": 81,
+        "y": 108
+      }
+    },
+    "walk": {
+      "ms": 115,
+      "length": 8,
+      "loop": true,
+      "y": 1056,
+      "frame": {
+        "w": 163,
+        "h": 132
+      },
+      "origin": {
+        "x": 81,
+        "y": 108
+      }
+    },
+    "shoot": {
+      "ms": 90,
+      "length": 9,
+      "loop": false,
+      "y": 2112,
+      "frame": {
+        "w": 194,
+        "h": 141
+      },
+      "origin": {
+        "x": 97,
+        "y": 112
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 3240,
+      "frame": {
+        "w": 163,
+        "h": 132
+      },
+      "origin": {
+        "x": 81,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 4296,
+      "frame": {
+        "w": 163,
+        "h": 125
+      },
+      "origin": {
+        "x": 81,
+        "y": 90
+      }
+    },
+    "run": {
+      "ms": 75,
+      "length": 8,
+      "loop": true,
+      "y": 5296,
+      "frame": {
+        "w": 163,
+        "h": 132
+      },
+      "origin": {
+        "x": 81,
+        "y": 108
+      }
+    },
+    "reload": {
+      "ms": 105,
+      "length": 11,
+      "loop": false,
+      "y": 6352,
+      "frame": {
+        "w": 163,
+        "h": 132
+      },
+      "origin": {
+        "x": 81,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        2,
+        1,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 7408,
+      "frame": {
+        "w": 203,
+        "h": 156
+      },
+      "origin": {
+        "x": 101,
+        "y": 97
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 8656,
+      "frame": {
+        "w": 203,
+        "h": 156
+      },
+      "origin": {
+        "x": 101,
+        "y": 97
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 9904,
+      "frame": {
+        "w": 203,
+        "h": 156
+      },
+      "origin": {
+        "x": 101,
+        "y": 97
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 7,
+      "loop": false,
+      "y": 11152,
+      "frame": {
+        "w": 203,
+        "h": 156
+      },
+      "origin": {
+        "x": 101,
+        "y": 97
+      },
+      "cols": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 12400,
+      "frame": {
+        "w": 163,
+        "h": 132
+      },
+      "origin": {
+        "x": 81,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 13456,
+      "frame": {
+        "w": 163,
+        "h": 132
+      },
+      "origin": {
+        "x": 81,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 14512,
+      "frame": {
+        "w": 163,
+        "h": 132
+      },
+      "origin": {
+        "x": 81,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 2282,
+    "h": 15568
+  },
+  "image": "commonwealth-antiarmour.png"
+}
