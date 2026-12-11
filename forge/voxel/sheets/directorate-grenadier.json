@@ -1,0 +1,342 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "directorate-grenadier",
+  "name": "People's Directorate grenadier",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 152,
+        "h": 130
+      },
+      "origin": {
+        "x": 76,
+        "y": 106
+      }
+    },
+    "walk": {
+      "ms": 115,
+      "length": 8,
+      "loop": true,
+      "y": 1040,
+      "frame": {
+        "w": 152,
+        "h": 130
+      },
+      "origin": {
+        "x": 76,
+        "y": 106
+      }
+    },
+    "shoot": {
+      "ms": 85,
+      "length": 15,
+      "loop": false,
+      "y": 2080,
+      "frame": {
+        "w": 152,
+        "h": 130
+      },
+      "origin": {
+        "x": 76,
+        "y": 106
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        5,
+        2,
+        1,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 3120,
+      "frame": {
+        "w": 152,
+        "h": 130
+      },
+      "origin": {
+        "x": 76,
+        "y": 106
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 4160,
+      "frame": {
+        "w": 152,
+        "h": 120
+      },
+      "origin": {
+        "x": 76,
+        "y": 88
+      }
+    },
+    "run": {
+      "ms": 75,
+      "length": 8,
+      "loop": true,
+      "y": 5120,
+      "frame": {
+        "w": 152,
+        "h": 130
+      },
+      "origin": {
+        "x": 76,
+        "y": 106
+      }
+    },
+    "reload": {
+      "ms": 105,
+      "length": 12,
+      "loop": false,
+      "y": 6160,
+      "frame": {
+        "w": 152,
+        "h": 130
+      },
+      "origin": {
+        "x": 76,
+        "y": 106
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        2,
+        2,
+        5,
+        6,
+        7,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 7200,
+      "frame": {
+        "w": 205,
+        "h": 158
+      },
+      "origin": {
+        "x": 102,
+        "y": 98
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 8464,
+      "frame": {
+        "w": 205,
+        "h": 158
+      },
+      "origin": {
+        "x": 102,
+        "y": 98
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 9728,
+      "frame": {
+        "w": 205,
+        "h": 158
+      },
+      "origin": {
+        "x": 102,
+        "y": 98
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 12,
+      "loop": false,
+      "y": 10992,
+      "frame": {
+        "w": 205,
+        "h": 158
+      },
+      "origin": {
+        "x": 102,
+        "y": 98
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 12256,
+      "frame": {
+        "w": 152,
+        "h": 130
+      },
+      "origin": {
+        "x": 76,
+        "y": 106
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 13296,
+      "frame": {
+        "w": 152,
+        "h": 130
+      },
+      "origin": {
+        "x": 76,
+        "y": 106
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 14336,
+      "frame": {
+        "w": 152,
+        "h": 130
+      },
+      "origin": {
+        "x": 76,
+        "y": 106
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 2128,
+    "h": 15376
+  },
+  "image": "directorate-grenadier.png"
+}

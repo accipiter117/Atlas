@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the People's Directorate grenadier (Dec 2026)
+- A compact Directorate assault soldier: the rounded steel helmet with round dark-glass goggles down over his eyes, a bandolier of five chunky grenade canisters (steel grey, red bands, steel caps) across his upper chest and four more on the belt, and a pack with a spare drum strapped across the top.
+- His weapon is a mass-produced automatic grenade launcher with a big drum magazine, a thick banded barrel and wide muzzle, a front grip and a compact sight. Firing: three heavy thumps a beat apart with a hard kick each; reloading: the drum knocked off and the spare taken from his pack. Grenade, knife and order as for the other soldiers.
+
 ## Sprite Forge 3D: the People's Directorate officer (Dec 2026)
 - A seasoned Directorate field commander, built on the Commonwealth officer's rig (hands behind the back, the pistol drawn from its holster to fire) and dressed his own way: a short double-breasted forest green command coat with steel buttons, structured shoulders with red-edged boards, red collar tabs, a steel gorget plate with a red star, a brown belt and cross strap and a map case.
 - A reinforced peaked cap with a broad flat crown, a red band and star, a steel-edged peak and a headset; a compact command radio on his back with two antennas and a small screen; a tactical display on his left forearm.
