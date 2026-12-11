@@ -1,0 +1,336 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "commonwealth-infantry",
+  "name": "Commonwealth Federation infantryman",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 149,
+        "h": 124
+      },
+      "origin": {
+        "x": 74,
+        "y": 102
+      }
+    },
+    "walk": {
+      "ms": 114,
+      "length": 8,
+      "loop": true,
+      "y": 992,
+      "frame": {
+        "w": 149,
+        "h": 124
+      },
+      "origin": {
+        "x": 74,
+        "y": 102
+      }
+    },
+    "shoot": {
+      "ms": 72,
+      "length": 13,
+      "loop": false,
+      "y": 1984,
+      "frame": {
+        "w": 149,
+        "h": 124
+      },
+      "origin": {
+        "x": 74,
+        "y": 102
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        4,
+        5,
+        2,
+        1,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 2976,
+      "frame": {
+        "w": 149,
+        "h": 124
+      },
+      "origin": {
+        "x": 74,
+        "y": 102
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 3968,
+      "frame": {
+        "w": 149,
+        "h": 118
+      },
+      "origin": {
+        "x": 74,
+        "y": 87
+      }
+    },
+    "run": {
+      "ms": 75,
+      "length": 8,
+      "loop": true,
+      "y": 4912,
+      "frame": {
+        "w": 149,
+        "h": 124
+      },
+      "origin": {
+        "x": 74,
+        "y": 102
+      }
+    },
+    "reload": {
+      "ms": 95,
+      "length": 11,
+      "loop": false,
+      "y": 5904,
+      "frame": {
+        "w": 149,
+        "h": 124
+      },
+      "origin": {
+        "x": 74,
+        "y": 102
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        2,
+        4,
+        1,
+        5,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 6896,
+      "frame": {
+        "w": 201,
+        "h": 155
+      },
+      "origin": {
+        "x": 100,
+        "y": 96
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 8136,
+      "frame": {
+        "w": 201,
+        "h": 155
+      },
+      "origin": {
+        "x": 100,
+        "y": 96
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 9376,
+      "frame": {
+        "w": 201,
+        "h": 155
+      },
+      "origin": {
+        "x": 100,
+        "y": 96
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 9,
+      "loop": false,
+      "y": 10616,
+      "frame": {
+        "w": 201,
+        "h": 155
+      },
+      "origin": {
+        "x": 100,
+        "y": 96
+      },
+      "cols": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 11856,
+      "frame": {
+        "w": 149,
+        "h": 124
+      },
+      "origin": {
+        "x": 74,
+        "y": 102
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 12848,
+      "frame": {
+        "w": 149,
+        "h": 124
+      },
+      "origin": {
+        "x": 74,
+        "y": 102
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 13840,
+      "frame": {
+        "w": 149,
+        "h": 124
+      },
+      "origin": {
+        "x": 74,
+        "y": 102
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 2086,
+    "h": 14832
+  },
+  "image": "commonwealth-infantry.png"
+}
