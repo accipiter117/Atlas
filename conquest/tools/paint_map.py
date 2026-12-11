@@ -190,16 +190,31 @@ pieces.sort()
 # other), so the game can sway the woods tile by tile in the wind. earth.png is ground plus resting trees.
 trees = [Image.new('RGBA', (W, H)) for _ in range(3)]
 volcanoes = []
+# The globe stands every mountain and tree up as its own piece, so it also needs the ground with nothing on
+# it (art/bare.png), a sheet of the pieces (art/pieces.png) and where each one stands (data/scenery.json).
+q0 = lambda im: im.quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE)
+q0(base.convert('RGB')).save('art/bare.png', optimize=True)
+frames, order = {}, []
+def frame_of(kind, sid, pose):
+    key = f'{kind[0]}:{sid}:{pose}'
+    if key not in frames:
+        path = os.path.join(SHEETS, f'mountains-{sid}.png' if kind == 'mountains' else f'treepose-{sid}-{pose}.png')
+        im = Image.open(path).convert('RGBA'); md = sprite(kind, sid)[1]
+        frames[key] = {'im': im, 'ox': md['ox'], 'oy': md['oy']}; order.append(key)
+    return order.index(key)
 def put(layer, im, x, y, ox, oy, md):
     X, Y = int(x - ox), int(y - oy)
     if 0 <= X and X + md['w'] <= W and 0 <= Y and Y + md['h'] <= H: layer.alpha_composite(im, (X, Y))
+PIECES = []
 for y, x, kind, sid, flip in pieces:
     im, md = sprite(kind, sid)
     ox = md['w'] - md['ox'] if flip else md['ox']
     if kind == 'mountains':
+        PIECES.append([int(x), int(y), frame_of(kind, sid, 0), 1 if flip else 0, -1])
         put(base, im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im, x, y, ox, md['oy'], md)
         if sid.startswith('fiery'): volcanoes.append([int(x), int(y - md['oy'] * .8)])
     else:
+        PIECES.append([int(x), int(y), frame_of(kind, sid, 0), 1 if flip else 0, frame_of(kind, sid, 1) * 1000 + frame_of(kind, sid, 2)])
         for p in range(3):
             pim = Image.open(os.path.join(SHEETS, f'treepose-{sid}-{p}.png'))
             put(trees[p], pim.transpose(Image.FLIP_LEFT_RIGHT) if flip else pim, x, y, ox, md['oy'], md)
@@ -207,5 +222,16 @@ q = lambda im: im.quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE
 q(base.convert('RGB')).save('art/ground.png', optimize=True)
 for p in range(3): trees[p].save(f'art/trees-{p}.png', optimize=True)
 full = base.copy(); full.alpha_composite(trees[0]); q(full.convert('RGB')).save('art/earth.png', optimize=True)
-json.dump({'volcanoes': volcanoes}, open('data/scenery.json', 'w'), separators=(',', ':'))
+# shelf-pack the piece frames into one sheet
+SW, cx, cy, rowh, meta = 1024, 0, 0, 0, []
+for key in order:
+    im = frames[key]['im']
+    if cx + im.width > SW: cx, cy, rowh = 0, cy + rowh + 1, 0
+    meta.append([cx, cy, im.width, im.height, frames[key]['ox'], frames[key]['oy']]); frames[key]['at'] = (cx, cy)
+    cx += im.width + 1; rowh = max(rowh, im.height)
+sheet = Image.new('RGBA', (SW, cy + rowh + 1))
+for key in order: sheet.paste(frames[key]['im'], frames[key]['at'])
+sheet.save('art/pieces.png', optimize=True)
+json.dump({'volcanoes': volcanoes, 'frames': meta, 'pieces': PIECES}, open('data/scenery.json', 'w'), separators=(',', ':'))
+print('piece frames', len(order), 'sheet', sheet.size, os.path.getsize('art/pieces.png'), 'scenery', os.path.getsize('data/scenery.json'))
 print('pieces', len(pieces), 'volcanoes', len(volcanoes), {f: os.path.getsize('art/' + f) for f in ['ground.png', 'earth.png', 'trees-0.png', 'trees-1.png', 'trees-2.png']})

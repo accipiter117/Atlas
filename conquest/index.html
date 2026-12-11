@@ -187,7 +187,7 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
 async function loadWorld(progress){
   const[e,u,sc]=await Promise.all([fetch('data/earth.json').then(r=>r.json()),fetch('data/units.json').then(r=>r.json()),fetch('data/scenery.json').then(r=>r.json()).catch(()=>({}))]);
   EARTH=e;UNITS=u;SCENERY=sc;
-  const names=['art/ground.png','art/trees-0.png','art/trees-1.png','art/trees-2.png','art/crow.png','art/gull.png','art/territories.png',...Object.keys(u.units).map(k=>`art/units/${k}.png`)];let done=0;
+  const names=['art/bare.png','art/pieces.png','art/ground.png','art/trees-0.png','art/trees-1.png','art/trees-2.png','art/crow.png','art/gull.png','art/territories.png',...Object.keys(u.units).map(k=>`art/units/${k}.png`)];let done=0;
   const imgs=await Promise.all(names.map(n=>loadImg(n).then(i=>{progress&&progress(++done,names.length);return i})));
   names.forEach((n,i)=>IMG[n]=imgs[i]);
   const c=document.createElement('canvas');c.width=W;c.height=H;const cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(IMG['art/territories.png'],0,0);
@@ -198,7 +198,7 @@ async function loadWorld(progress){
   for(let i=0,j=0;i<N;i++)if(tid[i]>=0){landList[j]=i;landT[j]=tid[i];landD[j]=dT[i];landC[j]=dC[i]<1.5?1:0;j++}
   ovl=document.createElement('canvas');ovl.width=W;ovl.height=H;octx=ovl.getContext('2d');ovImg=octx.createImageData(W,H);
   world={T:e.territories.map(t=>({...t,bx:t.ax,by:t.ay-22})),conts:e.continents,adj:e.adj,lanes:e.lanes,terr:tid};
-  liveInit(seaMask);
+  liveInit(seaMask);piecesInit();
   // the full and quarter size soldiers load in the background; until then the half size is used
   for(const k of Object.keys(u.units))for(const lv of['full','quarter']){const n=`art/units/${lv}/${k}.png`;loadImg(n).then(i=>IMG[n]=i).catch(()=>{})}
 }
@@ -293,7 +293,7 @@ function draw(){
 }
 // Everything that stands on the map (arrow, soldiers, runners, tracers, plates, floating numbers), in screen
 // pixels through a projection P(mapX,mapY) -> {x,y,v} (v below 0 is the far side of the globe) at k screen px per map px.
-function drawActors(P,k){
+function drawActors(P,k,globe){
   const now=performance.now(),vis=v=>v>.06,fade=v=>Math.min(1,(v-.06)*6);
   const ap=arrowPair();
   if(ap){const a=world.T[ap[0]],b=world.T[ap[1]];let bx=b.ax;if(Math.abs(bx-a.ax)>W/2)bx-=Math.sign(bx-a.ax)*W;const A=P(a.ax,a.ay),B=P(bx,b.ay);
@@ -311,16 +311,17 @@ function drawActors(P,k){
   for(let i=AN.runners.length-1;i>=0;i--){const r=AN.runners[i];if(now>r.t0+r.dur){AN.runners.splice(i,1);continue}const p=Math.max(0,(now-r.t0)/r.dur);let x=r.x0+(r.x1-r.x0)*p;x=((x%W)+W)%W;const q=P(x,r.y0+(r.y1-r.y0)*p);if(vis(q.v))list.push({q,k:1,r,p})}
   for(let i=AN.corpses.length-1;i>=0;i--){const c=AN.corpses[i];if(now>c.t0+2400){AN.corpses.splice(i,1);continue}const q=P(c.x,c.y);if(vis(q.v))list.push({q,k:2,c})}
   for(let i=AN.groups.length-1;i>=0;i--){const g=AN.groups[i];if(now>=g.end){AN.incoming[g.t]=Math.max(0,(AN.incoming[g.t]||0)-g.n);AN.pop[g.t]=now;AN.groups.splice(i,1)}}
+  if(globe)addPieces(list);
   list.sort((a,b)=>a.q.dk-b.q.dk||a.q.y-b.q.y);
-  for(const e of list){const{q}=e,zs=zsAt(q.kk);
+  for(const e of list){if(e.k===3){e.al=fade(e.q.v);continue}const{q}=e,zs=zsAt(q.kk);
     if(e.k===0){const{s,act,face,pop}=e,sc=zs*TSC[s.tier]*pop;let anim='idle',fi;
       if(act&&act.a==='shoot'){const A=UNITS.units[s.u].anims.shoot,el=now-act.t0-s.i*55;if(el<A.seq.length*A.ms){anim='shoot';fi=Math.max(0,Math.floor(el/A.ms))}}
       if(anim==='idle'){const A=UNITS.units[s.u].anims.idle;fi=Math.floor((now+s.ph)/A.ms)%A.seq.length}e.anim=anim;e.fi=fi;e.sc=sc;e.u=s.u;e.dir=face}
     else if(e.k===1){const{r}=e,A=UNITS.units[r.u].anims.run;e.anim='run';e.fi=Math.floor((now-r.t0)/A.ms)%A.seq.length;e.sc=zs*TSC[r.tier];e.u=r.u;e.dir=r.dir}
     else{const{c}=e,A=UNITS.units[c.u].anims.death,el=now-c.t0;e.u=c.u;e.dir=c.dir;e.sc=zs;e.anim=el<0?'idle':'death';e.fi=el<0?0:Math.min(A.seq.length-1,Math.floor(el/A.ms));e.al=el>1500?Math.max(0,1-(el-1500)/900):1}
     e.al=(e.al??1)*fade(q.v)}
-  for(const e of list)if(e.anim!=='death'||e.fi<4)drawShadow(e.u,e.anim,e.dir,e.fi,e.q,e.sc,e.al*(e.k===2?.6:1));
-  for(const e of list){const{q}=e,sc=e.sc,al=e.al;ctx.save();ctx.translate(q.x,q.y);if(Math.abs(q.a)>.03)ctx.rotate(q.a);
+  for(const e of list)if(e.k!==3&&(e.anim!=='death'||e.fi<4))drawShadow(e.u,e.anim,e.dir,e.fi,e.q,e.sc,e.al*(e.k===2?.6:1));
+  for(const e of list){if(e.k===3){drawPiece(e,e.al);continue}const{q}=e,sc=e.sc,al=e.al;ctx.save();ctx.translate(q.x,q.y);if(Math.abs(q.a)>.03)ctx.rotate(q.a);
     if(e.k!==2){const col=COLORS[G.players[e.k===0?e.o:e.r.o].c];ctx.fillStyle=col;ctx.globalAlpha=.5*al;ctx.beginPath();ctx.ellipse(0,0,7*sc,2.6*sc,0,0,7);ctx.fill();
       drawUnit(e.u,e.anim,e.dir,e.fi,0,0,sc,al);ctx.globalAlpha=al;drawFlag(0,0,sc,e.k===0?e.s.tier:e.r.tier,col)}
     else drawUnit(e.u,e.anim,e.dir,e.fi,0,0,sc,al);
@@ -410,6 +411,23 @@ function drawLiveHigh(P,k,now){const L=LIVE;if(!L.on||!L.comp)return;const t=now
     ctx.globalAlpha=ca*vf;ctx.drawImage(c.spr,q.x-c.w*s/2,q.y-c.h*s/2,c.w*s,c.h*s)}
   ctx.globalAlpha=1}
 
+/* ---------- standing mountains and trees for the globe ---------- */
+// On the globe the ground is painted bare and every mountain and tree from the painter stands up as its own
+// piece: sized by distance, leaning out near the edge, swaying with the wind and sorted in with the soldiers.
+const PC={n:0};
+function piecesInit(){const ps=SCENERY.pieces||[],n=ps.length;PC.n=n;PC.fr=SCENERY.frames||[];PC.x=new Float32Array(n);PC.y=new Float32Array(n);PC.lon=new Float32Array(n);PC.cl=new Float32Array(n);PC.sl=new Float32Array(n);
+  PC.f0=new Uint16Array(n);PC.alt=new Int32Array(n);PC.flip=new Uint8Array(n);PC.tile=new Int16Array(n);
+  ps.forEach(([x,y,f0,flip,alt],i)=>{const[lo,la]=mapToLL(x,y);PC.x[i]=x;PC.y[i]=y;PC.lon[i]=lo*D2R;PC.cl[i]=Math.cos(la*D2R);PC.sl[i]=Math.sin(la*D2R);PC.f0[i]=f0;PC.alt[i]=alt;PC.flip[i]=flip;PC.tile[i]=Math.floor(y/LIVE.T)*LIVE.TX+Math.floor(x/LIVE.T)})}
+function addPieces(list){
+  const v=glbView(),d=glbD(),f=GLB.R*Math.sqrt(d*d-1),sr=f/Math.sqrt(d*d-1),p0=GLB.phi*D2R,sp=Math.sin(p0),cp=Math.cos(p0),lam=GLB.lam*D2R,thr=1/d+.015,kf=(EARTH.lat0-EARTH.lat1)/H*D2R;
+  for(let i=0;i<PC.n;i++){const l=PC.lon[i]-lam,cl=Math.cos(l),c=PC.cl[i],sn=PC.sl[i],Z=sp*sn+cp*c*cl;if(Z<thr)continue;
+    const X=c*Math.sin(l),Y=cp*sn-sp*c*cl,s=f/(d-Z),x=v.cx+X*s,y=v.cy-Y*s;if(x<-90||x>v.w+90||y<-20||y>v.h+110)continue;
+    const r=X*s/sr,lean=Math.max(-1,Math.min(1,r))*.3*Math.max(0,Math.abs(r)-.35)/.65;
+    list.push({k:3,i,q:{x,y,v:(Z-1/d)/(1-1/d),a:lean,kk:s*kf,dk:Z}})}}
+function drawPiece(e,al){const i=e.i,q=e.q,pose=LIVE.on&&PC.alt[i]>=0?LIVE.poses[PC.tile[i]]:0,fi=pose===0?PC.f0[i]:pose===1?Math.floor(PC.alt[i]/1000):PC.alt[i]%1000,F=PC.fr[fi];
+  const sharp=q.kk*dpr>=1,s=sharp?Math.max(1,Math.round(q.kk*dpr))/dpr:q.kk;ctx.save();ctx.translate(Math.round(q.x*dpr)/dpr,Math.round(q.y*dpr)/dpr);if(Math.abs(q.a)>.03)ctx.rotate(q.a);if(PC.flip[i])ctx.scale(-1,1);
+  ctx.imageSmoothingEnabled=!sharp;ctx.globalAlpha=al;ctx.drawImage(IMG['art/pieces.png'],F[0],F[1],F[2],F[3],-F[4]*s,-F[5]*s,F[2]*s,F[3]*s);ctx.restore();ctx.imageSmoothingEnabled=false}
+
 /* ---------- 3D globe view (WebGL, no libraries) ---------- */
 const GLB={on:false,lam:15,phi:22,R:300,goal:null,keys:new Set(),gl:null,tex:null,prog:null,comp:null,texDirty:true,loc:null};
 try{GLB.on=localStorage.getItem('conquest-globe')==='on'}catch(e){}
@@ -456,12 +474,12 @@ void main(){vec2 q=(gl_FragCoord.xy-ctr)/foc;vec3 dir=normalize(vec3(q,-1.));flo
   GLB.gl=gl;GLB.texDirty=true;return true;
 }
 function drawGlobe(){
-  if(baseDirty){paintOverlay();composeAll();baseDirty=false}if(GLB.texDirty){LIVE.full=true;GLB.texDirty=false}liveUpload(GLB.gl);
+  if(baseDirty){paintOverlay();composeAll();baseDirty=false;GLB.texDirty=true}if(GLB.texDirty){glbTexture();GLB.texDirty=false}
   const gl=GLB.gl,c=$('#globe'),v=glbView();if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
   gl.viewport(0,0,c.width,c.height);const L=GLB.loc;gl.uniform2f(L.ctr,v.cx*dpr,c.height-v.cy*dpr);gl.uniform1f(L.R,GLB.R*dpr);
   {const d=glbD();gl.uniform1f(L.dist,d);gl.uniform1f(L.foc,GLB.R*Math.sqrt(d*d-1)*dpr)}gl.uniform1f(L.lam,GLB.lam*D2R);gl.uniform1f(L.phi,GLB.phi*D2R);gl.uniform3f(L.lim,EARTH.lon0,EARTH.lat0,EARTH.lat1);gl.uniform1i(L.tex,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(dpr,0,0,dpr,0,0);
-  drawActors(gproj,GLB.R*2*Math.PI/W);
+  drawActors(gproj,GLB.R*2*Math.PI/W,true);
 }
 const wrapDeg=a=>((a+540)%360)-180;
 function glbClamp(){const h=glbHomeR();GLB.R=capR(Math.max(h*.6,GLB.R));GLB.phi=Math.max(-78,Math.min(84,GLB.phi));GLB.lam=wrapDeg(GLB.lam)}
@@ -474,6 +492,10 @@ function glbKeys(dt){if(!GLB.keys.size)return;const rate=75/Math.pow(GLB.R/glbHo
   if(GLB.keys.has('ArrowLeft'))GLB.lam-=rate;if(GLB.keys.has('ArrowRight'))GLB.lam+=rate;if(GLB.keys.has('ArrowUp'))GLB.phi+=rate;if(GLB.keys.has('ArrowDown'))GLB.phi-=rate;glbClamp()}
 function flatKeys(dt){if(!GLB.keys.size)return;const sp=600*dt;CAMF.goal=null;
   if(GLB.keys.has('ArrowLeft'))cam.x+=sp;if(GLB.keys.has('ArrowRight'))cam.x-=sp;if(GLB.keys.has('ArrowUp'))cam.y+=sp;if(GLB.keys.has('ArrowDown'))cam.y-=sp;clampCam()}
+function glbTexture(){const c=GLB.comp||(GLB.comp=document.createElement('canvas'));c.width=W;c.height=H;const g=c.getContext('2d');
+  g.drawImage(IMG['art/bare.png'],0,0);g.drawImage(ovl,0,0);g.lineWidth=2.4;g.setLineDash([7,6]);g.strokeStyle='rgba(236,226,196,.8)';g.lineCap='round';
+  for(const q of world.lanes){const[a,b]=q.p;g.beginPath();if(q.wrap){const y=(a[1]+b[1])/2;g.moveTo(a[0],a[1]);g.lineTo(0,y);g.moveTo(b[0],b[1]);g.lineTo(W,y)}else{g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1])}g.stroke()}
+  const gl=GLB.gl;gl.bindTexture(gl.TEXTURE_2D,GLB.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c)}
 function setGlobe(on){
   if(on&&!glbInit()){toast('This browser cannot draw the 3D globe');on=false}
   GLB.on=on;try{localStorage.setItem('conquest-globe',on?'on':'off')}catch(e){}

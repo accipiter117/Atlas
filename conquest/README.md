@@ -17,6 +17,7 @@ Play it: https://accipiter117.github.io/Atlas/conquest/
 
 - `index.html`: the whole game (HTML, CSS and script in one page).
 - `art/ground.png`: the painted map without its trees. `art/trees-0.png`, `trees-1.png`, `trees-2.png`: the trees at rest, leaning one way and leaning the other, so the woods can sway in the wind tile by tile. `art/earth.png`: ground plus resting trees, for the setup screen. `art/territories.png`: which territory each map pixel belongs to (0 is sea, 255 is land outside the game). `data/scenery.json`: where the volcanoes smoke.
+- `art/bare.png`: the ground with no mountains or trees, and `art/pieces.png`: a sheet of every mountain and tree frame. On the globe each mountain and tree stands up as its own piece; `data/scenery.json` lists where each one stands.
 - `art/crow.png`, `art/gull.png`: birds for the living map.
 - `art/units/full/*.png`, `art/units/*.png` (half) and `art/units/quarter/*.png` with `data/units.json`: each unit's idle, run, shoot and death animations in 8 facings at three sizes. The game draws soldiers at a whole-number scale of whichever size fits the zoom, so the pixels stay sharp. The full and quarter sizes load in the background after the game starts.
 - `data/earth.json`: territories, continents, borders, sea lanes and the spots where soldiers stand.
