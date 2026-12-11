@@ -79,12 +79,12 @@ for look, snow, big, pts in RANGES:
     if len(P) == 1:
         peaks.append((P[0][0], P[0][1], look, snow, big)); continue
     for (x0, y0), (x1, y1) in zip(P, P[1:]):
-        L = np.hypot(x1 - x0, y1 - y0); n = max(1, int(L / 17))
+        L = np.hypot(x1 - x0, y1 - y0); n = max(1, int(L / 22))
         for k in range(n):
             t = (k + rs.uniform(0, .6)) / n
             x = x0 + (x1 - x0) * t + rs.uniform(-6, 6); y = y0 + (y1 - y0) * t + rs.uniform(-5, 5)
             peaks.append((x, y, look, snow, big))
-            if look not in ('hill',) and rs.uniform() < .55:
+            if look not in ('hill',) and rs.uniform() < .3:
                 peaks.append((x + rs.uniform(-12, 12), y + rs.uniform(5, 11), look, snow, max(0, big - 1)))
 for x, y, *_ in peaks:
     xi, yi = int(x), int(y)
@@ -168,7 +168,7 @@ for x, y, look, snow, big in peaks:
     else: sid = f'{look}-{min(3, big + rs.randint(0, 2))}-{snow}'
     pieces.append((yi, xi, 'mountains', sid, rs.uniform() < .5))
 # trees by biome on jittered grids
-TREES = {'forest': (8, .6), 'jungle': (6, .85), 'savanna': (20, .35), 'tundra': (17, .18), 'grass': (14, .12)}
+TREES = {'forest': (5, .3), 'jungle': (5, .27), 'savanna': (20, .25), 'tundra': (15, .12), 'grass': (14, .07)}  # Dec 2026: thinned so the map shows through
 for gy in range(0, H, 5):
     for gx in range(0, W, 5):
         x = gx + rs.randint(0, 5); y = gy + rs.randint(0, 5)
@@ -177,6 +177,7 @@ for gy in range(0, H, 5):
         if b not in TREES: continue
         sp, pr = TREES[b]
         if (gx // 5) % max(1, sp // 5) or (gy // 5) % max(1, sp // 5) or rs.uniform() > pr: continue
+        if b in ('forest', 'jungle') and n2[y, x] < .42: continue  # clearings between woods
         if b == 'forest':
             if boreal[y, x]: sid = f'pine-{rs.randint(0, 2)}-{"snow" if lat[y, x] > 60 else "green"}'
             else: sid = ['broad-0-summer', 'broad-1-summer', 'birch-summer', 'old-summer', 'broad-0-autumn'][rs.randint(0, 5) if rs.uniform() < .9 else 4]

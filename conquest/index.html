@@ -320,8 +320,9 @@ function drawActors(P,k,globe){
     else if(e.k===1){const{r}=e,A=UNITS.units[r.u].anims.run;e.anim='run';e.fi=Math.floor((now-r.t0)/A.ms)%A.seq.length;e.sc=zs*TSC[r.tier];e.u=r.u;e.dir=r.dir}
     else{const{c}=e,A=UNITS.units[c.u].anims.death,el=now-c.t0;e.u=c.u;e.dir=c.dir;e.sc=zs;e.anim=el<0?'idle':'death';e.fi=el<0?0:Math.min(A.seq.length-1,Math.floor(el/A.ms));e.al=el>1500?Math.max(0,1-(el-1500)/900):1}
     e.al=(e.al??1)*fade(q.v)}
+  for(const e of list)if(e.k===3)drawPiece(e,e.al);
   for(const e of list)if(e.k!==3&&(e.anim!=='death'||e.fi<4))drawShadow(e.u,e.anim,e.dir,e.fi,e.q,e.sc,e.al*(e.k===2?.6:1));
-  for(const e of list){if(e.k===3){drawPiece(e,e.al);continue}const{q}=e,sc=e.sc,al=e.al;ctx.save();ctx.translate(q.x,q.y);if(Math.abs(q.a)>.03)ctx.rotate(q.a);
+  for(const e of list){if(e.k===3)continue;const{q}=e,sc=e.sc,al=e.al;ctx.save();ctx.translate(q.x,q.y);if(Math.abs(q.a)>.03)ctx.rotate(q.a);
     if(e.k!==2){const col=COLORS[G.players[e.k===0?e.o:e.r.o].c];ctx.fillStyle=col;ctx.globalAlpha=.5*al;ctx.beginPath();ctx.ellipse(0,0,7*sc,2.6*sc,0,0,7);ctx.fill();
       drawUnit(e.u,e.anim,e.dir,e.fi,0,0,sc,al);ctx.globalAlpha=al;drawFlag(0,0,sc,e.k===0?e.s.tier:e.r.tier,col)}
     else drawUnit(e.u,e.anim,e.dir,e.fi,0,0,sc,al);
