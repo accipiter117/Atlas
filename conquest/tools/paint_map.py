@@ -86,9 +86,21 @@ for look, snow, big, pts in RANGES:
             peaks.append((x, y, look, snow, big))
             if look not in ('hill',) and rs.uniform() < .3:
                 peaks.append((x + rs.uniform(-12, 12), y + rs.uniform(5, 11), look, snow, max(0, big - 1)))
+# keep only peaks whose whole base stands on land (volcanoes on narrow islands are let off a little)
+BASEW = {'dragon': 42, 'blue': 39, 'kestrel': 48, 'mahakam': 48, 'amell': 45, 'tochair': 48, 'fiery': 45, 'skellige': 47, 'hill': 31, 'gorgon': 60}
+def standable(x, y, look):
+    xi, yi = int(x), int(y)
+    if not (0 <= xi < W and 0 <= yi < H) or not land[yi, xi]: return False
+    half = BASEW[look] * .85 * (.22 if look == 'fiery' else .42)
+    if landD[yi, xi] < (2.5 if look == 'fiery' else max(4, half * .55)): return False
+    return all(land[yi, int(min(W - 1, max(0, xi + dx)))] for dx in (-half, half))
+peaks = [pk for pk in peaks if standable(pk[0], pk[1], pk[2])]
+rn = (n1 - .5) * 10
 for x, y, *_ in peaks:
     xi, yi = int(x), int(y)
-    rock[max(0, yi - 9):yi + 8, max(0, xi - 14):xi + 15] = True
+    y0, y1, x0, x1 = max(0, yi - 10), min(H, yi + 9), max(0, xi - 16), min(W, xi + 17)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    rock[y0:y1, x0:x1] |= ((xx - xi) / 15.) ** 2 + ((yy - yi) / 8.5) ** 2 + rn[y0:y1, x0:x1] * .08 < 1
 rock &= land
 
 GRASS = pal('#5b6941', '#53613b', '#626f46', '#4d5a37')
@@ -131,11 +143,19 @@ g = np.roll(np.roll(hill, 2, 0), 2, 1) - np.roll(np.roll(hill, -2, 0), -2, 1)
 img[land] *= (1 + np.clip(g[land] * 6, -.1, .1))[:, None]
 # water
 sea = ~land
-t = np.clip(seaD / 60, 0, 1)
-img[sea & (seaD > 26)] = DEEP[idx[sea & (seaD > 26)] % 3]
-m = sea & (seaD <= 26) & (seaD > 6); img[m] = MID[idx[m] % 2]
-m = sea & (seaD <= 6) & (seaD > 1.5); img[m] = SHAL[idx[m] % 2]
-m = sea & (seaD <= 1.5); img[m] = np.where((dither[m] < .5)[:, None], hexc('#4a8a8e'), hexc('#3f7f85'))
+# The shelf (mid water) follows the coasts of real landmasses with a ragged, noisy edge; specks and tiny
+# islands only get a tight, broken ring of shallows, so the open ocean has no perfect circles.
+lab, nlab = ndimage.label(land)
+area = ndimage.sum(np.ones_like(lab), lab, range(1, nlab + 1))
+bigland = np.isin(lab, 1 + np.nonzero(area >= 400)[0])
+seaB = ndimage.distance_transform_edt(~bigland)
+wob = (n1 - .5) * 16 + (n3 - .5) * 8 + (dither - .5) * 2.5
+dmid = seaB + wob
+dsh = np.minimum(seaB + wob * .45, seaD * 1.9 + (n3 - .5) * 4 + (dither - .5) * 2)
+img[sea] = DEEP[idx[sea] % 3]
+m = sea & (dmid <= 24); img[m] = MID[idx[m] % 2]
+m = sea & (dsh <= 6.5); img[m] = SHAL[idx[m] % 2]
+m = sea & (seaD <= 1.5) & (dsh <= 6); img[m] = np.where((dither[m] < .5)[:, None], hexc('#4a8a8e'), hexc('#3f7f85'))
 # wave glints in open water
 wv = sea & (seaD > 10) & (rs.uniform(0, 1, (H, W)) < .006)
 for y, x in np.argwhere(wv):
@@ -155,15 +175,29 @@ img[coast & ~warm & (biome != 'snow')] = hexc('#6c695f')
 base = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), 'RGB').convert('RGBA')
 meta = {'mountains': json.load(open(os.path.join(SHEETS, 'mountains.json'))), 'trees': json.load(open(os.path.join(SHEETS, 'trees.json')))}
 cache = {}
+SCALE = .85  # Dec 2026: scenery 15 percent smaller than Woodland's pieces
+def shrink(im):
+    im = im.convert('RGBA'); a = np.array(im)
+    w, h = max(1, round(im.width * SCALE)), max(1, round(im.height * SCALE))
+    pal = np.unique(a.reshape(-1, 4), axis=0).astype(np.float32)
+    b = np.array(im.resize((w, h), Image.BOX)).reshape(-1, 4).astype(np.float32)
+    d = ((b[:, None, :] - pal[None, :, :]) ** 2 * np.array([1, 1, 1, 3])).sum(-1)
+    return Image.fromarray(pal[np.argmin(d, 1)].reshape(h, w, 4).astype(np.uint8), 'RGBA')
 def sprite(kind, sid):
     if (kind, sid) not in cache:
-        cache[(kind, sid)] = (Image.open(os.path.join(SHEETS, f'{kind}-{sid}.png')), meta[kind][sid])
+        md = meta[kind][sid]
+        cache[(kind, sid)] = (shrink(Image.open(os.path.join(SHEETS, f'{kind}-{sid}.png'))), {'w': round(md['w'] * SCALE), 'h': round(md['h'] * SCALE), 'ox': md['ox'] * SCALE, 'oy': md['oy'] * SCALE})
     return cache[(kind, sid)]
+_pose = {}
+def treepose(sid, p):
+    if (sid, p) not in _pose: _pose[(sid, p)] = shrink(Image.open(os.path.join(SHEETS, f'treepose-{sid}-{p}.png')))
+    return _pose[(sid, p)]
 pieces = []
 for x, y, look, snow, big in peaks:
     xi, yi = int(x), int(y)
     if not (0 <= xi < W and 0 <= yi < H) or not land[yi, xi]: continue
     if look == 'gorgon': sid = f'gorgon-{snow}'
+    elif look == 'fiery': sid = f'fiery-0-{snow}'
     elif look == 'hill': sid = f'hill-{min(2, big + rs.randint(0, 2))}-{"winter" if lat[yi, xi] > 58 else snow}'
     else: sid = f'{look}-{min(3, big + rs.randint(0, 2))}-{snow}'
     pieces.append((yi, xi, 'mountains', sid, rs.uniform() < .5))
@@ -172,7 +206,7 @@ TREES = {'forest': (5, .3), 'jungle': (5, .27), 'savanna': (20, .25), 'tundra': 
 for gy in range(0, H, 5):
     for gx in range(0, W, 5):
         x = gx + rs.randint(0, 5); y = gy + rs.randint(0, 5)
-        if x >= W or y >= H or not land[y, x] or landD[y, x] < 3 or rock[y, x]: continue
+        if x >= W or y >= H or not land[y, x] or landD[y, x] < 6 or rock[y, x]: continue
         b = biome[y, x]
         if b not in TREES: continue
         sp, pr = TREES[b]
@@ -200,7 +234,7 @@ def frame_of(kind, sid, pose):
     key = f'{kind[0]}:{sid}:{pose}'
     if key not in frames:
         path = os.path.join(SHEETS, f'mountains-{sid}.png' if kind == 'mountains' else f'treepose-{sid}-{pose}.png')
-        im = Image.open(path).convert('RGBA'); md = sprite(kind, sid)[1]
+        im = sprite(kind, sid)[0] if kind == 'mountains' else treepose(sid, pose); md = sprite(kind, sid)[1]
         frames[key] = {'im': im, 'ox': md['ox'], 'oy': md['oy']}; order.append(key)
     return order.index(key)
 def put(layer, im, x, y, ox, oy, md):
@@ -217,7 +251,7 @@ for y, x, kind, sid, flip in pieces:
     else:
         PIECES.append([int(x), int(y), frame_of(kind, sid, 0), 1 if flip else 0, frame_of(kind, sid, 1) * 1000 + frame_of(kind, sid, 2)])
         for p in range(3):
-            pim = Image.open(os.path.join(SHEETS, f'treepose-{sid}-{p}.png'))
+            pim = treepose(sid, p)
             put(trees[p], pim.transpose(Image.FLIP_LEFT_RIGHT) if flip else pim, x, y, ox, md['oy'], md)
 q = lambda im: im.quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE)
 q(base.convert('RGB')).save('art/ground.png', optimize=True)

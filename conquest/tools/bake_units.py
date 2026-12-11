@@ -4,6 +4,7 @@
 # art/units/full/<unit>.png (original size), art/units/<unit>.png (half) and art/units/quarter/<unit>.png.
 # Index: data/units.json. Run: python3 tools/bake_units.py <scifi folder>
 import json, os, sys, glob
+import numpy as np
 from PIL import Image
 
 SRC = sys.argv[1]
@@ -14,7 +15,18 @@ FACTIONS = [
  ('commonwealth', 'Commonwealth Federation', 'commonwealth-federation', ['commonwealth-officer', 'commonwealth-special-ops'])]
 ANIMS = ['idle', 'run', 'shoot', 'death']
 
+def snap(img, pal):
+    # Shrinking blends neighbouring pixels into new in-between colours, which reads as blur. Snap every
+    # pixel back onto the sheet's own small palette (and its few alpha levels) so the small sizes stay crisp.
+    a = np.array(img).reshape(-1, 4).astype(np.float32); out = np.empty_like(a)
+    w = np.array([1, 1, 1, 2.5], np.float32)
+    for i in range(0, len(a), 200000):
+        d = (((a[i:i + 200000, None, :] - pal[None, :, :]) ** 2) * w).sum(-1)
+        out[i:i + 200000] = pal[np.argmin(d, 1)]
+    return Image.fromarray(out.reshape(img.height, img.width, 4).astype(np.uint8), 'RGBA')
+
 def bake(im, sheet, K, path):
+        pal = PAL
         blocks, meta, y = [], {}, 0
         for a in ANIMS:
             A = sheet['anims'][a]; fw, fh = A['frame']['w'], A['frame']['h']
@@ -24,13 +36,9 @@ def bake(im, sheet, K, path):
             for d in range(8):
                 for c in range(ncol):
                     fr = im.crop((c * fw, A['y'] + d * fh, c * fw + fw, A['y'] + d * fh + fh))
-                    if K > 1:
-                        fr = fr.resize((nw, nh), Image.BOX)
-                        px = fr.load()
-                        for yy in range(nh):
-                            for xx in range(nw):
-                                if px[xx, yy][3] < 48: px[xx, yy] = (0, 0, 0, 0)
+                    if K > 1: fr = fr.resize((nw, nh), Image.BOX)
                     blk.paste(fr, (c * nw, d * nh))
+            if K > 1: blk = snap(blk, pal)
             blocks.append(blk)
             meta[a] = {'y': y, 'w': nw, 'h': nh, 'ox': A['origin']['x'] / K, 'oy': A['origin']['y'] / K, 'n': ncol, 'seq': seq, 'ms': A['ms'], 'loop': A['loop']}
             y += nh * 8
@@ -50,6 +58,9 @@ for fid, fname, folder, units in FACTIONS:
         sheet = json.load(open(os.path.join(SRC, folder, u + '.sheet.json')))
         im = Image.open(os.path.join(SRC, folder, u + '.png')).convert('RGBA')
         out['directions'] = sheet['directions']
+        global PAL
+        packed = np.unique(np.array(im).view(np.uint32).reshape(-1))
+        PAL = packed.view(np.uint8).reshape(-1, 4).astype(np.float32)
         out['units'][u] = {'faction': fid, 'name': sheet.get('name', u), 'lv': {}}
         for K, outdir in LEVELS.items():
             meta = bake(im, sheet, K, f'{outdir}/{u}.png')
