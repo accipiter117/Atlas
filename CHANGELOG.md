@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the People's Directorate officer (Dec 2026)
+- A seasoned Directorate field commander, built on the Commonwealth officer's rig (hands behind the back, the pistol drawn from its holster to fire) and dressed his own way: a short double-breasted forest green command coat with steel buttons, structured shoulders with red-edged boards, red collar tabs, a steel gorget plate with a red star, a brown belt and cross strap and a map case.
+- A reinforced peaked cap with a broad flat crown, a red band and star, a steel-edged peak and a headset; a compact command radio on his back with two antennas and a small screen; a tactical display on his left forearm.
+
 ## Sprite Forge 3D: the People's Directorate combat engineer (Dec 2026)
 - A rugged Directorate pioneer: the forest green padded uniform with brown leather reinforcing the sleeves, the steel helmet with a dark welding shield hinged up over the brow, two olive demolition charges with red tape on the belt, and a big industrial tool pack with bolted steel compartment doors, a cable reel, a diagnostic box with a pale green screen and a heavy wrench. A powered cutter rides on top of the pack.
 - He carries the Directorate rifle and shares the infantryman's drill (fire, reload, prone, crawl, rise, prone fire, grenade, knife, order), plus a new **repair** animation: the rifle slung, he takes the cutter off his pack, braces and cuts with sparks flying off the disc, then stows it. The sparks use a model-level `tool` anchor on the cutter.

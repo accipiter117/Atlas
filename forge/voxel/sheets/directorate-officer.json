@@ -1,0 +1,339 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "directorate-officer",
+  "name": "People's Directorate officer",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 88,
+        "h": 94
+      },
+      "origin": {
+        "x": 44,
+        "y": 81
+      }
+    },
+    "walk": {
+      "ms": 125,
+      "length": 8,
+      "loop": true,
+      "y": 752,
+      "frame": {
+        "w": 88,
+        "h": 94
+      },
+      "origin": {
+        "x": 44,
+        "y": 81
+      }
+    },
+    "shoot": {
+      "ms": 75,
+      "length": 14,
+      "loop": false,
+      "y": 1504,
+      "frame": {
+        "w": 88,
+        "h": 94
+      },
+      "origin": {
+        "x": 44,
+        "y": 81
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        4,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 2256,
+      "frame": {
+        "w": 88,
+        "h": 94
+      },
+      "origin": {
+        "x": 44,
+        "y": 81
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 3008,
+      "frame": {
+        "w": 119,
+        "h": 110
+      },
+      "origin": {
+        "x": 59,
+        "y": 81
+      }
+    },
+    "run": {
+      "ms": 75,
+      "length": 8,
+      "loop": true,
+      "y": 3888,
+      "frame": {
+        "w": 88,
+        "h": 94
+      },
+      "origin": {
+        "x": 44,
+        "y": 81
+      }
+    },
+    "reload": {
+      "ms": 115,
+      "length": 13,
+      "loop": false,
+      "y": 4640,
+      "frame": {
+        "w": 88,
+        "h": 94
+      },
+      "origin": {
+        "x": 44,
+        "y": 81
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        3,
+        3,
+        5,
+        6,
+        5,
+        1,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 5392,
+      "frame": {
+        "w": 150,
+        "h": 113
+      },
+      "origin": {
+        "x": 75,
+        "y": 81
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 6296,
+      "frame": {
+        "w": 150,
+        "h": 113
+      },
+      "origin": {
+        "x": 75,
+        "y": 81
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 7200,
+      "frame": {
+        "w": 88,
+        "h": 94
+      },
+      "origin": {
+        "x": 44,
+        "y": 81
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 7952,
+      "frame": {
+        "w": 150,
+        "h": 113
+      },
+      "origin": {
+        "x": 75,
+        "y": 81
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 9,
+      "loop": false,
+      "y": 8856,
+      "frame": {
+        "w": 150,
+        "h": 113
+      },
+      "origin": {
+        "x": 75,
+        "y": 81
+      },
+      "cols": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 9760,
+      "frame": {
+        "w": 88,
+        "h": 94
+      },
+      "origin": {
+        "x": 44,
+        "y": 81
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 10512,
+      "frame": {
+        "w": 88,
+        "h": 94
+      },
+      "origin": {
+        "x": 44,
+        "y": 81
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 1232,
+    "h": 11264
+  },
+  "image": "directorate-officer.png"
+}
