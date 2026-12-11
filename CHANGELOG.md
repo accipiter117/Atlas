@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Pacific Imperial Compact line infantryman (Dec 2026)
+- The first of the Compact's six new units, and the base they share (`pic_coal.py` in the generator; parts `pic-legs` and `pic-arms`): a fitted midnight navy suit with slim overlapping titanium chest plates, segmented slate shoulders and forearms, small ivory diamond insignia and a gold stud, and an angular titanium helmet with a sharp brow and a short layered neck guard. Optics glow a subdued blue or green through the `trim` role.
+- The line infantryman has a narrow optical display across the eyes, a compact lower-face protector, a slim assault pack and a precision compact assault rifle with an integrated optic. He fires a precise burst of three.
+
 ## Sprite Forge 3D: the People's Directorate mortar specialist (Dec 2026)
 - An equipment-laden Directorate support soldier: the steel helmet with goggles pushed up, a tall steel-framed backpack with five mortar rounds standing nose up in the top and the ribbed baseplate and folded bipod strapped behind it, a rangefinder tablet on his left forearm, and a compact portable mortar tube carried low.
 - Firing: he drops to one knee and plants the tube, reaches back over his shoulder for a round, holds it over the muzzle, lets it go and turns his head away; a flash and smoke out of the tube. His reload is a bearing taken on the forearm rangefinder. No prone fire (a mortar is not fired lying down); prone, crawl, rise, grenade, knife and order as for the other soldiers.
