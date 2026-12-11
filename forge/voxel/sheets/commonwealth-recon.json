@@ -1,0 +1,365 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "commonwealth-recon",
+  "name": "Commonwealth Federation recon scout",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 155,
+        "h": 130
+      },
+      "origin": {
+        "x": 77,
+        "y": 107
+      }
+    },
+    "walk": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 1040,
+      "frame": {
+        "w": 155,
+        "h": 130
+      },
+      "origin": {
+        "x": 77,
+        "y": 107
+      }
+    },
+    "shoot": {
+      "ms": 90,
+      "length": 13,
+      "loop": false,
+      "y": 2080,
+      "frame": {
+        "w": 155,
+        "h": 130
+      },
+      "origin": {
+        "x": 77,
+        "y": 107
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        4,
+        5,
+        2,
+        1,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 3120,
+      "frame": {
+        "w": 155,
+        "h": 130
+      },
+      "origin": {
+        "x": 77,
+        "y": 107
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 4160,
+      "frame": {
+        "w": 155,
+        "h": 121
+      },
+      "origin": {
+        "x": 77,
+        "y": 88
+      }
+    },
+    "run": {
+      "ms": 75,
+      "length": 8,
+      "loop": true,
+      "y": 5128,
+      "frame": {
+        "w": 155,
+        "h": 130
+      },
+      "origin": {
+        "x": 77,
+        "y": 107
+      }
+    },
+    "reload": {
+      "ms": 95,
+      "length": 11,
+      "loop": false,
+      "y": 6168,
+      "frame": {
+        "w": 155,
+        "h": 130
+      },
+      "origin": {
+        "x": 77,
+        "y": 107
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        2,
+        4,
+        1,
+        5,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 7208,
+      "frame": {
+        "w": 201,
+        "h": 155
+      },
+      "origin": {
+        "x": 100,
+        "y": 96
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 8448,
+      "frame": {
+        "w": 201,
+        "h": 155
+      },
+      "origin": {
+        "x": 100,
+        "y": 96
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 9688,
+      "frame": {
+        "w": 201,
+        "h": 155
+      },
+      "origin": {
+        "x": 100,
+        "y": 96
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 9,
+      "loop": false,
+      "y": 10928,
+      "frame": {
+        "w": 201,
+        "h": 155
+      },
+      "origin": {
+        "x": 100,
+        "y": 96
+      },
+      "cols": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    "observe": {
+      "ms": 130,
+      "length": 13,
+      "loop": false,
+      "y": 12168,
+      "frame": {
+        "w": 155,
+        "h": 130
+      },
+      "origin": {
+        "x": 77,
+        "y": 107
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        2,
+        5,
+        6,
+        2,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 13208,
+      "frame": {
+        "w": 155,
+        "h": 130
+      },
+      "origin": {
+        "x": 77,
+        "y": 107
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 14248,
+      "frame": {
+        "w": 155,
+        "h": 130
+      },
+      "origin": {
+        "x": 77,
+        "y": 107
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 15288,
+      "frame": {
+        "w": 155,
+        "h": 130
+      },
+      "origin": {
+        "x": 77,
+        "y": 107
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 2170,
+    "h": 16328
+  },
+  "image": "commonwealth-recon.png"
+}

@@ -103,6 +103,30 @@
       "directions": 8
     },
     {
+      "id": "commonwealth-recon",
+      "name": "Commonwealth Federation recon scout",
+      "template": "trench-soldier",
+      "pack": "ww2-britain",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death",
+        "run",
+        "reload",
+        "prone",
+        "crawl",
+        "rise",
+        "proneShoot",
+        "observe",
+        "throw",
+        "knife",
+        "order"
+      ],
+      "directions": 8
+    },
+    {
       "id": "commonwealth-special-ops",
       "name": "Commonwealth Federation special operations trooper",
       "template": "trench-soldier",

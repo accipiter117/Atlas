@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Commonwealth Federation recon scout (Dec 2026)
+- A lean Commonwealth forward observer, not a sniper: a muted khaki smock with minimal webbing, a khaki scarf at the neck, a small sensor pack with a mast and environmental sensor domes, a mapping display on his forearm and a compact designated-marksman rifle with a multi-spectrum scope.
+- His binocular sensor sits on its own `bino` bone, hinged at the helmet's brow: up out of the way when moving, down over his eyes in a new **observe** animation, where he sweeps and ranges targets (blinks at a model-level `eye` anchor) and then marks them on his forearm map.
+
 ## Sprite Forge 3D: the Commonwealth Federation heavy weapons specialist (Dec 2026)
 - An athletic, mobile Commonwealth gunner, less armoured than the Directorate machine gunner: a reinforced khaki chest rig of stone-grey hard cases, articulated forearm guards, a boxy targeting optic on the helmet and a compact ammunition container on his back.
 - His advanced support weapon is carried at the hip on a jointed stabilising arm that runs down to a mount on his right hip, fed from the container through a flexible armoured chute; both are drawn to meet the body in the hip pose. A long controlled burst from the hip; reload swaps a cassette at the container and guides the feed home.
