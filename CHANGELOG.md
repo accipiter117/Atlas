@@ -11,6 +11,7 @@ What you can try (accipiter117.github.io/Atlas/conquest/):
 - The service worker now leaves `conquest/` alone, as it does `forge/`.
 - **Sound**: dice, gunfire that matches the soldier (rifle, machine gun, sniper, shotgun), falls, marching, captures, cards, turns and deals, all made in the browser with no audio files. Mute with the speaker button or S.
 - **Camera**: clicking a territory zooms in on it (or on both sides of a battle), a double-click zooms further, and clicking the sea or away from the zoomed area pulls back out. The camera follows other commanders' moves; this can be switched off in the menu.
+- **3D globe**: the globe button (or G) wraps the painted map onto a globe drawn with WebGL (no libraries). Arrow keys or dragging spin it left and right and tilt it up and down, scroll or pinch zooms, and the whole game (soldiers, battles, clicks, the follow camera) works on it. The poles beyond the map are filled with pack ice and Antarctica. On the flat map the arrow keys pan.
 - **Compact HUD**: the map now fills the screen, with a small turn pill, round icon buttons, a mini commander list, a news ticker and a floating orders card.
 
 ## Forge scenery: clearer winter trees (Dec 2026)
