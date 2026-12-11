@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: sharp detail for the Napoleonic troops (Dec 2026)
+- A new size, **`hd`**, three times the voxel size (twice `large`), and a model flag **`hd: true`**: the generator then also writes sharper sheets, one per animation, in `forge/voxel/sheets/hd/<unit>/<anim>.png`, listed in `sheets/hd/<unit>.json` with `drawScale: 0.5`. Drawn at half scale they take the same room on screen as the large sheets with twice the detail on a phone or a high-density screen; split by animation, no image is too big for a phone to decode. `node tools/gen/forge-voxel.mjs --hd [ids]` makes only these.
+- Every Napoleonic foot soldier, officer, gunner and cavalryman is marked `hd`.
+
 ## Sprite Forge 3D: the British army of 1815, with cavalry and artillery templates (Dec 2026)
 - **`line-cavalry`**, a new template: a bay troop horse (1.2 times the medieval horse) that walks, trots and gallops, with the line-infantry rider sat on it, elbows and hands and all. The reins stay in the left hand while the right draws, carries, thrusts and cuts with the sword, fires and reloads a pistol from the holster, or carries and couches a lance. Animations: idle, walk, trot, gallop, charge, attention, fire, reload, draw and sheathe sword, sword thrust and slash, lance couch and thrust, hurt, and three deaths (thrown off behind the horse, the horse falling with him, slumped over the neck). Its parts library has the horse (the hide on the leather ramp), two saddles with shabraques, and the British riders.
 - **`field-gun`**, a new template: a gun on a block-trail carriage whose spoked wheels turn by the frame. Idle, walk (run forward by hand), fire (vent flash, muzzle flash, recoil, the carriage rolling back in a cloud of smoke), run-up, hurt, death (a wheel smashed off).

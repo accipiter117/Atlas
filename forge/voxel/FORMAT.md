@@ -176,7 +176,7 @@ A unit may also give:
 - `extra`: pieces of its own, painted after every slot;
 - `ownParts`: `{ slot: { partId: part } }`, its own copies of parts, looked up before the library's (the workshop's Shapes tab makes these, so an edited helmet changes only this unit);
 - `timelines` and `speeds`: its own animations (the workshop's Pose tab makes these);
-- `size`: `"large"` draws the unit half as big again, for games that show units at game size (frames, scale and shadow all grow by 1.5);
+- `size`: `"large"` draws the unit half as big again, for games that show units at game size (frames, scale and shadow all grow by 1.5); `"hd"` draws it three times as big (twice large), for drawing at half scale on high-density screens;
 - `frame`, `frames` or `directions` (8 or 16);
 - `stretch`: `[sx, sy, sz]`, the whole figure scaled along its own axes after posing: `[1.16, 1.16, 0.76]` makes a dwarf short and broad, `[1.12, 1.12, 1.1]` a big jarl. Frames and the shadow grow to fit;
 - `aura`: `["fire"]` or `["frost"]`, flames or ice glints that flicker on every frame of every animation, at the part's `flame` or `frost` anchor (or the weapon tip);
@@ -188,6 +188,7 @@ A unit may also give:
 
 Pieces (the `piece` and `flag` templates, and anything else) may also give:
 
+- `hd: true`: the generator also writes sharper sheets for high-density screens: the unit at size `hd`, one sheet per animation in `sheets/hd/<unit>/<anim>.png` (so no image grows past what a phone will decode), listed in `sheets/hd/<unit>.json` with `drawScale: 0.5`. Drawn at half scale they show at the large size with twice the detail. `node tools/gen/forge-voxel.mjs --hd [ids]` makes only these.
 - `snow: true`: the winter version (or `{ "above": z, "flat": k }`: only higher than z, a snow-capped peak, and only where the surface faces up by k or more, so cliffs stay bare). Every voxel with open sky above it on its own bone (a roof, a log pile, a wall's coping) turns to snow, a little thick on wide tops; walls, undersides, glass, flames and water keep their colours;
 - `spots`: `{ name: [x, y, z] }` in model space (or a list of points), the places a game animates or pins things to: `flag`, `smoke`, `glow`. `spotsOf(u)` in `core/unit.js` turns them into `[x, y]` art pixels from the foot, y negative going up, seen facing right;
 - `joints`: `{ bone: [x, y, z] }`, joints of its own for the template's bones (a winch wheel turns about its axle wherever the piece puts it);

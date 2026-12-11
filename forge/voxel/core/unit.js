@@ -39,7 +39,7 @@ function ownColours(colours, pack) {
   return { roles, palette };
 }
 /** Sizes: small (0.75, the height of the side-view Forge soldiers), standard (1 pixel a voxel) and large (1.5, for games that show units at 1x). */
-export const SIZES = { small: 0.75, standard: 1, large: 1.5 };
+export const SIZES = { small: 0.75, standard: 1, large: 1.5, hd: 3 };
 const grow = (f, k) => (k === 1 ? f : { w: Math.ceil(f.w * k), h: Math.ceil(f.h * k), ox: Math.round(f.ox * k), oy: Math.round(f.oy * k) });
 
 const onlyAnims = (t, list) => (list ? Object.fromEntries(list.map((a) => [a, t[a]])) : t);

@@ -668,3 +668,19 @@ test('a rounded box keeps its fractional size at every detail, rounds its edges,
   assert.equal(cells({ box: [0, 0, 0, 1, 1, 0], c: 'a' }, 2), 4 * 4 * 2);
   assert.deepEqual(mirrorShape({ rbox: [0, -1, 0, 1, 2.5, 1], r: 0.3, c: 'a' }).rbox, [0, 2, 0, 1, -1.5, 1]);
 });
+
+test('units marked hd have sharper sheets, one per animation, twice the large size', async () => {
+  const hd = []; for (const id of UNITS) { const m = await json(`forge/voxel/models/${id}.json`); if (m.hd) hd.push(m); }
+  assert.ok(hd.length >= 12, 'the Napoleonic foot');
+  for (const m of hd) {
+    const index = await json(`forge/voxel/sheets/hd/${m.id}.json`); const large = await json(`forge/voxel/sheets/${m.id}.json`);
+    assert.equal(index.drawScale, 0.5);
+    assert.deepEqual(Object.keys(index.anims), Object.keys(large.anims), `${m.id}: the same animations`);
+    for (const [a, e] of Object.entries(index.anims)) {
+      const img = decodePng(await readFile(join(repo, `forge/voxel/sheets/hd/${e.image}`)));
+      assert.deepEqual([img.w, img.h], [e.size.w, e.size.h], `${m.id} ${a}: the image matches its entry`);
+      assert.ok(Math.abs(e.frame.w - 2 * large.anims[a].frame.w) <= 1 && Math.abs(e.frame.h - 2 * large.anims[a].frame.h) <= 1, `${m.id} ${a}: frames twice the large size`);
+      assert.ok(img.w <= 8192 && img.h <= 8192, `${m.id} ${a}: small enough for a phone`);
+    }
+  }
+});

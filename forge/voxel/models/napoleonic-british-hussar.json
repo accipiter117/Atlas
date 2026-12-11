@@ -35,7 +35,8 @@
    "#8f6a44"
   ],
   "metal": "#9aa3ab",
-  "snow": "#c9a23a"
+  "snow": "#c9a23a",
+  "trim": "#b0262a"
  },
  "style": {
   "detail": 3,
@@ -45,6 +46,7 @@
   "cast": true
  },
  "size": "large",
+ "hd": true,
  "anims": [
   "idle",
   "walk",

@@ -1,7 +1,9 @@
 // Renders every Sprite Forge 3D (voxel) model to a sprite sheet and its index:
 //   forge/voxel/sheets/<model>.png and <model>.json
-// and, with --shots, the comparison images in docs/shots/forge/voxel/.
-// Run: node tools/gen/forge-voxel.mjs [--shots]
+// and, with --shots, the comparison images in docs/shots/forge/voxel/. Units marked hd also get
+// sharper sheets for high-density screens in forge/voxel/sheets/hd/ (see writeHd). With --hd [ids],
+// only those are made.
+// Run: node tools/gen/forge-voxel.mjs [--shots] | node tools/gen/forge-voxel.mjs --hd [id ...]
 
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
@@ -29,13 +31,38 @@ function paint(canvas, rows, palette, x0, y0, S) {
 const blank = (w, h, S, bg) => { const c = { w: w * S, h: h * S, data: new Uint8ClampedArray(w * S * h * S * 4) }; for (let i = 0; i < c.w * c.h; i++) c.data.set([...bg, 255], i * 4); return c; };
 
 const shots = process.argv.includes('--shots');
+const hdOnly = process.argv.includes('--hd');
+const hdIds = process.argv.slice(process.argv.indexOf('--hd') + 1).filter((a) => !a.startsWith('--'));
+
+/**
+ * The high-density sheets of a unit marked hd: the same unit at size hd (twice large), meant to be
+ * drawn at half scale, so it shows at the large size with twice the detail on a phone or a retina
+ * screen. One sheet per animation (sheets/hd/<unit>/<anim>.png) keeps every image small enough for
+ * a phone to decode; sheets/hd/<unit>.json lists them, each animation's entry naming its image.
+ */
+async function writeHd(model, template, pack, library) {
+  const u = prepare({ ...model, size: 'hd' }, template, pack, library);
+  await mkdir(join(repo, `forge/voxel/sheets/hd/${model.id}`), { recursive: true });
+  const index = { format: 'sprite-forge-voxel-hd/1', unit: model.id, name: model.name, drawScale: 0.5, anims: {} };
+  for (const a of Object.keys(u.timelines)) {
+    const r = sheetOf(u, renderUnit(u, { anims: [a] }));
+    await writeFile(join(repo, `forge/voxel/sheets/hd/${model.id}/${a}.png`), pngOf(toRGBA(r.rows, u.palette)));
+    index.directions = r.index.directions;
+    index.anims[a] = { ...r.index.anims[a], image: `${model.id}/${a}.png`, size: r.index.size };
+  }
+  await writeFile(join(repo, `forge/voxel/sheets/hd/${model.id}.json`), `${JSON.stringify(index, null, 2)}\n`);
+  console.log(`${model.id}: hd sheets for ${Object.keys(index.anims).length} animations`);
+}
 await mkdir(join(repo, 'forge/voxel/sheets'), { recursive: true });
 const list = [];
 for (const file of (await readdir(join(repo, 'forge/voxel/models'))).filter((f) => f.endsWith('.json')).sort((a, b) => (a.slice(0, -5) < b.slice(0, -5) ? -1 : 1))) {
   const model = await json(`forge/voxel/models/${file}`);
+  if (hdOnly && (!model.hd || (hdIds.length && !hdIds.includes(model.id)))) continue;
   const template = await json(`forge/voxel/templates/${model.template}.json`);
   const pack = await json(`forge/presets/packs/${model.pack}.json`);
   const library = Array.isArray(model.parts) ? null : await json(`forge/voxel/parts/${model.template}.json`);
+  if (hdOnly) { await writeHd(model, template, pack, library); continue; }
+  if (model.hd) await writeHd(model, template, pack, library);
   const u = prepare(model, template, pack, library);
   const rendered = renderUnit(u);
   const { rows, index } = sheetOf(u, rendered);
@@ -97,4 +124,4 @@ for (const file of (await readdir(join(repo, 'forge/voxel/models'))).filter((f) 
   await writeFile(join(repo, `docs/shots/forge/voxel/anims-${model.id}-se-3x.png`), pngOf(strip));
 }
 // The list of units, for the gallery and the preview.
-await writeFile(join(repo, 'forge/voxel/sheets/index.json'), `${JSON.stringify({ format: 'sprite-forge-voxel-list/1', units: list }, null, 2)}\n`);
+if (!hdOnly) await writeFile(join(repo, 'forge/voxel/sheets/index.json'), `${JSON.stringify({ format: 'sprite-forge-voxel-list/1', units: list }, null, 2)}\n`);

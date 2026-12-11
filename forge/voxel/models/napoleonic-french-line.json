@@ -40,5 +40,6 @@
   "edges": "self",
   "cast": true
  },
- "size": "large"
+ "size": "large",
+ "hd": true
 }
