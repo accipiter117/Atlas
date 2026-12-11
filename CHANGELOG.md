@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Pacific Imperial Compact ninja infiltrator (Dec 2026)
+- A lean Compact stealth operative, clearly apart from the sniper (no grass cape, no single big lens): a close-fitting navy hood and face cover with one narrow green sensor band, a fitted stealth suit with black composite panels and small adaptive camouflage tiles, a short split mantle over the shoulders, flat concealed compartments, a compact sabotage charge and a cutting tool, and a suppressed carbine.
+- He uses the Commonwealth special ops trooper's rig and drill, so he crouches, crouch-walks and fires from a crouch as well as the usual moves, all with quiet suppressed shots.
+
 ## Sprite Forge 3D: the Pacific Imperial Compact anti-armour specialist (Dec 2026)
 - A lean Compact technical specialist, deliberately unlike the Directorate's bulky launcher man: a crossed compact harness, a small sensor unit on his right shoulder, a slim targeting monocle over the right eye, spare power cells on the belt and modules on the pack.
 - His weapon is a slim, expensive electromagnetic launcher carried on the shoulder: twin titanium rails around a slate housing with a glowing blue channel, an integrated optic and a detachable power module. Firing: the rails charge with a spark, one sharp shot with a short kick and a wisp from the rear vent. Reload: the spent power module drops out and a fresh cell from his belt clicks home.

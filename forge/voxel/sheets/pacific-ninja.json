@@ -1,0 +1,416 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "pacific-ninja",
+  "name": "Pacific Imperial Compact ninja infiltrator",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      }
+    },
+    "walk": {
+      "ms": 115,
+      "length": 8,
+      "loop": true,
+      "y": 960,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      }
+    },
+    "shoot": {
+      "ms": 70,
+      "length": 17,
+      "loop": false,
+      "y": 1920,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        4,
+        2,
+        2,
+        1,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 2880,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 3840,
+      "frame": {
+        "w": 144,
+        "h": 114
+      },
+      "origin": {
+        "x": 72,
+        "y": 84
+      }
+    },
+    "run": {
+      "ms": 70,
+      "length": 8,
+      "loop": true,
+      "y": 4752,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      }
+    },
+    "reload": {
+      "ms": 95,
+      "length": 9,
+      "loop": false,
+      "y": 5712,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        4,
+        1,
+        5,
+        0
+      ]
+    },
+    "prone": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 6672,
+      "frame": {
+        "w": 195,
+        "h": 150
+      },
+      "origin": {
+        "x": 98,
+        "y": 93
+      }
+    },
+    "crawl": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 7872,
+      "frame": {
+        "w": 195,
+        "h": 150
+      },
+      "origin": {
+        "x": 98,
+        "y": 93
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "rise": {
+      "ms": 120,
+      "length": 8,
+      "loop": false,
+      "y": 9072,
+      "frame": {
+        "w": 195,
+        "h": 150
+      },
+      "origin": {
+        "x": 98,
+        "y": 93
+      }
+    },
+    "proneShoot": {
+      "ms": 120,
+      "length": 9,
+      "loop": false,
+      "y": 10272,
+      "frame": {
+        "w": 195,
+        "h": 150
+      },
+      "origin": {
+        "x": 98,
+        "y": 93
+      },
+      "cols": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    "crouch": {
+      "ms": 120,
+      "length": 5,
+      "loop": false,
+      "y": 11472,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      }
+    },
+    "crouchWalk": {
+      "ms": 125,
+      "length": 8,
+      "loop": true,
+      "y": 12432,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "crouchRise": {
+      "ms": 120,
+      "length": 5,
+      "loop": false,
+      "y": 13392,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      }
+    },
+    "crouchShoot": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 14352,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      },
+      "cols": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    "throw": {
+      "ms": 95,
+      "length": 12,
+      "loop": false,
+      "y": 15312,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0
+      ]
+    },
+    "knife": {
+      "ms": 115,
+      "length": 22,
+      "loop": false,
+      "y": 16272,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        8,
+        6,
+        7,
+        7,
+        12,
+        13,
+        0
+      ]
+    },
+    "order": {
+      "ms": 100,
+      "length": 21,
+      "loop": false,
+      "y": 17232,
+      "frame": {
+        "w": 144,
+        "h": 120
+      },
+      "origin": {
+        "x": 72,
+        "y": 99
+      },
+      "cols": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; an original design",
+  "size": {
+    "w": 2016,
+    "h": 18192
+  },
+  "image": "pacific-ninja.png"
+}
