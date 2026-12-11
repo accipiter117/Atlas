@@ -851,6 +851,30 @@
       "directions": 8
     },
     {
+      "id": "pacific-drone",
+      "name": "Pacific Imperial Compact drone operator",
+      "template": "trench-soldier",
+      "pack": "ww2-japan",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death",
+        "run",
+        "reload",
+        "prone",
+        "crawl",
+        "rise",
+        "proneShoot",
+        "drone",
+        "throw",
+        "knife",
+        "order"
+      ],
+      "directions": 8
+    },
+    {
       "id": "pacific-engineer",
       "name": "Pacific Imperial Compact combat engineer",
       "template": "trench-soldier",

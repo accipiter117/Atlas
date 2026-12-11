@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Pacific Imperial Compact drone operator (Dec 2026)
+- A Compact technical specialist: the angular helmet with a wide green sensor visor and an antenna array, a chest control hub cabled to his arms, a control backpack with an empty drone cradle and a relay mast, a big interface on his left forearm and a compact carbine.
+- His recon drone is a small four-rotor quad with a green sensor eye on its own root-level `drone` bone, so it bobs and turns beside his shoulder in every animation and drifts forward when he fires. A new **drone** animation sends it out: he raises and taps the forearm interface, the drone flies out ahead, sweeps left and right blinking as it marks a target (at a model-level `scan` anchor), then returns to his shoulder.
+
 ## Sprite Forge 3D: the Pacific Imperial Compact line infantryman (Dec 2026)
 - The first of the Compact's six new units, and the base they share (`pic_coal.py` in the generator; parts `pic-legs` and `pic-arms`): a fitted midnight navy suit with slim overlapping titanium chest plates, segmented slate shoulders and forearms, small ivory diamond insignia and a gold stud, and an angular titanium helmet with a sharp brow and a short layered neck guard. Optics glow a subdued blue or green through the `trim` role.
 - The line infantryman has a narrow optical display across the eyes, a compact lower-face protector, a slim assault pack and a precision compact assault rifle with an integrated optic. He fires a precise burst of three.
