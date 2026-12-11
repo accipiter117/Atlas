@@ -126,17 +126,17 @@
       }
     },
     "fire": {
-      "ms": 100,
-      "length": 8,
+      "ms": 110,
+      "length": 12,
       "loop": false,
       "y": 5616,
       "frame": {
-        "w": 144,
-        "h": 111
+        "w": 186,
+        "h": 141
       },
       "origin": {
-        "x": 72,
-        "y": 90
+        "x": 93,
+        "y": 111
       },
       "cols": [
         0,
@@ -146,21 +146,25 @@
         3,
         4,
         5,
-        6
+        6,
+        7,
+        8,
+        9,
+        10
       ]
     },
     "fire-kneel": {
       "ms": 100,
-      "length": 8,
+      "length": 12,
       "loop": false,
-      "y": 6504,
+      "y": 6744,
       "frame": {
-        "w": 144,
-        "h": 111
+        "w": 186,
+        "h": 141
       },
       "origin": {
-        "x": 72,
-        "y": 90
+        "x": 93,
+        "y": 111
       },
       "cols": [
         0,
@@ -170,14 +174,18 @@
         3,
         4,
         5,
-        6
+        6,
+        7,
+        8,
+        9,
+        10
       ]
     },
     "reload": {
       "ms": 150,
       "length": 24,
       "loop": false,
-      "y": 7392,
+      "y": 7872,
       "frame": {
         "w": 96,
         "h": 129
@@ -217,7 +225,7 @@
       "ms": 120,
       "length": 10,
       "loop": false,
-      "y": 8424,
+      "y": 8904,
       "frame": {
         "w": 96,
         "h": 123
@@ -231,7 +239,7 @@
       "ms": 90,
       "length": 8,
       "loop": false,
-      "y": 9408,
+      "y": 9888,
       "frame": {
         "w": 156,
         "h": 111
@@ -255,7 +263,7 @@
       "ms": 140,
       "length": 20,
       "loop": false,
-      "y": 10296,
+      "y": 10776,
       "frame": {
         "w": 144,
         "h": 126
@@ -269,52 +277,42 @@
       "ms": 110,
       "length": 8,
       "loop": false,
-      "y": 11304,
+      "y": 11784,
       "frame": {
-        "w": 150,
-        "h": 120
+        "w": 156,
+        "h": 144
       },
       "origin": {
-        "x": 75,
+        "x": 78,
         "y": 99
       }
     },
     "prone-fire": {
       "ms": 100,
-      "length": 8,
+      "length": 12,
       "loop": false,
-      "y": 12264,
+      "y": 12936,
       "frame": {
-        "w": 144,
-        "h": 111
+        "w": 186,
+        "h": 141
       },
       "origin": {
-        "x": 72,
-        "y": 90
-      },
-      "cols": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        1,
-        6
-      ]
+        "x": 93,
+        "y": 111
+      }
     },
     "crawl": {
       "ms": 120,
       "length": 8,
       "loop": true,
-      "y": 13152,
+      "y": 14064,
       "frame": {
-        "w": 144,
-        "h": 111
+        "w": 165,
+        "h": 147
       },
       "origin": {
-        "x": 72,
-        "y": 90
+        "x": 83,
+        "y": 96
       },
       "cols": [
         0,
@@ -331,7 +329,7 @@
       "ms": 90,
       "length": 4,
       "loop": false,
-      "y": 14040,
+      "y": 15240,
       "frame": {
         "w": 90,
         "h": 111
@@ -351,7 +349,7 @@
       "ms": 100,
       "length": 10,
       "loop": false,
-      "y": 14928,
+      "y": 16128,
       "frame": {
         "w": 144,
         "h": 111
@@ -365,7 +363,7 @@
       "ms": 100,
       "length": 10,
       "loop": false,
-      "y": 15816,
+      "y": 17016,
       "frame": {
         "w": 144,
         "h": 111
@@ -379,7 +377,7 @@
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 16704,
+      "y": 17904,
       "frame": {
         "w": 144,
         "h": 111
@@ -394,7 +392,7 @@
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
   "size": {
     "w": 2880,
-    "h": 17592
+    "h": 18792
   },
   "image": "napoleonic-british-highlander.png"
 }

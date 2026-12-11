@@ -49,23 +49,23 @@
     },
     "fire": {
       "ms": 90,
-      "length": 8,
+      "length": 12,
       "loop": false,
       "y": 1824,
       "frame": {
-        "w": 240,
-        "h": 144
+        "w": 330,
+        "h": 225
       },
       "origin": {
-        "x": 114,
-        "y": 96
+        "x": 165,
+        "y": 168
       }
     },
     "run-up": {
       "ms": 110,
       "length": 8,
       "loop": false,
-      "y": 2976,
+      "y": 3624,
       "frame": {
         "w": 240,
         "h": 144
@@ -79,7 +79,7 @@
       "ms": 90,
       "length": 4,
       "loop": false,
-      "y": 4128,
+      "y": 4776,
       "frame": {
         "w": 204,
         "h": 114
@@ -99,22 +99,34 @@
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 5040,
+      "y": 5688,
       "frame": {
-        "w": 225,
-        "h": 120
+        "w": 330,
+        "h": 225
       },
       "origin": {
-        "x": 105,
-        "y": 81
-      }
+        "x": 165,
+        "y": 168
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8
+      ]
     }
   },
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the guns of 1815",
   "size": {
-    "w": 2250,
-    "h": 6000
+    "w": 3960,
+    "h": 7488
   },
   "image": "napoleonic-british-9pdr.png"
 }

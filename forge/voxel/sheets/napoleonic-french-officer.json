@@ -111,11 +111,41 @@
         "y": 90
       }
     },
+    "fire": {
+      "ms": 110,
+      "length": 14,
+      "loop": false,
+      "y": 4656,
+      "frame": {
+        "w": 186,
+        "h": 141
+      },
+      "origin": {
+        "x": 93,
+        "y": 111
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
     "draw-sword": {
       "ms": 100,
       "length": 8,
       "loop": false,
-      "y": 4656,
+      "y": 5784,
       "frame": {
         "w": 108,
         "h": 114
@@ -129,7 +159,7 @@
       "ms": 100,
       "length": 8,
       "loop": false,
-      "y": 5568,
+      "y": 6696,
       "frame": {
         "w": 108,
         "h": 114
@@ -143,7 +173,7 @@
       "ms": 90,
       "length": 8,
       "loop": false,
-      "y": 6480,
+      "y": 7608,
       "frame": {
         "w": 144,
         "h": 114
@@ -167,7 +197,7 @@
       "ms": 90,
       "length": 8,
       "loop": false,
-      "y": 7392,
+      "y": 8520,
       "frame": {
         "w": 138,
         "h": 120
@@ -191,7 +221,7 @@
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 8352,
+      "y": 9480,
       "frame": {
         "w": 126,
         "h": 123
@@ -217,7 +247,7 @@
       "ms": 90,
       "length": 4,
       "loop": false,
-      "y": 9336,
+      "y": 10464,
       "frame": {
         "w": 90,
         "h": 111
@@ -237,7 +267,7 @@
       "ms": 100,
       "length": 10,
       "loop": false,
-      "y": 10224,
+      "y": 11352,
       "frame": {
         "w": 144,
         "h": 111
@@ -251,7 +281,7 @@
       "ms": 100,
       "length": 10,
       "loop": false,
-      "y": 11112,
+      "y": 12240,
       "frame": {
         "w": 144,
         "h": 111
@@ -265,7 +295,7 @@
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 12000,
+      "y": 13128,
       "frame": {
         "w": 144,
         "h": 111
@@ -279,13 +309,13 @@
       "ms": 110,
       "length": 8,
       "loop": false,
-      "y": 12888,
+      "y": 14016,
       "frame": {
-        "w": 150,
-        "h": 120
+        "w": 156,
+        "h": 144
       },
       "origin": {
-        "x": 75,
+        "x": 78,
         "y": 99
       }
     },
@@ -293,14 +323,14 @@
       "ms": 120,
       "length": 8,
       "loop": true,
-      "y": 13848,
+      "y": 15168,
       "frame": {
-        "w": 144,
-        "h": 111
+        "w": 165,
+        "h": 147
       },
       "origin": {
-        "x": 72,
-        "y": 90
+        "x": 83,
+        "y": 96
       },
       "cols": [
         0,
@@ -317,8 +347,8 @@
   "licence": "Original art by the owner of Atlas, MIT",
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
   "size": {
-    "w": 1440,
-    "h": 14736
+    "w": 2418,
+    "h": 16344
   },
   "image": "napoleonic-french-officer.png"
 }

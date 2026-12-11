@@ -109,23 +109,23 @@
     },
     "fire": {
       "ms": 100,
-      "length": 8,
+      "length": 12,
       "loop": false,
       "y": 9504,
       "frame": {
-        "w": 225,
-        "h": 198
+        "w": 294,
+        "h": 234
       },
       "origin": {
-        "x": 113,
-        "y": 150
+        "x": 144,
+        "y": 168
       }
     },
     "reload": {
       "ms": 140,
       "length": 16,
       "loop": false,
-      "y": 11088,
+      "y": 11376,
       "frame": {
         "w": 225,
         "h": 198
@@ -157,7 +157,7 @@
       "ms": 100,
       "length": 8,
       "loop": false,
-      "y": 12672,
+      "y": 12960,
       "frame": {
         "w": 225,
         "h": 198
@@ -171,7 +171,7 @@
       "ms": 100,
       "length": 8,
       "loop": false,
-      "y": 14256,
+      "y": 14544,
       "frame": {
         "w": 225,
         "h": 198
@@ -185,7 +185,7 @@
       "ms": 90,
       "length": 8,
       "loop": false,
-      "y": 15840,
+      "y": 16128,
       "frame": {
         "w": 246,
         "h": 198
@@ -209,7 +209,7 @@
       "ms": 90,
       "length": 8,
       "loop": false,
-      "y": 17424,
+      "y": 17712,
       "frame": {
         "w": 225,
         "h": 198
@@ -233,7 +233,7 @@
       "ms": 90,
       "length": 4,
       "loop": false,
-      "y": 19008,
+      "y": 19296,
       "frame": {
         "w": 225,
         "h": 198
@@ -253,7 +253,7 @@
       "ms": 100,
       "length": 10,
       "loop": false,
-      "y": 20592,
+      "y": 20880,
       "frame": {
         "w": 246,
         "h": 198
@@ -267,7 +267,7 @@
       "ms": 110,
       "length": 10,
       "loop": false,
-      "y": 22176,
+      "y": 22464,
       "frame": {
         "w": 246,
         "h": 198
@@ -281,7 +281,7 @@
       "ms": 120,
       "length": 10,
       "loop": false,
-      "y": 23760,
+      "y": 24048,
       "frame": {
         "w": 225,
         "h": 198
@@ -308,7 +308,7 @@
   "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
   "size": {
     "w": 3600,
-    "h": 25344
+    "h": 25632
   },
   "image": "napoleonic-british-hussar.png"
 }

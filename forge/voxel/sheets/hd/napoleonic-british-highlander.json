@@ -147,17 +147,17 @@
       }
     },
     "fire": {
-      "ms": 100,
-      "length": 8,
+      "ms": 110,
+      "length": 12,
       "loop": false,
       "y": 0,
       "frame": {
-        "w": 288,
-        "h": 222
+        "w": 372,
+        "h": 282
       },
       "origin": {
-        "x": 144,
-        "y": 180
+        "x": 186,
+        "y": 222
       },
       "cols": [
         0,
@@ -167,26 +167,30 @@
         3,
         4,
         5,
-        6
+        6,
+        7,
+        8,
+        9,
+        10
       ],
       "image": "napoleonic-british-highlander/fire.png",
       "size": {
-        "w": 2016,
-        "h": 1776
+        "w": 4092,
+        "h": 2256
       }
     },
     "fire-kneel": {
       "ms": 100,
-      "length": 8,
+      "length": 12,
       "loop": false,
       "y": 0,
       "frame": {
-        "w": 288,
-        "h": 222
+        "w": 372,
+        "h": 282
       },
       "origin": {
-        "x": 144,
-        "y": 180
+        "x": 186,
+        "y": 222
       },
       "cols": [
         0,
@@ -196,12 +200,16 @@
         3,
         4,
         5,
-        6
+        6,
+        7,
+        8,
+        9,
+        10
       ],
       "image": "napoleonic-british-highlander/fire-kneel.png",
       "size": {
-        "w": 2016,
-        "h": 1776
+        "w": 4092,
+        "h": 2256
       }
     },
     "reload": {
@@ -322,46 +330,36 @@
       "loop": false,
       "y": 0,
       "frame": {
-        "w": 300,
-        "h": 240
+        "w": 312,
+        "h": 288
       },
       "origin": {
-        "x": 150,
+        "x": 156,
         "y": 198
       },
       "image": "napoleonic-british-highlander/prone.png",
       "size": {
-        "w": 2400,
-        "h": 1920
+        "w": 2496,
+        "h": 2304
       }
     },
     "prone-fire": {
       "ms": 100,
-      "length": 8,
+      "length": 12,
       "loop": false,
       "y": 0,
       "frame": {
-        "w": 288,
-        "h": 222
+        "w": 372,
+        "h": 282
       },
       "origin": {
-        "x": 144,
-        "y": 180
+        "x": 186,
+        "y": 222
       },
-      "cols": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        1,
-        6
-      ],
       "image": "napoleonic-british-highlander/prone-fire.png",
       "size": {
-        "w": 2016,
-        "h": 1776
+        "w": 4464,
+        "h": 2256
       }
     },
     "crawl": {
@@ -370,12 +368,12 @@
       "loop": true,
       "y": 0,
       "frame": {
-        "w": 288,
-        "h": 222
+        "w": 330,
+        "h": 294
       },
       "origin": {
-        "x": 144,
-        "y": 180
+        "x": 165,
+        "y": 192
       },
       "cols": [
         0,
@@ -389,8 +387,8 @@
       ],
       "image": "napoleonic-british-highlander/crawl.png",
       "size": {
-        "w": 1440,
-        "h": 1776
+        "w": 1650,
+        "h": 2352
       }
     },
     "hurt": {

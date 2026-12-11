@@ -130,21 +130,21 @@
     },
     "fire": {
       "ms": 100,
-      "length": 8,
+      "length": 12,
       "loop": false,
       "y": 0,
       "frame": {
-        "w": 450,
-        "h": 396
+        "w": 588,
+        "h": 468
       },
       "origin": {
-        "x": 225,
-        "y": 300
+        "x": 288,
+        "y": 336
       },
       "image": "napoleonic-british-heavy-dragoon/fire.png",
       "size": {
-        "w": 3600,
-        "h": 3168
+        "w": 7056,
+        "h": 3744
       }
     },
     "reload": {

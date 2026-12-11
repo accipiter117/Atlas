@@ -55,7 +55,7 @@ function shade(ch, ramps, b, lift = 0, strong = false) {
  * opts: { dir (0 to dirs - 1), dirs (8 or 16), frame: { w, h, ox, oy } (ox, oy = the ground point
  * under the feet), scale (pixels per voxel, default 1), samples (per pixel side, default 4),
  * edges (inner lines), shadow: { rx, ry } or false, outline letter, anchors: { name: { bone, at, dir } } }.
- * The pose may carry fx: ['flash', 'spark', 'smoke:0', 'dust:1', 'hit'] ('spark' is a small, suppressed flash; 'blast' a shotgun's tongue of flame).
+ * The pose may carry fx: ['flash', 'spark', 'smoke:0', 'puffs:0' to 'puffs:7' (powder smoke; 'puffs*3' for a cannon), 'dust:1', 'hit'] ('spark' is a small, suppressed flash; 'blast' a shotgun's tongue of flame).
  * Returns { w, h, rows: [string], clipped }.
  */
 export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
@@ -202,8 +202,9 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   };
   for (const e of fx) {
     // name@anchor:k draws the effect at another anchor (a second chimney, a second brazier).
-    const [full, step = '0'] = e.split(':'); const k = Number(step); const [name, at = null] = full.split('@');
-    const own = { smoke: 'muzzle', fire: 'flame', frost: 'frost', dust: 'dust', flash: 'muzzle', spark: 'muzzle', blast: 'muzzle', cloud: 'dust', snow: 'snow' };
+    const [full, step = '0'] = e.split(':'); const k = Number(step); const [named, at = null] = full.split('@');
+    const [name, times = '1'] = named.split('*'); const big = Number(times) || 1;
+    const own = { smoke: 'muzzle', puffs: 'muzzle', fire: 'flame', frost: 'frost', dust: 'dust', flash: 'muzzle', spark: 'muzzle', blast: 'muzzle', cloud: 'dust', snow: 'snow' };
     const whereFx = (n, g) => where(at && own[name] === n ? at : n, g);
     if (name === 'flash') {
       const m = whereFx('muzzle'); if (!m) continue;
@@ -233,6 +234,34 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
       const m = whereFx('muzzle'); if (!m) continue;
       const cx = m.x + m.d[0] * (2 + k); const cy = m.y + m.d[1] * (2 + k) - 1.5 - k * 2; const r = 1.4 + k * 0.6;
       for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r * r) put(x, y, 'S', m.near);
+    } else if (name === 'puffs') {
+      // Powder smoke: a burst of small round puffs thrown out of the muzzle, slowing, swelling and
+      // drifting back and up past the shooter as k grows (0 the shot, 1 to 7 the drift), fading as
+      // they thin. puffs*3 for a cannon. Lit from the top left, a grey underside, dithered away at the end.
+      const m = whereFx('muzzle'); if (!m) continue;
+      const s = scale * big; const n = k === 0 ? 3 : 6;
+      const px = -m.d[1]; const py = m.d[0];
+      const puffs = [];
+      for (let i = 0; i < n; i++) {
+        // a line of puffs out of the muzzle, spreading as they go, then all carried back past the shooter and up
+        const along = (1.5 + i * 1.7 * (1 + 0.22 * Math.min(k, 3))) * s - k * 1.9 * s;
+        const side = (i % 2 ? 1 : -1) * (0.3 + 0.35 * k) * s * (i > 0);
+        const up = (k * 1.15 + (i % 3) * 0.35) * s;
+        const r = (1.25 + k * 0.38 + (i % 2) * 0.35 - i * 0.08) * s;
+        puffs.push({ x: m.x + m.d[0] * along + px * side, y: m.y + m.d[1] * along + py * side - up, r });
+      }
+      puffs.sort((a, b) => a.y - b.y);
+      const fade = Math.max(0, k - 3) / 4;
+      const hash = (x, y) => (((x * 73856093) ^ (y * 19349663) ^ (k * 83492791)) >>> 0) % 1000 / 1000;
+      for (const p of puffs) {
+        for (let y = Math.floor(p.y - p.r); y <= p.y + p.r; y++) for (let x = Math.floor(p.x - p.r); x <= p.x + p.r; x++) {
+          const dx = (x + 0.5 - p.x) / p.r; const dy = (y + 0.5 - p.y) / p.r; const e = dx * dx + dy * dy;
+          if (e > 1) continue;
+          if (fade > 0 && hash(x, y) < fade * (0.35 + 0.65 * e)) continue;
+          const ch = dy > 0.4 ? 'S' : (dx + dy < -0.45 && fade < 0.7 ? 'W' : 'w');
+          put(x, y, ch, m.near - 2);
+        }
+      }
     } else if (name === 'cloud') {
       // A billowing cloud of dust and smoke (a building falling), growing and rising with k: pale on
       // top, dusty underneath, sized with the piece.

@@ -350,6 +350,13 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: Napoleonic fixes: powder smoke, muskets at the shoulder, pistols, cavalry arms, the wrecked gun (Dec 2026)
+- A new effect, **`puffs:0` to `puffs:7`** (and `puffs*3` for a cannon): powder smoke as small white puffs that are thrown out of the muzzle, then drift back past the shooter and rise, thinning away, in place of an oval. A root-level `smoke` bone with no shapes holds where the shot was fired, so the smoke hangs in the air while the soldier returns to the port or the gun rolls back.
+- Muskets are fired from the shoulder: the body bladed to the right, the butt in the shoulder's pocket, the cheek on the stock, the right elbow up; kneeling and prone the same. Firing animations run to twelve frames so the smoke can drift away.
+- Infantry officers carry a pistol and have a fire animation; the cavalry's pistol, cartridge, rod and lance were drawn at the standing soldier's height and so floated off the hand: they are now on it.
+- Light dragoons and hussars have white gauntlets and piped sleeve seams, so their arms read against coats of the same colour.
+- The wrecked field gun rests on the ground: the smashed wheel lies flat beside it and the carriage sits on its broken axle and trail; nothing goes below the ground. The gun's recoil no longer digs the trail in.
+
 ## Sprite Forge 3D: sharp detail for the Napoleonic troops (Dec 2026)
 - A new size, **`hd`**, three times the voxel size (twice `large`), and a model flag **`hd: true`**: the generator then also writes sharper sheets, one per animation, in `forge/voxel/sheets/hd/<unit>/<anim>.png`, listed in `sheets/hd/<unit>.json` with `drawScale: 0.5`. Drawn at half scale they take the same room on screen as the large sheets with twice the detail on a phone or a high-density screen; split by animation, no image is too big for a phone to decode. `node tools/gen/forge-voxel.mjs --hd [ids]` makes only these.
 - Every Napoleonic foot soldier, officer, gunner and cavalryman is marked `hd`.
