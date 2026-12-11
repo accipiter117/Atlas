@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Pacific Imperial Compact combat medic (Dec 2026)
+- A frontline Compact medic, no lab coat: the navy suit with light segmented armour, an ivory harness and armbands so he stands out, ivory hexagon medical identifiers (not a red cross) on the chest and helmet, a wide green diagnostic visor, and a technical medical pack with a diagnostic module, sealed canisters with glowing windows and a small ivory medical drone docked on top. He carries a compact carbine.
+- A new **treat** animation: the carbine slung, he takes an injector from his belt, drops to one knee over a casualty, scans with its glowing tip, injects and checks, then stands. The Compact squad in the viewer now mixes the new units with the sniper.
+
 ## Sprite Forge 3D: the Pacific Imperial Compact samurai heavy trooper (Dec 2026)
 - The heaviest Compact infantryman, on the Directorate heavy trooper's exosuit rig and drill but built like samurai armour rather than dressed as a samurai: laced rows of navy and slate plates across the chest, a skirt of hanging plate panels, layered sode shoulder guards and plated legs over dark titanium joints, a helmet on the kabuto silhouette (ribbed bowl, wide flared neck guard, turned-back side flaps, face plate, narrow blue visor, no horns) and a power unit with a short navy fin.
 - His heavy electromagnetic shotgun has twin coil-wound barrels and a power drum. From the hip he fires three heavy blasts a beat apart instead of the Directorate heavy's sustained stream.

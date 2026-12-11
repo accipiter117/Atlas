@@ -944,6 +944,30 @@
       "directions": 8
     },
     {
+      "id": "pacific-medic",
+      "name": "Pacific Imperial Compact combat medic",
+      "template": "trench-soldier",
+      "pack": "ww2-japan",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death",
+        "run",
+        "reload",
+        "prone",
+        "crawl",
+        "rise",
+        "proneShoot",
+        "treat",
+        "throw",
+        "knife",
+        "order"
+      ],
+      "directions": 8
+    },
+    {
       "id": "pacific-ninja",
       "name": "Pacific Imperial Compact ninja infiltrator",
       "template": "trench-soldier",
