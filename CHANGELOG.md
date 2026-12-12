@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Commonwealth Federation combat engineer (Dec 2026)
+- An adaptable Commonwealth pioneer, modular where the Directorate's is rugged and industrial: a tinted face shield and boom mic, big reinforced gauntlets, two compact demolition charges, a steel-framed pack of six interchangeable tool modules with a diagnostic screen and folded barrier panels either side, a precision plasma cutter and a compact carbine. A **repair** animation: the carbine slung, the cutter unclipped from the pack and worked along a seam with sparks, then clipped back.
+- Fix: the Directorate combat engineer's cutter no longer shows in his hand while he walks, runs, is hit or dies; it stays on his pack.
+
 ## Sprite Forge 3D: the Commonwealth Federation anti-armour trooper (Dec 2026)
 - A sturdy but mobile Commonwealth anti-armour soldier, between the Directorate's industrial tube and the Compact's sleek railgun: a reinforced shoulder harness with a steel rest, an integrated targeting display on the helmet, and a portable modular guided launcher built as a squared launch unit with a targeting unit, stabilising grip and a navy missile canister clipped on the back.
 - Carried low across the body to move, fired from the shoulder with a short jet and a puff of smoke from the back. Reload is a canister swap: the spent one unclipped and dropped, the spare taken from his back carrier and clipped home (on `round` and `spare` bones).
