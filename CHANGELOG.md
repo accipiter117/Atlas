@@ -350,6 +350,10 @@ Look out for:
 - It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
 - Bots are deliberately busy: expect a lot of fighting around B.
 - Sounds are synthesised placeholders.
+## Sprite Forge 3D: the Commonwealth Federation combat medic (Dec 2026)
+- The last of the eighteen new Coalition units: a lightly armoured, experienced Commonwealth frontline medic with a compact diagnostic visor, navy armbands with an ivory stripe, the faction star inside an ivory ring as his medical identifier, a modular medical backpack of sealed treatment modules, canisters and a diagnostic unit, a medical interface on his forearm and a compact carbine.
+- The **treat** animation (as for the Compact medic, with a bigger, brighter injector tip): the carbine slung, down on one knee over a casualty, a scan, the injection, a check, and up again. The Commonwealth squad in the viewer now mixes the new units with the officer and special ops.
+
 ## Sprite Forge 3D: the Commonwealth Federation combat engineer (Dec 2026)
 - An adaptable Commonwealth pioneer, modular where the Directorate's is rugged and industrial: a tinted face shield and boom mic, big reinforced gauntlets, two compact demolition charges, a steel-framed pack of six interchangeable tool modules with a diagnostic screen and folded barrier panels either side, a precision plasma cutter and a compact carbine. A **repair** animation: the carbine slung, the cutter unclipped from the pack and worked along a seam with sparks, then clipped back.
 - Fix: the Directorate combat engineer's cutter no longer shows in his hand while he walks, runs, is hit or dies; it stays on his pack.

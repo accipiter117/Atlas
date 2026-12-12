@@ -127,6 +127,30 @@
       "directions": 8
     },
     {
+      "id": "commonwealth-medic",
+      "name": "Commonwealth Federation combat medic",
+      "template": "trench-soldier",
+      "pack": "ww2-britain",
+      "anims": [
+        "idle",
+        "walk",
+        "shoot",
+        "hurt",
+        "death",
+        "run",
+        "reload",
+        "prone",
+        "crawl",
+        "rise",
+        "proneShoot",
+        "treat",
+        "throw",
+        "knife",
+        "order"
+      ],
+      "directions": 8
+    },
+    {
       "id": "commonwealth-officer",
       "name": "Commonwealth Federation senior officer",
       "template": "trench-soldier",
