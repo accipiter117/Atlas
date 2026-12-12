@@ -201,10 +201,9 @@ async function loadWorld(progress){
   ovl=document.createElement('canvas');ovl.width=W;ovl.height=H;octx=ovl.getContext('2d');ovImg=octx.createImageData(W,H);
   world={T:e.territories.map(t=>({...t,bx:t.ax,by:t.ay-22})),conts:e.continents,adj:e.adj,lanes:e.lanes,terr:tid};
   liveInit(seaMask);piecesInit();
-  // the half size soldiers load in the background (decoded off the main thread so the map never stalls);
-  // until then the quarter size is used. The close-up size loads only when wanted (wantFull).
-  const later=Object.keys(u.units).map(k=>`art/units/${k}.png`).filter(n=>!IMG[n]);
-  (async()=>{for(const n of later){try{const i=await loadImg(n);try{await i.decode()}catch(e){/* drawn as is */}IMG[n]=i}catch(e){/* keep the smaller size */}}})()
+  // only the quarter size loads at start; the half and close-up sheets load (and decode off the main
+  // thread) the first time a soldier of that kind is drawn big enough to want them (wantSheet)
+
 }
 function distField(k){
   const d=new Float32Array(N).fill(1e6),D=1.414;
@@ -234,7 +233,7 @@ const TSC={1:1,5:1.28,10:1.6};
 const shown=t=>Math.max(0,G.armies[t]-(AN.incoming[t]||0));
 function stackOf(t){const n=shown(t),T=world.T[t],o=G.owner[t],us=factionUnits(o),S=T.slots;
   return tiers(n).slice(0,18).map((tier,i)=>{const s=S[i%S.length],extra=i>=S.length,h=hsh(t*977+i*131+o*31+tier*7+(G.salt||0));
-    return{x:s[0]+(extra?(hsh(i*7+t)*10-5):0),y:s[1]+(extra?5:0),u:us[Math.floor(h*us.length)],tier,ph:h*900,i}})}
+    return{x:s[0]+(extra?(hsh(i*7+t)*10-5):0),y:s[1]+(extra?5:0),u:tier>=10?us[0]:us[Math.floor(h*us.length)],tier,ph:h*900,i}})}  // the big bannered soldier is always the line rifleman
 function animMove(f,t,n){
   if(!n||instantAnim())return 0;
   const A=world.T[f],B=world.T[t],o=G.owner[f],us=factionUnits(o),tl=tiers(n).slice(0,8),now=performance.now();
@@ -249,7 +248,7 @@ function animMove(f,t,n){
 // animations: riflemen patrol and check their weapons, officers give orders, snipers go prone and crawl,
 // special forces sneak about crouched. All of it is worked out from the clock and the soldier's own number,
 // so it is presentation only and never touches the game.
-const kindOf=u=>/officer/.test(u)?'officer':/sniper/.test(u)?'sniper':/heavy/.test(u)?'heavy':/engineer/.test(u)?'engineer':/special/.test(u)?'special':'infantry';
+const kindOf=u=>/recon-drone/.test(u)?'drone':/officer/.test(u)?'officer':/sniper/.test(u)?'sniper':/heavy|-mg|mortar|antiarmour/.test(u)?'heavy':/engineer|medic/.test(u)?'engineer':/special|ninja|recon|samurai|-drone/.test(u)?'special':/grenadier/.test(u)?'grenadier':'infantry';
 const hasA=(u,a)=>!!UNITS.units[u].anims[a];
 const aDur=(u,a,sp=1)=>{const A=UNITS.units[u].anims[a];return A.seq.length*A.ms*sp};
 function aFrame(u,a,el,sp=1){const A=UNITS.units[u].anims[a],d=A.ms*sp,n=A.seq.length,f=Math.floor(Math.max(0,el)/d);return A.loop?f%n:Math.min(n-1,f)}
@@ -297,7 +296,7 @@ function lifePose(t,s,now){const o=now+s.ph*13,c=Math.floor(o/LIFE.P);return pla
 const BATTLE_D=2600;
 function rolePick(u,big,h){const k=kindOf(u),W8=big?{stand:.5,charge:.3,order:k==='officer'?.6:0}:
     {infantry:{stand:.3,charge:.25,prone:.2,throw:.17,reload:.08},officer:{order:.6,stand:.25,prone:.15},sniper:{prone:.65,crouch:.35,stand:.1},
-     heavy:{stand:.65,reload:.35},engineer:{throw:.4,stand:.35,prone:.25},special:{crouch:.4,throw:.3,charge:.3}}[k];
+     heavy:{stand:.65,reload:.35,prone:.15},grenadier:{throw:.5,stand:.3,prone:.2},drone:{stand:.6,charge:.4},engineer:{throw:.4,stand:.35,prone:.25},special:{crouch:.4,throw:.3,charge:.3}}[k];
   const need={prone:['prone','proneShoot','rise'],crouch:['crouch','crouchShoot','crouchRise'],throw:['throw'],order:['order'],reload:['reload']};
   const ok=Object.entries(W8).filter(([r,w])=>w>0&&(need[r]||[]).every(a=>hasA(u,a)));let sum=ok.reduce((a,[,w])=>a+w,0),x=h*sum;
   for(const[r,w]of ok){if((x-=w)<0)return r}return 'stand'}
@@ -357,8 +356,8 @@ const LVLS=[[1,'full/'],[2,''],[4,'quarter/']];
 // The close-up sheets are big, so each is fetched (and decoded off the main thread) only the first time a
 // soldier of that kind is drawn close enough to want it; until then the half size stands in.
 const WANT=new Set();
-function wantFull(u){const n=`art/units/full/${u}.png`;if(WANT.has(n))return;WANT.add(n);loadImg(n).then(async i=>{try{await i.decode()}catch(e){/* drawn as is */}IMG[n]=i}).catch(()=>{})}
-function pickLevel(u,D,anim){let best=null;if(D>=.72&&!IMG[`art/units/full/${u}.png`]&&UNITS.units[u].lv['1'][anim])wantFull(u);
+function wantSheet(n){if(WANT.has(n))return;WANT.add(n);loadImg(n).then(async i=>{try{await i.decode()}catch(e){/* drawn as is */}IMG[n]=i}).catch(()=>{})}
+function pickLevel(u,D,anim){let best=null;if(D>=.72&&!IMG[`art/units/full/${u}.png`]&&UNITS.units[u].lv['1'][anim])wantSheet(`art/units/full/${u}.png`);if(D>=.3&&!IMG[`art/units/${u}.png`])wantSheet(`art/units/${u}.png`);
   for(const[L,pre]of LVLS){const im=IMG[`art/units/${pre}${u}.png`];if(!im||(anim&&!UNITS.units[u].lv[L][anim]))continue;const m=Math.max(1,Math.round(D*L)),err=Math.abs(Math.log(m/L/D)),c={L,im,m,err};if(err<=.25||(L===1&&D>=.72))return c;if(!best||err<best.err)best=c}return best}
 function drawUnit(u,anim,dir,fi,x,y,sc,alpha){const c=pickLevel(u,sc*dpr/2,anim);if(!c)return;const A=UNITS.units[u].lv[c.L][anim],col=A.seq[Math.max(0,Math.min(A.seq.length-1,fi))],s=c.m/dpr;
   if(alpha!==undefined)ctx.globalAlpha=alpha;const m=ctx.getTransform(),ox=m.e/dpr,oy=m.f/dpr,straight=m.b===0&&m.c===0,sx=straight?Math.round((ox+x-A.ox*s)*dpr)/dpr-ox:x-A.ox*s,sy=straight?Math.round((oy+y-A.oy*s)*dpr)/dpr-oy:y-A.oy*s;
