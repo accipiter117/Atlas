@@ -16,7 +16,7 @@
 //     online), falling back to the cache offline;
 //   - art (assets/): cache first, kept across builds, since it rarely changes;
 //   - a page load offline falls back to the cached index.html;
-//   - Sprite Forge (forge/) is a separate tool, so the worker leaves it alone:
+//   - Sprite Forge (forge/) and Conquest (conquest/) are separate pages, so the worker leaves them alone:
 //     it always loads fresh and never falls back to the game's page.
 //
 // Run:  node tools/build-sw.mjs [--verify] [root]
@@ -85,7 +85,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes('/forge/')) return;
+  if (url.pathname.includes('/forge/') || url.pathname.includes('/conquest/')) return;
   event.respondWith(url.pathname.includes('/assets/') ? cacheFirst(request) : networkFirst(request));
 });
 `;
