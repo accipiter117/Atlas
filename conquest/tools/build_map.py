@@ -187,21 +187,30 @@ def main(src):
         ay, ax = np.unravel_index(np.argmax(score), score.shape)
         md = d.max()
         dall = ndimage.distance_transform_edt(m)
+        # Soldier spots spread across the territory: candidate points on a fine grid inside it (kept off the
+        # coast and borders where there is room), within a reach that grows with the territory's size, then
+        # picked one at a time as far as possible from those already chosen (first spot by the anchor).
+        # Armies of any size are then spread out rather than bunched in one blob.
+        reach = float(np.clip(np.sqrt(big.sum()) * .5, 28, 90))
         slots = []
-        for need, gx, gy, area in ((min(7, md * .6), 15, 10, big), (2, 11, 8, m), (0.5, 9, 6, m)):
-            slots = []
-            for r in range(-12, 13):
-                for q in range(-14, 15):
-                    sx = int(ax + q * gx + (gx // 2 if r % 2 else 0)); sy = int(ay + r * gy)
-                    if 0 <= sx < W and 0 <= sy < H and area[sy, sx] and dall[sy, sx] >= need:
-                        slots.append((sx, sy))
-            if len(slots) >= 10: break
-        slots.sort(key=lambda p: (p[0] - ax) ** 2 + ((p[1] - ay) * 1.4) ** 2)
+        for need in (min(6, md * .5), 2, .5):
+            cand = [(int(x), int(y)) for y in range(int(ay - reach), int(ay + reach) + 1, 5) for x in range(int(ax - reach * 1.3), int(ax + reach * 1.3) + 1, 5)
+                    if 0 <= x < W and 0 <= y < H and m[y, x] and dall[y, x] >= need and ((x - ax) / 1.3) ** 2 + (y - ay) ** 2 <= reach ** 2]
+            if len(cand) >= 6: break
+        if cand:
+            P = np.array(cand, float); sc = np.array([1, 1.3])
+            first = int(np.argmin(((P - (ax, ay)) ** 2).sum(1)))
+            chosen = [first]; dmin = np.sqrt((((P - P[first]) * sc) ** 2).sum(1))
+            while len(chosen) < 24:
+                j = int(np.argmax(dmin - .02 * np.hypot(P[:, 0] - ax, P[:, 1] - ay)))
+                if dmin[j] < 9: break
+                chosen.append(j); dmin = np.minimum(dmin, np.sqrt((((P - P[j]) * sc) ** 2).sum(1)))
+            slots = [cand[j] for j in chosen]
         if not slots: slots = [(int(ax), int(ay))]
         cs = np.argwhere(coast & m)
         if len(cs) < 4: cs = np.argwhere(m & ~ndimage.binary_erosion(m))
         territories.append({'id': i, 'key': k, 'name': nm, 'cont': [x[0] for x in CONTS].index(c), 'ax': int(ax), 'ay': int(ay),
-                            'slots': [list(s) for s in slots[:18]], 'coast': cs[::3][:, ::-1].tolist(),
+                            'slots': [list(s) for s in slots[:24]], 'coast': cs[::3][:, ::-1].tolist(),
                             'box': [int(xs[m].min()), int(ys[m].min()), int(xs[m].max()), int(ys[m].max())]})
     adj = [[kid[n] - 1 for n in ADJ[k]] for k in keys]
     for i, a in enumerate(adj):

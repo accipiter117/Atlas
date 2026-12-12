@@ -228,12 +228,16 @@ const AN={incoming:{},face:{},act:{},pop:{},runners:[],groups:[],corpses:[],trac
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const instantAnim=()=>reduceMotion||!G||(cur().type==='ai'&&(UI.skip||SPEEDS[G.speed]===0));
 const factionUnits=o=>UNITS.factions[G.players[o].c].units;
-function tiers(n){const a=[];let k=n;if(k>=10)while(k>=10){a.push(10);k-=10}while(k-->0)a.push(1);return a}
+function tiers(n){return Array(Math.max(0,n)).fill(1)}
 const TSC={1:1,5:1.28,10:1.6};
 const shown=t=>Math.max(0,G.armies[t]-(AN.incoming[t]||0));
-function stackOf(t){const n=shown(t),T=world.T[t],o=G.owner[t],us=factionUnits(o),S=T.slots;
-  return tiers(n).slice(0,18).map((tier,i)=>{const s=S[i%S.length],extra=i>=S.length,h=hsh(t*977+i*131+o*31+tier*7+(G.salt||0));
-    return{x:s[0]+(extra?(hsh(i*7+t)*10-5):0),y:s[1]+(extra?5:0),u:tier>=10?us[0]:us[Math.floor(h*us.length)],tier,ph:h*900,i}})}  // the big bannered soldier is always the line rifleman
+// One soldier per army, all the same size, spread over the territory's spots (up to 24 soldiers; the badge
+// gives the full count). Where a small territory runs out of spots, extra soldiers stand a little apart.
+const MAX_SHOWN=24;
+function stackOf(t){const n=Math.min(MAX_SHOWN,shown(t)),T=world.T[t],o=G.owner[t],us=factionUnits(o),S=T.slots,a=[];
+  for(let i=0;i<n;i++){const s=S[i%S.length],lap=Math.floor(i/S.length),h=hsh(t*977+i*131+o*31+7+(G.salt||0)),ang=hsh(i*7+t)*6.283,r=lap?6+lap*3:0;
+    a.push({x:s[0]+Math.cos(ang)*r,y:s[1]+Math.sin(ang)*r*.7,u:us[Math.floor(h*us.length)],tier:1,ph:h*900,i})}
+  return a}
 function animMove(f,t,n){
   if(!n||instantAnim())return 0;
   const A=world.T[f],B=world.T[t],o=G.owner[f],us=factionUnits(o),tl=tiers(n).slice(0,8),now=performance.now();
@@ -1144,7 +1148,7 @@ function openRules(){openModal(`<h3>How to play</h3><div class="lst" style="disp
 <p><b>Cards.</b> Capture at least one territory in a turn to earn a card. ${G?`${CARD_MODE[G.cardMode||'classic']} card sets: ${cardRule()}`:'Card sets are valued by the rule picked at setup.'} Knock a player out and you take their cards.</p>
 <p><b>Diplomacy.</b> Offer pacts, alliances, joint wars, armies, cards or territories. AI commanders weigh the deal against their temperament, their opinion of you, your reputation and who is winning. You cannot attack a pact or alliance partner; breaking a treaty wrecks your reputation and your attack only starts next turn.</p>
 <p><b>Fortify.</b> Once per turn, move troops between two of your territories joined by a chain of your own land.</p>
-<p><b>Armies on the map.</b> Each soldier is 1 strength up to 9. From 10, each big soldier with a banner stands for 10 and the small ones make up the rest. The plate under each stack shows the exact total.</p>
+<p><b>Armies on the map.</b> Each soldier is one army, all drawn the same size and spread over the territory. Past 24 the extra armies are not drawn, so read the number. The plate under each stack shows the exact total.</p>
 <p><b>Map and camera.</b> Click or tap a territory to zoom in on it; double-click to zoom in further; click the sea or somewhere away from the zoomed area to pull back out. The camera follows other commanders' moves (switch this off in the menu). Drag to pan and scroll or pinch to zoom at any time.</p>
 <p><b>Globe.</b> The globe button (or G) wraps the map onto a 3D globe. Arrow keys or dragging spin it left and right and tilt it up and down; scroll or pinch to zoom. Everything plays the same as on the flat map. On the flat map the arrow keys pan.</p>
 <p><b>Keys.</b> Arrows rotate or pan, G globe, A attack, B blitz, Enter confirm, E end phase, + and - amount, M max, U undo, D diplomacy, C cards, S sound, H whole world, Esc clear.</p></div><button class="btn" data-act="menu">Back</button>`,'rules')}
