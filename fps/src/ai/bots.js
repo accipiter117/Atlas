@@ -91,11 +91,16 @@ function think(bots, state, s, b) {
       if (Math.hypot(base.x - s.x, base.z - s.z) > 30 && next(b.rng) < 0.05) cmd.ability = true;
     }
 
-    // Medics go to wounded allies nearby when no enemy is close.
+    // Medics put reviving first: the nearest wounded ally in reach, unless an enemy is right on top of them.
     b.reviveId = -1;
-    if (cls.revive && (!best || best.dist > 18)) {
-      const near = v.downedAllies.map((a) => ({ a, d: Math.hypot(a.x - s.x, a.z - s.z) })).filter((x) => x.d < 25).sort((x, y) => x.d - y.d)[0];
-      if (near) { b.reviveId = near.a.id; b.goal = { x: near.a.x, z: near.a.z }; }
+    const mb = brain.medic;
+    if (cls.revive && mb && (!best || best.dist > mb.fightRange)) {
+      const near = v.downedAllies.map((a) => ({ a, d: Math.hypot(a.x - s.x, a.z - s.z) })).filter((x) => x.d < mb.seekRange).sort((x, y) => x.d - y.d)[0];
+      if (near) {
+        b.reviveId = near.a.id;
+        // Gunfight territory: enemies about, or the ally only just went down.
+        b.danger = b.seen.some((e) => e.dist < mb.dangerRange || Math.hypot(e.x - near.a.x, e.z - near.a.z) < mb.dangerRange) || state.timeMs - near.a.downAtMs < 2500;
+      }
     }
 
     // Abilities.
@@ -106,8 +111,13 @@ function think(bots, state, s, b) {
     }
   }
 
-  const target = b.enemy >= 0 ? state.soldiers.find((o) => o.id === b.enemy && o.alive) : null;
-  if (b.enemy >= 0 && !target) { b.enemy = -1; b.stance = 'stand'; }
+  const seenTarget = b.enemy >= 0 ? state.soldiers.find((o) => o.id === b.enemy && o.alive) : null;
+  if (b.enemy >= 0 && !seenTarget) { b.enemy = -1; b.stance = 'stand'; }
+  // A medic on the way to a wounded ally only stops to fight an enemy that is very close.
+  const patient = b.reviveId >= 0 ? state.soldiers.find((o) => o.id === b.reviveId && o.alive && o.downed) : null;
+  const mb = brain.medic;
+  const onMission = !!patient && (!seenTarget || Math.hypot(seenTarget.x - s.x, seenTarget.z - s.z) > mb.fightRange);
+  const target = onMission ? null : seenTarget;
   const visible = target && b.seen.some((e) => e.id === target.id && e.seen);
 
   let wantYaw = b.yaw, wantPitch = 0;
@@ -168,20 +178,38 @@ function think(bots, state, s, b) {
     if (!target && s.slot === 1) cmd.slot = 0;
   }
 
-  // Reviving: stand over the wounded ally and hold the revive key.
-  const patient = b.reviveId >= 0 ? state.soldiers.find((o) => o.id === b.reviveId && o.alive && o.downed) : null;
-  if (!target && patient && Math.hypot(patient.x - s.x, patient.z - s.z) < 1.4) {
-    cmd.revive = true;
-    cmd.stance = 'crouch'; b.stance = 'crouch';
-    return { ...cmd, yaw: b.yaw, pitch: b.pitch };
+  if (onMission) {
+    cmd.reviveFor = patient.id;
+    const pd = Math.hypot(patient.x - s.x, patient.z - s.z);
+    // Under fire, throw smoke onto the wounded ally first (once per ally), then go in under its cover.
+    const smokeLanding = state.smokes.some((sm) => Math.hypot(sm.x - patient.x, sm.z - patient.z) < sm.r * 0.6)
+      || state.grenades.some((n) => n.kind === 'smoke' && n.team === s.team && Math.hypot(n.x - patient.x, n.z - patient.z) < 6);
+    const wantSmoke = b.danger && s.loadout?.gadget === 'smoke' && s.gadgetCharges > 0 && b.smokedFor !== patient.id && !smokeLanding && pd <= mb.smokeMax;
+    if (wantSmoke) {
+      const aimYaw = Math.atan2(-(patient.x - s.x), -(patient.z - s.z));
+      const aimPitch = throwPitch(rules, Math.max(0.5, pd), eyeOf(rules, s));
+      const maxTurn = diff.turnRate * dt / 1000;
+      b.yaw += Math.max(-maxTurn, Math.min(maxTurn, angleDiff(aimYaw, b.yaw)));
+      b.pitch += Math.max(-maxTurn, Math.min(maxTurn, aimPitch - b.pitch));
+      b.stance = 'stand';
+      if (Math.abs(angleDiff(aimYaw, b.yaw)) < 4 * DEG && Math.abs(aimPitch - b.pitch) < 3 * DEG) { cmd.gadget = true; b.smokedFor = patient.id; }
+      return { ...cmd, mx: 0, mz: 0, yaw: b.yaw, pitch: b.pitch, stance: 'stand' };
+    }
+    // Beside the wounded ally: crouch and hold the revive key.
+    if (pd < 1.4) {
+      cmd.revive = true;
+      cmd.stance = 'crouch'; b.stance = 'crouch';
+      return { ...cmd, yaw: b.yaw, pitch: b.pitch };
+    }
+    b.stance = 'stand';
   }
 
   if (!target) {
-    const dir = steer(bots, state, s, b);
+    const dir = steer(bots, state, s, b, onMission ? { x: patient.x, z: patient.z } : b.goal);
     if (dir) {
       wantYaw = Math.atan2(-dir.x, -dir.z);
       cmd.mz = 1;
-      cmd.sprint = dir.far && s.hp > 50;
+      cmd.sprint = (dir.far || onMission) && s.hp > 50;
     }
     if (s.mag < w.mag * brain.reloadBelow && s.reserve > 0) cmd.reload = true;
   }
@@ -238,14 +266,14 @@ function chooseGoal(bots, state, s, b, v) {
 }
 
 /** The way to the bot's goal, read from a distance field built once per goal tile. */
-function steer(bots, state, s, b) {
-  if (!b.goal) return null;
+function steer(bots, state, s, b, goal = b.goal) {
+  if (!goal) return null;
   const { map } = bots;
   const t = map.tile;
-  const dx = b.goal.x - s.x, dz = b.goal.z - s.z;
+  const dx = goal.x - s.x, dz = goal.z - s.z;
   const dist = Math.hypot(dx, dz);
-  if (dist < 1.2) return null;
-  const gc = clampI(Math.floor(b.goal.x / t), 0, map.w - 1), gr = clampI(Math.floor(b.goal.z / t), 0, map.h - 1);
+  if (dist < (goal === b.goal ? 1.2 : 0.8)) return null;
+  const gc = clampI(Math.floor(goal.x / t), 0, map.w - 1), gr = clampI(Math.floor(goal.z / t), 0, map.h - 1);
   const field = fieldFor(bots, gc, gr);
   const c = Math.floor(s.x / t), r = Math.floor(s.z / t);
   if (c === gc && r === gr) return { x: dx / dist, z: dz / dist, far: false };
@@ -294,6 +322,31 @@ function fieldFor(bots, gc, gr) {
   }
   fields.set(key, f);
   return f;
+}
+
+/**
+ * The look-up angle that lobs a smoke grenade so it comes to rest about dist metres
+ * ahead on flat ground. It replays the rules' own throw (match.js throwFrom and
+ * stepGrenades: speed, lift, gravity, bounces) for each angle and keeps the best.
+ */
+export function throwPitch(rules, dist, eye) {
+  const gr = rules.game.grenade;
+  const fuse = rules.loadouts.gadgets.smoke?.fuseMs ?? gr.fuseMs;
+  const sec = 1 / rules.game.tickRate;
+  let best = -1.2, bestErr = Infinity;
+  for (let p = -1.4; p <= 0.6; p += 0.02) {
+    const cp = Math.cos(p);
+    const dy = Math.sin(p) + gr.upward, n = Math.hypot(cp, dy);
+    let x = (cp / n) * 0.4, y = eye, vx = (cp / n) * gr.throwSpeed, vy = (dy / n) * gr.throwSpeed;
+    for (let t = 0; t < fuse; t += sec * 1000) {
+      vy -= gr.gravity * sec;
+      x += vx * sec; y += vy * sec;
+      if (y < 0.06) { y = 0.06; vy = -vy * gr.bounce; vx *= 0.6; }
+    }
+    const err = Math.abs(x - dist);
+    if (err < bestErr) { bestErr = err; best = p; }
+  }
+  return best;
 }
 
 function clampI(v, a, b) { return Math.max(a, Math.min(b, v)); }

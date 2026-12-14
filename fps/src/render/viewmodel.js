@@ -120,9 +120,36 @@ function magazine(km, M, style, z) {
   }
 }
 
+/** A small open reflex sight: a low base, a thin hoop and an angled pane with a dot. */
+function reflexSight(k, M, y, z) {
+  k.box(M.steel, 0.028, 0.01, 0.045, 0, y + 0.005, z);
+  const dy = y + 0.026;
+  for (const s of [-1, 1]) k.box(M.polymer, 0.004, 0.03, 0.008, s * 0.015, dy, z - 0.012);
+  k.box(M.polymer, 0.034, 0.004, 0.008, 0, dy + 0.016, z - 0.012);
+  k.box(M.glass, 0.026, 0.028, 0.002, 0, dy, z - 0.012, -0.12);
+  k.ball(M.dot, 0.0014, 0, dy, z - 0.014);
+  return dy;
+}
+
+/** A prism scope (3x): a short square body you look straight through, with an amber reticle. */
+function prismSight(k, M, y, z) {
+  k.box(M.steel, 0.03, 0.012, 0.06, 0, y + 0.006, z);
+  const sy = y + 0.042, a = 0.016, t = 0.007, L = 0.1;
+  k.box(M.polymer, 2 * a + 2 * t, t, L, 0, sy + a + t / 2, z);
+  k.box(M.polymer, 2 * a + 2 * t, t, L, 0, sy - a - t / 2, z);
+  for (const s of [-1, 1]) k.box(M.polymer, t, 2 * a, L, s * (a + t / 2), sy, z);
+  k.box(M.accent, 2 * a + 2 * t + 0.004, 0.01, 0.014, 0, sy + a + t + 0.003, z - 0.02);
+  k.box(M.lensGlass, 2 * a, 2 * a, 0.002, 0, sy, z - L / 2);
+  k.box(M.amber, 0.0012, 0.006, 0.001, 0, sy - 0.003, z - L / 2 - 0.002);
+  k.ball(M.amber, 0.0014, 0, sy, z - L / 2 - 0.002);
+  return sy;
+}
+
 /** Sight on top of the gun at height y. Returns the height of the line of sight. */
 function sight(k, M, kind, y, z, length) {
   if (kind === 'holo') return holoSight(k, M, y, z);
+  if (kind === 'reflex') return reflexSight(k, M, y, z);
+  if (kind === 'prism') return prismSight(k, M, y, z);
   if (kind === 'scope') {
     k.box(M.steel, 0.02, 0.02, 0.02, 0, y + 0.01, z + 0.06); k.box(M.steel, 0.02, 0.02, 0.02, 0, y + 0.01, z - 0.1);
     const sy = y + 0.045;
@@ -149,8 +176,58 @@ function sight(k, M, kind, y, z, length) {
   return y + 0.012;
 }
 
+/** A device on the end of the barrel. Returns the new muzzle position. */
+function muzzleDevice(k, M, kind, y, z, size) {
+  if (kind === 'suppressor') {
+    k.cyl(M.black, 0.025 * size, 0.18 * size, 0, y, z - 0.09 * size, 'z', 16);
+    k.cyl(M.steel, 0.026 * size, 0.012, 0, y, z - 0.006, 'z', 16);
+    return z - 0.18 * size;
+  }
+  if (kind === 'compensator') {
+    const L = 0.06 * size, w = 0.034 * size;
+    k.box(M.steelLight, w, w, L, 0, y, z - L / 2);
+    for (let i = 0; i < 3; i++) for (const s of [-1, 1]) k.box(M.black, 0.002, w * 0.6, 0.008, s * (w / 2 + 0.0005), y, z - 0.012 - i * 0.017 * size);
+    for (let i = 0; i < 2; i++) k.box(M.black, w * 0.5, 0.002, 0.01, 0, y + w / 2 + 0.0005, z - 0.018 - i * 0.02 * size);
+    return z - L;
+  }
+  // Choke: a knurled ring.
+  k.cyl(M.steelLight, 0.022, 0.035, 0, y, z - 0.017, 'z', 18);
+  for (let i = 0; i < 3; i++) k.cyl(M.black, 0.0225, 0.003, 0, y, z - 0.006 - i * 0.011, 'z', 18);
+  return z - 0.035;
+}
+
+/** A grip, bipod or laser under the fore end. */
+function underbarrel(k, M, kind, fore, muzzleY, pistolKind) {
+  if (kind === 'laser') {
+    const x = pistolKind ? 0 : 0.042, y = pistolKind ? -0.002 : fore.y + 0.03, z = pistolKind ? -0.06 : fore.z - 0.08;
+    k.box(M.polymer, pistolKind ? 0.026 : 0.022, 0.024, 0.06, x, y, z);
+    k.box(M.steel, 0.024, 0.006, 0.05, x, y + 0.014, z);
+    k.cyl(M.black, 0.006, 0.004, x, y + 0.002, z - 0.031, 'z', 10);
+    k.ball(M.dot, 0.0035, x, y + 0.002, z - 0.033);
+    return;
+  }
+  const y0 = fore.y - 0.035, z0 = fore.z - 0.1;
+  k.box(M.steel, 0.03, 0.008, 0.05, 0, y0 + 0.004, z0);
+  if (kind === 'vgrip') {
+    k.box(M.polymer, 0.026, 0.085, 0.03, 0, y0 - 0.045, z0, 0.08);
+    for (let i = 0; i < 4; i++) k.box(M.black, 0.027, 0.004, 0.031, 0, y0 - 0.02 - i * 0.017, z0 + 0.002 * i, 0.08);
+    k.box(M.accent, 0.03, 0.01, 0.034, 0, y0 - 0.09, z0 + 0.006);
+  } else if (kind === 'agrip') {
+    k.box(M.polymer, 0.026, 0.035, 0.085, 0, y0 - 0.018, z0 + 0.01, -0.55);
+    k.box(M.accent, 0.027, 0.006, 0.05, 0, y0 - 0.036, z0 + 0.03, -0.55);
+  } else if (kind === 'bipod') {
+    k.box(M.steel, 0.034, 0.02, 0.03, 0, y0 - 0.008, z0);
+    for (const s of [-1, 1]) {
+      const leg = k.cyl(M.steelLight, 0.0045, 0.22, s * 0.012, y0 - 0.018, z0 - 0.115, 'z', 8);
+      leg.rotation.z = s * 0.06;
+      k.box(M.black, 0.012, 0.008, 0.016, s * 0.014, y0 - 0.02, z0 - 0.225);
+    }
+  }
+  void muzzleY;
+}
+
 /** Build one weapon from its model in classes.json. Returns the group and what the animation needs. */
-export function buildGun(weaponId, model, faction) {
+export function buildGun(weaponId, model, faction, opts = {}) {
   const g = new THREE.Group();
   const body = new THREE.Group();
   const mag = new THREE.Group();
@@ -164,6 +241,9 @@ export function buildGun(weaponId, model, faction) {
     accent: std(model.trim, 0.25, 0.55),
     glass: std('#9fd3ff', 0.2, 0.05, { transparent: true, opacity: 0.28 }),
     dot: new THREE.MeshBasicMaterial({ color: '#ff2a1a' }),
+    amber: new THREE.MeshBasicMaterial({ color: '#ffb02e' }),
+    lensGlass: std('#7fb6d9', 0.3, 0.05, { transparent: true, opacity: 0.16 }),
+    tab: std('#d9762b', 0.05, 0.7),
     lens: std('#3a6a8f', 0.5, 0.1, { emissive: '#0d2233', emissiveIntensity: 0.6 }),
     brass: std('#c9a14a', 0.4, 0.3),
     shell: std('#a8261c', 0.15, 0.55),
@@ -218,7 +298,7 @@ export function buildGun(weaponId, model, faction) {
     k.box(M.polymer, 0.055, 0.11, 0.22, 0, 0.0, 0.25);
     k.box(M.accent, 0.06, 0.03, 0.22, 0, 0.065, 0.25);
     k.box(M.steel, 0.012, 0.03, 0.014, 0, 0.078, -0.75);
-    sightY = sight(k, M, 'holo', 0.182, -0.13, 0.6);
+    sightY = sight(k, M, model.sight ?? 'holo', 0.182, -0.13, 0.6);
     ejectZ = -0.12; fore = V(0, -0.01, -0.36); grip = V(0, -0.08, 0.08); magZ = -0.16;
   } else if (kind === 'dmr') {
     k.box(M.steel, 0.058, 0.07, 0.38, 0, 0.03, -0.12);
@@ -273,7 +353,7 @@ export function buildGun(weaponId, model, faction) {
       ks.box(M.steel, 0.03, 0.032, L - 0.01, 0, 0.036, -0.08);
       for (let i = 0; i < 5; i++) ks.box(M.black, 0.031, 0.022, 0.004, 0, 0.036, -0.005 - i * 0.008);
       ks.box(M.black, 0.003, 0.012, 0.03, 0.016, 0.04, -0.06);
-      sightY = sight(ks, M, 'irons', 0.052, 0.005, L - 0.03);
+      sightY = sight(ks, M, model.sight === 'reflex' ? 'reflex' : 'irons', 0.052, model.sight === 'reflex' ? -0.03 : 0.005, L - 0.03);
       body.add(slide);
       k.cyl(M.steelLight, 0.007, 0.012, 0, 0.036, -0.08 - L / 2 + 0.005);
       k.box(M.polymer, 0.028, 0.022, L - 0.04, 0, 0.008, -0.07);
@@ -305,10 +385,33 @@ export function buildGun(weaponId, model, faction) {
     k.box(M.steel, 0.006, 0.028, 0.06, 0, -0.02, 0.05);
     if (zs > 0.85) { k.box(M.polymer, 0.05, 0.12, 0.22, 0, 0.0, 0.27); k.box(M.black, 0.052, 0.122, 0.014, 0, 0.0, 0.385); }
     k.box(M.accent, 0.062, 0.079, 0.02, 0, 0.03, -0.2);
-    sightY = sight(k, M, 'ghost', 0.068, -0.06, 0.2 + bl);
+    sightY = sight(k, M, model.sight && model.sight !== 'irons' ? model.sight : 'ghost', 0.068, -0.06, 0.2 + bl);
     muzzleY = 0.055; muzzleZ = -0.2 - (0.24 + bl); ejectZ = -0.05; fore = V(0, -0.02, -0.36); grip = V(0, -0.065, 0.12);
   }
+  // Fitted attachments (rules/loadouts.json attachments, the look of each).
+  const pistolKind = kind === 'pistol' || kind === 'revolver';
+  if (model.muzzle && !(model.muzzle === 'suppressor' && model.suppressor)) muzzleZ = muzzleDevice(k, M, model.muzzle, muzzleY, muzzleZ, pistolKind ? 0.6 : 1);
+  if (model.under) underbarrel(k, M, model.under, fore, muzzleY, pistolKind);
   magazine(km, M, model.mag ?? 'box', magZ);
+  if (model.magTab) {
+    mag.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(mag);
+    const cz = (b.min.z + b.max.z) / 2;
+    km.box(M.tab, Math.min(0.05, b.max.x - b.min.x + 0.006), 0.012, Math.min(0.09, b.max.z - b.min.z + 0.006), 0, b.min.y - 0.004, cz);
+    km.box(M.tab, 0.012, 0.03, 0.008, 0, b.min.y - 0.022, cz + 0.02);
+  }
+  if (model.magScale) {
+    mag.updateMatrixWorld(true);
+    const top = new THREE.Box3().setFromObject(mag).max.y;
+    const s = (model.mag === 'drum' || model.mag === 'belt') ? 1 + (model.magScale - 1) * 0.5 : model.magScale;
+    if (model.mag === 'top') {
+      // A see-through top magazine grows backwards along the gun instead.
+      for (const c of mag.children) { c.position.z = magZ + 0.11 + (c.position.z - magZ - 0.11) * s; c.scale.z *= s; }
+    } else {
+      // Stretch downwards from the top of the magazine so it still meets the gun.
+      for (const c of mag.children) { c.position.y = top + (c.position.y - top) * s; c.scale.y *= s; }
+    }
+  }
 
   // Longer or shorter versions of a family stretch along the barrel; hands follow.
   if (Math.abs(zs - 1) > 0.02 && kind !== 'pistol' && kind !== 'revolver') {
@@ -317,7 +420,7 @@ export function buildGun(weaponId, model, faction) {
     mag.position.z *= zs;
   }
   body.add(mag);
-  arms(k, M, grip, fore, g);
+  if (opts.arms !== false) arms(k, M, grip, fore, g);
 
   // Muzzle flash: three crossed blades and a star.
   const flashMat = new THREE.MeshBasicMaterial({ color: '#ffd27a', transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
@@ -401,13 +504,16 @@ export class ViewModel {
     const bobAmt = (s.sprinting ? 0.028 : 0.01) * moving * (1 - this.adsT * 0.85);
     const breathe = reduceMotion ? 0 : Math.sin(this.time * 1.6) * 0.0025 * (1 - this.adsT * 0.7);
     this.swayX *= 1 - Math.min(1, sec * 8); this.swayY *= 1 - Math.min(1, sec * 8);
+    // While aiming, sway, bob, breathing and the kick's tilt fade out, so the dot
+    // in the sight sits on the real aim point (where the bullets go: the screen centre).
+    const steady = 1 - this.adsT * 0.94;
     const S = this.holder.scale.x;
     const hip = { x: 0.13, y: -0.14, z: -0.27 }, ads = { x: 0, y: -this.gun.sightY * S, z: -0.29 };
     const k = this.adsT;
-    const x = hip.x + (ads.x - hip.x) * k + Math.sin(this.bob) * bobAmt + this.swayX;
-    let y = hip.y + (ads.y - hip.y) * k + Math.abs(Math.cos(this.bob)) * bobAmt + this.swayY + breathe;
+    const x = hip.x + (ads.x - hip.x) * k + (Math.sin(this.bob) * bobAmt + this.swayX) * steady;
+    let y = hip.y + (ads.y - hip.y) * k + (Math.abs(Math.cos(this.bob)) * bobAmt + this.swayY + breathe) * steady;
     const z = hip.z + (ads.z - hip.z) * k + this.kick * 0.035;
-    let rx = this.kick * 0.06, ry = 0, rz = 0;
+    let rx = this.kick * 0.06 * steady, ry = 0, rz = 0;
     // Reload: tilt the gun, drop the magazine out and bring a fresh one in.
     const mag = this.gun.mag;
     if (s.reloadMs > 0 && weapon) {

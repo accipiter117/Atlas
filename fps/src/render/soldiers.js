@@ -45,6 +45,23 @@ export async function loadSheet(base, unit) {
 
 const plane = new THREE.PlaneGeometry(1, 1).translate(0.5, 0.5, 0);
 
+/** A soft round dot, painted once, for the tiny marker over each team mate. */
+let dotTex = null;
+function dotTexture() {
+  if (dotTex) return dotTex;
+  const c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(0,0,0,0.55)';
+  g.beginPath(); g.arc(16, 16, 15, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#ffffff';
+  g.beginPath(); g.arc(16, 16, 11, 0, Math.PI * 2); g.fill();
+  dotTex = new THREE.CanvasTexture(c);
+  return dotTex;
+}
+/** The dot's size on screen (a fixed size however far away the soldier is). */
+const DOT_SIZE = 0.011;
+
 export class SoldierView {
   constructor(scene, sheets, teamColours) {
     this.scene = scene;
@@ -71,8 +88,9 @@ export class SoldierView {
     group.add(mesh);
     const shadow = new THREE.Mesh(this.shadowGeo, this.shadowMat);
     shadow.position.y = 0.02;
-    const marker = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), new THREE.MeshBasicMaterial({ color: this.teamColours[s.team], fog: false }));
-    marker.scale.y = 1.4;
+    // A tiny dot over each team mate (same size on screen near or far).
+    const marker = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTexture(), color: this.teamColours[s.team], fog: false, sizeAttenuation: false, depthWrite: false }));
+    marker.scale.set(DOT_SIZE, DOT_SIZE, 1);
     this.scene.add(group, shadow, marker);
     v = { unit: s.unit, sheet, group, mesh, mat, shadow, marker, anim: '', animStart: 0, flash: 0, wasAlive: s.alive };
     this.views.set(s.id, v);
@@ -84,6 +102,7 @@ export class SoldierView {
     if (!v) return;
     this.scene.remove(v.group, v.shadow, v.marker);
     v.mat.dispose();
+    v.marker.material.dispose();
     this.views.delete(id);
   }
 
@@ -101,7 +120,7 @@ export class SoldierView {
       const visible = s.alive || deadFor < 6000;
       v.group.visible = v.shadow.visible = visible;
       v.marker.visible = visible && s.alive && me && s.team === me.team;
-      // Wounded allies get a pulsing red marker so medics can find them.
+      // Wounded allies' dots pulse red and white (medics also get a revive marker on the HUD).
       v.marker.material.color.set(s.downed ? (Math.floor(nowMs / 300) % 2 ? '#ff3b2a' : '#ffffff') : this.teamColours[s.team]);
       if (!visible) continue;
       const x = s.px + (s.x - s.px) * alpha, z = s.pz + (s.z - s.pz) * alpha;
@@ -138,8 +157,7 @@ export class SoldierView {
       v.group.position.y = s.alive && s.cover > 0 ? Math.min(0, heightOf(rules, s) - oy * mpp) : 0;
       v.flash = Math.max(0, v.flash - dtMs / 120);
       v.mat.uniforms.flash.value = v.flash * 0.8;
-      v.marker.position.set(x, heightOf(rules, s) + 0.45, z);
-      v.marker.rotation.y += dtMs / 400;
+      v.marker.position.set(x, heightOf(rules, s) + 0.3, z);
     }
     for (const id of [...this.views.keys()]) if (!state.soldiers.some((s) => s.id === id)) this.remove(id);
   }

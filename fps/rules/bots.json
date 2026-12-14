@@ -74,6 +74,14 @@
     "movingErrorDeg": 1.5,
     "aimHeight": 0.6,
     "_aimNote": "aimError is the starting error in degrees, settling to aimFloor over aimSettleMs; rangeErrorDeg is added per metre and movingErrorDeg when the target moves. damageMul is the labelled difficulty handicap on bot damage to the human player only.",
-    "suppressedErrorDeg": 2.5
+    "suppressedErrorDeg": 2.5,
+    "medic": {
+      "_note": "Medic bots put reviving first. They go to a wounded ally within seekRange even mid-fight, and only stop to shoot an enemy closer than fightRange. If an enemy is seen within dangerRange of the wounded ally and they carry smoke, they throw it onto the ally from between smokeMin and smokeMax metres before going in.",
+      "seekRange": 40,
+      "fightRange": 9,
+      "dangerRange": 35,
+      "smokeMin": 2,
+      "smokeMax": 16
+    }
   }
 }
