@@ -1,0 +1,67 @@
+{
+  "order": [
+    "recruit",
+    "veteran",
+    "elite"
+  ],
+  "difficulty": {
+    "recruit": {
+      "nameKey": "bots.recruit",
+      "reactionMs": 650,
+      "turnRate": 3.0,
+      "aimError": 4.0,
+      "aimSettleMs": 900,
+      "burst": [
+        4,
+        8
+      ],
+      "burstPauseMs": 500,
+      "sightRange": 55,
+      "fov": 110
+    },
+    "veteran": {
+      "nameKey": "bots.veteran",
+      "reactionMs": 400,
+      "turnRate": 4.5,
+      "aimError": 2.8,
+      "aimSettleMs": 600,
+      "burst": [
+        5,
+        10
+      ],
+      "burstPauseMs": 350,
+      "sightRange": 70,
+      "fov": 120
+    },
+    "elite": {
+      "nameKey": "bots.elite",
+      "reactionMs": 250,
+      "turnRate": 6.5,
+      "aimError": 1.8,
+      "aimSettleMs": 400,
+      "burst": [
+        6,
+        12
+      ],
+      "burstPauseMs": 250,
+      "sightRange": 90,
+      "fov": 130
+    }
+  },
+  "brain": {
+    "thinkEveryTicks": 6,
+    "hearRange": 12,
+    "defendChance": 0.25,
+    "crouchToShootChance": 0.45,
+    "proneToShootChance": 0.12,
+    "reloadBelow": 0.3,
+    "grenadeRange": [
+      10,
+      26
+    ],
+    "grenadeChance": 0.25,
+    "healBelow": 65,
+    "strafeChangeMs": 900,
+    "stuckMs": 1200
+  }
+}

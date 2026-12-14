@@ -1,5 +1,23 @@
 # Changelog
 
+## Frontier Strike, build 1: a first-person shooter (Dec 2026)
+
+A new page at **fps/** (https://accipiter117.github.io/Atlas/fps/): the Iron Legion against the Coalition, ten a side, against bots, in a frontier colony.
+
+What you can try:
+- **Pick a side, a mode, the bots' skill and a class**, then Deploy. Your choices are remembered.
+- **Conquest:** three capture points (A, B, C). Stand in a ring to take it; holding more points drains the enemy's tickets, and every death costs one. **Team deathmatch:** first to 100 kills.
+- **Five classes:** Rifleman (assault rifle, two frag grenades), Gunner (100-round machine gun, much steadier crouched or prone), Marksman (scoped rifle: two body hits or one headshot), Medic (submachine gun, heals you and nearby allies), Engineer (shotgun, hands out ammunition, counts double when capturing).
+- **Tactical movement:** sprint, crouch (C) and prone (Z). A crate hides you when crouched but not when standing; prefab walls hide everyone. Headshots do extra damage. Health tops up slowly to 60 after a few seconds out of fire; above that you need a medic.
+- **Your soldiers are the Sprite Forge armies** standing in the 3D world as 8-facing pictures (Doom style), with walk, run, shoot, reload, crouch, prone, crawl and death animations. Allies wear a marker in their colour; enemies do not.
+- **When you die:** see who got you, change class, and deploy at base or at any point your side holds.
+- **HUD:** tickets or kills and the clock, the three points, health, ammo, your ability, a crosshair that opens with spread, hit markers, a capture bar, a kill feed and a minimap (enemies show only while they fire). Tab shows the scoreboard; Esc pauses.
+
+Look out for:
+- It is laptop only for now (keyboard and mouse); touch controls come with the phone pass.
+- Bots are deliberately busy: expect a lot of fighting around B.
+- Sounds are synthesised placeholders.
+
 ## Forge scenery: clearer winter trees (Dec 2026)
 - Bare broadleaf trees in winter now have a proper crown of limbs and fine twigs with snow on the branches, so they read as trees rather than brown smudges. Part of the crown sits on the sway layer, so they still move in the wind.
 - Winter birch has dark limbs on its pale trunk, and the winter willow keeps swaying strands.

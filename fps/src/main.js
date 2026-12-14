@@ -1,0 +1,386 @@
+// Frontier Strike: the page. Loads the rules and soldiers, runs the menus,
+// and drives the match: 60 rule ticks a second, drawn as fast as the screen
+// allows, blending between ticks so movement looks smooth.
+
+import { createMatch, step, spawnOptions } from './sim/match.js';
+import { seedFrom } from './sim/rng.js';
+import { createBots, botCommands } from './ai/bots.js';
+import { buildWorld, buildPoints } from './render/world.js';
+import { SoldierView, loadSheet } from './render/soldiers.js';
+import { ViewModel } from './render/viewmodel.js';
+import { Effects } from './render/fx.js';
+import { Sound } from './render/audio.js';
+import { Input } from './ui/input.js';
+import { Hud, escapeHtml } from './ui/hud.js';
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SETTINGS_KEY = 'frontier-strike-settings';
+
+async function json(path) {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error(`could not load ${path}`);
+  return r.json();
+}
+
+async function loadRules() {
+  const [game, classes, modes, bots, factions, map, text] = await Promise.all([
+    json('rules/game.json'), json('rules/classes.json'), json('rules/modes.json'), json('rules/bots.json'),
+    json('rules/factions.json'), json('rules/maps/colony.json'), json('rules/text/en-GB.json'),
+  ]);
+  return { game, classes, modes, bots, factions, map, text };
+}
+
+const rules = await loadRules();
+const t = (key, vars) => {
+  let s = rules.text[key] ?? key;
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
+  return s;
+};
+const colours = rules.factions.order.map((side) => rules.factions.sides[side].colour);
+
+// Settings kept between visits.
+const settings = Object.assign({ side: 0, mode: 'conquest', bots: 'veteran', classId: 'rifleman', sens: 1 }, (() => {
+  try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) ?? {}; } catch { return {}; }
+})());
+const saveSettings = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* private mode */ } };
+
+// Text in the page.
+document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+$('title').textContent = t('title');
+$('subtitle').textContent = t('subtitle');
+document.title = t('title');
+
+// Renderer and scene.
+const canvas = $('view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: params.has('test') });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.autoClear = false;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, 1, 0.05, 400);
+camera.rotation.order = 'YXZ';
+const viewModel = new ViewModel();
+const fx = new Effects(scene);
+const sound = new Sound();
+const input = new Input(canvas);
+input.sens = settings.sens;
+
+const mapPreview = createMatch(rules, { seed: 1, mode: 'conquest', playerTeam: -1, playerClass: 'rifleman', playerName: '', teamSize: 0 }).map;
+buildWorld(scene, mapPreview, colours);
+let pointViews = [];
+const hud = new Hud(t, rules, mapPreview, colours);
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+// Soldiers' sprite sheets, loaded in the background while the menu shows.
+const sheets = new Map();
+const units = [...new Set(Object.values(rules.factions.sides).flatMap((s) => Object.values(s.classes).flat()))];
+let loaded = 0;
+const sheetsReady = Promise.all(units.map((u) => loadSheet('assets/sprites', u).then((s) => { sheets.set(u, s); loaded++; showLoading(); })));
+function showLoading() {
+  const el = $('loading');
+  el.hidden = loaded >= units.length;
+  el.textContent = `${t('menu.loading')} ${loaded} / ${units.length}`;
+  if (loaded >= units.length) drawClassCards();
+}
+showLoading();
+const soldierView = new SoldierView(scene, sheets, colours);
+
+// Menu.
+function choices(el, items, current, onPick) {
+  el.innerHTML = '';
+  for (const it of items) {
+    const b = document.createElement('button');
+    b.textContent = it.label;
+    b.classList.toggle('on', it.value === current);
+    b.addEventListener('click', () => { onPick(it.value); });
+    el.appendChild(b);
+  }
+}
+
+function portrait(unit) {
+  const s = sheets.get(unit);
+  if (!s) return '';
+  const f = s.meta.frames[s.meta.anims.idle.dirs[2][0]];
+  const c = document.createElement('canvas');
+  c.width = f[2]; c.height = f[3];
+  c.getContext('2d').drawImage(s.img, f[0], f[1], f[2], f[3], 0, 0, f[2], f[3]);
+  return c.toDataURL();
+}
+
+function classCards(el, team, current, onPick) {
+  el.innerHTML = '';
+  const side = rules.factions.sides[rules.factions.order[team]];
+  for (const id of rules.classes.order) {
+    const c = rules.classes.classes[id];
+    const b = document.createElement('button');
+    b.classList.toggle('on', id === current);
+    const img = portrait(side.classes[id][0]);
+    b.innerHTML = `${img ? `<img alt="" src="${img}">` : ''}<strong>${escapeHtml(t(c.nameKey))}</strong><small>${escapeHtml(t(c.blurbKey))}</small>`;
+    b.addEventListener('click', () => onPick(id));
+    el.appendChild(b);
+  }
+}
+
+function drawMenu() {
+  choices($('pick-side'), rules.factions.order.map((s, i) => ({ value: i, label: t(rules.factions.sides[s].nameKey) })), settings.side, (v) => { settings.side = v; saveSettings(); drawMenu(); });
+  choices($('pick-mode'), rules.modes.order.map((m) => ({ value: m, label: t(rules.modes.modes[m].nameKey) })), settings.mode, (v) => { settings.mode = v; saveSettings(); drawMenu(); });
+  $('mode-blurb').textContent = t(rules.modes.modes[settings.mode].blurbKey);
+  choices($('pick-bots'), rules.bots.order.map((d) => ({ value: d, label: t(rules.bots.difficulty[d].nameKey) })), settings.bots, (v) => { settings.bots = v; saveSettings(); drawMenu(); });
+  drawClassCards();
+  $('sens').value = settings.sens;
+}
+function drawClassCards() {
+  classCards($('pick-class'), settings.side, settings.classId, (id) => { settings.classId = id; saveSettings(); drawClassCards(); });
+}
+$('sens').addEventListener('input', (e) => { settings.sens = Number(e.target.value); input.sens = settings.sens; saveSettings(); });
+drawMenu();
+
+// The match.
+let match = null; // { state, map, bots, playerId }
+let paused = false;
+let deathClass = null, deathSpawn = 'base', wantDeploy = false, deathShown = false;
+let acc = 0, last = performance.now();
+let eyeY = 1.6;
+
+async function startMatch() {
+  sound.start();
+  $('deploy').disabled = true;
+  await sheetsReady;
+  $('deploy').disabled = false;
+  const seed = params.has('seed') ? seedFrom(params.get('seed')) : (Date.now() >>> 0);
+  const { state, map } = createMatch(rules, { seed, mode: settings.mode, playerTeam: settings.side, playerClass: settings.classId, playerName: t('you') });
+  const bots = createBots(state, rules, map, settings.bots);
+  for (const pv of pointViews) scene.remove(pv.group);
+  pointViews = buildPoints(scene, state.points, '#bdb7ab');
+  match = { state, map, bots, playerId: state.playerId };
+  const me = player();
+  input.reset(me.yaw);
+  input.enabled = true;
+  hud.feed = []; hud.drawFeed();
+  $('menu').hidden = true;
+  $('board').hidden = true;
+  $('death').hidden = true;
+  $('pause').hidden = true;
+  $('hud').hidden = false;
+  paused = false; deathShown = false; wantDeploy = false;
+  deathClass = settings.classId; deathSpawn = 'base';
+  acc = 0; last = performance.now();
+  input.lock();
+  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); } };
+}
+$('deploy').addEventListener('click', startMatch);
+
+function player() { return match?.state.soldiers.find((s) => s.id === match.playerId); }
+
+function tick() {
+  const { state, map, bots } = match;
+  const cmds = new Map();
+  botCommands(bots, state, cmds);
+  const me = player();
+  if (me.alive) cmds.set(me.id, input.command());
+  else if (wantDeploy) { cmds.set(me.id, { deploy: { classId: deathClass, spawn: deathSpawn } }); }
+  const wasAlive = me.alive;
+  step(state, rules, map, cmds);
+  if (!wasAlive && me.alive) {
+    wantDeploy = false; deathShown = false;
+    $('death').hidden = true;
+    settings.classId = me.classId; saveSettings();
+    input.reset(me.yaw);
+    input.lock();
+  }
+  handleEvents(state, me);
+}
+
+function handleEvents(state, me) {
+  for (const e of state.events) {
+    const s = e.id !== undefined ? state.soldiers.find((x) => x.id === e.id) : null;
+    const dist = s ? Math.hypot(s.x - me.x, s.z - me.z) : 0;
+    if (e.type === 'shot') {
+      const w = rules.classes.classes[s.classId].weapon;
+      if (e.pellet === 0) {
+        if (s.id === me.id) viewModel.fired(rules.classes.weapons[w].kick);
+        sound.shot(w, s.id === me.id ? 0 : dist);
+      }
+      if (s.id === me.id) {
+        // Your own tracer starts at the gun, a little right of and below your eye.
+        const fwd = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
+        const right = new THREE.Vector3(1, 0, 0).applyEuler(camera.rotation);
+        const o = camera.position.clone().addScaledVector(fwd, 0.6).addScaledVector(right, me.ads ? 0 : 0.18).add(new THREE.Vector3(0, -0.12, 0));
+        if (e.pellet === 0 || e.pellet % 3 === 0) fx.tracer(o.x, o.y, o.z, e.ex, e.ey, e.ez);
+      } else if (e.pellet === 0) fx.tracer(e.x, e.y - 0.15, e.z, e.ex, e.ey, e.ez);
+      if (!e.hit && (e.pellet === 0 || e.pellet % 3 === 0)) fx.puff(e.ex, e.ey, e.ez, '#9c7254', 3, 0.6);
+    }
+    if (e.type === 'hit') {
+      soldierView.flash(e.id);
+      if (e.by === me.id) { hud.showHit(false); sound.hit(); }
+      if (e.id === me.id) hud.hurtFlash(e.amount);
+      if (s) fx.puff(s.x, rules.game.soldier.stances[s.stance].height * 0.7, s.z, '#ffcf7a', 2, 0.5);
+    }
+    if (e.type === 'kill') {
+      const killer = state.soldiers.find((x) => x.id === e.by);
+      if (killer) hud.addFeed(t('feed.killed', { a: hud.name(killer, me), b: hud.name(s, me) }));
+      if (e.by === me.id) hud.showHit(true);
+    }
+    if (e.type === 'capture') hud.addFeed(t('feed.captured', { side: `<span class="t${e.team}">${escapeHtml(t(rules.factions.sides[state.teams[e.team].side].nameKey))}</span>`, id: e.point }));
+    if (e.type === 'explode') { fx.explosion(e.x, e.y, e.z, e.r); sound.boom(Math.hypot(e.x - me.x, e.z - me.z)); }
+    if (e.type === 'heal') fx.ring(e.x, e.z, e.r, '#7cc152');
+    if (e.type === 'resupply') fx.ring(e.x, e.z, e.r, '#e0a13a');
+    if (e.type === 'end') endMatch();
+  }
+}
+
+function endMatch() {
+  input.enabled = false;
+  input.unlock();
+  const s = match.state;
+  const title = s.winner >= 0 ? t('end.won', { side: t(rules.factions.sides[s.teams[s.winner].side].nameKey) }) : t('end.draw');
+  hud.board(s, player(), title, true);
+  $('board').hidden = false;
+  $('death').hidden = true;
+}
+
+function showDeath(me) {
+  const s = match.state;
+  deathShown = true;
+  input.unlock();
+  const killer = s.soldiers.find((x) => x.id === me.killedBy);
+  $('death-title').innerHTML = killer ? t('death.killedBy', { name: hud.name(killer, me) }) : escapeHtml(t('death.died'));
+  classCards($('death-class'), me.team, deathClass, (id) => { deathClass = id; showDeath(me); });
+  const opts = spawnOptions(s, rules, me.team);
+  if (!opts.includes(deathSpawn)) deathSpawn = 'base';
+  choices($('death-spawn'), opts.map((o) => ({ value: o, label: o === 'base' ? t('spawn.base') : t('spawn.point', { id: o }) })), deathSpawn, (v) => { deathSpawn = v; showDeath(me); });
+  $('death').hidden = false;
+}
+$('respawn').addEventListener('click', () => { wantDeploy = true; sound.start(); });
+
+function setPaused(on) {
+  paused = on;
+  $('pause').hidden = !on;
+}
+input.onLock = (locked) => {
+  if (!match || match.state.over) return;
+  const me = player();
+  $('click-to-play').hidden = locked || !me.alive || paused;
+  if (!locked && me.alive && !params.has('test')) setPaused(true);
+};
+$('click-to-play').textContent = t('hud.clickToPlay');
+$('resume').addEventListener('click', () => { setPaused(false); input.lock(); last = performance.now(); });
+$('quit').addEventListener('click', () => { setPaused(false); toMenu(); });
+$('again').addEventListener('click', startMatch);
+$('to-menu').addEventListener('click', toMenu);
+input.onLook = (dx, dy) => viewModel.look(dx, dy);
+input.onKey = (code, down) => {
+  if (!match) return;
+  if (code === 'Tab') {
+    if (down) { hud.board(match.state, player(), t(rules.modes.modes[match.state.modeId].nameKey), false); $('board').hidden = false; }
+    else if (!match.state.over) $('board').hidden = true;
+  }
+  if (down && (code === 'Space' || code === 'Enter') && !player().alive && player().respawnMs <= 0) wantDeploy = true;
+};
+
+function toMenu() {
+  match = null;
+  input.enabled = false;
+  input.unlock();
+  $('hud').hidden = true;
+  $('board').hidden = true;
+  $('death').hidden = true;
+  $('menu').hidden = false;
+  drawMenu();
+}
+
+// The frame loop.
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dtMs = Math.min(100, now - last);
+  last = now;
+  if (match && !paused && !match.state.over) {
+    acc += dtMs;
+    let n = 0;
+    while (acc >= match.state.dt && n < 6) { tick(); acc -= match.state.dt; n++; }
+    if (n === 6) acc = 0;
+  }
+  draw(dtMs, now);
+}
+
+function draw(dtMs, now) {
+  renderer.clear();
+  if (!match) {
+    // Menu backdrop: a slow pan over the colony.
+    const a = now / 30000;
+    camera.position.set(48 + Math.cos(a) * 55, 22, 40 + Math.sin(a) * 45);
+    camera.lookAt(48, 0, 40);
+    camera.fov = 60; camera.updateProjectionMatrix();
+    fx.update(dtMs);
+    renderer.render(scene, camera);
+    return;
+  }
+  const { state } = match;
+  const me = player();
+  const alpha = match.state.over || paused ? 1 : Math.min(1, acc / state.dt);
+  const cls = rules.classes.classes[me.classId];
+  const w = rules.classes.weapons[cls.weapon];
+
+  // Camera.
+  const so = rules.game.soldier;
+  const targetEye = me.alive ? so.stances[me.stance].eye : 0.4;
+  eyeY += (targetEye - eyeY) * Math.min(1, dtMs / 90);
+  const px = me.px + (me.x - me.px) * alpha, pz = me.pz + (me.z - me.pz) * alpha;
+  camera.position.set(px, eyeY, pz);
+  if (me.alive) {
+    camera.rotation.set(input.pitch, input.yaw, 0);
+  } else {
+    const killer = state.soldiers.find((x) => x.id === me.killedBy && x.alive);
+    if (killer) { camera.lookAt(killer.x, so.stances[killer.stance].height * 0.7, killer.z); }
+    if (!deathShown && state.timeMs - me.deathMs > 1200) showDeath(me);
+    if (deathShown) {
+      const wait = Math.ceil(me.respawnMs / 1000);
+      $('respawn').textContent = wait > 0 ? t('death.respawnIn', { s: wait }) : t('death.ready');
+      $('respawn').disabled = wait > 0;
+    }
+  }
+  const zoom = me.alive && me.ads ? w.adsZoom : 1;
+  input.zoom = zoom;
+  const fov = 75 / zoom;
+  if (Math.abs(camera.fov - fov) > 0.01) { camera.fov += (fov - camera.fov) * Math.min(1, dtMs / 60); camera.updateProjectionMatrix(); }
+
+  for (const pv of pointViews) {
+    const p = state.points.find((x) => x.id === pv.id);
+    const col = p.owner >= 0 ? colours[p.owner] : '#bdb7ab';
+    pv.ring.material.color.set(p.contested ? '#e0a13a' : col);
+    pv.flag.material.color.set(col);
+    pv.flag.position.y = 1.0 + 2.7 * Math.abs(p.progress);
+  }
+  soldierView.update(state, rules, camera, me.id, alpha, now, dtMs);
+  fx.syncGrenades(state.grenades);
+  fx.update(dtMs);
+  renderer.render(scene, camera);
+
+  // Your gun (hidden behind a marksman's scope when aiming, and when dead).
+  const scoped = me.alive && me.ads && w.model.scope && viewModel.adsT > 0.85;
+  $('scope').hidden = !scoped;
+  viewModel.setWeapon(`${me.classId}:${me.unit}`, w.model, me.team === 0 ? '#2b2b2e' : '#4b5233');
+  viewModel.update(me, dtMs, reduceMotion);
+  viewModel.render(renderer, camera.aspect, !me.alive || scoped);
+  hud.update(state, me, dtMs);
+}
+
+requestAnimationFrame(frame);
+
+if (params.has('autostart')) {
+  if (params.has('side')) settings.side = Number(params.get('side'));
+  if (params.has('mode')) settings.mode = params.get('mode');
+  if (params.has('class')) settings.classId = params.get('class');
+  startMatch();
+}

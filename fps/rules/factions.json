@@ -1,0 +1,29 @@
+{
+  "sides": {
+    "legion": {
+      "nameKey": "side.legion",
+      "colour": "#d0452f",
+      "classes": {
+        "rifleman": ["ironlegion-infantry"],
+        "gunner": ["ironlegion-heavy"],
+        "marksman": ["ironlegion-sniper"],
+        "medic": ["ironlegion-officer"],
+        "engineer": ["ironlegion-engineer"]
+      },
+      "callsigns": ["Kessler", "Brandt", "Vogt", "Richter", "Hahn", "Falk", "Lorenz", "Adler", "Krause", "Engel", "Wolff", "Stahl"]
+    },
+    "coalition": {
+      "nameKey": "side.coalition",
+      "colour": "#3f8fd6",
+      "classes": {
+        "rifleman": ["commonwealth-infantry", "directorate-infantry", "pacific-line"],
+        "gunner": ["directorate-mg", "commonwealth-heavy"],
+        "marksman": ["pacific-sniper", "commonwealth-recon"],
+        "medic": ["commonwealth-medic", "pacific-medic"],
+        "engineer": ["directorate-engineer", "pacific-engineer"]
+      },
+      "callsigns": ["Harper", "Volkov", "Tanaka", "Reid", "Orlova", "Sato", "Mercer", "Petrov", "Hayashi", "Quinn", "Belov", "Mori"]
+    }
+  },
+  "order": ["legion", "coalition"]
+}

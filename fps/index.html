@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Frontier Strike</title>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="fps.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23d0452f' stroke-width='3'/%3E%3Cpath d='M16 2v9M16 21v9M2 16h9M21 16h9' stroke='%23d0452f' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+  <canvas id="view" aria-label="Battlefield"></canvas>
+
+  <div id="hud" hidden>
+    <div class="hud-top">
+      <div class="score" id="score"></div>
+      <div class="points" id="points"></div>
+      <div class="advice" id="advice"></div>
+    </div>
+    <canvas id="minimap" width="192" height="160" aria-hidden="true"></canvas>
+    <ol class="feed" id="feed"></ol>
+    <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i></div>
+    <div class="hitmark" id="hitmark"></div>
+    <div class="scope" id="scope" hidden></div>
+    <div class="capture" id="capture" hidden><span id="capture-label"></span><b><i id="capture-bar"></i></b></div>
+    <div class="hurt" id="hurt"></div>
+    <div class="hud-bottom">
+      <div class="vitals"><span id="class-name"></span><b class="hp"><i id="hp-bar"></i></b><span id="hp-num"></span></div>
+      <div class="ability" id="ability"></div>
+      <div class="ammo"><span id="weapon-name"></span><span class="mag" id="mag"></span><span class="reserve" id="reserve"></span></div>
+    </div>
+    <div class="click-to-play" id="click-to-play" hidden></div>
+  </div>
+
+  <section class="overlay menu" id="menu">
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <div class="menu-grid">
+      <div><h2 data-t="menu.side"></h2><div class="choices" id="pick-side"></div></div>
+      <div><h2 data-t="menu.mode"></h2><div class="choices" id="pick-mode"></div><p class="blurb" id="mode-blurb"></p></div>
+      <div><h2 data-t="menu.bots"></h2><div class="choices" id="pick-bots"></div></div>
+    </div>
+    <h2 data-t="menu.class"></h2>
+    <div class="classes" id="pick-class"></div>
+    <label class="sens"><span data-t="menu.sensitivity"></span> <input type="range" id="sens" min="0.3" max="2.5" step="0.05" value="1"></label>
+    <button class="primary" id="deploy" data-t="menu.deploy"></button>
+    <p class="controls" data-t="menu.controls"></p>
+    <p class="loading" id="loading" hidden></p>
+  </section>
+
+  <section class="overlay death" id="death" hidden>
+    <h2 id="death-title"></h2>
+    <div class="classes" id="death-class"></div>
+    <h3 data-t="death.spawn"></h3>
+    <div class="choices" id="death-spawn"></div>
+    <button class="primary" id="respawn"></button>
+  </section>
+
+  <section class="overlay pause" id="pause" hidden>
+    <h2 data-t="pause.title"></h2>
+    <button class="primary" id="resume" data-t="pause.resume"></button>
+    <button id="quit" data-t="pause.quit"></button>
+  </section>
+
+  <section class="overlay board" id="board" hidden>
+    <h2 id="board-title"></h2>
+    <div class="tables" id="board-tables"></div>
+    <div class="end-actions" id="end-actions" hidden>
+      <button class="primary" id="again" data-t="end.again"></button>
+      <button id="to-menu" data-t="end.menu"></button>
+    </div>
+  </section>
+
+  <script src="vendor/three.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+// Frontier Strike (fps/): the shooter's rules and bots, played headless.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadRules } from './helpers.js';
+import { createMatch, step, rayCylinder, view, spawnOptions } from '../../fps/src/sim/match.js';
+import { buildMap, raycast, lineClear, circleBlocked } from '../../fps/src/sim/map.js';
+import { createBots, botCommands } from '../../fps/src/ai/bots.js';
+
+const rules = loadRules();
+
+function play(seed, mode, ticks, playerTeam = -1) {
+  const { state, map } = createMatch(rules, { seed, mode, playerTeam, playerClass: 'rifleman', playerName: 'You' });
+  const bots = createBots(state, rules, map, 'veteran');
+  const log = [];
+  for (let i = 0; i < ticks && !state.over; i++) {
+    const cmds = botCommands(bots, state, new Map());
+    log.push(cmds);
+    step(state, rules, map, cmds);
+  }
+  return { state, map, log };
+}
+
+function fingerprint(state) {
+  return JSON.stringify({ t: state.tick, teams: state.teams, s: state.soldiers.map((s) => [s.x.toFixed(4), s.z.toFixed(4), s.hp.toFixed(3), s.kills, s.deaths]), p: state.points });
+}
+
+test('the colony map is fair: the east half is the west half turned round', () => {
+  const map = buildMap(rules.map);
+  for (let r = 0; r < map.h; r++) {
+    for (let c = 0; c < map.w; c++) {
+      assert.equal(map.heights[r * map.w + c], map.heights[(map.h - 1 - r) * map.w + (map.w - 1 - c)]);
+    }
+  }
+  assert.equal(map.spawns[0].length, map.spawns[1].length);
+  const [a, b, c] = map.points;
+  assert.equal(a.x + c.x, map.width); assert.equal(a.z + c.z, map.depth);
+  assert.equal(b.x * 2, map.width); assert.equal(b.z * 2, map.depth);
+});
+
+test('a match replays exactly from its seed and command log', () => {
+  const first = play(11, 'conquest', 1500);
+  const { state, map } = createMatch(rules, { seed: 11, mode: 'conquest', playerTeam: -1, playerClass: 'rifleman', playerName: 'You' });
+  for (const cmds of first.log) step(state, rules, map, cmds);
+  assert.equal(fingerprint(state), fingerprint(first.state));
+  assert.equal(fingerprint(play(11, 'conquest', 1500).state), fingerprint(first.state));
+  assert.notEqual(fingerprint(play(12, 'conquest', 1500).state), fingerprint(first.state));
+});
+
+test('no NaN and values stay in range through a bot match', () => {
+  const { state, map } = play(5, 'conquest', 3000);
+  for (const s of state.soldiers) {
+    for (const k of ['x', 'z', 'hp', 'yaw', 'pitch', 'mag', 'reserve', 'bloom']) assert.ok(Number.isFinite(s[k]), `${k} is ${s[k]}`);
+    assert.ok(s.hp >= 0 && s.hp <= rules.game.soldier.health);
+    assert.ok(s.mag >= 0 && s.reserve >= 0);
+    if (s.alive) assert.ok(!circleBlocked(map, s.x, s.z, rules.game.soldier.radius - 0.01), 'nobody stands inside a wall');
+  }
+  for (const p of state.points) assert.ok(p.progress >= -1 && p.progress <= 1);
+  for (const t of state.teams) assert.ok(t.tickets >= 0 && t.tickets <= rules.modes.modes.conquest.tickets);
+});
+
+test('bot matches finish with a winner in both modes', () => {
+  for (const mode of ['conquest', 'tdm']) {
+    const { state } = play(2, mode, 60 * 60 * 15);
+    assert.ok(state.over, `${mode} ended`);
+    const kills = state.teams[0].kills + state.teams[1].kills;
+    assert.ok(kills > 20, `${mode}: bots fought (${kills} kills)`);
+  }
+});
+
+test('bullets stop at walls and hit soldiers; crates hide crouching soldiers', () => {
+  const map = buildMap(rules.map);
+  // Shooting straight down onto the ground stops at the ground.
+  assert.ok(Math.abs(raycast(map, 10, 1.6, 19, 0, -1, 0, 100) - 1.6) < 1e-6);
+  // A ray along the map's edge stops at the edge.
+  assert.ok(raycast(map, 1, 1.6, 1, -1, 0, 0, 100) <= 1.001);
+  // Cylinder hits: straight on, over the head and below the feet.
+  assert.ok(Math.abs(rayCylinder(0, 1, 0, 1, 0, 0, 5, 0, 0.4, 1.8).t - 4.6) < 1e-6);
+  assert.equal(rayCylinder(0, 2.5, 0, 1, 0, 0, 5, 0, 0.4, 1.8), null);
+  assert.equal(rayCylinder(0, 1, 0, 0, 0, 1, 5, 0, 0.4, 1.8), null);
+  // Find a crate with open ground either side along x.
+  let crate = null;
+  for (let r = 0; r < map.h && !crate; r++) {
+    for (let c = 2; c < map.w - 2; c++) {
+      const k = r * map.w + c;
+      if (map.kinds[k] === 'crate' && map.heights[k - 1] === 0 && map.heights[k + 1] === 0 && map.heights[k - 2] === 0 && map.heights[k + 2] === 0) { crate = { c, r }; break; }
+    }
+  }
+  assert.ok(crate, 'the map has a free-standing crate');
+  const z = (crate.r + 0.5) * map.tile, x0 = (crate.c - 1.5) * map.tile, x1 = (crate.c + 2.5) * map.tile;
+  const st = rules.game.soldier.stances;
+  assert.ok(lineClear(map, x0, st.stand.eye, z, x1, st.stand.eye, z), 'standing soldiers see over a crate');
+  assert.ok(!lineClear(map, x0, st.crouch.eye, z, x1, st.crouch.eye * 0.75, z), 'a crate hides crouching soldiers');
+});
+
+test('standing on a point captures it, and an engineer counts double', () => {
+  const { state, map } = createMatch(rules, { seed: 3, mode: 'conquest', playerTeam: 0, playerClass: 'engineer', playerName: 'You', teamSize: 1 });
+  const me = state.soldiers.find((s) => s.id === state.playerId);
+  const enemy = state.soldiers.find((s) => s.team === 1);
+  enemy.alive = false; enemy.respawnMs = 1e9;
+  const a = state.points.find((p) => p.id === 'A');
+  me.x = a.x; me.z = a.z;
+  const mode = rules.modes.modes.conquest;
+  const ticks = Math.ceil(mode.captureMs / 2 / state.dt) + 2;
+  for (let i = 0; i < ticks; i++) step(state, rules, map, new Map([[me.id, {}]]));
+  assert.equal(a.owner, 0);
+  assert.equal(me.caps, 1);
+  assert.ok(spawnOptions(state, rules, 0).includes('A'));
+});
+
+test('a soldier killed loses a ticket and respawns where asked', () => {
+  const { state, map } = createMatch(rules, { seed: 4, mode: 'conquest', playerTeam: 0, playerClass: 'rifleman', playerName: 'You', teamSize: 1 });
+  const me = state.soldiers.find((s) => s.id === state.playerId);
+  const enemy = state.soldiers.find((s) => s.team === 1);
+  // Put the enemy right in front of us and fire until it falls.
+  // Both on the open road through the middle of the west half, eight metres apart.
+  me.x = 10; me.z = 19; enemy.x = 18; enemy.z = 19; me.protectMs = 0; enemy.protectMs = 0;
+  assert.ok(lineClear(map, 10, 1.6, 19, 18, 1.2, 19));
+  const before = state.teams[1].tickets;
+  for (let i = 0; i < 600 && enemy.alive; i++) step(state, rules, map, new Map([[me.id, { fire: true, yaw: -Math.PI / 2, pitch: -0.05 }]]));
+  assert.equal(enemy.alive, false);
+  assert.equal(me.kills, 1);
+  assert.equal(state.teams[1].tickets, before - 1);
+  for (let i = 0; i < rules.game.soldier.respawnMs / state.dt + 2; i++) step(state, rules, map, new Map([[enemy.id, { deploy: { classId: 'medic', spawn: 'base' } }]]));
+  assert.equal(enemy.alive, true);
+  assert.equal(enemy.classId, 'medic');
+  assert.ok(rules.factions.sides.coalition.classes.medic.includes(enemy.unit));
+});
+
+test('bots only see what is in their line of sight', () => {
+  const { state, map } = createMatch(rules, { seed: 6, mode: 'tdm', playerTeam: -1, playerClass: 'rifleman', playerName: 'You', teamSize: 1 });
+  const [a, b] = state.soldiers;
+  a.x = 20; a.z = 21; b.x = 30; b.z = 21;
+  assert.ok(view(state, rules, map, a.id, 90, 0).enemies.some((e) => e.id === b.id && e.seen));
+  b.x = 300; b.z = 300;
+  assert.equal(view(state, rules, map, a.id, 90, 0).enemies.length, 0);
+});
+
+test('every class, weapon, unit and text key the data names exists', () => {
+  for (const [id, c] of Object.entries(rules.classes.classes)) {
+    assert.ok(rules.classes.weapons[c.weapon], `${id} weapon`);
+    if (c.ability) assert.ok(rules.classes.abilities[c.ability], `${id} ability`);
+    for (const key of [c.nameKey, c.blurbKey]) assert.ok(rules.text[key], key);
+    for (const side of Object.values(rules.factions.sides)) assert.ok(side.classes[id]?.length, `${id} has sprites`);
+  }
+  for (const w of Object.values(rules.classes.weapons)) assert.ok(rules.text[w.nameKey], w.nameKey);
+  for (const m of Object.values(rules.modes.modes)) assert.ok(rules.text[m.nameKey] && rules.text[m.blurbKey]);
+  for (const s of Object.values(rules.factions.sides)) assert.ok(rules.text[s.nameKey]);
+});

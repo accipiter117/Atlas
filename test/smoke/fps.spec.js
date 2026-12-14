@@ -1,0 +1,53 @@
+// Frontier Strike (fps/): the menu opens, a match starts and plays, the HUD
+// updates and nothing throws. Laptop sizes only until the phone pass.
+
+import { test, expect } from '@playwright/test';
+
+const laptopOnly = (info) => test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
+
+test('menu shows sides, modes, bots and five classes with portraits', async ({ page }, info) => {
+  laptopOnly(info);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test');
+  await expect(page.locator('#title')).toHaveText('Frontier Strike');
+  await expect(page.locator('#pick-side button')).toHaveCount(2);
+  await expect(page.locator('#pick-mode button')).toHaveCount(2);
+  await expect(page.locator('#pick-bots button')).toHaveCount(3);
+  await expect(page.locator('#pick-class img')).toHaveCount(5, { timeout: 20000 });
+  await page.screenshot({ path: 'test-results/fps-menu.png' });
+  expect(errors).toEqual([]);
+});
+
+test('a conquest match plays: soldiers fight, the clock runs and the HUD keeps up', async ({ page }, info) => {
+  laptopOnly(info);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&seed=smoke');
+  await expect(page.locator('#pick-class img')).toHaveCount(5, { timeout: 20000 });
+  await page.locator('#pick-class button').nth(1).click();
+  await page.locator('#deploy').click();
+  await expect(page.locator('#hud')).toBeVisible();
+  await expect(page.locator('#class-name')).toHaveText('Gunner');
+  await page.evaluate(() => window.__fps.forceStep(900));
+  const s = await page.evaluate(() => ({ t: window.__fps.state.timeMs, kills: window.__fps.state.teams[0].kills + window.__fps.state.teams[1].kills }));
+  expect(s.t).toBeGreaterThan(14000);
+  expect(s.kills).toBeGreaterThan(0);
+  await expect(page.locator('#mag')).toHaveText(/\d+/);
+  await expect(page.locator('#points span')).toHaveCount(3);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: 'test-results/fps-match.png' });
+  expect(errors).toEqual([]);
+});
+
+test('team deathmatch has no points; Tab shows the scoreboard', async ({ page }, info) => {
+  laptopOnly(info);
+  await page.goto('fps/?test&autostart&mode=tdm&seed=tdm');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('#points span')).toHaveCount(0);
+  await page.keyboard.down('Tab');
+  await expect(page.locator('#board')).toBeVisible();
+  await expect(page.locator('#board-tables tbody tr')).toHaveCount(20);
+  await page.keyboard.up('Tab');
+  await expect(page.locator('#board')).toBeHidden();
+});

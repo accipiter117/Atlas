@@ -1,0 +1,61 @@
+{
+  "tickRate": 60,
+  "teamSize": 10,
+  "soldier": {
+    "radius": 0.35,
+    "health": 100,
+    "regenDelayMs": 6000,
+    "regenPerSecond": 8,
+    "regenCap": 60,
+    "spawnProtectMs": 2000,
+    "respawnMs": 8000,
+    "stances": {
+      "stand": {
+        "eye": 1.6,
+        "height": 1.8,
+        "speed": 4.2,
+        "spread": 1.0
+      },
+      "crouch": {
+        "eye": 1.05,
+        "height": 1.2,
+        "speed": 2.2,
+        "spread": 0.65
+      },
+      "prone": {
+        "eye": 0.35,
+        "height": 0.5,
+        "speed": 0.9,
+        "spread": 0.45
+      }
+    },
+    "sprintSpeed": 6.4,
+    "adsSpeedMul": 0.6,
+    "stanceChangeMs": 350,
+    "headZone": 0.28,
+    "headMul": 1.8
+  },
+  "grenade": {
+    "throwSpeed": 16,
+    "upward": 0.35,
+    "gravity": 18,
+    "fuseMs": 2200,
+    "bounce": 0.35,
+    "radius": 7,
+    "damage": 110
+  },
+  "shotEventMs": 70,
+  "botClassMix": [
+    "rifleman",
+    "gunner",
+    "medic",
+    "rifleman",
+    "marksman",
+    "engineer",
+    "rifleman",
+    "medic",
+    "gunner",
+    "rifleman"
+  ],
+  "lookPitchMax": 1.45
+}

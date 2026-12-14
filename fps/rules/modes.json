@@ -1,0 +1,28 @@
+{
+  "order": [
+    "conquest",
+    "tdm"
+  ],
+  "modes": {
+    "conquest": {
+      "nameKey": "mode.conquest",
+      "blurbKey": "mode.conquest.blurb",
+      "points": true,
+      "spawnAtPoints": true,
+      "tickets": 300,
+      "ticketPerDeath": 1,
+      "bleedEveryMs": 4000,
+      "captureMs": 9000,
+      "captureMaxRate": 3,
+      "timeLimitMs": 900000
+    },
+    "tdm": {
+      "nameKey": "mode.tdm",
+      "blurbKey": "mode.tdm.blurb",
+      "points": false,
+      "spawnAtPoints": false,
+      "scoreLimit": 100,
+      "timeLimitMs": 600000
+    }
+  }
+}

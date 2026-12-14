@@ -1,0 +1,163 @@
+// Soldiers drawn as Sprite Forge billboards, Doom style: an upright picture
+// that always turns to face the camera, showing whichever of the 8 facings
+// matches the angle you see the soldier from. Presentation only.
+
+const DIR_COUNT = 8;
+
+const VERT = `
+varying vec2 vUv;
+#include <fog_pars_vertex>
+void main() {
+  vUv = uv;
+  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+  gl_Position = projectionMatrix * mvPosition;
+  #include <fog_vertex>
+}`;
+const FRAG = `
+uniform sampler2D map;
+uniform vec4 rect;
+uniform float flash;
+uniform float shade;
+varying vec2 vUv;
+#include <fog_pars_fragment>
+void main() {
+  vec4 c = texture2D(map, vec2(mix(rect.x, rect.z, vUv.x), mix(rect.y, rect.w, vUv.y)));
+  if (c.a < 0.5) discard;
+  gl_FragColor = vec4(mix(c.rgb * shade, vec3(1.0, 0.95, 0.85), flash), 1.0);
+  #include <fog_fragment>
+}`;
+
+/** Loads one packed sheet (tools/fps-pack-sprites.py). */
+export async function loadSheet(base, unit) {
+  const [meta, img] = await Promise.all([
+    fetch(`${base}/${unit}.json`).then((r) => r.json()),
+    new Promise((resolve, reject) => { const i = new Image(); i.onload = () => resolve(i); i.onerror = reject; i.src = `${base}/${unit}.png`; }),
+  ]);
+  const tex = new THREE.Texture(img);
+  tex.magFilter = THREE.NearestFilter;
+  tex.minFilter = THREE.NearestFilter;
+  tex.generateMipmaps = false;
+  tex.needsUpdate = true;
+  return { meta, tex, img, W: img.width, H: img.height };
+}
+
+const plane = new THREE.PlaneGeometry(1, 1).translate(0.5, 0.5, 0);
+
+export class SoldierView {
+  constructor(scene, sheets, teamColours) {
+    this.scene = scene;
+    this.sheets = sheets;
+    this.teamColours = teamColours;
+    this.views = new Map();
+    this.shadowGeo = new THREE.CircleGeometry(0.45, 16).rotateX(-Math.PI / 2);
+    this.shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false });
+  }
+
+  ensure(s) {
+    let v = this.views.get(s.id);
+    if (v && v.unit === s.unit) return v;
+    if (v) this.remove(s.id);
+    const sheet = this.sheets.get(s.unit);
+    if (!sheet) return null;
+    const mat = new THREE.ShaderMaterial({
+      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { map: { value: null }, rect: { value: new THREE.Vector4() }, flash: { value: 0 }, shade: { value: 1 } }]),
+      vertexShader: VERT, fragmentShader: FRAG, fog: true, side: THREE.DoubleSide,
+    });
+    mat.uniforms.map.value = sheet.tex;
+    const group = new THREE.Group();
+    const mesh = new THREE.Mesh(plane, mat);
+    group.add(mesh);
+    const shadow = new THREE.Mesh(this.shadowGeo, this.shadowMat);
+    shadow.position.y = 0.02;
+    const marker = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), new THREE.MeshBasicMaterial({ color: this.teamColours[s.team], fog: false }));
+    marker.scale.y = 1.4;
+    this.scene.add(group, shadow, marker);
+    v = { unit: s.unit, sheet, group, mesh, mat, shadow, marker, anim: '', animStart: 0, flash: 0, wasAlive: s.alive };
+    this.views.set(s.id, v);
+    return v;
+  }
+
+  remove(id) {
+    const v = this.views.get(id);
+    if (!v) return;
+    this.scene.remove(v.group, v.shadow, v.marker);
+    v.mat.dispose();
+    this.views.delete(id);
+  }
+
+  flash(id) { const v = this.views.get(id); if (v) v.flash = 1; }
+
+  /** Draw every soldier for this frame. alpha blends between the last two ticks. */
+  update(state, rules, camera, playerId, alpha, nowMs, dtMs) {
+    const camX = camera.position.x, camZ = camera.position.z;
+    const me = state.soldiers.find((s) => s.id === playerId);
+    for (const s of state.soldiers) {
+      if (s.id === playerId) continue;
+      const v = this.ensure(s);
+      if (!v) continue;
+      const deadFor = s.alive ? 0 : state.timeMs - s.deathMs;
+      const visible = s.alive || deadFor < 6000;
+      v.group.visible = v.shadow.visible = visible;
+      v.marker.visible = visible && s.alive && me && s.team === me.team;
+      if (!visible) continue;
+      const x = s.px + (s.x - s.px) * alpha, z = s.pz + (s.z - s.pz) * alpha;
+      v.group.position.set(x, 0, z);
+      v.shadow.position.set(x, 0.02, z);
+      v.group.rotation.y = Math.atan2(camX - x, camZ - z);
+
+      // Which facing: the soldier's heading measured against the line to the camera.
+      let tx = camX - x, tz = camZ - z;
+      const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
+      const fx = -Math.sin(s.yaw), fz = -Math.cos(s.yaw);
+      const sx = fx * tz - fz * tx;
+      const sy = fx * tx + fz * tz;
+      const dir = ((Math.round(Math.atan2(sy, sx) / (Math.PI / 4)) % DIR_COUNT) + DIR_COUNT) % DIR_COUNT;
+
+      const { name, start, hold } = this.pickAnim(s, state, rules, v);
+      if (name !== v.anim) { v.anim = name; v.animStart = start ?? nowMs; }
+      const a = v.sheet.meta.anims[name] ?? v.sheet.meta.anims.idle;
+      const seq = a.dirs[dir];
+      let i;
+      if (hold !== undefined) i = hold < 0 ? seq.length + hold : hold;
+      else {
+        const t = (name === 'death' ? state.timeMs - s.deathMs : nowMs - v.animStart) / a.ms;
+        i = a.loop ? Math.floor(t) % seq.length : Math.min(seq.length - 1, Math.floor(t));
+      }
+      const f = v.sheet.meta.frames[seq[Math.max(0, Math.min(seq.length - 1, i))]];
+      const mpp = v.sheet.meta.mpp;
+      const [fxp, fyp, fw, fh, ox, oy] = f;
+      v.mat.uniforms.rect.value.set(fxp / v.sheet.W, 1 - (fyp + fh) / v.sheet.H, (fxp + fw) / v.sheet.W, 1 - fyp / v.sheet.H);
+      v.mesh.scale.set(fw * mpp, fh * mpp, 1);
+      v.mesh.position.set(-ox * mpp, -(fh - oy) * mpp, 0);
+      v.flash = Math.max(0, v.flash - dtMs / 120);
+      v.mat.uniforms.flash.value = v.flash * 0.8;
+      v.marker.position.set(x, rules.game.soldier.stances[s.stance].height + 0.45, z);
+      v.marker.rotation.y += dtMs / 400;
+    }
+    for (const id of [...this.views.keys()]) if (!state.soldiers.some((s) => s.id === id)) this.remove(id);
+  }
+
+  pickAnim(s, state, rules, v) {
+    const has = (n) => !!v.sheet.meta.anims[n];
+    if (!s.alive) return { name: 'death', start: 0 };
+    const firing = state.timeMs - s.lastShotMs < 220;
+    const moving = s.moving > 0.3;
+    if (s.stance === 'prone') {
+      if (moving && has('crawl')) return { name: 'crawl' };
+      if (firing && has('proneShoot')) return { name: 'proneShoot' };
+      return { name: 'prone', hold: -1 };
+    }
+    if (s.stance === 'crouch') {
+      if (firing && has('crouchShoot')) return { name: 'crouchShoot' };
+      if (moving && has('crouchWalk')) return { name: 'crouchWalk' };
+      if (has('crouch')) return { name: 'crouch', hold: -1 };
+      // No crouch drawn for this soldier: the middle of getting up from prone is a kneel.
+      return { name: 'rise', hold: Math.floor(v.sheet.meta.anims.rise.dirs[0].length / 2) };
+    }
+    if (firing) return { name: 'shoot' };
+    if (s.reloadMs > 0 && has('reload')) return { name: 'reload' };
+    if (s.moving > 4.8 && has('run')) return { name: 'run' };
+    if (moving) return { name: 'walk' };
+    return { name: 'idle' };
+  }
+}

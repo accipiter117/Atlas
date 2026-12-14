@@ -1,0 +1,234 @@
+{
+  "order": [
+    "rifleman",
+    "gunner",
+    "marksman",
+    "medic",
+    "engineer"
+  ],
+  "classes": {
+    "rifleman": {
+      "nameKey": "class.rifleman",
+      "blurbKey": "class.rifleman.blurb",
+      "weapon": "rifle",
+      "ability": "grenade",
+      "speedMul": 1.0,
+      "captureWeight": 1,
+      "braceSpreadMul": 1
+    },
+    "gunner": {
+      "nameKey": "class.gunner",
+      "blurbKey": "class.gunner.blurb",
+      "weapon": "lmg",
+      "ability": null,
+      "speedMul": 0.88,
+      "captureWeight": 1,
+      "braceSpreadMul": 0.5
+    },
+    "marksman": {
+      "nameKey": "class.marksman",
+      "blurbKey": "class.marksman.blurb",
+      "weapon": "dmr",
+      "ability": null,
+      "speedMul": 1.0,
+      "captureWeight": 1,
+      "braceSpreadMul": 1
+    },
+    "medic": {
+      "nameKey": "class.medic",
+      "blurbKey": "class.medic.blurb",
+      "weapon": "smg",
+      "ability": "heal",
+      "speedMul": 1.05,
+      "captureWeight": 1,
+      "braceSpreadMul": 1
+    },
+    "engineer": {
+      "nameKey": "class.engineer",
+      "blurbKey": "class.engineer.blurb",
+      "weapon": "shotgun",
+      "ability": "resupply",
+      "speedMul": 1.0,
+      "captureWeight": 2,
+      "braceSpreadMul": 1
+    }
+  },
+  "weapons": {
+    "rifle": {
+      "nameKey": "weapon.rifle",
+      "damage": 20,
+      "pellets": 1,
+      "rpm": 600,
+      "auto": true,
+      "mag": 30,
+      "reserve": 150,
+      "reloadMs": 2200,
+      "range": 120,
+      "falloffStart": 30,
+      "falloffMin": 0.6,
+      "spread": {
+        "hip": 2.2,
+        "ads": 0.35,
+        "move": 1.6,
+        "bloom": 0.25,
+        "bloomMax": 2.5,
+        "recover": 6
+      },
+      "adsZoom": 1.4,
+      "kick": 0.6,
+      "model": {
+        "body": "#3a3d42",
+        "trim": "#7c8088",
+        "length": 0.62,
+        "barrel": 0.22,
+        "mag": "curved",
+        "scope": false
+      }
+    },
+    "lmg": {
+      "nameKey": "weapon.lmg",
+      "damage": 19,
+      "pellets": 1,
+      "rpm": 720,
+      "auto": true,
+      "mag": 100,
+      "reserve": 200,
+      "reloadMs": 4600,
+      "range": 120,
+      "falloffStart": 35,
+      "falloffMin": 0.6,
+      "spread": {
+        "hip": 3.4,
+        "ads": 0.9,
+        "move": 2.6,
+        "bloom": 0.22,
+        "bloomMax": 3.5,
+        "recover": 4
+      },
+      "adsZoom": 1.3,
+      "kick": 0.8,
+      "model": {
+        "body": "#2d3029",
+        "trim": "#6b6f5a",
+        "length": 0.78,
+        "barrel": 0.3,
+        "mag": "drum",
+        "scope": false
+      }
+    },
+    "dmr": {
+      "nameKey": "weapon.dmr",
+      "damage": 75,
+      "pellets": 1,
+      "rpm": 80,
+      "auto": false,
+      "mag": 6,
+      "reserve": 36,
+      "reloadMs": 2800,
+      "range": 200,
+      "falloffStart": 120,
+      "falloffMin": 0.85,
+      "spread": {
+        "hip": 4.0,
+        "ads": 0.04,
+        "move": 3.0,
+        "bloom": 1.5,
+        "bloomMax": 3.0,
+        "recover": 5
+      },
+      "adsZoom": 3.5,
+      "kick": 2.2,
+      "model": {
+        "body": "#3b3530",
+        "trim": "#8a7a62",
+        "length": 0.86,
+        "barrel": 0.36,
+        "mag": "box",
+        "scope": true
+      }
+    },
+    "smg": {
+      "nameKey": "weapon.smg",
+      "damage": 16,
+      "pellets": 1,
+      "rpm": 860,
+      "auto": true,
+      "mag": 35,
+      "reserve": 175,
+      "reloadMs": 1900,
+      "range": 70,
+      "falloffStart": 15,
+      "falloffMin": 0.5,
+      "spread": {
+        "hip": 2.0,
+        "ads": 0.7,
+        "move": 1.0,
+        "bloom": 0.2,
+        "bloomMax": 2.2,
+        "recover": 8
+      },
+      "adsZoom": 1.25,
+      "kick": 0.45,
+      "model": {
+        "body": "#34373d",
+        "trim": "#9aa0a8",
+        "length": 0.46,
+        "barrel": 0.12,
+        "mag": "straight",
+        "scope": false
+      }
+    },
+    "shotgun": {
+      "nameKey": "weapon.shotgun",
+      "damage": 13,
+      "pellets": 9,
+      "rpm": 75,
+      "auto": false,
+      "mag": 6,
+      "reserve": 36,
+      "reloadMs": 2600,
+      "range": 40,
+      "falloffStart": 8,
+      "falloffMin": 0.25,
+      "spread": {
+        "hip": 4.5,
+        "ads": 3.2,
+        "move": 0.8,
+        "bloom": 0.6,
+        "bloomMax": 1.5,
+        "recover": 6
+      },
+      "adsZoom": 1.15,
+      "kick": 2.6,
+      "model": {
+        "body": "#2f2a26",
+        "trim": "#7b5a3a",
+        "length": 0.7,
+        "barrel": 0.28,
+        "mag": "tube",
+        "scope": false
+      }
+    }
+  },
+  "abilities": {
+    "grenade": {
+      "nameKey": "ability.grenade",
+      "charges": 2,
+      "cooldownMs": 18000
+    },
+    "heal": {
+      "nameKey": "ability.heal",
+      "charges": 1,
+      "cooldownMs": 14000,
+      "radius": 7,
+      "amount": 60
+    },
+    "resupply": {
+      "nameKey": "ability.resupply",
+      "charges": 1,
+      "cooldownMs": 18000,
+      "radius": 7,
+      "mags": 2
+    }
+  }
+}

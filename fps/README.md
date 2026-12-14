@@ -1,0 +1,22 @@
+# Frontier Strike
+
+A first-person shooter in the browser: the Iron Legion against the Coalition, ten a side, against bots. It lives in Atlas as its own page and shares Atlas's fonts, tools and tests, but not its engine.
+
+Play it: https://accipiter117.github.io/Atlas/fps/
+
+## How it is put together
+
+- `rules/`: every number and word. `game.json` (movement, health, stances, grenades), `classes.json` (five classes, their weapons and abilities), `modes.json` (conquest and team deathmatch), `bots.json` (three difficulties and how bots think), `factions.json` (which Sprite Forge soldiers each side uses per class), `maps/colony.json` (made by `tools/fps-make-colony.py`), `text/en-GB.json`.
+- `src/sim/`: the rules, 60 ticks a second. No screen, clock or loose dice: a match replays exactly from its seed and command log, which is what online play will need.
+- `src/ai/bots.js`: bots read only what they could see or hear and send the same commands as your keys.
+- `src/render/`: three.js. The colony is built from the map grid in code; soldiers are Sprite Forge billboards (8 facings, Doom style); your gun is drawn from blocks.
+- `src/ui/`: keyboard and mouse, the HUD and menus.
+- `vendor/three.min.js`: three.js r128, copied in (see `vendor/README.md`).
+
+## Adding things
+
+- A soldier look: export from the Sprite Forge, list the unit in `rules/factions.json`, run `python3 tools/fps-pack-sprites.py <export folder>`.
+- A class or weapon: data only, in `rules/classes.json` plus its words in `rules/text/en-GB.json`.
+- A map: a grid of letters with the legend in the map file (see `colony.json`).
+
+Useful addresses: `?seed=anything` for a repeatable match; `?autostart&mode=tdm&side=1&class=medic` to skip the menu.

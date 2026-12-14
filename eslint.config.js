@@ -14,7 +14,7 @@ const shared = {
 
 export default [
   // Vendored code from other Atlas-owner projects is kept unchanged so it can be refreshed (src/battles/*/sim/vendor).
-  { ignores: ['node_modules/**', 'test-results/**', 'playwright-report/**', 'src/battles/*/sim/vendor/**', '.cache/**', 'tools/gen/unit-art/killzone/**', 'shots/**'] },
+  { ignores: ['node_modules/**', 'test-results/**', 'playwright-report/**', 'src/battles/*/sim/vendor/**', '.cache/**', 'tools/gen/unit-art/killzone/**', 'shots/**', 'fps/vendor/**'] },
   {
     files: ['src/**/*.js'],
     languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: { ...globals.browser } },
@@ -24,6 +24,12 @@ export default [
     // Sprite Forge (forge/): a standalone browser page, not part of the game.
     files: ['forge/**/*.js'],
     languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: { ...globals.browser } },
+    rules: shared,
+  },
+  {
+    // Frontier Strike (fps/): the first-person shooter, a standalone page. three.js arrives as a global from fps/vendor.
+    files: ['fps/**/*.js'],
+    languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: { ...globals.browser, THREE: 'readonly' } },
     rules: shared,
   },
   {
