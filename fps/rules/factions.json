@@ -4,26 +4,93 @@
       "nameKey": "side.legion",
       "colour": "#d0452f",
       "classes": {
-        "rifleman": ["ironlegion-infantry"],
-        "gunner": ["ironlegion-heavy"],
-        "marksman": ["ironlegion-sniper"],
-        "medic": ["ironlegion-officer"],
-        "engineer": ["ironlegion-engineer"]
+        "rifleman": [
+          "ironlegion-infantry"
+        ],
+        "gunner": [
+          "ironlegion-heavy"
+        ],
+        "marksman": [
+          "ironlegion-sniper"
+        ],
+        "medic": [
+          "ironlegion-officer"
+        ],
+        "engineer": [
+          "ironlegion-engineer"
+        ]
       },
-      "callsigns": ["Kessler", "Brandt", "Vogt", "Richter", "Hahn", "Falk", "Lorenz", "Adler", "Krause", "Engel", "Wolff", "Stahl"]
+      "callsigns": [
+        "Kessler",
+        "Brandt",
+        "Vogt",
+        "Richter",
+        "Hahn",
+        "Falk",
+        "Lorenz",
+        "Adler",
+        "Krause",
+        "Engel",
+        "Wolff",
+        "Stahl"
+      ],
+      "viewmodel": {
+        "sleeve": "#5b5f66",
+        "glove": "#1f2022",
+        "cuff": "#2a2c30",
+        "band": "#7d1414"
+      }
     },
     "coalition": {
       "nameKey": "side.coalition",
       "colour": "#3f8fd6",
       "classes": {
-        "rifleman": ["commonwealth-infantry", "directorate-infantry", "pacific-line"],
-        "gunner": ["directorate-mg", "commonwealth-heavy"],
-        "marksman": ["pacific-sniper", "commonwealth-recon"],
-        "medic": ["commonwealth-medic", "pacific-medic"],
-        "engineer": ["directorate-engineer", "pacific-engineer"]
+        "rifleman": [
+          "commonwealth-infantry",
+          "directorate-infantry",
+          "pacific-line"
+        ],
+        "gunner": [
+          "directorate-mg",
+          "commonwealth-heavy"
+        ],
+        "marksman": [
+          "pacific-sniper",
+          "commonwealth-recon"
+        ],
+        "medic": [
+          "commonwealth-medic",
+          "pacific-medic"
+        ],
+        "engineer": [
+          "directorate-engineer",
+          "pacific-engineer"
+        ]
       },
-      "callsigns": ["Harper", "Volkov", "Tanaka", "Reid", "Orlova", "Sato", "Mercer", "Petrov", "Hayashi", "Quinn", "Belov", "Mori"]
+      "callsigns": [
+        "Harper",
+        "Volkov",
+        "Tanaka",
+        "Reid",
+        "Orlova",
+        "Sato",
+        "Mercer",
+        "Petrov",
+        "Hayashi",
+        "Quinn",
+        "Belov",
+        "Mori"
+      ],
+      "viewmodel": {
+        "sleeve": "#6f6a48",
+        "glove": "#3b3a2c",
+        "cuff": "#2a3550",
+        "band": null
+      }
     }
   },
-  "order": ["legion", "coalition"]
+  "order": [
+    "legion",
+    "coalition"
+  ]
 }

@@ -9,18 +9,19 @@ import { makeRng, next, range, pick } from './rng.js';
 const DEG = Math.PI / 180;
 
 /**
- * rules: { game, classes, modes, factions, map } as loaded from fps/rules.
- * setup: { seed, mode, playerTeam (0, 1 or -1 to watch), playerClass, playerName }
+ * rules: { game, classes, modes, factions, maps, mapOrder } as loaded from fps/rules.
+ * setup: { seed, mode, map, playerTeam (0, 1 or -1 to watch), playerClass, playerName }
  */
 export function createMatch(rules, setup) {
   const g = rules.game;
-  const map = buildMap(rules.map);
+  const mapId = rules.maps[setup.map] ? setup.map : rules.mapOrder[0];
+  const map = buildMap(rules.maps[mapId]);
   const mode = rules.modes.modes[setup.mode];
   if (!mode) throw new Error(`unknown mode ${setup.mode}`);
   const rng = makeRng(setup.seed);
   const teamSize = setup.teamSize ?? g.teamSize;
   const state = {
-    tick: 0, timeMs: 0, seed: setup.seed, rng, modeId: setup.mode, over: false, winner: -1,
+    tick: 0, timeMs: 0, seed: setup.seed, rng, modeId: setup.mode, mapId, over: false, winner: -1,
     dt: 1000 / g.tickRate,
     teams: rules.factions.order.map((side) => ({ side, tickets: mode.tickets ?? 0, kills: 0 })),
     soldiers: [],

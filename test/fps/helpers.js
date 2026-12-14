@@ -6,10 +6,12 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'fps', 'rules');
 const read = (f) => JSON.parse(readFileSync(join(ROOT, f), 'utf8'));
 
-export function loadRules(mapId = 'colony') {
+export function loadRules() {
+  const mapOrder = read('maps/index.json').order;
   return {
     game: read('game.json'), classes: read('classes.json'), modes: read('modes.json'),
-    bots: read('bots.json'), factions: read('factions.json'), map: read(`maps/${mapId}.json`),
+    bots: read('bots.json'), factions: read('factions.json'), mapOrder,
+    maps: Object.fromEntries(mapOrder.map((id) => [id, read(`maps/${id}.json`)])),
     text: read('text/en-GB.json'),
   };
 }

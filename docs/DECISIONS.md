@@ -888,3 +888,11 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Bots** see within a field of view and range set per difficulty, hear shots, react after a delay, aim with an error that settles, fire in bursts, crouch or go prone at range, strafe, throw grenades, heal and resupply. They pick points by distance with some randomness and sometimes defend. Paths come from a distance field per goal tile.
 - **The minimap shows enemies only while they are firing**, so moving quietly matters.
 - **Not yet:** touch controls (phone pass), online play (the command design is ready for it), more modes (search and destroy, VIP, waves, zombies), vaulting and climbing.
+
+## Frontier Strike, build 2 (Dec 2026)
+- **Maps come from one tool**, tools/fps-make-maps.py (replacing fps-make-colony.py), which draws only the west half of each map and turns it round for the east, checks every point stands on open ground, and writes fps/rules/maps/index.json. Each map carries a theme (sky, fog, ground, rock, sun, lamps) so the look is data.
+- **New tile kinds**: hab (3.4 m), hall (6.5 m), ruin (2.4 m), bunker (2.2 m), mast (14 m), pipe (1.1 m), sandbag (1 m), rubble (0.8 m) and tank trap (0.6 m, so standing and crouching soldiers can fire over it and only prone ones hide behind it).
+- **Siege Line's art is a style guide, not a source of pictures.** Its environment sheet holds isometric pre-drawn tiles, which cannot be turned upright, so the shooter rebuilds the same pieces in 3D in code. Bunker optics follow Matthew's rule: red is the Iron Legion's alone, so east-half bunkers glow blue.
+- **Point A sits nearer the Legion on the refinery and outpost** (and C nearer the Coalition). This is still fair, as each side has the same near point; it gives those maps a different rhythm from the colony's straight middle line.
+- **Buildings are merged into one mesh per material**, so the detailed maps draw in a few dozen calls.
+- **Guns are built at real size, then drawn at 62%**, the usual first-person trick so a rifle does not fill the screen. Steel uses low metalness because there is no reflection map; high metalness reads as black.

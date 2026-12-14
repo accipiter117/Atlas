@@ -4,6 +4,7 @@
 
 import { createMatch, step, spawnOptions } from './sim/match.js';
 import { seedFrom } from './sim/rng.js';
+import { buildMap } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
 import { buildWorld, buildPoints } from './render/world.js';
 import { SoldierView, loadSheet } from './render/soldiers.js';
@@ -25,11 +26,12 @@ async function json(path) {
 }
 
 async function loadRules() {
-  const [game, classes, modes, bots, factions, map, text] = await Promise.all([
+  const [game, classes, modes, bots, factions, mapIndex, text] = await Promise.all([
     json('rules/game.json'), json('rules/classes.json'), json('rules/modes.json'), json('rules/bots.json'),
-    json('rules/factions.json'), json('rules/maps/colony.json'), json('rules/text/en-GB.json'),
+    json('rules/factions.json'), json('rules/maps/index.json'), json('rules/text/en-GB.json'),
   ]);
-  return { game, classes, modes, bots, factions, map, text };
+  const maps = Object.fromEntries(await Promise.all(mapIndex.order.map(async (id) => [id, await json(`rules/maps/${id}.json`)])));
+  return { game, classes, modes, bots, factions, maps, mapOrder: mapIndex.order, text };
 }
 
 const rules = await loadRules();
@@ -41,7 +43,7 @@ const t = (key, vars) => {
 const colours = rules.factions.order.map((side) => rules.factions.sides[side].colour);
 
 // Settings kept between visits.
-const settings = Object.assign({ side: 0, mode: 'conquest', bots: 'veteran', classId: 'rifleman', sens: 1 }, (() => {
+const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', bots: 'veteran', classId: 'rifleman', sens: 1 }, (() => {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) ?? {}; } catch { return {}; }
 })());
 const saveSettings = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* private mode */ } };
@@ -60,7 +62,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.autoClear = false;
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(75, 1, 0.05, 400);
+const camera = new THREE.PerspectiveCamera(75, 1, 0.05, 1500);
 camera.rotation.order = 'YXZ';
 const viewModel = new ViewModel();
 const fx = new Effects(scene);
@@ -68,10 +70,18 @@ const sound = new Sound();
 const input = new Input(canvas);
 input.sens = settings.sens;
 
-const mapPreview = createMatch(rules, { seed: 1, mode: 'conquest', playerTeam: -1, playerClass: 'rifleman', playerName: '', teamSize: 0 }).map;
-buildWorld(scene, mapPreview, colours);
+if (!rules.maps[settings.map]) settings.map = rules.mapOrder[0];
+let world = null, worldMapId = null;
+function showMap(id) {
+  if (id === worldMapId) return;
+  world?.dispose();
+  world = buildWorld(scene, buildMap(rules.maps[id]), colours, rules.maps[id].theme);
+  viewModel.setLight(rules.maps[id].theme);
+  worldMapId = id;
+}
+showMap(settings.map);
 let pointViews = [];
-const hud = new Hud(t, rules, mapPreview, colours);
+let hud = null;
 
 function resize() {
   const w = innerWidth, h = innerHeight;
@@ -134,6 +144,7 @@ function classCards(el, team, current, onPick) {
 
 function drawMenu() {
   choices($('pick-side'), rules.factions.order.map((s, i) => ({ value: i, label: t(rules.factions.sides[s].nameKey) })), settings.side, (v) => { settings.side = v; saveSettings(); drawMenu(); });
+  choices($('pick-map'), rules.mapOrder.map((m) => ({ value: m, label: t(rules.maps[m].nameKey) })), settings.map, (v) => { settings.map = v; saveSettings(); showMap(v); drawMenu(); });
   choices($('pick-mode'), rules.modes.order.map((m) => ({ value: m, label: t(rules.modes.modes[m].nameKey) })), settings.mode, (v) => { settings.mode = v; saveSettings(); drawMenu(); });
   $('mode-blurb').textContent = t(rules.modes.modes[settings.mode].blurbKey);
   choices($('pick-bots'), rules.bots.order.map((d) => ({ value: d, label: t(rules.bots.difficulty[d].nameKey) })), settings.bots, (v) => { settings.bots = v; saveSettings(); drawMenu(); });
@@ -159,7 +170,9 @@ async function startMatch() {
   await sheetsReady;
   $('deploy').disabled = false;
   const seed = params.has('seed') ? seedFrom(params.get('seed')) : (Date.now() >>> 0);
-  const { state, map } = createMatch(rules, { seed, mode: settings.mode, playerTeam: settings.side, playerClass: settings.classId, playerName: t('you') });
+  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, playerTeam: settings.side, playerClass: settings.classId, playerName: t('you') });
+  showMap(state.mapId);
+  hud = new Hud(t, rules, map, colours);
   const bots = createBots(state, rules, map, settings.bots);
   for (const pv of pointViews) scene.remove(pv.group);
   pointViews = buildPoints(scene, state.points, '#bdb7ab');
@@ -167,7 +180,7 @@ async function startMatch() {
   const me = player();
   input.reset(me.yaw);
   input.enabled = true;
-  hud.feed = []; hud.drawFeed();
+  hud.drawFeed();
   $('menu').hidden = true;
   $('board').hidden = true;
   $('death').hidden = true;
@@ -319,9 +332,10 @@ function draw(dtMs, now) {
   if (!match) {
     // Menu backdrop: a slow pan over the colony.
     const a = now / 30000;
-    camera.position.set(48 + Math.cos(a) * 55, 22, 40 + Math.sin(a) * 45);
-    camera.lookAt(48, 0, 40);
+    camera.position.set(48 + Math.cos(a) * 58, 20, 40 + Math.sin(a) * 50);
+    camera.lookAt(48, 2, 40);
     camera.fov = 60; camera.updateProjectionMatrix();
+    world.animate(now);
     fx.update(dtMs);
     renderer.render(scene, camera);
     return;
@@ -362,6 +376,7 @@ function draw(dtMs, now) {
     pv.flag.material.color.set(col);
     pv.flag.position.y = 1.0 + 2.7 * Math.abs(p.progress);
   }
+  world.animate(now);
   soldierView.update(state, rules, camera, me.id, alpha, now, dtMs);
   fx.syncGrenades(state.grenades);
   fx.update(dtMs);
@@ -370,8 +385,9 @@ function draw(dtMs, now) {
   // Your gun (hidden behind a marksman's scope when aiming, and when dead).
   const scoped = me.alive && me.ads && w.model.scope && viewModel.adsT > 0.85;
   $('scope').hidden = !scoped;
-  viewModel.setWeapon(`${me.classId}:${me.unit}`, w.model, me.team === 0 ? '#2b2b2e' : '#4b5233');
-  viewModel.update(me, dtMs, reduceMotion);
+  const side = rules.factions.sides[state.teams[me.team].side];
+  viewModel.setWeapon(`${me.classId}:${me.team}`, cls.weapon, w.model, side.viewmodel);
+  viewModel.update(me, w, dtMs, reduceMotion);
   viewModel.render(renderer, camera.aspect, !me.alive || scoped);
   hud.update(state, me, dtMs);
 }
@@ -381,6 +397,7 @@ requestAnimationFrame(frame);
 if (params.has('autostart')) {
   if (params.has('side')) settings.side = Number(params.get('side'));
   if (params.has('mode')) settings.mode = params.get('mode');
+  if (params.has('map') && rules.maps[params.get('map')]) settings.map = params.get('map');
   if (params.has('class')) settings.classId = params.get('class');
   startMatch();
 }

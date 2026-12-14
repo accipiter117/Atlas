@@ -12,6 +12,7 @@ test('menu shows sides, modes, bots and five classes with portraits', async ({ p
   await page.goto('fps/?test');
   await expect(page.locator('#title')).toHaveText('Frontier Strike');
   await expect(page.locator('#pick-side button')).toHaveCount(2);
+  await expect(page.locator('#pick-map button')).toHaveCount(3);
   await expect(page.locator('#pick-mode button')).toHaveCount(2);
   await expect(page.locator('#pick-bots button')).toHaveCount(3);
   await expect(page.locator('#pick-class img')).toHaveCount(5, { timeout: 20000 });
@@ -26,6 +27,7 @@ test('a conquest match plays: soldiers fight, the clock runs and the HUD keeps u
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('fps/?test&seed=smoke');
   await expect(page.locator('#pick-class img')).toHaveCount(5, { timeout: 20000 });
+  await page.locator('#pick-map button').nth(2).click();
   await page.locator('#pick-class button').nth(1).click();
   await page.locator('#deploy').click();
   await expect(page.locator('#hud')).toBeVisible();

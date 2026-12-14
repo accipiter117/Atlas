@@ -9,8 +9,8 @@ import { createBots, botCommands } from '../../fps/src/ai/bots.js';
 
 const rules = loadRules();
 
-function play(seed, mode, ticks, playerTeam = -1) {
-  const { state, map } = createMatch(rules, { seed, mode, playerTeam, playerClass: 'rifleman', playerName: 'You' });
+function play(seed, mode, ticks, playerTeam = -1, mapId = 'colony') {
+  const { state, map } = createMatch(rules, { seed, mode, map: mapId, playerTeam, playerClass: 'rifleman', playerName: 'You' });
   const bots = createBots(state, rules, map, 'veteran');
   const log = [];
   for (let i = 0; i < ticks && !state.over; i++) {
@@ -25,17 +25,43 @@ function fingerprint(state) {
   return JSON.stringify({ t: state.tick, teams: state.teams, s: state.soldiers.map((s) => [s.x.toFixed(4), s.z.toFixed(4), s.hp.toFixed(3), s.kills, s.deaths]), p: state.points });
 }
 
-test('the colony map is fair: the east half is the west half turned round', () => {
-  const map = buildMap(rules.map);
-  for (let r = 0; r < map.h; r++) {
-    for (let c = 0; c < map.w; c++) {
-      assert.equal(map.heights[r * map.w + c], map.heights[(map.h - 1 - r) * map.w + (map.w - 1 - c)]);
+test('every map is fair: the east half is the west half turned round', () => {
+  assert.ok(rules.mapOrder.length >= 3);
+  for (const id of rules.mapOrder) {
+    const map = buildMap(rules.maps[id]);
+    for (let r = 0; r < map.h; r++) {
+      for (let c = 0; c < map.w; c++) {
+        assert.equal(map.heights[r * map.w + c], map.heights[(map.h - 1 - r) * map.w + (map.w - 1 - c)], `${id} ${c},${r}`);
+      }
     }
+    assert.equal(map.spawns[0].length, map.spawns[1].length);
+    const [a, b, c] = map.points;
+    assert.equal(a.x + c.x, map.width); assert.equal(a.z + c.z, map.depth);
+    assert.equal(b.x * 2, map.width); assert.equal(b.z * 2, map.depth);
+    for (const p of map.points) assert.ok(!circleBlocked(map, p.x, p.z, 0.35), `${id} point ${p.id} stands on open ground`);
+    assert.ok(rules.text[rules.maps[id].nameKey], `${id} has a name`);
   }
-  assert.equal(map.spawns[0].length, map.spawns[1].length);
-  const [a, b, c] = map.points;
-  assert.equal(a.x + c.x, map.width); assert.equal(a.z + c.z, map.depth);
-  assert.equal(b.x * 2, map.width); assert.equal(b.z * 2, map.depth);
+});
+
+test('every map can be crossed: each spawn reaches every point', () => {
+  for (const id of rules.mapOrder) {
+    const map = buildMap(rules.maps[id]);
+    const t = map.tile, seen = new Uint8Array(map.w * map.h);
+    const start = map.spawns[0][0];
+    const queue = [Math.floor(start.z / t) * map.w + Math.floor(start.x / t)];
+    seen[queue[0]] = 1;
+    for (let i = 0; i < queue.length; i++) {
+      const k = queue[i], c = k % map.w, r = (k - c) / map.w;
+      for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nc = c + dc, nr = r + dr, nk = nr * map.w + nc;
+        if (nc < 0 || nr < 0 || nc >= map.w || nr >= map.h || seen[nk] || map.heights[nk] >= 0.5) continue;
+        seen[nk] = 1; queue.push(nk);
+      }
+    }
+    const reach = (x, z) => seen[Math.floor(z / t) * map.w + Math.floor(x / t)] === 1;
+    for (const p of map.points) assert.ok(reach(p.x, p.z), `${id}: point ${p.id}`);
+    for (const s of map.spawns[1]) assert.ok(reach(s.x, s.z), `${id}: the other spawn`);
+  }
 });
 
 test('a match replays exactly from its seed and command log', () => {
@@ -59,17 +85,20 @@ test('no NaN and values stay in range through a bot match', () => {
   for (const t of state.teams) assert.ok(t.tickets >= 0 && t.tickets <= rules.modes.modes.conquest.tickets);
 });
 
-test('bot matches finish with a winner in both modes', () => {
-  for (const mode of ['conquest', 'tdm']) {
-    const { state } = play(2, mode, 60 * 60 * 15);
-    assert.ok(state.over, `${mode} ended`);
-    const kills = state.teams[0].kills + state.teams[1].kills;
-    assert.ok(kills > 20, `${mode}: bots fought (${kills} kills)`);
+test('bot matches finish in both modes, on every map', () => {
+  for (const id of rules.mapOrder) {
+    for (const mode of id === 'colony' ? ['conquest', 'tdm'] : ['conquest']) {
+      const { state } = play(2, mode, 60 * 60 * 15, -1, id);
+      assert.ok(state.over, `${id} ${mode} ended`);
+      const kills = state.teams[0].kills + state.teams[1].kills;
+      assert.ok(kills > 20, `${id} ${mode}: bots fought (${kills} kills)`);
+      assert.ok(state.points.length === 0 || state.points.some((p) => p.owner >= 0), `${id}: points change hands`);
+    }
   }
 });
 
 test('bullets stop at walls and hit soldiers; crates hide crouching soldiers', () => {
-  const map = buildMap(rules.map);
+  const map = buildMap(rules.maps.colony);
   // Shooting straight down onto the ground stops at the ground.
   assert.ok(Math.abs(raycast(map, 10, 1.6, 19, 0, -1, 0, 100) - 1.6) < 1e-6);
   // A ray along the map's edge stops at the edge.

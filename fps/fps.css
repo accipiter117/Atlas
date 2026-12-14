@@ -36,7 +36,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .overlay h3 { margin: 4px 0 0; color: var(--ink-soft); font-weight: 500; }
 .menu { background: linear-gradient(180deg, rgba(10, 11, 14, 0.55), rgba(10, 11, 14, 0.9)); }
 .sub { margin: 0 0 8px; color: var(--ink-soft); }
-.menu-grid { display: grid; grid-template-columns: repeat(3, minmax(200px, 1fr)); gap: 24px; max-width: 900px; width: 100%; }
+.menu-grid { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 20px; max-width: 1180px; width: 100%; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .blurb { color: var(--ink-soft); font-size: 0.9rem; margin: 6px 0 0; max-width: 300px; }
 .classes { display: grid; grid-template-columns: repeat(5, 150px); gap: 10px; }

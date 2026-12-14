@@ -1,5 +1,22 @@
 # Changelog
 
+## Frontier Strike, build 2: three maps, detailed guns and buildings (Dec 2026)
+
+What you can try:
+- **Pick a map** on the menu (the backdrop shows it):
+  - **Frontier colony**, as before but rebuilt in detail.
+  - **Refinery at dusk**: factory halls with sawtooth roofs, chimneys and roller doors, big fuel tanks with ladders, runs of pipes that make waist-high cover, lit windows and street lamps under an orange sky. Points A and C sit nearer each side's base; B is in the middle.
+  - **Ruined outpost**: a grey, overcast battlefield in the Siege Line style, with broken concrete walls, sandbag lines, tank traps (they only hide you when prone), rubble, olive curved-roof habs, domed bunkers whose optics glow Legion red on the west half and Coalition blue on the east, and lattice uplink masts with blinking lights. The points run corner to corner.
+- **Your guns are properly modelled** at real proportions: assault rifle with rail, holographic red dot, curved magazine and muzzle brake; light machine gun with heat shield, drum and belt, folded bipod and raised iron sights; marksman rifle with a full scope, bolt handle and cheek riser; submachine gun with reflex sight, foregrip and wire stock; shotgun with pump, side-saddle shells and ghost-ring sights.
+- **Arms in your side's uniform**: Legion grey sleeves with the crimson armband and white disc, Coalition khaki with navy cuffs.
+- **Gun animation**: the magazine drops out and a fresh one goes in on reload, the shotgun pump racks after each shot, brass and shells fly out of the side, the muzzle flash lights the gun, and the gun breathes gently while you stand still.
+- **Buildings in detail**: prefab blocks with windows, vents and hazard-framed doors, a parapet and roof clutter (air conditioners, vents, aerials with warning lights); domes with ribs, an airlock and an aerial; shipping containers with corrugated sides, end doors and corner castings; stencilled ammunition crates on pallets; jersey barriers with hazard bands.
+- **A mountain range** on every map: a near range of ridged peaks in the map's rock colours and a far range fading into haze, under a sky that runs from haze to deep colour with a glowing sun. Each map has its own light (desert day, dusk, overcast) and the gun is lit to match.
+
+Look out for:
+- Siege Line's fortification art is drawn from above (isometric), so it cannot stand upright in first person; the habs, bunkers, tanks, sandbags, tank traps and masts here are 3D versions built in its style instead.
+- Four bot matches on the refinery all went to the Coalition; the map is symmetrical, so that may be chance. Tell me if it feels one-sided.
+
 ## Frontier Strike, build 1: a first-person shooter (Dec 2026)
 
 A new page at **fps/** (https://accipiter117.github.io/Atlas/fps/): the Iron Legion against the Coalition, ten a side, against bots, in a frontier colony.

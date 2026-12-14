@@ -1,6 +1,7 @@
 {
   "nameKey": "map.colony",
   "tile": 2,
+  "theme": {"sky": "#d8a47c", "skyTop": "#8fa6c0", "fog": [70, 230], "ground": "#b07a52", "groundSpeck": "#5a3420", "road": "rgba(70,58,48,0.55)", "rock": "#8a5a3c", "rockDark": "#5e3a26", "peak": "#c79a78", "sun": {"colour": "#fff1dc", "intensity": 0.85, "dir": [-40, 70, -30]}, "hemi": {"sky": "#ffe3c4", "ground": "#6b4a33", "intensity": 0.75}, "lamps": false, "haze": "#e8b48a"},
   "grid": [
     "................................................",
     ".OO......ss.ss.......T....T.......ss.ss......OO.",
@@ -43,6 +44,6 @@
     ".OO......ss.ss.......T....T.......ss.ss......OO.",
     "................................................"
   ],
-  "legend": {".": {"h": 0, "kind": "ground"}, ",": {"h": 0, "kind": "road"}, "P": {"h": 0, "kind": "pad"}, "L": {"h": 0, "kind": "spawn", "team": 0}, "K": {"h": 0, "kind": "spawn", "team": 1}, "#": {"h": 3.2, "kind": "prefab"}, "T": {"h": 7, "kind": "silo"}, "O": {"h": 3.6, "kind": "dome"}, "C": {"h": 2.6, "kind": "container"}, "c": {"h": 1.0, "kind": "crate"}, "s": {"h": 0.9, "kind": "solar"}, "=": {"h": 1.0, "kind": "barrier"}},
+  "legend": {"#": {"h": 3.2, "kind": "prefab"}, ",": {"h": 0, "kind": "road"}, ".": {"h": 0, "kind": "ground"}, "=": {"h": 1.0, "kind": "barrier"}, "C": {"h": 2.6, "kind": "container"}, "K": {"h": 0, "kind": "spawn", "team": 1}, "L": {"h": 0, "kind": "spawn", "team": 0}, "O": {"h": 3.6, "kind": "dome"}, "P": {"h": 0, "kind": "pad"}, "T": {"h": 7, "kind": "silo"}, "c": {"h": 1.0, "kind": "crate"}, "s": {"h": 0.9, "kind": "solar"}},
   "points": [{"id": "A", "x": 48, "z": 13, "r": 5}, {"id": "B", "x": 48, "z": 40, "r": 6}, {"id": "C", "x": 48, "z": 67, "r": 5}]
 }
