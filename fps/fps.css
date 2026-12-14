@@ -48,6 +48,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .loading { color: var(--accent); margin: 0; }
 .death { background: rgba(10, 11, 14, 0.55); }
 .pause button { min-width: 220px; }
+.pause .controls { max-width: 560px; }
 .board .tables { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: min(900px, 100%); }
 .board table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 8px; overflow: hidden; }
 .board th, .board td { padding: 5px 10px; text-align: right; }
@@ -111,6 +112,16 @@ button:disabled { opacity: 0.45; cursor: default; }
 .ability .key { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; }
 .ability.ready { color: var(--accent); }
 .click-to-play { position: absolute; top: 40%; left: 50%; transform: translateX(-50%); background: var(--panel); padding: 10px 20px; border-radius: 8px; font-size: 1.2rem; }
+
+/* Where damage came from: a blood splash at the screen's edge, turned to face the shooter. */
+.damage { position: absolute; inset: 0; overflow: hidden; }
+.dmg { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.dmg i { position: absolute; left: calc(-15vh * var(--size)); top: -44vh; width: calc(30vh * var(--size)); height: calc(13.5vh * var(--size));
+  background: no-repeat center bottom / contain; filter: drop-shadow(0 0 2px rgba(60, 0, 0, 0.6)); }
+.dmg.near i { height: 4vh; top: -38vh; filter: none; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(235, 230, 215, 0.55) 0 30%, transparent 70%); }
+body.critical canvas#view { filter: saturate(0.45) contrast(1.05); }
+.fullscreen { position: fixed; top: 10px; right: 10px; z-index: 40; min-height: 36px; padding: 6px 12px; background: var(--panel); font-size: 0.9rem; }
+body.windowed .feed { top: 56px; }
 
 @media (prefers-reduced-motion: reduce) {
   .points span.contested { animation: none; }

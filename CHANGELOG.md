@@ -1,5 +1,22 @@
 # Changelog
 
+## Frontier Strike: fairer bots, hit feedback and new controls (Dec 2026)
+
+What you can try:
+- **Bots no longer snap to a perfect aim.** Their aim starts loose and tightens the longer they track you, but never below a floor for their difficulty; distance and your movement throw it off further, and they aim at the chest, so headshots are rare. They react and turn more slowly, and they only open fire within their weapon's effective range (otherwise they close in). On Recruit their shots do 70% damage to you and on Veteran 85% (a labelled difficulty handicap; bot against bot is unchanged).
+- **You can see where you are being shot from**: a blood splatter at the edge of a ring round your crosshair, pointing at the shooter. Your view jolts, the screen edge flashes red and you hear a low thud. Bullets that only just miss you crack past with a faint streak from the shooter's side.
+- **Low health** (under 35): the screen pulses red, loses colour and you hear your heartbeat.
+- **Sounds for your hits**: a soft tick for each hit (brighter on a headshot) and a loud chime with a thump for a kill.
+- **Respawn in 4 seconds** (was 8).
+- **Sprint by tapping W twice and holding it** (Shift no longer sprints).
+- **Aim with E** as well as the right mouse button: press E to aim, again to stop (handy on a touchpad).
+- **P pauses** (and P again resumes). The pause menu has the mouse sensitivity and the controls list.
+- **A Full screen button** in the top right while you are not in full screen; F does the same.
+
+Look out for:
+- Esc still pauses, but in full screen the browser also uses Esc to leave full screen.
+- Matches with bots now last about 5 to 8 minutes.
+
 ## Frontier Strike, build 2: three maps, detailed guns and buildings (Dec 2026)
 
 What you can try:

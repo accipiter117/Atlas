@@ -31,6 +31,8 @@ export function createMatch(rules, setup) {
     bleedMs: 0,
     nextId: 1,
     playerId: -1,
+    // Labelled difficulty handicap: bots' damage to the human player (bots.json damageMul).
+    botDamageMul: setup.botDamageMul ?? 1,
   };
   const names = [0, 1].map((t) => [...rules.factions.sides[state.teams[t].side].callsigns]);
   for (let team = 0; team < 2; team++) {
@@ -274,6 +276,7 @@ export function rayCylinder(ox, oy, oz, dx, dy, dz, cx, cz, rad, height) {
 
 function damage(state, rules, target, attacker, amount, head) {
   if (!target.alive || target.protectMs > 0 || state.over) return;
+  if (attacker?.isBot && !target.isBot) amount *= state.botDamageMul;
   target.hp -= amount;
   target.lastHurtMs = state.timeMs;
   target.lastAttacker = attacker ? attacker.id : -1;

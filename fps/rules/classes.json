@@ -83,7 +83,8 @@
         "barrel": 0.22,
         "mag": "curved",
         "scope": false
-      }
+      },
+      "botRange": 45
     },
     "lmg": {
       "nameKey": "weapon.lmg",
@@ -114,7 +115,8 @@
         "barrel": 0.3,
         "mag": "drum",
         "scope": false
-      }
+      },
+      "botRange": 50
     },
     "dmr": {
       "nameKey": "weapon.dmr",
@@ -145,7 +147,8 @@
         "barrel": 0.36,
         "mag": "box",
         "scope": true
-      }
+      },
+      "botRange": 85
     },
     "smg": {
       "nameKey": "weapon.smg",
@@ -176,7 +179,8 @@
         "barrel": 0.12,
         "mag": "straight",
         "scope": false
-      }
+      },
+      "botRange": 28
     },
     "shotgun": {
       "nameKey": "weapon.shotgun",
@@ -207,7 +211,8 @@
         "barrel": 0.28,
         "mag": "tube",
         "scope": false
-      }
+      },
+      "botRange": 16
     }
   },
   "abilities": {

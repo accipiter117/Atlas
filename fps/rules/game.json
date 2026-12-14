@@ -8,7 +8,7 @@
     "regenPerSecond": 8,
     "regenCap": 60,
     "spawnProtectMs": 2000,
-    "respawnMs": 8000,
+    "respawnMs": 4000,
     "stances": {
       "stand": {
         "eye": 1.6,

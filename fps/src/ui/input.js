@@ -10,11 +10,17 @@ export class Input {
     this.reload = false; this.ability = false;
     this.sens = 1; this.zoom = 1;
     this.locked = false;
+    // Sprint: tap W twice quickly and keep holding it.
+    this.sprintLatched = false;
+    this.lastW = -1e9;
+    // Aim: hold the right mouse button, or press E to aim and E again to stop (easier on a touchpad).
+    this.adsMouse = false;
+    this.adsToggle = false;
     this.onLook = null;
     this.onKey = null;
     this.enabled = false;
 
-    document.addEventListener('pointerlockchange', () => { this.locked = document.pointerLockElement === canvas; if (!this.locked) { this.fire = false; this.ads = false; } this.onLock?.(this.locked); });
+    document.addEventListener('pointerlockchange', () => { this.locked = document.pointerLockElement === canvas; if (!this.locked) { this.fire = false; this.adsMouse = false; } this.onLock?.(this.locked); });
     document.addEventListener('mousemove', (e) => {
       if (!this.enabled || !this.locked) return;
       const k = 0.0022 * this.sens / this.zoom;
@@ -26,15 +32,21 @@ export class Input {
       if (!this.enabled) return;
       if (!this.locked) { this.lock(); return; }
       if (e.button === 0) this.fire = true;
-      if (e.button === 2) this.ads = true;
+      if (e.button === 2) this.adsMouse = true;
     });
-    document.addEventListener('mouseup', (e) => { if (e.button === 0) this.fire = false; if (e.button === 2) this.ads = false; });
+    document.addEventListener('mouseup', (e) => { if (e.button === 0) this.fire = false; if (e.button === 2) this.adsMouse = false; });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     document.addEventListener('keydown', (e) => {
       if (!this.enabled) return;
       if (e.code === 'Tab') e.preventDefault();
       if (e.repeat) return;
       this.keys.add(e.code);
+      if (e.code === 'KeyW' || e.code === 'ArrowUp') {
+        const now = e.timeStamp;
+        if (now - this.lastW < 300) this.sprintLatched = true;
+        this.lastW = now;
+      }
+      if (e.code === 'KeyE') this.adsToggle = !this.adsToggle;
       if (e.code === 'KeyR') this.reload = true;
       if (e.code === 'KeyQ' || e.code === 'KeyG') this.ability = true;
       if (e.code === 'KeyC' || e.code === 'ControlLeft') this.stance = this.stance === 'crouch' ? 'stand' : 'crouch';
@@ -42,8 +54,12 @@ export class Input {
       if (e.code === 'Space') this.stance = 'stand';
       this.onKey?.(e.code, true);
     });
-    document.addEventListener('keyup', (e) => { this.keys.delete(e.code); this.onKey?.(e.code, false); });
-    window.addEventListener('blur', () => { this.keys.clear(); this.fire = false; this.ads = false; });
+    document.addEventListener('keyup', (e) => {
+      this.keys.delete(e.code);
+      if (e.code === 'KeyW' || e.code === 'ArrowUp') this.sprintLatched = false;
+      this.onKey?.(e.code, false);
+    });
+    window.addEventListener('blur', () => { this.keys.clear(); this.fire = false; this.adsMouse = false; this.sprintLatched = false; });
   }
 
   lock() {
@@ -52,7 +68,10 @@ export class Input {
 
   unlock() { if (document.pointerLockElement) document.exitPointerLock(); }
 
-  reset(yaw) { this.yaw = yaw; this.pitch = 0; this.stance = 'stand'; this.fire = false; this.ads = false; this.reload = false; this.ability = false; }
+  get ads() { return this.adsMouse || this.adsToggle; }
+  set ads(on) { this.adsToggle = !!on; if (!on) this.adsMouse = false; }
+
+  reset(yaw) { this.yaw = yaw; this.pitch = 0; this.stance = 'stand'; this.fire = false; this.ads = false; this.sprintLatched = false; this.reload = false; this.ability = false; }
 
   /** The command for this tick; one-shot presses (reload, ability) are used up. */
   command() {
@@ -61,10 +80,12 @@ export class Input {
     const mx = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0);
     const cmd = {
       mx, mz, yaw: this.yaw, pitch: this.pitch, fire: this.fire, ads: this.ads,
-      sprint: k.has('ShiftLeft') || k.has('ShiftRight'), stance: this.stance,
+      sprint: this.sprintLatched && mz > 0, stance: this.stance,
       reload: this.reload, ability: this.ability,
     };
-    if (cmd.sprint && mz > 0 && this.stance !== 'stand') { this.stance = 'stand'; cmd.stance = 'stand'; }
+    if (cmd.sprint && this.stance !== 'stand') { this.stance = 'stand'; cmd.stance = 'stand'; }
+    // Sprinting drops your aim; aiming again stops the sprint.
+    if (cmd.sprint && this.adsToggle) this.adsToggle = false;
     this.reload = false; this.ability = false;
     return cmd;
   }

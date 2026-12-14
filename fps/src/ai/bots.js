@@ -62,9 +62,8 @@ function think(bots, state, s, b) {
     if (best && best.id !== b.enemy) {
       b.enemy = best.id;
       b.reactMs = diff.reactionMs;
-      b.errYaw = range(b.rng, -1, 1) * diff.aimError * 4 * DEG;
-      b.errPitch = range(b.rng, -1, 1) * diff.aimError * 2 * DEG;
-      b.settleMs = diff.aimSettleMs;
+      b.trackMs = 0;
+      b.wanderMs = 0;
       const r = next(b.rng);
       b.stance = best.dist > 12 && r < brain.proneToShootChance ? 'prone' : best.dist > 8 && r < brain.crouchToShootChance + brain.proneToShootChance ? 'crouch' : 'stand';
       if (s.classId === 'marksman') b.stance = best.dist > 20 ? (next(b.rng) < 0.5 ? 'prone' : 'crouch') : 'stand';
@@ -90,20 +89,30 @@ function think(bots, state, s, b) {
     const so = rules.game.soldier;
     const tx = target.x - s.x, tz = target.z - s.z;
     const d = Math.hypot(tx, tz);
-    const ty = so.stances[target.stance].height * 0.72 - so.stances[s.stance].eye;
+    const ty = so.stances[target.stance].height * brain.aimHeight - so.stances[s.stance].eye;
+    // Aim is never perfect: the error starts wide, tightens the longer the bot tracks
+    // you, but never below the difficulty's floor; distance and your movement add more.
+    // The aim point wanders inside that error, so bursts land some hits and many misses.
+    b.trackMs = (b.trackMs ?? 0) + dt;
+    const settle = Math.min(1, b.trackMs / diff.aimSettleMs);
+    const errDeg = diff.aimError + (diff.aimFloor - diff.aimError) * settle + d * brain.rangeErrorDeg + (target.moving > 1 ? brain.movingErrorDeg : 0);
+    b.wanderMs = (b.wanderMs ?? 0) - dt;
+    if (b.wanderMs <= 0) {
+      b.wanderMs = brain.aimWanderMs;
+      b.offYaw = range(b.rng, -1, 1); b.offPitch = range(b.rng, -1, 1);
+    }
+    b.errYaw = (b.offYaw ?? 0) * errDeg * DEG;
+    b.errPitch = (b.offPitch ?? 0) * errDeg * 0.5 * DEG;
     wantYaw = Math.atan2(-tx, -tz) + b.errYaw;
     wantPitch = Math.atan2(ty, d) + b.errPitch;
-    b.settleMs = Math.max(0, b.settleMs - dt);
-    const k = b.settleMs / Math.max(1, diff.aimSettleMs);
-    b.errYaw *= 0.5 + 0.5 * k; b.errPitch *= 0.5 + 0.5 * k;
-    if (b.settleMs <= 0) { b.errYaw = range(b.rng, -1, 1) * diff.aimError * 0.5 * DEG; b.errPitch = range(b.rng, -1, 1) * diff.aimError * 0.3 * DEG; }
     b.reactMs -= dt;
     if (b.throwing) {
       wantPitch = Math.min(0.5, Math.atan2(ty, d) + 0.18 + d * 0.006);
       if (Math.abs(angleDiff(wantYaw, b.yaw)) < 6 * DEG) { cmd.ability = true; b.throwing = false; }
     }
     const aimed = Math.abs(angleDiff(wantYaw, b.yaw)) < Math.max(2.5 * DEG, 0.5 / Math.max(1, d)) + 2 * DEG;
-    if (visible && b.reactMs <= 0 && aimed && s.reloadMs <= 0 && !b.throwing) {
+    const inRange = d <= w.botRange;
+    if (visible && inRange && b.reactMs <= 0 && aimed && s.reloadMs <= 0 && !b.throwing) {
       if (b.pauseMs > 0) b.pauseMs -= dt;
       else {
         cmd.fire = w.auto ? true : state.tick % 2 === 0;
@@ -122,6 +131,8 @@ function think(bots, state, s, b) {
       cmd.mx = b.strafe;
       if (d > 30) cmd.mz = 0.6;
     }
+    // Too far to hit anything: stand up and close the distance instead of firing.
+    if (!inRange) { b.stance = 'stand'; cmd.mz = 1; cmd.mx = 0; }
     if (!visible && b.reactMs < -2500) { b.enemy = -1; b.stance = 'stand'; }
   }
 

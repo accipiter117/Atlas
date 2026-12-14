@@ -176,3 +176,46 @@ test('every class, weapon, unit and text key the data names exists', () => {
   for (const m of Object.values(rules.modes.modes)) assert.ok(rules.text[m.nameKey] && rules.text[m.blurbKey]);
   for (const s of Object.values(rules.factions.sides)) assert.ok(rules.text[s.nameKey]);
 });
+
+/** One bot facing a player who stands still in the open; returns the average time to kill in seconds. */
+function duel(difficulty, cls, dist, seeds = 12) {
+  let total = 0, n = 0;
+  for (let seed = 1; seed <= seeds; seed++) {
+    const { state, map } = createMatch(rules, { seed, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: 'rifleman', playerName: 'You', teamSize: 1, botDamageMul: rules.bots.difficulty[difficulty].damageMul });
+    const me = state.soldiers.find((s) => s.id === state.playerId), bot = state.soldiers.find((s) => s.team === 1);
+    bot.classId = cls; bot.unit = null;
+    const w = rules.classes.weapons[rules.classes.classes[cls].weapon];
+    bot.mag = w.mag; bot.reserve = w.reserve;
+    me.x = 6; me.z = 19; bot.x = 6 + dist; bot.z = 19; me.protectMs = 0; bot.protectMs = 0;
+    const bots = createBots(state, rules, map, difficulty);
+    bots.brains.get(bot.id).yaw = -Math.PI / 2;
+    for (let i = 0; i < 900 && me.alive; i++) { const c = botCommands(bots, state, new Map()); c.set(me.id, {}); step(state, rules, map, c); }
+    total += me.alive ? 15 : state.timeMs / 1000; n++;
+  }
+  return total / n;
+}
+
+test('bots are beatable: even a still, exposed player is not cut down instantly', () => {
+  // A player fires back in about half a second and kills in 0.4 s, so these leave room to win.
+  assert.ok(duel('recruit', 'rifleman', 10) > 2.4, 'recruit rifleman at 10 m');
+  assert.ok(duel('veteran', 'rifleman', 10) > 1.7, 'veteran rifleman at 10 m');
+  assert.ok(duel('elite', 'rifleman', 10) > 1.2, 'elite rifleman at 10 m');
+  assert.ok(duel('recruit', 'engineer', 6) > 2.4, 'recruit shotgun at 6 m');
+});
+
+test('the difficulty damage handicap only applies to bots shooting the human player', () => {
+  const { state, map } = createMatch(rules, { seed: 8, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: 'rifleman', playerName: 'You', teamSize: 2, botDamageMul: 0.5 });
+  const me = state.soldiers.find((s) => s.id === state.playerId);
+  const ally = state.soldiers.find((s) => s.team === 0 && s.isBot);
+  const [e1] = state.soldiers.filter((s) => s.team === 1);
+  for (const s of state.soldiers) { s.protectMs = 0; s.x = 2 + s.id * 0.01; s.z = 30; }
+  // Enemy bot fires one shot at the player, then one at the bot ally, from the same spot.
+  me.x = 10; me.z = 19; ally.x = 10; ally.z = 23; e1.x = 16; e1.z = 19;
+  step(state, rules, map, new Map([[e1.id, { fire: true, yaw: Math.PI / 2, pitch: -0.1, ads: true }]]));
+  const meLost = 100 - me.hp;
+  e1.x = 16; e1.z = 23; e1.fireMs = 0;
+  for (let i = 0; i < 10; i++) step(state, rules, map, new Map([[e1.id, { fire: i === 9, yaw: Math.PI / 2, pitch: -0.1, ads: true }]]));
+  const allyLost = 100 - ally.hp;
+  assert.ok(meLost > 0 && allyLost > 0, `both hit (${meLost}, ${allyLost})`);
+  assert.ok(Math.abs(meLost * 2 - allyLost) < 1e-6 || Math.abs(meLost - allyLost * 0.5) < 1e-6, `player takes half (${meLost} vs ${allyLost})`);
+});

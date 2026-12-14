@@ -44,6 +44,41 @@ export class Sound {
   }
 
   boom(dist) { this.burst(120, 0.5, 1.2, 1.4, dist); this.burst(600, 0.6, 0.4, 0.8, dist); }
-  hit() { this.burst(3200, 6, 0.05, 0.35, 0); }
   click() { this.burst(2500, 8, 0.03, 0.25, 0); }
+
+  /** A pure tone that slides from one pitch to another. */
+  tone(type, f0, f1, start, length, gain) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime + start;
+    const o = this.ctx.createOscillator();
+    o.type = type;
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(f1, t + length);
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    o.connect(g).connect(this.master);
+    o.start(t); o.stop(t + length + 0.02);
+  }
+
+  /** Your bullet landed: a soft tick (a brighter one for a headshot). */
+  hitMarker(head) { this.tone('sine', head ? 2600 : 1700, head ? 2400 : 1500, 0, 0.06, head ? 0.32 : 0.22); }
+
+  /** You got a kill: a thump and a rising two-note chime. */
+  kill(head) {
+    this.burst(160, 0.8, 0.25, 1.0, 0);
+    this.tone('triangle', 660, 660, 0, 0.14, 0.55);
+    this.tone('triangle', 990, 990, 0.09, 0.22, 0.55);
+    if (head) this.tone('triangle', 1320, 1320, 0.18, 0.25, 0.45);
+  }
+
+  /** You were hit: a low punch. */
+  hurt(amount) { this.burst(220, 0.7, 0.22, Math.min(1.2, 0.5 + amount / 40), 0); this.tone('sine', 140, 60, 0, 0.18, 0.5); }
+
+  /** A bullet passed close by: a sharp crack. */
+  whizz() { this.burst(4200, 1.5, 0.07, 0.55, 0); this.tone('sine', 3400, 1200, 0, 0.09, 0.12); }
+
+  /** Low health: one heartbeat (two soft thumps). */
+  heartbeat() { this.tone('sine', 70, 45, 0, 0.14, 0.6); this.tone('sine', 65, 42, 0.2, 0.14, 0.45); }
 }

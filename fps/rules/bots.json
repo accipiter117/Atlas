@@ -7,45 +7,51 @@
   "difficulty": {
     "recruit": {
       "nameKey": "bots.recruit",
-      "reactionMs": 650,
-      "turnRate": 3.0,
-      "aimError": 4.0,
-      "aimSettleMs": 900,
+      "reactionMs": 1000,
+      "turnRate": 1.6,
+      "aimError": 9,
+      "aimSettleMs": 1800,
       "burst": [
-        4,
-        8
+        3,
+        5
       ],
-      "burstPauseMs": 500,
-      "sightRange": 55,
-      "fov": 110
+      "burstPauseMs": 700,
+      "sightRange": 45,
+      "fov": 110,
+      "aimFloor": 3.2,
+      "damageMul": 0.7
     },
     "veteran": {
       "nameKey": "bots.veteran",
-      "reactionMs": 400,
-      "turnRate": 4.5,
-      "aimError": 2.8,
-      "aimSettleMs": 600,
+      "reactionMs": 750,
+      "turnRate": 2.4,
+      "aimError": 7,
+      "aimSettleMs": 1300,
       "burst": [
-        5,
-        10
+        4,
+        7
       ],
-      "burstPauseMs": 350,
-      "sightRange": 70,
-      "fov": 120
+      "burstPauseMs": 500,
+      "sightRange": 55,
+      "fov": 120,
+      "aimFloor": 2.2,
+      "damageMul": 0.85
     },
     "elite": {
       "nameKey": "bots.elite",
-      "reactionMs": 250,
-      "turnRate": 6.5,
-      "aimError": 1.8,
-      "aimSettleMs": 400,
+      "reactionMs": 500,
+      "turnRate": 3.4,
+      "aimError": 5,
+      "aimSettleMs": 900,
       "burst": [
-        6,
-        12
+        5,
+        9
       ],
-      "burstPauseMs": 250,
-      "sightRange": 90,
-      "fov": 130
+      "burstPauseMs": 350,
+      "sightRange": 65,
+      "fov": 130,
+      "aimFloor": 1.4,
+      "damageMul": 1.0
     }
   },
   "brain": {
@@ -62,6 +68,11 @@
     "grenadeChance": 0.25,
     "healBelow": 65,
     "strafeChangeMs": 900,
-    "stuckMs": 1200
+    "stuckMs": 1200,
+    "rangeErrorDeg": 0.035,
+    "aimWanderMs": 450,
+    "movingErrorDeg": 1.5,
+    "aimHeight": 0.6,
+    "_aimNote": "aimError is the starting error in degrees, settling to aimFloor over aimSettleMs; rangeErrorDeg is added per metre and movingErrorDeg when the target moves. damageMul is the labelled difficulty handicap on bot damage to the human player only."
   }
 }

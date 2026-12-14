@@ -55,3 +55,35 @@ test('team deathmatch has no points; Tab shows the scoreboard', async ({ page },
   await page.keyboard.up('Tab');
   await expect(page.locator('#board')).toBeHidden();
 });
+
+test('controls: double-tap W to sprint, E toggles aim, P pauses, the full screen button shows when windowed', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(90000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&autostart&seed=controls');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('#fullscreen')).toBeVisible();
+  // One tap of W walks; a second tap within 300 ms, held, sprints.
+  const sprint = await page.evaluate(() => {
+    const key = (type, code) => document.dispatchEvent(new KeyboardEvent(type, { code }));
+    const i = window.__fps.input;
+    key('keydown', 'KeyW');
+    const walk = i.command().sprint;
+    key('keyup', 'KeyW'); key('keydown', 'KeyW');
+    const run = i.command().sprint;
+    key('keyup', 'KeyW');
+    const stopped = i.command().sprint;
+    return { walk, run, stopped };
+  });
+  expect(sprint).toEqual({ walk: false, run: true, stopped: false });
+  await page.keyboard.press('e');
+  expect(await page.evaluate(() => window.__fps.input.ads)).toBe(true);
+  await page.keyboard.press('e');
+  expect(await page.evaluate(() => window.__fps.input.ads)).toBe(false);
+  await page.keyboard.press('p');
+  await expect(page.locator('#pause')).toBeVisible();
+  await page.keyboard.press('p');
+  await expect(page.locator('#pause')).toBeHidden();
+  expect(errors).toEqual([]);
+});

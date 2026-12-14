@@ -38,7 +38,7 @@
   "menu.class": "Class",
   "menu.deploy": "Deploy",
   "menu.sensitivity": "Mouse sensitivity",
-  "menu.controls": "WASD move, mouse aim, left click fire, right click aim, R reload, Shift sprint, C crouch, Z prone, Q ability, Tab scores, Esc pause.",
+  "menu.controls": "WASD move (tap W twice and hold to sprint), mouse or touchpad to look, click to fire, right click or E to aim, R reload, C crouch, Z prone, Q ability, Tab scores, P pause, F full screen.",
   "menu.loading": "Loading soldiers",
   "pause.title": "Paused",
   "pause.resume": "Resume",
@@ -72,5 +72,6 @@
   "advice.conquest": "Take and hold the lettered points. Holding more drains the enemy.",
   "advice.tdm": "Find the enemy and stick with your squad.",
   "advice.capture": "Stay inside the ring to capture.",
-  "menu.ready": "Ready"
+  "menu.ready": "Ready",
+  "menu.fullscreen": "Full screen"
 }

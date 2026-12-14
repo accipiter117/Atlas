@@ -24,6 +24,7 @@
     <div class="scope" id="scope" hidden></div>
     <div class="capture" id="capture" hidden><span id="capture-label"></span><b><i id="capture-bar"></i></b></div>
     <div class="hurt" id="hurt"></div>
+    <div class="damage" id="damage"></div>
     <div class="hud-bottom">
       <div class="vitals"><span id="class-name"></span><b class="hp"><i id="hp-bar"></i></b><span id="hp-num"></span></div>
       <div class="ability" id="ability"></div>
@@ -60,8 +61,12 @@
   <section class="overlay pause" id="pause" hidden>
     <h2 data-t="pause.title"></h2>
     <button class="primary" id="resume" data-t="pause.resume"></button>
+    <label class="sens"><span data-t="menu.sensitivity"></span> <input type="range" id="sens-pause" min="0.3" max="2.5" step="0.05" value="1"></label>
+    <p class="controls" data-t="menu.controls"></p>
     <button id="quit" data-t="pause.quit"></button>
   </section>
+
+  <button class="fullscreen" id="fullscreen" data-t="menu.fullscreen" hidden></button>
 
   <section class="overlay board" id="board" hidden>
     <h2 id="board-title"></h2>

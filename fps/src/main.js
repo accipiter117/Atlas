@@ -11,6 +11,7 @@ import { SoldierView, loadSheet } from './render/soldiers.js';
 import { ViewModel } from './render/viewmodel.js';
 import { Effects } from './render/fx.js';
 import { Sound } from './render/audio.js';
+import { fxRandom } from './render/fxRandom.js';
 import { Input } from './ui/input.js';
 import { Hud, escapeHtml } from './ui/hud.js';
 
@@ -154,7 +155,12 @@ function drawMenu() {
 function drawClassCards() {
   classCards($('pick-class'), settings.side, settings.classId, (id) => { settings.classId = id; saveSettings(); drawClassCards(); });
 }
-$('sens').addEventListener('input', (e) => { settings.sens = Number(e.target.value); input.sens = settings.sens; saveSettings(); });
+for (const id of ['sens', 'sens-pause']) {
+  $(id).addEventListener('input', (e) => {
+    settings.sens = Number(e.target.value); input.sens = settings.sens; saveSettings();
+    $('sens').value = settings.sens; $('sens-pause').value = settings.sens;
+  });
+}
 drawMenu();
 
 // The match.
@@ -170,7 +176,7 @@ async function startMatch() {
   await sheetsReady;
   $('deploy').disabled = false;
   const seed = params.has('seed') ? seedFrom(params.get('seed')) : (Date.now() >>> 0);
-  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, playerTeam: settings.side, playerClass: settings.classId, playerName: t('you') });
+  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, playerTeam: settings.side, playerClass: settings.classId, playerName: t('you'), botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
   showMap(state.mapId);
   hud = new Hud(t, rules, map, colours);
   const bots = createBots(state, rules, map, settings.bots);
@@ -190,7 +196,7 @@ async function startMatch() {
   deathClass = settings.classId; deathSpawn = 'base';
   acc = 0; last = performance.now();
   input.lock();
-  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => draw(16, performance.now()) };
+  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => draw(16, performance.now()), hud: () => hud };
 }
 $('deploy').addEventListener('click', startMatch);
 
@@ -215,6 +221,26 @@ function tick() {
   handleEvents(state, me);
 }
 
+// A brief jolt of the view when you are hit or a bullet cracks past (presentation only).
+const punch = { pitch: 0, yaw: 0, shake: 0 };
+const jolt = fxRandom(77);
+let heartbeatMs = 0;
+
+/** Angle of a point from where you look, clockwise in radians (0 is straight ahead). */
+function angleFrom(me, x, z) {
+  const dx = x - me.x, dz = z - me.z;
+  const yaw = input.yaw;
+  return Math.atan2(dx * Math.cos(yaw) - dz * Math.sin(yaw), -dx * Math.sin(yaw) - dz * Math.cos(yaw));
+}
+
+/** How close a shot's line came to your head. */
+function missDistance(e, me, eye) {
+  const ax = e.x, ay = e.y, az = e.z, bx = e.ex - ax, by = e.ey - ay, bz = e.ez - az;
+  const len2 = bx * bx + by * by + bz * bz || 1;
+  const k = Math.max(0, Math.min(1, ((me.x - ax) * bx + (eye - ay) * by + (me.z - az) * bz) / len2));
+  return Math.hypot(ax + bx * k - me.x, ay + by * k - eye, az + bz * k - me.z);
+}
+
 function handleEvents(state, me) {
   for (const e of state.events) {
     const s = e.id !== undefined ? state.soldiers.find((x) => x.id === e.id) : null;
@@ -233,17 +259,33 @@ function handleEvents(state, me) {
         if (e.pellet === 0 || e.pellet % 3 === 0) fx.tracer(o.x, o.y, o.z, e.ex, e.ey, e.ez);
       } else if (e.pellet === 0) fx.tracer(e.x, e.y - 0.15, e.z, e.ex, e.ey, e.ez);
       if (!e.hit && (e.pellet === 0 || e.pellet % 3 === 0)) fx.puff(e.ex, e.ey, e.ez, '#9c7254', 3, 0.6);
+      // Enemy fire that just missed you: a crack and a faint streak from the shooter's side.
+      if (e.pellet === 0 && me.alive && s.team !== me.team) {
+        const eye = rules.game.soldier.stances[me.stance].eye;
+        const endNear = Math.hypot(e.ex - me.x, e.ez - me.z) < 0.8;
+        if (!(e.hit && endNear) && missDistance(e, me, eye) < 1.4) {
+          sound.whizz();
+          hud.marker(angleFrom(me, s.x, s.z), 'near');
+          punch.shake = Math.max(punch.shake, 0.25);
+        }
+      }
     }
     if (e.type === 'hit') {
       soldierView.flash(e.id);
-      if (e.by === me.id) { hud.showHit(false); sound.hit(); }
-      if (e.id === me.id) hud.hurtFlash(e.amount);
+      if (e.by === me.id && e.id !== me.id) { hud.showHit(false); sound.hitMarker(e.head); }
+      if (e.id === me.id) {
+        const from = state.soldiers.find((x) => x.id === e.by);
+        hud.hurtFlash(e.amount);
+        if (from) hud.marker(angleFrom(me, from.x, from.z), 'hit', e.amount);
+        sound.hurt(e.amount);
+        if (!reduceMotion) { punch.pitch += 0.02 + e.amount * 0.0015; punch.yaw += (jolt() - 0.5) * 0.04; punch.shake = 1; }
+      }
       if (s) fx.puff(s.x, rules.game.soldier.stances[s.stance].height * 0.7, s.z, '#ffcf7a', 2, 0.5);
     }
     if (e.type === 'kill') {
       const killer = state.soldiers.find((x) => x.id === e.by);
       if (killer) hud.addFeed(t('feed.killed', { a: hud.name(killer, me), b: hud.name(s, me) }));
-      if (e.by === me.id) hud.showHit(true);
+      if (e.by === me.id && e.id !== me.id) { hud.showHit(true); sound.kill(e.head); }
     }
     if (e.type === 'capture') hud.addFeed(t('feed.captured', { side: `<span class="t${e.team}">${escapeHtml(t(rules.factions.sides[state.teams[e.team].side].nameKey))}</span>`, id: e.point }));
     if (e.type === 'explode') { fx.explosion(e.x, e.y, e.z, e.r); sound.boom(Math.hypot(e.x - me.x, e.z - me.z)); }
@@ -280,6 +322,8 @@ $('respawn').addEventListener('click', () => { wantDeploy = true; sound.start();
 function setPaused(on) {
   paused = on;
   $('pause').hidden = !on;
+  $('sens-pause').value = settings.sens;
+  if (on) { input.fire = false; input.sprintLatched = false; }
 }
 input.onLock = (locked) => {
   if (!match || match.state.over) return;
@@ -300,7 +344,27 @@ input.onKey = (code, down) => {
     else if (!match.state.over) $('board').hidden = true;
   }
   if (down && (code === 'Space' || code === 'Enter') && !player().alive && player().respawnMs <= 0) wantDeploy = true;
+  if (down && code === 'KeyP' && !match.state.over && player().alive) {
+    if (paused) { setPaused(false); input.lock(); last = performance.now(); } else { setPaused(true); input.unlock(); }
+  }
 };
+
+// Full screen: a button that shows only when you are not in full screen, and the F key.
+function toggleFullscreen() {
+  if (document.fullscreenElement) { document.exitFullscreen?.(); return; }
+  const p = document.documentElement.requestFullscreen?.();
+  if (p && p.then) p.then(() => { if (match && !paused && player()?.alive) input.lock(); }).catch(() => {});
+}
+function showFullscreenButton() {
+  const can = !!document.documentElement.requestFullscreen;
+  const windowed = can && !document.fullscreenElement;
+  $('fullscreen').hidden = !windowed;
+  document.body.classList.toggle('windowed', windowed);
+}
+$('fullscreen').addEventListener('click', toggleFullscreen);
+document.addEventListener('fullscreenchange', showFullscreenButton);
+document.addEventListener('keydown', (e) => { if (e.code === 'KeyF' && !e.repeat && !e.target.closest?.('input')) toggleFullscreen(); });
+showFullscreenButton();
 
 function toMenu() {
   match = null;
@@ -352,8 +416,17 @@ function draw(dtMs, now) {
   eyeY += (targetEye - eyeY) * Math.min(1, dtMs / 90);
   const px = me.px + (me.x - me.px) * alpha, pz = me.pz + (me.z - me.pz) * alpha;
   camera.position.set(px, eyeY, pz);
+  // The jolt from being hit settles quickly.
+  const settle = Math.min(1, dtMs / 120);
+  punch.pitch -= punch.pitch * settle; punch.yaw -= punch.yaw * settle;
+  punch.shake = Math.max(0, punch.shake - dtMs / 250);
+  if (punch.shake > 0) camera.position.add(new THREE.Vector3((jolt() - 0.5) * 0.04 * punch.shake, (jolt() - 0.5) * 0.04 * punch.shake, 0));
   if (me.alive) {
-    camera.rotation.set(input.pitch, input.yaw, 0);
+    camera.rotation.set(input.pitch + punch.pitch, input.yaw + punch.yaw, 0);
+    if (me.hp < 35) {
+      heartbeatMs -= dtMs;
+      if (heartbeatMs <= 0) { sound.heartbeat(); heartbeatMs = 900; }
+    }
   } else {
     const killer = state.soldiers.find((x) => x.id === me.killedBy && x.alive);
     if (killer) { camera.lookAt(killer.x, so.stances[killer.stance].height * 0.7, killer.z); }

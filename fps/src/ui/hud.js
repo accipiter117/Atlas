@@ -10,6 +10,7 @@ export class Hud {
     this.hitMs = 0; this.hurt = 0;
     this.mini = $('minimap');
     this.miniBg = this.paintMinimap();
+    this.splatUrl = paintSplatter();
   }
 
   paintMinimap() {
@@ -49,7 +50,27 @@ export class Hud {
     this.hitMs = kill ? 350 : 160;
   }
 
-  hurtFlash(amount) { this.hurt = Math.min(1, this.hurt + amount / 60); }
+  hurtFlash(amount) { this.hurt = Math.min(1, this.hurt + amount / 45); }
+
+  /**
+   * A splash of blood at the edge of the screen on the side the damage came
+   * from. angle: radians clockwise from straight ahead. kind 'hit' or 'near'
+   * (a bullet that just missed: a faint grey streak instead).
+   */
+  marker(angle, kind, amount = 20) {
+    const el = document.createElement('div');
+    el.className = `dmg ${kind}`;
+    el.style.transform = `rotate(${angle.toFixed(3)}rad)`;
+    el.style.setProperty('--size', kind === 'hit' ? Math.min(1.2, 0.6 + amount / 80).toFixed(2) : '0.7');
+    const splat = document.createElement('i');
+    if (kind === 'hit') splat.style.backgroundImage = `url(${this.splatUrl})`;
+    el.appendChild(splat);
+    $('damage').appendChild(el);
+    const life = kind === 'hit' ? 1500 : 600;
+    el.animate([{ opacity: 1 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], { duration: life, easing: 'ease-out' });
+    setTimeout(() => el.remove(), life);
+    while ($('damage').children.length > 8) $('damage').firstChild.remove();
+  }
 
   update(state, me, dtMs) {
     const { rules, t } = this;
@@ -112,7 +133,9 @@ export class Hud {
     this.hitMs -= dtMs;
     if (this.hitMs <= 0) $('hitmark').classList.remove('show');
     this.hurt = Math.max(0, this.hurt - dtMs / 900);
-    $('hurt').style.opacity = this.hurt.toFixed(2);
+    const critical = me.alive && me.hp < 35;
+    $('hurt').style.opacity = Math.max(this.hurt, critical ? 0.55 + 0.15 * Math.sin(performance.now() / 160) : 0).toFixed(2);
+    document.body.classList.toggle('critical', critical);
     let changed = false;
     for (const f of this.feed) { f.ms -= dtMs; if (f.ms <= 0) changed = true; }
     if (changed) { this.feed = this.feed.filter((f) => f.ms > 0); this.drawFeed(); }
@@ -161,6 +184,28 @@ export class Hud {
     }).join('');
     $('end-actions').hidden = !showActions;
   }
+}
+
+/** A blood splatter, painted once: a pooled blob with drops and streaks spraying outwards. */
+function paintSplatter() {
+  const c = document.createElement('canvas');
+  c.width = 400; c.height = 180;
+  const g = c.getContext('2d');
+  g.scale(2, 2);
+  g.fillStyle = 'rgba(143, 9, 4, 0.92)';
+  g.beginPath();
+  g.moveTo(28, 84); g.bezierCurveTo(38, 62, 62, 66, 74, 48); g.bezierCurveTo(84, 30, 108, 24, 120, 42); g.bezierCurveTo(132, 60, 158, 58, 172, 84); g.closePath();
+  g.fill();
+  g.fillStyle = 'rgba(176, 20, 11, 0.9)';
+  g.beginPath(); g.moveTo(70, 70); g.bezierCurveTo(80, 56, 92, 60, 100, 50); g.bezierCurveTo(108, 60, 122, 58, 130, 70); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(143, 9, 4, 0.92)';
+  for (const [x, y, r] of [[60, 34, 6], [95, 14, 5], [131, 27, 7], [152, 44, 4], [44, 54, 3], [112, 6, 3], [76, 19, 2.5], [168, 62, 3], [24, 66, 2.5], [142, 12, 2], [52, 18, 2]]) {
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+  for (const [x, y, ry, a] of [[86, 30, 7, -0.35], [118, 22, 8, 0.45], [150, 30, 6, 0.8], [40, 40, 6, -0.8]]) {
+    g.beginPath(); g.ellipse(x, y, 2, ry, a, 0, Math.PI * 2); g.fill();
+  }
+  return c.toDataURL();
 }
 
 export function escapeHtml(s) {
