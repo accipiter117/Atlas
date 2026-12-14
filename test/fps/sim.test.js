@@ -3,9 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRules } from './helpers.js';
-import { createMatch, step, rayCylinder, view, spawnOptions, weaponOf, eyeOf, heightOf, validLoadout } from '../../fps/src/sim/match.js';
+import { createMatch, step, rayCylinder, view, spawnOptions, weaponOf, eyeOf, heightOf, validLoadout, armed, attachOptions } from '../../fps/src/sim/match.js';
 import { buildMap, raycast, lineClear, circleBlocked, blocked } from '../../fps/src/sim/map.js';
-import { createBots, botCommands } from '../../fps/src/ai/bots.js';
+import { createBots, botCommands, throwPitch } from '../../fps/src/ai/bots.js';
 
 const rules = loadRules();
 
@@ -320,7 +320,7 @@ test('downed soldiers bleed out unless a medic revives them', () => {
 test('loadouts: invalid choices fall back to the class default; every option deploys', () => {
   const lo = validLoadout(rules, 'gunner', { weapon: 'bolt', sidearm: 'mpistol', gadget: 'ping', perks: ['ghost', 'spotter'] });
   const def = rules.loadouts.classes.gunner.default;
-  assert.deepEqual(lo, { weapon: def.weapon, sidearm: 'mpistol', gadget: def.gadget, perks: ['ghost', def.perks[1]] });
+  assert.deepEqual(lo, { weapon: def.weapon, sidearm: 'mpistol', gadget: def.gadget, perks: ['ghost', def.perks[1]], attach: {} });
   for (const [classId, opt] of Object.entries(rules.loadouts.classes)) {
     assert.ok(rules.classes.classes[classId], classId);
     for (const w of [...opt.weapons, ...opt.sidearms]) { assert.ok(rules.classes.weapons[w], w); assert.ok(rules.text[rules.classes.weapons[w].nameKey], w); }
@@ -362,4 +362,91 @@ test('gadgets: smoke blocks sight, a rally beacon is a place to deploy, sandbags
   assert.ok(eng.map.version > v0);
   const b = eng.state.builds[0];
   assert.equal(eng.map.heights[b.r * eng.map.w + b.c], rules.loadouts.gadgets.sandbags.height);
+});
+
+test('attachments: each fits its slot and weapons, changes the numbers, and bad picks are dropped', () => {
+  const at = rules.loadouts.attachments;
+  const kinds = new Set(Object.values(rules.classes.weapons).map((w) => w.model.kind));
+  for (const [id, it] of Object.entries(at.items)) {
+    assert.ok(at.slots.includes(it.slot), `${id} slot`);
+    assert.ok(it.fits.length && it.fits.every((k) => kinds.has(k)), `${id} fits`);
+    assert.ok(rules.text[`attach.${id}`] && rules.text[`attach.${id}.blurb`], `${id} text`);
+  }
+  for (const slot of at.slots) assert.ok(rules.text[at.slotNames[slot]], slot);
+  const rifle = rules.classes.weapons.rifle;
+  const ext = armed(rules, 'rifle', { mag: 'extendedMag', barrel: 'suppressor', optic: 'prism' });
+  assert.equal(ext.mag, Math.round(rifle.mag * 1.5));
+  assert.ok(ext.reloadMs > rifle.reloadMs && ext.silent && ext.adsZoom === 3 && ext.model.sight === 'prism' && ext.model.muzzle === 'suppressor');
+  assert.equal(armed(rules, 'rifle', { mag: 'extendedMag', barrel: 'suppressor', optic: 'prism' }), ext, 'the same kit is made once');
+  assert.equal(armed(rules, 'rifle', {}), rifle);
+  assert.ok(!attachOptions(rules, 'smg').optic.includes('longScope'));
+  const lo = validLoadout(rules, 'medic', { weapon: 'smg', attach: { smg: { optic: 'longScope', mag: 'drumMag', under: 'nonsense' }, bolt: { optic: 'reflex' } } });
+  assert.deepEqual(lo.attach, { smg: { mag: 'drumMag' } });
+  // Every attachment deploys and fires on every weapon it fits.
+  for (const [classId, opt] of Object.entries(rules.loadouts.classes)) {
+    for (const weapon of opt.weapons) {
+      const opts = attachOptions(rules, weapon);
+      const attach = Object.fromEntries(Object.entries(opts).filter(([, l]) => l.length).map(([slot, l]) => [slot, l.at(-1)]));
+      const { state, map } = createMatch(rules, { seed: 4, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: classId, playerName: 'You', teamSize: 1, playerLoadout: { weapon, attach: { [weapon]: attach } } });
+      const me = state.soldiers.find((s) => s.id === state.playerId);
+      assert.equal(me.mag, weaponOf(rules, me).mag);
+      for (let i = 0; i < 120; i++) step(state, rules, map, new Map([[me.id, { fire: true, ads: i > 30, stance: i > 60 ? 'prone' : 'stand', yaw: 0 }]]));
+      for (const k of ['x', 'z', 'mag', 'reserve', 'bloom']) assert.ok(Number.isFinite(me[k]), `${weapon} ${k}`);
+    }
+  }
+});
+
+test('a bipod steadies a braced gunner; a grip steadies a moving one', () => {
+  const lmg = rules.classes.weapons.lmg;
+  assert.ok(armed(rules, 'lmg', { under: 'bipod' }).braceMul < 1);
+  assert.ok(armed(rules, 'lmg', { under: 'vgrip' }).spread.move < lmg.spread.move);
+});
+
+/** A wounded player with a medic bot nearby; only the medic thinks. */
+function medicScene(enemyX) {
+  const { state, map } = createMatch(rules, { seed: 8, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: 'rifleman', playerName: 'You', teamSize: 3 });
+  const me = state.soldiers.find((s) => s.id === state.playerId);
+  const medic = state.soldiers.find((s) => s.team === 0 && s.classId === 'medic');
+  medic.loadout = validLoadout(rules, 'medic', { gadget: 'smoke' });
+  medic.gadgetCharges = 2;
+  Object.assign(me, { x: 10, z: 21, px: 10, pz: 21, downed: true, downAtMs: -1e9, bleedMs: 10000, hp: 0 });
+  Object.assign(medic, { x: 22, z: 21, px: 22, pz: 21, protectMs: 0 });
+  const foes = state.soldiers.filter((s) => s.team === 1);
+  foes.forEach((f, i) => Object.assign(f, { x: enemyX ?? 88, z: enemyX ? 21 : 70 + i * 2, px: enemyX ?? 88, pz: 21, yaw: Math.PI / 2 }));
+  const bots = createBots(state, rules, map, 'veteran');
+  const seen = [];
+  for (let i = 0; i < 60 * 9 && me.downed; i++) {
+    const cmds = botCommands(bots, state, new Map());
+    step(state, rules, map, new Map([[medic.id, cmds.get(medic.id)]]));
+    seen.push(...state.events.map((e) => e.type));
+  }
+  return { state, me, medic, seen };
+}
+
+test('medic bots go straight to a wounded ally, say they are coming, and revive them', () => {
+  const { me, seen } = medicScene(null);
+  assert.ok(seen.includes('medicComing'));
+  assert.ok(!me.downed && me.alive, 'revived');
+  assert.ok(!seen.includes('throw'), 'no smoke when nobody is shooting');
+});
+
+test('in a gunfight a medic bot smokes the wounded ally first, then revives', () => {
+  const { me, seen } = medicScene(40);
+  const thrown = seen.indexOf('smoke'), revived = seen.indexOf('revive');
+  assert.ok(thrown >= 0, 'smoke thrown');
+  assert.ok(revived > thrown && !me.downed, 'revived after the smoke');
+});
+
+test('the medic\'s smoke throw lands near where it aimed', () => {
+  for (const d of [3, 8, 14]) {
+    const { state, map } = createMatch(rules, { seed: 2, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: 'medic', playerName: 'You', teamSize: 1, playerLoadout: { gadget: 'smoke' } });
+    const me = state.soldiers.find((s) => s.id === state.playerId);
+    Object.assign(me, { x: 30, z: 21, px: 30, pz: 21 });
+    const yaw = Math.PI / 2; // facing west, along open ground
+    const pitch = throwPitch(rules, d, eyeOf(rules, me));
+    for (let i = 0; i < 150 && !state.smokes.length; i++) step(state, rules, map, new Map([[me.id, { yaw, pitch, gadget: i === 0 }]]));
+    assert.equal(state.smokes.length, 1, `${d} m`);
+    const got = Math.hypot(state.smokes[0].x - me.x, state.smokes[0].z - me.z);
+    assert.ok(Math.abs(got - d) < 1.5, `aimed ${d} m, smoke at ${got.toFixed(1)} m`);
+  }
 });

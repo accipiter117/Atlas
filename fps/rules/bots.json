@@ -78,6 +78,14 @@
     "perchChance": 0.5,
     "perchRange": 24,
     "perchAbove": 2,
-    "_perchNote": "Defenders take the high ground: perchChance of defending bots climb to a roof, upper floor or ledge at least perchAbove metres over the point, within perchRange metres and with a clear view of it."
+    "_perchNote": "Defenders take the high ground: perchChance of defending bots climb to a roof, upper floor or ledge at least perchAbove metres over the point, within perchRange metres and with a clear view of it.",
+    "medic": {
+      "_note": "Medic bots put reviving first. They go to a wounded ally within seekRange even mid-fight, and only stop to shoot an enemy closer than fightRange. If an enemy is seen within dangerRange of the wounded ally and they carry smoke, they throw it onto the ally from between smokeMin and smokeMax metres before going in.",
+      "seekRange": 40,
+      "fightRange": 9,
+      "dangerRange": 35,
+      "smokeMin": 2,
+      "smokeMax": 16
+    }
   }
 }

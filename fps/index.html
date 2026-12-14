@@ -24,7 +24,8 @@
     <div class="scope" id="scope" hidden></div>
     <div class="capture" id="capture" hidden><span id="capture-label"></span><b><i id="capture-bar"></i></b></div>
     <div class="capture revive" id="revive" hidden><span id="revive-label"></span><b><i id="revive-bar"></i></b></div>
-    <div class="downed" id="downed" hidden><h2 data-t="downed.title"></h2><p id="downed-wait"></p><p class="small" data-t="downed.giveUp"></p></div>
+    <div class="downed" id="downed" hidden><h2 data-t="downed.title"></h2><p id="downed-wait"></p><p class="medic" id="downed-medic"></p><p class="small" data-t="downed.giveUp"></p></div>
+    <div class="revive-marks" id="revive-marks" aria-hidden="true"></div>
     <div class="hurt" id="hurt"></div>
     <div class="damage" id="damage"></div>
     <div class="hud-bottom">
@@ -73,6 +74,10 @@
         <h3 data-t="loadout.perkGeneral"></h3><div class="perks" id="lo-perk0"></div>
         <h3 data-t="loadout.perkClass"></h3><div class="perks" id="lo-perk1"></div>
       </div>
+    </div>
+    <div class="lo-attach">
+      <div class="lo-attach-head"><h3 data-t="attach.title"></h3><div class="choices" id="lo-attach-which"></div></div>
+      <div class="lo-attach-body"><canvas id="lo-preview" width="440" height="170" aria-hidden="true"></canvas><div class="lo-slots" id="lo-attach-slots"></div></div>
     </div>
     <button class="primary" id="lo-done" data-t="loadout.done"></button>
   </section>

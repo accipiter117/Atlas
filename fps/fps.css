@@ -158,3 +158,31 @@ body.windowed .feed { top: 56px; }
 .loadout #lo-perk0 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .loadout .perks button { min-height: 0; padding: 5px 8px; }
 .loadout .perks small { font-size: 0.72rem; }
+
+/* Downed: who is coming for you */
+.downed .medic { color: var(--ink-soft); }
+.downed .medic.coming { color: var(--good); font-weight: 700; }
+
+/* Medics: markers over wounded allies */
+.revive-marks { position: absolute; inset: 0; pointer-events: none; }
+.rmark { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.8rem; font-weight: 700; text-shadow: 0 1px 2px #000; }
+.rmark i { width: 22px; height: 22px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55); position: relative; }
+.rmark i::before, .rmark i::after { content: ""; position: absolute; background: #fff; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.rmark i::before { width: 12px; height: 4px; }
+.rmark i::after { width: 4px; height: 12px; }
+.rmark.urgent i { background: var(--bad); }
+.rmark.off { opacity: 0.75; }
+
+/* Loadout: attachments */
+.lo-attach { width: min(1180px, 100%); border-top: 1px solid var(--line); padding-top: 8px; }
+.lo-attach-head { display: flex; align-items: center; gap: 14px; }
+.lo-attach-head h3 { margin: 0; }
+.lo-attach-head button { min-height: 36px; padding: 4px 12px; }
+.lo-attach-body { display: grid; grid-template-columns: 440px 1fr; gap: 16px; align-items: start; margin-top: 8px; }
+#lo-preview { width: 440px; height: 170px; background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); border: 1px solid var(--line); border-radius: 8px; }
+.lo-slots { display: flex; flex-direction: column; gap: 6px; }
+.lo-slot { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: start; }
+.lo-slot h4 { margin: 8px 0 0; font-weight: 500; color: var(--ink-soft); font-size: 0.9rem; }
+.lo-slot-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.lo-slot-list button { text-align: left; min-height: 0; padding: 5px 8px; max-width: 220px; }
+.lo-slot-list small { display: block; font-size: 0.7rem; opacity: 0.8; }

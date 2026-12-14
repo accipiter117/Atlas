@@ -53,7 +53,7 @@ export function createMatch(rules, setup) {
 function newSoldier(state, team, classId, name, isBot) {
   const s = {
     id: state.nextId++, team, name, isBot, classId, unit: null, loadout: null, mods: {},
-    alive: false, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, hp: 0, x: 0, y: 0, z: 0, px: 0, py: 0, pz: 0, vy: 0, grounded: true, peakY: 0, climbing: false, yaw: 0, pitch: 0,
+    alive: false, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: 0, x: 0, y: 0, z: 0, px: 0, py: 0, pz: 0, vy: 0, grounded: true, peakY: 0, climbing: false, yaw: 0, pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false,
     mag: 0, reserve: 0, reloadMs: 0, fireMs: 0, bloom: 0, trigger: false, burstLeft: 0,
     slot: 0, stash: { mag: 0, reserve: 0 }, switchMs: 0, cover: 0, peek: false,
@@ -73,19 +73,117 @@ export function validLoadout(rules, classId, lo) {
   const def = opt.default;
   const ok = (list, v, d) => (list.includes(v) ? v : d);
   const perks = Array.isArray(lo?.perks) ? lo.perks : [];
+  // Attachments are kept per weapon, so swapping guns and back keeps each one's kit.
+  const attach = {};
+  for (const id of [...opt.weapons, ...opt.sidearms]) {
+    const a = validAttach(rules, id, lo?.attach?.[id]);
+    if (a) attach[id] = a;
+  }
   return {
     weapon: ok(opt.weapons, lo?.weapon, def.weapon),
     sidearm: ok(opt.sidearms, lo?.sidearm, def.sidearm),
     gadget: ok(opt.gadgets, lo?.gadget, def.gadget),
     perks: [ok(rules.loadouts.generalPerks, perks[0], def.perks[0]), ok(opt.perks, perks[1], def.perks[1])],
+    attach,
   };
 }
+
+/** The attachments that may go on this weapon, by slot. */
+export function attachOptions(rules, weaponId) {
+  const at = rules.loadouts.attachments;
+  const kind = rules.classes.weapons[weaponId]?.model.kind;
+  const out = {};
+  if (!at || !kind) return out;
+  for (const slot of at.slots) out[slot] = Object.keys(at.items).filter((id) => at.items[id].slot === slot && at.items[id].fits.includes(kind));
+  return out;
+}
+
+/** Only attachments that exist, sit in their own slot and fit this weapon; null if none. */
+function validAttach(rules, weaponId, a) {
+  if (!a || typeof a !== 'object') return null;
+  const opts = attachOptions(rules, weaponId);
+  const out = {};
+  for (const [slot, list] of Object.entries(opts)) if (list.includes(a[slot])) out[slot] = a[slot];
+  return Object.keys(out).length ? out : null;
+}
+
+const armedCache = new WeakMap();
+/**
+ * A weapon with its attachments fitted: a copy of its numbers changed by each
+ * attachment's mods, and its model changed by each attachment's look. Kept
+ * once made, so the same kit is the same object every tick.
+ */
+export function armed(rules, weaponId, attach) {
+  const base = rules.classes.weapons[weaponId];
+  const at = rules.loadouts?.attachments;
+  if (!base || !at || !attach) return base;
+  const ids = at.slots.map((slot) => attach[slot]).filter((id) => at.items[id]);
+  if (!ids.length) return base;
+  let cache = armedCache.get(rules);
+  if (!cache) { cache = new Map(); armedCache.set(rules, cache); }
+  const key = `${weaponId}|${ids.join(',')}`;
+  let w = cache.get(key);
+  if (w) return w;
+  const m = {};
+  const model = { ...base.model };
+  for (const id of ids) {
+    const it = at.items[id];
+    for (const [k, v] of Object.entries(it.mods ?? {})) {
+      if (typeof v === 'boolean') m[k] = m[k] || v;
+      else if (k.endsWith('Mul')) m[k] = (m[k] ?? 1) * v;
+      else m[k] = v;
+    }
+    const look = it.look ?? {};
+    if (look.sight) { model.sight = look.sight; model.scope = look.sight === 'scope'; }
+    if (look.muzzle) model.muzzle = look.muzzle;
+    if (look.barrelAdd) model.barrel = Math.max(0.04, (model.barrel ?? BARREL[model.kind] ?? 0.2) + look.barrelAdd);
+    if (look.magScale) model.magScale = look.magScale;
+    if (look.magStyle) model.mag = look.magStyle;
+    if (look.magTab) model.magTab = true;
+    if (look.under) model.under = look.under;
+  }
+  const mul = (k) => m[k] ?? 1;
+  w = {
+    ...base, model, attachKey: ids.join(','),
+    damage: base.damage * mul('damageMul'),
+    range: base.range * mul('rangeMul'),
+    falloffStart: base.falloffStart * mul('falloffMul'),
+    botRange: base.botRange * mul('rangeMul'),
+    mag: Math.max(1, Math.round(base.mag * mul('magMul'))),
+    reloadMs: base.reloadMs * mul('reloadMul'),
+    kick: base.kick * mul('kickMul'),
+    carryMul: (base.carryMul ?? 1) * mul('carryMul'),
+    adsMoveMul: mul('adsMoveMul'),
+    braceMul: mul('braceMul'),
+    adsZoom: m.zoom ?? base.adsZoom,
+    silent: !!(base.silent || m.silent),
+    spread: {
+      ...base.spread,
+      ads: base.spread.ads * mul('adsSpreadMul'),
+      hip: base.spread.hip * mul('hipSpreadMul'),
+      move: base.spread.move * mul('moveSpreadMul'),
+      bloom: base.spread.bloom * mul('bloomMul'),
+    },
+  };
+  w.reserve = Math.max(base.reserve, w.mag * 2);
+  cache.set(key, w);
+  return w;
+}
+/** Barrel lengths the gun drawings use when a weapon does not give one. */
+const BARREL = { rifle: 0.2, lmg: 0.3, dmr: 0.3, shotgun: 0.28 };
 
 /** A random loadout from the class's options (for bots). rand returns 0 to 1. */
 export function randomLoadout(rules, classId, rand) {
   const opt = rules.loadouts.classes[classId];
   const one = (list) => list[Math.floor(rand() * list.length) % list.length];
-  return { weapon: one(opt.weapons), sidearm: one(opt.sidearms), gadget: one(opt.gadgets), perks: [one(rules.loadouts.generalPerks), one(opt.perks)] };
+  const lo = { weapon: one(opt.weapons), sidearm: one(opt.sidearms), gadget: one(opt.gadgets), perks: [one(rules.loadouts.generalPerks), one(opt.perks)], attach: {} };
+  // Bots fit about half the slots on their guns, at random.
+  for (const id of [lo.weapon, lo.sidearm]) {
+    const a = {};
+    for (const [slot, list] of Object.entries(attachOptions(rules, id))) if (list.length && rand() < 0.5) a[slot] = one(list);
+    lo.attach[id] = a;
+  }
+  return lo;
 }
 
 /** Perk modifiers merged: multipliers multiply, numbers add, flags combine. */
@@ -105,10 +203,8 @@ const mod = (s, k, d) => s.mods[k] ?? d;
 
 /** The weapon in the soldier's hands: slot 0 is the main weapon, slot 1 the sidearm. */
 export function weaponOf(rules, s) {
-  const cls = rules.classes.classes[s.classId];
-  const lo = s.loadout;
-  const id = s.slot === 1 ? (lo?.sidearm ?? cls.secondary) : (lo?.weapon ?? cls.weapon);
-  return rules.classes.weapons[id];
+  const id = weaponIdOf(rules, s);
+  return armed(rules, id, s.loadout?.attach?.[id]);
 }
 
 /** The id of the weapon in hand. */
@@ -192,14 +288,14 @@ function spawn(state, rules, map, s, where) {
   s.loadout = validLoadout(rules, s.classId, s.loadout);
   s.mods = mergeMods(rules, s.loadout.perks);
   const extra = mod(s, 'extraMags', 0);
-  const w = rules.classes.weapons[s.loadout.weapon];
-  const sw = rules.classes.weapons[s.loadout.sidearm];
+  const w = armed(rules, s.loadout.weapon, s.loadout.attach?.[s.loadout.weapon]);
+  const sw = armed(rules, s.loadout.sidearm, s.loadout.attach?.[s.loadout.sidearm]);
   const cls = rules.classes.classes[s.classId];
   const ab = cls.ability ? rules.classes.abilities[cls.ability] : null;
   const gd = rules.loadouts.gadgets[s.loadout.gadget];
   Object.assign(s, {
     slot: 0, stash: { mag: sw.mag, reserve: sw.reserve + sw.mag * extra }, switchMs: 0, cover: 0, peek: false,
-    alive: true, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, hp: g.soldier.health, x, y, z, px: x, py: y, pz: z, vy: 0, grounded: true, peakY: y, climbing: false,
+    alive: true, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: g.soldier.health, x, y, z, px: x, py: y, pz: z, vy: 0, grounded: true, peakY: y, climbing: false,
     yaw: Math.atan2(-(map.width / 2 - x), -(map.depth / 2 - z)), pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false,
     mag: w.mag, reserve: w.reserve + w.mag * extra, reloadMs: 0, fireMs: 0, bloom: 0, trigger: false, burstLeft: 0,
@@ -298,13 +394,20 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   s.cover = s.stance === 'crouch' && s.stanceMs <= 0 ? coverAhead(rules, map, s) : 0;
   s.peek = s.cover > 0 && (!!cmd.ads || !!cmd.fire || state.timeMs - s.lastShotMs < so.peek.holdMs);
 
+  // A medic heading for a wounded ally says so (cmd.reviveFor), so the wounded soldier can be told help is coming.
+  const forId = cls.revive && Number.isInteger(cmd.reviveFor) ? cmd.reviveFor : -1;
+  const patient = forId >= 0 ? state.soldiers.find((o) => o.id === forId && o.alive && o.downed && o.team === s.team) : null;
+  const was = s.reviveFor;
+  s.reviveFor = patient ? patient.id : -1;
+  if (patient && was !== patient.id) state.events.push({ type: 'medicComing', id: patient.id, by: s.id });
+
   // Revive (medics): hold the revive key beside a downed ally.
   const reviving = cls.revive && cmd.revive ? reviveTarget(state, rules, s) : null;
   if (reviving && reviving.id === s.reviving) s.reviveMs += dt;
   else { s.reviving = reviving ? reviving.id : -1; s.reviveMs = reviving ? dt : 0; }
   if (reviving && s.reviveMs >= rules.loadouts.downed.reviveMs) {
     Object.assign(reviving, { downed: false, hp: rules.loadouts.downed.reviveHp, stance: 'crouch', protectMs: 1000, lastHurtMs: state.timeMs, bleedMs: 0 });
-    s.revives++; s.reviveMs = 0; s.reviving = -1;
+    s.revives++; s.reviveMs = 0; s.reviving = -1; s.reviveFor = -1;
     if (s.mods.boostMs) s.boostUntil = state.timeMs + s.mods.boostMs;
     state.events.push({ type: 'revive', id: reviving.id, by: s.id });
   }
@@ -315,7 +418,7 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   s.ads = !!cmd.ads && s.reloadMs <= 0 && s.switchMs <= 0;
   s.sprinting = !!cmd.sprint && s.stance === 'stand' && mz > 0.3 && !s.ads && !cmd.fire;
   let speed = (s.sprinting ? so.sprintSpeed * mod(s, 'sprintMul', 1) : st.speed) * cls.speedMul * (w.carryMul ?? 1);
-  if (s.ads) speed *= so.adsSpeedMul;
+  if (s.ads) speed *= so.adsSpeedMul * (w.adsMoveMul ?? 1);
   if (state.timeMs < s.boostUntil) speed *= mod(s, 'boostMul', 1);
   s.moving = 0;
   const tm = rules.terrain.move;
@@ -488,7 +591,7 @@ function fire(state, rules, map, s, w, cls) {
   s.lastShotMs = state.timeMs;
   const silent = !!(w.silent || s.mods.silent);
   if (!silent) s.loudShotMs = state.timeMs;
-  const brace = s.stance === 'stand' ? 1 : cls.braceSpreadMul;
+  const brace = s.stance === 'stand' ? 1 : cls.braceSpreadMul * (w.braceMul ?? 1);
   const moveFrac = Math.min(1, s.moving / so.stances.stand.speed);
   const aimSpread = s.ads ? w.spread.ads * mod(s, 'adsSpreadMul', 1) : w.spread.hip;
   const spread = (aimSpread * st.spread * brace + w.spread.move * moveFrac * mod(s, 'moveSpreadMul', 1) + s.bloom) * DEG;
@@ -591,7 +694,7 @@ function damage(state, rules, target, attacker, amount, head, at = null) {
   }
   // Downed: lying wounded for a while unless a medic comes, or killed outright by a headshot.
   if (rules.loadouts?.downed && !head) {
-    Object.assign(target, { downed: true, downAtMs: state.timeMs, bleedMs: rules.loadouts.downed.bleedMs, reloadMs: 0, ads: false, sprinting: false, cover: 0, peek: false, burstLeft: 0 });
+    Object.assign(target, { downed: true, downAtMs: state.timeMs, bleedMs: rules.loadouts.downed.bleedMs, reloadMs: 0, ads: false, sprinting: false, cover: 0, peek: false, burstLeft: 0, reviving: -1, reviveMs: 0, reviveFor: -1 });
     state.events.push({ type: 'down', id: target.id, by: target.killedBy });
     return;
   }
@@ -603,6 +706,7 @@ function die(state, rules, target, wasDown, head = false) {
   target.hp = 0;
   target.alive = false;
   target.downed = false;
+  target.reviveFor = -1;
   target.deaths++;
   target.deathMs = wasDown ? target.downAtMs : state.timeMs;
   target.respawnMs = rules.game.soldier.respawnMs;
@@ -652,7 +756,8 @@ function resupply(rules, o, mags) {
   const extra = mod(o, 'extraMags', 0);
   o.reserve = Math.min(w.reserve + w.mag * extra, o.reserve + w.mag * mags);
   const lo = o.loadout;
-  const other = rules.classes.weapons[o.slot === 1 ? lo.weapon : lo.sidearm];
+  const otherId = o.slot === 1 ? lo.weapon : lo.sidearm;
+  const other = armed(rules, otherId, lo.attach?.[otherId]);
   if (other) o.stash.reserve = Math.min(other.reserve + other.mag * extra, o.stash.reserve + other.mag * mags);
 }
 

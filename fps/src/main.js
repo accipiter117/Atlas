@@ -2,13 +2,13 @@
 // and drives the match: 60 rule ticks a second, drawn as fast as the screen
 // allows, blending between ticks so movement looks smooth.
 
-import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout } from './sim/match.js';
+import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout, armed, attachOptions, active } from './sim/match.js';
 import { seedFrom } from './sim/rng.js';
 import { buildMap, raycast, heightAt, groundAt } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
 import { buildWorld, buildPoints } from './render/world.js';
 import { SoldierView, loadSheet } from './render/soldiers.js';
-import { ViewModel } from './render/viewmodel.js';
+import { ViewModel, buildGun } from './render/viewmodel.js';
 import { Effects } from './render/fx.js';
 import { Placed } from './render/placed.js';
 import { Sound } from './render/audio.js';
@@ -190,7 +190,7 @@ function drawLoadout() {
   const cards = (el, list, current, key) => {
     el.innerHTML = '';
     for (const id of list) {
-      const w = rules.classes.weapons[id];
+      const w = armed(rules, id, lo.attach?.[id]);
       const b = document.createElement('button');
       b.classList.toggle('on', id === current);
       b.innerHTML = `<strong>${escapeHtml(t(w.nameKey))}</strong><span class="stats">${weaponStats(w).map(([k, v]) => `<span>${escapeHtml(t(k))}</span><b><i style="width:${Math.round(v * 100)}%"></i></b>`).join('')}</span>`;
@@ -216,6 +216,73 @@ function drawLoadout() {
   };
   perks($('lo-perk0'), rules.loadouts.generalPerks, 0);
   perks($('lo-perk1'), opt.perks, 1);
+  drawAttachments(lo, save);
+}
+
+// Attachments: pick which gun to work on, then one option (or none) per slot. The gun is drawn beside them.
+let attachWhich = 'weapon';
+function drawAttachments(lo, save) {
+  const at = rules.loadouts.attachments;
+  const wid = attachWhich === 'sidearm' ? lo.sidearm : lo.weapon;
+  choices($('lo-attach-which'), [
+    { value: 'weapon', label: t(rules.classes.weapons[lo.weapon].nameKey) },
+    { value: 'sidearm', label: t(rules.classes.weapons[lo.sidearm].nameKey) },
+  ], attachWhich, (v) => { attachWhich = v; drawLoadout(); });
+  const opts = attachOptions(rules, wid);
+  const cur = lo.attach?.[wid] ?? {};
+  const el = $('lo-attach-slots');
+  el.innerHTML = '';
+  for (const slot of at.slots) {
+    if (!opts[slot]?.length) continue;
+    const row = document.createElement('div');
+    row.className = 'lo-slot';
+    row.innerHTML = `<h4>${escapeHtml(t(at.slotNames[slot]))}</h4>`;
+    const list = document.createElement('div');
+    list.className = 'lo-slot-list';
+    for (const id of [null, ...opts[slot]]) {
+      const b = document.createElement('button');
+      b.classList.toggle('on', (cur[slot] ?? null) === id);
+      b.innerHTML = id ? `<strong>${escapeHtml(t(`attach.${id}`))}</strong><small>${escapeHtml(t(`attach.${id}.blurb`))}</small>` : `<strong>${escapeHtml(t('attach.none'))}</strong>`;
+      b.addEventListener('click', () => save({ attach: { ...lo.attach, [wid]: { ...cur, [slot]: id } } }));
+      list.appendChild(b);
+    }
+    row.appendChild(list);
+    el.appendChild(row);
+  }
+  drawPreview(wid, armed(rules, wid, lo.attach?.[wid]));
+}
+
+/** The chosen gun drawn side on, without hands, so each attachment can be seen. */
+let preview = null;
+function drawPreview(weaponId, w) {
+  const canvas = $('lo-preview');
+  if (!preview) {
+    const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: params.has('test') });
+    r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    r.setSize(canvas.clientWidth || canvas.width, canvas.clientHeight || canvas.height, false);
+    const sc = new THREE.Scene();
+    sc.add(new THREE.HemisphereLight('#ffe8cc', '#4a3a2c', 1.1));
+    const key = new THREE.DirectionalLight('#ffffff', 1.3);
+    key.position.set(-1, 2, 2);
+    sc.add(key);
+    preview = { r, sc, cam: new THREE.PerspectiveCamera(28, canvas.width / canvas.height, 0.01, 20), gun: null };
+  }
+  const { r, sc, cam } = preview;
+  if (preview.gun) sc.remove(preview.gun.group);
+  const side = rules.factions.sides[rules.factions.order[settings.side]];
+  preview.gun = buildGun(weaponId, w.model, side.viewmodel, { arms: false });
+  const g = preview.gun.group;
+  g.remove(preview.gun.flash);
+  g.rotation.y = -Math.PI / 2;
+  sc.add(g);
+  g.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(g);
+  const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+  const half = Math.tan((cam.fov * Math.PI) / 360);
+  const dist = Math.max(size.x / (2 * half * cam.aspect), size.y / (2 * half)) * 1.12 + size.z / 2;
+  cam.position.set(c.x, c.y + size.y * 0.25, c.z + dist);
+  cam.lookAt(c);
+  r.render(sc, cam);
 }
 $('lo-done').addEventListener('click', () => { $('loadout').hidden = true; loadoutBack?.(); });
 $('open-loadout').addEventListener('click', () => openLoadout(settings.classId, () => drawClassCards()));
@@ -288,8 +355,9 @@ function tick() {
   handleEvents(state, me);
 }
 
-// A brief jolt of the view when you are hit or a bullet cracks past (presentation only).
-const punch = { pitch: 0, yaw: 0, shake: 0 };
+// A brief shake of the view when you are hit or a bullet cracks past. It only moves the camera
+// a centimetre or two, never turns it, so the crosshair and sight stay on the true aim.
+const punch = { shake: 0 };
 const jolt = fxRandom(77);
 let heartbeatMs = 0;
 
@@ -372,7 +440,12 @@ function handleEvents(state, me) {
         hud.hurtFlash(e.amount);
         if (from) hud.marker(angleFrom(me, from.x, from.z), 'hit', e.amount);
         sound.hurt(e.amount);
-        if (!reduceMotion) { punch.pitch += 0.02 + e.amount * 0.0015; punch.yaw += (jolt() - 0.5) * 0.04; punch.shake = 1; }
+        // Flinch: being hit nudges your real aim a little (so what you see is always where you shoot).
+        if (!reduceMotion) {
+          input.pitch = Math.min(rules.game.lookPitchMax, input.pitch + 0.006 + e.amount * 0.0003);
+          input.yaw += (jolt() - 0.5) * 0.012;
+          punch.shake = 1;
+        }
       }
       if (s) fx.puff(s.x, s.y + heightOf(rules, s) * 0.85, s.z, '#ffcf7a', 2, 0.5);
       if (s && e.at) bloodStains(s, e);
@@ -389,6 +462,11 @@ function handleEvents(state, me) {
       const by = state.soldiers.find((x) => x.id === e.by);
       if (by) hud.addFeed(t('feed.revived', { a: hud.name(by, me), b: hud.name(s, me) }));
       fx.ring(s.x, s.z, 1.5, '#7cc152');
+    }
+    if (e.type === 'medicComing' && e.id === me.id && me.downed) {
+      const by = state.soldiers.find((x) => x.id === e.by);
+      if (by) hud.addFeed(t('feed.medicComing', { a: hud.name(by, me) }));
+      sound.tone?.('sine', 660, 990, 0, 0.18, 0.2);
     }
     if (e.type === 'smoke') fx.smoke(e.x, e.z, e.r);
     if (e.type === 'place' || e.type === 'rally') sound.click();
@@ -528,17 +606,17 @@ function draw(dtMs, now) {
   const feet = me.py + (me.y - me.py) * alpha;
   const targetEye = me.alive ? eyeOf(rules, me) - me.y : 0.4;
   $('downed').hidden = !me.downed;
-  if (me.downed) $('downed-wait').textContent = t('downed.wait', { s: Math.ceil(me.bleedMs / 1000) });
+  if (me.downed) {
+    $('downed-wait').textContent = t('downed.wait', { s: Math.ceil(me.bleedMs / 1000) });
+    showMedic(state, me);
+  }
   eyeY += (targetEye - eyeY) * Math.min(1, dtMs / 90);
   const px = me.px + (me.x - me.px) * alpha, pz = me.pz + (me.z - me.pz) * alpha;
   camera.position.set(px, feet + eyeY, pz);
-  // The jolt from being hit settles quickly.
-  const settle = Math.min(1, dtMs / 120);
-  punch.pitch -= punch.pitch * settle; punch.yaw -= punch.yaw * settle;
   punch.shake = Math.max(0, punch.shake - dtMs / 250);
   if (punch.shake > 0) camera.position.add(new THREE.Vector3((jolt() - 0.5) * 0.04 * punch.shake, (jolt() - 0.5) * 0.04 * punch.shake, 0));
   if (me.alive) {
-    camera.rotation.set(input.pitch + punch.pitch, input.yaw + punch.yaw, me.downed ? 0.35 : 0);
+    camera.rotation.set(input.pitch, input.yaw, me.downed ? 0.35 : 0);
     if (me.hp < 35) {
       heartbeatMs -= dtMs;
       if (heartbeatMs <= 0) { sound.heartbeat(); heartbeatMs = 900; }
@@ -577,11 +655,40 @@ function draw(dtMs, now) {
   $('scope').hidden = !scoped;
   const side = rules.factions.sides[state.teams[me.team].side];
   const weaponId = weaponIdOf(rules, me);
-  viewModel.setWeapon(`${weaponId}:${me.team}`, weaponId, w.model, side.viewmodel);
+  viewModel.setWeapon(`${weaponId}:${me.team}:${w.attachKey ?? ''}`, weaponId, w.model, side.viewmodel);
   viewModel.update(me, w, dtMs, reduceMotion);
   viewModel.render(renderer, camera.aspect, !me.alive || me.downed || scoped);
   if (cls.revive) showRevive(state, me);
+  hud.reviveMarks(cls.revive && me.alive && !me.downed ? reviveMarks(state, me) : []);
   hud.update(state, me, dtMs);
+}
+
+/** Downed: how far the nearest medic is, and whether one is on the way to you. */
+function showMedic(state, me) {
+  const medics = state.soldiers.filter((o) => active(o) && o.team === me.team && o.id !== me.id && rules.classes.classes[o.classId].revive);
+  const dist = (o) => Math.round(Math.hypot(o.x - me.x, o.z - me.z));
+  const coming = medics.filter((o) => o.reviveFor === me.id).sort((a, b) => dist(a) - dist(b))[0];
+  const el = $('downed-medic');
+  el.classList.toggle('coming', !!coming);
+  if (coming) { el.textContent = t('downed.medicComing', { name: coming.name, m: dist(coming) }); return; }
+  const near = medics.sort((a, b) => dist(a) - dist(b))[0];
+  el.textContent = near ? t('downed.medicNear', { name: near.name, m: dist(near) }) : t('downed.noMedic');
+}
+
+/** Medics: where each wounded ally is on screen (clamped to the edges when off screen), with distance. */
+const markAt = new THREE.Vector3();
+function reviveMarks(state, me) {
+  const out = [];
+  for (const o of state.soldiers) {
+    if (!o.alive || !o.downed || o.team !== me.team) continue;
+    markAt.set(o.x, (o.y ?? 0) + 0.9, o.z).project(camera);
+    const behind = markAt.z > 1;
+    let x = behind ? -markAt.x : markAt.x, y = behind ? -1 : markAt.y;
+    const off = behind || Math.abs(x) > 0.94 || Math.abs(y) > 0.9;
+    x = Math.max(-0.94, Math.min(0.94, x)); y = Math.max(-0.9, Math.min(0.9, y));
+    out.push({ id: o.id, x: (x + 1) / 2, y: (1 - y) / 2, m: Math.round(Math.hypot(o.x - me.x, o.z - me.z)), urgent: o.bleedMs < 4000, off });
+  }
+  return out;
 }
 
 /** Medics: a prompt and a progress bar when a wounded ally is close enough to revive. */

@@ -142,7 +142,7 @@ export class Hud {
 
     // Crosshair spread follows the real spread.
     const so = rules.game.soldier;
-    const brace = me.stance === 'stand' ? 1 : cls.braceSpreadMul;
+    const brace = me.stance === 'stand' ? 1 : cls.braceSpreadMul * (w.braceMul ?? 1);
     const spreadDeg = (me.ads ? w.spread.ads : w.spread.hip) * so.stances[me.stance].spread * brace + w.spread.move * Math.min(1, me.moving / so.stances.stand.speed) + me.bloom;
     const ch = $('crosshair');
     ch.style.setProperty('--gap', `${Math.round(4 + spreadDeg * 9)}px`);
@@ -207,6 +207,23 @@ export class Hud {
       g.beginPath(); g.moveTo(0, -6); g.lineTo(4, 4); g.lineTo(-4, 4); g.closePath(); g.fill();
       g.restore();
     }
+  }
+
+  /** Medics' markers over wounded allies: a cross and the distance, kept to the screen edge when off screen. */
+  reviveMarks(list) {
+    const box = $('revive-marks');
+    const have = new Map([...box.children].map((el) => [Number(el.dataset.id), el]));
+    for (const m of list) {
+      let el = have.get(m.id);
+      if (!el) { el = document.createElement('div'); el.className = 'rmark'; el.dataset.id = m.id; el.innerHTML = '<i></i><span></span>'; box.appendChild(el); }
+      have.delete(m.id);
+      el.style.left = `${(m.x * 100).toFixed(2)}%`;
+      el.style.top = `${(m.y * 100).toFixed(2)}%`;
+      el.classList.toggle('urgent', m.urgent);
+      el.classList.toggle('off', m.off);
+      el.lastChild.textContent = this.t('revive.marker', { m: m.m });
+    }
+    for (const el of have.values()) el.remove();
   }
 
   board(state, me, title, showActions) {
