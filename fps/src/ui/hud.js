@@ -111,6 +111,16 @@ export class Hud {
       abEl.textContent = t('hud.noAbility');
       abEl.classList.remove('ready');
     }
+    const gid = me.loadout?.gadget;
+    const gEl = $('gadget');
+    gEl.hidden = !gid;
+    if (gid) {
+      const gd = rules.loadouts.gadgets[gid];
+      const ready = me.gadgetCharges > 0;
+      const wait = ready ? '' : ` ${Math.ceil((gd.cooldownMs * (me.mods?.cooldownMul ?? 1) - me.gadgetMs) / 1000)}s`;
+      gEl.innerHTML = `<span class="key">G</span> ${t(gd.nameKey)} ${gd.charges > 1 ? `x${me.gadgetCharges}` : ''}${wait}`;
+      gEl.classList.toggle('ready', ready);
+    }
 
     // Crosshair spread follows the real spread.
     const so = rules.game.soldier;
@@ -160,10 +170,16 @@ export class Hud {
     for (const s of state.soldiers) {
       if (!s.alive || s.id === me.id) continue;
       const ally = s.team === me.team;
-      // Enemies show up only while they are firing (they give themselves away).
-      if (!ally && state.timeMs - s.lastShotMs > 900) continue;
+      // Enemies show up only while they fire unsuppressed, or when your team has spotted them.
+      if (!ally && state.timeMs - s.loudShotMs > 900 && !(s.spottedUntil?.[me.team] > state.timeMs)) continue;
+      if (s.downed && !ally) continue;
       g.fillStyle = this.colours[s.team];
       g.beginPath(); g.arc(s.x * sx, s.z * sz, ally ? 2.5 : 3, 0, Math.PI * 2); g.fill();
+    }
+    for (const b of state.beacons ?? []) {
+      if (b.team !== me.team) continue;
+      g.fillStyle = this.colours[b.team]; g.strokeStyle = '#fff'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(b.x * sx, b.z * sz - 5); g.lineTo(b.x * sx + 4, b.z * sz + 3); g.lineTo(b.x * sx - 4, b.z * sz + 3); g.closePath(); g.fill(); g.stroke();
     }
     if (me.alive) {
       g.save();

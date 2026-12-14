@@ -1,5 +1,19 @@
 # Changelog
 
+## Frontier Strike: loadouts, the Officer, downed and revive (Dec 2026)
+
+What you can try:
+- **Loadouts.** On the menu pick a class, then press Loadout (or Change loadout on the death screen). Each class has its own main weapons, sidearms, gadgets and two perk slots, all free from the start. Your choices are remembered per class. 18 guns in all, each drawn differently in your hands.
+- **The Officer**, a sixth class with a carbine and heavy pistol. Q drops a **Rally beacon** that your team can spawn on (the enemy can destroy it by standing on it for a second). The Officer also gives nearby allies faster reloads (**Command aura**), and can carry a **Recon ping** gadget that marks enemies in front of you on everyone's minimap.
+- **Gadgets on G**: smoke, impact grenade, mine, ammo crate, sandbags you can build as cover, trauma kit, recon ping.
+- **Downed, not dead.** A body hit that would kill puts a soldier down for 10 seconds. A medic (holding F next to them, or bots doing it themselves) brings them back with 40 health. Hold Space to give up and respawn sooner. Headshots still kill outright, and shooting a downed soldier finishes them.
+- **Bots use the kit too**: smoke when hurt, mines and sandbags on points they hold, rally beacons, and medics run to revive their team.
+
+Look out for:
+- **F is now revive.** Full screen is the button only.
+- The kill counts when a soldier goes down; the ticket is only lost if they bleed out or are finished.
+- Not in yet: the recon drone and an anti-armour launcher (no vehicles to use it on).
+
 ## Frontier Strike: peeking over cover, pistols, more zoom, blood (Dec 2026)
 
 What you can try:

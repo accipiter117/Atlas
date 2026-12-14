@@ -1,0 +1,387 @@
+{
+  "_note": "Ghost War style loadouts. Every option is free. Perk mods are generic modifiers applied when a soldier deploys.",
+  "gadgets": {
+    "smoke": {
+      "nameKey": "gadget.smoke",
+      "charges": 2,
+      "cooldownMs": 25000,
+      "radius": 5,
+      "lastMs": 12000,
+      "fuseMs": 1200
+    },
+    "impact": {
+      "nameKey": "gadget.impact",
+      "charges": 1,
+      "cooldownMs": 22000,
+      "radius": 5,
+      "damage": 90
+    },
+    "mine": {
+      "nameKey": "gadget.mine",
+      "charges": 2,
+      "cooldownMs": 25000,
+      "armMs": 1500,
+      "trigger": 2.0,
+      "delayMs": 350,
+      "radius": 4,
+      "damage": 120,
+      "maxActive": 2
+    },
+    "ammoCrate": {
+      "nameKey": "gadget.ammoCrate",
+      "charges": 1,
+      "cooldownMs": 30000,
+      "radius": 5,
+      "everyMs": 4000,
+      "lastMs": 25000
+    },
+    "sandbags": {
+      "nameKey": "gadget.sandbags",
+      "charges": 1,
+      "cooldownMs": 40000,
+      "height": 1.0,
+      "maxActive": 2
+    },
+    "traumaKit": {
+      "nameKey": "gadget.traumaKit",
+      "charges": 1,
+      "cooldownMs": 30000
+    },
+    "ping": {
+      "nameKey": "gadget.ping",
+      "charges": 1,
+      "cooldownMs": 20000,
+      "range": 60,
+      "cone": 70,
+      "lastMs": 5000
+    }
+  },
+  "perks": {
+    "quickHands": {
+      "nameKey": "perk.quickHands",
+      "blurbKey": "perk.quickHands.blurb",
+      "mods": {
+        "reloadMul": 0.8
+      }
+    },
+    "fastSwap": {
+      "nameKey": "perk.fastSwap",
+      "blurbKey": "perk.fastSwap.blurb",
+      "mods": {
+        "switchMul": 0.6
+      }
+    },
+    "extraMags": {
+      "nameKey": "perk.extraMags",
+      "blurbKey": "perk.extraMags.blurb",
+      "mods": {
+        "extraMags": 1
+      }
+    },
+    "thickSkin": {
+      "nameKey": "perk.thickSkin",
+      "blurbKey": "perk.thickSkin.blurb",
+      "mods": {
+        "regenCap": 75
+      }
+    },
+    "fieldDressing": {
+      "nameKey": "perk.fieldDressing",
+      "blurbKey": "perk.fieldDressing.blurb",
+      "mods": {
+        "regenDelayDelta": -2000
+      }
+    },
+    "lightStep": {
+      "nameKey": "perk.lightStep",
+      "blurbKey": "perk.lightStep.blurb",
+      "mods": {
+        "hearMul": 0.5
+      }
+    },
+    "ghost": {
+      "nameKey": "perk.ghost",
+      "blurbKey": "perk.ghost.blurb",
+      "mods": {
+        "silent": true
+      }
+    },
+    "sprinter": {
+      "nameKey": "perk.sprinter",
+      "blurbKey": "perk.sprinter.blurb",
+      "mods": {
+        "sprintMul": 1.08
+      }
+    },
+    "grenadier": {
+      "nameKey": "perk.grenadier",
+      "blurbKey": "perk.grenadier.blurb",
+      "mods": {
+        "chargesBonus": 1
+      }
+    },
+    "steadyHands": {
+      "nameKey": "perk.steadyHands",
+      "blurbKey": "perk.steadyHands.blurb",
+      "mods": {
+        "moveSpreadMul": 0.7
+      }
+    },
+    "beltFeed": {
+      "nameKey": "perk.beltFeed",
+      "blurbKey": "perk.beltFeed.blurb",
+      "mods": {
+        "reloadMul": 0.75
+      }
+    },
+    "suppression": {
+      "nameKey": "perk.suppression",
+      "blurbKey": "perk.suppression.blurb",
+      "mods": {
+        "suppressMs": 1000
+      }
+    },
+    "holdBreath": {
+      "nameKey": "perk.holdBreath",
+      "blurbKey": "perk.holdBreath.blurb",
+      "mods": {
+        "adsSpreadMul": 0.6
+      }
+    },
+    "spotter": {
+      "nameKey": "perk.spotter",
+      "blurbKey": "perk.spotter.blurb",
+      "mods": {
+        "spotMs": 5000
+      }
+    },
+    "quickRecovery": {
+      "nameKey": "perk.quickRecovery",
+      "blurbKey": "perk.quickRecovery.blurb",
+      "mods": {
+        "cooldownMul": 0.75
+      }
+    },
+    "combatMedic": {
+      "nameKey": "perk.combatMedic",
+      "blurbKey": "perk.combatMedic.blurb",
+      "mods": {
+        "boostMs": 3000,
+        "boostMul": 1.15
+      }
+    },
+    "sapper": {
+      "nameKey": "perk.sapper",
+      "blurbKey": "perk.sapper.blurb",
+      "mods": {
+        "captureBonus": 1
+      }
+    },
+    "scavenger": {
+      "nameKey": "perk.scavenger",
+      "blurbKey": "perk.scavenger.blurb",
+      "mods": {
+        "scavenge": 1
+      }
+    },
+    "commander": {
+      "nameKey": "perk.commander",
+      "blurbKey": "perk.commander.blurb",
+      "mods": {
+        "beaconBonus": 1
+      }
+    },
+    "inspire": {
+      "nameKey": "perk.inspire",
+      "blurbKey": "perk.inspire.blurb",
+      "mods": {
+        "auraRegenMul": 1.25
+      }
+    }
+  },
+  "generalPerks": [
+    "quickHands",
+    "fastSwap",
+    "extraMags",
+    "thickSkin",
+    "fieldDressing",
+    "lightStep",
+    "ghost",
+    "sprinter"
+  ],
+  "classes": {
+    "rifleman": {
+      "weapons": [
+        "rifle",
+        "battle",
+        "carbine"
+      ],
+      "sidearms": [
+        "pistol",
+        "mpistol",
+        "revolver"
+      ],
+      "gadgets": [
+        "smoke",
+        "impact"
+      ],
+      "perks": [
+        "grenadier",
+        "steadyHands"
+      ],
+      "default": {
+        "weapon": "rifle",
+        "sidearm": "pistol",
+        "gadget": "smoke",
+        "perks": [
+          "quickHands",
+          "grenadier"
+        ]
+      }
+    },
+    "gunner": {
+      "weapons": [
+        "lmg",
+        "mmg",
+        "amg"
+      ],
+      "sidearms": [
+        "pistol",
+        "mpistol"
+      ],
+      "gadgets": [
+        "ammoCrate",
+        "smoke"
+      ],
+      "perks": [
+        "beltFeed",
+        "suppression"
+      ],
+      "default": {
+        "weapon": "lmg",
+        "sidearm": "pistol",
+        "gadget": "ammoCrate",
+        "perks": [
+          "quickHands",
+          "beltFeed"
+        ]
+      }
+    },
+    "marksman": {
+      "weapons": [
+        "dmr",
+        "bolt",
+        "sdmr"
+      ],
+      "sidearms": [
+        "pistol",
+        "revolver"
+      ],
+      "gadgets": [
+        "mine",
+        "smoke"
+      ],
+      "perks": [
+        "holdBreath",
+        "spotter"
+      ],
+      "default": {
+        "weapon": "dmr",
+        "sidearm": "pistol",
+        "gadget": "mine",
+        "perks": [
+          "quickHands",
+          "holdBreath"
+        ]
+      }
+    },
+    "medic": {
+      "weapons": [
+        "smg",
+        "pdw",
+        "cshotgun"
+      ],
+      "sidearms": [
+        "pistol",
+        "mpistol"
+      ],
+      "gadgets": [
+        "smoke",
+        "traumaKit"
+      ],
+      "perks": [
+        "quickRecovery",
+        "combatMedic"
+      ],
+      "default": {
+        "weapon": "smg",
+        "sidearm": "pistol",
+        "gadget": "smoke",
+        "perks": [
+          "quickHands",
+          "quickRecovery"
+        ]
+      }
+    },
+    "engineer": {
+      "weapons": [
+        "shotgun",
+        "smg",
+        "carbine"
+      ],
+      "sidearms": [
+        "pistol"
+      ],
+      "gadgets": [
+        "sandbags",
+        "mine"
+      ],
+      "perks": [
+        "sapper",
+        "scavenger"
+      ],
+      "default": {
+        "weapon": "shotgun",
+        "sidearm": "pistol",
+        "gadget": "sandbags",
+        "perks": [
+          "quickHands",
+          "sapper"
+        ]
+      }
+    },
+    "officer": {
+      "weapons": [
+        "carbine",
+        "burst"
+      ],
+      "sidearms": [
+        "hpistol",
+        "pistol"
+      ],
+      "gadgets": [
+        "ping",
+        "smoke"
+      ],
+      "perks": [
+        "commander",
+        "inspire"
+      ],
+      "default": {
+        "weapon": "carbine",
+        "sidearm": "hpistol",
+        "gadget": "ping",
+        "perks": [
+          "quickHands",
+          "commander"
+        ]
+      }
+    }
+  },
+  "downed": {
+    "bleedMs": 10000,
+    "reviveMs": 2000,
+    "reviveRange": 1.7,
+    "reviveHp": 40
+  }
+}

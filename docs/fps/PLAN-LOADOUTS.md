@@ -1,6 +1,6 @@
 # Frontier Strike: class loadouts plan (not live)
 
-Status: plan only, Dec 2026. Nothing here is switched on in the game yet.
+Status: live, Dec 2026. The recon drone and anti-armour launcher are deferred.
 
 ## The idea
 
@@ -43,8 +43,10 @@ Class perks (three each), for example: Rifleman: Grenadier (+1 grenade), Steady 
 
 Later, not in this plan: unlocks and levels, weapon attachments, cosmetic skins.
 
-## Questions to settle before building
+## Decisions (Matthew, 14 Dec 2026)
 
-- Should perks be free choices from the start, or unlocked by playing?
-- Revive and a downed state: yes, or keep instant deaths?
-- Is the Officer's main role spawning the squad (Rally), spotting (Recon ping), or both?
+- Loadouts are built before the terrain work.
+- Every weapon, gadget and perk is free from the start (no unlocks).
+- Yes to a downed state: medics (and bot medics) revive.
+- The Officer gets all three: Rally beacon, Recon ping and Command aura.
+- First release leaves out the recon drone and the anti-armour launcher (no vehicles yet); they come later.

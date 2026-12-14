@@ -2,7 +2,7 @@
 // and drives the match: 60 rule ticks a second, drawn as fast as the screen
 // allows, blending between ticks so movement looks smooth.
 
-import { createMatch, step, spawnOptions, weaponOf, eyeOf, heightOf } from './sim/match.js';
+import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout } from './sim/match.js';
 import { seedFrom } from './sim/rng.js';
 import { buildMap, raycast, heightAt } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
@@ -10,6 +10,7 @@ import { buildWorld, buildPoints } from './render/world.js';
 import { SoldierView, loadSheet } from './render/soldiers.js';
 import { ViewModel } from './render/viewmodel.js';
 import { Effects } from './render/fx.js';
+import { Placed } from './render/placed.js';
 import { Sound } from './render/audio.js';
 import { fxRandom } from './render/fxRandom.js';
 import { Input } from './ui/input.js';
@@ -27,12 +28,12 @@ async function json(path) {
 }
 
 async function loadRules() {
-  const [game, classes, modes, bots, factions, mapIndex, text] = await Promise.all([
+  const [game, classes, modes, bots, factions, mapIndex, text, loadouts] = await Promise.all([
     json('rules/game.json'), json('rules/classes.json'), json('rules/modes.json'), json('rules/bots.json'),
-    json('rules/factions.json'), json('rules/maps/index.json'), json('rules/text/en-GB.json'),
+    json('rules/factions.json'), json('rules/maps/index.json'), json('rules/text/en-GB.json'), json('rules/loadouts.json'),
   ]);
   const maps = Object.fromEntries(await Promise.all(mapIndex.order.map(async (id) => [id, await json(`rules/maps/${id}.json`)])));
-  return { game, classes, modes, bots, factions, maps, mapOrder: mapIndex.order, text };
+  return { game, classes, modes, bots, factions, maps, mapOrder: mapIndex.order, text, loadouts };
 }
 
 const rules = await loadRules();
@@ -44,7 +45,7 @@ const t = (key, vars) => {
 const colours = rules.factions.order.map((side) => rules.factions.sides[side].colour);
 
 // Settings kept between visits.
-const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10 }, (() => {
+const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) ?? {}; } catch { return {}; }
 })());
 const saveSettings = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* private mode */ } };
@@ -67,6 +68,7 @@ const camera = new THREE.PerspectiveCamera(75, 1, 0.05, 1500);
 camera.rotation.order = 'YXZ';
 const viewModel = new ViewModel();
 const fx = new Effects(scene);
+const placed = new Placed(scene, colours);
 const sound = new Sound();
 const input = new Input(canvas);
 input.sens = settings.sens;
@@ -155,7 +157,67 @@ function drawMenu() {
 }
 function drawClassCards() {
   classCards($('pick-class'), settings.side, settings.classId, (id) => { settings.classId = id; saveSettings(); drawClassCards(); });
+  $('open-loadout').textContent = `${t('loadout.edit')}: ${t(rules.classes.classes[settings.classId].nameKey)}`;
 }
+
+// Loadouts: chosen per class, kept between visits. Everything is free to pick.
+function loadoutFor(classId) { return validLoadout(rules, classId, settings.loadouts?.[classId]); }
+
+/** Five bars that compare weapons (damage, rate of fire, range, handling, magazine), each 0 to 1. */
+function weaponStats(w) {
+  return [
+    ['stat.damage', Math.min(1, (w.damage * w.pellets) / 110)],
+    ['stat.rate', Math.min(1, (w.burstRpm ? w.burstRpm * 0.6 : w.rpm) / 1000)],
+    ['stat.range', Math.min(1, (w.falloffStart + (w.range - w.falloffStart) * w.falloffMin * 0.5) / 160)],
+    ['stat.handling', Math.max(0.05, Math.min(1, 1 - (w.spread.hip - 1.2) / 4.8 - (w.reloadMs - 1500) / 9000 - ((1 - (w.carryMul ?? 1)) * 2)))],
+    ['stat.mag', Math.min(1, w.mag / 120)],
+  ];
+}
+
+let loadoutClass = null, loadoutBack = null;
+function openLoadout(classId, back) {
+  loadoutClass = classId; loadoutBack = back;
+  drawLoadout();
+  $('loadout').hidden = false;
+}
+function drawLoadout() {
+  const classId = loadoutClass;
+  const opt = rules.loadouts.classes[classId];
+  const lo = loadoutFor(classId);
+  const save = (change) => { settings.loadouts = { ...settings.loadouts, [classId]: { ...lo, ...change } }; saveSettings(); drawLoadout(); };
+  $('lo-title').textContent = `${t('loadout.title')}: ${t(rules.classes.classes[classId].nameKey)}`;
+  const cards = (el, list, current, key) => {
+    el.innerHTML = '';
+    for (const id of list) {
+      const w = rules.classes.weapons[id];
+      const b = document.createElement('button');
+      b.classList.toggle('on', id === current);
+      b.innerHTML = `<strong>${escapeHtml(t(w.nameKey))}</strong><span class="stats">${weaponStats(w).map(([k, v]) => `<span>${escapeHtml(t(k))}</span><b><i style="width:${Math.round(v * 100)}%"></i></b>`).join('')}</span>`;
+      b.addEventListener('click', () => save({ [key]: id }));
+      el.appendChild(b);
+    }
+  };
+  cards($('lo-weapon'), opt.weapons, lo.weapon, 'weapon');
+  cards($('lo-sidearm'), opt.sidearms, lo.sidearm, 'sidearm');
+  const cls = rules.classes.classes[classId];
+  $('lo-ability').textContent = cls.ability ? t(rules.classes.abilities[cls.ability].nameKey) : t('hud.noAbility');
+  choices($('lo-gadget'), opt.gadgets.map((g) => ({ value: g, label: t(rules.loadouts.gadgets[g].nameKey) })), lo.gadget, (v) => save({ gadget: v }));
+  const perks = (el, list, slot) => {
+    el.innerHTML = '';
+    for (const id of list) {
+      const p = rules.loadouts.perks[id];
+      const b = document.createElement('button');
+      b.classList.toggle('on', lo.perks[slot] === id);
+      b.innerHTML = `<strong>${escapeHtml(t(p.nameKey))}</strong><small>${escapeHtml(t(p.blurbKey))}</small>`;
+      b.addEventListener('click', () => { const ps = [...lo.perks]; ps[slot] = id; save({ perks: ps }); });
+      el.appendChild(b);
+    }
+  };
+  perks($('lo-perk0'), rules.loadouts.generalPerks, 0);
+  perks($('lo-perk1'), opt.perks, 1);
+}
+$('lo-done').addEventListener('click', () => { $('loadout').hidden = true; loadoutBack?.(); });
+$('open-loadout').addEventListener('click', () => openLoadout(settings.classId, () => drawClassCards()));
 for (const id of ['sens', 'sens-pause']) {
   $(id).addEventListener('input', (e) => {
     settings.sens = Number(e.target.value); input.sens = settings.sens; saveSettings();
@@ -178,10 +240,11 @@ async function startMatch() {
   await sheetsReady;
   $('deploy').disabled = false;
   const seed = params.has('seed') ? seedFrom(params.get('seed')) : (Date.now() >>> 0);
-  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, playerTeam: settings.side, playerClass: settings.classId, playerName: t('you'), teamSize: rules.game.teamSizes.includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
+  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, playerTeam: settings.side, playerClass: settings.classId, playerLoadout: loadoutFor(settings.classId), playerName: t('you'), teamSize: rules.game.teamSizes.includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
   showMap(state.mapId);
   hud = new Hud(t, rules, map, colours);
   const bots = createBots(state, rules, map, settings.bots);
+  placed.reset();
   for (const pv of pointViews) scene.remove(pv.group);
   pointViews = buildPoints(scene, state.points, '#bdb7ab');
   match = { state, map, bots, playerId: state.playerId };
@@ -210,7 +273,7 @@ function tick() {
   botCommands(bots, state, cmds);
   const me = player();
   if (me.alive) cmds.set(me.id, input.command());
-  else if (wantDeploy) { cmds.set(me.id, { deploy: { classId: deathClass, spawn: deathSpawn } }); }
+  else if (wantDeploy) { cmds.set(me.id, { deploy: { classId: deathClass, spawn: deathSpawn, loadout: loadoutFor(deathClass) } }); }
   const wasAlive = me.alive;
   step(state, rules, map, cmds);
   if (!wasAlive && me.alive) {
@@ -272,10 +335,10 @@ function handleEvents(state, me) {
     const s = e.id !== undefined ? state.soldiers.find((x) => x.id === e.id) : null;
     const dist = s ? Math.hypot(s.x - me.x, s.z - me.z) : 0;
     if (e.type === 'shot') {
-      const w = s.slot === 1 ? rules.classes.classes[s.classId].secondary : rules.classes.classes[s.classId].weapon;
+      const w = weaponOf(rules, s);
       if (e.pellet === 0) {
-        if (s.id === me.id) viewModel.fired(rules.classes.weapons[w].kick);
-        sound.shot(w, s.id === me.id ? 0 : dist);
+        if (s.id === me.id) viewModel.fired(w.kick);
+        sound.shot(w.model.kind, s.id === me.id ? 0 : dist, e.silent);
       }
       if (s.id === me.id) {
         // Your own tracer starts at the gun, a little right of and below your eye.
@@ -309,11 +372,24 @@ function handleEvents(state, me) {
       if (s) fx.puff(s.x, heightOf(rules, s) * 0.85, s.z, '#ffcf7a', 2, 0.5);
       if (s && e.at) bloodStains(s, e);
     }
-    if (e.type === 'kill') {
+    if (e.type === 'kill' || e.type === 'down') {
+      // A soldier put down wounded counts as the kill; finishing or bleeding out later is not shown again.
       const killer = state.soldiers.find((x) => x.id === e.by);
-      if (killer) hud.addFeed(t('feed.killed', { a: hud.name(killer, me), b: hud.name(s, me) }));
-      if (e.by === me.id && e.id !== me.id) { hud.showHit(true); sound.kill(e.head); }
+      if (!e.wasDown) {
+        if (killer) hud.addFeed(t(e.type === 'down' ? 'feed.downed' : 'feed.killed', { a: hud.name(killer, me), b: hud.name(s, me) }));
+        if (e.by === me.id && e.id !== me.id) { hud.showHit(true); sound.kill(e.head); }
+      }
     }
+    if (e.type === 'revive') {
+      const by = state.soldiers.find((x) => x.id === e.by);
+      if (by) hud.addFeed(t('feed.revived', { a: hud.name(by, me), b: hud.name(s, me) }));
+      fx.ring(s.x, s.z, 1.5, '#7cc152');
+    }
+    if (e.type === 'smoke') fx.smoke(e.x, e.z, e.r);
+    if (e.type === 'place' || e.type === 'rally') sound.click();
+    if (e.type === 'build') placed.build(e, match.map);
+    if (e.type === 'ping' && s && s.team === me.team) { fx.ring(e.x, e.z, 8, '#4fd0ff'); sound.tone?.('sine', 1400, 900, 0, 0.25, 0.25); }
+    if (e.type === 'mineClick') sound.tone?.('square', 2200, 2200, 0, 0.06, 0.2);
     if (e.type === 'capture') hud.addFeed(t('feed.captured', { side: `<span class="t${e.team}">${escapeHtml(t(rules.factions.sides[state.teams[e.team].side].nameKey))}</span>`, id: e.point }));
     if (e.type === 'explode') { fx.explosion(e.x, e.y, e.z, e.r); sound.boom(Math.hypot(e.x - me.x, e.z - me.z)); }
     if (e.type === 'heal') fx.ring(e.x, e.z, e.r, '#7cc152');
@@ -339,9 +415,12 @@ function showDeath(me) {
   const killer = s.soldiers.find((x) => x.id === me.killedBy);
   $('death-title').innerHTML = killer ? t('death.killedBy', { name: hud.name(killer, me) }) : escapeHtml(t('death.died'));
   classCards($('death-class'), me.team, deathClass, (id) => { deathClass = id; showDeath(me); });
+  $('death-loadout').textContent = `${t('loadout.edit')}: ${t(rules.classes.classes[deathClass].nameKey)}`;
+  $('death-loadout').onclick = () => openLoadout(deathClass, () => showDeath(me));
   const opts = spawnOptions(s, rules, me.team);
   if (!opts.includes(deathSpawn)) deathSpawn = 'base';
-  choices($('death-spawn'), opts.map((o) => ({ value: o, label: o === 'base' ? t('spawn.base') : t('spawn.point', { id: o }) })), deathSpawn, (v) => { deathSpawn = v; showDeath(me); });
+  const label = (o) => (o === 'base' ? t('spawn.base') : o.startsWith('rally:') ? t('spawn.rally') : t('spawn.point', { id: o }));
+  choices($('death-spawn'), opts.map((o) => ({ value: o, label: label(o) })), deathSpawn, (v) => { deathSpawn = v; showDeath(me); });
   $('death').hidden = false;
 }
 $('respawn').addEventListener('click', () => { wantDeploy = true; sound.start(); });
@@ -376,7 +455,7 @@ input.onKey = (code, down) => {
   }
 };
 
-// Full screen: a button that shows only when you are not in full screen, and the F key.
+// Full screen: a button that shows only when you are not in full screen (F is the revive key).
 function toggleFullscreen() {
   if (document.fullscreenElement) { document.exitFullscreen?.(); return; }
   const p = document.documentElement.requestFullscreen?.();
@@ -390,7 +469,6 @@ function showFullscreenButton() {
 }
 $('fullscreen').addEventListener('click', toggleFullscreen);
 document.addEventListener('fullscreenchange', showFullscreenButton);
-document.addEventListener('keydown', (e) => { if (e.code === 'KeyF' && !e.repeat && !e.target.closest?.('input')) toggleFullscreen(); });
 showFullscreenButton();
 
 function toMenu() {
@@ -439,6 +517,8 @@ function draw(dtMs, now) {
 
   // Camera.
   const targetEye = me.alive ? eyeOf(rules, me) : 0.4;
+  $('downed').hidden = !me.downed;
+  if (me.downed) $('downed-wait').textContent = t('downed.wait', { s: Math.ceil(me.bleedMs / 1000) });
   eyeY += (targetEye - eyeY) * Math.min(1, dtMs / 90);
   const px = me.px + (me.x - me.px) * alpha, pz = me.pz + (me.z - me.pz) * alpha;
   camera.position.set(px, eyeY, pz);
@@ -448,7 +528,7 @@ function draw(dtMs, now) {
   punch.shake = Math.max(0, punch.shake - dtMs / 250);
   if (punch.shake > 0) camera.position.add(new THREE.Vector3((jolt() - 0.5) * 0.04 * punch.shake, (jolt() - 0.5) * 0.04 * punch.shake, 0));
   if (me.alive) {
-    camera.rotation.set(input.pitch + punch.pitch, input.yaw + punch.yaw, 0);
+    camera.rotation.set(input.pitch + punch.pitch, input.yaw + punch.yaw, me.downed ? 0.35 : 0);
     if (me.hp < 35) {
       heartbeatMs -= dtMs;
       if (heartbeatMs <= 0) { sound.heartbeat(); heartbeatMs = 900; }
@@ -478,18 +558,31 @@ function draw(dtMs, now) {
   world.animate(now);
   soldierView.update(state, rules, camera, me.id, alpha, now, dtMs);
   fx.syncGrenades(state.grenades);
+  placed.sync(state, me.team, now);
   fx.update(dtMs);
   renderer.render(scene, camera);
 
   // Your gun (hidden behind a marksman's scope when aiming, and when dead).
-  const scoped = me.alive && me.ads && w.model.scope && viewModel.adsT > 0.85;
+  const scoped = me.alive && !me.downed && me.ads && (w.model.sight === 'scope' || w.model.scope) && viewModel.adsT > 0.85;
   $('scope').hidden = !scoped;
   const side = rules.factions.sides[state.teams[me.team].side];
-  const weaponId = me.slot === 1 ? cls.secondary : cls.weapon;
+  const weaponId = weaponIdOf(rules, me);
   viewModel.setWeapon(`${weaponId}:${me.team}`, weaponId, w.model, side.viewmodel);
   viewModel.update(me, w, dtMs, reduceMotion);
-  viewModel.render(renderer, camera.aspect, !me.alive || scoped);
+  viewModel.render(renderer, camera.aspect, !me.alive || me.downed || scoped);
+  if (cls.revive) showRevive(state, me);
   hud.update(state, me, dtMs);
+}
+
+/** Medics: a prompt and a progress bar when a wounded ally is close enough to revive. */
+function showRevive(state, me) {
+  const d = rules.loadouts.downed;
+  const near = me.alive && !me.downed ? state.soldiers.find((o) => o.alive && o.downed && o.team === me.team && Math.hypot(o.x - me.x, o.z - me.z) <= d.reviveRange) : null;
+  $('revive').hidden = !near;
+  if (!near) return;
+  const going = me.reviving === near.id && me.reviveMs > 0;
+  $('revive-label').textContent = t(going ? 'revive.progress' : 'revive.prompt', { name: near.name });
+  $('revive-bar').style.width = `${going ? Math.min(100, (me.reviveMs / d.reviveMs) * 100) : 0}%`;
 }
 
 requestAnimationFrame(frame);

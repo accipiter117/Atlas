@@ -56,7 +56,9 @@ export class Input {
       if (e.code === 'Digit1') this.slot = 0;
       if (e.code === 'Digit2') this.slot = 1;
       if (e.code === 'KeyR') this.reload = true;
-      if (e.code === 'KeyQ' || e.code === 'KeyG') this.ability = true;
+      if (e.code === 'KeyG') this.gadget = true;
+      if (e.code === 'Space') this.spaceAt = e.timeStamp;
+      if (e.code === 'KeyQ') this.ability = true;
       if (e.code === 'KeyC' || e.code === 'ControlLeft') this.stance = this.stance === 'crouch' ? 'stand' : 'crouch';
       if (e.code === 'KeyZ') this.stance = this.stance === 'prone' ? 'stand' : 'prone';
       if (e.code === 'Space') this.stance = 'stand';
@@ -79,7 +81,7 @@ export class Input {
   get ads() { return this.adsMouse || this.adsToggle; }
   set ads(on) { this.adsToggle = !!on; if (!on) this.adsMouse = false; }
 
-  reset(yaw) { this.yaw = yaw; this.pitch = 0; this.stance = 'stand'; this.fire = false; this.ads = false; this.sprintLatched = false; this.reload = false; this.ability = false; this.slot = 0; }
+  reset(yaw) { this.yaw = yaw; this.pitch = 0; this.stance = 'stand'; this.fire = false; this.ads = false; this.sprintLatched = false; this.reload = false; this.ability = false; this.gadget = false; this.slot = 0; }
 
   /** The command for this tick; one-shot presses (reload, ability) are used up. */
   command() {
@@ -89,12 +91,15 @@ export class Input {
     const cmd = {
       mx, mz, yaw: this.yaw, pitch: this.pitch, fire: this.fire, ads: this.ads,
       sprint: this.sprintLatched && mz > 0, stance: this.stance,
-      reload: this.reload, ability: this.ability, slot: this.slot,
+      reload: this.reload, ability: this.ability, gadget: this.gadget, slot: this.slot,
+      revive: k.has('KeyF'),
+      // Give up while wounded: hold Space for a second.
+      giveUp: k.has('Space') && performance.now() - (this.spaceAt ?? Infinity) > 1000,
     };
     if (cmd.sprint && this.stance !== 'stand') { this.stance = 'stand'; cmd.stance = 'stand'; }
     // Sprinting drops your aim; aiming again stops the sprint.
     if (cmd.sprint && this.adsToggle) this.adsToggle = false;
-    this.reload = false; this.ability = false;
+    this.reload = false; this.ability = false; this.gadget = false;
     return cmd;
   }
 }

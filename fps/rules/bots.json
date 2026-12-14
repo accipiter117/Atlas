@@ -73,6 +73,7 @@
     "aimWanderMs": 450,
     "movingErrorDeg": 1.5,
     "aimHeight": 0.6,
-    "_aimNote": "aimError is the starting error in degrees, settling to aimFloor over aimSettleMs; rangeErrorDeg is added per metre and movingErrorDeg when the target moves. damageMul is the labelled difficulty handicap on bot damage to the human player only."
+    "_aimNote": "aimError is the starting error in degrees, settling to aimFloor over aimSettleMs; rangeErrorDeg is added per metre and movingErrorDeg when the target moves. damageMul is the labelled difficulty handicap on bot damage to the human player only.",
+    "suppressedErrorDeg": 2.5
   }
 }

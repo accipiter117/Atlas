@@ -38,9 +38,11 @@ export class Sound {
     src.start(t, this.rand() * 0.5, decay + 0.05);
   }
 
-  shot(weapon, dist) {
-    const p = { rifle: [900, 0.9, 0.16, 0.7], lmg: [700, 0.8, 0.2, 0.75], dmr: [500, 0.7, 0.45, 1.0], smg: [1300, 1.0, 0.11, 0.55], shotgun: [400, 0.6, 0.4, 1.0], pistol: [1100, 1.0, 0.13, 0.6] }[weapon] ?? [900, 0.9, 0.16, 0.6];
-    this.burst(p[0], p[1], p[2], p[3], dist);
+  shot(weapon, dist, silent) {
+    const p = { rifle: [900, 0.9, 0.16, 0.7], lmg: [700, 0.8, 0.2, 0.75], dmr: [500, 0.7, 0.45, 1.0], smg: [1300, 1.0, 0.11, 0.55], shotgun: [400, 0.6, 0.4, 1.0], pistol: [1100, 1.0, 0.13, 0.6], revolver: [700, 0.8, 0.3, 0.9] }[weapon] ?? [900, 0.9, 0.16, 0.6];
+    // A suppressed shot is a dull, quiet thud.
+    if (silent) this.burst(p[0] * 0.5, 2, 0.08, p[3] * 0.3, dist * 2);
+    else this.burst(p[0], p[1], p[2], p[3], dist);
   }
 
   boom(dist) { this.burst(120, 0.5, 1.2, 1.4, dist); this.burst(600, 0.6, 0.4, 0.8, dist); }

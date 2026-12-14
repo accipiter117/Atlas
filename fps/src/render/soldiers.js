@@ -101,6 +101,8 @@ export class SoldierView {
       const visible = s.alive || deadFor < 6000;
       v.group.visible = v.shadow.visible = visible;
       v.marker.visible = visible && s.alive && me && s.team === me.team;
+      // Wounded allies get a pulsing red marker so medics can find them.
+      v.marker.material.color.set(s.downed ? (Math.floor(nowMs / 300) % 2 ? '#ff3b2a' : '#ffffff') : this.teamColours[s.team]);
       if (!visible) continue;
       const x = s.px + (s.x - s.px) * alpha, z = s.pz + (s.z - s.pz) * alpha;
       v.group.position.set(x, 0, z);
@@ -122,7 +124,7 @@ export class SoldierView {
       let i;
       if (hold !== undefined) i = hold < 0 ? seq.length + hold : hold;
       else {
-        const t = (name === 'death' ? state.timeMs - s.deathMs : nowMs - v.animStart) / a.ms;
+        const t = (name === 'death' ? state.timeMs - (s.downed ? s.downAtMs : s.deathMs) : nowMs - v.animStart) / a.ms;
         i = a.loop ? Math.floor(t) % seq.length : Math.min(seq.length - 1, Math.floor(t));
       }
       const f = v.sheet.meta.frames[seq[Math.max(0, Math.min(seq.length - 1, i))]];
@@ -144,7 +146,7 @@ export class SoldierView {
 
   pickAnim(s, state, rules, v) {
     const has = (n) => !!v.sheet.meta.anims[n];
-    if (!s.alive) return { name: 'death', start: 0 };
+    if (!s.alive || s.downed) return { name: 'death', start: 0 };
     const firing = state.timeMs - s.lastShotMs < 220;
     const moving = s.moving > 0.3;
     if (s.stance === 'prone') {

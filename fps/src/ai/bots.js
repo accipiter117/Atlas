@@ -72,6 +72,32 @@ function think(bots, state, s, b) {
     if (!best) { b.enemy = -1; b.stance = 'stand'; }
     chooseGoal(bots, state, s, b, v);
 
+    // Gadgets, by what each is for.
+    const gid = s.loadout?.gadget;
+    if (gid && s.gadgetCharges > 0) {
+      const quiet = !best;
+      const onOwnPoint = state.points.some((p) => p.owner === s.team && Math.hypot(p.x - s.x, p.z - s.z) < p.r + 3);
+      const r = next(b.rng);
+      if (gid === 'smoke' && best && best.seen && s.hp < 40 && state.timeMs - s.lastHurtMs < 500 && r < 0.1) cmd.gadget = true;
+      if (gid === 'impact' && best && best.dist >= 8 && best.dist <= 24 && r < 0.2) b.throwing = 'gadget';
+      if (gid === 'traumaKit' && s.hp < 40) cmd.gadget = true;
+      if ((gid === 'mine' || gid === 'sandbags') && quiet && onOwnPoint && r < 0.08) cmd.gadget = true;
+      if (gid === 'ammoCrate' && quiet && (s.reserve < weaponOf(rules, s).mag * 2 || v.allies.filter((a) => Math.hypot(a.x - s.x, a.z - s.z) < 6).length >= 2) && r < 0.2) cmd.gadget = true;
+      if (gid === 'ping' && quiet && r < 0.04) cmd.gadget = true;
+    }
+    // Officers plant a rally beacon out at the front, away from their base, when no enemy is near.
+    if (cls.ability === 'rally' && s.charges > 0 && !best && !state.beacons.some((x) => x.owner === s.id)) {
+      const base = map.spawns[s.team][0];
+      if (Math.hypot(base.x - s.x, base.z - s.z) > 30 && next(b.rng) < 0.05) cmd.ability = true;
+    }
+
+    // Medics go to wounded allies nearby when no enemy is close.
+    b.reviveId = -1;
+    if (cls.revive && (!best || best.dist > 18)) {
+      const near = v.downedAllies.map((a) => ({ a, d: Math.hypot(a.x - s.x, a.z - s.z) })).filter((x) => x.d < 25).sort((x, y) => x.d - y.d)[0];
+      if (near) { b.reviveId = near.a.id; b.goal = { x: near.a.x, z: near.a.z }; }
+    }
+
     // Abilities.
     if (cls.ability === 'heal' && s.charges > 0 && (s.hp < brain.healBelow || v.allies.some((a) => a.hp < brain.healBelow && Math.hypot(a.x - s.x, a.z - s.z) < 6))) cmd.ability = true;
     if (cls.ability === 'resupply' && s.charges > 0 && (s.reserve < w.mag || v.allies.some((a) => a.reserve < 20 && Math.hypot(a.x - s.x, a.z - s.z) < 6))) cmd.ability = true;
@@ -94,7 +120,8 @@ function think(bots, state, s, b) {
     // The aim point wanders inside that error, so bursts land some hits and many misses.
     b.trackMs = (b.trackMs ?? 0) + dt;
     const settle = Math.min(1, b.trackMs / diff.aimSettleMs);
-    const errDeg = diff.aimError + (diff.aimFloor - diff.aimError) * settle + d * brain.rangeErrorDeg + (target.moving > 1 ? brain.movingErrorDeg : 0);
+    const errDeg = diff.aimError + (diff.aimFloor - diff.aimError) * settle + d * brain.rangeErrorDeg + (target.moving > 1 ? brain.movingErrorDeg : 0)
+      + (state.timeMs < s.suppressedUntil ? brain.suppressedErrorDeg : 0);
     b.wanderMs = (b.wanderMs ?? 0) - dt;
     if (b.wanderMs <= 0) {
       b.wanderMs = brain.aimWanderMs;
@@ -107,7 +134,7 @@ function think(bots, state, s, b) {
     b.reactMs -= dt;
     if (b.throwing) {
       wantPitch = Math.min(0.5, Math.atan2(ty, d) + 0.18 + d * 0.006);
-      if (Math.abs(angleDiff(wantYaw, b.yaw)) < 6 * DEG) { cmd.ability = true; b.throwing = false; }
+      if (Math.abs(angleDiff(wantYaw, b.yaw)) < 6 * DEG) { if (b.throwing === 'gadget') cmd.gadget = true; else cmd.ability = true; b.throwing = false; }
     }
     const aimed = Math.abs(angleDiff(wantYaw, b.yaw)) < Math.max(2.5 * DEG, 0.5 / Math.max(1, d)) + 2 * DEG;
     const inRange = d <= w.botRange;
@@ -139,6 +166,14 @@ function think(bots, state, s, b) {
   if (cls.secondary) {
     if (target && s.slot === 0 && s.mag === 0 && Math.hypot(target.x - s.x, target.z - s.z) < 22) cmd.slot = 1;
     if (!target && s.slot === 1) cmd.slot = 0;
+  }
+
+  // Reviving: stand over the wounded ally and hold the revive key.
+  const patient = b.reviveId >= 0 ? state.soldiers.find((o) => o.id === b.reviveId && o.alive && o.downed) : null;
+  if (!target && patient && Math.hypot(patient.x - s.x, patient.z - s.z) < 1.4) {
+    cmd.revive = true;
+    cmd.stance = 'crouch'; b.stance = 'crouch';
+    return { ...cmd, yaw: b.yaw, pitch: b.pitch };
   }
 
   if (!target) {
@@ -233,6 +268,8 @@ function steer(bots, state, s, b) {
 
 function fieldFor(bots, gc, gr) {
   const { map, fields } = bots;
+  // Built or removed cover changes the routes: forget old distance fields.
+  if (bots.mapVersion !== map.version) { fields.clear(); bots.mapVersion = map.version; }
   const key = gr * map.w + gc;
   let f = fields.get(key);
   if (f) return f;

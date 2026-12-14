@@ -66,10 +66,15 @@
     "rifleman",
     "marksman",
     "engineer",
-    "rifleman",
+    "officer",
     "medic",
     "gunner",
-    "rifleman"
+    "rifleman",
+    "rifleman",
+    "engineer",
+    "marksman",
+    "medic",
+    "officer"
   ],
   "lookPitchMax": 1.45,
   "teamSizes": [

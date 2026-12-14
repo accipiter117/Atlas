@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRules } from './helpers.js';
-import { createMatch, step, rayCylinder, view, spawnOptions, weaponOf, eyeOf, heightOf } from '../../fps/src/sim/match.js';
+import { createMatch, step, rayCylinder, view, spawnOptions, weaponOf, eyeOf, heightOf, validLoadout } from '../../fps/src/sim/match.js';
 import { buildMap, raycast, lineClear, circleBlocked } from '../../fps/src/sim/map.js';
 import { createBots, botCommands } from '../../fps/src/ai/bots.js';
 
@@ -146,9 +146,14 @@ test('a soldier killed loses a ticket and respawns where asked', () => {
   me.x = 10; me.z = 19; enemy.x = 18; enemy.z = 19; me.protectMs = 0; enemy.protectMs = 0;
   assert.ok(lineClear(map, 10, 1.6, 19, 18, 1.2, 19));
   const before = state.teams[1].tickets;
-  for (let i = 0; i < 600 && enemy.alive; i++) step(state, rules, map, new Map([[me.id, { fire: true, yaw: -Math.PI / 2, pitch: -0.05 }]]));
-  assert.equal(enemy.alive, false);
+  // Body shots put the enemy down wounded (the kill counts); the ticket goes when they die.
+  for (let i = 0; i < 600 && !enemy.downed; i++) step(state, rules, map, new Map([[me.id, { fire: true, yaw: -Math.PI / 2, pitch: -0.12 }]]));
+  assert.equal(enemy.downed, true);
   assert.equal(me.kills, 1);
+  assert.equal(state.teams[1].tickets, before);
+  for (let i = 0; i < 600 && enemy.alive; i++) step(state, rules, map, new Map([[me.id, { fire: true, yaw: -Math.PI / 2, pitch: -0.17 }]]));
+  assert.equal(enemy.alive, false, 'a downed soldier is finished by another hit');
+  assert.equal(me.kills, 1, 'finishing does not count twice');
   assert.equal(state.teams[1].tickets, before - 1);
   for (let i = 0; i < rules.game.soldier.respawnMs / state.dt + 2; i++) step(state, rules, map, new Map([[enemy.id, { deploy: { classId: 'medic', spawn: 'base' } }]]));
   assert.equal(enemy.alive, true);
@@ -189,8 +194,9 @@ function duel(difficulty, cls, dist, seeds = 12) {
     me.x = 6; me.z = 19; bot.x = 6 + dist; bot.z = 19; me.protectMs = 0; bot.protectMs = 0;
     const bots = createBots(state, rules, map, difficulty);
     bots.brains.get(bot.id).yaw = -Math.PI / 2;
-    for (let i = 0; i < 900 && me.alive; i++) { const c = botCommands(bots, state, new Map()); c.set(me.id, {}); step(state, rules, map, c); }
-    total += me.alive ? 15 : state.timeMs / 1000; n++;
+    const up = () => me.alive && !me.downed;
+    for (let i = 0; i < 900 && up(); i++) { const c = botCommands(bots, state, new Map()); c.set(me.id, {}); step(state, rules, map, c); }
+    total += up() ? 15 : state.timeMs / 1000; n++;
   }
   return total / n;
 }
@@ -281,4 +287,72 @@ test('hits carry where the bullet struck and its direction (for blood on the gro
   assert.ok(hit && hit.at, 'a hit with an impact point');
   for (const k of ['x', 'y', 'z', 'dx', 'dy', 'dz']) assert.ok(Number.isFinite(hit.at[k]));
   assert.ok(Math.abs(Math.hypot(hit.at.dx, hit.at.dy, hit.at.dz) - 1) < 1e-6);
+});
+
+test('downed soldiers bleed out unless a medic revives them', () => {
+  const { state, map } = createMatch(rules, { seed: 12, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: 'medic', playerName: 'You', teamSize: 2 });
+  const medic = state.soldiers.find((s) => s.id === state.playerId);
+  const ally = state.soldiers.find((s) => s.team === 0 && s !== medic);
+  for (const s of state.soldiers) { s.protectMs = 0; }
+  const down = (s) => Object.assign(s, { downed: true, bleedMs: rules.loadouts.downed.bleedMs, hp: 0 });
+  down(ally);
+  ally.x = 10; ally.z = 19; medic.x = 11; medic.z = 19;
+  const ticks = Math.ceil(rules.loadouts.downed.reviveMs / state.dt) + 2;
+  for (let i = 0; i < ticks; i++) step(state, rules, map, new Map([[medic.id, { revive: true }], [ally.id, {}]]));
+  assert.equal(ally.downed, false, 'revived');
+  assert.equal(ally.hp, rules.loadouts.downed.reviveHp);
+  assert.equal(medic.revives, 1);
+  // Left alone, a downed soldier dies when the bleed-out runs out.
+  down(ally); medic.x = 30;
+  const before = state.teams[0].tickets;
+  for (let i = 0; i < rules.loadouts.downed.bleedMs / state.dt + 5; i++) step(state, rules, map, new Map());
+  assert.equal(ally.alive, false);
+  assert.equal(state.teams[0].tickets, before - (rules.modes.modes.tdm.ticketPerDeath ?? 0));
+});
+
+test('loadouts: invalid choices fall back to the class default; every option deploys', () => {
+  const lo = validLoadout(rules, 'gunner', { weapon: 'bolt', sidearm: 'mpistol', gadget: 'ping', perks: ['ghost', 'spotter'] });
+  const def = rules.loadouts.classes.gunner.default;
+  assert.deepEqual(lo, { weapon: def.weapon, sidearm: 'mpistol', gadget: def.gadget, perks: ['ghost', def.perks[1]] });
+  for (const [classId, opt] of Object.entries(rules.loadouts.classes)) {
+    assert.ok(rules.classes.classes[classId], classId);
+    for (const w of [...opt.weapons, ...opt.sidearms]) { assert.ok(rules.classes.weapons[w], w); assert.ok(rules.text[rules.classes.weapons[w].nameKey], w); }
+    for (const g of opt.gadgets) { assert.ok(rules.loadouts.gadgets[g], g); assert.ok(rules.text[rules.loadouts.gadgets[g].nameKey], g); }
+    for (const p of [...opt.perks, ...rules.loadouts.generalPerks]) { assert.ok(rules.loadouts.perks[p], p); assert.ok(rules.text[rules.loadouts.perks[p].nameKey] && rules.text[rules.loadouts.perks[p].blurbKey], p); }
+    for (const side of Object.values(rules.factions.sides)) assert.ok(side.classes[classId]?.length, `${classId} sprites`);
+  }
+  // Every weapon and gadget can be deployed and used for a while without errors.
+  for (const [classId, opt] of Object.entries(rules.loadouts.classes)) {
+    for (const weapon of opt.weapons) for (const gadget of opt.gadgets) {
+      const { state, map } = createMatch(rules, { seed: 3, mode: 'conquest', map: 'colony', playerTeam: 0, playerClass: classId, playerName: 'You', teamSize: 1, playerLoadout: { weapon, gadget, sidearm: opt.sidearms.at(-1), perks: [rules.loadouts.generalPerks[1], opt.perks.at(-1)] } });
+      const me = state.soldiers.find((s) => s.id === state.playerId);
+      assert.equal(me.loadout.weapon, weapon);
+      for (let i = 0; i < 240; i++) step(state, rules, map, new Map([[me.id, { fire: i % 3 === 0, gadget: i === 10, ability: i === 20, slot: i > 120 ? 1 : 0, yaw: -Math.PI / 2 }]]));
+      for (const k of ['x', 'z', 'hp', 'mag', 'reserve']) assert.ok(Number.isFinite(me[k]), `${classId} ${weapon} ${gadget} ${k}`);
+    }
+  }
+});
+
+test('gadgets: smoke blocks sight, a rally beacon is a place to deploy, sandbags make cover', () => {
+  const { state, map } = createMatch(rules, { seed: 5, mode: 'conquest', map: 'colony', playerTeam: 0, playerClass: 'officer', playerName: 'You', teamSize: 1, playerLoadout: { gadget: 'smoke' } });
+  const me = state.soldiers.find((s) => s.id === state.playerId);
+  const foe = state.soldiers.find((s) => s.team === 1);
+  me.x = 10; me.z = 21; foe.x = 26; foe.z = 21;
+  assert.ok(view(state, rules, map, me.id, 90, 0).enemies.some((e) => e.seen));
+  state.smokes.push({ id: 999, x: 18, y: 1.2, z: 21, r: 5, leftMs: 5000 });
+  assert.ok(!view(state, rules, map, me.id, 90, 0).enemies.some((e) => e.seen), 'smoke hides the enemy');
+  state.smokes = [];
+  step(state, rules, map, new Map([[me.id, { ability: true }]]));
+  assert.equal(state.beacons.length, 1);
+  assert.ok(spawnOptions(state, rules, 0).some((o) => o.startsWith('rally:')));
+  // An engineer's sandbags raise the tile ahead to low cover; bots' paths learn about it.
+  const eng = createMatch(rules, { seed: 6, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: 'engineer', playerName: 'You', teamSize: 1, playerLoadout: { gadget: 'sandbags' } });
+  const e = eng.state.soldiers.find((s) => s.id === eng.state.playerId);
+  e.x = 11; e.z = 21; e.yaw = -Math.PI / 2;
+  const v0 = eng.map.version;
+  step(eng.state, rules, eng.map, new Map([[e.id, { gadget: true, yaw: -Math.PI / 2 }]]));
+  assert.equal(eng.state.builds.length, 1);
+  assert.ok(eng.map.version > v0);
+  const b = eng.state.builds[0];
+  assert.equal(eng.map.heights[b.r * eng.map.w + b.c], rules.loadouts.gadgets.sandbags.height);
 });

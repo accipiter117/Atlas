@@ -23,11 +23,13 @@
     <div class="hitmark" id="hitmark"></div>
     <div class="scope" id="scope" hidden></div>
     <div class="capture" id="capture" hidden><span id="capture-label"></span><b><i id="capture-bar"></i></b></div>
+    <div class="capture revive" id="revive" hidden><span id="revive-label"></span><b><i id="revive-bar"></i></b></div>
+    <div class="downed" id="downed" hidden><h2 data-t="downed.title"></h2><p id="downed-wait"></p><p class="small" data-t="downed.giveUp"></p></div>
     <div class="hurt" id="hurt"></div>
     <div class="damage" id="damage"></div>
     <div class="hud-bottom">
       <div class="vitals"><span id="class-name"></span><b class="hp"><i id="hp-bar"></i></b><span id="hp-num"></span></div>
-      <div class="ability" id="ability"></div>
+      <div class="kit"><div class="ability" id="ability"></div><div class="ability" id="gadget"></div></div>
       <div class="ammo"><span id="weapon-name"></span><span class="mag" id="mag"></span><span class="reserve" id="reserve"></span></div>
     </div>
     <div class="click-to-play" id="click-to-play" hidden></div>
@@ -44,6 +46,7 @@
     </div>
     <h2 data-t="menu.class"></h2>
     <div class="classes" id="pick-class"></div>
+    <button id="open-loadout" class="loadout-btn"></button>
     <label class="sens"><span data-t="menu.sensitivity"></span> <input type="range" id="sens" min="0.3" max="2.5" step="0.05" value="1"></label>
     <button class="primary" id="deploy" data-t="menu.deploy"></button>
     <p class="controls" data-t="menu.controls"></p>
@@ -53,9 +56,25 @@
   <section class="overlay death" id="death" hidden>
     <h2 id="death-title"></h2>
     <div class="classes" id="death-class"></div>
+    <button id="death-loadout" class="loadout-btn"></button>
     <h3 data-t="death.spawn"></h3>
     <div class="choices" id="death-spawn"></div>
     <button class="primary" id="respawn"></button>
+  </section>
+
+  <section class="overlay loadout" id="loadout" hidden>
+    <h2 id="lo-title"></h2>
+    <div class="lo-grid">
+      <div><h3 data-t="loadout.weapon"></h3><div class="lo-cards" id="lo-weapon"></div></div>
+      <div><h3 data-t="loadout.sidearm"></h3><div class="lo-cards" id="lo-sidearm"></div></div>
+      <div>
+        <h3 data-t="loadout.ability"></h3><p class="lo-ability" id="lo-ability"></p>
+        <h3 data-t="loadout.gadget"></h3><div class="choices" id="lo-gadget"></div>
+        <h3 data-t="loadout.perkGeneral"></h3><div class="perks" id="lo-perk0"></div>
+        <h3 data-t="loadout.perkClass"></h3><div class="perks" id="lo-perk1"></div>
+      </div>
+    </div>
+    <button class="primary" id="lo-done" data-t="loadout.done"></button>
   </section>
 
   <section class="overlay pause" id="pause" hidden>

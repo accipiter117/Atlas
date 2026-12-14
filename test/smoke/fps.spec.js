@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 
 const laptopOnly = (info) => test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
 
-test('menu shows sides, modes, bots and five classes with portraits', async ({ page }, info) => {
+test('menu shows sides, modes, bots and six classes with portraits', async ({ page }, info) => {
   laptopOnly(info);
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -16,7 +16,7 @@ test('menu shows sides, modes, bots and five classes with portraits', async ({ p
   await expect(page.locator('#pick-size button')).toHaveCount(3);
   await expect(page.locator('#pick-mode button')).toHaveCount(2);
   await expect(page.locator('#pick-bots button')).toHaveCount(3);
-  await expect(page.locator('#pick-class img')).toHaveCount(5, { timeout: 20000 });
+  await expect(page.locator('#pick-class img')).toHaveCount(6, { timeout: 20000 });
   await page.screenshot({ path: 'test-results/fps-menu.png' });
   expect(errors).toEqual([]);
 });
@@ -27,7 +27,7 @@ test('a conquest match plays: soldiers fight, the clock runs and the HUD keeps u
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('fps/?test&seed=smoke');
-  await expect(page.locator('#pick-class img')).toHaveCount(5, { timeout: 20000 });
+  await expect(page.locator('#pick-class img')).toHaveCount(6, { timeout: 20000 });
   await page.locator('#pick-map button').nth(2).click();
   await page.locator('#pick-class button').nth(1).click();
   await page.locator('#deploy').click();
@@ -90,5 +90,33 @@ test('controls: double-tap W to sprint, E toggles aim, P pauses, the full screen
   await expect(page.locator('#pause')).toBeVisible();
   await page.keyboard.press('p');
   await expect(page.locator('#pause')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('loadouts: pick a weapon, sidearm, gadget and perks, and deploy with them', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(90000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&seed=loadout');
+  await expect(page.locator('#pick-class img')).toHaveCount(6, { timeout: 20000 });
+  await page.locator('#pick-class button').nth(5).click();
+  await expect(page.locator('#open-loadout')).toContainText('Officer');
+  await page.locator('#open-loadout').click();
+  await expect(page.locator('#loadout')).toBeVisible();
+  await page.locator('#lo-weapon button').nth(1).click();
+  await page.locator('#lo-gadget button').nth(1).click();
+  await page.locator('#lo-perk1 button').nth(1).click();
+  await expect(page.locator('#lo-weapon button').nth(1)).toHaveClass(/on/);
+  await page.screenshot({ path: 'test-results/fps-loadout.png' });
+  await page.locator('#lo-done').click();
+  await page.locator('#deploy').click();
+  await expect(page.locator('#hud')).toBeVisible();
+  const lo = await page.evaluate(() => { const st = window.__fps.state; return st.soldiers.find((x) => x.id === st.playerId).loadout; });
+  expect(lo.weapon).toBe('burst');
+  expect(lo.gadget).toBe('smoke');
+  expect(lo.perks[1]).toBe('inspire');
+  await expect(page.locator('#gadget')).toContainText('Smoke');
+  await expect(page.locator('#ability')).toContainText('Rally');
   expect(errors).toEqual([]);
 });

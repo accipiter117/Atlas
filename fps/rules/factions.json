@@ -14,10 +14,13 @@
           "ironlegion-sniper"
         ],
         "medic": [
-          "ironlegion-officer"
+          "ironlegion-special-ops"
         ],
         "engineer": [
           "ironlegion-engineer"
+        ],
+        "officer": [
+          "ironlegion-officer"
         ]
       },
       "callsigns": [
@@ -65,6 +68,10 @@
         "engineer": [
           "directorate-engineer",
           "pacific-engineer"
+        ],
+        "officer": [
+          "commonwealth-officer",
+          "directorate-officer"
         ]
       },
       "callsigns": [

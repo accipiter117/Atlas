@@ -21,16 +21,21 @@ export class Effects {
     this.lightMs = 0;
   }
 
-  add(obj, life, tick) {
+  add(obj, life, tick, keep = false) {
     // A fixed ceiling, so a long stall (a slow frame, a hidden tab) can never pile up thousands of effects.
-    while (this.items.length >= 300) this.drop(this.items.shift());
+    // Smoke is kept (it matters to play), so only short effects are dropped.
+    while (this.items.length >= 300) {
+      const i = this.items.findIndex((it) => !it.keep);
+      if (i < 0) break;
+      this.drop(this.items.splice(i, 1)[0]);
+    }
     this.scene.add(obj);
-    this.items.push({ obj, life, age: 0, tick });
+    this.items.push({ obj, life, age: 0, tick, keep });
   }
 
   drop(it) {
     this.scene.remove(it.obj);
-    if (it.obj.geometry !== this.puffGeo) it.obj.geometry.dispose();
+    if (it.obj.geometry && it.obj.geometry !== this.puffGeo && !it.obj.isSprite) it.obj.geometry.dispose();
     it.obj.material.dispose();
   }
 
@@ -69,6 +74,29 @@ export class Effects {
     const m = new THREE.Mesh(new THREE.RingGeometry(0.85, 1, 40), new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.8, side: THREE.DoubleSide }));
     m.rotation.x = -Math.PI / 2; m.position.set(x, 0.06, z);
     this.add(m, 600, (it) => { const k = it.age / it.life; it.obj.scale.setScalar(0.5 + k * r); it.obj.material.opacity = 0.8 * (1 - k); });
+  }
+
+  /** A smoke cloud: soft grey puffs that swell, hang for the cloud's life, then thin out. */
+  smoke(x, z, r, lastMs = 12000) {
+    this.smokeTex ??= (() => {
+      const c = document.createElement('canvas'); c.width = c.height = 64;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, 'rgba(255,255,255,0.95)'); grad.addColorStop(0.5, 'rgba(255,255,255,0.6)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    })();
+    for (let i = 0; i < 16; i++) {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex, color: '#c9c6bf', transparent: true, depthWrite: false, opacity: 0 }));
+      const a = this.rand() * Math.PI * 2, d = this.rand() * r * 0.7;
+      s.position.set(x + Math.cos(a) * d, 0.6 + this.rand() * 2.2, z + Math.sin(a) * d);
+      const size = r * (0.9 + this.rand() * 0.6);
+      this.add(s, lastMs + this.rand() * 1500, (it) => {
+        const k = it.age / it.life;
+        it.obj.material.opacity = Math.min(1, k * 8) * (k > 0.8 ? (1 - k) / 0.2 : 1) * 0.92;
+        it.obj.scale.setScalar(size * Math.min(1, 0.3 + k * 6));
+      }, true);
+    }
   }
 
   /** A blood stain on the ground or a wall, facing along the surface normal (nx, ny, nz). Fades after a while. */

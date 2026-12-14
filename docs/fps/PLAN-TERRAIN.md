@@ -49,9 +49,10 @@ Each phase adds tests: collision cases (walls, steps, slopes, doors), bullets an
 - **Phones**: finer cells and more geometry cost more; merge meshes per material as now and keep maps at the current size.
 - **Map authoring**: blueprints rather than hand-placed walls keep maps quick to make.
 
-## Questions to settle before building
+## Decisions (Matthew, 14 Dec 2026)
 
-- Jump or vault on Space: yes?
-- Fall damage: yes or no?
-- Ladders as well as stairs?
-- Destructible cover (walls that break) later, or never?
+- Full jump on Space, plus vaulting over obstacles.
+- Fall damage from drops of 4 m or more.
+- Ladders as well as stairs (bots get ladder links in their navigation graph).
+- Destructible cover is part of the terrain build: grenades and heavy fire break some cover (crates, sandbags, some walls), changing heights and edge walls mid-match.
+- Built after loadouts.

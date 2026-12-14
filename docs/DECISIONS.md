@@ -912,3 +912,36 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **The machine gun's iron sights became a red dot**: the rear sight sat too close to the eye at real proportions and hid the point of aim.
 - **Hit events carry the impact point and bullet direction** (presentation only) so blood can be placed on the ground and on the face of whatever is behind the target, found with the same grid ray as bullets. At most 90 stains, fading after 20 s.
 - **Team size is a menu choice (5, 10, 15)** from game.json teamSizes; 10 remains the default.
+
+## Frontier Strike: loadouts and the downed state (Dec 2026)
+- **Matthew's choices:** loadouts before terrain; every option free from the start (no unlocks); a downed state with medic revives; the Officer gets all three of Rally beacon, Recon ping and Command aura.
+- **Loadouts are data** (fps/rules/loadouts.json): per class lists of weapons, sidearms, gadgets and perks, and a default. Perks are a mods object merged by one rule: keys ending in Mul multiply, regenCap takes the highest, true or false values combine with or, other numbers add. So a new perk is new data, not new code. Bots are dealt a random valid loadout from the seeded RNG, so replays stay exact.
+- **Balance on paper.** Shots and time to down an unhurt soldier (body shots, no perks):
+
+| Weapon | 10 m | 25 m | 50 m |
+|---|---|---|---|
+| Assault rifle | 5 (0.40 s) | 5 (0.40 s) | 6 (0.50 s) |
+| Light machine gun | 6 (0.42 s) | 6 (0.42 s) | 6 (0.42 s) |
+| Marksman rifle | 2 (0.75 s) | 2 (0.75 s) | 2 (0.75 s) |
+| Submachine gun | 7 (0.42 s) | 7 (0.42 s) | 10 (0.63 s) |
+| Combat shotgun | 2 (0.80 s) | 5 (3.20 s) | 31 (24.00 s) |
+| Service pistol | 5 (0.75 s) | 5 (0.75 s) | 7 (1.13 s) |
+| Battle rifle | 3 (0.40 s) | 3 (0.40 s) | 3 (0.40 s) |
+| Carbine | 6 (0.40 s) | 6 (0.40 s) | 8 (0.56 s) |
+| Burst rifle | 5 (0.50 s) | 5 (0.50 s) | 6 (0.57 s) |
+| Belt-fed machine gun | 4 (0.33 s) | 4 (0.33 s) | 4 (0.33 s) |
+| Assault machine gun | 6 (0.38 s) | 6 (0.38 s) | 7 (0.45 s) |
+| Bolt-action rifle | 1 (0.00 s) | 1 (0.00 s) | 1 (0.00 s) |
+| Suppressed marksman rifle | 2 (0.67 s) | 2 (0.67 s) | 2 (0.67 s) |
+| Personal defence weapon | 8 (0.47 s) | 9 (0.53 s) | 12 (0.73 s) |
+| Compact shotgun | 2 (0.67 s) | 19 (12.00 s) | 46 (30.00 s) |
+| Machine pistol | 8 (0.42 s) | 11 (0.60 s) | 16 (0.90 s) |
+| Revolver | 3 (1.00 s) | 3 (1.00 s) | 3 (1.00 s) |
+| Heavy pistol | 4 (0.90 s) | 4 (0.90 s) | 5 (1.20 s) |
+
+  The rule each weapon follows: faster killers pay elsewhere. The battle rifle (3 shots) is slowed to 300 rounds a minute and kicks hard; the belt-fed gun (4 shots) is slowed to 540 and makes you move at 88%; the bolt-action rifle downs in one body shot but fires once every 1.4 s and has a slow scope; shotguns are kings inside 10 m and useless past 25 m; pistols are the slowest so they never replace the main weapon. Bot duel times after the change: Recruit rifleman 3.0 s at 10 m, Veteran 2.1 s, Elite 1.5 s (unchanged in spirit from the last tuning, now measured to the moment you go down).
+- **Headshots skip the downed state.** It rewards aim, keeps the marksman's role, and stops revives turning every fight into two fights.
+- **The kill is credited on the down**, so scores feel immediate, but the ticket is lost only on death (bleed out, give up or finished). A revive therefore saves a ticket, which is the medic's reason to take the risk.
+- **F became the revive key** (held), as it is the standard "use" key; full screen keeps its button.
+- **Sandbags change the map.** Building sets a tile's height and kind and bumps map.version, so bot paths and sight lines update. The terrain build's destructible cover will reuse this.
+- **Deferred:** the recon drone (needs a second camera and its own controls) and an anti-armour launcher (nothing to fire it at until vehicles).
