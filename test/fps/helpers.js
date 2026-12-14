@@ -10,7 +10,7 @@ export function loadRules() {
   const mapOrder = read('maps/index.json').order;
   return {
     game: read('game.json'), classes: read('classes.json'), modes: read('modes.json'),
-    bots: read('bots.json'), factions: read('factions.json'), loadouts: read('loadouts.json'), mapOrder,
+    bots: read('bots.json'), factions: read('factions.json'), loadouts: read('loadouts.json'), terrain: read('terrain.json'), mapOrder,
     maps: Object.fromEntries(mapOrder.map((id) => [id, read(`maps/${id}.json`)])),
     text: read('text/en-GB.json'),
   };

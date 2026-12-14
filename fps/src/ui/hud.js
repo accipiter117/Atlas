@@ -21,14 +21,32 @@ export class Hud {
     c.width = this.mini.width; c.height = this.mini.height;
     const g = c.getContext('2d');
     const sx = c.width / map.w, sz = c.height / map.h;
+    // Low ground (craters, trenches, the ravine) darker; high ground lighter.
+    const W = map.w + 1;
     for (let r = 0; r < map.h; r++) {
       for (let col = 0; col < map.w; col++) {
-        const h = map.heights[r * map.w + col];
+        const gnd = (map.ground[r * W + col] + map.ground[r * W + col + 1] + map.ground[(r + 1) * W + col] + map.ground[(r + 1) * W + col + 1]) / 4;
+        if (Math.abs(gnd) < 0.3) continue;
+        g.fillStyle = gnd < 0 ? `rgba(0,0,0,${Math.min(0.5, -gnd * 0.1).toFixed(2)})` : `rgba(255,240,220,${Math.min(0.25, gnd * 0.06).toFixed(2)})`;
+        g.fillRect(col * sx, r * sz, Math.ceil(sx), Math.ceil(sz));
+      }
+    }
+    for (let r = 0; r < map.h; r++) {
+      for (let col = 0; col < map.w; col++) {
+        const k = r * map.w + col;
+        if (map.deckN[k]) { g.fillStyle = 'rgba(235,228,214,0.22)'; g.fillRect(col * sx, r * sz, Math.ceil(sx), Math.ceil(sz)); }
+        const h = map.heights[k];
         if (h <= 0) continue;
         g.fillStyle = h >= 3 ? 'rgba(235,228,214,0.85)' : 'rgba(235,228,214,0.45)';
         g.fillRect(col * sx, r * sz, Math.ceil(sx), Math.ceil(sz));
       }
     }
+    // Walls with doors and windows as lines.
+    g.strokeStyle = 'rgba(235,228,214,0.8)'; g.lineWidth = 1.2;
+    g.beginPath();
+    for (let r = 0; r < map.h; r++) for (let col = 0; col <= map.w; col++) if (map.wallW[r * W + col]) { g.moveTo(col * sx, r * sz); g.lineTo(col * sx, (r + 1) * sz); }
+    for (let r = 0; r <= map.h; r++) for (let col = 0; col < map.w; col++) if (map.wallN[r * map.w + col]) { g.moveTo(col * sx, r * sz); g.lineTo((col + 1) * sx, r * sz); }
+    g.stroke();
     return c;
   }
 

@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRules } from './helpers.js';
 import { createMatch, step, rayCylinder, view, spawnOptions, weaponOf, eyeOf, heightOf, validLoadout } from '../../fps/src/sim/match.js';
-import { buildMap, raycast, lineClear, circleBlocked } from '../../fps/src/sim/map.js';
+import { buildMap, raycast, lineClear, circleBlocked, blocked } from '../../fps/src/sim/map.js';
 import { createBots, botCommands } from '../../fps/src/ai/bots.js';
 
 const rules = loadRules();
@@ -28,7 +28,7 @@ function fingerprint(state) {
 test('every map is fair: the east half is the west half turned round', () => {
   assert.ok(rules.mapOrder.length >= 3);
   for (const id of rules.mapOrder) {
-    const map = buildMap(rules.maps[id]);
+    const map = buildMap(rules.maps[id], rules.terrain);
     for (let r = 0; r < map.h; r++) {
       for (let c = 0; c < map.w; c++) {
         assert.equal(map.heights[r * map.w + c], map.heights[(map.h - 1 - r) * map.w + (map.w - 1 - c)], `${id} ${c},${r}`);
@@ -45,7 +45,7 @@ test('every map is fair: the east half is the west half turned round', () => {
 
 test('every map can be crossed: each spawn reaches every point', () => {
   for (const id of rules.mapOrder) {
-    const map = buildMap(rules.maps[id]);
+    const map = buildMap(rules.maps[id], rules.terrain);
     const t = map.tile, seen = new Uint8Array(map.w * map.h);
     const start = map.spawns[0][0];
     const queue = [Math.floor(start.z / t) * map.w + Math.floor(start.x / t)];
@@ -79,7 +79,8 @@ test('no NaN and values stay in range through a bot match', () => {
     for (const k of ['x', 'z', 'hp', 'yaw', 'pitch', 'mag', 'reserve', 'bloom']) assert.ok(Number.isFinite(s[k]), `${k} is ${s[k]}`);
     assert.ok(s.hp >= 0 && s.hp <= rules.game.soldier.health);
     assert.ok(s.mag >= 0 && s.reserve >= 0);
-    if (s.alive) assert.ok(!circleBlocked(map, s.x, s.z, rules.game.soldier.radius - 0.01), 'nobody stands inside a wall');
+    if (s.alive) assert.ok(!blocked(map, s.x, s.z, rules.game.soldier.radius - 0.01, s.y, rules.game.soldier.stances[s.stance].height, rules.terrain.move.stepUp), `nobody stands inside a wall (${s.x.toFixed(2)}, ${s.y.toFixed(2)}, ${s.z.toFixed(2)})`);
+    assert.ok(Number.isFinite(s.y) && s.y > -20 && s.y < 30, 'height in range');
   }
   for (const p of state.points) assert.ok(p.progress >= -1 && p.progress <= 1);
   for (const t of state.teams) assert.ok(t.tickets >= 0 && t.tickets <= rules.modes.modes.conquest.tickets);
@@ -98,7 +99,7 @@ test('bot matches finish in both modes, on every map', () => {
 });
 
 test('bullets stop at walls and hit soldiers; crates hide crouching soldiers', () => {
-  const map = buildMap(rules.maps.colony);
+  const map = buildMap(rules.maps.colony, rules.terrain);
   // Shooting straight down onto the ground stops at the ground.
   assert.ok(Math.abs(raycast(map, 10, 1.6, 19, 0, -1, 0, 100) - 1.6) < 1e-6);
   // A ray along the map's edge stops at the edge.
@@ -112,7 +113,7 @@ test('bullets stop at walls and hit soldiers; crates hide crouching soldiers', (
   for (let r = 0; r < map.h && !crate; r++) {
     for (let c = 2; c < map.w - 2; c++) {
       const k = r * map.w + c;
-      if (map.kinds[k] === 'crate' && map.heights[k - 1] === 0 && map.heights[k + 1] === 0 && map.heights[k - 2] === 0 && map.heights[k + 2] === 0) { crate = { c, r }; break; }
+      if (map.kinds[k] === 'crate' && [-2, -1, 1, 2].every((o) => map.heights[k + o] === 0 && level(map, c + o, r)) && level(map, c, r)) { crate = { c, r }; break; }
     }
   }
   assert.ok(crate, 'the map has a free-standing crate');
@@ -226,12 +227,18 @@ test('the difficulty damage handicap only applies to bots shooting the human pla
   assert.ok(Math.abs(meLost * 2 - allyLost) < 1e-6 || Math.abs(meLost - allyLost * 0.5) < 1e-6, `player takes half (${meLost} vs ${allyLost})`);
 });
 
+/** Is a tile's ground level at height 0 (no hill or crater)? */
+function level(map, c, r) {
+  const W = map.w + 1;
+  return [0, 1].every((a) => [0, 1].every((b) => map.ground[(r + a) * W + c + b] === 0));
+}
+
 function crateScene() {
   const { state, map } = createMatch(rules, { seed: 9, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: 'rifleman', playerName: 'You', teamSize: 1 });
   let crate = null;
   for (let r = 0; r < map.h && !crate; r++) for (let c = 6; c < map.w - 3; c++) {
     const k = r * map.w + c;
-    if (map.kinds[k] === 'crate' && [-3, -2, -1, 1, 2].every((o) => map.heights[k + o] === 0)) { crate = { c, r }; break; }
+    if (map.kinds[k] === 'crate' && [-3, -2, -1, 0, 1, 2].every((o) => (o === 0 || map.heights[k + o] === 0) && level(map, c + o, r))) { crate = { c, r }; break; }
   }
   const me = state.soldiers.find((s) => s.id === state.playerId);
   const foe = state.soldiers.find((s) => s.team === 1);

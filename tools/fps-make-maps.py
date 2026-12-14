@@ -39,6 +39,7 @@ LEGEND = {
     "b": {"h": 1.0, "kind": "sandbag"},
     "x": {"h": 0.6, "kind": "tanktrap"},
     "r": {"h": 0.8, "kind": "rubble"},
+    "f": {"h": 0, "kind": "floor"},
 }
 
 COLONY = [
@@ -157,44 +158,211 @@ OUTPOST_MID = [
 ]
 OUTPOST = OUTPOST_TOP + OUTPOST_MID + list(reversed(OUTPOST_TOP))
 
-MAPS = [
-    {
-        "id": "colony", "nameKey": "map.colony", "west": COLONY,
-        "points": [{"id": "A", "x": 48, "z": 13, "r": 5}, {"id": "B", "x": 48, "z": 40, "r": 6}],
-        "theme": {
-            "sky": "#d8a47c", "skyTop": "#8fa6c0", "fog": [70, 230], "ground": "#b07a52", "groundSpeck": "#5a3420",
-            "road": "rgba(70,58,48,0.55)", "rock": "#8a5a3c", "rockDark": "#5e3a26", "peak": "#c79a78",
-            "sun": {"colour": "#fff1dc", "intensity": 0.85, "dir": [-40, 70, -30]},
-            "hemi": {"sky": "#ffe3c4", "ground": "#6b4a33", "intensity": 0.75}, "lamps": False, "haze": "#e8b48a"
-        },
-    },
-    {
-        "id": "refinery", "nameKey": "map.refinery", "west": REFINERY,
-        "points": [{"id": "A", "x": 31, "z": 25, "r": 5}, {"id": "B", "x": 48, "z": 40, "r": 6}],
-        "theme": {
-            "sky": "#e7906a", "skyTop": "#3b3a5c", "fog": [55, 200], "ground": "#6f665a", "groundSpeck": "#2e2a26",
-            "road": "rgba(30,28,26,0.6)", "rock": "#5d4a44", "rockDark": "#3a2c2a", "peak": "#7d5f58",
-            "sun": {"colour": "#ffb27a", "intensity": 0.9, "dir": [-80, 22, 10]},
-            "hemi": {"sky": "#ffc9a8", "ground": "#3b3330", "intensity": 0.6}, "lamps": True, "haze": "#d9805e"
-        },
-    },
-    {
-        "id": "outpost", "nameKey": "map.outpost", "west": OUTPOST,
-        "points": [{"id": "A", "x": 24, "z": 14, "r": 5}, {"id": "B", "x": 48, "z": 40, "r": 6}],
-        "theme": {
-            "sky": "#a3aba2", "skyTop": "#6f7c88", "fog": [45, 170], "ground": "#7c7860", "groundSpeck": "#3d3a2c",
-            "road": "rgba(50,50,44,0.5)", "rock": "#646659", "rockDark": "#3e4038", "peak": "#d7dad6",
-            "sun": {"colour": "#e6ecf0", "intensity": 0.55, "dir": [-30, 80, -40]},
-            "hemi": {"sky": "#dfe6ea", "ground": "#4c4a3c", "intensity": 0.85}, "lamps": False, "haze": "#b5bcb4"
-        },
-    },
+W_TILES, H_TILES, TILE = 48, 40, 2
+
+
+def rot_tile(c, r):
+    return W_TILES - 1 - c, H_TILES - 1 - r
+
+
+def rotate_wall(e):
+    if e["side"] == "w":
+        c, r = W_TILES - e["c"], H_TILES - 1 - e["r"]
+    else:
+        c, r = W_TILES - 1 - e["c"], H_TILES - e["r"]
+    out = dict(e, c=c, r=r)
+    return out
+
+
+def rotate_deck(d):
+    c, r = rot_tile(d["c"], d["r"])
+    out = dict(d, c=c, r=r)
+    if d.get("axis"):
+        out["y"], out["y2"] = d.get("y2", d["y"]), d["y"]
+    return out
+
+
+def rotate_ladder(l):
+    c, r = rot_tile(l["c"], l["r"])
+    return dict(l, c=c, r=r, dir={"n": "s", "s": "n", "e": "w", "w": "e"}[l["dir"]])
+
+
+def building(c0, r0, w, d, sides, storeys=1, roof=True, stairs=None, ladder=None):
+    """Edge walls, floors and roofs for a building. sides: dict n/e/s/w of strings
+    (one letter per tile along that side, west to east or north to south):
+    W wall, D door, O window, P breakable boarded window, . nothing."""
+    types1 = {"W": "wall", "D": "door", "O": "window", "P": "plank"}
+    types2 = {"W": "wall2", "D": "doorwin2", "O": "winwin2", "P": "window2", "U": "window2"}
+    types = types1 if storeys == 1 else types2
+    walls, decks, ladders = [], [], []
+    for side, text in sides.items():
+        n = w if side in "ns" else d
+        assert len(text) == n, f"building side {side} needs {n} letters"
+        for i, ch in enumerate(text):
+            if ch == ".":
+                continue
+            t = types[ch]
+            if side == "n":
+                walls.append({"c": c0 + i, "r": r0, "side": "n", "type": t})
+            elif side == "s":
+                walls.append({"c": c0 + i, "r": r0 + d, "side": "n", "type": t})
+            elif side == "w":
+                walls.append({"c": c0, "r": r0 + i, "side": "w", "type": t})
+            else:
+                walls.append({"c": c0 + w, "r": r0 + i, "side": "w", "type": t})
+    stair_tiles = set()
+    if stairs:
+        # stairs: (c, r) of the lower ramp; it climbs southwards over two tiles to the upper floor.
+        sc, sr = stairs
+        decks.append({"c": sc, "r": sr, "y": 0, "y2": 1.6, "axis": "z"})
+        decks.append({"c": sc, "r": sr + 1, "y": 1.6, "y2": 3.2, "axis": "z"})
+        stair_tiles = {(sc, sr), (sc, sr + 1)}
+    for r in range(r0, r0 + d):
+        for c in range(c0, c0 + w):
+            if storeys == 2 and (c, r) not in stair_tiles:
+                decks.append({"c": c, "r": r, "y": 3.2})
+            if roof:
+                decks.append({"c": c, "r": r, "y": 3.2 * storeys})
+    if ladder:
+        ladders.append({"c": ladder[0], "r": ladder[1], "dir": ladder[2]})
+    return walls, decks, ladders
+
+
+def cone(x, z, cx, cz, rad, hgt):
+    d = ((x - cx) ** 2 + (z - cz) ** 2) ** 0.5
+    return max(0.0, hgt * (1 - d / rad)) if d < rad else 0.0
+
+
+def crater(x, z, cx, cz, rad, depth):
+    d = ((x - cx) ** 2 + (z - cz) ** 2) ** 0.5
+    if d < rad:
+        return -depth * (1 - (d / rad) ** 2) + 0.4 * (d / rad) ** 4
+    if d < rad + 1:
+        return 0.4 * (1 - (d - rad))
+    return 0.0
+
+
+def flat(x, z):
+    return 0.0
+
+
+def colony_ground(x, z):
+    return crater(x, z, 15, 3, 1.6, 1.2) + crater(x, z, 21, 11.5, 1.4, 1.0) + cone(x, z, 4, 33, 4, 1.5)
+
+
+def refinery_ground(x, z):
+    return crater(x, z, 20, 13, 1.5, 1.2) + crater(x, z, 6, 27, 1.5, 1.0) + cone(x, z, 18, 36, 4.5, 1.5)
+
+
+def outpost_ground(x, z):
+    return (crater(x, z, 5.5, 6.5, 1.8, 1.4) + crater(x, z, 17.5, 3.5, 1.5, 1.2) + crater(x, z, 13, 13, 1.5, 1.1)
+            + cone(x, z, 21, 7, 4, 1.5))
+
+
+def ridge_ground(x, z):
+    """x, z are corner positions in tiles on the western half (x 0 to 24)."""
+    h = cone(x, z, 3, 4, 5.5, 3.5) + crater(x, z, 8, 31, 2.5, 1.6) + crater(x, z, 18, 34, 1.6, 1.2) + crater(x, z, 15, 3, 1.6, 1.2)
+    # The tunnel: a trench under the road, three tiles wide and flat along the middle.
+    if x in (11, 12) and 15 <= z <= 25:
+        h = -2.0 if 16 <= z <= 24 else -1.0
+    # The ravine down the middle, with a ramp into it in the north west.
+    if x >= 23:
+        h = -5.0
+    elif 1 <= z <= 5 and x >= 19:
+        h = {19: -1.0, 20: -2.0, 21: -3.0, 22: -4.0}[int(x)]
+    return h
+
+
+RIDGE_BLOCKS = [
+    "........................",
+    "...........c............",
+    "..........c.............",
+    "........................",
+    ".......C.......r........",
+    ".......C...........c....",
+    "..................bb....",
+    "...b....................",
+    "...b................=...",
+    ".....ffff...............",
+    ".....ffff.......c.......",
+    ".....ffff...............",
+    ".....ffff....fff........",
+    ".............fff...c....",
+    "..cc.........fff........",
+    "..............x.........",
+    "=.......................",
+    "=LLL..=............HH...",
+    "=LLL...............HH...",
+    ",LLL,,,,,,,,,,,,,,,,,,,,",
+    ",LLL,,,,,,,,,,,,,,,,,,,,",
+    "=LLL..=.................",
+    "=LLL................bb..",
+    "=.......................",
+    ".............fff........",
+    "......C......fff........",
+    "......C......fff..c.....",
+    "...c.........fff........",
+    "........................",
+    "..bb.................=..",
+    ".............c..........",
+    "........................",
+    "....C...........x.......",
+    "....C...................",
+    "...........HH...........",
+    "...........HH....c......",
+    "........................",
+    "...c.............bb.....",
+    "........................",
+    "........................",
 ]
+
+
+def ridge_extras():
+    walls, decks, ladders = [], [], []
+    # House: one storey, roof reached by a ladder on its west wall.
+    for part, out in zip(building(5, 9, 4, 4, {"n": "OWWO", "s": "WDOW", "w": "OWWO", "e": "WODW"}, ladder=(4, 10, "e")), (walls, decks, ladders)):
+        out += part
+    # Tower: two storeys, stairs inside, upper windows looking over the ravine.
+    for part, out in zip(building(13, 24, 3, 4, {"n": "OWD", "s": "OOW", "w": "OWWD", "e": "UUWU"}, storeys=2, stairs=(15, 25)), (walls, decks, ladders)):
+        out += part
+    # The shed by point A: roofless, boarded windows that can be shot or blown open.
+    for part, out in zip(building(13, 12, 3, 3, {"n": "PWP", "s": "WDW", "w": "PWW", "e": "WPD"}, roof=False), (walls, decks, ladders)):
+        out += part
+    # Bridge over the ravine (the eastern half comes from turning this round), with railings.
+    for c in (21, 22, 23):
+        for r in (19, 20):
+            decks.append({"c": c, "r": r, "y": 0})
+        walls.append({"c": c, "r": 19, "side": "n", "type": "rail", "y": 0})
+        walls.append({"c": c, "r": 21, "side": "n", "type": "rail", "y": 0})
+    # The road crosses the trench on a deck: a crouch-height tunnel underneath.
+    for c in (10, 11, 12):
+        for r in (19, 20):
+            decks.append({"c": c, "r": r, "y": 0})
+    # Ladders onto the habs and containers.
+    ladders += [{"c": 18, "r": 17, "dir": "e"}, {"c": 10, "r": 34, "dir": "e"}, {"c": 8, "r": 4, "dir": "w"}]
+    # Fences across the southern field (breakable).
+    for c in range(2, 7):
+        walls.append({"c": c, "r": 29, "side": "n", "type": "fence"})
+    return walls, decks, ladders
+
+
+def colony_extras():
+    # Ladders up the two containers at the spawn's edge and the hall block corners.
+    return [], [], [{"c": 18, "r": 3, "dir": "e"}, {"c": 6, "r": 5, "dir": "w"}]
+
+
+def refinery_extras():
+    return [], [], [{"c": 6, "r": 14, "dir": "e"}, {"c": 15, "r": 3, "dir": "e"}]
+
+
+def outpost_extras():
+    return [], [], [{"c": 7, "r": 1, "dir": "e"}, {"c": 11, "r": 4, "dir": "e"}]
 
 
 def build(m):
     west = m["west"]
     h = len(west)
-    assert h == 40, f'{m["id"]}: {h} rows'
+    assert h == H_TILES, f'{m["id"]}: {h} rows'
     for i, row in enumerate(west):
         assert len(row) == 24, f'{m["id"]} row {i} is {len(row)} long'
         for ch in row:
@@ -203,15 +371,75 @@ def build(m):
     for r in range(h):
         east = ''.join({'L': 'K'}.get(ch, ch) for ch in reversed(west[h - 1 - r]))
         rows.append(west[r] + east)
-    w, tile = 48, 2
+    w, tile = W_TILES, TILE
+
+    # Ground at every corner: the western half from the map's shape, the east by turning it round.
+    shape = m.get("ground", flat)
+    ground = [[0.0] * (w + 1) for _ in range(h + 1)]
+    for j in range(h + 1):
+        for i in range(w + 1):
+            if i <= 24:
+                v = shape(i, j)
+                if i == 24:
+                    v = max(v, shape(24, h - j)) if v >= 0 else min(v, shape(24, h - j))
+            else:
+                v = None
+            ground[j][i] = v
+    for j in range(h + 1):
+        for i in range(25, w + 1):
+            ground[j][i] = ground[h - j][w - i]
+    # Blocks sit on level ground: each block's corners take the block's average height.
+    walls, decks, ladders = m.get("extras", lambda: ([], [], []))()
+    level = set()
+    for r in range(h):
+        for c in range(w):
+            if LEGEND[rows[r][c]]["h"] > 0 or LEGEND[rows[r][c]]["kind"] in ("spawn", "floor"):
+                level.add((c, r))
+    footprint = set()
+    for d in decks:
+        if d.get("y", 0) >= 3:
+            footprint.add((d["c"], d["r"]))
+    all_decks = decks + [rotate_deck(d) for d in decks]
+    for (c, r) in list(level) + [rot_tile(*t) for t in footprint] + list(footprint):
+        corners = [(r, c), (r, c + 1), (r + 1, c), (r + 1, c + 1)]
+        avg = sum(ground[a][b] for a, b in corners) / 4
+        for a, b in corners:
+            ground[a][b] = avg
+    # Turn the east half round again so flattening keeps both halves identical.
+    for j in range(h + 1):
+        a, b = ground[j][24], ground[h - j][24]
+        ground[j][24] = ground[h - j][24] = (a + b) / 2
+        for i in range(25, w + 1):
+            ground[j][i] = ground[h - j][w - i]
+    ground = [[round(v * 20) / 20 for v in row] for row in ground]
+
+    all_walls = {}
+    for e in walls + [rotate_wall(e) for e in walls]:
+        all_walls[(e["c"], e["r"], e["side"])] = e
+    all_ladders = ladders + [rotate_ladder(l) for l in ladders]
+    seen = set()
+    decks_out = []
+    for d in all_decks:
+        key = (d["c"], d["r"], d["y"], d.get("y2"))
+        if key not in seen:
+            seen.add(key)
+            decks_out.append(d)
+
     points = []
     for p in m["points"]:
         points.append(p)
     a = m["points"][0]
-    points.append({"id": "C", "x": w * tile - a["x"], "z": h * tile - a["z"], "r": a["r"]})
+    points.append({"id": "C", "x": w * tile - a["x"], "z": h * tile - a["z"], "r": a["r"], **({"y": a["y"]} if "y" in a else {})})
     for p in points:
         c, r = int(p["x"] // tile), int(p["z"] // tile)
         assert LEGEND[rows[r][c]]["h"] < 0.5, f'{m["id"]}: point {p["id"]} is inside {rows[r][c]}'
+    for l in all_ladders:
+        assert LEGEND[rows[l["r"]][l["c"]]]["h"] == 0, f'{m["id"]}: ladder at {l} stands in a block'
+        dc, dr = {"n": (0, -1), "s": (0, 1), "w": (-1, 0), "e": (1, 0)}[l["dir"]]
+        tc, tr = l["c"] + dc, l["r"] + dr
+        high = LEGEND[rows[tr][tc]]["h"] >= 2 or any(d["c"] == tc and d["r"] == tr and d["y"] >= 2 for d in all_decks)
+        assert high, f'{m["id"]}: ladder at {l} leans on nothing tall'
+
     used = sorted({ch for row in rows for ch in row})
     legend = {ch: LEGEND[ch] for ch in used}
     path = os.path.join(OUT, m["id"] + '.json')
@@ -221,9 +449,57 @@ def build(m):
         fh.write(f'  "theme": {json.dumps(m["theme"])},\n  "grid": [\n')
         fh.write(',\n'.join('    ' + json.dumps(r) for r in rows))
         fh.write('\n  ],\n')
+        fh.write('  "ground": [\n' + ',\n'.join('    ' + json.dumps(row, separators=(',', ':')) for row in ground) + '\n  ],\n')
+        fh.write('  "decks": ' + json.dumps(decks_out, separators=(',', ':')) + ',\n')
+        fh.write('  "walls": ' + json.dumps(sorted(all_walls.values(), key=lambda e: (e["r"], e["c"], e["side"])), separators=(',', ':')) + ',\n')
+        fh.write('  "ladders": ' + json.dumps(all_ladders, separators=(',', ':')) + ',\n')
         fh.write(f'  "legend": {json.dumps(legend)},\n')
         fh.write(f'  "points": {json.dumps(points)}\n}}\n')
-    print(f'{m["id"]}: {w} x {h} tiles, points {[(p["id"], p["x"], p["z"]) for p in points]}')
+    print(f'{m["id"]}: {w} x {h} tiles, {len(decks_out)} decks, {len(all_walls)} walls, {len(all_ladders)} ladders, points {[(p["id"], p["x"], p["z"]) for p in points]}')
+
+
+MAPS = [
+    {
+        "id": "colony", "nameKey": "map.colony", "west": COLONY, "ground": colony_ground, "extras": colony_extras,
+        "points": [{"id": "A", "x": 48, "z": 13, "r": 5}, {"id": "B", "x": 48, "z": 40, "r": 6}],
+        "theme": {
+            "sky": "#d8a47c", "skyTop": "#8fa6c0", "fog": [70, 230], "ground": "#b07a52", "groundSpeck": "#5a3420",
+            "road": "rgba(70,58,48,0.55)", "rock": "#8a5a3c", "rockDark": "#5e3a26", "peak": "#c79a78",
+            "sun": {"colour": "#fff1dc", "intensity": 0.85, "dir": [-40, 70, -30]},
+            "hemi": {"sky": "#ffe3c4", "ground": "#6b4a33", "intensity": 0.75}, "lamps": False, "haze": "#e8b48a"
+        },
+    },
+    {
+        "id": "refinery", "nameKey": "map.refinery", "west": REFINERY, "ground": refinery_ground, "extras": refinery_extras,
+        "points": [{"id": "A", "x": 31, "z": 25, "r": 5}, {"id": "B", "x": 48, "z": 40, "r": 6}],
+        "theme": {
+            "sky": "#e7906a", "skyTop": "#3b3a5c", "fog": [55, 200], "ground": "#6f665a", "groundSpeck": "#2e2a26",
+            "road": "rgba(30,28,26,0.6)", "rock": "#5d4a44", "rockDark": "#3a2c2a", "peak": "#7d5f58",
+            "sun": {"colour": "#ffb27a", "intensity": 0.9, "dir": [-80, 22, 10]},
+            "hemi": {"sky": "#ffc9a8", "ground": "#3b3330", "intensity": 0.6}, "lamps": True, "haze": "#d9805e"
+        },
+    },
+    {
+        "id": "outpost", "nameKey": "map.outpost", "west": OUTPOST, "ground": outpost_ground, "extras": outpost_extras,
+        "points": [{"id": "A", "x": 24, "z": 14, "r": 5}, {"id": "B", "x": 48, "z": 40, "r": 6}],
+        "theme": {
+            "sky": "#a3aba2", "skyTop": "#6f7c88", "fog": [45, 170], "ground": "#7c7860", "groundSpeck": "#3d3a2c",
+            "road": "rgba(50,50,44,0.5)", "rock": "#646659", "rockDark": "#3e4038", "peak": "#d7dad6",
+            "sun": {"colour": "#e6ecf0", "intensity": 0.55, "dir": [-30, 80, -40]},
+            "hemi": {"sky": "#dfe6ea", "ground": "#4c4a3c", "intensity": 0.85}, "lamps": False, "haze": "#b5bcb4"
+        },
+    },
+    {
+        "id": "ridge", "nameKey": "map.ridge", "west": RIDGE_BLOCKS, "ground": ridge_ground, "extras": ridge_extras,
+        "points": [{"id": "A", "x": 36, "z": 18, "r": 5}, {"id": "B", "x": 48, "z": 40, "r": 6, "y": 0}],
+        "theme": {
+            "sky": "#c98f6a", "skyTop": "#4d5a78", "fog": [60, 210], "ground": "#8a6a4e", "groundSpeck": "#3e2c20",
+            "road": "rgba(52,44,38,0.55)", "rock": "#735443", "rockDark": "#4a3429", "peak": "#b39380",
+            "sun": {"colour": "#ffd6b0", "intensity": 0.8, "dir": [-60, 40, -20]},
+            "hemi": {"sky": "#ffd9bd", "ground": "#55402f", "intensity": 0.7}, "lamps": True, "haze": "#d7a07e"
+        },
+    },
+]
 
 
 def main():

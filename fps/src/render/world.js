@@ -8,15 +8,19 @@
 import { fxRandom } from './fxRandom.js';
 import { texture, hexA } from './textures.js';
 
+import { groundAt, wallBaseW, wallBaseN } from '../sim/map.js';
+
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const UP = V(0, 1, 0);
 
 /** Collects shapes by material, then merges each material's shapes into one mesh. */
 class Batch {
-  constructor() { this.parts = new Map(); }
+  constructor() { this.parts = new Map(); this.lift = 0; }
 
   add(mat, geo, m) {
     const g = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(m);
+    // Everything drawn for a tile sits on that tile's ground (set lift before drawing it).
+    if (this.lift) g.translate(0, this.lift, 0);
     if (!this.parts.has(mat)) this.parts.set(mat, []);
     this.parts.get(mat).push(g);
     return g;
@@ -66,6 +70,187 @@ function merge(list) {
   out.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   out.computeBoundingSphere();
   return out;
+}
+
+const BREAKABLE = new Set(['crate', 'solar', 'barrier', 'pipe', 'sandbag', 'debris']);
+
+/** Cover that can be shot or blown apart: crates, solar panels, barriers, pipes, sandbags, and what is left of them. */
+function drawBreakables(B, map, at, mt) {
+  const { crateTones, solarMat, metalMat, barrierMat, jersey, pipeRust, pipeYellow, darkMetal, concreteMat, bagMat, bagGeo, ruinMat, along } = mt;
+  const t = map.tile;
+  for (let r = 0; r < map.h; r++) {
+    for (let c = 0; c < map.w; c++) {
+      const kind = map.kinds[r * map.w + c];
+      if (!BREAKABLE.has(kind)) continue;
+      const [x, z] = at(c, r);
+      B.lift = map.base[r * map.w + c];
+      if (kind === 'crate') {
+        const tone = crateTones[Math.floor(hash(c, r, 2) * crateTones.length)];
+        const m = lambert(`crate:${tone}`, { map: texture('crate', { tone }) });
+        const ry = (hash(c, r, 3) - 0.5) * 0.4;
+        B.put(m, G.box, x, 0.53, z, ry, 1.75, 0.9, 1.75);
+        B.put(lambert('pallet', { color: '#6b5236' }), G.box, x, 0.04, z, ry, 1.85, 0.08, 1.85);
+      } else if (kind === 'solar') {
+        B.put(solarMat, G.box, x, 0.75, z, 0, 1.9, 0.06, 1.5, -0.45);
+        B.put(metalMat, G.box, x, 0.71, z + 0.03, 0, 1.94, 0.04, 1.56, -0.45);
+        for (const s of [-0.7, 0.7]) B.put(metalMat, G.box, x + s, 0.35, z + 0.1, 0, 0.08, 0.7, 0.08);
+      } else if (kind === 'barrier') {
+        B.put(barrierMat, jersey, x, 0, z, along(c, r, kind) ? Math.PI / 2 : 0, 1, 1, t - 0.04);
+      } else if (kind === 'pipe') {
+        const ax = along(c, r, kind);
+        for (const [y, rad, m] of [[0.36, 0.24, pipeRust], [0.88, 0.16, pipeYellow]]) {
+          B.bar(m, V(x - (ax ? t / 2 : 0), y, z - (ax ? 0 : t / 2)), V(x + (ax ? t / 2 : 0), y, z + (ax ? 0 : t / 2)), rad, G.cyl);
+        }
+        const fx = ax ? t * 0.48 : 0, fz = ax ? 0 : t * 0.48;
+        B.bar(darkMetal, V(x + fx - (ax ? 0.04 : 0), 0.36, z + fz - (ax ? 0 : 0.04)), V(x + fx + (ax ? 0.04 : 0), 0.36, z + fz + (ax ? 0 : 0.04)), 0.3, G.cyl);
+        B.put(concreteMat, G.box, x, 0.3, z, ax ? 0 : Math.PI / 2, 0.3, 0.6, 0.9);
+      } else if (kind === 'sandbag') {
+        const ax = along(c, r, kind);
+        for (let row = 0; row < 4; row++) {
+          const y = 0.12 + row * 0.24;
+          for (let i = 0; i < 5; i++) {
+            const u = ((i + (row % 2 ? 0 : 0.5)) / 4.5 - 0.5) * t;
+            if (Math.abs(u) > t / 2) continue;
+            const j = hash(c, r, row * 10 + i);
+            B.put(bagMat, bagGeo, x + (ax ? u : 0), y, z + (ax ? 0 : u), (ax ? 0 : Math.PI / 2) + (j - 0.5) * 0.2, 0.26, 0.14, 0.4 - row * 0.03);
+          }
+        }
+      } else if (kind === 'debris') {
+        for (let i = 0; i < 7; i++) {
+          const a = hash(c, r, i + 60), b = hash(c, r, i + 80), sz = 0.18 + hash(c, r, i + 99) * 0.25;
+          B.put(i % 2 ? concreteMat : ruinMat, i % 3 ? G.rock : G.box, x + (a - 0.5) * 1.6, sz * 0.35, z + (b - 0.5) * 1.6, a * 6, sz * 1.5, sz * 0.7, sz * 1.2, b, a);
+        }
+      }
+    }
+  }
+  B.lift = 0;
+}
+
+/** The ground as one mesh following the height at every tile corner. */
+function groundGeometry(map) {
+  const W = map.w + 1, H = map.h + 1, t = map.tile;
+  const pos = new Float32Array(W * H * 3), uv = new Float32Array(W * H * 2), idx = [];
+  for (let j = 0; j < H; j++) {
+    for (let i = 0; i < W; i++) {
+      const v = j * W + i;
+      pos.set([i * t, map.ground[v], j * t], v * 3);
+      uv.set([i / map.w, 1 - j / map.h], v * 2);
+      if (i < map.w && j < map.h) idx.push(v, v + W, v + 1, v + 1, v + W, v + W + 1);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Rock faces along the map's edge wherever the ground drops below the plain outside. */
+function edgeSkirt(map) {
+  const t = map.tile, W = map.w + 1, pos = [];
+  const g = (i, j) => map.ground[j * W + i];
+  const quad = (ax, az, ay, bx, bz, by) => {
+    if (ay >= -0.02 && by >= -0.02) return;
+    pos.push(ax, ay, az, bx, by, bz, bx, 0, bz, ax, ay, az, bx, 0, bz, ax, 0, az);
+  };
+  for (let i = 0; i < map.w; i++) {
+    quad(i * t, 0, g(i, 0), (i + 1) * t, 0, g(i + 1, 0));
+    quad(i * t, map.depth, g(i, map.h), (i + 1) * t, map.depth, g(i + 1, map.h));
+  }
+  for (let j = 0; j < map.h; j++) {
+    quad(0, j * t, g(0, j), 0, (j + 1) * t, g(0, j + 1));
+    quad(map.width, j * t, g(map.w, j), map.width, (j + 1) * t, g(map.w, j + 1));
+  }
+  if (!pos.length) return null;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/** Floors, roofs, bridges and stairs. */
+function drawDecks(B, map, m) {
+  const t = map.tile, th = map.terrain.deckThick;
+  B.lift = 0;
+  for (let r = 0; r < map.h; r++) {
+    for (let c = 0; c < map.w; c++) {
+      const k = r * map.w + c;
+      const x = (c + 0.5) * t, z = (r + 0.5) * t;
+      for (let i = 0; i < map.deckN[k]; i++) {
+        const a = map.deckA[k * 2 + i], b = map.deckB[k * 2 + i], ax = map.deckAx[k * 2 + i];
+        if (ax && a !== b) {
+          // Stairs: six steps across the tile.
+          for (let s = 0; s < 6; s++) {
+            const top = a + (b - a) * (s + 1) / 6, u = ((s + 0.5) / 6 - 0.5) * t;
+            B.put(m.trimMat, G.box, x + (ax === 1 ? u : 0), top - th / 2, z + (ax === 2 ? u : 0), 0, ax === 1 ? t / 6 : t - 0.1, th, ax === 2 ? t / 6 : t - 0.1);
+          }
+          continue;
+        }
+        const bridge = map.kinds[k] !== 'floor' && a - groundAt(map, x, z) > 2.5;
+        const roof = map.kinds[k] === 'floor' && i === map.deckN[k] - 1;
+        B.put(bridge ? m.metalMat : m.concreteMat, G.box, x, a - th / 2, z, 0, t + 0.02, th, t + 0.02);
+        if (roof) B.put(m.roofMat, G.box, x, a + 0.01, z, 0, t + 0.02, 0.02, t + 0.02);
+        if (bridge) B.put(m.darkMetal, G.box, x, a - th - 0.25, z, 0, 0.3, 0.5, t + 0.02);
+      }
+    }
+  }
+}
+
+/** Ladders: two rails and rungs against the wall. */
+function drawLadders(B, map, rail, rung) {
+  B.lift = 0;
+  for (const l of map.ladders) {
+    const sx = l.dz ? 1 : 0, sz = l.dx ? 1 : 0;
+    const top = l.top + 0.9;
+    for (const s of [-0.24, 0.24]) {
+      B.put(rail, G.box, l.x + sx * s + l.dx * 0.05, (l.base + top) / 2, l.z + sz * s + l.dz * 0.05, 0, 0.05, top - l.base, 0.05);
+    }
+    for (let y = l.base + 0.3; y < l.top + 0.1; y += 0.3) {
+      B.put(rung, G.box, l.x + l.dx * 0.05, y, l.z + l.dz * 0.05, 0, sx ? 0.5 : 0.04, 0.04, sz ? 0.5 : 0.04);
+    }
+  }
+}
+
+/** Edge walls: the solid parts between doors and windows, with frames; railings, fences and boarded walls. */
+function drawWalls(B, map, m) {
+  const t = map.tile;
+  const wallMat = lambert(`bwall:${m.lit}`, { map: texture('panel', { kind: 'plain', lit: m.lit, n: 3 }) });
+  const boards = lambert('boards', { color: '#6e5638' });
+  const fenceMat = lambert('fence', { map: texture('corr'), color: '#8a8f92' });
+  B.lift = 0;
+  const one = (typeIdx, base, x, z, alongX) => {
+    const ty = map.wallTypes[typeIdx];
+    if (!ty) return;
+    const put = (mt, y0, y1, thick, len = t) => B.put(mt, G.box, x, base + (y0 + y1) / 2, z, 0, alongX ? len : thick, y1 - y0, alongX ? thick : len);
+    if (ty.id === 'rail') {
+      for (const y of [0.5, 0.98]) put(m.darkMetal, y - 0.03, y + 0.03, 0.06);
+      for (const u of [-0.95, 0, 0.95]) B.put(m.darkMetal, G.box, x + (alongX ? u : 0), base + 0.5, z + (alongX ? 0 : u), 0, 0.06, 1, 0.06);
+      return;
+    }
+    const mt = ty.id.includes('ence') ? fenceMat : ty.id === 'plank' || ty.id === 'breach' ? boards : wallMat;
+    const thick = mt === fenceMat ? 0.08 : map.terrain.wallThick;
+    let y = 0;
+    const opens = [...ty.open].sort((p, q) => p[0] - q[0]);
+    for (const [a, b] of opens) {
+      if (a > y) put(mt, y, a, thick);
+      // Frames round doors and windows.
+      if (mt === wallMat) {
+        if (a > 0) put(m.trimMat, a - 0.05, a + 0.02, thick + 0.08);
+        put(m.trimMat, b - 0.02, b + 0.06, thick + 0.06);
+      }
+      y = Math.max(y, b);
+    }
+    if (y < ty.h) put(mt, y, ty.h, thick);
+    if (mt === wallMat) {
+      // Corner posts so walls meet cleanly, and a coping along the top.
+      for (const e of [-t / 2, t / 2]) B.put(m.concreteMat, G.box, x + (alongX ? e : 0), base + ty.h / 2, z + (alongX ? 0 : e), 0, 0.26, ty.h, 0.26);
+      put(m.concreteMat, ty.h - 0.05, ty.h + 0.08, thick + 0.1);
+    }
+  };
+  const W = map.w + 1;
+  for (let r = 0; r < map.h; r++) for (let c = 0; c <= map.w; c++) if (map.wallW[r * W + c]) one(map.wallW[r * W + c], wallBaseW(map, c, r), c * t, (r + 0.5) * t, false);
+  for (let r = 0; r <= map.h; r++) for (let c = 0; c < map.w; c++) if (map.wallN[r * map.w + c]) one(map.wallN[r * map.w + c], wallBaseN(map, c, r), (c + 0.5) * t, r * t, true);
 }
 
 // Shared unit shapes.
@@ -156,11 +341,12 @@ export function buildWorld(scene, map, colours, theme) {
   plain.position.set(cx, -0.03, cz);
   plain.receiveShadow = true;
   root.add(plain);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(map.width, map.depth), new THREE.MeshLambertMaterial({ map: floorTexture(map, colours, theme) }));
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.set(cx, 0, cz);
+  const floor = new THREE.Mesh(groundGeometry(map), new THREE.MeshLambertMaterial({ map: floorTexture(map, colours, theme) }));
   floor.receiveShadow = true;
   root.add(floor);
+  // Where the ground dips below the plain at the map's edge (a ravine), close the gap with rock.
+  const skirt = edgeSkirt(map);
+  if (skirt) root.add(new THREE.Mesh(skirt, mat(`skirt:${theme.rockDark}`, () => new THREE.MeshLambertMaterial({ color: theme.rockDark, side: THREE.DoubleSide }))));
 
   const B = new Batch();
   const at = (c, r) => [(c + 0.5) * t, (r + 0.5) * t];
@@ -179,6 +365,7 @@ export function buildWorld(scene, map, colours, theme) {
       for (let c = 0; c < map.w; c++) {
         if (kindAt(c, r) !== kind) continue;
         const [x, z] = at(c, r);
+        B.lift = map.base[r * map.w + c];
         DIRS.forEach(([dc, dr], i) => {
           if (kindAt(c + dc, r + dr) === kind) return;
           const ry = [Math.PI / 2, -Math.PI / 2, 0, Math.PI][i];
@@ -225,6 +412,7 @@ export function buildWorld(scene, map, colours, theme) {
   const habWall = lambert(`habWall:${lit}`, { map: texture('habWall', { lit }) });
   const olive = lambert('olive', { map: texture('olive') });
   for (const k of components(map, 'hab')) {
+    B.lift = map.base[k.cells[0]];
     const w = k.w * t, d = k.d * t;
     const x = (k.c0 + k.c1 + 1) / 2 * t, z = (k.r0 + k.r1 + 1) / 2 * t;
     const alongX = w >= d;
@@ -249,6 +437,7 @@ export function buildWorld(scene, map, colours, theme) {
   const roller = lambert('roller', { map: texture('rollerDoor') });
   faceWalls('hall', 6.5, () => hallWall);
   for (const k of components(map, 'hall')) {
+    B.lift = map.base[k.cells[0]];
     const w = k.w * t, d = k.d * t;
     const x = (k.c0 + k.c1 + 1) / 2 * t, z = (k.r0 + k.r1 + 1) / 2 * t;
     B.put(roofMat, G.box, x, 6.55, z, 0, w + 0.2, 0.1, d + 0.2);
@@ -281,6 +470,7 @@ export function buildWorld(scene, map, colours, theme) {
   // Fuel tanks: one per block of tank tiles, with hazard bands, a ladder and a top dome.
   const tankMat = lambert('tank', { map: texture('tank') });
   for (const k of components(map, 'silo')) {
+    B.lift = map.base[k.cells[0]];
     const x = (k.c0 + k.c1 + 1) / 2 * t, z = (k.r0 + k.r1 + 1) / 2 * t;
     const rad = Math.min(k.w, k.d) * t * 0.47, h = map.heights[k.cells[0]];
     B.put(tankMat, G.cyl20, x, h / 2, z, 0, rad, h, rad);
@@ -300,6 +490,7 @@ export function buildWorld(scene, map, colours, theme) {
   const domeMat = lambert('dome', { color: '#e6e2d8' });
   const ringMat = lambert('domeRing', { color: '#c8642c' });
   for (const k of components(map, 'dome')) {
+    B.lift = map.base[k.cells[0]];
     const x = (k.c0 + k.c1 + 1) / 2 * t, z = (k.r0 + k.r1 + 1) / 2 * t;
     const rad = Math.min(k.w, k.d) * t * 0.6;
     B.put(domeMat, G.cyl20, x, 0.65, z, 0, rad, 1.3, rad);
@@ -324,6 +515,7 @@ export function buildWorld(scene, map, colours, theme) {
       const k = r * map.w + c;
       if (kindAt(c, r) !== 'container' || claimed.has(k)) continue;
       claimed.add(k);
+      B.lift = map.base[k];
       let len = t, alongX = true;
       let [x, z] = at(c, r);
       if (kindAt(c + 1, r) === 'container' && !claimed.has(k + 1)) { claimed.add(k + 1); len = t * 2; x += t / 2; }
@@ -369,38 +561,9 @@ export function buildWorld(scene, map, colours, theme) {
     for (let c = 0; c < map.w; c++) {
       const kind = kindAt(c, r);
       const [x, z] = at(c, r);
-      if (kind === 'crate') {
-        const tone = crateTones[Math.floor(hash(c, r, 2) * crateTones.length)];
-        const m = lambert(`crate:${tone}`, { map: texture('crate', { tone }) });
-        const ry = (hash(c, r, 3) - 0.5) * 0.4;
-        B.put(m, G.box, x, 0.53, z, ry, 1.75, 0.9, 1.75);
-        B.put(lambert('pallet', { color: '#6b5236' }), G.box, x, 0.04, z, ry, 1.85, 0.08, 1.85);
-      } else if (kind === 'solar') {
-        B.put(solarMat, G.box, x, 0.75, z, 0, 1.9, 0.06, 1.5, -0.45);
-        B.put(metalMat, G.box, x, 0.71, z + 0.03, 0, 1.94, 0.04, 1.56, -0.45);
-        for (const s of [-0.7, 0.7]) B.put(metalMat, G.box, x + s, 0.35, z + 0.1, 0, 0.08, 0.7, 0.08);
-      } else if (kind === 'barrier') {
-        B.put(barrierMat, jersey, x, 0, z, along(c, r, kind) ? Math.PI / 2 : 0, 1, 1, t - 0.04);
-      } else if (kind === 'pipe') {
-        const ax = along(c, r, kind);
-        for (const [y, rad, m] of [[0.36, 0.24, pipeRust], [0.88, 0.16, pipeYellow]]) {
-          B.bar(m, V(x - (ax ? t / 2 : 0), y, z - (ax ? 0 : t / 2)), V(x + (ax ? t / 2 : 0), y, z + (ax ? 0 : t / 2)), rad, G.cyl);
-        }
-        const fx = ax ? t * 0.48 : 0, fz = ax ? 0 : t * 0.48;
-        B.bar(darkMetal, V(x + fx - (ax ? 0.04 : 0), 0.36, z + fz - (ax ? 0 : 0.04)), V(x + fx + (ax ? 0.04 : 0), 0.36, z + fz + (ax ? 0 : 0.04)), 0.3, G.cyl);
-        B.put(concreteMat, G.box, x, 0.3, z, ax ? 0 : Math.PI / 2, 0.3, 0.6, 0.9);
-      } else if (kind === 'sandbag') {
-        const ax = along(c, r, kind);
-        for (let row = 0; row < 4; row++) {
-          const y = 0.12 + row * 0.24;
-          for (let i = 0; i < 5; i++) {
-            const u = ((i + (row % 2 ? 0 : 0.5)) / 4.5 - 0.5) * t;
-            if (Math.abs(u) > t / 2) continue;
-            const j = hash(c, r, row * 10 + i);
-            B.put(bagMat, bagGeo, x + (ax ? u : 0), y, z + (ax ? 0 : u), (ax ? 0 : Math.PI / 2) + (j - 0.5) * 0.2, 0.26, 0.14, 0.4 - row * 0.03);
-          }
-        }
-      } else if (kind === 'tanktrap') {
+      B.lift = map.base[r * map.w + c];
+      if (BREAKABLE.has(kind)) continue;
+      if (kind === 'tanktrap') {
         for (const s of [-0.45, 0.45]) {
           const ox = x + s, oz = z - s * 0.5;
           for (let b = 0; b < 3; b++) {
@@ -458,13 +621,14 @@ export function buildWorld(scene, map, colours, theme) {
         B.put(lambert('dish', { color: '#d9d6cf' }), G.dome, x + 0.5, H * 0.7, z, 0, 0.7, 0.25, 0.7, 0, Math.PI / 2);
         B.put(metalMat, G.cyl, x, H + 1, z, 0, 0.03, 2, 0.03);
         const bulb = new THREE.Mesh(G.sphere, new THREE.MeshBasicMaterial({ color: '#ff3b2a' }));
-        bulb.position.set(x, H + 2.05, z); bulb.scale.setScalar(0.12);
+        bulb.position.set(x, B.lift + H + 2.05, z); bulb.scale.setScalar(0.12);
         root.add(bulb);
         lights.push(bulb);
       }
     }
   }
 
+  B.lift = 0;
   // Street lamps on lit maps.
   if (lit) {
     const glowTex = glowTexture();
@@ -473,16 +637,18 @@ export function buildWorld(scene, map, colours, theme) {
         if (kindAt(c, r) !== 'road' || kindAt(c, r - 1) === 'road' || (c * 7 + r * 3) % 5) continue;
         const [x, z0] = at(c, r);
         const z = z0 - t / 2 + 0.15;
+        B.lift = groundAt(map, x, z);
         B.put(darkMetal, G.cyl, x, 2.6, z, 0, 0.06, 5.2, 0.06);
         B.put(darkMetal, G.box, x, 5.2, z + 0.45, 0, 0.12, 0.1, 0.9);
         B.put(glow('#ffe2a0'), G.box, x, 5.12, z + 0.8, 0, 0.3, 0.06, 0.18);
         const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: '#ffc36a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.8 }));
-        s.position.set(x, 5.0, z + 0.8); s.scale.set(2.4, 2.4, 1);
+        s.position.set(x, B.lift + 5.0, z + 0.8); s.scale.set(2.4, 2.4, 1);
         root.add(s);
       }
     }
   }
 
+  B.lift = 0;
   // Rocks along the map's edge.
   const rockMat = mat(`rock:${theme.rock}`, () => new THREE.MeshPhongMaterial({ color: theme.rock, flatShading: true, shininess: 0 }));
   const rnd = fxRandom(42);
@@ -494,9 +660,32 @@ export function buildWorld(scene, map, colours, theme) {
     B.put(rockMat, G.rock, x, s * 0.45, z, rnd() * 3, s, s * (0.9 + rnd()), s, rnd() * 3, rnd() * 3);
   }
 
+  // Decks (floors, roofs, bridges, stairs) and ladders never change.
+  drawDecks(B, map, { concreteMat, roofMat, metalMat, darkMetal, trimMat });
+  drawLadders(B, map, darkMetal, metalMat);
+  B.lift = 0;
   B.build(root);
+
+  // Breakable cover and edge walls are drawn in their own groups, rebuilt when something breaks.
+  let breakGroup = null;
+  const refresh = (live) => {
+    if (breakGroup) { root.remove(breakGroup); breakGroup.traverse((o) => { if (o.geometry && !Object.values(G).includes(o.geometry)) o.geometry.dispose(); }); }
+    breakGroup = new THREE.Group();
+    const BB = new Batch();
+    drawBreakables(BB, live, at, { crateTones, solarMat, metalMat, barrierMat, jersey, pipeRust, pipeYellow, darkMetal, concreteMat, bagMat, bagGeo, ruinMat, along: (c, r, kind) => {
+      const k2 = (cc, rr) => (cc < 0 || rr < 0 || cc >= live.w || rr >= live.h ? 'edge' : live.kinds[rr * live.w + cc]);
+      return k2(c - 1, r) === kind || k2(c + 1, r) === kind || !(k2(c, r - 1) === kind || k2(c, r + 1) === kind);
+    } });
+    drawWalls(BB, live, { concreteMat, trimMat, metalMat, darkMetal, roofMat, lit });
+    BB.build(breakGroup);
+    root.add(breakGroup);
+  };
+  refresh(map);
+
   return {
     root,
+    /** Redraw breakable cover and walls from the match's map (after a 'break' or 'build'). */
+    refresh,
     animate(nowMs) { const on = Math.floor(nowMs / 700) % 2 === 0; for (const l of lights) l.visible = on; },
     dispose() {
       scene.remove(root);
@@ -535,6 +724,7 @@ function floorTexture(map, colours, theme) {
         g.fillStyle = theme.road; g.fillRect(x, y, px, px);
         if (r() < 0.5) { g.fillStyle = 'rgba(0,0,0,0.15)'; g.fillRect(x + r() * px, y + r() * px, 4, 2); }
       }
+      if (kind === 'floor') { g.fillStyle = '#6f6b64'; g.fillRect(x, y, px, px); g.strokeStyle = 'rgba(0,0,0,0.18)'; g.strokeRect(x + 0.5, y + 0.5, px / 2, px / 2); g.strokeRect(x + px / 2, y + px / 2, px / 2 - 0.5, px / 2 - 0.5); }
       if (kind === 'pad') { g.fillStyle = '#8c8880'; g.fillRect(x, y, px, px); g.strokeStyle = 'rgba(0,0,0,0.25)'; g.strokeRect(x + 0.5, y + 0.5, px - 1, px - 1); }
       if (kind === 'spawn') {
         g.fillStyle = colours[map.grid[row][col] === 'L' ? 0 : 1]; g.globalAlpha = 0.25; g.fillRect(x, y, px, px); g.globalAlpha = 1;

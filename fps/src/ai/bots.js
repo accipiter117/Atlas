@@ -3,7 +3,8 @@
 // own (seeded from the match seed), so the rules never depend on the AI.
 
 import { view, spawnOptions, weaponOf, eyeOf, heightOf } from '../sim/match.js';
-import { tileSolid } from '../sim/map.js';
+import { buildNav, nodeAt, goalNode, fieldTo, JUMP, LADDER } from './nav.js';
+import { lineClear } from '../sim/map.js';
 import { makeRng, next, range } from '../sim/rng.js';
 
 const DEG = Math.PI / 180;
@@ -95,7 +96,7 @@ function think(bots, state, s, b) {
     b.reviveId = -1;
     if (cls.revive && (!best || best.dist > 18)) {
       const near = v.downedAllies.map((a) => ({ a, d: Math.hypot(a.x - s.x, a.z - s.z) })).filter((x) => x.d < 25).sort((x, y) => x.d - y.d)[0];
-      if (near) { b.reviveId = near.a.id; b.goal = { x: near.a.x, z: near.a.z }; }
+      if (near) { b.reviveId = near.a.id; b.goal = { x: near.a.x, y: near.a.y, z: near.a.z }; }
     }
 
     // Abilities.
@@ -114,7 +115,7 @@ function think(bots, state, s, b) {
   if (target) {
     const tx = target.x - s.x, tz = target.z - s.z;
     const d = Math.hypot(tx, tz);
-    const ty = heightOf(rules, target) * brain.aimHeight - eyeOf(rules, s);
+    const ty = target.y + heightOf(rules, target) * brain.aimHeight - eyeOf(rules, s);
     // Aim is never perfect: the error starts wide, tightens the longer the bot tracks
     // you, but never below the difficulty's floor; distance and your movement add more.
     // The aim point wanders inside that error, so bursts land some hits and many misses.
@@ -181,7 +182,10 @@ function think(bots, state, s, b) {
     if (dir) {
       wantYaw = Math.atan2(-dir.x, -dir.z);
       cmd.mz = 1;
-      cmd.sprint = dir.far && s.hp > 50;
+      cmd.sprint = dir.far && s.hp > 50 && !dir.crouch;
+      // Up onto a ledge: jump once facing it. Low roofs and tunnels: crouch through.
+      if (dir.jump && Math.abs(angleDiff(wantYaw, b.yaw)) < 0.5) cmd.jump = true;
+      if (dir.crouch) { b.stance = 'crouch'; } else if (b.stance === 'crouch' && b.enemy < 0) b.stance = 'stand';
     }
     if (s.mag < w.mag * brain.reloadBelow && s.reserve > 0) cmd.reload = true;
   }
@@ -224,79 +228,94 @@ function chooseGoal(bots, state, s, b, v) {
       }
       b.goalPoint = chosen.id;
       const a = next(b.rng) * Math.PI * 2, d = next(b.rng) * chosen.r * 0.7;
-      b.goal = { x: chosen.x + Math.cos(a) * d, z: chosen.z + Math.sin(a) * d };
+      b.goal = { x: chosen.x + Math.cos(a) * d, y: chosen.y, z: chosen.z + Math.sin(a) * d };
+      // Defenders often watch the point from above: a roof, an upper floor or a ledge.
+      if (b.defending && next(b.rng) < brain.perchChance) {
+        const spots = perchesFor(bots, chosen);
+        if (spots.length) b.goal = { ...spots[Math.floor(next(b.rng) * spots.length)] };
+      }
     }
     return;
   }
   // Deathmatch: head for the last enemy heard of, or roam between the map's points.
   const heard = v.enemies[0];
-  if (heard && next(b.rng) < 0.3) { b.goal = { x: heard.x, z: heard.z }; return; }
+  if (heard && next(b.rng) < 0.3) { b.goal = { x: heard.x, y: heard.y, z: heard.z }; return; }
   if (!b.goal || here < 3) {
     const p = map.points[Math.floor(next(b.rng) * map.points.length)];
-    b.goal = { x: p.x + range(b.rng, -8, 8), z: p.z + range(b.rng, -8, 8) };
+    b.goal = { x: p.x + range(b.rng, -8, 8), y: p.y, z: p.z + range(b.rng, -8, 8) };
   }
 }
 
-/** The way to the bot's goal, read from a distance field built once per goal tile. */
+/** The way to the bot's goal, read from a distance field built once per goal (over every level, ladders included). */
 function steer(bots, state, s, b) {
   if (!b.goal) return null;
   const { map } = bots;
-  const t = map.tile;
   const dx = b.goal.x - s.x, dz = b.goal.z - s.z;
   const dist = Math.hypot(dx, dz);
-  if (dist < 1.2) return null;
-  const gc = clampI(Math.floor(b.goal.x / t), 0, map.w - 1), gr = clampI(Math.floor(b.goal.z / t), 0, map.h - 1);
-  const field = fieldFor(bots, gc, gr);
-  const c = Math.floor(s.x / t), r = Math.floor(s.z / t);
-  if (c === gc && r === gr) return { x: dx / dist, z: dz / dist, far: false };
-  let best = field[r * map.w + c], bc = c, br = r;
-  for (let oz = -1; oz <= 1; oz++) {
-    for (let ox = -1; ox <= 1; ox++) {
-      if (!ox && !oz) continue;
-      const nc = c + ox, nr = r + oz;
-      if (tileSolid(map, nc, nr)) continue;
-      if (ox && oz && (tileSolid(map, c + ox, r) || tileSolid(map, c, r + oz))) continue;
-      const v = field[nr * map.w + nc];
-      if (v < best) { best = v; bc = nc; br = nr; }
+  const nav = navFor(bots);
+  if (dist < 1.2 && Math.abs((b.goal.y ?? s.y) - s.y) < 1.5) return null;
+  const gy = b.goal.y ?? 0;
+  const key = `${Math.floor(b.goal.x / map.tile)},${Math.floor(b.goal.z / map.tile)},${Math.round(gy)}`;
+  let field = bots.fields.get(key);
+  if (!field) { field = fieldTo(nav, goalNode(nav, b.goal.x, gy, b.goal.z)); bots.fields.set(key, field); }
+  const here = nodeAt(nav, s.x, s.y, s.z);
+  const direct = { x: dx / dist, z: dz / dist, far: dist > 25 };
+  if (here < 0 || field[here] >= 1e9) return direct;
+  if (field[here] === 0) return { ...direct, crouch: !!nav.crouch[here] };
+  const links = nav.out[here];
+  let best = field[here], to = -1, type = 0;
+  for (let i = 0; i < links.length; i += 3) {
+    const v = field[links[i]] + links[i + 1] * 0.01;
+    if (v < best) { best = v; to = links[i]; type = links[i + 2]; }
+  }
+  if (to < 0) return direct;
+  const t = map.tile, k = Math.floor(to / 3), c = k % map.w, r = (k - c) / map.w;
+  let tx = (c + 0.5) * t - s.x, tz = (r + 0.5) * t - s.z;
+  if (type === LADDER) {
+    // Walk to the foot of the ladder, then push into the wall to climb.
+    const l = map.ladders.find((q) => q.c === Math.floor(s.x / t) && q.r === Math.floor(s.z / t));
+    if (l) {
+      const fx = l.x - l.dx * 0.45 - s.x, fz = l.z - l.dz * 0.45 - s.z;
+      if (Math.hypot(fx, fz) > 0.35 && s.y < l.base + 0.3) { tx = fx; tz = fz; } else { tx = l.dx; tz = l.dz; }
     }
   }
-  if (bc === c && br === r) return { x: dx / dist, z: dz / dist, far: dist > 25 };
-  const tx = (bc + 0.5) * t - s.x, tz = (br + 0.5) * t - s.z;
   const n = Math.hypot(tx, tz) || 1;
-  return { x: tx / n, z: tz / n, far: dist > 25 };
+  return { x: tx / n, z: tz / n, far: dist > 25, jump: type === JUMP, crouch: !!nav.crouch[to] || !!nav.crouch[here] };
 }
 
-function fieldFor(bots, gc, gr) {
-  const { map, fields } = bots;
-  // Built or removed cover changes the routes: forget old distance fields.
-  if (bots.mapVersion !== map.version) { fields.clear(); bots.mapVersion = map.version; }
-  const key = gr * map.w + gc;
-  let f = fields.get(key);
-  if (f) return f;
-  f = new Float32Array(map.w * map.h).fill(1e9);
-  const queue = [key];
-  f[key] = 0;
-  // Dijkstra-lite: a few passes of a queue are enough on a grid this small.
-  for (let qi = 0; qi < queue.length; qi++) {
-    const k = queue[qi];
-    const c = k % map.w, r = (k - c) / map.w;
-    for (let oz = -1; oz <= 1; oz++) {
-      for (let ox = -1; ox <= 1; ox++) {
-        if (!ox && !oz) continue;
-        const nc = c + ox, nr = r + oz;
-        if (tileSolid(map, nc, nr)) continue;
-        if (ox && oz && (tileSolid(map, c + ox, r) || tileSolid(map, c, r + oz))) continue;
-        const nk = nr * map.w + nc;
-        const cost = f[k] + (ox && oz ? 1.414 : 1);
-        if (cost < f[nk] - 1e-6) { f[nk] = cost; queue.push(nk); }
-      }
-    }
+/** High places with a clear view of a point that can be reached from it (worked out once per map state). */
+function perchesFor(bots, p) {
+  const nav = navFor(bots);
+  const { map } = bots;
+  const brain = bots.brain;
+  bots.perches ??= new Map();
+  const key = `${p.id}:${nav.version}`;
+  if (bots.perches.has(key)) return bots.perches.get(key);
+  const t = map.tile, out = [];
+  const from = goalNode(nav, p.x, p.y ?? 0, p.z);
+  for (let n = 0; n < nav.y.length; n++) {
+    const y = nav.y[n];
+    if (Number.isNaN(y) || y < (p.y ?? 0) + brain.perchAbove || nav.crouch[n]) continue;
+    const k = Math.floor(n / 3), x = (k % map.w + 0.5) * t, z = (Math.floor(k / map.w) + 0.5) * t;
+    if (Math.hypot(x - p.x, z - p.z) > brain.perchRange) continue;
+    if (!lineClear(map, x, y + 1.3, z, p.x, (p.y ?? 0) + 1, p.z)) continue;
+    if (fieldTo(nav, n)[from] >= 1e9) continue;
+    out.push({ x, y, z, perch: true });
   }
-  fields.set(key, f);
-  return f;
+  bots.perches.set(key, out);
+  return out;
 }
 
-function clampI(v, a, b) { return Math.max(a, Math.min(b, v)); }
+/** The navigation links, rebuilt when cover is built or broken (and old routes forgotten). */
+function navFor(bots) {
+  const { map } = bots;
+  if (!bots.nav || bots.nav.version !== map.version) {
+    bots.nav = buildNav(map);
+    bots.fields.clear();
+  }
+  return bots.nav;
+}
+
 
 export function angleDiff(a, b) {
   let d = a - b;

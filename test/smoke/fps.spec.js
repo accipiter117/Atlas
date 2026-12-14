@@ -12,7 +12,7 @@ test('menu shows sides, modes, bots and six classes with portraits', async ({ pa
   await page.goto('fps/?test');
   await expect(page.locator('#title')).toHaveText('Frontier Strike');
   await expect(page.locator('#pick-side button')).toHaveCount(2);
-  await expect(page.locator('#pick-map button')).toHaveCount(3);
+  await expect(page.locator('#pick-map button')).toHaveCount(4);
   await expect(page.locator('#pick-size button')).toHaveCount(3);
   await expect(page.locator('#pick-mode button')).toHaveCount(2);
   await expect(page.locator('#pick-bots button')).toHaveCount(3);
@@ -118,5 +118,41 @@ test('loadouts: pick a weapon, sidearm, gadget and perks, and deploy with them',
   expect(lo.perks[1]).toBe('inspire');
   await expect(page.locator('#gadget')).toContainText('Smoke');
   await expect(page.locator('#ability')).toContainText('Rally');
+  expect(errors).toEqual([]);
+});
+
+test('terrain: the ridge map loads, Space jumps, and breaking cover redraws without errors', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(90000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&autostart&map=ridge&seed=ridge');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  // Space jumps: the feet leave the ground and come back down.
+  const jump = await page.evaluate(() => {
+    const f = window.__fps;
+    f.freeze(true);
+    const me = f.state.soldiers.find((s) => s.id === f.state.playerId);
+    Object.assign(me, { x: 30, y: 0, z: 36, px: 30, py: 0, pz: 36, grounded: true, vy: 0, stance: 'stand' });
+    f.input.stance = 'stand';
+    document.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' }));
+    document.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space' }));
+    let top = 0;
+    for (let i = 0; i < 20; i++) { f.forceStep(1); top = Math.max(top, me.y); }
+    f.forceStep(60);
+    return { top, after: me.y };
+  });
+  expect(jump.top).toBeGreaterThan(0.8);
+  expect(jump.after).toBe(0);
+  // Break every crate and board on the map and redraw.
+  await page.evaluate(() => {
+    const f = window.__fps;
+    const m = f.match().map;
+    for (let k = 0; k < m.kinds.length; k++) if (m.kinds[k] === 'crate') { m.kinds[k] = 'debris'; m.heights[k] = 0.3; }
+    for (let i = 0; i < m.wallN.length; i++) if (m.wallTypes[m.wallN[i]]?.id === 'plank') m.wallN[i] = m.wallIndex.breach;
+    f.world().refresh(m);
+    f.drawNow();
+  });
+  await page.screenshot({ path: 'test-results/fps-ridge.png' });
   expect(errors).toEqual([]);
 });

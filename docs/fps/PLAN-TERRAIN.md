@@ -1,6 +1,6 @@
-# Frontier Strike: vertical terrain plan (not live)
+# Frontier Strike: vertical terrain plan
 
-Status: plan only, Dec 2026. Nothing here is switched on in the game yet.
+Status: live, Dec 2026, on the 2 m tile grid rather than 1 m cells (see docs/DECISIONS.md). Not yet: climbing down ladders, vault animations, the minimap updating when cover breaks.
 
 ## The goal
 

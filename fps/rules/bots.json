@@ -74,6 +74,10 @@
     "movingErrorDeg": 1.5,
     "aimHeight": 0.6,
     "_aimNote": "aimError is the starting error in degrees, settling to aimFloor over aimSettleMs; rangeErrorDeg is added per metre and movingErrorDeg when the target moves. damageMul is the labelled difficulty handicap on bot damage to the human player only.",
-    "suppressedErrorDeg": 2.5
+    "suppressedErrorDeg": 2.5,
+    "perchChance": 0.5,
+    "perchRange": 24,
+    "perchAbove": 2,
+    "_perchNote": "Defenders take the high ground: perchChance of defending bots climb to a roof, upper floor or ledge at least perchAbove metres over the point, within perchRange metres and with a clear view of it."
   }
 }

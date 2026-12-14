@@ -1,0 +1,38 @@
+{
+  "_note": "Height, jumping, ladders and breakable cover. Distances in metres, speeds in metres a second, times in milliseconds.",
+  "move": {
+    "_note": "stepUp: walk straight up anything this high (kerbs, stairs). jumpSpeed 6.2 with gravity 20 lifts the feet about 0.95 m, so with stepUp you can hop onto a crate or barrier. Mantle: while in the air you pull yourself onto a ledge up to mantle above your feet. maxSlope: steepest ground you can walk up (rise over run).",
+    "stepUp": 0.45, "gravity": 20, "jumpSpeed": 6.2, "mantle": 0.9, "maxSlope": 1.2,
+    "ladderSpeed": 2.6, "ladderReach": 0.75,
+    "fall": { "_note": "Drops shorter than safe do no harm; past that, base plus perMetre for every metre more (8 m is fatal).", "safe": 4, "base": 20, "perMetre": 25 },
+    "crouchClear": 1.25, "standClear": 1.9
+  },
+  "deckThick": 0.35,
+  "wallThick": 0.2,
+  "walls": {
+    "_note": "Edge walls on the line between two tiles. h is the height above the ground; open lists the gaps [from, to] above the ground (doors, windows). hp makes a wall breakable; it then becomes 'into' (or vanishes if none).",
+    "wall": { "h": 3.2, "open": [] },
+    "door": { "h": 3.2, "open": [[0, 2.1]] },
+    "window": { "h": 3.2, "open": [[1.0, 2.0]] },
+    "wall2": { "h": 6.4, "open": [] },
+    "window2": { "h": 6.4, "open": [[4.2, 5.2]] },
+    "doorwin2": { "h": 6.4, "open": [[0, 2.1], [4.2, 5.2]] },
+    "winwin2": { "h": 6.4, "open": [[1.0, 2.0], [4.2, 5.2]] },
+    "rail": { "h": 1.0, "open": [] },
+    "fence": { "h": 2.0, "open": [], "hp": 220, "into": "brokenFence" },
+    "brokenFence": { "h": 0.4, "open": [] },
+    "plank": { "h": 3.2, "open": [], "hp": 300, "into": "breach" },
+    "breach": { "h": 3.2, "open": [[0.7, 2.3]] }
+  },
+  "destructible": {
+    "_note": "Cover that heavy fire and explosions break. hp: what it soaks; bulletMul: how much a bullet's damage counts (sandbags shrug off rifle fire); into: the tile left behind.",
+    "crate": { "hp": 180, "bulletMul": 1, "into": "debris" },
+    "barrier": { "hp": 420, "bulletMul": 0.5, "into": "debris" },
+    "sandbag": { "hp": 700, "bulletMul": 0.2, "into": "debris" },
+    "solar": { "hp": 120, "bulletMul": 1, "into": "debris" },
+    "pipe": { "hp": 500, "bulletMul": 0.3, "into": "debris" }
+  },
+  "debris": { "h": 0.3, "kind": "debris" },
+  "explosionMul": 4,
+  "wallBulletMul": 0.6
+}

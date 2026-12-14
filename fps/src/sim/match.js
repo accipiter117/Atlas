@@ -3,20 +3,19 @@
 // look the same). No screen, clock or loose dice here, so a match replays
 // exactly from its seed and command log, in the browser or in Node.
 
-import { buildMap, circleBlocked, raycast, lineClear, heightAt } from './map.js';
+import { buildMap, circleBlocked, blocked, floorUnder, raycast, lineClear, columnTop, surfaceAt, wallBetween, ladderAt, groundAt, setTile, damageTile, damageWall, breakablesNear } from './map.js';
 import { makeRng, next, range, pick } from './rng.js';
 
 const DEG = Math.PI / 180;
 
 /**
- * rules: { game, classes, modes, factions, maps, mapOrder, loadouts } as loaded from fps/rules.
+ * rules: { game, classes, modes, factions, maps, mapOrder, loadouts, terrain } as loaded from fps/rules.
  * setup: { seed, mode, map, playerTeam (0, 1 or -1 to watch), playerClass, playerLoadout, playerName, teamSize, botDamageMul }
  */
 export function createMatch(rules, setup) {
   const g = rules.game;
   const mapId = rules.maps[setup.map] ? setup.map : rules.mapOrder[0];
-  const map = buildMap(rules.maps[mapId]);
-  map.version = 0;
+  const map = buildMap(rules.maps[mapId], rules.terrain);
   const mode = rules.modes.modes[setup.mode];
   if (!mode) throw new Error(`unknown mode ${setup.mode}`);
   const rng = makeRng(setup.seed);
@@ -26,7 +25,7 @@ export function createMatch(rules, setup) {
     dt: 1000 / g.tickRate,
     teams: rules.factions.order.map((side) => ({ side, tickets: mode.tickets ?? 0, kills: 0 })),
     soldiers: [],
-    points: mode.points ? map.points.map((p) => ({ id: p.id, x: p.x, z: p.z, r: p.r, owner: -1, progress: 0, contested: false })) : [],
+    points: mode.points ? map.points.map((p) => ({ id: p.id, x: p.x, y: p.y, z: p.z, r: p.r, owner: -1, progress: 0, contested: false })) : [],
     grenades: [], smokes: [], mines: [], crates: [], beacons: [], builds: [],
     events: [],
     bleedMs: 0,
@@ -54,7 +53,7 @@ export function createMatch(rules, setup) {
 function newSoldier(state, team, classId, name, isBot) {
   const s = {
     id: state.nextId++, team, name, isBot, classId, unit: null, loadout: null, mods: {},
-    alive: false, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, hp: 0, x: 0, z: 0, px: 0, pz: 0, yaw: 0, pitch: 0,
+    alive: false, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, hp: 0, x: 0, y: 0, z: 0, px: 0, py: 0, pz: 0, vy: 0, grounded: true, peakY: 0, climbing: false, yaw: 0, pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false,
     mag: 0, reserve: 0, reloadMs: 0, fireMs: 0, bloom: 0, trigger: false, burstLeft: 0,
     slot: 0, stash: { mag: 0, reserve: 0 }, switchMs: 0, cover: 0, peek: false,
@@ -118,15 +117,15 @@ export function weaponIdOf(rules, s) {
   return s.slot === 1 ? (s.loadout?.sidearm ?? cls.secondary) : (s.loadout?.weapon ?? cls.weapon);
 }
 
-/** Eye height: the stance's, or just over the cover when peeking over it. */
+/** Eye height above sea level: feet plus the stance's eye, or just over the cover when peeking over it. */
 export function eyeOf(rules, s) {
   const so = rules.game.soldier;
-  if (s.downed) return so.stances.prone.eye;
-  if (s.cover > 0 && s.peek) return s.cover + so.peek.eyeAbove;
-  return so.stances[s.stance].eye;
+  if (s.downed) return s.y + so.stances.prone.eye;
+  if (s.cover > 0 && s.peek) return s.y + s.cover + so.peek.eyeAbove;
+  return s.y + so.stances[s.stance].eye;
 }
 
-/** How tall a target the soldier is: behind cover only the top of the head shows, more when peeking. */
+/** How tall a target the soldier is above their feet: behind cover only the top of the head shows, more when peeking. */
 export function heightOf(rules, s) {
   const so = rules.game.soldier;
   if (s.downed) return so.stances.prone.height;
@@ -142,8 +141,15 @@ function coverAhead(rules, map, s) {
   const pk = rules.game.soldier.peek;
   let best = 0;
   for (const d of pk.look) {
-    const h = heightAt(map, s.x - Math.sin(s.yaw) * d, s.z - Math.cos(s.yaw) * d);
+    const x = s.x - Math.sin(s.yaw) * d, z = s.z - Math.cos(s.yaw) * d;
+    const h = columnTop(map, x, z) - s.y;
     if (h >= pk.minCover && h <= pk.maxCover) best = Math.max(best, h);
+    // A window sill or a railing counts too: the solid part below its first gap.
+    const wall = wallBetween(map, s.x, s.z, x, z);
+    if (wall) {
+      const top = (wall.type.open.length ? wall.type.open[0][0] : wall.type.h) + wall.base - s.y;
+      if (top >= pk.minCover && top <= pk.maxCover) best = Math.max(best, top);
+    }
   }
   return best;
 }
@@ -160,7 +166,7 @@ export function spawnOptions(state, rules, team) {
 function spawn(state, rules, map, s, where) {
   const g = rules.game;
   const rng = state.rng;
-  let x, z;
+  let x, z, y = 0;
   const point = state.points.find((p) => p.id === where && p.owner === s.team && !p.contested);
   const beacon = where.startsWith?.('rally:') ? state.beacons.find((b) => `rally:${b.id}` === where && b.team === s.team) : null;
   for (let tries = 0; tries < 30; tries++) {
@@ -171,10 +177,14 @@ function spawn(state, rules, map, s, where) {
     } else if (beacon) {
       const a = next(rng) * Math.PI * 2;
       x = beacon.x + Math.cos(a) * 1.2; z = beacon.z + Math.sin(a) * 1.2;
+      y = surfaceAt(map, x, z, beacon.y + 0.5).floor;
+      if (Math.abs(y - beacon.y) > 0.6 || circleBlocked(map, x, z, g.soldier.radius, y)) { x = beacon.x; z = beacon.z; y = beacon.y; }
+      break;
     } else {
       const base = pick(rng, map.spawns[s.team]);
       x = base.x + range(rng, -0.6, 0.6); z = base.z + range(rng, -0.6, 0.6);
     }
+    y = columnTop(map, x, z);
     if (!circleBlocked(map, x, z, g.soldier.radius)) break;
   }
   const variants = rules.factions.sides[state.teams[s.team].side].classes[s.classId];
@@ -189,7 +199,7 @@ function spawn(state, rules, map, s, where) {
   const gd = rules.loadouts.gadgets[s.loadout.gadget];
   Object.assign(s, {
     slot: 0, stash: { mag: sw.mag, reserve: sw.reserve + sw.mag * extra }, switchMs: 0, cover: 0, peek: false,
-    alive: true, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, hp: g.soldier.health, x, z, px: x, pz: z,
+    alive: true, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, hp: g.soldier.health, x, y, z, px: x, py: y, pz: z, vy: 0, grounded: true, peakY: y, climbing: false,
     yaw: Math.atan2(-(map.width / 2 - x), -(map.depth / 2 - z)), pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false,
     mag: w.mag, reserve: w.reserve + w.mag * extra, reloadMs: 0, fireMs: 0, bloom: 0, trigger: false, burstLeft: 0,
@@ -208,7 +218,7 @@ export function step(state, rules, map, cmds) {
   state.tick++;
   state.timeMs += dt;
   for (const s of state.soldiers) {
-    s.px = s.x; s.pz = s.z;
+    s.px = s.x; s.py = s.y; s.pz = s.z;
     const cmd = cmds.get(s.id) ?? {};
     if (!s.alive) { stepDead(state, rules, map, s, cmd, dt); continue; }
     if (s.downed) { stepDowned(state, rules, s, cmd, dt); continue; }
@@ -279,7 +289,9 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   // Stance.
   s.stanceMs = Math.max(0, s.stanceMs - dt);
   const want = so.stances[cmd.stance] ? cmd.stance : s.stance;
-  if (want !== s.stance && s.stanceMs <= 0) { s.stance = want; s.stanceMs = so.stanceChangeMs; }
+  // Standing up needs head room (under a stair, a deck or in a tunnel you stay low).
+  const fits = so.stances[want].height <= so.stances[s.stance].height || !blocked(map, s.x, s.z, so.radius, s.y, so.stances[want].height, 0.02);
+  if (want !== s.stance && s.stanceMs <= 0 && fits) { s.stance = want; s.stanceMs = so.stanceChangeMs; }
   const st = so.stances[s.stance];
 
   // Peek: crouched behind low cover you are hidden; aiming or firing raises you over it.
@@ -306,18 +318,22 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   if (s.ads) speed *= so.adsSpeedMul;
   if (state.timeMs < s.boostUntil) speed *= mod(s, 'boostMul', 1);
   s.moving = 0;
+  const tm = rules.terrain.move;
+  const stature = st.height;
+  let mvx = 0, mvz = 0;
   if (len > 0.01) {
     const fx = -Math.sin(s.yaw), fz = -Math.cos(s.yaw);
     const rx = Math.cos(s.yaw), rz = -Math.sin(s.yaw);
     const k = speed * dt / 1000 / Math.max(1, len);
-    const vx = (fx * mz + rx * mx) * k, vz = (fz * mz + rz * mx) * k;
-    const steps = Math.ceil(Math.hypot(vx, vz) / 0.08) || 1;
+    mvx = (fx * mz + rx * mx) * k; mvz = (fz * mz + rz * mx) * k;
+    const steps = Math.ceil(Math.hypot(mvx, mvz) / 0.08) || 1;
     for (let i = 0; i < steps; i++) {
-      if (!circleBlocked(map, s.x + vx / steps, s.z, so.radius)) s.x += vx / steps;
-      if (!circleBlocked(map, s.x, s.z + vz / steps, so.radius)) s.z += vz / steps;
+      tryMove(map, tm, s, so.radius, stature, mvx / steps, 0);
+      tryMove(map, tm, s, so.radius, stature, 0, mvz / steps);
     }
     s.moving = Math.hypot(s.x - s.px, s.z - s.pz) / (dt / 1000);
   }
+  stepVertical(state, rules, map, s, cmd, dt, mvx, mvz);
 
   // Reload (faster near an Officer, faster with perks).
   if (s.reloadMs > 0) {
@@ -369,6 +385,84 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   }
 }
 
+/**
+ * One small sideways step, if nothing is in the way. Low things are stepped
+ * onto; in the air you can pull yourself onto a ledge (mantle).
+ */
+function tryMove(map, tm, s, rad, stature, ddx, ddz) {
+  if (!ddx && !ddz) return;
+  const nx = s.x + ddx, nz = s.z + ddz;
+  const step = s.grounded || s.climbing ? tm.stepUp : Math.max(tm.stepUp, s.vy > -2 ? tm.mantle : 0);
+  if (blocked(map, nx, nz, rad, s.y, stature, step)) return;
+  // Walking up a slope or step lifts the head too: make sure it fits at the new height.
+  if (s.grounded) {
+    const f = floorUnder(map, nx, nz, rad, s.y + step);
+    if (f > s.y + 0.01 && blocked(map, nx, nz, rad, f, stature, 0.02)) return;
+  }
+  // Too steep to walk up: the ground rises faster than maxSlope.
+  if (s.grounded) {
+    const rise = groundAt(map, nx, nz) - groundAt(map, s.x, s.z);
+    const onGround = Math.abs(groundAt(map, s.x, s.z) - s.y) < 0.05;
+    if (onGround && rise > tm.maxSlope * Math.hypot(ddx, ddz) + 1e-4 && rise > 0.01) return;
+  }
+  s.x = nx; s.z = nz;
+}
+
+/** Gravity, jumping, ladders, landing and fall damage; and low ceilings force a crouch. */
+function stepVertical(state, rules, map, s, cmd, dt, mvx, mvz) {
+  const tm = rules.terrain.move;
+  const so = rules.game.soldier;
+  const sec = dt / 1000;
+  const grab = !s.grounded && s.vy > -2;
+  const ceil = surfaceAt(map, s.x, s.z, s.y + tm.stepUp).ceil;
+  const floor = floorUnder(map, s.x, s.z, so.radius, s.y + tm.stepUp);
+  // Headroom: tunnels and low decks make you crouch (or crawl).
+  const room = ceil - s.y;
+  if (room < tm.standClear && s.stance === 'stand') s.stance = 'crouch';
+  if (room < tm.crouchClear && s.stance !== 'prone') s.stance = 'prone';
+  // Ladders: push towards the wall to climb.
+  const lad = ladderAt(map, s.x, s.z);
+  const toward = lad ? mvx * lad.dx + mvz * lad.dz : 0;
+  s.climbing = !!lad && toward > 1e-4 && s.y < lad.top + 0.05;
+  if (s.climbing) {
+    s.vy = 0; s.grounded = false;
+    s.y = Math.min(lad.top + 0.02, s.y + tm.ladderSpeed * sec);
+    s.peakY = s.y;
+    // At the top, step forward over the edge.
+    if (s.y >= lad.top - 0.05 && !blocked(map, s.x + lad.dx * 0.12, s.z + lad.dz * 0.12, so.radius, s.y, so.stances.stand.height, tm.stepUp)) {
+      s.x += lad.dx * 0.12; s.z += lad.dz * 0.12;
+    }
+    return;
+  }
+  if (s.grounded) {
+    if (cmd.jump && s.stance === 'stand' && room > so.stances.stand.height + 0.3) {
+      s.vy = tm.jumpSpeed; s.grounded = false; s.peakY = s.y;
+      state.events.push({ type: 'jump', id: s.id });
+    } else if (floor >= s.y - tm.stepUp && floor <= s.y + tm.stepUp) {
+      s.y = floor; s.vy = 0; return;
+    } else if (floor < s.y) {
+      s.grounded = false; s.vy = 0; s.peakY = s.y;
+    } else {
+      s.y = floor; return;
+    }
+  }
+  s.vy -= tm.gravity * sec;
+  s.y += s.vy * sec;
+  if (s.vy > 0 && s.y + so.stances[s.stance].height > ceil) { s.y = ceil - so.stances[s.stance].height; s.vy = 0; }
+  s.peakY = Math.max(s.peakY, s.y);
+  // Mantle: a ledge reached while rising or near the top of a jump pulls you up onto it.
+  const land = floorUnder(map, s.x, s.z, so.radius, s.y + (grab ? tm.mantle : tm.stepUp));
+  if (s.y <= land) {
+    const drop = s.peakY - land;
+    s.y = land; s.vy = 0; s.grounded = true;
+    state.events.push({ type: 'land', id: s.id, drop });
+    if (drop >= tm.fall.safe) {
+      const harm = tm.fall.base + (drop - tm.fall.safe) * tm.fall.perMetre;
+      damage(state, rules, s, null, harm, false, null);
+    }
+  }
+}
+
 function reviveTarget(state, rules, s) {
   let best = null, bd = rules.loadouts.downed.reviveRange;
   for (const o of state.soldiers) {
@@ -407,12 +501,13 @@ function fire(state, rules, map, s, w, cls) {
     const pitch = s.pitch + Math.sin(a) * r;
     const cp = Math.cos(pitch);
     const dx = -Math.sin(yaw) * cp, dy = Math.sin(pitch), dz = -Math.cos(yaw) * cp;
-    const wall = raycast(map, ox, oy, oz, dx, dy, dz, w.range);
+    const hitInfo = {};
+    const wall = raycast(map, ox, oy, oz, dx, dy, dz, w.range, hitInfo);
     let best = wall, target = null, head = false;
     for (const o of state.soldiers) {
       if (!o.alive || o.team === s.team) continue;
       const oh = heightOf(rules, o);
-      const hit = rayCylinder(ox, oy, oz, dx, dy, dz, o.x, o.z, 0.42, oh);
+      const hit = rayCylinder(ox, oy - o.y, oz, dx, dy, dz, o.x, o.z, 0.42, oh);
       if (hit && hit.t < best) { best = hit.t; target = o; head = o.stance !== 'prone' && !o.downed && hit.y >= oh - so.headZone; }
     }
     const ex = ox + dx * best, ey = oy + dy * best, ez = oz + dz * best;
@@ -424,6 +519,8 @@ function fire(state, rules, map, s, w, cls) {
         if (passDistance(ox, oy, oz, dx, dy, dz, best, o.x, eyeOf(rules, o), o.z) < 1.5) o.suppressedUntil = state.timeMs + s.mods.suppressMs;
       }
     }
+    // Bullets chew through breakable cover (crates fast, sandbags slowly).
+    if (!target && best >= wall - 1e-6 && wall < w.range) hitCover(state, rules, map, hitInfo, w.damage, ex, ey, ez);
     if (target) {
       const fall = best <= w.falloffStart ? 1 : 1 - (1 - w.falloffMin) * Math.min(1, (best - w.falloffStart) / Math.max(1, w.range - w.falloffStart));
       damage(state, rules, target, s, w.damage * fall * (head ? so.headMul : 1), head, { x: ex, y: ey, z: ez, dx, dy, dz });
@@ -431,7 +528,18 @@ function fire(state, rules, map, s, w, cls) {
   }
 }
 
-/** Ray against an upright cylinder standing on the ground. Returns { t, y } or null. */
+/** Damage whatever cover a ray hit, and announce it if it breaks. */
+function hitCover(state, rules, map, info, amount, x, y, z) {
+  const tr = rules.terrain;
+  if (info.kind === 'block' && info.k >= 0 && map.hp[info.k] > 0) {
+    const kind = map.kinds[info.k];
+    if (damageTile(map, info.k, amount * (tr.destructible[kind]?.bulletMul ?? 1))) state.events.push({ type: 'break', tile: info.k, kind, x, y, z });
+  } else if (info.kind === 'wall' && info.edge >= 0) {
+    if (damageWall(map, info.vertical, info.edge, amount * tr.wallBulletMul)) state.events.push({ type: 'break', edge: info.edge, vertical: info.vertical, x, y, z });
+  }
+}
+
+/** Ray against an upright cylinder standing on the ground (y measured from its feet). Returns { t, y } or null. */
 export function rayCylinder(ox, oy, oz, dx, dy, dz, cx, cz, rad, height) {
   const fx = ox - cx, fz = oz - cz;
   const a = dx * dx + dz * dz;
@@ -524,7 +632,7 @@ function useAbility(state, rules, map, s, abId, ab) {
     const max = ab.beacons + mod(s, 'beaconBonus', 0);
     const mine = state.beacons.filter((b) => b.owner === s.id);
     if (mine.length >= max) state.beacons = state.beacons.filter((b) => b !== mine[0]);
-    state.beacons.push({ id: state.nextId++, owner: s.id, team: s.team, x: s.x, z: s.z, threatMs: 0 });
+    state.beacons.push({ id: state.nextId++, owner: s.id, team: s.team, x: s.x, y: s.y, z: s.z, threatMs: 0 });
     state.events.push({ type: 'rally', id: s.id, x: s.x, z: s.z });
     return true;
   }
@@ -558,19 +666,21 @@ function useGadget(state, rules, map, s, gid, gd) {
   }
   if (gid === 'mine') {
     const [x, z] = ahead(0.8);
-    if (circleBlocked(map, x, z, 0.2)) return false;
+    const y = surfaceAt(map, x, z, s.y + 0.5).floor;
+    if (Math.abs(y - s.y) > 0.6 || circleBlocked(map, x, z, 0.2, y)) return false;
     const mine = state.mines.filter((m) => m.owner === s.id);
     if (mine.length >= gd.maxActive) state.mines = state.mines.filter((m) => m !== mine[0]);
-    state.mines.push({ id: state.nextId++, owner: s.id, team: s.team, x, z, armMs: gd.armMs, fuseMs: -1 });
-    state.events.push({ type: 'place', what: 'mine', id: s.id, x, z });
+    state.mines.push({ id: state.nextId++, owner: s.id, team: s.team, x, y, z, armMs: gd.armMs, fuseMs: -1 });
+    state.events.push({ type: 'place', what: 'mine', id: s.id, x, y, z });
     return true;
   }
   if (gid === 'ammoCrate') {
     const [x, z] = ahead(0.8);
-    if (circleBlocked(map, x, z, 0.3)) return false;
+    const y = surfaceAt(map, x, z, s.y + 0.5).floor;
+    if (Math.abs(y - s.y) > 0.6 || circleBlocked(map, x, z, 0.3, y)) return false;
     state.crates = state.crates.filter((c) => c.owner !== s.id);
-    state.crates.push({ id: state.nextId++, owner: s.id, team: s.team, x, z, leftMs: gd.lastMs, nextMs: 0 });
-    state.events.push({ type: 'place', what: 'crate', id: s.id, x, z });
+    state.crates.push({ id: state.nextId++, owner: s.id, team: s.team, x, y, z, leftMs: gd.lastMs, nextMs: 0 });
+    state.events.push({ type: 'place', what: 'crate', id: s.id, x, y, z });
     return true;
   }
   if (gid === 'sandbags') {
@@ -579,13 +689,13 @@ function useGadget(state, rules, map, s, gid, gd) {
     const c = Math.floor(x / map.tile), r = Math.floor(z / map.tile);
     if (c < 0 || r < 0 || c >= map.w || r >= map.h) return false;
     const k = r * map.w + c;
-    if (map.heights[k] > 0 || map.kinds[k] === 'spawn') return false;
+    if (map.heights[k] > 0 || map.kinds[k] === 'spawn' || map.deckN[k] || Math.abs(map.base[k] - s.y) > 0.6) return false;
     const x0 = c * map.tile, z0 = r * map.tile, pad = rules.game.soldier.radius;
     if (state.soldiers.some((o) => o.alive && o.x > x0 - pad && o.x < x0 + map.tile + pad && o.z > z0 - pad && o.z < z0 + map.tile + pad)) return false;
     const mine = state.builds.filter((b) => b.owner === s.id);
     if (mine.length >= gd.maxActive) unbuild(state, map, mine[0]);
     const b = { id: state.nextId++, owner: s.id, c, r, kind: map.kinds[k], yaw: s.yaw };
-    map.heights[k] = gd.height; map.kinds[k] = 'sandbag'; map.version++;
+    setTile(map, k, gd.height, 'sandbag');
     state.builds.push(b);
     state.events.push({ type: 'build', id: b.id, c, r, on: true, yaw: s.yaw });
     return true;
@@ -615,7 +725,8 @@ function useGadget(state, rules, map, s, gid, gd) {
 
 function unbuild(state, map, b) {
   const k = b.r * map.w + b.c;
-  map.heights[k] = 0; map.kinds[k] = b.kind; map.version++;
+  // Sandbags already shot to pieces leave their debris.
+  if (map.kinds[k] === 'sandbag') setTile(map, k, 0, b.kind);
   state.builds = state.builds.filter((x) => x !== b);
   state.events.push({ type: 'build', id: b.id, c: b.c, r: b.r, on: false });
 }
@@ -626,10 +737,19 @@ function explode(state, rules, map, x, y, z, radius, dmg, team, ownerId) {
   state.events.push({ type: 'explode', x, y, z, r: radius });
   for (const s of state.soldiers) {
     if (!s.alive || s.team === team) continue;
-    const d = Math.hypot(s.x - x, s.z - z);
+    const d = Math.hypot(s.x - x, s.z - z, (s.y + 0.5 - y) * 0.7);
     if (d > radius) continue;
-    if (!lineClear(map, x, y + 0.3, z, s.x, 0.8, s.z)) continue;
+    if (!lineClear(map, x, y + 0.3, z, s.x, s.y + 0.8, s.z)) continue;
     damage(state, rules, s, owner, dmg * (1 - d / radius), false);
+  }
+  // Blasts break cover nearby.
+  const tr = rules.terrain;
+  for (const b of breakablesNear(map, x, z, radius)) {
+    const amount = dmg * tr.explosionMul * (1 - b.d / radius);
+    if (b.tile !== undefined) {
+      const kind = map.kinds[b.tile];
+      if (damageTile(map, b.tile, amount)) state.events.push({ type: 'break', tile: b.tile, kind, x, y, z });
+    } else if (damageWall(map, b.vertical, b.edge, amount)) state.events.push({ type: 'break', edge: b.edge, vertical: b.vertical, x, y, z });
   }
   const before = state.beacons.length;
   state.beacons = state.beacons.filter((b) => b.team === team || Math.hypot(b.x - x, b.z - z) > 3);
@@ -644,12 +764,24 @@ function stepGrenades(state, rules, map, dt) {
   for (const n of state.grenades) {
     n.vy -= gr.gravity * sec;
     let bounced = false;
-    const nx = n.x + n.vx * sec, nz = n.z + n.vz * sec;
-    if (heightAt(map, nx, n.z) > n.y) { n.vx = -n.vx * gr.bounce; bounced = true; } else n.x = nx;
-    if (heightAt(map, n.x, nz) > n.y) { n.vz = -n.vz * gr.bounce; bounced = true; } else n.z = nz;
-    n.y += n.vy * sec;
-    const floor = Math.max(0.06, heightAt(map, n.x, n.z) < 50 ? Math.min(heightAt(map, n.x, n.z), n.y + 0.2) : 0.06);
-    if (n.y < floor) { n.y = floor; n.vy = -n.vy * gr.bounce; n.vx *= 0.6; n.vz *= 0.6; bounced = true; }
+    // Fly along this tick's path; bounce off whatever it meets (walls, roofs, the ground).
+    const mx = n.vx * sec, my = n.vy * sec, mz = n.vz * sec;
+    const len = Math.hypot(mx, my, mz);
+    if (len > 1e-6) {
+      const info = {};
+      const t = raycast(map, n.x, n.y, n.z, mx / len, my / len, mz / len, len, info);
+      if (t < len) {
+        const back = Math.max(0, t - 0.05);
+        n.x += mx / len * back; n.y += my / len * back; n.z += mz / len * back;
+        if (info.nx) n.vx = -n.vx * gr.bounce;
+        if (info.nz) n.vz = -n.vz * gr.bounce;
+        if (info.ny) { n.vy = -n.vy * gr.bounce; n.vx *= 0.6; n.vz *= 0.6; }
+        if (!info.nx && !info.ny && !info.nz) { n.vx *= -gr.bounce; n.vz *= -gr.bounce; }
+        bounced = true;
+      } else { n.x += mx; n.y += my; n.z += mz; }
+    }
+    const fl = surfaceAt(map, n.x, n.z, n.y + 0.05).floor;
+    if (n.y < fl + 0.06 && fl < 50) { n.y = fl + 0.06; if (n.vy < 0) n.vy = -n.vy * gr.bounce; n.vx *= 0.9; n.vz *= 0.9; }
     n.fuseMs -= dt;
     if (n.kind === 'impact' && bounced) n.fuseMs = 0;
     if (n.fuseMs > 0) { keep.push(n); continue; }
@@ -675,13 +807,13 @@ function stepPlaced(state, rules, map, dt) {
   const keepMines = [];
   for (const m of state.mines) {
     m.armMs -= dt;
-    if (m.armMs <= 0 && m.fuseMs < 0 && state.soldiers.some((s) => active(s) && s.team !== m.team && Math.hypot(s.x - m.x, s.z - m.z) <= gd.mine.trigger)) {
+    if (m.armMs <= 0 && m.fuseMs < 0 && state.soldiers.some((s) => active(s) && s.team !== m.team && Math.hypot(s.x - m.x, s.z - m.z) <= gd.mine.trigger && Math.abs(s.y - m.y) < 1.2)) {
       m.fuseMs = gd.mine.delayMs;
       state.events.push({ type: 'mineClick', x: m.x, z: m.z });
     }
     if (m.fuseMs >= 0) {
       m.fuseMs -= dt;
-      if (m.fuseMs <= 0) { explode(state, rules, map, m.x, 0.15, m.z, gd.mine.radius, gd.mine.damage, m.team, m.owner); continue; }
+      if (m.fuseMs <= 0) { explode(state, rules, map, m.x, m.y + 0.15, m.z, gd.mine.radius, gd.mine.damage, m.team, m.owner); continue; }
     }
     keepMines.push(m);
   }
@@ -690,7 +822,7 @@ function stepPlaced(state, rules, map, dt) {
     c.leftMs -= dt; c.nextMs -= dt;
     if (c.nextMs <= 0) {
       c.nextMs = gd.ammoCrate.everyMs;
-      for (const o of state.soldiers) if (active(o) && o.team === c.team && Math.hypot(o.x - c.x, o.z - c.z) <= gd.ammoCrate.radius) resupply(rules, o, 1);
+      for (const o of state.soldiers) if (active(o) && o.team === c.team && Math.hypot(o.x - c.x, o.z - c.z) <= gd.ammoCrate.radius && Math.abs(o.y - c.y) < 1.5) resupply(rules, o, 1);
     }
   }
   state.crates = state.crates.filter((c) => c.leftMs > 0);
@@ -698,7 +830,7 @@ function stepPlaced(state, rules, map, dt) {
   if (ab) {
     const before = state.beacons.length;
     state.beacons = state.beacons.filter((b) => {
-      const threat = state.soldiers.some((s) => active(s) && s.team !== b.team && Math.hypot(s.x - b.x, s.z - b.z) <= ab.destroyRadius);
+      const threat = state.soldiers.some((s) => active(s) && s.team !== b.team && Math.hypot(s.x - b.x, s.z - b.z) <= ab.destroyRadius && Math.abs(s.y - b.y) < 1.2);
       b.threatMs = threat ? b.threatMs + dt : 0;
       return b.threatMs < ab.destroyMs;
     });
@@ -785,11 +917,11 @@ export function view(state, rules, map, id, sightRange, hearRange) {
     const spotted = o.spottedUntil[me.team] > state.timeMs;
     if (d > sightRange && !spotted) continue;
     const oh = heightOf(rules, o);
-    const clear = (h) => lineClear(map, me.x, eye, me.z, o.x, h, o.z) && !smokeBlocks(state, me.x, eye, me.z, o.x, h, o.z);
+    const clear = (h) => lineClear(map, me.x, eye, me.z, o.x, o.y + h, o.z) && !smokeBlocks(state, me.x, eye, me.z, o.x, o.y + h, o.z);
     const seen = d <= sightRange && (clear(oh * 0.75) || clear(oh * 0.95));
     const hear = hearRange * mod(o, 'hearMul', 1);
     const heard = d <= hear || (state.timeMs - o.loudShotMs < 400 && d <= hearRange * 3);
-    if (seen || heard || spotted) enemies.push({ id: o.id, x: o.x, z: o.z, stance: o.stance, height: oh, dist: d, seen });
+    if (seen || heard || spotted) enemies.push({ id: o.id, x: o.x, y: o.y, z: o.z, stance: o.stance, height: oh, dist: d, seen });
   }
   return {
     me, enemies,

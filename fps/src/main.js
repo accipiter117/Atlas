@@ -4,7 +4,7 @@
 
 import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout } from './sim/match.js';
 import { seedFrom } from './sim/rng.js';
-import { buildMap, raycast, heightAt } from './sim/map.js';
+import { buildMap, raycast, heightAt, groundAt } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
 import { buildWorld, buildPoints } from './render/world.js';
 import { SoldierView, loadSheet } from './render/soldiers.js';
@@ -28,12 +28,13 @@ async function json(path) {
 }
 
 async function loadRules() {
-  const [game, classes, modes, bots, factions, mapIndex, text, loadouts] = await Promise.all([
+  const [game, classes, modes, bots, factions, mapIndex, text, loadouts, terrain] = await Promise.all([
     json('rules/game.json'), json('rules/classes.json'), json('rules/modes.json'), json('rules/bots.json'),
     json('rules/factions.json'), json('rules/maps/index.json'), json('rules/text/en-GB.json'), json('rules/loadouts.json'),
+    json('rules/terrain.json'),
   ]);
   const maps = Object.fromEntries(await Promise.all(mapIndex.order.map(async (id) => [id, await json(`rules/maps/${id}.json`)])));
-  return { game, classes, modes, bots, factions, maps, mapOrder: mapIndex.order, text, loadouts };
+  return { game, classes, modes, bots, factions, maps, mapOrder: mapIndex.order, text, loadouts, terrain };
 }
 
 const rules = await loadRules();
@@ -78,7 +79,7 @@ let world = null, worldMapId = null;
 function showMap(id) {
   if (id === worldMapId) return;
   world?.dispose();
-  world = buildWorld(scene, buildMap(rules.maps[id]), colours, rules.maps[id].theme);
+  world = buildWorld(scene, buildMap(rules.maps[id], rules.terrain), colours, rules.maps[id].theme);
   viewModel.setLight(rules.maps[id].theme);
   worldMapId = id;
 }
@@ -245,6 +246,7 @@ async function startMatch() {
   hud = new Hud(t, rules, map, colours);
   const bots = createBots(state, rules, map, settings.bots);
   placed.reset();
+  world.refresh(map);
   for (const pv of pointViews) scene.remove(pv.group);
   pointViews = buildPoints(scene, state.points, '#bdb7ab');
   match = { state, map, bots, playerId: state.playerId };
@@ -261,7 +263,7 @@ async function startMatch() {
   deathClass = settings.classId; deathSpawn = 'base';
   acc = 0; last = performance.now();
   input.lock();
-  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => draw(16, performance.now()), hud: () => hud, match: () => match, fx: () => fx, freeze: (on) => { frozen = on; } };
+  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => draw(16, performance.now()), hud: () => hud, match: () => match, fx: () => fx, world: () => world, freeze: (on) => { frozen = on; } };
 }
 $('deploy').addEventListener('click', startMatch);
 
@@ -311,11 +313,13 @@ function bloodStains(target, e) {
   const { at } = e;
   const map = match.map;
   const size = Math.min(1.3, 0.45 + e.amount / 60);
-  fx.blood(target.x + at.dx * 0.5, 0.01, target.z + at.dz * 0.5, 0, 1, 0, size);
+  const gx = target.x + at.dx * 0.5, gz = target.z + at.dz * 0.5;
+  fx.blood(gx, target.y + 0.01, gz, 0, 1, 0, size);
   const t = raycast(map, at.x, at.y, at.z, at.dx, at.dy, at.dz, 2.6);
   if (t >= 2.6) return;
   const px = at.x + at.dx * t, py = at.y + at.dy * t, pz = at.z + at.dz * t;
-  if (py < 0.08) { fx.blood(px, 0.01, pz, 0, 1, 0, size * 0.8); return; }
+  const g = groundAt(map, px, pz);
+  if (py < g + 0.08) { fx.blood(px, g + 0.01, pz, 0, 1, 0, size * 0.8); return; }
   // Which face of the tile was struck: its top, or the side nearest the hit.
   const T = map.tile, ix = px + at.dx * 0.02, iz = pz + at.dz * 0.02;
   const c = Math.floor(ix / T), r = Math.floor(iz / T);
@@ -331,6 +335,7 @@ function bloodStains(target, e) {
 }
 
 function handleEvents(state, me) {
+  let coverChanged = false;
   for (const e of state.events) {
     const s = e.id !== undefined ? state.soldiers.find((x) => x.id === e.id) : null;
     const dist = s ? Math.hypot(s.x - me.x, s.z - me.z) : 0;
@@ -369,7 +374,7 @@ function handleEvents(state, me) {
         sound.hurt(e.amount);
         if (!reduceMotion) { punch.pitch += 0.02 + e.amount * 0.0015; punch.yaw += (jolt() - 0.5) * 0.04; punch.shake = 1; }
       }
-      if (s) fx.puff(s.x, heightOf(rules, s) * 0.85, s.z, '#ffcf7a', 2, 0.5);
+      if (s) fx.puff(s.x, s.y + heightOf(rules, s) * 0.85, s.z, '#ffcf7a', 2, 0.5);
       if (s && e.at) bloodStains(s, e);
     }
     if (e.type === 'kill' || e.type === 'down') {
@@ -387,7 +392,9 @@ function handleEvents(state, me) {
     }
     if (e.type === 'smoke') fx.smoke(e.x, e.z, e.r);
     if (e.type === 'place' || e.type === 'rally') sound.click();
-    if (e.type === 'build') placed.build(e, match.map);
+    if (e.type === 'build' || e.type === 'break') coverChanged = true;
+    if (e.type === 'break') { fx.puff(e.x, e.y, e.z, '#b9a58a', 10, 1.4); sound.boom(Math.hypot(e.x - me.x, e.z - me.z) + 25); }
+    if (e.type === 'land' && e.id === me.id && e.drop > 1.2) punch.pitch -= Math.min(0.08, e.drop * 0.012);
     if (e.type === 'ping' && s && s.team === me.team) { fx.ring(e.x, e.z, 8, '#4fd0ff'); sound.tone?.('sine', 1400, 900, 0, 0.25, 0.25); }
     if (e.type === 'mineClick') sound.tone?.('square', 2200, 2200, 0, 0.06, 0.2);
     if (e.type === 'capture') hud.addFeed(t('feed.captured', { side: `<span class="t${e.team}">${escapeHtml(t(rules.factions.sides[state.teams[e.team].side].nameKey))}</span>`, id: e.point }));
@@ -396,6 +403,7 @@ function handleEvents(state, me) {
     if (e.type === 'resupply') fx.ring(e.x, e.z, e.r, '#e0a13a');
     if (e.type === 'end') endMatch();
   }
+  if (coverChanged) world.refresh(match.map);
 }
 
 function endMatch() {
@@ -516,12 +524,14 @@ function draw(dtMs, now) {
   const w = weaponOf(rules, me);
 
   // Camera.
-  const targetEye = me.alive ? eyeOf(rules, me) : 0.4;
+  // The eye follows the feet exactly (jumps, stairs, ladders) and eases between stances.
+  const feet = me.py + (me.y - me.py) * alpha;
+  const targetEye = me.alive ? eyeOf(rules, me) - me.y : 0.4;
   $('downed').hidden = !me.downed;
   if (me.downed) $('downed-wait').textContent = t('downed.wait', { s: Math.ceil(me.bleedMs / 1000) });
   eyeY += (targetEye - eyeY) * Math.min(1, dtMs / 90);
   const px = me.px + (me.x - me.px) * alpha, pz = me.pz + (me.z - me.pz) * alpha;
-  camera.position.set(px, eyeY, pz);
+  camera.position.set(px, feet + eyeY, pz);
   // The jolt from being hit settles quickly.
   const settle = Math.min(1, dtMs / 120);
   punch.pitch -= punch.pitch * settle; punch.yaw -= punch.yaw * settle;
@@ -535,7 +545,7 @@ function draw(dtMs, now) {
     }
   } else {
     const killer = state.soldiers.find((x) => x.id === me.killedBy && x.alive);
-    if (killer) { camera.lookAt(killer.x, heightOf(rules, killer) * 0.7, killer.z); }
+    if (killer) { camera.lookAt(killer.x, killer.y + heightOf(rules, killer) * 0.7, killer.z); }
     if (!deathShown && state.timeMs - me.deathMs > 1200) showDeath(me);
     if (deathShown) {
       const wait = Math.ceil(me.respawnMs / 1000);

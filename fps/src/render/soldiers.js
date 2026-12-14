@@ -105,8 +105,9 @@ export class SoldierView {
       v.marker.material.color.set(s.downed ? (Math.floor(nowMs / 300) % 2 ? '#ff3b2a' : '#ffffff') : this.teamColours[s.team]);
       if (!visible) continue;
       const x = s.px + (s.x - s.px) * alpha, z = s.pz + (s.z - s.pz) * alpha;
-      v.group.position.set(x, 0, z);
-      v.shadow.position.set(x, 0.02, z);
+      const feet = (s.py ?? s.y) + (s.y - (s.py ?? s.y)) * alpha;
+      v.group.position.set(x, feet, z);
+      v.shadow.position.set(x, feet + 0.02, z);
       v.group.rotation.y = Math.atan2(camX - x, camZ - z);
 
       // Which facing: the soldier's heading measured against the line to the camera.
@@ -135,10 +136,10 @@ export class SoldierView {
       v.mesh.position.set(-ox * mpp, -(fh - oy) * mpp, 0);
       // Behind low cover the picture sinks so only what the rules expose shows over it:
       // the top of the head when hiding, head and shoulders when peeking to fire.
-      v.group.position.y = s.alive && s.cover > 0 ? Math.min(0, heightOf(rules, s) - oy * mpp) : 0;
+      v.group.position.y = feet + (s.alive && s.cover > 0 ? Math.min(0, heightOf(rules, s) - oy * mpp) : 0);
       v.flash = Math.max(0, v.flash - dtMs / 120);
       v.mat.uniforms.flash.value = v.flash * 0.8;
-      v.marker.position.set(x, heightOf(rules, s) + 0.45, z);
+      v.marker.position.set(x, feet + heightOf(rules, s) + 0.45, z);
       v.marker.rotation.y += dtMs / 400;
     }
     for (const id of [...this.views.keys()]) if (!state.soldiers.some((s) => s.id === id)) this.remove(id);

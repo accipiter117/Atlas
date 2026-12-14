@@ -2,6 +2,7 @@
   "order": [
     "colony",
     "refinery",
-    "outpost"
+    "outpost",
+    "ridge"
   ]
 }

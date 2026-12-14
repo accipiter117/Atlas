@@ -1,5 +1,33 @@
 # Changelog
 
+## Frontier Strike: height, jumping, ladders, buildings and breakable cover (Dec 2026)
+
+What you can try:
+- **Jump with Space** (if you are crouched or prone, Space stands you up first). Run and jump to get onto crates, barriers and low walls; catch a ledge in mid air and you pull yourself up.
+- **Falls hurt from 4 m up** (a short drop is safe; 8 m will put you down).
+- **Ladders**: walk into one and keep pushing forward to climb onto a roof, then step off the top. Every map has a few, and bots use them too.
+- **A new map, Broken ridge**, built to show it all off:
+  - a ravine down the middle with a bridge (point B is on the bridge) and ramps down to its floor at opposite corners;
+  - a house you can walk into through its doors, shoot out of its windows, and climb onto by its ladder;
+  - a two-storey tower with stairs inside and windows upstairs looking over the ravine;
+  - a roofless shed by point A with boarded windows that you can shoot or blow open;
+  - a trench that runs under the road as a tunnel you can only get through crouched;
+  - a hill, craters and fences.
+- **Windows work with peeking**: crouch at a window and aim to rise over the sill, just like behind a crate.
+- **Cover breaks**:
+  - crates break after about nine rifle hits, and barriers, pipes and solar panels go after more;
+  - sandbags shrug off bullets but give way to a couple of grenades;
+  - boarded walls and fences go to heavy fire or a grenade.
+  - What is left is low rubble you can walk over, and bots re-route straight away.
+- **The other three maps** have gentler craters and mounds, plus ladders onto some containers and buildings.
+- **Defending bots take the high ground**: when holding a point they often climb to a roof, upper floor or hill with a view of it.
+- **The minimap** shows walls as lines, low ground darker and high ground lighter.
+
+Look out for:
+- There is no climbing down ladders: step off the roof instead (3.2 to 3.4 m, so it is safe).
+- Soldiers seen from far below (on a roof) can look a little odd, as the sprites are drawn from slightly above.
+- The minimap does not yet update when cover is destroyed.
+
 ## Frontier Strike: loadouts, the Officer, downed and revive (Dec 2026)
 
 What you can try:

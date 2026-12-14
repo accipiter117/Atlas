@@ -632,3 +632,25 @@ by 24) with their bases further apart, so landings rise but invasions that take 
 and every game reaches the time limit. AI rounds are slower with the bigger maps but stay near a
 second at worst. No AI tuning was done; the invasion rate is the thing to watch in play.
 
+
+## Frontier Strike: bots on terrain (Dec 2026)
+
+Not tuning: a change of how bots find their way, needed because maps now have height. Bots plan
+over up to three standing places per tile (ground or a block top, and up to two decks), linked by
+walking (up 0.45 m, down at most 3.4 m so they never take fall damage), jumping onto anything up to
+1.4 m, and ladders. Defending bots now take a roof, upper floor or ledge with a view of the point
+half the time (bots.json brain.perchChance). One fault fixed on the way: the route search stored
+costs at single precision and skipped places whose rounded cost looked stale, which left whole
+areas with no route (the Legion's base could not reach point A on the colony). Costs are now kept
+at full precision; a test checks every point can be reached from both bases on every map.
+
+Runs (one game each, 10 a side, Veteran, 6 minutes):
+
+| Map, seed | Tickets left (Legion, Coalition) | Kills | Notes |
+|---|---|---|---|
+| Ridge, 7 | 158, 176 | 93, 99 | roofs, ravine and tunnel all used |
+| Ridge, 3 | 233, 135 | 77, 63 | |
+| Ridge, 11 | (earlier build) | | no errors |
+| Colony, 7 | 29, 195 | 109, 117 | ticket gap from point holding; kills even |
+
+No errors, no soldier left inside a wall, and kills even across sides.
