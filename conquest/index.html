@@ -238,14 +238,17 @@ function stackOf(t){const n=Math.min(MAX_SHOWN,shown(t)),T=world.T[t],o=G.owner[
   for(let i=0;i<n;i++){const s=S[i%S.length],lap=Math.floor(i/S.length),h=hsh(t*977+i*131+o*31+7+(G.salt||0)),ang=hsh(i*7+t)*6.283,r=lap?6+lap*3:0;
     a.push({x:s[0]+Math.cos(ang)*r,y:s[1]+Math.sin(ang)*r*.7,u:us[Math.floor(h*us.length)],tier:1,ph:h*900,i})}
   return a}
+const seaAtMap=(x,y)=>{const xi=((Math.floor(x)%W)+W)%W,yi=Math.floor(y);if(yi<0||yi>=H)return false;return LIVE.sea?LIVE.sea[yi*W+xi]===1:world.terr[yi*W+xi]<0};
 function animMove(f,t,n){
   if(!n||instantAnim())return 0;
   const A=world.T[f],B=world.T[t],o=G.owner[f],us=factionUnits(o),tl=tiers(n).slice(0,8),now=performance.now();
   let dxw=B.ax-A.ax;const shift=Math.abs(dxw)>W/2?-Math.sign(dxw)*W:0;
-  const dist=Math.hypot(B.ax+shift-A.ax,B.ay-A.ay),dur=Math.max(650,Math.min(2600,dist/.17)),tot=dur+tl.length*90;
+  // a move over water takes ship: soldiers board at the coast, sail across and land as soldiers again
+  let wet=0;for(let k=1;k<40;k++)if(seaAtMap(A.ax+(B.ax+shift-A.ax)*k/40,A.ay+(B.ay-A.ay)*k/40))wet++;
+  const dist=Math.hypot(B.ax+shift-A.ax,B.ay-A.ay),dur=wet>2?Math.max(2200,Math.min(4200,dist/.12)):Math.max(650,Math.min(2600,dist/.17)),tot=dur+tl.length*90;
   AN.incoming[t]=(AN.incoming[t]||0)+n;AN.groups.push({t,n,end:now+tot});
   tl.forEach((tier,i)=>{const s=A.slots[i%A.slots.length],e=B.slots[i%B.slots.length],ex=e[0]+shift;
-    AN.runners.push({u:us[Math.floor(Math.random()*us.length)],tier,o,x0:s[0],y0:s[1],x1:ex,y1:e[1],t0:now+i*90,dur,dir:dirOf(ex-s[0],e[1]-s[1])})});
+    AN.runners.push({k:i,u:us[Math.floor(Math.random()*us.length)],tier,o,x0:s[0],y0:s[1],x1:ex,y1:e[1],t0:now+i*90,dur,dir:dirOf(ex-s[0],e[1]-s[1])})});
   AN.face[t]=dirOf(B.ax+shift-A.ax,B.ay-A.ay);return tot;
 }
 // Soldiers at work. Each kind of soldier has its own habits, drawn from the faction sheets' full set of
@@ -417,7 +420,7 @@ function drawActors(P,k,globe){
     for(const s of stackOf(t)){const bp=fight&&act.plan[s.i]&&act.plan[s.i].u===s.u?act.plan[s.i]:null,
         ps=bp?battlePose(bp,now,act.t0):alive?lifePose(t,s,now):null,q=ps?P(((ps.x%W)+W)%W,ps.y):P(s.x,s.y);
       if(vis(q.v))list.push({q,k:0,s,t,o,act,face,pop,ps})}}
-  for(let i=AN.runners.length-1;i>=0;i--){const r=AN.runners[i];if(now>r.t0+r.dur){AN.runners.splice(i,1);continue}const p=Math.max(0,(now-r.t0)/r.dur);let x=r.x0+(r.x1-r.x0)*p;x=((x%W)+W)%W;const q=P(x,r.y0+(r.y1-r.y0)*p);if(vis(q.v))list.push({q,k:1,r,p})}
+  for(let i=AN.runners.length-1;i>=0;i--){const r=AN.runners[i];if(now>r.t0+r.dur){AN.runners.splice(i,1);continue}const p=Math.max(0,(now-r.t0)/r.dur);let x=r.x0+(r.x1-r.x0)*p;x=((x%W)+W)%W;const y=r.y0+(r.y1-r.y0)*p,q=P(x,y),wet=p>0&&p<1&&seaAtMap(x,y);if(wet&&r.k>2)continue;if(vis(q.v))list.push({q,k:1,r,p,wet})}
   for(let i=AN.corpses.length-1;i>=0;i--){const c=AN.corpses[i];if(now>c.t0+2400){AN.corpses.splice(i,1);continue}const q=P(c.x,c.y);if(vis(q.v))list.push({q,k:2,c})}
   for(let i=AN.groups.length-1;i>=0;i--){const g=AN.groups[i];if(now>=g.end){AN.incoming[g.t]=Math.max(0,(AN.incoming[g.t]||0)-g.n);AN.pop[g.t]=now;AN.groups.splice(i,1)}}
   if(globe)addPieces(list);
@@ -429,8 +432,9 @@ function drawActors(P,k,globe){
     else{const{c}=e,A=UNITS.units[c.u].anims.death,el=now-c.t0;e.u=c.u;e.dir=c.dir;e.sc=zs;e.anim=el<0?'idle':'death';e.fi=el<0?0:Math.min(A.seq.length-1,Math.floor(el/A.ms));e.al=el>1500?Math.max(0,1-(el-1500)/900):1}
     e.al=(e.al??1)*fade(q.v)}
   for(const e of list)if(e.k===3)drawPiece(e,e.al);
-  for(const e of list)if(e.k!==3&&(e.anim!=='death'||e.fi<4))drawShadow(e.u,e.anim,e.dir,e.fi,e.q,e.sc,e.al*(e.k===2?.6:1));
+  for(const e of list)if(e.k!==3&&!e.wet&&(e.anim!=='death'||e.fi<4))drawShadow(e.u,e.anim,e.dir,e.fi,e.q,e.sc,e.al*(e.k===2?.6:1));
   for(const e of list){if(e.k===3)continue;const{q}=e,sc=e.sc,al=e.al;ctx.save();ctx.translate(q.x,q.y);if(Math.abs(q.a)>.03)ctx.rotate(q.a);
+    if(e.wet){drawTroopShip(e.r,sc,col0(e.r.o),now);ctx.restore();continue}
     if(e.k!==2){const col=COLORS[G.players[e.k===0?e.o:e.r.o].c];ctx.fillStyle=col;ctx.globalAlpha=.5*al;ctx.beginPath();ctx.ellipse(0,0,7*sc,2.6*sc,0,0,7);ctx.fill();
       drawUnit(e.u,e.anim,e.dir,e.fi,0,0,sc,al);ctx.globalAlpha=al;if(!/prone|crawl|crouch|death|rise/.test(e.anim))drawFlag(0,0,sc,e.k===0?e.s.tier:e.r.tier,col)}
     else drawUnit(e.u,e.anim,e.dir,e.fi,0,0,sc,al);
@@ -517,6 +521,15 @@ function liveTick(now){const L=LIVE;if(!L.comp)return;if(!L.on){if(L.poses.some(
 function liveUpload(gl){const L=LIVE;gl.bindTexture(gl.TEXTURE_2D,GLB.tex);
   if(L.full){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,L.comp);L.full=false;L.dirty=[];return}
   const g=L.tileC.getContext('2d'),T=L.T;for(const i of new Set(L.dirty)){const tx=i%L.TX,ty=(i/L.TX)|0;for(const oy of[0,-1]){const y=(ty+oy)*T;if(y<0)continue;g.clearRect(0,0,T,T);g.drawImage(L.comp,tx*T,y,T,T,0,0,T,T);gl.texSubImage2D(gl.TEXTURE_2D,0,tx*T,y,gl.RGBA,gl.UNSIGNED_BYTE,L.tileC)}}L.dirty=[]}
+// The ship soldiers take over water: the lead soldier becomes a troop ship flying the owner's colours,
+// the next two small landing craft; the rest are aboard. Drawn at the soldiers' scale, bobbing, with a wake.
+const col0=o=>COLORS[G.players[o].c];
+function drawTroopShip(r,sc,col,now){const k=Math.max(1.3,sc*1.7),f=r.x1>=r.x0?1:-1,b=Math.sin(now/260+r.k)*.6,q={x:0,y:b*k},big=r.k===0;
+  ctx.globalAlpha=1;for(let w=1;w<8;w++)pxR(q,k,-f*((big?9:5)+w*2.6),1+(w%2),1.4,1,`rgba(220,240,245,${.65-w*.07})`);
+  if(big){pxR(q,k,-9,-1,18,3,'#2e3236');pxR(q,k,-8,-2,16,1,'#5b6168');pxR(q,k,f>0?7:-9,-2,2,1,'#5b6168');
+    for(let n=0;n<4;n++)pxR(q,k,(f>0?-6:-1)+n*2,-3,1,1,'#3a3f33');pxR(q,k,f>0?-8:4,-6,4,4,'#c9ccc6');pxR(q,k,f>0?-7:5,-5,2,1,'#2a2e33');
+    pxR(q,k,f>0?-6:6,-12,1,6,'#2a2e33');pxR(q,k,f>0?-5:2,-12,4,3,col);pxR(q,k,-9,1,18,1,'rgba(0,0,0,.35)')}
+  else{pxR(q,k,-5,-1,10,2,'#3b4046');pxR(q,k,-4,-2,8,1,'#6a7077');pxR(q,k,f>0?3:-5,-3,2,2,'#4a5056');pxR(q,k,-2,-2,4,1,col)}}
 function pxR(q,k,dx,dy,w,h,col){ctx.fillStyle=col;ctx.fillRect(q.x+dx*k,q.y+dy*k,Math.max(1,w*k),Math.max(1,h*k))}
 function drawLiveLow(P,k,now){const L=LIVE,K=k;if(!L.on||!L.comp)return;const t=now/1000,vis=v=>v>.08;
   ctx.fillStyle='#a9dde4';for(const g of L.glints){const b=Math.pow(Math.max(0,Math.sin(t*g.sp+g.ph)),8);if(b<.06)continue;const q=P(g.x,g.y);if(!vis(q.v))continue;ctx.globalAlpha=b*.85*Math.min(1,q.v*3);ctx.fillRect(q.x-1.5*k,q.y,Math.max(1,3*k),Math.max(1,k))}
@@ -643,7 +656,7 @@ function glbGoal(lam,phi,R){GLB.goal={lam,phi:Math.max(-70,Math.min(80,phi)),R:c
 function glbStep(k){const g=GLB.goal;if(!g)return;GLB.lam+=wrapDeg(g.lam-GLB.lam)*k;GLB.phi+=(g.phi-GLB.phi)*k;GLB.R=Math.exp(Math.log(GLB.R)+(Math.log(g.R)-Math.log(GLB.R))*k);glbClamp();
   if(++g.n>240||(Math.abs(wrapDeg(g.lam-GLB.lam))<.05&&Math.abs(g.phi-GLB.phi)<.05&&Math.abs(GLB.R-g.R)<.5))GLB.goal=null}
 function glbFrame(b,max){const[l0,a0]=mapToLL(b[0],b[1]),[l1,a1]=mapToLL(b[2],b[3]),deg=Math.max(l1-l0,(a0-a1)*1.25)+10,v=glbView(),h=glbHomeR();
-  const R=Math.max(h*1.8,Math.min(h*(max||4)*2.4,1.45*(Math.min(v.w,v.avail)*.42)/Math.sin(Math.min(150,deg)*D2R/2)));glbGoal((l0+l1)/2,(a0+a1)/2,R)}
+  const R=Math.max(h*1.8,Math.min(h*(max||4)*2.4,1.45*(Math.min(v.w,v.avail)*.42)/Math.sin(Math.min(150,deg)*D2R/2)));glbGoal((l0+l1)/2,(a0+a1)/2,Math.max(h,R*.85))}
 function glbKeys(dt){if(!GLB.keys.size)return;const rate=75/Math.pow(GLB.R/glbHomeR(),.8)*dt;GLB.goal=null;
   if(GLB.keys.has('ArrowLeft'))GLB.lam-=rate;if(GLB.keys.has('ArrowRight'))GLB.lam+=rate;if(GLB.keys.has('ArrowUp'))GLB.phi+=rate;if(GLB.keys.has('ArrowDown'))GLB.phi-=rate;glbClamp()}
 function flatKeys(dt){if(!GLB.keys.size)return;const sp=600*dt;CAMF.goal=null;
@@ -1054,7 +1067,7 @@ function goHome(){CAMF.focus=null;if(GLB.on&&GLB.gl){glbGoal(GLB.lam,22,glbHomeR
 function boxOf(ts){let b=null;for(const t of ts){const B=world.T[t].box;if(!b){b=[...B];continue}
   if(Math.abs((B[0]+B[2])/2-(b[0]+b[2])/2)>W/2){b=[...B];continue}b=[Math.min(b[0],B[0]),Math.min(b[1],B[1]),Math.max(b[2],B[2]),Math.max(b[3],B[3])]}return b}
 function frameTs(ts,o={}){ts=ts.filter(t=>t>=0);if(!ts.length||!world)return;const b=boxOf(ts),v=camView(),bw=Math.max(b[2]-b[0],150),bh=Math.max(b[3]-b[1],110),avail=Math.max(140,v.h-v.top-v.bot);
-  const hs=homeS();let s=Math.min((v.w-90)/bw,(avail-50)/bh)*1.45;s=Math.max(hs*1.7,Math.min(hs*(o.max||4)*1.7,s));
+  const hs=homeS();let s=Math.min((v.w-90)/bw,(avail-50)/bh)*1.45;s=Math.max(hs*1.7,Math.min(hs*(o.max||4)*1.7,s))*.85;  // Dec 2026: framing 15 percent wider
   CAMF.focus=b;if(GLB.on&&GLB.gl){glbFrame(b,o.max);return}camGoal((b[0]+b[2])/2,(b[1]+b[3])/2,s,v.w/2,v.top+avail/2)}
 function follow(ts,o){if(!CAMF.follow||!G||instantAnim()||performance.now()<CAMF.userUntil)return;frameTs(ts,o)}
 function camStep(k){const g=CAMF.goal;if(!g)return;const cx=(g.sx-cam.x)/cam.s,cy=(g.sy-cam.y)/cam.s,ns=Math.exp(Math.log(cam.s)+(Math.log(g.s)-Math.log(cam.s))*k),nx=cx+(g.wx-cx)*k,ny=cy+(g.wy-cy)*k;
@@ -1327,7 +1340,7 @@ renderSlots();
 try{$('#contBtn').hidden=!localStorage.getItem(KEY)}catch(e){}
 $('#gen').hidden=false;loadWorld((d,n)=>{$('#gen').textContent=`Loading the armies ${d} of ${n}`}).then(()=>{$('#gen').hidden=true;$('#prevImg').src='art/earth.png';renderSlots()}).catch(e=>{$('#gen').textContent='The map could not load. '+e.message});
 requestAnimationFrame(loop);
-window.__conquest={frame:ts=>frameTs(ts),animBattle:(f,t,a,d)=>{animBattle(f,t,a,d);G.armies[f]-=a;G.armies[t]-=d},get G(){return G},get world(){return world},get live(){return LIVE},scr:t=>{const r=cv.getBoundingClientRect(),T=world.T[t],q=screenOf(T.ax,T.ay);return[r.left+q.x,r.top+q.y]},setGlobe};
+window.__conquest={frame:ts=>frameTs(ts),animMove:(f,t,n)=>animMove(f,t,n),animBattle:(f,t,a,d)=>{animBattle(f,t,a,d);G.armies[f]-=a;G.armies[t]-=d},get G(){return G},get world(){return world},get live(){return LIVE},scr:t=>{const r=cv.getBoundingClientRect(),T=world.T[t],q=screenOf(T.ax,T.ay);return[r.left+q.x,r.top+q.y]},setGlobe};
 }
 </script>
 </body>
