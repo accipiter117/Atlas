@@ -38,6 +38,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .sub { margin: 0 0 8px; color: var(--ink-soft); }
 .menu-grid { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 20px; max-width: 1180px; width: 100%; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.sub-h { margin-top: 14px !important; }
 .blurb { color: var(--ink-soft); font-size: 0.9rem; margin: 6px 0 0; max-width: 300px; }
 .classes { display: grid; grid-template-columns: repeat(5, 150px); gap: 10px; }
 .classes button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; text-align: center; min-height: 150px; }

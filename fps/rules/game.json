@@ -33,7 +33,21 @@
     "adsSpeedMul": 0.6,
     "stanceChangeMs": 350,
     "headZone": 0.28,
-    "headMul": 1.8
+    "headMul": 1.8,
+    "switchMs": 450,
+    "peek": {
+      "_note": "Crouched behind cover between 0.5 and 1.5 m high, in the direction you face: hidden, only the top of the head (cover + hidden) shows; aiming or firing rises to head and shoulders (cover + exposed) with the eye at cover + eyeAbove.",
+      "look": [
+        0.55,
+        0.95
+      ],
+      "minCover": 0.5,
+      "maxCover": 1.5,
+      "hidden": 0.12,
+      "exposed": 0.5,
+      "eyeAbove": 0.28,
+      "holdMs": 450
+    }
   },
   "grenade": {
     "throwSpeed": 16,
@@ -57,5 +71,10 @@
     "gunner",
     "rifleman"
   ],
-  "lookPitchMax": 1.45
+  "lookPitchMax": 1.45,
+  "teamSizes": [
+    5,
+    10,
+    15
+  ]
 }

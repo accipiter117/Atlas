@@ -1,5 +1,15 @@
 # Changelog
 
+## Frontier Strike: peeking over cover, pistols, more zoom, blood (Dec 2026)
+
+What you can try:
+- **Peek over cover.** Crouch (C) facing a crate, barrier, sandbags or pipe run: you are hidden, and only the top of your head shows over it. Aim or fire and you rise so your head and shoulders clear it, your eye line goes over the top and your shots go where you aim, but you are easier to hit (and headshots land). Bots do the same: when they hide you see a helmet; when they shoot, head and shoulders.
+- **A pistol for every class.** 1 and 2 (or the mouse wheel, or a two-finger swipe on a touchpad) switch between your main weapon and a service pistol; each keeps its own ammunition, and the swap takes a moment. Bots draw their pistols when their main weapon runs dry in a close fight. Ammo drops refill both.
+- **More zoom when aiming**: rifle 1.75 times, machine gun 1.6, submachine gun 1.55, shotgun 1.35, pistol 1.35, and the marksman's scope 5 (was 3.5).
+- **The gunner's machine gun has a red dot** on its carry handle in place of the old iron sights, which blocked the view.
+- **Blood** stains the ground under a soldier who is hit and the wall or cover just behind them. Stains fade after about 20 seconds.
+- **Team size** on the menu: 5, 10 or 15 a side (10 is the usual; 15 is busy and best on a laptop).
+
 ## Frontier Strike: fairer bots, hit feedback and new controls (Dec 2026)
 
 What you can try:

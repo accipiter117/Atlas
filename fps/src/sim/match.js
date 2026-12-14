@@ -54,6 +54,7 @@ function newSoldier(state, team, classId, name, isBot) {
     alive: false, hp: 0, x: 0, z: 0, px: 0, pz: 0, yaw: 0, pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false,
     mag: 0, reserve: 0, reloadMs: 0, fireMs: 0, bloom: 0, trigger: false,
+    slot: 0, stash: { mag: 0, reserve: 0 }, switchMs: 0, cover: 0, peek: false,
     charges: 0, abilityMs: 0, lastHurtMs: -1e9, lastAttacker: -1, protectMs: 0,
     respawnMs: 0, deathMs: 0, killedBy: -1, lastShotMs: -1e9,
     kills: 0, deaths: 0, caps: 0,
@@ -62,8 +63,35 @@ function newSoldier(state, team, classId, name, isBot) {
   return s;
 }
 
-function weaponOf(rules, s) {
-  return rules.classes.weapons[rules.classes.classes[s.classId].weapon];
+/** The weapon in the soldier's hands: slot 0 is the class's primary, slot 1 its sidearm. */
+export function weaponOf(rules, s) {
+  const cls = rules.classes.classes[s.classId];
+  return rules.classes.weapons[s.slot === 1 && cls.secondary ? cls.secondary : cls.weapon];
+}
+
+/** Eye height: the stance's, or just over the cover when peeking over it. */
+export function eyeOf(rules, s) {
+  const so = rules.game.soldier;
+  if (s.cover > 0 && s.peek) return s.cover + so.peek.eyeAbove;
+  return so.stances[s.stance].eye;
+}
+
+/** How tall a target the soldier is: behind cover only the top of the head shows, more when peeking. */
+export function heightOf(rules, s) {
+  const so = rules.game.soldier;
+  if (s.cover > 0) return s.cover + (s.peek ? so.peek.exposed : so.peek.hidden);
+  return so.stances[s.stance].height;
+}
+
+/** Low cover in front of a crouching soldier (the tallest within reach), or 0. */
+function coverAhead(rules, map, s) {
+  const pk = rules.game.soldier.peek;
+  let best = 0;
+  for (const d of pk.look) {
+    const h = heightAt(map, s.x - Math.sin(s.yaw) * d, s.z - Math.cos(s.yaw) * d);
+    if (h >= pk.minCover && h <= pk.maxCover) best = Math.max(best, h);
+  }
+  return best;
 }
 
 /** Where a dead soldier of this team may deploy: 'base' and any point the team holds. */
@@ -92,9 +120,13 @@ function spawn(state, rules, map, s, where) {
   }
   const variants = rules.factions.sides[state.teams[s.team].side].classes[s.classId];
   if (!s.unit || !variants.includes(s.unit)) s.unit = pick(rng, variants);
+  s.slot = 0;
   const w = weaponOf(rules, s);
+  const side = rules.classes.classes[s.classId].secondary;
+  const sw = side ? rules.classes.weapons[side] : null;
   const ab = rules.classes.classes[s.classId].ability;
   Object.assign(s, {
+    stash: { mag: sw ? sw.mag : 0, reserve: sw ? sw.reserve : 0 }, switchMs: 0, cover: 0, peek: false,
     alive: true, hp: g.soldier.health, x, z, px: x, pz: z,
     yaw: Math.atan2(-(map.width / 2 - x), -(map.depth / 2 - z)), pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false,
@@ -140,8 +172,17 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   const g = rules.game;
   const so = g.soldier;
   const cls = rules.classes.classes[s.classId];
-  const w = weaponOf(rules, s);
   s.protectMs = Math.max(0, s.protectMs - dt);
+
+  // Switch weapon: the other weapon's ammunition is kept aside; a short pause while you swap.
+  s.switchMs = Math.max(0, s.switchMs - dt);
+  if ((cmd.slot === 0 || cmd.slot === 1) && cmd.slot !== s.slot && cls.secondary) {
+    const held = { mag: s.mag, reserve: s.reserve };
+    s.mag = s.stash.mag; s.reserve = s.stash.reserve; s.stash = held;
+    s.slot = cmd.slot;
+    s.switchMs = so.switchMs; s.reloadMs = 0; s.bloom = 0;
+  }
+  const w = weaponOf(rules, s);
 
   // Look.
   if (Number.isFinite(cmd.yaw)) s.yaw = cmd.yaw;
@@ -153,10 +194,14 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   if (want !== s.stance && s.stanceMs <= 0) { s.stance = want; s.stanceMs = so.stanceChangeMs; }
   const st = so.stances[s.stance];
 
+  // Peek: crouched behind low cover you are hidden; aiming or firing raises you over it.
+  s.cover = s.stance === 'crouch' && s.stanceMs <= 0 ? coverAhead(rules, map, s) : 0;
+  s.peek = s.cover > 0 && (!!cmd.ads || !!cmd.fire || state.timeMs - s.lastShotMs < so.peek.holdMs);
+
   // Move.
   const mx = clamp1(cmd.mx), mz = clamp1(cmd.mz);
   const len = Math.hypot(mx, mz);
-  s.ads = !!cmd.ads && s.reloadMs <= 0;
+  s.ads = !!cmd.ads && s.reloadMs <= 0 && s.switchMs <= 0;
   s.sprinting = !!cmd.sprint && s.stance === 'stand' && mz > 0.3 && !s.ads && !cmd.fire;
   let speed = (s.sprinting ? so.sprintSpeed : st.speed) * cls.speedMul;
   if (s.ads) speed *= so.adsSpeedMul;
@@ -190,7 +235,7 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   s.bloom = Math.max(0, s.bloom - w.spread.recover * dt / 1000);
   const pulled = !!cmd.fire && (w.auto || !s.trigger);
   s.trigger = !!cmd.fire;
-  if (pulled && s.fireMs <= 0 && s.reloadMs <= 0 && s.mag > 0 && !s.sprinting && s.stanceMs <= 0) {
+  if (pulled && s.fireMs <= 0 && s.reloadMs <= 0 && s.switchMs <= 0 && s.mag > 0 && !s.sprinting && s.stanceMs <= 0) {
     fire(state, rules, map, s, w, cls);
     s.fireMs += 60000 / w.rpm;
   }
@@ -210,7 +255,6 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
 
 function clamp1(v) { return Number.isFinite(v) ? Math.max(-1, Math.min(1, v)) : 0; }
 
-export function eyeHeight(rules, s) { return rules.game.soldier.stances[s.stance].eye; }
 
 function fire(state, rules, map, s, w, cls) {
   const so = rules.game.soldier;
@@ -221,7 +265,7 @@ function fire(state, rules, map, s, w, cls) {
   const moveFrac = Math.min(1, s.moving / so.stances.stand.speed);
   const spread = ((s.ads ? w.spread.ads : w.spread.hip) * st.spread * brace + w.spread.move * moveFrac + s.bloom) * DEG;
   s.bloom = Math.min(w.spread.bloomMax, s.bloom + w.spread.bloom);
-  const ox = s.x, oy = st.eye, oz = s.z;
+  const ox = s.x, oy = eyeOf(rules, s), oz = s.z;
   for (let p = 0; p < w.pellets; p++) {
     const a = next(state.rng) * Math.PI * 2;
     const r = Math.sqrt(next(state.rng)) * spread;
@@ -233,14 +277,15 @@ function fire(state, rules, map, s, w, cls) {
     let best = wall, target = null, head = false;
     for (const o of state.soldiers) {
       if (!o.alive || o.team === s.team) continue;
-      const hit = rayCylinder(ox, oy, oz, dx, dy, dz, o.x, o.z, 0.42, so.stances[o.stance].height);
-      if (hit && hit.t < best) { best = hit.t; target = o; head = o.stance !== 'prone' && hit.y >= so.stances[o.stance].height - so.headZone; }
+      const oh = heightOf(rules, o);
+      const hit = rayCylinder(ox, oy, oz, dx, dy, dz, o.x, o.z, 0.42, oh);
+      if (hit && hit.t < best) { best = hit.t; target = o; head = o.stance !== 'prone' && hit.y >= oh - so.headZone; }
     }
     const ex = ox + dx * best, ey = oy + dy * best, ez = oz + dz * best;
     state.events.push({ type: 'shot', id: s.id, x: ox, y: oy, z: oz, ex, ey, ez, hit: !!target, pellet: p });
     if (target) {
       const fall = best <= w.falloffStart ? 1 : 1 - (1 - w.falloffMin) * Math.min(1, (best - w.falloffStart) / Math.max(1, w.range - w.falloffStart));
-      damage(state, rules, target, s, w.damage * fall * (head ? so.headMul : 1), head);
+      damage(state, rules, target, s, w.damage * fall * (head ? so.headMul : 1), head, { x: ex, y: ey, z: ez, dx, dy, dz });
     }
   }
 }
@@ -274,13 +319,13 @@ export function rayCylinder(ox, oy, oz, dx, dy, dz, cx, cz, rad, height) {
   return { t: enter, y: oy + dy * enter };
 }
 
-function damage(state, rules, target, attacker, amount, head) {
+function damage(state, rules, target, attacker, amount, head, at = null) {
   if (!target.alive || target.protectMs > 0 || state.over) return;
   if (attacker?.isBot && !target.isBot) amount *= state.botDamageMul;
   target.hp -= amount;
   target.lastHurtMs = state.timeMs;
   target.lastAttacker = attacker ? attacker.id : -1;
-  state.events.push({ type: 'hit', id: target.id, by: attacker ? attacker.id : -1, amount, head });
+  state.events.push({ type: 'hit', id: target.id, by: attacker ? attacker.id : -1, amount, head, ...(at ? { at } : {}) });
   if (target.hp > 0) return;
   target.hp = 0;
   target.alive = false;
@@ -302,7 +347,7 @@ function useAbility(state, rules, s, abId, ab) {
     const cp = Math.cos(s.pitch);
     const dx = -Math.sin(s.yaw) * cp, dy = Math.sin(s.pitch) + gr.upward, dz = -Math.cos(s.yaw) * cp;
     const n = Math.hypot(dx, dy, dz);
-    state.grenades.push({ id: state.nextId++, owner: s.id, team: s.team, x: s.x + dx / n * 0.4, y: so.stances[s.stance].eye, z: s.z + dz / n * 0.4, vx: dx / n * gr.throwSpeed, vy: dy / n * gr.throwSpeed, vz: dz / n * gr.throwSpeed, fuseMs: gr.fuseMs });
+    state.grenades.push({ id: state.nextId++, owner: s.id, team: s.team, x: s.x + dx / n * 0.4, y: eyeOf(rules, s), z: s.z + dz / n * 0.4, vx: dx / n * gr.throwSpeed, vy: dy / n * gr.throwSpeed, vz: dz / n * gr.throwSpeed, fuseMs: gr.fuseMs });
     state.events.push({ type: 'throw', id: s.id });
     return;
   }
@@ -312,6 +357,9 @@ function useAbility(state, rules, s, abId, ab) {
     if (abId === 'resupply') {
       const w = weaponOf(rules, o);
       o.reserve = Math.min(w.reserve, o.reserve + w.mag * ab.mags);
+      const c = rules.classes.classes[o.classId];
+      const other = rules.classes.weapons[o.slot === 1 ? c.weapon : c.secondary];
+      if (other) o.stash.reserve = Math.min(other.reserve, o.stash.reserve + other.mag * ab.mags);
     }
   }
   state.events.push({ type: abId, id: s.id, x: s.x, z: s.z, r: ab.radius });
@@ -403,14 +451,13 @@ function end(state, winner) {
  */
 export function view(state, rules, map, id, sightRange, hearRange) {
   const me = state.soldiers.find((s) => s.id === id);
-  const so = rules.game.soldier;
-  const eye = so.stances[me.stance].eye;
+  const eye = eyeOf(rules, me);
   const enemies = [];
   for (const o of state.soldiers) {
     if (!o.alive || o.team === me.team) continue;
     const d = Math.hypot(o.x - me.x, o.z - me.z);
     if (d > sightRange) continue;
-    const oh = so.stances[o.stance].height;
+    const oh = heightOf(rules, o);
     const seen = lineClear(map, me.x, eye, me.z, o.x, oh * 0.75, o.z) || lineClear(map, me.x, eye, me.z, o.x, oh * 0.95, o.z);
     const heard = d <= hearRange || (state.timeMs - o.lastShotMs < 400 && d <= hearRange * 3);
     if (seen || heard) enemies.push({ id: o.id, x: o.x, z: o.z, stance: o.stance, height: oh, dist: d, seen });

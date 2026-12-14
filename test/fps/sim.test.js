@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRules } from './helpers.js';
-import { createMatch, step, rayCylinder, view, spawnOptions } from '../../fps/src/sim/match.js';
+import { createMatch, step, rayCylinder, view, spawnOptions, weaponOf, eyeOf, heightOf } from '../../fps/src/sim/match.js';
 import { buildMap, raycast, lineClear, circleBlocked } from '../../fps/src/sim/map.js';
 import { createBots, botCommands } from '../../fps/src/ai/bots.js';
 
@@ -218,4 +218,67 @@ test('the difficulty damage handicap only applies to bots shooting the human pla
   const allyLost = 100 - ally.hp;
   assert.ok(meLost > 0 && allyLost > 0, `both hit (${meLost}, ${allyLost})`);
   assert.ok(Math.abs(meLost * 2 - allyLost) < 1e-6 || Math.abs(meLost - allyLost * 0.5) < 1e-6, `player takes half (${meLost} vs ${allyLost})`);
+});
+
+function crateScene() {
+  const { state, map } = createMatch(rules, { seed: 9, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: 'rifleman', playerName: 'You', teamSize: 1 });
+  let crate = null;
+  for (let r = 0; r < map.h && !crate; r++) for (let c = 6; c < map.w - 3; c++) {
+    const k = r * map.w + c;
+    if (map.kinds[k] === 'crate' && [-3, -2, -1, 1, 2].every((o) => map.heights[k + o] === 0)) { crate = { c, r }; break; }
+  }
+  const me = state.soldiers.find((s) => s.id === state.playerId);
+  const foe = state.soldiers.find((s) => s.team === 1);
+  const z = (crate.r + 0.5) * map.tile;
+  me.x = (crate.c - 0.5) * map.tile + 0.3; me.z = z; me.protectMs = 0; foe.protectMs = 0;
+  foe.x = (crate.c + 2.5) * map.tile; foe.z = z; foe.stance = 'crouch';
+  return { state, map, me, foe, crate };
+}
+
+test('peeking: crouched behind a crate you are hidden, aiming raises you over it', () => {
+  const { state, map, me, foe } = crateScene();
+  const look = { yaw: -Math.PI / 2, pitch: 0, stance: 'crouch' };
+  for (let i = 0; i < 30; i++) step(state, rules, map, new Map([[me.id, look], [foe.id, { stance: 'crouch' }]]));
+  assert.ok(me.cover >= 0.5, `in cover (${me.cover})`);
+  assert.equal(me.peek, false);
+  const hidden = heightOf(rules, me);
+  assert.ok(hidden <= me.cover + 0.15, 'only the top of the head shows');
+  step(state, rules, map, new Map([[me.id, { ...look, ads: true }]]));
+  assert.equal(me.peek, true);
+  assert.ok(heightOf(rules, me) > hidden + 0.3, 'head and shoulders show when peeking');
+  assert.ok(eyeOf(rules, me) > me.cover + 0.2, 'the eye line clears the cover');
+  // Aiming over the crate at a soldier beyond it is clear when peeking, blocked when not.
+  assert.ok(lineClear(map, me.x, eyeOf(rules, me), me.z, foe.x, 1.0, foe.z));
+  assert.ok(!lineClear(map, me.x, rules.game.soldier.stances.crouch.eye, me.z, foe.x, 0.5, foe.z));
+});
+
+test('a pistol for every class: switching keeps each weapon\'s ammunition and takes a moment', () => {
+  const { state, map, me } = crateScene();
+  for (const c of Object.values(rules.classes.classes)) assert.ok(rules.classes.weapons[c.secondary], 'every class has a sidearm');
+  me.mag = 7;
+  step(state, rules, map, new Map([[me.id, { slot: 1 }]]));
+  assert.equal(weaponOf(rules, me), rules.classes.weapons.pistol);
+  assert.equal(me.mag, rules.classes.weapons.pistol.mag);
+  assert.ok(me.switchMs > 0);
+  step(state, rules, map, new Map([[me.id, { slot: 1, fire: true }]]));
+  assert.equal(me.mag, rules.classes.weapons.pistol.mag, 'no shot while swapping');
+  for (let i = 0; i < 40; i++) step(state, rules, map, new Map([[me.id, { slot: 1 }]]));
+  step(state, rules, map, new Map([[me.id, { slot: 1, fire: true }]]));
+  assert.equal(me.mag, rules.classes.weapons.pistol.mag - 1, 'fires after the swap');
+  step(state, rules, map, new Map([[me.id, { slot: 0 }]]));
+  assert.equal(me.mag, 7, 'the rifle kept its magazine');
+});
+
+test('hits carry where the bullet struck and its direction (for blood on the ground and walls)', () => {
+  const { state, map, me, foe } = crateScene();
+  foe.x = me.x + 6; foe.z = me.z - 5; foe.stance = 'stand';
+  const yaw = Math.atan2(-(foe.x - me.x), -(foe.z - me.z));
+  let hit = null;
+  for (let i = 0; i < 300 && !hit; i++) {
+    step(state, rules, map, new Map([[me.id, { yaw, pitch: -0.08, fire: true }]]));
+    hit = state.events.find((e) => e.type === 'hit' && e.id === foe.id);
+  }
+  assert.ok(hit && hit.at, 'a hit with an impact point');
+  for (const k of ['x', 'y', 'z', 'dx', 'dy', 'dz']) assert.ok(Number.isFinite(hit.at[k]));
+  assert.ok(Math.abs(Math.hypot(hit.at.dx, hit.at.dy, hit.at.dz) - 1) < 1e-6);
 });

@@ -2,7 +2,7 @@
 // answers with the same command a player's keys produce. Their dice are their
 // own (seeded from the match seed), so the rules never depend on the AI.
 
-import { view, spawnOptions } from '../sim/match.js';
+import { view, spawnOptions, weaponOf, eyeOf, heightOf } from '../sim/match.js';
 import { tileSolid } from '../sim/map.js';
 import { makeRng, next, range } from '../sim/rng.js';
 
@@ -43,7 +43,7 @@ function think(bots, state, s, b) {
     return { deploy: { classId: s.classId, spawn: choice } };
   }
   const cls = rules.classes.classes[s.classId];
-  const w = rules.classes.weapons[cls.weapon];
+  const w = weaponOf(rules, s);
   const cmd = { mx: 0, mz: 0, yaw: b.yaw, pitch: b.pitch, stance: b.stance };
 
   // Perception, a few times a second.
@@ -86,10 +86,9 @@ function think(bots, state, s, b) {
 
   let wantYaw = b.yaw, wantPitch = 0;
   if (target) {
-    const so = rules.game.soldier;
     const tx = target.x - s.x, tz = target.z - s.z;
     const d = Math.hypot(tx, tz);
-    const ty = so.stances[target.stance].height * brain.aimHeight - so.stances[s.stance].eye;
+    const ty = heightOf(rules, target) * brain.aimHeight - eyeOf(rules, s);
     // Aim is never perfect: the error starts wide, tightens the longer the bot tracks
     // you, but never below the difficulty's floor; distance and your movement add more.
     // The aim point wanders inside that error, so bursts land some hits and many misses.
@@ -134,6 +133,12 @@ function think(bots, state, s, b) {
     // Too far to hit anything: stand up and close the distance instead of firing.
     if (!inRange) { b.stance = 'stand'; cmd.mz = 1; cmd.mx = 0; }
     if (!visible && b.reactMs < -2500) { b.enemy = -1; b.stance = 'stand'; }
+  }
+
+  // Primary empty in a close fight: draw the pistol. Fight over: back to the primary.
+  if (cls.secondary) {
+    if (target && s.slot === 0 && s.mag === 0 && Math.hypot(target.x - s.x, target.z - s.z) < 22) cmd.slot = 1;
+    if (!target && s.slot === 1) cmd.slot = 0;
   }
 
   if (!target) {

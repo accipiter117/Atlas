@@ -29,6 +29,7 @@
   "weapon.dmr": "Marksman rifle",
   "weapon.smg": "Submachine gun",
   "weapon.shotgun": "Combat shotgun",
+  "weapon.pistol": "Service pistol",
   "ability.grenade": "Frag grenade",
   "ability.heal": "Heal pulse",
   "ability.resupply": "Ammo drop",
@@ -38,7 +39,7 @@
   "menu.class": "Class",
   "menu.deploy": "Deploy",
   "menu.sensitivity": "Mouse sensitivity",
-  "menu.controls": "WASD move (tap W twice and hold to sprint), mouse or touchpad to look, click to fire, right click or E to aim, R reload, C crouch, Z prone, Q ability, Tab scores, P pause, F full screen.",
+  "menu.controls": "WASD move (tap W twice and hold to sprint), mouse or touchpad to look, click to fire, right click or E to aim, R reload, 1 and 2 or the mouse wheel to switch weapon, C crouch (crouch behind low cover and aim to peek over it), Z prone, Q ability, Tab scores, P pause, F full screen.",
   "menu.loading": "Loading soldiers",
   "pause.title": "Paused",
   "pause.resume": "Resume",
@@ -73,5 +74,7 @@
   "advice.tdm": "Find the enemy and stick with your squad.",
   "advice.capture": "Stay inside the ring to capture.",
   "menu.ready": "Ready",
-  "menu.fullscreen": "Full screen"
+  "menu.fullscreen": "Full screen",
+  "menu.teamSize": "Team size",
+  "menu.perSide": "{n} a side"
 }

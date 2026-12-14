@@ -1,6 +1,8 @@
 // The heads-up display: score, points, health, ammo, ability, crosshair,
 // capture bar, kill feed, minimap and the scoreboard. Reads the match only.
 
+import { weaponOf } from '../sim/match.js';
+
 const $ = (id) => document.getElementById(id);
 
 export class Hud {
@@ -88,14 +90,14 @@ export class Hud {
 
     if (!me) return;
     const cls = rules.classes.classes[me.classId];
-    const w = rules.classes.weapons[cls.weapon];
+    const w = weaponOf(rules, me);
     $('class-name').textContent = t(cls.nameKey);
     const hp = Math.ceil(me.hp);
     const bar = $('hp-bar');
     bar.style.width = `${me.hp}%`;
     bar.classList.toggle('low', me.hp < 35);
     $('hp-num').textContent = me.alive ? hp : 0;
-    $('weapon-name').textContent = me.reloadMs > 0 ? t('hud.reload') : t(w.nameKey);
+    $('weapon-name').textContent = me.reloadMs > 0 ? t('hud.reload') : `${me.slot + 1}  ${t(w.nameKey)}`;
     $('mag').textContent = me.mag;
     $('reserve').textContent = `/ ${me.reserve}`;
     const abEl = $('ability');

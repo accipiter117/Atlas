@@ -2,9 +2,9 @@
 // and drives the match: 60 rule ticks a second, drawn as fast as the screen
 // allows, blending between ticks so movement looks smooth.
 
-import { createMatch, step, spawnOptions } from './sim/match.js';
+import { createMatch, step, spawnOptions, weaponOf, eyeOf, heightOf } from './sim/match.js';
 import { seedFrom } from './sim/rng.js';
-import { buildMap } from './sim/map.js';
+import { buildMap, raycast, heightAt } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
 import { buildWorld, buildPoints } from './render/world.js';
 import { SoldierView, loadSheet } from './render/soldiers.js';
@@ -44,7 +44,7 @@ const t = (key, vars) => {
 const colours = rules.factions.order.map((side) => rules.factions.sides[side].colour);
 
 // Settings kept between visits.
-const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', bots: 'veteran', classId: 'rifleman', sens: 1 }, (() => {
+const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10 }, (() => {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) ?? {}; } catch { return {}; }
 })());
 const saveSettings = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* private mode */ } };
@@ -148,6 +148,7 @@ function drawMenu() {
   choices($('pick-map'), rules.mapOrder.map((m) => ({ value: m, label: t(rules.maps[m].nameKey) })), settings.map, (v) => { settings.map = v; saveSettings(); showMap(v); drawMenu(); });
   choices($('pick-mode'), rules.modes.order.map((m) => ({ value: m, label: t(rules.modes.modes[m].nameKey) })), settings.mode, (v) => { settings.mode = v; saveSettings(); drawMenu(); });
   $('mode-blurb').textContent = t(rules.modes.modes[settings.mode].blurbKey);
+  choices($('pick-size'), rules.game.teamSizes.map((n) => ({ value: n, label: t('menu.perSide', { n }) })), settings.teamSize, (v) => { settings.teamSize = v; saveSettings(); drawMenu(); });
   choices($('pick-bots'), rules.bots.order.map((d) => ({ value: d, label: t(rules.bots.difficulty[d].nameKey) })), settings.bots, (v) => { settings.bots = v; saveSettings(); drawMenu(); });
   drawClassCards();
   $('sens').value = settings.sens;
@@ -166,6 +167,7 @@ drawMenu();
 // The match.
 let match = null; // { state, map, bots, playerId }
 let paused = false;
+let frozen = false; // tests only: stop the clock so a staged scene can be photographed
 let deathClass = null, deathSpawn = 'base', wantDeploy = false, deathShown = false;
 let acc = 0, last = performance.now();
 let eyeY = 1.6;
@@ -176,7 +178,7 @@ async function startMatch() {
   await sheetsReady;
   $('deploy').disabled = false;
   const seed = params.has('seed') ? seedFrom(params.get('seed')) : (Date.now() >>> 0);
-  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, playerTeam: settings.side, playerClass: settings.classId, playerName: t('you'), botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
+  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, playerTeam: settings.side, playerClass: settings.classId, playerName: t('you'), teamSize: rules.game.teamSizes.includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
   showMap(state.mapId);
   hud = new Hud(t, rules, map, colours);
   const bots = createBots(state, rules, map, settings.bots);
@@ -196,7 +198,7 @@ async function startMatch() {
   deathClass = settings.classId; deathSpawn = 'base';
   acc = 0; last = performance.now();
   input.lock();
-  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => draw(16, performance.now()), hud: () => hud };
+  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => draw(16, performance.now()), hud: () => hud, match: () => match, fx: () => fx, freeze: (on) => { frozen = on; } };
 }
 $('deploy').addEventListener('click', startMatch);
 
@@ -241,12 +243,36 @@ function missDistance(e, me, eye) {
   return Math.hypot(ax + bx * k - me.x, ay + by * k - eye, az + bz * k - me.z);
 }
 
+/** Blood on the ground under a soldier who was hit, and on whatever is just behind them. */
+function bloodStains(target, e) {
+  const { at } = e;
+  const map = match.map;
+  const size = Math.min(1.3, 0.45 + e.amount / 60);
+  fx.blood(target.x + at.dx * 0.5, 0.01, target.z + at.dz * 0.5, 0, 1, 0, size);
+  const t = raycast(map, at.x, at.y, at.z, at.dx, at.dy, at.dz, 2.6);
+  if (t >= 2.6) return;
+  const px = at.x + at.dx * t, py = at.y + at.dy * t, pz = at.z + at.dz * t;
+  if (py < 0.08) { fx.blood(px, 0.01, pz, 0, 1, 0, size * 0.8); return; }
+  // Which face of the tile was struck: its top, or the side nearest the hit.
+  const T = map.tile, ix = px + at.dx * 0.02, iz = pz + at.dz * 0.02;
+  const c = Math.floor(ix / T), r = Math.floor(iz / T);
+  const top = heightAt(map, ix, iz);
+  let n;
+  if (py >= top - 0.04) n = [0, 1, 0];
+  else {
+    const faces = [[px - c * T, [-1, 0, 0]], [(c + 1) * T - px, [1, 0, 0]], [pz - r * T, [0, 0, -1]], [(r + 1) * T - pz, [0, 0, 1]]];
+    faces.sort((a, b) => a[0] - b[0]);
+    n = faces[0][1];
+  }
+  fx.blood(px, py, pz, n[0], n[1], n[2], size * (0.8 + Math.abs(at.dy)));
+}
+
 function handleEvents(state, me) {
   for (const e of state.events) {
     const s = e.id !== undefined ? state.soldiers.find((x) => x.id === e.id) : null;
     const dist = s ? Math.hypot(s.x - me.x, s.z - me.z) : 0;
     if (e.type === 'shot') {
-      const w = rules.classes.classes[s.classId].weapon;
+      const w = s.slot === 1 ? rules.classes.classes[s.classId].secondary : rules.classes.classes[s.classId].weapon;
       if (e.pellet === 0) {
         if (s.id === me.id) viewModel.fired(rules.classes.weapons[w].kick);
         sound.shot(w, s.id === me.id ? 0 : dist);
@@ -261,7 +287,7 @@ function handleEvents(state, me) {
       if (!e.hit && (e.pellet === 0 || e.pellet % 3 === 0)) fx.puff(e.ex, e.ey, e.ez, '#9c7254', 3, 0.6);
       // Enemy fire that just missed you: a crack and a faint streak from the shooter's side.
       if (e.pellet === 0 && me.alive && s.team !== me.team) {
-        const eye = rules.game.soldier.stances[me.stance].eye;
+        const eye = eyeOf(rules, me);
         const endNear = Math.hypot(e.ex - me.x, e.ez - me.z) < 0.8;
         if (!(e.hit && endNear) && missDistance(e, me, eye) < 1.4) {
           sound.whizz();
@@ -280,7 +306,8 @@ function handleEvents(state, me) {
         sound.hurt(e.amount);
         if (!reduceMotion) { punch.pitch += 0.02 + e.amount * 0.0015; punch.yaw += (jolt() - 0.5) * 0.04; punch.shake = 1; }
       }
-      if (s) fx.puff(s.x, rules.game.soldier.stances[s.stance].height * 0.7, s.z, '#ffcf7a', 2, 0.5);
+      if (s) fx.puff(s.x, heightOf(rules, s) * 0.85, s.z, '#ffcf7a', 2, 0.5);
+      if (s && e.at) bloodStains(s, e);
     }
     if (e.type === 'kill') {
       const killer = state.soldiers.find((x) => x.id === e.by);
@@ -382,7 +409,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dtMs = Math.min(100, now - last);
   last = now;
-  if (match && !paused && !match.state.over) {
+  if (match && !paused && !frozen && !match.state.over) {
     acc += dtMs;
     let n = 0;
     while (acc >= match.state.dt && n < 6) { tick(); acc -= match.state.dt; n++; }
@@ -408,11 +435,10 @@ function draw(dtMs, now) {
   const me = player();
   const alpha = match.state.over || paused ? 1 : Math.min(1, acc / state.dt);
   const cls = rules.classes.classes[me.classId];
-  const w = rules.classes.weapons[cls.weapon];
+  const w = weaponOf(rules, me);
 
   // Camera.
-  const so = rules.game.soldier;
-  const targetEye = me.alive ? so.stances[me.stance].eye : 0.4;
+  const targetEye = me.alive ? eyeOf(rules, me) : 0.4;
   eyeY += (targetEye - eyeY) * Math.min(1, dtMs / 90);
   const px = me.px + (me.x - me.px) * alpha, pz = me.pz + (me.z - me.pz) * alpha;
   camera.position.set(px, eyeY, pz);
@@ -429,7 +455,7 @@ function draw(dtMs, now) {
     }
   } else {
     const killer = state.soldiers.find((x) => x.id === me.killedBy && x.alive);
-    if (killer) { camera.lookAt(killer.x, so.stances[killer.stance].height * 0.7, killer.z); }
+    if (killer) { camera.lookAt(killer.x, heightOf(rules, killer) * 0.7, killer.z); }
     if (!deathShown && state.timeMs - me.deathMs > 1200) showDeath(me);
     if (deathShown) {
       const wait = Math.ceil(me.respawnMs / 1000);
@@ -459,7 +485,8 @@ function draw(dtMs, now) {
   const scoped = me.alive && me.ads && w.model.scope && viewModel.adsT > 0.85;
   $('scope').hidden = !scoped;
   const side = rules.factions.sides[state.teams[me.team].side];
-  viewModel.setWeapon(`${me.classId}:${me.team}`, cls.weapon, w.model, side.viewmodel);
+  const weaponId = me.slot === 1 ? cls.secondary : cls.weapon;
+  viewModel.setWeapon(`${weaponId}:${me.team}`, weaponId, w.model, side.viewmodel);
   viewModel.update(me, w, dtMs, reduceMotion);
   viewModel.render(renderer, camera.aspect, !me.alive || scoped);
   hud.update(state, me, dtMs);

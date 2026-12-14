@@ -13,6 +13,7 @@ test('menu shows sides, modes, bots and five classes with portraits', async ({ p
   await expect(page.locator('#title')).toHaveText('Frontier Strike');
   await expect(page.locator('#pick-side button')).toHaveCount(2);
   await expect(page.locator('#pick-map button')).toHaveCount(3);
+  await expect(page.locator('#pick-size button')).toHaveCount(3);
   await expect(page.locator('#pick-mode button')).toHaveCount(2);
   await expect(page.locator('#pick-bots button')).toHaveCount(3);
   await expect(page.locator('#pick-class img')).toHaveCount(5, { timeout: 20000 });
@@ -81,6 +82,10 @@ test('controls: double-tap W to sprint, E toggles aim, P pauses, the full screen
   expect(await page.evaluate(() => window.__fps.input.ads)).toBe(true);
   await page.keyboard.press('e');
   expect(await page.evaluate(() => window.__fps.input.ads)).toBe(false);
+  await page.keyboard.press('2');
+  await page.evaluate(() => { window.__fps.forceStep(40); window.__fps.drawNow(); });
+  await expect(page.locator('#weapon-name')).toContainText('pistol');
+  await page.keyboard.press('1');
   await page.keyboard.press('p');
   await expect(page.locator('#pause')).toBeVisible();
   await page.keyboard.press('p');

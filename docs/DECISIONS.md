@@ -904,3 +904,11 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **A labelled handicap**, bots.json damageMul (Recruit 0.7, Veteran 0.85, Elite 1), applies only to bots' damage to the human player, as CLAUDE.md allows labelled difficulty bonuses. It lives in the match state, so replays stay exact.
 - **Respawn 4 s** (was 8): with fewer unfair deaths, less waiting keeps the pace up.
 - **Sprint is a double tap of W, held** (Matthew's choice); aiming with E toggles because holding a key while steering with WASD on a touchpad is awkward.
+
+## Frontier Strike: peeking, sidearms and decals (Dec 2026)
+- **Peeking is a rule, not just a picture.** A crouching soldier facing cover 0.5 to 1.5 m high (checked 0.55 and 0.95 m ahead) is "in cover": the hit cylinder is cover + 0.12 m (top of the head). Aiming, firing, or having fired in the last 0.45 s raises it to cover + 0.5 m (head and shoulders) and the eye to cover + 0.28 m, so shots clear the cover. The head zone is the top 0.28 m, so a peeking soldier is open to headshots: the price of firing from cover. All numbers are in game.json soldier.peek. eyeOf and heightOf in the rules are used by shooting, sight lines, bots, the camera and the soldier pictures, so all five agree.
+- **Other soldiers in cover are drawn sunk** so their picture's top matches their exposed height: a crouch picture when hiding, the standing aim picture when peeking. The cover in front hides the rest.
+- **Sidearms**: every class has secondary "pistol" in classes.json; the held weapon's ammunition lives in mag and reserve and the other's in stash, so the rest of the game is unchanged. Swapping takes 0.45 s (game.json switchMs). Bots swap to the pistol only with an empty main weapon and a target within 22 m.
+- **The machine gun's iron sights became a red dot**: the rear sight sat too close to the eye at real proportions and hid the point of aim.
+- **Hit events carry the impact point and bullet direction** (presentation only) so blood can be placed on the ground and on the face of whatever is behind the target, found with the same grid ray as bullets. At most 90 stains, fading after 20 s.
+- **Team size is a menu choice (5, 10, 15)** from game.json teamSizes; 10 remains the default.

@@ -13,6 +13,9 @@ export class Effects {
     this.grenadeGeo = new THREE.SphereGeometry(0.08, 8, 6);
     this.grenadeMat = new THREE.MeshLambertMaterial({ color: '#2c2f2a' });
     this.grenades = new Map();
+    this.decals = [];
+    this.decalGeo = new THREE.PlaneGeometry(1, 1);
+    this.decalMats = [0, 1, 2].map((i) => new THREE.MeshLambertMaterial({ map: splatterTexture(i), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
     this.light = new THREE.PointLight('#ffb060', 0, 18);
     scene.add(this.light);
     this.lightMs = 0;
@@ -68,6 +71,20 @@ export class Effects {
     this.add(m, 600, (it) => { const k = it.age / it.life; it.obj.scale.setScalar(0.5 + k * r); it.obj.material.opacity = 0.8 * (1 - k); });
   }
 
+  /** A blood stain on the ground or a wall, facing along the surface normal (nx, ny, nz). Fades after a while. */
+  blood(x, y, z, nx, ny, nz, size) {
+    const mat = this.decalMats[Math.floor(this.rand() * this.decalMats.length)].clone();
+    const m = new THREE.Mesh(this.decalGeo, mat);
+    m.position.set(x + nx * 0.015, y + ny * 0.015, z + nz * 0.015);
+    m.lookAt(m.position.x + nx, m.position.y + ny, m.position.z + nz);
+    m.rotateZ(this.rand() * Math.PI * 2);
+    m.scale.setScalar(size);
+    m.renderOrder = 1;
+    this.scene.add(m);
+    this.decals.push({ m, age: 0 });
+    while (this.decals.length > 90) { const d = this.decals.shift(); this.scene.remove(d.m); d.m.material.dispose(); }
+  }
+
   syncGrenades(list) {
     const live = new Set();
     for (const g of list) {
@@ -83,6 +100,13 @@ export class Effects {
     const sec = dtMs / 1000;
     this.lightMs -= dtMs;
     this.light.intensity = this.lightMs > 0 ? 3 * this.lightMs / 200 : 0;
+    this.decals = this.decals.filter((d) => {
+      d.age += dtMs;
+      if (d.age > 20000) d.m.material.opacity = Math.max(0, 1 - (d.age - 20000) / 6000);
+      if (d.age < 26000) return true;
+      this.scene.remove(d.m); d.m.material.dispose();
+      return false;
+    });
     this.items = this.items.filter((it) => {
       it.age += dtMs;
       if (it.age >= it.life) { this.drop(it); return false; }
@@ -90,4 +114,21 @@ export class Effects {
       return true;
     });
   }
+}
+
+/** Painted blood splatters (three shapes): a dark pool with drops thrown to one side. */
+function splatterTexture(seed) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  const r = fxRandom(500 + seed * 17);
+  const blob = (x, y, rad, a) => { g.fillStyle = `rgba(${90 + r() * 40},${4 + r() * 8},${2 + r() * 4},${a})`; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill(); };
+  for (let i = 0; i < 9; i++) blob(64 + (r() - 0.5) * 26, 64 + (r() - 0.5) * 26, 10 + r() * 14, 0.85);
+  const dir = r() * Math.PI * 2;
+  for (let i = 0; i < 22; i++) {
+    const d = 26 + r() * 34, a = dir + (r() - 0.5) * 1.6;
+    blob(64 + Math.cos(a) * d, 64 + Math.sin(a) * d, 1 + r() * 4.5, 0.85);
+  }
+  const t = new THREE.CanvasTexture(c);
+  return t;
 }

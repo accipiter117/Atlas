@@ -2,6 +2,8 @@
 // that always turns to face the camera, showing whichever of the 8 facings
 // matches the angle you see the soldier from. Presentation only.
 
+import { heightOf } from '../sim/match.js';
+
 const DIR_COUNT = 8;
 
 const VERT = `
@@ -129,9 +131,12 @@ export class SoldierView {
       v.mat.uniforms.rect.value.set(fxp / v.sheet.W, 1 - (fyp + fh) / v.sheet.H, (fxp + fw) / v.sheet.W, 1 - fyp / v.sheet.H);
       v.mesh.scale.set(fw * mpp, fh * mpp, 1);
       v.mesh.position.set(-ox * mpp, -(fh - oy) * mpp, 0);
+      // Behind low cover the picture sinks so only what the rules expose shows over it:
+      // the top of the head when hiding, head and shoulders when peeking to fire.
+      v.group.position.y = s.alive && s.cover > 0 ? Math.min(0, heightOf(rules, s) - oy * mpp) : 0;
       v.flash = Math.max(0, v.flash - dtMs / 120);
       v.mat.uniforms.flash.value = v.flash * 0.8;
-      v.marker.position.set(x, rules.game.soldier.stances[s.stance].height + 0.45, z);
+      v.marker.position.set(x, heightOf(rules, s) + 0.45, z);
       v.marker.rotation.y += dtMs / 400;
     }
     for (const id of [...this.views.keys()]) if (!state.soldiers.some((s) => s.id === id)) this.remove(id);
@@ -147,6 +152,7 @@ export class SoldierView {
       if (firing && has('proneShoot')) return { name: 'proneShoot' };
       return { name: 'prone', hold: -1 };
     }
+    if (s.cover > 0 && s.peek) return firing ? { name: 'shoot' } : { name: 'idle' };
     if (s.stance === 'crouch') {
       if (firing && has('crouchShoot')) return { name: 'crouchShoot' };
       if (moving && has('crouchWalk')) return { name: 'crouchWalk' };
