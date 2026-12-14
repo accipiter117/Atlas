@@ -18,7 +18,18 @@ export class Effects {
     this.lightMs = 0;
   }
 
-  add(obj, life, tick) { this.scene.add(obj); this.items.push({ obj, life, age: 0, tick }); }
+  add(obj, life, tick) {
+    // A fixed ceiling, so a long stall (a slow frame, a hidden tab) can never pile up thousands of effects.
+    while (this.items.length >= 300) this.drop(this.items.shift());
+    this.scene.add(obj);
+    this.items.push({ obj, life, age: 0, tick });
+  }
+
+  drop(it) {
+    this.scene.remove(it.obj);
+    if (it.obj.geometry !== this.puffGeo) it.obj.geometry.dispose();
+    it.obj.material.dispose();
+  }
 
   tracer(x, y, z, ex, ey, ez) {
     const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, y, z), new THREE.Vector3(ex, ey, ez)]);
@@ -74,12 +85,7 @@ export class Effects {
     this.light.intensity = this.lightMs > 0 ? 3 * this.lightMs / 200 : 0;
     this.items = this.items.filter((it) => {
       it.age += dtMs;
-      if (it.age >= it.life) {
-        this.scene.remove(it.obj);
-        if (it.obj.geometry !== this.puffGeo) it.obj.geometry.dispose();
-        it.obj.material.dispose();
-        return false;
-      }
+      if (it.age >= it.life) { this.drop(it); return false; }
       it.tick?.(it, sec);
       return true;
     });

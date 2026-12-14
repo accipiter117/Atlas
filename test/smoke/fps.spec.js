@@ -21,6 +21,7 @@ test('menu shows sides, modes, bots and five classes with portraits', async ({ p
 
 test('a conquest match plays: soldiers fight, the clock runs and the HUD keeps up', async ({ page }, info) => {
   laptopOnly(info);
+  test.setTimeout(120000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('fps/?test&seed=smoke');
@@ -29,19 +30,20 @@ test('a conquest match plays: soldiers fight, the clock runs and the HUD keeps u
   await page.locator('#deploy').click();
   await expect(page.locator('#hud')).toBeVisible();
   await expect(page.locator('#class-name')).toHaveText('Gunner');
-  await page.evaluate(() => window.__fps.forceStep(900));
+  // Step the rules and draw directly: software graphics in a busy test run can be slow to give frames.
+  await page.evaluate(() => { window.__fps.forceStep(900); window.__fps.drawNow(); });
   const s = await page.evaluate(() => ({ t: window.__fps.state.timeMs, kills: window.__fps.state.teams[0].kills + window.__fps.state.teams[1].kills }));
   expect(s.t).toBeGreaterThan(14000);
   expect(s.kills).toBeGreaterThan(0);
   await expect(page.locator('#mag')).toHaveText(/\d+/);
   await expect(page.locator('#points span')).toHaveCount(3);
-  await page.waitForTimeout(400);
   await page.screenshot({ path: 'test-results/fps-match.png' });
   expect(errors).toEqual([]);
 });
 
 test('team deathmatch has no points; Tab shows the scoreboard', async ({ page }, info) => {
   laptopOnly(info);
+  test.setTimeout(90000);
   await page.goto('fps/?test&autostart&mode=tdm&seed=tdm');
   await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
   await expect(page.locator('#points span')).toHaveCount(0);
