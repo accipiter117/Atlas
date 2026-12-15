@@ -37,10 +37,14 @@ function placeCamera() {
   camera.lookAt(orbit.target.x, d > 5 ? 1.0 : orbit.target.y, orbit.target.z);
 }
 
+let loading = 0;
 async function loadUnit(id) {
-  const r = await fetch(`${BASE}${id}.json`); const text = await r.text(); fileBytes = text.length;
-  model = JSON.parse(text);
-  if (soldier) { soldier.dispose(); }
+  // Picking quickly: only the last soldier asked for is shown, and the old one always goes first.
+  const ticket = ++loading;
+  const r = await fetch(`${BASE}${id}.json`); const text = await r.text();
+  if (ticket !== loading) return;
+  fileBytes = text.length; model = JSON.parse(text);
+  if (soldier) { soldier.dispose(); soldier = null; }
   for (const c of crowd) c.dispose(); crowd = [];
   soldier = build(THREE, model, { teamColour: team || undefined });
   scene.add(soldier.object);

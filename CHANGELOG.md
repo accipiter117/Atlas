@@ -73,6 +73,10 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Sprite Forge 3D viewer: one soldier at a time (Dec 2026)
+
+- Fixed: picking another soldier in the 3D viewer left the old one standing in the same spot, so the models overlapped. The old soldier is now removed first, even when you switch quickly. (The same fix is in the loader Frontier Strike will use.)
+
 ## Sprite Forge 3D: real 3D soldiers for Frontier Strike (Dec 2026)
 
 What you can try:

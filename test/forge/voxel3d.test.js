@@ -135,5 +135,7 @@ test('3D loader: three.js r128 builds one skinned mesh that poses like the file,
   assert.ok(muzzle.z > 0.3 && muzzle.y > 0.8, 'the muzzle is in front, at chest height');
   s.setAim(0.5); s.play('idle', 0); s.object.updateMatrixWorld(true);
   assert.ok(s.anchor('muzzle').getWorldPosition(new THREE.Vector3()).y > muzzle.y + 0.1, 'aiming up raises the muzzle');
-  s.dispose();
+  // Disposing takes the soldier out of the scene (three.js r128 has no removeFromParent).
+  const scene = new THREE.Scene(); scene.add(s.object); s.dispose();
+  assert.equal(scene.children.length, 0);
 });

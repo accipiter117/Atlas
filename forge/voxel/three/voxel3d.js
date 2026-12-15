@@ -142,7 +142,7 @@ export function build(THREE, model, opts = {}) {
     anchor: (name) => anchors[name] || null,
     /** The fx of an animation frame (eg 'flash' when the shot fires), so the game can add muzzle flashes or sounds. */
     fxAt: (name, tMs) => { const a = model.anims[name]; if (!a || !a.fx) return null; const f = a.loop ? Math.floor(tMs / a.ms) % a.frames : Math.min(a.frames - 1, Math.floor(tMs / a.ms)); return a.fx[f] || null; },
-    dispose() { geometry.dispose(); if (!opts.material) material.dispose(); if (skeleton.dispose) skeleton.dispose(); object.removeFromParent?.(); },
+    dispose() { geometry.dispose(); if (!opts.material) material.dispose(); if (skeleton.dispose) skeleton.dispose(); if (object.parent) object.parent.remove(object); },
   };
 }
 
