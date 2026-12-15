@@ -12,6 +12,7 @@ import { ViewModel, buildGun, gunEnvironment } from './render/viewmodel.js';
 import { Effects } from './render/fx.js';
 import { Placed } from './render/placed.js';
 import { Weather } from './render/weather.js';
+import { MatchStats } from './ui/stats.js';
 import { Sound } from './render/audio.js';
 import { fxRandom } from './render/fxRandom.js';
 import { Input } from './ui/input.js';
@@ -47,7 +48,7 @@ const t = (key, vars) => {
 const colours = rules.factions.order.map((side) => rules.factions.sides[side].colour);
 
 // Settings kept between visits.
-const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', conditions: 'day', nightVision: false, bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
+const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', conditions: 'day', nightVision: false, fov: 75, volume: 0.5, quality: 'high', showFps: false, bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) ?? {}; } catch { return {}; }
 })());
 const saveSettings = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* private mode */ } };
@@ -73,6 +74,7 @@ const fx = new Effects(scene);
 const placed = new Placed(scene, colours);
 const sound = new Sound();
 const weather = new Weather(scene);
+const stats = new MatchStats();
 // Your weapon torch: one spotlight that follows the camera, in the scene only for dark conditions
 // (dimmed when off) so the lighting never changes mid-match and costs nothing by day.
 const torchLight = new THREE.SpotLight('#fff0d0', 0, 30, 0.42, 0.55, 1.2);
@@ -100,6 +102,7 @@ function showMap(id, condId = settings.conditions) {
   const theme = themeFor(id, cond);
   world = buildWorld(scene, buildMap(rules.maps[id], rules.terrain), colours, theme);
   viewModel.setLight(theme);
+  weather.scale = rules.game.graphics[settings.quality]?.particles ?? 1;
   weather.set(rules.conditions.conditions[cond], world.lights, sound, reduceMotion);
   const dark = !!rules.conditions.conditions[cond].dark;
   if (dark) scene.add(torchLight); else scene.remove(torchLight);
@@ -107,10 +110,34 @@ function showMap(id, condId = settings.conditions) {
   fx.setConditions(rules.conditions.conditions[cond]);
   Object.assign(lightEnv, { shade: rules.conditions.conditions[cond].shade ?? 1, cond: rules.conditions.conditions[cond], torch: rules.conditions.torch, myTorch: false });
   worldMapId = key;
+  applyGraphics();
 }
 showMap(settings.map);
 let pointViews = [];
 let hud = null;
+
+/** Graphics quality: shadows (and their sharpness), screen resolution and how much weather to draw. */
+function applyGraphics() {
+  const g = rules.game.graphics;
+  if (!g[settings.quality]) settings.quality = 'high';
+  const q = g[settings.quality];
+  renderer.setPixelRatio(Math.min(devicePixelRatio, q.pixelRatio));
+  const shadows = q.shadow > 0;
+  if (renderer.shadowMap.enabled !== shadows) {
+    renderer.shadowMap.enabled = shadows;
+    scene.traverse((o) => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; });
+  }
+  const sun = world?.lights?.sun;
+  if (sun) {
+    sun.castShadow = shadows;
+    if (shadows && sun.shadow.mapSize.x !== q.shadow) {
+      sun.shadow.mapSize.set(q.shadow, q.shadow);
+      sun.shadow.map?.dispose(); sun.shadow.map = null;
+    }
+  }
+  weather.scale = q.particles;
+  resize();
+}
 
 function resize() {
   const w = innerWidth, h = innerHeight;
@@ -315,12 +342,38 @@ function drawPreview(weaponId, w) {
 }
 $('lo-done').addEventListener('click', () => { $('loadout').hidden = true; loadoutBack?.(); });
 $('open-loadout').addEventListener('click', () => openLoadout(settings.classId, () => drawClassCards()));
-for (const id of ['sens', 'sens-pause']) {
+for (const id of ['sens', 'sens-pause', 'set-sens']) {
   $(id).addEventListener('input', (e) => {
     settings.sens = Number(e.target.value); input.sens = settings.sens; saveSettings();
-    $('sens').value = settings.sens; $('sens-pause').value = settings.sens;
+    $('sens').value = settings.sens; $('sens-pause').value = settings.sens; $('set-sens').value = settings.sens;
   });
 }
+
+// Settings: field of view, volume, graphics quality and a frame counter.
+let settingsBack = null;
+function openSettings(from) {
+  settingsBack = from;
+  $(from).hidden = true;
+  drawSettings();
+  $('settings').hidden = false;
+}
+function drawSettings() {
+  $('set-sens').value = settings.sens;
+  $('set-fov').value = settings.fov; $('set-fov-out').textContent = `${settings.fov}`;
+  $('set-volume').value = settings.volume;
+  $('set-fps').checked = !!settings.showFps;
+  const g = rules.game.graphics;
+  choices($('set-quality'), g.order.map((q) => ({ value: q, label: t(`quality.${q}`) })), settings.quality, (v) => { settings.quality = v; saveSettings(); applyGraphics(); drawSettings(); });
+  $('set-quality-blurb').textContent = t(`quality.${settings.quality}.blurb`);
+}
+$('set-fov').addEventListener('input', (e) => { settings.fov = Number(e.target.value); $('set-fov-out').textContent = `${settings.fov}`; saveSettings(); });
+$('set-volume').addEventListener('input', (e) => { settings.volume = Number(e.target.value); sound.setVolume(settings.volume); saveSettings(); });
+$('set-fps').addEventListener('change', (e) => { settings.showFps = e.target.checked; saveSettings(); $('fps-counter').hidden = !settings.showFps; });
+$('open-settings').addEventListener('click', () => openSettings('menu'));
+$('pause-settings').addEventListener('click', () => openSettings('pause'));
+$('settings-done').addEventListener('click', () => { $('settings').hidden = true; if (settingsBack) $(settingsBack).hidden = false; });
+sound.setVolume(settings.volume);
+$('fps-counter').hidden = !settings.showFps;
 drawMenu();
 
 // The match.
@@ -343,6 +396,8 @@ async function startMatch() {
   hud = new Hud(t, rules, map, colours);
   const bots = createBots(state, rules, map, settings.bots);
   placed.reset();
+  stats.reset();
+  $('end-summary').innerHTML = '';
   world.refresh(map);
   for (const pv of pointViews) scene.remove(pv.group);
   pointViews = buildPoints(scene, state.points, '#bdb7ab');
@@ -411,6 +466,7 @@ function tick() {
     input.reset(me.yaw);
     input.lock();
   }
+  stats.record(state, rules, me);
   handleEvents(state, me);
 }
 
@@ -551,7 +607,7 @@ function handleEvents(state, me) {
     if (e.type === 'resupply') fx.ring(e.x, e.z, e.r, '#e0a13a');
     if (e.type === 'end') endMatch();
   }
-  if (coverChanged) world.refresh(match.map);
+  if (coverChanged) { world.refresh(match.map); hud.miniBg = hud.paintMinimap(); }
 }
 
 function endMatch() {
@@ -560,6 +616,7 @@ function endMatch() {
   const s = match.state;
   const title = s.winner >= 0 ? t('end.won', { side: t(rules.factions.sides[s.teams[s.winner].side].nameKey) }) : t('end.draw');
   hud.board(s, player(), title, true);
+  $('end-summary').innerHTML = stats.summaryHtml(s, rules, t, (x, me) => hud.name(x, me), player());
   $('board').hidden = false;
   $('death').hidden = true;
 }
@@ -570,6 +627,7 @@ function showDeath(me) {
   input.unlock();
   const killer = s.soldiers.find((x) => x.id === me.killedBy);
   $('death-title').innerHTML = killer ? t('death.killedBy', { name: hud.name(killer, me) }) : escapeHtml(t('death.died'));
+  $('death-recap').innerHTML = stats.recapHtml(s, rules, t, (x, m) => hud.name(x, m), me);
   classCards($('death-class'), me.team, deathClass, (id) => { deathClass = id; showDeath(me); });
   $('death-loadout').textContent = `${t('loadout.edit')}: ${t(rules.classes.classes[deathClass].nameKey)}`;
   $('death-loadout').onclick = () => openLoadout(deathClass, () => showDeath(me));
@@ -577,9 +635,58 @@ function showDeath(me) {
   if (!opts.includes(deathSpawn)) deathSpawn = 'base';
   const label = (o) => (o === 'base' ? t('spawn.base') : o.startsWith('rally:') ? t('spawn.rally') : t('spawn.point', { id: o }));
   choices($('death-spawn'), opts.map((o) => ({ value: o, label: label(o) })), deathSpawn, (v) => { deathSpawn = v; showDeath(me); });
+  drawDeployMap(s, me, opts);
   $('death').hidden = false;
 }
 $('respawn').addEventListener('click', () => { wantDeploy = true; sound.start(); });
+
+/** Where each spawn choice is on the map: your base, held points and rally beacons. */
+function spawnSpot(s, team, o) {
+  if (o === 'base') {
+    const list = match.map.spawns[team];
+    return { x: list.reduce((a, p) => a + p.x, 0) / list.length, z: list.reduce((a, p) => a + p.z, 0) / list.length };
+  }
+  if (o.startsWith('rally:')) return s.beacons.find((b) => `rally:${b.id}` === o);
+  return s.points.find((p) => p.id === o);
+}
+
+/** The deploy map on the death screen: click a marker to choose where to come back in. */
+function drawDeployMap(s, me, opts) {
+  const c = $('death-map'), g = c.getContext('2d');
+  const map = match.map, sx = c.width / map.width, sz = c.height / map.depth;
+  g.clearRect(0, 0, c.width, c.height);
+  g.fillStyle = 'rgba(16,18,22,0.85)'; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(hud.miniBg, 0, 0, c.width, c.height);
+  for (const p of s.points) {
+    g.strokeStyle = p.owner >= 0 ? colours[p.owner] : '#bbb'; g.lineWidth = 2;
+    g.beginPath(); g.arc(p.x * sx, p.z * sz, p.r * sx, 0, Math.PI * 2); g.stroke();
+  }
+  c.spots = opts.map((o) => ({ o, at: spawnSpot(s, me.team, o) })).filter((q) => q.at);
+  for (const { o, at } of c.spots) {
+    const x = at.x * sx, y = at.z * sz, on = o === deathSpawn;
+    g.fillStyle = on ? '#ffd24a' : colours[me.team];
+    g.strokeStyle = '#fff'; g.lineWidth = on ? 3 : 1.5;
+    g.beginPath(); g.arc(x, y, on ? 11 : 8, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = '#111'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(o === 'base' ? 'H' : o.startsWith('rally:') ? 'R' : o, x, y);
+  }
+  // Where you fell.
+  g.strokeStyle = '#ff5a4a'; g.lineWidth = 2;
+  const fx0 = me.x * sx, fz0 = me.z * sz;
+  g.beginPath(); g.moveTo(fx0 - 5, fz0 - 5); g.lineTo(fx0 + 5, fz0 + 5); g.moveTo(fx0 + 5, fz0 - 5); g.lineTo(fx0 - 5, fz0 + 5); g.stroke();
+}
+$('death-map').addEventListener('click', (e) => {
+  const c = $('death-map'), r = c.getBoundingClientRect();
+  const x = (e.clientX - r.left) * c.width / r.width, y = (e.clientY - r.top) * c.height / r.height;
+  const map = match?.map;
+  if (!map || !c.spots) return;
+  let best = null, bd = 30;
+  for (const q of c.spots) {
+    const d = Math.hypot(q.at.x * c.width / map.width - x, q.at.z * c.height / map.depth - y);
+    if (d < bd) { bd = d; best = q; }
+  }
+  if (best) { deathSpawn = best.o; showDeath(player()); }
+});
 
 function setPaused(on) {
   paused = on;
@@ -648,8 +755,14 @@ function toMenu() {
 }
 
 // The frame loop.
+let fpsAvg = 60, fpsShownAt = 0;
 function frame(now) {
   requestAnimationFrame(frame);
+  const raw = now - last;
+  if (settings.showFps && raw > 0) {
+    fpsAvg += (1000 / raw - fpsAvg) * 0.05;
+    if (now - fpsShownAt > 250) { $('fps-counter').textContent = `${Math.round(fpsAvg)} fps`; fpsShownAt = now; }
+  }
   const dtMs = Math.min(100, now - last);
   last = now;
   if (match && !paused && !frozen && !match.state.over) {
@@ -717,7 +830,7 @@ function draw(dtMs, now) {
   }
   const zoom = me.alive && me.ads ? w.adsZoom : 1;
   input.zoom = zoom;
-  const fov = 75 / zoom;
+  const fov = settings.fov / zoom;
   if (Math.abs(camera.fov - fov) > 0.01) { camera.fov += (fov - camera.fov) * Math.min(1, dtMs / 60); camera.updateProjectionMatrix(); }
 
   for (const pv of pointViews) {

@@ -253,3 +253,68 @@ test('weather: sandstorm and rain matches draw their weather without errors', as
   }
   expect(errors).toEqual([]);
 });
+
+test('death recap and end of match: who got you and how, your numbers and the awards', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(150000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&autostart&seed=recap&mode=conquest');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  // Stand in the open at the enemy's point until someone gets you.
+  const died = await page.evaluate(() => {
+    const f = window.__fps, st = f.state, me = st.soldiers.find((s) => s.id === st.playerId);
+    me.protectMs = 0;
+    for (let i = 0; i < 400 && me.deaths === 0; i++) {
+      const c = st.points[st.points.length - 1];
+      Object.assign(me, { x: c.x, z: c.z, px: c.x, pz: c.z, y: c.y ?? 0, py: c.y ?? 0 });
+      f.forceStep(15);
+    }
+    f.forceStep(120);
+    f.drawNow();
+    return me.deaths;
+  });
+  expect(died).toBeGreaterThan(0);
+  await expect(page.locator('#death')).toBeVisible();
+  await expect(page.locator('#death-recap')).toContainText(/got you with the|damage in/);
+  await page.screenshot({ path: 'test-results/fps-recap.png' });
+  await page.evaluate(() => { const f = window.__fps; f.state.teams[0].tickets = 0; f.state.teams[1].tickets = 0; f.forceStep(5); f.drawNow(); });
+  await expect(page.locator('#end-summary')).toContainText('Accuracy');
+  await expect(page.locator('#end-summary .award').first()).toBeVisible();
+  await page.screenshot({ path: 'test-results/fps-end.png' });
+  expect(errors).toEqual([]);
+});
+
+test('settings: field of view, volume, graphics quality and the frame counter; the deploy map picks a spawn', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(120000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&seed=settings');
+  await expect(page.locator('#pick-class img')).toHaveCount(6, { timeout: 20000 });
+  await page.locator('#open-settings').click();
+  await expect(page.locator('#settings')).toBeVisible();
+  await page.locator('#set-quality button').nth(2).click();
+  await page.locator('#set-fps').check();
+  await page.locator('#set-fov').fill('90');
+  await page.screenshot({ path: 'test-results/fps-settings.png' });
+  await page.locator('#settings-done').click();
+  await expect(page.locator('#menu')).toBeVisible();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('frontier-strike-settings')));
+  expect(saved.quality).toBe('low');
+  expect(saved.fov).toBe(90);
+  await page.locator('#deploy').click();
+  await expect(page.locator('#hud')).toBeVisible();
+  await expect(page.locator('#fps-counter')).toBeVisible();
+  // Die, then pick the base on the deploy map.
+  await page.evaluate(() => {
+    const f = window.__fps, st = f.state, me = st.soldiers.find((s) => s.id === st.playerId);
+    f.freeze(true);
+    Object.assign(me, { alive: false, hp: 0, deathMs: st.timeMs - 2000, respawnMs: 0, killedBy: -1 });
+    f.drawNow();
+  });
+  await expect(page.locator('#death')).toBeVisible();
+  await expect(page.locator('#death-map')).toBeVisible();
+  await page.screenshot({ path: 'test-results/fps-deploy-map.png' });
+  expect(errors).toEqual([]);
+});

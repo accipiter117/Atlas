@@ -194,3 +194,26 @@ body.nv.critical canvas#view { filter: brightness(2.2) contrast(1.25) grayscale(
   background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%); }
 body.nv #nv-overlay { display: block; }
 @media (prefers-reduced-motion: reduce) { #nv-overlay { background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6) 100%); } }
+
+/* Death recap and end of match */
+.recap { text-align: center; max-width: 640px; }
+.recap-how { margin: 0 0 6px; }
+.recap-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 0.9rem; color: var(--ink-soft); }
+.end-summary { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.end-you { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.end-you div, .award { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; display: flex; flex-direction: column; align-items: center; min-width: 92px; }
+.end-you span, .award span { font-size: 0.75rem; color: var(--ink-soft); }
+.end-you strong { font-size: 1.2rem; }
+.awards { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.award small { font-size: 0.75rem; opacity: 0.85; }
+.award.mine { border-color: var(--good); }
+
+/* Settings */
+.settings-btn { min-height: 40px; padding: 6px 16px; }
+.settings .sens output { min-width: 3ch; display: inline-block; }
+.check { display: flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+.check input { width: 22px; height: 22px; }
+.fps-counter { position: fixed; top: 178px; left: 12px; z-index: 11; font: 600 0.8rem/1 system-ui, sans-serif; color: var(--ink); background: var(--panel); padding: 4px 8px; border-radius: 6px; pointer-events: none; }
+
+/* Deploy map on the death screen */
+.deploy-map { width: 300px; height: 250px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }

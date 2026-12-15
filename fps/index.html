@@ -49,6 +49,7 @@
     <div class="classes" id="pick-class"></div>
     <button id="open-loadout" class="loadout-btn"></button>
     <label class="sens"><span data-t="menu.sensitivity"></span> <input type="range" id="sens" min="0.3" max="2.5" step="0.05" value="1"></label>
+    <button id="open-settings" class="settings-btn" data-t="settings.title"></button>
     <button class="primary" id="deploy" data-t="menu.deploy"></button>
     <p class="controls" data-t="menu.controls"></p>
     <p class="loading" id="loading" hidden></p>
@@ -56,9 +57,11 @@
 
   <section class="overlay death" id="death" hidden>
     <h2 id="death-title"></h2>
+    <div class="recap" id="death-recap"></div>
     <div class="classes" id="death-class"></div>
     <button id="death-loadout" class="loadout-btn"></button>
     <h3 data-t="death.spawn"></h3>
+    <canvas class="deploy-map" id="death-map" width="300" height="250" aria-hidden="true"></canvas>
     <div class="choices" id="death-spawn"></div>
     <button class="primary" id="respawn"></button>
   </section>
@@ -86,14 +89,29 @@
     <h2 data-t="pause.title"></h2>
     <button class="primary" id="resume" data-t="pause.resume"></button>
     <label class="sens"><span data-t="menu.sensitivity"></span> <input type="range" id="sens-pause" min="0.3" max="2.5" step="0.05" value="1"></label>
+    <button id="pause-settings" class="settings-btn" data-t="settings.title"></button>
     <p class="controls" data-t="menu.controls"></p>
     <button id="quit" data-t="pause.quit"></button>
   </section>
+
+  <section class="overlay settings" id="settings" hidden>
+    <h2 data-t="settings.title"></h2>
+    <label class="sens"><span data-t="menu.sensitivity"></span> <input type="range" id="set-sens" min="0.3" max="2.5" step="0.05" value="1"></label>
+    <label class="sens"><span data-t="settings.fov"></span> <input type="range" id="set-fov" min="60" max="100" step="1" value="75"> <output id="set-fov-out"></output></label>
+    <label class="sens"><span data-t="settings.volume"></span> <input type="range" id="set-volume" min="0" max="1" step="0.05" value="0.5"></label>
+    <h3 data-t="settings.quality"></h3>
+    <div class="choices" id="set-quality"></div>
+    <p class="blurb" id="set-quality-blurb"></p>
+    <label class="check"><input type="checkbox" id="set-fps"> <span data-t="settings.fps"></span></label>
+    <button class="primary" id="settings-done" data-t="loadout.done"></button>
+  </section>
+  <div class="fps-counter" id="fps-counter" hidden></div>
 
   <button class="fullscreen" id="fullscreen" data-t="menu.fullscreen" hidden></button>
 
   <section class="overlay board" id="board" hidden>
     <h2 id="board-title"></h2>
+    <div class="end-summary" id="end-summary"></div>
     <div class="tables" id="board-tables"></div>
     <div class="end-actions" id="end-actions" hidden>
       <button class="primary" id="again" data-t="end.again"></button>

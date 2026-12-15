@@ -1,5 +1,19 @@
 # Changelog
 
+## Frontier Strike: death recap, end-of-match awards, settings, deploy map (Dec 2026)
+
+What you can try:
+- **When you die** you see who got you, with which gun and attachments, from how far, whether it was a headshot, and how much damage each enemy did to you that life.
+- **At the end of a match**: your kills, deaths, accuracy, headshots, revives, captures and longest kill, and five awards (Top gun, Field medic, On the objective, Sharpshooter, Hard to kill). Your own awards are outlined in green.
+- **Settings** (button on the menu and in the pause menu):
+  - mouse sensitivity and volume;
+  - **field of view** (60 to 100);
+  - **graphics**: High, Medium or Low. Low turns off shadows, lowers the resolution and thins the weather, for older laptops;
+  - an optional frames-per-second counter.
+- **Deploy map** on the death screen: your base (H), the points you hold and rally beacons (R), with an X where you fell. Click one to spawn there.
+- **The minimap updates** when sandbags are built or cover is destroyed.
+
+
 ## Frontier Strike: headshots by calibre, deadly shotguns up close (Dec 2026)
 
 What you can try:

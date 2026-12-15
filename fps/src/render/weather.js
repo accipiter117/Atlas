@@ -26,7 +26,7 @@ export class Weather {
     sound?.ambient(cond?.sound ?? null);
     const p = cond?.particles;
     if (!p) return;
-    const n = Math.round(p.count * (reduceMotion ? 0.4 : 1));
+    const n = Math.round(p.count * (reduceMotion ? 0.4 : 1) * (this.scale ?? 1));
     this.wind = p.wind;
     const len = p.kind === 'rain' ? 0.045 : 0.07;
     // Each streak runs along the wind: its two ends are a point and the point a moment later.

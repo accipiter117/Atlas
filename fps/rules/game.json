@@ -92,5 +92,29 @@
     5,
     10,
     15
-  ]
+  ],
+  "graphics": {
+    "_note": "Graphics quality presets (presentation only): shadow map size (0 = no shadows), the most screen pixels per CSS pixel, and how much weather to draw.",
+    "order": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "high": {
+      "shadow": 2048,
+      "pixelRatio": 1.5,
+      "particles": 1
+    },
+    "medium": {
+      "shadow": 1024,
+      "pixelRatio": 1,
+      "particles": 0.6
+    },
+    "low": {
+      "shadow": 0,
+      "pixelRatio": 0.75,
+      "particles": 0.3
+    },
+    "fovDefault": 75
+  }
 }
