@@ -985,3 +985,10 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 
 ## Frontier Strike: height on the older maps (Dec 2026)
 - Each map got height that fits its story, drawn with the same tool so it stays fair: the colony's landing pad became a raised platform (point B on top, so B is now king of the hill) with an operations block; the refinery a catwalk, pump house and loading dock; the outpost slit trenches, a watchtower and a command bunker. Broken sheet fences now drop to 0.3 m so they can be stepped over.
+
+## Frontier Strike: hit zones (Dec 2026)
+
+- **Three zones on the soldier's hit cylinder**, all data in fps/rules/game.json: head (the top headZone, 0.28 m), torso (from each stance's torsoFrom height up: 0.9 m standing, 0.5 m crouched, everything when prone) and legs. Matthew asked for head and torso hits to do 10% more for realism: headMul 1.8 to 1.98, torsoMul 1.0 to 1.1, legs stay at 1.
+- **On paper:** close-range shots to put someone down from 100, torso then head, before and after: rifle 5 and 3 (same), machine gun 6 to 5 and 3, submachine gun 7 to 6 and 4, carbine 6 and 4 to 3, belt-fed gun 4 and 3 to 2, assault machine gun 6 and 4 to 3, PDW 8 to 7 and 4, machine pistol 8 to 7 and 5 to 4, service pistol 5 to 4 and 3, heavy pistol 4 to 3 and 2; battle rifle, marksman rifles, shotguns and revolver unchanged. Fights get a little quicker and aim at the upper body is rewarded more; the rifle's place as the all-rounder is unchanged, and the automatic weapons that gain most were the slowest killers.
+- **Unwedging:** a soldier overlapping a wall, deck edge or ledge is moved to the nearest clear spot within 0.6 m before moving, using a fixed search order (no dice), so replays stay exact. Found because a bot on the ridge stood frozen on a slope.
+

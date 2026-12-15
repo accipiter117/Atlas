@@ -14,26 +14,29 @@
         "eye": 1.6,
         "height": 1.8,
         "speed": 4.2,
-        "spread": 1.0
+        "spread": 1.0,
+        "torsoFrom": 0.9
       },
       "crouch": {
         "eye": 1.05,
         "height": 1.2,
         "speed": 2.2,
-        "spread": 0.65
+        "spread": 0.65,
+        "torsoFrom": 0.5
       },
       "prone": {
         "eye": 0.35,
         "height": 0.5,
         "speed": 0.9,
-        "spread": 0.45
+        "spread": 0.45,
+        "torsoFrom": 0
       }
     },
     "sprintSpeed": 6.4,
     "adsSpeedMul": 0.6,
     "stanceChangeMs": 350,
     "headZone": 0.28,
-    "headMul": 1.8,
+    "headMul": 1.98,
     "switchMs": 450,
     "peek": {
       "_note": "Crouched behind cover between 0.5 and 1.5 m high, in the direction you face: hidden, only the top of the head (cover + hidden) shows; aiming or firing rises to head and shoulders (cover + exposed) with the eye at cover + eyeAbove.",
@@ -47,7 +50,9 @@
       "exposed": 0.5,
       "eyeAbove": 0.28,
       "holdMs": 450
-    }
+    },
+    "torsoMul": 1.1,
+    "_zonesNote": "Where a bullet lands: the top headZone metres of a soldier is the head (headMul), from the stance's torsoFrom height up to the head is the torso (torsoMul), below that the legs (full damage, no bonus). A prone soldier shows you mostly head and shoulders end on, so all of them counts as torso. Head 1.98 and torso 1.1 are both 10% up on the old 1.8 and 1.0 (Matthew, Dec 2026)."
   },
   "grenade": {
     "throwSpeed": 16,

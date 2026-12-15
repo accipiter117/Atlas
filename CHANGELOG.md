@@ -1,5 +1,16 @@
 # Changelog
 
+## Frontier Strike: head and torso hits hurt more (Dec 2026)
+
+What you can try:
+- **Where you hit matters more.** Shots to the head and the torso now do 10% more damage than before; shots to the legs are unchanged. A headshot is 1.98 times a gun's damage (was 1.8) and a torso hit 1.1 times.
+- Close up, aimed at the chest, that means one shot fewer to put someone down with the machine gun (5, was 6), the submachine gun (6, was 7), the PDW and machine pistol (7, was 8) and every pistol (service pistol 4, heavy pistol 3). A headshot is one shot faster with the carbine, the belt-fed gun, the assault machine gun and the machine pistol. The assault rifle, battle rifle, marksman rifles and shotguns are unchanged at their usual ranges.
+- The same goes for bots shooting you.
+- Fix: a soldier could get wedged against a ledge on a slope and stand frozen; they now step clear.
+
+Look out for:
+- Prone soldiers count as torso wherever you hit them (you mostly see head and shoulders end on), and a soldier peeking over cover shows only head and torso.
+
 ## Frontier Strike: weather, night and more height on every map (Dec 2026)
 
 What you can try:

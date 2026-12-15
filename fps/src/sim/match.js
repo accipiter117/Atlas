@@ -432,6 +432,8 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   s.moving = 0;
   const tm = rules.terrain.move;
   const stature = st.height;
+  // Wedged against a wall, deck edge or ledge (it can happen on slopes): step out to the nearest clear spot first.
+  if (s.grounded && !s.climbing && blocked(map, s.x, s.z, so.radius, s.y, stature, tm.stepUp)) unwedge(map, tm, s, so.radius, stature);
   let mvx = 0, mvz = 0;
   if (len > 0.01) {
     const fx = -Math.sin(s.yaw), fz = -Math.cos(s.yaw);
@@ -494,6 +496,17 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
       if (s.gadgetMs >= gd.cooldownMs * cool) { s.gadgetCharges++; s.gadgetMs = 0; }
     }
     if (cmd.gadget && s.gadgetCharges > 0 && useGadget(state, rules, map, s, gid, gd)) s.gadgetCharges--;
+  }
+}
+
+/** Move a soldier who overlaps something to the nearest spot within 0.6 m where they fit (no dice: a fixed search order). */
+function unwedge(map, tm, s, rad, stature) {
+  for (let d = 0.05; d <= 0.6; d += 0.05) {
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      const nx = s.x + Math.cos(a) * d, nz = s.z + Math.sin(a) * d;
+      if (!blocked(map, nx, nz, rad, s.y, stature, tm.stepUp)) { s.x = nx; s.z = nz; return; }
+    }
   }
 }
 
@@ -615,12 +628,18 @@ function fire(state, rules, map, s, w, cls) {
     const dx = -Math.sin(yaw) * cp, dy = Math.sin(pitch), dz = -Math.cos(yaw) * cp;
     const hitInfo = {};
     const wall = raycast(map, ox, oy, oz, dx, dy, dz, w.range, hitInfo);
-    let best = wall, target = null, head = false;
+    let best = wall, target = null, head = false, zoneMul = 1;
     for (const o of state.soldiers) {
       if (!o.alive || o.team === s.team) continue;
       const oh = heightOf(rules, o);
       const hit = rayCylinder(ox, oy - o.y, oz, dx, dy, dz, o.x, o.z, 0.42, oh);
-      if (hit && hit.t < best) { best = hit.t; target = o; head = o.stance !== 'prone' && !o.downed && hit.y >= oh - so.headZone; }
+      if (hit && hit.t < best) {
+        best = hit.t; target = o;
+        // Where it landed: head, torso (from the stance's torsoFrom height up) or legs.
+        head = o.stance !== 'prone' && !o.downed && hit.y >= oh - so.headZone;
+        const torso = !head && hit.y >= (so.stances[o.downed ? 'prone' : o.stance].torsoFrom ?? 0);
+        zoneMul = head ? so.headMul : torso ? (so.torsoMul ?? 1) : 1;
+      }
     }
     const ex = ox + dx * best, ey = oy + dy * best, ez = oz + dz * best;
     state.events.push({ type: 'shot', id: s.id, x: ox, y: oy, z: oz, ex, ey, ez, hit: !!target, pellet: p, silent });
@@ -635,7 +654,7 @@ function fire(state, rules, map, s, w, cls) {
     if (!target && best >= wall - 1e-6 && wall < w.range) hitCover(state, rules, map, hitInfo, w.damage, ex, ey, ez);
     if (target) {
       const fall = best <= w.falloffStart ? 1 : 1 - (1 - w.falloffMin) * Math.min(1, (best - w.falloffStart) / Math.max(1, w.range - w.falloffStart));
-      damage(state, rules, target, s, w.damage * fall * (head ? so.headMul : 1), head, { x: ex, y: ey, z: ez, dx, dy, dz });
+      damage(state, rules, target, s, w.damage * fall * zoneMul, head, { x: ex, y: ey, z: ez, dx, dy, dz });
     }
   }
 }

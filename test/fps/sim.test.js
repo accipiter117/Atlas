@@ -450,3 +450,26 @@ test('the medic\'s smoke throw lands near where it aimed', () => {
     assert.ok(Math.abs(got - d) < 1.5, `aimed ${d} m, smoke at ${got.toFixed(1)} m`);
   }
 });
+
+test('where a bullet lands: head and torso hit 10% harder than before, legs at full damage', () => {
+  const so = rules.game.soldier;
+  assert.equal(so.headMul, 1.98);
+  assert.equal(so.torsoMul, 1.1);
+  const shootAt = (pitchTo) => {
+    const { state, map } = createMatch(rules, { seed: 3, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: 'marksman', playerName: 'You', teamSize: 1, playerLoadout: { weapon: 'dmr' } });
+    const me = state.soldiers.find((s) => s.id === state.playerId);
+    const foe = state.soldiers.find((s) => s.team === 1);
+    Object.assign(me, { x: 10, z: 21, px: 10, pz: 21, protectMs: 0, stance: 'stand' });
+    Object.assign(foe, { x: 18, z: 21, px: 18, pz: 21, protectMs: 0, stance: 'stand', hp: 500 });
+    const eye = eyeOf(rules, me);
+    const yaw = Math.atan2(-(foe.x - me.x), -(foe.z - me.z));
+    const pitch = Math.atan2(pitchTo - eye, Math.hypot(foe.x - me.x, foe.z - me.z));
+    step(state, rules, map, new Map([[me.id, { yaw, pitch, ads: true }]]));
+    step(state, rules, map, new Map([[me.id, { yaw, pitch, ads: true, fire: true }]]));
+    return 500 - foe.hp;
+  };
+  const base = rules.classes.weapons.dmr.damage;
+  assert.ok(Math.abs(shootAt(1.7) - base * 1.98) < 1e-6, 'head');
+  assert.ok(Math.abs(shootAt(1.2) - base * 1.1) < 1e-6, 'torso');
+  assert.ok(Math.abs(shootAt(0.5) - base) < 1e-6, 'legs');
+});
