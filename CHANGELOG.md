@@ -45,6 +45,7 @@ What you can try:
 - **Pistols** sit higher and turned a little at the hip so you can see them, and your thumb no longer blocks the sights.
 - Stocks drop towards the back, as real ones do, so aiming down a wooden rifle or shotgun no longer fills the bottom of the screen with stock.
 - Fixes: the revolver no longer carries a stray floating magazine, and grips, lasers and bipods sit snug under the fore end.
+- **Every part now joins up** (after Matthew spotted gaps): the PDW's sight and top magazine sit on the gun, the revolver's hammer and rear sight sit on the frame, the submachine gun's magazine has a magazine well, the pistols' grips rise to meet the slide, the compact shotgun's grip meets the receiver, and the belt-fed gun's ammunition box feeds into it.
 
 Look out for:
 - The gun pictures in the Customise panel use the new drawings too. Before and after sheets are in docs/shots/fps-guns/.

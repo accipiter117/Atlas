@@ -133,6 +133,8 @@ function pistolGrip(k, m, y, z, scale = 1, rake = 0.035, wide = 0.034) {
     [z + 0.012 * s + rake, y - 0.12 * s], [z + 0.004 * s + rake * 0.8, y - 0.1 * s], [z + 0.012 * s + rake * 0.55, y - 0.075 * s],
     [z + 0.002 * s + rake * 0.45, y - 0.058 * s], [z + 0.008 * s + rake * 0.3, y - 0.038 * s], [z - 0.002 * s, y - 0.02 * s],
   ], wide, 0, 0.005);
+  // A tang along the top, so the grip always meets the receiver or frame above it.
+  k.box(m, wide * 0.92, 0.016, 0.064 * s, 0, y + 0.004, z + 0.03 * s);
   return g;
 }
 
@@ -233,6 +235,7 @@ function magazine(km, M, style, z) {
     for (let i = 0; i < 5; i++) km.box(M.brass, 0.05, 0.008, 0.012, 0, -0.02 + i * 0.008, z + i * 0.012);
   } else if (style === 'belt') {
     km.box(M.accent, 0.1, 0.12, 0.13, 0.0, -0.1, z);                       // ammunition box
+    km.box(M.polymer, 0.06, 0.04, 0.07, 0, -0.022, z + 0.01);              // feed chute up into the gun
     km.box(M.black, 0.104, 0.014, 0.134, 0, -0.04, z);
     km.box(M.steel, 0.08, 0.008, 0.02, 0, -0.03, z + 0.05);
     for (const s of [-1, 1]) km.box(M.steel, 0.004, 0.02, 0.08, s * 0.051, -0.1, z);
@@ -541,7 +544,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
     const holes = Math.floor(jacket / 0.04);
     for (let i = 0; i < holes; i++) for (const a of [0.5, 1.57, 2.64]) k.box(M.black, 0.006, 0.006, 0.02, Math.cos(a) * 0.03, 0.05 + Math.sin(a) * 0.03, -0.37 - i * 0.04);
     k.cyl(M.accent, 0.034, 0.024, 0, 0.05, -0.35, 'z', 16);
-    k.box(M.steel, 0.014, 0.05, 0.016, 0, 0.098, -0.42);
+    k.box(M.steel, 0.024, 0.05, 0.034, 0, 0.098, -0.42);
     k.box(M.steel, 0.022, 0.012, 0.14, 0, 0.125, -0.42);
     k.box(M.polymer, 0.026, 0.02, 0.09, 0, 0.13, -0.42);
     muzzleZ = -0.35 - jacket - bl; muzzleKind = 'birdcage';
@@ -597,7 +600,8 @@ export function buildGun(weaponId, model, faction, opts = {}) {
     const bullpup = model.mag === 'top';
     if (bullpup) {
       // A slim bullpup: a steel top receiver carrying the magazine, a moulded lower with the butt behind the grip.
-      k.box(M.steel, 0.05, 0.028, 0.42, 0, 0.064, -0.07);
+      k.box(M.steel, 0.05, 0.048, 0.42, 0, 0.073, -0.07);
+      k.box(M.steel, 0.034, 0.03, 0.07, 0, 0.111, 0.03);
       k.box(M.black, 0.003, 0.016, 0.05, 0.026, 0.06, 0.06);
       k.profile(M.polymer, [[-0.27, 0.05], [0.17, 0.05], [0.185, -0.02], [0.175, -0.085], [0.12, -0.085], [0.09, -0.03], [-0.07, -0.03], [-0.24, -0.02], [-0.28, 0.01]], 0.054, 0, 0.01);
       k.box(M.accent, 0.056, 0.03, 0.12, 0, 0.012, 0.08);
@@ -617,7 +621,8 @@ export function buildGun(weaponId, model, faction, opts = {}) {
       const sh = 0.16 + fl * 0.5;
       k.cyl(M.steelLight, 0.022, sh, 0, 0.04, -0.26 - sh / 2, 'z', 14);
       for (let i = 0; i < Math.floor(sh / 0.035); i++) for (const a of [0.6, 2.54]) k.box(M.black, 0.005, 0.005, 0.018, Math.cos(a) * 0.022, 0.04 + Math.sin(a) * 0.022, -0.28 - i * 0.035);
-      k.profile(M.polymer, [[-0.27, 0.0], [-0.33, 0.0], [-0.335, -0.075], [-0.31, -0.085], [-0.285, -0.075]], 0.034, 0, 0.004);
+      k.profile(M.polymer, [[-0.27, 0.026], [-0.33, 0.026], [-0.335, -0.075], [-0.31, -0.085], [-0.285, -0.075]], 0.034, 0, 0.004);
+      k.box(M.polymer, 0.036, 0.034, 0.056, 0, -0.026, -0.12);
       k.box(M.accent, 0.06, 0.077, 0.02, 0, 0.02, -0.25);
       muzzleZ = -0.26 - sh; fore = V(0, -0.075, -0.3); underY = 0.018;
       triggerGroup(k, M, -0.016, -0.07, 0.01);
@@ -626,7 +631,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
       grip = V(0, -0.075, 0.05);
       stock(k, M, hasStock('folding'), 0.06, 0.03, furn);
     }
-    sightY = sight(k, M, model.sight ?? 'holo', bullpup ? 0.126 : 0.094, -0.06, 0.3);
+    sightY = sight(k, M, model.sight ?? 'holo', bullpup ? 0.126 : 0.094, bullpup ? 0.03 : -0.06, 0.3);
     muzzleY = 0.04; magZ = bullpup ? -0.15 : -0.12;
   } else if (kind === 'pistol' || kind === 'revolver') {
     if (kind === 'revolver') {
@@ -645,10 +650,10 @@ export function buildGun(weaponId, model, faction, opts = {}) {
       }
       k.cyl(M.steel, 0.006, 0.012, 0, 0.03, -0.05, 'z', 10);
       k.profile(M.steel, [[0.006, 0.062], [0.075, 0.05], [0.075, 0.008], [0.06, -0.005], [0.006, 0.0]], 0.026, 0, 0.004);
-      k.profile(M.steel, [[0.06, 0.05], [0.075, 0.072], [0.085, 0.07], [0.075, 0.048]], 0.008, 0, 0.002);
+      k.profile(M.steel, [[0.052, 0.04], [0.068, 0.07], [0.08, 0.068], [0.072, 0.036]], 0.009, 0, 0.002);
       triggerGroup(k, M, 0.012, 0.0, 0.055, M.steel);
       k.profile(M.wood, [[0.055, 0.006], [0.085, 0.01], [0.112, -0.07], [0.105, -0.095], [0.07, -0.095], [0.066, -0.06], [0.06, -0.03], [0.045, -0.018]], 0.032, 0, 0.006);
-      sightY = sight(k, M, 'irons', 0.062, 0.06, 0.06 + L);
+      sightY = sight(k, M, 'irons', 0.058, 0.0, L);
       muzzleY = 0.042; muzzleZ = -0.05 - L; ejectZ = 0.5;
       grip = V(0, -0.04, 0.09); fore = V(-0.012, -0.06, 0.06);
     } else {
@@ -671,7 +676,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
       for (let i = 0; i < 3; i++) k.box(M.black, 0.024, 0.002, 0.004, 0, -0.003, -0.115 - i * 0.012);
       k.box(M.accent, 0.029, 0.008, 0.04, 0, 0.004, -0.04);
       triggerGroup(k, M, 0.004, -0.055, 0.005);
-      k.profile(M.polymer, [[0.0, 0.0], [0.03, 0.002], [0.05, 0.012], [0.045, -0.005], [0.06, -0.1], [0.052, -0.112], [0.012, -0.112], [0.006, -0.09], [0.012, -0.07], [0.004, -0.05], [0.008, -0.03], [-0.004, -0.012]], 0.03, 0, 0.005);
+      k.profile(M.polymer, [[-0.004, 0.022], [0.04, 0.022], [0.052, 0.016], [0.045, -0.005], [0.06, -0.1], [0.052, -0.112], [0.012, -0.112], [0.006, -0.09], [0.012, -0.07], [0.004, -0.05], [0.008, -0.03], [-0.004, -0.012]], 0.03, 0, 0.005);
       for (let i = 0; i < 5; i++) k.box(M.black, 0.031, 0.003, 0.01, 0, -0.03 - i * 0.015, 0.024 + i * 0.003, 0.2);
       pistolSlide = slide;
       muzzleY = 0.036; muzzleZ = -0.085 - L / 2; ejectZ = -0.06;
@@ -706,7 +711,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
     const style = hasStock('traditional');
     if (style === 'none') {
       pistolGrip(k, furn, -0.007, 0.09, 1.05);
-      k.box(M.steel, 0.03, 0.03, 0.02, 0, 0.02, 0.105);
+      k.box(M.steel, 0.056, 0.06, 0.05, 0, 0.03, 0.115);
     } else stock(k, M, style, 0.068, 0.1, furn);
     k.box(M.accent, 0.062, 0.079, 0.02, 0, 0.03, -0.2);
     sightY = sight(k, M, model.sight && model.sight !== 'irons' ? model.sight : 'ghost', 0.078, -0.06, 0.2 + bl);
