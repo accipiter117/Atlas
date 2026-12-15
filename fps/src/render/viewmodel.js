@@ -10,6 +10,7 @@
 
 import { fxRandom } from './fxRandom.js';
 import { sight } from './sights.js';
+import { wear, gunSpace } from './gunWear.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
@@ -421,6 +422,15 @@ export function buildGun(weaponId, model, faction, opts = {}) {
     band: faction.band ? std(faction.band, 0, 0.8) : null,
     disc: std('#f2efe6', 0, 0.8),
   };
+  // Wear: bare metal on rubbed edges and scratches on the metal and furniture; grain and
+  // uneven sheen on everything you hold (gloves and sleeves get only a little grain).
+  const bareSteel = '#a3a7ad';
+  for (const [key, w] of Object.entries({
+    steel: { edge: 0.9, scuff: 0.8 }, steelLight: { edge: 0.7, scuff: 0.6 }, scope: { edge: 0.8, scuff: 0.5 },
+    magBase: { edge: 1, scuff: 0.7 }, polymer: { edge: 0.55, scuff: 0.5, bare: '#7d8086' },
+    accent: { edge: 0.6, scuff: 0.4 }, wood: { edge: 0.5, scuff: 0.3, bare: '#c7a27a' }, black: { edge: 0.3, scuff: 0.3, bare: '#55585d' },
+    glove: { grit: 0.6 }, gloveDark: { grit: 0.6 }, sleeve: { grit: 0.8 }, sleeveDark: { grit: 0.8 }, cuff: { grit: 0.6 },
+  })) wear(M[key], { bare: bareSteel, grit: 1, ...w });
   const furn = wood ? M.wood : M.polymer;
   const kind = model.kind ?? weaponId;
   const BASE = { rifle: 0.62, lmg: 0.78, dmr: 0.86, smg: 0.46, shotgun: 0.7, pistol: 0.2, revolver: 0.26 };
@@ -905,6 +915,9 @@ export class ViewModel {
     this.camera.updateProjectionMatrix();
     if (!this.scene.environment) this.scene.environment = gunEnvironment(renderer);
     renderer.clearDepth();
+    // Wear sits in the gun's own space, so it moves with the gun as it sways and kicks.
+    this.gun.group.updateMatrixWorld(true);
+    gunSpace.value.copy(this.gun.group.matrixWorld).invert();
     renderer.render(this.scene, this.camera);
   }
 }
