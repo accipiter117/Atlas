@@ -111,7 +111,10 @@ export function buildPanel() {
     edit((m) => {
       for (const s of lib().slots) {
         if (W.locks.has(s)) continue;
-        const ids = Object.keys(partsFor(m, lib(), s));
+        // Only parts that fit this unit's bones (free arms and pistols need bones a plain soldier lacks).
+        const bones = new Set([...W.templates[m.template].skeleton.bones.map((b) => b.id), ...(m.bones || []).map((b) => b.id)]);
+        const all = partsFor(m, lib(), s);
+        const ids = Object.keys(all).filter((id) => all[id].pieces.every((pc) => bones.has(pc.bone)));
         // optional slots are left empty now and then
         if (OPTIONAL.has(s) && Math.random() < 0.15) delete m.parts[s]; else m.parts[s] = pick(ids);
       }

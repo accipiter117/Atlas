@@ -143,12 +143,14 @@ async function boot() {
       s.u.draw(x, s.anim, s.dir, s.u.frameAt(s.anim, ms), s.x * sc, s.y * sc, sc);
     }
     for (const r of rings) {
-      const a = r.u.index.anims[ringAnim];
+      // A unit without the chosen move (the Hunt's portal has no attack) shows its idle instead.
+      const ra = r.u.index.anims[ringAnim] ? ringAnim : r.u.index.anims.idle ? 'idle' : Object.keys(r.u.index.anims)[0];
+      const a = r.u.index.anims[ra];
       const W = a.frame.w * r.u.dirs; const H = a.frame.h;
       if (r.c.width !== W * 2) { r.c.width = W * 2; r.c.height = H * 2; }
       const g = r.c.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, r.c.width, r.c.height);
-      const i = reduced ? 0 : r.u.frameAt(ringAnim, t % (a.ms * a.length + (a.loop ? 0 : 600)));
-      for (let d = 0; d < r.u.dirs; d++) r.u.draw(g, ringAnim, d, i, (d * a.frame.w + a.origin.x) * 2, a.origin.y * 2, 2);
+      const i = reduced ? 0 : r.u.frameAt(ra, t % (a.ms * a.length + (a.loop ? 0 : 600)));
+      for (let d = 0; d < r.u.dirs; d++) r.u.draw(g, ra, d, i, (d * a.frame.w + a.origin.x) * 2, a.origin.y * 2, 2);
     }
     requestAnimationFrame(frame);
   }

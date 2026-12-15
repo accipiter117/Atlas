@@ -72,11 +72,11 @@ test('Sprite Forge 3D gallery: units load from their sheets, march and fire', as
   // Any two of the nine armies can face each other.
   await page.getByLabel('Army on the left').selectOption('witcher-skellige');
   await page.getByLabel('Army on the right').selectOption('witcher-hunt');
-  await expect(page.locator('.vx-card')).toHaveCount(13);
+  await expect(page.locator('.vx-card')).toHaveCount(15);
   await expect(page.getByRole('button', { name: 'The Hunt King', exact: true })).toBeVisible();
   // The monsters, from four new bodies: a harpy dives at the nearest enemy.
   await page.getByLabel('Army on the left').selectOption('witcher-monsters');
-  await expect(page.locator('.vx-card')).toHaveCount(15);
+  await expect(page.locator('.vx-card')).toHaveCount(17);
   await press(page.getByRole('button', { name: 'Harpy', exact: true }));
   await press(page.locator('.vx-side').getByRole('button', { name: 'Attack', exact: true }));
   await expect(page.locator('.vx-facts')).toContainText('Harpy: Attack');
@@ -88,6 +88,8 @@ test('Sprite Forge 3D gallery: units load from their sheets, march and fire', as
 test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work after a reload', async ({ page }, info) => {
   const errors = watch(page);
   const press = (loc) => (info.project.use.hasTouch ? loc.tap() : loc.click());
+  // The workshop now holds over 500 units, so this long walk through it gets a minute.
+  test.setTimeout(60000);
   // The 2D Forge links to the workshop.
   await page.goto('/forge/');
   await press(page.getByRole('link', { name: '3D' }));

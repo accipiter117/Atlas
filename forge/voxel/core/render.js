@@ -93,6 +93,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   const gated = gate > -Infinity || gate2 < Infinity;
   for (const v of compiled.voxels) {
     const m = total[v.bone];
+    if (!m) continue; // a part on a bone this unit does not have (free arms on a plain soldier) is not drawn
     if (size[v.bone] < 0.04) continue;
     if (gated && !v.bone.startsWith('fx')) { const gx = apply(bones[v.bone], [(v.x + 0.5) * vs, (v.y + 0.5) * vs, (v.z + 0.5) * vs])[0]; if (gx < gate || gx > gate2) continue; }
     const sc = size[v.bone] < 0.999 || size[v.bone] > 1.001;
