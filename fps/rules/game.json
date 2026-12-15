@@ -183,8 +183,9 @@
     }
   },
   "outOfBounds": {
-    "_note": "Large maps only (a map with layouts). Outside the battle area you have graceMs to come back before you die; your own base (within baseSafe metres of a base spawn) is always safe. Falling into deep water drowns you at once.",
+    "_note": "Large maps only (a map with layouts). Outside the battle area you have graceMs to come back before you die; your own base (within baseSafe metres of a base spawn) is always safe. Falling into deep water drowns you at once. When a Breakthrough sector falls and the front moves past you, you get fallBackMs instead to get back to your side.",
     "graceMs": 10000,
+    "fallBackMs": 30000,
     "baseSafe": 40
   },
   "squads": {

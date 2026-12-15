@@ -120,8 +120,8 @@ export class Hud {
   /** Breakthrough: the attackers' lives, the clock, which sector is being fought over and its points. */
   frontHud(state, me, mode) {
     const f = state.front, att = f.attackers;
-    const left = state.teams[att].tickets, full = mode.attackerTickets;
-    const remain = Math.max(0, mode.timeLimitMs - state.timeMs);
+    const left = state.teams[att].tickets, full = f.startTickets ?? mode.attackerTickets;
+    const remain = Math.max(0, (f.timeLimitMs ?? mode.timeLimitMs) - state.timeMs);
     const clock = `${Math.floor(remain / 60000)}:${String(Math.floor(remain / 1000) % 60).padStart(2, '0')}`;
     const sector = this.t('hud.sector', { n: Math.min(f.sector + 1, f.sectors.length), of: f.sectors.length });
     $('score').innerHTML = `<span>${left}</span><b class="bar t${att}"><i style="width:${(Math.min(1, left / full) * 100).toFixed(1)}%"></i></b><span class="clock">${clock}</span><span class="sector">${sector}</span>`;

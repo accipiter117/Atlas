@@ -49,6 +49,29 @@ test('each mode has its own points, bases and battle area, all on open ground an
   assert.ok(cq.spawns[0].every((s) => s.x > data.fence[0] && s.x < data.fence[2]));
 });
 
+test('small Conquest (16 a side and under) uses the central strip: the three crossings and forward outposts', () => {
+  const small = buildMap(data, rules.terrain, 'conquest', 16), full = buildMap(data, rules.terrain, 'conquest', 24);
+  assert.deepEqual(small.points.map((p) => p.id), ['C', 'D', 'E']);
+  assert.equal(full.points.length, 7);
+  const b = small.bounds;
+  assert.ok(b[2] - b[0] < 400 && b[0] > data.fence[0] && b[2] < data.fence[2], 'a narrower area inside the fence');
+  const nav = buildNav(small);
+  for (const team of [0, 1]) {
+    for (const s of small.spawns[team]) {
+      assert.ok(s.x > b[0] && s.x < b[2] && s.z > b[1] && s.z < b[3], 'bases inside the area');
+      assert.ok(!circleBlocked(small, s.x, s.z, 0.35));
+    }
+    const s = small.spawns[team][0];
+    for (const p of small.points) assert.ok(fieldTo(nav, goalNode(nav, p.x, p.y, p.z))[nodeAt(nav, s.x, s.y, s.z)] < 1e9, `team ${team} reaches ${p.id}`);
+  }
+  // Each side's outpost is as far from the middle point as the other's.
+  const d = small.points.find((p) => p.id === 'D');
+  const dist = (t) => Math.hypot(small.spawns[t].reduce((a, s) => a + s.x, 0) / small.spawns[t].length - d.x, small.spawns[t].reduce((a, s) => a + s.z, 0) / small.spawns[t].length - d.z);
+  assert.ok(Math.abs(dist(0) - dist(1)) < 1);
+  const { state } = createMatch(rules, setup('conquest', { teamSize: 10 }));
+  assert.equal(state.points.length, 3);
+});
+
 test('deep water stops you walking in, bridges carry you over it, and falling in drowns you', () => {
   const map = buildMap(data, rules.terrain, 'conquest');
   const tm = rules.terrain.move;
@@ -77,7 +100,7 @@ test('deep water stops you walking in, bridges carry you over it, and falling in
 });
 
 test('outside the battle area a countdown runs, then you die; coming back in clears it', () => {
-  const { state, map } = createMatch(rules, setup('conquest'));
+  const { state, map } = createMatch(rules, setup('conquest', { teamSize: 24 }));
   const s = state.soldiers.find((o) => o.team === 0);
   const area = allowedArea(state, map, 0);
   assert.deepEqual(area, data.fence);

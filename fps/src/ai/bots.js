@@ -357,8 +357,19 @@ function chooseGoal(bots, state, s, b, v) {
   if (v.round && v.vip) { vipGoal(bots, s, b, v.round, v.vip); return; }
   if (v.round) { roundGoal(bots, s, b, v.round); return; }
   const here = b.goal && Math.hypot(b.goal.x - s.x, b.goal.z - s.z);
-  // A flank that now leads out of the battle area (the front moved) is dropped.
-  if (s.oobMs > 0) b.via = null;
+  // Out of the battle area: drop any flank and head straight back in, to the nearest spot a
+  // little way inside it, until back.
+  if (s.oobMs > 0) {
+    b.via = null;
+    const area = allowedArea(state, map, s.team);
+    if (area) {
+      const m = brain.oobMargin ?? 15;
+      const x = Math.min(area[2] - m, Math.max(area[0] + m, s.x)), z = Math.min(area[3] - m, Math.max(area[1] + m, s.z));
+      b.goal = { x, y: columnTop(map, x, z), z };
+      b.goalPoint = null;
+      return;
+    }
+  }
   if (mode.points && state.points.length) {
     const open = state.points.filter((p) => !p.locked);
     const point = b.goalPoint && open.find((p) => p.id === b.goalPoint);

@@ -264,17 +264,45 @@ def main():
     for lx, lz, wt, dt, ch in [(560, 390, 6, 4, 'F'), (630, 385, 5, 4, 'F'), (650, 340, 3, 3, 'H'), (540, 365, 2, 4, 'C')]:
         put_clear(lx, lz, wt, dt, ch)
 
-    # Colony town on both banks: blocks of habs and prefabs on a street grid; the main road and the
-    # market square stay open. The water tower (a silo) stands just off point X1.
+    # Buildings you can go into: walls with doors and windows on the tile edges, a floor, a roof,
+    # and for two storeys an upper floor reached by a stair ramp. Placed now (reserving their
+    # tiles), levelled and given walls and decks once the ground is final.
+    houses = []
+
+    def house(lx, lz, wt, dt, storeys=1, clear=True):
+        c0, r0 = tile_of(lx, lz)
+        cells = [(c, r) for r in range(r0, r0 + dt) for c in range(c0, c0 + wt)]
+        if not all(free(c, r) for c, r in cells):
+            return False
+        if clear and near_point(lx + wt * TILE / 2, lz + dt * TILE / 2, max(wt, dt) * TILE / 2):
+            return False
+        # Not across a steep slope (a river bank): the floor would stand on stilts or in the ground.
+        hs = [ground[r][c] for c, r in cells] + [ground[r + 1][c + 1] for c, r in cells]
+        if max(hs) - min(hs) > 1.5:
+            return False
+        if storeys == 2 and dt < 3:
+            storeys = 1
+        for cr in cells:
+            blocks[cr] = 'f'
+        houses.append({"c0": c0, "r0": r0, "w": wt, "d": dt, "storeys": storeys})
+        return True
+
+    # Colony town on both banks: a street grid of one and two storey buildings you can enter; the
+    # main road and the market square stay open. The water tower (a silo) stands just off point X1.
     tx0, tz0, tw, td = next(p["rect"] for p in L["places"] if p["id"] == "town")
     for bx in range(int(tx0), int(tx0 + tw), 20):
         for bz in range(int(tz0), int(tz0 + td), 20):
             if abs(bz + 6 - 255) < 16:
                 continue  # the main road
-            ch = rng.choice('HH#F')
-            wt, dt = (3, 2) if ch != 'F' else (3, 3)
-            put_clear(bx + 2, bz + 2, wt, dt, ch)
+            two = rng.random() < 0.45
+            wt, dt = rng.choice([(3, 3), (3, 3), (4, 3)]) if two else rng.choice([(3, 2), (2, 3), (3, 3)])
+            if not house(bx + 2, bz + 2, wt, dt, 2 if two else 1):
+                put_clear(bx + 2, bz + 2, 2, 2, rng.choice('H#'))
     put(470, 206, 2, 2, 'T')
+    # Key buildings by the points: a station by the rail yard, the depot office by the ford, the
+    # uplink control block, the quarry office, and each base's command block.
+    for lx, lz, wt, dt, st in [(300, 430, 4, 3, 2), (488, 380, 3, 3, 2), (600, 160, 4, 3, 2), (205, 170, 3, 3, 2), (20, 280, 4, 3, 2), (746, 200, 4, 3, 2)]:
+        house(lx, lz, wt, dt, st, clear=False)
 
     # Rail yard (west bank): rows of containers. Ford depot (east bank): a long shed and stacks.
     for i in range(5):
@@ -288,6 +316,15 @@ def main():
         x0, z0, rw, rd_ = next(p["rect"] for p in L["places"] if p["id"] == wid)
         for i in range(0, int(rw), 4):
             put(x0 + i, z0 + 6 + (2 if i % 8 else 0), 1, 2, 'R')
+
+    # Forward outposts: the bases for small Conquest (16 a side and under), a ring of containers
+    # and bunkers round an open yard on the main road.
+    small = L["modes"]["conquest"]["small"]
+    for t in ("0", "1"):
+        hx, hz = small["hq"][t]
+        face = 1 if t == "0" else -1
+        for lx, lz, wt, dt, ch in [(-28, -26, 3, 1, 'C'), (16, -26, 3, 1, 'C'), (-28, 22, 3, 1, 'C'), (16, 22, 3, 1, 'C'), (-34 * face - (8 if face < 0 else 0), -12, 2, 2, 'B'), (-34 * face - (8 if face < 0 else 0), 8, 2, 2, 'B')]:
+            put(hx + lx, hz + lz, wt, dt, ch)
 
     # Cover round every point: sandbags, barriers and crates at the ring's edge.
     for pid, (px, pz, pr) in points_all.items():
@@ -308,15 +345,25 @@ def main():
             continue
         if any(x0 - 6 <= lx <= x0 + rw + 6 and z0 - 6 <= lz <= z0 + rd_ + 6 for x0, z0, rw, rd_ in hq_rects.values()):
             continue
+        if any(abs(lx - hx) < 30 and abs(lz - hz) < 22 for hx, hz in small["hq"].values()):
+            continue
         put(lx, lz, 1, 1, rng.choice('xxrbc'))
 
     for (c, r), ch in blocks.items():
         grid[r, c] = ch
 
     # Level the ground under every block so it sits flat.
+    in_house = {(c, r) for hs in houses for r in range(hs["r0"], hs["r0"] + hs["d"]) for c in range(hs["c0"], hs["c0"] + hs["w"])}
     for (c, r) in blocks:
+        if (c, r) in in_house:
+            continue
         avg = (ground[r, c] + ground[r, c + 1] + ground[r + 1, c] + ground[r + 1, c + 1]) / 4
         ground[r, c] = ground[r, c + 1] = ground[r + 1, c] = ground[r + 1, c + 1] = avg
+    # A building's whole floor at one level.
+    for hs in houses:
+        sl = ground[hs["r0"]:hs["r0"] + hs["d"] + 1, hs["c0"]:hs["c0"] + hs["w"] + 1]
+        hs["level"] = round(float(sl.mean()) * 20) / 20
+        ground[hs["r0"]:hs["r0"] + hs["d"] + 1, hs["c0"]:hs["c0"] + hs["w"] + 1] = hs["level"]
 
     # Bridges: decks from bank top to bank top where the main road and the rail line cross the river.
     decks, walls = [], []
@@ -338,6 +385,41 @@ def main():
             walls.append({"c": c, "r": rows[0], "side": "n", "type": "rail", "y": y})
             walls.append({"c": c, "r": rows[-1] + 1, "side": "n", "type": "rail", "y": y})
         return cols, rows
+
+    # Walls, floors and roofs of the buildings. Every side has a door in the middle and windows
+    # or plain wall in turn elsewhere; two storeys have windows upstairs all round.
+    one = {"W": "wall", "D": "door", "O": "window"}
+    two_ = {"W": "window2", "D": "doorwin2", "O": "winwin2"}
+    for hs in houses:
+        c0, r0, wt, dt, st, lv = hs["c0"], hs["r0"], hs["w"], hs["d"], hs["storeys"], hs["level"]
+        types = one if st == 1 else two_
+        def side(n, k):
+            pat = ['O' if (i + k) % 2 else 'W' for i in range(n)]
+            pat[n // 2] = 'D'
+            return pat
+        for k, (sd, n) in enumerate([("n", wt), ("s", wt), ("w", dt), ("e", dt)]):
+            for i, ch in enumerate(side(n, k)):
+                t = types[ch]
+                if sd == "n":
+                    walls.append({"c": c0 + i, "r": r0, "side": "n", "type": t})
+                elif sd == "s":
+                    walls.append({"c": c0 + i, "r": r0 + dt, "side": "n", "type": t})
+                elif sd == "w":
+                    walls.append({"c": c0, "r": r0 + i, "side": "w", "type": t})
+                else:
+                    walls.append({"c": c0 + wt, "r": r0 + i, "side": "w", "type": t})
+        stair = set()
+        if st == 2:
+            # A ramp up the west wall, southwards over two tiles, to the upper floor.
+            sc = c0 if rng.random() < 0.5 else c0 + wt - 1
+            decks.append({"c": sc, "r": r0, "y": lv, "y2": lv + 1.6, "axis": "z"})
+            decks.append({"c": sc, "r": r0 + 1, "y": lv + 1.6, "y2": lv + 3.2, "axis": "z"})
+            stair = {(sc, r0), (sc, r0 + 1)}
+        for r in range(r0, r0 + dt):
+            for c in range(c0, c0 + wt):
+                if st == 2 and (c, r) not in stair:
+                    decks.append({"c": c, "r": r, "y": lv + 3.2})
+                decks.append({"c": c, "r": r, "y": lv + 3.2 * st})
 
     main_cols, main_rows = bridge(255, 12, 0.3)
     rail_cols, rail_rows = bridge(445, 8, 2.5)
@@ -378,6 +460,13 @@ def main():
             "points": [pt(p["id"], p["at"][0], p["at"][1], p["r"]) for p in con["points"]],
             "spawns": {str(t): spawn_grid(con["hq"][str(t)]) for t in (0, 1)},
             "bounds": [band, band, band + PW, band + PD],
+            # Fewer players: the central strip with the three river crossings, forward outposts as bases.
+            "small": {
+                "upTo": 16,
+                "points": [pt(p["id"], p["at"][0], p["at"][1], p["r"]) for p in con["points"] if p["id"] in con["small"]["points"]],
+                "spawns": {str(t): spawn_grid(con["small"]["hq"][str(t)], 5, 3, 7) for t in (0, 1)},
+                "bounds": [con["small"]["area"][0] + band, con["small"]["area"][1] + band, con["small"]["area"][0] + con["small"]["area"][2] + band, con["small"]["area"][1] + con["small"]["area"][3] + band],
+            },
         },
         "breakthrough": {
             "points": [pt(p["id"], p["at"][0], p["at"][1], p["r"]) for s in bt["sectors"] for p in s["points"]],
@@ -390,7 +479,8 @@ def main():
     # Checks: points and spawns on open, dry ground.
     def tile_char(x, z):
         return grid[int(z // TILE), int(x // TILE)]
-    for mode, lay in layouts.items():
+    checks = list(layouts.items()) + [("conquest small", layouts["conquest"]["small"])]
+    for mode, lay in checks:
         for p in lay["points"]:
             # A point on a bridge stands on its deck.
             c, r = int(p["x"] // TILE), int(p["z"] // TILE)
@@ -423,7 +513,7 @@ def main():
         fh.write('  "layouts": ' + json.dumps(layouts, separators=(',', ':')) + '\n}\n')
     n_blocks = len(blocks)
     print(f'halvard: {w} x {h} tiles of {TILE} m ({WW} x {WD} m), {n_blocks} block tiles, {int(water.sum())} water tiles, '
-          f'{len(decks)} bridge decks, {len(walls)} railing edges, {os.path.getsize(OUT) // 1024} KB')
+          f'{len(houses)} buildings to enter, {len(decks)} decks, {len(walls)} wall edges, {os.path.getsize(OUT) // 1024} KB')
 
 
 if __name__ == '__main__':

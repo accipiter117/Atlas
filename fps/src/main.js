@@ -1058,7 +1058,7 @@ function draw(dtMs, now) {
 let lastOob = '';
 function showBounds(me) {
   const out = me.alive && !me.downed && me.oobMs > 0;
-  const text = out ? t('hud.oob', { n: Math.max(0, Math.ceil((rules.game.outOfBounds.graceMs - me.oobMs) / 1000)) }) : '';
+  const text = out ? t('hud.oob', { n: Math.max(0, Math.ceil(((me.oobLimitMs || rules.game.outOfBounds.graceMs) - me.oobMs) / 1000)) }) : '';
   if (text === lastOob) return;
   lastOob = text;
   $('oob').hidden = !out;

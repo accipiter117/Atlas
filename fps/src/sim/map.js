@@ -14,10 +14,12 @@
 // rethink their routes.
 
 
-export function buildMap(data, terrain, modeId = null) {
+export function buildMap(data, terrain, modeId = null, teamSize = null) {
   const tile = data.tile;
   // Large maps carry a layout per mode (points, bases, battle area, sectors); small maps one set.
-  const lay = data.layouts ? data.layouts[modeId] ?? data.layouts[data.modes?.[0]] ?? Object.values(data.layouts)[0] : null;
+  // A layout may have a smaller version for smaller teams (its small.upTo soldiers a side or fewer).
+  let lay = data.layouts ? data.layouts[modeId] ?? data.layouts[data.modes?.[0]] ?? Object.values(data.layouts)[0] : null;
+  if (lay?.small && teamSize && teamSize <= lay.small.upTo) lay = lay.small;
   const h = data.grid.length;
   const w = data.grid[0].length;
   const W = w + 1;
