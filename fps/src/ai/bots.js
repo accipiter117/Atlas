@@ -4,7 +4,7 @@
 
 import { view, spawnOptions, weaponOf, eyeOf, heightOf } from '../sim/match.js';
 import { buildNav, nodeAt, goalNode, fieldTo, JUMP, LADDER } from './nav.js';
-import { lineClear } from '../sim/map.js';
+import { lineClear, columnTop, floorUnder, blocked, wallBetween } from '../sim/map.js';
 import { makeRng, next, range } from '../sim/rng.js';
 
 const DEG = Math.PI / 180;
@@ -28,6 +28,7 @@ export function createBots(state, rules, map, difficulty) {
 
 /** Commands for every bot this tick. */
 export function botCommands(bots, state, cmds) {
+  bots.now = state.timeMs;
   for (const s of state.soldiers) {
     const b = bots.brains.get(s.id);
     if (b) cmds.set(s.id, think(bots, state, s, b));
@@ -65,6 +66,9 @@ function think(bots, state, s, b) {
     }
     if (best && best.id !== b.enemy) {
       b.enemy = best.id;
+      b.cover = null;
+      b.useCover = next(b.rng) < brain.coverChance;
+      b.contactAt = state.timeMs;
       b.reactMs = diff.reactionMs;
       b.trackMs = 0;
       b.wanderMs = 0;
@@ -113,7 +117,10 @@ function think(bots, state, s, b) {
     // Abilities.
     if (cls.ability === 'heal' && s.charges > 0 && (s.hp < brain.healBelow || v.allies.some((a) => a.hp < brain.healBelow && Math.hypot(a.x - s.x, a.z - s.z) < 6))) cmd.ability = true;
     if (cls.ability === 'resupply' && s.charges > 0 && (s.reserve < w.mag || v.allies.some((a) => a.reserve < 20 && Math.hypot(a.x - s.x, a.z - s.z) < 6))) cmd.ability = true;
-    if (cls.ability === 'grenade' && s.charges > 0 && best && best.dist >= brain.grenadeRange[0] && best.dist <= brain.grenadeRange[1] && next(b.rng) < brain.grenadeChance) {
+    // Grenades are for flushing out: far likelier against an enemy behind cover or inside a building.
+    const foe = best ? state.soldiers.find((o) => o.id === best.id) : null;
+    const dug = foe && (foe.cover > 0 || map.kinds[Math.floor(foe.z / map.tile) * map.w + Math.floor(foe.x / map.tile)] === 'floor');
+    if (cls.ability === 'grenade' && s.charges > 0 && best && best.dist >= brain.grenadeRange[0] && best.dist <= brain.grenadeRange[1] && next(b.rng) < brain.grenadeChance * (dug ? brain.grenadeCoverMul : 1)) {
       b.throwing = true;
     }
   }
@@ -176,6 +183,26 @@ function think(bots, state, s, b) {
     }
     // Too far to hit anything: stand up and close the distance instead of firing.
     if (!inRange) { b.stance = 'stand'; cmd.mz = 1; cmd.mx = 0; }
+    // Fight from cover: move to low cover or a window facing the enemy and crouch there (peeking
+    // over it to shoot, like a player). Badly hurt: fall back to cover further away.
+    const hurt = s.hp < brain.retreatHp;
+    if (inRange && visible && (b.useCover || hurt) && (d > brain.coverMinDist || hurt) && s.cover === 0) {
+      if (!b.cover || state.timeMs > b.cover.until || (hurt && !b.cover.away)) {
+        b.cover = findCover(bots, s, target, hurt) ?? { none: true, until: state.timeMs + 2500 };
+      }
+      if (b.cover && !b.cover.none) {
+        const vx = b.cover.x - s.x, vz = b.cover.z - s.z, vd = Math.hypot(vx, vz);
+        if (vd > 0.12 && !(b.cover.stuckAt && state.timeMs - b.cover.stuckAt > 900)) {
+          // Move there while still facing the enemy: turn the world direction into forward and sideways.
+          const fx = -Math.sin(b.yaw), fz = -Math.cos(b.yaw), rx = Math.cos(b.yaw), rz = -Math.sin(b.yaw);
+          cmd.mz = (vx * fx + vz * fz) / vd; cmd.mx = (vx * rx + vz * rz) / vd;
+          if (b.cover.lastD !== undefined && vd > b.cover.lastD - 0.002) b.cover.stuckAt ??= state.timeMs; else b.cover.stuckAt = undefined;
+          b.cover.lastD = vd;
+          b.stance = 'stand';
+        } else { cmd.mz = 0; cmd.mx = 0; b.stance = 'crouch'; }
+      } else if (hurt) { cmd.mz = -1; cmd.mx = b.strafe; }
+    }
+    if (s.cover > 0) { cmd.mx = 0; cmd.mz = 0; b.stance = 'crouch'; }
     if (!visible && b.reactMs < -2500) { b.enemy = -1; b.stance = 'stand'; }
   }
 
@@ -212,7 +239,8 @@ function think(bots, state, s, b) {
   }
 
   if (!target) {
-    const dir = steer(bots, state, s, b, onMission ? { x: patient.x, y: patient.y, z: patient.z } : b.goal);
+    if (b.via && Math.hypot(b.via.x - s.x, b.via.z - s.z) < 4) b.via = null;
+    const dir = steer(bots, state, s, b, !onMission && b.via ? b.via : onMission ? { x: patient.x, y: patient.y, z: patient.z } : b.goal);
     if (dir) {
       wantYaw = Math.atan2(-dir.x, -dir.z);
       cmd.mz = 1;
@@ -240,6 +268,48 @@ function think(bots, state, s, b) {
   return cmd;
 }
 
+/**
+ * A spot near the bot with cover between it and the enemy: a crate, wall top, sandbags or a
+ * window sill 0.6 to 1.4 m high just ahead, standable, and with a clear line over the cover
+ * when peeking. Falling back (away), spots further from the enemy score better.
+ */
+function findCover(bots, s, enemy, away) {
+  const { map, brain } = bots;
+  const t = map.tile, pk = bots.rules.game.soldier.peek;
+  let best = null, bs = Infinity;
+  const c0 = Math.floor(s.x / t), r0 = Math.floor(s.z / t), reach = Math.ceil(brain.coverRange / t);
+  for (let r = r0 - reach; r <= r0 + reach; r++) {
+    for (let c = c0 - reach; c <= c0 + reach; c++) {
+      if (c < 0 || r < 0 || c >= map.w || r >= map.h) continue;
+      const cx = (c + 0.5) * t, cz = (r + 0.5) * t;
+      const ex = enemy.x - cx, ez = enemy.z - cz, el = Math.hypot(ex, ez) || 1;
+      const ux = ex / el, uz = ez / el;
+      for (const back of [0.45, 0.05]) {
+        const px = cx + ux * back, pz = cz + uz * back;
+        const d = Math.hypot(px - s.x, pz - s.z);
+        if (d > brain.coverRange) continue;
+        const floor = floorUnder(map, px, pz, 0.35, s.y + 0.6);
+        if (Math.abs(floor - s.y) > 0.6 || blocked(map, px, pz, 0.36, floor, 1.2, 0.45)) continue;
+        let h = 0;
+        // Checked a little short of where the rules look, so stopping a few centimetres early still counts.
+        for (const ahead of pk.look.map((v) => v - 0.25)) {
+          const qx = px + ux * ahead, qz = pz + uz * ahead;
+          const top = columnTop(map, qx, qz) - floor;
+          if (top >= pk.minCover && top <= pk.maxCover) h = Math.max(h, top);
+          const wl = wallBetween(map, px, pz, qx, qz);
+          if (wl) { const sill = (wl.type.open.length ? wl.type.open[0][0] : wl.type.h) + wl.base - floor; if (sill >= pk.minCover && sill <= pk.maxCover) h = Math.max(h, sill); }
+        }
+        if (h < 0.6) continue;
+        if (!lineClear(map, px, floor + h + pk.eyeAbove, pz, enemy.x, enemy.y + 1.2, enemy.z)) continue;
+        const score = d + (away ? -Math.hypot(enemy.x - px, enemy.z - pz) * 0.6 : 0);
+        if (score < bs) { bs = score; best = { x: px, z: pz, until: 0, away }; }
+      }
+    }
+  }
+  if (best) best.until = (bots.now ?? 0) + 6000;
+  return best;
+}
+
 function chooseGoal(bots, state, s, b, v) {
   const { rules, map, brain } = bots;
   const mode = rules.modes.modes[state.modeId];
@@ -259,6 +329,14 @@ function chooseGoal(bots, state, s, b, v) {
         let roll = next(b.rng) * scored.reduce((a, x) => a + x.w, 0);
         chosen = scored.find((x) => (roll -= x.w) <= 0)?.p ?? scored[0].p;
         b.defending = false;
+        // Some attackers swing wide and come in from the side.
+        b.via = null;
+        if (next(b.rng) < brain.flankChance) {
+          const ax = chosen.x - s.x, az = chosen.z - s.z, al = Math.hypot(ax, az) || 1;
+          const side = next(b.rng) < 0.5 ? -1 : 1, off = brain.flankOffset;
+          const vx = chosen.x - ax / al * off * 0.6 + (-az / al) * off * side, vz = chosen.z - az / al * off * 0.6 + (ax / al) * off * side;
+          if (vx > 2 && vz > 2 && vx < map.width - 2 && vz < map.depth - 2) b.via = { x: vx, y: columnTop(map, vx, vz), z: vz };
+        }
       }
       b.goalPoint = chosen.id;
       const a = next(b.rng) * Math.PI * 2, d = next(b.rng) * chosen.r * 0.7;

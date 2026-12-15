@@ -662,3 +662,9 @@ Medic bots now put revives first and smoke a wounded ally under fire (brain.medi
 ## Frontier Strike: bots at night (Dec 2026)
 
 Not tuning: bots now switch on torches at night (bots.json brain.torchChance 0.6, decided each life) and throw flares near points when nothing is in sight (flareChance 0.02 a think). Their sight follows the condition (conditions.json sightMul) with lit soldiers seen at full range. Checked with one 3 minute night match on the refinery, 10 a side, in the tests: torches carried, flares thrown, more than 15 kills, no errors.
+
+## Frontier Strike: bots use cover, fall back, flank and flush out (Dec 2026)
+
+New behaviour, not tuning (bots.json brain: coverChance 0.7, coverRange 7, coverMinDist 9, retreatHp 35, flankChance 0.35, flankOffset 16, grenadeCoverMul 3). A bot in a gunfight further than 9 m looks for a standable spot within 7 m with cover 0.6 to 1.4 m high (or a window sill) between it and the enemy and a clear line over it, moves there facing the enemy and crouches; the rules' peeking does the rest. Runs (one game each, 10 a side, Veteran): outpost 2 minutes, bots in fights spent 13 to 21% of the time in cover with no errors; colony seeds 3, 7 and 11 played out with even kills (85 to 116, 106 to 125, 117 to 131).
+
+To look at: on the colony the Coalition finished ahead on tickets in all three games while kills stayed even, as it also did in one earlier game before this change, so it is not caused by it. The map is turned round for fairness, so the cause is probably in how points are reached (the raised platform at B) rather than the rules. Worth a look with Matthew before changing anything.

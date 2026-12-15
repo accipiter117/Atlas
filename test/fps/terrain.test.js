@@ -257,3 +257,25 @@ test('climbing down: step off the roof onto the ladder and you go down it withou
   assert.ok(lowestSpeed < 0.06, `went down at ladder pace, not falling (${lowestSpeed.toFixed(3)} m a tick)`);
   assert.ok(!ev.some((e) => e.type === 'land' && e.drop > 1), 'no fall');
 });
+
+test('bots in a gunfight move to nearby cover and fight crouched from it', () => {
+  const { state, map } = createMatch(rules, { seed: 'cover', mode: 'tdm', map: 'colony', playerTeam: -1, teamSize: 1 });
+  const bots = createBots(state, rules, map, 'veteran');
+  const [a, foe] = state.soldiers;
+  const crate = flatCrate(map);
+  const cz = (crate.r + 0.5) * map.tile, cx = crate.c * map.tile;
+  // A stands three metres short of the crate; the enemy is 18 m beyond it, in the open.
+  Object.assign(a, { x: cx - 3.5, z: cz + 1.2, px: cx - 3.5, pz: cz + 1.2, y: 0, yaw: -Math.PI / 2, protectMs: 0 });
+  Object.assign(foe, { x: cx + 18, z: cz, px: cx + 18, pz: cz, y: 0, yaw: Math.PI / 2, protectMs: 99999, hp: 100 });
+  bots.brains.get(a.id).useCover = true;
+  let covered = 0;
+  for (let i = 0; i < 60 * 6; i++) {
+    const cmds = botCommands(bots, state, new Map());
+    cmds.set(foe.id, { yaw: foe.yaw });
+    bots.brains.get(a.id).useCover = true;
+    step(state, rules, map, cmds);
+    foe.hp = 100;
+    if (a.cover > 0) covered++;
+  }
+  assert.ok(covered > 60, `the bot fought from behind the crate (${covered} ticks in cover)`);
+});

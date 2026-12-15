@@ -89,6 +89,15 @@
       "dangerRange": 35,
       "smokeMin": 2,
       "smokeMax": 16
-    }
+    },
+    "_tacticsNote": "Fighting smarter. coverChance: how often a bot in a gunfight (enemy further than coverMinDist) moves to low cover or a window within coverRange metres and fights crouched from it, peeking to shoot. Below retreatHp a bot falls back to cover further from the enemy. flankChance of attackers swing out flankOffset metres to the side of a point's approach before going in. grenadeCoverMul multiplies the grenade chance when the enemy is behind cover or in a building. calloutEveryMs: how often a side's bots call out a new contact in the kill feed.",
+    "coverChance": 0.7,
+    "coverRange": 7,
+    "coverMinDist": 9,
+    "retreatHp": 35,
+    "flankChance": 0.35,
+    "flankOffset": 16,
+    "grenadeCoverMul": 3,
+    "calloutEveryMs": 7000
   }
 }

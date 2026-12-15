@@ -397,6 +397,7 @@ async function startMatch() {
   const bots = createBots(state, rules, map, settings.bots);
   placed.reset();
   stats.reset();
+  lastCallout = -1e9; calledFor.clear();
   $('end-summary').innerHTML = '';
   world.refresh(map);
   for (const pv of pointViews) scene.remove(pv.group);
@@ -468,6 +469,32 @@ function tick() {
   }
   stats.record(state, rules, me);
   handleEvents(state, me);
+  callouts(state, bots, me);
+}
+
+/** Your team's bots call out new contacts in the feed (one every few seconds at most). */
+let lastCallout = -1e9;
+const calledFor = new Map();
+function callouts(state, bots, me) {
+  if (state.timeMs - lastCallout < rules.bots.brain.calloutEveryMs) return;
+  for (const s of state.soldiers) {
+    if (!s.isBot || s.team !== me.team || !s.alive || s.downed) continue;
+    const b = bots.brains.get(s.id);
+    if (!b || b.enemy < 0 || calledFor.get(s.id) === b.contactAt) continue;
+    calledFor.set(s.id, b.contactAt);
+    const foe = state.soldiers.find((o) => o.id === b.enemy);
+    if (!foe || !foe.alive) continue;
+    const p = state.points.map((q) => ({ q, d: Math.hypot(q.x - foe.x, q.z - foe.z) })).sort((a, c) => a.d - c.d)[0];
+    let where;
+    if (p && p.d < 18) where = t('callout.near', { id: p.q.id });
+    else {
+      const dx = foe.x - s.x, dz = foe.z - s.z;
+      where = t(Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? 'callout.east' : 'callout.west') : (dz > 0 ? 'callout.south' : 'callout.north'));
+    }
+    hud.addFeed(t('callout.contact', { name: hud.name(s, me), cls: escapeHtml(t(rules.classes.classes[foe.classId].nameKey)), where: escapeHtml(where) }));
+    lastCallout = state.timeMs;
+    return;
+  }
 }
 
 // A brief shake of the view when you are hit or a bullet cracks past. It only moves the camera

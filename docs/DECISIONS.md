@@ -1014,3 +1014,7 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Stats are presentation**: gathered in the browser from the rules' events (src/ui/stats.js), never read by the rules. Pellets from one shotgun blast count as one hit for accuracy. Kills are dated from the down (as the rules credit them).
 - **Awards** need a minimum so nobody wins for nothing: at least one kill, revive or capture; Sharpshooter needs a kill of 15 m or more; Hard to kill needs three kills.
 - **Graphics presets** in game.json graphics: High (2048 shadow map, up to 1.5 screen pixels per point, full weather), Medium (1024, 1, 60%), Low (no shadows, 0.75, 30%). Switching shadows on or off recompiles materials once, on the menu or pause screen, never mid-fight. Default stays High, which matches what you had.
+
+## Frontier Strike: bot tactics (Dec 2026)
+- **Cover is found, not authored**: bots search the tiles around them for a spot where the rules' own peek check would find cover facing the enemy, so every crate, sandbag, wall top and window on every map works without marking them by hand.
+- **Callouts are presentation**: the game reads its own team's bots' new contacts and writes them to the feed, at most one every 7 seconds; they change nothing in the rules.

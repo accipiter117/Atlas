@@ -1,5 +1,17 @@
 # Changelog
 
+## Frontier Strike: smarter bots (Dec 2026)
+
+What you can try:
+- **Bots fight from cover**: in a gunfight most bots move to a nearby crate, wall top, sandbags or window and fight crouched from it, rising to shoot just as you do. Expect fewer bots standing in the open and more heads popping up over cover.
+- **Hurt bots fall back** to cover further from you (or back off) instead of standing and trading.
+- **Flanking**: about a third of attacking bots swing wide and come at a point from the side.
+- **Grenades to flush you out**: bots are three times likelier to throw one at you when you are behind cover or inside a building.
+- **Callouts**: bots on your side call out new contacts in the feed ("Hahn: contact, Gunner near B").
+
+Look out for:
+- Bots that are dug in are harder to dislodge: grenades, flanking and smoke are your friends.
+
 ## Frontier Strike: death recap, end-of-match awards, settings, deploy map (Dec 2026)
 
 What you can try:
