@@ -60,8 +60,27 @@ export function createMatch(rules, setup) {
     }
   }
   makeSquads(state, rules);
+  if (mode.sectors) setupFront(state, map, mode);
   if (mode.vip) chooseVip(state);
   return { state, map };
+}
+
+/**
+ * Breakthrough: order the points into sectors (the map's sectors, else one point per sector,
+ * nearest the attackers' base first), give the defenders every point, and open the first sector.
+ */
+function setupFront(state, map, mode) {
+  const att = mode.attackers ?? 0, def = 1 - att;
+  const base = map.spawns[att];
+  const bx = base.reduce((a, p) => a + p.x, 0) / base.length, bz = base.reduce((a, p) => a + p.z, 0) / base.length;
+  const sectors = map.sectors ?? [...state.points].sort((a, b) => Math.hypot(a.x - bx, a.z - bz) - Math.hypot(b.x - bx, b.z - bz)).map((p) => [p.id]);
+  state.front = { attackers: att, sector: 0, sectors };
+  state.teams[att].tickets = mode.attackerTickets;
+  state.teams[def].tickets = 0;
+  for (const p of state.points) {
+    p.owner = def; p.progress = def === 1 ? 1 : -1;
+    p.locked = !sectors[0].includes(p.id);
+  }
 }
 
 /** Split each team into squads in join order (game.json squads); the first member leads. */
@@ -343,7 +362,7 @@ function coverAhead(rules, map, s) {
 export function spawnOptions(state, rules, team, s = null) {
   const mode = rules.modes.modes[state.modeId];
   const opts = ['base'];
-  if (mode.spawnAtPoints) for (const p of state.points) if (p.owner === team && !p.contested && !p.locked) opts.push(p.id);
+  if (mode.spawnAtPoints) for (const p of state.points) if (p.owner === team && !p.contested) opts.push(p.id);
   for (const b of state.beacons) if (b.team === team) opts.push(`rally:${b.id}`);
   if (s) for (const m of squadSpawns(state, rules, s)) opts.push(`squad:${m.id}`);
   return opts;
@@ -909,7 +928,8 @@ function die(state, rules, target, wasDown, head = false) {
   target.respawnMs = rules.game.soldier.respawnMs;
   target.reloadMs = 0;
   const mode = rules.modes.modes[state.modeId];
-  if (mode.ticketPerDeath) state.teams[target.team].tickets = Math.max(0, state.teams[target.team].tickets - mode.ticketPerDeath);
+  // In Breakthrough only the attackers' lives are counted.
+  if (mode.ticketPerDeath && !(state.front && target.team !== state.front.attackers)) state.teams[target.team].tickets = Math.max(0, state.teams[target.team].tickets - mode.ticketPerDeath);
   state.events.push({ type: 'kill', id: target.id, by: target.killedBy, head, wasDown });
 }
 
@@ -1234,30 +1254,54 @@ function stepRounds(state, rules, map, dt) {
   if (!r.bomb && r.timeMs >= mode.roundMs) endRound(state, rules, 1 - r.attackers, 'time');
 }
 
+/** Soldiers standing on a point push it towards their side; locked points (Breakthrough) cannot be taken. */
+function capturePoints(state, rules, mode, dt) {
+  for (const p of state.points) {
+    if (p.locked) { p.contested = false; continue; }
+    const weight = [0, 0];
+    for (const s of state.soldiers) {
+      if (active(s) && Math.hypot(s.x - p.x, s.z - p.z) <= p.r) weight[s.team] += rules.classes.classes[s.classId].captureWeight + mod(s, 'captureBonus', 0);
+    }
+    p.contested = weight[0] > 0 && weight[1] > 0;
+    if (p.contested || (weight[0] === 0 && weight[1] === 0)) continue;
+    const team = weight[0] > 0 ? 0 : 1;
+    const dir = team === 0 ? -1 : 1;
+    p.progress = Math.max(-1, Math.min(1, p.progress + dir * Math.min(weight[team], mode.captureMaxRate) * dt / mode.captureMs));
+    if (p.owner !== -1 && p.owner !== team && (team === 0 ? p.progress < 0 : p.progress > 0)) {
+      p.owner = -1;
+      state.events.push({ type: 'neutral', point: p.id, team });
+    }
+    if (p.owner !== team && Math.abs(p.progress) >= 1) {
+      p.owner = team;
+      state.events.push({ type: 'capture', point: p.id, team });
+      for (const s of state.soldiers) if (active(s) && s.team === team && Math.hypot(s.x - p.x, s.z - p.z) <= p.r) s.caps++;
+    }
+  }
+}
+
+/** Breakthrough: fight over the active sector; when the attackers hold all of it the front moves on. */
+function stepFront(state, rules, mode, dt) {
+  const f = state.front, att = f.attackers;
+  capturePoints(state, rules, mode, dt);
+  const open = f.sectors[f.sector].map((id) => state.points.find((p) => p.id === id)).filter(Boolean);
+  if (open.length && open.every((p) => p.owner === att && !p.contested)) {
+    for (const p of open) p.locked = true;
+    f.sector++;
+    if (f.sector >= f.sectors.length) { state.events.push({ type: 'sectorFall', sector: f.sector, last: true }); end(state, att); return; }
+    for (const id of f.sectors[f.sector]) { const p = state.points.find((q) => q.id === id); if (p) p.locked = false; }
+    state.teams[att].tickets += mode.sectorBonus;
+    state.events.push({ type: 'sectorFall', sector: f.sector, next: f.sectors[f.sector] });
+  }
+  if (state.teams[att].tickets <= 0) { end(state, 1 - att); return; }
+  if (state.timeMs >= mode.timeLimitMs) end(state, 1 - att);
+}
+
 function stepMode(state, rules, dt, map) {
   const mode = rules.modes.modes[state.modeId];
   if (mode.rounds) { stepRounds(state, rules, map, dt); return; }
+  if (mode.sectors) { stepFront(state, rules, mode, dt); return; }
   if (mode.points) {
-    for (const p of state.points) {
-      const weight = [0, 0];
-      for (const s of state.soldiers) {
-        if (active(s) && Math.hypot(s.x - p.x, s.z - p.z) <= p.r) weight[s.team] += rules.classes.classes[s.classId].captureWeight + mod(s, 'captureBonus', 0);
-      }
-      p.contested = weight[0] > 0 && weight[1] > 0;
-      if (p.contested || (weight[0] === 0 && weight[1] === 0)) continue;
-      const team = weight[0] > 0 ? 0 : 1;
-      const dir = team === 0 ? -1 : 1;
-      p.progress = Math.max(-1, Math.min(1, p.progress + dir * Math.min(weight[team], mode.captureMaxRate) * dt / mode.captureMs));
-      if (p.owner !== -1 && p.owner !== team && (team === 0 ? p.progress < 0 : p.progress > 0)) {
-        p.owner = -1;
-        state.events.push({ type: 'neutral', point: p.id, team });
-      }
-      if (p.owner !== team && Math.abs(p.progress) >= 1) {
-        p.owner = team;
-        state.events.push({ type: 'capture', point: p.id, team });
-        for (const s of state.soldiers) if (active(s) && s.team === team && Math.hypot(s.x - p.x, s.z - p.z) <= p.r) s.caps++;
-      }
-    }
+    capturePoints(state, rules, mode, dt);
     state.bleedMs += dt;
     if (state.bleedMs >= mode.bleedEveryMs) {
       state.bleedMs = 0;

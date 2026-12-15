@@ -15,7 +15,7 @@ test('menu shows sides, modes, bots and six classes with portraits', async ({ pa
   await expect(page.locator('#pick-map button')).toHaveCount(4);
   await expect(page.locator('#pick-size button')).toHaveCount(3);
   await expect(page.locator('#pick-cond button')).toHaveCount(7);
-  await expect(page.locator('#pick-mode button')).toHaveCount(5);
+  await expect(page.locator('#pick-mode button')).toHaveCount(6);
   await expect(page.locator('#pick-bots button')).toHaveCount(3);
   await expect(page.locator('#pick-class img')).toHaveCount(6, { timeout: 20000 });
   await page.screenshot({ path: 'test-results/fps-menu.png' });
@@ -405,5 +405,39 @@ test('touch screens: the stick, look area and buttons drive the soldier', async 
   });
   expect(cmd.mz).toBeGreaterThan(0.5);
   await page.screenshot({ path: 'test-results/fps-touch.png' });
+  expect(errors).toEqual([]);
+});
+
+test('large battles: Breakthrough shows the sector and attackers\' lives; your squad panel and squad spawns', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(120000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&seed=front&autostart&mode=breakthrough&class=rifleman&map=ridge');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('#score')).toContainText('Sector 1 of 3');
+  await expect(page.locator('#points span.locked')).toHaveCount(2);
+  await expect(page.locator('#squad-panel')).toBeVisible();
+  await expect(page.locator('#squad-panel')).toContainText('Alpha squad');
+  await expect(page.locator('#squad-panel')).toContainText('Leader');
+  // As leader, V orders the squad onto the point you are looking towards.
+  await page.evaluate(() => { const f = window.__fps; const st = f.state; const me = st.soldiers.find((s) => s.id === st.playerId); const p = st.points.find((q) => !q.locked); f.input.yaw = Math.atan2(-(p.x - me.x), -(p.z - me.z)); });
+  await page.keyboard.press('KeyV');
+  await page.evaluate(() => window.__fps.forceStep(2));
+  await expect(page.locator('#squad-panel')).toContainText(/Attack|Defend/);
+  await page.screenshot({ path: 'test-results/fps-breakthrough-squad.png' });
+  // Dead: a safe squad mate is offered as a spawn.
+  await page.evaluate(() => {
+    const f = window.__fps; const st = f.state; const me = st.soldiers.find((s) => s.id === st.playerId);
+    f.freeze(true);
+    for (const s of st.soldiers) if (s.team !== me.team) Object.assign(s, { x: 4, z: 4 });
+    for (const s of st.soldiers) if (s.team === me.team) s.lastHurtMs = -1e9;
+    Object.assign(me, { hp: 1, downed: true, downAtMs: st.timeMs, bleedMs: 0 });
+    f.forceStep(90);
+    f.drawNow();
+  });
+  await expect(page.locator('#death')).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('#death-spawn button').filter({ hasText: 'Alpha' }).first()).toBeVisible();
+  await page.screenshot({ path: 'test-results/fps-squad-spawn.png' });
   expect(errors).toEqual([]);
 });

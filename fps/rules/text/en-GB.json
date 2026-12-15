@@ -322,5 +322,12 @@
   "squad.order.defend": "Defend {id}",
   "squad.order.none": "No orders",
   "feed.squadOrder": "{name}: {order}",
-  "spawn.squadShort": "S"
+  "spawn.squadShort": "S",
+  "mode.breakthrough": "Breakthrough",
+  "mode.breakthrough.blurb": "Attack or defend, sector by sector. The attackers have a limited number of lives and must take every point in a sector to push the front on; the defenders fall back each time a sector falls.",
+  "advice.breakthrough.attack": "Take every point in the sector to push the front forward.",
+  "advice.breakthrough.defend": "Hold the sector. Every attacker you drop costs them a life.",
+  "feed.sectorFall": "Sector {n} has fallen. The front moves to {ids}.",
+  "feed.sectorLast": "The last sector has fallen.",
+  "hud.sector": "Sector {n} of {of}"
 }

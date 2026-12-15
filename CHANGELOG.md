@@ -1,5 +1,12 @@
 # Changelog
 
+## Frontier Strike: large battles groundwork (branch fps-large-battles only, not live, Dec 2026)
+
+On the `fps-large-battles` branch, for a later merge (plan: docs/fps/PLAN-LARGE-BATTLES.md):
+- **Squads** of four in each team: spawn beside a safe squad mate, the leader's orders (V as leader: attack or defend the point you look towards) followed by the squad's bots, your squad's dots in green, a squad panel under the minimap.
+- **Breakthrough:** sectors fall in order, the attackers on a limited number of lives that refills as they break through, the front and spawns moving with it.
+- **Scale groundwork:** bots far from you think less often, routes are handed out a few per tick and cached within a limit, high ground is found without whole-map searches; 24 and 32 a side appear only on maps built for them.
+
 ## Frontier Strike: a worn, lived-in world (Dec 2026)
 
 What you can try:

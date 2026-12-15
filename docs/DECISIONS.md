@@ -1038,3 +1038,12 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Filmic tone mapping was tried and dropped**: three.js's ACES curve bleached the colony's orange ground to pale sand and would need every map's colours retuned. The hand-picked colours stay.
 - **Clutter is decoration only**: pebbles and tufts stay under about 40 cm and off roads, floors and spawns, so they never look like cover the rules don't give. Pebbles per tile are in look.clutter; tufts and their colour are per map in each theme (tools/fps-make-maps.py). Graphics presets scale the amount (high 1, medium 0.6, low 0.25).
 - Before and after screenshots (JPEG, 960 px): docs/shots/fps9/.
+
+## Frontier Strike: large battles framework (Dec 2026, branch fps-large-battles)
+
+- **Squads are state, orders are commands.** Squads are made at match start in join order (fixed size from data) and kept in the state; a leader's order travels as a command field and is checked by the rules (leader only, an open point only), so replays stay exact and bots read squads only through view().
+- **Squad spawn safety:** a mate qualifies when not hurt for 3 s and with no enemy within 15 m, so spawning in never drops you into someone else's firefight; you land a couple of metres behind them.
+- **Bot thinking tiers depend only on the state** (distance from the human player, whether the bot has a target or was just hurt), so they never change a replay; with no human player every bot thinks at the fastest tier.
+- **Route hand-out:** at most two new whole-map route fields a tick across all bots; a bot waiting its turn walks straight at its goal for a few ticks. On today's maps a field costs about 1 ms so nobody notices; on a big map it caps a tick's route work at about 25 ms until two-level routes arrive.
+- **Breakthrough** uses the existing points: sectors are lists of point ids (a map's own, else one point per sector by distance from the attackers' base), with a locked flag on points outside the active sector. Locked points cannot be captured but still count as spawns for whoever owns them, which gives the attackers forward spawns and the defenders rear spawns without a separate spawn system. Only attackers' deaths cost tickets; attackers get 150 plus 40 per sector taken.
+

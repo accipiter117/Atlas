@@ -1,6 +1,7 @@
 {
   "order": [
     "conquest",
+    "breakthrough",
     "tdm",
     "sd",
     "vip",
@@ -83,6 +84,21 @@
       "vipDamageMul": 0.6,
       "extractRadius": 5,
       "timeLimitMs": 3600000
+    },
+    "breakthrough": {
+      "_note": "Breakthrough (large battles plan, step 3): the map's points are split into sectors in order (the map's sectors, else one point per sector, nearest the attackers first). The attackers (attackers: 0 is the Legion) have attackerTickets lives; each death costs one; the defenders have no limit. Only the active sector's points can be captured; when the attackers hold them all, the sector falls, the attackers gain sectorBonus tickets, those points become locked attacker spawns and the next sector opens. Attackers win by taking the last sector; defenders by running them out of tickets or holding out to timeLimitMs.",
+      "nameKey": "mode.breakthrough",
+      "blurbKey": "mode.breakthrough.blurb",
+      "points": true,
+      "spawnAtPoints": true,
+      "sectors": true,
+      "attackers": 0,
+      "attackerTickets": 150,
+      "sectorBonus": 40,
+      "ticketPerDeath": 1,
+      "captureMs": 12000,
+      "captureMaxRate": 3,
+      "timeLimitMs": 1200000
     }
   }
 }

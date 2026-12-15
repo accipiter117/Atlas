@@ -1,0 +1,74 @@
+# Frontier Strike: large battles plan
+
+Status: planning and framework, 15 Dec 2026, on the branch `fps-large-battles` only. Nothing here is live until Matthew says so. Matthew's copy of the plan is `claude/fps-large-battles-plan.md` in his Aggregate Game Detail project.
+
+## The goal
+
+From 10 v 10 skirmishes on 100 m maps to Battlefield-style battles: bigger teams split into squads, maps several hundred metres across, objectives that move with the front line, and vehicles. First target 32 v 32 on about 400 x 300 m; stretch 48 v 48 on about 600 m; phone presets smaller (16 v 16, shorter view).
+
+Everything keeps the engine's rules: the rules in `fps/src/sim` stay free of the page and of `Math.random`, bots read only `view()` and send the same commands as the player, and a match replays exactly from its seed and command log.
+
+## Where the game stood (15 Dec 2026)
+
+Maps 96 x 80 m on 2 m tiles (48 x 40), up to three levels, three points in a line; teams of 5, 10 or 15.
+
+Broken Ridge, Conquest, bots only: 10 v 10 0.48 ms a tick, 16 v 16 0.58, 24 v 24 0.65, 32 v 32 1.09 (rules plus bots; budget about 4 ms at 60 ticks a second). So the rules and bot thinking cope with 32 a side. What does not scale: whole-map route fields (Broken Ridge 5,760 nodes, 40 ms to build, 1.1 ms a field; a big map about 15 times that), drawing the whole map at full detail, and hand-drawn text maps.
+
+## Build order
+
+1. **Squads.** Squads of 4 in each team; spawn on a safe squad mate; the leader's orders (attack or defend a point) followed by the squad's bots; squad colour, panel and feed. Later: spotting for the squad, an order wheel, regroup on me, scoreboard by squad, leadership passing when a leader leaves.
+2. **Scale.** Bot thinking tiers; capped route cache; route fields handed out a few per tick; then two-level routes (regions of 16 x 16 tiles, routes between region edges, a broken wall rebuilding only its region); sight checks from a grid if needed; drawing in 32 m chunks with distance detail, short shadow range and fog; team sizes 24 and 32 on maps whose `maxTeamSize` allows; a large map generator (`tools/fps-make-large-maps.py`: big shapes, then blueprints such as colony town, refinery block, outpost, uplink station, then objectives and spawns); first large map Frontier Valley (about 400 x 300 m) with large Conquest at 24 a side as the test.
+3. **Moving objectives.** Breakthrough (sectors in order, attackers on limited tickets, the front moving and spawns with it); later Frontline (one point at a time, tug of war), Rush-style charges per sector reusing the Search and Destroy charge rules, and supply objectives (ammo dumps, comms towers, artillery positions).
+4. **Vehicles,** one at a time: buggy or lorry (seats, getting in and out, driving, bots on roads, the lorry as a squad spawn); armoured personnel carrier (armour, a gunner turret, smoke, squad spawn); tank (turret apart from hull, armour by facing, the engineer's anti-armour launcher and repair); later a hover gunship, a recon drone, emplacements, artillery. Vehicles are entities in the state with kinematic movement over the ground and decks (no physics library, so replays stay exact), seats that turn the same command shape into driving or turret aim, armour by facing, disabled and destroyed states, data in `vehicles.json`, code-drawn models with Sprite Forge sheets for distance.
+5. **Online** stays its own later plan: big teams online want a host that runs the rules and sends state.
+
+Risks: route hitches on big maps (two-level routes, hand-out per tick, cache cap); laptop frame rate (chunks, culling, distance detail, presets); empty-feeling maps (squads and moving objectives keep the fight together; maps built round lanes); two chats changing the core rules (this branch, merged in steps, each rebased on main and checked); vehicles overpowering infantry (anti-armour kit first, few vehicles per side).
+
+Decisions for Matthew: first large mode (Breakthrough or large Conquest), first vehicle (buggy or lorry recommended), online priority.
+
+## Branch progress (`fps-large-battles`, 15 Dec 2026)
+
+Nothing here is live. Each part has tests and passes `npm run check`.
+
+### Step 1: squads (done)
+- `game.json` squads: size 4, safeMs 3000, enemyRange 15, behind 2.5, squad names and colour. `bots.json` brain.squad: followChance 0.75, followRange 22, spawnOnSquadChance 0.55.
+- Rules (`match.js`): `makeSquads`, `squadOf`, `squadSpawns`, `giveOrder`; spawn option `squad:<id>`; command field `squadOrder` ({ point, type: attack or defend }), only from the leader and only for an open point; event `squadOrder`; `view()` carries the soldier's squad (leader, members, order).
+- Bots (`bots.js`): a bot leader's chosen point becomes the order; members follow it with followChance and re-pick when it changes; without points they keep near the leader; dead bots often deploy on a safe squad mate.
+- Screen: squad colour for your squad's dots, squad panel under the minimap, orders in the feed, squad spawns on the deploy screen and map (S), V to give an order as leader.
+- Tests: `test/fps/squads.test.js`.
+- Not yet: spotting for the squad, an order wheel, regroup on me, leadership passing when a leader leaves, a scoreboard grouped by squad.
+
+### Step 2: scale (groundwork done)
+- Test battlefield: `test/fps/largeMap.js` lays today's maps 4 x 3 (384 x 240 m, 192 x 120 tiles, 36 points) in memory. `tools/fps-bench-large.mjs` times it.
+- Measured on it (cloud laptop-class CPU): route graph 69,120 nodes built in 137 ms; one route field 12 ms. 32 a side: bots about 1.7 ms and rules about 0.3 ms a tick on average.
+- Done: bot thinking tiers (`thinkTiers`, about a fifth less bot time at 24 and 32 a side); route field cache cap (`maxFields`); new route fields handed out at most `newFieldsPerTick` (2) a tick, a waiting bot heading straight for its goal; perches found with one bounded forward search (`nav.js fieldFrom`) instead of a whole-map route per rooftop; route graph built at match load; team sizes 24 and 32 offered only on maps whose `maxTeamSize` allows them.
+- Result at 32 a side: worst freezes from 400 to 790 ms down to 30 to 50 ms.
+- Next: two-level routes (regions of 16 x 16 tiles with routes between their edges; a broken wall rebuilds only its region) to bring a new route under 2 ms and the worst tick under 5 ms; drawing in chunks with distance detail; the large map generator and Frontier Valley.
+- Tests: `test/fps/large.test.js` (32 a side on the big battlefield: route hand-out and cap, far bots think less, no NaN, exact replay).
+
+### Step 3: Breakthrough (framework done)
+- `modes.json` breakthrough: attackers 0 (Legion), attackerTickets 150, sectorBonus 40, ticketPerDeath 1, captureMs 12000, timeLimitMs 20 minutes.
+- Rules: `setupFront` orders the points into sectors (a map's `sectors`, else one point per sector nearest the attackers first), gives the defenders every point and opens the first sector; `capturePoints` (shared with Conquest) skips locked points; `stepFront` moves the front when the attackers hold the whole sector, tops up their tickets, locks what fell (forward spawns for the attackers), and ends the match on the last sector, the attackers running out of tickets, or time. Only attackers' deaths cost tickets.
+- Bots play it with the existing point logic (they only consider open points).
+- Screen: attackers' tickets, clock and "Sector n of m"; fallen and not-yet-open points dimmed; attack or defend advice; the front moving in the feed.
+- Five bot games, 10 a side (one per map, Broken Ridge twice): the attackers won 4, the defenders 1; games lasted 3.5 to 15 minutes; first sectors fall in about 20 to 30 s, the last is the hardest because on today's small maps it sits beside the defenders' base. On the big map the defenders' base should be at least 60 m behind the last sector.
+- Tests: `test/fps/breakthrough.test.js`.
+
+### Step 4: vehicles (design)
+A sketch of the data, for when this starts:
+
+```json
+{
+  "buggy": {
+    "nameKey": "vehicle.buggy", "health": 400, "armour": { "front": 0.9, "side": 1, "rear": 1.1 },
+    "size": { "length": 3.6, "width": 1.9, "height": 1.6 },
+    "move": { "topSpeed": 16, "reverse": 6, "accel": 7, "brake": 14, "turnRate": 1.6, "maxSlope": 0.45 },
+    "seats": [
+      { "role": "driver", "at": [0, 1.1, 0.2] },
+      { "role": "gunner", "at": [0, 1.8, 1.0], "weapon": "mountedMg", "yaw": [-180, 180], "pitch": [-10, 30] },
+      { "role": "passenger", "at": [0.5, 1.1, 1.0], "canShoot": true }
+    ],
+    "respawnMs": 30000, "disabledBelow": 0.2
+  }
+}
+```

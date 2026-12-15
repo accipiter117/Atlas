@@ -31,7 +31,7 @@ export function buildMap(data, terrain) {
     wallYW: new Float32Array(W * h).fill(NaN), wallYN: new Float32Array(w * (h + 1)).fill(NaN),
     wallTypes: [null], wallIndex: {},
     tileMax: new Float32Array(n), ladders: [], spawns: [[], []],
-    points: data.points.map((p) => ({ ...p })), grid: data.grid, version: 0,
+    points: data.points.map((p) => ({ ...p })), sectors: data.sectors ?? null, grid: data.grid, version: 0,
   };
   for (const [id, t] of Object.entries(terrain.walls)) {
     if (id.startsWith('_')) continue;

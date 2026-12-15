@@ -244,3 +244,7 @@ body.nv #nv-overlay { display: block; }
 .squad-panel li.down { color: var(--warn); }
 .squad-panel li.dead { opacity: 0.45; text-decoration: line-through; }
 .squad-panel em { font-style: normal; opacity: 0.7; font-size: 0.7rem; }
+
+/* Breakthrough: the sector being fought over, and points already fallen or not yet open */
+.score .sector { padding: 0 8px; color: var(--ink-soft); white-space: nowrap; }
+.points span.locked { opacity: 0.35; }

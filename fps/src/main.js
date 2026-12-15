@@ -696,6 +696,7 @@ function handleEvents(state, me) {
     }
     if (e.type === 'ping' && s && s.team === me.team) { fx.ring(e.x, e.z, 8, '#4fd0ff'); sound.tone?.('sine', 1400, 900, 0, 0.25, 0.25); }
     if (e.type === 'mineClick') sound.tone?.('square', 2200, 2200, 0, 0.06, 0.2);
+    if (e.type === 'sectorFall') hud.addFeed(e.last ? escapeHtml(t('feed.sectorLast')) : escapeHtml(t('feed.sectorFall', { n: e.sector, ids: e.next.join(', ') })));
     if (e.type === 'capture') hud.addFeed(t('feed.captured', { side: `<span class="t${e.team}">${escapeHtml(t(rules.factions.sides[state.teams[e.team].side].nameKey))}</span>`, id: e.point }));
     if (e.type === 'explode') { fx.explosion(e.x, e.y, e.z, e.r); sound.boomAt(e.x, e.z); }
     if (e.type === 'heal') fx.ring(e.x, e.z, e.r, '#7cc152');
