@@ -32,6 +32,10 @@ const template = await json('forge/voxel/templates/trench-soldier.json');
 const TEMPLATES = (await readdir(join(repo, 'forge/voxel/templates'))).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
 const libraries = Object.fromEntries(await Promise.all(TEMPLATES.map(async (t) => [t, await json(`forge/voxel/parts/${t}.json`)])));
 const templates = Object.fromEntries(await Promise.all(TEMPLATES.map(async (t) => [t, await json(`forge/voxel/templates/${t}.json`)])));
+const MODEL_JSON = Object.fromEntries(await Promise.all(MODELS.map(async (m) => [m, await json(`forge/voxel/models/${m}.json`)])));
+// Which units wear each part, by template: 'slot/id' to model ids.
+const USERS = Object.fromEntries(TEMPLATES.map((t) => [t, {}]));
+for (const [m, j] of Object.entries(MODEL_JSON)) for (const [slot, pid] of Object.entries(j.parts || {})) if (USERS[j.template]) (USERS[j.template][`${slot}/${pid}`] ||= []).push(m);
 
 /** Decode a PNG to { w, h, data } RGBA (indexed or RGBA, 8 bits, any row filter). */
 function decodePng(buf) {
@@ -338,15 +342,24 @@ test('a unit can carry its own copy of a part, and mirroring twice changes nothi
 
 test('every part in each library fits in the frame on a soldier, in every army that lends its colours', async () => {
   for (const [t, id] of [['trench-soldier', 'ww1-germany-rifleman'], ['man-at-arms', 'witcher-redania-infantry'], ['beast', 'witcher-monsters-ghoul'], ['flyer', 'witcher-monsters-fleder'], ['beast4', 'witcher-monsters-griffin'], ['sea', 'witcher-monsters-siren'], ['serpent', 'witcher-monsters-serpent'], ['boat', 'witcher-skellige-longship'], ['vehicle', 'ww1-france-light-tank'], ['building', 'ww1-france-farmhouse'], ['cavalry', 'witcher-redania-knight']]) {
-    const base = await json(`forge/voxel/models/${id}.json`);
+    const tbones = new Set(templates[t].skeleton.bones.map((b) => b.id));
     for (const p of partList(libraries[t])) {
-      const u = await unit(id, { parts: { ...base.parts, [p.slot]: p.id }, style: 'classic' }); // the fit is the same in either look, and classic is quicker
-      const fr = renderUnit(u, { anims: ['idle', Object.keys(u.timelines).includes('attack') ? 'attack' : 'shoot'] });
-      assert.ok(Object.values(fr).flat(2).every((f) => f.clipped === 0), `${t}: ${p.slot} ${p.id}`);
-    }
-    for (const p of partList(libraries[t])) {
-      const part = libraries[t].parts[p.slot][p.id]; const bones = new Set(templates[t].skeleton.bones.map((b) => b.id));
-      assert.ok(part.pieces.every((pc) => bones.has(pc.bone)), `${t}: ${p.slot} ${p.id} hangs on the template's bones`);
+      const part = libraries[t].parts[p.slot][p.id];
+      // A part made for one unit's own rig (free arms on armR and armL, a holstered pistol on its own bone, a
+      // long rifle for the large frame) is checked on a unit that wears it, with that unit's bones and frame.
+      const need = part.pieces.map((pc) => pc.bone).filter((b) => !tbones.has(b));
+      const rigged = (m) => need.every((b) => (MODEL_JSON[m].bones || []).some((x) => x.id === b));
+      const owners = (USERS[t][`${p.slot}/${p.id}`] || []).concat(need.length ? Object.keys(MODEL_JSON).filter((m) => MODEL_JSON[m].template === t && rigged(m)) : []);
+      const where = need.length && owners.length ? owners[0] : null;
+      const bones = new Set([...tbones, ...owners.flatMap((o) => (MODEL_JSON[o].bones || []).map((b) => b.id))]);
+      assert.ok(part.pieces.every((pc) => bones.has(pc.bone)), `${t}: ${p.slot} ${p.id} hangs on the template's bones, or on bones a unit that wears it adds`);
+      const fits = async (mid) => {
+        const m = MODEL_JSON[mid]; const u = await unit(mid, { parts: { ...m.parts, [p.slot]: p.id }, style: 'classic' }); // the fit is the same in either look, and classic is quicker
+        const fr = renderUnit(u, { anims: ['idle', Object.keys(u.timelines).includes('attack') ? 'attack' : 'shoot'] });
+        return Object.values(fr).flat(2).every((f) => f.clipped === 0);
+      };
+      const ok = where ? await fits(where) : (await fits(id)) || (owners.length > 0 && await fits(owners[0]));
+      assert.ok(ok, `${t}: ${p.slot} ${p.id}`);
     }
   }
   const base = await json('forge/voxel/models/ww1-germany-rifleman.json');

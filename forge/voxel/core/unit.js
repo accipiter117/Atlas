@@ -228,7 +228,7 @@ export function renderUnit(u, { dirs = u.directions, anims = Object.keys(u.timel
   const out = {};
   for (const a of anims) {
     const poses = posesOf(u, a);
-    if (u.face != null) { const one = poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: u.face, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light })); out[a] = Array.from({ length: dirs }, () => one); continue; }
+    if (u.face !== null && u.face !== undefined) { const one = poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: u.face, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light })); out[a] = Array.from({ length: dirs }, () => one); continue; }
     out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light })));
   }
   return out;
