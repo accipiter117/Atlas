@@ -321,6 +321,7 @@ function findCover(bots, s, enemy, away) {
 function chooseGoal(bots, state, s, b, v) {
   const { rules, map, brain } = bots;
   const mode = rules.modes.modes[state.modeId];
+  if (v.round && v.vip) { vipGoal(bots, s, b, v.round, v.vip); return; }
   if (v.round) { roundGoal(bots, s, b, v.round); return; }
   const here = b.goal && Math.hypot(b.goal.x - s.x, b.goal.z - s.z);
   if (mode.points && state.points.length) {
@@ -364,6 +365,29 @@ function chooseGoal(bots, state, s, b, v) {
   if (!b.goal || here < 3) {
     const p = map.points[Math.floor(next(b.rng) * map.points.length)];
     b.goal = { x: p.x + range(b.rng, -8, 8), y: p.y, z: p.z + range(b.rng, -8, 8) };
+  }
+}
+
+/**
+ * VIP Escort: the VIP heads for extraction; escorts move with the VIP, a few metres ahead towards
+ * the ring; hunters split between holding the ring and going after the VIP.
+ */
+function vipGoal(bots, s, b, r, vip) {
+  if (b.roundN !== r.n) { b.roundN = r.n; b.hunter = next(b.rng) < 0.5; b.goal = null; b.via = null; }
+  if (r.phase !== 'live') { b.goal = null; return; }
+  const ex = r.sites[0];
+  if (s.team === r.attackers) {
+    if (s.id === vip.id) { b.goal = { x: ex.x, y: ex.y, z: ex.z }; return; }
+    const dx = ex.x - vip.x, dz = ex.z - vip.z, dl = Math.hypot(dx, dz) || 1;
+    const side = (s.id % 3) - 1;
+    b.goal = { x: vip.x + dx / dl * 5 - dz / dl * side * 4, y: vip.y, z: vip.z + dz / dl * 5 + dx / dl * side * 4 };
+    return;
+  }
+  if (b.hunter && vip.alive) { b.goal = { x: vip.x, y: vip.y, z: vip.z }; return; }
+  if (!b.goal || b.goal.site !== ex.id) {
+    const a = next(b.rng) * Math.PI * 2, d = 2 + next(b.rng) * 8;
+    b.goal = { x: ex.x + Math.cos(a) * d, y: ex.y, z: ex.z + Math.sin(a) * d, site: ex.id };
+    if (next(b.rng) < bots.brain.perchChance) { const spots = perchesFor(bots, ex); if (spots.length) b.goal = { ...spots[Math.floor(next(b.rng) * spots.length)], site: ex.id }; }
   }
 }
 

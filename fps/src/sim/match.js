@@ -40,6 +40,7 @@ export function createMatch(rules, setup) {
     botDamageMul: setup.botDamageMul ?? 1,
   };
   // Round modes (Search and Destroy): the Legion attacks first; sides swap every round.
+  state.vipMode = !!mode.vip;
   if (mode.rounds) {
     state.roundWins = [0, 0];
     state.round = newRound(state, map, 1, 0);
@@ -58,6 +59,7 @@ export function createMatch(rules, setup) {
       spawn(state, rules, map, s, 'base');
     }
   }
+  if (mode.vip) chooseVip(state);
   return { state, map };
 }
 
@@ -808,6 +810,7 @@ export function rayCylinder(ox, oy, oz, dx, dy, dz, cx, cz, rad, height) {
 function damage(state, rules, target, attacker, amount, head, at = null) {
   if (!target.alive || target.protectMs > 0 || state.over) return;
   if (attacker?.isBot && !target.isBot) amount *= state.botDamageMul;
+  if (target.vip) amount *= rules.modes.modes[state.modeId].vipDamageMul ?? 1;
   // A wounded soldier on the ground is finished by any further hit.
   if (target.downed) {
     state.events.push({ type: 'hit', id: target.id, by: attacker ? attacker.id : -1, amount, head, ...(at ? { at } : {}) });
@@ -1083,10 +1086,21 @@ function stepPlaced(state, rules, map, dt) {
   }
 }
 
+/** VIP Escort: a bot on the escorting side becomes the VIP for this round (the match's dice choose). */
+function chooseVip(state) {
+  const r = state.round;
+  for (const s of state.soldiers) s.vip = false;
+  const pool = state.soldiers.filter((s) => s.team === r.attackers && s.isBot);
+  const list = pool.length ? pool : state.soldiers.filter((s) => s.team === r.attackers);
+  const v = pick(state.rng, list);
+  v.vip = true;
+  r.vip = v.id;
+}
+
 /** What the use key does for this soldier in a round, if anything: 'plant', 'defuse' or null. */
 export function roundJob(state, rules, s) {
   const r = state.round, mode = rules.modes.modes[state.modeId];
-  if (!r || r.phase !== 'live' || !active(s)) return null;
+  if (!r || r.phase !== 'live' || !active(s) || mode.vip) return null;
   if (s.team === r.attackers && !r.bomb && r.sites.some((p) => Math.hypot(p.x - s.x, p.z - s.z) <= mode.siteRadius)) return 'plant';
   if (s.team !== r.attackers && r.bomb && !r.bomb.defused && Math.hypot(r.bomb.x - s.x, r.bomb.z - s.z) <= mode.defuseRange && Math.abs(r.bomb.y - s.y) < 1.5) return 'defuse';
   return null;
@@ -1096,8 +1110,10 @@ export function roundJob(state, rules, s) {
 function newRound(state, map, n, attackers) {
   const defenders = 1 - attackers;
   const near = defenders === 0 ? 'A' : 'C';
-  const sites = map.points.filter((p) => p.id === 'B' || p.id === near).map((p) => ({ id: p.id, x: p.x, y: p.y, z: p.z, r: p.r }));
-  return { n, attackers, sites, bomb: null, phase: 'live', timeMs: 0, overMs: 0, winner: -1, why: '' };
+  // VIP Escort: one extraction ring, the defenders' near point; otherwise two charge sites.
+  const pick = state.vipMode ? (p) => p.id === near : (p) => p.id === 'B' || p.id === near;
+  const sites = map.points.filter(pick).map((p) => ({ id: p.id, x: p.x, y: p.y, z: p.z, r: p.r }));
+  return { n, attackers, sites, bomb: null, phase: 'live', timeMs: 0, overMs: 0, winner: -1, why: '', vip: -1 };
 }
 
 function endRound(state, rules, winner, why) {
@@ -1128,7 +1144,19 @@ function stepRounds(state, rules, map, dt) {
       s.respawnMs = 0;
       state.events.push({ type: 'spawn', id: s.id });
     }
+    if (mode.vip) chooseVip(state);
     state.events.push({ type: 'roundStart', n: state.round.n, attackers: state.round.attackers });
+    return;
+  }
+  if (mode.vip) {
+    const vip = state.soldiers.find((s) => s.id === r.vip);
+    const ex = r.sites[0];
+    if (!vip || !active(vip)) { endRound(state, rules, 1 - r.attackers, 'vipDown'); return; }
+    if (Math.hypot(vip.x - ex.x, vip.z - ex.z) <= mode.extractRadius) { endRound(state, rules, r.attackers, 'extracted'); return; }
+    r.timeMs += dt;
+    if (r.timeMs >= mode.roundMs) endRound(state, rules, 1 - r.attackers, 'time');
+    const upV = [0, 1].map((t) => state.soldiers.some((s) => s.team === t && s.alive));
+    if (!upV[0] || !upV[1]) endRound(state, rules, upV[0] ? 0 : 1, 'wiped');
     return;
   }
   r.timeMs += dt;
@@ -1259,6 +1287,8 @@ export function view(state, rules, map, id, sightRange, hearRange) {
     downedAllies: state.soldiers.filter((s) => s.alive && s.downed && s.team === me.team),
     points: state.points,
     round: state.round ?? null,
+    // VIP Escort: the VIP is marked for everyone.
+    vip: (() => { const v = state.round && state.round.vip >= 0 ? state.soldiers.find((o) => o.id === state.round.vip) : null; return v ? { id: v.id, x: v.x, y: v.y, z: v.z, alive: active(v) } : null; })(),
     timeMs: state.timeMs,
   };
 }

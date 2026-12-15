@@ -3,6 +3,7 @@
     "conquest",
     "tdm",
     "sd",
+    "vip",
     "range"
   ],
   "modes": {
@@ -65,6 +66,22 @@
         3
       ],
       "targetRespawnMs": 1500,
+      "timeLimitMs": 3600000
+    },
+    "vip": {
+      "_note": "VIP Escort: rounds with no respawns, sides swap each round, first to 3. One bot on the escorting side is the VIP (marked for everyone, takes vipDamageMul of the damage); the escort wins by getting the VIP into the extraction ring (the defenders' near point), the hunters by putting the VIP down or holding out until roundMs.",
+      "nameKey": "mode.vip",
+      "blurbKey": "mode.vip.blurb",
+      "points": false,
+      "spawnAtPoints": false,
+      "showPoints": true,
+      "rounds": true,
+      "vip": true,
+      "roundsToWin": 3,
+      "roundMs": 150000,
+      "betweenMs": 6000,
+      "vipDamageMul": 0.6,
+      "extractRadius": 5,
       "timeLimitMs": 3600000
     }
   }

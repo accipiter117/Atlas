@@ -126,9 +126,12 @@ export class SoldierView {
       const deadFor = s.alive ? 0 : state.timeMs - s.deathMs;
       const visible = s.alive || deadFor < 6000;
       v.group.visible = v.shadow.visible = visible;
-      v.marker.visible = visible && s.alive && me && s.team === me.team;
+      v.marker.visible = visible && s.alive && me && s.team === me.team || (visible && s.alive && !!s.vip);
       // Wounded allies' dots pulse red and white (medics also get a revive marker on the HUD).
       v.marker.material.color.set(s.downed ? (Math.floor(nowMs / 300) % 2 ? '#ff3b2a' : '#ffffff') : this.teamColours[s.team]);
+      // The VIP's marker: gold and big enough to pick out at range.
+      v.markerBase ??= v.marker.scale.clone();
+      if (s.vip) { v.marker.material.color.set('#ffd24a'); v.marker.scale.set(DOT_SIZE * 2.6, DOT_SIZE * 2.6, 1); } else v.marker.scale.copy(v.markerBase);
       if (!visible) continue;
       const x = s.px + (s.x - s.px) * alpha, z = s.pz + (s.z - s.pz) * alpha;
       const feet = (s.py ?? s.y) + (s.y - (s.py ?? s.y)) * alpha;

@@ -15,7 +15,7 @@ test('menu shows sides, modes, bots and six classes with portraits', async ({ pa
   await expect(page.locator('#pick-map button')).toHaveCount(4);
   await expect(page.locator('#pick-size button')).toHaveCount(3);
   await expect(page.locator('#pick-cond button')).toHaveCount(7);
-  await expect(page.locator('#pick-mode button')).toHaveCount(4);
+  await expect(page.locator('#pick-mode button')).toHaveCount(5);
   await expect(page.locator('#pick-bots button')).toHaveCount(3);
   await expect(page.locator('#pick-class img')).toHaveCount(6, { timeout: 20000 });
   await page.screenshot({ path: 'test-results/fps-menu.png' });
@@ -368,5 +368,19 @@ test('firing range: targets, distance boards, hit readout and the change-kit but
   await expect(page.locator('#advice')).toContainText(/Hit at|Headshot at|Down at/);
   await page.keyboard.press('p');
   await expect(page.locator('#pause-loadout')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('VIP escort: the VIP is marked and the advice says what to do', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(90000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&autostart&mode=vip&side=0&seed=vip');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('#advice')).toContainText('Escort the VIP');
+  expect(await page.evaluate(() => window.__fps.state.soldiers.filter((s) => s.vip).length)).toBe(1);
+  await page.evaluate(() => { window.__fps.forceStep(60); window.__fps.drawNow(); });
+  await page.screenshot({ path: 'test-results/fps-vip.png' });
   expect(errors).toEqual([]);
 });

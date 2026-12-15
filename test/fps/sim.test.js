@@ -565,3 +565,23 @@ test('firing range: targets at the marked distances stand still, drop when shot 
   assert.equal(me.classId, 'gunner');
   assert.equal(me.x, x0);
 });
+
+test('VIP escort: one marked VIP a round on the escorting side; rounds end on extraction or the VIP going down', () => {
+  const { state, map } = createMatch(rules, { seed: 7, mode: 'vip', map: 'ridge', playerTeam: -1, teamSize: 6 });
+  const bots = createBots(state, rules, map, 'veteran');
+  const why = new Set();
+  for (let i = 0; i < 60 * 60 * 20 && !state.over; i++) {
+    const r = state.round;
+    if (r.phase === 'live') {
+      const vips = state.soldiers.filter((s) => s.vip);
+      assert.equal(vips.length, 1, 'exactly one VIP');
+      assert.equal(vips[0].team, r.attackers, 'the VIP is on the escorting side');
+      assert.equal(r.sites.length, 1, 'one extraction ring');
+    }
+    step(state, rules, map, botCommands(bots, state, new Map()));
+    for (const e of state.events) if (e.type === 'roundEnd') why.add(e.why);
+  }
+  assert.ok(state.over);
+  assert.equal(Math.max(...state.roundWins), rules.modes.modes.vip.roundsToWin);
+  assert.ok([...why].every((w) => ['extracted', 'vipDown', 'time', 'wiped'].includes(w)));
+});

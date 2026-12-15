@@ -1025,3 +1025,7 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **The use key is F** for planting and defusing as well as reviving; a medic beside both a wounded ally and the charge does the round's job first.
 - **No respawns in a round**: dead soldiers wait; a class or kit chosen while dead is used at the next round. All grenades, mines, crates, flares and beacons are cleared between rounds; built sandbags and broken cover stay, as the map remembers the fight.
 - **The firing range is a mode** with its own map (marked practice so it never shows in the map list). Targets are soldiers that never act, skip the wounded state and stand up after 1.5 s; "Change kit" sends a redeploy command, honoured only in practice, so the rules stay in charge.
+
+## Frontier Strike: VIP Escort (Dec 2026)
+- Built on the round system from Search and Destroy (modes.json vip): extraction is the hunters' near point, the VIP is always a bot so you play escort or hunter rather than being carried by bots, and the VIP's position is public (shown to both sides) as in most VIP modes. The VIP takes 0.6 of the damage so one unlucky burst does not end the round at once; a wounded (downed) VIP counts as lost.
+- Two bot games (6 a side) went 2 to 3 (every round decided by the VIP going down) and 3 to 0 (two extractions). The ridge's ravine gives the escort a covered route; worth watching in play whether extraction is too easy there and too hard on the colony.

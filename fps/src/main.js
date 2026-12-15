@@ -669,7 +669,8 @@ function handleEvents(state, me) {
       hud.banner(t(`round.end.${e.why}`, { side }), 4000);
     }
     if (e.type === 'roundStart') {
-      hud.banner(t(state.round.attackers === me.team ? 'round.youAttack' : 'round.youDefend', { n: e.n }), 3500);
+      const vipMode = rules.modes.modes[state.modeId].vip;
+      hud.banner(t(state.round.attackers === me.team ? (vipMode ? 'vip.youEscort' : 'round.youAttack') : (vipMode ? 'vip.youHunt' : 'round.youDefend'), { n: e.n }), 3500);
       if (deathShown) { $('death').hidden = true; deathShown = false; input.reset(me.yaw); input.lock(); }
     }
     if (e.type === 'ping' && s && s.team === me.team) { fx.ring(e.x, e.z, 8, '#4fd0ff'); sound.tone?.('sine', 1400, 900, 0, 0.25, 0.25); }

@@ -128,6 +128,7 @@ export class Hud {
     $('score').innerHTML = `<span>${left}</span><b class="bar t0"><i style="width:${(lw * 100).toFixed(1)}%"></i></b><span class="clock${fuse ? ' fuse' : ''}">${clock}</span><b class="bar t1"><i style="width:${(rw * 100).toFixed(1)}%"></i></b><span>${right}</span>`;
     $('points').innerHTML = r.sites.map((p) => `<span class="${r.bomb?.site === p.id && fuse ? 'contested' : ''}">${p.id}</span>`).join('');
     const att = me && me.team === r.attackers;
+    if (mode.vip) { $('advice').textContent = r.phase !== 'live' ? t('round.next') : t(att ? 'vip.escort' : 'vip.hunt', { site: r.sites[0].id }); return; }
     $('advice').textContent = r.phase !== 'live' ? t('round.next') : fuse ? t(att ? 'round.guard' : 'round.defuseNow', { site: r.bomb.site }) : t(att ? 'round.attack' : 'round.defend', { a: r.sites[0].id, b: r.sites[1].id });
   }
 
@@ -225,10 +226,11 @@ export class Hud {
       if (!s.alive || s.id === me.id) continue;
       const ally = s.team === me.team;
       // Enemies show up only while they fire unsuppressed, or when your team has spotted them.
-      if (!ally && state.timeMs - s.loudShotMs > 900 && !(s.spottedUntil?.[me.team] > state.timeMs)) continue;
+      if (!ally && !s.vip && state.timeMs - s.loudShotMs > 900 && !(s.spottedUntil?.[me.team] > state.timeMs)) continue;
       if (s.downed && !ally) continue;
       g.fillStyle = this.colours[s.team];
       g.beginPath(); g.arc(s.x * sx, s.z * sz, ally ? 2.5 : 3, 0, Math.PI * 2); g.fill();
+      if (s.vip) { g.strokeStyle = '#ffd24a'; g.lineWidth = 2; g.beginPath(); g.arc(s.x * sx, s.z * sz, 6, 0, Math.PI * 2); g.stroke(); }
     }
     for (const b of state.beacons ?? []) {
       if (b.team !== me.team) continue;

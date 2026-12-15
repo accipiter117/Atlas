@@ -1,5 +1,14 @@
 # Changelog
 
+## Frontier Strike: VIP Escort (Dec 2026)
+
+What you can try:
+- **VIP Escort** (under Mode): rounds with no respawns; sides swap each round; first to 3 wins.
+  - Each round one bot on the escorting side is the VIP, shown with a big gold marker and a gold ring on the minimap for everyone.
+  - The VIP takes 40% less damage.
+  - The escorts win by getting the VIP into the extraction ring (the enemy's near point). The hunters win by putting the VIP down, or by holding out for 2 minutes 30 seconds.
+  - Bots move with the VIP, a few metres ahead and to the sides. Hunters split between holding the ring and going after the VIP.
+
 ## Frontier Strike: Search and Destroy, and a firing range (Dec 2026)
 
 What you can try:
