@@ -47,18 +47,18 @@ COLONY = [
     ".OO......ss.ss.......T..",
     ".OO......ss.ss..........",
     "..............c....CC...",
-    "..####..................",
-    "..#..#......c...c...#...",
-    "..#.......OO........#.c.",
-    "..####....OO....c...#...",
+    "..ffff..................",
+    "..ffff......c...c...#...",
+    "..ffff....OO........#.c.",
+    "..ffff....OO....c...#...",
     "...............c........",
     ",,,,,,,,,,,,,,,,,,,,,,,,",
     "........................",
     "..====.....c....ffff....",
     "................ffff....",
-    ".CC......###....ffff..c.",
-    ".CC......#..............",
-    "=........#....T.........",
+    ".CC......fff....ffff..c.",
+    ".CC......fff............",
+    "=........fff..T.........",
     "=...................PPPP",
     "=LLL..=...cc........PcPP",
     "=LLL..........###...PPPP",
@@ -67,18 +67,18 @@ COLONY = [
     "=LLL..........###...PPPP",
     "=LLL..=...cc........PPcP",
     "=...................PPPP",
-    "=........#....T.........",
-    ".CC......#..............",
-    ".CC......###....ffff..c.",
+    "=........fff..T.........",
+    ".CC......fff............",
+    ".CC......fff....ffff..c.",
     "................ffff....",
     "..====.....c....ffff....",
     "........................",
     ",,,,,,,,,,,,,,,,,,,,,,,,",
     "...............c........",
-    "..####....OO....c...#...",
-    "..#.......OO........#.c.",
-    "..#..#......c...c...#...",
-    "..####..................",
+    "..ffff....OO....c...#...",
+    "..ffff....OO........#.c.",
+    "..ffff......c...c...#...",
+    "..ffff..................",
     "..............c....CC...",
     ".OO......ss.ss..........",
     ".OO......ss.ss.......T..",
@@ -92,9 +92,9 @@ REFINERY = [
     ".FFFF...........CC..c...",
     ".........,,,,,,,,,,,,,,,",
     "..pppp.p.,....c.........",
-    ".........,..FFFFF...TT..",
-    "..ccffff.,..FFFFF...TT..",
-    "..C.ffff.,..FFFFF.......",
+    ".........,..fffff...TT..",
+    "..ccffff.,..fffff...TT..",
+    "..C.ffff.,..fffff.......",
     "..C.ffff.,.........c....",
     ".........,,,,,,,,,,,,,,,",
     "...TT.......pp.pp.p.....",
@@ -104,10 +104,10 @@ REFINERY = [
     ".FFF...CC....pppp.p.....",
     "=..........c............",
     "=LLL..=..............c..",
-    "=LLL.......FFFF.........",
-    ",LLL,,,CC,,FFFF,,,,,,,,,",
-    ",LLL,,,CC,,FFFF,,,,,,,,,",
-    "=LLL.......FFFF.........",
+    "=LLL.......ffff.........",
+    ",LLL,,,CC,,ffff,,,,,,,,,",
+    ",LLL,,,CC,,ffff,,,,,,,,,",
+    "=LLL.......ffff.........",
     "=LLL..=...............c.",
     "=..........c............",
     ".FFF...CC....p.pppp.....",
@@ -117,9 +117,9 @@ REFINERY = [
     "...TT.......pp.p.pp.....",
     ".........,,,,,,,,,,,,,,,",
     "..C.ffff.,.........c....",
-    "..C.ffff.,..FFFFF.......",
-    "..ccffff.,..FFFFF...TT..",
-    ".........,..FFFFF...TT..",
+    "..C.ffff.,..fffff.......",
+    "..ccffff.,..fffff...TT..",
+    ".........,..fffff...TT..",
     "..pppp.p.,....c.........",
     ".........,,,,,,,,,,,,,,,",
     ".FFFF...........CC..c...",
@@ -130,19 +130,19 @@ REFINERY = [
 
 OUTPOST_TOP = [
     "........................",
-    ".RRR.r..HH....bbb...U...",
-    ".R....r.HH.........r....",
+    ".RRR.r..ff....bbb...U...",
+    ".R....r.ff.........r....",
     ".R..xx......RRRR.r......",
     "......r.....R...........",
     "..bbb.......R..B....xx..",
     "........rr.......r......",
     "..RRR..........bb.....r.",
-    "..R...x..HH.............",
-    "..R......HH...r....RR...",
+    "..R...x..ff.............",
+    "..R......ff...r....RR...",
     ",,,,,,,,,,,,,,,,,,,R,,,,",
     "........b.....xx.......r",
-    "..HH..........r....B....",
-    "..HH....RRR.............",
+    "..ff..........r....B....",
+    "..ff....RRR.............",
     "....ffffR..b........bb..",
     "=...ffffR......r........",
 ]
@@ -382,6 +382,22 @@ def ridge_extras():
     return walls, decks, ladders
 
 
+def mirrored(c0, r0, w, d, sides, storeys=1, roof=True, stairs=None, ladder=None):
+    """The same building flipped north to south within the western half (for the second of a
+    matching pair; the eastern half still comes from turning the whole western half round)."""
+    r1 = H_TILES - r0 - d
+    flip = {"n": sides["s"], "s": sides["n"], "w": sides["w"][::-1], "e": sides["e"][::-1]}
+    st = (stairs[0], H_TILES - 2 - stairs[1]) if stairs else None
+    ld = (ladder[0], H_TILES - 1 - ladder[1], {"n": "s", "s": "n"}.get(ladder[2], ladder[2])) if ladder else None
+    return building(c0, r1, w, d, flip, storeys, roof, st, ld)
+
+
+def pair(c0, r0, w, d, sides, **kw):
+    """A building and its north to south mirror, as matching parts lists."""
+    a, b = building(c0, r0, w, d, sides, **kw), mirrored(c0, r0, w, d, sides, **kw)
+    return a[0] + b[0], a[1] + b[1], a[2] + b[2]
+
+
 def add(parts, into):
     for part, out in zip(parts, into):
         out += part
@@ -401,10 +417,14 @@ def colony_extras():
     for r in (19, 20):
         decks.append({"c": 18, "r": r, "y": 0, "y2": 1.2, "axis": "x"})
         decks.append({"c": 19, "r": r, "y": 1.2, "y2": 2.4, "axis": "x"})
-    # The colony operations block: two storeys, stairs inside, windows on both floors.
-    add(building(16, 11, 4, 3, {"n": "OWOW", "s": "WDWO", "w": "DWO", "e": "OWO"}, storeys=2, stairs=(17, 11)), (walls, decks, ladders))
-    # Ladders: onto a container, the prefab compound's rampart, and up the fuel tank (a risky perch: 7 m).
-    ladders += [{"c": 18, "r": 3, "dir": "e"}, {"c": 3, "r": 5, "dir": "n"}, {"c": 20, "r": 1, "dir": "e"}]
+    # The colony operations blocks (a matching pair): two storeys, stairs inside, windows on both floors.
+    add(pair(16, 11, 4, 3, {"n": "OWOW", "s": "WDWO", "w": "DWO", "e": "OWO"}, storeys=2, stairs=(17, 11)), (walls, decks, ladders))
+    # The prefab barracks in the corners (once solid walls): enterable, with a ladder up the side to the roof.
+    add(pair(2, 4, 4, 4, {"n": "WOOW", "s": "WODW", "w": "WOOW", "e": "OWDW"}, ladder=(1, 5, "e")), (walls, decks, ladders))
+    # The site offices by the platform (once solid): a room with a door towards the middle.
+    add(pair(9, 13, 3, 3, {"n": "WOW", "s": "ODW", "w": "WOW", "e": "DWO"}), (walls, decks, ladders))
+    # Ladders: onto a container and up the fuel tank (a risky perch: 7 m).
+    ladders += [{"c": 18, "r": 3, "dir": "e"}, {"c": 20, "r": 1, "dir": "e"}]
     return walls, decks, ladders
 
 
@@ -416,8 +436,13 @@ def refinery_extras():
         walls.append({"c": c, "r": 13, "side": "n", "type": "rail", "y": 3.6})
         walls.append({"c": c, "r": 14, "side": "n", "type": "rail", "y": 3.6})
     ladders += [{"c": 8, "r": 13, "dir": "e"}, {"c": 19, "r": 13, "dir": "w"}]
-    # The pump house by the road: one storey, a door onto the road, a ladder to its roof.
-    add(building(4, 7, 4, 3, {"n": "WOOW", "s": "WDOW", "w": "OWW", "e": "WDW"}, ladder=(8, 8, "w")), (walls, decks, ladders))
+    # The pump houses by the road (a matching pair): one storey, a door onto the road, a ladder to the roof.
+    add(pair(4, 7, 4, 3, {"n": "WOOW", "s": "WDOW", "w": "OWW", "e": "WDW"}, ladder=(8, 8, "w")), (walls, decks, ladders))
+    # The process halls (once solid): two storeys, stairs inside, upper windows over the yard.
+    add(pair(12, 6, 5, 3, {"n": "WUWUW", "s": "WDWDW", "w": "WDW", "e": "UWD"}, storeys=2, stairs=(13, 6)), (walls, decks, ladders))
+    # The central warehouse astride the road: doors at both ends so the road runs through it,
+    # stairs to a gallery with windows over the approaches.
+    add(building(11, 18, 4, 4, {"n": "WUUW", "s": "WUUW", "w": "WDWW", "e": "WWDW"}, storeys=2, stairs=(14, 18)), (walls, decks, ladders))
     # A loading dock against the north hall, with a ramp down to the yard.
     for c in range(5, 9):
         for r in (1, 2):
@@ -435,8 +460,12 @@ def outpost_extras():
               {"c": 17, "r": 12, "side": "w", "type": "rail", "y": 4.5},
               {"c": 18, "r": 12, "side": "w", "type": "rail", "y": 4.5}]
     ladders.append({"c": 17, "r": 13, "dir": "n"})
-    # The forward command bunker: firing slits, a door to the trenches, sandbagged roof reached by ladder.
-    add(building(4, 14, 4, 3, {"n": "OWWO", "s": "WDDW", "w": "WWW", "e": "ODO"}, ladder=(3, 15, "e")), (walls, decks, ladders))
+    # The forward command bunkers (a matching pair): firing slits, a door to the trenches, roof by ladder.
+    add(pair(4, 14, 4, 3, {"n": "OWWO", "s": "WDDW", "w": "WWW", "e": "ODO"}, ladder=(3, 15, "e")), (walls, decks, ladders))
+    # The habs (once solid): small rooms with a door and windows, in matching pairs.
+    add(pair(8, 1, 2, 2, {"n": "OW", "s": "DO", "w": "WO", "e": "OW"}), (walls, decks, ladders))
+    add(pair(9, 8, 2, 2, {"n": "WO", "s": "OD", "w": "OW", "e": "DW"}), (walls, decks, ladders))
+    add(pair(2, 12, 2, 2, {"n": "OW", "s": "WD", "w": "WO", "e": "DW"}), (walls, decks, ladders))
     ladders += [{"c": 7, "r": 1, "dir": "e"}, {"c": 11, "r": 4, "dir": "e"}]
     # Fences of salvaged sheet across the middle field (breakable).
     for c in range(14, 19):

@@ -737,3 +737,7 @@ Recoil climbs the aim by 0.45 degrees times the weapon's kick per shot (game.jso
 
 **After:** one more game. No errors. Drones are still shot down over enemy points, which is the intended counter, after they have marked.
 
+## Frontier Strike: enterable buildings on Colony, Refinery and Outpost (Dec 2026)
+
+Map change, not tuning. One Conquest game on each map (10 a side, Veteran, seed 1): Refinery 149 to 148 tickets, kills 134 to 146; Outpost 159 to 188, kills 107 to 116; Colony 110 to 196, kills 99 to 124 (the side that took B first, as before). No errors, every point reachable from both bases (the route test), window cover on every floor (the window test). The Search and Destroy test now plays up to three seeds until it has seen two kinds of round ending, because a single seed's ending changed with every map or bot change.
+

@@ -1,5 +1,19 @@
 # Changelog
 
+## Frontier Strike: enterable buildings on the original maps (Dec 2026)
+
+- **Colony:**
+  - the prefab barracks in the corners are now buildings, with doors, windows and a ladder up to the roof;
+  - the site offices by the landing platform are now rooms;
+  - the operations block now has its matching twin on the other side of the base.
+- **Refinery:**
+  - the process halls are two storeys, with stairs inside and upper windows;
+  - the central warehouse sits across the road, with doors at both ends so the road runs through it, and has a gallery upstairs;
+  - the pump house now has its matching twin.
+- **Outpost:** the habs are small rooms with a door and windows, and the forward bunker now has its matching twin.
+- **Balance:** every change is made in matching pairs and the map is still turned round for the other side, so the maps stay fair.
+- **Bot games after the change:** Colony, Refinery and Outpost played out with close kills on each, and every point could still be reached.
+
 ## Frontier Strike: 3D soldiers (Dec 2026)
 
 What you can try:
