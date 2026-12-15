@@ -1,5 +1,19 @@
 # Changelog
 
+## Frontier Strike: every gun redrawn (Dec 2026)
+
+What you can try:
+- **All 18 guns look sharper.** Edges are bevelled so they catch the light, metal picks up a soft reflection of the sky, and stocks, grips, magazines and forends are cut from proper side shapes instead of plain boxes.
+- **More real detail:** ejection ports, charging handles, trigger guards and triggers, flash hiders and muzzle brakes, gas blocks, rails, perforated barrel jackets, slide serrations, a fluted revolver cylinder, rubber butt pads and wood grain.
+- **Each gun has its own build:** the battle rifle has wooden furniture, the carbine a slim handguard, the burst rifle a fixed stock, the light machine gun a skeleton stock and folded bipod, the bolt-action rifle a hunting stock, the suppressed marksman rifle a precision chassis, the bullpup PDW a slimmer body, and the compact shotgun a pistol grip only.
+- **The scopes** have rings, turrets and a proper eyepiece; the machine guns' red dot sits lower on the feed cover.
+- **Pistols** sit higher and turned a little at the hip so you can see them, and your thumb no longer blocks the sights.
+- Stocks drop towards the back, as real ones do, so aiming down a wooden rifle or shotgun no longer fills the bottom of the screen with stock.
+- Fixes: the revolver no longer carries a stray floating magazine, and grips, lasers and bipods sit snug under the fore end.
+
+Look out for:
+- The gun pictures in the Customise panel use the new drawings too. Before and after sheets are in docs/shots/fps-guns/.
+
 ## Frontier Strike: truer machine gun aim, medics who come for you, weapon attachments (Dec 2026)
 
 What you can try:

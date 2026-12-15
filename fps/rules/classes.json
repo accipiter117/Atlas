@@ -105,7 +105,9 @@
         "mag": "curved",
         "scope": false,
         "kind": "rifle",
-        "sight": "holo"
+        "sight": "holo",
+        "stock": "collapsible",
+        "handguard": "rail"
       },
       "botRange": 45
     },
@@ -139,7 +141,8 @@
         "mag": "drum",
         "scope": false,
         "kind": "lmg",
-        "sight": "holo"
+        "sight": "holo",
+        "stock": "skeleton"
       },
       "botRange": 50
     },
@@ -173,7 +176,8 @@
         "mag": "box",
         "scope": true,
         "kind": "dmr",
-        "sight": "scope"
+        "sight": "scope",
+        "stock": "thumbhole"
       },
       "botRange": 85
     },
@@ -207,7 +211,8 @@
         "mag": "straight",
         "scope": false,
         "kind": "smg",
-        "sight": "holo"
+        "sight": "holo",
+        "stock": "folding"
       },
       "botRange": 28
     },
@@ -241,7 +246,9 @@
         "mag": "tube",
         "scope": false,
         "kind": "shotgun",
-        "sight": "ghost"
+        "sight": "ghost",
+        "furniture": "wood",
+        "stock": "traditional"
       },
       "botRange": 16
     },
@@ -308,7 +315,10 @@
         "length": 0.7,
         "mag": "box",
         "sight": "holo",
-        "barrel": 0.3
+        "barrel": 0.3,
+        "furniture": "wood",
+        "stock": "fixed",
+        "handguard": "slab"
       },
       "botRange": 55
     },
@@ -341,7 +351,9 @@
         "length": 0.5,
         "mag": "curved",
         "sight": "holo",
-        "barrel": 0.12
+        "barrel": 0.12,
+        "stock": "collapsible",
+        "handguard": "slim"
       },
       "botRange": 38
     },
@@ -374,7 +386,9 @@
         "length": 0.6,
         "mag": "straight",
         "sight": "holo",
-        "barrel": 0.2
+        "barrel": 0.2,
+        "stock": "fixed",
+        "handguard": "rail"
       },
       "botRange": 45,
       "burst": 3,
@@ -409,7 +423,8 @@
         "length": 0.86,
         "mag": "belt",
         "sight": "holo",
-        "barrel": 0.34
+        "barrel": 0.34,
+        "stock": "fixed"
       },
       "botRange": 55,
       "carryMul": 0.88
@@ -443,7 +458,8 @@
         "length": 0.66,
         "mag": "box",
         "sight": "holo",
-        "barrel": 0.24
+        "barrel": 0.24,
+        "stock": "collapsible"
       },
       "botRange": 48
     },
@@ -477,7 +493,9 @@
         "mag": "none",
         "sight": "scope",
         "barrel": 0.4,
-        "bolt": true
+        "bolt": true,
+        "furniture": "wood",
+        "stock": "traditional"
       },
       "botRange": 95
     },
@@ -511,7 +529,8 @@
         "mag": "box",
         "sight": "scope",
         "barrel": 0.2,
-        "suppressor": true
+        "suppressor": true,
+        "stock": "chassis"
       },
       "botRange": 80,
       "silent": true
@@ -578,7 +597,9 @@
         "length": 0.5,
         "mag": "tube",
         "sight": "irons",
-        "barrel": 0.18
+        "barrel": 0.18,
+        "furniture": "wood",
+        "stock": "none"
       },
       "botRange": 12
     },
@@ -641,7 +662,8 @@
         "body": "#3a3c40",
         "trim": "#7a5a3a",
         "length": 0.26,
-        "sight": "irons"
+        "sight": "irons",
+        "mag": "none"
       },
       "botRange": 28
     },

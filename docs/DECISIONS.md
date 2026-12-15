@@ -966,3 +966,11 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Revive 1.4 s** (was 2): long enough that reviving in the open under fire is still a risk, short enough that it is worth doing with smoke.
 - **Attachments are data** (fps/rules/loadouts.json attachments): four slots, items list the weapon families they fit, generic mods (Mul keys multiply a weapon number, zoom replaces, silent combines) and a look block the gun drawing reads. Every item trades something away so none is strictly better than an empty slot: a suppressor costs reach, a long barrel costs hip fire, an extended or drum magazine costs reload time, a 6x scope costs aimed movement and hip fire. Reserve ammunition is unchanged (at least two full magazines), so bigger magazines do not add ammunition. Kits are stored per weapon so switching guns keeps each one's kit, and bots fit about half their slots at random from their own seeded dice.
 
+## Frontier Strike: gun drawing pass (Dec 2026)
+
+- **Still code-drawn, no model files.** Guns stay built from shapes in fps/src/render/viewmodel.js so every gun, skin colour and attachment is data in classes.json and loadouts.json. Two new building blocks carry most of the gain: a chamfered box (shared geometry, cached by size) and a side profile extruded to a width with rounded edges, used for stocks, grips, lowers, magazines and forends.
+- **Light:** metal reflects a small soft sky made once per renderer (PMREM from a gradient sphere), rough surfaces take less of it, a cool rim light picks out edges, and the flat hemisphere light is turned down to match so the gun is not brighter than the world.
+- **Style is data:** model.furniture (wood), model.stock (collapsible, folding, skeleton, fixed, traditional, thumbhole, chassis, none) and model.handguard (rail, slim, slab) on each weapon in classes.json.
+- **Length changes the front end only.** A longer or shorter gun of a family now stretches its handguard and barrel and keeps a full-size receiver, instead of squashing the whole gun along its length.
+- **Stocks drop at the heel** (about 3 cm over the length of the stock) so that, aiming, the comb sits under the eye line instead of filling the lower half of the screen.
+

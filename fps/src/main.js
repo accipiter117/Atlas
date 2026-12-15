@@ -8,7 +8,7 @@ import { buildMap, raycast, heightAt, groundAt } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
 import { buildWorld, buildPoints } from './render/world.js';
 import { SoldierView, loadSheet } from './render/soldiers.js';
-import { ViewModel, buildGun } from './render/viewmodel.js';
+import { ViewModel, buildGun, gunEnvironment } from './render/viewmodel.js';
 import { Effects } from './render/fx.js';
 import { Placed } from './render/placed.js';
 import { Sound } from './render/audio.js';
@@ -261,7 +261,8 @@ function drawPreview(weaponId, w) {
     r.setPixelRatio(Math.min(devicePixelRatio, 2));
     r.setSize(canvas.clientWidth || canvas.width, canvas.clientHeight || canvas.height, false);
     const sc = new THREE.Scene();
-    sc.add(new THREE.HemisphereLight('#ffe8cc', '#4a3a2c', 1.1));
+    sc.environment = gunEnvironment(r);
+    sc.add(new THREE.HemisphereLight('#ffe8cc', '#4a3a2c', 0.8));
     const key = new THREE.DirectionalLight('#ffffff', 1.3);
     key.position.set(-1, 2, 2);
     sc.add(key);
