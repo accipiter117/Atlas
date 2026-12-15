@@ -1,86 +1,930 @@
 {
   "_note": "Halvard Valley, the first large Frontier Strike map (docs/fps/PLAN-LARGE-BATTLES.md). Stage 1 of the build: the plan as data. Metres from the north-west corner of the playable area; x runs east, z runs south. tools/fps-halvard-plan.py draws it for Matthew to mark up; the same data will drive the grey-box build later. Not a playable map yet.",
   "name": "Halvard Valley",
-  "playable": { "width": 800, "depth": 500 },
+  "playable": {
+    "width": 800,
+    "depth": 500
+  },
   "band": 100,
   "terrain": {
     "_note": "Heights in metres above the valley floor (0). bumps are smooth hills (centre, radius, height); ridges are smooth walls along a path (height, width); the river cuts a channel (depth, width) with gentle banks.",
     "ridges": [
-      { "name": "North ridge", "path": [[-100, -30], [300, -15], [500, -15], [900, -30]], "height": 30, "width": 90 },
-      { "name": "Legion bluff", "path": [[125, 190], [130, 250], [125, 310]], "height": 5, "width": 16 },
-      { "name": "Coalition bluff", "path": [[675, 190], [670, 250], [675, 310]], "height": 5, "width": 16 },
-      { "name": "Rail embankment", "path": [[-100, 445], [900, 445]], "height": 2.5, "width": 14 }
+      {
+        "name": "North ridge",
+        "path": [
+          [
+            -100,
+            -30
+          ],
+          [
+            300,
+            -15
+          ],
+          [
+            500,
+            -15
+          ],
+          [
+            900,
+            -30
+          ]
+        ],
+        "height": 30,
+        "width": 90
+      },
+      {
+        "name": "Legion bluff",
+        "path": [
+          [
+            125,
+            190
+          ],
+          [
+            130,
+            250
+          ],
+          [
+            125,
+            310
+          ]
+        ],
+        "height": 5,
+        "width": 16
+      },
+      {
+        "name": "Coalition bluff",
+        "path": [
+          [
+            675,
+            190
+          ],
+          [
+            670,
+            250
+          ],
+          [
+            675,
+            310
+          ]
+        ],
+        "height": 5,
+        "width": 16
+      },
+      {
+        "name": "Rail embankment",
+        "path": [
+          [
+            -100,
+            445
+          ],
+          [
+            900,
+            445
+          ]
+        ],
+        "height": 2.5,
+        "width": 14
+      }
     ],
     "bumps": [
-      { "name": "Quarry plateau", "at": [175, 135], "radius": 120, "height": 13 },
-      { "name": "Uplink ridge", "at": [625, 135], "radius": 120, "height": 13 },
-      { "name": "West knoll", "at": [285, 330], "radius": 45, "height": 4 },
-      { "name": "East knoll", "at": [515, 330], "radius": 45, "height": 4 },
-      { "name": "Southern swell (west)", "at": [120, 470], "radius": 80, "height": 3 },
-      { "name": "Southern swell (east)", "at": [680, 470], "radius": 80, "height": 3 }
+      {
+        "name": "Quarry plateau",
+        "at": [
+          175,
+          135
+        ],
+        "radius": 120,
+        "height": 13
+      },
+      {
+        "name": "Uplink ridge",
+        "at": [
+          625,
+          135
+        ],
+        "radius": 120,
+        "height": 13
+      },
+      {
+        "name": "West knoll",
+        "at": [
+          285,
+          330
+        ],
+        "radius": 45,
+        "height": 4
+      },
+      {
+        "name": "East knoll",
+        "at": [
+          515,
+          330
+        ],
+        "radius": 45,
+        "height": 4
+      },
+      {
+        "name": "Southern swell (west)",
+        "at": [
+          120,
+          470
+        ],
+        "radius": 80,
+        "height": 3
+      },
+      {
+        "name": "Southern swell (east)",
+        "at": [
+          680,
+          470
+        ],
+        "radius": 80,
+        "height": 3
+      }
     ],
     "pits": [
-      { "name": "Quarry pit", "at": [160, 120], "radius": 42, "depth": 12 }
+      {
+        "name": "Quarry pit",
+        "at": [
+          160,
+          120
+        ],
+        "radius": 42,
+        "depth": 12
+      }
     ],
     "river": {
-      "path": [[400, 100], [392, 150], [408, 205], [400, 255], [390, 310], [410, 365], [400, 410], [396, 470], [400, 600]],
-      "width": 24, "depth": 3, "bank": 14,
-      "ford": { "at": [400, 410], "depth": 0.6, "length": 30 }
+      "path": [
+        [
+          400,
+          100
+        ],
+        [
+          392,
+          150
+        ],
+        [
+          408,
+          205
+        ],
+        [
+          400,
+          255
+        ],
+        [
+          390,
+          310
+        ],
+        [
+          410,
+          365
+        ],
+        [
+          400,
+          410
+        ],
+        [
+          396,
+          470
+        ],
+        [
+          400,
+          600
+        ]
+      ],
+      "width": 24,
+      "depth": 3,
+      "bank": 14,
+      "ford": {
+        "at": [
+          400,
+          410
+        ],
+        "depth": 0.6,
+        "length": 30
+      }
     },
-    "reservoir": { "polygon": [[340, 20], [460, 20], [470, 60], [455, 96], [345, 96], [330, 60]], "level": -1 }
+    "reservoir": {
+      "polygon": [
+        [
+          340,
+          20
+        ],
+        [
+          460,
+          20
+        ],
+        [
+          470,
+          60
+        ],
+        [
+          455,
+          96
+        ],
+        [
+          345,
+          96
+        ],
+        [
+          330,
+          60
+        ]
+      ],
+      "level": -1
+    }
   },
   "roads": [
-    { "name": "Main road", "kind": "road", "width": 9, "path": [[60, 250], [130, 250], [220, 252], [310, 255], [400, 255], [490, 255], [580, 252], [670, 250], [740, 250]] },
-    { "name": "North road", "kind": "road", "width": 7, "path": [[60, 215], [110, 180], [180, 150], [260, 118], [345, 100], [455, 100], [540, 118], [620, 150], [690, 180], [740, 215]] },
-    { "name": "South track", "kind": "track", "width": 6, "path": [[60, 285], [115, 330], [190, 370], [290, 400], [400, 410], [510, 400], [610, 370], [685, 330], [740, 285]] },
-    { "name": "West bank lane", "kind": "track", "width": 5, "path": [[345, 100], [358, 160], [352, 255], [358, 330], [350, 410]] },
-    { "name": "East bank lane", "kind": "track", "width": 5, "path": [[455, 100], [442, 160], [448, 255], [442, 330], [450, 410]] },
-    { "name": "Ridge trail (north flank)", "kind": "trail", "width": 3, "path": [[110, 60], [220, 35], [330, 15], [470, 15], [580, 35], [690, 60]] },
-    { "name": "Rail line", "kind": "rail", "width": 4, "path": [[-100, 445], [900, 445]] }
+    {
+      "name": "Main road",
+      "kind": "road",
+      "width": 9,
+      "path": [
+        [
+          60,
+          250
+        ],
+        [
+          130,
+          250
+        ],
+        [
+          220,
+          252
+        ],
+        [
+          310,
+          255
+        ],
+        [
+          400,
+          255
+        ],
+        [
+          490,
+          255
+        ],
+        [
+          580,
+          252
+        ],
+        [
+          670,
+          250
+        ],
+        [
+          740,
+          250
+        ]
+      ]
+    },
+    {
+      "name": "North road",
+      "kind": "road",
+      "width": 7,
+      "path": [
+        [
+          60,
+          215
+        ],
+        [
+          110,
+          180
+        ],
+        [
+          180,
+          150
+        ],
+        [
+          260,
+          118
+        ],
+        [
+          345,
+          100
+        ],
+        [
+          455,
+          100
+        ],
+        [
+          540,
+          118
+        ],
+        [
+          620,
+          150
+        ],
+        [
+          690,
+          180
+        ],
+        [
+          740,
+          215
+        ]
+      ]
+    },
+    {
+      "name": "South track",
+      "kind": "track",
+      "width": 6,
+      "path": [
+        [
+          60,
+          285
+        ],
+        [
+          115,
+          330
+        ],
+        [
+          190,
+          370
+        ],
+        [
+          290,
+          400
+        ],
+        [
+          400,
+          410
+        ],
+        [
+          510,
+          400
+        ],
+        [
+          610,
+          370
+        ],
+        [
+          685,
+          330
+        ],
+        [
+          740,
+          285
+        ]
+      ]
+    },
+    {
+      "name": "West bank lane",
+      "kind": "track",
+      "width": 5,
+      "path": [
+        [
+          345,
+          100
+        ],
+        [
+          358,
+          160
+        ],
+        [
+          352,
+          255
+        ],
+        [
+          358,
+          330
+        ],
+        [
+          350,
+          410
+        ]
+      ]
+    },
+    {
+      "name": "East bank lane",
+      "kind": "track",
+      "width": 5,
+      "path": [
+        [
+          455,
+          100
+        ],
+        [
+          442,
+          160
+        ],
+        [
+          448,
+          255
+        ],
+        [
+          442,
+          330
+        ],
+        [
+          450,
+          410
+        ]
+      ]
+    },
+    {
+      "name": "Ridge trail (north flank)",
+      "kind": "trail",
+      "width": 3,
+      "path": [
+        [
+          110,
+          60
+        ],
+        [
+          220,
+          35
+        ],
+        [
+          330,
+          15
+        ],
+        [
+          470,
+          15
+        ],
+        [
+          580,
+          35
+        ],
+        [
+          690,
+          60
+        ]
+      ]
+    },
+    {
+      "name": "Rail line",
+      "kind": "rail",
+      "width": 4,
+      "path": [
+        [
+          -100,
+          445
+        ],
+        [
+          900,
+          445
+        ]
+      ]
+    }
   ],
   "places": [
-    { "id": "legion-hq", "name": "Legion garrison (HQ)", "kind": "hq", "team": 0, "rect": [10, 185, 110, 130], "exits": ["north", "east", "south"] },
-    { "id": "coalition-hq", "name": "Coalition spaceport (HQ)", "kind": "hq", "team": 1, "rect": [680, 185, 110, 130], "exits": ["north", "west", "south"] },
-    { "id": "quarry", "name": "Quarry", "kind": "quarry", "rect": [110, 80, 140, 110] },
-    { "id": "uplink", "name": "Uplink station", "kind": "uplink", "rect": [560, 95, 120, 90] },
-    { "id": "farms", "name": "Hydroponic farms", "kind": "farms", "rect": [130, 330, 135, 85] },
-    { "id": "refinery", "name": "Refinery", "kind": "refinery", "rect": [535, 325, 135, 90] },
-    { "id": "dam", "name": "Halvard dam", "kind": "dam", "rect": [335, 92, 130, 18] },
-    { "id": "town", "name": "Colony town", "kind": "town", "rect": [300, 190, 200, 135] },
-    { "id": "railyard", "name": "Rail yard and ford", "kind": "railyard", "rect": [310, 395, 180, 60] },
-    { "id": "wreck-west", "name": "Crashed dropship", "kind": "wreck", "rect": [270, 160, 45, 20] },
-    { "id": "wreck-east", "name": "Crashed lander", "kind": "wreck", "rect": [485, 160, 45, 20] }
+    {
+      "id": "legion-hq",
+      "name": "Legion garrison (HQ)",
+      "kind": "hq",
+      "team": 0,
+      "rect": [
+        10,
+        185,
+        110,
+        130
+      ],
+      "exits": [
+        "north",
+        "east",
+        "south"
+      ]
+    },
+    {
+      "id": "coalition-hq",
+      "name": "Coalition spaceport (HQ)",
+      "kind": "hq",
+      "team": 1,
+      "rect": [
+        680,
+        185,
+        110,
+        130
+      ],
+      "exits": [
+        "north",
+        "west",
+        "south"
+      ]
+    },
+    {
+      "id": "quarry",
+      "name": "Quarry",
+      "kind": "quarry",
+      "rect": [
+        110,
+        80,
+        140,
+        110
+      ]
+    },
+    {
+      "id": "uplink",
+      "name": "Uplink station",
+      "kind": "uplink",
+      "rect": [
+        560,
+        95,
+        120,
+        90
+      ]
+    },
+    {
+      "id": "farms",
+      "name": "Hydroponic farms",
+      "kind": "farms",
+      "rect": [
+        130,
+        330,
+        135,
+        85
+      ]
+    },
+    {
+      "id": "refinery",
+      "name": "Refinery",
+      "kind": "refinery",
+      "rect": [
+        535,
+        325,
+        135,
+        90
+      ]
+    },
+    {
+      "id": "dam",
+      "name": "Halvard dam",
+      "kind": "dam",
+      "rect": [
+        335,
+        92,
+        130,
+        18
+      ]
+    },
+    {
+      "id": "town",
+      "name": "Colony town",
+      "kind": "town",
+      "rect": [
+        300,
+        190,
+        200,
+        135
+      ]
+    },
+    {
+      "id": "railyard",
+      "name": "Rail yard and ford",
+      "kind": "railyard",
+      "rect": [
+        310,
+        395,
+        180,
+        60
+      ]
+    },
+    {
+      "id": "wreck-west",
+      "name": "Crashed dropship",
+      "kind": "wreck",
+      "rect": [
+        270,
+        160,
+        45,
+        20
+      ]
+    },
+    {
+      "id": "wreck-east",
+      "name": "Crashed lander",
+      "kind": "wreck",
+      "rect": [
+        485,
+        160,
+        45,
+        20
+      ]
+    }
   ],
-  "outcrops": [[250, 200, 14], [550, 200, 14], [235, 300, 12], [565, 300, 12], [300, 120, 10], [500, 120, 10], [90, 410, 16], [710, 410, 16], [270, 455, 12], [530, 455, 12], [95, 120, 12], [705, 120, 12], [330, 365, 8], [470, 365, 8]],
+  "outcrops": [
+    [
+      250,
+      200,
+      14
+    ],
+    [
+      550,
+      200,
+      14
+    ],
+    [
+      235,
+      300,
+      12
+    ],
+    [
+      565,
+      300,
+      12
+    ],
+    [
+      300,
+      120,
+      10
+    ],
+    [
+      500,
+      120,
+      10
+    ],
+    [
+      90,
+      410,
+      16
+    ],
+    [
+      710,
+      410,
+      16
+    ],
+    [
+      270,
+      455,
+      12
+    ],
+    [
+      530,
+      455,
+      12
+    ],
+    [
+      95,
+      120,
+      12
+    ],
+    [
+      705,
+      120,
+      12
+    ],
+    [
+      330,
+      365,
+      8
+    ],
+    [
+      470,
+      365,
+      8
+    ]
+  ],
   "modes": {
     "conquest": {
       "_note": "Full valley, east against west. Fair by matching distances and the kind of ground each side has nearby (one high point, one open point), not by mirrored buildings. The three river crossings are the middle.",
-      "hq": { "0": [60, 250], "1": [740, 250] },
+      "hq": {
+        "0": [
+          60,
+          250
+        ],
+        "1": [
+          740,
+          250
+        ]
+      },
       "points": [
-        { "id": "A", "name": "Quarry", "at": [180, 140], "r": 25, "ground": "high" },
-        { "id": "B", "name": "Farms", "at": [195, 372], "r": 25, "ground": "open" },
-        { "id": "C", "name": "Dam", "at": [400, 100], "r": 22, "ground": "crossing" },
-        { "id": "D", "name": "Town", "at": [400, 255], "r": 30, "ground": "crossing" },
-        { "id": "E", "name": "Ford", "at": [400, 410], "r": 25, "ground": "crossing" },
-        { "id": "F", "name": "Uplink", "at": [620, 140], "r": 25, "ground": "high" },
-        { "id": "G", "name": "Refinery", "at": [605, 372], "r": 25, "ground": "open" }
+        {
+          "id": "A",
+          "name": "Quarry",
+          "at": [
+            180,
+            140
+          ],
+          "r": 25,
+          "ground": "high"
+        },
+        {
+          "id": "B",
+          "name": "Farms",
+          "at": [
+            195,
+            372
+          ],
+          "r": 25,
+          "ground": "open"
+        },
+        {
+          "id": "C",
+          "name": "Dam",
+          "at": [
+            400,
+            100
+          ],
+          "r": 22,
+          "ground": "crossing"
+        },
+        {
+          "id": "D",
+          "name": "Town",
+          "at": [
+            400,
+            255
+          ],
+          "r": 30,
+          "ground": "crossing"
+        },
+        {
+          "id": "E",
+          "name": "Ford",
+          "at": [
+            400,
+            410
+          ],
+          "r": 25,
+          "ground": "crossing"
+        },
+        {
+          "id": "F",
+          "name": "Uplink",
+          "at": [
+            620,
+            140
+          ],
+          "r": 25,
+          "ground": "high"
+        },
+        {
+          "id": "G",
+          "name": "Refinery",
+          "at": [
+            605,
+            372
+          ],
+          "r": 25,
+          "ground": "open"
+        }
       ],
       "small": {
         "_note": "Fewer players (16 a side and under): a central strip with the three crossings and forward outposts as bases.",
-        "area": [230, 40, 340, 430],
-        "hq": { "0": [250, 255], "1": [550, 255] },
-        "points": ["C", "D", "E"]
+        "area": [
+          230,
+          40,
+          340,
+          430
+        ],
+        "hq": {
+          "0": [
+            250,
+            255
+          ],
+          "1": [
+            550,
+            255
+          ]
+        },
+        "points": [
+          "C",
+          "D",
+          "E"
+        ]
       }
     },
     "breakthrough": {
-      "_note": "South against north. The attackers land on the southern plain beyond the rail line; the defenders hold out behind the dam on the north shore. Both bases sit in the out-of-bounds band, which opens for this mode. Each sector's play area is the band of the valley around it, so fights stay together.",
+      "_note": "West against east (Matthew, 15 Dec 2026). The Legion lands beyond the western fence and pushes east down the valley; the Coalition holds out from a base beyond the eastern fence, behind the spaceport. Both bases sit in the out-of-bounds band, which opens for this mode. Sectors 2 and 3 face each other across the river, so the crossing is the big middle push. Each sector's play area is the stretch of valley around it, so fights stay together.",
       "attackers": 0,
-      "hq": { "attackers": [400, 560], "defenders": [270, -55] },
+      "hq": {
+        "attackers": [
+          -55,
+          250
+        ],
+        "defenders": [
+          860,
+          250
+        ]
+      },
       "sectors": [
-        { "name": "Rail yard", "points": [{ "id": "E1", "name": "Rail yard", "at": [335, 418], "r": 22 }, { "id": "E2", "name": "Ford depot", "at": [465, 418], "r": 22 }], "area": [150, 330, 500, 270] },
-        { "name": "Farms and refinery", "points": [{ "id": "B", "name": "Farms", "at": [195, 372], "r": 25 }, { "id": "G", "name": "Refinery", "at": [605, 372], "r": 25 }], "area": [60, 270, 680, 330] },
-        { "name": "Colony town", "points": [{ "id": "D1", "name": "Market square", "at": [355, 255], "r": 24 }, { "id": "D2", "name": "Water tower", "at": [450, 225], "r": 24 }], "area": [150, 150, 500, 330] },
-        { "name": "The dam", "points": [{ "id": "A", "name": "Quarry", "at": [180, 140], "r": 25 }, { "id": "C", "name": "Dam", "at": [400, 100], "r": 22 }, { "id": "F", "name": "Uplink", "at": [620, 140], "r": 25 }], "area": [60, -100, 680, 400] }
+        {
+          "name": "Quarry and farms",
+          "points": [
+            {
+              "id": "A",
+              "name": "Quarry",
+              "at": [
+                180,
+                140
+              ],
+              "r": 25
+            },
+            {
+              "id": "B",
+              "name": "Farms",
+              "at": [
+                195,
+                372
+              ],
+              "r": 25
+            }
+          ],
+          "area": [
+            -100,
+            0,
+            420,
+            500
+          ]
+        },
+        {
+          "name": "West bank",
+          "points": [
+            {
+              "id": "W1",
+              "name": "Market square",
+              "at": [
+                345,
+                255
+              ],
+              "r": 24
+            },
+            {
+              "id": "W2",
+              "name": "Rail yard",
+              "at": [
+                335,
+                418
+              ],
+              "r": 22
+            }
+          ],
+          "area": [
+            60,
+            0,
+            460,
+            500
+          ]
+        },
+        {
+          "name": "East bank",
+          "points": [
+            {
+              "id": "C",
+              "name": "Dam",
+              "at": [
+                400,
+                100
+              ],
+              "r": 22
+            },
+            {
+              "id": "X1",
+              "name": "Water tower",
+              "at": [
+                455,
+                225
+              ],
+              "r": 24
+            },
+            {
+              "id": "X2",
+              "name": "Ford depot",
+              "at": [
+                465,
+                418
+              ],
+              "r": 22
+            }
+          ],
+          "area": [
+            220,
+            0,
+            480,
+            500
+          ]
+        },
+        {
+          "name": "Uplink and refinery",
+          "points": [
+            {
+              "id": "F",
+              "name": "Uplink",
+              "at": [
+                620,
+                140
+              ],
+              "r": 25
+            },
+            {
+              "id": "G",
+              "name": "Refinery",
+              "at": [
+                605,
+                372
+              ],
+              "r": 25
+            }
+          ],
+          "area": [
+            340,
+            0,
+            560,
+            500
+          ]
+        }
       ]
     }
   },

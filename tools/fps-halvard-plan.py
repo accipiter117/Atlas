@@ -3,7 +3,7 @@
 Stage 1 of the large map build: paper maps Matthew can mark up. Three images:
   halvard-terrain.png       the valley: heights, water, roads, places, the out-of-bounds band
   halvard-conquest.png      Conquest east against west: bases, points, flank routes, small layout
-  halvard-breakthrough.png  Breakthrough south against north: sectors, points, bases, push
+  halvard-breakthrough.png  Breakthrough west against east: sectors, points, bases, push
 A grid every 100 m (columns 1 to 8, rows 1 to 5) gives each square a name for notes.
 
 Needs pycairo and numpy (dev only).  Run: python3 tools/fps-halvard-plan.py
@@ -594,25 +594,23 @@ for i, s in enumerate(bt['sectors']):
     c.set_line_width(3)
     c.stroke()
     c.restore()
-    # Name in the frame's lower-left corner for the southern sectors, upper-left for the rest.
-    if i < 2:
-        text(c, f"Sector {i + 1}: {s['name']}", X0 + inset + 8, Y0 + d * S - inset - 10 - i * 18, size=13, bold=True, rgb=ramp[i])
-    else:
-        text(c, f"Sector {i + 1}: {s['name']}", X0 + inset + 8, Y0 + inset + 20, size=13, bold=True, rgb=ramp[i])
+    # Names stacked along the top of the valley, each starting at its own frame's left edge.
+    text(c, f"Sector {i + 1}: {s['name']}", X0 + inset + 8, px(0, 0)[1] + 18 + i * 18, size=13, bold=True, rgb=ramp[i])
     for p in s['points']:
         point(c, p, col=ramp[i], label=p['name'])
 ah, dh = bt['hq']['attackers'], bt['hq']['defenders']
-hq_marker(c, *ah, LEGION, 'Attackers land here (Legion)')
-hq_marker(c, *dh, COALITION, 'Defenders\' base (Coalition)')
-arrow(c, [[400, 540], [400, 470]], LEGION, 6)
-arrow(c, [[400, 395], [400, 300]], LEGION, 6)
-arrow(c, [[380, 210], [380, 130]], LEGION, 6)
+hq_marker(c, *ah, LEGION, 'Legion lands here')
+hq_marker(c, *dh, COALITION, 'Coalition base')
+arrow(c, [[-25, 300], [90, 300]], LEGION, 6)
+arrow(c, [[240, 300], [300, 300]], LEGION, 6)
+arrow(c, [[370, 320], [430, 320]], LEGION, 6)
+arrow(c, [[500, 300], [560, 300]], LEGION, 6)
 scale_and_north(c)
-legend_box(c, 'Halvard Valley: Breakthrough, the Legion attacks north up the valley', [
-    (sw_line(ramp[0], 3), 'Sector 1: rail yard and ford depot (two points)'),
-    (sw_line(ramp[1], 3, [14, 6]), 'Sector 2: farms and refinery, 410 m apart: split up or roll them up'),
-    (sw_line(ramp[2], 3, [4, 5]), 'Sector 3: the colony town, market square and water tower'),
-    (sw_line(ramp[3], 3, [20, 5, 4, 5]), 'Sector 4: quarry, dam and uplink (three points, the last stand)'),
+legend_box(c, 'Halvard Valley: Breakthrough, the Legion attacks east along the valley', [
+    (sw_line(ramp[0], 3), 'Sector 1: quarry and farms, high ground and open ground'),
+    (sw_line(ramp[1], 3, [14, 6]), 'Sector 2: the west bank, market square and rail yard'),
+    (sw_line(ramp[2], 3, [4, 5]), 'Sector 3: across the river, dam, water tower and ford depot'),
+    (sw_line(ramp[3], 3, [20, 5, 4, 5]), 'Sector 4: uplink and refinery, the last stand'),
     (sw_dot(LEGION), 'Both bases sit in the out-of-bounds band, which opens for this mode'),
     (None, 'Each coloured frame is that sector\'s play area: it narrows the fight to the front.'),
 ])
