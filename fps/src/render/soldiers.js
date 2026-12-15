@@ -60,7 +60,7 @@ function dotTexture() {
   return dotTex;
 }
 /** The dot's size on screen (a fixed size however far away the soldier is). */
-const DOT_SIZE = 0.011;
+const DOT_SIZE = 0.014;
 
 export class SoldierView {
   constructor(scene, sheets, teamColours) {

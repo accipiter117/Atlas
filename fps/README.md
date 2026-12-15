@@ -17,6 +17,7 @@ Play it: https://accipiter117.github.io/Atlas/fps/
 
 - A soldier look: export from the Sprite Forge, list the unit in `rules/factions.json`, run `python3 tools/fps-pack-sprites.py <export folder>`.
 - A class or weapon: data only, in `rules/classes.json` plus its words in `rules/text/en-GB.json`; list it in the class's options in `rules/loadouts.json`.
+- An attachment: an item in `rules/loadouts.json` under `attachments.items` (its slot, the weapon families it fits, `mods` for the numbers, `look` for the drawing) plus `attach.<id>` and `attach.<id>.blurb` text. No code unless it needs a new kind of look.
 - A perk: a `mods` object in `rules/loadouts.json` (keys ending in Mul multiply, true or false switches combine, other numbers add), no code.
 - A map: add its west half and theme to `tools/fps-make-maps.py` and run it; the tool turns it round for the east half, so it is fair by construction.
 

@@ -632,3 +632,7 @@ by 24) with their bases further apart, so landings rise but invasions that take 
 and every game reaches the time limit. AI rounds are slower with the bigger maps but stay near a
 second at worst. No AI tuning was done; the invasion rate is the thing to watch in play.
 
+## Frontier Strike medic bots (Dec 2026)
+
+Medic bots now put revives first and smoke a wounded ally under fire (brain.medic in fps/rules/bots.json). Sound on paper (a revive saves a ticket and a teammate; smoke blocks the sight lines that made revives suicidal). Checked with staged scenes in test/fps/sim.test.js (a quiet revive, and smoke then revive with an enemy 30 m away) and the existing bot matches on every map in both modes (no errors, matches finish). No further tuning.
+

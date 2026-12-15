@@ -120,3 +120,65 @@ test('loadouts: pick a weapon, sidearm, gadget and perks, and deploy with them',
   await expect(page.locator('#ability')).toContainText('Rally');
   expect(errors).toEqual([]);
 });
+
+test('attachments: customise a rifle, see it drawn, deploy with it and aim through the new sight', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(180000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&seed=attach');
+  await expect(page.locator('#pick-class img')).toHaveCount(6, { timeout: 20000 });
+  await page.locator('#pick-class button').nth(0).click();
+  await page.locator('#open-loadout').click();
+  const slot = (name) => page.locator('.lo-slot').filter({ hasText: name }).locator('button');
+  await slot('Optic').filter({ hasText: 'Prism' }).click();
+  await slot('Barrel').filter({ hasText: 'Suppressor' }).click();
+  await slot('Magazine').filter({ hasText: 'Extended' }).click();
+  await slot('Underbarrel').filter({ hasText: 'Vertical grip' }).click();
+  await expect(slot('Optic').filter({ hasText: 'Prism' })).toHaveClass(/on/);
+  await page.screenshot({ path: 'test-results/fps-attachments.png' });
+  await page.locator('#lo-done').click();
+  await page.locator('#deploy').click();
+  await expect(page.locator('#hud')).toBeVisible();
+  const me = await page.evaluate(() => { const st = window.__fps.state; const s = st.soldiers.find((x) => x.id === st.playerId); return { attach: s.loadout.attach.rifle, mag: s.mag }; });
+  expect(me.attach).toEqual({ optic: 'prism', barrel: 'suppressor', mag: 'extendedMag', under: 'vgrip' });
+  expect(me.mag).toBe(45);
+  await page.evaluate(() => { window.__fps.freeze(true); window.__fps.input.ads = true; window.__fps.forceStep(30); for (let i = 0; i < 12; i++) window.__fps.drawNow(); });
+  await page.screenshot({ path: 'test-results/fps-prism-aim.png' });
+  expect(errors).toEqual([]);
+});
+
+test('downed: the nearest medic is shown, and medics see markers over wounded allies', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(90000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&seed=medic&autostart&mode=tdm&class=rifleman');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  await page.evaluate(() => {
+    const st = window.__fps.state;
+    const me = st.soldiers.find((x) => x.id === st.playerId);
+    window.__fps.freeze(true);
+    Object.assign(me, { downed: true, downAtMs: st.timeMs, bleedMs: 9000, hp: 0 });
+    window.__fps.drawNow();
+  });
+  await expect(page.locator('#downed')).toBeVisible();
+  await expect(page.locator('#downed-medic')).toContainText(/medic|coming/i);
+  await page.screenshot({ path: 'test-results/fps-downed.png' });
+  // Now play a medic looking at a wounded ally.
+  await page.goto('fps/?test&seed=medic2&autostart&mode=tdm&class=medic');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  await page.evaluate(() => {
+    const st = window.__fps.state;
+    const me = st.soldiers.find((x) => x.id === st.playerId);
+    const ally = st.soldiers.find((x) => x.team === me.team && x.id !== me.id);
+    window.__fps.freeze(true);
+    Object.assign(ally, { x: me.x - Math.sin(me.yaw) * 6, z: me.z - Math.cos(me.yaw) * 6, downed: true, downAtMs: st.timeMs, bleedMs: 9000, hp: 0 });
+    ally.px = ally.x; ally.pz = ally.z;
+    window.__fps.drawNow();
+  });
+  await expect(page.locator('#revive-marks .rmark').first()).toBeVisible();
+  await expect(page.locator('#revive-marks .rmark').first()).toContainText('m');
+  await page.screenshot({ path: 'test-results/fps-revive-marker.png' });
+  expect(errors).toEqual([]);
+});
