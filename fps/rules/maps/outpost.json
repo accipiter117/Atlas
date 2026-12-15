@@ -1,7 +1,7 @@
 {
   "nameKey": "map.outpost",
   "tile": 2,
-  "theme": {"sky": "#a3aba2", "skyTop": "#6f7c88", "fog": [45, 170], "ground": "#7c7860", "groundSpeck": "#3d3a2c", "road": "rgba(50,50,44,0.5)", "rock": "#646659", "rockDark": "#3e4038", "peak": "#d7dad6", "sun": {"colour": "#e6ecf0", "intensity": 0.55, "dir": [-30, 80, -40]}, "hemi": {"sky": "#dfe6ea", "ground": "#4c4a3c", "intensity": 0.85}, "lamps": false, "haze": "#b5bcb4"},
+  "theme": {"sky": "#a3aba2", "skyTop": "#6f7c88", "fog": [45, 170], "ground": "#7c7860", "groundSpeck": "#3d3a2c", "road": "rgba(50,50,44,0.5)", "rock": "#646659", "rockDark": "#3e4038", "peak": "#d7dad6", "sun": {"colour": "#e6ecf0", "intensity": 0.55, "dir": [-30, 80, -40]}, "hemi": {"sky": "#dfe6ea", "ground": "#4c4a3c", "intensity": 0.85}, "lamps": false, "haze": "#b5bcb4", "tufts": 1.4, "tuft": "#66704a"},
   "grid": [
     "................................................",
     ".RRR.r..HH....bbb...U......U...bbb....HH..r.RRR.",

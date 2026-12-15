@@ -1,7 +1,7 @@
 {
   "nameKey": "map.refinery",
   "tile": 2,
-  "theme": {"sky": "#e7906a", "skyTop": "#3b3a5c", "fog": [55, 200], "ground": "#6f665a", "groundSpeck": "#2e2a26", "road": "rgba(30,28,26,0.6)", "rock": "#5d4a44", "rockDark": "#3a2c2a", "peak": "#7d5f58", "sun": {"colour": "#ffb27a", "intensity": 0.9, "dir": [-80, 22, 10]}, "hemi": {"sky": "#ffc9a8", "ground": "#3b3330", "intensity": 0.6}, "lamps": true, "haze": "#d9805e"},
+  "theme": {"sky": "#e7906a", "skyTop": "#3b3a5c", "fog": [55, 200], "ground": "#6f665a", "groundSpeck": "#2e2a26", "road": "rgba(30,28,26,0.6)", "rock": "#5d4a44", "rockDark": "#3a2c2a", "peak": "#7d5f58", "sun": {"colour": "#ffb27a", "intensity": 0.9, "dir": [-80, 22, 10]}, "hemi": {"sky": "#ffc9a8", "ground": "#3b3330", "intensity": 0.6}, "lamps": true, "haze": "#d9805e", "tufts": 0.25, "tuft": "#5d5a44"},
   "grid": [
     "................................................",
     ".FFFF....TT....pppp.pp....pp.pppp....TT....FFFF.",

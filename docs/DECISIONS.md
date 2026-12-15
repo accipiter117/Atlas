@@ -1032,3 +1032,9 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 
 ## Frontier Strike: touch controls, first pass (Dec 2026)
 - The touch layer (src/ui/touch.js) only sets the same Input fields the keyboard and mouse do, so the rules and bots are untouched and every command is the same whichever way you play. Buttons are 64 px (over the 44 px minimum); the stick and buttons sit at the bottom corners, out of the way of the crosshair. The full phone HUD pass is still to come.
+
+## Frontier Strike: weathering and ground detail (Dec 2026)
+- **Weathering is a shader addition, not more textures** (src/render/weathering.js): one patch to the Lambert and Phong materials works out patches, grit, streaks, grime and dust from each pixel's world position and facing, so repeated panels never match and no image files are added. Fine grit fades out by 45 m so distant surfaces never shimmer. Every strength is in rules/game.json under look.weathering, with presets picked by material name.
+- **Filmic tone mapping was tried and dropped**: three.js's ACES curve bleached the colony's orange ground to pale sand and would need every map's colours retuned. The hand-picked colours stay.
+- **Clutter is decoration only**: pebbles and tufts stay under about 40 cm and off roads, floors and spawns, so they never look like cover the rules don't give. Pebbles per tile are in look.clutter; tufts and their colour are per map in each theme (tools/fps-make-maps.py). Graphics presets scale the amount (high 1, medium 0.6, low 0.25).
+- Before and after screenshots (JPEG, 960 px): docs/shots/fps9/.

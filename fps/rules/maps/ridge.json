@@ -1,7 +1,7 @@
 {
   "nameKey": "map.ridge",
   "tile": 2,
-  "theme": {"sky": "#c98f6a", "skyTop": "#4d5a78", "fog": [60, 210], "ground": "#8a6a4e", "groundSpeck": "#3e2c20", "road": "rgba(52,44,38,0.55)", "rock": "#735443", "rockDark": "#4a3429", "peak": "#b39380", "sun": {"colour": "#ffd6b0", "intensity": 0.8, "dir": [-60, 40, -20]}, "hemi": {"sky": "#ffd9bd", "ground": "#55402f", "intensity": 0.7}, "lamps": true, "haze": "#d7a07e"},
+  "theme": {"sky": "#c98f6a", "skyTop": "#4d5a78", "fog": [60, 210], "ground": "#8a6a4e", "groundSpeck": "#3e2c20", "road": "rgba(52,44,38,0.55)", "rock": "#735443", "rockDark": "#4a3429", "peak": "#b39380", "sun": {"colour": "#ffd6b0", "intensity": 0.8, "dir": [-60, 40, -20]}, "hemi": {"sky": "#ffd9bd", "ground": "#55402f", "intensity": 0.7}, "lamps": true, "haze": "#d7a07e", "tufts": 0.6, "tuft": "#8a7a48"},
   "grid": [
     "................................................",
     "...........c....................................",

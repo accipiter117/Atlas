@@ -94,7 +94,7 @@
     15
   ],
   "graphics": {
-    "_note": "Graphics quality presets (presentation only): shadow map size (0 = no shadows), the most screen pixels per CSS pixel, and how much weather to draw.",
+    "_note": "Graphics quality presets (presentation only): shadow map size (0 = no shadows), the most screen pixels per CSS pixel, how much weather to draw, and how much ground clutter (pebbles, tufts) to scatter (applies from the next map loaded).",
     "order": [
       "high",
       "medium",
@@ -103,18 +103,81 @@
     "high": {
       "shadow": 2048,
       "pixelRatio": 1.5,
-      "particles": 1
+      "particles": 1,
+      "clutter": 1
     },
     "medium": {
       "shadow": 1024,
       "pixelRatio": 1,
-      "particles": 0.6
+      "particles": 0.6,
+      "clutter": 0.6
     },
     "low": {
       "shadow": 0,
       "pixelRatio": 0.75,
-      "particles": 0.3
+      "particles": 0.3,
+      "clutter": 0.25
     },
     "fovDefault": 75
+  },
+  "look": {
+    "_note": "How worn the world looks (presentation only). weathering: per kind of surface, patches (light and dark blotches), grit (fine texture up close), streaks (rain marks down walls), grime (dirt rising from the ground at a wall's foot), dust (the map's ground colour settled on upward faces); each 0 to about 1. byMaterial picks a preset by the start of a material's name, anything else is 'surface'. clutter: pebbles per open ground tile (2 m square) and their size in metres; tufts come from each map's theme (tufts per tile, tuft colour).",
+    "weathering": {
+      "surface": {
+        "patches": 0.7,
+        "grit": 0.8,
+        "streaks": 0.5,
+        "grime": 0.8,
+        "dust": 0.7
+      },
+      "painted": {
+        "patches": 0.8,
+        "grit": 0.7,
+        "streaks": 1.0,
+        "grime": 1.0,
+        "dust": 0.8
+      },
+      "metal": {
+        "patches": 0.6,
+        "grit": 0.9,
+        "streaks": 0.9,
+        "grime": 0.7,
+        "dust": 0.6
+      },
+      "rock": {
+        "patches": 1.0,
+        "grit": 1.0,
+        "streaks": 0.2,
+        "grime": 0,
+        "dust": 0.9
+      },
+      "ground": {
+        "patches": 1.0,
+        "grit": 1.0,
+        "grime": 1.0,
+        "dust": 1.0
+      },
+      "byMaterial": {
+        "panel": "painted",
+        "habWall": "painted",
+        "dome": "painted",
+        "airlock": "painted",
+        "tank": "painted",
+        "barrier": "painted",
+        "hall": "metal",
+        "roller": "metal",
+        "cSide": "metal",
+        "cEnd": "metal",
+        "metal": "metal",
+        "roof": "metal",
+        "rock": "rock",
+        "skirt": "rock"
+      }
+    },
+    "clutter": {
+      "pebbles": 2.2,
+      "pebbleSize": 0.1,
+      "tuftHeight": 0.35
+    }
   }
 }

@@ -113,7 +113,9 @@ function showMap(id, condId = settings.conditions) {
   if (key === worldMapId) return;
   world?.dispose();
   const theme = themeFor(id, cond);
-  world = buildWorld(scene, buildMap(rules.maps[id], rules.terrain), colours, theme);
+  const gfx = rules.game.graphics[settings.quality] ?? rules.game.graphics.high;
+  const look = { ...rules.game.look, clutter: { ...rules.game.look.clutter, scale: gfx.clutter ?? 1 } };
+  world = buildWorld(scene, buildMap(rules.maps[id], rules.terrain), colours, theme, look);
   viewModel.setLight(theme);
   weather.scale = rules.game.graphics[settings.quality]?.particles ?? 1;
   weather.set(rules.conditions.conditions[cond], world.lights, sound, reduceMotion);

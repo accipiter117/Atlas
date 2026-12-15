@@ -564,7 +564,7 @@ MAPS = [
             "sky": "#e7906a", "skyTop": "#3b3a5c", "fog": [55, 200], "ground": "#6f665a", "groundSpeck": "#2e2a26",
             "road": "rgba(30,28,26,0.6)", "rock": "#5d4a44", "rockDark": "#3a2c2a", "peak": "#7d5f58",
             "sun": {"colour": "#ffb27a", "intensity": 0.9, "dir": [-80, 22, 10]},
-            "hemi": {"sky": "#ffc9a8", "ground": "#3b3330", "intensity": 0.6}, "lamps": True, "haze": "#d9805e"
+            "hemi": {"sky": "#ffc9a8", "ground": "#3b3330", "intensity": 0.6}, "lamps": True, "haze": "#d9805e", "tufts": 0.25, "tuft": "#5d5a44"
         },
     },
     {
@@ -574,7 +574,7 @@ MAPS = [
             "sky": "#a3aba2", "skyTop": "#6f7c88", "fog": [45, 170], "ground": "#7c7860", "groundSpeck": "#3d3a2c",
             "road": "rgba(50,50,44,0.5)", "rock": "#646659", "rockDark": "#3e4038", "peak": "#d7dad6",
             "sun": {"colour": "#e6ecf0", "intensity": 0.55, "dir": [-30, 80, -40]},
-            "hemi": {"sky": "#dfe6ea", "ground": "#4c4a3c", "intensity": 0.85}, "lamps": False, "haze": "#b5bcb4"
+            "hemi": {"sky": "#dfe6ea", "ground": "#4c4a3c", "intensity": 0.85}, "lamps": False, "haze": "#b5bcb4", "tufts": 1.4, "tuft": "#66704a"
         },
     },
     {
@@ -594,7 +594,7 @@ MAPS = [
             "sky": "#c98f6a", "skyTop": "#4d5a78", "fog": [60, 210], "ground": "#8a6a4e", "groundSpeck": "#3e2c20",
             "road": "rgba(52,44,38,0.55)", "rock": "#735443", "rockDark": "#4a3429", "peak": "#b39380",
             "sun": {"colour": "#ffd6b0", "intensity": 0.8, "dir": [-60, 40, -20]},
-            "hemi": {"sky": "#ffd9bd", "ground": "#55402f", "intensity": 0.7}, "lamps": True, "haze": "#d7a07e"
+            "hemi": {"sky": "#ffd9bd", "ground": "#55402f", "intensity": 0.7}, "lamps": True, "haze": "#d7a07e", "tufts": 0.6, "tuft": "#8a7a48"
         },
     },
 ]

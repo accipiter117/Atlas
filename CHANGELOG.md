@@ -1,5 +1,18 @@
 # Changelog
 
+## Frontier Strike: a worn, lived-in world (Dec 2026)
+
+What you can try:
+- **Weathered buildings.** Every wall, roof, crate, tank and rock now has patchy paint, rain streaks, grime rising from the ground and the map's dust settled on top. It is worked out from where each spot sits in the world, so no two prefab blocks look alike.
+- **Real ground.** The ground has patches of lighter and darker soil, stones and grit when you look down, wheel ruts along the roads, and a dark band where it meets a wall so buildings sit in the ground instead of on it.
+- **Clutter.** Small stones on open ground everywhere; grass tufts on the Outpost, dry scrub on Broken Ridge and a little on the Refinery. All too small to hide behind. Lower graphics settings scatter less (applies from the next map you load).
+- **More detail on the prefab blocks**: posts at the panel seams, window sills and heads, a canopy (lit at night) over doors, and the odd drainpipe or junction box. Containers have locking bars on their doors.
+- **Softer mountains** with rolling ridges in place of the sharp paper-like spikes, and bands of lighter and darker rock. The boulders round the edge come in three tones with smaller stones at their feet.
+
+Look out for:
+- Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
+- Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+
 ## Frontier Strike: ditches and ravines show from above (Dec 2026)
 
 What you can try:
