@@ -1,5 +1,16 @@
 # Changelog
 
+## Frontier Strike: first touch controls (Dec 2026)
+
+What you can try (on a phone or tablet):
+- A move stick bottom left (push it to the top to sprint). Drag anywhere on the right half to look.
+- Buttons: Fire, Aim, Jump, Crouch, Reload, Swap, Ability, Gadget and Use (hold Use to revive, plant or defuse).
+- A Pause button at the top.
+- They appear only on touch screens, and only while you are alive in a match.
+
+Look out for:
+- This is a first pass: the HUD is not yet laid out for small screens (the minimap covers part of the score on a narrow screen). Add ?touch to the address to try the controls on a laptop.
+
 ## Frontier Strike: VIP Escort (Dec 2026)
 
 What you can try:

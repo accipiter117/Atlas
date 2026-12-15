@@ -384,3 +384,26 @@ test('VIP escort: the VIP is marked and the advice says what to do', async ({ pa
   await page.screenshot({ path: 'test-results/fps-vip.png' });
   expect(errors).toEqual([]);
 });
+
+test('touch screens: the stick, look area and buttons drive the soldier', async ({ page }, info) => {
+  test.skip(info.project.name !== 'touch-820', 'touch screens only');
+  test.setTimeout(90000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&autostart&touch&seed=touch');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  await page.evaluate(() => window.__fps.drawNow());
+  await expect(page.locator('#touch')).toBeVisible();
+  await expect(page.locator('.tc-btn')).toHaveCount(9);
+  // Push the stick forward and check the command moves you.
+  const cmd = await page.evaluate(() => {
+    const stick = document.getElementById('tc-stick'), r = stick.getBoundingClientRect();
+    const mk = (y) => new Touch({ identifier: 1, target: stick, clientX: r.x + r.width / 2, clientY: y });
+    stick.dispatchEvent(new TouchEvent('touchstart', { changedTouches: [mk(r.y + r.height / 2)], bubbles: true, cancelable: true }));
+    stick.dispatchEvent(new TouchEvent('touchmove', { changedTouches: [mk(r.y + r.height / 2 - 40)], bubbles: true, cancelable: true }));
+    return window.__fps.input.command();
+  });
+  expect(cmd.mz).toBeGreaterThan(0.5);
+  await page.screenshot({ path: 'test-results/fps-touch.png' });
+  expect(errors).toEqual([]);
+});

@@ -1,4 +1,5 @@
-// Keyboard and mouse. Turns what you press into the same command a bot sends.
+// Keyboard and mouse (and the touch controls, which set the same fields). Turns what you
+// press into the same command a bot sends.
 
 export class Input {
   constructor(canvas) {
@@ -90,11 +91,13 @@ export class Input {
   /** The command for this tick; one-shot presses (reload, ability) are used up. */
   command() {
     const k = this.keys;
-    const mz = (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0) - (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0);
-    const mx = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0);
+    let mz = (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0) - (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0);
+    let mx = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0);
+    // The touch move stick, when in use.
+    if (this.touchMove) { mx = this.touchMove.mx; mz = this.touchMove.mz; }
     const cmd = {
       mx, mz, yaw: this.yaw, pitch: this.pitch, fire: this.fire, ads: this.ads,
-      sprint: this.sprintLatched && mz > 0, stance: this.stance,
+      sprint: (this.sprintLatched || !!this.touchSprint) && mz > 0, stance: this.stance,
       reload: this.reload, ability: this.ability, gadget: this.gadget, slot: this.slot, jump: this.jump, torch: !!this.torch,
       revive: k.has('KeyF'),
       // Give up while wounded: hold Space for a second.

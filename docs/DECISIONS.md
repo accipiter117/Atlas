@@ -1029,3 +1029,6 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 ## Frontier Strike: VIP Escort (Dec 2026)
 - Built on the round system from Search and Destroy (modes.json vip): extraction is the hunters' near point, the VIP is always a bot so you play escort or hunter rather than being carried by bots, and the VIP's position is public (shown to both sides) as in most VIP modes. The VIP takes 0.6 of the damage so one unlucky burst does not end the round at once; a wounded (downed) VIP counts as lost.
 - Two bot games (6 a side) went 2 to 3 (every round decided by the VIP going down) and 3 to 0 (two extractions). The ridge's ravine gives the escort a covered route; worth watching in play whether extraction is too easy there and too hard on the colony.
+
+## Frontier Strike: touch controls, first pass (Dec 2026)
+- The touch layer (src/ui/touch.js) only sets the same Input fields the keyboard and mouse do, so the rules and bots are untouched and every command is the same whichever way you play. Buttons are 64 px (over the 44 px minimum); the stick and buttons sit at the bottom corners, out of the way of the crosshair. The full phone HUD pass is still to come.

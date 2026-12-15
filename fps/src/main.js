@@ -13,6 +13,7 @@ import { Effects } from './render/fx.js';
 import { Placed } from './render/placed.js';
 import { Weather } from './render/weather.js';
 import { MatchStats } from './ui/stats.js';
+import { TouchControls, isTouchScreen } from './ui/touch.js';
 import { Sound } from './render/audio.js';
 import { fxRandom } from './render/fxRandom.js';
 import { Input } from './ui/input.js';
@@ -80,6 +81,16 @@ const stats = new MatchStats();
 const torchLight = new THREE.SpotLight('#fff0d0', 0, 30, 0.42, 0.55, 1.2);
 scene.add(torchLight.target);
 const input = new Input(canvas);
+// Touch screens get an on-screen stick and buttons during a match.
+const touch = isTouchScreen() || params.has('touch') ? new TouchControls($('touch'), input, t) : null;
+if (touch) {
+  document.body.classList.add('touch');
+  // No P key on a phone: a pause button at the top.
+  const pb = document.createElement('button');
+  pb.className = 'tc-pause'; pb.textContent = t('touch.pause');
+  pb.addEventListener('click', () => { if (match && !match.state.over) setPaused(true); });
+  $('touch').appendChild(pb);
+}
 input.sens = settings.sens;
 
 if (!rules.maps[settings.map]) settings.map = rules.mapOrder[0];
@@ -859,6 +870,7 @@ function frame(now) {
 
 function draw(dtMs, now) {
   renderer.clear();
+  touch?.show(!!match && !paused && !match.state.over && !$('hud').hidden && $('death').hidden && !!player()?.alive);
   if (!match) {
     weather.update(dtMs, camera);
     // Menu backdrop: a slow pan over the colony.
