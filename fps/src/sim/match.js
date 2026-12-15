@@ -441,6 +441,12 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
     const rx = Math.cos(s.yaw), rz = -Math.sin(s.yaw);
     const k = speed * dt / 1000 / Math.max(1, len);
     mvx = (fx * mz + rx * mx) * k; mvz = (fz * mz + rz * mx) * k;
+    // Hanging on a ladder you cannot walk away from it in mid air: you climb down to the bottom first.
+    const hold = s.grounded ? null : ladderAt(map, s.x, s.z);
+    if (hold && s.y > hold.base + 0.05) {
+      const away = mvx * hold.dx + mvz * hold.dz;
+      if (away < 0) { mvx -= away * hold.dx; mvz -= away * hold.dz; }
+    }
     const steps = Math.ceil(Math.hypot(mvx, mvz) / 0.08) || 1;
     for (let i = 0; i < steps; i++) {
       tryMove(map, tm, s, so.radius, stature, mvx / steps, 0);
@@ -540,6 +546,7 @@ function stepVertical(state, rules, map, s, cmd, dt, mvx, mvz) {
   const so = rules.game.soldier;
   const sec = dt / 1000;
   const grab = !s.grounded && s.vy > -2;
+  const wasClimbing = s.climbing;
   const ceil = surfaceAt(map, s.x, s.z, s.y + tm.stepUp).ceil;
   const floor = floorUnder(map, s.x, s.z, so.radius, s.y + tm.stepUp);
   // Headroom: tunnels and low decks make you crouch (or crawl).
@@ -558,6 +565,16 @@ function stepVertical(state, rules, map, s, cmd, dt, mvx, mvz) {
     if (s.y >= lad.top - 0.05 && !blocked(map, s.x + lad.dx * 0.12, s.z + lad.dz * 0.12, so.radius, s.y, so.stances.stand.height, tm.stepUp)) {
       s.x += lad.dx * 0.12; s.z += lad.dz * 0.12;
     }
+    return;
+  }
+  // Climbing down: step off a roof onto a ladder (or let go of it partway) and you go down it
+  // hand over hand instead of falling. Push into the wall again to climb back up.
+  if (lad && !s.grounded && s.vy <= 0 && (s.y > lad.base + 0.6 || wasClimbing) && s.y > lad.base && s.y <= lad.top + 0.3) {
+    s.vy = 0;
+    s.y = Math.max(lad.base, s.y - tm.ladderSpeed * sec);
+    s.peakY = s.y;
+    s.climbing = true;
+    if (s.y <= lad.base + 0.01) { s.y = lad.base; s.grounded = true; s.climbing = false; }
     return;
   }
   if (s.grounded) {

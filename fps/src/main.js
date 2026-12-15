@@ -330,6 +330,7 @@ let frozen = false; // tests only: stop the clock so a staged scene can be photo
 let deathClass = null, deathSpawn = 'base', wantDeploy = false, deathShown = false;
 let acc = 0, last = performance.now();
 let eyeY = 1.6;
+let landDip = 0, bobPhase = 0;
 
 async function startMatch() {
   sound.start();
@@ -366,6 +367,31 @@ $('deploy').addEventListener('click', startMatch);
 
 function player() { return match?.state.soldiers.find((s) => s.id === match.playerId); }
 
+/**
+ * Footsteps from everyone close enough to hear: a step every stride, louder
+ * sprinting, softer crouched, silent crawling or with the Light step perk at
+ * half. On decks and ladders a hollow clank.
+ */
+const strides = new Map();
+function footsteps(state, map, me) {
+  sound.listen(me.x, me.z, input.yaw);
+  for (const s of state.soldiers) {
+    if (!s.alive || s.downed) continue;
+    const moved = Math.hypot(s.x - s.px, s.z - s.pz) + (s.climbing ? Math.abs(s.y - s.py) : 0);
+    if (!s.grounded && !s.climbing) continue;
+    const acc = (strides.get(s.id) ?? 0) + moved;
+    const stride = s.climbing ? 0.45 : s.sprinting ? 1.9 : s.stance === 'crouch' ? 1.1 : 1.5;
+    if (acc < stride) { strides.set(s.id, acc); continue; }
+    strides.set(s.id, 0);
+    if (s.stance === 'prone') continue;
+    const d = Math.hypot(s.x - me.x, s.z - me.z);
+    if (d > 28) continue;
+    const loud = (s.sprinting ? 1.3 : s.stance === 'crouch' ? 0.45 : 0.85) * (s.mods?.hearMul ?? 1) * (s.id === me.id ? 0.6 : 1);
+    const metal = s.climbing || s.y - groundAt(map, s.x, s.z) > 0.25;
+    sound.step(s.x, s.z, loud, metal);
+  }
+}
+
 function tick() {
   const { state, map, bots } = match;
   const cmds = new Map();
@@ -374,7 +400,10 @@ function tick() {
   if (me.alive) cmds.set(me.id, input.command());
   else if (wantDeploy) { cmds.set(me.id, { deploy: { classId: deathClass, spawn: deathSpawn, loadout: loadoutFor(deathClass) } }); }
   const wasAlive = me.alive;
+  const wasReloading = me.reloadMs > 0;
   step(state, rules, map, cmds);
+  if (me.alive && !wasReloading && me.reloadMs > 0) sound.reload(me.reloadMs);
+  footsteps(state, map, me);
   if (!wasAlive && me.alive) {
     wantDeploy = false; deathShown = false;
     $('death').hidden = true;
@@ -436,7 +465,6 @@ function handleEvents(state, me) {
   let coverChanged = false;
   for (const e of state.events) {
     const s = e.id !== undefined ? state.soldiers.find((x) => x.id === e.id) : null;
-    const dist = s ? Math.hypot(s.x - me.x, s.z - me.z) : 0;
     if (e.type === 'shot') {
       const w = weaponOf(rules, s);
       if (e.pellet === 0) {
@@ -450,7 +478,8 @@ function handleEvents(state, me) {
           const len = Math.hypot(e.ex - e.x, e.ez - e.z) || 1;
           fx.muzzle(e.x + (e.ex - e.x) / len * 0.6, e.y - 0.18, e.z + (e.ez - e.z) / len * 0.6, e.flash ?? 1);
         }
-        sound.shot(w.model.kind, s.id === me.id ? 0 : dist, e.silent);
+        if (s.id === me.id) sound.shot(w.model.kind, 0, e.silent);
+        else sound.shotAt(w.model.kind, s.x, s.z, e.silent);
       }
       if (s.id === me.id) {
         // Your own tracer starts at the gun, a little right of and below your eye.
@@ -465,7 +494,7 @@ function handleEvents(state, me) {
         const eye = eyeOf(rules, me);
         const endNear = Math.hypot(e.ex - me.x, e.ez - me.z) < 0.8;
         if (!(e.hit && endNear) && missDistance(e, me, eye) < 1.4) {
-          sound.whizz();
+          sound.whizz(sound.place(s.x, s.z).pan);
           hud.marker(angleFrom(me, s.x, s.z), 'near');
           punch.shake = Math.max(punch.shake, 0.25);
         }
@@ -510,12 +539,14 @@ function handleEvents(state, me) {
     if (e.type === 'smoke') fx.smoke(e.x, e.z, e.r);
     if (e.type === 'place' || e.type === 'rally') sound.click();
     if (e.type === 'build' || e.type === 'break') coverChanged = true;
-    if (e.type === 'break') { fx.puff(e.x, e.y, e.z, '#b9a58a', 10, 1.4); sound.boom(Math.hypot(e.x - me.x, e.z - me.z) + 25); }
+    if (e.type === 'break') { fx.puff(e.x, e.y, e.z, '#b9a58a', 10, 1.4); sound.boomAt(e.x, e.z, 25); }
     if (e.type === 'land' && e.id === me.id && e.drop > 1.2) punch.shake = Math.max(punch.shake, Math.min(1, e.drop * 0.2));
+    if (e.type === 'land' && e.id === me.id && e.drop > 0.3) { sound.land(e.drop); landDip = Math.min(0.12, 0.03 + e.drop * 0.02); }
+    if (e.type === 'jump' && e.id === me.id) sound.jump();
     if (e.type === 'ping' && s && s.team === me.team) { fx.ring(e.x, e.z, 8, '#4fd0ff'); sound.tone?.('sine', 1400, 900, 0, 0.25, 0.25); }
     if (e.type === 'mineClick') sound.tone?.('square', 2200, 2200, 0, 0.06, 0.2);
     if (e.type === 'capture') hud.addFeed(t('feed.captured', { side: `<span class="t${e.team}">${escapeHtml(t(rules.factions.sides[state.teams[e.team].side].nameKey))}</span>`, id: e.point }));
-    if (e.type === 'explode') { fx.explosion(e.x, e.y, e.z, e.r); sound.boom(Math.hypot(e.x - me.x, e.z - me.z)); }
+    if (e.type === 'explode') { fx.explosion(e.x, e.y, e.z, e.r); sound.boomAt(e.x, e.z); }
     if (e.type === 'heal') fx.ring(e.x, e.z, e.r, '#7cc152');
     if (e.type === 'resupply') fx.ring(e.x, e.z, e.r, '#e0a13a');
     if (e.type === 'end') endMatch();
@@ -661,7 +692,11 @@ function draw(dtMs, now) {
   }
   eyeY += (targetEye - eyeY) * Math.min(1, dtMs / 90);
   const px = me.px + (me.x - me.px) * alpha, pz = me.pz + (me.z - me.pz) * alpha;
-  camera.position.set(px, feet + eyeY, pz);
+  // A small dip when you land and a gentle bob as you walk (both off with reduced motion).
+  landDip = Math.max(0, landDip - dtMs * 0.0006);
+  if (me.alive && me.grounded && me.moving > 0.5) bobPhase += dtMs / 1000 * me.moving / (me.sprinting ? 1.9 : 1.5) * Math.PI;
+  const bob = reduceMotion || !me.alive ? 0 : Math.sin(bobPhase) * Math.min(1, me.moving / 4) * (me.sprinting ? 0.035 : 0.02);
+  camera.position.set(px, feet + eyeY - (reduceMotion ? 0 : landDip) + bob, pz);
   punch.shake = Math.max(0, punch.shake - dtMs / 250);
   if (punch.shake > 0) camera.position.add(new THREE.Vector3((jolt() - 0.5) * 0.04 * punch.shake, (jolt() - 0.5) * 0.04 * punch.shake, 0));
   if (me.alive) {

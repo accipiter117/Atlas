@@ -1,10 +1,27 @@
-// Gunfire and explosions synthesised with Web Audio (no sound files yet).
-// Quieter with distance. Starts on the first click, as browsers require.
+// Gunfire, explosions, footsteps and the rest, synthesised with Web Audio (no
+// sound files yet). Quieter and duller with distance, and placed left or right
+// of you so you can hear where a fight is. Starts on the first click, as
+// browsers require.
 
 import { fxRandom } from './fxRandom.js';
 
 export class Sound {
-  constructor() { this.ctx = null; this.noise = null; this.volume = 0.5; this.rand = fxRandom(5); }
+  constructor() { this.ctx = null; this.noise = null; this.volume = 0.5; this.rand = fxRandom(5); this.ear = { x: 0, z: 0, yaw: 0 }; }
+
+  /** Where you are listening from (your head and which way you face). */
+  listen(x, z, yaw) { this.ear.x = x; this.ear.z = z; this.ear.yaw = yaw; }
+
+  /** Distance and left-right placement of a sound at (x, z): pan -1 is hard left, 1 hard right. */
+  place(x, z) {
+    const dx = x - this.ear.x, dz = z - this.ear.z, d = Math.hypot(dx, dz);
+    if (d < 0.5) return { dist: d, pan: 0, behind: false };
+    // Your right is (cos yaw, -sin yaw); forward is (-sin yaw, -cos yaw).
+    const right = (dx * Math.cos(this.ear.yaw) - dz * Math.sin(this.ear.yaw)) / d;
+    const ahead = (-dx * Math.sin(this.ear.yaw) - dz * Math.cos(this.ear.yaw)) / d;
+    return { dist: d, pan: Math.max(-1, Math.min(1, right * 0.85)), behind: ahead < -0.3 };
+  }
+
+  setVolume(v) { this.volume = v; if (this.master) this.master.gain.value = v; }
 
   start() {
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
@@ -23,7 +40,7 @@ export class Sound {
     if (this.wantAmbient) this.ambient(this.wantAmbient);
   }
 
-  burst(freq, q, decay, gain, dist) {
+  burst(freq, q, decay, gain, dist, pan = 0, behind = false) {
     if (!this.ctx) return;
     const level = gain / (1 + (dist || 0) * 0.08);
     if (level < 0.01) return;
@@ -32,11 +49,14 @@ export class Sound {
     src.buffer = this.noise;
     src.playbackRate.value = 0.8 + this.rand() * 0.4;
     const f = this.ctx.createBiquadFilter();
-    f.type = 'bandpass'; f.frequency.value = freq / (1 + (dist || 0) * 0.02); f.Q.value = q;
+    // Sounds behind you are a touch duller, which helps tell front from back.
+    f.type = 'bandpass'; f.frequency.value = freq / (1 + (dist || 0) * 0.02) * (behind ? 0.75 : 1); f.Q.value = q;
     const g = this.ctx.createGain();
     g.gain.setValueAtTime(level, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + decay);
-    src.connect(f).connect(g).connect(this.master);
+    let tail = src.connect(f).connect(g);
+    if (pan && this.ctx.createStereoPanner) { const p = this.ctx.createStereoPanner(); p.pan.value = pan; tail = tail.connect(p); }
+    tail.connect(this.master);
     src.start(t, this.rand() * 0.5, decay + 0.05);
   }
 
@@ -87,14 +107,38 @@ export class Sound {
     src.start(t); src.stop(t + 3.3);
   }
 
-  shot(weapon, dist, silent) {
+  /** A gunshot heard from a point (or your own, with no point). */
+  shotAt(weapon, x, z, silent) { const p = this.place(x, z); this.shot(weapon, p.dist, silent, p.pan, p.behind); }
+
+  shot(weapon, dist, silent, pan = 0, behind = false) {
     const p = { rifle: [900, 0.9, 0.16, 0.7], lmg: [700, 0.8, 0.2, 0.75], dmr: [500, 0.7, 0.45, 1.0], smg: [1300, 1.0, 0.11, 0.55], shotgun: [400, 0.6, 0.4, 1.0], pistol: [1100, 1.0, 0.13, 0.6], revolver: [700, 0.8, 0.3, 0.9] }[weapon] ?? [900, 0.9, 0.16, 0.6];
     // A suppressed shot is a dull, quiet thud.
-    if (silent) this.burst(p[0] * 0.5, 2, 0.08, p[3] * 0.3, dist * 2);
-    else this.burst(p[0], p[1], p[2], p[3], dist);
+    if (silent) this.burst(p[0] * 0.5, 2, 0.08, p[3] * 0.3, dist * 2, pan, behind);
+    else this.burst(p[0], p[1], p[2], p[3], dist, pan, behind);
   }
 
-  boom(dist) { this.burst(120, 0.5, 1.2, 1.4, dist); this.burst(600, 0.6, 0.4, 0.8, dist); }
+  boom(dist, pan = 0) { this.burst(120, 0.5, 1.2, 1.4, dist, pan); this.burst(600, 0.6, 0.4, 0.8, dist, pan); }
+  boomAt(x, z, extra = 0) { const p = this.place(x, z); this.boom(p.dist + extra, p.pan); }
+
+  /** A footstep at a point: gravel by default, a hollow clank on decks, catwalks and ladders. loud: 0.3 creeping to 1.3 sprinting. */
+  step(x, z, loud, metal) {
+    const p = this.place(x, z);
+    if (metal) { this.burst(900 + this.rand() * 300, 3, 0.09, 0.22 * loud, p.dist * 1.6, p.pan, p.behind); return; }
+    this.burst(380 + this.rand() * 220, 1.2, 0.07, 0.2 * loud, p.dist * 1.6, p.pan, p.behind);
+    this.burst(2600, 2, 0.03, 0.05 * loud, p.dist * 2, p.pan, p.behind);
+  }
+
+  /** Your own reload: mag out, mag in, a click. */
+  reload(ms) {
+    const s = Math.max(0.4, ms / 1000);
+    this.burst(1400, 4, 0.05, 0.3, 0); this.burstLater(s * 0.55, 900, 3, 0.07, 0.4); this.burstLater(s * 0.9, 2600, 8, 0.03, 0.35);
+  }
+
+  burstLater(delay, freq, q, decay, gain) { setTimeout(() => this.burst(freq, q, decay, gain, 0), delay * 1000); }
+
+  /** Jumping (a breath of cloth and kit) and landing (a thud, heavier from higher). */
+  jump() { this.burst(500, 1, 0.08, 0.18, 0); }
+  land(drop) { this.burst(160, 0.8, 0.12, Math.min(0.9, 0.2 + drop * 0.12), 0); }
   click() { this.burst(2500, 8, 0.03, 0.25, 0); }
 
   /** A pure tone that slides from one pitch to another. */
@@ -128,7 +172,7 @@ export class Sound {
   hurt(amount) { this.burst(220, 0.7, 0.22, Math.min(1.2, 0.5 + amount / 40), 0); this.tone('sine', 140, 60, 0, 0.18, 0.5); }
 
   /** A bullet passed close by: a sharp crack. */
-  whizz() { this.burst(4200, 1.5, 0.07, 0.55, 0); this.tone('sine', 3400, 1200, 0, 0.09, 0.12); }
+  whizz(pan = 0) { this.burst(4200, 1.5, 0.07, 0.55, 0, pan); this.tone('sine', 3400, 1200, 0, 0.09, 0.12); }
 
   /** Low health: one heartbeat (two soft thumps). */
   heartbeat() { this.tone('sine', 70, 45, 0, 0.14, 0.6); this.tone('sine', 65, 42, 0.2, 0.14, 0.45); }

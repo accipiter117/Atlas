@@ -1,5 +1,14 @@
 # Changelog
 
+## Frontier Strike: sound you can steer by, ladders down, landing and walking feel (Dec 2026)
+
+What you can try:
+- **Hear where the fight is**: gunshots, explosions, breaking cover and near misses come from the left or right of where you face, sound duller from behind and fade with distance.
+- **Footsteps**: you hear soldiers within about 28 m walking (and your own, softly). Sprinting is loud, crouching quiet, crawling silent, the Light step perk halves it. On decks, catwalks, bridges and ladders steps ring hollow.
+- **Your reload, jump and landing make sounds**, and a hard landing gives a small dip of the view.
+- **Climb down ladders**: walk off a roof where the ladder is and you go down it hand over hand instead of dropping.
+- **A gentle head bob** while walking and running (off if your system asks for reduced motion).
+
 ## Frontier Strike: muzzle flashes and gunfire light (Dec 2026)
 
 What you can try:

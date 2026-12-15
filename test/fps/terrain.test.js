@@ -245,3 +245,15 @@ test('a bot sent to a roof crosses the map and climbs the ladder to get there', 
   assert.ok(top >= 3.1, `reached the house roof (highest ${top.toFixed(2)})`);
   assert.ok(bot.x < 20 && bot.z < 26, 'on the house, on the far side of the map');
 });
+
+test('climbing down: step off the roof onto the ladder and you go down it without falling', () => {
+  const { state, map, me } = solo('ridge');
+  const lad = map.ladders.find((l) => l.c === 4 && l.r === 10);
+  // On the roof, facing west towards the ladder edge, walking off it.
+  place(me, (lad.c + 1) * map.tile + 0.6, lad.top, lad.z, Math.PI / 2);
+  let lowestSpeed = 0, prev = me.y;
+  const ev = run(state, map, me, 180, () => { const v = prev - me.y; prev = me.y; lowestSpeed = Math.max(lowestSpeed, v); return { mz: 0.4 }; });
+  assert.ok(me.y < 0.05, `got down (y ${me.y.toFixed(2)})`);
+  assert.ok(lowestSpeed < 0.06, `went down at ladder pace, not falling (${lowestSpeed.toFixed(3)} m a tick)`);
+  assert.ok(!ev.some((e) => e.type === 'land' && e.drop > 1), 'no fall');
+});
