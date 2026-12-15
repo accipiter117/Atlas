@@ -1,5 +1,10 @@
 # Changelog
 
+## Frontier Strike: ditches and ravines show from above (Dec 2026)
+
+What you can try:
+- **Ditches look like ditches from above.** On Broken Ridge, Outpost, Refinery and Colony, a flat sheet of ground was drawn over every dip, so a ravine or trench looked like flat ground until you dropped into it. The ground beyond the map's edge now stops at the edge, so every dip shows its real slopes from above.
+
 ## Frontier Strike: peeking through upstairs windows (Dec 2026)
 
 - Fixed: crouching at an upstairs window (the colony operations block, the ridge tower) now counts as cover, and aiming rises over the sill, just as at a ground-floor window. Bots use upstairs windows as cover too.

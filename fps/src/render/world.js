@@ -369,11 +369,19 @@ export function buildWorld(scene, map, colours, theme) {
   buildMountains(root, theme, cx, cz);
 
   // Ground.
+  // The plain round the battlefield has a hole the size of the map, so it never lies over a ditch or
+  // ravine inside it (from above it hid them as flat ground; from below it could not be seen at all).
   const plainTex = texture('ground', { base: theme.ground, speck: theme.groundSpeck, plain: true }, 256);
-  plainTex.repeat.set(70, 70);
-  const plain = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), new THREE.MeshLambertMaterial({ map: plainTex }));
+  plainTex.repeat.set(0.1, 0.1);
+  const outer = new THREE.Shape();
+  outer.moveTo(cx - 350, -(cz - 350)); outer.lineTo(cx + 350, -(cz - 350)); outer.lineTo(cx + 350, -(cz + 350)); outer.lineTo(cx - 350, -(cz + 350)); outer.closePath();
+  const hole = new THREE.Path();
+  const inset = 0.02;
+  hole.moveTo(inset, -inset); hole.lineTo(inset, -(map.depth - inset)); hole.lineTo(map.width - inset, -(map.depth - inset)); hole.lineTo(map.width - inset, -inset); hole.closePath();
+  outer.holes.push(hole);
+  const plain = new THREE.Mesh(new THREE.ShapeGeometry(outer), new THREE.MeshLambertMaterial({ map: plainTex }));
   plain.rotation.x = -Math.PI / 2;
-  plain.position.set(cx, -0.03, cz);
+  plain.position.y = -0.03;
   plain.receiveShadow = true;
   root.add(plain);
   const floor = new THREE.Mesh(groundGeometry(map), new THREE.MeshLambertMaterial({ map: floorTexture(map, colours, theme) }));
