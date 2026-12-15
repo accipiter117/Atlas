@@ -337,7 +337,7 @@ function findCover(bots, s, enemy, away) {
           const top = columnTop(map, qx, qz) - floor;
           if (top >= pk.minCover && top <= pk.maxCover) h = Math.max(h, top);
           const wl = wallBetween(map, px, pz, qx, qz);
-          const sill = wl ? wallCover(wl.type, wl.base, floor) : null;
+          const sill = wl ? wallCover(wl.type, wl.base, floor, wl.u) : null;
           if (sill !== null && sill >= pk.minCover && sill <= pk.maxCover) h = Math.max(h, sill);
         }
         if (h < 0.6) continue;

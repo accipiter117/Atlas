@@ -230,7 +230,8 @@ function drawWalls(B, map, m) {
   const one = (typeIdx, base, x, z, alongX) => {
     const ty = map.wallTypes[typeIdx];
     if (!ty) return;
-    const put = (mt, y0, y1, thick, len = t) => B.put(mt, G.box, x, base + (y0 + y1) / 2, z, 0, alongX ? len : thick, y1 - y0, alongX ? thick : len);
+    let off = 0;
+    const put = (mt, y0, y1, thick, len = t) => B.put(mt, G.box, x + (alongX ? off : 0), base + (y0 + y1) / 2, z + (alongX ? 0 : off), 0, alongX ? len : thick, y1 - y0, alongX ? thick : len);
     if (ty.id === 'rail') {
       for (const y of [0.5, 0.98]) put(m.darkMetal, y - 0.03, y + 0.03, 0.06);
       for (const u of [-0.95, 0, 0.95]) B.put(m.darkMetal, G.box, x + (alongX ? u : 0), base + 0.5, z + (alongX ? 0 : u), 0, 0.06, 1, 0.06);
@@ -238,18 +239,31 @@ function drawWalls(B, map, m) {
     }
     const mt = ty.id.includes('ence') ? fenceMat : ty.id === 'plank' || ty.id === 'breach' ? boards : wallMat;
     const thick = mt === fenceMat ? 0.08 : map.terrain.wallThick;
-    let y = 0;
-    const opens = [...ty.open].sort((p, q) => p[0] - q[0]);
-    for (const [a, b] of opens) {
-      if (a > y) put(mt, y, a, thick);
-      // Frames round doors and windows.
-      if (mt === wallMat) {
-        if (a > 0) put(m.trimMat, a - 0.05, a + 0.02, thick + 0.08);
-        put(m.trimMat, b - 0.02, b + 0.06, thick + 0.06);
+    // Openings with a width (a door or window narrower than the edge) leave solid wall either
+    // side: the edge is drawn in strips, each with only the openings that cover it.
+    const cuts = [-t / 2, t / 2];
+    for (const o of ty.open) if (o.length > 2) cuts.push(-o[2] / 2, o[2] / 2);
+    cuts.sort((p, q) => p - q);
+    for (let i = 0; i < cuts.length - 1; i++) {
+      const u0 = cuts[i], u1 = cuts[i + 1], len = u1 - u0;
+      if (len < 0.01) continue;
+      off = (u0 + u1) / 2;
+      let y = 0;
+      const opens = ty.open.filter((o) => o.length < 3 || (u0 >= -o[2] / 2 - 1e-6 && u1 <= o[2] / 2 + 1e-6)).sort((p, q) => p[0] - q[0]);
+      for (const [a, b] of opens) {
+        if (a > y) put(mt, y, a, thick, len);
+        // Lit maps: most house windows glow warm from the rooms behind them.
+        if (m.lit && ty.id.startsWith('house') && a > 0.5 && len < t - 0.1 && hash(Math.round(x * 3), Math.round(z * 3), Math.round(a)) < 0.7) put(windowLight(), a + 0.05, b - 0.05, 0.02, len - 0.1);
+        // Frames round doors and windows.
+        if (mt === wallMat) {
+          if (a > 0) put(m.trimMat, a - 0.05, a + 0.02, thick + 0.08, len);
+          put(m.trimMat, b - 0.02, b + 0.06, thick + 0.06, len);
+        }
+        y = Math.max(y, b);
       }
-      y = Math.max(y, b);
+      if (y < ty.h) put(mt, y, ty.h, thick, len);
     }
-    if (y < ty.h) put(mt, y, ty.h, thick);
+    off = 0;
     if (mt === wallMat) {
       // Corner posts so walls meet cleanly, and a coping along the top.
       for (const e of [-t / 2, t / 2]) B.put(m.concreteMat, G.box, x + (alongX ? e : 0), base + ty.h / 2, z + (alongX ? 0 : e), 0, 0.26, ty.h, 0.26);
@@ -789,8 +803,8 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   }
 
   B.lift = 0;
-  // Street lamps on lit maps.
-  if (lit) {
+  // Street lamps on lit maps (a map that places its own lamps in its decor list draws those instead).
+  if (lit && !map.decor?.some((d) => d.kind === 'lamp')) {
     const glowTex = glowTexture();
     for (let r = 1; r < map.h - 1; r++) {
       for (let c = 0; c < map.w; c++) {
@@ -831,7 +845,7 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   }
   scatterClutter(B, map, theme, rockMats, at);
   if (map.fence) drawFence(B, map, theme, darkMetal);
-  if (map.decor?.length) drawDecor(B, map, { concreteMat, darkMetal, metalMat, hazardMat }, root, lights);
+  if (map.decor?.length) drawDecor(B, map, { concreteMat, darkMetal, metalMat, hazardMat, lit }, root, lights);
 
   // Decks (floors, roofs, bridges, stairs) and ladders never change.
   drawDecks(B, map, { concreteMat, roofMat, metalMat, darkMetal, trimMat });
@@ -936,6 +950,55 @@ function drawDecor(B, map, m, root, lights) {
       bulb.position.set(d.x, B.lift + 4.4, d.z); bulb.scale.setScalar(0.09);
       root.add(bulb);
       lights.push(bulb);
+    } else if (d.kind === 'lamp') {
+      // A street lamp: a post with an arm over the road, glowing when the map is lit (dusk, night, storms).
+      B.lift = groundAt(map, d.x, d.z);
+      const fx = -Math.sin(d.ry), fz = -Math.cos(d.ry);
+      B.put(m.darkMetal, G.cyl, d.x, 2.6, d.z, 0, 0.07, 5.2, 0.07);
+      B.put(m.darkMetal, G.box, d.x + fx * 0.5, 5.2, d.z + fz * 0.5, d.ry, 0.12, 0.1, 1.0);
+      B.put(m.lit ? glow('#ffe2a0') : lambert('lampOff', { color: '#c9c3b2' }), G.box, d.x + fx * 0.9, 5.12, d.z + fz * 0.9, d.ry, 0.3, 0.06, 0.2);
+      if (m.lit) {
+        glowSprite(root, d.x + fx * 0.9, B.lift + 5.0, d.z + fz * 0.9, '#ffc36a', 3.2);
+        // A pool of light on the ground under it.
+        B.put(pool(), G.plane, d.x + fx * 0.9, 0.06, d.z + fz * 0.9, 0, 10, 10, 1, -Math.PI / 2);
+      }
+    } else if (d.kind === 'roomLight') {
+      // Lights on inside buildings at night, seen through the doors and windows.
+      if (m.lit) glowSprite(root, d.x, d.y, d.z, '#ffcf87', 6, 0.7);
+    } else if (d.kind === 'roofUnit') {
+      // A rooftop box (air handling) with a fan: out of reach, so never cover.
+      B.lift = d.y;
+      B.put(m.metalMat, G.box, d.x, 0.45, d.z, d.ry, 1.4, 0.9, 1.0);
+      B.put(m.darkMetal, G.cyl, d.x, 0.92, d.z, 0, 0.35, 0.05, 0.35);
+    } else if (d.kind === 'aerial') {
+      B.lift = d.y;
+      B.put(m.darkMetal, G.cyl6, d.x, 1.5, d.z, 0, 0.04, 3, 0.04);
+      for (const y of [2.2, 2.7]) B.put(m.darkMetal, G.box, d.x, y, d.z, 0.6, 1.0, 0.03, 0.03);
+    } else if (d.kind === 'flood') {
+      // A floodlight tower: a lattice mast with a lamp head aimed into the yard.
+      B.lift = groundAt(map, d.x, d.z);
+      for (const [a, b] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) B.bar(m.darkMetal, V(d.x + a * 0.5, B.lift, d.z + b * 0.5), V(d.x + a * 0.2, B.lift + 9, d.z + b * 0.2), 0.05, G.cyl6);
+      B.put(m.darkMetal, G.box, d.x, 9.1, d.z, d.ry, 1.8, 0.15, 0.6);
+      const fx = -Math.sin(d.ry), fz = -Math.cos(d.ry);
+      B.put(m.lit ? glow('#fff4d6') : lambert('floodOff', { color: '#d9d6cf' }), G.box, d.x + fx * 0.35, 9.5, d.z + fz * 0.35, d.ry, 1.6, 0.6, 0.12);
+      if (m.lit) {
+        glowSprite(root, d.x + fx * 0.6, B.lift + 9.5, d.z + fz * 0.6, '#fff0c8', 8, 0.9);
+        B.put(pool('#fff0c8', 0.35), G.plane, d.x + fx * 12, 0.07, d.z + fz * 12, 0, 26, 26, 1, -Math.PI / 2);
+      }
+    } else if (d.kind === 'pole') {
+      // Power poles along the open roads, wired to the next pole on the same line.
+      B.lift = groundAt(map, d.x, d.z);
+      B.put(lambert('pole', { color: '#5b4a39' }), G.cyl6, d.x, 3.5, d.z, 0, 0.12, 7, 0.12);
+      B.put(lambert('pole', { color: '#5b4a39' }), G.box, d.x, 6.6, d.z, d.ry, 1.8, 0.12, 0.12);
+      const next = map.decor[map.decor.indexOf(d) + 1];
+      if (next?.kind === 'pole' && next.line === d.line) {
+        B.lift = 0;
+        const ny = groundAt(map, next.x, next.z), y = groundAt(map, d.x, d.z);
+        for (const s of [-0.8, 0.8]) {
+          const ox = Math.cos(d.ry) * s, oz = -Math.sin(d.ry) * s, nox = Math.cos(next.ry) * s, noz = -Math.sin(next.ry) * s;
+          B.bar(m.darkMetal, V(d.x + ox, y + 6.7, d.z + oz), V(next.x + nox, ny + 6.7, next.z + noz), 0.02, G.cyl6);
+        }
+      }
     } else if (d.kind === 'dam') {
       // The dam: a concrete wall from the reservoir bed up to the crest, with buttresses and
       // spillway gates on its downstream (south) face.
@@ -947,6 +1010,35 @@ function drawDecor(B, map, m, root, lights) {
     }
   }
   B.lift = 0;
+}
+
+/** The warm glow in a lit window (see-through: additive and faint, so it never hides anyone). */
+function windowLight() {
+  return mat('windowLight', () => {
+    const m = new THREE.MeshBasicMaterial({ color: '#ffb25a', transparent: true, opacity: 0.28, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    m.userData.noShadow = true;
+    return m;
+  });
+}
+
+/** A soft round pool of light laid on the ground (additive, no shadow). */
+function pool(colour = '#ffc36a', opacity = 0.45) {
+  return mat(`pool:${colour}:${opacity}`, () => {
+    glowTexCache ??= glowTexture();
+    const m = new THREE.MeshBasicMaterial({ map: glowTexCache, color: colour, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    m.userData.noShadow = true;
+    m.polygonOffset = true; m.polygonOffsetFactor = -2;
+    return m;
+  });
+}
+
+/** A soft glow (a sprite, not a real light) for lamps and lit rooms. */
+let glowTexCache = null;
+function glowSprite(root, x, y, z, colour, size, opacity = 0.8) {
+  glowTexCache ??= glowTexture();
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexCache, color: colour, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity }));
+  s.position.set(x, y, z); s.scale.set(size, size, 1);
+  root.add(s);
 }
 
 /** The battle area's fence (large maps): posts every 8 m with two wires, on the ground's height. */

@@ -332,6 +332,12 @@ def main():
             if not house(bx + 2, bz + 2, wt, dt, 2 if two else 1):
                 put_clear(bx + 2, bz + 2, 2, 2, rng.choice('H#'))
     put(470, 206, 2, 2, 'T')
+    # Cover in the streets: crates, barriers and sandbags by the buildings.
+    for _ in range(70):
+        lx, lz = rng.uniform(tx0, tx0 + tw), rng.uniform(tz0, tz0 + td)
+        if abs(lz - 255) < 8:
+            continue
+        put_clear(lx, lz, 1, 1, rng.choice('cc=b'))
     # Key buildings by the points: a station by the rail yard, the depot office by the ford, the
     # uplink control block, the quarry office, and each base's command block.
     for lx, lz, wt, dt, st in [(300, 430, 4, 3, 2), (488, 380, 3, 3, 2), (600, 160, 4, 3, 2), (205, 170, 3, 3, 2), (20, 280, 4, 3, 2), (746, 200, 4, 3, 2)]:
@@ -427,8 +433,9 @@ def main():
 
     # Walls, floors and roofs of the buildings. Every side has a door in the middle and windows
     # or plain wall in turn elsewhere; two storeys have windows upstairs all round.
-    one = {"W": "wall", "D": "door", "O": "window"}
-    two_ = {"W": "window2", "D": "doorwin2", "O": "winwin2"}
+    # House types: a door and windows of normal size in the middle of each 4 m edge.
+    one = {"W": "wall", "D": "houseDoor", "O": "houseWindow"}
+    two_ = {"W": "houseWindow2", "D": "houseDoor2", "O": "houseWinWin2"}
     for hs in houses:
         c0, r0, wt, dt, st, lv = hs["c0"], hs["r0"], hs["w"], hs["d"], hs["storeys"], hs["level"]
         types = one if st == 1 else two_
@@ -498,6 +505,64 @@ def main():
                 decor.append({"kind": "mineSign", "x": round(x - nx * 6, 1), "z": round(z - nz * 6, 1), "ry": round(ry + math.pi, 3)})
             if i % 2 == 1 and dry(x + nx * 4, z + nz * 4):
                 decor.append({"kind": "pylon", "x": round(x + nx * 4, 1), "z": round(z + nz * 4, 1), "ry": round(ry, 3)})
+    # Lit places: street lamps along the roads in the town, the bases, the rail yard and depot,
+    # on the bridges' approaches and along the dam; a light in every building's rooms; boxes and
+    # aerials on the roofs; floodlight towers in the bases; power poles along the open roads.
+    lit_rects = [next(p["rect"] for p in L["places"] if p["id"] == pid) for pid in ("town", "railyard", "dam", "refinery", "uplink", "quarry")]
+    lit_rects += [r_ for r_ in hq_rects.values()]
+    lit_rects += [[hx - 40, hz - 30, 80, 60] for hx, hz in (bt_hq["attackers"], bt_hq["defenders"])]
+
+    def in_lit(lx, lz):
+        return any(x0 <= lx <= x0 + rw and z0 <= lz <= z0 + rd_ for x0, z0, rw, rd_ in lit_rects)
+    lamps = []
+    for r in range(1, h - 1):
+        for c in range(1, w - 1):
+            if grid[r, c] not in '.P':
+                continue
+            nb = [(dc, dr) for dc, dr in ((1, 0), (-1, 0), (0, 1), (0, -1)) if grid[r + dr, c + dc] == ',']
+            if not nb:
+                continue
+            x, z = (c + 0.5) * TILE, (r + 0.5) * TILE
+            if not in_lit(x - band, z - band) or any(math.hypot(x - a, z - b) < 18 for a, b in lamps):
+                continue
+            dc, dr = nb[0]
+            lamps.append((x, z))
+            decor.append({"kind": "lamp", "x": round(x + dc * 1.2, 1), "z": round(z + dr * 1.2, 1), "ry": round(math.atan2(-dc, -dr), 3)})
+    for hs in houses:
+        cx_, cz_ = (hs["c0"] + hs["w"] / 2) * TILE, (hs["r0"] + hs["d"] / 2) * TILE
+        for k in range(hs["storeys"]):
+            decor.append({"kind": "roomLight", "x": round(cx_, 1), "z": round(cz_, 1), "y": round(hs["level"] + 1.9 + 3.2 * k, 2)})
+        roof = hs["level"] + 3.2 * hs["storeys"]
+        for k in range(rng.randint(1, 2)):
+            decor.append({"kind": "roofUnit", "x": round(cx_ + rng.uniform(-1.2, 1.2) * (hs["w"] - 1), 1), "z": round(cz_ + rng.uniform(-1.2, 1.2) * (hs["d"] - 1), 1), "y": round(roof, 2), "ry": round(rng.choice((0, math.pi / 2)), 3)})
+        if hs["storeys"] == 2 and rng.random() < 0.5:
+            decor.append({"kind": "aerial", "x": round(cx_ - (hs["w"] - 1) * TILE / 2 + 1, 1), "z": round(cz_ - (hs["d"] - 1) * TILE / 2 + 1, 1), "y": round(roof, 2)})
+    for (x0, z0, rw, rd_) in list(hq_rects.values()):
+        for fx, fz in ((x0 + 14, z0 + 14), (x0 + rw - 14, z0 + rd_ - 14)):
+            decor.append({"kind": "flood", "x": fx + band, "z": fz + band, "ry": round(math.atan2(-(x0 + rw / 2 - fx), -(z0 + rd_ / 2 - fz)), 3)})
+    for hx, hz in (bt_hq["attackers"], bt_hq["defenders"]):
+        for fz in (hz - 26, hz + 26):
+            decor.append({"kind": "flood", "x": hx + band, "z": fz + band, "ry": round(0 if fz > hz else math.pi, 3)})
+    line = 0
+    for road in L["roads"]:
+        if road["name"] not in ("Main road", "North road", "South track"):
+            continue
+        line += 1
+        path = road["path"]
+        run = 0.0
+        for (ax, az), (bx, bz) in zip(path, path[1:]):
+            seg = math.hypot(bx - ax, bz - az)
+            ux, uz = (bx - ax) / seg, (bz - az) / seg
+            d = (32 - run % 32) % 32
+            while d < seg:
+                x, z = ax + ux * d - uz * (road["width"] / 2 + 4), az + uz * d + ux * (road["width"] / 2 + 4)
+                c_, r_ = int((x + band) // TILE), int((z + band) // TILE)
+                if 0 <= c_ < w and 0 <= r_ < h and grid[r_, c_] == '.' and not in_lit(x, z):
+                    decor.append({"kind": "pole", "x": round(x + band, 1), "z": round(z + band, 1), "ry": round(math.atan2(-ux, -uz), 3), "line": line})
+                else:
+                    line += 1  # a break in the line: no wire across it
+                d += 32
+            run += seg
     decor.append({"kind": "dam", "x0": dx0 + band + 18, "z0": dz0 + band, "x1": dx0 + dw + band - 18, "z1": dz0 + dd + band, "top": DAM_TOP, "base": -4})
 
     def world(lx, lz):
@@ -561,7 +626,7 @@ def main():
         fh.write('  "nameKey": "map.halvard",\n  "tile": 4,\n  "large": true,\n  "maxTeamSize": 32,\n')
         fh.write('  "modes": ["conquest", "breakthrough"],\n')
         fh.write(f'  "theme": {json.dumps(THEME)},\n')
-        fh.write(f'  "water": {{"level": {WATER_LEVEL}, "clear": 3.5}},\n')
+        fh.write(f'  "water": {{"level": {WATER_LEVEL}, "clear": 6}},\n')
         fh.write(f'  "fence": {json.dumps([band, band, band + PW, band + PD])},\n')
         fh.write('  "grid": [\n' + ',\n'.join('    ' + json.dumps(r) for r in rows) + '\n  ],\n')
         fh.write('  "ground": [\n' + ',\n'.join('    ' + json.dumps([float(v) if v % 1 else int(v) for v in row], separators=(',', ':')) for row in ground.tolist()) + '\n  ],\n')

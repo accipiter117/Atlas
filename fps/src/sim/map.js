@@ -42,8 +42,8 @@ export function buildMap(data, terrain, modeId = null, teamSize = null) {
     bounds: lay?.bounds ?? null, fence: data.fence ?? null,
     // Things drawn only (signs, sensor pylons, the dam's faces): no part in the rules.
     decor: data.decor ?? [],
-    // Deep water: walked into only from well above its bed (a bridge); landing in it drowns you.
-    water: new Uint8Array(n), waterLevel: data.water?.level ?? 0, waterClear: data.water?.clear ?? 3.5,
+    // Deep water: walked onto only on a bridge deck; landing in it drowns you.
+    water: new Uint8Array(n), waterLevel: data.water?.level ?? 0, waterClear: data.water?.clear ?? 6,
     grid: data.grid, version: 0,
     // Tiles whose cover was built or broken, in order, so bots can update routes just there.
     changed: [],
@@ -205,24 +205,37 @@ export function floorUnder(map, x, z, rad, below) {
  * in front of them reaches before the next window opens, so a window sill counts on any floor of
  * a building. A wall with no opening above the feet counts by its top. Null if nothing useful.
  */
-export function wallCover(type, base, feet) {
+export function wallCover(type, base, feet, u = 0) {
   const rel = feet - base;
-  const above = type.open.filter(([a]) => a > rel + 0.3).sort((p, q) => p[0] - q[0]);
+  // Only the openings at this spot along the wall (a narrow window has solid wall either side).
+  const open = type.open.filter((o) => spans(o, u, u));
+  const above = open.filter(([a]) => a > rel + 0.3).sort((p, q) => p[0] - q[0]);
   if (above.length) {
     // The wall must be solid from the feet up to the sill (not an open doorway).
     const sill = above[0][0];
-    if (type.open.some(([a, b]) => a <= rel + 0.3 && b > rel + 0.3)) return null;
+    if (open.some(([a, b]) => a <= rel + 0.3 && b > rel + 0.3)) return null;
     return sill - rel;
   }
-  if (type.open.some(([a, b]) => a <= rel + 0.3 && b > rel + 0.3)) return null;
+  if (open.some(([a, b]) => a <= rel + 0.3 && b > rel + 0.3)) return null;
   return type.h - rel;
 }
 
-/** Does a wall type have solid parts anywhere between y0 and y1 above its base? */
-export function wallSolid(type, y0, y1) {
+/**
+ * Does an opening ([bottom, top] or [bottom, top, width]) cover the stretch u0 to u1 along the
+ * wall, measured from the middle of the edge? Without a width it spans the whole edge.
+ */
+function spans(o, u0, u1) {
+  return o.length < 3 || (u0 >= -o[2] / 2 && u1 <= o[2] / 2);
+}
+
+/**
+ * Does a wall type have solid parts anywhere between y0 and y1 above its base, over the stretch
+ * u0 to u1 along the wall (from the edge's middle; the whole edge when not given)?
+ */
+export function wallSolid(type, y0, y1, u0 = 0, u1 = 0) {
   if (!type || y1 <= 0 || y0 >= type.h) return false;
   const lo = Math.max(0, y0), hi = Math.min(type.h, y1);
-  for (const [a, b] of type.open) if (lo >= a && hi <= b) return false;
+  for (const o of type.open) if (lo >= o[0] && hi <= o[1] && spans(o, u0, u1)) return false;
   return true;
 }
 
@@ -253,7 +266,9 @@ export function blocked(map, x, z, rad, feet, stature, stepUp) {
       const nx = Math.max(c * t, Math.min(x, (c + 1) * t));
       const nz = Math.max(r * t, Math.min(z, (r + 1) * t));
       if ((x - nx) ** 2 + (z - nz) ** 2 >= rad * rad) continue;
-      if (map.water[k] && lo < map.base[k] + map.waterClear) return true;
+      // Deep water: only crossed on a bridge deck over it; otherwise closed to anyone less than
+      // waterClear metres above the water (so you cannot step or jump in from a bank or a quay).
+      if (map.water[k] && !(map.deckN[k] && feet >= deckTop(map, k, 0, nx, nz) - 0.3) && feet < map.waterLevel + map.waterClear) return true;
       if (map.heights[k] > 0 && map.base[k] + map.heights[k] > lo) return true;
       for (let i = 0; i < map.deckN[k]; i++) {
         const top = deckTop(map, k, i, nx, nz);
@@ -271,8 +286,8 @@ export function blocked(map, x, z, rad, feet, stature, stepUp) {
       if (!wi) continue;
       const dz = Math.max(r * t - z, 0, z - (r + 1) * t);
       if ((c * t - x) ** 2 + dz * dz >= reach * reach) continue;
-      const b = wallBaseW(map, c, r);
-      if (wallSolid(map.wallTypes[wi], lo - b, hi - b)) return true;
+      const b = wallBaseW(map, c, r), mid = (r + 0.5) * t;
+      if (wallSolid(map.wallTypes[wi], lo - b, hi - b, Math.max(-t / 2, z - rad - mid), Math.min(t / 2, z + rad - mid))) return true;
     }
   }
   for (let r = Math.ceil((z - reach) / t); r <= Math.floor((z + reach) / t); r++) {
@@ -282,8 +297,8 @@ export function blocked(map, x, z, rad, feet, stature, stepUp) {
       if (!wi) continue;
       const dx = Math.max(c * t - x, 0, x - (c + 1) * t);
       if ((r * t - z) ** 2 + dx * dx >= reach * reach) continue;
-      const b = wallBaseN(map, c, r);
-      if (wallSolid(map.wallTypes[wi], lo - b, hi - b)) return true;
+      const b = wallBaseN(map, c, r), mid = (c + 0.5) * t;
+      if (wallSolid(map.wallTypes[wi], lo - b, hi - b, Math.max(-t / 2, x - rad - mid), Math.min(t / 2, x + rad - mid))) return true;
     }
   }
   return false;
@@ -304,14 +319,14 @@ export function wallBetween(map, ax, az, bx, bz) {
     const z = az + (bz - az) * (x - ax) / (bx - ax);
     const r = Math.floor(z / t);
     const wi = r >= 0 && r < map.h ? map.wallW[r * (map.w + 1) + c] : 0;
-    if (wi) return { type: map.wallTypes[wi], base: wallBaseW(map, c, r) };
+    if (wi) return { type: map.wallTypes[wi], base: wallBaseW(map, c, r), u: z - (r + 0.5) * t };
   }
   if (ra !== rb) {
     const r = Math.max(ra, rb), z = r * t;
     const x = ax + (bx - ax) * (z - az) / (bz - az);
     const c = Math.floor(x / t);
     const wi = c >= 0 && c < map.w ? map.wallN[r * map.w + c] : 0;
-    if (wi) return { type: map.wallTypes[wi], base: wallBaseN(map, c, r) };
+    if (wi) return { type: map.wallTypes[wi], base: wallBaseN(map, c, r), u: x - (c + 0.5) * t };
   }
   return null;
 }
@@ -402,9 +417,9 @@ export function raycast(map, ox, oy, oz, dx, dy, dz, maxDist, out = null) {
       const idx = r * W + ec;
       const wi = ec >= 0 && ec <= w ? map.wallW[idx] : 0;
       if (wi) {
-        const y = oy + dy * tMaxC;
+        const y = oy + dy * tMaxC, u = oz + dz * tMaxC - (r + 0.5) * t;
         const b = wallBaseW(map, ec, r);
-        if (wallSolid(map.wallTypes[wi], y - b - 1e-4, y - b + 1e-4)) return hit(tMaxC, 'wall', -stepC, 0, 0, { edge: idx, vertical: true });
+        if (wallSolid(map.wallTypes[wi], y - b - 1e-4, y - b + 1e-4, u, u)) return hit(tMaxC, 'wall', -stepC, 0, 0, { edge: idx, vertical: true });
       }
       c += stepC; tEnter = tMaxC; tMaxC += tDeltaC; axis = 0;
     } else {
@@ -412,9 +427,9 @@ export function raycast(map, ox, oy, oz, dx, dy, dz, maxDist, out = null) {
       const idx = er * w + c;
       const wi = er >= 0 && er <= map.h ? map.wallN[idx] : 0;
       if (wi) {
-        const y = oy + dy * tMaxR;
+        const y = oy + dy * tMaxR, u = ox + dx * tMaxR - (c + 0.5) * t;
         const b = wallBaseN(map, c, er);
-        if (wallSolid(map.wallTypes[wi], y - b - 1e-4, y - b + 1e-4)) return hit(tMaxR, 'wall', 0, 0, -stepR, { edge: idx, vertical: false });
+        if (wallSolid(map.wallTypes[wi], y - b - 1e-4, y - b + 1e-4, u, u)) return hit(tMaxR, 'wall', 0, 0, -stepR, { edge: idx, vertical: false });
       }
       r += stepR; tEnter = tMaxR; tMaxR += tDeltaR; axis = 1;
     }

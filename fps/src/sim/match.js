@@ -364,7 +364,7 @@ function coverAhead(rules, map, s) {
     if (h >= pk.minCover && h <= pk.maxCover) best = Math.max(best, h);
     // A window sill or a railing counts too: the solid part below its first gap.
     const wall = wallBetween(map, s.x, s.z, x, z);
-    const top = wall ? wallCover(wall.type, wall.base, s.y) : null;
+    const top = wall ? wallCover(wall.type, wall.base, s.y, wall.u) : null;
     if (top !== null && top >= pk.minCover && top <= pk.maxCover) best = Math.max(best, top);
   }
   return best;

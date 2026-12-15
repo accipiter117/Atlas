@@ -77,6 +77,13 @@ Nothing here is live. Each part has tests and passes `npm run check`.
 - **Perimeter:** keep-out signs every 60 m inside the fence, minefield signs outside it, sensor pylons with blinking lights, and gateways in the fence where roads pass through. All drawn only (`decor` in the map data, no effect on the rules).
 - One run of 2 games at 32 a side (seed 4): Coalition won Conquest in 9 minutes; the defenders held Breakthrough in the last sector at 28 minutes with the attackers down to 57 lives. No errors, none out of bounds or drowned.
 
+### Halvard Valley, town detail and dressing (15 Dec 2026, Matthew: "do 2 and 3", balancing left for later)
+- **Normal-sized doors and windows on 4 m tiles.** A wall opening may now have a width (`open: [bottom, top, width]`, centred on the edge; without one it spans the edge as before, so the small maps are unchanged). The rules check where along the wall you are: you fit through a 1.4 m door only in its middle, shots and sight pass only through the 1.8 m window, the wall either side is solid, and a sill counts as cover only in front of the window. Bots' routes need a body's width (0.8 m) of opening. New wall types `houseDoor`, `houseWindow`, `houseDoor2`, `houseWinWin2`, `houseWindow2`; the town's buildings use them. Drawn in strips so the solid wall shows either side.
+- **Props:** street lamps along the roads in the town, bases, rail yard, refinery, uplink, quarry and on the dam; boxes and aerials on the roofs (out of reach, so never cover); power poles with wires along the open roads; floodlight towers in the bases and Breakthrough's landing zones; crates, barriers and sandbags in the town's streets (real cover, as tiles).
+- **Night lighting** (dusk, night, rain and sandstorm): lamps glow with pools of light on the ground, floodlights light the yards, most house windows glow warm (faint and see-through), and rooms are lit inside.
+- **Fixed:** a bot walked off the reservoir shore and drowned; deep water was closed only to feet within 3.5 m of its bed. It is now closed to anyone less than 6 m above the water unless they are on a bridge deck over it.
+- One run of 2 games at 32 a side (seed 5): Coalition won Conquest in 10 minutes (the drowning found here); Breakthrough reached sector 3 in the 15 minutes run, attackers with 191 lives.
+
 ### Step 4: vehicles (design)
 A sketch of the data, for when this starts:
 

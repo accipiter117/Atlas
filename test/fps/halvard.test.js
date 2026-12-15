@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRules } from './helpers.js';
 import { createMatch, step, allowedArea, spawnOptions } from '../../fps/src/sim/match.js';
-import { buildMap, blocked, circleBlocked, inDeepWater, damageTile, damageWall } from '../../fps/src/sim/map.js';
+import { buildMap, blocked, circleBlocked, inDeepWater, damageTile, damageWall, wallSolid, wallCover, raycast } from '../../fps/src/sim/map.js';
 import { buildNav, patchNav, fieldTo, goalNode, nodeAt } from '../../fps/src/ai/nav.js';
 import { createBots, botCommands } from '../../fps/src/ai/bots.js';
 
@@ -87,6 +87,8 @@ test('deep water stops you walking in, bridges carry you over it, and falling in
   assert.ok(wet >= 0, 'the river has open water');
   const x = (wet % map.w + 0.5) * map.tile, z = (Math.floor(wet / map.w) + 0.5) * map.tile;
   assert.ok(blocked(map, x, z, 0.35, map.base[wet], 1.8, tm.stepUp), 'you cannot wade in');
+  // Nor step off a high bank or quay into it (a bot once walked off the dam's shore).
+  for (const feet of [1, 3, map.waterLevel + map.waterClear - 0.1]) assert.ok(blocked(map, x, z, 0.35, feet, 1.8, tm.stepUp), `closed with feet at ${feet}`);
   assert.ok(inDeepWater(map, x, z, map.base[wet]));
   // Point D sits on the main road bridge over the river.
   const d = map.points.find((p) => p.id === 'D');
@@ -220,4 +222,42 @@ test('bots fight a Halvard Breakthrough: no NaN, nobody inside walls or water, r
   }
   const again = run().state;
   assert.equal(JSON.stringify(again.soldiers.map((s) => [s.x, s.z, s.hp])), JSON.stringify(state.soldiers.map((s) => [s.x, s.z, s.hp])));
+});
+
+test('narrow doors and windows: a door you fit through only in its middle, windows with wall either side', () => {
+  const ty = rules.terrain.walls;
+  // A 1.4 m door: a soldier (0.35 m round) fits in its middle, not at the edge's end.
+  assert.ok(!wallSolid(ty.houseDoor, 0.45, 1.8, -0.35, 0.35));
+  assert.ok(wallSolid(ty.houseDoor, 0.45, 1.8, 1.0, 1.7));
+  // A 1.8 m window: sight through its middle at chest height, solid beside it and below the sill.
+  assert.ok(!wallSolid(ty.houseWindow, 1.5, 1.5, 0.5, 0.5));
+  assert.ok(wallSolid(ty.houseWindow, 1.5, 1.5, 1.2, 1.2));
+  assert.ok(wallSolid(ty.houseWindow, 0.5, 0.5, 0, 0));
+  // Crouched at a window: the sill is cover; beside it, the full wall (too tall to peek over).
+  assert.equal(wallCover(ty.houseWindow, 0, 0, 0), 1.0);
+  assert.equal(wallCover(ty.houseWindow, 0, 0, 1.5), 3.2);
+  // Old full-width walls are unchanged.
+  assert.ok(!wallSolid(ty.door, 0.45, 1.8, 0.9, 0.9));
+  // On Halvard: walking out of a building through its door works, through the wall beside it does not,
+  // and a shot through a window's middle goes out while one beside it hits the wall.
+  const map = buildMap(data, rules.terrain, 'conquest', 32);
+  const t = map.tile;
+  let found = null;
+  for (let r = 0; r <= map.h && !found; r++) for (let c = 0; c < map.w && !found; c++) {
+    const wi = map.wallN[r * map.w + c];
+    if (wi && map.wallTypes[wi].id === 'houseDoor') found = { c, r };
+  }
+  assert.ok(found, 'a house door on the map');
+  const x = (found.c + 0.5) * t, z = found.r * t, feet = map.base[found.r * map.w + found.c];
+  const stand = (px) => blocked(map, px, z, 0.35, feet, 1.8, rules.terrain.move.stepUp);
+  assert.ok(!stand(x), 'standing in the doorway');
+  assert.ok(stand(x + 1.3), 'standing in the wall beside it');
+  let win = null;
+  for (let r = 0; r <= map.h && !win; r++) for (let c = 0; c < map.w && !win; c++) {
+    const wi = map.wallN[r * map.w + c];
+    if (wi && map.wallTypes[wi].id === 'houseWindow') win = { c, r };
+  }
+  const wx = (win.c + 0.5) * t, wz = win.r * t, wy = map.base[Math.min(map.h - 1, win.r) * map.w + win.c] + 1.5;
+  assert.ok(raycast(map, wx, wy, wz - 1, 0, 0, 1, 2) >= 2 - 1e-6, 'through the window');
+  assert.ok(raycast(map, wx + 1.4, wy, wz - 1, 0, 0, 1, 2) < 1.5, 'into the wall beside it');
 });

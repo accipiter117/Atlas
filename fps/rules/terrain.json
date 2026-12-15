@@ -10,7 +10,7 @@
   "deckThick": 0.35,
   "wallThick": 0.2,
   "walls": {
-    "_note": "Edge walls on the line between two tiles. h is the height above the ground; open lists the gaps [from, to] above the ground (doors, windows). hp makes a wall breakable; it then becomes 'into' (or vanishes if none).",
+    "_note": "Edge walls on the line between two tiles. h is the height above the ground; open lists the gaps [from, to] above the ground (doors, windows), each the full length of the edge unless a third number gives its width in metres, centred on the edge (the house types, for Halvard's 4 m tiles: a 1.4 m door, 1.8 m windows, solid wall either side). hp makes a wall breakable; it then becomes 'into' (or vanishes if none).",
     "wall": { "h": 3.2, "open": [] },
     "door": { "h": 3.2, "open": [[0, 2.1]] },
     "window": { "h": 3.2, "open": [[1.0, 2.0]] },
@@ -22,6 +22,11 @@
     "fence": { "h": 2.0, "open": [], "hp": 220, "into": "brokenFence" },
     "brokenFence": { "h": 0.3, "open": [] },
     "plank": { "h": 3.2, "open": [], "hp": 300, "into": "breach" },
+    "houseDoor": {"h": 3.2, "open": [[0, 2.1, 1.4]]},
+    "houseWindow": {"h": 3.2, "open": [[1.0, 2.0, 1.8]]},
+    "houseDoor2": {"h": 6.4, "open": [[0, 2.1, 1.4], [4.2, 5.2, 1.8]]},
+    "houseWinWin2": {"h": 6.4, "open": [[1.0, 2.0, 1.8], [4.2, 5.2, 1.8]]},
+    "houseWindow2": {"h": 6.4, "open": [[4.2, 5.2, 1.8]]},
     "breach": { "h": 3.2, "open": [[0.7, 2.3]] }
   },
   "destructible": {

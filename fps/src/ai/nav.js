@@ -45,10 +45,11 @@ export function buildNav(map) {
   };
   for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) nodesOf(r, c);
   const out = Array.from({ length: n }, () => []);
-  const jumpUp = 1.4, dropDown = tm.fall.safe - 0.6;
+  const jumpUp = 1.4, dropDown = tm.fall.safe - 0.6, bodyHalf = 0.4;
   const wallBlocks = (ax, az, bx, bz, feet, tall) => {
     const wl = wallBetween(map, ax, az, bx, bz);
-    return !!wl && wallSolid(wl.type, feet + tm.stepUp - wl.base, feet + tall - wl.base);
+    // A body's width either side of where the route crosses the wall must fit the opening.
+    return !!wl && wallSolid(wl.type, feet + tm.stepUp - wl.base, feet + tall - wl.base, wl.u - bodyHalf, wl.u + bodyHalf);
   };
   const linksOf = (r, c) => {
     {
