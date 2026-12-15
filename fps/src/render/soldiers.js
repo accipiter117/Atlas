@@ -20,12 +20,16 @@ uniform sampler2D map;
 uniform vec4 rect;
 uniform float flash;
 uniform float shade;
+uniform float heat;
+uniform float warmth;
 varying vec2 vUv;
 #include <fog_pars_fragment>
 void main() {
   vec4 c = texture2D(map, vec2(mix(rect.x, rect.z, vUv.x), mix(rect.y, rect.w, vUv.y)));
   if (c.a < 0.5) discard;
   gl_FragColor = vec4(mix(c.rgb * shade, vec3(1.0, 0.95, 0.85), flash), 1.0);
+  // Seen through a thermal scope: a body glows white, cooling to grey after death.
+  if (heat > 0.5) gl_FragColor = vec4(vec3(mix(0.42, 1.0, warmth) * (0.86 + 0.14 * dot(c.rgb, vec3(0.3, 0.5, 0.2)))), 1.0);
   #include <fog_fragment>
 }`;
 
@@ -85,7 +89,7 @@ export class SoldierView {
     const sheet = this.sheets.get(s.unit);
     if (!sheet) return null;
     const mat = new THREE.ShaderMaterial({
-      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { map: { value: null }, rect: { value: new THREE.Vector4() }, flash: { value: 0 }, shade: { value: 1 } }]),
+      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { map: { value: null }, rect: { value: new THREE.Vector4() }, flash: { value: 0 }, shade: { value: 1 }, heat: { value: 0 }, warmth: { value: 1 } }]),
       vertexShader: VERT, fragmentShader: FRAG, fog: true, side: THREE.DoubleSide,
     });
     mat.uniforms.map.value = sheet.tex;
@@ -113,6 +117,13 @@ export class SoldierView {
     this.views.delete(id);
   }
 
+  /** Bodies as a thermal sight sees them (white hot), or back to normal; returns what to draw in the heat pass. */
+  thermal(on) {
+    const out = [];
+    for (const v of this.views.values()) { v.mat.uniforms.heat.value = on ? 1 : 0; out.push(v.group); }
+    return out;
+  }
+
   flash(id) { const v = this.views.get(id); if (v) v.flash = 1; }
 
   /** Draw every soldier for this frame. alpha blends between the last two ticks. */
@@ -125,6 +136,7 @@ export class SoldierView {
       if (!v) continue;
       const deadFor = s.alive ? 0 : state.timeMs - s.deathMs;
       const visible = s.alive || deadFor < 6000;
+      v.mat.uniforms.warmth.value = s.alive ? 1 : Math.max(0, 1 - deadFor / 6000);
       v.group.visible = v.shadow.visible = visible;
       v.marker.visible = visible && s.alive && me && s.team === me.team || (visible && s.alive && !!s.vip);
       // Wounded allies' dots pulse red and white (medics also get a revive marker on the HUD).

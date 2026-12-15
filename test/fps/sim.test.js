@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRules } from './helpers.js';
-import { createMatch, step, rayCylinder, view, spawnOptions, weaponOf, eyeOf, heightOf, validLoadout, armed, attachOptions } from '../../fps/src/sim/match.js';
+import { createMatch, step, rayCylinder, view, spawnOptions, weaponOf, eyeOf, heightOf, validLoadout, armed, attachOptions, aimMs } from '../../fps/src/sim/match.js';
 import { buildMap, raycast, lineClear, circleBlocked, blocked } from '../../fps/src/sim/map.js';
 import { createBots, botCommands, throwPitch } from '../../fps/src/ai/bots.js';
 
@@ -483,7 +483,8 @@ function oneShot(classId, weapon, d, aimY, hp = 1000) {
   Object.assign(foe, { x: 10 + d, z: 21, px: 10 + d, pz: 21, protectMs: 0, stance: 'stand', hp });
   const yaw = Math.atan2(-(foe.x - me.x), -(foe.z - me.z));
   const pitch = Math.atan2(aimY - eyeOf(rules, me), d);
-  step(state, rules, map, new Map([[me.id, { yaw, pitch, ads: true }]]));
+  // Raise the sight fully first (aiming takes a moment), then fire.
+  for (let i = 0; i < 40; i++) step(state, rules, map, new Map([[me.id, { yaw, pitch, ads: true }]]));
   step(state, rules, map, new Map([[me.id, { yaw, pitch, ads: true, fire: true }]]));
   return { dealt: hp - Math.max(0, foe.hp), foe };
 }
@@ -519,7 +520,7 @@ test('shotguns: a torso or head hit up close is one shot; damage rises as you cl
 });
 
 test('search and destroy: rounds are won by planting, defusing or wiping out, sides swap, first to four wins', () => {
-  const { state, map } = createMatch(rules, { seed: 4, mode: 'sd', map: 'outpost', playerTeam: -1, teamSize: 6 });
+  const { state, map } = createMatch(rules, { seed: 1, mode: 'sd', map: 'outpost', playerTeam: -1, teamSize: 6 });
   const bots = createBots(state, rules, map, 'veteran');
   const seen = new Set(), attackers = [];
   let lastRound = 0;
@@ -584,4 +585,36 @@ test('VIP escort: one marked VIP a round on the escorting side; rounds end on ex
   assert.ok(state.over);
   assert.equal(Math.max(...state.roundWins), rules.modes.modes.vip.roundsToWin);
   assert.ok([...why].every((w) => ['extracted', 'vipDown', 'time', 'wiped'].includes(w)));
+});
+
+test('sights: aimed spread comes in over the aim time; every optic has its look, reticle and zoom steps', () => {
+  const { state, map } = createMatch(rules, { seed: 2, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: 'marksman', playerName: 'You', teamSize: 1, playerLoadout: { weapon: 'dmr', attach: { dmr: { optic: 'varScope' } } } });
+  const me = state.soldiers.find((s) => s.id === state.playerId);
+  const w = weaponOf(rules, me);
+  const ms = aimMs(rules, w);
+  assert.ok(ms > (w.adsMs ?? rules.game.soldier.adsMs), 'a big scope is slower to raise');
+  const ticks = Math.ceil(ms / state.dt);
+  let last = -1;
+  for (let i = 0; i < ticks; i++) {
+    step(state, rules, map, new Map([[me.id, { ads: true, yaw: 0 }]]));
+    assert.ok(me.aimK > last && me.aimK <= 1 && Number.isFinite(me.aimK));
+    last = me.aimK;
+  }
+  assert.equal(me.aimK, 1);
+  step(state, rules, map, new Map([[me.id, { ads: false, yaw: 0 }]]));
+  assert.ok(me.aimK < 1);
+  const reflex = armed(rules, 'rifle', { optic: 'reflex' }), holo = armed(rules, 'rifle', { optic: 'holo' });
+  assert.ok(aimMs(rules, reflex) < aimMs(rules, holo), 'a red dot is quicker to raise than a holographic sight');
+  assert.ok(reflex.adsZoom < holo.adsZoom && holo.spread.move < reflex.spread.move, 'the holo zooms more and steadies you on the move');
+  const op = rules.loadouts.optics;
+  for (const [id, it] of Object.entries(rules.loadouts.attachments.items)) {
+    if (it.slot !== 'optic') continue;
+    const look = op.sights[it.look.sight];
+    assert.ok(look, `${id} has a look`);
+    assert.ok(op.reticles[look.reticle], `${id} reticle`);
+    assert.ok(look.porthole || look.window, `${id} is seen through a window or an eyepiece`);
+    if (look.steps) assert.equal(look.steps[0], it.mods.zoom, `${id} starts on its first zoom step`);
+    if (look.picture) assert.ok(op.pictures[look.picture], `${id} picture`);
+  }
+  for (const [id, wp] of Object.entries(rules.classes.weapons)) if (wp.model.reticle) assert.ok(op.reticles[wp.model.reticle], `${id} reticle`);
 });

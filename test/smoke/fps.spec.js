@@ -371,6 +371,42 @@ test('firing range: targets, distance boards, hit readout and the change-kit but
   expect(errors).toEqual([]);
 });
 
+test('sights: a red dot draws its reticle in the glass; a variable scope shows the eyepiece, zooms with X and a thermal scope draws', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(120000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&autostart&mode=range&class=marksman&seed=sights');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  // Is anything drawn on the reticle overlay near the middle of the screen?
+  const inked = () => page.evaluate(() => {
+    const c = document.getElementById('optic'), x = c.getContext('2d');
+    const d = x.getImageData(c.width / 2 - 40, c.height / 2 - 40, 80, 80).data;
+    let n = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+    return n;
+  });
+  const fit = (optic) => page.evaluate((o) => {
+    const f = window.__fps, st = f.state, me = st.soldiers.find((s) => s.id === st.playerId);
+    me.loadout.weapon = 'dmr'; me.loadout.attach = { dmr: { optic: o } };
+    f.input.adsToggle = true; f.forceStep(60); for (let i = 0; i < 25; i++) f.drawNow();
+  }, optic);
+  await fit('reflex');
+  expect(await inked()).toBeGreaterThan(0);
+  await fit('varScope');
+  expect(await inked()).toBeGreaterThan(0);
+  await expect(page.locator('#zoom-read')).toContainText('3x');
+  await page.keyboard.press('x');
+  await page.evaluate(() => window.__fps.drawNow());
+  await expect(page.locator('#zoom-read')).toContainText('6x');
+  await page.screenshot({ path: 'test-results/fps-scope.png' });
+  await fit('thermal');
+  await page.screenshot({ path: 'test-results/fps-thermal.png' });
+  await page.evaluate(() => { window.__fps.input.adsToggle = false; window.__fps.forceStep(30); window.__fps.drawNow(); });
+  expect(await inked()).toBe(0);
+  expect(errors).toEqual([]);
+});
+
 test('VIP escort: the VIP is marked and the advice says what to do', async ({ page }, info) => {
   laptopOnly(info);
   test.setTimeout(90000);
@@ -394,7 +430,7 @@ test('touch screens: the stick, look area and buttons drive the soldier', async 
   await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
   await page.evaluate(() => window.__fps.drawNow());
   await expect(page.locator('#touch')).toBeVisible();
-  await expect(page.locator('.tc-btn')).toHaveCount(9);
+  await expect(page.locator('.tc-btn')).toHaveCount(10);
   // Push the stick forward and check the command moves you.
   const cmd = await page.evaluate(() => {
     const stick = document.getElementById('tc-stick'), r = stick.getBoundingClientRect();

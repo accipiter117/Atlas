@@ -1033,6 +1033,16 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 ## Frontier Strike: touch controls, first pass (Dec 2026)
 - The touch layer (src/ui/touch.js) only sets the same Input fields the keyboard and mouse do, so the rules and bots are untouched and every command is the same whichever way you play. Buttons are 64 px (over the 44 px minimum); the stick and buttons sit at the bottom corners, out of the way of the crosshair. The full phone HUD pass is still to come.
 
+## Frontier Strike: sights and scopes (Dec 2026)
+
+- Reticles are a 2D overlay (render/optic.js) drawn from shape lists in rules/loadouts.json optics.reticles, so new reticles are data. Red dot style sights clip the reticle to the sight's window, projected from the gun model each frame; the reticle sits where the barrel points, so it rises with the gun.
+- Magnified optics use an eyepiece view instead of zooming the whole screen (Matthew's request: keep the surroundings visible, blurred). Three passes: the world at near normal zoom into a quarter size target (blurred and darkened), the magnified world into a square target, then one screen pass puts them together with the tube ring and the eye box crescent.
+- Reticles are fixed per sight (Matthew's choice); variety comes from more sights.
+- Zoom levels are presentation only (camera and mouse sensitivity). They are not commands and are not in the replay, because they change nothing in the rules.
+- Aiming in now takes time in the rules (soldier.adsMs, a weapon's adsMs, an optic's adsTimeMul), and spread moves from hip to aimed as it comes up. This gives light sights a real edge over heavy ones, for bots and players alike.
+- Thermal and night scopes change what a soldier can see in the rules only while aiming (view()): thermal ignores poor conditions and smoke, night ignores darkness. Bots fitted with them get the same benefit.
+- Iron sight styles are chosen per weapon in classes.json model.sight. Peep and ghost ring sights are held close to the eye, as real apertures are, so the ring frames the front post.
+
 ## Frontier Strike: weathering and ground detail (Dec 2026)
 - **Weathering is a shader addition, not more textures** (src/render/weathering.js): one patch to the Lambert and Phong materials works out patches, grit, streaks, grime and dust from each pixel's world position and facing, so repeated panels never match and no image files are added. Fine grit fades out by 45 m so distant surfaces never shimmer. Every strength is in rules/game.json under look.weathering, with presets picked by material name.
 - **Filmic tone mapping was tried and dropped**: three.js's ACES curve bleached the colony's orange ground to pale sand and would need every map's colours retuned. The hand-picked colours stay.

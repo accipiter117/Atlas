@@ -148,7 +148,8 @@
         "stock": "skeleton"
       },
       "botRange": 50,
-      "flash": 1.2
+      "flash": 1.2,
+      "adsMs": 320
     },
     "dmr": {
       "nameKey": "weapon.dmr",
@@ -185,7 +186,8 @@
         "stock": "thumbhole"
       },
       "botRange": 85,
-      "flash": 1
+      "flash": 1,
+      "adsMs": 280
     },
     "smg": {
       "nameKey": "weapon.smg",
@@ -222,7 +224,8 @@
         "stock": "folding"
       },
       "botRange": 28,
-      "flash": 0.8
+      "flash": 0.8,
+      "adsMs": 190
     },
     "shotgun": {
       "nameKey": "weapon.shotgun",
@@ -265,7 +268,8 @@
         "boostRange": 12,
         "boostMul": 1.6,
         "killMul": 1.5
-      }
+      },
+      "adsMs": 230
     },
     "pistol": {
       "nameKey": "weapon.pistol",
@@ -298,10 +302,11 @@
         "mag": "grip",
         "scope": false,
         "kind": "pistol",
-        "sight": "irons"
+        "sight": "notch3"
       },
       "botRange": 25,
-      "flash": 0.7
+      "flash": 0.7,
+      "adsMs": 160
     },
     "battle": {
       "nameKey": "weapon.battle",
@@ -339,7 +344,8 @@
         "handguard": "slab"
       },
       "botRange": 55,
-      "flash": 1
+      "flash": 1,
+      "adsMs": 250
     },
     "carbine": {
       "nameKey": "weapon.carbine",
@@ -362,7 +368,7 @@
         "bloomMax": 2.2,
         "recover": 8
       },
-      "adsZoom": 1.5,
+      "adsZoom": 1.4,
       "kick": 0.5,
       "model": {
         "kind": "rifle",
@@ -370,7 +376,7 @@
         "trim": "#8a8f96",
         "length": 0.5,
         "mag": "curved",
-        "sight": "holo",
+        "sight": "peep",
         "barrel": 0.12,
         "stock": "collapsible",
         "handguard": "slim"
@@ -452,7 +458,8 @@
       },
       "botRange": 55,
       "carryMul": 0.88,
-      "flash": 1.2
+      "flash": 1.2,
+      "adsMs": 340
     },
     "amg": {
       "nameKey": "weapon.amg",
@@ -475,7 +482,7 @@
         "bloomMax": 3.0,
         "recover": 5
       },
-      "adsZoom": 1.6,
+      "adsZoom": 1.4,
       "kick": 0.6,
       "model": {
         "kind": "lmg",
@@ -483,12 +490,13 @@
         "trim": "#7d8070",
         "length": 0.66,
         "mag": "box",
-        "sight": "holo",
+        "sight": "post",
         "barrel": 0.24,
         "stock": "collapsible"
       },
       "botRange": 48,
-      "flash": 1.2
+      "flash": 1.2,
+      "adsMs": 300
     },
     "bolt": {
       "nameKey": "weapon.bolt",
@@ -523,10 +531,12 @@
         "barrel": 0.4,
         "bolt": true,
         "furniture": "wood",
-        "stock": "traditional"
+        "stock": "traditional",
+        "reticle": "post"
       },
       "botRange": 95,
-      "flash": 1
+      "flash": 1,
+      "adsMs": 300
     },
     "sdmr": {
       "nameKey": "weapon.sdmr",
@@ -560,11 +570,13 @@
         "sight": "scope",
         "barrel": 0.2,
         "suppressor": true,
-        "stock": "chassis"
+        "stock": "chassis",
+        "reticle": "mildot"
       },
       "botRange": 80,
       "silent": true,
-      "flash": 0.15
+      "flash": 0.15,
+      "adsMs": 270
     },
     "pdw": {
       "nameKey": "weapon.pdw",
@@ -587,7 +599,7 @@
         "bloomMax": 2.0,
         "recover": 8
       },
-      "adsZoom": 1.5,
+      "adsZoom": 1.3,
       "kick": 0.4,
       "model": {
         "kind": "smg",
@@ -595,11 +607,12 @@
         "trim": "#b0a07a",
         "length": 0.42,
         "mag": "top",
-        "sight": "holo",
+        "sight": "reflex",
         "barrel": 0.1
       },
       "botRange": 26,
-      "flash": 0.8
+      "flash": 0.8,
+      "adsMs": 180
     },
     "cshotgun": {
       "nameKey": "weapon.cshotgun",
@@ -629,7 +642,7 @@
         "trim": "#6b4a30",
         "length": 0.5,
         "mag": "tube",
-        "sight": "irons",
+        "sight": "bead",
         "barrel": 0.18,
         "furniture": "wood",
         "stock": "none"
@@ -641,7 +654,8 @@
         "boostRange": 9,
         "boostMul": 1.6,
         "killMul": 1.5
-      }
+      },
+      "adsMs": 220
     },
     "mpistol": {
       "nameKey": "weapon.mpistol",
@@ -672,10 +686,11 @@
         "trim": "#6d7178",
         "length": 0.22,
         "mag": "long",
-        "sight": "irons"
+        "sight": "notch3"
       },
       "botRange": 16,
-      "flash": 0.7
+      "flash": 0.7,
+      "adsMs": 160
     },
     "revolver": {
       "nameKey": "weapon.revolver",
@@ -705,11 +720,12 @@
         "body": "#3a3c40",
         "trim": "#7a5a3a",
         "length": 0.26,
-        "sight": "irons",
+        "sight": "vnotch",
         "mag": "none"
       },
       "botRange": 28,
-      "flash": 1.1
+      "flash": 1.1,
+      "adsMs": 170
     },
     "hpistol": {
       "nameKey": "weapon.hpistol",
@@ -740,10 +756,11 @@
         "trim": "#9a8a60",
         "length": 0.23,
         "mag": "grip",
-        "sight": "irons"
+        "sight": "notch3"
       },
       "botRange": 24,
-      "flash": 0.7
+      "flash": 0.7,
+      "adsMs": 170
     }
   },
   "abilities": {

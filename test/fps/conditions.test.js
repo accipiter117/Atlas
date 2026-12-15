@@ -105,3 +105,26 @@ test('muzzle flashes: a plain gun or compensator gives you away at night, a flas
   const fh = rules.loadouts.attachments.items.flashHider.mods;
   assert.ok(fh.kickMul > 1 || fh.rangeMul < 1, 'the flash hider has a cost');
 });
+
+test('special optics: a thermal scope sees through fog, darkness and smoke while aiming; a night scope through darkness only', () => {
+  const fit = (d, optic) => { d.me.loadout.attach = { [d.me.loadout.weapon]: { optic } }; };
+  for (const c of ['night', 'fog']) {
+    const d = duel(c);
+    fit(d, 'thermal');
+    assert.ok(!sees(d, d.me, d.foe), `${c}: not while the scope is down`);
+    d.me.ads = true;
+    assert.ok(sees(d, d.me, d.foe), `${c}: thermal sees the enemy`);
+  }
+  const s = duel('day');
+  s.state.smokes.push({ id: 98, x: 45, y: 1.5, z: 30, r: 4, leftMs: 10000 });
+  assert.ok(!sees(s, s.me, s.foe), 'smoke hides by day');
+  fit(s, 'thermal'); s.me.ads = true;
+  assert.ok(sees(s, s.me, s.foe), 'thermal sees through smoke');
+  const n = duel('night');
+  fit(n, 'nightScope'); n.me.ads = true;
+  assert.ok(sees(n, n.me, n.foe), 'a night scope sees in the dark');
+  const f = duel('fog');
+  fit(f, 'nightScope'); f.me.ads = true;
+  assert.ok(!sees(f, f.me, f.foe), 'but not through fog');
+  assert.equal(weaponOf(rules, f.me).nightSight, true);
+});
