@@ -741,3 +741,26 @@ Recoil climbs the aim by 0.45 degrees times the weapon's kick per shot (game.jso
 
 Map change, not tuning. One Conquest game on each map (10 a side, Veteran, seed 1): Refinery 149 to 148 tickets, kills 134 to 146; Outpost 159 to 188, kills 107 to 116; Colony 110 to 196, kills 99 to 124 (the side that took B first, as before). No errors, every point reachable from both bases (the route test), window cover on every floor (the window test). The Search and Destroy test now plays up to three seeds until it has seen two kinds of round ending, because a single seed's ending changed with every map or bot change.
 
+## Frontier Strike: Blight (Dec 2026)
+
+**Waves on paper:** a wave is 6 plus 3 per wave number, at most 18 at once. Each wave they get 8% tougher and 2.5% faster, up to 1.35 times.
+
+**Speeds:**
+- Shamblers walk at about 2.3 m/s, well under a soldier's 4.2.
+- Runners move at about 5.9 m/s, faster than walking and slower than sprinting.
+- Bloaters move at about 1.9 m/s.
+
+**Bloaters:** 1.8 times health. They burst for 70 within 3.5 m, so you shoot them before they arrive.
+
+**Shop prices:** set against cash of 50 to 100 a kill and 100 a held wave. Ammo or health costs about two kills; a sentry costs about ten.
+
+**Squad-only check (four bots, no shopping), one run per map, seed 1:**
+- Colony reached wave 8 with 145 kills.
+- Outpost reached wave 8 with 152 kills.
+- Refinery reached wave 7 with 120 kills.
+
+**Fixes during the check:**
+- Refinery first stalled on wave 4, because a blighted one came in where it could not get out. Edge spots now come from a flood fill over open ground from the squad's base.
+- Any blighted one kept more than 20 m from everyone for 45 s comes in again elsewhere.
+- A blighted one that climbed onto a roof over its prey now goes for the nearest boarded door or window instead (brain.blight.siegeRange and siegeMs).
+

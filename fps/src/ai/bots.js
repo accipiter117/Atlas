@@ -4,7 +4,7 @@
 
 import { view, spawnOptions, weaponOf, eyeOf, heightOf, roundJob } from '../sim/match.js';
 import { buildNav, nodeAt, goalNode, fieldTo, JUMP, LADDER } from './nav.js';
-import { lineClear, columnTop, floorUnder, blocked, wallBetween, wallCover } from '../sim/map.js';
+import { lineClear, columnTop, floorUnder, blocked, wallBetween, wallCover, wallEdgeAhead } from '../sim/map.js';
 import { makeRng, next, range } from '../sim/rng.js';
 
 const DEG = Math.PI / 180;
@@ -40,6 +40,84 @@ function flyBotDrone(state, s, b, cmd) {
   return cmd;
 }
 
+/** The boarded door or window nearest a point (x, z), and where to stand to claw at it from the far side. */
+function boardedNear(map, x, z, radius, s) {
+  const t = map.tile, c0 = Math.floor(x / t), r0 = Math.floor(z / t), n = Math.ceil(radius / t);
+  let best = null, bd = Infinity;
+  const consider = (type, ex, ez, nx, nz) => {
+    if (!type?.boards) return;
+    // Stand on the far side from the prey (outside, if they are holed up inside).
+    const side = (x - ex) * nx + (z - ez) * nz >= 0 ? -1 : 1;
+    const sx = ex + nx * side * 0.6, sz = ez + nz * side * 0.6;
+    const d = Math.hypot(sx - s.x, sz - s.z) + Math.hypot(ex - x, ez - z);
+    if (d < bd) { bd = d; best = { x: sx, y: columnTop(map, sx, sz), z: sz, ex, ez }; }
+  };
+  for (let r = Math.max(0, r0 - n); r <= Math.min(map.h - 1, r0 + n); r++) {
+    for (let c = Math.max(0, c0 - n); c <= Math.min(map.w, c0 + n); c++) {
+      consider(map.wallTypes[map.wallW[r * (map.w + 1) + c]], c * t, (r + 0.5) * t, 1, 0);
+      if (c < map.w) consider(map.wallTypes[map.wallN[r * map.w + c]], (c + 0.5) * t, r * t, 0, 1);
+    }
+  }
+  return best;
+}
+
+/**
+ * The blighted: always after the nearest living soldier (they hunt by smell, so view() gives
+ * them everyone), along the routes when there is one, straight at them when there is not.
+ * Close enough to strike: they strike. Stopped by a boarded door or window: they claw at it.
+ */
+function thinkBlighted(bots, state, s, b) {
+  const { rules, map, diff, brain } = bots;
+  const dt = state.dt;
+  if (!s.alive) return {};
+  const cmd = { mx: 0, mz: 0, yaw: b.yaw, pitch: b.pitch, stance: 'stand' };
+  if (--b.thinkIn <= 0) {
+    b.thinkIn = brain.thinkEveryTicks;
+    const v = view(state, rules, map, s.id, diff.sightRange, brain.hearRange);
+    b.prey = v.enemies.slice().sort((p, q) => Math.hypot(p.x - s.x, p.y - s.y, p.z - s.z) - Math.hypot(q.x - s.x, q.y - s.y, q.z - s.z))[0]?.id ?? -1;
+  }
+  const prey = state.soldiers.find((o) => o.id === b.prey && o.alive);
+  let wantYaw = b.yaw, wantPitch = 0;
+  if (prey) {
+    const tx = prey.x - s.x, tz = prey.z - s.z, d = Math.hypot(tx, tz);
+    const ty = prey.y + heightOf(rules, prey) * 0.6 - eyeOf(rules, s);
+    // Close but out of reach (above them on a roof, or walled off): lay siege to the nearest
+    // boarded door or window by them instead.
+    if (d < brain.blight.siegeRange && Math.abs(prey.y - s.y) >= 1.5) b.siegeMs = brain.blight.siegeMs;
+    b.siegeMs = Math.max(0, (b.siegeMs ?? 0) - dt);
+    const board = b.siegeMs > 0 ? boardedNear(map, prey.x, prey.z, brain.blight.siegeRange, s) : null;
+    if (d < brain.blight.strikeRange && Math.abs(prey.y - s.y) < 1.5) {
+      wantYaw = Math.atan2(-tx, -tz); wantPitch = Math.atan2(ty, d);
+      if (Math.abs(angleDiff(wantYaw, b.yaw)) < 0.35) cmd.fire = state.tick % 2 === 0;
+    } else if (board && Math.hypot(board.x - s.x, board.z - s.z) < 0.9 && Math.abs(board.y - s.y) < 1) {
+      wantYaw = Math.atan2(-(board.ex - s.x), -(board.ez - s.z)); wantPitch = 0;
+      if (Math.abs(angleDiff(wantYaw, b.yaw)) < 0.3) cmd.fire = state.tick % 2 === 0;
+      b.siegeMs = brain.blight.siegeMs; // keep at it until it gives
+    } else {
+      const goal = board ? { x: board.x, y: board.y, z: board.z } : { x: prey.x, y: prey.y, z: prey.z };
+      const gx = goal.x - s.x, gz = goal.z - s.z, gd = Math.hypot(gx, gz) || 1;
+      const dir = steer(bots, state, s, b, goal) ?? { x: gx / gd, z: gz / gd };
+      wantYaw = Math.atan2(-dir.x, -dir.z);
+      cmd.mz = 1;
+      if (dir.jump && Math.abs(angleDiff(wantYaw, b.yaw)) < 0.5) cmd.jump = true;
+      if (dir.crouch) cmd.stance = 'crouch';
+      // Held up at a boarded door or window: claw it down.
+      const moved = Math.hypot(s.x - b.lastX, s.z - b.lastZ);
+      b.blockedMs = moved < 0.002 * dt ? (b.blockedMs ?? 0) + dt : 0;
+      const ahead = b.blockedMs > brain.blight.stuckMs ? wallEdgeAhead(map, s.x, s.z, wantYaw, brain.blight.clawReach) : null;
+      if (ahead?.type.boards) { cmd.mz = 0; wantPitch = 0; cmd.fire = state.tick % 2 === 0; }
+      else if (b.blockedMs > brain.blight.stuckMs * 3) { b.blockedMs = 0; b.unstickMs = 600; b.strafe = next(b.rng) < 0.5 ? -1 : 1; }
+    }
+  }
+  b.lastX = s.x; b.lastZ = s.z;
+  if (b.unstickMs > 0) { b.unstickMs -= dt; cmd.mx = b.strafe; cmd.mz = 0.4; }
+  const maxTurn = brain.blight.turnRate * dt / 1000;
+  b.yaw += Math.max(-maxTurn, Math.min(maxTurn, angleDiff(wantYaw, b.yaw)));
+  b.pitch += Math.max(-maxTurn, Math.min(maxTurn, wantPitch - b.pitch));
+  cmd.yaw = b.yaw; cmd.pitch = b.pitch;
+  return cmd;
+}
+
 /** Commands for every bot this tick. */
 export function botCommands(bots, state, cmds) {
   bots.now = state.timeMs;
@@ -61,6 +139,7 @@ function think(bots, state, s, b) {
     return { deploy: { classId: s.classId, spawn: choice } };
   }
   const cls = rules.classes.classes[s.classId];
+  if (cls.zombie) return thinkBlighted(bots, state, s, b);
   const w = weaponOf(rules, s);
   // At night some bots carry their torches on (decided afresh each life).
   if (b.torchLife !== s.deaths) { b.torchLife = s.deaths; b.torch = bots.dark && next(b.rng) < brain.torchChance; }
@@ -394,6 +473,15 @@ function chooseGoal(bots, state, s, b, v) {
       }
     }
     return;
+  }
+  // Blight: the squad sticks close to the player (or to whoever is still standing).
+  if (state.blight) {
+    const lead = state.soldiers.find((o) => o.id === state.playerId && o.alive && !o.downed) ?? v.allies.find((a) => !a.downed && !a.isBot) ?? null;
+    if (lead && (!b.goal || here > brain.squadSpread * 2 || Math.hypot(b.goal.x - lead.x, b.goal.z - lead.z) > brain.squadSpread * 1.5)) {
+      const a = next(b.rng) * Math.PI * 2;
+      b.goal = { x: lead.x + Math.cos(a) * brain.squadSpread, y: lead.y, z: lead.z + Math.sin(a) * brain.squadSpread };
+    }
+    if (lead) return;
   }
   // Deathmatch: head for the last enemy heard of, or roam between the map's points.
   const heard = v.enemies[0];

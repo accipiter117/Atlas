@@ -298,6 +298,37 @@ export function wallBetween(map, ax, az, bx, bz) {
   return null;
 }
 
+/**
+ * The first wall edge a soldier at (x, z) facing yaw meets within reach metres:
+ * { vertical, idx, type } (vertical: an edge between east and west neighbours), or null.
+ */
+export function wallEdgeAhead(map, x, z, yaw, reach) {
+  const t = map.tile, dx = -Math.sin(yaw), dz = -Math.cos(yaw);
+  let c = Math.floor(x / t), r = Math.floor(z / t);
+  for (let d = 0.05; d <= reach; d += 0.05) {
+    const px = x + dx * d, pz = z + dz * d;
+    const c2 = Math.floor(px / t), r2 = Math.floor(pz / t);
+    if (c2 !== c && r >= 0 && r < map.h) {
+      const idx = r * (map.w + 1) + Math.max(c, c2);
+      if (map.wallW[idx]) return { vertical: true, idx, type: map.wallTypes[map.wallW[idx]] };
+    }
+    if (r2 !== r && c2 >= 0 && c2 < map.w) {
+      const idx = Math.max(r, r2) * map.w + c2;
+      if (map.wallN[idx]) return { vertical: false, idx, type: map.wallTypes[map.wallN[idx]] };
+    }
+    c = c2; r = r2;
+  }
+  return null;
+}
+
+/** Turn a wall edge into another type (barricading a door), with that type's strength. */
+export function setWall(map, vertical, idx, typeId) {
+  const types = vertical ? map.wallW : map.wallN, hps = vertical ? map.wallHpW : map.wallHpN;
+  types[idx] = map.wallIndex[typeId];
+  hps[idx] = map.wallTypes[types[idx]].hp ?? 0;
+  map.version++;
+}
+
 /** The ladder whose climbing spot contains (x, z), or null. */
 export function ladderAt(map, x, z) {
   const reach = map.terrain.move.ladderReach;

@@ -175,6 +175,8 @@ test('every class, weapon, unit and text key the data names exists', () => {
   for (const [id, c] of Object.entries(rules.classes.classes)) {
     assert.ok(rules.classes.weapons[c.weapon], `${id} weapon`);
     if (c.ability) assert.ok(rules.classes.abilities[c.ability], `${id} ability`);
+    // The blighted (Blight mode) are drawn by their own code and are not on the class menu.
+    if (c.zombie) { assert.ok(rules.text[c.nameKey], c.nameKey); continue; }
     for (const key of [c.nameKey, c.blurbKey]) assert.ok(rules.text[key], key);
     for (const side of Object.values(rules.factions.sides)) assert.ok(side.classes[id]?.length, `${id} has sprites`);
   }
@@ -267,7 +269,7 @@ test('peeking: crouched behind a crate you are hidden, aiming raises you over it
 
 test('a pistol for every class: switching keeps each weapon\'s ammunition and takes a moment', () => {
   const { state, map, me } = crateScene();
-  for (const c of Object.values(rules.classes.classes)) assert.ok(rules.classes.weapons[c.secondary], 'every class has a sidearm');
+  for (const c of Object.values(rules.classes.classes)) if (!c.zombie) assert.ok(rules.classes.weapons[c.secondary], 'every class has a sidearm');
   me.mag = 7;
   step(state, rules, map, new Map([[me.id, { slot: 1 }]]));
   assert.equal(weaponOf(rules, me), rules.classes.weapons.pistol);

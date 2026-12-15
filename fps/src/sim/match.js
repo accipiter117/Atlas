@@ -5,6 +5,7 @@
 
 import { buildMap, circleBlocked, blocked, floorUnder, wallCover, raycast, lineClear, columnTop, surfaceAt, wallBetween, ladderAt, groundAt, setTile, damageTile, damageWall, breakablesNear } from './map.js';
 import { makeRng, next, range, pick } from './rng.js';
+import { setupBlight, stepBlight, buy } from './blight.js';
 
 const DEG = Math.PI / 180;
 
@@ -46,6 +47,7 @@ export function createMatch(rules, setup) {
     state.round = newRound(state, map, 1, 0);
   }
   if (mode.practice) { practice(state, rules, map, setup, mode); return { state, map }; }
+  if (mode.blight) { setupBlight(state, rules, map, setup, mode, blightHelpers); return { state, map }; }
   const names = [0, 1].map((t) => [...rules.factions.sides[state.teams[t].side].callsigns]);
   for (let team = 0; team < 2; team++) {
     for (let i = 0; i < teamSize; i++) {
@@ -62,6 +64,24 @@ export function createMatch(rules, setup) {
   if (mode.vip) chooseVip(state);
   return { state, map };
 }
+
+/** A full load for both of a soldier's guns (Blight: the shop's ammo, and the bots' top-up at each break). */
+function refill(rules, s) {
+  const extra = mod(s, 'extraMags', 0);
+  const w = armed(rules, s.loadout.weapon, s.loadout.attach?.[s.loadout.weapon]);
+  const sw = s.loadout.sidearm ? armed(rules, s.loadout.sidearm, s.loadout.attach?.[s.loadout.sidearm]) : w;
+  const main = { mag: w.mag, reserve: w.reserve + w.mag * extra }, side = { mag: sw.mag, reserve: sw.reserve + sw.mag * extra };
+  if (s.slot === 1) { Object.assign(s, side); s.stash = main; } else { Object.assign(s, main); s.stash = side; }
+  s.reloadMs = 0;
+}
+
+/** The rules Blight (sim/blight.js) borrows from here. */
+const blightHelpers = {
+  newSoldier: (...a) => newSoldier(...a), validLoadout: (...a) => validLoadout(...a), randomLoadout: (...a) => randomLoadout(...a),
+  spawn: (...a) => spawn(...a), active: (x) => active(x), explode: (...a) => explode(...a), end: (...a) => end(...a),
+  damage: (...a) => damage(...a), refill: (...a) => refill(...a),
+  placeMine: (state, rules, map, s) => useGadget(state, rules, map, s, 'mine', rules.loadouts.gadgets.mine),
+};
 
 /** The firing range: you, and targets standing at marked distances down the lane. */
 function practice(state, rules, map, setup, mode) {
@@ -457,14 +477,15 @@ function spawn(state, rules, map, s, where) {
     y = columnTop(map, x, z);
     if (!circleBlocked(map, x, z, g.soldier.radius)) break;
   }
-  const variants = rules.factions.sides[state.teams[s.team].side].classes[s.classId];
-  if (!s.unit || !variants.includes(s.unit)) s.unit = pick(rng, variants);
-  s.loadout = validLoadout(rules, s.classId, s.loadout);
+  const cls = rules.classes.classes[s.classId];
+  // The blighted (Blight mode) are no army's soldiers: no uniform, no kit choices, only claws.
+  const variants = cls.zombie ? [null] : rules.factions.sides[state.teams[s.team].side].classes[s.classId];
+  if (!variants.includes(s.unit)) s.unit = pick(rng, variants);
+  s.loadout = cls.zombie ? { weapon: cls.weapon, attach: {}, perks: [] } : validLoadout(rules, s.classId, s.loadout);
   s.mods = mergeMods(rules, s.loadout.perks);
   const extra = mod(s, 'extraMags', 0);
   const w = armed(rules, s.loadout.weapon, s.loadout.attach?.[s.loadout.weapon]);
-  const sw = armed(rules, s.loadout.sidearm, s.loadout.attach?.[s.loadout.sidearm]);
-  const cls = rules.classes.classes[s.classId];
+  const sw = s.loadout.sidearm ? armed(rules, s.loadout.sidearm, s.loadout.attach?.[s.loadout.sidearm]) : w;
   const ab = cls.ability ? rules.classes.abilities[cls.ability] : null;
   const gd = rules.loadouts.gadgets[s.loadout.gadget];
   Object.assign(s, {
@@ -533,6 +554,8 @@ function stepDead(state, rules, map, s, cmd, dt) {
     if (state.timeMs - s.deathMs >= mode.targetRespawnMs) { standDummy(state, rules, map, s); state.events.push({ type: 'spawn', id: s.id }); }
     return;
   }
+  // Blight: nobody deploys; the squad comes back at each break and the blighted when a wave needs them.
+  if (rules.modes.modes[state.modeId].blight) return;
   if (s.respawnMs > 0 || !cmd.deploy || state.over) return;
   // No coming back mid-round in round modes: everyone returns at the next round.
   if (state.round) { if (cmd.deploy.classId && rules.classes.classes[cmd.deploy.classId]) s.nextClass = cmd.deploy.classId; if (cmd.deploy.loadout) s.nextLoadout = cmd.deploy.loadout; return; }
@@ -647,7 +670,7 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   stepBreath(rules, state, s, cmd);
   settleRecoil(rules, state, s);
   s.sprinting = !!cmd.sprint && s.stance === 'stand' && mz > 0.3 && !s.ads && !cmd.fire;
-  let speed = (s.sprinting ? so.sprintSpeed * mod(s, 'sprintMul', 1) : st.speed) * cls.speedMul * (w.carryMul ?? 1);
+  let speed = (s.sprinting ? so.sprintSpeed * mod(s, 'sprintMul', 1) : st.speed) * cls.speedMul * (w.carryMul ?? 1) * (s.waveSpeed ?? 1);
   if (s.ads) speed *= so.adsSpeedMul * (w.adsMoveMul ?? 1);
   if (state.timeMs < s.boostUntil) speed *= mod(s, 'boostMul', 1);
   s.moving = 0;
@@ -724,6 +747,8 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
     }
     if (cmd.gadget && s.gadgetCharges > 0 && useGadget(state, rules, map, s, gid, gd)) s.gadgetCharges--;
   }
+  // Blight: the shop, between waves.
+  if (cmd.buy && state.blight) buy(state, rules, map, s, cmd.buy, blightHelpers);
 }
 
 /** Move a soldier who overlaps something to the nearest spot within 0.6 m where they fit (no dice: a fixed search order). */
@@ -909,7 +934,8 @@ function fire(state, rules, map, s, w, cls) {
     if (!target && best >= wall - 1e-6 && wall < w.range) hitCover(state, rules, map, hitInfo, w.damage, ex, ey, ez);
     if (target) {
       const fall = best <= w.falloffStart ? 1 : 1 - (1 - w.falloffMin) * Math.min(1, (best - w.falloffStart) / Math.max(1, w.range - w.falloffStart));
-      let amount = w.damage * fall * zoneMul;
+      // Class strength (the blighted's claws) and the Blight shop's damage upgrades.
+      let amount = w.damage * fall * zoneMul * (cls.damageMul ?? 1) * (s.dmgMul ?? 1);
       // Headshots by calibre: small rounds take headShots.small hits to the head, medium and large fewer, at any range.
       const shots = head && w.calibre ? so.headShots?.[w.calibre] : 0;
       if (shots) amount = so.health / shots + 0.01;
@@ -924,6 +950,8 @@ function fire(state, rules, map, s, w, cls) {
     }
   }
   addRecoil(rules, s, w);
+  // A bloater that reaches you bursts.
+  if (cls.burst && state.events.some((e) => e.type === 'shot' && e.id === s.id && e.hit)) { s.killedBy = -1; die(state, rules, s, false); }
 }
 
 /** Damage whatever cover a ray hit, and announce it if it breaks. */
@@ -989,7 +1017,7 @@ function damage(state, rules, target, attacker, amount, head, at = null) {
     if (attacker.mods.scavenge) attacker.reserve += weaponOf(rules, attacker).mag;
   }
   // Downed: lying wounded for a while unless a medic comes, or killed outright by a headshot.
-  if (rules.loadouts?.downed && !head && !target.dummy) {
+  if (rules.loadouts?.downed && !head && !target.dummy && !rules.classes.classes[target.classId].zombie) {
     Object.assign(target, { downed: true, downAtMs: state.timeMs, bleedMs: rules.loadouts.downed.bleedMs, reloadMs: 0, ads: false, sprinting: false, cover: 0, peek: false, burstLeft: 0, reviving: -1, reviveMs: 0, reviveFor: -1 });
     state.events.push({ type: 'down', id: target.id, by: target.killedBy });
     return;
@@ -1343,6 +1371,7 @@ function stepRounds(state, rules, map, dt) {
 
 function stepMode(state, rules, dt, map) {
   const mode = rules.modes.modes[state.modeId];
+  if (mode.blight) { stepBlight(state, rules, map, dt, blightHelpers); return; }
   if (mode.rounds) { stepRounds(state, rules, map, dt); return; }
   if (mode.points) {
     for (const p of state.points) {
@@ -1430,6 +1459,7 @@ export function view(state, rules, map, id, sightRange, hearRange) {
   // Special optics only help while you are looking through them.
   const optic = me.ads ? weaponOf(rules, me) : null;
   const thermal = !!optic?.thermal, night = !!optic?.nightSight;
+  const hunts = !!rules.classes.classes[me.classId]?.zombie;
   for (const o of state.soldiers) {
     if (!active(o) || o.team === me.team) continue;
     const d = Math.hypot(o.x - me.x, o.z - me.z);
@@ -1448,10 +1478,11 @@ export function view(state, rules, map, id, sightRange, hearRange) {
       const off = Math.abs(((Math.atan2(-(o.x - me.x), -(o.z - me.z)) - me.yaw) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
       if (off <= torch.coneDeg * DEG / 2) reach = Math.max(reach, torch.range);
     }
-    if (d > reach && !spotted) continue;
+    if (d > reach && !spotted && !hunts) continue;
     const oh = heightOf(rules, o);
     const clear = (h) => lineClear(map, me.x, eye, me.z, o.x, o.y + h, o.z) && (thermal || !smokeBlocks(state, me.x, eye, me.z, o.x, o.y + h, o.z));
-    const seen = d <= reach && (clear(oh * 0.75) || clear(oh * 0.95));
+    // The blighted hunt by smell: they always know where the living are.
+    const seen = hunts || (d <= reach && (clear(oh * 0.75) || clear(oh * 0.95)));
     const hear = hearing * mod(o, 'hearMul', 1);
     const heard = d <= hear || (state.timeMs - o.loudShotMs < 400 && d <= hearing * 3);
     if (seen || heard || spotted) enemies.push({ id: o.id, x: o.x, y: o.y, z: o.z, stance: o.stance, height: oh, dist: d, seen });

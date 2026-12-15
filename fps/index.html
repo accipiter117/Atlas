@@ -14,6 +14,7 @@
   <div id="hud" hidden>
     <div class="hud-top">
       <div class="score" id="score"></div>
+      <div class="blight-hud" id="blight-hud"></div>
       <div class="points" id="points"></div>
       <div class="advice" id="advice"></div>
     </div>
@@ -58,6 +59,11 @@
     <p class="loading" id="loading" hidden></p>
   </section>
 
+  <section class="overlay shop" id="shop" hidden>
+    <h2 data-t="shop.title"></h2>
+    <div id="shop-body"></div>
+    <button class="primary" id="shop-done" data-t="shop.done"></button>
+  </section>
   <section class="overlay death" id="death" hidden>
     <h2 id="death-title"></h2>
     <div class="recap" id="death-recap"></div>

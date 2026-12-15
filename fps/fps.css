@@ -255,3 +255,16 @@ body.nv #nv-overlay { display: block; }
 .tc-btn.on { background: rgba(232, 195, 58, 0.55); }
 .tc-fire { grid-column: 3; grid-row: 1 / span 2; height: 138px; border-radius: 34px; background: rgba(208, 69, 47, 0.45); }
 .tc-pause { position: absolute; top: 56px; right: 12px; min-height: 44px; padding: 6px 14px; background: var(--panel); }
+
+/* Blight: the wave panel replaces the score, the shop, and a quieter death screen. */
+.blight-hud { display: none; padding: 4px 12px; border-radius: 6px; background: rgba(10, 10, 12, 0.6); color: var(--ink); white-space: nowrap; }
+.blight-hud .key { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; }
+.blight-hud .cash { color: var(--warn); }
+body.blight-mode .blight-hud { display: inline-block; }
+body.blight-mode #score, body.blight-mode #points { display: none; }
+body.blight-mode #death-class, body.blight-mode #death-loadout, body.blight-mode #death-map, body.blight-mode #death-spawn, body.blight-mode #respawn { display: none; }
+.shop-list { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 8px; }
+.shop-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 8px 14px; text-align: left; }
+.shop-item b { color: var(--warn); }
+.shop-item:disabled { opacity: 0.45; }
+.shop-cash { margin: 0 0 6px; color: var(--warn); }

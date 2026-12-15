@@ -15,6 +15,7 @@ import { Placed } from './render/placed.js';
 import { Weather } from './render/weather.js';
 import { OpticView } from './render/optic.js';
 import { DroneView } from './render/drones.js';
+import { BlightView } from './render/blight.js';
 import { MatchStats } from './ui/stats.js';
 import { TouchControls, isTouchScreen } from './ui/touch.js';
 import { Sound } from './render/audio.js';
@@ -202,6 +203,9 @@ const soldierView = new SoldierView(scene, sheets, colours, {
   use3d: () => settings.soldierLook !== 'sprites',
 });
 const droneView = new DroneView(scene, soldierView.teamColours);
+const blightView = new BlightView(scene);
+// What a thermal sight sees as hot: soldiers and the blighted.
+const warmBodies = { thermal: (on) => [...soldierView.thermal(on), ...blightView.thermal(on)] };
 soldierView.env = lightEnv;
 
 // Menu.
@@ -446,9 +450,11 @@ async function startMatch() {
   await sheetsReady;
   $('deploy').disabled = false;
   const seed = params.has('seed') ? seedFrom(params.get('seed')) : (Date.now() >>> 0);
-  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, conditions: settings.conditions, playerTeam: settings.side, playerClass: settings.classId, playerLoadout: loadoutFor(settings.classId), playerName: t('you'), teamSize: rules.game.teamSizes.includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
+  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, conditions: settings.conditions, playerTeam: rules.modes.modes[settings.mode]?.blight ? 0 : settings.side, playerClass: settings.classId, playerLoadout: loadoutFor(settings.classId), playerName: t('you'), teamSize: rules.game.teamSizes.includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
   showMap(state.mapId, state.conditionId);
   hud = new Hud(t, rules, map, colours);
+  document.body.classList.toggle('blight-mode', !!state.blight);
+  $('shop').hidden = true; lastShopHtml = ''; lastBlightHtml = '';
   const bots = createBots(state, rules, map, settings.bots);
   placed.reset();
   stats.reset();
@@ -568,6 +574,7 @@ function tick() {
   if (me.alive) {
     const c = input.command();
     if (pendingRedeploy) { c.redeploy = pendingRedeploy; pendingRedeploy = null; }
+    if (pendingBuy) { c.buy = pendingBuy; pendingBuy = null; }
     cmds.set(me.id, c);
   }
   else if (wantDeploy) { cmds.set(me.id, { deploy: { classId: deathClass, spawn: deathSpawn, loadout: loadoutFor(deathClass) } }); }
@@ -767,6 +774,11 @@ function handleEvents(state, me) {
       if (e.owner === me.id) { input.yaw = me.yaw; input.pitch = me.pitch ?? 0; }
       if (e.why === 'shot') { fx.explosion(e.x, e.y, e.z, 1); sound.boomAt(e.x, e.z, 10); const o = state.soldiers.find((x) => x.id === e.owner); if (o) hud.addFeed(t('feed.droneDown', { who: hud.name(o, me) })); }
     }
+    // Blight: waves, bursts and sentry guns.
+    if (e.type === 'waveStart') { hud.banner(t('blight.waveStart', { n: e.wave, count: e.count }), 3000); sound.tone?.('sawtooth', 110, 70, 0, 1.2, 0.25); }
+    if (e.type === 'waveEnd') { hud.banner(t('blight.waveEnd', { n: e.wave }), 3500); sound.tone?.('sine', 520, 780, 0, 0.5, 0.2); }
+    if (e.type === 'burst') { fx.explosion(e.x, e.y, e.z, e.r); fx.puff?.(e.x, e.y, e.z, '#9fdc5a', 10, 2); sound.boomAt(e.x, e.z); }
+    if (e.type === 'sentryShot') { fx.tracer(e.x, e.y, e.z, e.ex, e.ey, e.ez); sound.shotAt('lmg', e.x, e.z, false, 'medium'); }
     if (e.type === 'ping' && s && s.team === me.team) { fx.ring(e.x, e.z, 8, '#4fd0ff'); sound.tone?.('sine', 1400, 900, 0, 0.25, 0.25); }
     if (e.type === 'mineClick') sound.tone?.('square', 2200, 2200, 0, 0.06, 0.2);
     if (e.type === 'capture') hud.addFeed(t('feed.captured', { side: `<span class="t${e.team}">${escapeHtml(t(rules.factions.sides[state.teams[e.team].side].nameKey))}</span>`, id: e.point }));
@@ -782,7 +794,15 @@ function endMatch() {
   input.enabled = false;
   input.unlock();
   const s = match.state;
-  const title = s.winner >= 0 ? t('end.won', { side: t(rules.factions.sides[s.teams[s.winner].side].nameKey) }) : t('end.draw');
+  let title = s.winner >= 0 ? t('end.won', { side: t(rules.factions.sides[s.teams[s.winner].side].nameKey) }) : t('end.draw');
+  // Blight: how far you got, and your best on this map.
+  if (s.blight) {
+    settings.blightBest ??= {};
+    const was = settings.blightBest[s.mapId] ?? 0, wave = s.blight.wave;
+    if (wave > was) { settings.blightBest[s.mapId] = wave; saveSettings(); }
+    title = `${t('blight.over', { n: wave })}. ${wave > was ? t('blight.newBest') : t('blight.best', { n: Math.max(was, wave) })}`;
+  }
+  shopOpen(false);
   hud.board(s, player(), title, true);
   $('end-summary').innerHTML = stats.summaryHtml(s, rules, t, (x, me) => hud.name(x, me), player());
   $('board').hidden = false;
@@ -793,6 +813,12 @@ function showDeath(me) {
   const s = match.state;
   deathShown = true;
   input.unlock();
+  // Blight: no choosing where to come back; the fallen return when the wave is held.
+  if (s.blight) {
+    $('death-title').textContent = t('blight.down');
+    $('death-recap').innerHTML = stats.recapHtml(s, rules, t, (x, m) => hud.name(x, m), me);
+    return;
+  }
   const killer = s.soldiers.find((x) => x.id === me.killedBy);
   $('death-title').innerHTML = killer ? t('death.killedBy', { name: hud.name(killer, me) }) : escapeHtml(t('death.died'));
   $('death-recap').innerHTML = stats.recapHtml(s, rules, t, (x, m) => hud.name(x, m), me);
@@ -896,6 +922,7 @@ input.onKey = (code, down) => {
   }
   if (down && (code === 'Space' || code === 'Enter') && !player().alive && player().respawnMs <= 0) wantDeploy = true;
   // N: night vision on or off (how you see only; it changes nothing in the match).
+  if (down && code === 'KeyU' && match.state.blight && player().alive) { shopOpen($('shop').hidden); return; }
   if (down && code === 'KeyN') { settings.nightVision = !settings.nightVision; saveSettings(); applyNightVision(); }
   if (down && code === 'KeyP' && !match.state.over && player().alive) {
     if (paused) { setPaused(false); input.lock(); last = performance.now(); } else { setPaused(true); input.unlock(); }
@@ -1051,6 +1078,7 @@ function draw(dtMs, now) {
   if (sightKey !== zoomFor) { zoomFor = sightKey; zoomStep = 0; }
   const steps = opticView.steps(w.model, w.adsZoom);
   zoomStepsNow = steps.length;
+  if (input.shopPress) { input.shopPress = false; if (state.blight) shopOpen($('shop').hidden); }
   if (input.zoomPress) { input.zoomPress = false; if (steps.length > 1) zoomStep = (zoomStep + 1) % steps.length; }
   zoomStep = Math.min(zoomStep, steps.length - 1);
   const sightNow = opticView.sightOf(w.model, zoomStep);
@@ -1087,12 +1115,14 @@ function draw(dtMs, now) {
   if (kitText !== lastKitText) { $('night-kit').hidden = !showKit; $('night-kit').innerHTML = kitText; lastKitText = kitText; }
   soldierView.update(state, rules, camera, me.id, alpha, now, dtMs);
   droneView.update(state, alpha, now);
+  blightView.update(state, rules, alpha, now);
+  if (state.blight) blightHud(state, me);
   fx.syncGrenades(state.grenades);
   placed.sync(state, me.team, now);
   fx.update(dtMs);
   // Through a magnified optic, once it is raised: the eyepiece view. Otherwise the world as normal.
   const scoped = aiming && eyepiece && viewModel.adsT > 0.85;
-  if (scoped) opticView.renderScoped(renderer, scene, camera, { sight: sightNow, zoom: zoomNow, baseFov: settings.fov, sway: scopeSway(me), timeS: now / 1000, soldiers: soldierView });
+  if (scoped) opticView.renderScoped(renderer, scene, camera, { sight: sightNow, zoom: zoomNow, baseFov: settings.fov, sway: scopeSway(me), timeS: now / 1000, soldiers: warmBodies });
   else renderer.render(scene, camera);
 
   // Your gun (hidden behind a scope's eyepiece when aiming, and when dead).
@@ -1107,6 +1137,52 @@ function draw(dtMs, now) {
   hud.reviveMarks(cls.revive && me.alive && !me.downed ? reviveMarks(state, me) : []);
   hud.update(state, me, dtMs);
 }
+
+/** Blight: the wave, how many are left, your cash, the break's countdown and the shop key. */
+let pendingBuy = null, lastBlightHtml = '';
+function blightHud(state, me) {
+  const b = state.blight;
+  const left = b.toSpawn + state.soldiers.filter((s) => s.team === 1 && s.alive).length;
+  const parts = [`<b>${escapeHtml(t('blight.wave', { n: Math.max(1, b.wave) }))}</b>`];
+  if (b.phase === 'wave') parts.push(escapeHtml(t('blight.left', { n: left })));
+  else if (b.phase === 'build') parts.push(escapeHtml(t('blight.break', { s: Math.ceil(b.timerMs / 1000) })), `<span class="key">U</span> ${escapeHtml(t('blight.shopKey'))}`);
+  parts.push(`<span class="cash">${escapeHtml(t('blight.cash', { n: me.cash ?? 0 }))}</span>`);
+  const html = parts.join(' · ');
+  if (html !== lastBlightHtml) { $('blight-hud').innerHTML = html; lastBlightHtml = html; }
+  if (!$('shop').hidden) drawShop(state, me);
+  if (b.phase !== 'build' && !$('shop').hidden) shopOpen(false);
+}
+
+/** The shop: open between waves (U, or the Shop button on touch screens). */
+function shopOpen(on) {
+  const st = match?.state;
+  if (on && st?.blight?.phase !== 'build') { hud.banner(t('shop.closed'), 1500); return; }
+  $('shop').hidden = !on;
+  if (on) { input.unlock(); drawShop(st, player()); } else if (match && !match.state.over && player()?.alive && !paused) input.lock();
+}
+
+let lastShopHtml = '';
+function drawShop(state, me) {
+  const shop = rules.modes.modes[state.modeId].shop;
+  const tier = me.dmgTier ?? 0;
+  const rows = shop.order.map((id) => {
+    const it = shop.items[id];
+    const cost = id === 'upgrade' ? it.cost * (tier + 1) : it.cost;
+    const maxed = id === 'upgrade' && tier >= it.maxTier;
+    const owned = it.weapon && me.loadout?.weapon === it.weapon;
+    const full = id === 'health' && me.hp >= rules.game.soldier.health;
+    const label = t(`shop.${id}`, { n: tier + 1 });
+    const off = maxed || owned || full || (me.cash ?? 0) < cost;
+    return `<button class="shop-item" data-buy="${id}" ${off ? 'disabled' : ''}><span>${escapeHtml(label)}</span><b>${maxed ? '-' : cost}</b></button>`;
+  }).join('');
+  const html = `<p class="shop-cash">${escapeHtml(t('shop.cash', { n: me.cash ?? 0 }))}</p><div class="shop-list">${rows}</div>`;
+  if (html !== lastShopHtml) { $('shop-body').innerHTML = html; lastShopHtml = html; }
+}
+$('shop-body').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-buy]');
+  if (b && !b.disabled) { pendingBuy = b.dataset.buy; sound.click(); }
+});
+$('shop-done').addEventListener('click', () => shopOpen(false));
 
 /** The drone's screen: its frame, how much battery is left and how to bring it home. */
 function droneHud(d) {

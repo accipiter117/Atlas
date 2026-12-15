@@ -72,6 +72,41 @@
         "radius": 10,
         "reloadMul": 0.85
       }
+    },
+    "shambler": {
+      "nameKey": "class.shambler",
+      "weapon": "claws",
+      "speedMul": 0.55,
+      "healthMul": 0.9,
+      "captureWeight": 0,
+      "braceSpreadMul": 1,
+      "zombie": true,
+      "cash": 50
+    },
+    "runner": {
+      "nameKey": "class.runner",
+      "weapon": "claws",
+      "speedMul": 1.4,
+      "healthMul": 0.6,
+      "captureWeight": 0,
+      "braceSpreadMul": 1,
+      "zombie": true,
+      "cash": 60,
+      "damageMul": 0.7
+    },
+    "bloater": {
+      "nameKey": "class.bloater",
+      "weapon": "claws",
+      "speedMul": 0.45,
+      "healthMul": 1.8,
+      "captureWeight": 0,
+      "braceSpreadMul": 1,
+      "zombie": true,
+      "cash": 100,
+      "burst": {
+        "radius": 3.5,
+        "damage": 70
+      }
     }
   },
   "weapons": {
@@ -765,6 +800,43 @@
       "botRange": 24,
       "flash": 0.7,
       "adsMs": 170
+    },
+    "claws": {
+      "nameKey": "weapon.claws",
+      "damage": 18,
+      "pellets": 1,
+      "rpm": 70,
+      "auto": false,
+      "mag": 999,
+      "reserve": 0,
+      "reloadMs": 500,
+      "range": 1.9,
+      "falloffStart": 2,
+      "falloffMin": 1,
+      "spread": {
+        "hip": 0,
+        "ads": 0,
+        "move": 0,
+        "bloom": 0,
+        "bloomMax": 0,
+        "recover": 10
+      },
+      "adsZoom": 1,
+      "kick": 0,
+      "botRange": 2,
+      "flash": 0,
+      "silent": true,
+      "melee": true,
+      "model": {
+        "body": "#4a5a3a",
+        "trim": "#4a5a3a",
+        "length": 0.1,
+        "barrel": 0.01,
+        "mag": "none",
+        "scope": false,
+        "kind": "pistol",
+        "sight": "notch3"
+      }
     }
   },
   "abilities": {
@@ -796,5 +868,6 @@
       "destroyMs": 1000
     }
   },
-  "_proximityNote": "proximity (shotguns): inside killRange metres any pellet that hits the head or torso puts the target down in one shot (killMul times full health, so it also beats the Recruit and Veteran damage handicap on bots); between killRange and boostRange pellets hit up to boostMul harder, falling to normal at boostRange."
+  "_proximityNote": "proximity (shotguns): inside killRange metres any pellet that hits the head or torso puts the target down in one shot (killMul times full health, so it also beats the Recruit and Veteran damage handicap on bots); between killRange and boostRange pellets hit up to boostMul harder, falling to normal at boostRange.",
+  "_blightNote": "The blighted (Blight mode only, not on the class menu): colonists turned feral by spores from the mines. speedMul and healthMul against a soldier's; claws are a short melee strike; damageMul scales their claws; cash is what a kill earns; a bloater bursts when killed (or when it reaches you), hurting everything within radius."
 }

@@ -5,7 +5,7 @@
 
 const BUTTONS = [
   ['fire', 'touch.fire'], ['ads', 'touch.aim'], ['jump', 'touch.jump'], ['crouch', 'touch.crouch'],
-  ['reload', 'touch.reload'], ['swap', 'touch.swap'], ['ability', 'touch.ability'], ['gadget', 'touch.gadget'], ['use', 'touch.use'], ['zoom', 'touch.zoom'], ['breath', 'touch.breath'],
+  ['reload', 'touch.reload'], ['swap', 'touch.swap'], ['ability', 'touch.ability'], ['gadget', 'touch.gadget'], ['use', 'touch.use'], ['zoom', 'touch.zoom'], ['breath', 'touch.breath'], ['shop', 'touch.shop'],
 ];
 
 export class TouchControls {
@@ -75,6 +75,7 @@ export class TouchControls {
     if (id === 'gadget') i.gadget = true;
     if (id === 'zoom') i.zoomPress = true;
     if (id === 'breath') i.touchBreath = !i.touchBreath;
+    if (id === 'shop') i.shopPress = true;
   }
 
   show(on) { this.root.hidden = !on; }

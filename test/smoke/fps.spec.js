@@ -445,6 +445,34 @@ test('recon drone: G launches it, you see from its camera with a battery meter, 
   expect(errors).toEqual([]);
 });
 
+test('blight: the wave panel shows, the shop opens between waves and sells, the blighted come in', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(180000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&autostart&mode=blight&map=colony&seed=blight');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('#blight-hud')).toBeVisible();
+  await expect(page.locator('#blight-hud')).toContainText('Wave 1');
+  await page.keyboard.press('u');
+  await expect(page.locator('#shop')).toBeVisible();
+  await page.evaluate(() => { const f = window.__fps, me = f.state.soldiers.find((s) => s.id === f.state.playerId); me.mag = 1; });
+  const cash0 = await page.evaluate(() => window.__fps.state.soldiers.find((s) => s.id === window.__fps.state.playerId).cash);
+  await page.locator('[data-buy=ammo]').click();
+  await page.evaluate(() => window.__fps.forceStep(2));
+  const cash1 = await page.evaluate(() => window.__fps.state.soldiers.find((s) => s.id === window.__fps.state.playerId).cash);
+  expect(cash1).toBeLessThan(cash0);
+  await page.screenshot({ path: 'test-results/fps-blight-shop.png' });
+  await page.locator('#shop-done').click();
+  await expect(page.locator('#shop')).toBeHidden();
+  for (let i = 0; i < 10; i++) await page.evaluate(() => window.__fps.forceStep(120));
+  await page.evaluate(() => window.__fps.drawNow());
+  expect(await page.evaluate(() => window.__fps.state.blight.phase)).toBe('wave');
+  await expect(page.locator('#blight-hud')).toContainText('left');
+  await page.screenshot({ path: 'test-results/fps-blight-wave.png' });
+  expect(errors).toEqual([]);
+});
+
 test('VIP escort: the VIP is marked and the advice says what to do', async ({ page }, info) => {
   laptopOnly(info);
   test.setTimeout(90000);
@@ -468,7 +496,7 @@ test('touch screens: the stick, look area and buttons drive the soldier', async 
   await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
   await page.evaluate(() => window.__fps.drawNow());
   await expect(page.locator('#touch')).toBeVisible();
-  await expect(page.locator('.tc-btn')).toHaveCount(11);
+  await expect(page.locator('.tc-btn')).toHaveCount(12);
   // Push the stick forward and check the command moves you.
   const cmd = await page.evaluate(() => {
     const stick = document.getElementById('tc-stick'), r = stick.getBoundingClientRect();

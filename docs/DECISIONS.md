@@ -1189,3 +1189,14 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Hips and knees bend.** Corners near those joints follow the parent bone partly (two bones per corner), so legs no longer hinge like a toy's.
 - **Compact files.** Positions as 16-bit numbers (a quarter of a millimetre), normals as bytes, all base64; the skeleton, animations and anchors are the cube export's own.
 
+## Frontier Strike: Blight (zombie survival) (Dec 2026)
+
+Matthew's choices: you plus a bot squad; blighted colonists (spores from the mines) rather than aliens or classic undead; endless waves with the best wave kept; and a shop with ammo and health, barricades, weapon upgrades, turrets and traps.
+
+- **Who the blighted are in the rules:** soldiers of team 1, with zombie classes in classes.json (shambler, runner, bloater) and claws (a short melee weapon). This means bullets, headshots, explosions, deaths and the kill feed all work unchanged.
+- **How they think:** they have their own brain in ai/bots.js. It reads view() and sends commands like every bot. view() gives the blighted every living enemy, since they hunt by smell.
+- **sim/blight.js:** holds waves, spawning, cash, the shop (cmd.buy), barricades (setWall to a boarded wall type that breaks back into the door or window), sentry guns, bloater bursts, the reachable edge spots (a flood from the squad's base) and taking back lost ones.
+- **Data:** every number is in modes.json blight. Barricade types are in terrain.json, with boards true.
+- **Bots on the squad:** they stay near the player and do not shop. They get a full load at each break instead.
+- **The look:** the blighted are drawn in code (render/blight.js), as are the sentry guns. Sprite Forge models can replace them later.
+

@@ -59,7 +59,8 @@ export class Hud {
   drawFeed() { $('feed').innerHTML = this.feed.map((f) => `<li>${f.html}</li>`).join(''); }
 
   name(s, me) {
-    const who = s.id === me?.id ? this.t('you') : s.name;
+    // The blighted have no names: they go by their kind.
+    const who = s.id === me?.id ? this.t('you') : s.name || this.t(this.rules.classes.classes[s.classId]?.nameKey ?? 'you');
     return `<span class="t${s.team}">${escapeHtml(who)}</span>`;
   }
 
@@ -112,7 +113,7 @@ export class Hud {
     const lw = mode.points ? left / full : left / full, rw = mode.points ? right / full : right / full;
     $('score').innerHTML = `<span>${left}</span><b class="bar t0"><i style="width:${(lw * 100).toFixed(1)}%"></i></b><span class="clock">${clock}</span><b class="bar t1"><i style="width:${(rw * 100).toFixed(1)}%"></i></b><span>${right}</span>`;
     $('points').innerHTML = state.points.map((p) => `<span class="${p.owner >= 0 ? `o${p.owner}` : ''}${p.contested ? ' contested' : ''}">${p.id}</span>`).join('');
-    $('advice').textContent = t(mode.points ? 'advice.conquest' : 'advice.tdm');
+    $('advice').textContent = t(mode.blight ? (state.blight.phase === 'build' ? 'advice.blightBreak' : 'advice.blight') : mode.points ? 'advice.conquest' : 'advice.tdm');
     return this.updateMe(state, me, dtMs);
   }
 

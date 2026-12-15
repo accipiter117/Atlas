@@ -1,5 +1,23 @@
 # Changelog
 
+## Frontier Strike: Blight, a zombie survival mode (Dec 2026)
+
+- **New mode: Blight.** You and three bot squad mates hold out against endless waves of the blighted, colonists turned feral by spores from the mines.
+  - **Shamblers** stagger.
+  - **Runners** are fast and fragile.
+  - **Bloaters** are slow and swollen, and burst when killed or when they reach you, so keep your distance.
+  - Waves get bigger, tougher and faster.
+  - Headshots drop the blighted quickest.
+- **Cash and the shop.**
+  - Kills earn cash, and everyone standing gets a bonus when a wave is held.
+  - Between waves, press U (or the Shop button on touch) to buy ammo, health, damage upgrades (three tiers), a different gun (SMG, shotgun, marksman rifle, machine gun), sentry guns and mines.
+  - You can also board up the door or window you face. The blighted claw barricades down, and the boards are drawn as wooden panels.
+- **Falling and coming back.** If you fall, you come back when your squad holds the wave. The run ends when nobody is left standing, and your best wave on each map is saved.
+- **What the blighted know.** The blighted always know where you are.
+  - They climb ladders and vault windows.
+  - If you hole up out of reach, they go for the nearest barricade by you.
+  - If one gets lost, it comes in again elsewhere, so a wave never stalls.
+
 ## Frontier Strike: enterable buildings on the original maps (Dec 2026)
 
 - **Colony:**

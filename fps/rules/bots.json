@@ -90,7 +90,7 @@
       "smokeMin": 2,
       "smokeMax": 16
     },
-    "_tacticsNote": "Fighting smarter. coverChance: how often a bot in a gunfight (enemy further than coverMinDist) moves to low cover or a window within coverRange metres and fights crouched from it, peeking to shoot. Below retreatHp a bot falls back to cover further from the enemy. flankChance of attackers swing out flankOffset metres to the side of a point's approach before going in. grenadeCoverMul multiplies the grenade chance when the enemy is behind cover or in a building. calloutEveryMs: how often a side's bots call out a new contact in the kill feed.",
+    "_tacticsNote": "Fighting smarter. coverChance: how often a bot in a gunfight (enemy further than coverMinDist) moves to low cover or a window within coverRange metres and fights crouched from it, peeking to shoot. Below retreatHp a bot falls back to cover further from the enemy. flankChance of attackers swing out flankOffset metres to the side of a point's approach before going in. grenadeCoverMul multiplies the grenade chance when the enemy is behind cover or in a building. calloutEveryMs: how often a side's bots call out a new contact in the kill feed. squadSpread: in Blight, bots stay about this many metres from the player.",
     "coverChance": 0.7,
     "coverRange": 7,
     "coverMinDist": 9,
@@ -102,6 +102,16 @@
     "breathRange": 30,
     "recoilComp": 0.7,
     "droneChance": 0.03,
-    "droneRange": 25
+    "droneRange": 25,
+    "squadSpread": 5,
+    "blight": {
+      "_note": "The blighted (Blight mode): they strike when within strikeRange metres, turn at turnRate (radians a second), and when held up for stuckMs at a boarded door or window within clawReach metres they claw it down. When their prey is within siegeRange metres but out of reach (above them, or walled in), for siegeMs they go for the nearest boarded door or window by the prey instead.",
+      "strikeRange": 1.6,
+      "turnRate": 4,
+      "stuckMs": 400,
+      "clawReach": 1.2,
+      "siegeRange": 8,
+      "siegeMs": 4000
+    }
   }
 }

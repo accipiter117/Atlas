@@ -5,6 +5,7 @@
     "tdm",
     "sd",
     "vip",
+    "blight",
     "range"
   ],
   "modes": {
@@ -85,6 +86,105 @@
       "vipDamageMul": 0.6,
       "extractRadius": 5,
       "timeLimitMs": 3600000
+    },
+    "blight": {
+      "_note": "Blight: you and a bot squad hold out against endless waves of the blighted. Between waves (buildMs) you spend cash earned from kills in the shop; the dead come back at the start of each break. A wave is base plus perWave times its number, at most maxAlive at once, coming in every spawnGapMs from the map's edges at least spawnAway metres from the squad. Each wave they get tougher (hpGrowth) and faster (speedGrowth, up to speedCap). mix: from wave `from`, a share of each kind growing by `grow` a wave up to `max` (the rest are shamblers). The run ends when nobody in the squad is left standing; your best wave is kept. One that stays more than lostRange metres from everyone in the squad for lostMs is taken back and comes in again elsewhere (so a lost one never holds up a wave).",
+      "nameKey": "mode.blight",
+      "blurbKey": "mode.blight.blurb",
+      "points": false,
+      "spawnAtPoints": false,
+      "blight": true,
+      "squadSize": 4,
+      "timeLimitMs": 36000000,
+      "buildMs": 25000,
+      "firstBuildMs": 15000,
+      "base": 6,
+      "perWave": 3,
+      "maxAlive": 18,
+      "spawnGapMs": 700,
+      "spawnAway": 25,
+      "hpGrowth": 0.08,
+      "speedGrowth": 0.025,
+      "speedCap": 1.35,
+      "mix": {
+        "runner": {
+          "from": 2,
+          "share": 0.15,
+          "grow": 0.03,
+          "max": 0.4
+        },
+        "bloater": {
+          "from": 3,
+          "share": 0.1,
+          "grow": 0.02,
+          "max": 0.25
+        }
+      },
+      "startCash": 300,
+      "waveBonus": 100,
+      "shop": {
+        "_note": "What you can buy between waves. cost in cash. upgrade: each tier adds damageStep to your guns' damage, up to maxTier, and costs cost times the tier. weapon: swaps your main gun. sentry: an automatic gun on a tripod (range metres, damage a shot, fires every fireMs, lasts lastMs or ammo shots, at most maxEach per soldier). mine: places one of your class's mines (or a proximity mine) ahead of you. barricade: boards up the door or window you face, within reach metres.",
+        "items": {
+          "ammo": {
+            "cost": 100
+          },
+          "health": {
+            "cost": 100
+          },
+          "barricade": {
+            "cost": 150,
+            "reach": 2.5
+          },
+          "upgrade": {
+            "cost": 250,
+            "damageStep": 0.15,
+            "maxTier": 3
+          },
+          "smg": {
+            "cost": 250,
+            "weapon": "smg"
+          },
+          "shotgun": {
+            "cost": 300,
+            "weapon": "shotgun"
+          },
+          "dmr": {
+            "cost": 350,
+            "weapon": "dmr"
+          },
+          "lmg": {
+            "cost": 400,
+            "weapon": "lmg"
+          },
+          "sentry": {
+            "cost": 500,
+            "range": 16,
+            "damage": 22,
+            "fireMs": 180,
+            "lastMs": 120000,
+            "ammo": 300,
+            "maxEach": 2,
+            "hp": 150
+          },
+          "mine": {
+            "cost": 75
+          }
+        },
+        "order": [
+          "ammo",
+          "health",
+          "barricade",
+          "upgrade",
+          "smg",
+          "shotgun",
+          "dmr",
+          "lmg",
+          "sentry",
+          "mine"
+        ]
+      },
+      "lostRange": 20,
+      "lostMs": 45000
     }
   }
 }

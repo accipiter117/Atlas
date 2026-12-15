@@ -236,7 +236,7 @@ function drawWalls(B, map, m) {
       for (const u of [-0.95, 0, 0.95]) B.put(m.darkMetal, G.box, x + (alongX ? u : 0), base + 0.5, z + (alongX ? 0 : u), 0, 0.06, 1, 0.06);
       return;
     }
-    const mt = ty.id.includes('ence') ? fenceMat : ty.id === 'plank' || ty.id === 'breach' ? boards : wallMat;
+    const mt = ty.id.includes('ence') ? fenceMat : ty.id === 'plank' || ty.id === 'breach' || ty.boards ? boards : wallMat;
     const thick = mt === fenceMat ? 0.08 : map.terrain.wallThick;
     let y = 0;
     const opens = [...ty.open].sort((p, q) => p[0] - q[0]);
