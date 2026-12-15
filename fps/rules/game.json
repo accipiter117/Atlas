@@ -91,7 +91,9 @@
   "teamSizes": [
     5,
     10,
-    15
+    15,
+    24,
+    32
   ],
   "graphics": {
     "_note": "Graphics quality presets (presentation only): shadow map size (0 = no shadows), the most screen pixels per CSS pixel, how much weather to draw, and how much ground clutter (pebbles, tufts) to scatter (applies from the next map loaded).",
@@ -201,5 +203,6 @@
       "squad.lima"
     ],
     "colour": "#5ee07a"
-  }
+  },
+  "_teamSizesNote": "Team sizes on the menu. A map offers only the sizes up to its maxTeamSize (15 when not given), so the big sizes appear only on maps built for them."
 }

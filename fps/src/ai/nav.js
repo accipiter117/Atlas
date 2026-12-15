@@ -177,6 +177,28 @@ export function fieldTo(nav, goal) {
   return f;
 }
 
+/**
+ * Cost to reach every node from the start node (Dijkstra over the links, forwards), searching
+ * no further than maxCost. Nodes not reached keep 1e9.
+ */
+export function fieldFrom(nav, start, maxCost = Infinity) {
+  const n = nav.y.length;
+  const f = new Float64Array(n).fill(1e9);
+  if (start < 0) return f;
+  f[start] = 0;
+  const heap = [[0, start]];
+  while (heap.length) {
+    const [d, a] = pop(heap);
+    if (d > f[a]) continue;
+    const list = nav.out[a];
+    for (let i = 0; i < list.length; i += 3) {
+      const b = list[i], nd = d + list[i + 1];
+      if (nd < f[b] && nd <= maxCost) { f[b] = nd; push(heap, [nd, b]); }
+    }
+  }
+  return f;
+}
+
 function push(hp, item) {
   hp.push(item);
   let i = hp.length - 1;

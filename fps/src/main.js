@@ -222,7 +222,9 @@ function drawMenu() {
   choices($('pick-cond'), ['random', ...rules.conditions.order].map((c) => ({ value: c, label: t(c === 'random' ? 'cond.random' : rules.conditions.conditions[c].nameKey) })), settings.conditions, (v) => { settings.conditions = v; saveSettings(); showMap(settings.map); drawMenu(); });
   choices($('pick-mode'), rules.modes.order.map((m) => ({ value: m, label: t(rules.modes.modes[m].nameKey) })), settings.mode, (v) => { settings.mode = v; saveSettings(); drawMenu(); });
   $('mode-blurb').textContent = t(rules.modes.modes[settings.mode].blurbKey);
-  choices($('pick-size'), rules.game.teamSizes.map((n) => ({ value: n, label: t('menu.perSide', { n }) })), settings.teamSize, (v) => { settings.teamSize = v; saveSettings(); drawMenu(); });
+  // Only the sizes the chosen map is built for (its maxTeamSize, 15 when not given).
+  const sizes = teamSizesFor(settings.map);
+  choices($('pick-size'), sizes.map((n) => ({ value: n, label: t('menu.perSide', { n }) })), sizes.includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, (v) => { settings.teamSize = v; saveSettings(); drawMenu(); });
   choices($('pick-bots'), rules.bots.order.map((d) => ({ value: d, label: t(rules.bots.difficulty[d].nameKey) })), settings.bots, (v) => { settings.bots = v; saveSettings(); drawMenu(); });
   drawClassCards();
   $('sens').value = settings.sens;
@@ -407,7 +409,7 @@ async function startMatch() {
   await sheetsReady;
   $('deploy').disabled = false;
   const seed = params.has('seed') ? seedFrom(params.get('seed')) : (Date.now() >>> 0);
-  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, conditions: settings.conditions, playerTeam: settings.side, playerClass: settings.classId, playerLoadout: loadoutFor(settings.classId), playerName: t('you'), teamSize: rules.game.teamSizes.includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
+  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, conditions: settings.conditions, playerTeam: settings.side, playerClass: settings.classId, playerLoadout: loadoutFor(settings.classId), playerName: t('you'), teamSize: teamSizesFor(settings.map).includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
   showMap(state.mapId, state.conditionId);
   hud = new Hud(t, rules, map, colours);
   const bots = createBots(state, rules, map, settings.bots);
@@ -832,6 +834,12 @@ input.onKey = (code, down) => {
     if (paused) { setPaused(false); input.lock(); last = performance.now(); } else { setPaused(true); input.unlock(); }
   }
 };
+
+/** Team sizes offered on a map: up to its maxTeamSize (15 when not given). */
+function teamSizesFor(mapId) {
+  const most = rules.maps[mapId]?.maxTeamSize ?? 15;
+  return rules.game.teamSizes.filter((n) => n <= most);
+}
 
 let pendingOrder = null;
 /** The open point nearest to where you are looking, as an order: defend it if your side holds it, else attack it. */

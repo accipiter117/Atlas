@@ -104,6 +104,23 @@
       "followChance": 0.75,
       "followRange": 22,
       "spawnOnSquadChance": 0.55
-    }
+    },
+    "thinkTiers": [
+      {
+        "within": 60,
+        "every": 6
+      },
+      {
+        "within": 120,
+        "every": 12
+      },
+      {
+        "every": 24
+      }
+    ],
+    "maxFields": 256,
+    "_scaleNote": "Large battles plan, step 2. Bots out of a fight think less often the further they are from the human player (thinkTiers: within metres, every ticks; the last tier has no limit; a bot with a target, or hurt in the last 3 s, always uses the first tier). With no human player (bots only) every bot uses the first tier. maxFields caps the cached route fields (the least recently used is dropped). newFieldsPerTick caps how many new route fields all bots together work out in one tick (a bot waiting its turn heads straight for its goal). perchRouteMul bounds the search for reachable perches to perchRange times it in route cost.",
+    "newFieldsPerTick": 2,
+    "perchRouteMul": 4
   }
 }

@@ -3,7 +3,7 @@
 // own (seeded from the match seed), so the rules never depend on the AI.
 
 import { view, spawnOptions, weaponOf, eyeOf, heightOf, roundJob } from '../sim/match.js';
-import { buildNav, nodeAt, goalNode, fieldTo, JUMP, LADDER } from './nav.js';
+import { buildNav, nodeAt, goalNode, fieldTo, fieldFrom, JUMP, LADDER } from './nav.js';
 import { lineClear, columnTop, floorUnder, blocked, wallBetween, wallCover } from '../sim/map.js';
 import { makeRng, next, range } from '../sim/rng.js';
 
@@ -23,12 +23,29 @@ export function createBots(state, rules, map, difficulty) {
     });
   }
   const dark = !!rules.conditions?.conditions[state.conditionId]?.dark;
-  return { brains, diff, brain: rules.bots.brain, fields: new Map(), rules, map, dark };
+  const bots = { brains, diff, brain: rules.bots.brain, fields: new Map(), rules, map, dark };
+  // Build the route graph now, while the match loads, not on the first tick of play.
+  if (brains.size) navFor(bots);
+  return bots;
+}
+
+/**
+ * How many ticks until a bot next thinks: often when in a fight or near the human player,
+ * less often far away (bots.json thinkTiers). Depends only on the state, so replays stay exact.
+ */
+function thinkEvery(state, brain, s, b) {
+  const tiers = brain.thinkTiers;
+  if (!tiers || b.enemy >= 0 || state.timeMs - s.lastHurtMs < 3000) return brain.thinkEveryTicks;
+  const me = state.playerId >= 0 ? state.soldiers.find((o) => o.id === state.playerId) : null;
+  if (!me) return tiers[0].every;
+  const d = Math.hypot(me.x - s.x, me.z - s.z);
+  return (tiers.find((t) => t.within === undefined || d <= t.within) ?? tiers[tiers.length - 1]).every;
 }
 
 /** Commands for every bot this tick. */
 export function botCommands(bots, state, cmds) {
   bots.now = state.timeMs;
+  bots.newFields = bots.brain.newFieldsPerTick ?? Infinity;
   for (const s of state.soldiers) {
     const b = bots.brains.get(s.id);
     // Range targets just stand there.
@@ -63,7 +80,7 @@ function think(bots, state, s, b) {
 
   // Perception, a few times a second.
   if (--b.thinkIn <= 0) {
-    b.thinkIn = brain.thinkEveryTicks;
+    b.thinkIn = thinkEvery(state, brain, s, b);
     const v = view(state, rules, map, s.id, diff.sightRange, brain.hearRange);
     b.seen = v.enemies.filter((e) => e.seen || e.dist <= brain.hearRange);
     // Who to fight: whoever just hurt us, else the nearest we can see in our field of view.
@@ -459,7 +476,16 @@ function steer(bots, state, s, b, goal = b.goal) {
   const gy = goal.y ?? 0;
   const key = `${Math.floor(goal.x / map.tile)},${Math.floor(goal.z / map.tile)},${Math.round(gy)}`;
   let field = bots.fields.get(key);
-  if (!field) { field = fieldTo(nav, goalNode(nav, goal.x, gy, goal.z)); bots.fields.set(key, field); }
+  if (field) { bots.fields.delete(key); bots.fields.set(key, field); } else {
+    // Only so many new routes are worked out each tick (spikes at the start of a big match);
+    // until its turn comes a bot heads straight for its goal.
+    if (bots.newFields <= 0) return { x: dx / dist, z: dz / dist, far: dist > 25 };
+    bots.newFields--;
+    field = fieldTo(nav, goalNode(nav, goal.x, gy, goal.z));
+    bots.fields.set(key, field);
+    // Keep only the most recently used route fields.
+    if (bots.fields.size > (bots.brain.maxFields ?? Infinity)) bots.fields.delete(bots.fields.keys().next().value);
+  }
   const here = nodeAt(nav, s.x, s.y, s.z);
   const direct = { x: dx / dist, z: dz / dist, far: dist > 25 };
   if (here < 0 || field[here] >= 1e9) return direct;
@@ -495,13 +521,15 @@ function perchesFor(bots, p) {
   if (bots.perches.has(key)) return bots.perches.get(key);
   const t = map.tile, out = [];
   const from = goalNode(nav, p.x, p.y ?? 0, p.z);
+  // One search outwards from the point (bounded) says which perches can be reached from it.
+  const reach = fieldFrom(nav, from, brain.perchRange * (brain.perchRouteMul ?? 4));
   for (let n = 0; n < nav.y.length; n++) {
     const y = nav.y[n];
     if (Number.isNaN(y) || y < (p.y ?? 0) + brain.perchAbove || nav.crouch[n]) continue;
     const k = Math.floor(n / 3), x = (k % map.w + 0.5) * t, z = (Math.floor(k / map.w) + 0.5) * t;
     if (Math.hypot(x - p.x, z - p.z) > brain.perchRange) continue;
     if (!lineClear(map, x, y + 1.3, z, p.x, (p.y ?? 0) + 1, p.z)) continue;
-    if (fieldTo(nav, n)[from] >= 1e9) continue;
+    if (reach[n] >= 1e9) continue;
     out.push({ x, y, z, perch: true });
   }
   bots.perches.set(key, out);
