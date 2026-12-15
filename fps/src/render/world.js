@@ -843,9 +843,24 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
       B.put(rockMats[Math.floor(rnd() * 3)], G.rock, x + Math.cos(a) * d, q * 0.3, z + Math.sin(a) * d, rnd() * 3, q, q * (0.6 + rnd() * 0.5), q, rnd() * 3, rnd() * 3);
     }
   }
+  // Boulders (1.3 m cover tiles): a big rock filling most of the tile with smaller ones round it.
+  for (let r = 0; r < map.h; r++) {
+    for (let c = 0; c < map.w; c++) {
+      const k = r * map.w + c;
+      if (map.kinds[k] !== 'boulder') continue;
+      const [x, z] = at(c, r);
+      B.lift = map.base[k];
+      const hk = map.heights[k], j = hash(c, r, 5);
+      B.put(rockMats[Math.floor(j * 3)], G.rock, x, hk * 0.45, z, j * 6, t * 0.38, hk * 0.75, t * 0.33, hash(c, r, 6), hash(c, r, 7));
+      for (let i = 0; i < 2; i++) {
+        const a = hash(c, r, 8 + i) * Math.PI * 2, q = 0.4 + hash(c, r, 10 + i) * 0.5;
+        B.put(rockMats[i + 1 > 2 ? 2 : i + 1], G.rock, x + Math.cos(a) * t * 0.3, q * 0.3, z + Math.sin(a) * t * 0.3, a, q, q * 0.7, q);
+      }
+    }
+  }
   scatterClutter(B, map, theme, rockMats, at);
   if (map.fence) drawFence(B, map, theme, darkMetal);
-  if (map.decor?.length) drawDecor(B, map, { concreteMat, darkMetal, metalMat, hazardMat, lit }, root, lights);
+  if (map.decor?.length) drawDecor(B, map, { concreteMat, darkMetal, metalMat, hazardMat, lit, scrub: theme.scrub }, root, lights);
 
   // Decks (floors, roofs, bridges, stairs) and ladders never change.
   drawDecks(B, map, { concreteMat, roofMat, metalMat, darkMetal, trimMat });
@@ -925,6 +940,7 @@ function waterGeometry(map) {
 
 /** Things drawn only, from the map's decor list: warning and minefield signs, sensor pylons, the dam. */
 function drawDecor(B, map, m, root, lights) {
+  map.scrub = (m.scrub ?? ['#5d6a3c']).map((c) => mat(`scrub:${c}`, () => { const q = new THREE.MeshLambertMaterial({ color: c, flatShading: true }); q.userData.noShadow = true; return q; }));
   const signMat = lambert('sign', { color: '#d8d2c4' }), redMat = lambert('signRed', { color: '#a5362a' });
   const pylonGlow = glow('#ff5a3c');
   for (const d of map.decor) {
@@ -998,6 +1014,14 @@ function drawDecor(B, map, m, root, lights) {
           const ox = Math.cos(d.ry) * s, oz = -Math.sin(d.ry) * s, nox = Math.cos(next.ry) * s, noz = -Math.sin(next.ry) * s;
           B.bar(m.darkMetal, V(d.x + ox, y + 6.7, d.z + oz), V(next.x + nox, ny + 6.7, next.z + noz), 0.02, G.cyl6);
         }
+      }
+    } else if (d.kind === 'scrub') {
+      // A low bush (under 40 cm): a few squashed blobs in the map's scrub colours.
+      B.lift = groundAt(map, d.x, d.z);
+      const cols = map.scrub;
+      for (let i = 0; i < 3; i++) {
+        const a = hash(Math.round(d.x * 7), Math.round(d.z * 7), i), q = (0.35 + a * 0.3) * d.s;
+        B.put(cols[(i + Math.round(d.x)) % cols.length], G.rock, d.x + (a - 0.5) * 0.9 * d.s, q * 0.35, d.z + (hash(Math.round(d.z * 5), i, 3) - 0.5) * 0.9 * d.s, a * 6, q, Math.min(0.38, q * 0.7), q);
       }
     } else if (d.kind === 'dam') {
       // The dam: a concrete wall from the reservoir bed up to the crest, with buttresses and
@@ -1078,6 +1102,18 @@ function floorTexture(map, colours, theme) {
   const r = fxRandom(7);
   g.fillStyle = theme.ground; g.fillRect(0, 0, c.width, c.height);
   const sp = px / 24;
+  // Big soft patches of other ground colours (greener grass, drier dirt) so open land is not one tone.
+  if (theme.patches) {
+    const pr = fxRandom(31);
+    const n = Math.round(map.w * map.h / 60);
+    for (let i = 0; i < n; i++) {
+      const x = pr() * c.width, y = pr() * c.height, rad = (6 + pr() * 16) * px;
+      const col = theme.patches[Math.floor(pr() * theme.patches.length)];
+      const grad = g.createRadialGradient(x, y, 0, x, y, rad);
+      grad.addColorStop(0, hexA(col, 0.32)); grad.addColorStop(1, hexA(col, 0));
+      g.fillStyle = grad; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+    }
+  }
   for (let i = 0; i < map.w * map.h * 10; i++) {
     g.fillStyle = r() < 0.6 ? hexA(theme.groundSpeck, 0.16 * r()) : `rgba(255,235,210,${(0.07 * r()).toFixed(3)})`;
     g.fillRect(r() * c.width, r() * c.height, (1 + r() * 5) * sp, (1 + r() * 4) * sp);
@@ -1136,15 +1172,18 @@ function floorTexture(map, colours, theme) {
   }
   // Contact shadow: the ground darkens where it meets a wall or a block, as it does under
   // the eaves of a real building (the sun's shadow alone leaves buildings looking pasted on).
+  // About 1.5 m wide whatever the tile size; on big tiles only buildings get it (round a crate
+  // a tile-sized dark square would show).
+  const minTall = map.tile > 2 ? 1.5 : 0.5;
   for (let row = 0; row < map.h; row++) {
     for (let col = 0; col < map.w; col++) {
       const k = row * map.w + col;
-      if (map.heights[k] < 0.5) continue;
+      if (map.heights[k] < minTall) continue;
       for (const [dc, dr] of DIRS) {
         const nc = col + dc, nr = row + dr;
         if (kindAt(nc, nr) === 'edge' || map.heights[nr * map.w + nc] >= 0.5) continue;
         const ex = (dc > 0 ? col + 1 : dc < 0 ? col : nc) * px, ey = (dr > 0 ? row + 1 : dr < 0 ? row : nr) * px;
-        const w = px * 0.75;
+        const w = px * Math.min(0.75, 1.5 / map.tile);
         const grad = dc ? g.createLinearGradient(ex, 0, ex + dc * w, 0) : g.createLinearGradient(0, ey, 0, ey + dr * w);
         grad.addColorStop(0, 'rgba(18,12,8,0.42)'); grad.addColorStop(0.35, 'rgba(18,12,8,0.16)'); grad.addColorStop(1, 'rgba(18,12,8,0)');
         g.fillStyle = grad;

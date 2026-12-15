@@ -10,6 +10,7 @@ On the `fps-large-battles` branch, for a later merge (plan: docs/fps/PLAN-LARGE-
 - **Halvard Valley, next pass:** a town of buildings you can go into (two storey ones with stairs and upstairs windows) plus key buildings by the points and in each base; a smaller Conquest in the middle of the valley for 16 a side and under; Breakthrough gets 7 minutes a sector on the clock; when the front moves past you there are 30 seconds to fall back.
 - **Halvard Valley set pieces:** a proper concrete dam with a raised crest and spillway gates, the Coalition spaceport's landing pads, hangar and beacon mast, the Legion's bunker line, landing zones for Breakthrough's bases, and signs, minefield warnings and sensor pylons round the fence with gateways for the roads.
 - **Halvard Valley, town detail:** normal-sized doors and windows (solid wall either side, and the rules know it: you fit through the door's middle, shots pass only through the window), street lamps, power poles, floodlights, rooftop boxes and aerials, more crates and barriers in the streets; at night the lamps, floodlights and windows light up. Fixed a way to fall into the reservoir from its shore.
+- **Halvard Valley terrain:** rounded rocky hills in place of the sharp-edged ones, gently rolling ground, shell craters and low earth berms, boulders to take cover behind, scrub, and patches of greener and drier ground. No more square steps under cover on slopes.
 
 ## Frontier Strike: a worn, lived-in world (Dec 2026)
 

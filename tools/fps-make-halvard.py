@@ -40,6 +40,7 @@ LEGEND = {
     "_": {"h": 0, "kind": "ford"},
     "f": {"h": 0, "kind": "floor"},
     "P": {"h": 0, "kind": "pad"},
+    "o": {"h": 1.3, "kind": "boulder"},
     "#": {"h": 3.2, "kind": "prefab"},
     "H": {"h": 3.4, "kind": "hab"},
     "F": {"h": 6.5, "kind": "hall"},
@@ -61,7 +62,8 @@ THEME = {
     "road": "rgba(48,46,42,0.6)", "rock": "#6c6a5c", "rockDark": "#45443a", "peak": "#d9dcd8",
     "sun": {"colour": "#fff2dc", "intensity": 0.85, "dir": [-50, 70, -30]},
     "hemi": {"sky": "#e3ecf0", "ground": "#4d4a38", "intensity": 0.8}, "lamps": False, "haze": "#c3ccd0",
-    "tufts": 0.5, "tuft": "#6b7448", "water": "#3f6f86", "fence": "#d9e2e6"
+    "tufts": 0.5, "tuft": "#6b7448", "water": "#3f6f86", "fence": "#d9e2e6",
+    "patches": ["#6c7646", "#8e8160", "#64634f", "#77804f"], "scrub": ["#5d6a3c", "#6e7445", "#7a6f48"]
 }
 
 
@@ -103,6 +105,18 @@ def poly_dist(px, pz, poly):
     return seg_dist(px, pz, poly + [poly[0]])[0]
 
 
+def vnoise(x, z, scale, seed):
+    """Smooth value noise between -1 and 1 at a feature size of `scale` metres (fixed seed)."""
+    r = np.random.RandomState(seed)
+    lat = r.uniform(-1, 1, (64, 64))
+    fx, fz = x / scale + 7.3, z / scale + 3.1
+    ix, iz = np.floor(fx).astype(int), np.floor(fz).astype(int)
+    u, v = smooth(fx - ix), smooth(fz - iz)
+    a = lat[iz % 64, ix % 64]; b = lat[iz % 64, (ix + 1) % 64]
+    c = lat[(iz + 1) % 64, ix % 64]; d = lat[(iz + 1) % 64, (ix + 1) % 64]
+    return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v
+
+
 def main():
     L = json.load(open(LAYOUT))
     band = L["band"]
@@ -112,9 +126,61 @@ def main():
     T = L["terrain"]
     river = T["river"]
 
+    # Smaller ground features so the open land is not flat: shell craters with a lip, low earth
+    # berms to crouch behind. Placed by a fixed seed, kept off roads, bases, the town and the river.
+    trng = random.Random(4242)
+    hq_r = [p["rect"] for p in L["places"] if p["kind"] == "hq"]
+    calm_r = hq_r + [p["rect"] for p in L["places"] if p["id"] in ("town", "dam", "railyard")]
+    pts = [p["at"] + [p["r"]] for p in L["modes"]["conquest"]["points"]] + [p["at"] + [p["r"]] for s_ in L["modes"]["breakthrough"]["sectors"] for p in s_["points"]]
+
+    def open_spot(x, z, pad):
+        if any(x0 - pad <= x <= x0 + rw + pad and z0 - pad <= z <= z0 + rd_ + pad for x0, z0, rw, rd_ in calm_r):
+            return False
+        if seg_dist(np.array([x]), np.array([z]), river["path"])[0][0] < river["width"] / 2 + river["bank"] + pad:
+            return False
+        for road in L["roads"]:
+            if seg_dist(np.array([x]), np.array([z]), road["path"])[0][0] < road["width"] / 2 + pad:
+                return False
+        return not any(math.hypot(x - a, z - b) < r * 0.4 for a, b, r in pts)
+    craters, berms = [], []
+    while len(craters) < 70:
+        x, z = trng.uniform(10, PW - 10), trng.uniform(20, PD + 10)
+        if open_spot(x, z, 6):
+            craters.append((x, z, trng.uniform(3, 7), trng.uniform(0.7, 1.4)))
+    while len(berms) < 22:
+        x, z = trng.uniform(20, PW - 20), trng.uniform(40, PD - 5)
+        a, ln = trng.uniform(0, math.pi), trng.uniform(18, 36)
+        ex, ez = math.cos(a) * ln / 2, math.sin(a) * ln / 2
+        if open_spot(x - ex, z - ez, 8) and open_spot(x + ex, z + ez, 8) and open_spot(x, z, 8):
+            berms.append(([[x - ex, z - ez], [x + ex, z + ez]], trng.uniform(1.3, 1.8)))
+
+    def calm_mask(lx, lz):
+        """1 out in the country, falling to 0 in the bases and low in the town and yards."""
+        m = np.ones(lx.shape)
+        for x0, z0, rw, rd_ in hq_r:
+            dx = np.maximum(np.maximum(x0 - lx, lx - x0 - rw), 0)
+            dz = np.maximum(np.maximum(z0 - lz, lz - z0 - rd_), 0)
+            m = np.minimum(m, smooth(np.hypot(dx, dz) / 25))
+        for x0, z0, rw, rd_ in calm_r[len(hq_r):]:
+            dx = np.maximum(np.maximum(x0 - lx, lx - x0 - rw), 0)
+            dz = np.maximum(np.maximum(z0 - lz, lz - z0 - rd_), 0)
+            m = np.minimum(m, 0.25 + 0.75 * smooth(np.hypot(dx, dz) / 20))
+        for road in L["roads"]:
+            if road["kind"] in ("road", "rail"):
+                d, _ = seg_dist(lx, lz, road["path"])
+                m = np.minimum(m, 0.35 + 0.65 * smooth((d - road["width"] / 2) / 10))
+        return m
+
     def ground_at(lx, lz):
         """Height at layout coordinates (arrays)."""
-        hgt = np.zeros(lx.shape)
+        # Gently rolling land everywhere (calmer in the bases, the town and along the roads).
+        hgt = (1.7 * vnoise(lx, lz, 70, 11) + 0.6 * vnoise(lx, lz, 24, 12)) * calm_mask(lx, lz)
+        for x, z, r_, dp in craters:
+            d = np.hypot(lx - x, lz - z)
+            hgt += -dp * smooth(1 - d / r_) + 0.35 * dp * np.exp(-((d - r_) / (r_ * 0.3)) ** 2)
+        for path, bh in berms:
+            d, _ = seg_dist(lx, lz, path)
+            hgt += bh * smooth(1 - d / 4.5)
         for b in T["bumps"]:
             d = np.hypot(lx - b["at"][0], lz - b["at"][1])
             hgt += b["height"] * 0.5 * (1 + np.cos(np.pi * np.clip(d / b["radius"], 0, 1)))
@@ -130,10 +196,10 @@ def main():
             d = np.hypot(lx - p["at"][0], lz - p["at"][1])
             # A flat floor and steep (still climbable) sides 16 m wide.
             hgt -= p["depth"] * smooth((p["radius"] - d) / 16)
-        # Rock outcrops: steep sided, flat topped, too steep to walk up. Cover between the points.
+        # Rock outcrops: rounded rocky hills, steep near the top, ringed by boulders (placed later).
         for ox, oz, orad in L["outcrops"]:
             d = np.hypot(lx - ox, lz - oz)
-            hgt += orad * 0.55 * np.clip((orad - d) / 3.0, 0, 1)
+            hgt += orad * 0.5 * smooth((orad * 1.2 - d) / (orad * 0.9))
         # The reservoir: a basin four metres down with gentle shores.
         res = T["reservoir"]["polygon"]
         ins = inside_poly(lx, lz, res)
@@ -376,6 +442,21 @@ def main():
             else:
                 put(px + math.cos(a) * d, pz + math.sin(a) * d, 1, 2, ch)
 
+    # Boulders (real cover, 1.3 m): rings round the rocky hills and small clusters in the open.
+    for ox, oz, orad in L["outcrops"]:
+        for k in range(int(orad * 0.8)):
+            a = rng.uniform(0, math.tau)
+            d = orad * rng.uniform(0.9, 1.5)
+            x, z = ox + math.cos(a) * d, oz + math.sin(a) * d
+            if not near_point(x, z, 4):
+                put(x, z, 1, 1, 'o')
+    for _ in range(55):
+        x, z = rng.uniform(20, PW - 20), rng.uniform(30, PD - 10)
+        if near_point(x, z, 8) or not open_spot(x, z, 4):
+            continue
+        for k in range(rng.randint(2, 4)):
+            put(x + rng.uniform(-7, 7), z + rng.uniform(-7, 7), 1, 1, 'o')
+
     # Scattered cover along the flanks and the open southern plain (tank traps, rubble, sandbags).
     for _ in range(260):
         lx = rng.uniform(20, PW - 20)
@@ -399,8 +480,9 @@ def main():
 
     # Level the ground under every block so it sits flat.
     in_house = {(c, r) for hs in houses for r in range(hs["r0"], hs["r0"] + hs["d"]) for c in range(hs["c0"], hs["c0"] + hs["w"])}
-    for (c, r) in blocks:
-        if (c, r) in in_house:
+    for (c, r), ch in blocks.items():
+        # Low cover (crates, sandbags, boulders, pads) follows the ground; tall blocks stand level.
+        if (c, r) in in_house or LEGEND[ch]["h"] < 1.5:
             continue
         avg = (ground[r, c] + ground[r, c + 1] + ground[r + 1, c] + ground[r + 1, c + 1]) / 4
         ground[r, c] = ground[r, c + 1] = ground[r + 1, c] = ground[r + 1, c + 1] = avg
@@ -563,6 +645,17 @@ def main():
                     line += 1  # a break in the line: no wire across it
                 d += 32
             run += seg
+    # Low scrub in the open (under 40 cm, too small to hide behind), in loose clumps.
+    srng = random.Random(77)
+    for _ in range(170):
+        x, z = srng.uniform(-80, PW + 80), srng.uniform(-60, PD + 80)
+        if not open_spot(x, z, 2):
+            continue
+        for k in range(srng.randint(3, 7)):
+            bx_, bz_ = x + srng.uniform(-9, 9), z + srng.uniform(-9, 9)
+            c_, r_ = int((bx_ + band) // TILE), int((bz_ + band) // TILE)
+            if 0 <= c_ < w and 0 <= r_ < h and grid[r_, c_] == '.':
+                decor.append({"kind": "scrub", "x": round(bx_ + band, 1), "z": round(bz_ + band, 1), "s": round(srng.uniform(0.6, 1.2), 2)})
     decor.append({"kind": "dam", "x0": dx0 + band + 18, "z0": dz0 + band, "x1": dx0 + dw + band - 18, "z1": dz0 + dd + band, "top": DAM_TOP, "base": -4})
 
     def world(lx, lz):

@@ -84,6 +84,13 @@ Nothing here is live. Each part has tests and passes `npm run check`.
 - **Fixed:** a bot walked off the reservoir shore and drowned; deep water was closed only to feet within 3.5 m of its bed. It is now closed to anyone less than 6 m above the water unless they are on a bridge deck over it.
 - One run of 2 games at 32 a side (seed 5): Coalition won Conquest in 10 minutes (the drowning found here); Breakthrough reached sector 3 in the 15 minutes run, attackers with 191 lives.
 
+### Halvard Valley, terrain pass (15 Dec 2026, Matthew: "not so empty, and the hills don't have such sharp edges")
+- **Softer hills:** the rock outcrops were flat-topped columns with 3 m cliffs; they are now rounded rocky hills (a smooth rise over most of their width). Small cover tiles (crates, sandbags, tank traps, boulders) no longer flatten the ground under them, which left square steps on slopes; only tall blocks and buildings stand on levelled ground.
+- **Land that is not flat:** gentle rolling ground across the valley (two sizes of smooth noise, up to about 2 m), calmer in the bases, the town, the yards and along the main roads; 70 shell craters with a lip; 22 low earth berms (1.3 to 1.8 m) to crouch behind on the open ground. All from fixed seeds in `tools/fps-make-halvard.py`, kept off roads, bases, the river and the middle of the points.
+- **Not so empty:** boulders as real cover (a new 1.3 m `boulder` tile, drawn as rock clusters): rings round each rocky hill and small clusters across the fields (221 tiles); about 600 low scrub bushes (drawn only, under 40 cm); big soft patches of greener grass and drier dirt painted into the ground (`theme.patches`).
+- Drawing fix: the dark band where the ground meets a block is now about 1.5 m wide on any tile size, and on big tiles only buildings get it (it showed as dark squares round every crate).
+- One run of 2 games at 32 a side (seed 6): Legion won Conquest in 10 minutes; Breakthrough reached sector 3 in the 15 minutes run. No out-of-bounds deaths, none drowned.
+
 ### Step 4: vehicles (design)
 A sketch of the data, for when this starts:
 
