@@ -1169,3 +1169,9 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **No frame sinks into the ground.** The 2D look never showed a body below the floor; the 3D export lifts any frame whose legs, body or head go under. Prone stays as the Forge made it, so it lies at 0.56 to 0.74 m rather than 0.5 m.
 - **Every animation is sampled frame by frame** (secondary motion included) and blended between frames by the loader, rather than re-keyed, so the 3D soldier moves exactly as the sprite does.
 
+## Frontier Strike: aim drift, breath and glint (Dec 2026)
+
+- Aim drift is in the rules, not just the picture: aimSway() comes from the match clock and the soldier's id, so replays drift the same way, and shots use the drifted aim. The camera shows the same drift, so the reticle is honest.
+- Hold breath uses Shift (free while aiming, as sprint is a double tap of W) and a touch Steady button. Breath, being out of breath and recovery are soldier state stepped in the rules; bots hold breath beyond brain.breathRange.
+- Glint is a rule as well as a picture: a scope aimed within soldier.glint.cone of a viewer, in conditions with glint (day and dusk), lets that viewer see its owner from glint.reachMul times their sight range. Which optics glint is data (mods.glint, a weapon's glint).
+

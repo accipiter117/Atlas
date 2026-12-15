@@ -437,7 +437,7 @@ test('touch screens: the stick, look area and buttons drive the soldier', async 
   await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
   await page.evaluate(() => window.__fps.drawNow());
   await expect(page.locator('#touch')).toBeVisible();
-  await expect(page.locator('.tc-btn')).toHaveCount(10);
+  await expect(page.locator('.tc-btn')).toHaveCount(11);
   // Push the stick forward and check the command moves you.
   const cmd = await page.evaluate(() => {
     const stick = document.getElementById('tc-stick'), r = stick.getBoundingClientRect();

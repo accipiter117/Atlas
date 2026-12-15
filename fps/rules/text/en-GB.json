@@ -323,5 +323,9 @@
   "settings.bob": "Head bob",
   "settings.bob.off": "Off",
   "settings.bob.normal": "Normal",
-  "settings.bob.strong": "Strong"
+  "settings.bob.strong": "Strong",
+  "hud.breath.hold": "Hold breath",
+  "hud.breath.holding": "Holding breath",
+  "hud.breath.tired": "Out of breath",
+  "touch.breath": "Steady"
 }

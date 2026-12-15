@@ -103,6 +103,8 @@ export class Input {
       sprint: (this.sprintLatched || !!this.touchSprint) && mz > 0, stance: this.stance,
       reload: this.reload, ability: this.ability, gadget: this.gadget, slot: this.slot, jump: this.jump, torch: !!this.torch,
       revive: k.has('KeyF'),
+      // Hold breath while aiming: Shift (or the touch Steady button).
+      breath: k.has('ShiftLeft') || k.has('ShiftRight') || !!this.touchBreath,
       // Give up while wounded: hold Space for a second.
       giveUp: k.has('Space') && performance.now() - (this.spaceAt ?? Infinity) > 1000,
     };

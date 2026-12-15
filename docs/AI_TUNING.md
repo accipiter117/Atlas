@@ -675,3 +675,7 @@ Not tuning, a rules change that also applies to bots: spread now moves from hip 
 
 Checked with 5 Search and Destroy games on the outpost (6 a side, Veteran, seeds 1 to 5) before and after. All 5 finished both times. How rounds ended (wipe, bomb, time, defuse) stayed spread in a similar way, with the usual variation between seeds. The test seed was moved from 4 to 1, because seed 4 now happens to end every round by a wipe.
 
+## Frontier Strike: aim drift and breath (Dec 2026)
+
+Aim drift (0.003 radians at its widest standing still) makes long shots a little less certain for everyone. Bots hold their breath beyond 30 m, as a careful player would. Five Search and Destroy games on the outpost (6 a side, Veteran, seeds 1 to 5) all finished. Rounds ended by wipe-outs, bombs, defuses and time in a similar spread to before. The test seed moved from 1 to 2, because seed 1 now ends every round by a wipe-out.
+

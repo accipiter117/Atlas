@@ -484,8 +484,9 @@ function oneShot(classId, weapon, d, aimY, hp = 1000) {
   const yaw = Math.atan2(-(foe.x - me.x), -(foe.z - me.z));
   const pitch = Math.atan2(aimY - eyeOf(rules, me), d);
   // Raise the sight fully first (aiming takes a moment), then fire.
-  for (let i = 0; i < 40; i++) step(state, rules, map, new Map([[me.id, { yaw, pitch, ads: true }]]));
-  step(state, rules, map, new Map([[me.id, { yaw, pitch, ads: true, fire: true }]]));
+  // Holding breath, as a careful shot would.
+  for (let i = 0; i < 40; i++) step(state, rules, map, new Map([[me.id, { yaw, pitch, ads: true, breath: true }]]));
+  step(state, rules, map, new Map([[me.id, { yaw, pitch, ads: true, breath: true, fire: true }]]));
   return { dealt: hp - Math.max(0, foe.hp), foe };
 }
 
@@ -520,7 +521,7 @@ test('shotguns: a torso or head hit up close is one shot; damage rises as you cl
 });
 
 test('search and destroy: rounds are won by planting, defusing or wiping out, sides swap, first to four wins', () => {
-  const { state, map } = createMatch(rules, { seed: 1, mode: 'sd', map: 'outpost', playerTeam: -1, teamSize: 6 });
+  const { state, map } = createMatch(rules, { seed: 2, mode: 'sd', map: 'outpost', playerTeam: -1, teamSize: 6 });
   const bots = createBots(state, rules, map, 'veteran');
   const seen = new Set(), attackers = [];
   let lastRound = 0;

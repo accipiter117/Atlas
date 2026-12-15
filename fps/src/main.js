@@ -2,7 +2,7 @@
 // and drives the match: 60 rule ticks a second, drawn as fast as the screen
 // allows, blending between ticks so movement looks smooth.
 
-import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout, armed, attachOptions, active, roundJob, aimMs } from './sim/match.js';
+import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout, armed, attachOptions, active, roundJob, aimMs, aimSway } from './sim/match.js';
 import { seedFrom } from './sim/rng.js';
 import { buildMap, raycast, heightAt, groundAt } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
@@ -962,7 +962,9 @@ function draw(dtMs, now) {
   punch.shake = Math.max(0, punch.shake - dtMs / 250);
   if (punch.shake > 0) camera.position.add(new THREE.Vector3((jolt() - 0.5) * 0.04 * punch.shake, (jolt() - 0.5) * 0.04 * punch.shake, 0));
   if (me.alive) {
-    camera.rotation.set(input.pitch - hb.nod, input.yaw, me.downed ? 0.35 : hb.roll);
+    // While aiming the sight drifts (the rules use the same drift for your shots); holding breath steadies it.
+    const sw = aimSway(rules, state, me);
+    camera.rotation.set(input.pitch - hb.nod + sw.pitch, input.yaw + sw.yaw, me.downed ? 0.35 : hb.roll);
     if (me.hp < 35) {
       heartbeatMs -= dtMs;
       if (heartbeatMs <= 0) { sound.heartbeat(); heartbeatMs = 900; }
@@ -1061,6 +1063,16 @@ function drawSight(me, sightNow, aiming, scoped, steps, zoomNow) {
     if (lens) opticView.reticle(sightNow.reticle, lens.aim, lens.clip, 1, Math.min(1, (viewModel.adsT - 0.3) / 0.4));
   }
   $('crosshair').classList.toggle('sighted', aiming && !!sightNow);
+  // Breath: shown on magnified sights, where the drift matters.
+  const showBreath = aiming && (scoped || zoomNow >= 3);
+  if (!aiming || me.tiredMs > 0) input.touchBreath = false;
+  $('breath').hidden = !showBreath;
+  if (showBreath) {
+    const sw = rules.game.soldier.sway;
+    $('breath-text').textContent = t(me.holding ? 'hud.breath.holding' : me.tiredMs > 0 ? 'hud.breath.tired' : 'hud.breath.hold');
+    $('breath-bar').style.width = `${Math.round(me.breathMs / sw.holdMs * 100)}%`;
+    $('breath').classList.toggle('tired', me.tiredMs > 0);
+  }
   const zt = aiming && steps.length > 1 ? `${escapeHtml(t('hud.zoom', { z: zoomNow }))}<span class="key">X</span>${escapeHtml(t('hud.zoomKey'))}` : '';
   if (zt !== lastZoomText) { $('zoom-read').hidden = !zt; $('zoom-read').innerHTML = zt; lastZoomText = zt; }
 }

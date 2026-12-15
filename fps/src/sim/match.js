@@ -95,7 +95,7 @@ function newSoldier(state, team, classId, name, isBot) {
     id: state.nextId++, team, name, isBot, classId, unit: null, loadout: null, mods: {},
     alive: false, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: 0, x: 0, y: 0, z: 0, px: 0, py: 0, pz: 0, using: null, useMs: 0, vy: 0, grounded: true, peakY: 0, climbing: false, yaw: 0, pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false, torch: false,
-    mag: 0, reserve: 0, reloadMs: 0, fireMs: 0, bloom: 0, aimK: 0, trigger: false, burstLeft: 0,
+    mag: 0, reserve: 0, reloadMs: 0, fireMs: 0, bloom: 0, aimK: 0, swayK: 1, breathMs: 0, tiredMs: 0, holding: false, trigger: false, burstLeft: 0,
     slot: 0, stash: { mag: 0, reserve: 0 }, switchMs: 0, cover: 0, peek: false,
     charges: 0, abilityMs: 0, gadgetCharges: 0, gadgetMs: 0,
     lastHurtMs: -1e9, lastAttacker: -1, protectMs: 0,
@@ -197,6 +197,7 @@ export function armed(rules, weaponId, attach) {
     braceMul: mul('braceMul'),
     adsZoom: m.zoom ?? base.adsZoom,
     adsTimeMul: mul('adsTimeMul'),
+    glint: !!(m.glint ?? base.glint),
     thermal: !!m.thermal,
     nightSight: !!m.nightSight,
     silent: !!(base.silent || m.silent),
@@ -248,6 +249,50 @@ function mergeMods(rules, perks) {
 const mod = (s, k, d) => s.mods[k] ?? d;
 
 /** The weapon in the soldier's hands: slot 0 is the main weapon, slot 1 the sidearm. */
+/**
+ * Holding your breath while aiming (cmd.breath, Shift) steadies the sight until your breath
+ * runs out; then you are out of breath for a while and the sight drifts more. swayK eases the
+ * drift towards its current size so the sight never jumps.
+ */
+function stepBreath(rules, state, s, cmd) {
+  const sw = rules.game.soldier.sway, dt = state.dt;
+  s.holding = s.ads && !!cmd.breath && s.tiredMs <= 0 && s.breathMs > 0;
+  if (s.holding) {
+    s.breathMs -= dt;
+    if (s.breathMs <= 0) { s.breathMs = 0; s.tiredMs = sw.tiredMs; s.holding = false; }
+  } else {
+    s.tiredMs = Math.max(0, s.tiredMs - dt);
+    if (s.tiredMs <= 0) s.breathMs = Math.min(sw.holdMs, s.breathMs + dt * sw.holdMs / sw.refillMs);
+  }
+  let k = s.stance === 'prone' ? sw.proneMul : s.stance === 'crouch' ? sw.crouchMul : 1;
+  if (s.moving > 0.5) k *= sw.moveMul;
+  if (s.holding) k *= sw.holdMul; else if (s.tiredMs > 0) k *= sw.tiredMul;
+  s.swayK += (k - s.swayK) * Math.min(1, dt / sw.ease);
+}
+
+/**
+ * Where your sight has drifted to while aiming (radians, added to where you look), from the
+ * match clock so a replay drifts the same way. Shots go where the drifted sight points, and
+ * your view shows the same drift.
+ */
+export function aimSway(rules, state, s) {
+  if (!s.alive || !s.aimK) return { yaw: 0, pitch: 0 };
+  const a = rules.game.soldier.sway.amp * s.aimK * (s.swayK ?? 1);
+  const t = state.timeMs / 1000, ph = s.id * 1.7;
+  return {
+    yaw: a * (Math.sin(t * 0.9 + ph) + 0.5 * Math.sin(t * 2.3 + ph * 2)) / 1.5,
+    pitch: a * (Math.sin(t * 1.3 + ph * 1.3) + 0.4 * Math.sin(t * 3.1 + ph)) / 1.4,
+  };
+}
+
+/** Whether o's scope is catching the light towards a viewer at (x, z): aiming a scope at them by day. */
+export function glinting(rules, cond, o, x, z) {
+  if (!cond.glint || !o.alive || o.downed || !o.ads || !weaponOf(rules, o).glint) return false;
+  const to = Math.atan2(-(x - o.x), -(z - o.z));
+  const off = Math.abs(Math.atan2(Math.sin(to - o.yaw), Math.cos(to - o.yaw)));
+  return off < rules.game.soldier.glint.cone;
+}
+
 /** How long it takes to raise this weapon's sight fully, in milliseconds (the weapon's own time, or the soldier default, times its optic's). */
 export function aimMs(rules, w) {
   return Math.max(1, (w.adsMs ?? rules.game.soldier.adsMs) * (w.adsTimeMul ?? 1));
@@ -347,7 +392,7 @@ function spawn(state, rules, map, s, where) {
     alive: true, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: g.soldier.health, x, y, z, px: x, py: y, pz: z, vy: 0, grounded: true, peakY: y, climbing: false,
     yaw: Math.atan2(-(map.width / 2 - x), -(map.depth / 2 - z)), pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false,
-    mag: w.mag, reserve: w.reserve + w.mag * extra, reloadMs: 0, fireMs: 0, bloom: 0, aimK: 0, trigger: false, burstLeft: 0,
+    mag: w.mag, reserve: w.reserve + w.mag * extra, reloadMs: 0, fireMs: 0, bloom: 0, aimK: 0, swayK: 1, breathMs: rules.game.soldier.sway.holdMs, tiredMs: 0, holding: false, trigger: false, burstLeft: 0,
     charges: ab ? ab.charges + (cls.ability === 'grenade' ? mod(s, 'chargesBonus', 0) : 0) : 0, abilityMs: 0,
     gadgetCharges: gd ? gd.charges : 0, gadgetMs: 0,
     lastHurtMs: -1e9, lastAttacker: -1, protectMs: g.soldier.spawnProtectMs, killedBy: -1,
@@ -511,6 +556,7 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   // only reaches its aimed value once you are fully on the sight. Lowering is twice as quick.
   const aimStep = state.dt / aimMs(rules, w);
   s.aimK = s.ads ? Math.min(1, (s.aimK ?? 0) + aimStep) : Math.max(0, (s.aimK ?? 0) - aimStep * 2);
+  stepBreath(rules, state, s, cmd);
   s.sprinting = !!cmd.sprint && s.stance === 'stand' && mz > 0.3 && !s.ads && !cmd.fire;
   let speed = (s.sprinting ? so.sprintSpeed * mod(s, 'sprintMul', 1) : st.speed) * cls.speedMul * (w.carryMul ?? 1);
   if (s.ads) speed *= so.adsSpeedMul * (w.adsMoveMul ?? 1);
@@ -725,13 +771,14 @@ function fire(state, rules, map, s, w, cls) {
   const aimSpread = w.spread.hip + (w.spread.ads * mod(s, 'adsSpreadMul', 1) - w.spread.hip) * aimK;
   const spread = (aimSpread * st.spread * brace + w.spread.move * moveFrac * mod(s, 'moveSpreadMul', 1) + s.bloom) * DEG;
   s.bloom = Math.min(w.spread.bloomMax, s.bloom + w.spread.bloom);
+  const sway = aimSway(rules, state, s);
   const ox = s.x, oy = eyeOf(rules, s), oz = s.z;
   const killed = new Set(); // soldiers already killed outright by this shot's close-range pellets
   for (let p = 0; p < w.pellets; p++) {
     const a = next(state.rng) * Math.PI * 2;
     const r = Math.sqrt(next(state.rng)) * spread;
-    const yaw = s.yaw + Math.cos(a) * r;
-    const pitch = s.pitch + Math.sin(a) * r;
+    const yaw = s.yaw + sway.yaw + Math.cos(a) * r;
+    const pitch = s.pitch + sway.pitch + Math.sin(a) * r;
     const cp = Math.cos(pitch);
     const dx = -Math.sin(yaw) * cp, dy = Math.sin(pitch), dz = -Math.cos(yaw) * cp;
     const hitInfo = {};
@@ -1284,6 +1331,8 @@ export function view(state, rules, map, id, sightRange, hearRange) {
     // Looking through a thermal scope, poor conditions do not shorten your sight; through a
     // night scope, darkness does not (fog and storms still do).
     if (thermal || (night && cond.dark)) reach = sightRange;
+    // A scope glinting your way gives its owner away from further off.
+    if (glinting(rules, cond, o, me.x, me.z)) reach = Math.max(reach, sightRange * rules.game.soldier.glint.reachMul);
     // Bigger flashes show from further off (a compensator's from the full sight range).
     if (cond.flashMs && state.timeMs - o.flashShotMs < cond.flashMs) reach = Math.max(reach, sightRange * Math.min(1, o.flashSize));
     if (cond.dark && me.torch && torch && d <= torch.range) {

@@ -35,6 +35,24 @@
     "sprintSpeed": 6.4,
     "adsSpeedMul": 0.6,
     "adsMs": 220,
+    "sway": {
+      "_note": "While aiming, your sight drifts slowly (radians at its widest). Standing still and upright is the base; crouching and lying down steady it, moving makes it worse. Holding your breath (Shift) steadies it for holdMs; then you are out of breath for tiredMs and it drifts more. Breath refills over refillMs. ease: how quickly the drift settles or grows, in ms.",
+      "amp": 0.003,
+      "crouchMul": 0.6,
+      "proneMul": 0.35,
+      "moveMul": 2.0,
+      "holdMul": 0.12,
+      "tiredMul": 1.8,
+      "holdMs": 4500,
+      "tiredMs": 3000,
+      "refillMs": 4000,
+      "ease": 300
+    },
+    "glint": {
+      "_note": "A scope catches the light when its owner aims it towards you in daylight (conditions with glint). Within cone (radians off their line of aim) you can see them from reachMul times your normal sight range, even in poor light.",
+      "cone": 0.3,
+      "reachMul": 1.6
+    },
     "stanceChangeMs": 350,
     "headZone": 0.28,
     "headMul": 1.98,

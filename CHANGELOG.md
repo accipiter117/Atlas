@@ -1,5 +1,19 @@
 # Changelog
 
+## Frontier Strike: hold breath and scope glint (Dec 2026)
+
+- **Your sight drifts slowly while aiming:**
+  - most while standing or moving, less crouched, least lying down;
+  - your shots go where the drifting sight points, so what you see is what you hit.
+- **Hold Shift while aiming to hold your breath.** The sight steadies for about four and a half seconds. Hold it too long and you are out of breath for three seconds and the drift gets worse.
+  - A breath meter shows on magnified sights.
+  - On touch screens there is a Steady button.
+- **Scope glint:** by day or at dusk, a scope aimed your way flashes at its owner's head, so you can spot snipers.
+  - Bots spot glinting scopes from further off too.
+  - Bots hold their breath for long shots, under the same rules as you.
+  - The long, short, sniper, variable and night scopes, and the marksman rifles' built-in scopes, all glint.
+  - Red dots, holo sights, the prism and thermal scopes do not glint.
+
 ## Frontier Strike: stronger head bob (Dec 2026)
 
 - **Your view now moves with each step.**

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRules } from './helpers.js';
-import { createMatch, step, view, weaponOf } from '../../fps/src/sim/match.js';
+import { createMatch, step, view, weaponOf, aimSway } from '../../fps/src/sim/match.js';
 import { createBots, botCommands } from '../../fps/src/ai/bots.js';
 
 const rules = loadRules();
@@ -127,4 +127,48 @@ test('special optics: a thermal scope sees through fog, darkness and smoke while
   fit(f, 'nightScope'); f.me.ads = true;
   assert.ok(!sees(f, f.me, f.foe), 'but not through fog');
   assert.equal(weaponOf(rules, f.me).nightSight, true);
+});
+
+test('scope glint: a scope aimed your way by day gives its owner away from further off; not at night or aimed elsewhere', () => {
+  const setUp = (c) => {
+    const d = duel(c);
+    // An open line across the colony, 68 m long.
+    Object.assign(d.me, { x: 14, z: 16 });
+    Object.assign(d.foe, { x: 82, z: 16, ads: true });
+    d.foe.loadout = { ...d.foe.loadout, weapon: 'dmr', attach: {} };
+    return d;
+  };
+  const day = setUp('day');
+  assert.equal(weaponOf(rules, day.foe).glint, true);
+  assert.ok(sees(day, day.me, day.foe), '68 m: beyond normal sight, but the glint shows');
+  day.foe.ads = false;
+  assert.ok(!sees(day, day.me, day.foe), 'not aiming: no glint');
+  day.foe.ads = true; day.foe.yaw = 0;
+  assert.ok(!sees(day, day.me, day.foe), 'aimed elsewhere: no glint');
+  const night = setUp('night');
+  assert.ok(!sees(night, night.me, night.foe), 'no glint at night');
+  const plain = setUp('day');
+  plain.foe.loadout = { ...plain.foe.loadout, weapon: 'rifle', attach: { rifle: { optic: 'holo' } } };
+  assert.ok(!sees(plain, plain.me, plain.foe), 'a holographic sight does not glint');
+});
+
+test('holding breath steadies the sight until breath runs out; then it drifts more until you recover', () => {
+  const d = duel('day');
+  const { state, map, me } = d;
+  const sw = rules.game.soldier.sway;
+  const cmd = (breath) => new Map([[me.id, { ads: true, breath, yaw: me.yaw }]]);
+  for (let i = 0; i < 60; i++) step(state, rules, map, cmd(false));
+  const calm = me.swayK;
+  for (let i = 0; i < 40; i++) step(state, rules, map, cmd(true));
+  assert.ok(me.holding && me.swayK < calm * 0.4, 'holding breath steadies the sight');
+  const ticks = Math.ceil(sw.holdMs / state.dt) + 5;
+  for (let i = 0; i < ticks; i++) step(state, rules, map, cmd(true));
+  assert.ok(!me.holding && me.tiredMs > 0, 'out of breath');
+  for (let i = 0; i < 40; i++) step(state, rules, map, cmd(true));
+  assert.ok(me.swayK > calm, 'out of breath, the sight drifts more');
+  for (let i = 0; i < Math.ceil((sw.tiredMs + sw.refillMs) / state.dt) + 5; i++) step(state, rules, map, cmd(false));
+  assert.equal(me.tiredMs, 0);
+  assert.ok(Math.abs(me.breathMs - sw.holdMs) < 1, 'breath refilled');
+  const a = aimSway(rules, state, me);
+  assert.ok(Number.isFinite(a.yaw) && Math.abs(a.yaw) <= sw.amp * sw.tiredMul && Math.abs(a.pitch) <= sw.amp * sw.tiredMul);
 });

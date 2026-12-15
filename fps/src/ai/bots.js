@@ -175,6 +175,8 @@ function think(bots, state, s, b) {
       }
     }
     cmd.ads = d > 14 || s.classId === 'marksman';
+    // Long shots: hold breath to steady the sight (the same breath rules as the player).
+    cmd.breath = cmd.ads && d > brain.breathRange;
     // Strafe while fighting standing up; hold still when crouched or prone.
     if (b.stance === 'stand') {
       b.strafeMs -= dt;

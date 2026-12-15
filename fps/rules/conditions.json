@@ -1,5 +1,5 @@
 {
-  "_note": "Weather and time of day, chosen on the menu. sightMul shortens how far bots can see a soldier who is not lit up (you see less far too, through the fog). Lit means: carrying a switched-on torch, standing near a burning flare, or having just fired in the dark (muzzle flash). hearMul shortens hearing (rain and wind drown footsteps). theme overrides the map's sky, fog and light. dark turns on lit windows, street lamps and makes torches and flares matter.",
+  "_note": "Weather and time of day, chosen on the menu. sightMul shortens how far bots can see a soldier who is not lit up (you see less far too, through the fog). Lit means: carrying a switched-on torch, standing near a burning flare, or having just fired in the dark (muzzle flash). hearMul shortens hearing (rain and wind drown footsteps). theme overrides the map's sky, fog and light. dark turns on lit windows, street lamps and makes torches and flares matter. glint: whether scopes catch the light (soldier.glint in game.json).",
   "order": [
     "day",
     "dusk",
@@ -14,7 +14,8 @@
       "sightMul": 1,
       "hearMul": 1,
       "shade": 1,
-      "gunLights": false
+      "gunLights": false,
+      "glint": true
     },
     "dusk": {
       "nameKey": "cond.dusk",
@@ -46,7 +47,8 @@
       },
       "shade": 0.85,
       "gunLights": true,
-      "flashMs": 250
+      "flashMs": 250,
+      "glint": true
     },
     "night": {
       "nameKey": "cond.night",
@@ -80,7 +82,8 @@
         "stars": true
       },
       "shade": 0.32,
-      "gunLights": true
+      "gunLights": true,
+      "glint": false
     },
     "sandstorm": {
       "nameKey": "cond.sandstorm",
@@ -122,7 +125,8 @@
       },
       "sound": "wind",
       "shade": 0.8,
-      "gunLights": true
+      "gunLights": true,
+      "glint": false
     },
     "rain": {
       "nameKey": "cond.rain",
@@ -170,7 +174,8 @@
       "sound": "rain",
       "shade": 0.75,
       "gunLights": true,
-      "flashMs": 350
+      "flashMs": 350,
+      "glint": false
     },
     "fog": {
       "nameKey": "cond.fog",
@@ -201,7 +206,8 @@
       },
       "shade": 0.92,
       "gunLights": true,
-      "flashMs": 400
+      "flashMs": 400,
+      "glint": false
     }
   },
   "torch": {

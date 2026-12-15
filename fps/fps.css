@@ -96,6 +96,11 @@ button:disabled { opacity: 0.45; cursor: default; }
 .hitmark.kill { filter: drop-shadow(0 0 2px var(--bad)); background: linear-gradient(45deg, transparent 43%, var(--bad) 43% 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, var(--bad) 43% 57%, transparent 57%); }
 .optic { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .zoom-read { position: absolute; left: 50%; bottom: 7vh; transform: translateX(-50%); padding: 4px 10px; border-radius: 6px; background: rgba(10, 10, 12, 0.6); color: var(--ink); font-size: 0.85rem; white-space: nowrap; }
+.breath { position: absolute; left: 50%; bottom: calc(7vh + 40px); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 6px; background: rgba(10, 10, 12, 0.6); color: var(--ink); font-size: 0.85rem; white-space: nowrap; }
+.breath .key { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; }
+.breath-meter { display: inline-block; width: 70px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
+.breath-meter b { display: block; height: 100%; background: var(--ink); }
+.breath.tired .breath-meter b { background: var(--bad); }
 .zoom-read .key { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-left: 8px; }
 .scope::before { left: 50%; top: 16vh; bottom: 16vh; width: 2px; margin-left: -1px; }
 .scope::after { top: 50%; left: calc(50% - 34vh); right: calc(50% - 34vh); height: 2px; margin-top: -1px; }

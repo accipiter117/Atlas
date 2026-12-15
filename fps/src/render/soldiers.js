@@ -2,7 +2,7 @@
 // that always turns to face the camera, showing whichever of the 8 facings
 // matches the angle you see the soldier from. Presentation only.
 
-import { heightOf, lit } from '../sim/match.js';
+import { heightOf, lit, glinting } from '../sim/match.js';
 
 const DIR_COUNT = 8;
 
@@ -63,6 +63,27 @@ function dotTexture() {
   dotTex = new THREE.CanvasTexture(c);
   return dotTex;
 }
+/** A scope's glint: a bright four-pointed star with a soft glow. */
+let glintTex = null;
+function glintTexture() {
+  if (glintTex) return glintTex;
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const r = g.createRadialGradient(32, 32, 0, 32, 32, 30);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.12, 'rgba(255,255,255,1)'); r.addColorStop(0.3, 'rgba(255,240,200,0.6)'); r.addColorStop(1, 'rgba(255,230,180,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+  // Four thin rays, brightest in the middle.
+  for (const [w, a] of [[3, 0.55], [1.5, 1]]) {
+    g.fillStyle = `rgba(255,255,250,${a})`;
+    g.fillRect(0, 32 - w / 2, 64, w); g.fillRect(32 - w / 2, 0, w, 64);
+  }
+  glintTex = new THREE.CanvasTexture(c);
+  return glintTex;
+}
+
+/** A glint's size on screen. */
+const GLINT_SIZE = 0.08;
 /** The dot's size on screen (a fixed size however far away the soldier is). */
 const DOT_SIZE = 0.014;
 
@@ -112,6 +133,7 @@ export class SoldierView {
     if (!v) return;
     this.scene.remove(v.group, v.shadow, v.marker);
     if (v.beam) this.scene.remove(v.beam);
+    if (v.glint) this.scene.remove(v.glint);
     v.mat.dispose();
     v.marker.material.dispose();
     this.views.delete(id);
@@ -178,6 +200,22 @@ export class SoldierView {
       // Behind low cover the picture sinks so only what the rules expose shows over it:
       // the top of the head when hiding, head and shoulders when peeking to fire.
       v.group.position.y = feet + (s.alive && s.cover > 0 ? Math.min(0, heightOf(rules, s) - oy * mpp) : 0);
+      // A scope aimed your way by day glints at the head, flickering as the sight moves.
+      const glint = !!(this.env.cond && s.team !== me?.team && glinting(rules, this.env.cond, s, camX, camZ));
+      if (glint && !v.glint) {
+        v.glint = new THREE.Sprite(new THREE.SpriteMaterial({ map: glintTexture(), depthWrite: false, transparent: true, sizeAttenuation: false, fog: false }));
+        this.scene.add(v.glint);
+      }
+      if (v.glint) {
+        v.glint.visible = glint;
+        if (glint) {
+          // The same size on screen however far away, so a distant sniper still shows.
+          const k = 0.75 + 0.25 * Math.sin(nowMs / 90 + s.id);
+          v.glint.position.set(x + tx * 0.35, v.group.position.y + heightOf(rules, s) * 0.9, z + tz * 0.35);
+          v.glint.scale.setScalar(GLINT_SIZE * k);
+          v.glint.material.opacity = k;
+        }
+      }
       v.flash = Math.max(0, v.flash - dtMs / 120);
       v.mat.uniforms.flash.value = v.flash * 0.8;
       v.marker.position.set(x, feet + heightOf(rules, s) + 0.3, z);
