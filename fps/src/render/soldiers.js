@@ -160,9 +160,11 @@ export class SoldierView {
       const visible = s.alive || deadFor < 6000;
       v.mat.uniforms.warmth.value = s.alive ? 1 : Math.max(0, 1 - deadFor / 6000);
       v.group.visible = v.shadow.visible = visible;
-      v.marker.visible = visible && s.alive && me && s.team === me.team || (visible && s.alive && !!s.vip);
+      // Enemies your team has spotted (a drone, a recon ping, a perk) show a red marker too.
+      const spotted = !!me && s.team !== me.team && s.alive && !s.downed && s.spottedUntil?.[me.team] > state.timeMs;
+      v.marker.visible = visible && s.alive && me && s.team === me.team || (visible && s.alive && !!s.vip) || (visible && spotted);
       // Wounded allies' dots pulse red and white (medics also get a revive marker on the HUD).
-      v.marker.material.color.set(s.downed ? (Math.floor(nowMs / 300) % 2 ? '#ff3b2a' : '#ffffff') : this.teamColours[s.team]);
+      v.marker.material.color.set(s.downed ? (Math.floor(nowMs / 300) % 2 ? '#ff3b2a' : '#ffffff') : spotted ? '#ff3b2a' : this.teamColours[s.team]);
       // The VIP's marker: gold and big enough to pick out at range.
       v.markerBase ??= v.marker.scale.clone();
       if (s.vip) { v.marker.material.color.set('#ffd24a'); v.marker.scale.set(DOT_SIZE * 2.6, DOT_SIZE * 2.6, 1); } else v.marker.scale.copy(v.markerBase);

@@ -1,5 +1,5 @@
 {
-  "_note": "Ghost War style loadouts. Every option is free. Perk mods are generic modifiers applied when a soldier deploys.",
+  "_note": "Ghost War style loadouts. Every option is free. Perk mods are generic modifiers applied when a soldier deploys. drone: G launches a recon drone you fly (your soldier stands still and exposed) for batteryMs at height metres above the ground at speed m/s; G again brings it home. Every spotEveryMs it marks enemies within spotRange metres that it can see for its team for spotMs. Enemies can shoot it down (hp, a sphere of radius metres). startPitch: how far the drone's camera looks down when it takes off (radians).",
   "gadgets": {
     "smoke": {
       "nameKey": "gadget.smoke",
@@ -60,6 +60,21 @@
       "charges": 2,
       "cooldownMs": 30000,
       "fuseMs": 900
+    },
+    "drone": {
+      "nameKey": "gadget.drone",
+      "charges": 1,
+      "cooldownMs": 45000,
+      "speed": 9,
+      "climb": 4,
+      "height": 9,
+      "batteryMs": 20000,
+      "hp": 50,
+      "radius": 0.45,
+      "spotRange": 28,
+      "spotMs": 6000,
+      "spotEveryMs": 250,
+      "startPitch": -0.6
     }
   },
   "perks": {
@@ -288,7 +303,8 @@
       "gadgets": [
         "mine",
         "smoke",
-        "flare"
+        "flare",
+        "drone"
       ],
       "perks": [
         "holdBreath",
@@ -373,7 +389,8 @@
       "gadgets": [
         "ping",
         "smoke",
-        "flare"
+        "flare",
+        "drone"
       ],
       "perks": [
         "commander",

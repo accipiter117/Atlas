@@ -335,5 +335,9 @@
   "settings.adsSens": "Aiming sensitivity",
   "settings.smooth": "Smooth out jerky touchpad turning",
   "settings.aimSlow": "Slow your turning over an enemy (helps on a touchpad)",
-  "settings.quickTurn": "B turns you round."
+  "settings.quickTurn": "B turns you round.",
+  "gadget.drone": "Recon drone",
+  "hud.drone": "Drone",
+  "hud.drone.back": "Bring it home",
+  "feed.droneDown": "{who}'s drone was shot down"
 }

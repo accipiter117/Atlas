@@ -654,3 +654,49 @@ test('recoil: firing climbs the aim along a fixed pattern, a compensator and cro
   assert.ok(spray({ barrel: 'compensator' }).climbed < plain.climbed, 'a compensator tames it');
   assert.ok(spray({}, 'crouch').climbed < plain.climbed, 'crouching steadies it');
 });
+
+test('recon drone: G launches it, your controls fly it while you stand still, it marks enemies below, and it can be shot down', () => {
+  const gd = rules.loadouts.gadgets.drone;
+  const make = () => {
+    const { state, map } = createMatch(rules, { seed: 6, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: 'officer', playerName: 'You', teamSize: 1, playerLoadout: { gadget: 'drone' } });
+    const me = state.soldiers.find((s) => s.id === state.playerId);
+    const foe = state.soldiers.find((s) => s.team === 1);
+    Object.assign(me, { x: 20, y: 0, z: 40, yaw: Math.PI / 2 });
+    Object.assign(foe, { x: 70, y: 0, z: 40, yaw: Math.PI / 2 });
+    return { state, map, me, foe };
+  };
+  const { state, map, me, foe } = make();
+  assert.equal(me.loadout.gadget, 'drone');
+  step(state, rules, map, new Map([[me.id, { gadget: true, yaw: me.yaw }]]));
+  assert.ok(me.droneId && state.drones.length === 1, 'launched');
+  const d = state.drones[0];
+  // Fly east (yaw -pi/2 faces +x) for 4 s: the drone moves, the soldier does not.
+  for (let i = 0; i < 240; i++) step(state, rules, map, new Map([[me.id, { mz: 1, yaw: -Math.PI / 2 }]]));
+  assert.ok(d.x > 45, 'the drone flew');
+  assert.ok(Math.abs(me.x - 20) < 0.01, 'the pilot stood still');
+  assert.ok(d.y > 5 && Number.isFinite(d.y), 'it climbed to its height');
+  for (let i = 0; i < 120; i++) step(state, rules, map, new Map([[me.id, { mz: 1, yaw: -Math.PI / 2 }]]));
+  assert.ok(foe.spottedUntil[0] > state.timeMs, 'the enemy under it is marked for your team');
+  // G again: home.
+  step(state, rules, map, new Map([[me.id, { gadget: true }]]));
+  assert.equal(state.drones.length, 0); assert.equal(me.droneId, 0);
+
+  // Shot down: an enemy fires straight at it.
+  const s2 = make();
+  step(s2.state, rules, s2.map, new Map([[s2.me.id, { gadget: true }]]));
+  const d2 = s2.state.drones[0];
+  Object.assign(d2, { x: s2.foe.x - 10, y: 6, z: s2.foe.z });
+  const eye = s2.foe.y + rules.game.soldier.stances.stand.eye;
+  for (let i = 0; i < 300 && s2.state.drones.length; i++) {
+    const aim = { yaw: Math.PI / 2, pitch: Math.atan2(d2.y - eye, s2.foe.x - d2.x) };
+    step(s2.state, rules, s2.map, new Map([[s2.foe.id, { ...aim, fire: true }], [s2.me.id, {}]]));
+  }
+  assert.equal(s2.state.drones.length, 0, 'shot down');
+  assert.ok(gd.hp > 0);
+
+  // Battery: it comes home on its own.
+  const s3 = make();
+  step(s3.state, rules, s3.map, new Map([[s3.me.id, { gadget: true }]]));
+  for (let i = 0; i < Math.ceil(gd.batteryMs / s3.state.dt) + 2; i++) step(s3.state, rules, s3.map, new Map());
+  assert.equal(s3.state.drones.length, 0, 'battery ran out');
+});

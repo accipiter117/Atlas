@@ -31,7 +31,7 @@ export function createMatch(rules, setup) {
     teams: rules.factions.order.map((side) => ({ side, tickets: mode.tickets ?? 0, kills: 0 })),
     soldiers: [],
     points: mode.points || mode.showPoints ? map.points.map((p) => ({ id: p.id, x: p.x, y: p.y, z: p.z, r: p.r, owner: -1, progress: 0, contested: false })) : [],
-    grenades: [], smokes: [], flares: [], mines: [], crates: [], beacons: [], builds: [],
+    grenades: [], smokes: [], flares: [], mines: [], crates: [], beacons: [], builds: [], drones: [],
     events: [],
     bleedMs: 0,
     nextId: 1,
@@ -312,6 +312,60 @@ function addRecoil(rules, s, w) {
   s.recoilN++;
 }
 
+/** Fly a drone with its pilot's controls: forward, back and sideways at its speed, holding its height over the ground. */
+function flyDrone(state, rules, map, s, d, cmd, dt) {
+  const gd = rules.loadouts.gadgets.drone, sec = dt / 1000;
+  if (cmd.gadget) { endDrone(state, d, 'home'); return; }
+  if (Number.isFinite(cmd.yaw)) d.yaw = cmd.yaw;
+  const mx = Math.max(-1, Math.min(1, cmd.mx ?? 0)), mz = Math.max(-1, Math.min(1, cmd.mz ?? 0));
+  const len = Math.hypot(mx, mz) || 1;
+  const fx = -Math.sin(d.yaw), fz = -Math.cos(d.yaw), rx = Math.cos(d.yaw), rz = -Math.sin(d.yaw);
+  const v = gd.speed * sec / Math.max(1, len);
+  d.x = Math.max(1, Math.min(map.width - 1, d.x + (fx * mz + rx * mx) * v));
+  d.z = Math.max(1, Math.min(map.depth - 1, d.z + (fz * mz + rz * mx) * v));
+  // Hold its height over whatever is below (roofs included), climbing at its climb rate.
+  const c = Math.max(0, Math.min(map.w - 1, Math.floor(d.x / map.tile))), r = Math.max(0, Math.min(map.h - 1, Math.floor(d.z / map.tile)));
+  const want = Math.max(columnTop(map, d.x, d.z), map.tileMax[r * map.w + c]) + gd.height;
+  d.y += Math.max(-gd.climb * sec, Math.min(gd.climb * sec, want - d.y));
+}
+
+/** Every drone: the battery runs down, it marks enemies it can see, and it is lost with its pilot. */
+function stepDrones(state, rules, map, dt) {
+  const gd = rules.loadouts.gadgets.drone;
+  for (const d of [...state.drones]) {
+    const pilot = state.soldiers.find((s) => s.id === d.owner);
+    if (!pilot || !active(pilot)) { endDrone(state, d, 'lost'); continue; }
+    d.leftMs -= dt;
+    if (d.leftMs <= 0) { endDrone(state, d, 'home'); continue; }
+    d.spotMs -= dt;
+    if (d.spotMs > 0) continue;
+    d.spotMs = gd.spotEveryMs;
+    for (const o of state.soldiers) {
+      if (!active(o) || o.team === d.team) continue;
+      if (Math.hypot(o.x - d.x, o.z - d.z) > gd.spotRange) continue;
+      if (lineClear(map, d.x, d.y, d.z, o.x, o.y + heightOf(rules, o) * 0.8, o.z)) o.spottedUntil[d.team] = state.timeMs + gd.spotMs;
+    }
+  }
+}
+
+/** A drone ends: flown home, out of battery, shot down or its pilot lost. */
+function endDrone(state, d, why) {
+  state.drones = state.drones.filter((x) => x !== d);
+  const pilot = state.soldiers.find((s) => s.id === d.owner);
+  if (pilot && pilot.droneId === d.id) pilot.droneId = 0;
+  state.events.push({ type: 'droneEnd', id: d.id, owner: d.owner, why, x: d.x, y: d.y, z: d.z });
+}
+
+/** Where a ray meets a sphere (a drone), or Infinity. */
+function raySphere(ox, oy, oz, dx, dy, dz, cx, cy, cz, r) {
+  const fx = ox - cx, fy = oy - cy, fz = oz - cz;
+  const b = fx * dx + fy * dy + fz * dz, c = fx * fx + fy * fy + fz * fz - r * r;
+  const disc = b * b - c;
+  if (disc < 0) return Infinity;
+  const t = -b - Math.sqrt(disc);
+  return t > 0 ? t : Infinity;
+}
+
 /** How long it takes to raise this weapon's sight fully, in milliseconds (the weapon's own time, or the soldier default, times its optic's). */
 export function aimMs(rules, w) {
   return Math.max(1, (w.adsMs ?? rules.game.soldier.adsMs) * (w.adsTimeMul ?? 1));
@@ -438,8 +492,16 @@ export function step(state, rules, map, cmds) {
     const cmd = cmds.get(s.id) ?? {};
     if (!s.alive) { stepDead(state, rules, map, s, cmd, dt); continue; }
     if (s.downed) { stepDowned(state, rules, s, cmd, dt); continue; }
+    // Flying a drone: the controls fly it, and the soldier stands still (and can be shot).
+    const drone = s.droneId ? state.drones.find((d) => d.id === s.droneId) : null;
+    if (drone) {
+      flyDrone(state, rules, map, s, drone, cmd, dt);
+      stepSoldier(state, rules, map, s, { yaw: s.yaw, pitch: s.pitch, stance: s.stance }, dt);
+      continue;
+    }
     stepSoldier(state, rules, map, s, cmd, dt);
   }
+  stepDrones(state, rules, map, dt);
   stepGrenades(state, rules, map, dt);
   stepPlaced(state, rules, map, dt);
   const so = rules.game.soldier;
@@ -823,6 +885,17 @@ function fire(state, rules, map, s, w, cls) {
         zoneMul = head ? so.headMul : torso ? (so.torsoMul ?? 1) : 1;
       }
     }
+    // An enemy drone in the way takes the bullet instead.
+    let droneHit = null;
+    for (const d of state.drones) {
+      if (d.team === s.team) continue;
+      const t = raySphere(ox, oy, oz, dx, dy, dz, d.x, d.y, d.z, rules.loadouts.gadgets.drone.radius);
+      if (t < best) { best = t; droneHit = d; target = null; }
+    }
+    if (droneHit) {
+      droneHit.hp -= w.damage;
+      if (droneHit.hp <= 0) endDrone(state, droneHit, 'shot');
+    }
     const ex = ox + dx * best, ey = oy + dy * best, ez = oz + dz * best;
     state.events.push({ type: 'shot', id: s.id, x: ox, y: oy, z: oz, ex, ey, ez, hit: !!target, pellet: p, silent, flash: w.flash ?? 1 });
     // Suppression perk: a near miss throws off an enemy's aim for a moment.
@@ -1032,6 +1105,14 @@ function useGadget(state, rules, map, s, gid, gd) {
     if (s.hp >= rules.game.soldier.health) return false;
     s.hp = rules.game.soldier.health;
     state.events.push({ type: 'heal', id: s.id, x: s.x, z: s.z, r: 1 });
+    return true;
+  }
+  if (gid === 'drone') {
+    // Up from just above your head; you fly it until its battery runs out or you bring it home.
+    const d = { id: state.nextId++, owner: s.id, team: s.team, x: s.x, y: s.y + 2, z: s.z, yaw: s.yaw, hp: gd.hp, leftMs: gd.batteryMs, spotMs: 0 };
+    state.drones.push(d);
+    s.droneId = d.id;
+    state.events.push({ type: 'droneUp', id: d.id, owner: s.id, x: d.x, y: d.y, z: d.z });
     return true;
   }
   if (gid === 'ping') {
@@ -1380,6 +1461,9 @@ export function view(state, rules, map, id, sightRange, hearRange) {
     allies: state.soldiers.filter((s) => s.alive && s.team === me.team && s.id !== id),
     downedAllies: state.soldiers.filter((s) => s.alive && s.downed && s.team === me.team),
     points: state.points,
+    // Enemy drones in sight (in the air they stand out against the sky: always within sight range).
+    drones: state.drones.filter((d) => d.team !== me.team && Math.hypot(d.x - me.x, d.z - me.z) <= sightRange && lineClear(map, me.x, eye, me.z, d.x, d.y, d.z))
+      .map((d) => ({ id: d.id, x: d.x, y: d.y, z: d.z, dist: Math.hypot(d.x - me.x, d.y - eye, d.z - me.z) })),
     round: state.round ?? null,
     // VIP Escort: the VIP is marked for everyone.
     vip: (() => { const v = state.round && state.round.vip >= 0 ? state.soldiers.find((o) => o.id === state.round.vip) : null; return v ? { id: v.id, x: v.x, y: v.y, z: v.z, alive: active(v) } : null; })(),

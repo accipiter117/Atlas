@@ -26,6 +26,20 @@ export function createBots(state, rules, map, difficulty) {
   return { brains, diff, brain: rules.bots.brain, fields: new Map(), rules, map, dark };
 }
 
+/** A bot's drone: straight to the nearest point its team does not hold (else the nearest point) and hover there. */
+function flyBotDrone(state, s, b, cmd) {
+  const d = state.drones.find((x) => x.id === s.droneId);
+  if (!d) return cmd;
+  const pts = state.points.length ? state.points : [];
+  const goal = pts.filter((p) => p.owner !== s.team).sort((p, q) => Math.hypot(p.x - d.x, p.z - d.z) - Math.hypot(q.x - d.x, q.z - d.z))[0]
+    ?? pts.slice().sort((p, q) => Math.hypot(p.x - d.x, p.z - d.z) - Math.hypot(q.x - d.x, q.z - d.z))[0];
+  if (!goal) { cmd.gadget = true; return cmd; }
+  const dx = goal.x - d.x, dz = goal.z - d.z;
+  cmd.yaw = Math.atan2(-dx, -dz);
+  cmd.mz = Math.hypot(dx, dz) > 4 ? 1 : 0;
+  return cmd;
+}
+
 /** Commands for every bot this tick. */
 export function botCommands(bots, state, cmds) {
   bots.now = state.timeMs;
@@ -51,12 +65,15 @@ function think(bots, state, s, b) {
   // At night some bots carry their torches on (decided afresh each life).
   if (b.torchLife !== s.deaths) { b.torchLife = s.deaths; b.torch = bots.dark && next(b.rng) < brain.torchChance; }
   const cmd = { mx: 0, mz: 0, yaw: b.yaw, pitch: b.pitch, stance: b.stance, torch: b.torch };
+  // Flying a drone: head for the nearest point the team does not hold and hover over it.
+  if (s.droneId) return flyBotDrone(state, s, b, cmd);
 
   // Perception, a few times a second.
   if (--b.thinkIn <= 0) {
     b.thinkIn = brain.thinkEveryTicks;
     const v = view(state, rules, map, s.id, diff.sightRange, brain.hearRange);
     b.seen = v.enemies.filter((e) => e.seen || e.dist <= brain.hearRange);
+    b.drones = v.drones ?? [];
     // Who to fight: whoever just hurt us, else the nearest we can see in our field of view.
     let best = null;
     for (const e of b.seen) {
@@ -93,6 +110,7 @@ function think(bots, state, s, b) {
       if ((gid === 'mine' || gid === 'sandbags') && quiet && onOwnPoint && r < 0.08) cmd.gadget = true;
       if (gid === 'ammoCrate' && quiet && (s.reserve < weaponOf(rules, s).mag * 2 || v.allies.filter((a) => Math.hypot(a.x - s.x, a.z - s.z) < 6).length >= 2) && r < 0.2) cmd.gadget = true;
       if (gid === 'ping' && quiet && r < 0.04) cmd.gadget = true;
+      if (gid === 'drone' && quiet && !onOwnPoint && r < brain.droneChance) cmd.gadget = true;
       // Night: light up the ground near a point before walking into it.
       const near = state.points.some((p) => Math.hypot(p.x - s.x, p.z - s.z) < p.r + 14);
       if (gid === 'flare' && bots.dark && quiet && near && r < brain.flareChance) cmd.gadget = true;
@@ -175,6 +193,7 @@ function think(bots, state, s, b) {
       }
     }
     cmd.ads = d > 14 || s.classId === 'marksman';
+    // (Enemy drones are shot at below, when no soldier is the target.)
     // Long shots: hold breath to steady the sight (the same breath rules as the player).
     cmd.breath = cmd.ads && d > brain.breathRange;
     // Strafe while fighting standing up; hold still when crouched or prone.
@@ -260,6 +279,17 @@ function think(bots, state, s, b) {
       if (dir.crouch) { b.stance = 'crouch'; } else if (b.stance === 'crouch' && b.enemy < 0) b.stance = 'stand';
     }
     if (s.mag < w.mag * brain.reloadBelow && s.reserve > 0) cmd.reload = true;
+    // An enemy drone overhead and nobody else to fight: stop and shoot it down.
+    const dr = !onMission && (b.drones ?? []).filter((x) => x.dist <= brain.droneRange && state.drones.some((y) => y.id === x.id)).sort((x, y) => x.dist - y.dist)[0];
+    if (dr) {
+      const live = state.drones.find((y) => y.id === dr.id);
+      const tx = live.x - s.x, tz = live.z - s.z, d = Math.hypot(tx, tz);
+      wantYaw = Math.atan2(-tx, -tz);
+      wantPitch = Math.atan2(live.y - eyeOf(rules, s), d);
+      cmd.mz = 0; cmd.sprint = false; cmd.ads = true;
+      const aimed = Math.abs(angleDiff(wantYaw, b.yaw)) < 3 * DEG && Math.abs(wantPitch - b.pitch) < 3 * DEG;
+      if (aimed && s.reloadMs <= 0) cmd.fire = w.auto ? true : state.tick % 2 === 0;
+    }
   }
 
   // Unstick: if we meant to move but barely did, sidestep for a moment.

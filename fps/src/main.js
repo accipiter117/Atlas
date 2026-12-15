@@ -14,6 +14,7 @@ import { Effects } from './render/fx.js';
 import { Placed } from './render/placed.js';
 import { Weather } from './render/weather.js';
 import { OpticView } from './render/optic.js';
+import { DroneView } from './render/drones.js';
 import { MatchStats } from './ui/stats.js';
 import { TouchControls, isTouchScreen } from './ui/touch.js';
 import { Sound } from './render/audio.js';
@@ -186,6 +187,7 @@ function showLoading() {
 }
 showLoading();
 const soldierView = new SoldierView(scene, sheets, colours);
+const droneView = new DroneView(scene, soldierView.teamColours);
 soldierView.env = lightEnv;
 
 // Menu.
@@ -744,6 +746,12 @@ function handleEvents(state, me) {
       hud.banner(t(state.round.attackers === me.team ? (vipMode ? 'vip.youEscort' : 'round.youAttack') : (vipMode ? 'vip.youHunt' : 'round.youDefend'), { n: e.n }), 3500);
       if (deathShown) { $('death').hidden = true; deathShown = false; input.reset(me.yaw); input.lock(); }
     }
+    // Recon drone: up into the air looking down; home again to the soldier's own view.
+    if (e.type === 'droneUp' && e.owner === me.id) { input.pitch = rules.loadouts.gadgets.drone.startPitch; sound.tone?.('sawtooth', 180, 420, 0, 0.5, 0.12); }
+    if (e.type === 'droneEnd') {
+      if (e.owner === me.id) { input.yaw = me.yaw; input.pitch = me.pitch ?? 0; }
+      if (e.why === 'shot') { fx.explosion(e.x, e.y, e.z, 1); sound.boomAt(e.x, e.z, 10); const o = state.soldiers.find((x) => x.id === e.owner); if (o) hud.addFeed(t('feed.droneDown', { who: hud.name(o, me) })); }
+    }
     if (e.type === 'ping' && s && s.team === me.team) { fx.ring(e.x, e.z, 8, '#4fd0ff'); sound.tone?.('sine', 1400, 900, 0, 0.25, 0.25); }
     if (e.type === 'mineClick') sound.tone?.('square', 2200, 2200, 0, 0.06, 0.2);
     if (e.type === 'capture') hud.addFeed(t('feed.captured', { side: `<span class="t${e.team}">${escapeHtml(t(rules.factions.sides[state.teams[e.team].side].nameKey))}</span>`, id: e.point }));
@@ -1001,6 +1009,14 @@ function draw(dtMs, now) {
     const sw = aimSway(rules, state, me);
     // Recoil climbs the view as you fire (pull down to hold it); it settles back when you stop.
     camera.rotation.set(input.pitch - hb.nod + sw.pitch + (me.recoilP ?? 0), input.yaw + sw.yaw + (me.recoilY ?? 0), me.downed ? 0.35 : hb.roll);
+    // Flying a drone: see from its camera.
+    const myDrone = me.droneId ? state.drones.find((d) => d.id === me.droneId) : null;
+    if (myDrone) {
+      const at = droneView.at(myDrone.id);
+      camera.position.set(at ? at.x : myDrone.x, (at ? at.y : myDrone.y) - 0.2, at ? at.z : myDrone.z);
+      camera.rotation.set(input.pitch, input.yaw, 0);
+    }
+    droneHud(myDrone);
     if (me.hp < 35) {
       heartbeatMs -= dtMs;
       if (heartbeatMs <= 0) { sound.heartbeat(); heartbeatMs = 900; }
@@ -1055,6 +1071,7 @@ function draw(dtMs, now) {
   const kitText = showKit ? `<span class="key">T</span> ${t(me.torch ? 'hud.torchOn' : 'hud.torchOff')} <span class="key">N</span> ${t(settings.nightVision ? 'hud.nvOn' : 'hud.nvOff')}` : '';
   if (kitText !== lastKitText) { $('night-kit').hidden = !showKit; $('night-kit').innerHTML = kitText; lastKitText = kitText; }
   soldierView.update(state, rules, camera, me.id, alpha, now, dtMs);
+  droneView.update(state, alpha, now);
   fx.syncGrenades(state.grenades);
   placed.sync(state, me.team, now);
   fx.update(dtMs);
@@ -1068,12 +1085,22 @@ function draw(dtMs, now) {
   const weaponId = weaponIdOf(rules, me);
   viewModel.setWeapon(`${weaponId}:${me.team}:${w.attachKey ?? ''}`, weaponId, w.model, side.viewmodel);
   viewModel.update(me, w, dtMs, reduceMotion, aimMs(rules, w));
-  viewModel.render(renderer, camera.aspect, !me.alive || me.downed || scoped);
+  viewModel.render(renderer, camera.aspect, !me.alive || me.downed || scoped || !!me.droneId);
   drawSight(me, sightNow, aiming, scoped, steps, zoomNow);
   if (state.round) showRoundJob(state, me);
   else if (cls.revive) showRevive(state, me);
   hud.reviveMarks(cls.revive && me.alive && !me.downed ? reviveMarks(state, me) : []);
   hud.update(state, me, dtMs);
+}
+
+/** The drone's screen: its frame, how much battery is left and how to bring it home. */
+function droneHud(d) {
+  $('drone-hud').hidden = !d;
+  document.body.classList.toggle('flying', !!d);
+  if (!d) return;
+  const gd = rules.loadouts.gadgets.drone;
+  $('drone-bar').style.width = `${Math.max(0, Math.round(d.leftMs / gd.batteryMs * 100))}%`;
+  $('drone-hud').classList.toggle('low', d.leftMs < 5000);
 }
 
 /** How far the eyepiece has drifted from your eye (screen heights): mouse movement, walking and breathing. */

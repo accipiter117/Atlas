@@ -721,3 +721,19 @@ Kills were close in every game, and the side lean is gone. The real fault was sn
 
 Recoil climbs the aim by 0.45 degrees times the weapon's kick per shot (game.json soldier.recoil); bots pull back 70% of it (bots.json brain.recoilComp). On paper: single shots and short bursts are unchanged, long sprays drift, which favours bursts and controlled fire for everyone. Two Colony Conquest games (10 a side, Veteran, seeds 1 and 2): no errors, kills 114 to 125 and 112 to 109, the same range as before, so bots are not made noticeably weaker or stronger.
 
+## Frontier Strike: recon drone (Dec 2026)
+
+**What bots do with it:**
+- Marksmen and officers who carry the drone launch it when quiet (brain.droneChance 0.03 per think).
+- They fly it straight to the nearest point their team does not hold and hover there.
+- They shoot at enemy drones only when no soldier is their target.
+
+**First check (two Colony games):** every bot drone was shot down (5 of 5 and 3 of 3). Bots fired at drones from 45 m, but a drone only marks enemies within 28 m, so it drew fire before it could do its job.
+
+**Fix, on paper:**
+- Bots now shoot at drones only within 25 m (brain.droneRange), which is inside the drone's 28 m marking range. A drone gets to mark the defenders before they open up on it.
+- Drone health went up from 30 to 50 (two to three rifle hits).
+- Players can still shoot a drone from any distance.
+
+**After:** one more game. No errors. Drones are still shot down over enemy points, which is the intended counter, after they have marked.
+

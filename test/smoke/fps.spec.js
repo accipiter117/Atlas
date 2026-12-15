@@ -425,6 +425,26 @@ test('sights: a red dot draws its reticle in the glass; a variable scope shows t
   expect(errors).toEqual([]);
 });
 
+test('recon drone: G launches it, you see from its camera with a battery meter, G brings it home', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(180000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&autostart&mode=tdm&map=colony&teamSize=5&class=officer&seed=drone');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  await page.evaluate(() => {
+    const f = window.__fps, st = f.state, me = st.soldiers.find((s) => s.id === st.playerId);
+    me.loadout = { ...me.loadout, gadget: 'drone' }; me.gadgetCharges = 1;
+    f.input.gadget = true; f.forceStep(2);
+    for (let i = 0; i < 6; i++) f.drawNow();
+  });
+  await expect(page.locator('#drone-hud')).toBeVisible();
+  await page.screenshot({ path: 'test-results/fps-drone.png' });
+  await page.evaluate(() => { const f = window.__fps; f.input.gadget = true; f.forceStep(2); f.drawNow(); });
+  await expect(page.locator('#drone-hud')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
 test('VIP escort: the VIP is marked and the advice says what to do', async ({ page }, info) => {
   laptopOnly(info);
   test.setTimeout(90000);

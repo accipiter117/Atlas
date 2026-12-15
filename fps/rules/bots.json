@@ -73,7 +73,7 @@
     "aimWanderMs": 450,
     "movingErrorDeg": 1.5,
     "aimHeight": 0.6,
-    "_aimNote": "aimError is the starting error in degrees, settling to aimFloor over aimSettleMs; rangeErrorDeg is added per metre and movingErrorDeg when the target moves. damageMul is the labelled difficulty handicap on bot damage to the human player only. breathRange: beyond this distance an aiming bot holds its breath (Shift for the player). recoilComp: how much of their own recoil climb bots pull back down (a player can do all of it, or none).",
+    "_aimNote": "aimError is the starting error in degrees, settling to aimFloor over aimSettleMs; rangeErrorDeg is added per metre and movingErrorDeg when the target moves. damageMul is the labelled difficulty handicap on bot damage to the human player only. breathRange: beyond this distance an aiming bot holds its breath (Shift for the player). recoilComp: how much of their own recoil climb bots pull back down (a player can do all of it, or none). droneChance: how often a quiet bot carrying a drone launches it (per think). droneRange: how far a bot will shoot at an enemy drone when no soldier is its target.",
     "suppressedErrorDeg": 2.5,
     "perchChance": 0.5,
     "perchRange": 24,
@@ -100,6 +100,8 @@
     "grenadeCoverMul": 3,
     "calloutEveryMs": 7000,
     "breathRange": 30,
-    "recoilComp": 0.7
+    "recoilComp": 0.7,
+    "droneChance": 0.03,
+    "droneRange": 25
   }
 }

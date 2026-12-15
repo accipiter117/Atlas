@@ -1,5 +1,15 @@
 # Changelog
 
+## Frontier Strike: recon drone (Dec 2026)
+
+- **New gadget for the marksman and officer: the recon drone.**
+  - Press G to launch it, steer it with your usual movement and look controls, and press G again to bring it home. It flies for 20 seconds.
+  - Your soldier stands still while you fly it, so park somewhere safe first.
+- **Marking:** enemies it can see within 28 m are marked with a red marker for your whole team, on screen and on the minimap. The recon ping and the spotting perk now show red markers too.
+- **Shooting drones down:** drones can be shot down.
+  - Bots shoot at drones within 25 m when they have no one else to fight.
+  - Bots fly drones too, out over the nearest point their team does not hold.
+
 ## Frontier Strike: weapon feel (Dec 2026)
 
 - **Recoil you can learn.**
