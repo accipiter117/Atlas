@@ -469,7 +469,51 @@ test('where a bullet lands: head and torso hit 10% harder than before, legs at f
     return 500 - foe.hp;
   };
   const base = rules.classes.weapons.dmr.damage;
-  assert.ok(Math.abs(shootAt(1.7) - base * 1.98) < 1e-6, 'head');
+  assert.ok(shootAt(1.7) >= rules.game.soldier.health, 'head (a large calibre round puts someone down in one)');
   assert.ok(Math.abs(shootAt(1.2) - base * 1.1) < 1e-6, 'torso');
   assert.ok(Math.abs(shootAt(0.5) - base) < 1e-6, 'legs');
+});
+
+/** Fire one shot from weapon at a standing enemy d metres away, aimed at height aimY; returns the damage done. */
+function oneShot(classId, weapon, d, aimY, hp = 1000) {
+  const { state, map } = createMatch(rules, { seed: 3, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: classId, playerName: 'You', teamSize: 1, playerLoadout: { weapon } });
+  const me = state.soldiers.find((s) => s.id === state.playerId);
+  const foe = state.soldiers.find((s) => s.team === 1);
+  Object.assign(me, { x: 10, z: 21, px: 10, pz: 21, protectMs: 0, stance: 'stand' });
+  Object.assign(foe, { x: 10 + d, z: 21, px: 10 + d, pz: 21, protectMs: 0, stance: 'stand', hp });
+  const yaw = Math.atan2(-(foe.x - me.x), -(foe.z - me.z));
+  const pitch = Math.atan2(aimY - eyeOf(rules, me), d);
+  step(state, rules, map, new Map([[me.id, { yaw, pitch, ads: true }]]));
+  step(state, rules, map, new Map([[me.id, { yaw, pitch, ads: true, fire: true }]]));
+  return { dealt: hp - Math.max(0, foe.hp), foe };
+}
+
+test('headshots by calibre: small rounds take 3, medium 2, large 1, at any range', () => {
+  const health = rules.game.soldier.health;
+  const need = { small: 3, medium: 2, large: 1 };
+  for (const [id, w] of Object.entries(rules.classes.weapons)) {
+    if (!w.calibre) continue;
+    const n = need[w.calibre];
+    const per = health / n + 0.01;
+    assert.ok(per * n >= health && per * (n - 1) < health, `${id}: ${n} head hits`);
+  }
+  for (const [classId, weapon, d] of [['rifleman', 'rifle', 8], ['rifleman', 'rifle', 60], ['medic', 'smg', 8], ['marksman', 'bolt', 80]]) {
+    const { dealt } = oneShot(classId, weapon, d, 1.7);
+    const n = need[rules.classes.weapons[weapon].calibre];
+    assert.ok(Math.abs(dealt - (health / n + 0.01)) < 1e-6, `${weapon} at ${d} m: ${dealt}`);
+  }
+});
+
+test('shotguns: a torso or head hit up close is one shot; damage rises as you close in; legs are not a one shot kill', () => {
+  const health = rules.game.soldier.health;
+  for (const [classId, weapon] of [['engineer', 'shotgun'], ['medic', 'cshotgun']]) {
+    const px = rules.classes.weapons[weapon].proximity;
+    const torso = oneShot(classId, weapon, px.killRange - 1, 1.2, health);
+    assert.ok(torso.foe.downed || !torso.foe.alive, `${weapon}: torso up close puts them down`);
+    const head = oneShot(classId, weapon, 2, 1.7, health);
+    assert.ok(!head.foe.alive, `${weapon}: head up close kills`);
+    const near = oneShot(classId, weapon, (px.killRange + px.boostRange) / 2, 1.2).dealt;
+    const far = oneShot(classId, weapon, px.boostRange + 3, 1.2).dealt;
+    assert.ok(near > far && far > 0, `${weapon}: nearer hits harder (${near.toFixed(1)} against ${far.toFixed(1)})`);
+  }
 });

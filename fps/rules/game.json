@@ -52,7 +52,13 @@
       "holdMs": 450
     },
     "torsoMul": 1.1,
-    "_zonesNote": "Where a bullet lands: the top headZone metres of a soldier is the head (headMul), from the stance's torsoFrom height up to the head is the torso (torsoMul), below that the legs (full damage, no bonus). A prone soldier shows you mostly head and shoulders end on, so all of them counts as torso. Head 1.98 and torso 1.1 are both 10% up on the old 1.8 and 1.0 (Matthew, Dec 2026)."
+    "_zonesNote": "Where a bullet lands: the top headZone metres of a soldier is the head (headMul), from the stance's torsoFrom height up to the head is the torso (torsoMul), below that the legs (full damage, no bonus). A prone soldier shows you mostly head and shoulders end on, so all of them counts as torso. Head 1.98 and torso 1.1 are both 10% up on the old 1.8 and 1.0 (Matthew, Dec 2026).",
+    "headShots": {
+      "small": 3,
+      "medium": 2,
+      "large": 1
+    },
+    "_headShotsNote": "Matthew, Dec 2026: a weapon's calibre (classes.json) sets how many hits to the head put someone down, at any range: small 3, medium 2, large 1. Each head hit does health divided by that number (plus a hair), replacing headMul for weapons with a calibre. headMul still applies to shotgun pellets beyond close range."
   },
   "grenade": {
     "throwSpeed": 16,

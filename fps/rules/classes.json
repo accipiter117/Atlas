@@ -78,6 +78,7 @@
     "rifle": {
       "nameKey": "weapon.rifle",
       "damage": 20,
+      "calibre": "medium",
       "pellets": 1,
       "rpm": 600,
       "auto": true,
@@ -115,6 +116,7 @@
     "lmg": {
       "nameKey": "weapon.lmg",
       "damage": 19,
+      "calibre": "medium",
       "pellets": 1,
       "rpm": 720,
       "auto": true,
@@ -151,6 +153,7 @@
     "dmr": {
       "nameKey": "weapon.dmr",
       "damage": 75,
+      "calibre": "large",
       "pellets": 1,
       "rpm": 80,
       "auto": false,
@@ -187,6 +190,7 @@
     "smg": {
       "nameKey": "weapon.smg",
       "damage": 16,
+      "calibre": "small",
       "pellets": 1,
       "rpm": 860,
       "auto": true,
@@ -255,11 +259,18 @@
         "stock": "traditional"
       },
       "botRange": 16,
-      "flash": 1.5
+      "flash": 1.5,
+      "proximity": {
+        "killRange": 6,
+        "boostRange": 12,
+        "boostMul": 1.6,
+        "killMul": 1.5
+      }
     },
     "pistol": {
       "nameKey": "weapon.pistol",
       "damage": 24,
+      "calibre": "small",
       "pellets": 1,
       "rpm": 320,
       "auto": false,
@@ -295,6 +306,7 @@
     "battle": {
       "nameKey": "weapon.battle",
       "damage": 34,
+      "calibre": "large",
       "pellets": 1,
       "rpm": 300,
       "auto": false,
@@ -332,6 +344,7 @@
     "carbine": {
       "nameKey": "weapon.carbine",
       "damage": 18,
+      "calibre": "medium",
       "pellets": 1,
       "rpm": 750,
       "auto": true,
@@ -368,6 +381,7 @@
     "burst": {
       "nameKey": "weapon.burst",
       "damage": 22,
+      "calibre": "medium",
       "pellets": 1,
       "rpm": 200,
       "auto": false,
@@ -406,6 +420,7 @@
     "mmg": {
       "nameKey": "weapon.mmg",
       "damage": 26,
+      "calibre": "large",
       "pellets": 1,
       "rpm": 540,
       "auto": true,
@@ -442,6 +457,7 @@
     "amg": {
       "nameKey": "weapon.amg",
       "damage": 18,
+      "calibre": "medium",
       "pellets": 1,
       "rpm": 800,
       "auto": true,
@@ -477,6 +493,7 @@
     "bolt": {
       "nameKey": "weapon.bolt",
       "damage": 105,
+      "calibre": "large",
       "pellets": 1,
       "rpm": 45,
       "auto": false,
@@ -514,6 +531,7 @@
     "sdmr": {
       "nameKey": "weapon.sdmr",
       "damage": 60,
+      "calibre": "large",
       "pellets": 1,
       "rpm": 90,
       "auto": false,
@@ -551,6 +569,7 @@
     "pdw": {
       "nameKey": "weapon.pdw",
       "damage": 14,
+      "calibre": "small",
       "pellets": 1,
       "rpm": 900,
       "auto": true,
@@ -616,11 +635,18 @@
         "stock": "none"
       },
       "botRange": 12,
-      "flash": 1.5
+      "flash": 1.5,
+      "proximity": {
+        "killRange": 4,
+        "boostRange": 9,
+        "boostMul": 1.6,
+        "killMul": 1.5
+      }
     },
     "mpistol": {
       "nameKey": "weapon.mpistol",
       "damage": 13,
+      "calibre": "small",
       "pellets": 1,
       "rpm": 1000,
       "auto": true,
@@ -654,6 +680,7 @@
     "revolver": {
       "nameKey": "weapon.revolver",
       "damage": 45,
+      "calibre": "medium",
       "pellets": 1,
       "rpm": 120,
       "auto": false,
@@ -687,6 +714,7 @@
     "hpistol": {
       "nameKey": "weapon.hpistol",
       "damage": 32,
+      "calibre": "medium",
       "pellets": 1,
       "rpm": 200,
       "auto": false,
@@ -746,5 +774,6 @@
       "destroyRadius": 1.5,
       "destroyMs": 1000
     }
-  }
+  },
+  "_proximityNote": "proximity (shotguns): inside killRange metres any pellet that hits the head or torso puts the target down in one shot (killMul times full health, so it also beats the Recruit and Veteran damage handicap on bots); between killRange and boostRange pellets hit up to boostMul harder, falling to normal at boostRange."
 }

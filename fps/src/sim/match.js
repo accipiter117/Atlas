@@ -640,6 +640,7 @@ function fire(state, rules, map, s, w, cls) {
   const spread = (aimSpread * st.spread * brace + w.spread.move * moveFrac * mod(s, 'moveSpreadMul', 1) + s.bloom) * DEG;
   s.bloom = Math.min(w.spread.bloomMax, s.bloom + w.spread.bloom);
   const ox = s.x, oy = eyeOf(rules, s), oz = s.z;
+  const killed = new Set(); // soldiers already killed outright by this shot's close-range pellets
   for (let p = 0; p < w.pellets; p++) {
     const a = next(state.rng) * Math.PI * 2;
     const r = Math.sqrt(next(state.rng)) * spread;
@@ -649,7 +650,7 @@ function fire(state, rules, map, s, w, cls) {
     const dx = -Math.sin(yaw) * cp, dy = Math.sin(pitch), dz = -Math.cos(yaw) * cp;
     const hitInfo = {};
     const wall = raycast(map, ox, oy, oz, dx, dy, dz, w.range, hitInfo);
-    let best = wall, target = null, head = false, zoneMul = 1;
+    let best = wall, target = null, head = false, torso = false, zoneMul = 1;
     for (const o of state.soldiers) {
       if (!o.alive || o.team === s.team) continue;
       const oh = heightOf(rules, o);
@@ -658,7 +659,7 @@ function fire(state, rules, map, s, w, cls) {
         best = hit.t; target = o;
         // Where it landed: head, torso (from the stance's torsoFrom height up) or legs.
         head = o.stance !== 'prone' && !o.downed && hit.y >= oh - so.headZone;
-        const torso = !head && hit.y >= (so.stances[o.downed ? 'prone' : o.stance].torsoFrom ?? 0);
+        torso = !head && hit.y >= (so.stances[o.downed ? 'prone' : o.stance].torsoFrom ?? 0);
         zoneMul = head ? so.headMul : torso ? (so.torsoMul ?? 1) : 1;
       }
     }
@@ -675,7 +676,18 @@ function fire(state, rules, map, s, w, cls) {
     if (!target && best >= wall - 1e-6 && wall < w.range) hitCover(state, rules, map, hitInfo, w.damage, ex, ey, ez);
     if (target) {
       const fall = best <= w.falloffStart ? 1 : 1 - (1 - w.falloffMin) * Math.min(1, (best - w.falloffStart) / Math.max(1, w.range - w.falloffStart));
-      damage(state, rules, target, s, w.damage * fall * zoneMul, head, { x: ex, y: ey, z: ez, dx, dy, dz });
+      let amount = w.damage * fall * zoneMul;
+      // Headshots by calibre: small rounds take headShots.small hits to the head, medium and large fewer, at any range.
+      const shots = head && w.calibre ? so.headShots?.[w.calibre] : 0;
+      if (shots) amount = so.health / shots + 0.01;
+      // Shotguns up close: more damage the nearer you are, and inside killRange a hit to the head or torso is fatal.
+      const px = w.proximity;
+      if (px && best <= px.boostRange) {
+        if (best <= px.killRange && (head || torso)) {
+          if (!killed.has(target.id)) { killed.add(target.id); amount = so.health * px.killMul; } else amount = 0;
+        } else amount *= 1 + (px.boostMul - 1) * Math.min(1, (px.boostRange - best) / Math.max(0.01, px.boostRange - px.killRange));
+      }
+      if (amount > 0) damage(state, rules, target, s, amount, head, { x: ex, y: ey, z: ez, dx, dy, dz });
     }
   }
 }

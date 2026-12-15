@@ -1,5 +1,18 @@
 # Changelog
 
+## Frontier Strike: headshots by calibre, deadly shotguns up close (Dec 2026)
+
+What you can try:
+- **Headshots by calibre**, at any range:
+  - small rounds take 3 hits to the head: service pistol, machine pistol, submachine gun, PDW;
+  - medium rounds take 2: assault rifle, carbine, burst rifle, light machine gun, assault machine gun, heavy pistol, revolver;
+  - large rounds take 1: battle rifle, belt-fed gun, all three marksman rifles.
+- **Shotguns up close**: inside 6 m (4 m for the compact shotgun) a hit to the head or torso puts someone down in one shot. Between that and 12 m (9 m) the pellets hit up to 60% harder, fading to normal further out. Leg hits up close are strong but not a one shot kill.
+- Body and leg damage are unchanged from the last update.
+
+Look out for:
+- On Recruit and Veteran, bots' hits on you are still turned down by the difficulty handicap, so their headshots can take one more hit than yours (a close-range shotgun blast still drops you).
+
 ## Frontier Strike: sound you can steer by, ladders down, landing and walking feel (Dec 2026)
 
 What you can try:
