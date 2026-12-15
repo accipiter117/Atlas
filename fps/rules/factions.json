@@ -3,6 +3,7 @@
     "legion": {
       "nameKey": "side.legion",
       "colour": "#d0452f",
+      "modelBrighten": 1.3,
       "classes": {
         "rifleman": [
           "ironlegion-infantry"

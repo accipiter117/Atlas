@@ -1175,3 +1175,10 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - Hold breath uses Shift (free while aiming, as sprint is a double tap of W) and a touch Steady button. Breath, being out of breath and recovery are soldier state stepped in the rules; bots hold breath beyond brain.breathRange.
 - Glint is a rule as well as a picture: a scope aimed within soldier.glint.cone of a viewer, in conditions with glint (day and dusk), lets that viewer see its owner from glint.reachMul times their sight range. Which optics glint is data (mods.glint, a weapon's glint).
 
+## Frontier Strike: 3D soldiers (Dec 2026)
+- **Models beside sprites, chosen per soldier**: SoldierView builds a 3D model when Settings, Soldiers is 3D models and that unit's model has loaded, otherwise the sprite. Models load in the background after the sheets; a missing or broken model file falls back to its sprite. The setting is read every frame, so it swaps mid match.
+- **The sim is untouched**: animation choice is the same pickAnim as the sprites (crouch, crouchWalk and crouchShoot now real for models), heading maps as model yaw = soldier yaw + pi (the models face +z, the sim's heading 0 faces -z), and aim is the soldier's own pitch.
+- **Lighting**: models use the loader's Lambert material, so the scene lights them; darkness is no longer a sprite-style multiplier. A torch or flare on a soldier lifts him through the material's glow, and a hit flashes him pale the same way. Thermal sights turn the colours off and the glow up (white hot, cooling after death).
+- **Legion modelBrighten 1.3** in factions.json (presentation): their kit is near black in the Forge colours and read as silhouettes in daylight.
+- Prone hit height is still 0.5 m though the models lie 0.56 to 0.74 m high (kit and packs). Left for Matthew to decide.
+

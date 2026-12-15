@@ -1,5 +1,18 @@
 # Changelog
 
+## Frontier Strike: 3D soldiers (Dec 2026)
+
+What you can try:
+- **Real 3D soldiers.** Every bot is now a 3D model made in Sprite Forge 3D instead of a flat picture: lit by the sun, casting a real shadow, turning smoothly and aiming up and down at what they're shooting.
+- **Team colours on the bodies.** Legion armbands are bright crimson (their dark kit is lifted a little too); Coalition markings are blue.
+- **Proper crouching.** Bots that crouch now kneel, walk crouched and shoot crouched, instead of the old half-way-up pose.
+- **Settings, Soldiers:** switch between 3D models and the old sprites at any time, even mid match. 3D is the default; the sprites stay as a fallback until you're happy.
+
+Look out for:
+- Frame rate in big fights (each soldier is about 3,000 triangles; 20 is roughly 61,000).
+- Prone soldiers' packs stick up to about 0.7 m, a little above the 0.5 m the rules treat as their height, so a shot at the very top of a pack can miss.
+- The Legion's crouch leans well forward (the Forge bodies have short legs).
+
 ## Frontier Strike: recon drone (Dec 2026)
 
 - **New gadget for the marksman and officer: the recon drone.**

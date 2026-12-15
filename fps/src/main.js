@@ -52,7 +52,7 @@ const t = (key, vars) => {
 const colours = rules.factions.order.map((side) => rules.factions.sides[side].colour);
 
 // Settings kept between visits.
-const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', conditions: 'day', nightVision: false, fov: 75, volume: 0.5, headBob: 'normal', aimMode: 'hold', adsSens: 1, smoothing: false, aimSlow: false, quality: 'high', showFps: false, bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
+const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', conditions: 'day', nightVision: false, fov: 75, volume: 0.5, headBob: 'normal', aimMode: 'hold', adsSens: 1, smoothing: false, aimSlow: false, quality: 'high', soldierLook: 'models', showFps: false, bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) ?? {}; } catch { return {}; }
 })());
 const saveSettings = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* private mode */ } };
@@ -186,7 +186,21 @@ function showLoading() {
   if (loaded >= units.length) drawClassCards();
 }
 showLoading();
-const soldierView = new SoldierView(scene, sheets, colours);
+// Soldiers' 3D models (Sprite Forge 3D), loaded in the background too. A unit whose model is
+// missing or fails to load is drawn from its sprite sheet, as is everyone when Settings asks.
+const models = new Map();
+fetch('assets/models/index.json').then((r) => r.json()).then((ix) => {
+  const have = new Set((ix.units ?? ix.models ?? []).map((u) => (typeof u === 'string' ? u : u.id)));
+  for (const u of units) {
+    if (have.size && !have.has(u)) continue;
+    fetch(`assets/models/${u}.json`).then((r) => r.json()).then((m) => models.set(u, m)).catch(() => {});
+  }
+}).catch(() => {});
+const soldierView = new SoldierView(scene, sheets, colours, {
+  models,
+  brighten: rules.factions.order.map((side) => rules.factions.sides[side].modelBrighten ?? 1),
+  use3d: () => settings.soldierLook !== 'sprites',
+});
 const droneView = new DroneView(scene, soldierView.teamColours);
 soldierView.env = lightEnv;
 
@@ -401,6 +415,7 @@ function drawSettings() {
   choices($('set-bob'), Object.keys(rules.game.headBob.levels).map((v) => ({ value: v, label: t(`settings.bob.${v}`) })), settings.headBob, (v) => { settings.headBob = v; saveSettings(); drawSettings(); });
   choices($('set-quality'), g.order.map((q) => ({ value: q, label: t(`quality.${q}`) })), settings.quality, (v) => { settings.quality = v; saveSettings(); applyGraphics(); drawSettings(); });
   $('set-quality-blurb').textContent = t(`quality.${settings.quality}.blurb`);
+  choices($('set-look'), ['models', 'sprites'].map((v) => ({ value: v, label: t(`settings.look.${v}`) })), settings.soldierLook, (v) => { settings.soldierLook = v; saveSettings(); drawSettings(); });
 }
 $('set-ads-sens').addEventListener('input', (e) => { settings.adsSens = Number(e.target.value); saveSettings(); applyControls(); });
 $('set-smooth').addEventListener('change', (e) => { settings.smoothing = e.target.checked; saveSettings(); applyControls(); });

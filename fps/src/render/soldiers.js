@@ -1,8 +1,15 @@
-// Soldiers drawn as Sprite Forge billboards, Doom style: an upright picture
-// that always turns to face the camera, showing whichever of the 8 facings
-// matches the angle you see the soldier from. Presentation only.
+// Soldiers, drawn one of two ways (Settings, Soldiers):
+// - 3D models exported from Sprite Forge 3D (fps/assets/models, loaded by
+//   forge/voxel/three/voxel3d.js): real skinned bodies lit by the scene, with
+//   their team's colour on the armband or markings, aiming up and down.
+// - The older Sprite Forge billboards, Doom style: an upright picture that
+//   always turns to face the camera, showing whichever of the 8 facings matches
+//   the angle you see the soldier from. Kept as a fallback, and used for any
+//   unit without a model.
+// Presentation only.
 
 import { heightOf, lit, glinting } from '../sim/match.js';
+import { build as buildModel } from '../../../forge/voxel/three/voxel3d.js';
 
 const DIR_COUNT = 8;
 
@@ -87,10 +94,21 @@ const GLINT_SIZE = 0.08;
 /** The dot's size on screen (a fixed size however far away the soldier is). */
 const DOT_SIZE = 0.014;
 
+/** Roughly how tall a 3D soldier stands in each stance (the models' own heights), for sinking behind cover. */
+const MODEL_HEIGHT = { stand: 1.8, crouch: 1.2, prone: 0.65 };
+
 export class SoldierView {
-  constructor(scene, sheets, teamColours) {
+  /**
+   * models: unit id to its 3D model file (may fill in later); brighten: per team, every
+   * model colour multiplied (the Legion's near black kit is lifted a little);
+   * use3d: asked each frame, so the setting can change mid match.
+   */
+  constructor(scene, sheets, teamColours, { models = new Map(), brighten = [], use3d = () => true } = {}) {
     this.scene = scene;
     this.sheets = sheets;
+    this.models = models;
+    this.brighten = brighten;
+    this.use3d = use3d;
     this.teamColours = teamColours;
     this.views = new Map();
     this.shadowGeo = new THREE.CircleGeometry(0.45, 16).rotateX(-Math.PI / 2);
@@ -105,8 +123,10 @@ export class SoldierView {
 
   ensure(s) {
     let v = this.views.get(s.id);
-    if (v && v.unit === s.unit) return v;
+    const kind = this.use3d() && this.models.has(s.unit) ? 'model' : 'sprite';
+    if (v && v.unit === s.unit && v.kind === kind) return v;
     if (v) this.remove(s.id);
+    if (kind === 'model') return this.ensureModel(s);
     const sheet = this.sheets.get(s.unit);
     if (!sheet) return null;
     const mat = new THREE.ShaderMaterial({
@@ -123,7 +143,22 @@ export class SoldierView {
     const marker = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTexture(), color: this.teamColours[s.team], fog: false, sizeAttenuation: false, depthWrite: false }));
     marker.scale.set(DOT_SIZE, DOT_SIZE, 1);
     this.scene.add(group, shadow, marker);
-    v = { unit: s.unit, sheet, group, mesh, mat, shadow, marker, anim: '', animStart: 0, flash: 0, wasAlive: s.alive };
+    v = { kind: 'sprite', unit: s.unit, sheet, group, mesh, mat, shadow, marker, anim: '', animStart: 0, flash: 0, wasAlive: s.alive };
+    this.views.set(s.id, v);
+    return v;
+  }
+
+  /** A 3D soldier: his own skinned mesh (so his own team colour), with the same shadow and marker as a sprite. */
+  ensureModel(s) {
+    const model = buildModel(THREE, this.models.get(s.unit), { teamColour: this.teamColours[s.team], brighten: this.brighten[s.team] || 1 });
+    const group = model.object;
+    const mat = model.mesh.material;
+    mat.emissive = new THREE.Color(0, 0, 0);
+    const shadow = new THREE.Mesh(this.shadowGeo, this.shadowMat);
+    const marker = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTexture(), color: this.teamColours[s.team], fog: false, sizeAttenuation: false, depthWrite: false }));
+    marker.scale.set(DOT_SIZE, DOT_SIZE, 1);
+    this.scene.add(group, shadow, marker);
+    const v = { kind: 'model', unit: s.unit, model, group, mat, shadow, marker, anim: '', animStart: 0, flash: 0, warmth: 1, wasAlive: s.alive };
     this.views.set(s.id, v);
     return v;
   }
@@ -134,7 +169,7 @@ export class SoldierView {
     this.scene.remove(v.group, v.shadow, v.marker);
     if (v.beam) this.scene.remove(v.beam);
     if (v.glint) this.scene.remove(v.glint);
-    v.mat.dispose();
+    if (v.kind === 'model') v.model.dispose(); else v.mat.dispose();
     v.marker.material.dispose();
     this.views.delete(id);
   }
@@ -142,7 +177,14 @@ export class SoldierView {
   /** Bodies as a thermal sight sees them (white hot), or back to normal; returns what to draw in the heat pass. */
   thermal(on) {
     const out = [];
-    for (const v of this.views.values()) { v.mat.uniforms.heat.value = on ? 1 : 0; out.push(v.group); }
+    for (const v of this.views.values()) {
+      if (v.kind === 'model') {
+        // White hot from its own glow (colours off), cooling to grey after death.
+        v.mat.color.setScalar(on ? 0.12 : 1);
+        if (on) v.mat.emissive.setScalar(0.42 + 0.58 * v.warmth); else v.mat.emissive.setScalar(0);
+      } else v.mat.uniforms.heat.value = on ? 1 : 0;
+      out.push(v.group);
+    }
     return out;
   }
 
@@ -158,7 +200,8 @@ export class SoldierView {
       if (!v) continue;
       const deadFor = s.alive ? 0 : state.timeMs - s.deathMs;
       const visible = s.alive || deadFor < 6000;
-      v.mat.uniforms.warmth.value = s.alive ? 1 : Math.max(0, 1 - deadFor / 6000);
+      v.warmth = s.alive ? 1 : Math.max(0, 1 - deadFor / 6000);
+      if (v.kind === 'sprite') v.mat.uniforms.warmth.value = v.warmth;
       v.group.visible = v.shadow.visible = visible;
       // Enemies your team has spotted (a drone, a recon ping, a perk) show a red marker too.
       const spotted = !!me && s.team !== me.team && s.alive && !s.downed && s.spottedUntil?.[me.team] > state.timeMs;
@@ -171,13 +214,41 @@ export class SoldierView {
       if (!visible) continue;
       const x = s.px + (s.x - s.px) * alpha, z = s.pz + (s.z - s.pz) * alpha;
       const feet = (s.py ?? s.y) + (s.y - (s.py ?? s.y)) * alpha;
-      v.group.position.set(x, feet, z);
       v.shadow.position.set(x, feet + 0.02, z);
-      v.group.rotation.y = Math.atan2(camX - x, camZ - z);
-
-      // Which facing: the soldier's heading measured against the line to the camera.
       let tx = camX - x, tz = camZ - z;
       const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
+      if (v.kind === 'model') this.poseModel(v, s, state, rules, x, feet, z, nowMs);
+      else this.poseSprite(v, s, state, rules, x, feet, z, tx, tz, nowMs);
+      this.extras(v, s, state, rules, me, x, feet, z, tx, tz, camX, camZ, nowMs, dtMs);
+    }
+    for (const id of [...this.views.keys()]) if (!state.soldiers.some((s) => s.id === id)) this.remove(id);
+  }
+
+  /** A 3D soldier: placed, turned to his heading, animated, aiming where he looks. */
+  poseModel(v, s, state, rules, x, feet, z, nowMs) {
+    // The sim's heading 0 faces -z; the models face +z.
+    v.group.rotation.y = s.yaw + Math.PI;
+    const { name, start, hold } = this.pickAnim(s, state, rules, v);
+    if (name !== v.anim) { v.anim = name; v.animStart = start ?? nowMs; }
+    const a = v.model.anims[name] ? name : 'idle';
+    const info = v.model.anims[a];
+    let t;
+    if (hold !== undefined) t = (hold < 0 ? info.frames + hold : hold) * info.ms;
+    else t = name === 'death' ? state.timeMs - (s.downed ? s.downAtMs : s.deathMs) : nowMs - v.animStart;
+    v.model.setAim(s.alive && !s.downed ? s.pitch : 0);
+    v.model.play(a, t);
+    // Behind low cover the body sinks so only what the rules expose shows over it.
+    const stood = MODEL_HEIGHT[s.stance] ?? MODEL_HEIGHT.stand;
+    v.group.position.set(x, feet + (s.alive && s.cover > 0 ? Math.min(0, heightOf(rules, s) - stood) : 0), z);
+  }
+
+  /** A billboard soldier: the right facing and frame of his sheet. */
+  poseSprite(v, s, state, rules, x, feet, z, tx, tz, nowMs) {
+    {
+      v.group.position.set(x, feet, z);
+      v.group.rotation.y = Math.atan2(tx, tz);
+
+      // Which facing: the soldier's heading measured against the line to the camera.
       const fx = -Math.sin(s.yaw), fz = -Math.cos(s.yaw);
       const sx = fx * tz - fz * tx;
       const sy = fx * tx + fz * tz;
@@ -202,6 +273,12 @@ export class SoldierView {
       // Behind low cover the picture sinks so only what the rules expose shows over it:
       // the top of the head when hiding, head and shoulders when peeking to fire.
       v.group.position.y = feet + (s.alive && s.cover > 0 ? Math.min(0, heightOf(rules, s) - oy * mpp) : 0);
+    }
+  }
+
+  /** What both kinds share: scope glint, hit flash, team marker, light and torch beam. */
+  extras(v, s, state, rules, me, x, feet, z, tx, tz, camX, camZ, nowMs, dtMs) {
+    {
       // A scope aimed your way by day glints at the head, flickering as the sight moves.
       const glint = !!(this.env.cond && s.team !== me?.team && glinting(rules, this.env.cond, s, camX, camZ));
       if (glint && !v.glint) {
@@ -219,7 +296,7 @@ export class SoldierView {
         }
       }
       v.flash = Math.max(0, v.flash - dtMs / 120);
-      v.mat.uniforms.flash.value = v.flash * 0.8;
+      if (v.kind === 'sprite') v.mat.uniforms.flash.value = v.flash * 0.8;
       v.marker.position.set(x, feet + heightOf(rules, s) + 0.3, z);
       // In poor light a soldier is dark unless lit up: their torch, a flare, a muzzle flash, or your torch on them.
       const env = this.env;
@@ -230,7 +307,13 @@ export class SoldierView {
         const off = Math.abs(((Math.atan2(-dx, -dz) - me.yaw) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
         if (d < env.torch.range && off < env.torch.coneDeg * Math.PI / 360) shade = Math.max(shade, 1 - d / env.torch.range * 0.4);
       }
-      v.mat.uniforms.shade.value = shade;
+      if (v.kind === 'sprite') v.mat.uniforms.shade.value = shade;
+      else {
+        // A model is lit by the scene already; a torch or flare on him in the dark lifts him
+        // the same amount as a sprite, and a hit flashes him pale.
+        const lift = Math.max(0, shade - env.shade) * 0.5, f = v.flash * 0.6;
+        v.mat.emissive.setRGB(lift + f, lift + f * 0.95, lift + f * 0.85);
+      }
       // Their torch beam, when on in the dark.
       const beamOn = !!(env.cond?.dark && s.alive && !s.downed && s.torch && env.torch);
       if (beamOn && !v.beam) { v.beam = new THREE.Mesh(this.beamGeo, this.beamMat); this.scene.add(v.beam); }
@@ -244,11 +327,10 @@ export class SoldierView {
         }
       }
     }
-    for (const id of [...this.views.keys()]) if (!state.soldiers.some((s) => s.id === id)) this.remove(id);
   }
 
   pickAnim(s, state, rules, v) {
-    const has = (n) => !!v.sheet.meta.anims[n];
+    const has = (n) => (v.kind === 'model' ? !!v.model.anims[n] : !!v.sheet.meta.anims[n]);
     if (!s.alive || s.downed) return { name: 'death', start: 0 };
     const firing = state.timeMs - s.lastShotMs < 220;
     const moving = s.moving > 0.3;
@@ -261,7 +343,7 @@ export class SoldierView {
     if (s.stance === 'crouch') {
       if (firing && has('crouchShoot')) return { name: 'crouchShoot' };
       if (moving && has('crouchWalk')) return { name: 'crouchWalk' };
-      if (has('crouch')) return { name: 'crouch', hold: -1 };
+      if (has('crouch')) return v.kind === 'model' ? { name: 'crouch' } : { name: 'crouch', hold: -1 };
       // No crouch drawn for this soldier: the middle of getting up from prone is a kneel.
       return { name: 'rise', hold: Math.floor(v.sheet.meta.anims.rise.dirs[0].length / 2) };
     }
