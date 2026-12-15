@@ -319,5 +319,9 @@
   "attach.nightScope.blurb": "Lights up the dark in green, so darkness does not shorten your sight while aiming. Washed out in daylight.",
   "hud.zoom": "{z}x",
   "hud.zoomKey": "Zoom",
-  "touch.zoom": "Zoom"
+  "touch.zoom": "Zoom",
+  "settings.bob": "Head bob",
+  "settings.bob.off": "Off",
+  "settings.bob.normal": "Normal",
+  "settings.bob.strong": "Strong"
 }

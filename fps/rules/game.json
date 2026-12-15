@@ -180,5 +180,30 @@
       "pebbleSize": 0.1,
       "tuftHeight": 0.35
     }
+  },
+  "headBob": {
+    "_note": "How your view moves as you walk and run (presentation only). One step is half a stride cycle and lands with each footstep sound. up: rise and fall of the eye in metres; side: sway in metres; roll: tilt towards the stepping foot in degrees; nod: the head dipping on each footfall in degrees. Sprinting also widens the view by fovAdd degrees. Crouching and aiming scale it down; lean tilts the view into a strafe. levels are the Head bob setting (off, normal, strong); reduced motion turns it off. ease is how quickly it settles when you start or stop, per second.",
+    "walk": {
+      "up": 0.04,
+      "side": 0.022,
+      "roll": 0.7,
+      "nod": 0.35
+    },
+    "sprint": {
+      "up": 0.085,
+      "side": 0.05,
+      "roll": 2.4,
+      "nod": 1.1,
+      "fovAdd": 7
+    },
+    "crouchMul": 0.6,
+    "aimMul": 0.2,
+    "lean": 1.4,
+    "ease": 6,
+    "levels": {
+      "off": 0,
+      "normal": 1,
+      "strong": 1.6
+    }
   }
 }

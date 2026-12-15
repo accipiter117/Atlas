@@ -285,7 +285,7 @@ test('death recap and end of match: who got you and how, your numbers and the aw
   expect(errors).toEqual([]);
 });
 
-test('settings: field of view, volume, graphics quality and the frame counter; the deploy map picks a spawn', async ({ page }, info) => {
+test('settings: field of view, volume, head bob, graphics quality and the frame counter; the deploy map picks a spawn', async ({ page }, info) => {
   laptopOnly(info);
   test.setTimeout(120000);
   const errors = [];
@@ -297,12 +297,15 @@ test('settings: field of view, volume, graphics quality and the frame counter; t
   await page.locator('#set-quality button').nth(2).click();
   await page.locator('#set-fps').check();
   await page.locator('#set-fov').fill('90');
+  await expect(page.locator('#set-bob button')).toHaveCount(3);
+  await page.locator('#set-bob button').nth(2).click();
   await page.screenshot({ path: 'test-results/fps-settings.png' });
   await page.locator('#settings-done').click();
   await expect(page.locator('#menu')).toBeVisible();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('frontier-strike-settings')));
   expect(saved.quality).toBe('low');
   expect(saved.fov).toBe(90);
+  expect(saved.headBob).toBe('strong');
   await page.locator('#deploy').click();
   await expect(page.locator('#hud')).toBeVisible();
   await expect(page.locator('#fps-counter')).toBeVisible();

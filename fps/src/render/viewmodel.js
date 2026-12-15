@@ -830,7 +830,7 @@ export class ViewModel {
     this.adsT += ((s.ads ? 1 : 0) - this.adsT) * Math.min(1, sec * (s.ads ? 3000 : 6000) / aimMs);
     this.kick = Math.max(0, this.kick - sec * 7);
     const moving = Math.min(1, s.moving / 4);
-    if (!reduceMotion) this.bob += sec * (s.sprinting ? 13 : 8) * moving;
+    // this.bob (the step phase) is set by the game each frame, so the gun bobs in time with your head and footsteps.
     const bobAmt = (s.sprinting ? 0.028 : 0.01) * moving * (1 - this.adsT * 0.85);
     const breathe = reduceMotion ? 0 : Math.sin(this.time * 1.6) * 0.0025 * (1 - this.adsT * 0.7);
     this.swayX *= 1 - Math.min(1, sec * 8); this.swayY *= 1 - Math.min(1, sec * 8);

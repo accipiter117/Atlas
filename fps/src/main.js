@@ -51,7 +51,7 @@ const t = (key, vars) => {
 const colours = rules.factions.order.map((side) => rules.factions.sides[side].colour);
 
 // Settings kept between visits.
-const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', conditions: 'day', nightVision: false, fov: 75, volume: 0.5, quality: 'high', showFps: false, bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
+const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', conditions: 'day', nightVision: false, fov: 75, volume: 0.5, headBob: 'normal', quality: 'high', showFps: false, bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) ?? {}; } catch { return {}; }
 })());
 const saveSettings = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* private mode */ } };
@@ -388,6 +388,7 @@ function drawSettings() {
   $('set-volume').value = settings.volume;
   $('set-fps').checked = !!settings.showFps;
   const g = rules.game.graphics;
+  choices($('set-bob'), Object.keys(rules.game.headBob.levels).map((v) => ({ value: v, label: t(`settings.bob.${v}`) })), settings.headBob, (v) => { settings.headBob = v; saveSettings(); drawSettings(); });
   choices($('set-quality'), g.order.map((q) => ({ value: q, label: t(`quality.${q}`) })), settings.quality, (v) => { settings.quality = v; saveSettings(); applyGraphics(); drawSettings(); });
   $('set-quality-blurb').textContent = t(`quality.${settings.quality}.blurb`);
 }
@@ -408,7 +409,8 @@ let frozen = false; // tests only: stop the clock so a staged scene can be photo
 let deathClass = null, deathSpawn = 'base', wantDeploy = false, deathShown = false;
 let acc = 0, last = performance.now();
 let eyeY = 1.6;
-let landDip = 0, bobPhase = 0;
+// Head bob: the phase counts footsteps (a whole number on each footfall), amp eases in and out.
+let landDip = 0, bobPhase = 0, bobAmp = 0, myStepCount = 0, sprintK = 0, bobLean = 0;
 
 async function startMatch() {
   sound.start();
@@ -475,6 +477,41 @@ function player() { return match?.state.soldiers.find((s) => s.id === match.play
  * half. On decks and ladders a hollow clank.
  */
 const strides = new Map();
+/** How far a soldier goes in one step (a footstep sound, and one dip of your head bob). */
+const strideOf = (s) => (s.climbing ? 0.45 : s.sprinting ? 1.9 : s.stance === 'crouch' ? 1.1 : 1.5);
+
+/**
+ * Head bob: your eye rises and falls with each step (lowest as the foot lands, in time with
+ * the footstep sound), sways side to side, tilts towards the stepping foot and nods on each
+ * footfall; sprinting makes it bigger and widens the view a little, and strafing leans you
+ * into the turn. Numbers in game.json headBob; scaled by the Head bob setting, small while
+ * aiming, off with reduced motion. Presentation only.
+ */
+function headBob(me, dtMs) {
+  const hb = rules.game.headBob, level = hb.levels[settings.headBob] ?? hb.levels.normal;
+  const ease = Math.min(1, dtMs / 1000 * hb.ease);
+  const on = !reduceMotion && level > 0 && me.alive && !me.downed;
+  const walking = on && me.grounded && !me.climbing && me.moving > 0.5;
+  bobAmp += ((walking ? Math.min(1, me.moving / 4) : 0) - bobAmp) * ease;
+  sprintK += ((walking && me.sprinting ? 1 : 0) - sprintK) * ease;
+  // Sideways speed against where you face, for the lean into a strafe.
+  const sec = match.state.dt / 1000, c = Math.cos(input.yaw), sn = Math.sin(input.yaw);
+  const lat = on ? ((me.x - me.px) * c - (me.z - me.pz) * sn) / sec : 0;
+  bobLean += (-Math.max(-1, Math.min(1, lat / 6)) * hb.lean - bobLean) * ease;
+  bobPhase = (myStepCount + (strides.get(me.id) ?? 0) / strideOf(me)) * Math.PI;
+  const lerp = (k) => hb.walk[k] + (hb.sprint[k] - hb.walk[k]) * sprintK;
+  const m = bobAmp * level * (me.stance === 'crouch' ? hb.crouchMul : 1) * (1 - viewModel.adsT * (1 - hb.aimMul));
+  const lift = Math.abs(Math.sin(bobPhase)), sway = Math.sin(bobPhase) * lerp('side') * m;
+  const deg = Math.PI / 180;
+  return {
+    x: sway * c, z: -sway * sn,
+    y: (lift - 0.5) * lerp('up') * m,
+    roll: (Math.sin(bobPhase) * lerp('roll') * m + bobLean * level * (1 - viewModel.adsT)) * deg,
+    nod: (0.5 - lift) * lerp('nod') * m * deg,
+    fovAdd: hb.sprint.fovAdd * sprintK * bobAmp * Math.min(1, level) * (1 - viewModel.adsT),
+  };
+}
+
 function footsteps(state, map, me) {
   sound.listen(me.x, me.z, input.yaw);
   for (const s of state.soldiers) {
@@ -482,9 +519,10 @@ function footsteps(state, map, me) {
     const moved = Math.hypot(s.x - s.px, s.z - s.pz) + (s.climbing ? Math.abs(s.y - s.py) : 0);
     if (!s.grounded && !s.climbing) continue;
     const acc = (strides.get(s.id) ?? 0) + moved;
-    const stride = s.climbing ? 0.45 : s.sprinting ? 1.9 : s.stance === 'crouch' ? 1.1 : 1.5;
+    const stride = strideOf(s);
     if (acc < stride) { strides.set(s.id, acc); continue; }
     strides.set(s.id, 0);
+    if (s.id === me.id) myStepCount++;
     if (s.stance === 'prone') continue;
     const d = Math.hypot(s.x - me.x, s.z - me.z);
     if (d > 28) continue;
@@ -916,15 +954,15 @@ function draw(dtMs, now) {
   }
   eyeY += (targetEye - eyeY) * Math.min(1, dtMs / 90);
   const px = me.px + (me.x - me.px) * alpha, pz = me.pz + (me.z - me.pz) * alpha;
-  // A small dip when you land and a gentle bob as you walk (both off with reduced motion).
+  // A dip when you land, and head bob as you walk and run (both off with reduced motion).
   landDip = Math.max(0, landDip - dtMs * 0.0006);
-  if (me.alive && me.grounded && me.moving > 0.5) bobPhase += dtMs / 1000 * me.moving / (me.sprinting ? 1.9 : 1.5) * Math.PI;
-  const bob = reduceMotion || !me.alive ? 0 : Math.sin(bobPhase) * Math.min(1, me.moving / 4) * (me.sprinting ? 0.035 : 0.02);
-  camera.position.set(px, feet + eyeY - (reduceMotion ? 0 : landDip) + bob, pz);
+  const hb = headBob(me, dtMs);
+  viewModel.bob = bobPhase;
+  camera.position.set(px + hb.x, feet + eyeY - (reduceMotion ? 0 : landDip) + hb.y, pz + hb.z);
   punch.shake = Math.max(0, punch.shake - dtMs / 250);
   if (punch.shake > 0) camera.position.add(new THREE.Vector3((jolt() - 0.5) * 0.04 * punch.shake, (jolt() - 0.5) * 0.04 * punch.shake, 0));
   if (me.alive) {
-    camera.rotation.set(input.pitch, input.yaw, me.downed ? 0.35 : 0);
+    camera.rotation.set(input.pitch - hb.nod, input.yaw, me.downed ? 0.35 : hb.roll);
     if (me.hp < 35) {
       heartbeatMs -= dtMs;
       if (heartbeatMs <= 0) { sound.heartbeat(); heartbeatMs = 900; }
@@ -952,7 +990,7 @@ function draw(dtMs, now) {
   // Through an eyepiece only the picture inside is magnified; the world around it stays near normal size.
   const eyepiece = !!sightNow?.porthole;
   input.zoom = aiming ? zoomNow : 1;
-  const fov = settings.fov / (aiming ? (eyepiece ? rules.loadouts.optics.blur.wideZoom : zoomNow) : 1);
+  const fov = (settings.fov + hb.fovAdd) / (aiming ? (eyepiece ? rules.loadouts.optics.blur.wideZoom : zoomNow) : 1);
   if (Math.abs(camera.fov - fov) > 0.01) { camera.fov += (fov - camera.fov) * Math.min(1, dtMs / 60); camera.updateProjectionMatrix(); }
 
   for (const pv of pointViews) {

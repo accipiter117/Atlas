@@ -1,5 +1,15 @@
 # Changelog
 
+## Frontier Strike: stronger head bob (Dec 2026)
+
+- **Your view now moves with each step.**
+  - It dips as each foot lands, in time with your footstep sounds.
+  - It sways side to side and tilts towards the stepping foot, and your head nods on each footfall.
+  - Your gun bobs in step with it.
+- **Sprinting is much bigger:** about twice the movement of walking and more tilt, and the view widens a few degrees.
+- **Strafing leans you into the turn.** Crouching softens the bob, and aiming almost stills it.
+- **New Head bob setting:** Off, Normal or Strong. Reduced motion turns it off.
+
 ## Frontier Strike: sights, reticles and scopes (Dec 2026)
 
 What you can try (Customise, Optic slot):
