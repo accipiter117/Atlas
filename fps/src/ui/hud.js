@@ -95,6 +95,14 @@ export class Hud {
   update(state, me, dtMs) {
     const { rules, t } = this;
     const mode = rules.modes.modes[state.modeId];
+    if (state.round) { this.roundHud(state, me, mode); return this.updateMe(state, me, dtMs); }
+    if (mode.practice) {
+      const secs = Math.floor(state.timeMs / 1000);
+      $('score').innerHTML = `<span>${me?.kills ?? 0}</span><span class="clock">${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</span>`;
+      $('points').innerHTML = '';
+      $('advice').textContent = this.rangeNote ?? t('range.advice');
+      return this.updateMe(state, me, dtMs);
+    }
     // Score.
     const left = mode.points ? state.teams[0].tickets : state.teams[0].kills;
     const right = mode.points ? state.teams[1].tickets : state.teams[1].kills;
@@ -105,7 +113,35 @@ export class Hud {
     $('score').innerHTML = `<span>${left}</span><b class="bar t0"><i style="width:${(lw * 100).toFixed(1)}%"></i></b><span class="clock">${clock}</span><b class="bar t1"><i style="width:${(rw * 100).toFixed(1)}%"></i></b><span>${right}</span>`;
     $('points').innerHTML = state.points.map((p) => `<span class="${p.owner >= 0 ? `o${p.owner}` : ''}${p.contested ? ' contested' : ''}">${p.id}</span>`).join('');
     $('advice').textContent = t(mode.points ? 'advice.conquest' : 'advice.tdm');
+    return this.updateMe(state, me, dtMs);
+  }
 
+  /** Search and Destroy: rounds won, the round clock (or the charge's fuse), the sites and what to do. */
+  roundHud(state, me, mode) {
+    const { t } = this;
+    const r = state.round;
+    const [left, right] = state.roundWins;
+    const fuse = r.bomb && !r.bomb.defused;
+    const remain = fuse ? r.bomb.leftMs : r.phase === 'live' ? Math.max(0, mode.roundMs - r.timeMs) : r.overMs;
+    const clock = `${Math.floor(remain / 60000)}:${String(Math.floor(remain / 1000) % 60).padStart(2, '0')}`;
+    const lw = left / mode.roundsToWin, rw = right / mode.roundsToWin;
+    $('score').innerHTML = `<span>${left}</span><b class="bar t0"><i style="width:${(lw * 100).toFixed(1)}%"></i></b><span class="clock${fuse ? ' fuse' : ''}">${clock}</span><b class="bar t1"><i style="width:${(rw * 100).toFixed(1)}%"></i></b><span>${right}</span>`;
+    $('points').innerHTML = r.sites.map((p) => `<span class="${r.bomb?.site === p.id && fuse ? 'contested' : ''}">${p.id}</span>`).join('');
+    const att = me && me.team === r.attackers;
+    $('advice').textContent = r.phase !== 'live' ? t('round.next') : fuse ? t(att ? 'round.guard' : 'round.defuseNow', { site: r.bomb.site }) : t(att ? 'round.attack' : 'round.defend', { a: r.sites[0].id, b: r.sites[1].id });
+  }
+
+  /** A big message across the middle of the screen for a few seconds. */
+  banner(text, ms) {
+    const el = $('banner');
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(this.bannerTimer);
+    this.bannerTimer = setTimeout(() => { el.hidden = true; }, ms);
+  }
+
+  updateMe(state, me, dtMs) {
+    const { rules, t } = this;
     if (!me) return;
     const cls = rules.classes.classes[me.classId];
     const w = weaponOf(rules, me);
@@ -151,7 +187,7 @@ export class Hud {
 
     // Capture bar.
     const cap = $('capture');
-    const inside = me.alive ? state.points.find((p) => Math.hypot(p.x - me.x, p.z - me.z) <= p.r) : null;
+    const inside = me.alive && !state.round ? state.points.find((p) => Math.hypot(p.x - me.x, p.z - me.z) <= p.r) : null;
     if (inside) {
       cap.hidden = false;
       const mine = me.team === 0 ? -inside.progress : inside.progress;

@@ -90,6 +90,7 @@
     <button class="primary" id="resume" data-t="pause.resume"></button>
     <label class="sens"><span data-t="menu.sensitivity"></span> <input type="range" id="sens-pause" min="0.3" max="2.5" step="0.05" value="1"></label>
     <button id="pause-settings" class="settings-btn" data-t="settings.title"></button>
+    <button id="pause-loadout" class="settings-btn" data-t="range.kit" hidden></button>
     <p class="controls" data-t="menu.controls"></p>
     <button id="quit" data-t="pause.quit"></button>
   </section>
@@ -122,5 +123,6 @@
   <script src="vendor/three.min.js"></script>
   <script type="module" src="src/main.js"></script>
   <div id="nv-overlay" aria-hidden="true"></div>
+  <div class="banner" id="banner" hidden></div>
 </body>
 </html>

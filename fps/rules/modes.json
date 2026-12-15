@@ -1,7 +1,9 @@
 {
   "order": [
     "conquest",
-    "tdm"
+    "tdm",
+    "sd",
+    "range"
   ],
   "modes": {
     "conquest": {
@@ -23,6 +25,47 @@
       "spawnAtPoints": false,
       "scoreLimit": 100,
       "timeLimitMs": 600000
+    },
+    "sd": {
+      "_note": "Search and Destroy: rounds with no respawns. The attackers plant a charge at one of two sites on the defenders' half (B and the defenders' near point) by holding the use key (F) inside it; the defenders stop them or defuse it (hold F beside it). A round ends when a side is wiped out, the charge goes off (attackers win), is defused or the time runs out before a plant (defenders win). Sides swap each round.",
+      "nameKey": "mode.sd",
+      "blurbKey": "mode.sd.blurb",
+      "points": false,
+      "spawnAtPoints": false,
+      "showPoints": true,
+      "rounds": true,
+      "roundsToWin": 4,
+      "roundMs": 120000,
+      "betweenMs": 6000,
+      "plantMs": 4000,
+      "defuseMs": 6000,
+      "bombMs": 40000,
+      "bombRadius": 12,
+      "bombDamage": 400,
+      "siteRadius": 4,
+      "defuseRange": 1.6,
+      "timeLimitMs": 3600000
+    },
+    "range": {
+      "_note": "The firing range: just you on a practice map with targets at marked distances. Targets stand still, never shoot back, fall at once (no wounded state) and stand up again after targetRespawnMs. Change your kit from the pause menu and you are re-equipped on the spot.",
+      "nameKey": "mode.range",
+      "blurbKey": "mode.range.blurb",
+      "practice": true,
+      "map": "range",
+      "points": false,
+      "spawnAtPoints": false,
+      "targets": [
+        10,
+        25,
+        50,
+        75
+      ],
+      "targetLanes": [
+        -3,
+        3
+      ],
+      "targetRespawnMs": 1500,
+      "timeLimitMs": 3600000
     }
   }
 }

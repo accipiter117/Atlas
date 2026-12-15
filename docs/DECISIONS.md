@@ -1018,3 +1018,10 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 ## Frontier Strike: bot tactics (Dec 2026)
 - **Cover is found, not authored**: bots search the tiles around them for a spot where the rules' own peek check would find cover facing the enemy, so every crate, sandbag, wall top and window on every map works without marking them by hand.
 - **Callouts are presentation**: the game reads its own team's bots' new contacts and writes them to the feed, at most one every 7 seconds; they change nothing in the rules.
+
+## Frontier Strike: Search and Destroy and the firing range (Dec 2026)
+- **Sites come from the map's points**: each round the defenders guard B and the point nearest their base (A for the Legion, C for the Coalition), so every map supports the mode with no new data and both sides face the same layout in turn.
+- **Numbers on paper** (modes.json sd): plant 4 s, defuse 6 s, fuse 40 s, round 2 minutes, first to 4. Defusing takes longer than planting so a plant is a real threat; the 40 s fuse gives defenders time to retake from the far site (up to about 60 m, 15 s at a run). Three bot games (6 a side) ended 0 to 4, 4 to 2 and 3 to 4, with rounds won by wipe-outs, charges going off, defuses and the clock.
+- **The use key is F** for planting and defusing as well as reviving; a medic beside both a wounded ally and the charge does the round's job first.
+- **No respawns in a round**: dead soldiers wait; a class or kit chosen while dead is used at the next round. All grenades, mines, crates, flares and beacons are cleared between rounds; built sandbags and broken cover stay, as the map remembers the fight.
+- **The firing range is a mode** with its own map (marked practice so it never shows in the map list). Targets are soldiers that never act, skip the wounded state and stand up after 1.5 s; "Change kit" sends a redeploy command, honoured only in practice, so the rules stay in charge.

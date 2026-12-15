@@ -217,3 +217,7 @@ body.nv #nv-overlay { display: block; }
 
 /* Deploy map on the death screen */
 .deploy-map { width: 300px; height: 250px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+
+/* Round banners and the charge's fuse */
+.banner { position: fixed; top: 28%; left: 50%; transform: translateX(-50%); z-index: 15; pointer-events: none; font-size: 2rem; letter-spacing: 0.04em; text-align: center; padding: 10px 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; text-shadow: 0 2px 6px #000; }
+.clock.fuse { color: var(--bad); font-weight: 700; }

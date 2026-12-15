@@ -84,6 +84,19 @@ export class Placed {
       it.obj.position.set(b.x, b.y ?? 0, b.z);
       it.obj.getObjectByName('light').visible = blink || b.team !== myTeam;
     }
+    // A planted charge: a squat case with a blinking red light, faster as the fuse runs down.
+    const bomb = state.round?.bomb;
+    if (bomb && !bomb.defused) {
+      const it = make('bomb', 'bomb', () => {
+        const g = new THREE.Group();
+        const box = new THREE.Mesh(this.geo.box, this.mats.mine); box.scale.set(0.7, 0.6, 0.7); box.position.y = 0.15; box.castShadow = true; g.add(box);
+        const l = new THREE.Mesh(this.geo.light, this.mats.red); l.position.y = 0.33; l.name = 'light'; g.add(l);
+        return g;
+      });
+      it.obj.position.set(bomb.x, bomb.y, bomb.z);
+      const rate = bomb.leftMs < 10000 ? 120 : 500;
+      it.obj.getObjectByName('light').visible = Math.floor(now / rate) % 2 === 0;
+    }
     // Burning flares: a red-white glare, a flickering light.
     (state.flares ?? []).forEach((f, i) => {
       const it = make(f.id, 'flare', () => {

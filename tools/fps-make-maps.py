@@ -290,6 +290,25 @@ def ridge_ground(x, z):
     return h
 
 
+RANGE_BLOCKS = [
+    "........................",
+] * 12 + [
+    "========================",
+    "........................",
+    "....b...................",
+    "....b...................",
+    "=LLLb...................",
+    "=LLLb...................",
+    "=LLLb...................",
+    "=LLLb...................",
+    "....b...................",
+    "....b...................",
+    "........................",
+    "========================",
+] + [
+    "........................",
+] * 16
+
 RIDGE_BLOCKS = [
     "........................",
     "...........c............",
@@ -512,7 +531,10 @@ def build(m):
     with open(path, 'w') as fh:
         fh.write('{\n')
         fh.write(f'  "nameKey": {json.dumps(m["nameKey"])},\n  "tile": {tile},\n')
-        fh.write(f'  "theme": {json.dumps(m["theme"])},\n  "grid": [\n')
+        fh.write(f'  "theme": {json.dumps(m["theme"])},\n')
+        if m.get("practice"):
+            fh.write('  "practice": true,\n')
+        fh.write('  "grid": [\n')
         fh.write(',\n'.join('    ' + json.dumps(r) for r in rows))
         fh.write('\n  ],\n')
         fh.write('  "ground": [\n' + ',\n'.join('    ' + json.dumps(row, separators=(',', ':')) for row in ground) + '\n  ],\n')
@@ -553,6 +575,16 @@ MAPS = [
             "road": "rgba(50,50,44,0.5)", "rock": "#646659", "rockDark": "#3e4038", "peak": "#d7dad6",
             "sun": {"colour": "#e6ecf0", "intensity": 0.55, "dir": [-30, 80, -40]},
             "hemi": {"sky": "#dfe6ea", "ground": "#4c4a3c", "intensity": 0.85}, "lamps": False, "haze": "#b5bcb4"
+        },
+    },
+    {
+        "id": "range", "nameKey": "map.range", "west": RANGE_BLOCKS, "practice": True,
+        "points": [{"id": "A", "x": 30, "z": 10, "r": 3}, {"id": "B", "x": 48, "z": 40, "r": 3}],
+        "theme": {
+            "sky": "#d8b08c", "skyTop": "#8fa6c0", "fog": [90, 260], "ground": "#a9875f", "groundSpeck": "#5a4430",
+            "road": "rgba(70,58,48,0.55)", "rock": "#8a6a4c", "rockDark": "#5e4632", "peak": "#c7a888",
+            "sun": {"colour": "#fff1dc", "intensity": 0.85, "dir": [-40, 70, -30]},
+            "hemi": {"sky": "#ffe3c4", "ground": "#6b5233", "intensity": 0.75}, "lamps": False, "haze": "#e8c49a"
         },
     },
     {

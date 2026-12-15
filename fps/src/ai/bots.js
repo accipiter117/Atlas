@@ -2,7 +2,7 @@
 // answers with the same command a player's keys produce. Their dice are their
 // own (seeded from the match seed), so the rules never depend on the AI.
 
-import { view, spawnOptions, weaponOf, eyeOf, heightOf } from '../sim/match.js';
+import { view, spawnOptions, weaponOf, eyeOf, heightOf, roundJob } from '../sim/match.js';
 import { buildNav, nodeAt, goalNode, fieldTo, JUMP, LADDER } from './nav.js';
 import { lineClear, columnTop, floorUnder, blocked, wallBetween } from '../sim/map.js';
 import { makeRng, next, range } from '../sim/rng.js';
@@ -31,7 +31,8 @@ export function botCommands(bots, state, cmds) {
   bots.now = state.timeMs;
   for (const s of state.soldiers) {
     const b = bots.brains.get(s.id);
-    if (b) cmds.set(s.id, think(bots, state, s, b));
+    // Range targets just stand there.
+    if (b && !s.dummy) cmds.set(s.id, think(bots, state, s, b));
   }
   return cmds;
 }
@@ -212,6 +213,13 @@ function think(bots, state, s, b) {
     if (!target && s.slot === 1) cmd.slot = 0;
   }
 
+  // Search and Destroy: plant or defuse when at the objective and nobody is shooting at us up close.
+  const job = state.round ? roundJob(state, rules, s) : null;
+  if (job && (!target || Math.hypot(target.x - s.x, target.z - s.z) > 12)) {
+    b.stance = 'crouch';
+    return { ...cmd, mx: 0, mz: 0, revive: true, stance: 'crouch', yaw: b.yaw, pitch: b.pitch };
+  }
+
   if (onMission) {
     cmd.reviveFor = patient.id;
     const pd = Math.hypot(patient.x - s.x, patient.z - s.z);
@@ -313,6 +321,7 @@ function findCover(bots, s, enemy, away) {
 function chooseGoal(bots, state, s, b, v) {
   const { rules, map, brain } = bots;
   const mode = rules.modes.modes[state.modeId];
+  if (v.round) { roundGoal(bots, s, b, v.round); return; }
   const here = b.goal && Math.hypot(b.goal.x - s.x, b.goal.z - s.z);
   if (mode.points && state.points.length) {
     const point = b.goalPoint && state.points.find((p) => p.id === b.goalPoint);
@@ -355,6 +364,35 @@ function chooseGoal(bots, state, s, b, v) {
   if (!b.goal || here < 3) {
     const p = map.points[Math.floor(next(b.rng) * map.points.length)];
     b.goal = { x: p.x + range(b.rng, -8, 8), y: p.y, z: p.z + range(b.rng, -8, 8) };
+  }
+}
+
+/**
+ * Search and Destroy: attackers pick a site each round and go to plant; once the charge is down
+ * they guard it. Defenders hold the sites (often from above) and rush a planted charge to defuse it.
+ */
+function roundGoal(bots, s, b, r) {
+  const { brain } = bots;
+  if (b.roundN !== r.n) {
+    b.roundN = r.n;
+    b.siteId = r.sites[Math.floor(next(b.rng) * r.sites.length)].id;
+    b.goal = null; b.via = null;
+  }
+  if (r.phase !== 'live') { b.goal = null; return; }
+  const att = s.team === r.attackers;
+  if (r.bomb && !r.bomb.defused) {
+    if (att) {
+      if (!b.goal || !b.guarding) { const a = next(b.rng) * Math.PI * 2, d = 3 + next(b.rng) * 6; b.goal = { x: r.bomb.x + Math.cos(a) * d, y: r.bomb.y, z: r.bomb.z + Math.sin(a) * d }; b.guarding = true; }
+    } else b.goal = { x: r.bomb.x, y: r.bomb.y, z: r.bomb.z };
+    return;
+  }
+  b.guarding = false;
+  const site = r.sites.find((p) => p.id === b.siteId) ?? r.sites[0];
+  if (att) { if (!b.goal || b.goal.site !== site.id) b.goal = { x: site.x + range(b.rng, -1.5, 1.5), y: site.y, z: site.z + range(b.rng, -1.5, 1.5), site: site.id }; return; }
+  if (!b.goal || b.goal.site !== site.id) {
+    const a = next(b.rng) * Math.PI * 2, d = next(b.rng) * site.r;
+    b.goal = { x: site.x + Math.cos(a) * d, y: site.y, z: site.z + Math.sin(a) * d, site: site.id };
+    if (next(b.rng) < brain.perchChance) { const spots = perchesFor(bots, site); if (spots.length) b.goal = { ...spots[Math.floor(next(b.rng) * spots.length)], site: site.id }; }
   }
 }
 

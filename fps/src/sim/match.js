@@ -14,7 +14,8 @@ const DEG = Math.PI / 180;
  */
 export function createMatch(rules, setup) {
   const g = rules.game;
-  const mapId = rules.maps[setup.map] ? setup.map : rules.mapOrder[0];
+  const modeData = rules.modes.modes[setup.mode];
+  const mapId = modeData?.practice && rules.maps[modeData.map] ? modeData.map : rules.maps[setup.map] ? setup.map : rules.mapOrder[0];
   const map = buildMap(rules.maps[mapId], rules.terrain);
   const mode = rules.modes.modes[setup.mode];
   if (!mode) throw new Error(`unknown mode ${setup.mode}`);
@@ -29,7 +30,7 @@ export function createMatch(rules, setup) {
     dt: 1000 / g.tickRate,
     teams: rules.factions.order.map((side) => ({ side, tickets: mode.tickets ?? 0, kills: 0 })),
     soldiers: [],
-    points: mode.points ? map.points.map((p) => ({ id: p.id, x: p.x, y: p.y, z: p.z, r: p.r, owner: -1, progress: 0, contested: false })) : [],
+    points: mode.points || mode.showPoints ? map.points.map((p) => ({ id: p.id, x: p.x, y: p.y, z: p.z, r: p.r, owner: -1, progress: 0, contested: false })) : [],
     grenades: [], smokes: [], flares: [], mines: [], crates: [], beacons: [], builds: [],
     events: [],
     bleedMs: 0,
@@ -38,6 +39,12 @@ export function createMatch(rules, setup) {
     // Labelled difficulty handicap: bots' damage to the human player (bots.json damageMul).
     botDamageMul: setup.botDamageMul ?? 1,
   };
+  // Round modes (Search and Destroy): the Legion attacks first; sides swap every round.
+  if (mode.rounds) {
+    state.roundWins = [0, 0];
+    state.round = newRound(state, map, 1, 0);
+  }
+  if (mode.practice) { practice(state, rules, map, setup, mode); return { state, map }; }
   const names = [0, 1].map((t) => [...rules.factions.sides[state.teams[t].side].callsigns]);
   for (let team = 0; team < 2; team++) {
     for (let i = 0; i < teamSize; i++) {
@@ -54,10 +61,37 @@ export function createMatch(rules, setup) {
   return { state, map };
 }
 
+/** The firing range: you, and targets standing at marked distances down the lane. */
+function practice(state, rules, map, setup, mode) {
+  const me = newSoldier(state, 0, setup.playerClass ?? 'rifleman', setup.playerName ?? 'You', false);
+  me.loadout = validLoadout(rules, me.classId, setup.playerLoadout);
+  state.playerId = me.id;
+  spawn(state, rules, map, me, 'base');
+  const sp = map.spawns[0];
+  const x0 = Math.max(...sp.map((p) => p.x)) + 3, z0 = sp.reduce((a, p) => a + p.z, 0) / sp.length;
+  me.yaw = -Math.PI / 2;
+  let i = 0;
+  for (const d of mode.targets) {
+    for (const lane of mode.targetLanes) {
+      const t = newSoldier(state, 1, rules.game.botClassMix[i++ % rules.game.botClassMix.length], `${d} m`, true);
+      t.dummy = true;
+      t.anchor = { x: x0 + d, z: z0 + lane };
+      t.loadout = validLoadout(rules, t.classId, null);
+      standDummy(state, rules, map, t);
+    }
+  }
+}
+
+function standDummy(state, rules, map, t) {
+  spawn(state, rules, map, t, 'base');
+  Object.assign(t, { x: t.anchor.x, z: t.anchor.z, px: t.anchor.x, pz: t.anchor.z, y: columnTop(map, t.anchor.x, t.anchor.z), yaw: Math.PI / 2, protectMs: 0 });
+  t.py = t.y;
+}
+
 function newSoldier(state, team, classId, name, isBot) {
   const s = {
     id: state.nextId++, team, name, isBot, classId, unit: null, loadout: null, mods: {},
-    alive: false, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: 0, x: 0, y: 0, z: 0, px: 0, py: 0, pz: 0, vy: 0, grounded: true, peakY: 0, climbing: false, yaw: 0, pitch: 0,
+    alive: false, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: 0, x: 0, y: 0, z: 0, px: 0, py: 0, pz: 0, using: null, useMs: 0, vy: 0, grounded: true, peakY: 0, climbing: false, yaw: 0, pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false, torch: false,
     mag: 0, reserve: 0, reloadMs: 0, fireMs: 0, bloom: 0, trigger: false, burstLeft: 0,
     slot: 0, stash: { mag: 0, reserve: 0 }, switchMs: 0, cover: 0, peek: false,
@@ -338,7 +372,7 @@ export function step(state, rules, map, cmds) {
     const rate = so.regenPerSecond * (officer ? mod(officer, 'auraRegenMul', 1) : 1);
     if (state.timeMs - s.lastHurtMs > delay && s.hp < cap) s.hp = Math.min(cap, s.hp + rate * dt / 1000);
   }
-  stepMode(state, rules, dt);
+  stepMode(state, rules, dt, map);
 }
 
 /** An allied Officer within aura range (not the soldier itself), or null. */
@@ -353,7 +387,14 @@ function nearAura(state, rules, s) {
 
 function stepDead(state, rules, map, s, cmd, dt) {
   s.respawnMs = Math.max(0, s.respawnMs - dt);
+  if (s.dummy) {
+    const mode = rules.modes.modes[state.modeId];
+    if (state.timeMs - s.deathMs >= mode.targetRespawnMs) { standDummy(state, rules, map, s); state.events.push({ type: 'spawn', id: s.id }); }
+    return;
+  }
   if (s.respawnMs > 0 || !cmd.deploy || state.over) return;
+  // No coming back mid-round in round modes: everyone returns at the next round.
+  if (state.round) { if (cmd.deploy.classId && rules.classes.classes[cmd.deploy.classId]) s.nextClass = cmd.deploy.classId; if (cmd.deploy.loadout) s.nextLoadout = cmd.deploy.loadout; return; }
   const cls = cmd.deploy.classId;
   if (cls && rules.classes.classes[cls] && cls !== s.classId) { s.classId = cls; s.unit = null; s.loadout = null; }
   if (cmd.deploy.loadout) s.loadout = validLoadout(rules, s.classId, cmd.deploy.loadout);
@@ -385,6 +426,18 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   }
   const w = weaponOf(rules, s);
 
+  // On the firing range a new kit is handed over on the spot.
+  if (cmd.redeploy && rules.modes.modes[state.modeId].practice) {
+    const cl = rules.classes.classes[cmd.redeploy.classId] ? cmd.redeploy.classId : s.classId;
+    if (cl !== s.classId) { s.classId = cl; s.unit = null; }
+    s.loadout = validLoadout(rules, s.classId, cmd.redeploy.loadout);
+    const at = { x: s.x, y: s.y, z: s.z, yaw: s.yaw };
+    spawn(state, rules, map, s, 'base');
+    Object.assign(s, at, { px: at.x, py: at.y, pz: at.z });
+    state.events.push({ type: 'spawn', id: s.id });
+    return;
+  }
+
   // Weapon torch on or off.
   if (cmd.torch !== undefined) s.torch = !!cmd.torch;
 
@@ -411,8 +464,27 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   s.reviveFor = patient ? patient.id : -1;
   if (patient && was !== patient.id) state.events.push({ type: 'medicComing', id: patient.id, by: s.id });
 
+  // Search and Destroy: the use key plants the charge (attackers, inside a site) or defuses it (defenders, beside it).
+  const job = state.round && cmd.revive ? roundJob(state, rules, s) : null;
+  if (job && job === s.using) s.useMs += dt;
+  else { s.using = job; s.useMs = job ? dt : 0; }
+  if (job) {
+    const mode = rules.modes.modes[state.modeId];
+    if (job === 'plant' && s.useMs >= mode.plantMs) {
+      const site = state.round.sites.find((p) => Math.hypot(p.x - s.x, p.z - s.z) <= mode.siteRadius);
+      state.round.bomb = { x: s.x, y: s.y, z: s.z, site: site.id, leftMs: mode.bombMs, by: s.id };
+      s.using = null; s.useMs = 0;
+      state.events.push({ type: 'plant', id: s.id, site: site.id, x: s.x, y: s.y, z: s.z });
+    } else if (job === 'defuse' && s.useMs >= mode.defuseMs) {
+      state.round.bomb.defused = true;
+      s.using = null; s.useMs = 0;
+      state.events.push({ type: 'defuse', id: s.id });
+      endRound(state, rules, 1 - state.round.attackers, 'defused');
+    }
+  }
+
   // Revive (medics): hold the revive key beside a downed ally.
-  const reviving = cls.revive && cmd.revive ? reviveTarget(state, rules, s) : null;
+  const reviving = !job && cls.revive && cmd.revive ? reviveTarget(state, rules, s) : null;
   if (reviving && reviving.id === s.reviving) s.reviveMs += dt;
   else { s.reviving = reviving ? reviving.id : -1; s.reviveMs = reviving ? dt : 0; }
   if (reviving && s.reviveMs >= rules.loadouts.downed.reviveMs) {
@@ -422,8 +494,9 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
     state.events.push({ type: 'revive', id: reviving.id, by: s.id });
   }
 
-  // Move (not while reviving).
-  const mx = reviving ? 0 : clamp1(cmd.mx), mz = reviving ? 0 : clamp1(cmd.mz);
+  // Move (not while reviving, planting or defusing).
+  const busy = reviving || job;
+  const mx = busy ? 0 : clamp1(cmd.mx), mz = busy ? 0 : clamp1(cmd.mz);
   const len = Math.hypot(mx, mz);
   s.ads = !!cmd.ads && s.reloadMs <= 0 && s.switchMs <= 0;
   s.sprinting = !!cmd.sprint && s.stance === 'stand' && mz > 0.3 && !s.ads && !cmd.fire;
@@ -754,7 +827,7 @@ function damage(state, rules, target, attacker, amount, head, at = null) {
     if (attacker.mods.scavenge) attacker.reserve += weaponOf(rules, attacker).mag;
   }
   // Downed: lying wounded for a while unless a medic comes, or killed outright by a headshot.
-  if (rules.loadouts?.downed && !head) {
+  if (rules.loadouts?.downed && !head && !target.dummy) {
     Object.assign(target, { downed: true, downAtMs: state.timeMs, bleedMs: rules.loadouts.downed.bleedMs, reloadMs: 0, ads: false, sprinting: false, cover: 0, peek: false, burstLeft: 0, reviving: -1, reviveMs: 0, reviveFor: -1 });
     state.events.push({ type: 'down', id: target.id, by: target.killedBy });
     return;
@@ -1010,8 +1083,72 @@ function stepPlaced(state, rules, map, dt) {
   }
 }
 
-function stepMode(state, rules, dt) {
+/** What the use key does for this soldier in a round, if anything: 'plant', 'defuse' or null. */
+export function roundJob(state, rules, s) {
+  const r = state.round, mode = rules.modes.modes[state.modeId];
+  if (!r || r.phase !== 'live' || !active(s)) return null;
+  if (s.team === r.attackers && !r.bomb && r.sites.some((p) => Math.hypot(p.x - s.x, p.z - s.z) <= mode.siteRadius)) return 'plant';
+  if (s.team !== r.attackers && r.bomb && !r.bomb.defused && Math.hypot(r.bomb.x - s.x, r.bomb.z - s.z) <= mode.defuseRange && Math.abs(r.bomb.y - s.y) < 1.5) return 'defuse';
+  return null;
+}
+
+/** A fresh round: the two sites on the defenders' half (B and their near point). */
+function newRound(state, map, n, attackers) {
+  const defenders = 1 - attackers;
+  const near = defenders === 0 ? 'A' : 'C';
+  const sites = map.points.filter((p) => p.id === 'B' || p.id === near).map((p) => ({ id: p.id, x: p.x, y: p.y, z: p.z, r: p.r }));
+  return { n, attackers, sites, bomb: null, phase: 'live', timeMs: 0, overMs: 0, winner: -1, why: '' };
+}
+
+function endRound(state, rules, winner, why) {
+  const r = state.round;
+  if (r.phase !== 'live') return;
+  r.phase = 'over'; r.winner = winner; r.why = why;
+  r.overMs = rules.modes.modes[state.modeId].betweenMs;
+  state.roundWins[winner]++;
+  state.events.push({ type: 'roundEnd', winner, why, n: r.n });
+}
+
+/** Rounds: count down the charge, check for a wiped-out side or the clock, and start the next round. */
+function stepRounds(state, rules, map, dt) {
   const mode = rules.modes.modes[state.modeId];
+  const r = state.round;
+  if (r.phase === 'over') {
+    r.overMs -= dt;
+    if (r.overMs > 0) return;
+    if (state.roundWins[r.winner] >= mode.roundsToWin) { end(state, r.winner); return; }
+    state.round = newRound(state, map, r.n + 1, 1 - r.attackers);
+    // Everyone back at their base, fresh: a dead soldier comes back as the class they picked.
+    state.grenades = []; state.smokes = []; state.flares = []; state.mines = []; state.crates = []; state.beacons = [];
+    for (const s of state.soldiers) {
+      if (s.nextClass && s.nextClass !== s.classId) { s.classId = s.nextClass; s.unit = null; s.loadout = null; }
+      if (s.nextLoadout) s.loadout = validLoadout(rules, s.classId, s.nextLoadout);
+      s.nextClass = null; s.nextLoadout = null;
+      spawn(state, rules, map, s, 'base');
+      s.respawnMs = 0;
+      state.events.push({ type: 'spawn', id: s.id });
+    }
+    state.events.push({ type: 'roundStart', n: state.round.n, attackers: state.round.attackers });
+    return;
+  }
+  r.timeMs += dt;
+  if (r.bomb && !r.bomb.defused) {
+    r.bomb.leftMs -= dt;
+    if (r.bomb.leftMs <= 0) {
+      const b = r.bomb;
+      explode(state, rules, map, b.x, b.y + 0.3, b.z, mode.bombRadius, mode.bombDamage, -1, b.by);
+      endRound(state, rules, r.attackers, 'bomb');
+      return;
+    }
+  }
+  const up = [0, 1].map((t) => state.soldiers.some((s) => s.team === t && s.alive));
+  if (!up[0] || !up[1]) { endRound(state, rules, up[0] ? 0 : 1, 'wiped'); return; }
+  if (!r.bomb && r.timeMs >= mode.roundMs) endRound(state, rules, 1 - r.attackers, 'time');
+}
+
+function stepMode(state, rules, dt, map) {
+  const mode = rules.modes.modes[state.modeId];
+  if (mode.rounds) { stepRounds(state, rules, map, dt); return; }
   if (mode.points) {
     for (const p of state.points) {
       const weight = [0, 0];
@@ -1121,6 +1258,7 @@ export function view(state, rules, map, id, sightRange, hearRange) {
     allies: state.soldiers.filter((s) => s.alive && s.team === me.team && s.id !== id),
     downedAllies: state.soldiers.filter((s) => s.alive && s.downed && s.team === me.team),
     points: state.points,
+    round: state.round ?? null,
     timeMs: state.timeMs,
   };
 }

@@ -1,5 +1,24 @@
 # Changelog
 
+## Frontier Strike: Search and Destroy, and a firing range (Dec 2026)
+
+What you can try:
+- **Search and Destroy** (pick it under Mode):
+  - Rounds with no respawns; sides swap every round; first to 4 rounds wins.
+  - Attackers plant a charge at one of two sites on the defenders' half (B and the defenders' near point): stand in the ring and hold F for 4 seconds.
+  - Defenders stop them, or defuse a planted charge (hold F beside it for 6 seconds) before its 40-second fuse runs out.
+  - A round also ends when a side is wiped out, or after 2 minutes with nothing planted (defenders win).
+  - The clock turns red for the fuse, a banner announces each round, and the charge blinks faster in its last 10 seconds.
+  - Bots plant, guard the charge, defend the sites (often from above) and rush to defuse.
+- **Firing range** (pick it under Mode):
+  - Just you on a practice lane with pairs of targets at 10, 25, 50 and 75 m, with distance boards.
+  - Each hit shows the distance and damage, and each target down shows how many hits it took.
+  - Targets fall straight away and stand up again after a moment.
+  - Press P and choose Change kit to try another class, gun or set of attachments on the spot.
+
+Look out for:
+- Kit changes made after dying in Search and Destroy take effect at the next round.
+
 ## Frontier Strike: smarter bots (Dec 2026)
 
 What you can try:

@@ -87,7 +87,7 @@ test('no NaN and values stay in range through a bot match', () => {
 });
 
 test('bot matches finish in both modes, on every map', () => {
-  for (const id of rules.mapOrder) {
+  for (const id of rules.mapOrder.filter((m) => !rules.maps[m].practice)) {
     for (const mode of id === 'colony' ? ['conquest', 'tdm'] : ['conquest']) {
       const { state } = play(2, mode, 60 * 60 * 15, -1, id);
       assert.ok(state.over, `${id} ${mode} ended`);
@@ -516,4 +516,52 @@ test('shotguns: a torso or head hit up close is one shot; damage rises as you cl
     const far = oneShot(classId, weapon, px.boostRange + 3, 1.2).dealt;
     assert.ok(near > far && far > 0, `${weapon}: nearer hits harder (${near.toFixed(1)} against ${far.toFixed(1)})`);
   }
+});
+
+test('search and destroy: rounds are won by planting, defusing or wiping out, sides swap, first to four wins', () => {
+  const { state, map } = createMatch(rules, { seed: 4, mode: 'sd', map: 'outpost', playerTeam: -1, teamSize: 6 });
+  const bots = createBots(state, rules, map, 'veteran');
+  const seen = new Set(), attackers = [];
+  let lastRound = 0;
+  for (let i = 0; i < 60 * 60 * 25 && !state.over; i++) {
+    step(state, rules, map, botCommands(bots, state, new Map()));
+    for (const e of state.events) if (e.type === 'roundEnd') seen.add(e.why);
+    if (state.round.n !== lastRound) { lastRound = state.round.n; attackers.push(state.round.attackers); }
+    // Nobody comes back mid-round.
+    if (state.round.phase === 'live' && !state.events.some((e) => e.type === 'roundStart')) for (const e of state.events) assert.ok(e.type !== 'spawn', 'no respawns during a round');
+  }
+  assert.ok(state.over, 'the match finished');
+  assert.equal(Math.max(...state.roundWins), rules.modes.modes.sd.roundsToWin);
+  for (let i = 1; i < attackers.length; i++) assert.notEqual(attackers[i], attackers[i - 1], 'sides swap every round');
+  assert.ok(seen.size >= 2, `rounds ended in more than one way (${[...seen]})`);
+  for (const s of state.soldiers) assert.ok(Number.isFinite(s.x) && Number.isFinite(s.y));
+});
+
+test('firing range: targets at the marked distances stand still, drop when shot and stand up again', () => {
+  const { state, map } = createMatch(rules, { seed: 1, mode: 'range', map: 'colony', playerTeam: 0, playerClass: 'marksman', playerName: 'You' });
+  assert.equal(state.mapId, 'range');
+  const me = state.soldiers.find((s) => s.id === state.playerId);
+  const targets = state.soldiers.filter((s) => s.dummy);
+  const mode = rules.modes.modes.range;
+  assert.equal(targets.length, mode.targets.length * mode.targetLanes.length);
+  const bots = createBots(state, rules, map, 'veteran');
+  const near = targets.find((s) => s.name === '10 m');
+  const aim = { yaw: Math.atan2(-(near.x - me.x), -(near.z - me.z)), pitch: Math.atan2(near.y + 1.2 - (me.y + 1.6), Math.hypot(near.x - me.x, near.z - me.z)) };
+  let down = false, back = false;
+  for (let i = 0; i < 60 * 6; i++) {
+    const cmds = botCommands(bots, state, new Map());
+    assert.equal(cmds.size, 0, 'targets do nothing');
+    cmds.set(me.id, { ...aim, fire: !down && i % 12 < 6, ads: true, reload: me.mag === 0 });
+    step(state, rules, map, cmds);
+    if (!near.alive) down = true;
+    if (down && near.alive) back = true;
+    assert.ok(!near.downed, 'targets never lie wounded');
+  }
+  assert.ok(down && back, 'the target fell and stood up again');
+  assert.ok(Math.abs(near.x - near.anchor.x) < 1e-6, 'back on its mark');
+  // A new kit is handed over on the spot.
+  const x0 = me.x;
+  step(state, rules, map, new Map([[me.id, { redeploy: { classId: 'gunner', loadout: null } }]]));
+  assert.equal(me.classId, 'gunner');
+  assert.equal(me.x, x0);
 });

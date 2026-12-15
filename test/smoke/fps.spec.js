@@ -15,7 +15,7 @@ test('menu shows sides, modes, bots and six classes with portraits', async ({ pa
   await expect(page.locator('#pick-map button')).toHaveCount(4);
   await expect(page.locator('#pick-size button')).toHaveCount(3);
   await expect(page.locator('#pick-cond button')).toHaveCount(7);
-  await expect(page.locator('#pick-mode button')).toHaveCount(2);
+  await expect(page.locator('#pick-mode button')).toHaveCount(4);
   await expect(page.locator('#pick-bots button')).toHaveCount(3);
   await expect(page.locator('#pick-class img')).toHaveCount(6, { timeout: 20000 });
   await page.screenshot({ path: 'test-results/fps-menu.png' });
@@ -316,5 +316,57 @@ test('settings: field of view, volume, graphics quality and the frame counter; t
   await expect(page.locator('#death')).toBeVisible();
   await expect(page.locator('#death-map')).toBeVisible();
   await page.screenshot({ path: 'test-results/fps-deploy-map.png' });
+  expect(errors).toEqual([]);
+});
+
+test('search and destroy: rounds, the plant prompt, the charge and the round banner', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(150000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&autostart&mode=sd&side=0&seed=sd');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('#advice')).toContainText('plant the charge');
+  // Walk you onto site B and hold F until the charge is down.
+  const planted = await page.evaluate(() => {
+    const f = window.__fps, st = f.state, me = st.soldiers.find((s) => s.id === st.playerId);
+    const b = st.round.sites.find((p) => p.id === 'B');
+    for (const s of st.soldiers) if (s.team !== me.team) s.protectMs = 0;
+    for (let i = 0; i < 400 && !st.round.bomb; i++) {
+      Object.assign(me, { x: b.x, z: b.z, px: b.x, pz: b.z, y: b.y ?? 0, py: b.y ?? 0, protectMs: 99999, hp: 100 });
+      f.input.keys.add('KeyF');
+      f.forceStep(1);
+    }
+    f.input.keys.delete('KeyF');
+    f.drawNow();
+    return !!st.round.bomb;
+  });
+  expect(planted).toBe(true);
+  await expect(page.locator('#advice')).toContainText('Guard it');
+  await page.screenshot({ path: 'test-results/fps-sd.png' });
+  expect(errors).toEqual([]);
+});
+
+test('firing range: targets, distance boards, hit readout and the change-kit button', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(90000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&autostart&mode=range&seed=range');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('#advice')).toContainText('10, 25, 50 and 75 m');
+  await page.evaluate(() => {
+    const f = window.__fps, st = f.state, me = st.soldiers.find((s) => s.id === st.playerId);
+    const tg = st.soldiers.find((s) => s.dummy && s.name === '10 m');
+    f.input.yaw = Math.atan2(-(tg.x - me.x), -(tg.z - me.z));
+    f.input.pitch = Math.atan2(tg.y + 1.2 - (me.y + 1.6), Math.hypot(tg.x - me.x, tg.z - me.z));
+    f.input.fire = true;
+    f.forceStep(30);
+    f.input.fire = false;
+    f.drawNow();
+  });
+  await expect(page.locator('#advice')).toContainText(/Hit at|Headshot at|Down at/);
+  await page.keyboard.press('p');
+  await expect(page.locator('#pause-loadout')).toBeVisible();
   expect(errors).toEqual([]);
 });

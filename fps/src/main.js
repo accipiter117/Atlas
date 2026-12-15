@@ -2,7 +2,7 @@
 // and drives the match: 60 rule ticks a second, drawn as fast as the screen
 // allows, blending between ticks so movement looks smooth.
 
-import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout, armed, attachOptions, active } from './sim/match.js';
+import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout, armed, attachOptions, active, roundJob } from './sim/match.js';
 import { seedFrom } from './sim/rng.js';
 import { buildMap, raycast, heightAt, groundAt } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
@@ -85,6 +85,8 @@ input.sens = settings.sens;
 if (!rules.maps[settings.map]) settings.map = rules.mapOrder[0];
 let world = null, worldMapId = null;
 let lastKitText = null;
+const rangeHits = new Map();
+let rangeSigns = [];
 // Light for soldier pictures and torches, shared with the soldier view once it exists.
 const lightEnv = { shade: 1, cond: null, torch: null, myTorch: false };
 /** The map's look, changed by the weather and time of day (Random shows the plain day on the menu). */
@@ -201,7 +203,8 @@ function classCards(el, team, current, onPick) {
 
 function drawMenu() {
   choices($('pick-side'), rules.factions.order.map((s, i) => ({ value: i, label: t(rules.factions.sides[s].nameKey) })), settings.side, (v) => { settings.side = v; saveSettings(); drawMenu(); });
-  choices($('pick-map'), rules.mapOrder.map((m) => ({ value: m, label: t(rules.maps[m].nameKey) })), settings.map, (v) => { settings.map = v; saveSettings(); showMap(v); drawMenu(); });
+  if (rules.maps[settings.map]?.practice) settings.map = rules.mapOrder[0];
+  choices($('pick-map'), rules.mapOrder.filter((m) => !rules.maps[m].practice).map((m) => ({ value: m, label: t(rules.maps[m].nameKey) })), settings.map, (v) => { settings.map = v; saveSettings(); showMap(v); drawMenu(); });
   if (!['random', ...rules.conditions.order].includes(settings.conditions)) settings.conditions = 'day';
   choices($('pick-cond'), ['random', ...rules.conditions.order].map((c) => ({ value: c, label: t(c === 'random' ? 'cond.random' : rules.conditions.conditions[c].nameKey) })), settings.conditions, (v) => { settings.conditions = v; saveSettings(); showMap(settings.map); drawMenu(); });
   choices($('pick-mode'), rules.modes.order.map((m) => ({ value: m, label: t(rules.modes.modes[m].nameKey) })), settings.mode, (v) => { settings.mode = v; saveSettings(); drawMenu(); });
@@ -397,6 +400,27 @@ async function startMatch() {
   const bots = createBots(state, rules, map, settings.bots);
   placed.reset();
   stats.reset();
+  rangeHits.clear();
+  if (hud) hud.rangeNote = null;
+  for (const sg of rangeSigns) scene.remove(sg);
+  rangeSigns = [];
+  const mode = rules.modes.modes[state.modeId];
+  if (mode.practice) {
+    // Distance boards behind each pair of targets.
+    for (const d of mode.targets) {
+      const tg = state.soldiers.find((x) => x.dummy && x.name === `${d} m`);
+      if (!tg) continue;
+      const c = document.createElement('canvas'); c.width = 128; c.height = 64;
+      const g = c.getContext('2d');
+      g.fillStyle = 'rgba(20,20,20,0.85)'; g.fillRect(0, 0, 128, 64);
+      g.fillStyle = '#ffd24a'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t('range.sign', { m: d }), 64, 34);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) }));
+      sp.position.set(tg.anchor.x + 1.5, tg.y + 3, tg.anchor.z - 3);
+      sp.scale.set(2.4, 1.2, 1);
+      scene.add(sp);
+      rangeSigns.push(sp);
+    }
+  }
   lastCallout = -1e9; calledFor.clear();
   $('end-summary').innerHTML = '';
   world.refresh(map);
@@ -453,7 +477,11 @@ function tick() {
   const cmds = new Map();
   botCommands(bots, state, cmds);
   const me = player();
-  if (me.alive) cmds.set(me.id, input.command());
+  if (me.alive) {
+    const c = input.command();
+    if (pendingRedeploy) { c.redeploy = pendingRedeploy; pendingRedeploy = null; }
+    cmds.set(me.id, c);
+  }
   else if (wantDeploy) { cmds.set(me.id, { deploy: { classId: deathClass, spawn: deathSpawn, loadout: loadoutFor(deathClass) } }); }
   const wasAlive = me.alive;
   const wasReloading = me.reloadMs > 0;
@@ -586,6 +614,13 @@ function handleEvents(state, me) {
     if (e.type === 'hit') {
       soldierView.flash(e.id);
       if (e.by === me.id && e.id !== me.id) { hud.showHit(false); sound.hitMarker(e.head); }
+      // Firing range: how far, how much, and how many hits it took.
+      if (e.by === me.id && s?.dummy) {
+        rangeHits.set(s.id, (rangeHits.get(s.id) ?? 0) + 1);
+        const m = Math.round(Math.hypot(s.x - me.x, s.z - me.z));
+        hud.rangeNote = t(e.head ? 'range.hitHead' : 'range.hit', { dmg: Math.round(e.amount), m });
+        if (!s.alive || s.hp <= 0) { hud.rangeNote = t('range.down', { n: rangeHits.get(s.id), m }); rangeHits.delete(s.id); }
+      }
       if (e.id === me.id) {
         const from = state.soldiers.find((x) => x.id === e.by);
         hud.hurtFlash(e.amount);
@@ -626,6 +661,17 @@ function handleEvents(state, me) {
     if (e.type === 'land' && e.id === me.id && e.drop > 1.2) punch.shake = Math.max(punch.shake, Math.min(1, e.drop * 0.2));
     if (e.type === 'land' && e.id === me.id && e.drop > 0.3) { sound.land(e.drop); landDip = Math.min(0.12, 0.03 + e.drop * 0.02); }
     if (e.type === 'jump' && e.id === me.id) sound.jump();
+    if (e.type === 'plant') { hud.addFeed(escapeHtml(t('round.planted', { site: e.site }))); sound.click(); }
+    if (e.type === 'defuse') hud.addFeed(escapeHtml(t('round.defused')));
+    if (e.type === 'roundEnd') {
+      const side = t(rules.factions.sides[state.teams[e.winner].side].nameKey);
+      hud.addFeed(`<strong>${escapeHtml(t(`round.end.${e.why}`, { side }))}</strong>`);
+      hud.banner(t(`round.end.${e.why}`, { side }), 4000);
+    }
+    if (e.type === 'roundStart') {
+      hud.banner(t(state.round.attackers === me.team ? 'round.youAttack' : 'round.youDefend', { n: e.n }), 3500);
+      if (deathShown) { $('death').hidden = true; deathShown = false; input.reset(me.yaw); input.lock(); }
+    }
     if (e.type === 'ping' && s && s.team === me.team) { fx.ring(e.x, e.z, 8, '#4fd0ff'); sound.tone?.('sine', 1400, 900, 0, 0.25, 0.25); }
     if (e.type === 'mineClick') sound.tone?.('square', 2200, 2200, 0, 0.06, 0.2);
     if (e.type === 'capture') hud.addFeed(t('feed.captured', { side: `<span class="t${e.team}">${escapeHtml(t(rules.factions.sides[state.teams[e.team].side].nameKey))}</span>`, id: e.point }));
@@ -663,6 +709,8 @@ function showDeath(me) {
   const label = (o) => (o === 'base' ? t('spawn.base') : o.startsWith('rally:') ? t('spawn.rally') : t('spawn.point', { id: o }));
   choices($('death-spawn'), opts.map((o) => ({ value: o, label: label(o) })), deathSpawn, (v) => { deathSpawn = v; showDeath(me); });
   drawDeployMap(s, me, opts);
+  // Round modes: you come back at your base next round, so there is nowhere to choose.
+  $('death-map').hidden = !!s.round; $('death-spawn').hidden = !!s.round;
   $('death').hidden = false;
 }
 $('respawn').addEventListener('click', () => { wantDeploy = true; sound.start(); });
@@ -719,6 +767,7 @@ function setPaused(on) {
   paused = on;
   $('pause').hidden = !on;
   $('sens-pause').value = settings.sens;
+  $('pause-loadout').hidden = !rules.modes.modes[match?.state.modeId]?.practice;
   if (on) { input.fire = false; input.sprintLatched = false; }
 }
 input.onLock = (locked) => {
@@ -730,6 +779,12 @@ input.onLock = (locked) => {
 $('click-to-play').textContent = t('hud.clickToPlay');
 $('resume').addEventListener('click', () => { setPaused(false); input.lock(); last = performance.now(); });
 $('quit').addEventListener('click', () => { setPaused(false); toMenu(); });
+// Firing range: change your kit from the pause menu and get it on the spot.
+let pendingRedeploy = null;
+$('pause-loadout').addEventListener('click', () => {
+  $('pause').hidden = true;
+  openLoadout(player().classId, () => { pendingRedeploy = { classId: loadoutClass, loadout: loadoutFor(loadoutClass) }; $('pause').hidden = false; });
+});
 $('again').addEventListener('click', startMatch);
 $('to-menu').addEventListener('click', toMenu);
 input.onLook = (dx, dy) => viewModel.look(dx, dy);
@@ -851,8 +906,8 @@ function draw(dtMs, now) {
     if (!deathShown && state.timeMs - me.deathMs > 1200) showDeath(me);
     if (deathShown) {
       const wait = Math.ceil(me.respawnMs / 1000);
-      $('respawn').textContent = wait > 0 ? t('death.respawnIn', { s: wait }) : t('death.ready');
-      $('respawn').disabled = wait > 0;
+      $('respawn').textContent = state.round ? t('death.waitRound') : wait > 0 ? t('death.respawnIn', { s: wait }) : t('death.ready');
+      $('respawn').disabled = !!state.round || wait > 0;
     }
   }
   const zoom = me.alive && me.ads ? w.adsZoom : 1;
@@ -897,7 +952,8 @@ function draw(dtMs, now) {
   viewModel.setWeapon(`${weaponId}:${me.team}:${w.attachKey ?? ''}`, weaponId, w.model, side.viewmodel);
   viewModel.update(me, w, dtMs, reduceMotion);
   viewModel.render(renderer, camera.aspect, !me.alive || me.downed || scoped);
-  if (cls.revive) showRevive(state, me);
+  if (state.round) showRoundJob(state, me);
+  else if (cls.revive) showRevive(state, me);
   hud.reviveMarks(cls.revive && me.alive && !me.downed ? reviveMarks(state, me) : []);
   hud.update(state, me, dtMs);
 }
@@ -931,6 +987,17 @@ function reviveMarks(state, me) {
 }
 
 /** Medics: a prompt and a progress bar when a wounded ally is close enough to revive. */
+/** Search and Destroy: the plant or defuse prompt and its progress (or a medic's revive prompt). */
+function showRoundJob(state, me) {
+  const mode = rules.modes.modes[state.modeId];
+  const job = roundJob(state, rules, me);
+  if (!job) { if (rules.classes.classes[me.classId].revive) showRevive(state, me); else $('revive').hidden = true; return; }
+  $('revive').hidden = false;
+  const going = me.using === job && me.useMs > 0;
+  $('revive-label').textContent = t(going ? `round.${job}ing` : `round.${job}Prompt`);
+  $('revive-bar').style.width = `${going ? Math.min(100, me.useMs / (job === 'plant' ? mode.plantMs : mode.defuseMs) * 100) : 0}%`;
+}
+
 function showRevive(state, me) {
   const d = rules.loadouts.downed;
   const near = me.alive && !me.downed ? state.soldiers.find((o) => o.alive && o.downed && o.team === me.team && Math.hypot(o.x - me.x, o.z - me.z) <= d.reviveRange) : null;
