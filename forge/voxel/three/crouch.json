@@ -1,0 +1,127 @@
+{
+  "format": "sprite-forge-3d-crouch/1",
+  "about": "How the 3D export builds crouch, crouchWalk and crouchShoot for a soldier: his own idle and shoot from the waist up, these legs below (a low squat, feet flat), the body lowered until the feet touch the ground, then the chest leaned forward (head and arms turned back level, so he still looks and aims ahead) until the top of his head is at height (metres), leaning no more than maxLean degrees.",
+  "height": 1.2,
+  "maxLean": 70,
+  "forward": 0.4,
+  "legs": {
+    "thighL": [
+      0,
+      -110,
+      0
+    ],
+    "shinL": [
+      0,
+      150,
+      0
+    ],
+    "thighR": [
+      0,
+      -110,
+      0
+    ],
+    "shinR": [
+      0,
+      150,
+      0
+    ]
+  },
+  "walk": {
+    "frames": 8,
+    "speed": 1.2,
+    "keys": [
+      {
+        "thighL": [
+          0,
+          -120,
+          0
+        ],
+        "shinL": [
+          0,
+          150,
+          0
+        ],
+        "thighR": [
+          0,
+          -95,
+          0
+        ],
+        "shinR": [
+          0,
+          135,
+          0
+        ],
+        "rise": 0
+      },
+      {
+        "thighL": [
+          0,
+          -108,
+          0
+        ],
+        "shinL": [
+          0,
+          145,
+          0
+        ],
+        "thighR": [
+          0,
+          -108,
+          0
+        ],
+        "shinR": [
+          0,
+          145,
+          0
+        ],
+        "rise": 0.3
+      },
+      {
+        "thighL": [
+          0,
+          -95,
+          0
+        ],
+        "shinL": [
+          0,
+          135,
+          0
+        ],
+        "thighR": [
+          0,
+          -120,
+          0
+        ],
+        "shinR": [
+          0,
+          150,
+          0
+        ],
+        "rise": 0
+      },
+      {
+        "thighL": [
+          0,
+          -108,
+          0
+        ],
+        "shinL": [
+          0,
+          145,
+          0
+        ],
+        "thighR": [
+          0,
+          -108,
+          0
+        ],
+        "shinR": [
+          0,
+          145,
+          0
+        ],
+        "rise": 0.3
+      }
+    ]
+  }
+}

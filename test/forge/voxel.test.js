@@ -125,11 +125,13 @@ test('parts: slots paint in order, anchors come with their part, mistakes are na
   assert.ok(!bare.parts.some((p) => p.id.startsWith('headgear')));
   assert.equal(bare.parts.at(-1).id, 'extra:0');
   // Every part in the library compiles onto the template's bones.
+  // (Bones a model adds, such as free arms, count; a part named "-none" is a deliberate blank.)
   const bones = new Set(template.skeleton.bones.map((b) => b.id));
+  for (const m of Object.values(MODEL_JSON)) if (m.template === 'trench-soldier') for (const b of m.bones || []) bones.add(b.id);
   for (const p of partList(library)) {
     const part = library.parts[p.slot][p.id];
     assert.ok(part.pieces.every((pc) => bones.has(pc.bone)), `${p.slot} ${p.id}`);
-    assert.ok(compile({ parts: part.pieces }).count > 0, `${p.slot} ${p.id} has voxels`);
+    if (!p.id.endsWith('-none')) assert.ok(compile({ parts: part.pieces }).count > 0, `${p.slot} ${p.id} has voxels`);
   }
 });
 

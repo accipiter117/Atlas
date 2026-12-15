@@ -1,7 +1,8 @@
 // Sprite Forge 3D workshop, Export: the unit file, its sprite sheet and index, an animated GIF,
 // or a commit to a repo through the GitHub contents API (the same token as the 2D Forge).
 
-import { W, model, prepared } from './state.js';
+import { W, model, prepared, lib } from './state.js';
+import { meshOf, textOf } from '../core/mesh3d.js';
 import { renderUnit, sheetOf, toRGBA, frameOf, sideView, teamMask } from '../core/unit.js';
 import { moduleEntry, gameModule } from '../core/module.js';
 import { pngInBrowser } from '../core/png.js';
@@ -19,7 +20,7 @@ const GROUNDS = { mud: '#96846a', grass: '#a8b078', none: '' };
 function settings() {
   let s = {}; let two = {};
   try { s = JSON.parse(localStorage.getItem(GH_KEY) || '{}'); two = JSON.parse(localStorage.getItem('sprite-forge.github') || '{}'); } catch { s = {}; }
-  return { token: two.token || '', owner: 'accipiter117', repo: 'Atlas', branch: 'main', modelPath: 'forge/voxel/models/{id}.json', sheetDir: 'forge/voxel/sheets/', sendModel: true, sendSheet: true, sendList: true, ...s };
+  return { token: two.token || '', owner: 'accipiter117', repo: 'Atlas', branch: 'main', modelPath: 'forge/voxel/models/{id}.json', sheetDir: 'forge/voxel/sheets/', sendModel: true, sendSheet: true, sendList: true, send3d: false, mesh3dDir: 'fps/assets/models/', ...s };
 }
 const keep = (s) => { try { localStorage.setItem(GH_KEY, JSON.stringify(s)); } catch { toast('This browser would not store the settings.', 'bad'); } };
 
@@ -147,8 +148,30 @@ export function openExport() {
       h('div.row.wrap', {},
         h('button', { onclick: () => savePng(`${m.id}-all-animations.png`, unitSheet(m, facing.value === 'all' ? W.dir : Number(facing.value), Number(scale.value), GROUNDS[ground.value])) }, 'Every animation of this unit'),
         h('button', { onclick: () => { const army = m.id.split('-').slice(0, 2).join('-'); savePng(`${army}-army.png`, armySheet(army, facing.value === 'all' ? W.dir : Number(facing.value), Number(scale.value), GROUNDS[ground.value])); } }, 'Every unit in this army'))),
+    meshSection(m, out),
     moduleSection(m, out),
     repoSection(out), out);
+}
+
+/** The unit as a 3D model for three.js games (Frontier Strike): see forge/voxel/core/mesh3d.js. */
+let crouchSpec = null;
+export async function mesh3dText(m = model()) {
+  crouchSpec ||= await (await fetch(new URL('../three/crouch.json', import.meta.url))).json();
+  const mesh = meshOf(prepared(m), lib(m), { crouch: crouchSpec });
+  return { text: textOf(mesh), mesh };
+}
+
+function meshSection(m, out) {
+  return h('section.ex', {},
+    h('h4', {}, '3D model (three.js)'),
+    h('p.hint', {}, 'The same unit as a real 3D soldier for a three.js game such as Frontier Strike: one mesh, the skeleton, every animation plus crouch, crouch walk and crouch shoot, 1.8 m tall. forge/voxel/three/voxel3d.js loads it; three-viewer.html shows it.'),
+    h('div.row.wrap', {},
+      h('button', { onclick: async () => {
+        out.textContent = 'Building the 3D model...';
+        const { text, mesh } = await mesh3dText(m);
+        download(`${m.id}.json`, text, 'application/json');
+        out.textContent = `${m.id}.json (3D): ${mesh.triangles} triangles, ${Math.round(text.length / 1024)} KB, ${Object.keys(mesh.anims).length} animations.`;
+      } }, 'Download the 3D model')));
 }
 
 function moduleSection(m, out) {
@@ -195,6 +218,7 @@ function repoSection(out) {
         list.push({ path: `${dir()}index.json`, text: `${JSON.stringify(listJson, null, 2)}\n` });
       }
     }
+    if (s.send3d) list.push({ path: `${s.mesh3dDir.endsWith('/') ? s.mesh3dDir : `${s.mesh3dDir}/`}${m.id}.json`, text: (await mesh3dText(m)).text });
     return list;
   }
   const show = (title, report) => { out.textContent = ''; out.append(h('p', {}, h('b', {}, title)), h('ul', {}, report.map((r) => h('li', {}, h('code', {}, r.path), `: ${r.action}`, r.url ? [' (', h('a', { href: r.url, target: '_blank', rel: 'noopener' }, 'see the commit'), ')'] : null)))); };
@@ -213,7 +237,8 @@ function repoSection(out) {
       h('div', {},
         tick('sendModel', 'The unit file'), field('modelPath', 'Unit file path ({id} is the unit)'),
         tick('sendSheet', 'The sprite sheet and its index'), field('sheetDir', 'Sheet folder'),
-        tick('sendList', 'Add it to the unit list (index.json) in that folder'))),
+        tick('sendList', 'Add it to the unit list (index.json) in that folder'),
+        tick('send3d', 'The 3D model (three.js)'), field('mesh3dDir', '3D model folder'))),
     h('div.row.wrap', {},
       h('button', { onclick: () => run(async () => { const r = await checkRepo(target()); out.textContent = r.message; }) }, 'Check token'),
       h('button', { onclick: () => run(async () => show('Dry run: nothing was written. This is what Commit would do:', await commitFiles(target(), await files(), { dryRun: true }))) }, 'Dry run'),

@@ -1160,3 +1160,12 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 ## Sprite Forge 3D: Iron Legion close combat and burst fire (Dec 2026)
 - **Things that appear in the hand hang inside the body.** A grenade or a knife is a bone of the chest, resting out of sight inside it; a key pose moves it to the fist, worked out from the arm's turn, and the next key puts it away. Every frame of these attacks is a key, so nothing slides between hand and hiding place.
 - **Arm poses are solved, not guessed.** The throw and the knife fight give where the fist and elbow should be, and the arm's turn is searched for to land them there.
+
+## Sprite Forge 3D: real 3D soldiers for three.js (Dec 2026)
+- **One mesh, rigid bones.** Every voxel face belongs wholly to one bone, so the soldier is one SkinnedMesh with one weight per corner: one draw call, nothing bends or stretches, and the Forge's poses carry over exactly (a test compares every exported pose with the Forge's own to under half a centimetre).
+- **Greedy meshing at the classic detail (a voxel per model unit).** Faces of one colour on one plane merge into rectangles; the rendered detail (two voxels per unit) would be about three times the triangles for little gain at FPS distances. Crease shading is off by default, since every darker step splits rectangles.
+- **Flat colours, no light baked in.** Each letter is its own colour and the game's lights shade it; the team-colour letters are marked so a side's colour can be set at any time.
+- **Crouches are built, not drawn.** From each soldier's own idle and shot above the waist, a squat below, lowered until the feet touch the ground, then leaned forward (head and arms turned back level) until the head is at 1.2 m. The Forge soldiers' long bodies need a deep lean to get there; the numbers are in forge/voxel/three/crouch.json.
+- **No frame sinks into the ground.** The 2D look never showed a body below the floor; the 3D export lifts any frame whose legs, body or head go under. Prone stays as the Forge made it, so it lies at 0.56 to 0.74 m rather than 0.5 m.
+- **Every animation is sampled frame by frame** (secondary motion included) and blended between frames by the loader, rather than re-keyed, so the 3D soldier moves exactly as the sprite does.
+

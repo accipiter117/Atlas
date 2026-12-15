@@ -59,6 +59,18 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Sprite Forge 3D: real 3D soldiers for Frontier Strike (Dec 2026)
+
+What you can try:
+- **The 3D viewer** at forge/voxel/three-viewer.html: all 19 Frontier Strike soldiers as real three.js models, made from the same Forge models as the sprites. Pick a soldier and an animation, drag to walk round him, try the Legion and Coalition team colours, tilt his aim, step back to 10, 20 and 40 m, or fill the field with 20 soldiers.
+- **New crouch animations** for every soldier: crouch, crouch walk and crouch shoot, with the head at 1.2 m (the 2D sprites are unchanged).
+- **The workshop's Export dialog** has a "3D model (three.js)" download, and the repo export can send the model too.
+
+Look out for:
+- These are not in the game yet: the Frontier Strike chat will wire them in (the files are in fps/assets/models/).
+- The Iron Legion's kit is near black. The sprites lift lit faces two steps; the 3D models carry the plain colours and let the game's lights shade them, so a dim scene may want a brighter fill light (or the loader's brighten option).
+- The heavy trooper is 4,816 triangles, over the 3,000 aim; the rest are 2,222 to 3,830. A full 20-soldier match is still about 60,000 triangles.
+- Lying down, the soldier stands about 0.56 to 0.74 m tall (bulky kit and packs), not 0.5 m, and the Legion rifleman's and officer's rifles dip into the ground when prone.
 
 ## Frontier Strike: ditches and ravines show from above (Dec 2026)
 
