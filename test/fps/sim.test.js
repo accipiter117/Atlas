@@ -619,3 +619,16 @@ test('sights: aimed spread comes in over the aim time; every optic has its look,
   }
   for (const [id, wp] of Object.entries(rules.classes.weapons)) if (wp.model.reticle) assert.ok(op.reticles[wp.model.reticle], `${id} reticle`);
 });
+
+test('conquest: you cannot spawn at a point you hold while an enemy is close to it', () => {
+  const { state } = createMatch(rules, { seed: 3, mode: 'conquest', map: 'colony', playerTeam: 0, playerClass: 'rifleman', playerName: 'You', teamSize: 2 });
+  const p = state.points[0];
+  p.owner = 0; p.contested = false;
+  for (const s of state.soldiers) Object.assign(s, { x: 5, z: 40 });
+  assert.ok(spawnOptions(state, rules, 0).includes(p.id), 'held and quiet: a spawn choice');
+  const foe = state.soldiers.find((s) => s.team === 1);
+  Object.assign(foe, { x: p.x + 12, z: p.z });
+  assert.ok(!spawnOptions(state, rules, 0).includes(p.id), 'an enemy 12 m away: not a spawn choice');
+  foe.alive = false;
+  assert.ok(spawnOptions(state, rules, 0).includes(p.id), 'once they are dead it is again');
+});

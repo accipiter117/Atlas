@@ -1,4 +1,5 @@
 {
+  "_note": "Game modes. spawnSafeRange: you cannot spawn at a point you hold while an enemy is within this many metres of it, so a point under attack cannot be refilled on top of the attackers.",
   "order": [
     "conquest",
     "tdm",
@@ -12,6 +13,7 @@
       "blurbKey": "mode.conquest.blurb",
       "points": true,
       "spawnAtPoints": true,
+      "spawnSafeRange": 20,
       "tickets": 300,
       "ticketPerDeath": 1,
       "bleedEveryMs": 4000,

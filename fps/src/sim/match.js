@@ -345,10 +345,17 @@ function coverAhead(rules, map, s) {
 }
 
 /** Where a dead soldier of this team may deploy: 'base', any point the team holds, and rally beacons. */
+/** Whether a team can spawn at a point: it holds it, nobody is fighting over it, and no enemy is close by. */
+function pointSpawnable(state, mode, p, team) {
+  if (p.owner !== team || p.contested) return false;
+  const r = mode.spawnSafeRange ?? 0;
+  return !state.soldiers.some((o) => o.team !== team && active(o) && Math.hypot(o.x - p.x, o.z - p.z) < r);
+}
+
 export function spawnOptions(state, rules, team) {
   const mode = rules.modes.modes[state.modeId];
   const opts = ['base'];
-  if (mode.spawnAtPoints) for (const p of state.points) if (p.owner === team && !p.contested) opts.push(p.id);
+  if (mode.spawnAtPoints) for (const p of state.points) if (pointSpawnable(state, mode, p, team)) opts.push(p.id);
   for (const b of state.beacons) if (b.team === team) opts.push(`rally:${b.id}`);
   return opts;
 }
@@ -357,7 +364,7 @@ function spawn(state, rules, map, s, where) {
   const g = rules.game;
   const rng = state.rng;
   let x, z, y = 0;
-  const point = state.points.find((p) => p.id === where && p.owner === s.team && !p.contested);
+  const point = state.points.find((p) => p.id === where && pointSpawnable(state, rules.modes.modes[state.modeId], p, s.team));
   const beacon = where.startsWith?.('rally:') ? state.beacons.find((b) => `rally:${b.id}` === where && b.team === s.team) : null;
   for (let tries = 0; tries < 30; tries++) {
     if (point) {

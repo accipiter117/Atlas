@@ -1,5 +1,10 @@
 # Changelog
 
+## Frontier Strike: Conquest spawns and the Colony check (Dec 2026)
+
+- **No spawning on a point while an enemy is within 20 m of it.** Before, defenders could keep appearing on top of attackers, so a team that took the points early often held all three for the whole game. Matches now swing back and forth more.
+- **Colony checked:** the map is fair, and the old lean towards the Coalition no longer shows up in bot games.
+
 ## Frontier Strike: hold breath and scope glint (Dec 2026)
 
 - **Your sight drifts slowly while aiming:**

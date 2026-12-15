@@ -679,3 +679,41 @@ Checked with 5 Search and Destroy games on the outpost (6 a side, Veteran, seeds
 
 Aim drift (0.003 radians at its widest standing still) makes long shots a little less certain for everyone. Bots hold their breath beyond 30 m, as a careful player would. Five Search and Destroy games on the outpost (6 a side, Veteran, seeds 1 to 5) all finished. Rounds ended by wipe-outs, bombs, defuses and time in a similar spread to before. The test seed moved from 1 to 2, because seed 1 now ends every round by a wipe-out.
 
+## Frontier Strike: Colony balance check (Dec 2026)
+
+**The question:** earlier runs had the Coalition ahead on tickets on the Colony with even kills.
+
+**On paper:**
+- The map is fair by construction. Every layer (blocks, decks, walls, ladders) matches when turned round. The two bases are the same distance from every point. Points A and C swap when the map is turned, and B sits in the middle.
+- So the lean could not come from the layout. The likeliest cause was the route-cost fault fixed earlier, which left the Legion's base with no route to point A.
+
+**5 games before any change** (10 a side, Veteran, 6 minutes, seeds 1 to 5):
+
+| Seed | Tickets left (Legion, Coalition) |
+|---|---|
+| 1 | 155, 124 |
+| 2 | 222, 0 |
+| 3 | 20, 212 |
+| 4 | 153, 160 |
+| 5 | 201, 104 |
+
+Kills were close in every game, and the side lean is gone. The real fault was snowballing: in two games one side held every point all game. The side that held a point kept spawning on it right on top of the attackers, so a point under attack could never fall.
+
+**Fix (sound on paper):** modes.json conquest spawnSafeRange is 20. You cannot spawn at a point you hold while an enemy is within 20 m of it. Battlefield and the large battles plan's squad spawns use the same idea.
+
+**5 games after** (same seeds):
+
+| Seed | Tickets left (Legion, Coalition) |
+|---|---|
+| 1 | 119, 126 |
+| 2 | 149, 162 |
+| 3 | 55, 211 |
+| 4 | 212, 36 |
+| 5 | 183, 79 |
+
+- Three games got closer. Seed 2 went from a 222 to 0 whitewash to a close game with a comeback.
+- One game got more one-sided (seed 4).
+- Neither side leads overall (Legion 3 wins, Coalition 2).
+- There were no errors and no obvious harm, so the change is kept.
+- One thing still to watch: whoever takes B first still tends to win, because B is high ground in the middle.
+
