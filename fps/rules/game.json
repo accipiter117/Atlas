@@ -223,5 +223,20 @@
       "normal": 1,
       "strong": 1.6
     }
+  },
+  "controls": {
+    "_note": "Touchpad comforts in Settings. smoothMs: with smoothing on, most of a movement lands within this many ms (evens out jerky touchpad swipes). quickTurnMs: how long B takes to turn you round. aimSlowdown: with it on, turning slows to mul when your aim is within angleDeg of an enemy you can see within range metres (a gentle help for touchpads; it never moves your aim for you). adsSens: the aiming sensitivity slider's range.",
+    "smoothMs": 40,
+    "quickTurnMs": 180,
+    "aimSlowdown": {
+      "angleDeg": 2.5,
+      "mul": 0.55,
+      "range": 70
+    },
+    "adsSens": {
+      "min": 0.3,
+      "max": 1.5,
+      "step": 0.05
+    }
   }
 }

@@ -285,7 +285,7 @@ test('death recap and end of match: who got you and how, your numbers and the aw
   expect(errors).toEqual([]);
 });
 
-test('settings: field of view, volume, head bob, graphics quality and the frame counter; the deploy map picks a spawn', async ({ page }, info) => {
+test('settings: field of view, volume, head bob, touchpad options, graphics quality and the frame counter; the deploy map picks a spawn', async ({ page }, info) => {
   laptopOnly(info);
   test.setTimeout(120000);
   const errors = [];
@@ -299,6 +299,10 @@ test('settings: field of view, volume, head bob, graphics quality and the frame 
   await page.locator('#set-fov').fill('90');
   await expect(page.locator('#set-bob button')).toHaveCount(3);
   await page.locator('#set-bob button').nth(2).click();
+  await page.locator('#set-aim-mode button').nth(1).click();
+  await page.locator('#set-ads-sens').fill('0.6');
+  await page.locator('#set-smooth').check();
+  await page.locator('#set-aim-slow').check();
   await page.screenshot({ path: 'test-results/fps-settings.png' });
   await page.locator('#settings-done').click();
   await expect(page.locator('#menu')).toBeVisible();
@@ -306,9 +310,16 @@ test('settings: field of view, volume, head bob, graphics quality and the frame 
   expect(saved.quality).toBe('low');
   expect(saved.fov).toBe(90);
   expect(saved.headBob).toBe('strong');
+  expect(saved).toMatchObject({ aimMode: 'toggle', adsSens: 0.6, smoothing: true, aimSlow: true });
   await page.locator('#deploy').click();
   await expect(page.locator('#hud')).toBeVisible();
   await expect(page.locator('#fps-counter')).toBeVisible();
+  // B turns you round (over a few frames).
+  const yaw0 = await page.evaluate(() => window.__fps.input.yaw);
+  await page.keyboard.press('b');
+  await page.evaluate(() => { for (let i = 0; i < 30; i++) window.__fps.drawNow(); });
+  const yaw1 = await page.evaluate(() => window.__fps.input.yaw);
+  expect(Math.abs(yaw1 - yaw0 - Math.PI)).toBeLessThan(0.01);
   // Die, then pick the base on the deploy map.
   await page.evaluate(() => {
     const f = window.__fps, st = f.state, me = st.soldiers.find((s) => s.id === st.playerId);

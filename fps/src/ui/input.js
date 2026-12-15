@@ -17,6 +17,12 @@ export class Input {
     // Aim: hold the right mouse button, or press E to aim and E again to stop (easier on a touchpad).
     this.adsMouse = false;
     this.adsToggle = false;
+    // Touchpad comforts (all in Settings): the right button toggles aim instead of holding it;
+    // a separate sensitivity while aiming; smoothing that spreads small, jerky touchpad
+    // movements over a few frames; B turns you round; slow is set each frame by the game
+    // (the light aim slowdown over an enemy, 1 when off).
+    this.aimToggleMode = false; this.adsSens = 1; this.smooth = 0; this.slow = 1;
+    this.pendX = 0; this.pendY = 0; this.turnLeft = 0;
     this.onLook = null;
     this.onKey = null;
     this.enabled = false;
@@ -24,16 +30,14 @@ export class Input {
     document.addEventListener('pointerlockchange', () => { this.locked = document.pointerLockElement === canvas; if (!this.locked) { this.fire = false; this.adsMouse = false; } this.onLock?.(this.locked); });
     document.addEventListener('mousemove', (e) => {
       if (!this.enabled || !this.locked) return;
-      const k = 0.0022 * this.sens / this.zoom;
-      this.yaw -= e.movementX * k;
-      this.pitch = Math.max(-1.45, Math.min(1.45, this.pitch - e.movementY * k));
-      this.onLook?.(e.movementX, e.movementY);
+      if (this.smooth > 0) { this.pendX += e.movementX; this.pendY += e.movementY; return; }
+      this.turnBy(e.movementX, e.movementY);
     });
     canvas.addEventListener('mousedown', (e) => {
       if (!this.enabled) return;
       if (!this.locked) { this.lock(); return; }
       if (e.button === 0) this.fire = true;
-      if (e.button === 2) this.adsMouse = true;
+      if (e.button === 2) { if (this.aimToggleMode) this.adsToggle = !this.adsToggle; else this.adsMouse = true; }
     });
     document.addEventListener('mouseup', (e) => { if (e.button === 0) this.fire = false; if (e.button === 2) this.adsMouse = false; });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -62,6 +66,7 @@ export class Input {
       if (e.code === 'KeyG') this.gadget = true;
       if (e.code === 'KeyT' && !e.repeat) this.torch = !this.torch;
       if (e.code === 'KeyX' && !e.repeat) this.zoomPress = true;
+      if (e.code === 'KeyB' && !e.repeat && this.turnLeft === 0) this.turnLeft = Math.PI;
       if (e.code === 'KeyQ') this.ability = true;
       if (e.code === 'KeyC' || e.code === 'ControlLeft') this.stance = this.stance === 'crouch' ? 'stand' : 'crouch';
       if (e.code === 'KeyZ') this.stance = this.stance === 'prone' ? 'stand' : 'prone';
@@ -85,6 +90,31 @@ export class Input {
   }
 
   unlock() { if (document.pointerLockElement) document.exitPointerLock(); }
+
+  /** Turn the view by a mouse movement (pixels), at the current sensitivity. */
+  turnBy(dx, dy) {
+    const k = 0.0022 * this.sens / this.zoom * (this.ads ? this.adsSens : 1) * this.slow;
+    this.yaw -= dx * k;
+    this.pitch = Math.max(-1.45, Math.min(1.45, this.pitch - dy * k));
+    this.onLook?.(dx, dy);
+  }
+
+  /** Once a frame: feed in smoothed movement and any quick turn still under way. turnMs: how long a quick turn takes. */
+  frame(dtMs, turnMs) {
+    if (this.pendX || this.pendY) {
+      // smooth is the time constant in ms: most of a movement lands within that time.
+      const f = this.smooth > 0 ? Math.min(1, 1 - Math.exp(-dtMs / this.smooth)) : 1;
+      const dx = this.pendX * f, dy = this.pendY * f;
+      this.pendX -= dx; this.pendY -= dy;
+      if (Math.abs(this.pendX) < 0.01) this.pendX = 0;
+      if (Math.abs(this.pendY) < 0.01) this.pendY = 0;
+      this.turnBy(dx, dy);
+    }
+    if (this.turnLeft > 0) {
+      const step = Math.min(this.turnLeft, Math.PI * dtMs / turnMs);
+      this.yaw += step; this.turnLeft -= step;
+    }
+  }
 
   get ads() { return this.adsMouse || this.adsToggle; }
   set ads(on) { this.adsToggle = !!on; if (!on) this.adsMouse = false; }

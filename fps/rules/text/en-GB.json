@@ -327,5 +327,13 @@
   "hud.breath.hold": "Hold breath",
   "hud.breath.holding": "Holding breath",
   "hud.breath.tired": "Out of breath",
-  "touch.breath": "Steady"
+  "touch.breath": "Steady",
+  "settings.controls": "Touchpad and aiming",
+  "settings.aimMode": "Right click",
+  "settings.aimMode.hold": "Hold to aim",
+  "settings.aimMode.toggle": "Click to aim",
+  "settings.adsSens": "Aiming sensitivity",
+  "settings.smooth": "Smooth out jerky touchpad turning",
+  "settings.aimSlow": "Slow your turning over an enemy (helps on a touchpad)",
+  "settings.quickTurn": "B turns you round."
 }

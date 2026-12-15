@@ -4,7 +4,7 @@
 
 import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout, armed, attachOptions, active, roundJob, aimMs, aimSway } from './sim/match.js';
 import { seedFrom } from './sim/rng.js';
-import { buildMap, raycast, heightAt, groundAt } from './sim/map.js';
+import { buildMap, raycast, heightAt, groundAt, lineClear } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
 import { buildWorld, buildPoints } from './render/world.js';
 import { SoldierView, loadSheet } from './render/soldiers.js';
@@ -51,7 +51,7 @@ const t = (key, vars) => {
 const colours = rules.factions.order.map((side) => rules.factions.sides[side].colour);
 
 // Settings kept between visits.
-const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', conditions: 'day', nightVision: false, fov: 75, volume: 0.5, headBob: 'normal', quality: 'high', showFps: false, bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
+const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', conditions: 'day', nightVision: false, fov: 75, volume: 0.5, headBob: 'normal', aimMode: 'hold', adsSens: 1, smoothing: false, aimSlow: false, quality: 'high', showFps: false, bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) ?? {}; } catch { return {}; }
 })());
 const saveSettings = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* private mode */ } };
@@ -98,6 +98,9 @@ if (touch) {
   $('touch').appendChild(pb);
 }
 input.sens = settings.sens;
+// Touchpad comforts (Settings).
+const applyControls = () => { input.aimToggleMode = settings.aimMode === 'toggle'; input.adsSens = settings.adsSens; input.smooth = settings.smoothing ? rules.game.controls.smoothMs : 0; };
+applyControls();
 
 if (!rules.maps[settings.map]) settings.map = rules.mapOrder[0];
 let world = null, worldMapId = null;
@@ -388,10 +391,18 @@ function drawSettings() {
   $('set-volume').value = settings.volume;
   $('set-fps').checked = !!settings.showFps;
   const g = rules.game.graphics;
+  choices($('set-aim-mode'), ['hold', 'toggle'].map((v) => ({ value: v, label: t(`settings.aimMode.${v}`) })), settings.aimMode, (v) => { settings.aimMode = v; saveSettings(); applyControls(); drawSettings(); });
+  const as = rules.game.controls.adsSens;
+  Object.assign($('set-ads-sens'), { min: as.min, max: as.max, step: as.step, value: settings.adsSens });
+  $('set-smooth').checked = settings.smoothing;
+  $('set-aim-slow').checked = settings.aimSlow;
   choices($('set-bob'), Object.keys(rules.game.headBob.levels).map((v) => ({ value: v, label: t(`settings.bob.${v}`) })), settings.headBob, (v) => { settings.headBob = v; saveSettings(); drawSettings(); });
   choices($('set-quality'), g.order.map((q) => ({ value: q, label: t(`quality.${q}`) })), settings.quality, (v) => { settings.quality = v; saveSettings(); applyGraphics(); drawSettings(); });
   $('set-quality-blurb').textContent = t(`quality.${settings.quality}.blurb`);
 }
+$('set-ads-sens').addEventListener('input', (e) => { settings.adsSens = Number(e.target.value); saveSettings(); applyControls(); });
+$('set-smooth').addEventListener('change', (e) => { settings.smoothing = e.target.checked; saveSettings(); applyControls(); });
+$('set-aim-slow').addEventListener('change', (e) => { settings.aimSlow = e.target.checked; saveSettings(); });
 $('set-fov').addEventListener('input', (e) => { settings.fov = Number(e.target.value); $('set-fov-out').textContent = `${settings.fov}`; saveSettings(); });
 $('set-volume').addEventListener('input', (e) => { settings.volume = Number(e.target.value); sound.setVolume(settings.volume); saveSettings(); });
 $('set-fps').addEventListener('change', (e) => { settings.showFps = e.target.checked; saveSettings(); $('fps-counter').hidden = !settings.showFps; });
@@ -922,6 +933,27 @@ function frame(now) {
   draw(dtMs, now);
 }
 
+/**
+ * The light aim slowdown: turning slows while your aim is just off an enemy you can see
+ * (it never moves your aim for you). 1 when off or nobody is there.
+ */
+function aimSlowdown(state, map, me) {
+  const a = rules.game.controls.aimSlowdown;
+  if (!settings.aimSlow || !me.alive || me.downed) return 1;
+  const eye = eyeOf(rules, me), cp = Math.cos(input.pitch);
+  const fx = -Math.sin(input.yaw) * cp, fy = Math.sin(input.pitch), fz = -Math.cos(input.yaw) * cp;
+  const lim = Math.cos(a.angleDeg * Math.PI / 180);
+  for (const o of state.soldiers) {
+    if (o.team === me.team || !o.alive || o.downed) continue;
+    const cy = o.y + heightOf(rules, o) * 0.7;
+    const dx = o.x - me.x, dy = cy - eye, dz = o.z - me.z, d = Math.hypot(dx, dy, dz);
+    if (d > a.range || d < 0.5) continue;
+    if ((dx * fx + dy * fy + dz * fz) / d < lim) continue;
+    if (lineClear(map, me.x, eye, me.z, o.x, cy, o.z)) return a.mul;
+  }
+  return 1;
+}
+
 function draw(dtMs, now) {
   renderer.clear();
   touch?.show(!!match && !paused && !match.state.over && !$('hud').hidden && $('death').hidden && !!player()?.alive);
@@ -942,6 +974,9 @@ function draw(dtMs, now) {
   const alpha = match.state.over || paused ? 1 : Math.min(1, acc / state.dt);
   const cls = rules.classes.classes[me.classId];
   const w = weaponOf(rules, me);
+  // Touchpad comforts: smoothed turning, a quick turn under way, and the light aim slowdown.
+  input.slow = aimSlowdown(state, match.map, me);
+  if (!paused && me.alive) input.frame(dtMs, rules.game.controls.quickTurnMs);
 
   // Camera.
   // The eye follows the feet exactly (jumps, stairs, ladders) and eases between stances.

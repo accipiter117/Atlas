@@ -1,5 +1,15 @@
 # Changelog
 
+## Frontier Strike: touchpad controls (Dec 2026)
+
+In Settings, under Touchpad and aiming:
+- **Right click:** Hold to aim, or Click to aim. With Click to aim, one two-finger tap raises the sight and another lowers it.
+- **Aiming sensitivity:** a separate turning speed while aiming, so you can make careful aiming slow without making normal turning slow.
+- **Smooth out jerky touchpad turning:** spreads small, jumpy movements over a few frames.
+- **Slow your turning over an enemy:** turning slows a little while your aim is just off an enemy you can see. It never moves your aim for you, and it is off by default.
+- **B turns you round** (180 degrees, quickly), so you don't have to swipe across the pad over and over.
+- The settings panel now scrolls on shorter screens.
+
 ## Frontier Strike: Conquest spawns and the Colony check (Dec 2026)
 
 - **No spawning on a point while an enemy is within 20 m of it.** Before, defenders could keep appearing on top of attackers, so a team that took the points early often held all three for the whole game. Matches now swing back and forth more.

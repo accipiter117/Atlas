@@ -217,6 +217,10 @@ body.nv #nv-overlay { display: block; }
 
 /* Settings */
 .settings-btn { min-height: 40px; padding: 6px 16px; }
+/* Centred when it fits, scrolls from the top when it does not (the panel is tall). */
+.settings { justify-content: flex-start; gap: 10px; }
+.settings > :first-child { margin-top: auto; }
+.settings > :last-child { margin-bottom: auto; }
 .settings .sens output { min-width: 3ch; display: inline-block; }
 .check { display: flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
 .check input { width: 22px; height: 22px; }
