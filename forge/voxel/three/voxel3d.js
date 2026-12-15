@@ -45,6 +45,18 @@ export function geometryOf(model) {
   return { position, normal, bone, colour, index, triangles: n * 2 };
 }
 
+
+const unb64 = (str) => { const bin = atob(str); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out.buffer; };
+/** The smooth look's data (format sprite-forge-smooth-mesh/1): positions, palette index, two bones and a weight per corner. */
+export function smoothGeometryOf(model) {
+  const p = new Int16Array(unb64(model.position)); const position = new Float32Array(p.length);
+  for (let i = 0; i < p.length; i++) position[i] = p[i] / model.quant;
+  const colour = new Uint8Array(unb64(model.colour)); const bones = new Uint8Array(unb64(model.bones)); const weight = new Uint8Array(unb64(model.weight));
+  const normal = model.normal ? Float32Array.from(new Int8Array(unb64(model.normal)), (x) => x / 127) : null;
+  const index = model.indexBits === 32 ? new Uint32Array(unb64(model.index)) : new Uint16Array(unb64(model.index));
+  return { position, normal, colour, bones, weight, index, triangles: index.length / 3 };
+}
+
 /**
  * Build one soldier. opts: { teamColour (hex, default none: the model's own colours),
  * material (a material to use instead of the default MeshLambertMaterial with vertex colours),
@@ -52,8 +64,9 @@ export function geometryOf(model) {
  * brighten (multiplies every colour, default 1) }.
  */
 export function build(THREE, model, opts = {}) {
-  if (!model || model.format !== 'sprite-forge-voxel-mesh/1') throw new Error(`voxel3d: not a Sprite Forge 3D model (${model && model.format})`);
-  const g = geometryOf(model);
+  const smooth = model && model.format === 'sprite-forge-smooth-mesh/1';
+  if (!model || (!smooth && model.format !== 'sprite-forge-voxel-mesh/1')) throw new Error(`voxel3d: not a Sprite Forge 3D model (${model && model.format})`);
+  const g = smooth ? smoothGeometryOf(model) : geometryOf(model);
   // brighten: every colour multiplied (1 = the Forge colours as they are; the 2D look lifts lit faces
   // up to two steps, so very dark kit such as the Iron Legion's may want 1.2 to 1.4 in a dim scene).
   const k0 = opts.brighten || 1;
@@ -62,16 +75,22 @@ export function build(THREE, model, opts = {}) {
   const paint = (palette) => { for (let i = 0; i < g.colour.length; i++) colours.set(palette[g.colour[i]], i * 3); };
   paint(pal);
   // Skinning: every corner wholly on its bone.
-  const skinIndex = new Uint16Array(g.bone.length * 4); const skinWeight = new Float32Array(g.bone.length * 4);
-  for (let i = 0; i < g.bone.length; i++) { skinIndex[i * 4] = g.bone[i]; skinWeight[i * 4] = 1; }
+  // (The smooth look lets corners near a hip or knee follow the parent bone a little, so joints bend.)
+  const corners = g.colour.length;
+  const skinIndex = new Uint16Array(corners * 4); const skinWeight = new Float32Array(corners * 4);
+  for (let i = 0; i < corners; i++) {
+    if (smooth) { const w = g.weight[i] / 255; skinIndex[i * 4] = g.bones[i * 2]; skinIndex[i * 4 + 1] = g.bones[i * 2 + 1]; skinWeight[i * 4] = 1 - w; skinWeight[i * 4 + 1] = w; }
+    else { skinIndex[i * 4] = g.bone[i]; skinWeight[i * 4] = 1; }
+  }
   // Corners are stored relative to the model's origin at rest; bones sit at their pivots.
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(g.position, 3));
-  geometry.setAttribute('normal', new THREE.BufferAttribute(g.normal, 3));
+  geometry.setAttribute('normal', new THREE.BufferAttribute(g.normal || new Float32Array(g.position.length), 3));
   const colourAttr = new THREE.BufferAttribute(colours, 3); geometry.setAttribute('color', colourAttr);
   geometry.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(skinIndex, 4));
   geometry.setAttribute('skinWeight', new THREE.Float32BufferAttribute(skinWeight, 4));
   geometry.setIndex(new THREE.BufferAttribute(g.index, 1));
+  if (smooth && !g.normal) geometry.computeVertexNormals();
   // A sphere big enough for every pose (lying down, falling), so the soldier is never culled by mistake.
   geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.6, 0), 1.6);
   geometry.boundingBox = new THREE.Box3(new THREE.Vector3(-1.2, -0.2, -1.6), new THREE.Vector3(1.2, 2.1, 1.6));
@@ -80,7 +99,8 @@ export function build(THREE, model, opts = {}) {
   const byName = Object.fromEntries(model.skeleton.map((b, i) => [b.name, i]));
   const rest = model.skeleton.map((b) => { const pp = b.parent ? model.skeleton[byName[b.parent]].pivot : [0, 0, 0]; return [b.pivot[0] - pp[0], b.pivot[1] - pp[1], b.pivot[2] - pp[2]]; });
   model.skeleton.forEach((b, i) => { bones[i].position.set(...rest[i]); if (b.parent) bones[byName[b.parent]].add(bones[i]); });
-  const material = opts.material || new THREE.MeshLambertMaterial({ vertexColors: true });
+  // The smooth look is lit per pixel (Phong, nearly matt), so its curves shade smoothly; cubes stay Lambert.
+  const material = opts.material || (smooth ? new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 12, specular: 0x161616 }) : new THREE.MeshLambertMaterial({ vertexColors: true }));
   // three.js before r129 only skins a mesh whose material asks for it.
   if (Number.parseInt(THREE.REVISION, 10) < 129) material.skinning = true;
   const mesh = new THREE.SkinnedMesh(geometry, material);

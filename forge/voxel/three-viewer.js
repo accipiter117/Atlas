@@ -4,7 +4,9 @@
 import { build } from './three/voxel3d.js';
 
 const THREE = window.THREE;
-const BASE = '../../fps/assets/models/';
+const ROOT = '../../fps/assets/models/';
+let look = new URLSearchParams(location.search).get('look') === 'cubes' ? '' : 'smooth/';
+const BASE = () => `${ROOT}${look}`;
 const $ = (id) => document.getElementById(id);
 const canvas = $('view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -28,7 +30,8 @@ scene.add(post);
 
 let index = null; let soldier = null; let model = null; let fileBytes = 0; let crowd = [];
 let team = ''; let paused = false; let t0 = performance.now(); let tPaused = 0;
-const orbit = { yaw: 0.6, pitch: 0.05, dist: 3, target: new THREE.Vector3(0, 1.0, 0) };
+const q0 = new URLSearchParams(location.search);
+const orbit = { yaw: Number(q0.get('yaw') ?? 0.6), pitch: 0.05, dist: Number(q0.get('d') || 3), target: new THREE.Vector3(0, 1.0, 0) };
 
 function placeCamera() {
   const eye = 1.7; // eye level: the camera looks at him from where a player stands
@@ -41,7 +44,7 @@ let loading = 0;
 async function loadUnit(id) {
   // Picking quickly: only the last soldier asked for is shown, and the old one always goes first.
   const ticket = ++loading;
-  const r = await fetch(`${BASE}${id}.json`); const text = await r.text();
+  const r = await fetch(`${BASE()}${id}.json`); const text = await r.text();
   if (ticket !== loading) return;
   fileBytes = text.length; model = JSON.parse(text);
   if (soldier) { soldier.dispose(); soldier = null; }
@@ -112,11 +115,13 @@ $('range').addEventListener('click', (e) => { const b = e.target.closest('button
 $('pause').addEventListener('click', () => { paused = !paused; if (paused) tPaused = performance.now() - t0; else t0 = performance.now() - tPaused; $('pause').textContent = paused ? 'Play' : 'Pause'; });
 $('crowd').addEventListener('click', () => { if (crowd.length) { for (const c of crowd) c.dispose(); crowd = []; $('crowd').textContent = '20 soldiers'; } else makeCrowd(); });
 
-index = await (await fetch(`${BASE}index.json`)).json();
+index = await (await fetch(`${ROOT}index.json`)).json();
 for (const u of index.units) { const o = document.createElement('option'); o.value = u.id; o.textContent = u.name; $('unit').append(o); }
 const want = new URLSearchParams(location.search).get('unit');
 $('unit').value = index.units.some((u) => u.id === want) ? want : index.units[0].id;
-$('team').children[0].classList.add('on'); $('range').children[0].classList.add('on');
+$('team').children[0].classList.add('on');
+for (const x of $('look').children) x.classList.toggle('on', x.dataset.look === look);
+$('look').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; look = b.dataset.look; for (const x of $('look').children) x.classList.toggle('on', x === b); loadUnit($('unit').value); }); $('range').children[0].classList.add('on');
 await loadUnit($('unit').value);
 const anim = new URLSearchParams(location.search).get('anim'); if (anim && soldier.anims[anim]) $('anim').value = anim;
 requestAnimationFrame(frame);

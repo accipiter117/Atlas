@@ -60,10 +60,29 @@ export function quadCorners(model, q) {
   });
 }
 
+const unb64 = (str) => { const bin = atob(str); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out.buffer; };
+/** The posed corners of a smooth-look model (sprite-forge-smooth-mesh/1), each with its main bone's name. */
+export function smoothCorners(model, anim, frame) {
+  const F = boneFrames(model, trackAt(model, anim, frame));
+  const p = new Int16Array(unb64(model.position)); const b = new Uint8Array(unb64(model.bones)); const w = new Uint8Array(unb64(model.weight));
+  const out = [];
+  for (let i = 0; i < p.length / 3; i++) {
+    const rest = [p[i * 3] / model.quant, p[i * 3 + 1] / model.quant, p[i * 3 + 2] / model.quant];
+    const pt = (k) => { const bone = model.skeleton[b[i * 2 + k]]; return applyM(F[bone.name], rest.map((v, a) => v - bone.pivot[a])); };
+    const k = w[i] / 255; const a = pt(0); const c = k ? pt(1) : a;
+    out.push({ bone: model.skeleton[b[i * 2]].name, at: a.map((v, j) => v * (1 - k) + c[j] * k) });
+  }
+  return out;
+}
+
 /** Lowest and highest point of the posed soldier: { min: [x, y, z], max: [x, y, z] } in metres. */
 export function boundsOf(model, anim, frame, bones = null) {
-  const F = boneFrames(model, trackAt(model, anim, frame));
   const min = [Infinity, Infinity, Infinity]; const max = [-Infinity, -Infinity, -Infinity];
+  if (model.position) {
+    for (const c of smoothCorners(model, anim, frame)) { if (bones && !bones.includes(c.bone)) continue; for (let i = 0; i < 3; i++) { min[i] = Math.min(min[i], c.at[i]); max[i] = Math.max(max[i], c.at[i]); } }
+    return { min, max };
+  }
+  const F = boneFrames(model, trackAt(model, anim, frame));
   for (const q of model.quads) {
     const name = model.skeleton[q[0]].name; if (bones && !bones.includes(name)) continue;
     for (const c of quadCorners(model, q)) { const w = applyM(F[name], c); for (let i = 0; i < 3; i++) { min[i] = Math.min(min[i], w[i]); max[i] = Math.max(max[i], w[i]); } }

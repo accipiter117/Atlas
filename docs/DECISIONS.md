@@ -1181,4 +1181,11 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Lighting**: models use the loader's Lambert material, so the scene lights them; darkness is no longer a sprite-style multiplier. A torch or flare on a soldier lifts him through the material's glow, and a hit flashes him pale the same way. Thermal sights turn the colours off and the glow up (white hot, cooling after death).
 - **Legion modelBrighten 1.3** in factions.json (presentation): their kit is near black in the Forge colours and read as silhouettes in daylight.
 - Prone hit height is still 0.5 m though the models lie 0.56 to 0.74 m high (kit and packs). Left for Matthew to decide.
+## Sprite Forge 3D: smooth 3D soldiers (Dec 2026)
+- **True shapes, not cubes.** Every Forge shape already describes a solid (a rod is a capsule, an ellipsoid an egg, a rounded box a bevelled block), so the smooth look measures the distance to each solid and joins them in paint order with cuts and clips, exactly as the cube compiler does. Designs need no remodelling and the 2D sprites still come from the same models.
+- **Traced, then thinned.** A surface net on a 0.35-unit grid traces each bone's joined solids (corners pulled onto the true surface), then edge collapses thin it to a budget of about 6,000 triangles, with colour borders held in place.
+- **Shading from the true shape.** Corner normals are the slope of the distance field, not of the thinned triangles, so curves shade smoothly; corners split only at colour borders and folds sharper than 70 degrees. Lit per pixel (Phong, nearly matt).
+- **Colour is the last shape painted at that spot**, as in the cubes, so armbands, visors and markings keep their places.
+- **Hips and knees bend.** Corners near those joints follow the parent bone partly (two bones per corner), so legs no longer hinge like a toy's.
+- **Compact files.** Positions as 16-bit numbers (a quarter of a millimetre), normals as bytes, all base64; the skeleton, animations and anchors are the cube export's own.
 

@@ -130,6 +130,18 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Sprite Forge 3D: smooth 3D soldiers (Dec 2026)
+
+What you can try:
+- **The 3D viewer now opens on the smooth look** (forge/voxel/three-viewer.html). The same 19 Frontier Strike soldiers, but every rod, egg and rounded block in their Forge designs is built as a true smooth shape instead of cubes: rounded helmets, round limbs, bevelled plates. Hips and knees bend smoothly.
+- **Cubes and Smooth buttons** under the animation picker switch between the two looks on the same soldier.
+- **The workshop's Export dialog** can download the smooth model too, and the repo export sends both.
+
+Look out for:
+- Each smooth soldier is about 6,000 triangles and 160 to 205 KB (the cube ones are about 3,000 and 60 to 97 KB). A 20-soldier match is about 120,000 triangles, fine for a laptop.
+- Tiny painted details (a single highlight, camouflage specks) come out as small sharp-edged patches.
+- Not in the game yet: the Frontier Strike chat wires them in, from fps/assets/models/smooth/.
+
 ## Sprite Forge 3D viewer: one soldier at a time (Dec 2026)
 
 - Fixed: picking another soldier in the 3D viewer left the old one standing in the same spot, so the models overlapped. The old soldier is now removed first, even when you switch quickly. (The same fix is in the loader Frontier Strike will use.)

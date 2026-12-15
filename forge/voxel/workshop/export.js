@@ -3,6 +3,7 @@
 
 import { W, model, prepared, lib } from './state.js';
 import { meshOf, textOf } from '../core/mesh3d.js';
+import { smoothOf } from '../core/smooth3d.js';
 import { renderUnit, sheetOf, toRGBA, frameOf, sideView, teamMask } from '../core/unit.js';
 import { moduleEntry, gameModule } from '../core/module.js';
 import { pngInBrowser } from '../core/png.js';
@@ -155,8 +156,9 @@ export function openExport() {
 
 /** The unit as a 3D model for three.js games (Frontier Strike): see forge/voxel/core/mesh3d.js. */
 let crouchSpec = null;
-export async function mesh3dText(m = model()) {
+export async function mesh3dText(m = model(), { smooth = false } = {}) {
   crouchSpec ||= await (await fetch(new URL('../three/crouch.json', import.meta.url))).json();
+  if (smooth) { const mesh = smoothOf(prepared(m), lib(m), { crouch: crouchSpec }); return { text: `${JSON.stringify(mesh)}\n`, mesh }; }
   const mesh = meshOf(prepared(m), lib(m), { crouch: crouchSpec });
   return { text: textOf(mesh), mesh };
 }
@@ -164,14 +166,20 @@ export async function mesh3dText(m = model()) {
 function meshSection(m, out) {
   return h('section.ex', {},
     h('h4', {}, '3D model (three.js)'),
-    h('p.hint', {}, 'The same unit as a real 3D soldier for a three.js game such as Frontier Strike: one mesh, the skeleton, every animation plus crouch, crouch walk and crouch shoot, 1.8 m tall. forge/voxel/three/voxel3d.js loads it; three-viewer.html shows it.'),
+    h('p.hint', {}, 'The same unit as a real 3D soldier for a three.js game such as Frontier Strike: one mesh, the skeleton, every animation plus crouch, crouch walk and crouch shoot, 1.8 m tall. Cubes, or smooth (the shapes traced as true solids). forge/voxel/three/voxel3d.js loads either; three-viewer.html shows them.'),
     h('div.row.wrap', {},
       h('button', { onclick: async () => {
         out.textContent = 'Building the 3D model...';
         const { text, mesh } = await mesh3dText(m);
         download(`${m.id}.json`, text, 'application/json');
         out.textContent = `${m.id}.json (3D): ${mesh.triangles} triangles, ${Math.round(text.length / 1024)} KB, ${Object.keys(mesh.anims).length} animations.`;
-      } }, 'Download the 3D model')));
+      } }, 'Download the 3D model'),
+      h('button', { onclick: async () => {
+        out.textContent = 'Tracing the smooth 3D model (a few seconds)...';
+        const { text, mesh } = await mesh3dText(m, { smooth: true });
+        download(`${m.id}-smooth.json`, text, 'application/json');
+        out.textContent = `${m.id}-smooth.json (smooth 3D): ${mesh.triangles} triangles, ${Math.round(text.length / 1024)} KB, ${Object.keys(mesh.anims).length} animations.`;
+      } }, 'Download the smooth 3D model')));
 }
 
 function moduleSection(m, out) {
@@ -218,7 +226,7 @@ function repoSection(out) {
         list.push({ path: `${dir()}index.json`, text: `${JSON.stringify(listJson, null, 2)}\n` });
       }
     }
-    if (s.send3d) list.push({ path: `${s.mesh3dDir.endsWith('/') ? s.mesh3dDir : `${s.mesh3dDir}/`}${m.id}.json`, text: (await mesh3dText(m)).text });
+    if (s.send3d) { const d = s.mesh3dDir.endsWith('/') ? s.mesh3dDir : `${s.mesh3dDir}/`; list.push({ path: `${d}${m.id}.json`, text: (await mesh3dText(m)).text }, { path: `${d}smooth/${m.id}.json`, text: (await mesh3dText(m, { smooth: true })).text }); }
     return list;
   }
   const show = (title, report) => { out.textContent = ''; out.append(h('p', {}, h('b', {}, title)), h('ul', {}, report.map((r) => h('li', {}, h('code', {}, r.path), `: ${r.action}`, r.url ? [' (', h('a', { href: r.url, target: '_blank', rel: 'noopener' }, 'see the commit'), ')'] : null)))); };
@@ -238,7 +246,7 @@ function repoSection(out) {
         tick('sendModel', 'The unit file'), field('modelPath', 'Unit file path ({id} is the unit)'),
         tick('sendSheet', 'The sprite sheet and its index'), field('sheetDir', 'Sheet folder'),
         tick('sendList', 'Add it to the unit list (index.json) in that folder'),
-        tick('send3d', 'The 3D model (three.js)'), field('mesh3dDir', '3D model folder'))),
+        tick('send3d', 'The 3D models (three.js, cubes and smooth)'), field('mesh3dDir', '3D model folder'))),
     h('div.row.wrap', {},
       h('button', { onclick: () => run(async () => { const r = await checkRepo(target()); out.textContent = r.message; }) }, 'Check token'),
       h('button', { onclick: () => run(async () => show('Dry run: nothing was written. This is what Commit would do:', await commitFiles(target(), await files(), { dryRun: true }))) }, 'Dry run'),

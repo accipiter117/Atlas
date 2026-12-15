@@ -139,3 +139,47 @@ test('3D loader: three.js r128 builds one skinned mesh that poses like the file,
   const scene = new THREE.Scene(); scene.add(s.object); s.dispose();
   assert.equal(scene.children.length, 0);
 });
+
+// ---- The smooth look (forge/voxel/core/smooth3d.js): the same soldiers traced as true shapes ----
+const SMOOTH = Object.fromEntries(await Promise.all(ROSTER.map(async (id) => [id, await text(`fps/assets/models/smooth/${id}.json`)])));
+
+test('smooth look: built the same way twice and matching the committed files; every animation; within budget', async () => {
+  for (const id of ['ironlegion-infantry', 'pacific-sniper']) {
+    const a = await exportUnit(id, { smooth: true }); const b = await exportUnit(id, { smooth: true });
+    assert.equal(JSON.stringify(a), JSON.stringify(b));
+    assert.equal(`${JSON.stringify(a)}\n`, SMOOTH[id], `${id}: run node tools/gen/forge-voxel-3d.mjs --smooth`);
+  }
+  for (const [id, t] of Object.entries(SMOOTH)) {
+    const m = JSON.parse(t);
+    assert.equal(m.format, 'sprite-forge-smooth-mesh/1');
+    for (const a of NEEDED) assert.ok(m.anims[a], `${id} has ${a}`);
+    assert.ok(m.triangles <= 6600, `${id} ${m.triangles} triangles`);
+    assert.ok(Buffer.byteLength(t) <= 230 * 1024, `${id} ${t.length} bytes`);
+    for (const a of ['muzzle', 'hand', 'head']) assert.ok(m.anchors[a], `${id} anchor ${a}`);
+  }
+});
+
+test('smooth look: 1.8 m standing, feet on the ground, 1.2 m crouched', () => {
+  for (const [id, t] of Object.entries(SMOOTH)) {
+    const m = JSON.parse(t);
+    const head = boundsOf(m, 'idle', 0, ['head']); const all = boundsOf(m, 'idle', 0);
+    assert.ok(Math.abs(head.max[1] - 1.8) <= 0.09, `${id} head top ${head.max[1]}`);
+    assert.ok(Math.abs(all.min[1]) < 0.05, `${id} feet at ${all.min[1]}`);
+    const c = boundsOf(m, 'crouch', 0, ['head']).max[1]; assert.ok(Math.abs(c - 1.2) <= 0.08, `${id} crouch head ${c}`);
+  }
+});
+
+test('smooth look: three.js r128 builds one skinned mesh with true normals, lit per pixel, and team colour works', async () => {
+  const ctx = { console, atob }; ctx.globalThis = ctx; ctx.self = ctx; vm.createContext(ctx);
+  vm.runInContext(await text('fps/vendor/three.min.js'), ctx);
+  const THREE = ctx.THREE; const m = JSON.parse(SMOOTH['commonwealth-infantry']);
+  const s = build(THREE, m, { teamColour: '#3f8fd6' });
+  let meshes = 0; s.object.traverse((o) => { if (o.isMesh) meshes++; });
+  assert.equal(meshes, 1); assert.ok(s.mesh.material.isMeshPhongMaterial); assert.ok(s.mesh.material.skinning);
+  assert.equal(s.mesh.geometry.index.count / 3, m.triangles);
+  const n = s.mesh.geometry.attributes.normal.array; for (let i = 0; i < n.length; i += 3) assert.ok(Math.abs(Math.hypot(n[i], n[i + 1], n[i + 2]) - 1) < 0.05, 'unit normals');
+  s.play('crouchShoot', 300); s.object.updateMatrixWorld(true);
+  const v = new THREE.Vector3(); const pos = s.mesh.geometry.attributes.position;
+  for (let i = 0; i < pos.count; i += 31) { v.fromBufferAttribute(pos, i); s.mesh.boneTransform(i, v); assert.ok(Number.isFinite(v.x + v.y + v.z)); }
+  const scene = new THREE.Scene(); scene.add(s.object); s.dispose(); assert.equal(scene.children.length, 0);
+});
