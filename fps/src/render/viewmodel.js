@@ -714,7 +714,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
   g.add(flash);
   // Where the gun rests at the hip: long guns turned a little so you see their right side, handguns held higher and closer.
   const hip = pistolKind ? { x: 0.085, y: -0.075, z: -0.22, ry: 0.16 } : { x: 0.125, y: -0.13, z: -0.26, ry: 0.07 };
-  return { group: g, mag, pump, slide: pistolSlide, flash, sightY, muzzleY, muzzleZ, ejectZ, hip, lens: info.lens ?? null, eye: info.eye ?? null, magHome: mag.position.clone(), brassMat: M.brass, shellMat: M.shell };
+  return { group: g, kind, bolt: model.action === 'bolt', mag, pump, slide: pistolSlide, flash, sightY, muzzleY, muzzleZ, ejectZ, hip, lens: info.lens ?? null, eye: info.eye ?? null, magHome: mag.position.clone(), brassMat: M.brass, shellMat: M.shell };
 }
 
 /**
@@ -760,7 +760,7 @@ export class ViewModel {
     this.holder.scale.setScalar(0.62);
     this.scene.add(this.holder);
     this.gun = null; this.id = '';
-    this.kick = 0; this.adsT = 0; this.bob = 0; this.flashMs = 0; this.swayX = 0; this.swayY = 0; this.pumpMs = 0; this.slideMs = 0; this.time = 0;
+    this.kick = 0; this.adsT = 0; this.bob = 0; this.flashMs = 0; this.swayX = 0; this.swayY = 0; this.pumpMs = 0; this.slideMs = 0; this.boltMs = 0; this.time = 0;
     this.brass = [];
     this.rand = fxRandom(31);
     this.casingGeo = new THREE.CylinderGeometry(0.005, 0.005, 0.024, 8);
@@ -806,6 +806,7 @@ export class ViewModel {
     this.flashMs = flash >= 0.2 ? 45 : 0;
     if (!this.gun) return;
     if (this.gun.pump) this.pumpMs = 380;
+    else if (this.gun.bolt) this.boltMs = 650;
     else this.eject(false);
     if (this.gun.slide) this.slideMs = 90;
   }
@@ -843,24 +844,53 @@ export class ViewModel {
     const k = this.adsT;
     const x = hip.x + (ads.x - hip.x) * k + (Math.sin(this.bob) * bobAmt + this.swayX) * steady;
     let y = hip.y + (ads.y - hip.y) * k + (Math.abs(Math.cos(this.bob)) * bobAmt + this.swayY + breathe) * steady;
-    const z = hip.z + (ads.z - hip.z) * k + this.kick * 0.035;
+    let z = hip.z + (ads.z - hip.z) * k + this.kick * 0.035;
     let rx = this.kick * 0.06 * steady, ry = (hip.ry ?? 0) * (1 - k), rz = 0;
-    // Reload: tilt the gun, drop the magazine out and bring a fresh one in.
-    const mag = this.gun.mag;
+    // Reload, by kind of gun (f runs 0 to 1 through the reload).
+    const mag = this.gun.mag, kind = this.gun.kind;
+    let slideBack = false, rack = 0;
     if (s.reloadMs > 0 && weapon) {
       const f = 1 - s.reloadMs / weapon.reloadMs;
       const tilt = Math.sin(Math.min(1, f * 1.4) * Math.PI);
-      rz = 0.5 * tilt; rx -= 0.25 * tilt; y -= 0.05 * tilt;
+      const bump = (a, b) => (f > a && f < b ? Math.sin((f - a) / (b - a) * Math.PI) : 0);
+      if (kind === 'shotgun') {
+        // Rolled over to show the loading port, a dip for each shell pushed in, then a rack of the pump.
+        const shells = Math.min(6, weapon.mag);
+        rz = -0.75 * tilt; rx += 0.1 * tilt; y -= 0.03 * tilt;
+        if (f < 0.82) y -= 0.018 * Math.abs(Math.sin(f / 0.82 * shells * Math.PI));
+        rack = bump(0.84, 0.98);
+      } else if (kind === 'revolver') {
+        // Rolled left with the muzzle up to tip the empties out, then down to load.
+        rz = -0.9 * tilt; rx += (f < 0.45 ? 0.45 : -0.15) * tilt; y += 0.02 * tilt;
+      } else {
+        // Tilt, magazine out, fresh one in; heavy guns roll further.
+        const roll = kind === 'lmg' ? 0.7 : 0.5;
+        rz = roll * tilt; rx -= 0.25 * tilt; y -= 0.05 * tilt;
+        // Then a pull on the charging handle (a pistol's slide stays back until the new magazine is in).
+        const pull = bump(0.78, 0.94);
+        z += 0.03 * pull; rx += 0.08 * pull;
+        slideBack = kind === 'pistol' && f < 0.86;
+      }
       const out = f < 0.25 ? f / 0.25 : f < 0.55 ? 1 : Math.max(0, 1 - (f - 0.55) / 0.3);
-      mag.position.set(this.gun.magHome.x, this.gun.magHome.y - out * 0.25, this.gun.magHome.z + out * 0.04);
-      mag.visible = !(f > 0.25 && f < 0.45);
+      if (kind !== 'shotgun' && kind !== 'revolver') {
+        mag.position.set(this.gun.magHome.x, this.gun.magHome.y - out * 0.25, this.gun.magHome.z + out * 0.04);
+        mag.visible = !(f > 0.25 && f < 0.45);
+      }
     } else { mag.position.copy(this.gun.magHome); mag.visible = true; }
+    // A bolt action is cycled after every shot: roll, bolt back and forward, settle.
+    if (this.boltMs > 0) {
+      const before = this.boltMs;
+      this.boltMs = Math.max(0, this.boltMs - dtMs);
+      const c = Math.sin((1 - this.boltMs / 650) * Math.PI);
+      rz += 0.3 * c * (1 - k * 0.6); y -= 0.025 * c; z += 0.02 * c;
+      if (before > 325 && this.boltMs <= 325) this.eject(false);
+    }
     if (s.sprinting) { rz = 0.25; ry = 0.55; y -= 0.04; }
     // Swapping weapons: the new one comes up from below.
     if (s.switchMs > 0) { y -= 0.22 * (s.switchMs / 450); rx -= 0.4 * (s.switchMs / 450); }
     if (this.gun.slide) {
       this.slideMs = Math.max(0, this.slideMs - dtMs);
-      this.gun.slide.position.z = this.slideMs > 0 ? Math.sin((1 - this.slideMs / 90) * Math.PI) * 0.03 : 0;
+      this.gun.slide.position.z = slideBack ? 0.03 : this.slideMs > 0 ? Math.sin((1 - this.slideMs / 90) * Math.PI) * 0.03 : 0;
     }
     this.holder.position.set(x, y, z);
     this.holder.rotation.set(rx, ry, rz);
@@ -869,7 +899,7 @@ export class ViewModel {
     if (this.gun.pump) {
       const before = this.pumpMs;
       this.pumpMs = Math.max(0, this.pumpMs - dtMs);
-      this.gun.pump.position.z = this.pumpMs > 0 ? Math.sin((1 - this.pumpMs / 380) * Math.PI) * 0.09 : 0;
+      this.gun.pump.position.z = this.pumpMs > 0 ? Math.sin((1 - this.pumpMs / 380) * Math.PI) * 0.09 : rack * 0.09;
       if (before > 190 && this.pumpMs <= 190) this.eject(true);
     }
     this.flashMs -= dtMs;

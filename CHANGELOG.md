@@ -1,5 +1,24 @@
 # Changelog
 
+## Frontier Strike: weapon feel (Dec 2026)
+
+- **Recoil you can learn.**
+  - Each shot climbs your view by the gun's kick and nudges it sideways along a fixed pattern, the same every spray.
+  - Pull down to hold it. It settles back when you stop firing.
+  - Compensators, crouching and lying down tame it.
+  - Bots pull down against it too, about 70% as well as a perfect player.
+- **Gun sounds by calibre and distance.**
+  - Bigger rounds sound lower and louder, with more boom.
+  - Far-off shots lose their crack, so they sound dull.
+  - Sound arrives late at range, after you see the flash.
+  - Shots beyond 30 m echo off the hills.
+- **Reloads by gun type.**
+  - Shotguns roll over and load shell by shell, then rack the pump.
+  - Revolvers tip up to dump the empties.
+  - Rifles and machine guns finish with a pull on the charging handle.
+  - Pistols' slides stay locked back until the new magazine is in.
+  - The bolt-action rifle cycles its bolt after every shot.
+
 ## Frontier Strike: touchpad controls (Dec 2026)
 
 In Settings, under Touchpad and aiming:

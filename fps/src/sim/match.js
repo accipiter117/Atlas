@@ -95,7 +95,7 @@ function newSoldier(state, team, classId, name, isBot) {
     id: state.nextId++, team, name, isBot, classId, unit: null, loadout: null, mods: {},
     alive: false, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: 0, x: 0, y: 0, z: 0, px: 0, py: 0, pz: 0, using: null, useMs: 0, vy: 0, grounded: true, peakY: 0, climbing: false, yaw: 0, pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false, torch: false,
-    mag: 0, reserve: 0, reloadMs: 0, fireMs: 0, bloom: 0, aimK: 0, swayK: 1, breathMs: 0, tiredMs: 0, holding: false, trigger: false, burstLeft: 0,
+    mag: 0, reserve: 0, reloadMs: 0, fireMs: 0, bloom: 0, aimK: 0, swayK: 1, breathMs: 0, tiredMs: 0, holding: false, recoilP: 0, recoilY: 0, recoilN: 0, trigger: false, burstLeft: 0,
     slot: 0, stash: { mag: 0, reserve: 0 }, switchMs: 0, cover: 0, peek: false,
     charges: 0, abilityMs: 0, gadgetCharges: 0, gadgetMs: 0,
     lastHurtMs: -1e9, lastAttacker: -1, protectMs: 0,
@@ -293,6 +293,25 @@ export function glinting(rules, cond, o, x, z) {
   return off < rules.game.soldier.glint.cone;
 }
 
+/** Recoil settles back once you stop firing; the pattern starts again when it has. */
+function settleRecoil(rules, state, s) {
+  const rc = rules.game.soldier.recoil;
+  if (state.timeMs - s.lastShotMs < rc.delayMs) return;
+  const step = rc.recoverDegPerSec * DEG * state.dt / 1000;
+  const m = Math.hypot(s.recoilP, s.recoilY);
+  if (m <= step) { s.recoilP = 0; s.recoilY = 0; s.recoilN = 0; return; }
+  s.recoilP -= s.recoilP / m * step; s.recoilY -= s.recoilY / m * step;
+}
+
+/** A shot's recoil: the aim climbs by the weapon's kick and steps along the sideways pattern. */
+function addRecoil(rules, s, w) {
+  const rc = rules.game.soldier.recoil;
+  const k = (w.kick ?? 1) * (rc.stanceMul[s.stance] ?? 1) * DEG;
+  s.recoilP = Math.min(rc.maxDeg * DEG, s.recoilP + rc.upPerKick * k);
+  s.recoilY += rc.sidePerKick * k * rc.pattern[s.recoilN % rc.pattern.length];
+  s.recoilN++;
+}
+
 /** How long it takes to raise this weapon's sight fully, in milliseconds (the weapon's own time, or the soldier default, times its optic's). */
 export function aimMs(rules, w) {
   return Math.max(1, (w.adsMs ?? rules.game.soldier.adsMs) * (w.adsTimeMul ?? 1));
@@ -399,7 +418,7 @@ function spawn(state, rules, map, s, where) {
     alive: true, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: g.soldier.health, x, y, z, px: x, py: y, pz: z, vy: 0, grounded: true, peakY: y, climbing: false,
     yaw: Math.atan2(-(map.width / 2 - x), -(map.depth / 2 - z)), pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false,
-    mag: w.mag, reserve: w.reserve + w.mag * extra, reloadMs: 0, fireMs: 0, bloom: 0, aimK: 0, swayK: 1, breathMs: rules.game.soldier.sway.holdMs, tiredMs: 0, holding: false, trigger: false, burstLeft: 0,
+    mag: w.mag, reserve: w.reserve + w.mag * extra, reloadMs: 0, fireMs: 0, bloom: 0, aimK: 0, swayK: 1, breathMs: rules.game.soldier.sway.holdMs, tiredMs: 0, holding: false, recoilP: 0, recoilY: 0, recoilN: 0, trigger: false, burstLeft: 0,
     charges: ab ? ab.charges + (cls.ability === 'grenade' ? mod(s, 'chargesBonus', 0) : 0) : 0, abilityMs: 0,
     gadgetCharges: gd ? gd.charges : 0, gadgetMs: 0,
     lastHurtMs: -1e9, lastAttacker: -1, protectMs: g.soldier.spawnProtectMs, killedBy: -1,
@@ -564,6 +583,7 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   const aimStep = state.dt / aimMs(rules, w);
   s.aimK = s.ads ? Math.min(1, (s.aimK ?? 0) + aimStep) : Math.max(0, (s.aimK ?? 0) - aimStep * 2);
   stepBreath(rules, state, s, cmd);
+  settleRecoil(rules, state, s);
   s.sprinting = !!cmd.sprint && s.stance === 'stand' && mz > 0.3 && !s.ads && !cmd.fire;
   let speed = (s.sprinting ? so.sprintSpeed * mod(s, 'sprintMul', 1) : st.speed) * cls.speedMul * (w.carryMul ?? 1);
   if (s.ads) speed *= so.adsSpeedMul * (w.adsMoveMul ?? 1);
@@ -784,8 +804,8 @@ function fire(state, rules, map, s, w, cls) {
   for (let p = 0; p < w.pellets; p++) {
     const a = next(state.rng) * Math.PI * 2;
     const r = Math.sqrt(next(state.rng)) * spread;
-    const yaw = s.yaw + sway.yaw + Math.cos(a) * r;
-    const pitch = s.pitch + sway.pitch + Math.sin(a) * r;
+    const yaw = s.yaw + sway.yaw + s.recoilY + Math.cos(a) * r;
+    const pitch = s.pitch + sway.pitch + s.recoilP + Math.sin(a) * r;
     const cp = Math.cos(pitch);
     const dx = -Math.sin(yaw) * cp, dy = Math.sin(pitch), dz = -Math.cos(yaw) * cp;
     const hitInfo = {};
@@ -830,6 +850,7 @@ function fire(state, rules, map, s, w, cls) {
       if (amount > 0) damage(state, rules, target, s, amount, head, { x: ex, y: ey, z: ez, dx, dy, dz });
     }
   }
+  addRecoil(rules, s, w);
 }
 
 /** Damage whatever cover a ray hit, and announce it if it breaks. */

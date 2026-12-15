@@ -53,6 +53,35 @@
       "cone": 0.3,
       "reachMul": 1.6
     },
+    "recoil": {
+      "_note": "Each shot climbs your aim (degrees, times the weapon's kick, so a compensator's kickMul also tames it) and pushes it sideways by the next step of pattern, the same pattern every spray so it can be learned. Pull down to hold it. After delayMs without firing it settles back at recoverDegPerSec. maxDeg caps the climb. Crouched and prone steady it (stanceMul). The pattern starts again once the aim has settled.",
+      "upPerKick": 0.45,
+      "sidePerKick": 0.3,
+      "pattern": [
+        0.2,
+        0.5,
+        0.8,
+        0.4,
+        -0.3,
+        -0.7,
+        -0.9,
+        -0.5,
+        0.1,
+        0.6,
+        0.9,
+        0.6,
+        -0.2,
+        -0.6
+      ],
+      "delayMs": 110,
+      "recoverDegPerSec": 10,
+      "maxDeg": 6,
+      "stanceMul": {
+        "stand": 1,
+        "crouch": 0.8,
+        "prone": 0.6
+      }
+    },
     "stanceChangeMs": 350,
     "headZone": 0.28,
     "headMul": 1.98,

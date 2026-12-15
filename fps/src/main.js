@@ -660,8 +660,8 @@ function handleEvents(state, me) {
           const len = Math.hypot(e.ex - e.x, e.ez - e.z) || 1;
           fx.muzzle(e.x + (e.ex - e.x) / len * 0.6, e.y - 0.18, e.z + (e.ez - e.z) / len * 0.6, e.flash ?? 1);
         }
-        if (s.id === me.id) sound.shot(w.model.kind, 0, e.silent);
-        else sound.shotAt(w.model.kind, s.x, s.z, e.silent);
+        if (s.id === me.id) sound.shot(w.model.kind, 0, e.silent, 0, false, w.calibre);
+        else sound.shotAt(w.model.kind, s.x, s.z, e.silent, w.calibre);
       }
       if (s.id === me.id) {
         // Your own tracer starts at the gun, a little right of and below your eye.
@@ -999,7 +999,8 @@ function draw(dtMs, now) {
   if (me.alive) {
     // While aiming the sight drifts (the rules use the same drift for your shots); holding breath steadies it.
     const sw = aimSway(rules, state, me);
-    camera.rotation.set(input.pitch - hb.nod + sw.pitch, input.yaw + sw.yaw, me.downed ? 0.35 : hb.roll);
+    // Recoil climbs the view as you fire (pull down to hold it); it settles back when you stop.
+    camera.rotation.set(input.pitch - hb.nod + sw.pitch + (me.recoilP ?? 0), input.yaw + sw.yaw + (me.recoilY ?? 0), me.downed ? 0.35 : hb.roll);
     if (me.hp < 35) {
       heartbeatMs -= dtMs;
       if (heartbeatMs <= 0) { sound.heartbeat(); heartbeatMs = 900; }

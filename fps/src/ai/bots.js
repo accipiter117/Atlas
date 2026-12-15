@@ -273,7 +273,10 @@ function think(bots, state, s, b) {
   const maxTurn = diff.turnRate * dt / 1000;
   b.yaw += Math.max(-maxTurn, Math.min(maxTurn, angleDiff(wantYaw, b.yaw)));
   b.pitch += Math.max(-maxTurn, Math.min(maxTurn, wantPitch - b.pitch));
-  cmd.yaw = b.yaw; cmd.pitch = b.pitch; cmd.stance = b.stance;
+  // Pull back down against their own recoil, as a player does (part of it, brain.recoilComp).
+  cmd.yaw = b.yaw - (s.recoilY ?? 0) * brain.recoilComp;
+  cmd.pitch = b.pitch - (s.recoilP ?? 0) * brain.recoilComp;
+  cmd.stance = b.stance;
   if (cmd.stance === 'prone' && !target) cmd.stance = 'stand';
   return cmd;
 }

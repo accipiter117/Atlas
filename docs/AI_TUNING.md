@@ -717,3 +717,7 @@ Kills were close in every game, and the side lean is gone. The real fault was sn
 - There were no errors and no obvious harm, so the change is kept.
 - One thing still to watch: whoever takes B first still tends to win, because B is high ground in the middle.
 
+## Frontier Strike: recoil (Dec 2026)
+
+Recoil climbs the aim by 0.45 degrees times the weapon's kick per shot (game.json soldier.recoil); bots pull back 70% of it (bots.json brain.recoilComp). On paper: single shots and short bursts are unchanged, long sprays drift, which favours bursts and controlled fire for everyone. Two Colony Conquest games (10 a side, Veteran, seeds 1 and 2): no errors, kills 114 to 125 and 112 to 109, the same range as before, so bots are not made noticeably weaker or stronger.
+

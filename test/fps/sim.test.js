@@ -632,3 +632,25 @@ test('conquest: you cannot spawn at a point you hold while an enemy is close to 
   foe.alive = false;
   assert.ok(spawnOptions(state, rules, 0).includes(p.id), 'once they are dead it is again');
 });
+
+test('recoil: firing climbs the aim along a fixed pattern, a compensator and crouching tame it, and it settles when you stop', () => {
+  const spray = (attach, stance = 'stand') => {
+    const { state, map } = createMatch(rules, { seed: 4, mode: 'tdm', map: 'colony', playerTeam: 0, playerClass: 'rifleman', playerName: 'You', teamSize: 1, playerLoadout: { weapon: 'rifle', attach: { rifle: attach } } });
+    const me = state.soldiers.find((s) => s.id === state.playerId);
+    for (const s of state.soldiers) if (s.id !== me.id) s.alive = false;
+    const cmd = (fire) => new Map([[me.id, { fire, yaw: me.yaw, pitch: 0, stance }]]);
+    for (let i = 0; i < 30; i++) step(state, rules, map, cmd(false));
+    const ys = [];
+    for (let i = 0; i < 40; i++) { step(state, rules, map, cmd(true)); ys.push(me.recoilY); }
+    const climbed = me.recoilP;
+    for (let i = 0; i < 120; i++) step(state, rules, map, cmd(false));
+    return { climbed, ys, settled: me.recoilP, n: me.recoilN };
+  };
+  const plain = spray({});
+  const rc = rules.game.soldier.recoil;
+  assert.ok(plain.climbed > 0 && plain.climbed <= rc.maxDeg * Math.PI / 180 + 1e-9, 'the aim climbs, up to the cap');
+  assert.equal(plain.settled, 0); assert.equal(plain.n, 0);
+  assert.deepEqual(spray({}).ys, plain.ys, 'the same pattern every spray');
+  assert.ok(spray({ barrel: 'compensator' }).climbed < plain.climbed, 'a compensator tames it');
+  assert.ok(spray({}, 'crouch').climbed < plain.climbed, 'crouching steadies it');
+});

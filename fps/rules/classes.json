@@ -533,7 +533,8 @@
         "bolt": true,
         "furniture": "wood",
         "stock": "traditional",
-        "reticle": "post"
+        "reticle": "post",
+        "action": "bolt"
       },
       "botRange": 95,
       "flash": 1,
