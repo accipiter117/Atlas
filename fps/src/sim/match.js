@@ -3,7 +3,7 @@
 // look the same). No screen, clock or loose dice here, so a match replays
 // exactly from its seed and command log, in the browser or in Node.
 
-import { buildMap, circleBlocked, blocked, floorUnder, wallCover, raycast, lineClear, columnTop, surfaceAt, wallBetween, ladderAt, groundAt, setTile, damageTile, damageWall, breakablesNear } from './map.js';
+import { buildMap, inDeepWater, inRect, circleBlocked, blocked, floorUnder, wallCover, raycast, lineClear, columnTop, surfaceAt, wallBetween, ladderAt, groundAt, setTile, damageTile, damageWall, breakablesNear } from './map.js';
 import { makeRng, next, range, pick } from './rng.js';
 
 const DEG = Math.PI / 180;
@@ -16,7 +16,7 @@ export function createMatch(rules, setup) {
   const g = rules.game;
   const modeData = rules.modes.modes[setup.mode];
   const mapId = modeData?.practice && rules.maps[modeData.map] ? modeData.map : rules.maps[setup.map] ? setup.map : rules.mapOrder[0];
-  const map = buildMap(rules.maps[mapId], rules.terrain);
+  const map = buildMap(rules.maps[mapId], rules.terrain, setup.mode);
   const mode = rules.modes.modes[setup.mode];
   if (!mode) throw new Error(`unknown mode ${setup.mode}`);
   const rng = makeRng(setup.seed);
@@ -60,7 +60,7 @@ export function createMatch(rules, setup) {
     }
   }
   makeSquads(state, rules);
-  if (mode.sectors) setupFront(state, map, mode);
+  if (mode.sectors) setupFront(state, rules, map, mode);
   if (mode.vip) chooseVip(state);
   return { state, map };
 }
@@ -69,18 +69,26 @@ export function createMatch(rules, setup) {
  * Breakthrough: order the points into sectors (the map's sectors, else one point per sector,
  * nearest the attackers' base first), give the defenders every point, and open the first sector.
  */
-function setupFront(state, map, mode) {
+function setupFront(state, rules, map, mode) {
   const att = mode.attackers ?? 0, def = 1 - att;
   const base = map.spawns[att];
   const bx = base.reduce((a, p) => a + p.x, 0) / base.length, bz = base.reduce((a, p) => a + p.z, 0) / base.length;
   const sectors = map.sectors ?? [...state.points].sort((a, b) => Math.hypot(a.x - bx, a.z - bz) - Math.hypot(b.x - bx, b.z - bz)).map((p) => [p.id]);
-  state.front = { attackers: att, sector: 0, sectors };
-  state.teams[att].tickets = mode.attackerTickets;
+  // Tickets are set for a team size (ticketsFor); bigger battles get proportionally more.
+  const size = state.soldiers.filter((s) => s.team === att && !s.dummy).length;
+  const scale = mode.ticketsFor ? Math.max(1, size / mode.ticketsFor) : 1;
+  state.front = { attackers: att, sector: 0, sectors, areas: map.sectorAreas, attackFromWest: bx < map.width / 2, ticketScale: scale };
+  state.teams[att].tickets = Math.floor(mode.attackerTickets * scale);
   state.teams[def].tickets = 0;
   for (const p of state.points) {
     p.owner = def; p.progress = def === 1 ? 1 : -1;
     p.locked = !sectors[0].includes(p.id);
   }
+  // The defenders start dug in at the first sector's points, not back at their base.
+  const first = sectors[0].filter((id) => state.points.some((p) => p.id === id));
+  if (!first.length) return;
+  let i = 0;
+  for (const s of state.soldiers) if (s.team === def && !s.dummy) spawn(state, rules, map, s, first[i++ % first.length]);
 }
 
 /** Split each team into squads in join order (game.json squads); the first member leads. */
@@ -359,10 +367,20 @@ function coverAhead(rules, map, s) {
 }
 
 /** Where a dead soldier of this team may deploy: 'base', any point the team holds, and rally beacons. */
+/**
+ * Breakthrough: defenders deploy only at the sector under attack and the one behind it (not
+ * at points far to the rear); attackers at any point they have taken. Other modes: any point.
+ */
+function frontSpawn(state, team, p) {
+  const f = state.front;
+  if (!f || team === f.attackers) return true;
+  return f.sectors[f.sector]?.includes(p.id) || f.sectors[f.sector + 1]?.includes(p.id);
+}
+
 export function spawnOptions(state, rules, team, s = null) {
   const mode = rules.modes.modes[state.modeId];
   const opts = ['base'];
-  if (mode.spawnAtPoints) for (const p of state.points) if (p.owner === team && !p.contested) opts.push(p.id);
+  if (mode.spawnAtPoints) for (const p of state.points) if (p.owner === team && !p.contested && frontSpawn(state, team, p)) opts.push(p.id);
   for (const b of state.beacons) if (b.team === team) opts.push(`rally:${b.id}`);
   if (s) for (const m of squadSpawns(state, rules, s)) opts.push(`squad:${m.id}`);
   return opts;
@@ -414,7 +432,7 @@ function spawn(state, rules, map, s, where) {
   const ab = cls.ability ? rules.classes.abilities[cls.ability] : null;
   const gd = rules.loadouts.gadgets[s.loadout.gadget];
   Object.assign(s, {
-    slot: 0, stash: { mag: sw.mag, reserve: sw.reserve + sw.mag * extra }, switchMs: 0, cover: 0, peek: false,
+    oobMs: 0, slot: 0, stash: { mag: sw.mag, reserve: sw.reserve + sw.mag * extra }, switchMs: 0, cover: 0, peek: false,
     alive: true, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: g.soldier.health, x, y, z, px: x, py: y, pz: z, vy: 0, grounded: true, peakY: y, climbing: false,
     yaw: Math.atan2(-(map.width / 2 - x), -(map.depth / 2 - z)), pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false,
@@ -451,7 +469,52 @@ export function step(state, rules, map, cmds) {
     const rate = so.regenPerSecond * (officer ? mod(officer, 'auraRegenMul', 1) : 1);
     if (state.timeMs - s.lastHurtMs > delay && s.hp < cap) s.hp = Math.min(cap, s.hp + rate * dt / 1000);
   }
+  stepBounds(state, rules, map, dt);
   stepMode(state, rules, dt, map);
+}
+
+/**
+ * Where a team may be right now ([x0, z0, x1, z1]), or null when the whole map is open.
+ * Conquest on a large map: the fenced valley plus your own base. Breakthrough: the active
+ * sector's stretch of valley, running back to your own base (attackers may not slip round
+ * behind the defenders, nor defenders forward past the sector).
+ */
+export function allowedArea(state, map, team) {
+  if (!map.bounds) return null;
+  const b = map.bounds;
+  const f = state.front;
+  if (f?.areas?.[f.sector]) {
+    const a = f.areas[f.sector];
+    const west = f.attackFromWest === (team === f.attackers);
+    return west ? [b[0], a[1], a[2], a[3]] : [a[0], a[1], b[2], a[3]];
+  }
+  return b;
+}
+
+/** Out of bounds: a countdown to get back, then death. Deep water drowns at once. */
+function stepBounds(state, rules, map, dt) {
+  const ob = rules.game.outOfBounds;
+  const base = (team) => map.spawns[team];
+  for (const s of state.soldiers) {
+    if (!active(s) || s.dummy) { s.oobMs = 0; continue; }
+    if (s.grounded && !s.climbing && inDeepWater(map, s.x, s.z, s.y)) {
+      s.hp = 0; s.killedBy = -1;
+      state.events.push({ type: 'drown', id: s.id });
+      die(state, rules, s, false);
+      continue;
+    }
+    const area = allowedArea(state, map, s.team);
+    if (!area || inRect(area, s.x, s.z)) { s.oobMs = 0; continue; }
+    // Your own base is always safe, even when it lies outside the battle area.
+    if (base(s.team).some((p) => Math.hypot(p.x - s.x, p.z - s.z) < ob.baseSafe)) { s.oobMs = 0; continue; }
+    if (!s.oobMs) state.events.push({ type: 'oob', id: s.id });
+    s.oobMs = (s.oobMs || 0) + dt;
+    if (s.oobMs >= ob.graceMs) {
+      s.hp = 0; s.killedBy = -1; s.oobMs = 0;
+      state.events.push({ type: 'oobDeath', id: s.id });
+      die(state, rules, s, false);
+    }
+  }
 }
 
 /** An allied Officer within aura range (not the soldier itself), or null. */
@@ -1289,7 +1352,7 @@ function stepFront(state, rules, mode, dt) {
     f.sector++;
     if (f.sector >= f.sectors.length) { state.events.push({ type: 'sectorFall', sector: f.sector, last: true }); end(state, att); return; }
     for (const id of f.sectors[f.sector]) { const p = state.points.find((q) => q.id === id); if (p) p.locked = false; }
-    state.teams[att].tickets += mode.sectorBonus;
+    state.teams[att].tickets += Math.floor(mode.sectorBonus * (f.ticketScale ?? 1));
     state.events.push({ type: 'sectorFall', sector: f.sector, next: f.sectors[f.sector] });
   }
   if (state.teams[att].tickets <= 0) { end(state, 1 - att); return; }

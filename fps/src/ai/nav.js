@@ -19,10 +19,13 @@ export function buildNav(map) {
   const W = w + 1, g = map.ground;
   // Where a node's surface is at a point inside its tile.
   const levelY = (k, L, x, z) => (L === 0 ? columnTop(map, x, z) : deckTop(map, k, L - 1, x, z));
-  for (let r = 0; r < h; r++) {
-    for (let c = 0; c < w; c++) {
+  const nodesOf = (r, c) => {
+    {
       const k = r * w + c, cx = (c + 0.5) * t, cz = (r + 0.5) * t;
+      for (let L = 0; L < 3; L++) { y[k * 3 + L] = NaN; crouch[k * 3 + L] = 0; }
       for (let L = 0; L <= map.deckN[k]; L++) {
+        // Deep water is no place to stand (bridges over it are decks, so L > 0).
+        if (L === 0 && map.water?.[k]) continue;
         const sy = levelY(k, L, cx, cz);
         if (L === 0 && map.heights[k] <= 0) {
           const cs = [g[r * W + c], g[r * W + c + 1], g[(r + 1) * W + c], g[(r + 1) * W + c + 1]];
@@ -39,18 +42,20 @@ export function buildNav(map) {
         crouch[k * 3 + L] = room < tm.standClear ? 1 : 0;
       }
     }
-  }
+  };
+  for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) nodesOf(r, c);
   const out = Array.from({ length: n }, () => []);
   const jumpUp = 1.4, dropDown = tm.fall.safe - 0.6;
   const wallBlocks = (ax, az, bx, bz, feet, tall) => {
     const wl = wallBetween(map, ax, az, bx, bz);
     return !!wl && wallSolid(wl.type, feet + tm.stepUp - wl.base, feet + tall - wl.base);
   };
-  for (let r = 0; r < h; r++) {
-    for (let c = 0; c < w; c++) {
+  const linksOf = (r, c) => {
+    {
       const k = r * w + c, cx = (c + 0.5) * t, cz = (r + 0.5) * t;
       for (let L = 0; L < 3; L++) {
         const a = k * 3 + L;
+        out[a] = [];
         if (Number.isNaN(y[a])) continue;
         for (let oz = -1; oz <= 1; oz++) {
           for (let ox = -1; ox <= 1; ox++) {
@@ -102,7 +107,8 @@ export function buildNav(map) {
         }
       }
     }
-  }
+  };
+  for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) linksOf(r, c);
   // Ladders: from the foot of the ladder to the roof or deck at its top, and back down.
   for (const l of map.ladders) {
     const a = (l.r * w + l.c) * 3;
@@ -117,7 +123,57 @@ export function buildNav(map) {
   }
   const inn = Array.from({ length: n }, () => []);
   for (let a = 0; a < n; a++) for (let i = 0; i < out[a].length; i += 3) inn[out[a][i]].push(a, out[a][i + 1]);
-  return { y, crouch, out, inn, map, version: map.version };
+  return { y, crouch, out, inn, map, version: map.version, seen: map.changed?.length ?? 0, nodesOf, linksOf, built: map.version };
+}
+
+/**
+ * Bring the links up to date after cover was built or broken on a few tiles: only the
+ * places on those tiles and the links within two tiles of them are worked out again (a big
+ * map's full rebuild takes a fifth of a second). Returns false when a full rebuild is
+ * needed instead (too many changes, or a ladder nearby).
+ */
+export function patchNav(nav, maxTiles = 48) {
+  const { map } = nav;
+  const changed = map.changed ? map.changed.slice(nav.seen) : null;
+  if (!changed || !changed.length || changed.length > maxTiles) return false;
+  const { w, h } = map;
+  const tiles = new Set(changed);
+  for (const l of map.ladders) {
+    for (const k of tiles) {
+      const c = k % w, r = (k - c) / w;
+      if (Math.abs(l.c - c) <= 3 && Math.abs(l.r - r) <= 3) return false;
+    }
+  }
+  for (const k of tiles) { const c = k % w; nav.nodesOf((k - c) / w, c); }
+  const near = new Set();
+  for (const k of tiles) {
+    const c = k % w, r = (k - c) / w;
+    for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+      const nc = c + dc, nr = r + dr;
+      if (nc >= 0 && nr >= 0 && nc < w && nr < h) near.add(nr * w + nc);
+    }
+  }
+  // Take the old links of those places out of the reverse lists, work them out again, put them back.
+  for (const k of near) {
+    for (let L = 0; L < 3; L++) {
+      const a = k * 3 + L;
+      for (let i = 0; i < nav.out[a].length; i += 3) {
+        const inn = nav.inn[nav.out[a][i]];
+        for (let j = 0; j < inn.length; j += 2) if (inn[j] === a) { inn.splice(j, 2); break; }
+      }
+    }
+  }
+  for (const k of near) { const c = k % w; nav.linksOf((k - c) / w, c); }
+  for (const k of near) {
+    for (let L = 0; L < 3; L++) {
+      const a = k * 3 + L;
+      for (let i = 0; i < nav.out[a].length; i += 3) nav.inn[nav.out[a][i]].push(a, nav.out[a][i + 1]);
+    }
+  }
+  nav.version = map.version;
+  nav.seen = map.changed.length;
+  nav.packed = null;
+  return true;
 }
 
 /** The node a soldier stands on: their tile, at the level nearest their feet. -1 if none. */
@@ -158,23 +214,29 @@ export function goalNode(nav, x, gy, z) {
   return -1;
 }
 
-/** Cost to reach the goal node from every node (Dijkstra over the links, run backwards). */
-export function fieldTo(nav, goal) {
+/**
+ * Cost to reach the goal node from every node (Dijkstra over the links, run backwards),
+ * searching no further than maxCost (nodes beyond keep 1e9). Arr picks the number type
+ * (Float32Array halves the memory on large maps).
+ */
+export function fieldTo(nav, goal, maxCost = Infinity, Arr = Float64Array) {
   const n = nav.y.length;
-  const f = new Float64Array(n).fill(1e9);
-  if (goal < 0) return f;
+  // Worked out in full precision, then stored in the type asked for.
+  const f = (nav.work && nav.work.length === n ? nav.work : (nav.work = new Float64Array(n))).fill(1e9);
+  if (goal < 0) return Arr === Float64Array ? f.slice() : Arr.from(f);
+  const { start, to, cost } = packed(nav);
   f[goal] = 0;
-  const heap = [[0, goal]];
-  while (heap.length) {
-    const [d, a] = pop(heap);
+  const heap = HEAP.reset();
+  heap.push(0, goal);
+  while (heap.size) {
+    const d = heap.topKey(), a = heap.pop();
     if (d > f[a]) continue;
-    const list = nav.inn[a];
-    for (let i = 0; i < list.length; i += 2) {
-      const b = list[i], nd = d + list[i + 1];
-      if (nd < f[b]) { f[b] = nd; push(heap, [nd, b]); }
+    for (let i = start[a], e = start[a + 1]; i < e; i++) {
+      const b = to[i], nd = d + cost[i];
+      if (nd < f[b] && nd <= maxCost) { f[b] = nd; heap.push(nd, b); }
     }
   }
-  return f;
+  return Arr === Float64Array ? f.slice() : Arr.from(f);
 }
 
 /**
@@ -186,42 +248,76 @@ export function fieldFrom(nav, start, maxCost = Infinity) {
   const f = new Float64Array(n).fill(1e9);
   if (start < 0) return f;
   f[start] = 0;
-  const heap = [[0, start]];
-  while (heap.length) {
-    const [d, a] = pop(heap);
+  const heap = HEAP.reset();
+  heap.push(0, start);
+  while (heap.size) {
+    const d = heap.topKey(), a = heap.pop();
     if (d > f[a]) continue;
     const list = nav.out[a];
     for (let i = 0; i < list.length; i += 3) {
       const b = list[i], nd = d + list[i + 1];
-      if (nd < f[b] && nd <= maxCost) { f[b] = nd; push(heap, [nd, b]); }
+      if (nd < f[b] && nd <= maxCost) { f[b] = nd; heap.push(nd, b); }
     }
   }
   return f;
 }
 
-function push(hp, item) {
-  hp.push(item);
-  let i = hp.length - 1;
-  while (i > 0) {
-    const p = (i - 1) >> 1;
-    if (hp[p][0] <= hp[i][0]) break;
-    [hp[p], hp[i]] = [hp[i], hp[p]]; i = p;
+/**
+ * The reverse links packed into flat typed arrays (much quicker to search than lists of
+ * lists), made when first needed and again after the links are patched.
+ */
+export function packed(nav) {
+  if (nav.packed) return nav.packed;
+  const n = nav.inn.length;
+  const start = new Int32Array(n + 1);
+  for (let a = 0; a < n; a++) start[a + 1] = start[a] + nav.inn[a].length / 2;
+  const to = new Int32Array(start[n]), cost = new Float64Array(start[n]);
+  for (let a = 0; a < n; a++) {
+    const list = nav.inn[a];
+    for (let i = 0, j = start[a]; i < list.length; i += 2, j++) { to[j] = list[i]; cost[j] = list[i + 1]; }
   }
+  nav.packed = { start, to, cost };
+  return nav.packed;
 }
 
-function pop(hp) {
-  const top = hp[0], last = hp.pop();
-  if (hp.length) {
-    hp[0] = last;
-    let i = 0;
-    for (;;) {
-      const l = i * 2 + 1, r = l + 1;
-      let m = i;
-      if (l < hp.length && hp[l][0] < hp[m][0]) m = l;
-      if (r < hp.length && hp[r][0] < hp[m][0]) m = r;
-      if (m === i) break;
-      [hp[m], hp[i]] = [hp[i], hp[m]]; i = m;
+/** A binary heap of (cost, node) pairs in typed arrays, shared and reused (no garbage per search). */
+class Heap {
+  constructor() { this.keys = new Float64Array(1024); this.vals = new Int32Array(1024); this.size = 0; }
+  reset() { this.size = 0; return this; }
+  push(k, v) {
+    if (this.size === this.keys.length) {
+      const k2 = new Float64Array(this.size * 2); k2.set(this.keys); this.keys = k2;
+      const v2 = new Int32Array(this.size * 2); v2.set(this.vals); this.vals = v2;
     }
+    const K = this.keys, V = this.vals;
+    let i = this.size++;
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      // Ties go to the earlier entry's place, as the old heap did, so routes stay the same.
+      if (K[p] <= k) break;
+      K[i] = K[p]; V[i] = V[p]; i = p;
+    }
+    K[i] = k; V[i] = v;
   }
-  return top;
+  topKey() { return this.keys[0]; }
+  pop() {
+    const K = this.keys, V = this.vals;
+    const top = V[0];
+    const n = --this.size;
+    if (n > 0) {
+      const k = K[n], v = V[n];
+      let i = 0;
+      for (;;) {
+        const l = i * 2 + 1, r = l + 1;
+        let m = -1, mk = k;
+        if (l < n && K[l] < mk) { m = l; mk = K[l]; }
+        if (r < n && K[r] < mk) { m = r; mk = K[r]; }
+        if (m < 0) break;
+        K[i] = K[m]; V[i] = V[m]; i = m;
+      }
+      K[i] = k; V[i] = v;
+    }
+    return top;
+  }
 }
+const HEAP = new Heap();

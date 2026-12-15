@@ -14,8 +14,10 @@
 // rethink their routes.
 
 
-export function buildMap(data, terrain) {
+export function buildMap(data, terrain, modeId = null) {
   const tile = data.tile;
+  // Large maps carry a layout per mode (points, bases, battle area, sectors); small maps one set.
+  const lay = data.layouts ? data.layouts[modeId] ?? data.layouts[data.modes?.[0]] ?? Object.values(data.layouts)[0] : null;
   const h = data.grid.length;
   const w = data.grid[0].length;
   const W = w + 1;
@@ -31,7 +33,16 @@ export function buildMap(data, terrain) {
     wallYW: new Float32Array(W * h).fill(NaN), wallYN: new Float32Array(w * (h + 1)).fill(NaN),
     wallTypes: [null], wallIndex: {},
     tileMax: new Float32Array(n), ladders: [], spawns: [[], []],
-    points: data.points.map((p) => ({ ...p })), sectors: data.sectors ?? null, grid: data.grid, version: 0,
+    points: (lay?.points ?? data.points).map((p) => ({ ...p })),
+    sectors: lay?.sectors ? lay.sectors.map((q) => q.points) : data.sectors ?? null,
+    sectorAreas: lay?.sectors ? lay.sectors.map((q) => q.area) : null,
+    // Where soldiers may be ([x0, z0, x1, z1]); outside it they have a few seconds to come back.
+    bounds: lay?.bounds ?? null, fence: data.fence ?? null,
+    // Deep water: walked into only from well above its bed (a bridge); landing in it drowns you.
+    water: new Uint8Array(n), waterLevel: data.water?.level ?? 0, waterClear: data.water?.clear ?? 3.5,
+    grid: data.grid, version: 0,
+    // Tiles whose cover was built or broken, in order, so bots can update routes just there.
+    changed: [],
   };
   for (const [id, t] of Object.entries(terrain.walls)) {
     if (id.startsWith('_')) continue;
@@ -47,8 +58,10 @@ export function buildMap(data, terrain) {
       map.base[k] = (ground[r * W + c] + ground[r * W + c + 1] + ground[(r + 1) * W + c] + ground[(r + 1) * W + c + 1]) / 4;
       setBlock(map, k, leg.h, leg.kind);
       if (leg.kind === 'spawn') map.spawns[leg.team].push({ x: (c + 0.5) * tile, z: (r + 0.5) * tile });
+      if (leg.kind === 'water') map.water[k] = 1;
     }
   }
+  if (lay?.spawns) for (const team of [0, 1]) for (const [x, z] of lay.spawns[team]) map.spawns[team].push({ x, z });
   for (const d of data.decks ?? []) {
     const k = d.r * w + d.c;
     const i = map.deckN[k]++;
@@ -232,10 +245,11 @@ export function blocked(map, x, z, rad, feet, stature, stepUp) {
   for (let r = r0; r <= r1; r++) {
     for (let c = c0; c <= c1; c++) {
       const k = r * map.w + c;
-      if (map.tileMax[k] <= lo && !map.deckN[k]) continue;
+      if (map.tileMax[k] <= lo && !map.deckN[k] && !map.water[k]) continue;
       const nx = Math.max(c * t, Math.min(x, (c + 1) * t));
       const nz = Math.max(r * t, Math.min(z, (r + 1) * t));
       if ((x - nx) ** 2 + (z - nz) ** 2 >= rad * rad) continue;
+      if (map.water[k] && lo < map.base[k] + map.waterClear) return true;
       if (map.heights[k] > 0 && map.base[k] + map.heights[k] > lo) return true;
       for (let i = 0; i < map.deckN[k]; i++) {
         const top = deckTop(map, k, i, nx, nz);
@@ -417,6 +431,7 @@ export function setTile(map, k, h, kind) {
   setBlock(map, k, h, kind);
   refreshTile(map, k);
   map.version++;
+  map.changed.push(k);
 }
 
 /** Damage breakable cover on a tile. Returns true if it broke. */
@@ -440,6 +455,9 @@ export function damageWall(map, vertical, idx, amount) {
   types[idx] = into ? map.wallIndex[into] : 0;
   hps[idx] = into ? map.wallTypes[types[idx]].hp ?? 0 : 0;
   map.version++;
+  // The two tiles either side of the wall.
+  if (vertical) { const r = Math.floor(idx / (map.w + 1)), c = idx % (map.w + 1); if (c > 0) map.changed.push(r * map.w + c - 1); if (c < map.w) map.changed.push(r * map.w + c); }
+  else { const r = Math.floor(idx / map.w), c = idx % map.w; if (r > 0) map.changed.push((r - 1) * map.w + c); if (r < map.h) map.changed.push(r * map.w + c); }
   return true;
 }
 
@@ -461,3 +479,15 @@ export function breakablesNear(map, x, z, radius) {
   return out.filter((b) => b.d <= radius);
 }
 
+
+/** Is this spot deep water at the soldier's feet (in the river, not on a bridge over it)? */
+export function inDeepWater(map, x, z, feet) {
+  if (!inside(map, x, z)) return false;
+  const k = tileIndex(map, x, z);
+  return map.water[k] === 1 && feet < map.waterLevel + 0.2;
+}
+
+/** Is a point inside a rectangle [x0, z0, x1, z1]? */
+export function inRect(rect, x, z) {
+  return x >= rect[0] && x <= rect[2] && z >= rect[1] && z <= rect[3];
+}

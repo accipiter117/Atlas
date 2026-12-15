@@ -371,7 +371,8 @@ function components(map, kind) {
  */
 function scatterClutter(B, map, theme, rockMats, at) {
   const cl = look.clutter ?? {};
-  const scale = cl.scale ?? 1;
+  // A big map gets fewer pebbles and tufts a tile, so the total stays near a small map's.
+  const scale = (cl.scale ?? 1) * Math.min(1, 6000 / (map.w * map.h));
   const pebbles = (cl.pebbles ?? 0) * scale, tufts = (theme.tufts ?? 0) * scale;
   if (pebbles <= 0 && tufts <= 0) return;
   const r = fxRandom(77);
@@ -430,8 +431,10 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   sun.shadow.normalBias = 0.02;
   root.add(sun, sun.target);
 
-  buildSky(root, theme, sd, V(cx, 0, cz));
-  buildMountains(root, theme, cx, cz);
+  // On a big map the sky, the mountains and the plain round it move out with the map's edge.
+  const extra = Math.max(0, Math.hypot(map.width / 2, map.depth / 2) - 68);
+  buildSky(root, theme, sd, V(cx, 0, cz), 900 + extra);
+  buildMountains(root, theme, cx, cz, extra);
 
   // Ground.
   // The plain round the battlefield has a hole the size of the map, so it never lies over a ditch or
@@ -439,7 +442,8 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   const plainTex = texture('ground', { base: theme.ground, speck: theme.groundSpeck, plain: true }, 256);
   plainTex.repeat.set(0.1, 0.1);
   const outer = new THREE.Shape();
-  outer.moveTo(cx - 350, -(cz - 350)); outer.lineTo(cx + 350, -(cz - 350)); outer.lineTo(cx + 350, -(cz + 350)); outer.lineTo(cx - 350, -(cz + 350)); outer.closePath();
+  const pr = 350 + extra;
+  outer.moveTo(cx - pr, -(cz - pr)); outer.lineTo(cx + pr, -(cz - pr)); outer.lineTo(cx + pr, -(cz + pr)); outer.lineTo(cx - pr, -(cz + pr)); outer.closePath();
   const hole = new THREE.Path();
   const inset = 0.02;
   hole.moveTo(inset, -inset); hole.lineTo(inset, -(map.depth - inset)); hole.lineTo(map.width - inset, -(map.depth - inset)); hole.lineTo(map.width - inset, -inset); hole.closePath();
@@ -452,6 +456,14 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   const floor = new THREE.Mesh(groundGeometry(map), weather(new THREE.MeshLambertMaterial({ map: floorTexture(map, colours, theme) }), 'ground', look));
   floor.receiveShadow = true;
   root.add(floor);
+  const water = waterGeometry(map);
+  if (water) {
+    const wm = new THREE.MeshPhongMaterial({ color: theme.water ?? '#3f6f86', transparent: true, opacity: 0.78, shininess: 60, specular: '#cfe3ea', depthWrite: false });
+    const wmesh = new THREE.Mesh(water, wm);
+    wmesh.receiveShadow = true;
+    wmesh.renderOrder = 2;
+    root.add(wmesh);
+  }
   // Where the ground dips below the plain at the map's edge (a ravine), close the gap with rock.
   const skirt = edgeSkirt(map);
   if (skirt) root.add(new THREE.Mesh(skirt, mat(`skirt:${theme.rockDark}`, () => weathers(new THREE.MeshLambertMaterial({ color: theme.rockDark, side: THREE.DoubleSide }), 'rock'))));
@@ -818,6 +830,7 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
     }
   }
   scatterClutter(B, map, theme, rockMats, at);
+  if (map.fence) drawFence(B, map, theme, darkMetal);
 
   // Decks (floors, roofs, bridges, stairs) and ladders never change.
   drawDecks(B, map, { concreteMat, roofMat, metalMat, darkMetal, trimMat });
@@ -841,9 +854,19 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   };
   refresh(map);
 
+  // On a big map the sun's shadows cover only the area round the camera, and move with it
+  // (snapped to whole tiles so shadow edges do not shimmer as you walk).
+  const followShadow = map.width > 160 || map.depth > 160;
   return {
     root,
     lights: { hemi, sun },
+    follow(x, z) {
+      if (!followShadow) return;
+      const sx = Math.round(x / 8) * 8, sz = Math.round(z / 8) * 8;
+      if (sun.target.position.x === sx && sun.target.position.z === sz) return;
+      sun.target.position.set(sx, 0, sz);
+      sun.position.copy(sun.target.position).addScaledVector(sd, 90);
+    },
     /** Redraw breakable cover and walls from the match's map (after a 'break' or 'build'). */
     refresh,
     animate(nowMs) { const on = Math.floor(nowMs / 700) % 2 === 0; for (const l of lights) l.visible = on; },
@@ -864,17 +887,65 @@ function glowTexture() {
   return new THREE.CanvasTexture(c);
 }
 
+/** The water surface: one flat sheet at the map's water level over every deep-water tile. */
+function waterGeometry(map) {
+  if (!map.water || !map.water.some((v) => v)) return null;
+  const t = map.tile, y = map.waterLevel, pos = [];
+  for (let r = 0; r < map.h; r++) {
+    for (let c = 0; c < map.w; c++) {
+      if (!map.water[r * map.w + c]) continue;
+      // Reach a little past the tile towards dry neighbours, so the sheet meets the banks without
+      // a gap (never over another water tile, where the doubled sheet would show as a grid).
+      const wet = (cc, rr) => cc >= 0 && rr >= 0 && cc < map.w && rr < map.h && map.water[rr * map.w + cc];
+      const x0 = c * t - (wet(c - 1, r) ? 0 : 0.6), x1 = (c + 1) * t + (wet(c + 1, r) ? 0 : 0.6);
+      const z0 = r * t - (wet(c, r - 1) ? 0 : 0.6), z1 = (r + 1) * t + (wet(c, r + 1) ? 0 : 0.6);
+      pos.push(x0, y, z0, x0, y, z1, x1, y, z1, x0, y, z0, x1, y, z1, x1, y, z0);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
+/** The battle area's fence (large maps): posts every 8 m with two wires, on the ground's height. */
+function drawFence(B, map, theme, postMat) {
+  const f = map.fence;
+  const wire = lambert(`fence:${theme.fence}`, { color: theme.fence ?? '#d9e2e6' });
+  const sides = [[f[0], f[1], f[2], f[1]], [f[2], f[1], f[2], f[3]], [f[2], f[3], f[0], f[3]], [f[0], f[3], f[0], f[1]]];
+  for (const [ax, az, bx, bz] of sides) {
+    const len = Math.hypot(bx - ax, bz - az), n = Math.round(len / 8);
+    let px = ax, pz = az, py = groundAt(map, ax, az);
+    for (let i = 0; i <= n; i++) {
+      const x = ax + (bx - ax) * i / n, z = az + (bz - az) * i / n, y = groundAt(map, x, z);
+      // Out over deep water (the river and reservoir) the fence stops.
+      const wet = map.water[Math.min(map.h - 1, Math.floor(z / map.tile)) * map.w + Math.min(map.w - 1, Math.floor(x / map.tile))];
+      if (!wet) {
+        B.lift = y;
+        B.put(postMat, G.box, x, 0.9, z, 0, 0.1, 1.8, 0.1);
+        B.lift = 0;
+        if (i > 0) for (const h of [0.8, 1.6]) B.bar(wire, V(px, py + h, pz), V(x, y + h, z), 0.025, G.cyl);
+      }
+      px = x; pz = z; py = y;
+    }
+  }
+  B.lift = 0;
+}
+
 /** The floor: one canvas painted tile by tile (roads, the landing pad, spawns, scorch marks). */
 function floorTexture(map, colours, theme) {
-  const px = 24;
+  // 24 pixels a tile on the small maps; fewer on a big one, so the picture stays within what
+  // every graphics card can hold (4096 pixels a side).
+  const px = Math.max(4, Math.min(24, Math.floor(4096 / Math.max(map.w, map.h))));
   const c = document.createElement('canvas');
   c.width = map.w * px; c.height = map.h * px;
   const g = c.getContext('2d');
   const r = fxRandom(7);
   g.fillStyle = theme.ground; g.fillRect(0, 0, c.width, c.height);
+  const sp = px / 24;
   for (let i = 0; i < map.w * map.h * 10; i++) {
     g.fillStyle = r() < 0.6 ? hexA(theme.groundSpeck, 0.16 * r()) : `rgba(255,235,210,${(0.07 * r()).toFixed(3)})`;
-    g.fillRect(r() * c.width, r() * c.height, 1 + r() * 5, 1 + r() * 4);
+    g.fillRect(r() * c.width, r() * c.height, (1 + r() * 5) * sp, (1 + r() * 4) * sp);
   }
   for (let row = 0; row < map.h; row++) {
     for (let col = 0; col < map.w; col++) {
@@ -885,6 +956,11 @@ function floorTexture(map, colours, theme) {
         if (r() < 0.5) { g.fillStyle = 'rgba(0,0,0,0.15)'; g.fillRect(x + r() * px, y + r() * px, 4, 2); }
       }
       if (kind === 'floor') { g.fillStyle = '#6f6b64'; g.fillRect(x, y, px, px); g.strokeStyle = 'rgba(0,0,0,0.18)'; g.strokeRect(x + 0.5, y + 0.5, px / 2, px / 2); g.strokeRect(x + px / 2, y + px / 2, px / 2 - 0.5, px / 2 - 0.5); }
+      if (kind === 'water' || kind === 'ford') {
+        // A river bed under the water surface; the ford's stones show through shallow water.
+        g.fillStyle = kind === 'water' ? '#2f3a34' : '#5f6a5c'; g.fillRect(x, y, px, px);
+        if (kind === 'ford') { g.fillStyle = hexA(theme.water ?? '#3f6f86', 0.45); g.fillRect(x, y, px, px); }
+      }
       if (kind === 'pad') { g.fillStyle = '#8c8880'; g.fillRect(x, y, px, px); g.strokeStyle = 'rgba(0,0,0,0.25)'; g.strokeRect(x + 0.5, y + 0.5, px - 1, px - 1); }
       if (kind === 'spawn') {
         g.fillStyle = colours[map.grid[row][col] === 'L' ? 0 : 1]; g.globalAlpha = 0.25; g.fillRect(x, y, px, px); g.globalAlpha = 1;
@@ -898,6 +974,12 @@ function floorTexture(map, colours, theme) {
         g.fillStyle = 'rgba(20,16,12,0.3)'; g.beginPath(); g.arc(x + px / 2, y + px / 2, px * (0.3 + r() * 0.5), 0, Math.PI * 2); g.fill();
       }
     }
+  }
+  // The battle area's edge (large maps): a pale line on the ground along the fence.
+  if (map.fence) {
+    const f = map.fence, k = px / map.tile;
+    g.strokeStyle = hexA(theme.fence ?? '#e6e6e6', 0.5); g.lineWidth = Math.max(2, px / 4);
+    g.strokeRect(f[0] * k, f[1] * k, (f[2] - f[0]) * k, (f[3] - f[1]) * k);
   }
   // Wheel ruts along the roads: two worn lines a vehicle's width apart.
   const kindAt = (c, r) => (c < 0 || r < 0 || c >= map.w || r >= map.h ? 'edge' : map.kinds[r * map.w + c]);
@@ -953,7 +1035,7 @@ function floorTexture(map, colours, theme) {
 }
 
 /** A dome with the sky's colours from the horizon up, and the sun. */
-function buildSky(root, theme, sunDir, centre) {
+function buildSky(root, theme, sunDir, centre, radius = 900) {
   const m = new THREE.ShaderMaterial({
     uniforms: { top: { value: new THREE.Color(theme.skyTop) }, mid: { value: new THREE.Color(theme.sky) }, haze: { value: new THREE.Color(theme.haze) }, sun: { value: sunDir.clone() }, sunCol: { value: new THREE.Color(theme.sun.colour) } },
     vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -962,7 +1044,7 @@ function buildSky(root, theme, sunDir, centre) {
       float s = max(dot(vDir, normalize(sun)), 0.0); c += sunCol * (pow(s, 900.0) * 1.5 + pow(s, 14.0) * 0.22); gl_FragColor = vec4(c, 1.0); }`,
     side: THREE.BackSide, depthWrite: false, fog: false,
   });
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), m);
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 16), m);
   sky.position.copy(centre);
   sky.renderOrder = -10;
   root.add(sky);
@@ -971,7 +1053,7 @@ function buildSky(root, theme, sunDir, centre) {
     const r = fxRandom(99), pos = [];
     for (let i = 0; i < 1400; i++) {
       const a = r() * Math.PI * 2, y = 0.08 + r() * 0.92, h = Math.sqrt(1 - y * y);
-      pos.push(Math.cos(a) * h * 800, y * 800, Math.sin(a) * h * 800);
+      pos.push(Math.cos(a) * h * radius * 0.89, y * radius * 0.89, Math.sin(a) * h * radius * 0.89);
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -997,7 +1079,7 @@ function noise2(seed) {
 }
 
 /** Two rings of ridged mountains round the map: a near range in colour, a far one in haze. */
-function buildMountains(root, theme, cx, cz) {
+function buildMountains(root, theme, cx, cz, extra = 0) {
   const n = noise2(1234);
   // Half ridged (sharp crests) and half rolling noise: crests without the paper-shard spikes.
   const ridge = (x, y) => {
@@ -1038,17 +1120,17 @@ function buildMountains(root, theme, cx, cz) {
     g.computeVertexNormals();
     return g;
   };
-  const near = new THREE.Mesh(ring(85, 270, 320, 40, 60, 0, 3), weather(new THREE.MeshPhongMaterial({ vertexColors: true, flatShading: true, shininess: 0 }), 'rock', look));
+  const near = new THREE.Mesh(ring(85 + extra, 270 + extra, 320, 40, 60, 0, 3), weather(new THREE.MeshPhongMaterial({ vertexColors: true, flatShading: true, shininess: 0 }), 'rock', look));
   near.receiveShadow = true;
   root.add(near);
-  root.add(new THREE.Mesh(ring(320, 760, 100, 12, 170, 0.55, 17), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })));
+  root.add(new THREE.Mesh(ring(320 + extra, 760 + extra * 0.6, 100, 12, 170, 0.55, 17), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })));
 }
 
 /** Capture point markers: a ring on the ground, a pole with a flag and a letter. */
 export function buildPoints(scene, points, neutral) {
   return points.map((p) => {
     const g = new THREE.Group();
-    g.position.set(p.x, 0, p.z);
+    g.position.set(p.x, p.y ?? 0, p.z);
     const ring = new THREE.Mesh(new THREE.RingGeometry(p.r - 0.25, p.r, 48), new THREE.MeshBasicMaterial({ color: neutral, transparent: true, opacity: 0.8, side: THREE.DoubleSide }));
     ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03;
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 4.2, 6), new THREE.MeshLambertMaterial({ color: '#d0d0d0' }));

@@ -182,6 +182,11 @@
       "tuftHeight": 0.35
     }
   },
+  "outOfBounds": {
+    "_note": "Large maps only (a map with layouts). Outside the battle area you have graceMs to come back before you die; your own base (within baseSafe metres of a base spawn) is always safe. Falling into deep water drowns you at once.",
+    "graceMs": 10000,
+    "baseSafe": 40
+  },
   "squads": {
     "_note": "Squads (large battles plan, step 1). Each team is split into squads of size in join order; the first member leads. A dead soldier may deploy beside a living squad mate who has not been hurt for safeMs and has no enemy within enemyRange metres, behind metres behind them. The leader gives orders (attack or defend a point) that the squad's bots follow (bots.json squad).",
     "size": 4,

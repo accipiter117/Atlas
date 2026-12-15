@@ -600,12 +600,16 @@ MAPS = [
 ]
 
 
+LARGE = ["halvard"]
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for m in MAPS:
         build(m)
     with open(os.path.join(OUT, 'index.json'), 'w') as fh:
-        json.dump({"order": [m["id"] for m in MAPS]}, fh, indent=2)
+        # Large maps are made by their own tools (tools/fps-make-halvard.py) and listed after these.
+        json.dump({"order": [m["id"] for m in MAPS] + LARGE}, fh, indent=2)
         fh.write('\n')
 
 

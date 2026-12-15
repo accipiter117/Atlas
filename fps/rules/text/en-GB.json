@@ -5,6 +5,7 @@
   "map.refinery": "Refinery at dusk",
   "map.outpost": "Ruined outpost",
   "map.ridge": "Broken ridge",
+  "map.halvard": "Halvard Valley (large, grey box)",
   "menu.conditions": "Weather and time",
   "cond.random": "Random",
   "cond.day": "Day",
@@ -329,5 +330,8 @@
   "advice.breakthrough.defend": "Hold the sector. Every attacker you drop costs them a life.",
   "feed.sectorFall": "Sector {n} has fallen. The front moves to {ids}.",
   "feed.sectorLast": "The last sector has fallen.",
+  "feed.drowned": "{a} drowned.",
+  "feed.leftArea": "{a} left the battle area.",
+  "hud.oob": "Return to the battle area: {n}",
   "hud.sector": "Sector {n} of {of}"
 }

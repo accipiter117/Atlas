@@ -17,7 +17,8 @@ function run(seconds, watch = null) {
   // The player is left to stand at the Legion's base, so the tiers have someone to measure from.
   const bots = createBots(state, rules, map, 'veteran');
   for (let i = 0; i < seconds * 60; i++) {
-    const before = bots.fields.size;
+    // Long routes only: the short searches near a goal on big maps (bots.json largeRoutes) are cheap.
+    const before = [...bots.fields.keys()].filter((k) => !k.startsWith('n')).length;
     step(state, rules, map, botCommands(bots, state, new Map()));
     watch?.(state, bots, before, i);
   }
@@ -34,7 +35,7 @@ test('the big test battlefield is the size the plan aims for and full of points'
 test('32 a side: new routes a few per tick, the route cache capped, far bots think less, nothing breaks', () => {
   let mostNew = 0, slowThinkers = 0;
   const { state, bots } = run(20, (st, b, before, i) => {
-    mostNew = Math.max(mostNew, b.fields.size - before);
+    mostNew = Math.max(mostNew, [...b.fields.keys()].filter((k) => !k.startsWith('n')).length - before);
     if (i === 60 * 15) {
       const me = st.soldiers.find((s) => s.id === st.playerId);
       for (const s of st.soldiers) {
@@ -43,8 +44,11 @@ test('32 a side: new routes a few per tick, the route cache capped, far bots thi
       }
     }
   });
-  assert.ok(mostNew <= brain.newFieldsPerTick, `at most ${brain.newFieldsPerTick} new route fields a tick (saw ${mostNew})`);
-  assert.ok(bots.fields.size <= brain.maxFields);
+  // This battlefield is big enough for the large-map route rules.
+  const lr = brain.largeRoutes;
+  assert.ok(bots.large, 'large-map routes in use');
+  assert.ok(mostNew <= lr.newFieldsPerTick, `at most ${lr.newFieldsPerTick} new long route fields a tick (saw ${mostNew})`);
+  assert.ok(bots.fields.size <= lr.maxFields);
   assert.ok(slowThinkers > 0, 'bots far from the player and out of a fight think less often');
   for (const s of state.soldiers) for (const k of ['x', 'y', 'z', 'hp']) assert.ok(Number.isFinite(s[k]), `${s.name} ${k}`);
   assert.ok(state.teams[0].kills + state.teams[1].kills > 0 || state.points.some((p) => p.owner >= 0), 'they got on with the battle');

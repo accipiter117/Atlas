@@ -116,6 +116,10 @@ function showMap(id, condId = settings.conditions) {
   const gfx = rules.game.graphics[settings.quality] ?? rules.game.graphics.high;
   const look = { ...rules.game.look, clutter: { ...rules.game.look.clutter, scale: gfx.clutter ?? 1 } };
   world = buildWorld(scene, buildMap(rules.maps[id], rules.terrain), colours, theme, look);
+  // A big map needs the camera to see further (its sky and mountains sit further out).
+  const m = rules.maps[id], half = Math.hypot((m.grid[0].length * m.tile) / 2, (m.grid.length * m.tile) / 2);
+  camera.far = Math.max(1500, 900 + half * 2.2);
+  camera.updateProjectionMatrix();
   viewModel.setLight(theme);
   weather.scale = rules.game.graphics[settings.quality]?.particles ?? 1;
   weather.set(rules.conditions.conditions[cond], world.lights, sound, reduceMotion);
@@ -220,7 +224,10 @@ function drawMenu() {
   choices($('pick-map'), rules.mapOrder.filter((m) => !rules.maps[m].practice).map((m) => ({ value: m, label: t(rules.maps[m].nameKey) })), settings.map, (v) => { settings.map = v; saveSettings(); showMap(v); drawMenu(); });
   if (!['random', ...rules.conditions.order].includes(settings.conditions)) settings.conditions = 'day';
   choices($('pick-cond'), ['random', ...rules.conditions.order].map((c) => ({ value: c, label: t(c === 'random' ? 'cond.random' : rules.conditions.conditions[c].nameKey) })), settings.conditions, (v) => { settings.conditions = v; saveSettings(); showMap(settings.map); drawMenu(); });
-  choices($('pick-mode'), rules.modes.order.map((m) => ({ value: m, label: t(rules.modes.modes[m].nameKey) })), settings.mode, (v) => { settings.mode = v; saveSettings(); drawMenu(); });
+  // A map built for some modes only (Halvard Valley: Conquest and Breakthrough) offers just those.
+  const modes = modesFor(settings.map);
+  if (!modes.includes(settings.mode)) settings.mode = modes[0];
+  choices($('pick-mode'), modes.map((m) => ({ value: m, label: t(rules.modes.modes[m].nameKey) })), settings.mode, (v) => { settings.mode = v; saveSettings(); drawMenu(); });
   $('mode-blurb').textContent = t(rules.modes.modes[settings.mode].blurbKey);
   // Only the sizes the chosen map is built for (its maxTeamSize, 15 when not given).
   const sizes = teamSizesFor(settings.map);
@@ -675,6 +682,8 @@ function handleEvents(state, me) {
       if (by) hud.addFeed(t('feed.medicComing', { a: hud.name(by, me) }));
       sound.tone?.('sine', 660, 990, 0, 0.18, 0.2);
     }
+    if ((e.type === 'drown' || e.type === 'oobDeath') && s) hud.addFeed(t(e.type === 'drown' ? 'feed.drowned' : 'feed.leftArea', { a: hud.name(s, me) }));
+    if (e.type === 'oob' && e.id === me.id) sound.tone?.('square', 520, 380, 0, 0.25, 0.2);
     if (e.type === 'smoke') fx.smoke(e.x, e.z, e.r);
     if (e.type === 'place' || e.type === 'rally') sound.click();
     if (e.type === 'build' || e.type === 'break') coverChanged = true;
@@ -836,6 +845,12 @@ input.onKey = (code, down) => {
   }
 };
 
+/** Modes offered on a map: those it lists (any when it lists none), and the firing range always. */
+function modesFor(mapId) {
+  const only = rules.maps[mapId]?.modes;
+  return rules.modes.order.filter((m) => !only || only.includes(m) || rules.modes.modes[m].practice);
+}
+
 /** Team sizes offered on a map: up to its maxTeamSize (15 when not given). */
 function teamSizesFor(mapId) {
   const most = rules.maps[mapId]?.maxTeamSize ?? 15;
@@ -936,10 +951,14 @@ function draw(dtMs, now) {
     weather.update(dtMs, camera);
     // Menu backdrop: a slow pan over the colony.
     const a = now / 30000;
-    camera.position.set(48 + Math.cos(a) * 58, 20, 40 + Math.sin(a) * 50);
-    camera.lookAt(48, 2, 40);
+    // Round the middle of the map shown (wider and higher over a big one).
+    const m = rules.maps[worldMapId?.split(':')[0]] ?? rules.maps[settings.map];
+    const mx = (m.grid[0].length * m.tile) / 2, mz = (m.grid.length * m.tile) / 2, big = Math.max(1, mx / 48);
+    camera.position.set(mx + Math.cos(a) * 58 * big, 20 * Math.sqrt(big) * (big > 1 ? 2 : 1), mz + Math.sin(a) * 50 * big);
+    camera.lookAt(mx, 2, mz);
     camera.fov = 60; camera.updateProjectionMatrix();
     world.animate(now);
+    world.follow?.(mx, mz);
     fx.update(dtMs);
     renderer.render(scene, camera);
     return;
@@ -997,6 +1016,7 @@ function draw(dtMs, now) {
     pv.flag.position.y = 1.0 + 2.7 * Math.abs(p.progress);
   }
   world.animate(now);
+  world.follow?.(camera.position.x, camera.position.z);
   weather.update(dtMs, camera);
   // Your torch: follows your view; it only matters (and only shows) in the dark.
   const cond = rules.conditions.conditions[state.conditionId];
@@ -1030,7 +1050,19 @@ function draw(dtMs, now) {
   else if (cls.revive) showRevive(state, me);
   hud.reviveMarks(cls.revive && me.alive && !me.downed ? reviveMarks(state, me) : []);
   drawSquad(state, me);
+  showBounds(me);
   hud.update(state, me, dtMs);
+}
+
+/** Outside the battle area: a countdown to get back. */
+let lastOob = '';
+function showBounds(me) {
+  const out = me.alive && !me.downed && me.oobMs > 0;
+  const text = out ? t('hud.oob', { n: Math.max(0, Math.ceil((rules.game.outOfBounds.graceMs - me.oobMs) / 1000)) }) : '';
+  if (text === lastOob) return;
+  lastOob = text;
+  $('oob').hidden = !out;
+  $('oob').textContent = text;
 }
 
 /** Downed: how far the nearest medic is, and whether one is on the way to you. */

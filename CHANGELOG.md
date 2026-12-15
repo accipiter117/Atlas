@@ -6,6 +6,7 @@ On the `fps-large-battles` branch, for a later merge (plan: docs/fps/PLAN-LARGE-
 - **Squads** of four in each team: spawn beside a safe squad mate, the leader's orders (V as leader: attack or defend the point you look towards) followed by the squad's bots, your squad's dots in green, a squad panel under the minimap.
 - **Breakthrough:** sectors fall in order, the attackers on a limited number of lives that refills as they break through, the front and spawns moving with it.
 - **Scale groundwork:** bots far from you think less often, routes are handed out a few per tick and cached within a limit, high ground is found without whole-map searches; 24 and 32 a side appear only on maps built for them.
+- **Halvard Valley (grey box):** the first large map, 800 x 500 m of valley inside a fence, for Conquest (7 points, east against west) and Breakthrough (the Legion pushes west to east through 4 sectors), up to 32 a side. Plain blocks for buildings; the shape of the battle is what to judge. A river you cross only by the bridges, the dam or the ford (fall in and you drown), and a battle area with a 10 second countdown when you stray outside it. Bots stay quick on it: broken cover updates their routes in place, and long routes are shared.
 
 ## Frontier Strike: a worn, lived-in world (Dec 2026)
 

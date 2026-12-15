@@ -2,9 +2,9 @@
 // answers with the same command a player's keys produce. Their dice are their
 // own (seeded from the match seed), so the rules never depend on the AI.
 
-import { view, spawnOptions, weaponOf, eyeOf, heightOf, roundJob } from '../sim/match.js';
-import { buildNav, nodeAt, goalNode, fieldTo, fieldFrom, JUMP, LADDER } from './nav.js';
-import { lineClear, columnTop, floorUnder, blocked, wallBetween, wallCover } from '../sim/map.js';
+import { view, spawnOptions, weaponOf, eyeOf, heightOf, roundJob, allowedArea } from '../sim/match.js';
+import { buildNav, patchNav, packed, nodeAt, goalNode, fieldTo, fieldFrom, JUMP, LADDER } from './nav.js';
+import { lineClear, columnTop, floorUnder, blocked, wallBetween, wallCover, inRect } from '../sim/map.js';
 import { makeRng, next, range } from '../sim/rng.js';
 
 const DEG = Math.PI / 180;
@@ -24,6 +24,10 @@ export function createBots(state, rules, map, difficulty) {
   }
   const dark = !!rules.conditions?.conditions[state.conditionId]?.dark;
   const bots = { brains, diff, brain: rules.bots.brain, fields: new Map(), rules, map, dark };
+  // Big maps: long routes are planned to a coarse cell near the goal, the last stretch to the goal
+  // itself with a short search (bots.json largeRoutes), so a few shared routes serve everyone.
+  const lr = rules.bots.brain.largeRoutes;
+  bots.large = lr && map.w * map.h >= lr.minTiles ? lr : null;
   // Build the route graph now, while the match loads, not on the first tick of play.
   if (brains.size) navFor(bots);
   return bots;
@@ -45,7 +49,7 @@ function thinkEvery(state, brain, s, b) {
 /** Commands for every bot this tick. */
 export function botCommands(bots, state, cmds) {
   bots.now = state.timeMs;
-  bots.newFields = bots.brain.newFieldsPerTick ?? Infinity;
+  bots.newFields = (bots.large?.newFieldsPerTick ?? bots.brain.newFieldsPerTick) ?? Infinity;
   for (const s of state.soldiers) {
     const b = bots.brains.get(s.id);
     // Range targets just stand there.
@@ -105,6 +109,8 @@ function think(bots, state, s, b) {
       if (s.classId === 'gunner' && best.dist > 10) b.stance = next(b.rng) < 0.5 ? 'prone' : 'crouch';
     }
     if (!best) { b.enemy = -1; b.stance = 'stand'; }
+    // Out of the battle area for a while: break off the fight and head back in.
+    if (s.oobMs > (brain.oobReturnMs ?? 2000)) { b.enemy = -1; b.stance = 'stand'; }
     chooseGoal(bots, state, s, b, v);
 
     // Gadgets, by what each is for.
@@ -351,6 +357,8 @@ function chooseGoal(bots, state, s, b, v) {
   if (v.round && v.vip) { vipGoal(bots, s, b, v.round, v.vip); return; }
   if (v.round) { roundGoal(bots, s, b, v.round); return; }
   const here = b.goal && Math.hypot(b.goal.x - s.x, b.goal.z - s.z);
+  // A flank that now leads out of the battle area (the front moved) is dropped.
+  if (s.oobMs > 0) b.via = null;
   if (mode.points && state.points.length) {
     const open = state.points.filter((p) => !p.locked);
     const point = b.goalPoint && open.find((p) => p.id === b.goalPoint);
@@ -382,7 +390,8 @@ function chooseGoal(bots, state, s, b, v) {
           const ax = chosen.x - s.x, az = chosen.z - s.z, al = Math.hypot(ax, az) || 1;
           const side = next(b.rng) < 0.5 ? -1 : 1, off = brain.flankOffset;
           const vx = chosen.x - ax / al * off * 0.6 + (-az / al) * off * side, vz = chosen.z - az / al * off * 0.6 + (ax / al) * off * side;
-          if (vx > 2 && vz > 2 && vx < map.width - 2 && vz < map.depth - 2) b.via = { x: vx, y: columnTop(map, vx, vz), z: vz };
+          const area = allowedArea(state, map, s.team);
+          if (vx > 2 && vz > 2 && vx < map.width - 2 && vz < map.depth - 2 && (!area || inRect(area, vx, vz))) b.via = { x: vx, y: columnTop(map, vx, vz), z: vz };
         }
       }
       b.goalPoint = chosen.id;
@@ -474,17 +483,23 @@ function steer(bots, state, s, b, goal = b.goal) {
   const nav = navFor(bots);
   if (dist < 1.2 && Math.abs((goal.y ?? s.y) - s.y) < 1.5) return null;
   const gy = goal.y ?? 0;
-  const key = `${Math.floor(goal.x / map.tile)},${Math.floor(goal.z / map.tile)},${Math.round(gy)}`;
+  const lr = bots.large;
+  let gx = goal.x, gz = goal.z, bound = Infinity, kind = '';
+  if (lr && dist > lr.within) { gx = (Math.floor(gx / lr.cell) + 0.5) * lr.cell; gz = (Math.floor(gz / lr.cell) + 0.5) * lr.cell; kind = 'c'; }
+  else if (lr) { bound = lr.bound; kind = 'n'; }
+  const key = `${kind}${Math.floor(gx / map.tile)},${Math.floor(gz / map.tile)},${Math.round(gy)}`;
   let field = bots.fields.get(key);
   if (field) { bots.fields.delete(key); bots.fields.set(key, field); } else {
-    // Only so many new routes are worked out each tick (spikes at the start of a big match);
-    // until its turn comes a bot heads straight for its goal.
-    if (bots.newFields <= 0) return { x: dx / dist, z: dz / dist, far: dist > 25 };
-    bots.newFields--;
-    field = fieldTo(nav, goalNode(nav, goal.x, gy, goal.z));
+    // Only so many new long routes are worked out each tick (spikes at the start of a big match);
+    // until its turn comes a bot heads straight for its goal. Short searches near the goal are cheap.
+    if (bound === Infinity) {
+      if (bots.newFields <= 0) return { x: dx / dist, z: dz / dist, far: dist > 25 };
+      bots.newFields--;
+    }
+    field = fieldTo(nav, goalNode(nav, gx, gy, gz), bound, lr ? Float32Array : Float64Array);
     bots.fields.set(key, field);
     // Keep only the most recently used route fields.
-    if (bots.fields.size > (bots.brain.maxFields ?? Infinity)) bots.fields.delete(bots.fields.keys().next().value);
+    if (bots.fields.size > ((lr ? lr.maxFields : bots.brain.maxFields) ?? Infinity)) bots.fields.delete(bots.fields.keys().next().value);
   }
   const here = nodeAt(nav, s.x, s.y, s.z);
   const direct = { x: dx / dist, z: dz / dist, far: dist > 25 };
@@ -517,16 +532,20 @@ function perchesFor(bots, p) {
   const { map } = bots;
   const brain = bots.brain;
   bots.perches ??= new Map();
-  const key = `${p.id}:${nav.version}`;
+  const key = `${p.id}:${nav.built}`;
   if (bots.perches.has(key)) return bots.perches.get(key);
   const t = map.tile, out = [];
   const from = goalNode(nav, p.x, p.y ?? 0, p.z);
   // One search outwards from the point (bounded) says which perches can be reached from it.
   const reach = fieldFrom(nav, from, brain.perchRange * (brain.perchRouteMul ?? 4));
-  for (let n = 0; n < nav.y.length; n++) {
+  // Only the tiles within perchRange of the point (on a big map, a small corner of it).
+  const c0 = Math.max(0, Math.floor((p.x - brain.perchRange) / t)), c1 = Math.min(map.w - 1, Math.floor((p.x + brain.perchRange) / t));
+  const r0 = Math.max(0, Math.floor((p.z - brain.perchRange) / t)), r1 = Math.min(map.h - 1, Math.floor((p.z + brain.perchRange) / t));
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) for (let L = 0; L < 3; L++) {
+    const n = (r * map.w + c) * 3 + L;
     const y = nav.y[n];
     if (Number.isNaN(y) || y < (p.y ?? 0) + brain.perchAbove || nav.crouch[n]) continue;
-    const k = Math.floor(n / 3), x = (k % map.w + 0.5) * t, z = (Math.floor(k / map.w) + 0.5) * t;
+    const x = (c + 0.5) * t, z = (r + 0.5) * t;
     if (Math.hypot(x - p.x, z - p.z) > brain.perchRange) continue;
     if (!lineClear(map, x, y + 1.3, z, p.x, (p.y ?? 0) + 1, p.z)) continue;
     if (reach[n] >= 1e9) continue;
@@ -540,8 +559,13 @@ function perchesFor(bots, p) {
 function navFor(bots) {
   const { map } = bots;
   if (!bots.nav || bots.nav.version !== map.version) {
-    bots.nav = buildNav(map);
-    bots.fields.clear();
+    // A few tiles changed: patch the links there and keep the routes worked out so far (a
+    // broken crate only opens ways). Otherwise rebuild everything and forget the routes.
+    if (!bots.nav || !patchNav(bots.nav)) {
+      bots.nav = buildNav(map);
+      bots.fields.clear();
+    }
+    packed(bots.nav);
   }
   return bots.nav;
 }

@@ -1,0 +1,430 @@
+#!/usr/bin/env python3
+"""Builds Halvard Valley, the first large Frontier Strike map, as a grey box.
+
+Reads the agreed plan in docs/fps/halvard/layout.json (metres from the north-west
+corner of the playable area, x east, z south) and writes fps/rules/maps/halvard.json.
+
+Grey box means the shape of the battle, not the dressing: the ground (ridges,
+plateaus, the quarry pit, the river and reservoir, the dam), roads, plain blocks
+for buildings, bridges, cover round the points, and both modes' points, bases and
+battle areas. Art and detail come in a later stage once the shape plays well.
+
+The world is the playable 800 x 500 m plus a 100 m band all round (1000 x 700 m),
+on 4 m tiles so route planning stays quick. The band is out of bounds in Conquest;
+Breakthrough opens the western and eastern bands for the two bases.
+
+Unlike the small maps, Halvard is not a mirror image: fairness comes from matching
+distances and the kind of ground each side has near it (docs/fps/PLAN-LARGE-BATTLES.md).
+
+Run:  python3 tools/fps-make-halvard.py
+"""
+import json
+import math
+import os
+import random
+
+import numpy as np
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+LAYOUT = os.path.join(ROOT, 'docs', 'fps', 'halvard', 'layout.json')
+OUT = os.path.join(ROOT, 'fps', 'rules', 'maps', 'halvard.json')
+
+TILE = 4
+WATER_LEVEL = -1.0
+# Deep water blocks walking unless your feet are this far above its bed (so bridges work).
+LEGEND = {
+    ".": {"h": 0, "kind": "ground"},
+    ",": {"h": 0, "kind": "road"},
+    "~": {"h": 0, "kind": "water"},
+    "_": {"h": 0, "kind": "ford"},
+    "f": {"h": 0, "kind": "floor"},
+    "#": {"h": 3.2, "kind": "prefab"},
+    "H": {"h": 3.4, "kind": "hab"},
+    "F": {"h": 6.5, "kind": "hall"},
+    "T": {"h": 7, "kind": "silo"},
+    "O": {"h": 3.6, "kind": "dome"},
+    "C": {"h": 2.6, "kind": "container"},
+    "R": {"h": 2.4, "kind": "ruin"},
+    "B": {"h": 2.2, "kind": "bunker"},
+    "U": {"h": 14, "kind": "mast"},
+    "=": {"h": 1.0, "kind": "barrier"},
+    "b": {"h": 1.0, "kind": "sandbag"},
+    "c": {"h": 1.0, "kind": "crate"},
+    "x": {"h": 0.6, "kind": "tanktrap"},
+    "r": {"h": 0.8, "kind": "rubble"},
+}
+
+THEME = {
+    "sky": "#b9c4c8", "skyTop": "#5f7f9e", "fog": [160, 720], "ground": "#7d7a5c", "groundSpeck": "#3c3a2a",
+    "road": "rgba(48,46,42,0.6)", "rock": "#6c6a5c", "rockDark": "#45443a", "peak": "#d9dcd8",
+    "sun": {"colour": "#fff2dc", "intensity": 0.85, "dir": [-50, 70, -30]},
+    "hemi": {"sky": "#e3ecf0", "ground": "#4d4a38", "intensity": 0.8}, "lamps": False, "haze": "#c3ccd0",
+    "tufts": 0.5, "tuft": "#6b7448", "water": "#3f6f86", "fence": "#d9e2e6"
+}
+
+
+def smooth(t):
+    t = np.clip(t, 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def seg_dist(px, pz, path):
+    """Distance from each point to a polyline, and the distance along it at the nearest spot."""
+    best = np.full(px.shape, 1e9)
+    along = np.zeros(px.shape)
+    run = 0.0
+    for (ax, az), (bx, bz) in zip(path, path[1:]):
+        dx, dz = bx - ax, bz - az
+        L2 = dx * dx + dz * dz
+        t = np.clip(((px - ax) * dx + (pz - az) * dz) / L2, 0, 1)
+        d = np.hypot(px - (ax + t * dx), pz - (az + t * dz))
+        closer = d < best
+        best = np.where(closer, d, best)
+        along = np.where(closer, run + t * math.sqrt(L2), along)
+        run += math.sqrt(L2)
+    return best, along
+
+
+def inside_poly(px, pz, poly):
+    inside = np.zeros(px.shape, dtype=bool)
+    n = len(poly)
+    for i in range(n):
+        ax, az = poly[i]
+        bx, bz = poly[(i + 1) % n]
+        cond = ((az > pz) != (bz > pz))
+        xcross = ax + (pz - az) * (bx - ax) / ((bz - az) if bz != az else 1e-9)
+        inside ^= cond & (px < xcross)
+    return inside
+
+
+def poly_dist(px, pz, poly):
+    return seg_dist(px, pz, poly + [poly[0]])[0]
+
+
+def main():
+    L = json.load(open(LAYOUT))
+    band = L["band"]
+    PW, PD = L["playable"]["width"], L["playable"]["depth"]
+    WW, WD = PW + 2 * band, PD + 2 * band
+    w, h = WW // TILE, WD // TILE
+    T = L["terrain"]
+    river = T["river"]
+
+    def ground_at(lx, lz):
+        """Height at layout coordinates (arrays)."""
+        hgt = np.zeros(lx.shape)
+        for b in T["bumps"]:
+            d = np.hypot(lx - b["at"][0], lz - b["at"][1])
+            hgt += b["height"] * 0.5 * (1 + np.cos(np.pi * np.clip(d / b["radius"], 0, 1)))
+        ridge = np.zeros(lx.shape)
+        for rd in T["ridges"]:
+            d, _ = seg_dist(lx, lz, rd["path"])
+            half = rd["width"] / 2
+            ridge = np.maximum(ridge, rd["height"] * 0.5 * (1 + np.cos(np.pi * np.clip(d / half, 0, 1))))
+        hgt += ridge
+        # The far south rises out of the valley, so the edge reads as land going on, not a cliff.
+        hgt += 9 * smooth((lz - PD - 15) / 80)
+        for p in T["pits"]:
+            d = np.hypot(lx - p["at"][0], lz - p["at"][1])
+            # A flat floor and steep (still climbable) sides 16 m wide.
+            hgt -= p["depth"] * smooth((p["radius"] - d) / 16)
+        # Rock outcrops: steep sided, flat topped, too steep to walk up. Cover between the points.
+        for ox, oz, orad in L["outcrops"]:
+            d = np.hypot(lx - ox, lz - oz)
+            hgt += orad * 0.55 * np.clip((orad - d) / 3.0, 0, 1)
+        # The reservoir: a basin four metres down with gentle shores.
+        res = T["reservoir"]["polygon"]
+        ins = inside_poly(lx, lz, res)
+        dres = poly_dist(lx, lz, res)
+        hgt = np.where(ins, np.minimum(hgt, -4 * smooth(dres / 6)), np.where(dres < 10, hgt * smooth(dres / 10) - 0.3 * (1 - smooth(dres / 10)), hgt))
+        # The river: a channel three metres down with gentle banks; shallow at the ford.
+        d, along = seg_dist(lx, lz, river["path"])
+        ford = river["ford"]
+        fd = np.hypot(lx - ford["at"][0], lz - ford["at"][1])
+        depth = np.where(fd < ford["length"] / 2, ford["depth"], river["depth"])
+        half = river["width"] / 2
+        bank = river["bank"]
+        chan = -depth
+        k = smooth((d - half) / bank)
+        hgt = np.where(d < half, chan, np.where(d < half + bank, chan * (1 - k) + hgt * k, hgt))
+        # The dam: a causeway carrying the north road, level at one metre, over everything else.
+        dx0, dz0, dw, dd = next(p["rect"] for p in L["places"] if p["id"] == "dam")
+        on_dam = (lx >= dx0) & (lx <= dx0 + dw) & (lz >= dz0) & (lz <= dz0 + dd)
+        hgt = np.where(on_dam, 1.0, hgt)
+        return hgt
+
+    # Corner heights.
+    jj, ii = np.mgrid[0:h + 1, 0:w + 1]
+    cx_l = ii * TILE - band
+    cz_l = jj * TILE - band
+    ground = ground_at(cx_l.astype(float), cz_l.astype(float))
+
+    # Tile centres in layout coordinates.
+    rr, cc = np.mgrid[0:h, 0:w]
+    tx = (cc + 0.5) * TILE - band
+    tz = (rr + 0.5) * TILE - band
+    grid = np.full((h, w), '.', dtype='<U1')
+
+    # Roads (drawn on the floor; vehicles later).
+    for road in L["roads"]:
+        if road["kind"] == "trail":
+            continue
+        d, _ = seg_dist(tx, tz, road["path"])
+        grid[d <= road["width"] / 2 + 0.5] = ','
+
+    # Water: the river channel (not the ford, not under the dam) and the reservoir.
+    rd, _ = seg_dist(tx, tz, river["path"])
+    ford = river["ford"]
+    fdist = np.hypot(tx - ford["at"][0], tz - ford["at"][1])
+    dx0, dz0, dw, dd = next(p["rect"] for p in L["places"] if p["id"] == "dam")
+    on_dam = (tx >= dx0 - 2) & (tx <= dx0 + dw + 2) & (tz >= dz0 - 2) & (tz <= dz0 + dd + 2)
+    chan = rd < river["width"] / 2 - 1.5
+    grid[chan & (fdist < ford["length"] / 2) & ~on_dam] = '_'
+    grid[chan & (fdist >= ford["length"] / 2) & ~on_dam] = '~'
+    res_in = inside_poly(tx, tz, T["reservoir"]["polygon"]) & (poly_dist(tx, tz, T["reservoir"]["polygon"]) > 3)
+    grid[res_in & ~on_dam] = '~'
+    water = (grid == '~')
+
+    rng = random.Random(20261215)
+    blocks = {}  # (c, r) -> char
+
+    def tile_of(lx, lz):
+        return int((lx + band) // TILE), int((lz + band) // TILE)
+
+    def free(c, r):
+        return 0 <= c < w and 0 <= r < h and grid[r, c] in '.,' and (c, r) not in blocks
+
+    def put(lx, lz, wt, dt, ch, force=False):
+        """A block of wt x dt tiles with its north-west tile at layout (lx, lz)."""
+        c0, r0 = tile_of(lx, lz)
+        cells = [(c, r) for r in range(r0, r0 + dt) for c in range(c0, c0 + wt)]
+        if not force and not all(free(c, r) for c, r in cells):
+            return False
+        for c, r in cells:
+            blocks[(c, r)] = ch
+        return True
+
+    points_all = {}
+    for p in L["modes"]["conquest"]["points"]:
+        points_all[p["id"]] = (p["at"][0], p["at"][1], p["r"])
+    for s in L["modes"]["breakthrough"]["sectors"]:
+        for p in s["points"]:
+            points_all[p["id"]] = (p["at"][0], p["at"][1], p["r"])
+
+    def near_point(lx, lz, pad=0.0):
+        """Inside a point's ring (kept clear for capturing, with cover only at the edge)."""
+        return any(math.hypot(lx - x, lz - z) < r * 0.45 + pad for x, z, r in points_all.values())
+
+    def put_clear(lx, lz, wt, dt, ch):
+        if near_point(lx + wt * TILE / 2, lz + dt * TILE / 2, wt * TILE / 2):
+            return False
+        return put(lx, lz, wt, dt, ch)
+
+    hq_rects = {p["team"]: p["rect"] for p in L["places"] if p["kind"] == "hq"}
+
+    # Bases: a ring of prefabs and containers round an open yard, gaps on the sides that face the valley.
+    for team, (x0, z0, rw, rd_) in hq_rects.items():
+        for i in range(0, int(rw), 12):
+            for zz in (z0, z0 + rd_ - 8):
+                if abs((x0 + i) - (x0 + rw / 2)) < 18:
+                    continue
+                put(x0 + i, zz, 2, 2, 'C' if (i // 12) % 2 else '#')
+        for j in range(0, int(rd_), 12):
+            xx = x0 if team == 0 else x0 + rw - 8
+            if abs((z0 + j) - (z0 + rd_ / 2)) < 18:
+                continue
+            put(xx, z0 + j, 2, 2, 'H')
+        # A command hall in the back corner and some crates.
+        put(x0 + (6 if team == 0 else rw - 30), z0 + 16, 6, 4, 'F')
+
+    # Quarry: sheds on the rim, containers and spoil heaps (rubble) on the way down.
+    qx, qz, qw, qd = next(p["rect"] for p in L["places"] if p["id"] == "quarry")
+    for lx, lz, wt, dt, ch in [(118, 84, 4, 3, 'H'), (210, 86, 3, 2, 'F'), (232, 160, 2, 4, 'C'), (126, 168, 4, 2, '#'), (200, 176, 2, 2, 'C'), (140, 150, 2, 2, 'C')]:
+        put_clear(lx, lz, wt, dt, ch)
+    for _ in range(40):
+        a = rng.random() * math.tau
+        d = 44 + rng.random() * 30
+        put_clear(160 + math.cos(a) * d, 120 + math.sin(a) * d, 1, 1, rng.choice('rrcb'))
+
+    # Uplink station: the mast, two halls, a bunker line along the ridge.
+    for lx, lz, wt, dt, ch in [(644, 108, 2, 2, 'U'), (580, 100, 5, 3, 'F'), (660, 160, 4, 3, 'H'), (590, 165, 3, 2, '#'), (566, 130, 2, 2, 'C'), (672, 124, 2, 2, 'C')]:
+        put_clear(lx, lz, wt, dt, ch)
+    for i in range(6):
+        put_clear(575 + i * 18, 186, 2, 1, 'B')
+
+    # Hydroponic farms: rows of domes with lanes between, so the point is a maze of short sightlines.
+    fx, fz, fw, fd_ = next(p["rect"] for p in L["places"] if p["id"] == "farms")
+    for i in range(5):
+        for j in range(3):
+            put_clear(fx + 6 + i * 26, fz + 6 + j * 28, 3, 3, 'O')
+
+    # Refinery: silos, halls and pipe runs.
+    for i in range(4):
+        put_clear(545 + i * 30, 330, 2, 2, 'T')
+    for lx, lz, wt, dt, ch in [(560, 390, 6, 4, 'F'), (630, 385, 5, 4, 'F'), (650, 340, 3, 3, 'H'), (540, 365, 2, 4, 'C')]:
+        put_clear(lx, lz, wt, dt, ch)
+
+    # Colony town on both banks: blocks of habs and prefabs on a street grid; the main road and the
+    # market square stay open. The water tower (a silo) stands just off point X1.
+    tx0, tz0, tw, td = next(p["rect"] for p in L["places"] if p["id"] == "town")
+    for bx in range(int(tx0), int(tx0 + tw), 20):
+        for bz in range(int(tz0), int(tz0 + td), 20):
+            if abs(bz + 6 - 255) < 16:
+                continue  # the main road
+            ch = rng.choice('HH#F')
+            wt, dt = (3, 2) if ch != 'F' else (3, 3)
+            put_clear(bx + 2, bz + 2, wt, dt, ch)
+    put(470, 206, 2, 2, 'T')
+
+    # Rail yard (west bank): rows of containers. Ford depot (east bank): a long shed and stacks.
+    for i in range(5):
+        for j in range(2):
+            put_clear(312 + i * 14, 400 + j * 26, 2, 1, 'C')
+    for lx, lz, wt, dt, ch in [(476, 400, 2, 5, 'F'), (440, 430, 3, 1, 'C'), (484, 432, 2, 1, 'C')]:
+        put_clear(lx, lz, wt, dt, ch)
+
+    # Crashed ships: a long line of wreckage.
+    for wid in ("wreck-west", "wreck-east"):
+        x0, z0, rw, rd_ = next(p["rect"] for p in L["places"] if p["id"] == wid)
+        for i in range(0, int(rw), 4):
+            put(x0 + i, z0 + 6 + (2 if i % 8 else 0), 1, 2, 'R')
+
+    # Cover round every point: sandbags, barriers and crates at the ring's edge.
+    for pid, (px, pz, pr) in points_all.items():
+        for k in range(9):
+            a = k / 9 * math.tau + rng.random() * 0.4
+            d = pr * (0.55 + rng.random() * 0.35)
+            ch = rng.choice('bb=c')
+            if rng.random() < 0.5:
+                put(px + math.cos(a) * d, pz + math.sin(a) * d, 2, 1, ch)
+            else:
+                put(px + math.cos(a) * d, pz + math.sin(a) * d, 1, 2, ch)
+
+    # Scattered cover along the flanks and the open southern plain (tank traps, rubble, sandbags).
+    for _ in range(260):
+        lx = rng.uniform(20, PW - 20)
+        lz = rng.uniform(30, PD - 10)
+        if near_point(lx, lz, 6):
+            continue
+        if any(x0 - 6 <= lx <= x0 + rw + 6 and z0 - 6 <= lz <= z0 + rd_ + 6 for x0, z0, rw, rd_ in hq_rects.values()):
+            continue
+        put(lx, lz, 1, 1, rng.choice('xxrbc'))
+
+    for (c, r), ch in blocks.items():
+        grid[r, c] = ch
+
+    # Level the ground under every block so it sits flat.
+    for (c, r) in blocks:
+        avg = (ground[r, c] + ground[r, c + 1] + ground[r + 1, c] + ground[r + 1, c + 1]) / 4
+        ground[r, c] = ground[r, c + 1] = ground[r + 1, c] = ground[r + 1, c + 1] = avg
+
+    # Bridges: decks from bank top to bank top where the main road and the rail line cross the river.
+    decks, walls = [], []
+
+    def bridge(path_z, width, y):
+        rows = sorted({tile_of(0, z)[1] for z in np.arange(path_z - width / 2 + 0.5, path_z + width / 2, 1.0)})
+        cols = []
+        for c in range(w):
+            lx = (c + 0.5) * TILE - band
+            if abs(lx - 400) > 60:
+                continue
+            low = any(min(ground[r, c], ground[r, c + 1], ground[r + 1, c], ground[r + 1, c + 1]) < y - 0.35 for r in rows)
+            if low:
+                cols.append(c)
+        cols = list(range(min(cols), max(cols) + 1))
+        for c in cols:
+            for r in rows:
+                decks.append({"c": c, "r": r, "y": y})
+            walls.append({"c": c, "r": rows[0], "side": "n", "type": "rail", "y": y})
+            walls.append({"c": c, "r": rows[-1] + 1, "side": "n", "type": "rail", "y": y})
+        return cols, rows
+
+    main_cols, main_rows = bridge(255, 12, 0.3)
+    rail_cols, rail_rows = bridge(445, 8, 2.5)
+    # Roads run onto the bridge decks.
+    for c in main_cols:
+        for r in main_rows:
+            if grid[r, c] == '.':
+                grid[r, c] = ','
+
+    # Railings along both edges of the dam's causeway, over the water.
+    for c in range(w):
+        lx = (c + 0.5) * TILE - band
+        if dx0 + 4 <= lx <= dx0 + dw - 4:
+            r_n = tile_of(lx, dz0)[1]
+            r_s = tile_of(lx, dz0 + dd)[1]
+            walls.append({"c": c, "r": r_n, "side": "n", "type": "rail"})
+            walls.append({"c": c, "r": r_s + 1, "side": "n", "type": "rail"})
+
+    ground = np.round(ground * 20) / 20
+
+    def world(lx, lz):
+        return [round(lx + band, 2), round(lz + band, 2)]
+
+    def spawn_grid(at, nx=6, nz=4, gap=8):
+        out = []
+        for i in range(nx):
+            for j in range(nz):
+                out.append(world(at[0] + (i - (nx - 1) / 2) * gap, at[1] + (j - (nz - 1) / 2) * gap))
+        return out
+
+    def pt(pid, lx, lz, r):
+        return {"id": pid, "x": round(lx + band, 2), "z": round(lz + band, 2), "r": r}
+
+    con = L["modes"]["conquest"]
+    bt = L["modes"]["breakthrough"]
+    layouts = {
+        "conquest": {
+            "points": [pt(p["id"], p["at"][0], p["at"][1], p["r"]) for p in con["points"]],
+            "spawns": {str(t): spawn_grid(con["hq"][str(t)]) for t in (0, 1)},
+            "bounds": [band, band, band + PW, band + PD],
+        },
+        "breakthrough": {
+            "points": [pt(p["id"], p["at"][0], p["at"][1], p["r"]) for s in bt["sectors"] for p in s["points"]],
+            "spawns": {"0": spawn_grid(bt["hq"]["attackers"]), "1": spawn_grid(bt["hq"]["defenders"])},
+            "bounds": [0, band, WW, band + PD],
+            "sectors": [{"points": [p["id"] for p in s["points"]], "area": [s["area"][0] + band, s["area"][1] + band, s["area"][0] + s["area"][2] + band, s["area"][1] + s["area"][3] + band]} for s in bt["sectors"]],
+        },
+    }
+
+    # Checks: points and spawns on open, dry ground.
+    def tile_char(x, z):
+        return grid[int(z // TILE), int(x // TILE)]
+    for mode, lay in layouts.items():
+        for p in lay["points"]:
+            # A point on a bridge stands on its deck.
+            c, r = int(p["x"] // TILE), int(p["z"] // TILE)
+            on = [d for d in decks if d["c"] == c and d["r"] == r]
+            if on:
+                p["y"] = on[0]["y"]
+                continue
+            assert tile_char(p["x"], p["z"]) in '.,f_', f'{mode} point {p["id"]} is on {tile_char(p["x"], p["z"])}'
+        for t, sps in lay["spawns"].items():
+            for x, z in sps:
+                assert tile_char(x, z) in '.,f', f'{mode} spawn {t} at {x},{z} is on {tile_char(x, z)}'
+
+    used = sorted({ch for row in grid for ch in row})
+    legend = {ch: LEGEND[ch] for ch in used}
+    rows = [''.join(row) for row in grid]
+    with open(OUT, 'w') as fh:
+        fh.write('{\n')
+        fh.write('  "nameKey": "map.halvard",\n  "tile": 4,\n  "large": true,\n  "maxTeamSize": 32,\n')
+        fh.write('  "modes": ["conquest", "breakthrough"],\n')
+        fh.write(f'  "theme": {json.dumps(THEME)},\n')
+        fh.write(f'  "water": {{"level": {WATER_LEVEL}, "clear": 3.5}},\n')
+        fh.write(f'  "fence": {json.dumps([band, band, band + PW, band + PD])},\n')
+        fh.write('  "grid": [\n' + ',\n'.join('    ' + json.dumps(r) for r in rows) + '\n  ],\n')
+        fh.write('  "ground": [\n' + ',\n'.join('    ' + json.dumps([float(v) if v % 1 else int(v) for v in row], separators=(',', ':')) for row in ground.tolist()) + '\n  ],\n')
+        fh.write('  "decks": ' + json.dumps(decks, separators=(',', ':')) + ',\n')
+        fh.write('  "walls": ' + json.dumps(walls, separators=(',', ':')) + ',\n')
+        fh.write('  "ladders": [],\n')
+        fh.write(f'  "legend": {json.dumps(legend)},\n')
+        fh.write('  "points": ' + json.dumps(layouts["conquest"]["points"]) + ',\n')
+        fh.write('  "layouts": ' + json.dumps(layouts, separators=(',', ':')) + '\n}\n')
+    n_blocks = len(blocks)
+    print(f'halvard: {w} x {h} tiles of {TILE} m ({WW} x {WD} m), {n_blocks} block tiles, {int(water.sum())} water tiles, '
+          f'{len(decks)} bridge decks, {len(walls)} railing edges, {os.path.getsize(OUT) // 1024} KB')
+
+
+if __name__ == '__main__':
+    main()
