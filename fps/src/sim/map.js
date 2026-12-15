@@ -183,6 +183,24 @@ export function floorUnder(map, x, z, rad, below) {
   return floor;
 }
 
+/**
+ * The cover a wall gives a soldier with feet at `feet`: how high (above the feet) the solid part
+ * in front of them reaches before the next window opens, so a window sill counts on any floor of
+ * a building. A wall with no opening above the feet counts by its top. Null if nothing useful.
+ */
+export function wallCover(type, base, feet) {
+  const rel = feet - base;
+  const above = type.open.filter(([a]) => a > rel + 0.3).sort((p, q) => p[0] - q[0]);
+  if (above.length) {
+    // The wall must be solid from the feet up to the sill (not an open doorway).
+    const sill = above[0][0];
+    if (type.open.some(([a, b]) => a <= rel + 0.3 && b > rel + 0.3)) return null;
+    return sill - rel;
+  }
+  if (type.open.some(([a, b]) => a <= rel + 0.3 && b > rel + 0.3)) return null;
+  return type.h - rel;
+}
+
 /** Does a wall type have solid parts anywhere between y0 and y1 above its base? */
 export function wallSolid(type, y0, y1) {
   if (!type || y1 <= 0 || y0 >= type.h) return false;

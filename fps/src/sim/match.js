@@ -3,7 +3,7 @@
 // look the same). No screen, clock or loose dice here, so a match replays
 // exactly from its seed and command log, in the browser or in Node.
 
-import { buildMap, circleBlocked, blocked, floorUnder, raycast, lineClear, columnTop, surfaceAt, wallBetween, ladderAt, groundAt, setTile, damageTile, damageWall, breakablesNear } from './map.js';
+import { buildMap, circleBlocked, blocked, floorUnder, wallCover, raycast, lineClear, columnTop, surfaceAt, wallBetween, ladderAt, groundAt, setTile, damageTile, damageWall, breakablesNear } from './map.js';
 import { makeRng, next, range, pick } from './rng.js';
 
 const DEG = Math.PI / 180;
@@ -285,10 +285,8 @@ function coverAhead(rules, map, s) {
     if (h >= pk.minCover && h <= pk.maxCover) best = Math.max(best, h);
     // A window sill or a railing counts too: the solid part below its first gap.
     const wall = wallBetween(map, s.x, s.z, x, z);
-    if (wall) {
-      const top = (wall.type.open.length ? wall.type.open[0][0] : wall.type.h) + wall.base - s.y;
-      if (top >= pk.minCover && top <= pk.maxCover) best = Math.max(best, top);
-    }
+    const top = wall ? wallCover(wall.type, wall.base, s.y) : null;
+    if (top !== null && top >= pk.minCover && top <= pk.maxCover) best = Math.max(best, top);
   }
   return best;
 }

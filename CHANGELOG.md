@@ -1,5 +1,9 @@
 # Changelog
 
+## Frontier Strike: peeking through upstairs windows (Dec 2026)
+
+- Fixed: crouching at an upstairs window (the colony operations block, the ridge tower) now counts as cover, and aiming rises over the sill, just as at a ground-floor window. Bots use upstairs windows as cover too.
+
 ## Frontier Strike: first touch controls (Dec 2026)
 
 What you can try (on a phone or tablet):

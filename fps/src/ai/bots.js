@@ -4,7 +4,7 @@
 
 import { view, spawnOptions, weaponOf, eyeOf, heightOf, roundJob } from '../sim/match.js';
 import { buildNav, nodeAt, goalNode, fieldTo, JUMP, LADDER } from './nav.js';
-import { lineClear, columnTop, floorUnder, blocked, wallBetween } from '../sim/map.js';
+import { lineClear, columnTop, floorUnder, blocked, wallBetween, wallCover } from '../sim/map.js';
 import { makeRng, next, range } from '../sim/rng.js';
 
 const DEG = Math.PI / 180;
@@ -305,7 +305,8 @@ function findCover(bots, s, enemy, away) {
           const top = columnTop(map, qx, qz) - floor;
           if (top >= pk.minCover && top <= pk.maxCover) h = Math.max(h, top);
           const wl = wallBetween(map, px, pz, qx, qz);
-          if (wl) { const sill = (wl.type.open.length ? wl.type.open[0][0] : wl.type.h) + wl.base - floor; if (sill >= pk.minCover && sill <= pk.maxCover) h = Math.max(h, sill); }
+          const sill = wl ? wallCover(wl.type, wl.base, floor) : null;
+          if (sill !== null && sill >= pk.minCover && sill <= pk.maxCover) h = Math.max(h, sill);
         }
         if (h < 0.6) continue;
         if (!lineClear(map, px, floor + h + pk.eyeAbove, pz, enemy.x, enemy.y + 1.2, enemy.z)) continue;

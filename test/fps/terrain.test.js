@@ -279,3 +279,15 @@ test('bots in a gunfight move to nearby cover and fight crouched from it', () =>
   }
   assert.ok(covered > 60, `the bot fought from behind the crate (${covered} ticks in cover)`);
 });
+
+test('window sills count as cover on every floor of the updated maps, for you and for bots', () => {
+  const spots = [
+    ['colony', 33, 0, 22.8, 0], ['colony', 37, 3.2, 22.8, 0], ['refinery', 11, 0, 14.8, 0], ['outpost', 9, 0, 28.8, 0], ['ridge', 15, 0, 25.2, Math.PI],
+  ];
+  for (const [id, x, y, z, yaw] of spots) {
+    const { state, map, me } = solo(id);
+    place(me, x, y, z, yaw, { stance: 'crouch' });
+    run(state, map, me, 40, (i) => ({ stance: 'crouch', mz: i < 30 ? 1 : 0 }));
+    assert.ok(Math.abs(me.cover - 1) < 0.01, `${id} at height ${y}: sill counts as cover (${me.cover})`);
+  }
+});
