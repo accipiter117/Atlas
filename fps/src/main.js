@@ -9,6 +9,7 @@ import { createBots, botCommands } from './ai/bots.js';
 import { buildWorld, buildPoints } from './render/world.js';
 import { SoldierView, loadSheet } from './render/soldiers.js';
 import { ViewModel, buildGun, gunEnvironment } from './render/viewmodel.js';
+import { gunSpace } from './render/gunWear.js';
 import { Effects } from './render/fx.js';
 import { Placed } from './render/placed.js';
 import { Weather } from './render/weather.js';
@@ -354,6 +355,8 @@ function drawPreview(weaponId, w) {
   const dist = Math.max(size.x / (2 * half * cam.aspect), size.y / (2 * half)) * 1.12 + size.z / 2;
   cam.position.set(c.x, c.y + size.y * 0.25, c.z + dist);
   cam.lookAt(c);
+  g.updateMatrixWorld(true);
+  gunSpace.value.copy(g.matrixWorld).invert();
   r.render(sc, cam);
 }
 $('lo-done').addEventListener('click', () => { $('loadout').hidden = true; loadoutBack?.(); });

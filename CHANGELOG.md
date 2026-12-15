@@ -1,5 +1,11 @@
 # Changelog
 
+## Frontier Strike: worn guns (Dec 2026)
+
+What you can try:
+- **Your gun looks used.** Paint has worn through to bare metal on the edges where hands and kit rub, there are fine scratches along the length of the gun, and every part has a little grain and uneven sheen instead of one flat colour. Wooden stocks wear pale at the edges. Gloves and sleeves get a touch of fabric grain.
+- The wear is fixed to the gun, so it moves with it as it sways and kicks. The loadout preview shows it too.
+
 ## Frontier Strike: a worn, lived-in world (Dec 2026)
 
 What you can try:

@@ -1038,3 +1038,9 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Filmic tone mapping was tried and dropped**: three.js's ACES curve bleached the colony's orange ground to pale sand and would need every map's colours retuned. The hand-picked colours stay.
 - **Clutter is decoration only**: pebbles and tufts stay under about 40 cm and off roads, floors and spawns, so they never look like cover the rules don't give. Pebbles per tile are in look.clutter; tufts and their colour are per map in each theme (tools/fps-make-maps.py). Graphics presets scale the amount (high 1, medium 0.6, low 0.25).
 - Before and after screenshots (JPEG, 960 px): docs/shots/fps9/.
+
+## Frontier Strike: worn guns (Dec 2026)
+- **Wear is worked out in the gun's own space** (src/render/gunWear.js), not the world's: the viewmodel moves with the camera, so world-space noise would slide across the gun. One matrix (the gun's inverse) is shared by every worn material and updated each frame.
+- **Edges are found from facing**: the gun's chamfered faces are the ones not square to its axes, so bare metal shows where a face turns, with noise so it is patchy. Scratches run along the barrel and are kept off faces pointing down the barrel, where they turned into dots.
+- Wear amounts are per material in viewmodel.js beside the colours they modify, as with the rest of the gun's look (presentation, not tuning). Before and after: docs/shots/fps10/.
+
