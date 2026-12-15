@@ -373,7 +373,7 @@ test('firing range: targets, distance boards, hit readout and the change-kit but
 
 test('sights: a red dot draws its reticle in the glass; a variable scope shows the eyepiece, zooms with X and a thermal scope draws', async ({ page }, info) => {
   laptopOnly(info);
-  test.setTimeout(120000);
+  test.setTimeout(300000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('fps/?test&autostart&mode=range&class=marksman&seed=sights');
@@ -386,12 +386,16 @@ test('sights: a red dot draws its reticle in the glass; a variable scope shows t
     for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
     return n;
   });
-  const fit = (optic) => page.evaluate((o) => {
-    const f = window.__fps, st = f.state, me = st.soldiers.find((s) => s.id === st.playerId);
-    me.loadout.weapon = 'dmr'; me.loadout.attach = { dmr: { optic: o } };
-    f.input.adsToggle = true; f.forceStep(60); for (let i = 0; i < 25; i++) f.drawNow();
-  }, optic);
-  await fit('reflex');
+  // Fit an optic, aim, and draw frame by frame (as a browser would) until the sight is up.
+  const fit = async (optic, frames = 22) => {
+    await page.evaluate((o) => {
+      const f = window.__fps, st = f.state, me = st.soldiers.find((s) => s.id === st.playerId);
+      me.loadout.weapon = 'dmr'; me.loadout.attach = { dmr: { optic: o } };
+      f.input.adsToggle = true; f.forceStep(60);
+    }, optic);
+    for (let i = 0; i < frames; i++) await page.evaluate(() => window.__fps.drawNow());
+  };
+  await fit('reflex', 8);
   expect(await inked()).toBeGreaterThan(0);
   await fit('varScope');
   expect(await inked()).toBeGreaterThan(0);
