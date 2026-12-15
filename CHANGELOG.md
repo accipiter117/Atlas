@@ -1,5 +1,21 @@
 # Changelog
 
+## Frontier Strike: muzzle flashes and gunfire light (Dec 2026)
+
+What you can try:
+- **Every soldier's gun flashes when it fires**, not just yours. In poor light (dusk, night, sandstorm, rain, fog) flashes also light the walls and ground around the shooter, and so does your own.
+- **Blasts light the night**: grenades and mines throw a bigger, longer glow in the dark.
+- **Muzzle attachments now matter in the dark.** A flash shows where you are, out to a distance set by its size:
+  - **Suppressor**: barely flashes at all.
+  - **Flash hider** (new barrel item, fits rifles, machine guns, marksman rifles, submachine guns and pistols): hides your flash, for a little more kick.
+  - **Compensator**: a big flash that gives you away from the full distance.
+  - **Long barrel**: a smaller flash. **Short barrel**: a bigger one.
+  - Bare guns differ too: shotguns and machine guns flash big, pistols and submachine guns small.
+
+Look out for:
+- By day flashes are drawn but light nothing, so there is no extra cost to performance.
+
+
 ## Frontier Strike: head and torso hits hurt more (Dec 2026)
 
 What you can try:

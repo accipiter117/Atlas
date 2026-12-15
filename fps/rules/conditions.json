@@ -13,7 +13,8 @@
       "nameKey": "cond.day",
       "sightMul": 1,
       "hearMul": 1,
-      "shade": 1
+      "shade": 1,
+      "gunLights": false
     },
     "dusk": {
       "nameKey": "cond.dusk",
@@ -43,7 +44,9 @@
         },
         "lamps": true
       },
-      "shade": 0.85
+      "shade": 0.85,
+      "gunLights": true,
+      "flashMs": 250
     },
     "night": {
       "nameKey": "cond.night",
@@ -76,7 +79,8 @@
         "lamps": true,
         "stars": true
       },
-      "shade": 0.32
+      "shade": 0.32,
+      "gunLights": true
     },
     "sandstorm": {
       "nameKey": "cond.sandstorm",
@@ -117,7 +121,8 @@
         ]
       },
       "sound": "wind",
-      "shade": 0.8
+      "shade": 0.8,
+      "gunLights": true
     },
     "rain": {
       "nameKey": "cond.rain",
@@ -163,7 +168,9 @@
         ]
       },
       "sound": "rain",
-      "shade": 0.75
+      "shade": 0.75,
+      "gunLights": true,
+      "flashMs": 350
     },
     "fog": {
       "nameKey": "cond.fog",
@@ -192,7 +199,9 @@
           "intensity": 0.85
         }
       },
-      "shade": 0.92
+      "shade": 0.92,
+      "gunLights": true,
+      "flashMs": 400
     }
   },
   "torch": {
@@ -205,5 +214,6 @@
     "radius": 18,
     "lastMs": 25000
   },
-  "_shadeNote": "shade: how bright soldier pictures are (they are not lit by the scene's lights); lit soldiers show at 0.9 or more."
+  "_shadeNote": "shade: how bright soldier pictures are (they are not lit by the scene's lights); lit soldiers show at 0.9 or more.",
+  "_gunLightsNote": "gunLights: muzzle flashes and blasts light up the world around them (a few pooled lights, added only where they show: not by day). Blasts are brighter and last longer in the dark."
 }

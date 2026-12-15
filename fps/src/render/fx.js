@@ -19,6 +19,13 @@ export class Effects {
     this.light = new THREE.PointLight('#ffb060', 0, 18);
     scene.add(this.light);
     this.lightMs = 0;
+    this.blast = { intensity: 3, distance: 18, ms: 200 };
+    // Gunfire lights: a small pool, added only in poor light (by day they would cost every
+    // surface a little to draw and show nothing). Each shot borrows the oldest.
+    this.gunLights = [0, 1, 2].map(() => ({ l: new THREE.PointLight('#ffc477', 0, 10, 1.4), ms: 0, peak: 0 }));
+    this.gunLightsOn = false;
+    this.nextGunLight = 0;
+    this.flashMat = new THREE.SpriteMaterial({ map: flashTexture(), color: '#ffd9a0', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   }
 
   add(obj, life, tick, keep = false) {
@@ -60,14 +67,45 @@ export class Effects {
     }
   }
 
+  /** Light conditions for this match: gunfire lights on or off; blasts brighter and longer in the dark. */
+  setConditions(cond) {
+    const on = !!cond?.gunLights;
+    if (on !== this.gunLightsOn) {
+      for (const g of this.gunLights) { if (on) this.scene.add(g.l); else this.scene.remove(g.l); g.l.intensity = 0; g.ms = 0; }
+      this.gunLightsOn = on;
+    }
+    this.blast = cond?.dark ? { intensity: 5.5, distance: 30, ms: 450 } : on ? { intensity: 4.5, distance: 24, ms: 300 } : { intensity: 3, distance: 18, ms: 200 };
+    this.light.distance = this.blast.distance;
+  }
+
+  /** A muzzle flash at a gun's mouth (size 1 for a plain rifle). Lights the surroundings in poor light. */
+  muzzle(x, y, z, size, sprite = true) {
+    if (size < 0.2) return;
+    if (sprite) {
+      const sp = new THREE.Sprite(this.flashMat);
+      sp.position.set(x, y, z);
+      const s0 = 0.35 + 0.35 * Math.min(1.5, size);
+      sp.scale.setScalar(s0);
+      sp.material.rotation = Math.random() * Math.PI;
+      this.add(sp, 55, (it) => { it.obj.scale.setScalar(s0 * (1 - it.age / it.life * 0.5)); });
+    }
+    if (!this.gunLightsOn) return;
+    const g = this.gunLights[this.nextGunLight];
+    this.nextGunLight = (this.nextGunLight + 1) % this.gunLights.length;
+    g.l.position.set(x, y + 0.1, z);
+    g.l.distance = 6 + 6 * Math.min(1.5, size);
+    g.peak = 2.2 * Math.min(1.5, size);
+    g.ms = 70;
+  }
+
   explosion(x, y, z, radius) {
     const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), new THREE.MeshBasicMaterial({ color: '#ffb347', transparent: true, opacity: 0.9 }));
     ball.position.set(x, y + 0.3, z);
     this.add(ball, 420, (it) => { const k = it.age / it.life; it.obj.scale.setScalar(0.5 + k * radius * 0.45); it.obj.material.opacity = 0.9 * (1 - k); it.obj.material.color.setHSL(0.08 - k * 0.08, 1, 0.6 - k * 0.45); });
     this.puff(x, y + 0.2, z, '#6d5240', 14, 2.6);
     this.light.position.set(x, y + 1.5, z);
-    this.light.intensity = 3;
-    this.lightMs = 200;
+    this.light.intensity = this.blast.intensity;
+    this.lightMs = this.blast.ms;
   }
 
   ring(x, z, r, colour) {
@@ -127,7 +165,11 @@ export class Effects {
   update(dtMs) {
     const sec = dtMs / 1000;
     this.lightMs -= dtMs;
-    this.light.intensity = this.lightMs > 0 ? 3 * this.lightMs / 200 : 0;
+    this.light.intensity = this.lightMs > 0 ? this.blast.intensity * this.lightMs / this.blast.ms : 0;
+    for (const g of this.gunLights) {
+      g.ms -= dtMs;
+      g.l.intensity = g.ms > 0 ? g.peak * g.ms / 70 : 0;
+    }
     this.decals = this.decals.filter((d) => {
       d.age += dtMs;
       if (d.age > 20000) d.m.material.opacity = Math.max(0, 1 - (d.age - 20000) / 6000);
@@ -159,4 +201,21 @@ function splatterTexture(seed) {
   }
   const t = new THREE.CanvasTexture(c);
   return t;
+}
+
+/** A four-pointed star with a hot centre, for muzzle flashes. */
+function flashTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(32, 32, 1, 32, 32, 30);
+  grad.addColorStop(0, 'rgba(255,255,240,1)'); grad.addColorStop(0.3, 'rgba(255,200,110,0.85)'); grad.addColorStop(1, 'rgba(255,140,40,0)');
+  g.fillStyle = grad;
+  g.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2, r = i % 2 ? 9 : 31;
+    g.lineTo(32 + Math.cos(a) * r, 32 + Math.sin(a) * r);
+  }
+  g.closePath(); g.fill();
+  return new THREE.CanvasTexture(c);
 }

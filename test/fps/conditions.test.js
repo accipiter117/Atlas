@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRules } from './helpers.js';
-import { createMatch, step, view } from '../../fps/src/sim/match.js';
+import { createMatch, step, view, weaponOf } from '../../fps/src/sim/match.js';
 import { createBots, botCommands } from '../../fps/src/ai/bots.js';
 
 const rules = loadRules();
@@ -39,7 +39,7 @@ test('by day you are seen at 30 m; at night, in a storm or fog only if lit up', 
   assert.ok(sees(n, n.me, n.foe), 'your torch shows the enemy in its beam');
   // A muzzle flash gives you away for a moment.
   const f = duel('night');
-  f.me.loudShotMs = f.state.timeMs;
+  f.me.flashShotMs = f.state.timeMs; f.me.flashSize = 1;
   assert.ok(sees(f, f.foe, f.me));
   // A burning flare lights everyone near it.
   const fl = duel('night');
@@ -78,4 +78,30 @@ test('night matches play out: bots use torches and flares and still fight', () =
   assert.ok(torches > 0, 'some bots carry torches');
   assert.ok(flares > 0, 'flares were thrown');
   assert.ok(state.teams[0].kills + state.teams[1].kills > 15, 'they still found each other');
+});
+
+test('muzzle flashes: a plain gun or compensator gives you away at night, a flash hider or suppressor does not', () => {
+  const shoot = (barrel) => {
+    const d = duel('night');
+    d.me.loadout = { ...d.me.loadout, weapon: 'rifle', attach: { rifle: barrel ? { barrel } : {} } };
+    d.me.slot = 0;
+    d.me.mag = 30;
+    d.foe.alive = true;
+    step(d.state, rules, d.map, new Map([[d.me.id, { fire: true, yaw: d.me.yaw, pitch: 0.3 }], [d.foe.id, {}]]));
+    return { seen: sees(d, d.foe, d.me), flash: weaponOf(rules, d.me).flash, d };
+  };
+  const plain = shoot(null), comp = shoot('compensator'), hider = shoot('flashHider'), quiet = shoot('suppressor');
+  assert.ok(plain.flash === 1 && comp.flash > 1 && hider.flash < 0.5 && quiet.flash < hider.flash);
+  assert.ok(plain.seen, 'a plain rifle flash is seen at 30 m');
+  assert.ok(comp.seen, 'a compensator flash is seen');
+  assert.ok(!hider.seen, 'a flash hider keeps you hidden');
+  assert.ok(!quiet.seen, 'a suppressor keeps you hidden');
+  const ev = plain.d.state.events.find((e) => e.type === 'shot');
+  assert.equal(ev.flash, 1);
+  // Every flash-changing barrel item says so in its blurb, and every item still has a cost.
+  for (const id of ['suppressor', 'compensator', 'flashHider', 'longBarrel', 'shortBarrel']) {
+    assert.ok(/flash/i.test(rules.text[`attach.${id}.blurb`]), `${id} blurb mentions the flash`);
+  }
+  const fh = rules.loadouts.attachments.items.flashHider.mods;
+  assert.ok(fh.kickMul > 1 || fh.rangeMul < 1, 'the flash hider has a cost');
 });

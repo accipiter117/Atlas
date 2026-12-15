@@ -398,7 +398,7 @@
     "_note": "reviveMs is how long a medic holds F; it was 2000 and is now 1400 so a revive under fire is a real option."
   },
   "attachments": {
-    "_note": "Weapon attachments. Each item sits in one slot, fits the weapon families (model.kind) listed in fits, changes the weapon through mods and changes how the gun is drawn through look. Mods: keys ending in Mul multiply that weapon number (spread, range, falloff start, magazine, reload, kick, how fast you move while carrying it or aiming with it, braced spread when crouched or prone), zoom replaces the aiming zoom, silent hides your shots from the minimap and from bots' hearing. Every item has a cost as well as a gain, so none is simply better than an empty slot.",
+    "_note": "Weapon attachments. Each item sits in one slot, fits the weapon families (model.kind) listed in fits, changes the weapon through mods and changes how the gun is drawn through look. Mods: keys ending in Mul multiply that weapon number (spread, range, falloff start, magazine, reload, kick, how fast you move while carrying it or aiming with it, braced spread when crouched or prone), zoom replaces the aiming zoom, silent hides your shots from the minimap and from bots' hearing. flashMul scales your muzzle flash: in poor light a flash shows where you are, out to sight range times the flash size (a flash under half size gives nothing away). Every item has a cost as well as a gain, so none is simply better than an empty slot.",
     "slots": [
       "optic",
       "barrel",
@@ -491,7 +491,8 @@
         "mods": {
           "silent": true,
           "falloffMul": 0.8,
-          "rangeMul": 0.9
+          "rangeMul": 0.9,
+          "flashMul": 0.15
         },
         "look": {
           "muzzle": "suppressor"
@@ -509,10 +510,29 @@
         "mods": {
           "kickMul": 0.6,
           "bloomMul": 0.7,
-          "hipSpreadMul": 1.12
+          "hipSpreadMul": 1.12,
+          "flashMul": 1.4
         },
         "look": {
           "muzzle": "compensator"
+        }
+      },
+      "flashHider": {
+        "slot": "barrel",
+        "fits": [
+          "rifle",
+          "lmg",
+          "dmr",
+          "smg",
+          "pistol"
+        ],
+        "mods": {
+          "flashMul": 0.35,
+          "kickMul": 1.1,
+          "rangeMul": 0.97
+        },
+        "look": {
+          "muzzle": "flashHider"
         }
       },
       "longBarrel": {
@@ -527,7 +547,8 @@
           "falloffMul": 1.35,
           "rangeMul": 1.2,
           "hipSpreadMul": 1.2,
-          "carryMul": 0.97
+          "carryMul": 0.97,
+          "flashMul": 0.8
         },
         "look": {
           "barrelAdd": 0.14
@@ -546,7 +567,8 @@
           "moveSpreadMul": 0.8,
           "falloffMul": 0.75,
           "rangeMul": 0.85,
-          "carryMul": 1.03
+          "carryMul": 1.03,
+          "flashMul": 1.5
         },
         "look": {
           "barrelAdd": -0.1

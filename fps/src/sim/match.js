@@ -63,7 +63,7 @@ function newSoldier(state, team, classId, name, isBot) {
     slot: 0, stash: { mag: 0, reserve: 0 }, switchMs: 0, cover: 0, peek: false,
     charges: 0, abilityMs: 0, gadgetCharges: 0, gadgetMs: 0,
     lastHurtMs: -1e9, lastAttacker: -1, protectMs: 0,
-    respawnMs: 0, deathMs: 0, killedBy: -1, lastShotMs: -1e9, loudShotMs: -1e9,
+    respawnMs: 0, deathMs: 0, killedBy: -1, lastShotMs: -1e9, loudShotMs: -1e9, flashShotMs: -1e9, flashSize: 0,
     spottedUntil: [-1e9, -1e9], suppressedUntil: -1e9, boostUntil: -1e9,
     kills: 0, deaths: 0, caps: 0, revives: 0,
   };
@@ -161,6 +161,7 @@ export function armed(rules, weaponId, attach) {
     braceMul: mul('braceMul'),
     adsZoom: m.zoom ?? base.adsZoom,
     silent: !!(base.silent || m.silent),
+    flash: (base.flash ?? 1) * mul('flashMul'),
     spread: {
       ...base.spread,
       ads: base.spread.ads * mul('adsSpreadMul'),
@@ -613,6 +614,9 @@ function fire(state, rules, map, s, w, cls) {
   s.lastShotMs = state.timeMs;
   const silent = !!(w.silent || s.mods.silent);
   if (!silent) s.loudShotMs = state.timeMs;
+  // The muzzle flash: how big depends on the gun and what is on its muzzle.
+  s.flashShotMs = state.timeMs;
+  s.flashSize = w.flash ?? 1;
   const brace = s.stance === 'stand' ? 1 : cls.braceSpreadMul * (w.braceMul ?? 1);
   const moveFrac = Math.min(1, s.moving / so.stances.stand.speed);
   const aimSpread = s.ads ? w.spread.ads * mod(s, 'adsSpreadMul', 1) : w.spread.hip;
@@ -642,7 +646,7 @@ function fire(state, rules, map, s, w, cls) {
       }
     }
     const ex = ox + dx * best, ey = oy + dy * best, ez = oz + dz * best;
-    state.events.push({ type: 'shot', id: s.id, x: ox, y: oy, z: oz, ex, ey, ez, hit: !!target, pellet: p, silent });
+    state.events.push({ type: 'shot', id: s.id, x: ox, y: oy, z: oz, ex, ey, ez, hit: !!target, pellet: p, silent, flash: w.flash ?? 1 });
     // Suppression perk: a near miss throws off an enemy's aim for a moment.
     if (s.mods.suppressMs && p === 0) {
       for (const o of state.soldiers) {
@@ -1046,10 +1050,11 @@ export function smokeBlocks(state, ax, ay, az, bx, by, bz) {
  * (within hearRange, less for light-footed soldiers) or that its team has
  * spotted. Wounded enemies on the ground are left out. Bots read only this.
  */
-/** Can a soldier be seen from afar in poor light? Torch on in the dark, near a burning flare, or a fresh muzzle flash. */
+/** Can a soldier be seen from afar in poor light? Torch on in the dark, near a burning flare, or a fresh muzzle flash of at least half size. */
 export function lit(state, cond, o) {
   if (cond.dark && o.torch) return true;
-  if (cond.flashMs && state.timeMs - o.loudShotMs < cond.flashMs) return true;
+  // A muzzle flash gives you away unless it is small (a suppressor or flash hider).
+  if (cond.flashMs && state.timeMs - o.flashShotMs < cond.flashMs && o.flashSize >= 0.5) return true;
   for (const f of state.flares) if (Math.hypot(o.x - f.x, o.z - f.z) <= f.r) return true;
   return false;
 }
@@ -1068,6 +1073,8 @@ export function view(state, rules, map, id, sightRange, hearRange) {
     // In the dark, in fog or a storm you see only so far, unless the other soldier is lit
     // (their torch, a flare, a muzzle flash) or caught in the beam of your own torch.
     let reach = lit(state, cond, o) ? sightRange : sightRange * (cond.sightMul ?? 1);
+    // Bigger flashes show from further off (a compensator's from the full sight range).
+    if (cond.flashMs && state.timeMs - o.flashShotMs < cond.flashMs) reach = Math.max(reach, sightRange * Math.min(1, o.flashSize));
     if (cond.dark && me.torch && torch && d <= torch.range) {
       const off = Math.abs(((Math.atan2(-(o.x - me.x), -(o.z - me.z)) - me.yaw) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
       if (off <= torch.coneDeg * DEG / 2) reach = Math.max(reach, torch.range);

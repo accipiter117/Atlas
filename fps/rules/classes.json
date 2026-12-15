@@ -109,7 +109,8 @@
         "stock": "collapsible",
         "handguard": "rail"
       },
-      "botRange": 45
+      "botRange": 45,
+      "flash": 1
     },
     "lmg": {
       "nameKey": "weapon.lmg",
@@ -144,7 +145,8 @@
         "sight": "holo",
         "stock": "skeleton"
       },
-      "botRange": 50
+      "botRange": 50,
+      "flash": 1.2
     },
     "dmr": {
       "nameKey": "weapon.dmr",
@@ -179,7 +181,8 @@
         "sight": "scope",
         "stock": "thumbhole"
       },
-      "botRange": 85
+      "botRange": 85,
+      "flash": 1
     },
     "smg": {
       "nameKey": "weapon.smg",
@@ -214,7 +217,8 @@
         "sight": "holo",
         "stock": "folding"
       },
-      "botRange": 28
+      "botRange": 28,
+      "flash": 0.8
     },
     "shotgun": {
       "nameKey": "weapon.shotgun",
@@ -250,7 +254,8 @@
         "furniture": "wood",
         "stock": "traditional"
       },
-      "botRange": 16
+      "botRange": 16,
+      "flash": 1.5
     },
     "pistol": {
       "nameKey": "weapon.pistol",
@@ -284,7 +289,8 @@
         "kind": "pistol",
         "sight": "irons"
       },
-      "botRange": 25
+      "botRange": 25,
+      "flash": 0.7
     },
     "battle": {
       "nameKey": "weapon.battle",
@@ -320,7 +326,8 @@
         "stock": "fixed",
         "handguard": "slab"
       },
-      "botRange": 55
+      "botRange": 55,
+      "flash": 1
     },
     "carbine": {
       "nameKey": "weapon.carbine",
@@ -355,7 +362,8 @@
         "stock": "collapsible",
         "handguard": "slim"
       },
-      "botRange": 38
+      "botRange": 38,
+      "flash": 1
     },
     "burst": {
       "nameKey": "weapon.burst",
@@ -392,7 +400,8 @@
       },
       "botRange": 45,
       "burst": 3,
-      "burstRpm": 900
+      "burstRpm": 900,
+      "flash": 1
     },
     "mmg": {
       "nameKey": "weapon.mmg",
@@ -427,7 +436,8 @@
         "stock": "fixed"
       },
       "botRange": 55,
-      "carryMul": 0.88
+      "carryMul": 0.88,
+      "flash": 1.2
     },
     "amg": {
       "nameKey": "weapon.amg",
@@ -461,7 +471,8 @@
         "barrel": 0.24,
         "stock": "collapsible"
       },
-      "botRange": 48
+      "botRange": 48,
+      "flash": 1.2
     },
     "bolt": {
       "nameKey": "weapon.bolt",
@@ -497,7 +508,8 @@
         "furniture": "wood",
         "stock": "traditional"
       },
-      "botRange": 95
+      "botRange": 95,
+      "flash": 1
     },
     "sdmr": {
       "nameKey": "weapon.sdmr",
@@ -533,7 +545,8 @@
         "stock": "chassis"
       },
       "botRange": 80,
-      "silent": true
+      "silent": true,
+      "flash": 0.15
     },
     "pdw": {
       "nameKey": "weapon.pdw",
@@ -566,7 +579,8 @@
         "sight": "holo",
         "barrel": 0.1
       },
-      "botRange": 26
+      "botRange": 26,
+      "flash": 0.8
     },
     "cshotgun": {
       "nameKey": "weapon.cshotgun",
@@ -601,7 +615,8 @@
         "furniture": "wood",
         "stock": "none"
       },
-      "botRange": 12
+      "botRange": 12,
+      "flash": 1.5
     },
     "mpistol": {
       "nameKey": "weapon.mpistol",
@@ -633,7 +648,8 @@
         "mag": "long",
         "sight": "irons"
       },
-      "botRange": 16
+      "botRange": 16,
+      "flash": 0.7
     },
     "revolver": {
       "nameKey": "weapon.revolver",
@@ -665,7 +681,8 @@
         "sight": "irons",
         "mag": "none"
       },
-      "botRange": 28
+      "botRange": 28,
+      "flash": 1.1
     },
     "hpistol": {
       "nameKey": "weapon.hpistol",
@@ -697,7 +714,8 @@
         "mag": "grip",
         "sight": "irons"
       },
-      "botRange": 24
+      "botRange": 24,
+      "flash": 0.7
     }
   },
   "abilities": {

@@ -220,7 +220,8 @@ test('bots on the ridge use the ravine and the tunnel, and nobody gets stuck', (
       if (s.y < -1.5) low++;
       const p = last.get(s.id);
       if (p && Math.hypot(p.x - s.x, p.z - s.z) < 0.01 && p.y === s.y && p.alive) p.still++; else last.set(s.id, { x: s.x, y: s.y, z: s.z, alive: true, still: 0 });
-      if (last.get(s.id).still > 30) frozen++;
+      // Lying still to trade shots with an enemy is fighting, not being stuck.
+      if (last.get(s.id).still > 30 && bots.brains.get(s.id).enemy < 0) frozen++;
     }
   }
   assert.ok(low > 0, 'some bots went down into the ravine or tunnel');

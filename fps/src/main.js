@@ -104,6 +104,7 @@ function showMap(id, condId = settings.conditions) {
   const dark = !!rules.conditions.conditions[cond].dark;
   if (dark) scene.add(torchLight); else scene.remove(torchLight);
   placed.useLights(dark);
+  fx.setConditions(rules.conditions.conditions[cond]);
   Object.assign(lightEnv, { shade: rules.conditions.conditions[cond].shade ?? 1, cond: rules.conditions.conditions[cond], torch: rules.conditions.torch, myTorch: false });
   worldMapId = key;
 }
@@ -439,7 +440,16 @@ function handleEvents(state, me) {
     if (e.type === 'shot') {
       const w = weaponOf(rules, s);
       if (e.pellet === 0) {
-        if (s.id === me.id) viewModel.fired(w.kick);
+        if (s.id === me.id) {
+          viewModel.fired(w.kick, e.flash ?? 1);
+          // Your own flash lights the world round you (the flash itself is drawn on your gun).
+          const ahead = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
+          fx.muzzle(camera.position.x + ahead.x * 0.9, camera.position.y - 0.15, camera.position.z + ahead.z * 0.9, e.flash ?? 1, false);
+        } else {
+          // Everyone else's flash at the mouth of their gun: in front of the eye, a little low.
+          const len = Math.hypot(e.ex - e.x, e.ez - e.z) || 1;
+          fx.muzzle(e.x + (e.ex - e.x) / len * 0.6, e.y - 0.18, e.z + (e.ez - e.z) / len * 0.6, e.flash ?? 1);
+        }
         sound.shot(w.model.kind, s.id === me.id ? 0 : dist, e.silent);
       }
       if (s.id === me.id) {

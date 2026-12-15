@@ -338,6 +338,15 @@ function muzzleDevice(k, M, kind, y, z, size) {
     for (let i = 0; i < 2; i++) k.box(M.black, w * 0.5, 0.002, 0.01, 0, y + w / 2 + 0.0005, z - 0.018 - i * 0.02 * size);
     return z - L;
   }
+  if (kind === 'flashHider') {
+    // Open three-prong hider: the gas burns out between the tines instead of in front of you.
+    k.cyl(M.black, 0.015 * size, 0.03 * size, 0, y, z - 0.015 * size, 'z', 16);
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2 + Math.PI / 2;
+      k.box(M.black, 0.006 * size, 0.006 * size, 0.055 * size, Math.cos(a) * 0.011 * size, y + Math.sin(a) * 0.011 * size, z - 0.055 * size);
+    }
+    return z - 0.083 * size;
+  }
   if (kind === 'birdcage') {
     // A slotted flash hider: what a rifle carries when nothing else is fitted.
     k.cyl(M.steelLight, 0.013 * size, 0.05 * size, 0, y, z - 0.025 * size, 'z', 16);
@@ -845,9 +854,11 @@ export class ViewModel {
     this.id = id;
   }
 
-  fired(kick) {
+  fired(kick, flash = 1) {
     this.kick = Math.min(1.6, this.kick + kick * 0.35);
-    this.flashMs = 45;
+    // A suppressed gun barely flashes; a compensator or short barrel flashes big.
+    this.flashSize = flash;
+    this.flashMs = flash >= 0.2 ? 45 : 0;
     if (!this.gun) return;
     if (this.gun.pump) this.pumpMs = 380;
     else this.eject(false);
@@ -915,10 +926,10 @@ export class ViewModel {
     }
     this.flashMs -= dtMs;
     this.gun.flash.visible = this.flashMs > 0;
-    this.fill.intensity = this.flashMs > 0 ? 3 : 0;
+    this.fill.intensity = this.flashMs > 0 ? 3 * Math.min(1.5, this.flashSize ?? 1) : 0;
     if (this.flashMs > 0) {
       this.gun.flash.rotation.z = this.rand() * Math.PI;
-      this.gun.flash.scale.setScalar(0.8 + this.rand() * 0.5);
+      this.gun.flash.scale.setScalar((0.8 + this.rand() * 0.5) * Math.min(1.5, Math.max(0.4, this.flashSize ?? 1)));
       this.fill.position.copy(V(0, this.gun.muzzleY, this.gun.muzzleZ + 0.1).applyMatrix4(this.holder.matrixWorld));
     }
     this.brass = this.brass.filter((b) => {
