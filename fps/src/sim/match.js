@@ -59,8 +59,56 @@ export function createMatch(rules, setup) {
       spawn(state, rules, map, s, 'base');
     }
   }
+  makeSquads(state, rules);
   if (mode.vip) chooseVip(state);
   return { state, map };
+}
+
+/** Split each team into squads in join order (game.json squads); the first member leads. */
+function makeSquads(state, rules) {
+  const sq = rules.game.squads;
+  state.squads = [];
+  if (!sq) return;
+  for (let team = 0; team < 2; team++) {
+    const members = state.soldiers.filter((s) => s.team === team && !s.dummy);
+    for (let i = 0; i < members.length; i += sq.size) {
+      const k = state.squads.filter((q) => q.team === team).length;
+      const squad = { id: state.squads.length, team, nameKey: sq.nameKeys[k % sq.nameKeys.length], members: members.slice(i, i + sq.size).map((m) => m.id), leader: members[i].id, order: null };
+      state.squads.push(squad);
+      for (const m of members.slice(i, i + sq.size)) m.squad = squad.id;
+    }
+  }
+}
+
+/** A soldier's squad, or null. */
+export function squadOf(state, s) {
+  return s && s.squad >= 0 ? state.squads?.[s.squad] ?? null : null;
+}
+
+/** A squad leader orders the squad to attack or defend a point. Anyone else's order is ignored. */
+function giveOrder(state, s, o) {
+  const squad = squadOf(state, s);
+  if (!squad || squad.leader !== s.id || !o || (o.type !== 'attack' && o.type !== 'defend')) return;
+  const p = state.points.find((q) => q.id === o.point && !q.locked);
+  if (!p) return;
+  if (squad.order && squad.order.point === p.id && squad.order.type === o.type) return;
+  squad.order = { point: p.id, type: o.type, atMs: state.timeMs };
+  state.events.push({ type: 'squadOrder', squad: squad.id, by: s.id, point: p.id, order: o.type });
+}
+
+/** Squad mates a soldier may deploy beside now: alive, standing, not hurt lately, no enemy close. */
+function squadSpawns(state, rules, s) {
+  const sq = rules.game.squads, squad = squadOf(state, s);
+  if (!sq || !squad) return [];
+  const out = [];
+  for (const id of squad.members) {
+    if (id === s.id) continue;
+    const m = state.soldiers.find((o) => o.id === id);
+    if (!m || !active(m) || m.climbing || !m.grounded || state.timeMs - m.lastHurtMs < sq.safeMs) continue;
+    if (state.soldiers.some((o) => active(o) && o.team !== s.team && Math.hypot(o.x - m.x, o.z - m.z) < sq.enemyRange)) continue;
+    out.push(m);
+  }
+  return out;
 }
 
 /** The firing range: you, and targets standing at marked distances down the lane. */
@@ -101,7 +149,7 @@ function newSoldier(state, team, classId, name, isBot) {
     lastHurtMs: -1e9, lastAttacker: -1, protectMs: 0,
     respawnMs: 0, deathMs: 0, killedBy: -1, lastShotMs: -1e9, loudShotMs: -1e9, flashShotMs: -1e9, flashSize: 0,
     spottedUntil: [-1e9, -1e9], suppressedUntil: -1e9, boostUntil: -1e9,
-    kills: 0, deaths: 0, caps: 0, revives: 0,
+    kills: 0, deaths: 0, caps: 0, revives: 0, squad: -1,
   };
   state.soldiers.push(s);
   return s;
@@ -292,11 +340,12 @@ function coverAhead(rules, map, s) {
 }
 
 /** Where a dead soldier of this team may deploy: 'base', any point the team holds, and rally beacons. */
-export function spawnOptions(state, rules, team) {
+export function spawnOptions(state, rules, team, s = null) {
   const mode = rules.modes.modes[state.modeId];
   const opts = ['base'];
-  if (mode.spawnAtPoints) for (const p of state.points) if (p.owner === team && !p.contested) opts.push(p.id);
+  if (mode.spawnAtPoints) for (const p of state.points) if (p.owner === team && !p.contested && !p.locked) opts.push(p.id);
   for (const b of state.beacons) if (b.team === team) opts.push(`rally:${b.id}`);
+  if (s) for (const m of squadSpawns(state, rules, s)) opts.push(`squad:${m.id}`);
   return opts;
 }
 
@@ -306,7 +355,18 @@ function spawn(state, rules, map, s, where) {
   let x, z, y = 0;
   const point = state.points.find((p) => p.id === where && p.owner === s.team && !p.contested);
   const beacon = where.startsWith?.('rally:') ? state.beacons.find((b) => `rally:${b.id}` === where && b.team === s.team) : null;
+  const mate = where.startsWith?.('squad:') ? state.soldiers.find((o) => `squad:${o.id}` === where && o.team === s.team) : null;
   for (let tries = 0; tries < 30; tries++) {
+    if (mate) {
+      // Beside a squad mate: a couple of metres behind them, else anywhere round them that is clear.
+      const a = tries === 0 ? mate.yaw : next(rng) * Math.PI * 2;
+      const d = g.squads.behind * (tries === 0 ? 1 : 0.6 + next(rng) * 0.6);
+      x = mate.x + Math.sin(a) * d; z = mate.z + Math.cos(a) * d;
+      y = surfaceAt(map, x, z, mate.y + 0.5).floor;
+      if (Math.abs(y - mate.y) <= 0.6 && !circleBlocked(map, x, z, g.soldier.radius, y)) break;
+      x = mate.x; z = mate.z; y = mate.y;
+      continue;
+    }
     if (point) {
       const a = next(rng) * Math.PI * 2;
       const d = point.r * 0.6 + next(rng) * 3;
@@ -398,7 +458,7 @@ function stepDead(state, rules, map, s, cmd, dt) {
   const cls = cmd.deploy.classId;
   if (cls && rules.classes.classes[cls] && cls !== s.classId) { s.classId = cls; s.unit = null; s.loadout = null; }
   if (cmd.deploy.loadout) s.loadout = validLoadout(rules, s.classId, cmd.deploy.loadout);
-  const opts = spawnOptions(state, rules, s.team);
+  const opts = spawnOptions(state, rules, s.team, s);
   spawn(state, rules, map, s, opts.includes(cmd.deploy.spawn) ? cmd.deploy.spawn : 'base');
   state.events.push({ type: 'spawn', id: s.id });
 }
@@ -411,6 +471,8 @@ function stepDowned(state, rules, s, cmd, dt) {
 }
 
 function stepSoldier(state, rules, map, s, cmd, dt) {
+  // A squad leader's order (attack or defend a point) goes to the whole squad.
+  if (cmd.squadOrder) giveOrder(state, s, cmd.squadOrder);
   const g = rules.game;
   const so = g.soldier;
   const cls = rules.classes.classes[s.classId];
@@ -1279,8 +1341,10 @@ export function view(state, rules, map, id, sightRange, hearRange) {
     const heard = d <= hear || (state.timeMs - o.loudShotMs < 400 && d <= hearing * 3);
     if (seen || heard || spotted) enemies.push({ id: o.id, x: o.x, y: o.y, z: o.z, stance: o.stance, height: oh, dist: d, seen });
   }
+  const squad = squadOf(state, me);
   return {
     me, enemies,
+    squad: squad ? { id: squad.id, leader: squad.leader, members: squad.members, order: squad.order, lead: state.soldiers.find((o) => o.id === squad.leader) ?? null } : null,
     allies: state.soldiers.filter((s) => s.alive && s.team === me.team && s.id !== id),
     downedAllies: state.soldiers.filter((s) => s.alive && s.downed && s.team === me.team),
     points: state.points,

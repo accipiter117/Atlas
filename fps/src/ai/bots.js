@@ -32,7 +32,11 @@ export function botCommands(bots, state, cmds) {
   for (const s of state.soldiers) {
     const b = bots.brains.get(s.id);
     // Range targets just stand there.
-    if (b && !s.dummy) cmds.set(s.id, think(bots, state, s, b));
+    if (!b || s.dummy) continue;
+    const c = think(bots, state, s, b);
+    // A bot squad leader passes its chosen point on to the squad.
+    if (b.orderOut) { if (s.alive && !s.downed) c.squadOrder = b.orderOut; b.orderOut = null; }
+    cmds.set(s.id, c);
   }
   return cmds;
 }
@@ -42,8 +46,13 @@ function think(bots, state, s, b) {
   const dt = state.dt;
   if (!s.alive) {
     b.goal = null; b.goalPoint = null; b.enemy = -1; b.stance = 'stand';
-    const opts = spawnOptions(state, rules, s.team);
-    const choice = opts.length > 1 && next(b.rng) < 0.6 ? opts[1 + Math.floor(next(b.rng) * (opts.length - 1))] : 'base';
+    const opts = spawnOptions(state, rules, s.team, s);
+    // Often beside a squad mate when one is safe to join; otherwise a held point or beacon, or base.
+    const mates = opts.filter((o) => o.startsWith('squad:'));
+    const others = opts.filter((o) => o !== 'base' && !o.startsWith('squad:'));
+    let choice = 'base';
+    if (mates.length && next(b.rng) < (brain.squad?.spawnOnSquadChance ?? 0)) choice = mates[Math.floor(next(b.rng) * mates.length)];
+    else if (others.length && next(b.rng) < 0.6) choice = others[Math.floor(next(b.rng) * others.length)];
     return { deploy: { classId: s.classId, spawn: choice } };
   }
   const cls = rules.classes.classes[s.classId];
@@ -326,13 +335,23 @@ function chooseGoal(bots, state, s, b, v) {
   if (v.round) { roundGoal(bots, s, b, v.round); return; }
   const here = b.goal && Math.hypot(b.goal.x - s.x, b.goal.z - s.z);
   if (mode.points && state.points.length) {
-    const point = b.goalPoint && state.points.find((p) => p.id === b.goalPoint);
+    const open = state.points.filter((p) => !p.locked);
+    const point = b.goalPoint && open.find((p) => p.id === b.goalPoint);
     const done = point && point.owner === s.team && !point.contested && !b.defending;
-    if (!point || !b.goal || done || (b.defending && next(b.rng) < 0.02)) {
-      const wanted = state.points.filter((p) => p.owner !== s.team || p.contested);
+    const sq = v.squad, follows = sq && sq.leader !== s.id && sq.order;
+    const newOrder = follows && b.orderAt !== sq.order.atMs;
+    if (!point || !b.goal || done || newOrder || (b.defending && next(b.rng) < 0.02)) {
+      const wanted = open.filter((p) => p.owner !== s.team || p.contested);
       let chosen;
-      if (!wanted.length || next(b.rng) < brain.defendChance) {
-        chosen = state.points[Math.floor(next(b.rng) * state.points.length)];
+      const ordered = follows && open.find((p) => p.id === sq.order.point);
+      if (follows) b.orderAt = sq.order.atMs;
+      if (ordered && next(b.rng) < (brain.squad?.followChance ?? 0)) {
+        // Follow the squad's order.
+        chosen = ordered;
+        b.defending = sq.order.type === 'defend';
+        b.via = null;
+      } else if (!wanted.length || next(b.rng) < brain.defendChance) {
+        chosen = open[Math.floor(next(b.rng) * open.length)];
         b.defending = true;
       } else {
         // Nearer points are likelier, but not certain, so bots spread out.
@@ -350,6 +369,8 @@ function chooseGoal(bots, state, s, b, v) {
         }
       }
       b.goalPoint = chosen.id;
+      // A leader's choice becomes the squad's order.
+      if (sq && sq.leader === s.id) b.orderOut = { point: chosen.id, type: b.defending ? 'defend' : 'attack' };
       const a = next(b.rng) * Math.PI * 2, d = next(b.rng) * chosen.r * 0.7;
       b.goal = { x: chosen.x + Math.cos(a) * d, y: chosen.y, z: chosen.z + Math.sin(a) * d };
       // Defenders often watch the point from above: a roof, an upper floor or a ledge.
@@ -360,7 +381,13 @@ function chooseGoal(bots, state, s, b, v) {
     }
     return;
   }
-  // Deathmatch: head for the last enemy heard of, or roam between the map's points.
+  // Deathmatch: stay with the squad leader when they are far off; else head for the last enemy
+  // heard of, or roam between the map's points.
+  const lead = v.squad && v.squad.leader !== s.id ? v.squad.lead : null;
+  if (lead && lead.alive && !lead.downed && Math.hypot(lead.x - s.x, lead.z - s.z) > (brain.squad?.followRange ?? 1e9)) {
+    b.goal = { x: lead.x + range(b.rng, -4, 4), y: lead.y, z: lead.z + range(b.rng, -4, 4) };
+    return;
+  }
   const heard = v.enemies[0];
   if (heard && next(b.rng) < 0.3) { b.goal = { x: heard.x, y: heard.y, z: heard.z }; return; }
   if (!b.goal || here < 3) {

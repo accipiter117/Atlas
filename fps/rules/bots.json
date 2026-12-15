@@ -98,6 +98,12 @@
     "flankChance": 0.35,
     "flankOffset": 16,
     "grenadeCoverMul": 3,
-    "calloutEveryMs": 7000
+    "calloutEveryMs": 7000,
+    "squad": {
+      "_note": "Squad bots follow their squad's order (the leader's point) with followChance when choosing a new goal, and in modes without points stay within followRange metres of their leader. A bot leader passes its chosen point to the squad as an order.",
+      "followChance": 0.75,
+      "followRange": 22,
+      "spawnOnSquadChance": 0.55
+    }
   }
 }

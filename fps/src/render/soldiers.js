@@ -63,7 +63,8 @@ function dotTexture() {
 const DOT_SIZE = 0.014;
 
 export class SoldierView {
-  constructor(scene, sheets, teamColours) {
+  constructor(scene, sheets, teamColours, squadColour = null) {
+    this.squadColour = squadColour;
     this.scene = scene;
     this.sheets = sheets;
     this.teamColours = teamColours;
@@ -128,7 +129,9 @@ export class SoldierView {
       v.group.visible = v.shadow.visible = visible;
       v.marker.visible = visible && s.alive && me && s.team === me.team || (visible && s.alive && !!s.vip);
       // Wounded allies' dots pulse red and white (medics also get a revive marker on the HUD).
-      v.marker.material.color.set(s.downed ? (Math.floor(nowMs / 300) % 2 ? '#ff3b2a' : '#ffffff') : this.teamColours[s.team]);
+      // Your own squad's dots are in the squad colour, the rest of your team in the team colour.
+      const mine = this.squadColour && me && s.squad >= 0 && s.squad === me.squad;
+      v.marker.material.color.set(s.downed ? (Math.floor(nowMs / 300) % 2 ? '#ff3b2a' : '#ffffff') : mine ? this.squadColour : this.teamColours[s.team]);
       // The VIP's marker: gold and big enough to pick out at range.
       v.markerBase ??= v.marker.scale.clone();
       if (s.vip) { v.marker.material.color.set('#ffd24a'); v.marker.scale.set(DOT_SIZE * 2.6, DOT_SIZE * 2.6, 1); } else v.marker.scale.copy(v.markerBase);

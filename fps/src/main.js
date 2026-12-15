@@ -2,7 +2,7 @@
 // and drives the match: 60 rule ticks a second, drawn as fast as the screen
 // allows, blending between ticks so movement looks smooth.
 
-import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout, armed, attachOptions, active, roundJob } from './sim/match.js';
+import { createMatch, step, spawnOptions, squadOf, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout, armed, attachOptions, active, roundJob } from './sim/match.js';
 import { seedFrom } from './sim/rng.js';
 import { buildMap, raycast, heightAt, groundAt } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
@@ -175,7 +175,7 @@ function showLoading() {
   if (loaded >= units.length) drawClassCards();
 }
 showLoading();
-const soldierView = new SoldierView(scene, sheets, colours);
+const soldierView = new SoldierView(scene, sheets, colours, rules.game.squads?.colour);
 soldierView.env = lightEnv;
 
 // Menu.
@@ -493,6 +493,7 @@ function tick() {
   if (me.alive) {
     const c = input.command();
     if (pendingRedeploy) { c.redeploy = pendingRedeploy; pendingRedeploy = null; }
+    if (pendingOrder) { c.squadOrder = pendingOrder; pendingOrder = null; }
     cmds.set(me.id, c);
   }
   else if (wantDeploy) { cmds.set(me.id, { deploy: { classId: deathClass, spawn: deathSpawn, loadout: loadoutFor(deathClass) } }); }
@@ -662,6 +663,11 @@ function handleEvents(state, me) {
       if (by) hud.addFeed(t('feed.revived', { a: hud.name(by, me), b: hud.name(s, me) }));
       fx.ring(s.x, s.z, 1.5, '#7cc152');
     }
+    // Your squad's new orders, in the feed.
+    if (e.type === 'squadOrder' && e.squad === me.squad) {
+      const by = state.soldiers.find((x) => x.id === e.by);
+      if (by) hud.addFeed(t('feed.squadOrder', { name: hud.name(by, me), order: escapeHtml(t(`squad.order.${e.order}`, { id: e.point })) }));
+    }
     if (e.type === 'medicComing' && e.id === me.id && me.downed) {
       const by = state.soldiers.find((x) => x.id === e.by);
       if (by) hud.addFeed(t('feed.medicComing', { a: hud.name(by, me) }));
@@ -718,9 +724,17 @@ function showDeath(me) {
   classCards($('death-class'), me.team, deathClass, (id) => { deathClass = id; showDeath(me); });
   $('death-loadout').textContent = `${t('loadout.edit')}: ${t(rules.classes.classes[deathClass].nameKey)}`;
   $('death-loadout').onclick = () => openLoadout(deathClass, () => showDeath(me));
-  const opts = spawnOptions(s, rules, me.team);
+  const opts = spawnOptions(s, rules, me.team, me);
   if (!opts.includes(deathSpawn)) deathSpawn = 'base';
-  const label = (o) => (o === 'base' ? t('spawn.base') : o.startsWith('rally:') ? t('spawn.rally') : t('spawn.point', { id: o }));
+  const label = (o) => {
+    if (o === 'base') return t('spawn.base');
+    if (o.startsWith('rally:')) return t('spawn.rally');
+    if (o.startsWith('squad:')) {
+      const m = s.soldiers.find((x) => `squad:${x.id}` === o);
+      return t('spawn.squad', { name: m?.name ?? '', squad: t(squadOf(s, me)?.nameKey ?? '') });
+    }
+    return t('spawn.point', { id: o });
+  };
   choices($('death-spawn'), opts.map((o) => ({ value: o, label: label(o) })), deathSpawn, (v) => { deathSpawn = v; showDeath(me); });
   drawDeployMap(s, me, opts);
   // Round modes: you come back at your base next round, so there is nowhere to choose.
@@ -736,6 +750,7 @@ function spawnSpot(s, team, o) {
     return { x: list.reduce((a, p) => a + p.x, 0) / list.length, z: list.reduce((a, p) => a + p.z, 0) / list.length };
   }
   if (o.startsWith('rally:')) return s.beacons.find((b) => `rally:${b.id}` === o);
+  if (o.startsWith('squad:')) return s.soldiers.find((x) => `squad:${x.id}` === o);
   return s.points.find((p) => p.id === o);
 }
 
@@ -757,7 +772,7 @@ function drawDeployMap(s, me, opts) {
     g.strokeStyle = '#fff'; g.lineWidth = on ? 3 : 1.5;
     g.beginPath(); g.arc(x, y, on ? 11 : 8, 0, Math.PI * 2); g.fill(); g.stroke();
     g.fillStyle = '#111'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(o === 'base' ? 'H' : o.startsWith('rally:') ? 'R' : o, x, y);
+    g.fillText(o === 'base' ? 'H' : o.startsWith('rally:') ? 'R' : o.startsWith('squad:') ? t('spawn.squadShort') : o, x, y);
   }
   // Where you fell.
   g.strokeStyle = '#ff5a4a'; g.lineWidth = 2;
@@ -810,11 +825,46 @@ input.onKey = (code, down) => {
   }
   if (down && (code === 'Space' || code === 'Enter') && !player().alive && player().respawnMs <= 0) wantDeploy = true;
   // N: night vision on or off (how you see only; it changes nothing in the match).
+  // V: as squad leader, order your squad to attack (or defend, if your side holds it) the point you are looking towards.
+  if (down && code === 'KeyV' && player().alive) pendingOrder = orderFor(match.state, player());
   if (down && code === 'KeyN') { settings.nightVision = !settings.nightVision; saveSettings(); applyNightVision(); }
   if (down && code === 'KeyP' && !match.state.over && player().alive) {
     if (paused) { setPaused(false); input.lock(); last = performance.now(); } else { setPaused(true); input.unlock(); }
   }
 };
+
+let pendingOrder = null;
+/** The open point nearest to where you are looking, as an order: defend it if your side holds it, else attack it. */
+function orderFor(state, me) {
+  const squad = squadOf(state, me);
+  if (!squad || squad.leader !== me.id) return null;
+  let best = null, bestOff = Infinity;
+  for (const p of state.points) {
+    if (p.locked) continue;
+    const want = Math.atan2(-(p.x - me.x), -(p.z - me.z));
+    const off = Math.abs(((want - input.yaw) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
+    if (off < bestOff) { bestOff = off; best = p; }
+  }
+  return best ? { point: best.id, type: best.owner === me.team && !best.contested ? 'defend' : 'attack' } : null;
+}
+
+/** Your squad in the corner: its name, its order and each member (yours in bold, wounded and dead marked). */
+let squadHtml = '';
+function drawSquad(state, me) {
+  const squad = squadOf(state, me);
+  const el = $('squad-panel');
+  if (!squad) { el.hidden = true; return; }
+  const order = squad.order ? t(`squad.order.${squad.order.type}`, { id: squad.order.point }) : t('squad.order.none');
+  const rows = squad.members.map((id) => {
+    const m = state.soldiers.find((o) => o.id === id);
+    if (!m) return '';
+    const st = !m.alive ? 'dead' : m.downed ? 'down' : 'up';
+    return `<li class="${st}${m.id === me.id ? ' me' : ''}">${escapeHtml(m.name)}${m.id === squad.leader ? ` <em>${escapeHtml(t('squad.leader'))}</em>` : ''}</li>`;
+  }).join('');
+  const html = `<b>${escapeHtml(t('squad.panel', { squad: t(squad.nameKey) }))}</b><span>${escapeHtml(order)}</span><ul>${rows}</ul>`;
+  if (html !== squadHtml) { el.innerHTML = html; squadHtml = html; }
+  el.hidden = false;
+}
 
 function applyNightVision() {
   document.body.classList.toggle('nv', !!settings.nightVision && !!match);
@@ -970,6 +1020,7 @@ function draw(dtMs, now) {
   if (state.round) showRoundJob(state, me);
   else if (cls.revive) showRevive(state, me);
   hud.reviveMarks(cls.revive && me.alive && !me.downed ? reviveMarks(state, me) : []);
+  drawSquad(state, me);
   hud.update(state, me, dtMs);
 }
 

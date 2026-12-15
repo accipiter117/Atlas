@@ -11,6 +11,7 @@
   --coalition: #3f8fd6;
   --neutral: #9a958c;
   --good: #7cc152;
+  --squad: #5ee07a;
   --warn: #e0a13a;
   --bad: #d0452f;
   --shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
@@ -233,3 +234,13 @@ body.nv #nv-overlay { display: block; }
 .tc-btn.on { background: rgba(232, 195, 58, 0.55); }
 .tc-fire { grid-column: 3; grid-row: 1 / span 2; height: 138px; border-radius: 34px; background: rgba(208, 69, 47, 0.45); }
 .tc-pause { position: absolute; top: 56px; right: 12px; min-height: 44px; padding: 6px 14px; background: var(--panel); }
+
+/* Your squad, under the minimap */
+.squad-panel { position: absolute; top: 178px; left: 10px; width: 192px; padding: 6px 8px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); font-size: 0.78rem; pointer-events: none; }
+.squad-panel b { display: block; color: var(--squad); }
+.squad-panel span { display: block; opacity: 0.85; margin-bottom: 2px; }
+.squad-panel ul { list-style: none; margin: 0; padding: 0; }
+.squad-panel li.me { font-weight: 700; }
+.squad-panel li.down { color: var(--warn); }
+.squad-panel li.dead { opacity: 0.45; text-decoration: line-through; }
+.squad-panel em { font-style: normal; opacity: 0.7; font-size: 0.7rem; }

@@ -179,5 +179,27 @@
       "pebbleSize": 0.1,
       "tuftHeight": 0.35
     }
+  },
+  "squads": {
+    "_note": "Squads (large battles plan, step 1). Each team is split into squads of size in join order; the first member leads. A dead soldier may deploy beside a living squad mate who has not been hurt for safeMs and has no enemy within enemyRange metres, behind metres behind them. The leader gives orders (attack or defend a point) that the squad's bots follow (bots.json squad).",
+    "size": 4,
+    "safeMs": 3000,
+    "enemyRange": 15,
+    "behind": 2.5,
+    "nameKeys": [
+      "squad.alpha",
+      "squad.bravo",
+      "squad.charlie",
+      "squad.delta",
+      "squad.echo",
+      "squad.foxtrot",
+      "squad.golf",
+      "squad.hotel",
+      "squad.india",
+      "squad.juliet",
+      "squad.kilo",
+      "squad.lima"
+    ],
+    "colour": "#5ee07a"
   }
 }
