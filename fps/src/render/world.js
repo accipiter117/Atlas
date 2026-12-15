@@ -831,6 +831,7 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   }
   scatterClutter(B, map, theme, rockMats, at);
   if (map.fence) drawFence(B, map, theme, darkMetal);
+  if (map.decor?.length) drawDecor(B, map, { concreteMat, darkMetal, metalMat, hazardMat }, root, lights);
 
   // Decks (floors, roofs, bridges, stairs) and ladders never change.
   drawDecks(B, map, { concreteMat, roofMat, metalMat, darkMetal, trimMat });
@@ -908,6 +909,46 @@ function waterGeometry(map) {
   return g;
 }
 
+/** Things drawn only, from the map's decor list: warning and minefield signs, sensor pylons, the dam. */
+function drawDecor(B, map, m, root, lights) {
+  const signMat = lambert('sign', { color: '#d8d2c4' }), redMat = lambert('signRed', { color: '#a5362a' });
+  const pylonGlow = glow('#ff5a3c');
+  for (const d of map.decor) {
+    if (d.kind === 'sign' || d.kind === 'mineSign') {
+      // A post with a panel: a pale board with a red band (keep out), or a red triangle (mines).
+      B.lift = groundAt(map, d.x, d.z);
+      B.put(m.darkMetal, G.box, d.x, 0.7, d.z, d.ry, 0.08, 1.4, 0.08);
+      if (d.kind === 'sign') {
+        B.put(signMat, G.box, d.x, 1.45, d.z, d.ry, 1.1, 0.7, 0.04);
+        B.put(redMat, G.box, d.x, 1.66, d.z, d.ry, 1.12, 0.16, 0.05);
+      } else {
+        const tri = new THREE.CylinderGeometry(0.5, 0.5, 0.04, 3);
+        tri.rotateX(Math.PI / 2);
+        B.put(redMat, tri, d.x, 1.5, d.z, d.ry);
+      }
+    } else if (d.kind === 'pylon') {
+      // A sensor pylon: a slim mast, a sensor head and a slowly blinking light.
+      B.lift = groundAt(map, d.x, d.z);
+      B.put(m.metalMat, G.cyl, d.x, 2, d.z, 0, 0.09, 4, 0.09);
+      B.put(m.darkMetal, G.box, d.x, 4.1, d.z, d.ry, 0.5, 0.35, 0.3);
+      B.put(m.hazardMat, G.box, d.x, 0.3, d.z, 0, 0.4, 0.6, 0.4);
+      const bulb = new THREE.Mesh(G.sphere, pylonGlow);
+      bulb.position.set(d.x, B.lift + 4.4, d.z); bulb.scale.setScalar(0.09);
+      root.add(bulb);
+      lights.push(bulb);
+    } else if (d.kind === 'dam') {
+      // The dam: a concrete wall from the reservoir bed up to the crest, with buttresses and
+      // spillway gates on its downstream (south) face.
+      B.lift = 0;
+      const w = d.x1 - d.x0, depth = d.z1 - d.z0, h = d.top - d.base;
+      B.put(m.concreteMat, G.box, (d.x0 + d.x1) / 2, d.base + h / 2 - 0.06, (d.z0 + d.z1) / 2, 0, w, h, depth);
+      for (let x = d.x0 + 6; x < d.x1 - 4; x += 12) B.put(m.concreteMat, G.box, x, d.base + h / 2, d.z1 + 0.8, 0, 1.6, h, 1.6);
+      for (let x = d.x0 + 12; x < d.x1 - 8; x += 12) B.put(m.darkMetal, G.box, x, d.base + h * 0.45, d.z1 + 0.05, 0, 4, h * 0.35, 0.1);
+    }
+  }
+  B.lift = 0;
+}
+
 /** The battle area's fence (large maps): posts every 8 m with two wires, on the ground's height. */
 function drawFence(B, map, theme, postMat) {
   const f = map.fence;
@@ -915,18 +956,20 @@ function drawFence(B, map, theme, postMat) {
   const sides = [[f[0], f[1], f[2], f[1]], [f[2], f[1], f[2], f[3]], [f[2], f[3], f[0], f[3]], [f[0], f[3], f[0], f[1]]];
   for (const [ax, az, bx, bz] of sides) {
     const len = Math.hypot(bx - ax, bz - az), n = Math.round(len / 8);
-    let px = ax, pz = az, py = groundAt(map, ax, az);
+    let px = ax, pz = az, py = groundAt(map, ax, az), prev = false;
     for (let i = 0; i <= n; i++) {
       const x = ax + (bx - ax) * i / n, z = az + (bz - az) * i / n, y = groundAt(map, x, z);
       // Out over deep water (the river and reservoir) the fence stops.
-      const wet = map.water[Math.min(map.h - 1, Math.floor(z / map.tile)) * map.w + Math.min(map.w - 1, Math.floor(x / map.tile))];
+      const k = Math.min(map.h - 1, Math.floor(z / map.tile)) * map.w + Math.min(map.w - 1, Math.floor(x / map.tile));
+      // A gap where a road goes through (a gateway), and none over deep water.
+      const wet = map.water[k] || map.kinds[k] === 'road';
       if (!wet) {
         B.lift = y;
         B.put(postMat, G.box, x, 0.9, z, 0, 0.1, 1.8, 0.1);
         B.lift = 0;
-        if (i > 0) for (const h of [0.8, 1.6]) B.bar(wire, V(px, py + h, pz), V(x, y + h, z), 0.025, G.cyl);
+        if (i > 0 && prev) for (const h of [0.8, 1.6]) B.bar(wire, V(px, py + h, pz), V(x, y + h, z), 0.025, G.cyl);
       }
-      px = x; pz = z; py = y;
+      px = x; pz = z; py = y; prev = !wet;
     }
   }
   B.lift = 0;

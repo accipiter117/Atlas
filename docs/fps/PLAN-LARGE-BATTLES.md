@@ -70,6 +70,13 @@ Nothing here is live. Each part has tests and passes `npm run check`.
 - **Buildings you can go into:** the town is now a street grid of 1 and 2 storey buildings (walls with a door in the middle of each side, windows, floors, roofs; two storeys have a stair ramp and windows upstairs all round), plus a station by the rail yard, the depot office by the ford, the uplink control block, the quarry office and each base's command block. 44 buildings; every upper floor can be reached by bots. On 4 m tiles doors and windows are a tile wide, which reads as wide bays; finer detail waits for 2 m tiles in towns.
 - Bot games: Conquest at 32 a side, the Coalition won in 8 minutes (so the two earlier Legion wins look like chance, not a western advantage); small Conquest at 10 a side, one win each, both to the 15 minute limit; Breakthrough at 32 a side, the attackers won in 22 minutes with about 150 lives left. For tuning: the attackers' lives barely matter at this size (the clock does the work); consider fewer lives or a smaller sector bonus.
 
+### Halvard Valley, set pieces and perimeter (15 Dec 2026, Matthew: "carry on")
+- **The dam:** the crest now stands 3 m above the valley floor with ramps at each end for the north road, a concrete deck, and a concrete wall face down to the reservoir bed with buttresses and spillway gates (drawn from the map's `decor`). Point C sits on the crest.
+- **The Coalition spaceport:** landing pads either side of the yard, a hangar, fuel tanks and a beacon mast facing the valley. **The Legion garrison:** a bunker line and tank traps facing east.
+- **Breakthrough landing zones** beyond the fences: pads under the attackers' landing site with containers round it; the defenders' fall-back base with pads, two hangars and a fuel tank.
+- **Perimeter:** keep-out signs every 60 m inside the fence, minefield signs outside it, sensor pylons with blinking lights, and gateways in the fence where roads pass through. All drawn only (`decor` in the map data, no effect on the rules).
+- One run of 2 games at 32 a side (seed 4): Coalition won Conquest in 9 minutes; the defenders held Breakthrough in the last sector at 28 minutes with the attackers down to 57 lives. No errors, none out of bounds or drowned.
+
 ### Step 4: vehicles (design)
 A sketch of the data, for when this starts:
 

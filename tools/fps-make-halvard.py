@@ -30,6 +30,7 @@ LAYOUT = os.path.join(ROOT, 'docs', 'fps', 'halvard', 'layout.json')
 OUT = os.path.join(ROOT, 'fps', 'rules', 'maps', 'halvard.json')
 
 TILE = 4
+DAM_TOP = 3.0
 WATER_LEVEL = -1.0
 # Deep water blocks walking unless your feet are this far above its bed (so bridges work).
 LEGEND = {
@@ -38,6 +39,7 @@ LEGEND = {
     "~": {"h": 0, "kind": "water"},
     "_": {"h": 0, "kind": "ford"},
     "f": {"h": 0, "kind": "floor"},
+    "P": {"h": 0, "kind": "pad"},
     "#": {"h": 3.2, "kind": "prefab"},
     "H": {"h": 3.4, "kind": "hab"},
     "F": {"h": 6.5, "kind": "hall"},
@@ -150,7 +152,9 @@ def main():
         # The dam: a causeway carrying the north road, level at one metre, over everything else.
         dx0, dz0, dw, dd = next(p["rect"] for p in L["places"] if p["id"] == "dam")
         on_dam = (lx >= dx0) & (lx <= dx0 + dw) & (lz >= dz0) & (lz <= dz0 + dd)
-        hgt = np.where(on_dam, 1.0, hgt)
+        # Its crest stands DAM_TOP above the valley floor, with ramps at each end for the road.
+        ramp = smooth(np.minimum(lx - dx0, dx0 + dw - lx) / 26)
+        hgt = np.where(on_dam, np.maximum(DAM_TOP * ramp, np.where(ramp < 1, hgt * (1 - ramp), 0)), hgt)
         return hgt
 
     # Corner heights.
@@ -194,6 +198,14 @@ def main():
     def free(c, r):
         return 0 <= c < w and 0 <= r < h and grid[r, c] in '.,' and (c, r) not in blocks
 
+    def pave(lx, lz, wt, dt, ch='P'):
+        """Flat landing pads or concrete (no height): marked on the ground, still open to walk."""
+        c0, r0 = tile_of(lx, lz)
+        for r in range(r0, r0 + dt):
+            for c in range(c0, c0 + wt):
+                if free(c, r):
+                    blocks[(c, r)] = ch
+
     def put(lx, lz, wt, dt, ch, force=False):
         """A block of wt x dt tiles with its north-west tile at layout (lx, lz)."""
         c0, r0 = tile_of(lx, lz)
@@ -236,6 +248,27 @@ def main():
             put(xx, z0 + j, 2, 2, 'H')
         # A command hall in the back corner and some crates.
         put(x0 + (6 if team == 0 else rw - 30), z0 + 16, 6, 4, 'F')
+
+    # The Coalition spaceport: landing pads either side of the yard, hangars at the back, a
+    # beacon mast facing the valley. The Legion garrison: a bunker line and tank traps facing east.
+    for lx, lz in [(722, 196), (722, 284)]:
+        pave(lx, lz, 4, 4)
+    for lx, lz, wt, dt, ch in [(752, 286, 6, 3, 'F'), (700, 286, 2, 2, 'T'), (700, 196, 2, 2, 'T'), (706, 264, 1, 1, 'U')]:
+        put(lx, lz, wt, dt, ch)
+    for lz in (200, 222, 276, 298):
+        put(124, lz, 2, 1, 'B')
+    for lz in range(190, 315, 8):
+        if abs(lz - 250) > 20:
+            put(136, lz, 1, 1, 'x')
+
+    # Breakthrough's landing zones beyond the fences: pads under the attackers' landing site, and
+    # the defenders' fall-back base with pads and two hangars behind the spaceport.
+    bt_hq = L["modes"]["breakthrough"]["hq"]
+    for (hx, hz) in (bt_hq["attackers"], bt_hq["defenders"]):
+        pave(hx - 24, hz - 16, 12, 8)
+    for lx, lz, wt, dt, ch in [(-80, 214, 3, 1, 'C'), (-80, 280, 3, 1, 'C'), (-40, 214, 3, 1, 'C'), (-40, 280, 3, 1, 'C'),
+                               (866, 196, 5, 4, 'F'), (866, 288, 5, 4, 'F'), (836, 214, 2, 2, 'T')]:
+        put(lx, lz, wt, dt, ch)
 
     # Quarry: sheds on the rim, containers and spoil heaps (rubble) on the way down.
     qx, qz, qw, qd = next(p["rect"] for p in L["places"] if p["id"] == "quarry")
@@ -349,6 +382,12 @@ def main():
             continue
         put(lx, lz, 1, 1, rng.choice('xxrbc'))
 
+    # The dam's crest is concrete.
+    for r in range(h):
+        for c in range(w):
+            lx, lz = (c + 0.5) * TILE - band, (r + 0.5) * TILE - band
+            if dx0 + 20 <= lx <= dx0 + dw - 20 and dz0 <= lz <= dz0 + dd and (c, r) not in blocks and grid[r, c] in '.,':
+                grid[r, c] = 'f'
     for (c, r), ch in blocks.items():
         grid[r, c] = ch
 
@@ -440,6 +479,27 @@ def main():
 
     ground = np.round(ground * 20) / 20
 
+    # Things to look at, too thin to matter for cover or routes (drawn only): warning signs along
+    # the inside of the fence, sensor pylons, minefield signs outside it, and the dam's faces.
+    decor = []
+    fx0, fz0, fx1, fz1 = band, band, band + PW, band + PD
+
+    def dry(x, z):
+        c, r = int(x // TILE), int(z // TILE)
+        return 0 <= c < w and 0 <= r < h and grid[r, c] not in '~_,'
+    for (ax, az, bx, bz, ry) in [(fx0, fz0, fx1, fz0, 0), (fx1, fz0, fx1, fz1, -math.pi / 2), (fx1, fz1, fx0, fz1, math.pi), (fx0, fz1, fx0, fz0, math.pi / 2)]:
+        L_ = math.hypot(bx - ax, bz - az)
+        nx, nz = -math.sin(ry), math.cos(ry)  # inward
+        for i, dist in enumerate(np.arange(30, L_ - 10, 60)):
+            x, z = ax + (bx - ax) * dist / L_, az + (bz - az) * dist / L_
+            if dry(x + nx * 2, z + nz * 2):
+                decor.append({"kind": "sign", "x": round(x + nx * 2, 1), "z": round(z + nz * 2, 1), "ry": round(ry, 3)})
+            if dry(x - nx * 6, z - nz * 6) and i % 2 == 0:
+                decor.append({"kind": "mineSign", "x": round(x - nx * 6, 1), "z": round(z - nz * 6, 1), "ry": round(ry + math.pi, 3)})
+            if i % 2 == 1 and dry(x + nx * 4, z + nz * 4):
+                decor.append({"kind": "pylon", "x": round(x + nx * 4, 1), "z": round(z + nz * 4, 1), "ry": round(ry, 3)})
+    decor.append({"kind": "dam", "x0": dx0 + band + 18, "z0": dz0 + band, "x1": dx0 + dw + band - 18, "z1": dz0 + dd + band, "top": DAM_TOP, "base": -4})
+
     def world(lx, lz):
         return [round(lx + band, 2), round(lz + band, 2)]
 
@@ -488,10 +548,10 @@ def main():
             if on:
                 p["y"] = on[0]["y"]
                 continue
-            assert tile_char(p["x"], p["z"]) in '.,f_', f'{mode} point {p["id"]} is on {tile_char(p["x"], p["z"])}'
+            assert tile_char(p["x"], p["z"]) in '.,f_P', f'{mode} point {p["id"]} is on {tile_char(p["x"], p["z"])}'
         for t, sps in lay["spawns"].items():
             for x, z in sps:
-                assert tile_char(x, z) in '.,f', f'{mode} spawn {t} at {x},{z} is on {tile_char(x, z)}'
+                assert tile_char(x, z) in '.,fP', f'{mode} spawn {t} at {x},{z} is on {tile_char(x, z)}'
 
     used = sorted({ch for row in grid for ch in row})
     legend = {ch: LEGEND[ch] for ch in used}
@@ -508,6 +568,7 @@ def main():
         fh.write('  "decks": ' + json.dumps(decks, separators=(',', ':')) + ',\n')
         fh.write('  "walls": ' + json.dumps(walls, separators=(',', ':')) + ',\n')
         fh.write('  "ladders": [],\n')
+        fh.write('  "decor": ' + json.dumps(decor, separators=(',', ':')) + ',\n')
         fh.write(f'  "legend": {json.dumps(legend)},\n')
         fh.write('  "points": ' + json.dumps(layouts["conquest"]["points"]) + ',\n')
         fh.write('  "layouts": ' + json.dumps(layouts, separators=(',', ':')) + '\n}\n')

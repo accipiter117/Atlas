@@ -40,6 +40,8 @@ export function buildMap(data, terrain, modeId = null, teamSize = null) {
     sectorAreas: lay?.sectors ? lay.sectors.map((q) => q.area) : null,
     // Where soldiers may be ([x0, z0, x1, z1]); outside it they have a few seconds to come back.
     bounds: lay?.bounds ?? null, fence: data.fence ?? null,
+    // Things drawn only (signs, sensor pylons, the dam's faces): no part in the rules.
+    decor: data.decor ?? [],
     // Deep water: walked into only from well above its bed (a bridge); landing in it drowns you.
     water: new Uint8Array(n), waterLevel: data.water?.level ?? 0, waterClear: data.water?.clear ?? 3.5,
     grid: data.grid, version: 0,

@@ -1057,4 +1057,5 @@ Matthew wanted to send units through the fog, not only to explored hexes.
 - **Breakthrough clock per sector** (`timePerSectorMs`, the longer of it times the sectors and `timeLimitMs`): a four sector map should not be held to a three sector map's clock.
 - **Falling back when the front moves** gets its own longer countdown (`fallBackMs`), set once at the moment the sector falls and cleared when you are back inside; being caught behind the line is not the same as wandering out.
 - **Buildings on Halvard are edge walls and decks, as on the small maps**, levelled as a whole and skipped on steep ground (river banks). Doors and windows are one 4 m tile wide until towns get 2 m tiles.
+- **Decor is drawn only.** Signs, sensor pylons and the dam's faces come from a `decor` list in the map data and never touch the rules (thin things that would mislead as cover are left out of collision on purpose); anything that should block or hide soldiers stays a tile or a wall.
 - **Breakthrough tickets scale with team size** (`ticketsFor`): twice the soldiers die about twice as often, so the same number of lives per soldier keeps the same pressure at any size.

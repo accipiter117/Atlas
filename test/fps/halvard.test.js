@@ -22,6 +22,13 @@ test('Halvard is listed, large, named, and offers Conquest and Breakthrough for 
   assert.ok(rules.text[data.nameKey]);
   const map = buildMap(data, rules.terrain, 'conquest');
   assert.equal(map.width, 1000); assert.equal(map.depth, 700);
+  // Dressing: signs and sensor pylons along the fence, the dam, landing pads at the spaceport.
+  const kinds = new Set(map.decor.map((d) => d.kind));
+  for (const k of ['sign', 'mineSign', 'pylon', 'dam']) assert.ok(kinds.has(k), `decor has ${k}`);
+  assert.ok(map.kinds.filter((k) => k === 'pad').length > 100);
+  // The dam's crest stands above the reservoir and the river, and point C is on it.
+  const c = map.points.find((p) => p.id === 'C');
+  assert.ok(c.y > 2.5, `C on the crest (${c.y})`);
 });
 
 test('each mode has its own points, bases and battle area, all on open ground and reachable by both sides', () => {
