@@ -472,7 +472,7 @@ function handleEvents(state, me) {
     if (e.type === 'place' || e.type === 'rally') sound.click();
     if (e.type === 'build' || e.type === 'break') coverChanged = true;
     if (e.type === 'break') { fx.puff(e.x, e.y, e.z, '#b9a58a', 10, 1.4); sound.boom(Math.hypot(e.x - me.x, e.z - me.z) + 25); }
-    if (e.type === 'land' && e.id === me.id && e.drop > 1.2) punch.pitch -= Math.min(0.08, e.drop * 0.012);
+    if (e.type === 'land' && e.id === me.id && e.drop > 1.2) punch.shake = Math.max(punch.shake, Math.min(1, e.drop * 0.2));
     if (e.type === 'ping' && s && s.team === me.team) { fx.ring(e.x, e.z, 8, '#4fd0ff'); sound.tone?.('sine', 1400, 900, 0, 0.25, 0.25); }
     if (e.type === 'mineClick') sound.tone?.('square', 2200, 2200, 0, 0.06, 0.2);
     if (e.type === 'capture') hud.addFeed(t('feed.captured', { side: `<span class="t${e.team}">${escapeHtml(t(rules.factions.sides[state.teams[e.team].side].nameKey))}</span>`, id: e.point }));

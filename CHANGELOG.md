@@ -1,5 +1,19 @@
 # Changelog
 
+## Frontier Strike: truer machine gun aim, medics who come for you, weapon attachments (Dec 2026)
+
+What you can try:
+- **The machine guns hit where the red dot sits.** While you aim, the gun no longer sways, bobs or tilts away from the true aim point, and being shot now nudges your real aim (a flinch) instead of only jolting the camera. Aimed spread is tighter on all three machine guns; hip fire is unchanged.
+- **Downed?** The panel now says how far the nearest medic is, and tells you (with a chime and a feed line) when one is on the way.
+- **Medic bots revive first.** They head for a wounded ally within 40 m even in a fight, only stopping to shoot an enemy within 9 m. If enemies are about, they throw smoke onto the wounded ally first, then go in. Revives now take 1.4 seconds (were 2).
+- **Playing a medic** you see a green cross with the distance over every wounded ally (red when they are close to bleeding out), kept to the edge of the screen when they are off it.
+- **Squad mates** have a tiny dot over their heads instead of the spinning triangles.
+- **Weapon attachments.** In Loadout, the new Customise panel lets you fit an optic (reflex, holographic, 3x prism, 6x scope), a barrel (suppressor, compensator, long or short barrel, a choke on shotguns), a magazine (extended, fast, drum) and an underbarrel (vertical or angled grip, bipod, laser) to your main weapon and sidearm. Each has a gain and a cost, the gun is drawn side on so you can see it change, and it looks different in your hands too. Bots fit attachments as well.
+
+Look out for:
+- The 3x prism and 6x scope change how far you zoom; the 6x uses the full-screen scope view.
+- A bipod only helps crouched or prone.
+
 ## Frontier Strike: height, jumping, ladders, buildings and breakable cover (Dec 2026)
 
 What you can try:

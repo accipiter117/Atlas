@@ -654,3 +654,8 @@ Runs (one game each, 10 a side, Veteran, 6 minutes):
 | Colony, 7 | 29, 195 | 109, 117 | ticket gap from point holding; kills even |
 
 No errors, no soldier left inside a wall, and kills even across sides.
+
+## Frontier Strike medic bots (Dec 2026)
+
+Medic bots now put revives first and smoke a wounded ally under fire (brain.medic in fps/rules/bots.json). Sound on paper (a revive saves a ticket and a teammate; smoke blocks the sight lines that made revives suicidal). Checked with staged scenes in test/fps/sim.test.js (a quiet revive, and smoke then revive with an enemy 30 m away) and the existing bot matches on every map in both modes (no errors, matches finish). No further tuning.
+

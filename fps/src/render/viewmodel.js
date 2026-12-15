@@ -134,7 +134,7 @@ function reflexSight(k, M, y, z) {
 /** A prism scope (3x): a short square body you look straight through, with an amber reticle. */
 function prismSight(k, M, y, z) {
   k.box(M.steel, 0.03, 0.012, 0.06, 0, y + 0.006, z);
-  const sy = y + 0.042, a = 0.016, t = 0.007, L = 0.1;
+  const sy = y + 0.048, a = 0.022, t = 0.007, L = 0.1;
   k.box(M.polymer, 2 * a + 2 * t, t, L, 0, sy + a + t / 2, z);
   k.box(M.polymer, 2 * a + 2 * t, t, L, 0, sy - a - t / 2, z);
   for (const s of [-1, 1]) k.box(M.polymer, t, 2 * a, L, s * (a + t / 2), sy, z);
