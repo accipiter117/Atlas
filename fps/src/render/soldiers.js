@@ -2,7 +2,7 @@
 // that always turns to face the camera, showing whichever of the 8 facings
 // matches the angle you see the soldier from. Presentation only.
 
-import { heightOf } from '../sim/match.js';
+import { heightOf, lit } from '../sim/match.js';
 
 const DIR_COUNT = 8;
 
@@ -70,6 +70,12 @@ export class SoldierView {
     this.views = new Map();
     this.shadowGeo = new THREE.CircleGeometry(0.45, 16).rotateX(-Math.PI / 2);
     this.shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false });
+    // Light conditions (set by the game for each match): how dark sprites are, and torches.
+    this.env = { shade: 1, cond: null, torch: null, myTorch: false };
+    const beam = new THREE.ConeGeometry(1, 1, 18, 1, true);
+    beam.translate(0, -0.5, 0).rotateX(Math.PI / 2);
+    this.beamGeo = beam;
+    this.beamMat = new THREE.MeshBasicMaterial({ color: '#fff1c8', transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
   }
 
   ensure(s) {
@@ -101,6 +107,7 @@ export class SoldierView {
     const v = this.views.get(id);
     if (!v) return;
     this.scene.remove(v.group, v.shadow, v.marker);
+    if (v.beam) this.scene.remove(v.beam);
     v.mat.dispose();
     v.marker.material.dispose();
     this.views.delete(id);
@@ -159,6 +166,28 @@ export class SoldierView {
       v.flash = Math.max(0, v.flash - dtMs / 120);
       v.mat.uniforms.flash.value = v.flash * 0.8;
       v.marker.position.set(x, feet + heightOf(rules, s) + 0.3, z);
+      // In poor light a soldier is dark unless lit up: their torch, a flare, a muzzle flash, or your torch on them.
+      const env = this.env;
+      let shade = env.shade;
+      if (env.cond && env.shade < 1 && s.alive && lit(state, env.cond, s)) shade = Math.max(shade, 0.9);
+      if (env.myTorch && env.torch && me && s.alive) {
+        const dx = x - camX, dz = z - camZ, d = Math.hypot(dx, dz);
+        const off = Math.abs(((Math.atan2(-dx, -dz) - me.yaw) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
+        if (d < env.torch.range && off < env.torch.coneDeg * Math.PI / 360) shade = Math.max(shade, 1 - d / env.torch.range * 0.4);
+      }
+      v.mat.uniforms.shade.value = shade;
+      // Their torch beam, when on in the dark.
+      const beamOn = !!(env.cond?.dark && s.alive && !s.downed && s.torch && env.torch);
+      if (beamOn && !v.beam) { v.beam = new THREE.Mesh(this.beamGeo, this.beamMat); this.scene.add(v.beam); }
+      if (v.beam) {
+        v.beam.visible = beamOn;
+        if (beamOn) {
+          const L = env.torch.range * 0.55, R = Math.tan(env.torch.coneDeg * Math.PI / 360) * L;
+          v.beam.position.set(x - Math.sin(s.yaw) * 0.3, feet + heightOf(rules, s) * 0.8, z - Math.cos(s.yaw) * 0.3);
+          v.beam.rotation.set(s.pitch, s.yaw, 0, 'YXZ');
+          v.beam.scale.set(R, R, L);
+        }
+      }
     }
     for (const id of [...this.views.keys()]) if (!state.soldiers.some((s) => s.id === id)) this.remove(id);
   }

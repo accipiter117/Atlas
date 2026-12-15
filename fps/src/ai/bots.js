@@ -22,7 +22,8 @@ export function createBots(state, rules, map, difficulty) {
       yaw: s.yaw, pitch: 0,
     });
   }
-  return { brains, diff, brain: rules.bots.brain, fields: new Map(), rules, map };
+  const dark = !!rules.conditions?.conditions[state.conditionId]?.dark;
+  return { brains, diff, brain: rules.bots.brain, fields: new Map(), rules, map, dark };
 }
 
 /** Commands for every bot this tick. */
@@ -45,7 +46,9 @@ function think(bots, state, s, b) {
   }
   const cls = rules.classes.classes[s.classId];
   const w = weaponOf(rules, s);
-  const cmd = { mx: 0, mz: 0, yaw: b.yaw, pitch: b.pitch, stance: b.stance };
+  // At night some bots carry their torches on (decided afresh each life).
+  if (b.torchLife !== s.deaths) { b.torchLife = s.deaths; b.torch = bots.dark && next(b.rng) < brain.torchChance; }
+  const cmd = { mx: 0, mz: 0, yaw: b.yaw, pitch: b.pitch, stance: b.stance, torch: b.torch };
 
   // Perception, a few times a second.
   if (--b.thinkIn <= 0) {
@@ -85,6 +88,9 @@ function think(bots, state, s, b) {
       if ((gid === 'mine' || gid === 'sandbags') && quiet && onOwnPoint && r < 0.08) cmd.gadget = true;
       if (gid === 'ammoCrate' && quiet && (s.reserve < weaponOf(rules, s).mag * 2 || v.allies.filter((a) => Math.hypot(a.x - s.x, a.z - s.z) < 6).length >= 2) && r < 0.2) cmd.gadget = true;
       if (gid === 'ping' && quiet && r < 0.04) cmd.gadget = true;
+      // Night: light up the ground near a point before walking into it.
+      const near = state.points.some((p) => Math.hypot(p.x - s.x, p.z - s.z) < p.r + 14);
+      if (gid === 'flare' && bots.dark && quiet && near && r < brain.flareChance) cmd.gadget = true;
     }
     // Officers plant a rally beacon out at the front, away from their base, when no enemy is near.
     if (cls.ability === 'rally' && s.charges > 0 && !best && !state.beacons.some((x) => x.owner === s.id)) {

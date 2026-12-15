@@ -54,6 +54,12 @@
       "range": 60,
       "cone": 70,
       "lastMs": 5000
+    },
+    "flare": {
+      "nameKey": "gadget.flare",
+      "charges": 2,
+      "cooldownMs": 30000,
+      "fuseMs": 900
     }
   },
   "perks": {
@@ -223,7 +229,8 @@
       ],
       "gadgets": [
         "smoke",
-        "impact"
+        "impact",
+        "flare"
       ],
       "perks": [
         "grenadier",
@@ -251,7 +258,8 @@
       ],
       "gadgets": [
         "ammoCrate",
-        "smoke"
+        "smoke",
+        "flare"
       ],
       "perks": [
         "beltFeed",
@@ -279,7 +287,8 @@
       ],
       "gadgets": [
         "mine",
-        "smoke"
+        "smoke",
+        "flare"
       ],
       "perks": [
         "holdBreath",
@@ -307,7 +316,8 @@
       ],
       "gadgets": [
         "smoke",
-        "traumaKit"
+        "traumaKit",
+        "flare"
       ],
       "perks": [
         "quickRecovery",
@@ -334,7 +344,8 @@
       ],
       "gadgets": [
         "sandbags",
-        "mine"
+        "mine",
+        "flare"
       ],
       "perks": [
         "sapper",
@@ -361,7 +372,8 @@
       ],
       "gadgets": [
         "ping",
-        "smoke"
+        "smoke",
+        "flare"
       ],
       "perks": [
         "commander",

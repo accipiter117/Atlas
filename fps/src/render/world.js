@@ -187,11 +187,18 @@ function drawDecks(B, map, m) {
           }
           continue;
         }
-        const bridge = map.kinds[k] !== 'floor' && a - groundAt(map, x, z) > 2.5;
+        const bridge = map.kinds[k] !== 'floor' && a - groundAt(map, x, z) > 1.5;
         const roof = map.kinds[k] === 'floor' && i === map.deckN[k] - 1;
         B.put(bridge ? m.metalMat : m.concreteMat, G.box, x, a - th / 2, z, 0, t + 0.02, th, t + 0.02);
         if (roof) B.put(m.roofMat, G.box, x, a + 0.01, z, 0, t + 0.02, 0.02, t + 0.02);
         if (bridge) B.put(m.darkMetal, G.box, x, a - th - 0.25, z, 0, 0.3, 0.5, t + 0.02);
+        // Raised platforms, catwalks and bridges stand on legs at their corners.
+        if (map.kinds[k] !== 'floor' && a - groundAt(map, x, z) > 1.5) {
+          for (const [ox, oz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+            const px = x + ox * (t / 2 - 0.12), pz = z + oz * (t / 2 - 0.12), g0 = groundAt(map, px, pz);
+            if (a - th - g0 > 0.3) B.put(m.darkMetal, G.box, px, (g0 + a - th) / 2, pz, 0, 0.14, a - th - g0, 0.14);
+          }
+        }
       }
     }
   }
@@ -251,6 +258,33 @@ function drawWalls(B, map, m) {
   const W = map.w + 1;
   for (let r = 0; r < map.h; r++) for (let c = 0; c <= map.w; c++) if (map.wallW[r * W + c]) one(map.wallW[r * W + c], wallBaseW(map, c, r), c * t, (r + 0.5) * t, false);
   for (let r = 0; r <= map.h; r++) for (let c = 0; c < map.w; c++) if (map.wallN[r * map.w + c]) one(map.wallN[r * map.w + c], wallBaseN(map, c, r), (c + 0.5) * t, r * t, true);
+}
+
+/**
+ * Lit windows glow in the dark: the warm window pixels of a lit texture become
+ * an emissive map, so they shine however dim the light (walls stay dark).
+ */
+function windowGlow(material, lit) {
+  if (!lit || material.userData.glow || !material.map?.image) return material;
+  const src = material.map.image;
+  const c = document.createElement('canvas');
+  c.width = src.width; c.height = src.height;
+  const g = c.getContext('2d');
+  g.drawImage(src, 0, 0);
+  const img = g.getImageData(0, 0, c.width, c.height), d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const warm = d[i] > 190 && d[i + 1] > 130 && d[i + 2] < 150 && d[i] - d[i + 2] > 70;
+    if (!warm) { d[i] = d[i + 1] = d[i + 2] = 0; }
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  material.emissiveMap = t;
+  material.emissive = new THREE.Color('#ffffff');
+  material.emissiveIntensity = 0.9;
+  material.userData.glow = true;
+  material.needsUpdate = true;
+  return material;
 }
 
 // Shared unit shapes.
@@ -318,7 +352,8 @@ export function buildWorld(scene, map, colours, theme) {
   // Light.
   scene.fog = new THREE.Fog(theme.haze, theme.fog[0], theme.fog[1]);
   scene.background = new THREE.Color(theme.sky);
-  root.add(new THREE.HemisphereLight(theme.hemi.sky, theme.hemi.ground, theme.hemi.intensity));
+  const hemi = new THREE.HemisphereLight(theme.hemi.sky, theme.hemi.ground, theme.hemi.intensity);
+  root.add(hemi);
   const sun = new THREE.DirectionalLight(theme.sun.colour, theme.sun.intensity);
   const sd = V(...theme.sun.dir).normalize();
   sun.target.position.set(cx, 0, cz);
@@ -378,7 +413,7 @@ export function buildWorld(scene, map, colours, theme) {
 
   // Prefab blocks: panels, windows, vents and doors; a parapet, a base band and roof clutter.
   const panelMats = {};
-  const panel = (kind) => (panelMats[kind] ??= lambert(`panel:${kind}:${lit}`, { map: texture('panel', { kind, lit, n: 3 }) }));
+  const panel = (kind) => (panelMats[kind] ??= windowGlow(lambert(`panel:${kind}:${lit}`, { map: texture('panel', { kind, lit, n: 3 }) }), lit));
   faceWalls('prefab', 3.2, (c, r, i, outside) => {
     const v = hash(c, r, i);
     if (outside && v < 0.07) return panel('door');
@@ -409,7 +444,7 @@ export function buildWorld(scene, map, colours, theme) {
   }
 
   // Habs (Siege Line style): dark walls with warm windows under a curved olive roof.
-  const habWall = lambert(`habWall:${lit}`, { map: texture('habWall', { lit }) });
+  const habWall = windowGlow(lambert(`habWall:${lit}`, { map: texture('habWall', { lit }) }), lit);
   const olive = lambert('olive', { map: texture('olive') });
   for (const k of components(map, 'hab')) {
     B.lift = map.base[k.cells[0]];
@@ -433,7 +468,7 @@ export function buildWorld(scene, map, colours, theme) {
   }
 
   // Factory halls: corrugated walls with a strip of windows, roller doors, sawtooth roof, a chimney.
-  const hallWall = lambert(`hall:${lit}`, { map: texture(lit ? 'hallWallLit' : 'hallWall') });
+  const hallWall = windowGlow(lambert(`hall:${lit}`, { map: texture(lit ? 'hallWallLit' : 'hallWall') }), lit);
   const roller = lambert('roller', { map: texture('rollerDoor') });
   faceWalls('hall', 6.5, () => hallWall);
   for (const k of components(map, 'hall')) {
@@ -684,6 +719,7 @@ export function buildWorld(scene, map, colours, theme) {
 
   return {
     root,
+    lights: { hemi, sun },
     /** Redraw breakable cover and walls from the match's map (after a 'break' or 'build'). */
     refresh,
     animate(nowMs) { const on = Math.floor(nowMs / 700) % 2 === 0; for (const l of lights) l.visible = on; },
@@ -770,6 +806,20 @@ function buildSky(root, theme, sunDir, centre) {
   sky.position.copy(centre);
   sky.renderOrder = -10;
   root.add(sky);
+  if (theme.stars) {
+    // A scatter of stars over the upper sky (fixed pattern, presentation only).
+    const r = fxRandom(99), pos = [];
+    for (let i = 0; i < 1400; i++) {
+      const a = r() * Math.PI * 2, y = 0.08 + r() * 0.92, h = Math.sqrt(1 - y * y);
+      pos.push(Math.cos(a) * h * 800, y * 800, Math.sin(a) * h * 800);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    const stars = new THREE.Points(g, new THREE.PointsMaterial({ color: '#dfe6ff', size: 1.6, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.85, depthWrite: false }));
+    stars.position.copy(centre);
+    stars.renderOrder = -9;
+    root.add(stars);
+  }
 }
 
 /** Value noise for the mountains (seeded, cosmetic). */

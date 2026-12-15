@@ -812,8 +812,23 @@ export class ViewModel {
   setLight(theme) {
     this.hemi.color.set(theme.hemi.sky); this.hemi.groundColor.set(theme.hemi.ground);
     // A little less flat light than the world gets: the sky reflection adds the rest.
-    this.hemi.intensity = 0.3 + theme.hemi.intensity * 0.45;
-    this.key.color.set(theme.sun.colour); this.key.intensity = 0.45 + theme.sun.intensity * 0.75;
+    // In the dark your own gun is dim too: every light and the sky reflection are turned down.
+    const k = theme.dark ? 0.35 : 1;
+    this.lightK = k;
+    this.hemi.intensity = (0.3 + theme.hemi.intensity * 0.45) * k;
+    this.key.color.set(theme.sun.colour); this.key.intensity = (0.45 + theme.sun.intensity * 0.75) * k;
+    this.rim.intensity = 0.4 * k;
+    this.dimReflections();
+  }
+
+  /** Scale the gun's sky reflection by the light (dark at night). */
+  dimReflections() {
+    this.gun?.group.traverse((o) => {
+      const m = o.material;
+      if (!m || m.envMapIntensity === undefined) return;
+      m.userData.baseEnv ??= m.envMapIntensity;
+      m.envMapIntensity = m.userData.baseEnv * (this.lightK ?? 1);
+    });
   }
 
   setWeapon(id, weaponId, model, faction) {
@@ -821,6 +836,7 @@ export class ViewModel {
     if (this.gun) this.holder.remove(this.gun.group);
     this.gun = buildGun(weaponId, model, faction);
     this.holder.add(this.gun.group);
+    this.dimReflections();
     this.id = id;
   }
 

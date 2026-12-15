@@ -30,7 +30,7 @@
     <div class="damage" id="damage"></div>
     <div class="hud-bottom">
       <div class="vitals"><span id="class-name"></span><b class="hp"><i id="hp-bar"></i></b><span id="hp-num"></span></div>
-      <div class="kit"><div class="ability" id="ability"></div><div class="ability" id="gadget"></div></div>
+      <div class="kit"><div class="ability" id="ability"></div><div class="ability" id="gadget"></div><div class="ability" id="night-kit" hidden></div></div>
       <div class="ammo"><span id="weapon-name"></span><span class="mag" id="mag"></span><span class="reserve" id="reserve"></span></div>
     </div>
     <div class="click-to-play" id="click-to-play" hidden></div>
@@ -41,7 +41,7 @@
     <p class="sub" id="subtitle"></p>
     <div class="menu-grid">
       <div><h2 data-t="menu.side"></h2><div class="choices" id="pick-side"></div></div>
-      <div><h2 data-t="menu.map"></h2><div class="choices" id="pick-map"></div></div>
+      <div><h2 data-t="menu.map"></h2><div class="choices" id="pick-map"></div><h2 class="sub-h" data-t="menu.conditions"></h2><div class="choices" id="pick-cond"></div></div>
       <div><h2 data-t="menu.mode"></h2><div class="choices" id="pick-mode"></div><p class="blurb" id="mode-blurb"></p></div>
       <div><h2 data-t="menu.bots"></h2><div class="choices" id="pick-bots"></div><h2 class="sub-h" data-t="menu.teamSize"></h2><div class="choices" id="pick-size"></div></div>
     </div>
@@ -103,5 +103,6 @@
 
   <script src="vendor/three.min.js"></script>
   <script type="module" src="src/main.js"></script>
+  <div id="nv-overlay" aria-hidden="true"></div>
 </body>
 </html>

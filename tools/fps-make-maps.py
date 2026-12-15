@@ -54,9 +54,9 @@ COLONY = [
     "...............c........",
     ",,,,,,,,,,,,,,,,,,,,,,,,",
     "........................",
-    "..====.....c.....###....",
-    "................c..#....",
-    ".CC......###.......#..c.",
+    "..====.....c....ffff....",
+    "................ffff....",
+    ".CC......###....ffff..c.",
     ".CC......#..............",
     "=........#....T.........",
     "=...................PPPP",
@@ -69,9 +69,9 @@ COLONY = [
     "=...................PPPP",
     "=........#....T.........",
     ".CC......#..............",
-    ".CC......###.......#..c.",
-    "................c..#....",
-    "..====.....c.....###....",
+    ".CC......###....ffff..c.",
+    "................ffff....",
+    "..====.....c....ffff....",
     "........................",
     ",,,,,,,,,,,,,,,,,,,,,,,,",
     "...............c........",
@@ -93,9 +93,9 @@ REFINERY = [
     ".........,,,,,,,,,,,,,,,",
     "..pppp.p.,....c.........",
     ".........,..FFFFF...TT..",
-    "..cc.....,..FFFFF...TT..",
-    "..C......,..FFFFF.......",
-    "..C......,.........c....",
+    "..ccffff.,..FFFFF...TT..",
+    "..C.ffff.,..FFFFF.......",
+    "..C.ffff.,.........c....",
     ".........,,,,,,,,,,,,,,,",
     "...TT.......pp.pp.p.....",
     "...TT...............CC..",
@@ -116,9 +116,9 @@ REFINERY = [
     "...TT...............CC..",
     "...TT.......pp.p.pp.....",
     ".........,,,,,,,,,,,,,,,",
-    "..C......,.........c....",
-    "..C......,..FFFFF.......",
-    "..cc.....,..FFFFF...TT..",
+    "..C.ffff.,.........c....",
+    "..C.ffff.,..FFFFF.......",
+    "..ccffff.,..FFFFF...TT..",
     ".........,..FFFFF...TT..",
     "..pppp.p.,....c.........",
     ".........,,,,,,,,,,,,,,,",
@@ -143,18 +143,18 @@ OUTPOST_TOP = [
     "........b.....xx.......r",
     "..HH..........r....B....",
     "..HH....RRR.............",
-    "........R..b........bb..",
-    "=.......R......r........",
+    "....ffffR..b........bb..",
+    "=...ffffR......r........",
 ]
 OUTPOST_MID = [
-    "=..........x..........r.",
+    "=...ffff...x..........r.",
     "=LLL..=..........bb...B.",
     "=LLL.....RR.............",
     ",LLL,,,bb,,,,,,,,,,,,,,,",
     ",LLL,,,bb,,,,,,,,,,,,,,,",
     "=LLL.....RR.............",
     "=LLL..=..........bb.....",
-    "=..........x...........r",
+    "=...ffff...x...........r",
 ]
 OUTPOST = OUTPOST_TOP + OUTPOST_MID + list(reversed(OUTPOST_TOP))
 
@@ -254,9 +254,26 @@ def refinery_ground(x, z):
     return crater(x, z, 20, 13, 1.5, 1.2) + crater(x, z, 6, 27, 1.5, 1.0) + cone(x, z, 18, 36, 4.5, 1.5)
 
 
+def trench(x, z, lines, depth, half=0.9):
+    """Slit trenches along polylines (tile corner units): deep along the line, sloping out over a tile."""
+    best = 99.0
+    for (ax, az), (bx, bz) in zip(lines, lines[1:]):
+        dx, dz = bx - ax, bz - az
+        t = max(0.0, min(1.0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)))
+        best = min(best, ((x - ax - dx * t) ** 2 + (z - az - dz * t) ** 2) ** 0.5)
+    if best <= half:
+        return -depth
+    if best <= half + 1:
+        return -depth * (half + 1 - best)
+    return 0.0
+
+
 def outpost_ground(x, z):
-    return (crater(x, z, 5.5, 6.5, 1.8, 1.4) + crater(x, z, 17.5, 3.5, 1.5, 1.2) + crater(x, z, 13, 13, 1.5, 1.1)
-            + cone(x, z, 21, 7, 4, 1.5))
+    h = (crater(x, z, 5.5, 6.5, 1.8, 1.4) + crater(x, z, 17.5, 3.5, 1.5, 1.2)
+         + cone(x, z, 21, 7, 4, 1.5))
+    # Two zigzag trench lines: one guarding point A, one across the middle field.
+    t = min(trench(x, z, [(9, 5), (11, 7), (14, 7), (16, 9)], 1.3), trench(x, z, [(13, 15), (16, 14), (19, 15), (22, 14)], 1.3))
+    return min(h, t) if t < 0 else h
 
 
 def ridge_ground(x, z):
@@ -346,17 +363,66 @@ def ridge_extras():
     return walls, decks, ladders
 
 
+def add(parts, into):
+    for part, out in zip(parts, into):
+        out += part
+
+
 def colony_extras():
-    # Ladders up the two containers at the spawn's edge and the hall block corners.
-    return [], [], [{"c": 18, "r": 3, "dir": "e"}, {"c": 6, "r": 5, "dir": "w"}]
+    walls, decks, ladders = [], [], []
+    # The landing platform: the pad raised 2.4 m on legs, stairs up from the road on both sides
+    # (the eastern half comes from turning this round), railings round the edge. Point B stands on it.
+    for c in range(20, 24):
+        for r in range(17, 23):
+            decks.append({"c": c, "r": r, "y": 2.4})
+        walls.append({"c": c, "r": 17, "side": "n", "type": "rail", "y": 2.4})
+        walls.append({"c": c, "r": 23, "side": "n", "type": "rail", "y": 2.4})
+    for r in (17, 18, 21, 22):
+        walls.append({"c": 20, "r": r, "side": "w", "type": "rail", "y": 2.4})
+    for r in (19, 20):
+        decks.append({"c": 18, "r": r, "y": 0, "y2": 1.2, "axis": "x"})
+        decks.append({"c": 19, "r": r, "y": 1.2, "y2": 2.4, "axis": "x"})
+    # The colony operations block: two storeys, stairs inside, windows on both floors.
+    add(building(16, 11, 4, 3, {"n": "OWOW", "s": "WDWO", "w": "DWO", "e": "OWO"}, storeys=2, stairs=(17, 11)), (walls, decks, ladders))
+    # Ladders: onto a container, the prefab compound's rampart, and up the fuel tank (a risky perch: 7 m).
+    ladders += [{"c": 18, "r": 3, "dir": "e"}, {"c": 3, "r": 5, "dir": "n"}, {"c": 20, "r": 1, "dir": "e"}]
+    return walls, decks, ladders
 
 
 def refinery_extras():
-    return [], [], [{"c": 6, "r": 14, "dir": "e"}, {"c": 15, "r": 3, "dir": "e"}]
+    walls, decks, ladders = [], [], []
+    # A catwalk over the plant at 3.6 m, railed both sides, with ladders at each end.
+    for c in range(9, 19):
+        decks.append({"c": c, "r": 13, "y": 3.6})
+        walls.append({"c": c, "r": 13, "side": "n", "type": "rail", "y": 3.6})
+        walls.append({"c": c, "r": 14, "side": "n", "type": "rail", "y": 3.6})
+    ladders += [{"c": 8, "r": 13, "dir": "e"}, {"c": 19, "r": 13, "dir": "w"}]
+    # The pump house by the road: one storey, a door onto the road, a ladder to its roof.
+    add(building(4, 7, 4, 3, {"n": "WOOW", "s": "WDOW", "w": "OWW", "e": "WDW"}, ladder=(8, 8, "w")), (walls, decks, ladders))
+    # A loading dock against the north hall, with a ramp down to the yard.
+    for c in range(5, 9):
+        for r in (1, 2):
+            decks.append({"c": c, "r": r, "y": 1.2})
+        decks.append({"c": c, "r": 3, "y": 1.2, "y2": 0, "axis": "z"})
+    ladders += [{"c": 6, "r": 14, "dir": "e"}, {"c": 15, "r": 3, "dir": "e"}]
+    return walls, decks, ladders
 
 
 def outpost_extras():
-    return [], [], [{"c": 7, "r": 1, "dir": "e"}, {"c": 11, "r": 4, "dir": "e"}]
+    walls, decks, ladders = [], [], []
+    # A watchtower by point A's approach: a platform 4.5 m up with railings and a ladder.
+    decks.append({"c": 17, "r": 12, "y": 4.5})
+    walls += [{"c": 17, "r": 12, "side": "n", "type": "rail", "y": 4.5},
+              {"c": 17, "r": 12, "side": "w", "type": "rail", "y": 4.5},
+              {"c": 18, "r": 12, "side": "w", "type": "rail", "y": 4.5}]
+    ladders.append({"c": 17, "r": 13, "dir": "n"})
+    # The forward command bunker: firing slits, a door to the trenches, sandbagged roof reached by ladder.
+    add(building(4, 14, 4, 3, {"n": "OWWO", "s": "WDDW", "w": "WWW", "e": "ODO"}, ladder=(3, 15, "e")), (walls, decks, ladders))
+    ladders += [{"c": 7, "r": 1, "dir": "e"}, {"c": 11, "r": 4, "dir": "e"}]
+    # Fences of salvaged sheet across the middle field (breakable).
+    for c in range(14, 19):
+        walls.append({"c": c, "r": 17, "side": "n", "type": "fence"})
+    return walls, decks, ladders
 
 
 def build(m):
@@ -461,7 +527,7 @@ def build(m):
 MAPS = [
     {
         "id": "colony", "nameKey": "map.colony", "west": COLONY, "ground": colony_ground, "extras": colony_extras,
-        "points": [{"id": "A", "x": 48, "z": 13, "r": 5}, {"id": "B", "x": 48, "z": 40, "r": 6}],
+        "points": [{"id": "A", "x": 48, "z": 13, "r": 5}, {"id": "B", "x": 48, "z": 40, "r": 6, "y": 2.4}],
         "theme": {
             "sky": "#d8a47c", "skyTop": "#8fa6c0", "fog": [70, 230], "ground": "#b07a52", "groundSpeck": "#5a3420",
             "road": "rgba(70,58,48,0.55)", "rock": "#8a5a3c", "rockDark": "#5e3a26", "peak": "#c79a78",

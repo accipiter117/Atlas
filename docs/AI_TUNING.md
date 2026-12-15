@@ -659,3 +659,6 @@ No errors, no soldier left inside a wall, and kills even across sides.
 
 Medic bots now put revives first and smoke a wounded ally under fire (brain.medic in fps/rules/bots.json). Sound on paper (a revive saves a ticket and a teammate; smoke blocks the sight lines that made revives suicidal). Checked with staged scenes in test/fps/sim.test.js (a quiet revive, and smoke then revive with an enemy 30 m away) and the existing bot matches on every map in both modes (no errors, matches finish). No further tuning.
 
+## Frontier Strike: bots at night (Dec 2026)
+
+Not tuning: bots now switch on torches at night (bots.json brain.torchChance 0.6, decided each life) and throw flares near points when nothing is in sight (flareChance 0.02 a think). Their sight follows the condition (conditions.json sightMul) with lit soldiers seen at full range. Checked with one 3 minute night match on the refinery, 10 a side, in the tests: torches carried, flares thrown, more than 15 kills, no errors.

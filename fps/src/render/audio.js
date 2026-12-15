@@ -19,6 +19,8 @@ export class Sound {
     this.master = this.ctx.createGain();
     this.master.gain.value = this.volume;
     this.master.connect(this.ctx.destination);
+    // Weather chosen before sound could start begins now.
+    if (this.wantAmbient) this.ambient(this.wantAmbient);
   }
 
   burst(freq, q, decay, gain, dist) {
@@ -36,6 +38,53 @@ export class Sound {
     g.gain.exponentialRampToValueAtTime(0.001, t + decay);
     src.connect(f).connect(g).connect(this.master);
     src.start(t, this.rand() * 0.5, decay + 0.05);
+  }
+
+  /** A looping background of weather: 'wind' (a gusting low roar), 'rain' (a steady hiss), or null for quiet. */
+  ambient(kind) {
+    this.wantAmbient = kind;
+    if (!this.ctx) return;
+    if (this.amb) { try { this.amb.src.stop(); } catch { /* already stopped */ } this.amb = null; }
+    if (!kind) return;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noise; src.loop = true;
+    const f = this.ctx.createBiquadFilter();
+    const g = this.ctx.createGain();
+    if (kind === 'wind') {
+      f.type = 'lowpass'; f.frequency.value = 420; f.Q.value = 0.8;
+      g.gain.value = 0.22;
+      // Gusts: a slow wobble on the volume and the filter.
+      const lfo = this.ctx.createOscillator(), depth = this.ctx.createGain();
+      lfo.frequency.value = 0.13; depth.gain.value = 0.12;
+      lfo.connect(depth).connect(g.gain);
+      const lfo2 = this.ctx.createOscillator(), d2 = this.ctx.createGain();
+      lfo2.frequency.value = 0.21; d2.gain.value = 180;
+      lfo2.connect(d2).connect(f.frequency);
+      lfo.start(); lfo2.start();
+    } else {
+      f.type = 'highpass'; f.frequency.value = 1800; f.Q.value = 0.5;
+      g.gain.value = 0.1;
+    }
+    src.connect(f).connect(g).connect(this.master);
+    src.start();
+    this.amb = { src };
+  }
+
+  /** Thunder: a low rumble that rolls in after a delay (seconds). */
+  thunder(delay) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime + delay;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noise; src.loop = true;
+    const f = this.ctx.createBiquadFilter();
+    f.type = 'lowpass'; f.frequency.value = 140;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.9, t + 0.15);
+    g.gain.exponentialRampToValueAtTime(0.3, t + 0.9);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 3.2);
+    src.connect(f).connect(g).connect(this.master);
+    src.start(t); src.stop(t + 3.3);
   }
 
   shot(weapon, dist, silent) {

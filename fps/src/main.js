@@ -11,6 +11,7 @@ import { SoldierView, loadSheet } from './render/soldiers.js';
 import { ViewModel, buildGun, gunEnvironment } from './render/viewmodel.js';
 import { Effects } from './render/fx.js';
 import { Placed } from './render/placed.js';
+import { Weather } from './render/weather.js';
 import { Sound } from './render/audio.js';
 import { fxRandom } from './render/fxRandom.js';
 import { Input } from './ui/input.js';
@@ -28,13 +29,13 @@ async function json(path) {
 }
 
 async function loadRules() {
-  const [game, classes, modes, bots, factions, mapIndex, text, loadouts, terrain] = await Promise.all([
+  const [game, classes, modes, bots, factions, mapIndex, text, loadouts, terrain, conditions] = await Promise.all([
     json('rules/game.json'), json('rules/classes.json'), json('rules/modes.json'), json('rules/bots.json'),
     json('rules/factions.json'), json('rules/maps/index.json'), json('rules/text/en-GB.json'), json('rules/loadouts.json'),
-    json('rules/terrain.json'),
+    json('rules/terrain.json'), json('rules/conditions.json'),
   ]);
   const maps = Object.fromEntries(await Promise.all(mapIndex.order.map(async (id) => [id, await json(`rules/maps/${id}.json`)])));
-  return { game, classes, modes, bots, factions, maps, mapOrder: mapIndex.order, text, loadouts, terrain };
+  return { game, classes, modes, bots, factions, maps, mapOrder: mapIndex.order, text, loadouts, terrain, conditions };
 }
 
 const rules = await loadRules();
@@ -46,7 +47,7 @@ const t = (key, vars) => {
 const colours = rules.factions.order.map((side) => rules.factions.sides[side].colour);
 
 // Settings kept between visits.
-const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
+const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', conditions: 'day', nightVision: false, bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) ?? {}; } catch { return {}; }
 })());
 const saveSettings = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* private mode */ } };
@@ -71,17 +72,40 @@ const viewModel = new ViewModel();
 const fx = new Effects(scene);
 const placed = new Placed(scene, colours);
 const sound = new Sound();
+const weather = new Weather(scene);
+// Your weapon torch: one spotlight that follows the camera, in the scene only for dark conditions
+// (dimmed when off) so the lighting never changes mid-match and costs nothing by day.
+const torchLight = new THREE.SpotLight('#fff0d0', 0, 30, 0.42, 0.55, 1.2);
+scene.add(torchLight.target);
 const input = new Input(canvas);
 input.sens = settings.sens;
 
 if (!rules.maps[settings.map]) settings.map = rules.mapOrder[0];
 let world = null, worldMapId = null;
-function showMap(id) {
-  if (id === worldMapId) return;
+let lastKitText = null;
+// Light for soldier pictures and torches, shared with the soldier view once it exists.
+const lightEnv = { shade: 1, cond: null, torch: null, myTorch: false };
+/** The map's look, changed by the weather and time of day (Random shows the plain day on the menu). */
+function themeFor(id, condId) {
+  const base = rules.maps[id].theme;
+  const cond = rules.conditions.conditions[condId];
+  if (!cond?.theme) return base;
+  return { ...base, ...cond.theme, dark: !!cond.dark, sun: { ...base.sun, ...cond.theme.sun }, hemi: { ...base.hemi, ...cond.theme.hemi } };
+}
+function showMap(id, condId = settings.conditions) {
+  const cond = rules.conditions.conditions[condId] ? condId : 'day';
+  const key = `${id}:${cond}`;
+  if (key === worldMapId) return;
   world?.dispose();
-  world = buildWorld(scene, buildMap(rules.maps[id], rules.terrain), colours, rules.maps[id].theme);
-  viewModel.setLight(rules.maps[id].theme);
-  worldMapId = id;
+  const theme = themeFor(id, cond);
+  world = buildWorld(scene, buildMap(rules.maps[id], rules.terrain), colours, theme);
+  viewModel.setLight(theme);
+  weather.set(rules.conditions.conditions[cond], world.lights, sound, reduceMotion);
+  const dark = !!rules.conditions.conditions[cond].dark;
+  if (dark) scene.add(torchLight); else scene.remove(torchLight);
+  placed.useLights(dark);
+  Object.assign(lightEnv, { shade: rules.conditions.conditions[cond].shade ?? 1, cond: rules.conditions.conditions[cond], torch: rules.conditions.torch, myTorch: false });
+  worldMapId = key;
 }
 showMap(settings.map);
 let pointViews = [];
@@ -109,6 +133,7 @@ function showLoading() {
 }
 showLoading();
 const soldierView = new SoldierView(scene, sheets, colours);
+soldierView.env = lightEnv;
 
 // Menu.
 function choices(el, items, current, onPick) {
@@ -149,6 +174,8 @@ function classCards(el, team, current, onPick) {
 function drawMenu() {
   choices($('pick-side'), rules.factions.order.map((s, i) => ({ value: i, label: t(rules.factions.sides[s].nameKey) })), settings.side, (v) => { settings.side = v; saveSettings(); drawMenu(); });
   choices($('pick-map'), rules.mapOrder.map((m) => ({ value: m, label: t(rules.maps[m].nameKey) })), settings.map, (v) => { settings.map = v; saveSettings(); showMap(v); drawMenu(); });
+  if (!['random', ...rules.conditions.order].includes(settings.conditions)) settings.conditions = 'day';
+  choices($('pick-cond'), ['random', ...rules.conditions.order].map((c) => ({ value: c, label: t(c === 'random' ? 'cond.random' : rules.conditions.conditions[c].nameKey) })), settings.conditions, (v) => { settings.conditions = v; saveSettings(); showMap(settings.map); drawMenu(); });
   choices($('pick-mode'), rules.modes.order.map((m) => ({ value: m, label: t(rules.modes.modes[m].nameKey) })), settings.mode, (v) => { settings.mode = v; saveSettings(); drawMenu(); });
   $('mode-blurb').textContent = t(rules.modes.modes[settings.mode].blurbKey);
   choices($('pick-size'), rules.game.teamSizes.map((n) => ({ value: n, label: t('menu.perSide', { n }) })), settings.teamSize, (v) => { settings.teamSize = v; saveSettings(); drawMenu(); });
@@ -309,8 +336,8 @@ async function startMatch() {
   await sheetsReady;
   $('deploy').disabled = false;
   const seed = params.has('seed') ? seedFrom(params.get('seed')) : (Date.now() >>> 0);
-  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, playerTeam: settings.side, playerClass: settings.classId, playerLoadout: loadoutFor(settings.classId), playerName: t('you'), teamSize: rules.game.teamSizes.includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
-  showMap(state.mapId);
+  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, conditions: settings.conditions, playerTeam: settings.side, playerClass: settings.classId, playerLoadout: loadoutFor(settings.classId), playerName: t('you'), teamSize: rules.game.teamSizes.includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
+  showMap(state.mapId, state.conditionId);
   hud = new Hud(t, rules, map, colours);
   const bots = createBots(state, rules, map, settings.bots);
   placed.reset();
@@ -327,6 +354,7 @@ async function startMatch() {
   $('death').hidden = true;
   $('pause').hidden = true;
   $('hud').hidden = false;
+  applyNightVision();
   paused = false; deathShown = false; wantDeploy = false;
   deathClass = settings.classId; deathSpawn = 'base';
   acc = 0; last = performance.now();
@@ -537,10 +565,16 @@ input.onKey = (code, down) => {
     else if (!match.state.over) $('board').hidden = true;
   }
   if (down && (code === 'Space' || code === 'Enter') && !player().alive && player().respawnMs <= 0) wantDeploy = true;
+  // N: night vision on or off (how you see only; it changes nothing in the match).
+  if (down && code === 'KeyN') { settings.nightVision = !settings.nightVision; saveSettings(); applyNightVision(); }
   if (down && code === 'KeyP' && !match.state.over && player().alive) {
     if (paused) { setPaused(false); input.lock(); last = performance.now(); } else { setPaused(true); input.unlock(); }
   }
 };
+
+function applyNightVision() {
+  document.body.classList.toggle('nv', !!settings.nightVision && !!match);
+}
 
 // Full screen: a button that shows only when you are not in full screen (F is the revive key).
 function toggleFullscreen() {
@@ -566,6 +600,9 @@ function toMenu() {
   $('board').hidden = true;
   $('death').hidden = true;
   $('menu').hidden = false;
+  applyNightVision();
+  torchLight.intensity = 0;
+  showMap(settings.map);
   drawMenu();
 }
 
@@ -586,6 +623,7 @@ function frame(now) {
 function draw(dtMs, now) {
   renderer.clear();
   if (!match) {
+    weather.update(dtMs, camera);
     // Menu backdrop: a slow pan over the colony.
     const a = now / 30000;
     camera.position.set(48 + Math.cos(a) * 58, 20, 40 + Math.sin(a) * 50);
@@ -645,6 +683,21 @@ function draw(dtMs, now) {
     pv.flag.position.y = 1.0 + 2.7 * Math.abs(p.progress);
   }
   world.animate(now);
+  weather.update(dtMs, camera);
+  // Your torch: follows your view; it only matters (and only shows) in the dark.
+  const cond = rules.conditions.conditions[state.conditionId];
+  const torchOn = !!(cond?.dark && me.alive && !me.downed && me.torch);
+  torchLight.intensity = torchOn ? 2.6 : 0;
+  if (torchOn) {
+    const fwd = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
+    torchLight.position.copy(camera.position).addScaledVector(fwd, 0.3).add(new THREE.Vector3(0, -0.15, 0));
+    torchLight.target.position.copy(camera.position).addScaledVector(fwd, 10);
+  }
+  soldierView.env.myTorch = torchOn;
+  // The night kit reminder: torch and night vision keys, shown in the dark or while night vision is on.
+  const showKit = !!cond?.dark || settings.nightVision;
+  const kitText = showKit ? `<span class="key">T</span> ${t(me.torch ? 'hud.torchOn' : 'hud.torchOff')} <span class="key">N</span> ${t(settings.nightVision ? 'hud.nvOn' : 'hud.nvOff')}` : '';
+  if (kitText !== lastKitText) { $('night-kit').hidden = !showKit; $('night-kit').innerHTML = kitText; lastKitText = kitText; }
   soldierView.update(state, rules, camera, me.id, alpha, now, dtMs);
   fx.syncGrenades(state.grenades);
   placed.sync(state, me.team, now);
@@ -709,6 +762,7 @@ if (params.has('autostart')) {
   if (params.has('side')) settings.side = Number(params.get('side'));
   if (params.has('mode')) settings.mode = params.get('mode');
   if (params.has('map') && rules.maps[params.get('map')]) settings.map = params.get('map');
+  if (params.has('cond')) settings.conditions = params.get('cond');
   if (params.has('class')) settings.classId = params.get('class');
   startMatch();
 }

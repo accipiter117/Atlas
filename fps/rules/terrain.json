@@ -20,7 +20,7 @@
     "winwin2": { "h": 6.4, "open": [[1.0, 2.0], [4.2, 5.2]] },
     "rail": { "h": 1.0, "open": [] },
     "fence": { "h": 2.0, "open": [], "hp": 220, "into": "brokenFence" },
-    "brokenFence": { "h": 0.4, "open": [] },
+    "brokenFence": { "h": 0.3, "open": [] },
     "plank": { "h": 3.2, "open": [], "hp": 300, "into": "breach" },
     "breach": { "h": 3.2, "open": [[0.7, 2.3]] }
   },

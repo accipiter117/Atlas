@@ -1,5 +1,40 @@
 # Changelog
 
+## Frontier Strike: weather, night and more height on every map (Dec 2026)
+
+What you can try:
+- **Weather and time on the menu** (under the map): Day, Dusk, Night, Sandstorm, Rain and storm, Fog, or Random. Each changes the light and the sky, and how far everyone can see:
+  - **Night**: stars, moonlight, glowing windows and street lamps.
+    - Bots see unlit soldiers out to about 40% of their usual distance.
+    - **T** switches your weapon torch: it lights your way and shows you enemies in its beam, but anyone looking your way sees you from far off.
+    - **N** switches night vision: a bright green view.
+    - Every class can now carry **flares** (G): a flare burns for 25 seconds and lights up everyone within 18 m.
+    - Firing gives your position away for a moment.
+  - **Sandstorm**: blowing dust, sight cut hard, gusting wind drowns footsteps.
+  - **Rain and storm**: rain, lightning flashes with thunder, footsteps harder to hear.
+  - **Fog**: thick, pale and quiet.
+  - **Dusk**: low orange sun and long shadows.
+- **More height on the older maps, in their own style:**
+  - **Frontier colony**:
+    - the landing pad is now a raised platform with stairs, and point B is on top;
+    - a two-storey operations block you can enter;
+    - ladders up a container, the walls of the prefab compound and a fuel tank (a high, risky perch).
+  - **Refinery at dusk**:
+    - a railed catwalk over the plant with ladders at each end;
+    - a pump house you can enter, with a ladder to its roof;
+    - a loading dock against the north hall.
+  - **Ruined outpost**:
+    - zigzag slit trenches (one through point A);
+    - a watchtower 4.5 m up;
+    - a forward command bunker with firing slits and a sandbagged roof;
+    - sheet-metal fences across the middle that can be shot down.
+
+Look out for:
+- Night vision only changes how you see; it does not change the match.
+- Bots carry flares only in the dark, and about half of them switch torches on at night.
+
+
+
 ## Frontier Strike: every gun redrawn (Dec 2026)
 
 What you can try:

@@ -186,3 +186,11 @@ body.windowed .feed { top: 56px; }
 .lo-slot-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .lo-slot-list button { text-align: left; min-height: 0; padding: 5px 8px; max-width: 220px; }
 .lo-slot-list small { display: block; font-size: 0.7rem; opacity: 0.8; }
+
+/* Night vision: a green, brightened view with faint scan lines and a dark rim. Presentation only. */
+body.nv canvas#view { filter: brightness(2.4) contrast(1.25) grayscale(1) sepia(1) hue-rotate(58deg) saturate(2.6); }
+body.nv.critical canvas#view { filter: brightness(2.2) contrast(1.25) grayscale(1) sepia(1) hue-rotate(58deg) saturate(1.6); }
+#nv-overlay { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 2;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%); }
+body.nv #nv-overlay { display: block; }
+@media (prefers-reduced-motion: reduce) { #nv-overlay { background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6) 100%); } }

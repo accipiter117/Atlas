@@ -14,6 +14,7 @@ test('menu shows sides, modes, bots and six classes with portraits', async ({ pa
   await expect(page.locator('#pick-side button')).toHaveCount(2);
   await expect(page.locator('#pick-map button')).toHaveCount(4);
   await expect(page.locator('#pick-size button')).toHaveCount(3);
+  await expect(page.locator('#pick-cond button')).toHaveCount(7);
   await expect(page.locator('#pick-mode button')).toHaveCount(2);
   await expect(page.locator('#pick-bots button')).toHaveCount(3);
   await expect(page.locator('#pick-class img')).toHaveCount(6, { timeout: 20000 });
@@ -216,5 +217,39 @@ test('downed: the nearest medic is shown, and medics see markers over wounded al
   await expect(page.locator('#revive-marks .rmark').first()).toBeVisible();
   await expect(page.locator('#revive-marks .rmark').first()).toContainText('m');
   await page.screenshot({ path: 'test-results/fps-revive-marker.png' });
+  expect(errors).toEqual([]);
+});
+
+test('night: the torch and night vision keys work, and the night kit shows on the HUD', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(90000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?test&autostart&cond=night&seed=night');
+  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  expect(await page.evaluate(() => window.__fps.state.conditionId)).toBe('night');
+  await page.keyboard.press('t');
+  await page.evaluate(() => { window.__fps.forceStep(2); window.__fps.drawNow(); });
+  expect(await page.evaluate(() => window.__fps.state.soldiers.find((s) => s.id === window.__fps.state.playerId).torch)).toBe(true);
+  await expect(page.locator('#night-kit')).toContainText('Torch on');
+  await page.keyboard.press('n');
+  await expect(page.locator('body')).toHaveClass(/nv/);
+  await page.screenshot({ path: 'test-results/fps-night.png' });
+  await page.keyboard.press('n');
+  await expect(page.locator('body')).not.toHaveClass(/nv/);
+  expect(errors).toEqual([]);
+});
+
+test('weather: sandstorm and rain matches draw their weather without errors', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(90000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  for (const cond of ['sandstorm', 'rain']) {
+    await page.goto(`fps/?test&autostart&cond=${cond}&seed=${cond}`);
+    await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+    await page.evaluate(() => { window.__fps.forceStep(30); for (let i = 0; i < 5; i++) window.__fps.drawNow(); });
+    await page.screenshot({ path: `test-results/fps-${cond}.png` });
+  }
   expect(errors).toEqual([]);
 });

@@ -20,13 +20,17 @@ export function createMatch(rules, setup) {
   if (!mode) throw new Error(`unknown mode ${setup.mode}`);
   const rng = makeRng(setup.seed);
   const teamSize = setup.teamSize ?? g.teamSize;
+  // Weather and time of day: as chosen, or picked by the match's dice for 'random'.
+  const conds = rules.conditions;
+  const conditionId = conds?.conditions[setup.conditions] ? setup.conditions : conds && setup.conditions === 'random' ? pick(rng, conds.order) : 'day';
+  const dark = !!conds?.conditions[conditionId]?.dark;
   const state = {
-    tick: 0, timeMs: 0, seed: setup.seed, rng, modeId: setup.mode, mapId, over: false, winner: -1,
+    tick: 0, timeMs: 0, seed: setup.seed, rng, modeId: setup.mode, mapId, conditionId, over: false, winner: -1,
     dt: 1000 / g.tickRate,
     teams: rules.factions.order.map((side) => ({ side, tickets: mode.tickets ?? 0, kills: 0 })),
     soldiers: [],
     points: mode.points ? map.points.map((p) => ({ id: p.id, x: p.x, y: p.y, z: p.z, r: p.r, owner: -1, progress: 0, contested: false })) : [],
-    grenades: [], smokes: [], mines: [], crates: [], beacons: [], builds: [],
+    grenades: [], smokes: [], flares: [], mines: [], crates: [], beacons: [], builds: [],
     events: [],
     bleedMs: 0,
     nextId: 1,
@@ -42,7 +46,7 @@ export function createMatch(rules, setup) {
       const name = isPlayer ? setup.playerName : names[team].splice(Math.floor(next(rng) * names[team].length), 1)[0] ?? `Bot ${i}`;
       const s = newSoldier(state, team, classId, name, !isPlayer);
       // Bots are dealt a random kit from their class's options; the player brings their own.
-      s.loadout = isPlayer ? validLoadout(rules, classId, setup.playerLoadout) : randomLoadout(rules, classId, () => next(rng));
+      s.loadout = isPlayer ? validLoadout(rules, classId, setup.playerLoadout) : randomLoadout(rules, classId, () => next(rng), dark);
       if (isPlayer) state.playerId = s.id;
       spawn(state, rules, map, s, 'base');
     }
@@ -54,7 +58,7 @@ function newSoldier(state, team, classId, name, isBot) {
   const s = {
     id: state.nextId++, team, name, isBot, classId, unit: null, loadout: null, mods: {},
     alive: false, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: 0, x: 0, y: 0, z: 0, px: 0, py: 0, pz: 0, vy: 0, grounded: true, peakY: 0, climbing: false, yaw: 0, pitch: 0,
-    stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false,
+    stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false, torch: false,
     mag: 0, reserve: 0, reloadMs: 0, fireMs: 0, bloom: 0, trigger: false, burstLeft: 0,
     slot: 0, stash: { mag: 0, reserve: 0 }, switchMs: 0, cover: 0, peek: false,
     charges: 0, abilityMs: 0, gadgetCharges: 0, gadgetMs: 0,
@@ -173,10 +177,12 @@ export function armed(rules, weaponId, attach) {
 const BARREL = { rifle: 0.2, lmg: 0.3, dmr: 0.3, shotgun: 0.28 };
 
 /** A random loadout from the class's options (for bots). rand returns 0 to 1. */
-export function randomLoadout(rules, classId, rand) {
+export function randomLoadout(rules, classId, rand, dark = false) {
   const opt = rules.loadouts.classes[classId];
   const one = (list) => list[Math.floor(rand() * list.length) % list.length];
-  const lo = { weapon: one(opt.weapons), sidearm: one(opt.sidearms), gadget: one(opt.gadgets), perks: [one(rules.loadouts.generalPerks), one(opt.perks)], attach: {} };
+  // Flares are only worth carrying in the dark.
+  const gadgets = dark ? opt.gadgets : opt.gadgets.filter((g) => g !== 'flare');
+  const lo = { weapon: one(opt.weapons), sidearm: one(opt.sidearms), gadget: one(gadgets.length ? gadgets : opt.gadgets), perks: [one(rules.loadouts.generalPerks), one(opt.perks)], attach: {} };
   // Bots fit about half the slots on their guns, at random.
   for (const id of [lo.weapon, lo.sidearm]) {
     const a = {};
@@ -377,6 +383,9 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
     s.switchMs = so.switchMs * mod(s, 'switchMul', 1); s.reloadMs = 0; s.bloom = 0; s.burstLeft = 0;
   }
   const w = weaponOf(rules, s);
+
+  // Weapon torch on or off.
+  if (cmd.torch !== undefined) s.torch = !!cmd.torch;
 
   // Look.
   if (Number.isFinite(cmd.yaw)) s.yaw = cmd.yaw;
@@ -764,8 +773,8 @@ function resupply(rules, o, mags) {
 /** G: the loadout's gadget. Returns false if it could not be used here. */
 function useGadget(state, rules, map, s, gid, gd) {
   const ahead = (d) => [s.x - Math.sin(s.yaw) * d, s.z - Math.cos(s.yaw) * d];
-  if (gid === 'smoke' || gid === 'impact') {
-    state.grenades.push({ id: state.nextId++, ...throwFrom(rules, s, gid, gid === 'smoke' ? gd.fuseMs : 3000) });
+  if (gid === 'smoke' || gid === 'impact' || gid === 'flare') {
+    state.grenades.push({ id: state.nextId++, ...throwFrom(rules, s, gid, gid === 'impact' ? 3000 : gd.fuseMs) });
     state.events.push({ type: 'throw', id: s.id });
     return true;
   }
@@ -894,6 +903,10 @@ function stepGrenades(state, rules, map, dt) {
       const sm = gadgets.smoke;
       state.smokes.push({ id: n.id, x: n.x, y: Math.max(1.2, n.y), z: n.z, r: sm.radius, leftMs: sm.lastMs });
       state.events.push({ type: 'smoke', id: n.id, x: n.x, z: n.z, r: sm.radius });
+    } else if (n.kind === 'flare') {
+      const fl = rules.conditions?.flare ?? { radius: 18, lastMs: 25000 };
+      state.flares.push({ id: n.id, team: n.team, x: n.x, y: n.y, z: n.z, r: fl.radius, leftMs: fl.lastMs });
+      state.events.push({ type: 'flare', id: n.id, x: n.x, y: n.y, z: n.z });
     } else if (n.kind === 'impact') {
       const im = gadgets.impact;
       explode(state, rules, map, n.x, n.y, n.z, im.radius, im.damage, n.team, n.owner);
@@ -909,6 +922,8 @@ function stepPlaced(state, rules, map, dt) {
   const gd = rules.loadouts?.gadgets ?? {};
   for (const sm of state.smokes) sm.leftMs -= dt;
   state.smokes = state.smokes.filter((sm) => sm.leftMs > 0);
+  for (const f of state.flares) f.leftMs -= dt;
+  state.flares = state.flares.filter((f) => f.leftMs > 0);
   const keepMines = [];
   for (const m of state.mines) {
     m.armMs -= dt;
@@ -1012,20 +1027,38 @@ export function smokeBlocks(state, ax, ay, az, bx, by, bz) {
  * (within hearRange, less for light-footed soldiers) or that its team has
  * spotted. Wounded enemies on the ground are left out. Bots read only this.
  */
+/** Can a soldier be seen from afar in poor light? Torch on in the dark, near a burning flare, or a fresh muzzle flash. */
+export function lit(state, cond, o) {
+  if (cond.dark && o.torch) return true;
+  if (cond.flashMs && state.timeMs - o.loudShotMs < cond.flashMs) return true;
+  for (const f of state.flares) if (Math.hypot(o.x - f.x, o.z - f.z) <= f.r) return true;
+  return false;
+}
+
 export function view(state, rules, map, id, sightRange, hearRange) {
   const me = state.soldiers.find((s) => s.id === id);
   const eye = eyeOf(rules, me);
   const enemies = [];
+  const cond = rules.conditions?.conditions[state.conditionId] ?? { sightMul: 1, hearMul: 1 };
+  const torch = rules.conditions?.torch;
+  const hearing = hearRange * (cond.hearMul ?? 1);
   for (const o of state.soldiers) {
     if (!active(o) || o.team === me.team) continue;
     const d = Math.hypot(o.x - me.x, o.z - me.z);
     const spotted = o.spottedUntil[me.team] > state.timeMs;
-    if (d > sightRange && !spotted) continue;
+    // In the dark, in fog or a storm you see only so far, unless the other soldier is lit
+    // (their torch, a flare, a muzzle flash) or caught in the beam of your own torch.
+    let reach = lit(state, cond, o) ? sightRange : sightRange * (cond.sightMul ?? 1);
+    if (cond.dark && me.torch && torch && d <= torch.range) {
+      const off = Math.abs(((Math.atan2(-(o.x - me.x), -(o.z - me.z)) - me.yaw) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
+      if (off <= torch.coneDeg * DEG / 2) reach = Math.max(reach, torch.range);
+    }
+    if (d > reach && !spotted) continue;
     const oh = heightOf(rules, o);
     const clear = (h) => lineClear(map, me.x, eye, me.z, o.x, o.y + h, o.z) && !smokeBlocks(state, me.x, eye, me.z, o.x, o.y + h, o.z);
-    const seen = d <= sightRange && (clear(oh * 0.75) || clear(oh * 0.95));
-    const hear = hearRange * mod(o, 'hearMul', 1);
-    const heard = d <= hear || (state.timeMs - o.loudShotMs < 400 && d <= hearRange * 3);
+    const seen = d <= reach && (clear(oh * 0.75) || clear(oh * 0.95));
+    const hear = hearing * mod(o, 'hearMul', 1);
+    const heard = d <= hear || (state.timeMs - o.loudShotMs < 400 && d <= hearing * 3);
     if (seen || heard || spotted) enemies.push({ id: o.id, x: o.x, y: o.y, z: o.z, stance: o.stance, height: oh, dist: d, seen });
   }
   return {

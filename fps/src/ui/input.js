@@ -57,6 +57,7 @@ export class Input {
       if (e.code === 'Digit2') this.slot = 1;
       if (e.code === 'KeyR') this.reload = true;
       if (e.code === 'KeyG') this.gadget = true;
+      if (e.code === 'KeyT' && !e.repeat) this.torch = !this.torch;
       if (e.code === 'KeyQ') this.ability = true;
       if (e.code === 'KeyC' || e.code === 'ControlLeft') this.stance = this.stance === 'crouch' ? 'stand' : 'crouch';
       if (e.code === 'KeyZ') this.stance = this.stance === 'prone' ? 'stand' : 'prone';
@@ -94,7 +95,7 @@ export class Input {
     const cmd = {
       mx, mz, yaw: this.yaw, pitch: this.pitch, fire: this.fire, ads: this.ads,
       sprint: this.sprintLatched && mz > 0, stance: this.stance,
-      reload: this.reload, ability: this.ability, gadget: this.gadget, slot: this.slot, jump: this.jump,
+      reload: this.reload, ability: this.ability, gadget: this.gadget, slot: this.slot, jump: this.jump, torch: !!this.torch,
       revive: k.has('KeyF'),
       // Give up while wounded: hold Space for a second.
       giveUp: k.has('Space') && performance.now() - (this.spaceAt ?? Infinity) > 1000,
