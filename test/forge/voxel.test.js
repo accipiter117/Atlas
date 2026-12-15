@@ -331,7 +331,9 @@ test('a unit can carry its own copy of a part, and mirroring twice changes nothi
   assert.equal(resolve(own, library).parts.find((p) => p.id.startsWith('headgear')).shapes.length, helmet.pieces[0].shapes.length);
   assert.equal(partsFor(own, library, 'headgear').stahlhelm, helmet);
   assert.ok(partsFor(own, library, 'headgear').adrian, 'the library parts are still offered');
-  for (const lb of Object.values(libraries)) for (const slot of lb.slots) for (const p of Object.values(lb.parts[slot])) assert.deepEqual(mirrorPart(mirrorPart(p)), JSON.parse(JSON.stringify(p)));
+  // (to 6 places: a few script-made parts carry floating-point crumbs such as -3.6399999999999997)
+  const r6 = (o) => JSON.parse(JSON.stringify(o, (k, v) => (typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v)));
+  for (const lb of Object.values(libraries)) for (const slot of lb.slots) for (const p of Object.values(lb.parts[slot])) assert.deepEqual(r6(mirrorPart(mirrorPart(p))), r6(p));
   // A mirrored shape fills the mirror-image voxels: y becomes -y.
   for (const sh of [{ box: [0, 2, 0, 1, 4, 1], c: '7' }, { ell: [0, 2.3, 5, 2, 1.5, 2], c: '7' }, { rod: [0, 1, 0, 4, 3.5, 2], r: 0.8, c: '7' }, { at: [1, 3, 2], c: '7' }]) {
     const a = compile({ parts: [{ bone: 'b', shapes: [sh] }] }).voxels.map((v) => `${v.x},${-v.y},${v.z}`).sort();
