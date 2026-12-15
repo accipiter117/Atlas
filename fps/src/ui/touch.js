@@ -1,11 +1,11 @@
 // Touch controls for phones and tablets: a move stick on the left, drag anywhere
 // on the right to look, and buttons for fire, aim, jump, crouch, reload, swap,
-// ability, gadget and use. They feed the same Input object the keyboard does,
+// ability, gadget, use and zoom. They feed the same Input object the keyboard does,
 // so the rules see the same commands. Shown only on touch screens.
 
 const BUTTONS = [
   ['fire', 'touch.fire'], ['ads', 'touch.aim'], ['jump', 'touch.jump'], ['crouch', 'touch.crouch'],
-  ['reload', 'touch.reload'], ['swap', 'touch.swap'], ['ability', 'touch.ability'], ['gadget', 'touch.gadget'], ['use', 'touch.use'],
+  ['reload', 'touch.reload'], ['swap', 'touch.swap'], ['ability', 'touch.ability'], ['gadget', 'touch.gadget'], ['use', 'touch.use'], ['zoom', 'touch.zoom'],
 ];
 
 export class TouchControls {
@@ -73,6 +73,7 @@ export class TouchControls {
     if (id === 'swap') i.slot = 1 - i.slot;
     if (id === 'ability') i.ability = true;
     if (id === 'gadget') i.gadget = true;
+    if (id === 'zoom') i.zoomPress = true;
   }
 
   show(on) { this.root.hidden = !on; }

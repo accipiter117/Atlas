@@ -9,6 +9,7 @@
 // Presentation only.
 
 import { fxRandom } from './fxRandom.js';
+import { sight } from './sights.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
@@ -80,6 +81,18 @@ function kit(group) {
       if (axis === 'x') mesh.rotation.z = Math.PI / 2;
       group.add(mesh); return mesh;
     },
+    /** A ring facing along the gun (an aperture, a sight housing). */
+    ring(m, r, tube, x, y, z) {
+      const mesh = new THREE.Mesh(cached(`r${r},${tube}`, () => new THREE.TorusGeometry(r, tube, 8, 28)), m);
+      mesh.position.set(x, y, z);
+      group.add(mesh); return mesh;
+    },
+    /** A flat round pane facing along the gun (a lens). */
+    disc(m, r, x, y, z) {
+      const mesh = new THREE.Mesh(cached(`d${r}`, () => new THREE.CircleGeometry(r, 28)), m);
+      mesh.position.set(x, y, z);
+      group.add(mesh); return mesh;
+    },
     ball(m, r, x, y, z) {
       const mesh = new THREE.Mesh(cached(`s${r}`, () => new THREE.SphereGeometry(r, 12, 10)), m);
       mesh.position.set(x, y, z);
@@ -141,20 +154,6 @@ function pistolGrip(k, m, y, z, scale = 1, rake = 0.035, wide = 0.034) {
 /** Grip texture: a few dark lines across the back strap. */
 function stipple(k, M, y, z, n, step, rake) {
   for (let i = 0; i < n; i++) k.box(M.black, 0.036, 0.003, 0.012, 0, y - 0.03 - i * step, z + 0.05 + (i * step) * rake);
-}
-
-/** A red dot (holographic) sight. Returns the height of its dot. */
-function holoSight(k, M, y, z) {
-  k.box(M.steel, 0.034, 0.012, 0.075, 0, y + 0.006, z);
-  for (const s of [-1, 1]) k.profile(M.polymer, [[z - 0.032, y + 0.012], [z + 0.035, y + 0.012], [z + 0.035, y + 0.07], [z - 0.022, y + 0.07]], 0.007, s * 0.02, 0.0015);
-  k.box(M.polymer, 0.047, 0.008, 0.062, 0, y + 0.068, z + 0.002);
-  k.box(M.glass, 0.032, 0.046, 0.002, 0, y + 0.038, z - 0.02);
-  k.box(M.lensGlass, 0.032, 0.046, 0.002, 0, y + 0.038, z + 0.03);
-  k.ball(M.dot, 0.0016, 0, y + 0.038, z - 0.021);
-  k.box(M.steel, 0.008, 0.014, 0.03, 0.025, y + 0.05, z + 0.01);
-  for (let i = 0; i < 2; i++) k.cyl(M.steelLight, 0.004, 0.003, 0.029, y + 0.046 + i * 0.008, z + 0.005, 'x', 10);
-  k.cyl(M.steel, 0.006, 0.012, -0.022, y + 0.008, z + 0.01, 'x', 12);
-  return y + 0.038;
 }
 
 /** A rounded limb from a to b (a sleeve, a forearm), as a tapered cylinder. */
@@ -250,77 +249,6 @@ function magazine(km, M, style, z) {
   } else if (style === 'grip') {
     km.box(M.magBase, 0.026, 0.012, 0.044, 0, -0.112, z + 0.006, 0.3);
   }
-}
-
-/** A small open reflex sight: a low base, a thin hoop and an angled pane with a dot. */
-function reflexSight(k, M, y, z) {
-  k.box(M.steel, 0.028, 0.01, 0.045, 0, y + 0.005, z);
-  const dy = y + 0.026;
-  for (const s of [-1, 1]) k.box(M.polymer, 0.004, 0.03, 0.008, s * 0.015, dy, z - 0.012);
-  k.box(M.polymer, 0.034, 0.004, 0.008, 0, dy + 0.016, z - 0.012);
-  k.box(M.glass, 0.026, 0.028, 0.002, 0, dy, z - 0.012, -0.12);
-  k.ball(M.dot, 0.0014, 0, dy, z - 0.014);
-  return dy;
-}
-
-/** A prism scope (3x): a short square body you look straight through, with an amber reticle. */
-function prismSight(k, M, y, z) {
-  k.box(M.steel, 0.03, 0.012, 0.06, 0, y + 0.006, z);
-  const sy = y + 0.048, a = 0.022, t = 0.007, L = 0.1;
-  k.box(M.polymer, 2 * a + 2 * t, t, L, 0, sy + a + t / 2, z);
-  k.box(M.polymer, 2 * a + 2 * t, t, L, 0, sy - a - t / 2, z);
-  for (const s of [-1, 1]) k.box(M.polymer, t, 2 * a, L, s * (a + t / 2), sy, z);
-  k.box(M.accent, 2 * a + 2 * t + 0.004, 0.01, 0.014, 0, sy + a + t + 0.003, z - 0.02);
-  k.box(M.lensGlass, 2 * a, 2 * a, 0.002, 0, sy, z - L / 2);
-  k.box(M.amber, 0.0012, 0.006, 0.001, 0, sy - 0.003, z - L / 2 - 0.002);
-  k.ball(M.amber, 0.0014, 0, sy, z - L / 2 - 0.002);
-  return sy;
-}
-
-/** A long telescopic sight on two rings, with turrets, a wide objective bell and an eyepiece. */
-function scopeSight(k, M, y, z) {
-  const sy = y + 0.045;
-  for (const dz of [0.06, -0.1]) {
-    k.box(M.steel, 0.024, 0.02, 0.018, 0, y + 0.01, z + dz);
-    k.cyl(M.steel, 0.023, 0.018, 0, sy, z + dz, 'z', 20);
-    k.box(M.steelLight, 0.008, 0.008, 0.018, 0.024, sy - 0.006, z + dz);
-  }
-  k.cyl(M.scope, 0.0185, 0.24, 0, sy, z - 0.02, 'z', 24);
-  k.cyl(M.scope, 0.033, 0.06, 0, sy, z - 0.18, 'z', 24, 0.0185);
-  k.cyl(M.scope, 0.033, 0.03, 0, sy, z - 0.225, 'z', 24);
-  k.cyl(M.steelLight, 0.034, 0.004, 0, sy, z - 0.24, 'z', 24);
-  k.cyl(M.lens, 0.029, 0.004, 0, sy, z - 0.242, 'z', 24);
-  k.cyl(M.scope, 0.025, 0.06, 0, sy, z + 0.125, 'z', 24, 0.0195);
-  k.cyl(M.rubber, 0.026, 0.02, 0, sy, z + 0.165, 'z', 24);
-  for (let i = 0; i < 4; i++) k.cyl(M.black, 0.0255, 0.003, 0, sy, z + 0.105 + i * 0.012, 'z', 24);
-  // Turrets: elevation on top, windage on the right, each with a knurled cap.
-  k.cyl(M.scope, 0.012, 0.024, 0, sy + 0.026, z - 0.02, 'y', 16);
-  k.cyl(M.steelLight, 0.0125, 0.008, 0, sy + 0.038, z - 0.02, 'y', 16);
-  k.cyl(M.scope, 0.012, 0.024, 0.026, sy, z - 0.02, 'x', 16);
-  k.cyl(M.steelLight, 0.0125, 0.008, 0.038, sy, z - 0.02, 'x', 16);
-  k.cyl(M.scope, 0.009, 0.02, -0.024, sy, z - 0.02, 'x', 12);
-  return sy;
-}
-
-/** Sight on top of the gun at height y. Returns the height of the line of sight. */
-function sight(k, M, kind, y, z, length) {
-  if (kind === 'holo') return holoSight(k, M, y, z);
-  if (kind === 'reflex') return reflexSight(k, M, y, z);
-  if (kind === 'prism') return prismSight(k, M, y, z);
-  if (kind === 'scope') return scopeSight(k, M, y, z);
-  if (kind === 'ghost') {
-    k.box(M.steel, 0.026, 0.04, 0.014, 0, y + 0.02, z);
-    k.cyl(M.steel, 0.012, 0.01, 0, y + 0.047, z, 'z', 18);
-    k.cyl(M.black, 0.008, 0.012, 0, y + 0.047, z, 'z', 18);
-    k.box(M.steel, 0.006, 0.05, 0.01, 0, y + 0.03, z - length + 0.04);
-    k.ball(M.brass, 0.004, 0, y + 0.055, z - length + 0.04);
-    return y + 0.049;
-  }
-  // Open iron sights: two rear posts with a gap and a thin front post, so the view stays clear.
-  for (const sx of [-1, 1]) k.box(M.steel, 0.007, 0.014, 0.008, sx * 0.009, y + 0.007, z);
-  k.box(M.steel, 0.004, 0.014, 0.006, 0, y + 0.007, z - length);
-  k.ball(M.brass, 0.0022, 0, y + 0.0145, z - length);
-  return y + 0.012;
 }
 
 /** A device on the end of the barrel. Returns the new muzzle position. */
@@ -478,6 +406,11 @@ export function buildGun(weaponId, model, faction, opts = {}) {
     lensGlass: std('#7fb6d9', 0.3, 0.05, { transparent: true, opacity: 0.16 }),
     tab: std('#d9762b', 0.05, 0.7),
     lens: std('#3a6a8f', 0.5, 0.1, { emissive: '#0d2233', emissiveIntensity: 0.6 }),
+    coat: std('#ffb060', 0.4, 0.05, { transparent: true, opacity: 0.26, side: THREE.DoubleSide, depthWrite: false }),
+    germanium: std('#3b2f4a', 0.9, 0.12, { emissive: '#1a0f24', emissiveIntensity: 0.5 }),
+    nvGlass: new THREE.MeshBasicMaterial({ color: '#2fd25a' }),
+    irLens: std('#5a1a1a', 0.3, 0.2, { emissive: '#2a0505', emissiveIntensity: 0.6 }),
+    sightDot: new THREE.MeshBasicMaterial({ color: '#f4f1e8' }),
     brass: std('#c9a14a', 0.75, 0.3),
     shell: std('#a8261c', 0.15, 0.55),
     glove: std(faction.glove, 0.05, 0.85),
@@ -493,6 +426,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
   const BASE = { rifle: 0.62, lmg: 0.78, dmr: 0.86, smg: 0.46, shotgun: 0.7, pistol: 0.2, revolver: 0.26 };
   // A longer or shorter gun of a family gets a longer or shorter front end; the receiver keeps its size.
   const fl = (model.length ?? BASE[kind] ?? 0.6) - (BASE[kind] ?? 0.6);
+  const info = {};
   let sightY, muzzleY = 0.05, muzzleZ, ejectZ = -0.1, pump = null, pistolSlide = null, magZ = -0.18, muzzleKind = null;
   let grip = V(0, -0.075, 0.07), fore, underY;
   const hasStock = (d) => model.stock ?? d;
@@ -536,7 +470,8 @@ export function buildGun(weaponId, model, faction, opts = {}) {
     k.box(M.steel, 0.012, 0.034, 0.012, 0, 0.07, hgEnd - 0.03);
     muzzleZ = hgEnd - bl; muzzleKind = model.suppressor ? 'suppressor' : 'birdcage';
     stock(k, M, hasStock('collapsible'), 0.08, 0.07, furn);
-    sightY = sight(k, M, model.sight ?? 'holo', 0.1, -0.12, 0.5);
+    // Iron sights: the front sight stands on the end of the handguard.
+    sightY = sight(k, M, model.sight ?? 'holo', 0.1, -0.12, hgLen + 0.19, info);
     fore = V(0, 0.008, -0.46 - fl * 0.3); magZ = -0.18; underY = hg === 'slab' ? 0.0 : 0.045 - (hg === 'slim' ? 0.03 : 0.035);
   } else if (kind === 'lmg') {
     // Heavy receiver with a hinged feed cover, a perforated barrel jacket and a carry handle.
@@ -565,7 +500,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
     pistolGrip(k, M.polymer, -0.02, 0.04, 1.05);
     stipple(k, M, -0.02, 0.04, 4, 0.02, 0.45);
     stock(k, M, hasStock('skeleton'), 0.07, 0.11, furn);
-    sightY = sight(k, M, model.sight ?? 'holo', 0.148, -0.13, 0.6);
+    sightY = sight(k, M, model.sight ?? 'holo', 0.148, -0.13, 0.29, info);
     ejectZ = -0.12; fore = V(0, -0.01, -0.36); grip = V(0, -0.08, 0.08); magZ = -0.16; underY = 0.02;
   } else if (kind === 'dmr') {
     const bolt = !!model.bolt;
@@ -603,7 +538,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
     triggerGroup(k, M, -0.02, -0.06, 0.03, M.steel);
     if (style === 'chassis') pistolGrip(k, M.polymer, -0.02, 0.05, 1, 0.03);
     stock(k, M, style, 0.06, 0.06, furn);
-    sightY = sight(k, M, model.sight ?? 'scope', bolt ? 0.065 : 0.072, -0.1, 0.6);
+    sightY = sight(k, M, model.sight ?? 'scope', bolt ? 0.065 : 0.072, -0.1, 0.6, info);
     muzzleY = 0.035; ejectZ = -0.06; fore = V(0, -0.01, -0.48 - fl * 0.3); magZ = -0.13; underY = style === 'chassis' ? 0.003 : -0.028;
   } else if (kind === 'smg') {
     const bullpup = model.mag === 'top';
@@ -640,7 +575,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
       grip = V(0, -0.075, 0.05);
       stock(k, M, hasStock('folding'), 0.06, 0.03, furn);
     }
-    sightY = sight(k, M, model.sight ?? 'holo', bullpup ? 0.126 : 0.094, bullpup ? 0.03 : -0.06, 0.3);
+    sightY = sight(k, M, model.sight ?? 'holo', bullpup ? 0.126 : 0.094, bullpup ? 0.03 : -0.06, 0.3, info);
     muzzleY = 0.04; magZ = bullpup ? -0.15 : -0.12;
   } else if (kind === 'pistol' || kind === 'revolver') {
     if (kind === 'revolver') {
@@ -662,7 +597,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
       k.profile(M.steel, [[0.052, 0.04], [0.068, 0.07], [0.08, 0.068], [0.072, 0.036]], 0.009, 0, 0.002);
       triggerGroup(k, M, 0.012, 0.0, 0.055, M.steel);
       k.profile(M.wood, [[0.055, 0.006], [0.085, 0.01], [0.112, -0.07], [0.105, -0.095], [0.07, -0.095], [0.066, -0.06], [0.06, -0.03], [0.045, -0.018]], 0.032, 0, 0.006);
-      sightY = sight(k, M, 'irons', 0.058, 0.0, L);
+      sightY = sight(k, M, model.sight ?? 'vnotch', 0.058, 0.0, L, info);
       muzzleY = 0.042; muzzleZ = -0.05 - L; ejectZ = 0.5;
       grip = V(0, -0.04, 0.09); fore = V(-0.012, -0.06, 0.06);
     } else {
@@ -676,7 +611,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
       for (let i = 0; i < 4; i++) for (const s of [-1, 1]) ks.box(M.black, 0.002, 0.016, 0.003, s * 0.0152, 0.04, -0.16 + i * 0.006);
       ks.box(M.black, 0.003, 0.012, 0.034, 0.0152, 0.044, -0.055);
       ks.box(M.brass, 0.002, 0.006, 0.016, 0.0156, 0.042, -0.055);
-      sightY = sight(ks, M, model.sight === 'reflex' ? 'reflex' : 'irons', 0.057, model.sight === 'reflex' ? -0.03 : 0.005, L - 0.03);
+      sightY = sight(ks, M, model.sight === 'reflex' ? 'reflex' : (model.sight ?? 'notch3'), 0.057, model.sight === 'reflex' ? -0.03 : 0.005, L - 0.03, info);
       body.add(slide);
       k.cyl(M.steelLight, 0.007, 0.012, 0, 0.036, -0.08 - L / 2 + 0.005);
       // Frame: dust cover with a rail, trigger guard, beavertail and a raked grip.
@@ -723,7 +658,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
       k.box(M.steel, 0.056, 0.06, 0.05, 0, 0.03, 0.115);
     } else stock(k, M, style, 0.068, 0.1, furn);
     k.box(M.accent, 0.062, 0.079, 0.02, 0, 0.03, -0.2);
-    sightY = sight(k, M, model.sight && model.sight !== 'irons' ? model.sight : 'ghost', 0.078, -0.06, 0.2 + bl);
+    sightY = sight(k, M, model.sight && model.sight !== 'irons' ? model.sight : 'ghost', 0.078, -0.06, 0.2 + bl, info);
     muzzleY = 0.055; muzzleZ = -0.2 - tube; ejectZ = -0.05; fore = V(0, -0.02, -0.36); underY = 0.004; grip = V(0, -0.065, style === 'none' ? 0.13 : 0.12);
   }
 
@@ -769,7 +704,7 @@ export function buildGun(weaponId, model, faction, opts = {}) {
   g.add(flash);
   // Where the gun rests at the hip: long guns turned a little so you see their right side, handguns held higher and closer.
   const hip = pistolKind ? { x: 0.085, y: -0.075, z: -0.22, ry: 0.16 } : { x: 0.125, y: -0.13, z: -0.26, ry: 0.07 };
-  return { group: g, mag, pump, slide: pistolSlide, flash, sightY, muzzleY, muzzleZ, ejectZ, hip, magHome: mag.position.clone(), brassMat: M.brass, shellMat: M.shell };
+  return { group: g, mag, pump, slide: pistolSlide, flash, sightY, muzzleY, muzzleZ, ejectZ, hip, lens: info.lens ?? null, eye: info.eye ?? null, magHome: mag.position.clone(), brassMat: M.brass, shellMat: M.shell };
 }
 
 /**
@@ -876,11 +811,13 @@ export class ViewModel {
 
   look(dx, dy) { this.swayX = Math.max(-0.025, Math.min(0.025, this.swayX - dx * 0.00035)); this.swayY = Math.max(-0.025, Math.min(0.025, this.swayY + dy * 0.00035)); }
 
-  update(s, weapon, dtMs, reduceMotion) {
+  /** aimMs: how long raising the sight takes (the same time the rules use for aimed spread). */
+  update(s, weapon, dtMs, reduceMotion, aimMs) {
     if (!this.gun) return;
     const sec = dtMs / 1000;
     this.time += sec;
-    this.adsT += ((s.ads ? 1 : 0) - this.adsT) * Math.min(1, sec * 14);
+    // Eased so the gun is about 95% of the way up when the rules count you as fully aimed.
+    this.adsT += ((s.ads ? 1 : 0) - this.adsT) * Math.min(1, sec * (s.ads ? 3000 : 6000) / aimMs);
     this.kick = Math.max(0, this.kick - sec * 7);
     const moving = Math.min(1, s.moving / 4);
     if (!reduceMotion) this.bob += sec * (s.sprinting ? 13 : 8) * moving;
@@ -891,7 +828,8 @@ export class ViewModel {
     // in the sight sits on the real aim point (where the bullets go: the screen centre).
     const steady = 1 - this.adsT * 0.94;
     const S = this.holder.scale.x;
-    const hip = this.gun.hip, ads = { x: 0, y: -this.gun.sightY * S, z: -0.29 };
+    // A glass sight is brought up close to the eye (about 20 cm), so its window fills a useful part of the view.
+    const hip = this.gun.hip, ads = { x: 0, y: -this.gun.sightY * S, z: this.gun.lens ? -0.2 - this.gun.lens.z * S : this.gun.eye ? -this.gun.eye.dist - this.gun.eye.z * S : -0.29 };
     const k = this.adsT;
     const x = hip.x + (ads.x - hip.x) * k + (Math.sin(this.bob) * bobAmt + this.swayX) * steady;
     let y = hip.y + (ads.y - hip.y) * k + (Math.abs(Math.cos(this.bob)) * bobAmt + this.swayY + breathe) * steady;
@@ -941,6 +879,24 @@ export class ViewModel {
       this.scene.remove(b.m);
       return false;
     });
+  }
+
+  /**
+   * Where the sight's window is on screen (CSS pixels, w by h): the point it
+   * aims at (straight along the barrel) and its outline, to draw the reticle in.
+   */
+  lensOnScreen(w, h) {
+    const L = this.gun?.lens;
+    if (!L) return null;
+    const m = this.gun.group.matrixWorld;
+    const px = (x, y, z) => { const v = V(x, y, z).applyMatrix4(m).project(this.camera); return [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h]; };
+    const a = px(0, L.y, L.z - 4), c = px(0, L.y, L.z);
+    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => px(sx * L.w / 2, L.y + sy * L.h / 2, L.z));
+    const aim = { x: a[0], y: a[1] };
+    if (!L.round) return { aim, clip: corners };
+    const rx = Math.hypot(corners[1][0] - corners[0][0], corners[1][1] - corners[0][1]) / 2;
+    const ry = Math.hypot(corners[2][0] - corners[1][0], corners[2][1] - corners[1][1]) / 2;
+    return { aim, clip: { x: c[0], y: c[1], rx, ry } };
   }
 
   render(renderer, aspect, hidden) {

@@ -1,5 +1,36 @@
 # Changelog
 
+## Frontier Strike: sights, reticles and scopes (Dec 2026)
+
+What you can try (Customise, Optic slot):
+- **Each sight looks and handles differently.** Its reticle sits crisply inside the sight's own glass.
+  - **Red dot:** a small round window and one dot. The quickest to raise and to move with.
+  - **Holographic:** a wide square window with a ring and dot. Slightly slower, steadier on the move.
+  - **Ring sight:** a green circle with no centre dot, the fastest of all, loose for careful shots.
+- **Magnified optics are seen through an eyepiece.** The world around the scope stays in view, blurred and darkened behind the scope tube. The eyepiece drifts a little as you move and breathe, and a dark crescent creeps in when it does.
+  - prism 3x: amber chevron with range marks;
+  - short scope 4x: duplex crosshair;
+  - long scope 8x: mil-dots;
+  - holo with a flip magnifier (1.5x and 3.5x);
+  - variable scope (1.5x, 3x and 6x);
+  - sniper scope (3x, 6x and 12x, with drop marks);
+  - thermal scope 4x: soldiers glow white; while aiming you see through fog, storms, darkness and smoke;
+  - night scope 4x: bright green in the dark, washed out by day.
+- **Zoom key:** X steps through the zoom levels (the mouse wheel does too while aiming; the wheel still swaps weapons when you are not aiming). On touch screens there is a Zoom button.
+- **Aiming takes a moment.** Spread tightens as the sight comes up. Light sights are quick; big scopes and heavy guns are slow.
+- **Iron sights differ by gun:**
+  - pistols: three-dot notch and post;
+  - revolver: V notch;
+  - pump shotgun: ghost ring;
+  - compact shotgun: bead;
+  - carbine: military peep aperture;
+  - assault machine gun: tall post and notch;
+  - the PDW now carries a small red dot.
+  - The bolt-action rifle's scope has a pointed post reticle and the suppressed marksman rifle's has mil-dots.
+
+Look out for:
+- Three scope views are drawn each frame, so an older laptop may run a little slower while scoped.
+
 ## Frontier Strike: peeking through upstairs windows (Dec 2026)
 
 - Fixed: crouching at an upstairs window (the colony operations block, the ridge tower) now counts as cover, and aiming rises over the sill, just as at a ground-floor window. Bots use upstairs windows as cover too.

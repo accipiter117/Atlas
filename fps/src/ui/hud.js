@@ -180,7 +180,7 @@ export class Hud {
     // Crosshair spread follows the real spread.
     const so = rules.game.soldier;
     const brace = me.stance === 'stand' ? 1 : cls.braceSpreadMul * (w.braceMul ?? 1);
-    const spreadDeg = (me.ads ? w.spread.ads : w.spread.hip) * so.stances[me.stance].spread * brace + w.spread.move * Math.min(1, me.moving / so.stances.stand.speed) + me.bloom;
+    const spreadDeg = (me.ads ? w.spread.hip + (w.spread.ads - w.spread.hip) * (me.aimK ?? 1) : w.spread.hip) * so.stances[me.stance].spread * brace + w.spread.move * Math.min(1, me.moving / so.stances.stand.speed) + me.bloom;
     const ch = $('crosshair');
     ch.style.setProperty('--gap', `${Math.round(4 + spreadDeg * 9)}px`);
     ch.classList.toggle('ads', me.ads);

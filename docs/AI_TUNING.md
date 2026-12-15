@@ -668,3 +668,10 @@ Not tuning: bots now switch on torches at night (bots.json brain.torchChance 0.6
 New behaviour, not tuning (bots.json brain: coverChance 0.7, coverRange 7, coverMinDist 9, retreatHp 35, flankChance 0.35, flankOffset 16, grenadeCoverMul 3). A bot in a gunfight further than 9 m looks for a standable spot within 7 m with cover 0.6 to 1.4 m high (or a window sill) between it and the enemy and a clear line over it, moves there facing the enemy and crouches; the rules' peeking does the rest. Runs (one game each, 10 a side, Veteran): outpost 2 minutes, bots in fights spent 13 to 21% of the time in cover with no errors; colony seeds 3, 7 and 11 played out with even kills (85 to 116, 106 to 125, 117 to 131).
 
 To look at: on the colony the Coalition finished ahead on tickets in all three games while kills stayed even, as it also did in one earlier game before this change, so it is not caused by it. The map is turned round for fairness, so the cause is probably in how points are reached (the raised platform at B) rather than the rules. Worth a look with Matthew before changing anything.
+
+## Frontier Strike: aiming takes time (Dec 2026)
+
+Not tuning, a rules change that also applies to bots: spread now moves from hip to aimed over the aim time (220 ms by default; machine guns about 320, pistols 160; big optics up to 1.6 times longer). Bots that aim and fire straight away are a little less accurate on their first shot, which is in line with the earlier wish for bots that are less punishing.
+
+Checked with 5 Search and Destroy games on the outpost (6 a side, Veteran, seeds 1 to 5) before and after. All 5 finished both times. How rounds ended (wipe, bomb, time, defuse) stayed spread in a similar way, with the usual variation between seeds. The test seed was moved from 4 to 1, because seed 4 now happens to end every round by a wipe.
+

@@ -95,7 +95,7 @@ function newSoldier(state, team, classId, name, isBot) {
     id: state.nextId++, team, name, isBot, classId, unit: null, loadout: null, mods: {},
     alive: false, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: 0, x: 0, y: 0, z: 0, px: 0, py: 0, pz: 0, using: null, useMs: 0, vy: 0, grounded: true, peakY: 0, climbing: false, yaw: 0, pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false, torch: false,
-    mag: 0, reserve: 0, reloadMs: 0, fireMs: 0, bloom: 0, trigger: false, burstLeft: 0,
+    mag: 0, reserve: 0, reloadMs: 0, fireMs: 0, bloom: 0, aimK: 0, trigger: false, burstLeft: 0,
     slot: 0, stash: { mag: 0, reserve: 0 }, switchMs: 0, cover: 0, peek: false,
     charges: 0, abilityMs: 0, gadgetCharges: 0, gadgetMs: 0,
     lastHurtMs: -1e9, lastAttacker: -1, protectMs: 0,
@@ -196,6 +196,9 @@ export function armed(rules, weaponId, attach) {
     adsMoveMul: mul('adsMoveMul'),
     braceMul: mul('braceMul'),
     adsZoom: m.zoom ?? base.adsZoom,
+    adsTimeMul: mul('adsTimeMul'),
+    thermal: !!m.thermal,
+    nightSight: !!m.nightSight,
     silent: !!(base.silent || m.silent),
     flash: (base.flash ?? 1) * mul('flashMul'),
     spread: {
@@ -245,6 +248,11 @@ function mergeMods(rules, perks) {
 const mod = (s, k, d) => s.mods[k] ?? d;
 
 /** The weapon in the soldier's hands: slot 0 is the main weapon, slot 1 the sidearm. */
+/** How long it takes to raise this weapon's sight fully, in milliseconds (the weapon's own time, or the soldier default, times its optic's). */
+export function aimMs(rules, w) {
+  return Math.max(1, (w.adsMs ?? rules.game.soldier.adsMs) * (w.adsTimeMul ?? 1));
+}
+
 export function weaponOf(rules, s) {
   const id = weaponIdOf(rules, s);
   return armed(rules, id, s.loadout?.attach?.[id]);
@@ -339,7 +347,7 @@ function spawn(state, rules, map, s, where) {
     alive: true, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: g.soldier.health, x, y, z, px: x, py: y, pz: z, vy: 0, grounded: true, peakY: y, climbing: false,
     yaw: Math.atan2(-(map.width / 2 - x), -(map.depth / 2 - z)), pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false,
-    mag: w.mag, reserve: w.reserve + w.mag * extra, reloadMs: 0, fireMs: 0, bloom: 0, trigger: false, burstLeft: 0,
+    mag: w.mag, reserve: w.reserve + w.mag * extra, reloadMs: 0, fireMs: 0, bloom: 0, aimK: 0, trigger: false, burstLeft: 0,
     charges: ab ? ab.charges + (cls.ability === 'grenade' ? mod(s, 'chargesBonus', 0) : 0) : 0, abilityMs: 0,
     gadgetCharges: gd ? gd.charges : 0, gadgetMs: 0,
     lastHurtMs: -1e9, lastAttacker: -1, protectMs: g.soldier.spawnProtectMs, killedBy: -1,
@@ -499,6 +507,10 @@ function stepSoldier(state, rules, map, s, cmd, dt) {
   const mx = busy ? 0 : clamp1(cmd.mx), mz = busy ? 0 : clamp1(cmd.mz);
   const len = Math.hypot(mx, mz);
   s.ads = !!cmd.ads && s.reloadMs <= 0 && s.switchMs <= 0;
+  // Raising the sight takes a moment (longer for heavy guns and big optics); spread
+  // only reaches its aimed value once you are fully on the sight. Lowering is twice as quick.
+  const aimStep = state.dt / aimMs(rules, w);
+  s.aimK = s.ads ? Math.min(1, (s.aimK ?? 0) + aimStep) : Math.max(0, (s.aimK ?? 0) - aimStep * 2);
   s.sprinting = !!cmd.sprint && s.stance === 'stand' && mz > 0.3 && !s.ads && !cmd.fire;
   let speed = (s.sprinting ? so.sprintSpeed * mod(s, 'sprintMul', 1) : st.speed) * cls.speedMul * (w.carryMul ?? 1);
   if (s.ads) speed *= so.adsSpeedMul * (w.adsMoveMul ?? 1);
@@ -709,7 +721,8 @@ function fire(state, rules, map, s, w, cls) {
   s.flashSize = w.flash ?? 1;
   const brace = s.stance === 'stand' ? 1 : cls.braceSpreadMul * (w.braceMul ?? 1);
   const moveFrac = Math.min(1, s.moving / so.stances.stand.speed);
-  const aimSpread = s.ads ? w.spread.ads * mod(s, 'adsSpreadMul', 1) : w.spread.hip;
+  const aimK = s.ads ? (s.aimK ?? 1) : 0;
+  const aimSpread = w.spread.hip + (w.spread.ads * mod(s, 'adsSpreadMul', 1) - w.spread.hip) * aimK;
   const spread = (aimSpread * st.spread * brace + w.spread.move * moveFrac * mod(s, 'moveSpreadMul', 1) + s.bloom) * DEG;
   s.bloom = Math.min(w.spread.bloomMax, s.bloom + w.spread.bloom);
   const ox = s.x, oy = eyeOf(rules, s), oz = s.z;
@@ -1258,6 +1271,9 @@ export function view(state, rules, map, id, sightRange, hearRange) {
   const cond = rules.conditions?.conditions[state.conditionId] ?? { sightMul: 1, hearMul: 1 };
   const torch = rules.conditions?.torch;
   const hearing = hearRange * (cond.hearMul ?? 1);
+  // Special optics only help while you are looking through them.
+  const optic = me.ads ? weaponOf(rules, me) : null;
+  const thermal = !!optic?.thermal, night = !!optic?.nightSight;
   for (const o of state.soldiers) {
     if (!active(o) || o.team === me.team) continue;
     const d = Math.hypot(o.x - me.x, o.z - me.z);
@@ -1265,6 +1281,9 @@ export function view(state, rules, map, id, sightRange, hearRange) {
     // In the dark, in fog or a storm you see only so far, unless the other soldier is lit
     // (their torch, a flare, a muzzle flash) or caught in the beam of your own torch.
     let reach = lit(state, cond, o) ? sightRange : sightRange * (cond.sightMul ?? 1);
+    // Looking through a thermal scope, poor conditions do not shorten your sight; through a
+    // night scope, darkness does not (fog and storms still do).
+    if (thermal || (night && cond.dark)) reach = sightRange;
     // Bigger flashes show from further off (a compensator's from the full sight range).
     if (cond.flashMs && state.timeMs - o.flashShotMs < cond.flashMs) reach = Math.max(reach, sightRange * Math.min(1, o.flashSize));
     if (cond.dark && me.torch && torch && d <= torch.range) {
@@ -1273,7 +1292,7 @@ export function view(state, rules, map, id, sightRange, hearRange) {
     }
     if (d > reach && !spotted) continue;
     const oh = heightOf(rules, o);
-    const clear = (h) => lineClear(map, me.x, eye, me.z, o.x, o.y + h, o.z) && !smokeBlocks(state, me.x, eye, me.z, o.x, o.y + h, o.z);
+    const clear = (h) => lineClear(map, me.x, eye, me.z, o.x, o.y + h, o.z) && (thermal || !smokeBlocks(state, me.x, eye, me.z, o.x, o.y + h, o.z));
     const seen = d <= reach && (clear(oh * 0.75) || clear(oh * 0.95));
     const hear = hearing * mod(o, 'hearMul', 1);
     const heard = d <= hear || (state.timeMs - o.loudShotMs < 400 && d <= hearing * 3);

@@ -34,6 +34,7 @@
     },
     "sprintSpeed": 6.4,
     "adsSpeedMul": 0.6,
+    "adsMs": 220,
     "stanceChangeMs": 350,
     "headZone": 0.28,
     "headMul": 1.98,

@@ -41,6 +41,8 @@ export class Input {
     this.slot = 0; this.wheelAt = 0;
     canvas.addEventListener('wheel', (e) => {
       if (!this.enabled || !this.locked || Math.abs(e.deltaY) < 4) return;
+      // While aiming a sight with zoom levels, the wheel changes zoom instead (X does too).
+      if (this.ads && this.onWheelAim?.(Math.sign(e.deltaY), e.timeStamp)) return;
       if (e.timeStamp - this.wheelAt > 350) { this.slot = 1 - this.slot; this.wheelAt = e.timeStamp; }
     }, { passive: true });
     document.addEventListener('keydown', (e) => {
@@ -59,6 +61,7 @@ export class Input {
       if (e.code === 'KeyR') this.reload = true;
       if (e.code === 'KeyG') this.gadget = true;
       if (e.code === 'KeyT' && !e.repeat) this.torch = !this.torch;
+      if (e.code === 'KeyX' && !e.repeat) this.zoomPress = true;
       if (e.code === 'KeyQ') this.ability = true;
       if (e.code === 'KeyC' || e.code === 'ControlLeft') this.stance = this.stance === 'crouch' ? 'stand' : 'crouch';
       if (e.code === 'KeyZ') this.stance = this.stance === 'prone' ? 'stand' : 'prone';

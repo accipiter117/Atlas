@@ -2,7 +2,7 @@
 // and drives the match: 60 rule ticks a second, drawn as fast as the screen
 // allows, blending between ticks so movement looks smooth.
 
-import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout, armed, attachOptions, active, roundJob } from './sim/match.js';
+import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout, armed, attachOptions, active, roundJob, aimMs } from './sim/match.js';
 import { seedFrom } from './sim/rng.js';
 import { buildMap, raycast, heightAt, groundAt } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
@@ -12,6 +12,7 @@ import { ViewModel, buildGun, gunEnvironment } from './render/viewmodel.js';
 import { Effects } from './render/fx.js';
 import { Placed } from './render/placed.js';
 import { Weather } from './render/weather.js';
+import { OpticView } from './render/optic.js';
 import { MatchStats } from './ui/stats.js';
 import { TouchControls, isTouchScreen } from './ui/touch.js';
 import { Sound } from './render/audio.js';
@@ -71,6 +72,10 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, 1, 0.05, 1500);
 camera.rotation.order = 'YXZ';
 const viewModel = new ViewModel();
+// Sights: reticles in the glass, and the eyepiece view for magnified optics.
+const opticView = new OpticView($('optic'), rules.loadouts.optics);
+// The zoom level on a sight that has several (X, the touch Zoom button, or the wheel while aiming).
+let zoomStep = 0, zoomFor = '', zoomStepsNow = 1;
 const fx = new Effects(scene);
 const placed = new Placed(scene, colours);
 const sound = new Sound();
@@ -155,6 +160,7 @@ function applyGraphics() {
 function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false);
+  opticView.resize(w, h, Math.min(devicePixelRatio, 2));
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
 }
@@ -800,6 +806,11 @@ $('pause-loadout').addEventListener('click', () => {
 $('again').addEventListener('click', startMatch);
 $('to-menu').addEventListener('click', toMenu);
 input.onLook = (dx, dy) => viewModel.look(dx, dy);
+input.onWheelAim = (dir) => {
+  if (zoomStepsNow < 2) return false;
+  zoomStep = Math.max(0, Math.min(zoomStepsNow - 1, zoomStep + (dir < 0 ? 1 : -1)));
+  return true;
+};
 input.onKey = (code, down) => {
   if (!match) return;
   if (code === 'Tab') {
@@ -923,9 +934,20 @@ function draw(dtMs, now) {
       $('respawn').disabled = !!state.round || wait > 0;
     }
   }
-  const zoom = me.alive && me.ads ? w.adsZoom : 1;
-  input.zoom = zoom;
-  const fov = settings.fov / zoom;
+  // Sight and zoom: a sight with zoom levels starts on its first when you pick the weapon; X steps through them.
+  const sightKey = `${weaponIdOf(rules, me)}:${w.attachKey ?? ''}`;
+  if (sightKey !== zoomFor) { zoomFor = sightKey; zoomStep = 0; }
+  const steps = opticView.steps(w.model, w.adsZoom);
+  zoomStepsNow = steps.length;
+  if (input.zoomPress) { input.zoomPress = false; if (steps.length > 1) zoomStep = (zoomStep + 1) % steps.length; }
+  zoomStep = Math.min(zoomStep, steps.length - 1);
+  const sightNow = opticView.sightOf(w.model, zoomStep);
+  const aiming = me.alive && !me.downed && me.ads;
+  const zoomNow = steps[zoomStep];
+  // Through an eyepiece only the picture inside is magnified; the world around it stays near normal size.
+  const eyepiece = !!sightNow?.porthole;
+  input.zoom = aiming ? zoomNow : 1;
+  const fov = settings.fov / (aiming ? (eyepiece ? rules.loadouts.optics.blur.wideZoom : zoomNow) : 1);
   if (Math.abs(camera.fov - fov) > 0.01) { camera.fov += (fov - camera.fov) * Math.min(1, dtMs / 60); camera.updateProjectionMatrix(); }
 
   for (const pv of pointViews) {
@@ -955,20 +977,49 @@ function draw(dtMs, now) {
   fx.syncGrenades(state.grenades);
   placed.sync(state, me.team, now);
   fx.update(dtMs);
-  renderer.render(scene, camera);
+  // Through a magnified optic, once it is raised: the eyepiece view. Otherwise the world as normal.
+  const scoped = aiming && eyepiece && viewModel.adsT > 0.85;
+  if (scoped) opticView.renderScoped(renderer, scene, camera, { sight: sightNow, zoom: zoomNow, baseFov: settings.fov, sway: scopeSway(me), timeS: now / 1000, soldiers: soldierView });
+  else renderer.render(scene, camera);
 
-  // Your gun (hidden behind a marksman's scope when aiming, and when dead).
-  const scoped = me.alive && !me.downed && me.ads && (w.model.sight === 'scope' || w.model.scope) && viewModel.adsT > 0.85;
-  $('scope').hidden = !scoped;
+  // Your gun (hidden behind a scope's eyepiece when aiming, and when dead).
   const side = rules.factions.sides[state.teams[me.team].side];
   const weaponId = weaponIdOf(rules, me);
   viewModel.setWeapon(`${weaponId}:${me.team}:${w.attachKey ?? ''}`, weaponId, w.model, side.viewmodel);
-  viewModel.update(me, w, dtMs, reduceMotion);
+  viewModel.update(me, w, dtMs, reduceMotion, aimMs(rules, w));
   viewModel.render(renderer, camera.aspect, !me.alive || me.downed || scoped);
+  drawSight(me, sightNow, aiming, scoped, steps, zoomNow);
   if (state.round) showRoundJob(state, me);
   else if (cls.revive) showRevive(state, me);
   hud.reviveMarks(cls.revive && me.alive && !me.downed ? reviveMarks(state, me) : []);
   hud.update(state, me, dtMs);
+}
+
+/** How far the eyepiece has drifted from your eye (screen heights): mouse movement, walking and breathing. */
+function scopeSway(me) {
+  if (reduceMotion) return { x: 0, y: 0 };
+  const t = performance.now() / 1000, walk = Math.min(1, me.moving / 4);
+  return {
+    x: viewModel.swayX * 1.6 + Math.sin(bobPhase) * 0.012 * walk + Math.sin(t * 0.7) * 0.002,
+    y: viewModel.swayY * 1.6 + Math.abs(Math.cos(bobPhase)) * 0.012 * walk + Math.sin(t * 1.6) * 0.004,
+  };
+}
+
+/** The reticle for your sight (in its glass, or over the eyepiece), the crosshair and the zoom readout. */
+let lastZoomText = '';
+function drawSight(me, sightNow, aiming, scoped, steps, zoomNow) {
+  opticView.clear();
+  const W = innerWidth, H = innerHeight;
+  if (scoped) {
+    const sw = scopeSway(me);
+    opticView.reticle(sightNow.reticle, { x: W / 2, y: H / 2 }, { x: W / 2 + sw.x * H, y: H / 2 + sw.y * H, r: sightNow.porthole / 100 * H }, sightNow.reticleScale ?? 1);
+  } else if (sightNow?.window && me.alive && !me.downed && viewModel.adsT > 0.3) {
+    const lens = viewModel.lensOnScreen(W, H);
+    if (lens) opticView.reticle(sightNow.reticle, lens.aim, lens.clip, 1, Math.min(1, (viewModel.adsT - 0.3) / 0.4));
+  }
+  $('crosshair').classList.toggle('sighted', aiming && !!sightNow);
+  const zt = aiming && steps.length > 1 ? `${escapeHtml(t('hud.zoom', { z: zoomNow }))}<span class="key">X</span>${escapeHtml(t('hud.zoomKey'))}` : '';
+  if (zt !== lastZoomText) { $('zoom-read').hidden = !zt; $('zoom-read').innerHTML = zt; lastZoomText = zt; }
 }
 
 /** Downed: how far the nearest medic is, and whether one is on the way to you. */
