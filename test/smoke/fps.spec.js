@@ -40,9 +40,10 @@ test('a conquest match plays: soldiers fight, the clock runs and the HUD keeps u
   await expect(page.locator('#hud')).toBeVisible();
   await expect(page.locator('#class-name')).toHaveText('Gunner');
   // Step the rules and draw directly: software graphics in a busy test run can be slow to give frames.
-  await page.evaluate(() => { window.__fps.forceStep(900); window.__fps.drawNow(); });
+  // Half a minute: your own squad waits with you while you stand still, so the first fight can take a while.
+  await page.evaluate(() => { window.__fps.forceStep(1800); window.__fps.drawNow(); });
   const s = await page.evaluate(() => ({ t: window.__fps.state.timeMs, kills: window.__fps.state.teams[0].kills + window.__fps.state.teams[1].kills }));
-  expect(s.t).toBeGreaterThan(14000);
+  expect(s.t).toBeGreaterThan(29000);
   expect(s.kills).toBeGreaterThan(0);
   await expect(page.locator('#mag')).toHaveText(/\d+/);
   await expect(page.locator('#points span')).toHaveCount(3);
@@ -533,6 +534,10 @@ test('large battles: Breakthrough shows the sector and attackers\' lives; your s
   await page.evaluate(() => window.__fps.forceStep(2));
   await expect(page.locator('#squad-panel')).toContainText(/Attack|Defend/);
   await page.screenshot({ path: 'test-results/fps-breakthrough-squad.png' });
+  // V again calls the squad back to follow you.
+  await page.keyboard.press('KeyV');
+  await page.evaluate(() => window.__fps.forceStep(2));
+  await expect(page.locator('#squad-panel')).toContainText('Following you');
   // Dead: a safe squad mate is offered as a spawn.
   await page.evaluate(() => {
     const f = window.__fps; const st = f.state; const me = st.soldiers.find((s) => s.id === st.playerId);

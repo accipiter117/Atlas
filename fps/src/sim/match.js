@@ -49,7 +49,7 @@ export function createMatch(rules, setup) {
     state.round = newRound(state, map, 1, 0);
   }
   if (mode.practice) { practice(state, rules, map, setup, mode); return { state, map }; }
-  if (mode.blight) { setupBlight(state, rules, map, setup, mode, blightHelpers); return { state, map }; }
+  if (mode.blight) { setupBlight(state, rules, map, setup, mode, blightHelpers); makeSquads(state, rules, [0]); return { state, map }; }
   const names = [0, 1].map((t) => [...rules.factions.sides[state.teams[t].side].callsigns]);
   for (let team = 0; team < 2; team++) {
     for (let i = 0; i < teamSize; i++) {
@@ -115,18 +115,30 @@ function setupFront(state, rules, map, mode) {
   for (const s of state.soldiers) if (s.team === def && !s.dummy) spawn(state, rules, map, s, first[i++ % first.length]);
 }
 
-/** Split each team into squads in join order (game.json squads); the first member leads. */
-function makeSquads(state, rules) {
+/**
+ * Split each team into squads (game.json squads): as many squads of at least `size` as the team
+ * allows, the rest shared out so none is short (10 a side: two of five); a team smaller than
+ * `size` is one squad. The human player leads their squad; otherwise the first to join leads.
+ * Squads start with no order, which means: follow the leader.
+ */
+function makeSquads(state, rules, teams = [0, 1]) {
   const sq = rules.game.squads;
-  state.squads = [];
+  state.squads ??= [];
   if (!sq) return;
-  for (let team = 0; team < 2; team++) {
+  for (const team of teams) {
     const members = state.soldiers.filter((s) => s.team === team && !s.dummy);
-    for (let i = 0; i < members.length; i += sq.size) {
-      const k = state.squads.filter((q) => q.team === team).length;
-      const squad = { id: state.squads.length, team, nameKey: sq.nameKeys[k % sq.nameKeys.length], members: members.slice(i, i + sq.size).map((m) => m.id), leader: members[i].id, order: null };
+    const me = members.findIndex((s) => s.id === state.playerId);
+    if (me > 0) members.unshift(...members.splice(me, 1));
+    if (!members.length) continue;
+    const count = Math.max(1, Math.floor(members.length / sq.size));
+    const each = Math.floor(members.length / count), extra = members.length % count;
+    let at = 0;
+    for (let k = 0; k < count; k++) {
+      const group = members.slice(at, at + each + (k < extra ? 1 : 0));
+      at += group.length;
+      const squad = { id: state.squads.length, team, nameKey: sq.nameKeys[k % sq.nameKeys.length], members: group.map((m) => m.id), leader: group[0].id, order: null };
       state.squads.push(squad);
-      for (const m of members.slice(i, i + sq.size)) m.squad = squad.id;
+      for (const m of group) m.squad = squad.id;
     }
   }
 }
@@ -136,10 +148,20 @@ export function squadOf(state, s) {
   return s && s.squad >= 0 ? state.squads?.[s.squad] ?? null : null;
 }
 
-/** A squad leader orders the squad to attack or defend a point. Anyone else's order is ignored. */
+/**
+ * A squad leader orders the squad to attack or defend a point, or to follow them (regroup).
+ * Anyone else's order is ignored.
+ */
 function giveOrder(state, s, o) {
   const squad = squadOf(state, s);
-  if (!squad || squad.leader !== s.id || !o || (o.type !== 'attack' && o.type !== 'defend')) return;
+  if (!squad || squad.leader !== s.id || !o) return;
+  if (o.type === 'follow') {
+    if (!squad.order) return;
+    squad.order = null;
+    state.events.push({ type: 'squadOrder', squad: squad.id, by: s.id, order: 'follow' });
+    return;
+  }
+  if (o.type !== 'attack' && o.type !== 'defend') return;
   const p = state.points.find((q) => q.id === o.point && !q.locked);
   if (!p) return;
   if (squad.order && squad.order.point === p.id && squad.order.type === o.type) return;

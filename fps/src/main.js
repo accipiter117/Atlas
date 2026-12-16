@@ -758,7 +758,7 @@ function handleEvents(state, me) {
     // Your squad's new orders, in the feed.
     if (e.type === 'squadOrder' && e.squad === me.squad) {
       const by = state.soldiers.find((x) => x.id === e.by);
-      if (by) hud.addFeed(t('feed.squadOrder', { name: hud.name(by, me), order: escapeHtml(t(`squad.order.${e.order}`, { id: e.point })) }));
+      if (by) hud.addFeed(t('feed.squadOrder', { name: hud.name(by, me), order: escapeHtml(e.order === 'follow' ? t('squad.order.regroup') : t(`squad.order.${e.order}`, { id: e.point })) }));
     }
     if (e.type === 'medicComing' && e.id === me.id && me.downed) {
       const by = state.soldiers.find((x) => x.id === e.by);
@@ -976,6 +976,8 @@ let pendingOrder = null;
 function orderFor(state, me) {
   const squad = squadOf(state, me);
   if (!squad || squad.leader !== me.id) return null;
+  // With the squad on a point order, V calls them back to follow you.
+  if (squad.order) return { type: 'follow' };
   let best = null, bestOff = Infinity;
   for (const p of state.points) {
     if (p.locked) continue;
@@ -983,7 +985,8 @@ function orderFor(state, me) {
     const off = Math.abs(((want - input.yaw) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
     if (off < bestOff) { bestOff = off; best = p; }
   }
-  return best ? { point: best.id, type: best.owner === me.team && !best.contested ? 'defend' : 'attack' } : null;
+  // Only a point you are roughly looking towards (within orderAngle) is ordered.
+  return best && bestOff < rules.game.squads.orderAngle ? { point: best.id, type: best.owner === me.team && !best.contested ? 'defend' : 'attack' } : null;
 }
 
 /** Your squad in the corner: its name, its order and each member (yours in bold, wounded and dead marked). */
@@ -992,7 +995,9 @@ function drawSquad(state, me) {
   const squad = squadOf(state, me);
   const el = $('squad-panel');
   if (!squad) { el.hidden = true; return; }
-  const order = squad.order ? t(`squad.order.${squad.order.type}`, { id: squad.order.point }) : t('squad.order.none');
+  // No order means the squad follows its leader (you, or the bot leading it).
+  const lead = state.soldiers.find((o) => o.id === squad.leader);
+  const order = squad.order ? t(`squad.order.${squad.order.type}`, { id: squad.order.point }) : squad.leader === me.id ? t('squad.order.followYou') : t('squad.order.follow', { name: lead?.name ?? '' });
   const rows = squad.members.map((id) => {
     const m = state.soldiers.find((o) => o.id === id);
     if (!m) return '';

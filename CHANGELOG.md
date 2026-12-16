@@ -150,6 +150,12 @@ What you can try:
 - **Your gun looks used.** Paint has worn through to bare metal on the edges where hands and kit rub, there are fine scratches along the length of the gun, and every part has a little grain and uneven sheen instead of one flat colour. Wooden stocks wear pale at the edges. Gloves and sleeves get a touch of fabric grain.
 - The wear is fixed to the gun, so it moves with it as it sways and kicks. The loadout preview shows it too.
 
+## Frontier Strike: squads in every mode (Dec 2026)
+
+- **Squads everywhere:** Conquest, Team Deathmatch, Search and Destroy, VIP Escort, Breakthrough and Blight all split each side into squads of at least four (10 a side is two squads of five; nobody is left in a squad of two). You lead your own squad.
+- **Your squad follows you** in a loose formation behind and beside you, spreading out when you are on a point. As leader, V sends them to the point you are facing; V again calls them back ("Regroup on me"). The squad panel says what they are doing.
+- **Bot squads move together:** a bot leader picks the objective and the rest go with him, fight what they meet, and break off to catch up if a chase takes them more than about 20 m away. Dead members usually redeploy on their leader.
+
 ## Frontier Strike: large battles and Halvard Valley (Dec 2026, live 16 Dec)
 
 Built on the `fps-large-battles` branch and merged (plan: docs/fps/PLAN-LARGE-BATTLES.md):

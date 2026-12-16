@@ -116,9 +116,14 @@
       "siegeMs": 4000
     },
     "squad": {
-      "_note": "Squad bots follow their squad's order (the leader's point) with followChance when choosing a new goal, and in modes without points stay within followRange metres of their leader. A bot leader passes its chosen point to the squad as an order.",
-      "followChance": 0.75,
-      "followRange": 22,
+      "_note": "Squads in every mode. A member moves with a living leader in a loose formation: slots are [metres to the side, metres behind] the way the leader faces, in member order, spread spreadOnObjective times wider when the leader is on a point or site; the goal moves only when the slot has moved regoal metres. A member chasing a fight more than leash metres from the leader breaks off and catches up, unless the enemy is within leashFight metres. When a human leader orders the squad onto a point (V), members go there instead (followChance when picking) until the leader orders follow; with the leader dead or down they carry on to the squad's order. Dead members redeploy on the leader with spawnOnLeaderChance, else on any squad mate with spawnOnSquadChance. A bot leader picks the objective as any bot would and passes it on as the squad's order.",
+      "slots": [[-3, 3], [3, 3], [0, 6], [-6, 6], [6, 6], [-3, 9], [3, 9]],
+      "spreadOnObjective": 1.8,
+      "regoal": 3,
+      "leash": 22,
+      "leashFight": 12,
+      "followChance": 0.9,
+      "spawnOnLeaderChance": 0.7,
       "spawnOnSquadChance": 0.55
     },
     "thinkTiers": [

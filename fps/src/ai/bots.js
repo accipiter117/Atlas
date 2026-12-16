@@ -164,7 +164,11 @@ function think(bots, state, s, b) {
     const mates = opts.filter((o) => o.startsWith('squad:'));
     const others = opts.filter((o) => o !== 'base' && !o.startsWith('squad:'));
     let choice = 'base';
-    if (mates.length && next(b.rng) < (brain.squad?.spawnOnSquadChance ?? 0)) choice = mates[Math.floor(next(b.rng) * mates.length)];
+    // Squad members would rather join their leader; otherwise any squad mate.
+    const sq = state.squads?.[s.squad];
+    const onLeader = sq && sq.leader !== s.id && mates.includes(`squad:${sq.leader}`);
+    if (onLeader && next(b.rng) < (brain.squad?.spawnOnLeaderChance ?? 0)) choice = `squad:${sq.leader}`;
+    else if (mates.length && next(b.rng) < (brain.squad?.spawnOnSquadChance ?? 0)) choice = mates[Math.floor(next(b.rng) * mates.length)];
     else if (others.length && next(b.rng) < 0.6) choice = others[Math.floor(next(b.rng) * others.length)];
     return { deploy: { classId: s.classId, spawn: choice } };
   }
@@ -207,6 +211,13 @@ function think(bots, state, s, b) {
     if (!best) { b.enemy = -1; b.stance = 'stand'; }
     // Out of the battle area for a while: break off the fight and head back in.
     if (s.oobMs > (brain.oobReturnMs ?? 2000)) { b.enemy = -1; b.stance = 'stand'; }
+    // Strayed too far from a living squad leader chasing a fight: break off and catch up,
+    // unless the enemy is close.
+    const sqv = v.squad, ld = sqv && sqv.leader !== s.id ? sqv.lead : null;
+    if (ld && ld.alive && !ld.downed && !(sqv.order && !ld.isBot) && Math.hypot(ld.x - s.x, ld.z - s.z) > (brain.squad?.leash ?? Infinity)) {
+      const foe = b.enemy >= 0 ? v.enemies.find((e) => e.id === b.enemy) : null;
+      if (!foe || foe.dist > (brain.squad?.leashFight ?? 0)) { b.enemy = -1; b.stance = 'stand'; }
+    }
     chooseGoal(bots, state, s, b, v);
 
     // Gadgets, by what each is for.
@@ -468,8 +479,12 @@ function findCover(bots, s, enemy, away) {
 function chooseGoal(bots, state, s, b, v) {
   const { rules, map, brain } = bots;
   const mode = rules.modes.modes[state.modeId];
+  // The VIP's escorts stay with the VIP, and a planted charge is guarded or rushed by everyone.
+  const special = v.round && ((v.vip && s.team === v.round.attackers) || v.round.bomb);
+  if (s.oobMs <= 0 && !special && squadFollow(bots, state, s, b, v)) return;
   if (v.round && v.vip) { vipGoal(bots, s, b, v.round, v.vip); return; }
   if (v.round) { roundGoal(bots, s, b, v.round); return; }
+  if (b.following) { b.following = false; b.goal = null; }
   const here = b.goal && Math.hypot(b.goal.x - s.x, b.goal.z - s.z);
   // Out of the battle area: drop any flank and head straight back in, to the nearest spot a
   // little way inside it, until back.
@@ -541,19 +556,47 @@ function chooseGoal(bots, state, s, b, v) {
     }
     if (lead) return;
   }
-  // Deathmatch: stay with the squad leader when they are far off; else head for the last enemy
-  // heard of, or roam between the map's points.
-  const lead = v.squad && v.squad.leader !== s.id ? v.squad.lead : null;
-  if (lead && lead.alive && !lead.downed && Math.hypot(lead.x - s.x, lead.z - s.z) > (brain.squad?.followRange ?? 1e9)) {
-    b.goal = { x: lead.x + range(b.rng, -4, 4), y: lead.y, z: lead.z + range(b.rng, -4, 4) };
-    return;
-  }
+  // Deathmatch: head for the last enemy heard of, or roam between the map's points.
   const heard = v.enemies[0];
   if (heard && next(b.rng) < 0.3) { b.goal = { x: heard.x, y: heard.y, z: heard.z }; return; }
   if (!b.goal || here < 3) {
     const p = map.points[Math.floor(next(b.rng) * map.points.length)];
     b.goal = { x: p.x + range(b.rng, -8, 8), y: p.y, z: p.z + range(b.rng, -8, 8) };
   }
+}
+
+/**
+ * A squad member moves with a living leader, in a loose formation behind and beside them
+ * (bots.json squad.slots, metres to the side and behind the way the leader faces), spreading
+ * wider when the leader is on an objective. The exception: when a human leader has ordered the
+ * squad onto a point, the members go there instead (they come back when the leader orders
+ * follow). With the leader dead or down, members carry on towards the squad's objective.
+ * Returns true when it set the goal.
+ */
+function squadFollow(bots, state, s, b, v) {
+  const { brain } = bots;
+  const sq = v.squad, cfg = brain.squad;
+  if (!sq || !cfg?.slots || sq.leader === s.id) return false;
+  const lead = sq.lead;
+  if (!lead || !lead.alive || lead.downed) return false;
+  // A human leader's point order sends the squad there; a bot leader leads it there itself.
+  if (sq.order && !lead.isBot) return false;
+  const i = sq.members.filter((id) => id !== sq.leader).indexOf(s.id);
+  const [side, back] = cfg.slots[Math.max(0, i) % cfg.slots.length];
+  const onObjective = state.points.some((p) => !p.locked && Math.hypot(p.x - lead.x, p.z - lead.z) < p.r) ||
+    (v.round?.sites ?? []).some((p) => Math.hypot(p.x - lead.x, p.z - lead.z) < (p.r ?? 6));
+  const k = onObjective ? cfg.spreadOnObjective : 1;
+  const fx = -Math.sin(lead.yaw), fz = -Math.cos(lead.yaw), rx = Math.cos(lead.yaw), rz = -Math.sin(lead.yaw);
+  const x = lead.x + (rx * side - fx * back) * k, z = lead.z + (rz * side - fz * back) * k;
+  // Move the goal only when the slot has moved on (no twitching while the leader turns on the spot).
+  if (!b.goal || !b.following || Math.hypot(b.goal.x - x, b.goal.z - z) > cfg.regoal) {
+    b.goal = { x, y: lead.y, z };
+    b.via = null;
+  }
+  b.following = true;
+  b.goalPoint = null;
+  b.defending = onObjective;
+  return true;
 }
 
 /**

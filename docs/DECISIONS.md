@@ -1221,3 +1221,12 @@ Matthew's choices: you plus a bot squad; blighted colonists (spores from the min
 - **Terrain detail is generated, not drawn by hand:** rolling noise, craters and berms come from fixed seeds and are kept off roads, bases, the river and the middle of every point, so capture areas stay fair and readable. Boulders are real cover (a tile kind, 1.3 m, crouch height), scrub is drawn only and stays under 40 cm.
 - **Decor is drawn only.** Signs, sensor pylons and the dam's faces come from a `decor` list in the map data and never touch the rules (thin things that would mislead as cover are left out of collision on purpose); anything that should block or hide soldiers stays a tile or a wall.
 - **Breakthrough tickets scale with team size** (`ticketsFor`): twice the soldiers die about twice as often, so the same number of lives per soldier keeps the same pressure at any size.
+
+## Frontier Strike: squads in every mode (Dec 2026)
+
+- **Squad sizes are "at least size", not "exactly size".** The team is cut into floor(n / size) squads and the remainder shared out, so no squad is left short; a team smaller than size is one squad.
+- **The human player always leads their squad** (moved to the front of their team's list when squads are made), in every mode including Blight.
+- **No order means follow the leader.** A bot leader never gives a point order that makes members leave him: they move with him and he takes them to the objective. A human leader's point order (V) does send the members ahead without him, until V calls them back; with the leader dead or down, members carry on to the squad's order or their own choice.
+- **Formation is by slots relative to the leader's facing** (data: bots.json squad.slots), widened on an objective, with a leash on chasing fights, so squads read as squads without bots blocking doorways in a single file.
+- **Exceptions:** a planted charge (everyone guards or rushes it) and the VIP's escorts (who stay with the VIP) are left to the mode's own logic.
+

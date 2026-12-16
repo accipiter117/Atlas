@@ -1,5 +1,5 @@
-// Squads (large battles plan, step 1): teams split into squads, spawning on a squad
-// mate, squad orders from the leader and bots following them.
+// Squads, in every mode: teams split into squads of at least four, the player leading their
+// own, spawning on a squad mate, orders from the leader, and members moving with their leader.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,11 +14,16 @@ function match(teamSize, mode = 'conquest', map = 'colony', seed = 'squads') {
   return createMatch(rules, { seed, mode, map, playerTeam: -1, playerClass: 'rifleman', playerName: 'You', teamSize });
 }
 
-test('each team is split into squads of the set size, in join order, the first member leading', () => {
+test('each team is split into squads of at least four (none left short), in join order, the first member leading', () => {
+  const sizes = (n) => match(n).state.squads.filter((q) => q.team === 0).map((q) => q.members.length);
+  assert.deepEqual(sizes(5), [5]);
+  assert.deepEqual(sizes(15), [5, 5, 5]);
+  assert.deepEqual(sizes(24), [4, 4, 4, 4, 4, 4]);
+  assert.ok(sizes(32).every((n) => n >= sq.size) && sizes(32).reduce((a, n) => a + n, 0) === 32);
   const { state } = match(10);
   for (let team = 0; team < 2; team++) {
     const squads = state.squads.filter((q) => q.team === team);
-    assert.deepEqual(squads.map((q) => q.members.length), [4, 4, 2]);
+    assert.deepEqual(squads.map((q) => q.members.length), [5, 5]);
     for (const q of squads) {
       assert.equal(q.leader, q.members[0]);
       assert.ok(rules.text[q.nameKey], q.nameKey);
@@ -83,31 +88,51 @@ test('only the squad leader can give orders, and only for an open point', () => 
   assert.ok(state.events.some((e) => e.type === 'squadOrder' && e.squad === squad.id));
 });
 
-test('bot squads take orders from their leader and mostly follow them; matches replay exactly', () => {
-  const run = () => {
-    const { state, map } = match(16, 'conquest', 'ridge', 'squad-follow');
-    const bots = createBots(state, rules, map, 'veteran');
-    let following = 0, ordered = 0;
-    for (let i = 0; i < 60 * 90; i++) {
-      step(state, rules, map, botCommands(bots, state, new Map()));
-      if (i % 60) continue;
-      for (const q of state.squads) {
-        if (!q.order) continue;
-        for (const id of q.members) {
-          if (id === q.leader) continue;
-          const b = bots.brains.get(id);
-          const s = state.soldiers.find((o) => o.id === id);
-          if (!b || !s.alive || s.downed || !b.goalPoint) continue;
-          ordered++;
-          if (b.goalPoint === q.order.point) following++;
-        }
+test('you lead your own squad in every mode with squads; V-style orders send them, follow calls them back', () => {
+  for (const mode of ['conquest', 'tdm', 'sd', 'vip', 'breakthrough', 'blight']) {
+    const { state } = createMatch(rules, { seed: 3, mode, map: mode === 'blight' ? 'colony' : 'ridge', playerTeam: 0, playerClass: 'rifleman', playerName: 'You', teamSize: 10 });
+    const me = state.soldiers.find((s) => s.id === state.playerId);
+    const squad = squadOf(state, me);
+    assert.ok(squad, `${mode}: you have a squad`);
+    assert.equal(squad.leader, me.id, `${mode}: you lead it`);
+    assert.ok(squad.members.length >= sq.size, `${mode}: at least ${sq.size} strong`);
+  }
+  const { state, map } = createMatch(rules, { seed: 3, mode: 'conquest', map: 'ridge', playerTeam: 0, playerClass: 'rifleman', playerName: 'You', teamSize: 10 });
+  const me = state.soldiers.find((s) => s.id === state.playerId);
+  const squad = squadOf(state, me);
+  step(state, rules, map, new Map([[me.id, { squadOrder: { point: 'B', type: 'attack' } }]]));
+  assert.equal(squad.order.point, 'B');
+  step(state, rules, map, new Map([[me.id, { squadOrder: { type: 'follow' } }]]));
+  assert.equal(squad.order, null, 'back to following you');
+  assert.ok(state.events.some((e) => e.type === 'squadOrder' && e.order === 'follow'));
+});
+
+/** How far each living member is from their living leader, sampled through a bots-only match. */
+function cohesion(mode, map, teamSize, seed) {
+  const { state, map: m } = createMatch(rules, { seed, mode, map, playerTeam: -1, playerClass: 'rifleman', playerName: 'You', teamSize });
+  const bots = createBots(state, rules, m, 'veteran');
+  const near = [], others = [];
+  for (let i = 0; i < 60 * 90 && !state.over; i++) {
+    step(state, rules, m, botCommands(bots, state, new Map()));
+    if (i < 60 * 20 || i % 60) continue;
+    for (const q of state.squads) {
+      const lead = state.soldiers.find((o) => o.id === q.leader);
+      if (!lead.alive || lead.downed) continue;
+      for (const s of state.soldiers) {
+        if (s.id === lead.id || !s.alive || s.downed || s.team !== q.team) continue;
+        (q.members.includes(s.id) ? near : others).push(Math.hypot(s.x - lead.x, s.z - lead.z));
       }
     }
     for (const s of state.soldiers) for (const k of ['x', 'y', 'z', 'hp']) assert.ok(Number.isFinite(s[k]), k);
-    return { following, ordered, fingerprint: JSON.stringify(state.soldiers.map((s) => [s.x.toFixed(3), s.z.toFixed(3), s.hp.toFixed(2), s.kills])) + JSON.stringify(state.squads.map((q) => q.order)) };
-  };
-  const a = run(), b = run();
-  assert.equal(a.fingerprint, b.fingerprint, 'same seed, same match');
-  assert.ok(a.ordered > 0, 'leaders gave orders');
-  assert.ok(a.following / a.ordered > 0.5, `followers on their squad's point ${a.following} of ${a.ordered}`);
+  }
+  const median = (a) => [...a].sort((p, q) => p - q)[Math.floor(a.length / 2)];
+  return { mine: median(near), rest: median(others), fingerprint: JSON.stringify(state.soldiers.map((s) => [s.x.toFixed(3), s.z.toFixed(3), s.hp.toFixed(2)])) };
+}
+
+test('bot squads move with their leader (within about 12 m, closer than the rest of the team), in points and deathmatch modes; replays exactly', () => {
+  for (const [mode, map] of [['conquest', 'ridge'], ['tdm', 'colony']]) {
+    const a = cohesion(mode, map, 12, 'squad-follow');
+    assert.ok(a.mine < 12 && a.mine < a.rest, `${mode}: squad mates a median ${a.mine.toFixed(1)} m from their leader, the rest of the team ${a.rest.toFixed(1)} m`);
+    if (mode === 'conquest') assert.equal(cohesion(mode, map, 12, 'squad-follow').fingerprint, a.fingerprint, 'same seed, same match');
+  }
 });

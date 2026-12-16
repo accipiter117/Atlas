@@ -277,7 +277,7 @@
     "baseSafe": 40
   },
   "squads": {
-    "_note": "Squads (large battles plan, step 1). Each team is split into squads of size in join order; the first member leads. A dead soldier may deploy beside a living squad mate who has not been hurt for safeMs and has no enemy within enemyRange metres, behind metres behind them. The leader gives orders (attack or defend a point) that the squad's bots follow (bots.json squad).",
+    "_note": "Squads, in every mode but the firing range. Each team is split into squads of at least size (the rest shared out, so 10 a side is two of five; a smaller team is one squad); the human player leads their squad, otherwise the first to join. Squads follow their leader unless the leader orders them onto a point; V as leader sends them to the point you face (within orderAngle radians) or, with an order already given, calls them back to follow you. A dead soldier may deploy beside a living squad mate who has not been hurt for safeMs and has no enemy within enemyRange metres, behind metres behind them. The leader gives orders (attack or defend a point) that the squad's bots follow (bots.json squad).",
     "size": 4,
     "safeMs": 3000,
     "enemyRange": 15,
@@ -296,7 +296,8 @@
       "squad.kilo",
       "squad.lima"
     ],
-    "colour": "#5ee07a"
+    "colour": "#5ee07a",
+    "orderAngle": 0.6
   },
   "_teamSizesNote": "Team sizes on the menu. A map offers only the sizes up to its maxTeamSize (15 when not given), so the big sizes appear only on maps built for them."
 }
