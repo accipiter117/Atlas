@@ -101,9 +101,11 @@ export class SoldierView {
   /**
    * models: unit id to its 3D model file (may fill in later); brighten: per team, every
    * model colour multiplied (the Legion's near black kit is lifted a little);
-   * use3d: asked each frame, so the setting can change mid match.
+   * use3d: asked each frame, so the setting can change mid match; squadColour: your own
+   * squad's map dots.
    */
-  constructor(scene, sheets, teamColours, { models = new Map(), brighten = [], use3d = () => true } = {}) {
+  constructor(scene, sheets, teamColours, { models = new Map(), brighten = [], use3d = () => true, squadColour = null } = {}) {
+    this.squadColour = squadColour;
     this.scene = scene;
     this.sheets = sheets;
     this.models = models;
@@ -207,7 +209,9 @@ export class SoldierView {
       const spotted = !!me && s.team !== me.team && s.alive && !s.downed && s.spottedUntil?.[me.team] > state.timeMs;
       v.marker.visible = visible && s.alive && me && s.team === me.team || (visible && s.alive && !!s.vip) || (visible && spotted);
       // Wounded allies' dots pulse red and white (medics also get a revive marker on the HUD).
-      v.marker.material.color.set(s.downed ? (Math.floor(nowMs / 300) % 2 ? '#ff3b2a' : '#ffffff') : spotted ? '#ff3b2a' : this.teamColours[s.team]);
+      // Your own squad's dots are in the squad colour, the rest of your team in the team colour.
+      const mine = this.squadColour && me && s.squad >= 0 && s.squad === me.squad;
+      v.marker.material.color.set(s.downed ? (Math.floor(nowMs / 300) % 2 ? '#ff3b2a' : '#ffffff') : spotted ? '#ff3b2a' : mine ? this.squadColour : this.teamColours[s.team]);
       // The VIP's marker: gold and big enough to pick out at range.
       v.markerBase ??= v.marker.scale.clone();
       if (s.vip) { v.marker.material.color.set('#ffd24a'); v.marker.scale.set(DOT_SIZE * 2.6, DOT_SIZE * 2.6, 1); } else v.marker.scale.copy(v.markerBase);

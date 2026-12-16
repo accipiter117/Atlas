@@ -27,7 +27,8 @@ function fingerprint(state) {
 
 test('every map is fair: the east half is the west half turned round', () => {
   assert.ok(rules.mapOrder.length >= 3);
-  for (const id of rules.mapOrder) {
+  // Large maps are fair by distances, not by mirroring (test/fps/halvard.test.js).
+  for (const id of rules.mapOrder.filter((m) => !rules.maps[m].large)) {
     const map = buildMap(rules.maps[id], rules.terrain);
     for (let r = 0; r < map.h; r++) {
       for (let c = 0; c < map.w; c++) {
@@ -44,7 +45,7 @@ test('every map is fair: the east half is the west half turned round', () => {
 });
 
 test('every map can be crossed: each spawn reaches every point', () => {
-  for (const id of rules.mapOrder) {
+  for (const id of rules.mapOrder.filter((m) => !rules.maps[m].large)) {
     const map = buildMap(rules.maps[id], rules.terrain);
     const t = map.tile, seen = new Uint8Array(map.w * map.h);
     const start = map.spawns[0][0];
@@ -87,7 +88,7 @@ test('no NaN and values stay in range through a bot match', () => {
 });
 
 test('bot matches finish in both modes, on every map', () => {
-  for (const id of rules.mapOrder.filter((m) => !rules.maps[m].practice)) {
+  for (const id of rules.mapOrder.filter((m) => !rules.maps[m].practice && !rules.maps[m].large)) {
     for (const mode of id === 'colony' ? ['conquest', 'tdm'] : ['conquest']) {
       const { state } = play(2, mode, 60 * 60 * 15, -1, id);
       assert.ok(state.over, `${id} ${mode} ended`);

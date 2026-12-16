@@ -3,7 +3,7 @@
 // look the same). No screen, clock or loose dice here, so a match replays
 // exactly from its seed and command log, in the browser or in Node.
 
-import { buildMap, circleBlocked, blocked, floorUnder, wallCover, raycast, lineClear, columnTop, surfaceAt, wallBetween, ladderAt, groundAt, setTile, damageTile, damageWall, breakablesNear } from './map.js';
+import { buildMap, inDeepWater, inRect, circleBlocked, blocked, floorUnder, wallCover, raycast, lineClear, columnTop, surfaceAt, wallBetween, ladderAt, groundAt, setTile, damageTile, damageWall, breakablesNear } from './map.js';
 import { makeRng, next, range, pick } from './rng.js';
 import { setupBlight, stepBlight, buy } from './blight.js';
 
@@ -17,11 +17,11 @@ export function createMatch(rules, setup) {
   const g = rules.game;
   const modeData = rules.modes.modes[setup.mode];
   const mapId = modeData?.practice && rules.maps[modeData.map] ? modeData.map : rules.maps[setup.map] ? setup.map : rules.mapOrder[0];
-  const map = buildMap(rules.maps[mapId], rules.terrain);
+  const teamSize = setup.teamSize ?? g.teamSize;
+  const map = buildMap(rules.maps[mapId], rules.terrain, setup.mode, teamSize);
   const mode = rules.modes.modes[setup.mode];
   if (!mode) throw new Error(`unknown mode ${setup.mode}`);
   const rng = makeRng(setup.seed);
-  const teamSize = setup.teamSize ?? g.teamSize;
   // Weather and time of day: as chosen, or picked by the match's dice for 'random'.
   const conds = rules.conditions;
   const conditionId = conds?.conditions[setup.conditions] ? setup.conditions : conds && setup.conditions === 'random' ? pick(rng, conds.order) : 'day';
@@ -31,6 +31,8 @@ export function createMatch(rules, setup) {
     dt: 1000 / g.tickRate,
     teams: rules.factions.order.map((side) => ({ side, tickets: mode.tickets ?? 0, kills: 0 })),
     soldiers: [],
+    // The battle area on a large map (see allowedArea), kept so rules without the map can use it.
+    bounds: map.bounds,
     points: mode.points || mode.showPoints ? map.points.map((p) => ({ id: p.id, x: p.x, y: p.y, z: p.z, r: p.r, owner: -1, progress: 0, contested: false })) : [],
     grenades: [], smokes: [], flares: [], mines: [], crates: [], beacons: [], builds: [], drones: [],
     events: [],
@@ -61,6 +63,8 @@ export function createMatch(rules, setup) {
       spawn(state, rules, map, s, 'base');
     }
   }
+  makeSquads(state, rules);
+  if (mode.sectors) setupFront(state, rules, map, mode);
   if (mode.vip) chooseVip(state);
   return { state, map };
 }
@@ -82,6 +86,81 @@ const blightHelpers = {
   damage: (...a) => damage(...a), refill: (...a) => refill(...a),
   placeMine: (state, rules, map, s) => useGadget(state, rules, map, s, 'mine', rules.loadouts.gadgets.mine),
 };
+
+/**
+ * Breakthrough: order the points into sectors (the map's sectors, else one point per sector,
+ * nearest the attackers' base first), give the defenders every point, and open the first sector.
+ */
+function setupFront(state, rules, map, mode) {
+  const att = mode.attackers ?? 0, def = 1 - att;
+  const base = map.spawns[att];
+  const bx = base.reduce((a, p) => a + p.x, 0) / base.length, bz = base.reduce((a, p) => a + p.z, 0) / base.length;
+  const sectors = map.sectors ?? [...state.points].sort((a, b) => Math.hypot(a.x - bx, a.z - bz) - Math.hypot(b.x - bx, b.z - bz)).map((p) => [p.id]);
+  // Tickets are set for a team size (ticketsFor); bigger battles get proportionally more.
+  const size = state.soldiers.filter((s) => s.team === att && !s.dummy).length;
+  const scale = mode.ticketsFor ? Math.max(1, size / mode.ticketsFor) : 1;
+  // The clock allows timePerSectorMs for every sector (at least timeLimitMs in all).
+  const timeLimitMs = Math.max(mode.timeLimitMs, sectors.length * (mode.timePerSectorMs ?? 0));
+  state.front = { attackers: att, sector: 0, sectors, areas: map.sectorAreas, attackFromWest: bx < map.width / 2, ticketScale: scale, timeLimitMs, startTickets: Math.floor(mode.attackerTickets * scale) };
+  state.teams[att].tickets = state.front.startTickets;
+  state.teams[def].tickets = 0;
+  for (const p of state.points) {
+    p.owner = def; p.progress = def === 1 ? 1 : -1;
+    p.locked = !sectors[0].includes(p.id);
+  }
+  // The defenders start dug in at the first sector's points, not back at their base.
+  const first = sectors[0].filter((id) => state.points.some((p) => p.id === id));
+  if (!first.length) return;
+  let i = 0;
+  for (const s of state.soldiers) if (s.team === def && !s.dummy) spawn(state, rules, map, s, first[i++ % first.length]);
+}
+
+/** Split each team into squads in join order (game.json squads); the first member leads. */
+function makeSquads(state, rules) {
+  const sq = rules.game.squads;
+  state.squads = [];
+  if (!sq) return;
+  for (let team = 0; team < 2; team++) {
+    const members = state.soldiers.filter((s) => s.team === team && !s.dummy);
+    for (let i = 0; i < members.length; i += sq.size) {
+      const k = state.squads.filter((q) => q.team === team).length;
+      const squad = { id: state.squads.length, team, nameKey: sq.nameKeys[k % sq.nameKeys.length], members: members.slice(i, i + sq.size).map((m) => m.id), leader: members[i].id, order: null };
+      state.squads.push(squad);
+      for (const m of members.slice(i, i + sq.size)) m.squad = squad.id;
+    }
+  }
+}
+
+/** A soldier's squad, or null. */
+export function squadOf(state, s) {
+  return s && s.squad >= 0 ? state.squads?.[s.squad] ?? null : null;
+}
+
+/** A squad leader orders the squad to attack or defend a point. Anyone else's order is ignored. */
+function giveOrder(state, s, o) {
+  const squad = squadOf(state, s);
+  if (!squad || squad.leader !== s.id || !o || (o.type !== 'attack' && o.type !== 'defend')) return;
+  const p = state.points.find((q) => q.id === o.point && !q.locked);
+  if (!p) return;
+  if (squad.order && squad.order.point === p.id && squad.order.type === o.type) return;
+  squad.order = { point: p.id, type: o.type, atMs: state.timeMs };
+  state.events.push({ type: 'squadOrder', squad: squad.id, by: s.id, point: p.id, order: o.type });
+}
+
+/** Squad mates a soldier may deploy beside now: alive, standing, not hurt lately, no enemy close. */
+function squadSpawns(state, rules, s) {
+  const sq = rules.game.squads, squad = squadOf(state, s);
+  if (!sq || !squad) return [];
+  const out = [];
+  for (const id of squad.members) {
+    if (id === s.id) continue;
+    const m = state.soldiers.find((o) => o.id === id);
+    if (!m || !active(m) || m.climbing || !m.grounded || m.oobMs > 0 || state.timeMs - m.lastHurtMs < sq.safeMs) continue;
+    if (state.soldiers.some((o) => active(o) && o.team !== s.team && Math.hypot(o.x - m.x, o.z - m.z) < sq.enemyRange)) continue;
+    out.push(m);
+  }
+  return out;
+}
 
 /** The firing range: you, and targets standing at marked distances down the lane. */
 function practice(state, rules, map, setup, mode) {
@@ -121,7 +200,7 @@ function newSoldier(state, team, classId, name, isBot) {
     lastHurtMs: -1e9, lastAttacker: -1, protectMs: 0,
     respawnMs: 0, deathMs: 0, killedBy: -1, lastShotMs: -1e9, loudShotMs: -1e9, flashShotMs: -1e9, flashSize: 0,
     spottedUntil: [-1e9, -1e9], suppressedUntil: -1e9, boostUntil: -1e9,
-    kills: 0, deaths: 0, caps: 0, revives: 0,
+    kills: 0, deaths: 0, caps: 0, revives: 0, squad: -1,
   };
   state.soldiers.push(s);
   return s;
@@ -431,7 +510,7 @@ function coverAhead(rules, map, s) {
     if (h >= pk.minCover && h <= pk.maxCover) best = Math.max(best, h);
     // A window sill or a railing counts too: the solid part below its first gap.
     const wall = wallBetween(map, s.x, s.z, x, z);
-    const top = wall ? wallCover(wall.type, wall.base, s.y) : null;
+    const top = wall ? wallCover(wall.type, wall.base, s.y, wall.u) : null;
     if (top !== null && top >= pk.minCover && top <= pk.maxCover) best = Math.max(best, top);
   }
   return best;
@@ -445,11 +524,25 @@ function pointSpawnable(state, mode, p, team) {
   return !state.soldiers.some((o) => o.team !== team && active(o) && Math.hypot(o.x - p.x, o.z - p.z) < r);
 }
 
-export function spawnOptions(state, rules, team) {
+/**
+ * Breakthrough: defenders deploy only at the sector under attack and the one behind it (not
+ * at points far to the rear); attackers at any point they have taken. Other modes: any point.
+ */
+function frontSpawn(state, team, p) {
+  const f = state.front;
+  if (!f || team === f.attackers) return true;
+  return f.sectors[f.sector]?.includes(p.id) || f.sectors[f.sector + 1]?.includes(p.id);
+}
+
+export function spawnOptions(state, rules, team, s = null) {
   const mode = rules.modes.modes[state.modeId];
   const opts = ['base'];
-  if (mode.spawnAtPoints) for (const p of state.points) if (pointSpawnable(state, mode, p, team)) opts.push(p.id);
-  for (const b of state.beacons) if (b.team === team) opts.push(`rally:${b.id}`);
+  if (mode.spawnAtPoints) for (const p of state.points) if (pointSpawnable(state, mode, p, team) && frontSpawn(state, team, p)) opts.push(p.id);
+  // Never a rally beacon or squad mate outside your side's battle area.
+  const area = allowedArea(state, null, team);
+  const ok = (x, z) => !area || inRect(area, x, z);
+  for (const b of state.beacons) if (b.team === team && ok(b.x, b.z)) opts.push(`rally:${b.id}`);
+  if (s) for (const m of squadSpawns(state, rules, s)) if (ok(m.x, m.z)) opts.push(`squad:${m.id}`);
   return opts;
 }
 
@@ -459,7 +552,18 @@ function spawn(state, rules, map, s, where) {
   let x, z, y = 0;
   const point = state.points.find((p) => p.id === where && pointSpawnable(state, rules.modes.modes[state.modeId], p, s.team));
   const beacon = where.startsWith?.('rally:') ? state.beacons.find((b) => `rally:${b.id}` === where && b.team === s.team) : null;
+  const mate = where.startsWith?.('squad:') ? state.soldiers.find((o) => `squad:${o.id}` === where && o.team === s.team) : null;
   for (let tries = 0; tries < 30; tries++) {
+    if (mate) {
+      // Beside a squad mate: a couple of metres behind them, else anywhere round them that is clear.
+      const a = tries === 0 ? mate.yaw : next(rng) * Math.PI * 2;
+      const d = g.squads.behind * (tries === 0 ? 1 : 0.6 + next(rng) * 0.6);
+      x = mate.x + Math.sin(a) * d; z = mate.z + Math.cos(a) * d;
+      y = surfaceAt(map, x, z, mate.y + 0.5).floor;
+      if (Math.abs(y - mate.y) <= 0.6 && !circleBlocked(map, x, z, g.soldier.radius, y)) break;
+      x = mate.x; z = mate.z; y = mate.y;
+      continue;
+    }
     if (point) {
       const a = next(rng) * Math.PI * 2;
       const d = point.r * 0.6 + next(rng) * 3;
@@ -489,7 +593,7 @@ function spawn(state, rules, map, s, where) {
   const ab = cls.ability ? rules.classes.abilities[cls.ability] : null;
   const gd = rules.loadouts.gadgets[s.loadout.gadget];
   Object.assign(s, {
-    slot: 0, stash: { mag: sw.mag, reserve: sw.reserve + sw.mag * extra }, switchMs: 0, cover: 0, peek: false,
+    oobMs: 0, oobLimitMs: 0, slot: 0, stash: { mag: sw.mag, reserve: sw.reserve + sw.mag * extra }, switchMs: 0, cover: 0, peek: false,
     alive: true, downed: false, bleedMs: 0, reviveMs: 0, reviving: -1, reviveFor: -1, hp: g.soldier.health, x, y, z, px: x, py: y, pz: z, vy: 0, grounded: true, peakY: y, climbing: false,
     yaw: Math.atan2(-(map.width / 2 - x), -(map.depth / 2 - z)), pitch: 0,
     stance: 'stand', stanceMs: 0, moving: 0, sprinting: false, ads: false,
@@ -534,7 +638,52 @@ export function step(state, rules, map, cmds) {
     const rate = so.regenPerSecond * (officer ? mod(officer, 'auraRegenMul', 1) : 1);
     if (state.timeMs - s.lastHurtMs > delay && s.hp < cap) s.hp = Math.min(cap, s.hp + rate * dt / 1000);
   }
+  stepBounds(state, rules, map, dt);
   stepMode(state, rules, dt, map);
+}
+
+/**
+ * Where a team may be right now ([x0, z0, x1, z1]), or null when the whole map is open.
+ * Conquest on a large map: the fenced valley plus your own base. Breakthrough: the active
+ * sector's stretch of valley, running back to your own base (attackers may not slip round
+ * behind the defenders, nor defenders forward past the sector).
+ */
+export function allowedArea(state, map, team) {
+  const b = map?.bounds ?? state.bounds;
+  if (!b) return null;
+  const f = state.front;
+  if (f?.areas?.[f.sector]) {
+    const a = f.areas[f.sector];
+    const west = f.attackFromWest === (team === f.attackers);
+    return west ? [b[0], a[1], a[2], a[3]] : [a[0], a[1], b[2], a[3]];
+  }
+  return b;
+}
+
+/** Out of bounds: a countdown to get back, then death. Deep water drowns at once. */
+function stepBounds(state, rules, map, dt) {
+  const ob = rules.game.outOfBounds;
+  const base = (team) => map.spawns[team];
+  for (const s of state.soldiers) {
+    if (!active(s) || s.dummy) { s.oobMs = 0; continue; }
+    if (s.grounded && !s.climbing && inDeepWater(map, s.x, s.z, s.y)) {
+      s.hp = 0; s.killedBy = -1;
+      state.events.push({ type: 'drown', id: s.id });
+      die(state, rules, s, false);
+      continue;
+    }
+    const area = allowedArea(state, map, s.team);
+    if (!area || inRect(area, s.x, s.z)) { s.oobMs = 0; s.oobLimitMs = 0; continue; }
+    // Your own base is always safe, even when it lies outside the battle area.
+    if (base(s.team).some((p) => Math.hypot(p.x - s.x, p.z - s.z) < ob.baseSafe)) { s.oobMs = 0; s.oobLimitMs = 0; continue; }
+    if (!s.oobMs) state.events.push({ type: 'oob', id: s.id });
+    s.oobMs = (s.oobMs || 0) + dt;
+    if (s.oobMs >= (s.oobLimitMs || ob.graceMs)) {
+      s.hp = 0; s.killedBy = -1; s.oobMs = 0; s.oobLimitMs = 0;
+      state.events.push({ type: 'oobDeath', id: s.id });
+      die(state, rules, s, false);
+    }
+  }
 }
 
 /** An allied Officer within aura range (not the soldier itself), or null. */
@@ -562,7 +711,7 @@ function stepDead(state, rules, map, s, cmd, dt) {
   const cls = cmd.deploy.classId;
   if (cls && rules.classes.classes[cls] && cls !== s.classId) { s.classId = cls; s.unit = null; s.loadout = null; }
   if (cmd.deploy.loadout) s.loadout = validLoadout(rules, s.classId, cmd.deploy.loadout);
-  const opts = spawnOptions(state, rules, s.team);
+  const opts = spawnOptions(state, rules, s.team, s);
   spawn(state, rules, map, s, opts.includes(cmd.deploy.spawn) ? cmd.deploy.spawn : 'base');
   state.events.push({ type: 'spawn', id: s.id });
 }
@@ -575,6 +724,8 @@ function stepDowned(state, rules, s, cmd, dt) {
 }
 
 function stepSoldier(state, rules, map, s, cmd, dt) {
+  // A squad leader's order (attack or defend a point) goes to the whole squad.
+  if (cmd.squadOrder) giveOrder(state, s, cmd.squadOrder);
   const g = rules.game;
   const so = g.soldier;
   const cls = rules.classes.classes[s.classId];
@@ -1036,7 +1187,8 @@ function die(state, rules, target, wasDown, head = false) {
   target.respawnMs = rules.game.soldier.respawnMs;
   target.reloadMs = 0;
   const mode = rules.modes.modes[state.modeId];
-  if (mode.ticketPerDeath) state.teams[target.team].tickets = Math.max(0, state.teams[target.team].tickets - mode.ticketPerDeath);
+  // In Breakthrough only the attackers' lives are counted.
+  if (mode.ticketPerDeath && !(state.front && target.team !== state.front.attackers)) state.teams[target.team].tickets = Math.max(0, state.teams[target.team].tickets - mode.ticketPerDeath);
   state.events.push({ type: 'kill', id: target.id, by: target.killedBy, head, wasDown });
 }
 
@@ -1369,31 +1521,63 @@ function stepRounds(state, rules, map, dt) {
   if (!r.bomb && r.timeMs >= mode.roundMs) endRound(state, rules, 1 - r.attackers, 'time');
 }
 
+/** Soldiers standing on a point push it towards their side; locked points (Breakthrough) cannot be taken. */
+function capturePoints(state, rules, mode, dt) {
+  for (const p of state.points) {
+    if (p.locked) { p.contested = false; continue; }
+    const weight = [0, 0];
+    for (const s of state.soldiers) {
+      if (active(s) && Math.hypot(s.x - p.x, s.z - p.z) <= p.r) weight[s.team] += rules.classes.classes[s.classId].captureWeight + mod(s, 'captureBonus', 0);
+    }
+    p.contested = weight[0] > 0 && weight[1] > 0;
+    if (p.contested || (weight[0] === 0 && weight[1] === 0)) continue;
+    const team = weight[0] > 0 ? 0 : 1;
+    const dir = team === 0 ? -1 : 1;
+    p.progress = Math.max(-1, Math.min(1, p.progress + dir * Math.min(weight[team], mode.captureMaxRate) * dt / mode.captureMs));
+    if (p.owner !== -1 && p.owner !== team && (team === 0 ? p.progress < 0 : p.progress > 0)) {
+      p.owner = -1;
+      state.events.push({ type: 'neutral', point: p.id, team });
+    }
+    if (p.owner !== team && Math.abs(p.progress) >= 1) {
+      p.owner = team;
+      state.events.push({ type: 'capture', point: p.id, team });
+      for (const s of state.soldiers) if (active(s) && s.team === team && Math.hypot(s.x - p.x, s.z - p.z) <= p.r) s.caps++;
+    }
+  }
+}
+
+/** Breakthrough: fight over the active sector; when the attackers hold all of it the front moves on. */
+function stepFront(state, rules, mode, dt, map) {
+  const f = state.front, att = f.attackers;
+  capturePoints(state, rules, mode, dt);
+  const open = f.sectors[f.sector].map((id) => state.points.find((p) => p.id === id)).filter(Boolean);
+  if (open.length && open.every((p) => p.owner === att && !p.contested)) {
+    for (const p of open) p.locked = true;
+    f.sector++;
+    if (f.sector >= f.sectors.length) { state.events.push({ type: 'sectorFall', sector: f.sector, last: true }); end(state, att); return; }
+    for (const id of f.sectors[f.sector]) { const p = state.points.find((q) => q.id === id); if (p) p.locked = false; }
+    state.teams[att].tickets += Math.floor(mode.sectorBonus * (f.ticketScale ?? 1));
+    state.events.push({ type: 'sectorFall', sector: f.sector, next: f.sectors[f.sector] });
+    // Anyone the moved front leaves outside their side's area gets longer to fall back.
+    if (f.areas) {
+      for (const s of state.soldiers) {
+        if (!active(s)) continue;
+        const area = allowedArea(state, map, s.team);
+        if (area && !inRect(area, s.x, s.z)) s.oobLimitMs = rules.game.outOfBounds.fallBackMs;
+      }
+    }
+  }
+  if (state.teams[att].tickets <= 0) { end(state, 1 - att); return; }
+  if (state.timeMs >= (f.timeLimitMs ?? mode.timeLimitMs)) end(state, 1 - att);
+}
+
 function stepMode(state, rules, dt, map) {
   const mode = rules.modes.modes[state.modeId];
   if (mode.blight) { stepBlight(state, rules, map, dt, blightHelpers); return; }
   if (mode.rounds) { stepRounds(state, rules, map, dt); return; }
+  if (mode.sectors) { stepFront(state, rules, mode, dt, map); return; }
   if (mode.points) {
-    for (const p of state.points) {
-      const weight = [0, 0];
-      for (const s of state.soldiers) {
-        if (active(s) && Math.hypot(s.x - p.x, s.z - p.z) <= p.r) weight[s.team] += rules.classes.classes[s.classId].captureWeight + mod(s, 'captureBonus', 0);
-      }
-      p.contested = weight[0] > 0 && weight[1] > 0;
-      if (p.contested || (weight[0] === 0 && weight[1] === 0)) continue;
-      const team = weight[0] > 0 ? 0 : 1;
-      const dir = team === 0 ? -1 : 1;
-      p.progress = Math.max(-1, Math.min(1, p.progress + dir * Math.min(weight[team], mode.captureMaxRate) * dt / mode.captureMs));
-      if (p.owner !== -1 && p.owner !== team && (team === 0 ? p.progress < 0 : p.progress > 0)) {
-        p.owner = -1;
-        state.events.push({ type: 'neutral', point: p.id, team });
-      }
-      if (p.owner !== team && Math.abs(p.progress) >= 1) {
-        p.owner = team;
-        state.events.push({ type: 'capture', point: p.id, team });
-        for (const s of state.soldiers) if (active(s) && s.team === team && Math.hypot(s.x - p.x, s.z - p.z) <= p.r) s.caps++;
-      }
-    }
+    capturePoints(state, rules, mode, dt);
     state.bleedMs += dt;
     if (state.bleedMs >= mode.bleedEveryMs) {
       state.bleedMs = 0;
@@ -1487,8 +1671,10 @@ export function view(state, rules, map, id, sightRange, hearRange) {
     const heard = d <= hear || (state.timeMs - o.loudShotMs < 400 && d <= hearing * 3);
     if (seen || heard || spotted) enemies.push({ id: o.id, x: o.x, y: o.y, z: o.z, stance: o.stance, height: oh, dist: d, seen });
   }
+  const squad = squadOf(state, me);
   return {
     me, enemies,
+    squad: squad ? { id: squad.id, leader: squad.leader, members: squad.members, order: squad.order, lead: state.soldiers.find((o) => o.id === squad.leader) ?? null } : null,
     allies: state.soldiers.filter((s) => s.alive && s.team === me.team && s.id !== id),
     downedAllies: state.soldiers.filter((s) => s.alive && s.downed && s.team === me.team),
     points: state.points,

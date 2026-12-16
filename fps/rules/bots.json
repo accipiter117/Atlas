@@ -90,13 +90,15 @@
       "smokeMin": 2,
       "smokeMax": 16
     },
-    "_tacticsNote": "Fighting smarter. coverChance: how often a bot in a gunfight (enemy further than coverMinDist) moves to low cover or a window within coverRange metres and fights crouched from it, peeking to shoot. Below retreatHp a bot falls back to cover further from the enemy. flankChance of attackers swing out flankOffset metres to the side of a point's approach before going in. grenadeCoverMul multiplies the grenade chance when the enemy is behind cover or in a building. calloutEveryMs: how often a side's bots call out a new contact in the kill feed. squadSpread: in Blight, bots stay about this many metres from the player.",
+    "_tacticsNote": "Fighting smarter. coverChance: how often a bot in a gunfight (enemy further than coverMinDist) moves to low cover or a window within coverRange metres and fights crouched from it, peeking to shoot. Below retreatHp a bot falls back to cover further from the enemy. flankChance of attackers swing out flankOffset metres to the side of a point's approach before going in. grenadeCoverMul multiplies the grenade chance when the enemy is behind cover or in a building. calloutEveryMs: how often a side's bots call out a new contact in the kill feed. squadSpread: in Blight, bots stay about this many metres from the player. Out of the battle area (large maps) a bot drops its target after oobReturnMs and heads for the nearest spot oobMargin metres inside the area.",
     "coverChance": 0.7,
     "coverRange": 7,
     "coverMinDist": 9,
     "retreatHp": 35,
     "flankChance": 0.35,
     "flankOffset": 16,
+    "oobReturnMs": 2000,
+    "oobMargin": 15,
     "grenadeCoverMul": 3,
     "calloutEveryMs": 7000,
     "breathRange": 30,
@@ -112,6 +114,31 @@
       "clawReach": 1.2,
       "siegeRange": 8,
       "siegeMs": 4000
-    }
+    },
+    "squad": {
+      "_note": "Squad bots follow their squad's order (the leader's point) with followChance when choosing a new goal, and in modes without points stay within followRange metres of their leader. A bot leader passes its chosen point to the squad as an order.",
+      "followChance": 0.75,
+      "followRange": 22,
+      "spawnOnSquadChance": 0.55
+    },
+    "thinkTiers": [
+      {
+        "within": 60,
+        "every": 6
+      },
+      {
+        "within": 120,
+        "every": 12
+      },
+      {
+        "every": 24
+      }
+    ],
+    "maxFields": 256,
+    "_scaleNote": "Large battles plan, step 2. Bots out of a fight think less often the further they are from the human player (thinkTiers: within metres, every ticks; the last tier has no limit; a bot with a target, or hurt in the last 3 s, always uses the first tier). With no human player (bots only) every bot uses the first tier. maxFields caps the cached route fields (the least recently used is dropped). newFieldsPerTick caps how many new route fields all bots together work out in one tick (a bot waiting its turn heads straight for its goal). perchRouteMul bounds the search for reachable perches to perchRange times it in route cost.",
+    "newFieldsPerTick": 2,
+    "perchRouteMul": 4,
+    "_largeRoutesNote": "Large maps (at least minTiles tiles, such as Halvard Valley). A bot further than within metres from its goal follows a route to the middle of the cell metres square cell the goal is in, so bots heading the same way share one route; nearer than that it follows a short search (bound, in route cost, about one per tile walked) to the goal itself. maxFields and newFieldsPerTick replace the caps above on these maps (each route is about half a megabyte there and takes several milliseconds to work out).",
+    "largeRoutes": { "minTiles": 20000, "cell": 16, "within": 40, "bound": 36, "maxFields": 96, "newFieldsPerTick": 1 }
   }
 }

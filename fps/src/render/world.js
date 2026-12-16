@@ -230,7 +230,8 @@ function drawWalls(B, map, m) {
   const one = (typeIdx, base, x, z, alongX) => {
     const ty = map.wallTypes[typeIdx];
     if (!ty) return;
-    const put = (mt, y0, y1, thick, len = t) => B.put(mt, G.box, x, base + (y0 + y1) / 2, z, 0, alongX ? len : thick, y1 - y0, alongX ? thick : len);
+    let off = 0;
+    const put = (mt, y0, y1, thick, len = t) => B.put(mt, G.box, x + (alongX ? off : 0), base + (y0 + y1) / 2, z + (alongX ? 0 : off), 0, alongX ? len : thick, y1 - y0, alongX ? thick : len);
     if (ty.id === 'rail') {
       for (const y of [0.5, 0.98]) put(m.darkMetal, y - 0.03, y + 0.03, 0.06);
       for (const u of [-0.95, 0, 0.95]) B.put(m.darkMetal, G.box, x + (alongX ? u : 0), base + 0.5, z + (alongX ? 0 : u), 0, 0.06, 1, 0.06);
@@ -238,18 +239,31 @@ function drawWalls(B, map, m) {
     }
     const mt = ty.id.includes('ence') ? fenceMat : ty.id === 'plank' || ty.id === 'breach' || ty.boards ? boards : wallMat;
     const thick = mt === fenceMat ? 0.08 : map.terrain.wallThick;
-    let y = 0;
-    const opens = [...ty.open].sort((p, q) => p[0] - q[0]);
-    for (const [a, b] of opens) {
-      if (a > y) put(mt, y, a, thick);
-      // Frames round doors and windows.
-      if (mt === wallMat) {
-        if (a > 0) put(m.trimMat, a - 0.05, a + 0.02, thick + 0.08);
-        put(m.trimMat, b - 0.02, b + 0.06, thick + 0.06);
+    // Openings with a width (a door or window narrower than the edge) leave solid wall either
+    // side: the edge is drawn in strips, each with only the openings that cover it.
+    const cuts = [-t / 2, t / 2];
+    for (const o of ty.open) if (o.length > 2) cuts.push(-o[2] / 2, o[2] / 2);
+    cuts.sort((p, q) => p - q);
+    for (let i = 0; i < cuts.length - 1; i++) {
+      const u0 = cuts[i], u1 = cuts[i + 1], len = u1 - u0;
+      if (len < 0.01) continue;
+      off = (u0 + u1) / 2;
+      let y = 0;
+      const opens = ty.open.filter((o) => o.length < 3 || (u0 >= -o[2] / 2 - 1e-6 && u1 <= o[2] / 2 + 1e-6)).sort((p, q) => p[0] - q[0]);
+      for (const [a, b] of opens) {
+        if (a > y) put(mt, y, a, thick, len);
+        // Lit maps: most house windows glow warm from the rooms behind them.
+        if (m.lit && ty.id.startsWith('house') && a > 0.5 && len < t - 0.1 && hash(Math.round(x * 3), Math.round(z * 3), Math.round(a)) < 0.7) put(windowLight(), a + 0.05, b - 0.05, 0.02, len - 0.1);
+        // Frames round doors and windows.
+        if (mt === wallMat) {
+          if (a > 0) put(m.trimMat, a - 0.05, a + 0.02, thick + 0.08, len);
+          put(m.trimMat, b - 0.02, b + 0.06, thick + 0.06, len);
+        }
+        y = Math.max(y, b);
       }
-      y = Math.max(y, b);
+      if (y < ty.h) put(mt, y, ty.h, thick, len);
     }
-    if (y < ty.h) put(mt, y, ty.h, thick);
+    off = 0;
     if (mt === wallMat) {
       // Corner posts so walls meet cleanly, and a coping along the top.
       for (const e of [-t / 2, t / 2]) B.put(m.concreteMat, G.box, x + (alongX ? e : 0), base + ty.h / 2, z + (alongX ? 0 : e), 0, 0.26, ty.h, 0.26);
@@ -371,7 +385,8 @@ function components(map, kind) {
  */
 function scatterClutter(B, map, theme, rockMats, at) {
   const cl = look.clutter ?? {};
-  const scale = cl.scale ?? 1;
+  // A big map gets fewer pebbles and tufts a tile, so the total stays near a small map's.
+  const scale = (cl.scale ?? 1) * Math.min(1, 6000 / (map.w * map.h));
   const pebbles = (cl.pebbles ?? 0) * scale, tufts = (theme.tufts ?? 0) * scale;
   if (pebbles <= 0 && tufts <= 0) return;
   const r = fxRandom(77);
@@ -430,8 +445,10 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   sun.shadow.normalBias = 0.02;
   root.add(sun, sun.target);
 
-  buildSky(root, theme, sd, V(cx, 0, cz));
-  buildMountains(root, theme, cx, cz);
+  // On a big map the sky, the mountains and the plain round it move out with the map's edge.
+  const extra = Math.max(0, Math.hypot(map.width / 2, map.depth / 2) - 68);
+  buildSky(root, theme, sd, V(cx, 0, cz), 900 + extra);
+  buildMountains(root, theme, cx, cz, extra);
 
   // Ground.
   // The plain round the battlefield has a hole the size of the map, so it never lies over a ditch or
@@ -439,7 +456,8 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   const plainTex = texture('ground', { base: theme.ground, speck: theme.groundSpeck, plain: true }, 256);
   plainTex.repeat.set(0.1, 0.1);
   const outer = new THREE.Shape();
-  outer.moveTo(cx - 350, -(cz - 350)); outer.lineTo(cx + 350, -(cz - 350)); outer.lineTo(cx + 350, -(cz + 350)); outer.lineTo(cx - 350, -(cz + 350)); outer.closePath();
+  const pr = 350 + extra;
+  outer.moveTo(cx - pr, -(cz - pr)); outer.lineTo(cx + pr, -(cz - pr)); outer.lineTo(cx + pr, -(cz + pr)); outer.lineTo(cx - pr, -(cz + pr)); outer.closePath();
   const hole = new THREE.Path();
   const inset = 0.02;
   hole.moveTo(inset, -inset); hole.lineTo(inset, -(map.depth - inset)); hole.lineTo(map.width - inset, -(map.depth - inset)); hole.lineTo(map.width - inset, -inset); hole.closePath();
@@ -452,6 +470,14 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   const floor = new THREE.Mesh(groundGeometry(map), weather(new THREE.MeshLambertMaterial({ map: floorTexture(map, colours, theme) }), 'ground', look));
   floor.receiveShadow = true;
   root.add(floor);
+  const water = waterGeometry(map);
+  if (water) {
+    const wm = new THREE.MeshPhongMaterial({ color: theme.water ?? '#3f6f86', transparent: true, opacity: 0.78, shininess: 60, specular: '#cfe3ea', depthWrite: false });
+    const wmesh = new THREE.Mesh(water, wm);
+    wmesh.receiveShadow = true;
+    wmesh.renderOrder = 2;
+    root.add(wmesh);
+  }
   // Where the ground dips below the plain at the map's edge (a ravine), close the gap with rock.
   const skirt = edgeSkirt(map);
   if (skirt) root.add(new THREE.Mesh(skirt, mat(`skirt:${theme.rockDark}`, () => weathers(new THREE.MeshLambertMaterial({ color: theme.rockDark, side: THREE.DoubleSide }), 'rock'))));
@@ -777,8 +803,8 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   }
 
   B.lift = 0;
-  // Street lamps on lit maps.
-  if (lit) {
+  // Street lamps on lit maps (a map that places its own lamps in its decor list draws those instead).
+  if (lit && !map.decor?.some((d) => d.kind === 'lamp')) {
     const glowTex = glowTexture();
     for (let r = 1; r < map.h - 1; r++) {
       for (let c = 0; c < map.w; c++) {
@@ -817,7 +843,24 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
       B.put(rockMats[Math.floor(rnd() * 3)], G.rock, x + Math.cos(a) * d, q * 0.3, z + Math.sin(a) * d, rnd() * 3, q, q * (0.6 + rnd() * 0.5), q, rnd() * 3, rnd() * 3);
     }
   }
+  // Boulders (1.3 m cover tiles): a big rock filling most of the tile with smaller ones round it.
+  for (let r = 0; r < map.h; r++) {
+    for (let c = 0; c < map.w; c++) {
+      const k = r * map.w + c;
+      if (map.kinds[k] !== 'boulder') continue;
+      const [x, z] = at(c, r);
+      B.lift = map.base[k];
+      const hk = map.heights[k], j = hash(c, r, 5);
+      B.put(rockMats[Math.floor(j * 3)], G.rock, x, hk * 0.45, z, j * 6, t * 0.38, hk * 0.75, t * 0.33, hash(c, r, 6), hash(c, r, 7));
+      for (let i = 0; i < 2; i++) {
+        const a = hash(c, r, 8 + i) * Math.PI * 2, q = 0.4 + hash(c, r, 10 + i) * 0.5;
+        B.put(rockMats[i + 1 > 2 ? 2 : i + 1], G.rock, x + Math.cos(a) * t * 0.3, q * 0.3, z + Math.sin(a) * t * 0.3, a, q, q * 0.7, q);
+      }
+    }
+  }
   scatterClutter(B, map, theme, rockMats, at);
+  if (map.fence) drawFence(B, map, theme, darkMetal);
+  if (map.decor?.length) drawDecor(B, map, { concreteMat, darkMetal, metalMat, hazardMat, lit, scrub: theme.scrub }, root, lights);
 
   // Decks (floors, roofs, bridges, stairs) and ladders never change.
   drawDecks(B, map, { concreteMat, roofMat, metalMat, darkMetal, trimMat });
@@ -841,9 +884,19 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   };
   refresh(map);
 
+  // On a big map the sun's shadows cover only the area round the camera, and move with it
+  // (snapped to whole tiles so shadow edges do not shimmer as you walk).
+  const followShadow = map.width > 160 || map.depth > 160;
   return {
     root,
     lights: { hemi, sun },
+    follow(x, z) {
+      if (!followShadow) return;
+      const sx = Math.round(x / 8) * 8, sz = Math.round(z / 8) * 8;
+      if (sun.target.position.x === sx && sun.target.position.z === sz) return;
+      sun.target.position.set(sx, 0, sz);
+      sun.position.copy(sun.target.position).addScaledVector(sd, 90);
+    },
     /** Redraw breakable cover and walls from the match's map (after a 'break' or 'build'). */
     refresh,
     animate(nowMs) { const on = Math.floor(nowMs / 700) % 2 === 0; for (const l of lights) l.visible = on; },
@@ -864,17 +917,206 @@ function glowTexture() {
   return new THREE.CanvasTexture(c);
 }
 
+/** The water surface: one flat sheet at the map's water level over every deep-water tile. */
+function waterGeometry(map) {
+  if (!map.water || !map.water.some((v) => v)) return null;
+  const t = map.tile, y = map.waterLevel, pos = [];
+  for (let r = 0; r < map.h; r++) {
+    for (let c = 0; c < map.w; c++) {
+      if (!map.water[r * map.w + c]) continue;
+      // Reach a little past the tile towards dry neighbours, so the sheet meets the banks without
+      // a gap (never over another water tile, where the doubled sheet would show as a grid).
+      const wet = (cc, rr) => cc >= 0 && rr >= 0 && cc < map.w && rr < map.h && map.water[rr * map.w + cc];
+      const x0 = c * t - (wet(c - 1, r) ? 0 : 0.6), x1 = (c + 1) * t + (wet(c + 1, r) ? 0 : 0.6);
+      const z0 = r * t - (wet(c, r - 1) ? 0 : 0.6), z1 = (r + 1) * t + (wet(c, r + 1) ? 0 : 0.6);
+      pos.push(x0, y, z0, x0, y, z1, x1, y, z1, x0, y, z0, x1, y, z1, x1, y, z0);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Things drawn only, from the map's decor list: warning and minefield signs, sensor pylons, the dam. */
+function drawDecor(B, map, m, root, lights) {
+  map.scrub = (m.scrub ?? ['#5d6a3c']).map((c) => mat(`scrub:${c}`, () => { const q = new THREE.MeshLambertMaterial({ color: c, flatShading: true }); q.userData.noShadow = true; return q; }));
+  const signMat = lambert('sign', { color: '#d8d2c4' }), redMat = lambert('signRed', { color: '#a5362a' });
+  const pylonGlow = glow('#ff5a3c');
+  for (const d of map.decor) {
+    if (d.kind === 'sign' || d.kind === 'mineSign') {
+      // A post with a panel: a pale board with a red band (keep out), or a red triangle (mines).
+      B.lift = groundAt(map, d.x, d.z);
+      B.put(m.darkMetal, G.box, d.x, 0.7, d.z, d.ry, 0.08, 1.4, 0.08);
+      if (d.kind === 'sign') {
+        B.put(signMat, G.box, d.x, 1.45, d.z, d.ry, 1.1, 0.7, 0.04);
+        B.put(redMat, G.box, d.x, 1.66, d.z, d.ry, 1.12, 0.16, 0.05);
+      } else {
+        const tri = new THREE.CylinderGeometry(0.5, 0.5, 0.04, 3);
+        tri.rotateX(Math.PI / 2);
+        B.put(redMat, tri, d.x, 1.5, d.z, d.ry);
+      }
+    } else if (d.kind === 'pylon') {
+      // A sensor pylon: a slim mast, a sensor head and a slowly blinking light.
+      B.lift = groundAt(map, d.x, d.z);
+      B.put(m.metalMat, G.cyl, d.x, 2, d.z, 0, 0.09, 4, 0.09);
+      B.put(m.darkMetal, G.box, d.x, 4.1, d.z, d.ry, 0.5, 0.35, 0.3);
+      B.put(m.hazardMat, G.box, d.x, 0.3, d.z, 0, 0.4, 0.6, 0.4);
+      const bulb = new THREE.Mesh(G.sphere, pylonGlow);
+      bulb.position.set(d.x, B.lift + 4.4, d.z); bulb.scale.setScalar(0.09);
+      root.add(bulb);
+      lights.push(bulb);
+    } else if (d.kind === 'lamp') {
+      // A street lamp: a post with an arm over the road, glowing when the map is lit (dusk, night, storms).
+      B.lift = groundAt(map, d.x, d.z);
+      const fx = -Math.sin(d.ry), fz = -Math.cos(d.ry);
+      B.put(m.darkMetal, G.cyl, d.x, 2.6, d.z, 0, 0.07, 5.2, 0.07);
+      B.put(m.darkMetal, G.box, d.x + fx * 0.5, 5.2, d.z + fz * 0.5, d.ry, 0.12, 0.1, 1.0);
+      B.put(m.lit ? glow('#ffe2a0') : lambert('lampOff', { color: '#c9c3b2' }), G.box, d.x + fx * 0.9, 5.12, d.z + fz * 0.9, d.ry, 0.3, 0.06, 0.2);
+      if (m.lit) {
+        glowSprite(root, d.x + fx * 0.9, B.lift + 5.0, d.z + fz * 0.9, '#ffc36a', 3.2);
+        // A pool of light on the ground under it.
+        B.put(pool(), G.plane, d.x + fx * 0.9, 0.06, d.z + fz * 0.9, 0, 10, 10, 1, -Math.PI / 2);
+      }
+    } else if (d.kind === 'roomLight') {
+      // Lights on inside buildings at night, seen through the doors and windows.
+      if (m.lit) glowSprite(root, d.x, d.y, d.z, '#ffcf87', 6, 0.7);
+    } else if (d.kind === 'roofUnit') {
+      // A rooftop box (air handling) with a fan: out of reach, so never cover.
+      B.lift = d.y;
+      B.put(m.metalMat, G.box, d.x, 0.45, d.z, d.ry, 1.4, 0.9, 1.0);
+      B.put(m.darkMetal, G.cyl, d.x, 0.92, d.z, 0, 0.35, 0.05, 0.35);
+    } else if (d.kind === 'aerial') {
+      B.lift = d.y;
+      B.put(m.darkMetal, G.cyl6, d.x, 1.5, d.z, 0, 0.04, 3, 0.04);
+      for (const y of [2.2, 2.7]) B.put(m.darkMetal, G.box, d.x, y, d.z, 0.6, 1.0, 0.03, 0.03);
+    } else if (d.kind === 'flood') {
+      // A floodlight tower: a lattice mast with a lamp head aimed into the yard.
+      B.lift = groundAt(map, d.x, d.z);
+      for (const [a, b] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) B.bar(m.darkMetal, V(d.x + a * 0.5, B.lift, d.z + b * 0.5), V(d.x + a * 0.2, B.lift + 9, d.z + b * 0.2), 0.05, G.cyl6);
+      B.put(m.darkMetal, G.box, d.x, 9.1, d.z, d.ry, 1.8, 0.15, 0.6);
+      const fx = -Math.sin(d.ry), fz = -Math.cos(d.ry);
+      B.put(m.lit ? glow('#fff4d6') : lambert('floodOff', { color: '#d9d6cf' }), G.box, d.x + fx * 0.35, 9.5, d.z + fz * 0.35, d.ry, 1.6, 0.6, 0.12);
+      if (m.lit) {
+        glowSprite(root, d.x + fx * 0.6, B.lift + 9.5, d.z + fz * 0.6, '#fff0c8', 8, 0.9);
+        B.put(pool('#fff0c8', 0.35), G.plane, d.x + fx * 12, 0.07, d.z + fz * 12, 0, 26, 26, 1, -Math.PI / 2);
+      }
+    } else if (d.kind === 'pole') {
+      // Power poles along the open roads, wired to the next pole on the same line.
+      B.lift = groundAt(map, d.x, d.z);
+      B.put(lambert('pole', { color: '#5b4a39' }), G.cyl6, d.x, 3.5, d.z, 0, 0.12, 7, 0.12);
+      B.put(lambert('pole', { color: '#5b4a39' }), G.box, d.x, 6.6, d.z, d.ry, 1.8, 0.12, 0.12);
+      const next = map.decor[map.decor.indexOf(d) + 1];
+      if (next?.kind === 'pole' && next.line === d.line) {
+        B.lift = 0;
+        const ny = groundAt(map, next.x, next.z), y = groundAt(map, d.x, d.z);
+        for (const s of [-0.8, 0.8]) {
+          const ox = Math.cos(d.ry) * s, oz = -Math.sin(d.ry) * s, nox = Math.cos(next.ry) * s, noz = -Math.sin(next.ry) * s;
+          B.bar(m.darkMetal, V(d.x + ox, y + 6.7, d.z + oz), V(next.x + nox, ny + 6.7, next.z + noz), 0.02, G.cyl6);
+        }
+      }
+    } else if (d.kind === 'scrub') {
+      // A low bush (under 40 cm): a few squashed blobs in the map's scrub colours.
+      B.lift = groundAt(map, d.x, d.z);
+      const cols = map.scrub;
+      for (let i = 0; i < 3; i++) {
+        const a = hash(Math.round(d.x * 7), Math.round(d.z * 7), i), q = (0.35 + a * 0.3) * d.s;
+        B.put(cols[(i + Math.round(d.x)) % cols.length], G.rock, d.x + (a - 0.5) * 0.9 * d.s, q * 0.35, d.z + (hash(Math.round(d.z * 5), i, 3) - 0.5) * 0.9 * d.s, a * 6, q, Math.min(0.38, q * 0.7), q);
+      }
+    } else if (d.kind === 'dam') {
+      // The dam: a concrete wall from the reservoir bed up to the crest, with buttresses and
+      // spillway gates on its downstream (south) face.
+      B.lift = 0;
+      const w = d.x1 - d.x0, depth = d.z1 - d.z0, h = d.top - d.base;
+      B.put(m.concreteMat, G.box, (d.x0 + d.x1) / 2, d.base + h / 2 - 0.06, (d.z0 + d.z1) / 2, 0, w, h, depth);
+      for (let x = d.x0 + 6; x < d.x1 - 4; x += 12) B.put(m.concreteMat, G.box, x, d.base + h / 2, d.z1 + 0.8, 0, 1.6, h, 1.6);
+      for (let x = d.x0 + 12; x < d.x1 - 8; x += 12) B.put(m.darkMetal, G.box, x, d.base + h * 0.45, d.z1 + 0.05, 0, 4, h * 0.35, 0.1);
+    }
+  }
+  B.lift = 0;
+}
+
+/** The warm glow in a lit window (see-through: additive and faint, so it never hides anyone). */
+function windowLight() {
+  return mat('windowLight', () => {
+    const m = new THREE.MeshBasicMaterial({ color: '#ffb25a', transparent: true, opacity: 0.28, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    m.userData.noShadow = true;
+    return m;
+  });
+}
+
+/** A soft round pool of light laid on the ground (additive, no shadow). */
+function pool(colour = '#ffc36a', opacity = 0.45) {
+  return mat(`pool:${colour}:${opacity}`, () => {
+    glowTexCache ??= glowTexture();
+    const m = new THREE.MeshBasicMaterial({ map: glowTexCache, color: colour, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    m.userData.noShadow = true;
+    m.polygonOffset = true; m.polygonOffsetFactor = -2;
+    return m;
+  });
+}
+
+/** A soft glow (a sprite, not a real light) for lamps and lit rooms. */
+let glowTexCache = null;
+function glowSprite(root, x, y, z, colour, size, opacity = 0.8) {
+  glowTexCache ??= glowTexture();
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexCache, color: colour, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity }));
+  s.position.set(x, y, z); s.scale.set(size, size, 1);
+  root.add(s);
+}
+
+/** The battle area's fence (large maps): posts every 8 m with two wires, on the ground's height. */
+function drawFence(B, map, theme, postMat) {
+  const f = map.fence;
+  const wire = lambert(`fence:${theme.fence}`, { color: theme.fence ?? '#d9e2e6' });
+  const sides = [[f[0], f[1], f[2], f[1]], [f[2], f[1], f[2], f[3]], [f[2], f[3], f[0], f[3]], [f[0], f[3], f[0], f[1]]];
+  for (const [ax, az, bx, bz] of sides) {
+    const len = Math.hypot(bx - ax, bz - az), n = Math.round(len / 8);
+    let px = ax, pz = az, py = groundAt(map, ax, az), prev = false;
+    for (let i = 0; i <= n; i++) {
+      const x = ax + (bx - ax) * i / n, z = az + (bz - az) * i / n, y = groundAt(map, x, z);
+      // Out over deep water (the river and reservoir) the fence stops.
+      const k = Math.min(map.h - 1, Math.floor(z / map.tile)) * map.w + Math.min(map.w - 1, Math.floor(x / map.tile));
+      // A gap where a road goes through (a gateway), and none over deep water.
+      const wet = map.water[k] || map.kinds[k] === 'road';
+      if (!wet) {
+        B.lift = y;
+        B.put(postMat, G.box, x, 0.9, z, 0, 0.1, 1.8, 0.1);
+        B.lift = 0;
+        if (i > 0 && prev) for (const h of [0.8, 1.6]) B.bar(wire, V(px, py + h, pz), V(x, y + h, z), 0.025, G.cyl);
+      }
+      px = x; pz = z; py = y; prev = !wet;
+    }
+  }
+  B.lift = 0;
+}
+
 /** The floor: one canvas painted tile by tile (roads, the landing pad, spawns, scorch marks). */
 function floorTexture(map, colours, theme) {
-  const px = 24;
+  // 24 pixels a tile on the small maps; fewer on a big one, so the picture stays within what
+  // every graphics card can hold (4096 pixels a side).
+  const px = Math.max(4, Math.min(24, Math.floor(4096 / Math.max(map.w, map.h))));
   const c = document.createElement('canvas');
   c.width = map.w * px; c.height = map.h * px;
   const g = c.getContext('2d');
   const r = fxRandom(7);
   g.fillStyle = theme.ground; g.fillRect(0, 0, c.width, c.height);
+  const sp = px / 24;
+  // Big soft patches of other ground colours (greener grass, drier dirt) so open land is not one tone.
+  if (theme.patches) {
+    const pr = fxRandom(31);
+    const n = Math.round(map.w * map.h / 60);
+    for (let i = 0; i < n; i++) {
+      const x = pr() * c.width, y = pr() * c.height, rad = (6 + pr() * 16) * px;
+      const col = theme.patches[Math.floor(pr() * theme.patches.length)];
+      const grad = g.createRadialGradient(x, y, 0, x, y, rad);
+      grad.addColorStop(0, hexA(col, 0.32)); grad.addColorStop(1, hexA(col, 0));
+      g.fillStyle = grad; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+    }
+  }
   for (let i = 0; i < map.w * map.h * 10; i++) {
     g.fillStyle = r() < 0.6 ? hexA(theme.groundSpeck, 0.16 * r()) : `rgba(255,235,210,${(0.07 * r()).toFixed(3)})`;
-    g.fillRect(r() * c.width, r() * c.height, 1 + r() * 5, 1 + r() * 4);
+    g.fillRect(r() * c.width, r() * c.height, (1 + r() * 5) * sp, (1 + r() * 4) * sp);
   }
   for (let row = 0; row < map.h; row++) {
     for (let col = 0; col < map.w; col++) {
@@ -885,6 +1127,11 @@ function floorTexture(map, colours, theme) {
         if (r() < 0.5) { g.fillStyle = 'rgba(0,0,0,0.15)'; g.fillRect(x + r() * px, y + r() * px, 4, 2); }
       }
       if (kind === 'floor') { g.fillStyle = '#6f6b64'; g.fillRect(x, y, px, px); g.strokeStyle = 'rgba(0,0,0,0.18)'; g.strokeRect(x + 0.5, y + 0.5, px / 2, px / 2); g.strokeRect(x + px / 2, y + px / 2, px / 2 - 0.5, px / 2 - 0.5); }
+      if (kind === 'water' || kind === 'ford') {
+        // A river bed under the water surface; the ford's stones show through shallow water.
+        g.fillStyle = kind === 'water' ? '#2f3a34' : '#5f6a5c'; g.fillRect(x, y, px, px);
+        if (kind === 'ford') { g.fillStyle = hexA(theme.water ?? '#3f6f86', 0.45); g.fillRect(x, y, px, px); }
+      }
       if (kind === 'pad') { g.fillStyle = '#8c8880'; g.fillRect(x, y, px, px); g.strokeStyle = 'rgba(0,0,0,0.25)'; g.strokeRect(x + 0.5, y + 0.5, px - 1, px - 1); }
       if (kind === 'spawn') {
         g.fillStyle = colours[map.grid[row][col] === 'L' ? 0 : 1]; g.globalAlpha = 0.25; g.fillRect(x, y, px, px); g.globalAlpha = 1;
@@ -898,6 +1145,12 @@ function floorTexture(map, colours, theme) {
         g.fillStyle = 'rgba(20,16,12,0.3)'; g.beginPath(); g.arc(x + px / 2, y + px / 2, px * (0.3 + r() * 0.5), 0, Math.PI * 2); g.fill();
       }
     }
+  }
+  // The battle area's edge (large maps): a pale line on the ground along the fence.
+  if (map.fence) {
+    const f = map.fence, k = px / map.tile;
+    g.strokeStyle = hexA(theme.fence ?? '#e6e6e6', 0.5); g.lineWidth = Math.max(2, px / 4);
+    g.strokeRect(f[0] * k, f[1] * k, (f[2] - f[0]) * k, (f[3] - f[1]) * k);
   }
   // Wheel ruts along the roads: two worn lines a vehicle's width apart.
   const kindAt = (c, r) => (c < 0 || r < 0 || c >= map.w || r >= map.h ? 'edge' : map.kinds[r * map.w + c]);
@@ -919,15 +1172,18 @@ function floorTexture(map, colours, theme) {
   }
   // Contact shadow: the ground darkens where it meets a wall or a block, as it does under
   // the eaves of a real building (the sun's shadow alone leaves buildings looking pasted on).
+  // About 1.5 m wide whatever the tile size; on big tiles only buildings get it (round a crate
+  // a tile-sized dark square would show).
+  const minTall = map.tile > 2 ? 1.5 : 0.5;
   for (let row = 0; row < map.h; row++) {
     for (let col = 0; col < map.w; col++) {
       const k = row * map.w + col;
-      if (map.heights[k] < 0.5) continue;
+      if (map.heights[k] < minTall) continue;
       for (const [dc, dr] of DIRS) {
         const nc = col + dc, nr = row + dr;
         if (kindAt(nc, nr) === 'edge' || map.heights[nr * map.w + nc] >= 0.5) continue;
         const ex = (dc > 0 ? col + 1 : dc < 0 ? col : nc) * px, ey = (dr > 0 ? row + 1 : dr < 0 ? row : nr) * px;
-        const w = px * 0.75;
+        const w = px * Math.min(0.75, 1.5 / map.tile);
         const grad = dc ? g.createLinearGradient(ex, 0, ex + dc * w, 0) : g.createLinearGradient(0, ey, 0, ey + dr * w);
         grad.addColorStop(0, 'rgba(18,12,8,0.42)'); grad.addColorStop(0.35, 'rgba(18,12,8,0.16)'); grad.addColorStop(1, 'rgba(18,12,8,0)');
         g.fillStyle = grad;
@@ -953,7 +1209,7 @@ function floorTexture(map, colours, theme) {
 }
 
 /** A dome with the sky's colours from the horizon up, and the sun. */
-function buildSky(root, theme, sunDir, centre) {
+function buildSky(root, theme, sunDir, centre, radius = 900) {
   const m = new THREE.ShaderMaterial({
     uniforms: { top: { value: new THREE.Color(theme.skyTop) }, mid: { value: new THREE.Color(theme.sky) }, haze: { value: new THREE.Color(theme.haze) }, sun: { value: sunDir.clone() }, sunCol: { value: new THREE.Color(theme.sun.colour) } },
     vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -962,7 +1218,7 @@ function buildSky(root, theme, sunDir, centre) {
       float s = max(dot(vDir, normalize(sun)), 0.0); c += sunCol * (pow(s, 900.0) * 1.5 + pow(s, 14.0) * 0.22); gl_FragColor = vec4(c, 1.0); }`,
     side: THREE.BackSide, depthWrite: false, fog: false,
   });
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), m);
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 16), m);
   sky.position.copy(centre);
   sky.renderOrder = -10;
   root.add(sky);
@@ -971,7 +1227,7 @@ function buildSky(root, theme, sunDir, centre) {
     const r = fxRandom(99), pos = [];
     for (let i = 0; i < 1400; i++) {
       const a = r() * Math.PI * 2, y = 0.08 + r() * 0.92, h = Math.sqrt(1 - y * y);
-      pos.push(Math.cos(a) * h * 800, y * 800, Math.sin(a) * h * 800);
+      pos.push(Math.cos(a) * h * radius * 0.89, y * radius * 0.89, Math.sin(a) * h * radius * 0.89);
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -997,7 +1253,7 @@ function noise2(seed) {
 }
 
 /** Two rings of ridged mountains round the map: a near range in colour, a far one in haze. */
-function buildMountains(root, theme, cx, cz) {
+function buildMountains(root, theme, cx, cz, extra = 0) {
   const n = noise2(1234);
   // Half ridged (sharp crests) and half rolling noise: crests without the paper-shard spikes.
   const ridge = (x, y) => {
@@ -1038,17 +1294,17 @@ function buildMountains(root, theme, cx, cz) {
     g.computeVertexNormals();
     return g;
   };
-  const near = new THREE.Mesh(ring(85, 270, 320, 40, 60, 0, 3), weather(new THREE.MeshPhongMaterial({ vertexColors: true, flatShading: true, shininess: 0 }), 'rock', look));
+  const near = new THREE.Mesh(ring(85 + extra, 270 + extra, 320, 40, 60, 0, 3), weather(new THREE.MeshPhongMaterial({ vertexColors: true, flatShading: true, shininess: 0 }), 'rock', look));
   near.receiveShadow = true;
   root.add(near);
-  root.add(new THREE.Mesh(ring(320, 760, 100, 12, 170, 0.55, 17), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })));
+  root.add(new THREE.Mesh(ring(320 + extra, 760 + extra * 0.6, 100, 12, 170, 0.55, 17), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })));
 }
 
 /** Capture point markers: a ring on the ground, a pole with a flag and a letter. */
 export function buildPoints(scene, points, neutral) {
   return points.map((p) => {
     const g = new THREE.Group();
-    g.position.set(p.x, 0, p.z);
+    g.position.set(p.x, p.y ?? 0, p.z);
     const ring = new THREE.Mesh(new THREE.RingGeometry(p.r - 0.25, p.r, 48), new THREE.MeshBasicMaterial({ color: neutral, transparent: true, opacity: 0.8, side: THREE.DoubleSide }));
     ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03;
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 4.2, 6), new THREE.MeshLambertMaterial({ color: '#d0d0d0' }));

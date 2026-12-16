@@ -2,7 +2,7 @@
 // and drives the match: 60 rule ticks a second, drawn as fast as the screen
 // allows, blending between ticks so movement looks smooth.
 
-import { createMatch, step, spawnOptions, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout, armed, attachOptions, active, roundJob, aimMs, aimSway } from './sim/match.js';
+import { createMatch, step, spawnOptions, squadOf, weaponOf, weaponIdOf, eyeOf, heightOf, validLoadout, armed, attachOptions, active, roundJob, aimMs, aimSway } from './sim/match.js';
 import { seedFrom } from './sim/rng.js';
 import { buildMap, raycast, heightAt, groundAt, lineClear } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
@@ -127,6 +127,10 @@ function showMap(id, condId = settings.conditions) {
   const gfx = rules.game.graphics[settings.quality] ?? rules.game.graphics.high;
   const look = { ...rules.game.look, clutter: { ...rules.game.look.clutter, scale: gfx.clutter ?? 1 } };
   world = buildWorld(scene, buildMap(rules.maps[id], rules.terrain), colours, theme, look);
+  // A big map needs the camera to see further (its sky and mountains sit further out).
+  const m = rules.maps[id], half = Math.hypot((m.grid[0].length * m.tile) / 2, (m.grid.length * m.tile) / 2);
+  camera.far = Math.max(1500, 900 + half * 2.2);
+  camera.updateProjectionMatrix();
   viewModel.setLight(theme);
   weather.scale = rules.game.graphics[settings.quality]?.particles ?? 1;
   weather.set(rules.conditions.conditions[cond], world.lights, sound, reduceMotion);
@@ -199,6 +203,7 @@ fetch('assets/models/index.json').then((r) => r.json()).then((ix) => {
 }).catch(() => {});
 const soldierView = new SoldierView(scene, sheets, colours, {
   models,
+  squadColour: rules.game.squads?.colour,
   brighten: rules.factions.order.map((side) => rules.factions.sides[side].modelBrighten ?? 1),
   use3d: () => settings.soldierLook !== 'sprites',
 });
@@ -250,9 +255,14 @@ function drawMenu() {
   choices($('pick-map'), rules.mapOrder.filter((m) => !rules.maps[m].practice).map((m) => ({ value: m, label: t(rules.maps[m].nameKey) })), settings.map, (v) => { settings.map = v; saveSettings(); showMap(v); drawMenu(); });
   if (!['random', ...rules.conditions.order].includes(settings.conditions)) settings.conditions = 'day';
   choices($('pick-cond'), ['random', ...rules.conditions.order].map((c) => ({ value: c, label: t(c === 'random' ? 'cond.random' : rules.conditions.conditions[c].nameKey) })), settings.conditions, (v) => { settings.conditions = v; saveSettings(); showMap(settings.map); drawMenu(); });
-  choices($('pick-mode'), rules.modes.order.map((m) => ({ value: m, label: t(rules.modes.modes[m].nameKey) })), settings.mode, (v) => { settings.mode = v; saveSettings(); drawMenu(); });
+  // A map built for some modes only (Halvard Valley: Conquest and Breakthrough) offers just those.
+  const modes = modesFor(settings.map);
+  if (!modes.includes(settings.mode)) settings.mode = modes[0];
+  choices($('pick-mode'), modes.map((m) => ({ value: m, label: t(rules.modes.modes[m].nameKey) })), settings.mode, (v) => { settings.mode = v; saveSettings(); drawMenu(); });
   $('mode-blurb').textContent = t(rules.modes.modes[settings.mode].blurbKey);
-  choices($('pick-size'), rules.game.teamSizes.map((n) => ({ value: n, label: t('menu.perSide', { n }) })), settings.teamSize, (v) => { settings.teamSize = v; saveSettings(); drawMenu(); });
+  // Only the sizes the chosen map is built for (its maxTeamSize, 15 when not given).
+  const sizes = teamSizesFor(settings.map);
+  choices($('pick-size'), sizes.map((n) => ({ value: n, label: t('menu.perSide', { n }) })), sizes.includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, (v) => { settings.teamSize = v; saveSettings(); drawMenu(); });
   choices($('pick-bots'), rules.bots.order.map((d) => ({ value: d, label: t(rules.bots.difficulty[d].nameKey) })), settings.bots, (v) => { settings.bots = v; saveSettings(); drawMenu(); });
   drawClassCards();
   $('sens').value = settings.sens;
@@ -450,7 +460,7 @@ async function startMatch() {
   await sheetsReady;
   $('deploy').disabled = false;
   const seed = params.has('seed') ? seedFrom(params.get('seed')) : (Date.now() >>> 0);
-  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, conditions: settings.conditions, playerTeam: rules.modes.modes[settings.mode]?.blight ? 0 : settings.side, playerClass: settings.classId, playerLoadout: loadoutFor(settings.classId), playerName: t('you'), teamSize: rules.game.teamSizes.includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
+  const { state, map } = createMatch(rules, { seed, mode: settings.mode, map: settings.map, conditions: settings.conditions, playerTeam: rules.modes.modes[settings.mode]?.blight ? 0 : settings.side, playerClass: settings.classId, playerLoadout: loadoutFor(settings.classId), playerName: t('you'), teamSize: teamSizesFor(settings.map).includes(settings.teamSize) ? settings.teamSize : rules.game.teamSize, botDamageMul: rules.bots.difficulty[settings.bots]?.damageMul ?? 1 });
   showMap(state.mapId, state.conditionId);
   hud = new Hud(t, rules, map, colours);
   document.body.classList.toggle('blight-mode', !!state.blight);
@@ -575,6 +585,7 @@ function tick() {
     const c = input.command();
     if (pendingRedeploy) { c.redeploy = pendingRedeploy; pendingRedeploy = null; }
     if (pendingBuy) { c.buy = pendingBuy; pendingBuy = null; }
+    if (pendingOrder) { c.squadOrder = pendingOrder; pendingOrder = null; }
     cmds.set(me.id, c);
   }
   else if (wantDeploy) { cmds.set(me.id, { deploy: { classId: deathClass, spawn: deathSpawn, loadout: loadoutFor(deathClass) } }); }
@@ -744,11 +755,18 @@ function handleEvents(state, me) {
       if (by) hud.addFeed(t('feed.revived', { a: hud.name(by, me), b: hud.name(s, me) }));
       fx.ring(s.x, s.z, 1.5, '#7cc152');
     }
+    // Your squad's new orders, in the feed.
+    if (e.type === 'squadOrder' && e.squad === me.squad) {
+      const by = state.soldiers.find((x) => x.id === e.by);
+      if (by) hud.addFeed(t('feed.squadOrder', { name: hud.name(by, me), order: escapeHtml(t(`squad.order.${e.order}`, { id: e.point })) }));
+    }
     if (e.type === 'medicComing' && e.id === me.id && me.downed) {
       const by = state.soldiers.find((x) => x.id === e.by);
       if (by) hud.addFeed(t('feed.medicComing', { a: hud.name(by, me) }));
       sound.tone?.('sine', 660, 990, 0, 0.18, 0.2);
     }
+    if ((e.type === 'drown' || e.type === 'oobDeath') && s) hud.addFeed(t(e.type === 'drown' ? 'feed.drowned' : 'feed.leftArea', { a: hud.name(s, me) }));
+    if (e.type === 'oob' && e.id === me.id) sound.tone?.('square', 520, 380, 0, 0.25, 0.2);
     if (e.type === 'smoke') fx.smoke(e.x, e.z, e.r);
     if (e.type === 'place' || e.type === 'rally') sound.click();
     if (e.type === 'build' || e.type === 'break') coverChanged = true;
@@ -781,6 +799,7 @@ function handleEvents(state, me) {
     if (e.type === 'sentryShot') { fx.tracer(e.x, e.y, e.z, e.ex, e.ey, e.ez); sound.shotAt('lmg', e.x, e.z, false, 'medium'); }
     if (e.type === 'ping' && s && s.team === me.team) { fx.ring(e.x, e.z, 8, '#4fd0ff'); sound.tone?.('sine', 1400, 900, 0, 0.25, 0.25); }
     if (e.type === 'mineClick') sound.tone?.('square', 2200, 2200, 0, 0.06, 0.2);
+    if (e.type === 'sectorFall') hud.addFeed(e.last ? escapeHtml(t('feed.sectorLast')) : escapeHtml(t('feed.sectorFall', { n: e.sector, ids: e.next.join(', ') })));
     if (e.type === 'capture') hud.addFeed(t('feed.captured', { side: `<span class="t${e.team}">${escapeHtml(t(rules.factions.sides[state.teams[e.team].side].nameKey))}</span>`, id: e.point }));
     if (e.type === 'explode') { fx.explosion(e.x, e.y, e.z, e.r); sound.boomAt(e.x, e.z); }
     if (e.type === 'heal') fx.ring(e.x, e.z, e.r, '#7cc152');
@@ -825,9 +844,17 @@ function showDeath(me) {
   classCards($('death-class'), me.team, deathClass, (id) => { deathClass = id; showDeath(me); });
   $('death-loadout').textContent = `${t('loadout.edit')}: ${t(rules.classes.classes[deathClass].nameKey)}`;
   $('death-loadout').onclick = () => openLoadout(deathClass, () => showDeath(me));
-  const opts = spawnOptions(s, rules, me.team);
+  const opts = spawnOptions(s, rules, me.team, me);
   if (!opts.includes(deathSpawn)) deathSpawn = 'base';
-  const label = (o) => (o === 'base' ? t('spawn.base') : o.startsWith('rally:') ? t('spawn.rally') : t('spawn.point', { id: o }));
+  const label = (o) => {
+    if (o === 'base') return t('spawn.base');
+    if (o.startsWith('rally:')) return t('spawn.rally');
+    if (o.startsWith('squad:')) {
+      const m = s.soldiers.find((x) => `squad:${x.id}` === o);
+      return t('spawn.squad', { name: m?.name ?? '', squad: t(squadOf(s, me)?.nameKey ?? '') });
+    }
+    return t('spawn.point', { id: o });
+  };
   choices($('death-spawn'), opts.map((o) => ({ value: o, label: label(o) })), deathSpawn, (v) => { deathSpawn = v; showDeath(me); });
   drawDeployMap(s, me, opts);
   // Round modes: you come back at your base next round, so there is nowhere to choose.
@@ -843,6 +870,7 @@ function spawnSpot(s, team, o) {
     return { x: list.reduce((a, p) => a + p.x, 0) / list.length, z: list.reduce((a, p) => a + p.z, 0) / list.length };
   }
   if (o.startsWith('rally:')) return s.beacons.find((b) => `rally:${b.id}` === o);
+  if (o.startsWith('squad:')) return s.soldiers.find((x) => `squad:${x.id}` === o);
   return s.points.find((p) => p.id === o);
 }
 
@@ -864,7 +892,7 @@ function drawDeployMap(s, me, opts) {
     g.strokeStyle = '#fff'; g.lineWidth = on ? 3 : 1.5;
     g.beginPath(); g.arc(x, y, on ? 11 : 8, 0, Math.PI * 2); g.fill(); g.stroke();
     g.fillStyle = '#111'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(o === 'base' ? 'H' : o.startsWith('rally:') ? 'R' : o, x, y);
+    g.fillText(o === 'base' ? 'H' : o.startsWith('rally:') ? 'R' : o.startsWith('squad:') ? t('spawn.squadShort') : o, x, y);
   }
   // Where you fell.
   g.strokeStyle = '#ff5a4a'; g.lineWidth = 2;
@@ -923,11 +951,58 @@ input.onKey = (code, down) => {
   if (down && (code === 'Space' || code === 'Enter') && !player().alive && player().respawnMs <= 0) wantDeploy = true;
   // N: night vision on or off (how you see only; it changes nothing in the match).
   if (down && code === 'KeyU' && match.state.blight && player().alive) { shopOpen($('shop').hidden); return; }
+  // V: as squad leader, order your squad to attack (or defend, if your side holds it) the point you are looking towards.
+  if (down && code === 'KeyV' && player().alive) pendingOrder = orderFor(match.state, player());
   if (down && code === 'KeyN') { settings.nightVision = !settings.nightVision; saveSettings(); applyNightVision(); }
   if (down && code === 'KeyP' && !match.state.over && player().alive) {
     if (paused) { setPaused(false); input.lock(); last = performance.now(); } else { setPaused(true); input.unlock(); }
   }
 };
+
+/** Modes offered on a map: those it lists (any when it lists none), and the firing range always. */
+function modesFor(mapId) {
+  const only = rules.maps[mapId]?.modes;
+  return rules.modes.order.filter((m) => !only || only.includes(m) || rules.modes.modes[m].practice);
+}
+
+/** Team sizes offered on a map: up to its maxTeamSize (15 when not given). */
+function teamSizesFor(mapId) {
+  const most = rules.maps[mapId]?.maxTeamSize ?? 15;
+  return rules.game.teamSizes.filter((n) => n <= most);
+}
+
+let pendingOrder = null;
+/** The open point nearest to where you are looking, as an order: defend it if your side holds it, else attack it. */
+function orderFor(state, me) {
+  const squad = squadOf(state, me);
+  if (!squad || squad.leader !== me.id) return null;
+  let best = null, bestOff = Infinity;
+  for (const p of state.points) {
+    if (p.locked) continue;
+    const want = Math.atan2(-(p.x - me.x), -(p.z - me.z));
+    const off = Math.abs(((want - input.yaw) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
+    if (off < bestOff) { bestOff = off; best = p; }
+  }
+  return best ? { point: best.id, type: best.owner === me.team && !best.contested ? 'defend' : 'attack' } : null;
+}
+
+/** Your squad in the corner: its name, its order and each member (yours in bold, wounded and dead marked). */
+let squadHtml = '';
+function drawSquad(state, me) {
+  const squad = squadOf(state, me);
+  const el = $('squad-panel');
+  if (!squad) { el.hidden = true; return; }
+  const order = squad.order ? t(`squad.order.${squad.order.type}`, { id: squad.order.point }) : t('squad.order.none');
+  const rows = squad.members.map((id) => {
+    const m = state.soldiers.find((o) => o.id === id);
+    if (!m) return '';
+    const st = !m.alive ? 'dead' : m.downed ? 'down' : 'up';
+    return `<li class="${st}${m.id === me.id ? ' me' : ''}">${escapeHtml(m.name)}${m.id === squad.leader ? ` <em>${escapeHtml(t('squad.leader'))}</em>` : ''}</li>`;
+  }).join('');
+  const html = `<b>${escapeHtml(t('squad.panel', { squad: t(squad.nameKey) }))}</b><span>${escapeHtml(order)}</span><ul>${rows}</ul>`;
+  if (html !== squadHtml) { el.innerHTML = html; squadHtml = html; }
+  el.hidden = false;
+}
 
 function applyNightVision() {
   document.body.classList.toggle('nv', !!settings.nightVision && !!match);
@@ -1011,10 +1086,14 @@ function draw(dtMs, now) {
     weather.update(dtMs, camera);
     // Menu backdrop: a slow pan over the colony.
     const a = now / 30000;
-    camera.position.set(48 + Math.cos(a) * 58, 20, 40 + Math.sin(a) * 50);
-    camera.lookAt(48, 2, 40);
+    // Round the middle of the map shown (wider and higher over a big one).
+    const m = rules.maps[worldMapId?.split(':')[0]] ?? rules.maps[settings.map];
+    const mx = (m.grid[0].length * m.tile) / 2, mz = (m.grid.length * m.tile) / 2, big = Math.max(1, mx / 48);
+    camera.position.set(mx + Math.cos(a) * 58 * big, 20 * Math.sqrt(big) * (big > 1 ? 2 : 1), mz + Math.sin(a) * 50 * big);
+    camera.lookAt(mx, 2, mz);
     camera.fov = 60; camera.updateProjectionMatrix();
     world.animate(now);
+    world.follow?.(mx, mz);
     fx.update(dtMs);
     renderer.render(scene, camera);
     return;
@@ -1098,6 +1177,7 @@ function draw(dtMs, now) {
     pv.flag.position.y = 1.0 + 2.7 * Math.abs(p.progress);
   }
   world.animate(now);
+  world.follow?.(camera.position.x, camera.position.z);
   weather.update(dtMs, camera);
   // Your torch: follows your view; it only matters (and only shows) in the dark.
   const cond = rules.conditions.conditions[state.conditionId];
@@ -1135,6 +1215,8 @@ function draw(dtMs, now) {
   if (state.round) showRoundJob(state, me);
   else if (cls.revive) showRevive(state, me);
   hud.reviveMarks(cls.revive && me.alive && !me.downed ? reviveMarks(state, me) : []);
+  drawSquad(state, me);
+  showBounds(me);
   hud.update(state, me, dtMs);
 }
 
@@ -1229,6 +1311,17 @@ function drawSight(me, sightNow, aiming, scoped, steps, zoomNow) {
   }
   const zt = aiming && steps.length > 1 ? `${escapeHtml(t('hud.zoom', { z: zoomNow }))}<span class="key">X</span>${escapeHtml(t('hud.zoomKey'))}` : '';
   if (zt !== lastZoomText) { $('zoom-read').hidden = !zt; $('zoom-read').innerHTML = zt; lastZoomText = zt; }
+}
+
+/** Outside the battle area: a countdown to get back. */
+let lastOob = '';
+function showBounds(me) {
+  const out = me.alive && !me.downed && me.oobMs > 0;
+  const text = out ? t('hud.oob', { n: Math.max(0, Math.ceil(((me.oobLimitMs || rules.game.outOfBounds.graceMs) - me.oobMs) / 1000)) }) : '';
+  if (text === lastOob) return;
+  lastOob = text;
+  $('oob').hidden = !out;
+  $('oob').textContent = text;
 }
 
 /** Downed: how far the nearest medic is, and whether one is on the way to you. */

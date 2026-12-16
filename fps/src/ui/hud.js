@@ -104,6 +104,7 @@ export class Hud {
       $('advice').textContent = this.rangeNote ?? t('range.advice');
       return this.updateMe(state, me, dtMs);
     }
+    if (state.front) { this.frontHud(state, me, mode); return this.updateMe(state, me, dtMs); }
     // Score.
     const left = mode.points ? state.teams[0].tickets : state.teams[0].kills;
     const right = mode.points ? state.teams[1].tickets : state.teams[1].kills;
@@ -115,6 +116,18 @@ export class Hud {
     $('points').innerHTML = state.points.map((p) => `<span class="${p.owner >= 0 ? `o${p.owner}` : ''}${p.contested ? ' contested' : ''}">${p.id}</span>`).join('');
     $('advice').textContent = t(mode.blight ? (state.blight.phase === 'build' ? 'advice.blightBreak' : 'advice.blight') : mode.points ? 'advice.conquest' : 'advice.tdm');
     return this.updateMe(state, me, dtMs);
+  }
+
+  /** Breakthrough: the attackers' lives, the clock, which sector is being fought over and its points. */
+  frontHud(state, me, mode) {
+    const f = state.front, att = f.attackers;
+    const left = state.teams[att].tickets, full = f.startTickets ?? mode.attackerTickets;
+    const remain = Math.max(0, (f.timeLimitMs ?? mode.timeLimitMs) - state.timeMs);
+    const clock = `${Math.floor(remain / 60000)}:${String(Math.floor(remain / 1000) % 60).padStart(2, '0')}`;
+    const sector = this.t('hud.sector', { n: Math.min(f.sector + 1, f.sectors.length), of: f.sectors.length });
+    $('score').innerHTML = `<span>${left}</span><b class="bar t${att}"><i style="width:${(Math.min(1, left / full) * 100).toFixed(1)}%"></i></b><span class="clock">${clock}</span><span class="sector">${sector}</span>`;
+    $('points').innerHTML = state.points.map((p) => `<span class="${p.owner >= 0 ? `o${p.owner}` : ''}${p.contested ? ' contested' : ''}${p.locked ? ' locked' : ''}">${p.id}</span>`).join('');
+    $('advice').textContent = this.t(me && me.team === att ? 'advice.breakthrough.attack' : 'advice.breakthrough.defend');
   }
 
   /** Search and Destroy: rounds won, the round clock (or the charge's fuse), the sites and what to do. */
@@ -189,7 +202,7 @@ export class Hud {
 
     // Capture bar.
     const cap = $('capture');
-    const inside = me.alive && !state.round ? state.points.find((p) => Math.hypot(p.x - me.x, p.z - me.z) <= p.r) : null;
+    const inside = me.alive && !state.round ? state.points.find((p) => !p.locked && Math.hypot(p.x - me.x, p.z - me.z) <= p.r) : null;
     if (inside) {
       cap.hidden = false;
       const mine = me.team === 0 ? -inside.progress : inside.progress;

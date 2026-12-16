@@ -139,7 +139,9 @@
   "teamSizes": [
     5,
     10,
-    15
+    15,
+    24,
+    32
   ],
   "graphics": {
     "_note": "Graphics quality presets (presentation only): shadow map size (0 = no shadows), the most screen pixels per CSS pixel, how much weather to draw, and how much ground clutter (pebbles, tufts) to scatter (applies from the next map loaded).",
@@ -267,5 +269,34 @@
       "max": 1.5,
       "step": 0.05
     }
-  }
+  },
+  "outOfBounds": {
+    "_note": "Large maps only (a map with layouts). Outside the battle area you have graceMs to come back before you die; your own base (within baseSafe metres of a base spawn) is always safe. Falling into deep water drowns you at once. When a Breakthrough sector falls and the front moves past you, you get fallBackMs instead to get back to your side.",
+    "graceMs": 10000,
+    "fallBackMs": 30000,
+    "baseSafe": 40
+  },
+  "squads": {
+    "_note": "Squads (large battles plan, step 1). Each team is split into squads of size in join order; the first member leads. A dead soldier may deploy beside a living squad mate who has not been hurt for safeMs and has no enemy within enemyRange metres, behind metres behind them. The leader gives orders (attack or defend a point) that the squad's bots follow (bots.json squad).",
+    "size": 4,
+    "safeMs": 3000,
+    "enemyRange": 15,
+    "behind": 2.5,
+    "nameKeys": [
+      "squad.alpha",
+      "squad.bravo",
+      "squad.charlie",
+      "squad.delta",
+      "squad.echo",
+      "squad.foxtrot",
+      "squad.golf",
+      "squad.hotel",
+      "squad.india",
+      "squad.juliet",
+      "squad.kilo",
+      "squad.lima"
+    ],
+    "colour": "#5ee07a"
+  },
+  "_teamSizesNote": "Team sizes on the menu. A map offers only the sizes up to its maxTeamSize (15 when not given), so the big sizes appear only on maps built for them."
 }
