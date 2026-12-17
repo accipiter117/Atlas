@@ -717,6 +717,12 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
       if (e.type === 'dealRefused' && e.target === human) toast(tt('game.dealRefused', { faction: civName(e.faction) }));
       if (e.type === 'dealLapsed' && e.faction === human) toast(tt('game.dealLapsed', { faction: civName(e.target) }));
       if (e.type === 'factionMet' && e.faction === human) toast(tt('game.factionMet', { faction: civName(e.other) }));
+      // December 2026: city-state requests (quests).
+      if (e.faction === human && (e.type === 'questGiven' || e.type === 'questCompleted' || e.type === 'questLapsed')) {
+        const q = ruleset.quests?.[e.quest];
+        const quest = formatText(ruleset.text[q?.textKey] ?? '', { tech: techName(e.tech), minor: civName(e.minor) });
+        toast(tt(`game.${e.type}`, { minor: civName(e.minor), quest, n: e.envoys ?? 1 }));
+      }
       if (e.type === 'friendshipDeclared' && (e.faction === human || e.target === human || v.opinions?.[e.faction])) toast(tt('game.friendshipDeclared', { faction: civName(e.faction), target: civName(e.target) }));
       if (e.type === 'friendshipEnded' && (e.faction === human || e.other === human)) toast(tt('game.friendshipEnded', { faction: civName(e.faction), target: civName(e.other) }));
       if (e.type === 'cityCeded' && (e.faction === human || e.from === human || v.cities.some((c) => c.id === e.city))) toast(tt('game.cityCeded', { city: e.name, faction: civName(e.faction), from: civName(e.from) }));

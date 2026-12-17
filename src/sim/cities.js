@@ -8,7 +8,7 @@
 
 import { frontlineOn, sideOf } from './frontline.js';
 import { nextId } from '../core/ids.js';
-import { neighbourCache } from './map.js';
+import { neighbourCache, resourceImproved } from './map.js';
 import { distance } from './borders.js';
 import { tileYields, factionEffects, YIELD_NAMES } from './yields.js';
 import { effectsFor, sumHook, runHook, buildingDef } from './effects/index.js';
@@ -165,7 +165,7 @@ export function hasResource(state, ruleset, factionId, resourceId) {
     const o = state.owner[i];
     if (o === null || state.cities[o]?.faction !== factionId) continue;
     if (map.resource[i] < 0 || map.resourceIds[map.resource[i]] !== resourceId) continue;
-    if (map.improvement[i] >= 0 && map.improvementIds[map.improvement[i]] === want.improvement) copies += 1;
+    if (resourceImproved(state, ruleset, i)) copies += 1;
   }
   return copies > 0;
 }

@@ -163,6 +163,8 @@ export const ICONS = {
   'res-silk': (k) => k.poly([[2, 4], [14, 2], [13, 7], [3, 9]], C.redL).poly([[3, 9], [13, 7], [14, 13], [2, 14]], C.red).line(3, 9, 13, 7, C.redD),
   'res-incense': (k) => k.rect(5, 10, 6, 4, C.goldD).rect(4, 9, 8, 1, C.gold).line(8, 8, 7, 5, C.grey).line(7, 5, 9, 2, C.grey).set(8, 1, C.steel),
   'res-horses': (k) => horse(k, C.woodL),
+  // December 2026: nitre, a heap of pale crystals.
+  'res-nitre': (k) => k.poly([[2, 13], [5, 8], [8, 5], [11, 8], [14, 13]], C.cream).poly([[5, 8], [8, 5], [9, 8], [6, 10]], C.white).set(6, 11, C.faithD).set(10, 10, C.faithD).set(8, 12, C.faithD).set(11, 12, C.faithD),
   'res-iron': (k) => k.poly([[2, 11], [5, 7], [11, 7], [14, 11], [11, 13], [5, 13]], C.steelD).poly([[5, 7], [11, 7], [10, 9], [6, 9]], C.steel),
 };
 

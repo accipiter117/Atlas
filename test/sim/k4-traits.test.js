@@ -169,6 +169,9 @@ test('arms paid in petrusite cost half the credits, and need petrusite', () => {
   s.factions.find((f) => f.id === hel).stocks.gold = 5000;
   // No petrusite works anywhere: the petrusite payment is refused.
   s.map.improvement.fill(-1);
+  // (and none under a city centre, which counts as improved since December 2026).
+  s.map.resource = s.map.resource.slice();
+  for (const c of Object.values(s.cities)) s.map.resource[c.tile] = -1;
   const r = applyCommand(s, { type: 'buyArms', faction: hel, seller: stahl, unit, city: city.id, pay: 'petrusite', world: 'helghan' }, rs);
   assert.equal(r.error?.code, 'needsResource');
 });

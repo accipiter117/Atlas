@@ -29,7 +29,7 @@
 // Raiders are always at war with everyone and take no part in diplomacy.
 
 import { currentFactionId } from './queries.js';
-import { tileHex } from './map.js';
+import { tileHex, resourceImproved } from './map.js';
 import { hexDistance } from '../core/hex.js';
 
 export const RAIDERS = 'raiders';
@@ -432,7 +432,7 @@ function ownsResource(state, ruleset, f, resourceId) {
     const o = state.owner[i];
     if (o === null || state.cities[o]?.faction !== f) continue;
     if (map.resource[i] < 0 || map.resourceIds[map.resource[i]] !== resourceId) continue;
-    if (map.improvement[i] >= 0 && map.improvementIds[map.improvement[i]] === want.improvement) return true;
+    if (resourceImproved(state, ruleset, i)) return true;
   }
   return false;
 }
@@ -457,7 +457,7 @@ export function ownedCopies(state, ruleset, f, resourceId) {
     const o = state.owner[i];
     if (o === null || state.cities[o]?.faction !== f) continue;
     if (map.resource[i] < 0 || map.resourceIds[map.resource[i]] !== resourceId) continue;
-    if (map.improvement[i] >= 0 && map.improvementIds[map.improvement[i]] === want.improvement) n += 1;
+    if (resourceImproved(state, ruleset, i)) n += 1;
   }
   return n;
 }

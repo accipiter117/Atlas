@@ -15,7 +15,7 @@ const NEWS = {
   },
   governorTitle: (e, c) => (e.faction === c.human ? c.tt('game.governorTitle') : null),
   governorEstablished: (e, c) => (e.faction === c.human ? c.tt('game.governorEstablished', { governor: c.ruleset.text[c.ruleset.governors?.[e.governor]?.nameKey] ?? e.governor, city: c.state.cities?.[e.city]?.name ?? '' }) : null),
-  envoyEarned: (e, c) => (e.faction === c.human ? c.tt('game.envoyEarned') : null),
+  envoyEarned: (e, c) => (e.faction === c.human ? c.tt('game.envoyEarned', { n: e.tokens }) : null),
   envoyWelcome: (e, c) => (e.faction === c.human ? c.tt('game.envoyWelcome', { minor: c.civName(e.minor) }) : null),
   ageBegan: (e, c) => (e.faction === c.human ? c.tt('game.ageBegan', { age: c.tt(`age.${e.age}`).toLowerCase() }) : c.view.opinions?.[e.faction] && e.age !== 'normal' ? c.tt('game.ageBeganRival', { faction: c.civName(e.faction), age: c.tt(`age.${e.age}`).toLowerCase() }) : null),
   cityRevolted: (e, c) => (e.from === c.human ? c.tt('game.cityRevoltedYou', { city: e.name, faction: c.civName(e.faction) }) : e.faction === c.human ? c.tt('game.cityRevoltedGain', { city: e.name, faction: c.civName(e.from) }) : null),

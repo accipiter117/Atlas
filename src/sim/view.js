@@ -7,6 +7,8 @@
 
 import { VISIBLE, UNEXPLORED } from './visibility.js';
 import { opinionOf, keptCopies, receivedResources } from './diplomacy.js';
+import { envoyRate, envoyCost } from './minors.js';
+import { sumHook } from './effects/index.js';
 import { multiWorld, lookAt, activeWorld } from './worlds.js';
 import { spaceView, warheadsOf } from './space.js';
 import { hiddenFrom, suppliedTiles } from './war.js';
@@ -209,7 +211,8 @@ export function view(state, factionId, ruleset = null, opts = {}) {
   // Stockpiles (docs/DEPTH.md 7): your own.
   if (state.stockpiles?.[factionId]) out.stockpiles = { ...state.stockpiles[factionId] };
   // Envoys (docs/DEPTH.md 5): your own pool.
-  if (state.envoys?.[factionId]) out.envoys = { ...state.envoys[factionId] };
+  // December 2026: with the points each turn and the cost of the next, for the screen.
+  if (state.envoys?.[factionId]) out.envoys = { ...state.envoys[factionId], rate: ruleset ? envoyRate(state, ruleset, factionId, sumHook) : 0, cost: ruleset?.tuning?.envoys ? envoyCost(ruleset, state.envoys[factionId]) : 0 };
   // H7: an empire proclaimed by unification is public.
   if (state.empire) out.empire = { ...state.empire };
   // H4: goals scored are public; your own goals' progress is worked out when read.

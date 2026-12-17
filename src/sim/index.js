@@ -15,6 +15,7 @@ export { foodToGrow } from './growth.js';
 export { buildOptions, foundingProblem, workable, itemCost, citiesOf, specialistSlots, hasResource } from './cities.js';
 export { adjacencyBonus, buildingProblem } from './buildings.js';
 export { improvementProblem, builderTargets } from './improvements.js';
+export { resourceImproved } from './map.js';
 export { harvestProblem, harvestYields } from './unitCommands.js';
 export { amenitiesFor, luxuriesOf } from './amenities.js';
 export { upkeepOf } from './economy.js';
@@ -62,7 +63,8 @@ export { stockpilesOn, sourcesOf, stockpileCap, unitResourceCost, strategicResou
 export { agesOn, ageOf, ageBars, dedicationsOpen, loyaltyChange, pressureOn } from './ages.js';
 export { greatPeopleOn, greatKinds, nextGreat, greatCost, pointsPerTurn, patronPrice } from './greatPeople.js';
 export { regionsHeld } from './victories/domination.js';
-export { isMinor, minorsOf, protegesOf, giftInfluence, giftProblem, envoysOn, envoyCost, envoyProblem } from './minors.js';
+export { isMinor, minorsOf, protegesOf, giftInfluence, giftProblem, envoysOn, envoyCost, envoyProblem, envoyRate } from './minors.js';
+export { questCount } from './quests.js';
 export { goalsOf, goalProgress, goalTotal, conditionProgress, CONDITIONS } from './goals.js';
 export { canEmbark, isEmbarked } from './units.js';
 export { unificationOf, heartlandHeld } from './unification.js';

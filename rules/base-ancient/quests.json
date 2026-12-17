@@ -1,0 +1,24 @@
+{
+  "contentType": "quests",
+  "entries": [
+    {"id": "train_recon", "textKey": "quest.train_recon", "kind": "counter", "unitClass": "recon", "types": ["militaristic", "scientific"]},
+    {"id": "train_melee", "textKey": "quest.train_melee", "kind": "counter", "unitClass": "melee", "types": ["militaristic"]},
+    {"id": "train_ranged", "textKey": "quest.train_ranged", "kind": "counter", "unitClass": "ranged", "requires": {"tech": "archery"}, "types": ["militaristic"]},
+    {"id": "train_cavalry", "textKey": "quest.train_cavalry", "kind": "counter", "unitClass": "cavalry", "requires": {"tech": "horseback_riding"}, "types": ["militaristic"]},
+    {"id": "train_ship", "textKey": "quest.train_ship", "kind": "counter", "unitClass": "naval_melee", "requires": {"tech": "sailing"}, "types": ["maritime"]},
+    {"id": "build_campus", "textKey": "quest.build_campus", "kind": "counter", "counter": "buildingBuilt:campus", "requires": {"tech": "writing"}, "types": ["scientific"]},
+    {"id": "build_holy_site", "textKey": "quest.build_holy_site", "kind": "counter", "counter": "buildingBuilt:holy_site", "requires": {"tech": "astrology"}, "types": ["religious"]},
+    {"id": "build_encampment", "textKey": "quest.build_encampment", "kind": "counter", "counter": "buildingBuilt:encampment", "requires": {"tech": "bronze_working"}, "types": ["militaristic"]},
+    {"id": "build_commercial_hub", "textKey": "quest.build_commercial_hub", "kind": "counter", "counter": "buildingBuilt:commercial_hub", "requires": {"tech": "currency"}, "types": ["mercantile"]},
+    {"id": "build_harbour", "textKey": "quest.build_harbour", "kind": "counter", "counter": "buildingBuilt:harbour", "requires": {"tech": "celestial_navigation"}, "types": ["maritime", "mercantile"]},
+    {"id": "build_theatre", "textKey": "quest.build_theatre", "kind": "counter", "counter": "buildingBuilt:theatre_square", "requires": {"tech": "drama_poetry"}, "types": ["cultural"]},
+    {"id": "build_industrial_zone", "textKey": "quest.build_industrial_zone", "kind": "counter", "counter": "buildingBuilt:industrial_zone", "requires": {"tech": "apprenticeship"}, "types": ["industrial"]},
+    {"id": "build_monument", "textKey": "quest.build_monument", "kind": "counter", "counter": "buildingBuilt:monument", "types": ["cultural"]},
+    {"id": "build_mine", "textKey": "quest.build_mine", "kind": "counter", "counter": "improvementBuilt:mine", "requires": {"tech": "mining"}, "types": ["industrial"]},
+    {"id": "build_farm", "textKey": "quest.build_farm", "kind": "counter", "counter": "improvementBuilt:farm", "types": ["maritime", "religious"]},
+    {"id": "build_quarry", "textKey": "quest.build_quarry", "kind": "counter", "counter": "improvementBuilt:quarry", "requires": {"tech": "masonry"}, "types": ["industrial", "cultural"]},
+    {"id": "found_city", "textKey": "quest.found_city", "kind": "counter", "counter": "citiesFounded", "types": ["mercantile", "maritime"]},
+    {"id": "learn_tech", "textKey": "quest.learn_tech", "kind": "tech", "types": ["scientific"]},
+    {"id": "trade_route", "textKey": "quest.trade_route", "kind": "tradeRoute", "types": ["mercantile", "maritime"]}
+  ]
+}

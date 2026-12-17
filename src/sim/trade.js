@@ -13,7 +13,7 @@
 // Every number lives in tuning.trade and trade.json.
 
 import { currentFactionId } from './queries.js';
-import { neighbourCache } from './map.js';
+import { neighbourCache, resourceImproved } from './map.js';
 import { atWar, hasMet } from './diplomacy.js';
 import { createUnit, canStand } from './units.js';
 import { yieldHook, effectsFor } from './effects/index.js';
@@ -92,10 +92,10 @@ export function cityResourceKinds(state, ruleset, city) {
   const map = state.map;
   const kinds = new Set();
   for (const i of nearTiles(map, city.tile)) {
-    if (state.owner[i] !== city.id || map.resource[i] < 0 || !map.improvement || map.improvement[i] < 0) continue;
+    if (state.owner[i] !== city.id || map.resource[i] < 0) continue;
     const id = map.resourceIds[map.resource[i]];
     const res = ruleset.resources[id];
-    if (res && res.class !== 'bonus' && map.improvementIds[map.improvement[i]] === res.improvement) kinds.add(id);
+    if (res && res.class !== 'bonus' && resourceImproved(state, ruleset, i)) kinds.add(id);
   }
   return kinds.size;
 }

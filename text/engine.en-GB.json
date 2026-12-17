@@ -1447,7 +1447,7 @@
     "dip.minor.sendEnvoy": "Send an envoy",
     "dip.minor.giftEnvoys": "Give {gold} gold (+{n} envoys)",
     "dip.minor.envoySent": "An envoy has gone to {minor}.",
-    "game.envoyEarned": "You have an envoy to send (Diplomacy, city-states).",
+    "game.envoyEarned": "You have a new envoy to send to a city-state ({n} ready).",
     "game.envoyWelcome": "You are the first to meet {minor}: an envoy waits for you there.",
     "setup.cityStates": "City-states",
     "setup.cityStatesOpt.none": "None",
@@ -1688,7 +1688,7 @@
     "refuse.notYourCity": "That city is not theirs to give",
     "cs.meet.title": "You have met {name}",
     "cs.meet.type": "{type} city-state",
-    "cs.meet.how": "Send envoys from Diplomacy to win its favour. With {at} envoys and more than anyone else, you become its suzerain.",
+    "cs.meet.how": "You earn envoys over time and by doing what it asks of you (its request shows in Diplomacy). Send them from Diplomacy; with {at} envoys and more than anyone else, you become its suzerain.",
     "cs.meet.bonus": "Suzerain bonus: {text}",
     "cs.meet.open": "Open Diplomacy",
     "cs.meet.ok": "Good to know",
@@ -1698,6 +1698,12 @@
     "dip.problem.needsFriendship": "Declare friendship before an alliance.",
     "dip.problem.alreadyFriends": "You are already friends.",
     "dip.problem.capitalCity": "A capital cannot be traded.",
-    "dip.problem.notYourCity": "That city is not theirs to give."
+    "dip.problem.notYourCity": "That city is not theirs to give.",
+    "dip.minor.quest": "Their request: {quest} Reward: {n} envoy there.",
+    "dip.minor.questNone": "No request for you right now; a new one comes in a few turns.",
+    "dip.envoyPoints": "Envoy points: {points} of {cost} for the next envoy (+{rate} a turn). Envoys ready to send: {tokens}.",
+    "game.questGiven": "{minor} asks: {quest}",
+    "game.questCompleted": "{minor}: request done. +{n} envoy there.",
+    "game.questLapsed": "{minor} has given up on its request."
   }
 }

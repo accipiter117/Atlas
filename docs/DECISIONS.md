@@ -1274,3 +1274,10 @@ Matthew's choices: you plus a bot squad; blighted colonists (spores from the min
 - Leaders speak through text keys only: leader.<id>.say.<moment> if a leader has its own line, else voice.<voice>.<moment> by the leader's voice field, else the stern voice.
 - City-states: twelve obscure ones are marked retired (kept so old saves load, never drawn for a new game) and twelve well-known ones added. The theatres that define their own Syracuse, Sparta, Tyre and Rhodes replace the base entries. Minor types carry an icon for name plates and Diplomacy.
 - Yield icons are drawn as smooth vector badges (VECTOR_ICONS in tools/gen/icons.mjs), antialiased in the map atlas, instead of 16x16 pixel art, because the pixel versions were hard to read at small sizes.
+
+## December 2026: city centres, resources under cities, nitre, quests
+
+- The city-centre minimum (tuning cities.centreMinimum) now lives in tileYields, so every reader (map yields, tooltips, AI site choice, city yields) agrees.
+- resourceImproved (src/sim/map.js) is the one test for "this resource is worked": its improvement is built, or a city centre stands on it (strategic ones once revealed). Amenities, stockpiles, deals, trade and the deal screen all use it.
+- Nitre: strategic, on flat land, revealed by Military Engineering, worked by a mine; musketmen and bombards need it. Later resources (oil, aluminium, uranium) wait for later eras.
+- Quests (src/sim/quests.js, quests.json): one per city-state you have met, chosen by the seed with the city-state's type favoured, judged from the same deed counters that pay boosts minus their value when given, so past deeds never count. Rewards and pacing in tuning envoys.quest. The first envoy now costs 15 points (was 25).

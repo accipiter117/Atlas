@@ -33,6 +33,7 @@ import { theatreOf } from './theatre.js';
 import { canStand } from './units.js';
 import { tileHex } from './map.js';
 import { createRng, forkSeed } from '../core/rng.js';
+import { questsTurn } from './quests.js';
 
 const tun = (ruleset) => ruleset?.tuning?.minors ?? {};
 const refuse = (code, message) => ({ code, message });
@@ -330,6 +331,18 @@ export function startEnvoysTurn(state, ruleset, factionId, events, sumHook) {
     pool.tokens += 1;
     events.push({ type: 'envoyEarned', faction: factionId, tokens: pool.tokens });
   }
+  // December 2026: quests from the city-states you know; each one done brings envoys there.
+  questsTurn(state, ruleset, factionId, events, (mid, n) => addInfluence(state, ruleset, mid, factionId, n));
+}
+
+/** Envoy points a faction earns each turn (shown in Diplomacy). */
+export function envoyRate(state, ruleset, factionId, sumHook = null) {
+  if (!envoysOn(ruleset)) return 0;
+  const f = state.factions.find((x) => x.id === factionId);
+  const known = new Set(f?.civicResearch?.known ?? []);
+  const t = ruleset.tuning.envoys;
+  const civics = Object.entries(t.perTurnFromCivics ?? {}).reduce((n, [c, k]) => n + (known.has(c) ? k : 0), 0);
+  return (t.perTurn ?? 1) + civics + (sumHook ? sumHook('influence', state, ruleset, factionId, {}) : 0);
 }
 
 /** Why a faction cannot send an envoy to this minor now (or null). */

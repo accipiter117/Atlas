@@ -14,7 +14,7 @@ import { el, knownWorld, fmt } from './shared.js';
 import { helpBody } from '../helpContent.js';
 
 const YIELDS = ['food', 'production', 'gold', 'science', 'culture', 'faith'];
-const RESOURCE_ICONS = new Set(['wheat', 'rice', 'cattle', 'deer', 'fish', 'stone', 'wine', 'silk', 'incense', 'horses', 'iron']);
+const RESOURCE_ICONS = new Set(['wheat', 'rice', 'cattle', 'deer', 'fish', 'stone', 'wine', 'silk', 'incense', 'horses', 'iron', 'nitre']);
 export function createMapHud(g) {
   let yieldIcons = false;
   let grid = false;

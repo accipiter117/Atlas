@@ -1117,6 +1117,26 @@
     "opinion.metDemand": "Paid our demand",
     "opinion.refusedDemand": "Refused our demand",
     "opinion.answeredCall": "Answered our call for help",
-    "opinion.refusedRequest": "Refused our call for help"
+    "opinion.refusedRequest": "Refused our call for help",
+    "resource.nitre.name": "Nitre",
+    "quest.train_recon": "Train a recon unit (a scout or similar).",
+    "quest.train_melee": "Train a melee unit.",
+    "quest.train_ranged": "Train a ranged unit.",
+    "quest.train_cavalry": "Train a cavalry unit.",
+    "quest.train_ship": "Train a warship.",
+    "quest.build_campus": "Build a Campus district.",
+    "quest.build_holy_site": "Build a Holy Site district.",
+    "quest.build_encampment": "Build an Encampment district.",
+    "quest.build_commercial_hub": "Build a Commercial Hub district.",
+    "quest.build_harbour": "Build a Harbour district.",
+    "quest.build_theatre": "Build a Theatre Square district.",
+    "quest.build_industrial_zone": "Build an Industrial Zone district.",
+    "quest.build_monument": "Build a Monument.",
+    "quest.build_mine": "Build a Mine.",
+    "quest.build_farm": "Build a Farm.",
+    "quest.build_quarry": "Build a Quarry.",
+    "quest.found_city": "Found a new city.",
+    "quest.learn_tech": "Research {tech}.",
+    "quest.trade_route": "Send a trade route to {minor}."
   }
 }

@@ -278,3 +278,17 @@ export const allianceTypes = entryType('allianceTypes', {
   icon: str(),
   levels: req(list(obj({ effects: effects() }), { min: 1, max: 5 })),
 });
+
+// City-state quests (December 2026, src/sim/quests.js): what a city-state asks of you, and how it
+// is judged. kind counter: a deed counter rises by count since the quest was given (counter, or
+// unitClass for units of a class); tech: learn the tech named when given; tradeRoute: a trade
+// route to the city-state. types: the city-state types likelier to ask it.
+export const quests = entryType('quests', {
+  textKey: key(),
+  kind: req(oneOf(['counter', 'tech', 'tradeRoute'])),
+  counter: str(),
+  unitClass: ref('unitClasses'),
+  count: int(1, 20),
+  requires: obj({ tech: ref('techs'), civic: ref('civics') }),
+  types: refs('minorTypes'),
+});

@@ -67,3 +67,22 @@ export function neighbourCache(map) {
   }
   return NEIGHBOURS.get(key);
 }
+
+/**
+ * Is the resource on this hex worked as if improved? Its own improvement is built on it, or a
+ * city centre stands on it (December 2026: settling on a resource counts as improving it).
+ */
+export function resourceImproved(state, ruleset, tile) {
+  const map = state.map;
+  if (!map || map.resource[tile] < 0) return false;
+  const res = ruleset.resources?.[map.resourceIds[map.resource[tile]]];
+  if (!res) return false;
+  if (map.improvement && map.improvement[tile] >= 0 && map.improvementIds[map.improvement[tile]] === res.improvement) return true;
+  const o = (state.owner ?? map.owner)?.[tile];
+  const city = o !== null && o !== undefined ? state.cities?.[o] : null;
+  if (city?.tile !== tile) return false;
+  // A strategic resource counts only once its owner can see it (its revealing tech).
+  if (!res.revealedBy) return true;
+  const known = state.factions?.find((f) => f.id === city.faction)?.research?.known;
+  return !known || known.includes(res.revealedBy);
+}

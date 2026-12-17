@@ -10,7 +10,7 @@
 // Every effect goes through the registry in src/sim/effects.
 
 import { districtYieldSources, districtAdjacency, buildingPillaged } from './districts.js';
-import { neighbourCache } from './map.js';
+import { neighbourCache, resourceImproved } from './map.js';
 import { cityTradeYields } from './trade.js';
 import { effectsFor, yieldHook, buildingDef } from './effects/index.js';
 import { adjacencyBonus } from './buildings.js';
@@ -43,6 +43,10 @@ export function tileYields(state, ruleset, tile, effects = [], factionId = null)
   const resource = resourceId ? ruleset.resources[resourceId] : null;
   if (resource) add(out, resource.yields);
   const improvementId = map.improvement && map.improvement[tile] >= 0 ? map.improvementIds[map.improvement[tile]] : null;
+  // December 2026: a city centre on a resource works it as if improved (its improved yields).
+  const owner = (state.owner ?? map.owner)?.[tile];
+  const centre = owner !== null && owner !== undefined && state.cities?.[owner]?.tile === tile;
+  if (centre && resource && resource.improvement !== improvementId && resourceImproved(state, ruleset, tile)) add(out, resource.improvedYields);
   if (improvementId) {
     const imp = ruleset.improvements?.[improvementId];
     add(out, imp?.yields);
@@ -56,6 +60,9 @@ export function tileYields(state, ruleset, tile, effects = [], factionId = null)
   if (effects.length) add(out, yieldHook('tileYield', state, ruleset, factionId, { tile, terrainId, featureId, resourceId, improvementId }, effects));
   // Silt left by a flood (docs/DEPTH.md 7).
   if (map.fertility?.[tile]) out.food += map.fertility[tile];
+  // A city centre never yields less than the minimum (tuning cities.centreMinimum: 2 food,
+  // 1 production), wherever it is settled; a better tile keeps its own higher yields.
+  if (centre) for (const [k, min] of Object.entries(ruleset.tuning?.cities?.centreMinimum ?? {})) out[k] = Math.max(out[k] ?? 0, min);
   return out;
 }
 

@@ -695,7 +695,7 @@
         "diplomatic_service": 1,
         "humanism": 1
       },
-      "firstCost": 25,
+      "firstCost": 15,
       "costStep": 5,
       "suzerainAt": 3,
       "goldPerEnvoy": 150,
@@ -713,7 +713,13 @@
           "at": 6,
           "amount": 1
         }
-      ]
+      ],
+      "quest": {
+        "envoys": 1,
+        "every": 5,
+        "expireTurns": 50,
+        "preferWeight": 3
+      }
     },
     "cityStates": {
       "bySize": {

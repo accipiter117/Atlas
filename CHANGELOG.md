@@ -1,5 +1,13 @@
 # Changelog
 
+## Atlas: city centres, nitre and city-state quests (Dec 2026)
+
+- **City centres** always yield at least 2 food and 1 production wherever you settle (a richer tile keeps its own higher yields), and the map, tooltips and city screen all show the same numbers.
+- **Settling on a resource** counts as improving it: you get its improved yields, the luxury's amenities, a strategic source for your stockpile, and it can be traded.
+- **Nitre** joins horses and iron as a strategic resource. It appears on the map once you learn Military Engineering (as horses appear with Animal Husbandry and iron with Bronze Working), and musketmen and bombards need it.
+- **Envoys** build up on their own each turn (the first comes sooner than before), and Diplomacy shows your envoy points, the rate and how many you have to send.
+- **City-state quests.** Every city-state you know asks one thing of you at a time: train a kind of unit, build a district, building or improvement, found a city, learn a tech or send a trade route there. Doing it earns an envoy there. Requests show in Diplomacy (a star in the list) and as news when given, done or given up.
+
 ## Atlas: closer cities (Dec 2026)
 
 - City centres now need to be at least 3 hexes apart (was 4), so you can pack cities tighter, as you asked. The AI settles to the same rule.

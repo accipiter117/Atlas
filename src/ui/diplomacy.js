@@ -7,7 +7,7 @@
 
 import { t, formatText } from '../data/text.js';
 import { icon } from './hud/icons.js';
-import { statusOf, wouldAccept, dealProblem, atWar, pairKey, giftInfluence, giftProblem, envoyProblem, areFriends, allianceLevel, counterOffer } from '../sim/index.js';
+import { statusOf, wouldAccept, dealProblem, atWar, pairKey, giftInfluence, giftProblem, envoyProblem, areFriends, allianceLevel, counterOffer, resourceImproved } from '../sim/index.js';
 import { leaderLine, leaderOf, greetingFor } from './leaderVoice.js';
 
 function el(doc, tag, props = {}, ...children) {
@@ -29,10 +29,10 @@ export function knownResources(world, ruleset, factionId) {
   const out = new Set();
   for (let i = 0; i < (map.owner ?? []).length; i += 1) {
     const o = map.owner[i];
-    if (!o || world.cities[o]?.faction !== factionId || map.resource[i] < 0 || map.improvement?.[i] < 0) continue;
+    if (!o || world.cities[o]?.faction !== factionId || map.resource[i] < 0) continue;
     const id = map.resourceIds[map.resource[i]];
     const res = ruleset.resources[id];
-    if (res && res.class !== 'bonus' && map.improvementIds[map.improvement[i]] === res.improvement) out.add(id);
+    if (res && res.class !== 'bonus' && resourceImproved(world, ruleset, i)) out.add(id);
   }
   return [...out].sort();
 }
@@ -123,7 +123,7 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
     return el(doc, 'li', {}, el(doc, 'button', { type: 'button', class: `dip-leader dip-minor${ui.selected === f.id ? ' selected' : ''}${m.patron === me ? ' mine' : ''}`, dataset: { leader: f.id, minor: f.minor }, onclick: () => act.select(f.id) },
       el(doc, 'span', { class: 'minor-swatch', style: `background:${ruleset.minors?.[f.minor]?.colour ?? 'var(--muted)'}` }, minorType(f)?.icon ? icon(doc, minorType(f).icon, { size: 16 }) : null),
       el(doc, 'strong', {}, name(f.id)),
-      el(doc, 'span', { class: 'small' }, say(minorType(f)?.nameKey)),
+      el(doc, 'span', { class: 'small' }, say(minorType(f)?.nameKey), m.quests?.[me]?.id ? el(doc, 'span', { class: 'quest-mark', title: say(ruleset.quests?.[m.quests[me].id]?.textKey) }, ' ★') : null),
       el(doc, 'span', { class: 'small' }, atWar(world, me, f.id) ? tt('dip.status.war', { n: Math.max(0, view.turn - (view.diplomacy?.warSince?.[pairKey(me, f.id)] ?? view.turn)) }) : patronText(m))));
   })) : null;
 
@@ -155,6 +155,14 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
         : el(doc, 'p', { dataset: { field: 'minor-influence' } }, tt('dip.minor.yourInfluence', { n: Math.floor(mine) }), ' ',
           need > 0 && !war ? el(doc, 'span', { class: 'small muted' }, tt('dip.minor.need', { n: Math.ceil(need), gold: Math.ceil(need / (t.influencePerGold ?? 0.5)) })) : null),
       ranked.length ? el(doc, 'ul', { class: 'dip-reasons' }, ...ranked.slice(0, 4).map(([f, v]) => el(doc, 'li', { class: f === me ? 'good' : '' }, el(doc, 'span', { class: 'dip-amount' }, String(Math.floor(v))), ' ', f === me ? tt('dip.minor.you') : name(f)))) : null,
+      // December 2026: this city-state's request of you (its quest).
+      env ? (() => {
+        const qa = m.quests?.[me];
+        const q = qa?.id ? ruleset.quests?.[qa.id] : null;
+        return el(doc, 'p', { class: `dip-quest${q ? '' : ' muted small'}`, dataset: { field: 'minor-quest' } }, q
+          ? tt('dip.minor.quest', { quest: formatText(say(q.textKey), { tech: say(ruleset.techs?.[qa.tech]?.nameKey), minor: name(selMinor.id) }), n: ruleset.tuning?.envoys?.quest?.envoys ?? 1 })
+          : tt('dip.minor.questNone'));
+      })() : null,
       el(doc, 'p', { class: 'small' }, env ? tt('dip.minor.howEnvoys', { at: env.suzerainAt ?? 3 }) : tt('dip.minor.how', { route: t.routeInfluence ?? 3, kill: t.defenceInfluence ?? 8, decay: t.decay ?? 1 })),
       el(doc, 'div', { class: 'end-actions', dataset: { field: 'gifts' } },
         env && !war ? el(doc, 'button', { type: 'button', class: 'btn small primary', dataset: { action: 'send-envoy' }, disabled: Boolean(envoyProblem(world, ruleset, me, selMinor.id)), onclick: () => act.envoy(selMinor.id) }, tt('dip.minor.sendEnvoy')) : null,
@@ -282,7 +290,9 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
       el(doc, 'p', { class: 'tree-now small' }, tt('dip.weariness', { n: view.diplomacy?.weariness?.[me] ?? 0 })),
       el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'close-diplomacy' }, onclick: act.close }, tt('tree.close'))),
     el(doc, 'div', { class: 'dip-body' },
-      el(doc, 'aside', { class: 'dip-left' }, el(doc, 'h3', {}, tt('dip.leaders')), list, minorList ? el(doc, 'h3', {}, tt('dip.minors')) : null, minorList),
+      el(doc, 'aside', { class: 'dip-left' }, el(doc, 'h3', {}, tt('dip.leaders')), list, minorList ? el(doc, 'h3', {}, tt('dip.minors')) : null,
+        minorList && view.envoys ? el(doc, 'p', { class: 'small dip-envoys', dataset: { field: 'envoy-points' } }, tt('dip.envoyPoints', { points: Math.floor(view.envoys.points ?? 0), cost: view.envoys.cost ?? 0, rate: view.envoys.rate ?? 0, tokens: view.envoys.tokens ?? 0 })) : null,
+        minorList),
       el(doc, 'div', { class: 'dip-right' }, offers, detail ?? (metAll.length ? el(doc, 'p', { class: 'muted' }, tt('dip.pick')) : null))));
 }
 

@@ -8,6 +8,7 @@
 // resourceCost if it names one). A unit can be started only while the stockpile holds its cost.
 
 import { eraOf } from './progression.js';
+import { resourceImproved } from './map.js';
 import { receivedResources, givenResources } from './diplomacy.js';
 
 const tun = (ruleset) => ruleset.tuning?.stockpiles ?? null;
@@ -23,7 +24,7 @@ export function sourcesOf(state, ruleset, factionId, resourceId) {
     const o = state.owner[i];
     if (o === null || state.cities?.[o]?.faction !== factionId) continue;
     if (map.resource[i] < 0 || map.resourceIds[map.resource[i]] !== resourceId) continue;
-    if (map.improvement[i] >= 0 && map.improvementIds[map.improvement[i]] === want.improvement) n += 1;
+    if (resourceImproved(state, ruleset, i)) n += 1;
   }
   return Math.max(0, n);
 }
