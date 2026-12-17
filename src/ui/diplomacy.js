@@ -6,7 +6,7 @@
 // (from what you can see, so "likely"). Offers made to you wait at the top.
 
 import { t, formatText } from '../data/text.js';
-import { statusOf, wouldAccept, dealProblem, atWar, pairKey, giftInfluence, giftProblem } from '../sim/index.js';
+import { statusOf, wouldAccept, dealProblem, atWar, pairKey, giftInfluence, giftProblem, envoyProblem } from '../sim/index.js';
 
 function el(doc, tag, props = {}, ...children) {
   const node = doc.createElement(tag);
@@ -125,7 +125,9 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
     const t = ruleset.tuning?.minors ?? {};
     const mine = m.influence[me] ?? 0;
     const ranked = Object.entries(m.influence).sort((a, b) => b[1] - a[1]);
-    const steps = [...new Set([t.minGift ?? 10, 50, 100, 200])].filter((g) => g >= (t.minGift ?? 10));
+    // Envoys (docs/DEPTH.md 5): gifts buy whole envoys.
+    const env = ruleset.tuning?.envoys ?? null;
+    const steps = env ? [1, 2, 3].map((k) => k * (env.goldPerEnvoy ?? 150)) : [...new Set([t.minGift ?? 10, 50, 100, 200])].filter((g) => g >= (t.minGift ?? 10));
     const gold = view.stocks?.gold ?? 0;
     // How much influence it takes: the threshold, or the patron's influence plus the margin.
     const need = m.patron === me ? 0 : Math.max(t.patronAt ?? 30, m.patron ? (m.influence[m.patron] ?? 0) + (t.outbidBy ?? 10) : 0) - mine;
@@ -134,13 +136,16 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
       el(doc, 'p', { class: 'small muted' }, say(def?.descriptionKey)),
       el(doc, 'p', {}, el(doc, 'strong', {}, tt('dip.minor.type', { type: say(type?.nameKey) })), ' ', say(type?.descriptionKey)),
       el(doc, 'p', { class: 'dip-status', dataset: { field: 'minor-patron' } }, war ? statusText(selMinor.id) : patronText(m)),
-      el(doc, 'p', { dataset: { field: 'minor-influence' } }, tt('dip.minor.yourInfluence', { n: Math.floor(mine) }), ' ',
-        need > 0 && !war ? el(doc, 'span', { class: 'small muted' }, tt('dip.minor.need', { n: Math.ceil(need), gold: Math.ceil(need / (t.influencePerGold ?? 0.5)) })) : null),
+      env ? el(doc, 'p', { dataset: { field: 'minor-influence' } }, tt('dip.minor.yourEnvoys', { n: mine, tokens: view.envoys?.tokens ?? 0 }), ' ',
+        el(doc, 'span', { class: 'small muted' }, tt('dip.minor.envoyTiers', { tiers: (env.tiers ?? []).map((x) => `${x.at}: +${x.amount} ${tt(`yield.${type?.envoyYield}`)}${x.scope === 'capital' ? ` ${tt('dip.minor.inCapital')}` : ''}`).join(', '), at: env.suzerainAt ?? 3 })))
+        : el(doc, 'p', { dataset: { field: 'minor-influence' } }, tt('dip.minor.yourInfluence', { n: Math.floor(mine) }), ' ',
+          need > 0 && !war ? el(doc, 'span', { class: 'small muted' }, tt('dip.minor.need', { n: Math.ceil(need), gold: Math.ceil(need / (t.influencePerGold ?? 0.5)) })) : null),
       ranked.length ? el(doc, 'ul', { class: 'dip-reasons' }, ...ranked.slice(0, 4).map(([f, v]) => el(doc, 'li', { class: f === me ? 'good' : '' }, el(doc, 'span', { class: 'dip-amount' }, String(Math.floor(v))), ' ', f === me ? tt('dip.minor.you') : name(f)))) : null,
-      el(doc, 'p', { class: 'small' }, tt('dip.minor.how', { route: t.routeInfluence ?? 3, kill: t.defenceInfluence ?? 8, decay: t.decay ?? 1 })),
+      el(doc, 'p', { class: 'small' }, env ? tt('dip.minor.howEnvoys', { at: env.suzerainAt ?? 3 }) : tt('dip.minor.how', { route: t.routeInfluence ?? 3, kill: t.defenceInfluence ?? 8, decay: t.decay ?? 1 })),
       el(doc, 'div', { class: 'end-actions', dataset: { field: 'gifts' } },
+        env && !war ? el(doc, 'button', { type: 'button', class: 'btn small primary', dataset: { action: 'send-envoy' }, disabled: Boolean(envoyProblem(world, ruleset, me, selMinor.id)), onclick: () => act.envoy(selMinor.id) }, tt('dip.minor.sendEnvoy')) : null,
         ...(war ? [] : steps.map((g) => el(doc, 'button', { type: 'button', class: 'btn small primary', dataset: { gift: String(g) }, disabled: Boolean(giftProblem(world, ruleset, me, selMinor.id, g)) || g > gold, onclick: () => act.gift(selMinor.id, g) },
-          tt('dip.minor.gift', { gold: g, n: giftInfluence(ruleset, g) })))),
+          tt(env ? 'dip.minor.giftEnvoys' : 'dip.minor.gift', { gold: g, n: giftInfluence(ruleset, g) })))),
         war ? el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'propose-peace' }, onclick: () => act.propose(selMinor.id, [{ type: 'peace' }], []) }, tt('dip.proposePeace')) : null,
         !war ? el(doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'dip-declare-war' }, onclick: () => act.declareWar(selMinor.id) }, tt('dip.declareWar')) : null));
   }

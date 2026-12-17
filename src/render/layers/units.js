@@ -165,7 +165,7 @@ export function createUnitsLayer({ map, ruleset, sheets, colours, civs = {}, red
         // does not shimmer; enlarging always keeps hard pixels.
         const crisp = ctx.imageSmoothingEnabled;
         ctx.imageSmoothingEnabled = Boolean(sheet.desc.smooth) && s < 1;
-        ctx.drawImage(f.img, f.sx, f.sy, f.sw, f.sh, x - sheet.desc.anchor.x * s, y - sheet.desc.anchor.y * s, f.sw * s, f.sh * s);
+        ctx.drawImage(f.img, f.sx, f.sy, f.sw, f.sh, x - (f.ax ?? sheet.desc.anchor.x) * s, y - (f.ay ?? sheet.desc.anchor.y) * s, f.sw * s, f.sh * s);
         ctx.imageSmoothingEnabled = crisp;
       } else {
         const letter = (ruleset.text[ruleset.units[u.type]?.nameKey] ?? u.type).slice(0, 1).toUpperCase();

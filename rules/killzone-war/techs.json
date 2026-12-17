@@ -26,6 +26,7 @@
     {"id": "covert_operations", "nameKey": "tech.covert_operations.name", "era": "medieval", "cost": 170, "requires": ["jump_packs", "encrypted_comms"], "treePos": {"col": 4, "row": 1}, "unlocks": {"units": ["shadow_marshals", "intelligence_cell"]}},
     {"id": "orbital_defences", "nameKey": "tech.orbital_defences.name", "era": "medieval", "cost": 170, "requires": ["anti_air_systems"], "treePos": {"col": 4, "row": 2}, "unlocks": {"wonders": ["arc_cannon_array", "orbital_defence_grid"]}},
     {"id": "mass_production", "nameKey": "tech.mass_production.name", "era": "medieval", "cost": 170, "requires": ["industrial_combines"], "treePos": {"col": 4, "row": 3}, "unlocks": {"wonders": ["total_mobilisation"]}},
-    {"id": "capital_ship_design", "nameKey": "tech.capital_ship_design.name", "era": "medieval", "cost": 180, "requires": ["orbital_defences", "cruiser_yards"], "treePos": {"col": 5, "row": 3}, "unlocks": {"wonders": ["new_sun_project", "stahl_dreadnought_project"]}}
+    {"id": "capital_ship_design", "nameKey": "tech.capital_ship_design.name", "era": "medieval", "cost": 180, "requires": ["orbital_defences", "cruiser_yards"], "treePos": {"col": 5, "row": 3}, "unlocks": {"wonders": ["new_sun_project", "stahl_dreadnought_project"]}},
+    {"id": "weapons_refinement", "nameKey": "tech.weapons_refinement.name", "descriptionKey": "tech.weapons_refinement.text", "era": "ancient", "cost": 180, "requires": [], "repeatable": true, "effects": [{"effect": "yieldPercent", "yield": "production", "amount": 3}]}
   ]
 }

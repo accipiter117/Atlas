@@ -122,7 +122,12 @@
     },
     "progression": {
       "boostShare": 0.4,
-      "eraTechShare": 0.5
+      "eraTechShare": 0.5,
+      "repeat": {
+        "costShare": 1.0,
+        "costGrowth": 0.15,
+        "maxRepeats": 40
+      }
     },
     "religion": {
       "pantheonFaith": 25,
@@ -487,7 +492,8 @@
       "perTech": 3,
       "perWonder": 10,
       "perBuilding": 1,
-      "perProject": 25
+      "perProject": 25,
+      "perRepeat": 2
     },
     "setup": {
       "defaultPreset": "standard",
@@ -624,6 +630,192 @@
         "coast",
         "lake"
       ]
+    },
+    "calendar": {
+      "start": -4000,
+      "style": "bcad",
+      "pace": {
+        "ancient": 30,
+        "classical": 20,
+        "medieval": 15,
+        "renaissance": 5
+      },
+      "eraEnd": {
+        "ancient": -1000,
+        "classical": 400,
+        "medieval": 1400,
+        "renaissance": 1700
+      },
+      "stopEra": null
+    },
+    "governors": {
+      "establishTurns": 5,
+      "districtFaster": 2,
+      "startTitles": 0,
+      "titles": {
+        "early_empire": 1,
+        "political_philosophy": 1,
+        "recorded_history": 1,
+        "civil_service": 1,
+        "divine_right": 1,
+        "guilds": 1,
+        "diplomatic_service": 1,
+        "humanism": 1,
+        "mercantilism": 1
+      }
+    },
+    "greatPeople": {
+      "cost": {
+        "ancient": 60,
+        "classical": 120,
+        "medieval": 200,
+        "renaissance": 300
+      },
+      "perBuilding": 1,
+      "goldPerPoint": 3,
+      "faithPerPoint": 2
+    },
+    "envoys": {
+      "perTurn": 1,
+      "perTurnFromCivics": {
+        "political_philosophy": 1,
+        "diplomatic_service": 1,
+        "humanism": 1
+      },
+      "firstCost": 25,
+      "costStep": 5,
+      "suzerainAt": 3,
+      "goldPerEnvoy": 150,
+      "tiers": [
+        {
+          "at": 1,
+          "amount": 2,
+          "scope": "capital"
+        },
+        {
+          "at": 3,
+          "amount": 1
+        },
+        {
+          "at": 6,
+          "amount": 1
+        }
+      ]
+    },
+    "cityStates": {
+      "bySize": {
+        "duel": 1,
+        "tiny": 2,
+        "small": 3,
+        "standard": 5,
+        "large": 7,
+        "huge": 9
+      },
+      "minDistance": 5
+    },
+    "ages": {
+      "darkBelow": 10,
+      "goldenAt": 20,
+      "barStep": 2,
+      "cycleTurns": 40,
+      "heroicDedications": 2,
+      "moments": {
+        "cityFounded": 1,
+        "wonderBuilt": 4,
+        "districtBuilt": 1,
+        "cityCaptured": 2,
+        "religionFounded": 4,
+        "pantheonChosen": 2,
+        "greatPersonRecruited": 3,
+        "tradeRouteStarted": {
+          "points": 2,
+          "first": true
+        },
+        "factionMet": 1,
+        "suzerain": 1,
+        "governorPromoted": 1,
+        "campCleared": 1,
+        "goalMet": 2,
+        "repeatLearned": 1,
+        "eraFirst": 3
+      },
+      "effects": {
+        "golden": [
+          {
+            "effect": "amenityBonus",
+            "amount": 1
+          }
+        ],
+        "heroic": [
+          {
+            "effect": "amenityBonus",
+            "amount": 1
+          },
+          {
+            "effect": "yieldPercent",
+            "yield": "production",
+            "amount": 5
+          }
+        ],
+        "dark": []
+      },
+      "emergencyTurns": 30,
+      "emergencyScore": 4,
+      "emergencyGold": 100
+    },
+    "loyalty": {
+      "reach": 9,
+      "capitalWeight": 1.5,
+      "pressureScale": 0.5,
+      "maxPressure": 15,
+      "perAmenity": 1,
+      "maxAmenities": 6,
+      "governor": 8,
+      "base": 1,
+      "afterFlip": 50,
+      "age": {
+        "golden": 5,
+        "heroic": 5,
+        "dark": -5
+      }
+    },
+    "stockpiles": {
+      "on": true,
+      "perSource": 2,
+      "unitCost": 10,
+      "cap": 30,
+      "capPerEra": 10
+    },
+    "congress": {
+      "firstEra": "classical",
+      "every": 30,
+      "resolutions": 2,
+      "perTurn": 1,
+      "perSuzerain": 1,
+      "goldenAge": 1,
+      "voteCosts": [
+        10,
+        30,
+        60,
+        100
+      ],
+      "maxVotes": 5,
+      "pointsForWinning": 1,
+      "dvpTarget": 10
+    },
+    "disasters": {
+      "flood": {
+        "chance": 0.04,
+        "hexes": 4,
+        "washAway": 0.5,
+        "popLoss": 0.3,
+        "maxFertility": 2
+      },
+      "drought": {
+        "chance": 0.03,
+        "food": 2,
+        "turns": 8
+      }
     }
   }
 }

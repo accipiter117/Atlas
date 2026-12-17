@@ -34,7 +34,15 @@ async function loadSheets(art = {}) {
   const out = {};
   await Promise.all(Object.entries(art).map(async ([id, entry]) => {
     if (!entry?.sheet) return;
-    try { out[id] = JSON.parse(await getText(entry.sheet)); } catch { /* placeholder art is used instead */ }
+    try {
+      const desc = JSON.parse(await getText(entry.sheet));
+      // A Sprite Forge 3D sheet (docs/DEPTH.md 3): its image sits beside its index.
+      if (String(desc.format ?? '').startsWith('sprite-forge-voxel-sheet')) {
+        desc.src = entry.sheet.replace(/[^/]+$/, '') + desc.image;
+        if (entry.mapScale) desc.mapScale = entry.mapScale;
+      }
+      out[id] = desc;
+    } catch { /* placeholder art is used instead */ }
   }));
   return out;
 }

@@ -34,7 +34,7 @@ test('the era window: later eras are gone with what needs them, the start era is
   assert.equal(hist.tuning.start.era, 'classical');
   // 218 BC: every Ancient tech is known from the start, and the era shown is the Classical.
   const s = createGame(hist, { seed: 2, players: players('rome', 4), map: {} });
-  const ancient = Object.values(hist.techs).filter((t) => t.era === 'ancient').map((t) => t.id);
+  const ancient = Object.values(hist.techs).filter((t) => !t.repeatable && t.era === 'ancient').map((t) => t.id);
   assert.ok(ancient.every((id) => s.factions[0].research.known.includes(id)));
   assert.equal(eraOf(s, hist, s.factions[0].id), 'classical');
 });

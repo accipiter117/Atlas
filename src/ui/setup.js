@@ -58,6 +58,9 @@ export function defaultSetup(ruleset, { seed, previous = null } = {}) {
   return previous ? { ...base, ...previous, seed } : base;
 }
 
+/** The tweak mod behind the setup's Final era row (Real Era Stop). */
+export const STOP_MOD = 'real-era-stop';
+
 /** The interactive battle module to use: the one asked for if it is interactive, else the first installed. */
 export function interactiveModule(wanted, preferred = null) {
   if (getModule(wanted)?.kind === 'interactive') return wanted;
@@ -104,6 +107,7 @@ export function toSetup(ruleset, cfg, { manifests, text }) {
     raiders: cfg.raiders,
     events: cfg.events ?? 'occasional',
     disasters: cfg.disasters ?? 'off',
+    cityStates: cfg.cityStates ?? 'normal',
     fog: cfg.fog,
     recordAI: cfg.recordAI,
     autosave: cfg.autosave,
@@ -114,7 +118,9 @@ export function toSetup(ruleset, cfg, { manifests, text }) {
   };
   if (cfg.turnLimit === 'none') setup.turnLimit = null;
   if (cfg.turnLimit === 'custom') setup.turnLimit = Math.max(10, Math.min(2000, Math.round(Number(cfg.customTurns) || 300)));
-  if (cfg.startEra && cfg.startEra !== firstEra) setup.startEra = cfg.startEra;
+  if (cfg.startEra && cfg.startEra !== firstEra && !cfg.theatre) setup.startEra = cfg.startEra;
+  // Real Era Stop in a theatre (docs/DEPTH.md 2): the period closes at the end year and play goes on.
+  if (cfg.theatre) setup.periodEnd = cfg.periodEnd ?? 'playOn';
   if (cfg.scenario && ruleset.scenarios?.[cfg.scenario]) setup.scenario = cfg.scenario;
   return { setup, selection, options: setup.modOptions };
 }
@@ -176,7 +182,9 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   const taken = (except) => new Set([cfg.faction, ...cfg.aiFactions].filter((f, i) => f && i !== except));
 
   // Rules: the theatre or the conversion, then tweaks (ticked ones in load order, with up and down buttons and their options).
-  const tickedFirst = [...cfg.tweaks.map((id) => mods.find((m) => m.id === id)).filter(Boolean), ...mods.filter((m) => !cfg.tweaks.includes(m.id))];
+  // Real Era Stop has its own row under Pace (it is the final era, beside the starting era).
+  const listed = mods.filter((m) => m.id !== STOP_MOD);
+  const tickedFirst = [...cfg.tweaks.map((id) => listed.find((m) => m.id === id)).filter(Boolean), ...listed.filter((m) => !cfg.tweaks.includes(m.id))];
   const moveTweak = (id, d) => {
     const i = cfg.tweaks.indexOf(id);
     const j = i + d;
@@ -329,9 +337,28 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
 
   // Pace, difficulty, world, battles, advanced.
   const eras = Object.values(ruleset.eras ?? {}).sort((a, b) => a.index - b.index);
+  // Real Era Stop (docs/DEPTH.md 2): the final era, chosen here and loaded as the real-era-stop
+  // mod. The game still opens in the starting era; the starting era can be no later than the final.
+  const stopMod = mods.find((m) => m.id === STOP_MOD);
+  const stopEra = cfg.tweaks.includes(STOP_MOD) ? cfg.modOptions[STOP_MOD]?.era ?? 'classical' : '';
+  const stopIndex = ruleset.eras?.[stopEra]?.index ?? Infinity;
+  if (ruleset.eras?.[cfg.startEra] && ruleset.eras[cfg.startEra].index > stopIndex) cfg.startEra = stopEra;
+  const setStop = (v) => {
+    cfg.tweaks = cfg.tweaks.filter((x) => x !== STOP_MOD);
+    if (v) { cfg.tweaks.push(STOP_MOD); cfg.modOptions[STOP_MOD] = { ...(cfg.modOptions[STOP_MOD] ?? {}), era: v }; }
+    rulesChanged();
+  };
+  const finalEraRow = theatre
+    ? el(doc, 'p', { class: 'small', dataset: { field: 'final-era' } }, tt('setup.finalEraTheatre', { era: say(ruleset.eras?.[theatre.eras?.to]?.nameKey, theatre.eras?.to ?? '') }))
+    : stopMod ? row(tt('setup.finalEra'), el(doc, 'select', { name: 'finalEra', onchange: (e) => setStop(e.target.value) },
+      el(doc, 'option', { value: '', selected: !stopEra }, tt('setup.finalEraOff')),
+      ...eras.map((e) => el(doc, 'option', { value: e.id, selected: e.id === stopEra }, say(e.nameKey, e.id)))),
+    stopEra ? el(doc, 'p', { class: 'small muted' }, tt('setup.finalEraOn')) : null, 'finalEra') : null;
   const pace = group(tt('setup.group.pace'),
     row(tt('setup.speed'), select('speed', cfg.speed, Object.keys(ruleset.tuning?.speeds ?? {}).map((id) => ({ value: id, label: tt(`setup.speed.${id}`) })), (v) => { cfg.speed = v; changed(); })),
-    row(tt('setup.startEra'), select('startEra', cfg.startEra, eras.map((e) => ({ value: e.id, label: say(e.nameKey, e.id) })), (v) => { cfg.startEra = v; })));
+    theatre ? null : row(tt('setup.startEra'), select('startEra', cfg.startEra, eras.filter((e) => e.index <= stopIndex).map((e) => ({ value: e.id, label: say(e.nameKey, e.id) })), (v) => { cfg.startEra = v; })),
+    finalEraRow,
+    theatre ? row(tt('setup.periodEnd'), select('periodEnd', cfg.periodEnd ?? 'playOn', choose('setup.periodEndOpt', ['playOn', 'end']), (v) => { cfg.periodEnd = v; })) : null);
   const levels = Object.values(ruleset.difficulty ?? {}).sort((a, b) => a.index - b.index);
   const level = ruleset.difficulty?.[cfg.difficulty];
   const difficulty = group(tt('setup.group.difficulty'),
@@ -341,7 +368,9 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   const world = group(tt('setup.group.world'),
     row(tt('setup.raiders'), select('raiders', cfg.raiders, choose('setup.raidersOpt', ['off', 'on', 'raging']), (v) => { cfg.raiders = v; })),
     row(tt('setup.events'), select('events', cfg.events ?? 'occasional', choose('setup.eventsOpt', ['off', 'occasional', 'frequent']), (v) => { cfg.events = v; })),
-    row(tt('setup.disasters'), select('disasters', cfg.disasters ?? 'off', choose('setup.raidersOpt', ['off', 'on']), (v) => { cfg.disasters = v; })));
+    row(tt('setup.disasters'), select('disasters', cfg.disasters ?? 'off', choose('setup.raidersOpt', ['off', 'on']), (v) => { cfg.disasters = v; })),
+    // City-states on a generated map (docs/DEPTH.md 5).
+    !theatre && Object.values(ruleset.tuning?.cityStates?.bySize ?? {}).some(Boolean) ? row(tt('setup.cityStates'), select('cityStates', cfg.cityStates ?? 'normal', choose('setup.cityStatesOpt', ['none', 'few', 'normal', 'many']), (v) => { cfg.cityStates = v; })) : null);
   // Battles (phase 18): auto-resolve, or fight your own with an interactive module.
   const interactive = moduleIds().filter((id) => getModule(id).kind === 'interactive');
   const mode = cfg.battleMode ?? conf.battleMode ?? 'auto';

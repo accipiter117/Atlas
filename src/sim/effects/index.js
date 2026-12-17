@@ -43,16 +43,23 @@ import religiousPressure from './religiousPressure.js';
 import faithPurchase from './faithPurchase.js';
 import tradeRouteYield from './tradeRouteYield.js';
 import popChange from './popChange.js';
+import cityDefence from './cityDefence.js';
+import influencePerTurn from './influencePerTurn.js';
+import favourPerTurn from './favourPerTurn.js';
 import { siteEffects } from '../frontline.js';
 import { neighbourCache } from '../map.js';
 import { religionEffects, majorityOf } from '../religion.js';
 import { warSupportEffects } from '../sides.js';
 import { patronEffects } from '../minors.js';
 import { empireEffects } from '../unification.js';
+import { governorEffects } from '../governors.js';
+import { greatPeopleEffects } from '../greatPeople.js';
+import { ageEffects } from '../ages.js';
+import { congressEffects } from '../congress.js';
 
 export const HANDLERS = Object.freeze(Object.fromEntries(
   [yieldBonus, yieldPercent, cityYieldPercent, tileYield, costPercent, upkeepPercent, growthPercent,
-    amenityBonus, freeBuilding, freeUnit, moveBonus, sightBonus, healBonus, autoRoad, freePolicySlot, borderGrowthPercent, religiousPressure, faithPurchase, tradeRouteYield, popChange, fleetRange, extraStrikes, workSpeed, partisans, reconSweep, spyCapacity].map((h) => [h.name, h]),
+    amenityBonus, freeBuilding, freeUnit, moveBonus, sightBonus, healBonus, autoRoad, freePolicySlot, borderGrowthPercent, religiousPressure, faithPurchase, tradeRouteYield, popChange, cityDefence, influencePerTurn, favourPerTurn, fleetRange, extraStrikes, workSpeed, partisans, reconSweep, spyCapacity].map((h) => [h.name, h]),
 ));
 
 /** A building's definition, whether a building or a wonder. */
@@ -88,6 +95,12 @@ export function effectsFor(state, ruleset, factionId) {
   if (state.frontline) out.push(...siteEffects(state, ruleset, factionId));
   const level = difficultyOf(state, ruleset);
   for (const e of (f?.kind === 'human' ? level?.humanEffects : f?.kind === 'ai' ? level?.aiEffects : null) ?? []) out.push({ ...e, scope: e.scope ?? 'everyCity', source: { kind: 'difficulty', id: level.id } });
+  // Repeatable techs and civics (Real Era Stop, docs/DEPTH.md 2): their effects once per study.
+  for (const [tree, field] of [['techs', 'research'], ['civics', 'civicResearch']]) {
+    for (const [id, n] of Object.entries(f?.[field]?.repeats ?? {})) {
+      for (const e of ruleset[tree]?.[id]?.effects ?? []) out.push({ ...e, ...(typeof e.amount === 'number' ? { amount: e.amount * n } : {}), scope: e.scope ?? 'everyCity', source: { kind: 'repeat', id } });
+    }
+  }
   // Government and policy cards (section 3.7): only the active ones; none during anarchy.
   const gov = f?.government;
   if (gov?.id && ruleset.governments?.[gov.id]) {
@@ -119,6 +132,11 @@ export function effectsFor(state, ruleset, factionId) {
   if (state.minors) out.push(...patronEffects(state, ruleset, factionId));
   // H7: the effects of an empire proclaimed by unifying the heartland.
   if (state.empire) out.push(...empireEffects(state, ruleset, factionId));
+  // The depth pass (docs/DEPTH.md 4): governors in their cities, great people where they settled.
+  if (state.governors) out.push(...governorEffects(state, ruleset, factionId));
+  if (state.greatPeople) out.push(...greatPeopleEffects(state, ruleset, factionId));
+  if (state.ages) out.push(...ageEffects(state, ruleset, factionId));
+  if (state.congress?.active?.length) out.push(...congressEffects(state, ruleset, factionId));
   return out;
 }
 

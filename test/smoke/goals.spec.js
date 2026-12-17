@@ -13,6 +13,8 @@ test('H4: period goals on the roster, in the Victory panel, and the end screen r
   await page.goto('/?seed=4&nosw=1&nobrief=1&debug=1');
   await page.getByRole('button', { name: 'New game' }).click();
   await page.locator('select[name="theatre"]').selectOption('test-theatre-218bc');
+  // Since the depth pass a theatre plays on past its end year unless asked to end there.
+  await page.locator('select[name="periodEnd"]').selectOption('end');
   await page.locator('[data-tab="players"]').click();
   const rome = page.locator('.roster-card[data-civ="rome"]');
   await expect(rome.locator('[data-field="goals"] li')).toHaveCount(3);

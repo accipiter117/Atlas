@@ -1,4 +1,5 @@
-// Phase 17 smoke test: the Witcher conversion with lock-era (Classical) and
+// Phase 17 smoke test: the Witcher conversion with Real Era Stop (Classical; it was lock-era before
+// the depth pass) and
 // no-religious-victory, chosen on the setup screen, plays on placeholder art
 // with only Northern Kingdoms factions; the Mods screen's Stack check plays it.
 
@@ -12,7 +13,7 @@ const watchErrors = (page) => {
 };
 const NORTH = ['Temeria', 'Redania', 'Kaedwen', 'Aedirn', 'Nilfgaard', 'Skellige', 'Kovir', "Scoia'tael"];
 
-test('setup: Witcher + lock-era (Classical) + no-religious-victory starts a Northern game', async ({ page }, info) => {
+test('setup: Witcher + Real Era Stop (Classical) + no-religious-victory starts a Northern game', async ({ page }, info) => {
   const errors = watchErrors(page);
   await page.goto('/?seed=4242&debug=1');
   await page.getByRole('button', { name: 'New game' }).click();
@@ -21,8 +22,10 @@ test('setup: Witcher + lock-era (Classical) + no-religious-victory starts a Nort
   await page.locator('select[name="conversion"]').selectOption('witcher');
   // The faction lists now hold the Northern Kingdoms only.
   await expect(page.locator('select[name="faction"] option')).toContainText(['Random', ...NORTH]);
-  await page.locator('input[name="mod-lock-era"]').check();
-  await expect(page.locator('select[name="opt-lock-era-era"]')).toHaveValue('classical');
+  // Real Era Stop (docs/DEPTH.md 2) is the Final era choice under Pace, not a tweak in the list.
+  await expect(page.locator('input[name="mod-real-era-stop"]')).toHaveCount(0);
+  await page.locator('select[name="finalEra"]').selectOption('classical');
+  await expect(page.locator('select[name="finalEra"]')).toHaveValue('classical');
   await page.locator('input[name="mod-no-religious-victory"]').check();
   await expect(page.locator('[data-tweak="no-religious-victory"] [data-move="up"]')).toBeEnabled();
   await expect(page.locator('input[name="victory-science"]')).toBeDisabled();
@@ -36,11 +39,11 @@ test('setup: Witcher + lock-era (Classical) + no-religious-victory starts a Nort
 
   const g = await page.evaluate(() => {
     const game = window.__atlasGame;
-    return { civs: game.state.factions.map((f) => f.civ), mods: game.state.setup.mods, victories: game.state.setup.victories, era: game.state.factions[0].era ?? null, skin: document.documentElement.dataset.skin };
+    return { civs: game.state.factions.filter((f) => !f.minor).map((f) => f.civ), mods: game.state.setup.mods, victories: game.state.setup.victories, era: game.state.factions[0].era ?? null, skin: document.documentElement.dataset.skin };
   });
   expect(g.civs[0]).toBe('temeria');
   for (const c of g.civs) expect(['temeria', 'redania', 'kaedwen', 'aedirn', 'nilfgaard', 'skellige', 'kovir', 'scoiatael']).toContain(c);
-  expect(g.mods.map((m) => m.split('@')[0])).toEqual(['base-ancient', 'witcher', 'lock-era', 'no-religious-victory']);
+  expect(g.mods.map((m) => m.split('@')[0])).toEqual(['base-ancient', 'witcher', 'real-era-stop', 'no-religious-victory']);
   expect(g.victories).not.toContain('science');
   expect(g.victories).not.toContain('religious');
   expect(g.skin).toBe('witcher');

@@ -13,6 +13,8 @@ export function scoreParts(state, ruleset, factionId) {
     wonders: Object.values(state.wondersBuilt ?? {}).filter((cityId) => state.cities?.[cityId]?.faction === factionId).length * (w.perWonder ?? 10),
     buildings: cities.reduce((n, c) => n + c.buildings.length, 0) * (w.perBuilding ?? 1),
     projects: (state.projects?.[factionId]?.length ?? 0) * (w.perProject ?? 25),
+    // Repeatable techs and civics (Real Era Stop, docs/DEPTH.md 2).
+    repeats: [f?.research?.repeats, f?.civicResearch?.repeats].reduce((n, r) => n + Object.values(r ?? {}).reduce((a, b) => a + b, 0), 0) * (w.perRepeat ?? 2),
   };
   return parts;
 }

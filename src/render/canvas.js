@@ -19,6 +19,7 @@ import { createEffects } from './layers/effects.js';
 import { drawBorders, drawCities, drawCityWork, drawCamps } from './layers/cities.js';
 import { neighbourCache } from '../sim/index.js';
 import { createSpriteSheet } from './art/spriteSheet.js';
+import { createScenery } from './layers/scenery.js';
 
 export function createMapView(host, { map, ruleset, fog = null, units = [], colours = {}, civs = {}, sheets: descriptors = {}, world: firstWorld = null }) {
   const doc = host.ownerDocument;
@@ -42,6 +43,16 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     sheets[id] = createSpriteSheet(doc, desc);
     sheets[id].onReady = () => { dirty = true; };
   }
+  // Sprite Forge scenery (docs/DEPTH.md 3): forge sheets loaded the first time a tile needs them.
+  const sceneryPath = ruleset.skin?.scenery?.path ?? 'forge/voxel/sheets/';
+  const loadForge = async (id) => {
+    const index = await (await win.fetch(`${sceneryPath}${id}.json`)).json();
+    const image = new (win.Image)();
+    image.src = `${sceneryPath}${index.image}`;
+    await image.decode();
+    return { index, image };
+  };
+  const newScenery = () => (ruleset.skin?.scenery && win.fetch ? createScenery(ruleset.skin.scenery, ruleset, { load: loadForge, onReady: () => { dirty = true; } }) : null);
   const view = {
     cam: createCamera(),
     showGrid: false,
@@ -59,7 +70,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     hover: null,
     path: null,
     pathFrom: null,
-    terrain: createTerrainLayer(doc, map, ruleset, registry, ruleset.worlds?.[firstWorld]?.art ?? null),
+    terrain: createTerrainLayer(doc, map, ruleset, registry, ruleset.worlds?.[firstWorld]?.art ?? null, newScenery()),
     atWar: new Set(),
     cityExtras: {},
     ambient: true,

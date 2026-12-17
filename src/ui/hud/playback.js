@@ -12,8 +12,8 @@
 // Everything the game screen shares comes in through `g` (see game.js).
 
 import { warNews } from './warNews.js';
-import { VISIBLE, yearOf } from '../../sim/index.js';
-import { el } from './shared.js';
+import { VISIBLE, yearNow } from '../../sim/index.js';
+import { el, yearText } from './shared.js';
 import { icon } from './icons.js';
 
 const WALK_MS = { normal: 220, fast: 110, instant: 0 };
@@ -114,8 +114,8 @@ export function createPlayback(g) {
   function ribbon(turn) {
     const host = g.root.querySelector('[data-field="turn-ribbon"]');
     if (!host) return;
-    const y = yearOf(g.ruleset, turn);
-    host.textContent = y === null ? g.tt('fx.turn', { n: turn }) : g.tt('fx.turnDate', { date: y < 0 ? g.tt('date.bc', { year: -y }) : g.tt('date.ad', { year: y }), n: turn });
+    const y = yearNow({ ...g.state, turn }, g.ruleset);
+    host.textContent = y === null ? g.tt('fx.turn', { n: turn }) : g.tt('fx.turnDate', { date: yearText(g.tt, g.ruleset, y), n: turn });
     host.classList.toggle('dated', y !== null);
     host.classList.remove('show');
     void host.offsetWidth;

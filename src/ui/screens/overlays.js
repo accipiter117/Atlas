@@ -13,6 +13,7 @@ import { renderJournal } from '../journal.js';
 import { renderVictory, renderEnd } from '../victoryPanel.js';
 import { renderGameMenu, codeBox } from '../gameMenu.js';
 import { el, knownWorld } from '../hud/shared.js';
+import { governorsTab, greatPeopleTab, agesTab, congressTab, resourcesTab } from '../depthTabs.js';
 
 export function createOverlays(g) {
   function openTrees(tree = g.lastTree) {
@@ -46,6 +47,8 @@ export function createOverlays(g) {
         declareWar: (target) => { g.run({ type: 'declareWar', faction: g.human, target }); openDiplomacy(); },
         // H3: a gift of gold to a minor power.
         gift: (minor, gold) => { if (g.run({ type: 'giftMinor', faction: g.human, minor, gold })) g.toast(g.tt('dip.minor.gifted', { gold, minor: g.civName(minor) })); openDiplomacy(); },
+        // Envoys (docs/DEPTH.md 5).
+        envoy: (minor) => { if (g.run({ type: 'sendEnvoy', faction: g.human, minor })) g.toast(g.tt('dip.minor.envoySent', { minor: g.civName(minor) })); openDiplomacy(); },
         close: () => { g.dipUi.deal = null; g.panel.hidden = true; },
       },
     });
@@ -77,12 +80,46 @@ export function createOverlays(g) {
           found: (f) => { if (g.run({ type: 'foundReligion', faction: g.human, ...f })) g.foundForm = {}; openEmpire('religion'); },
         },
       }) : null,
+      extraTabs: depthTabs(world),
       onGovernment: (id) => { g.pickSlot = null; g.run({ type: 'setGovernment', faction: g.human, government: id }); openEmpire(); },
       onPolicy: (kind, index, policy) => { g.pickSlot = null; g.run({ type: 'setPolicy', faction: g.human, slot: kind, index, policy }); openEmpire(); },
       onPick: (slot) => { g.pickSlot = slot; openEmpire(); },
       onClose: () => { g.pickSlot = null; g.panel.hidden = true; },
     });
     g.panel.hidden = false;
+  }
+
+  /** The depth pass's Empire tabs (docs/DEPTH.md), those these rules use. */
+  function depthTabs(world) {
+    const ctx = { doc: g.doc, world, state: g.state, view: g.v, ruleset: g.ruleset, text: g.text, human: g.human, name: g.civName };
+    const again = (tab) => () => openEmpire(tab);
+    const tabs = [];
+    if (Object.keys(g.ruleset.governors ?? {}).length) {
+      tabs.push({ id: 'governors', label: g.tt('empire.tab.governors'), render: () => governorsTab({ ...ctx, act: {
+        appoint: (governor) => { g.run({ type: 'appointGovernor', faction: g.human, governor }); again('governors')(); },
+        promote: (governor, promotion) => { g.run({ type: 'promoteGovernor', faction: g.human, governor, promotion }); again('governors')(); },
+        assign: (governor, city) => { g.run({ type: 'assignGovernor', faction: g.human, governor, city }); again('governors')(); },
+      } }) });
+    }
+    if (Object.keys(g.ruleset.greatPeople ?? {}).length) {
+      tabs.push({ id: 'greatPeople', label: g.tt('empire.tab.greatPeople'), render: () => greatPeopleTab({ ...ctx, act: {
+        patron: (kind, w) => { g.run({ type: 'patronGreatPerson', faction: g.human, kind, with: w }); again('greatPeople')(); },
+      } }) });
+    }
+    if (g.ruleset.tuning?.ages) {
+      tabs.push({ id: 'ages', label: g.tt('empire.tab.ages'), render: () => agesTab({ ...ctx, act: {
+        dedicate: (dedication) => { g.run({ type: 'chooseDedication', faction: g.human, dedication }); again('ages')(); },
+      } }) });
+    }
+    if (Object.keys(g.ruleset.resolutions ?? {}).length && g.ruleset.tuning?.congress?.every) {
+      g.congressUi ??= {};
+      tabs.push({ id: 'congress', label: g.tt('empire.tab.congress'), render: () => congressTab({ ...ctx, ui: g.congressUi, act: {
+        refresh: again('congress'),
+        vote: (resolution, option, votes, target) => { g.run({ type: 'castVotes', faction: g.human, resolution, option, votes, ...(target ? { target } : {}) }); again('congress')(); },
+      } }) });
+    }
+    if (g.ruleset.tuning?.stockpiles?.on) tabs.push({ id: 'resources', label: g.tt('empire.tab.resources'), render: () => resourcesTab(ctx) });
+    return tabs;
   }
 
   function openJournal() {

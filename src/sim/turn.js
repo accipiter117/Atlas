@@ -31,6 +31,15 @@ import { startSpaceTurn, spaceRound } from './space.js';
 import { supplyOn, supplyTurn, warTurn, captureRound } from './war.js';
 import { finishImprovement } from './unitCommands.js';
 import { sidesRound } from './sides.js';
+import { calendarRound, periodRound } from './calendar.js';
+import { startGovernorsTurn } from './governors.js';
+import { startEnvoysTurn } from './minors.js';
+import { sumHook } from './effects/index.js';
+import { startGreatPeopleTurn, greatPeopleRound } from './greatPeople.js';
+import { agesRound } from './ages.js';
+import { startStockpileTurn } from './stockpiles.js';
+import { startCongressTurn, congressRound } from './congress.js';
+import { disastersRound } from './disasters.js';
 
 /** Does this ruleset use any of the K3 war rules (supply, war infrastructure, theatre rules)? */
 const WAR = new WeakMap();
@@ -44,6 +53,15 @@ function startFactionTurn(state, factionId, events, ruleset) {
   events.push({ type: 'turnStarted', turn: state.turn, faction: factionId });
   // Pending government and card changes become active first, so this turn's yields use them.
   if (ruleset?.governments) startGovernmentTurn(state, ruleset, factionId, events);
+  // The depth pass (docs/DEPTH.md 4): governor titles and governors settling in, great person points.
+  if (ruleset?.governors) startGovernorsTurn(state, ruleset, factionId, events);
+  if (ruleset?.greatPeople && state.cities) startGreatPeopleTurn(state, ruleset, factionId);
+  // Envoys (docs/DEPTH.md 5): influence towards the next envoy.
+  if (state.minors) startEnvoysTurn(state, ruleset, factionId, events, sumHook);
+  // Strategic resource stockpiles (docs/DEPTH.md 7).
+  if (ruleset?.tuning?.stockpiles?.on) startStockpileTurn(state, ruleset, factionId);
+  // Diplomatic favour (docs/DEPTH.md 7).
+  if (ruleset?.resolutions) startCongressTurn(state, ruleset, factionId);
   // Diplomacy timers (section 3.14): weariness, gold per turn, lapsed offers.
   if (ruleset?.diplomacy) startDiplomacyTurn(state, ruleset, factionId, events);
   if (ruleset?.trade) startTradeTurn(state, ruleset, factionId, events);
@@ -93,6 +111,17 @@ function startRound(state, events, ruleset) {
     if (state.theatre) unificationRound(state, ruleset, events);
     // K4b: war support and glory from the round, and the war council when due.
     if (state.warSupport) sidesRound(state, ruleset, events);
+    // The calendar moves on (and stops in the final era); a theatre played on closes its period.
+    calendarRound(state, ruleset, events);
+    // Great people go to whoever has earned them (docs/DEPTH.md 4).
+    if (ruleset.greatPeople && state.cities) greatPeopleRound(state, ruleset, events);
+    // Ages, loyalty and emergencies (docs/DEPTH.md 6).
+    if (ruleset.tuning.ages) agesRound(state, ruleset, events);
+    // The World Congress (docs/DEPTH.md 7).
+    if (ruleset.resolutions) congressRound(state, ruleset, events);
+    // Floods and droughts (docs/DEPTH.md 7), with the Disasters option on.
+    if (state.setup?.disasters === 'on') forEachWorld(state, () => disastersRound(state, ruleset, events), events);
+    if (state.theatre) periodRound(state, ruleset, events);
     // Victory judges factions across every world (read only; the winner is written here).
     const whole = wholeGame(state);
     checkVictory(whole, ruleset, events);

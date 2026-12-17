@@ -45,7 +45,8 @@ export function majorityOf(city) {
 }
 
 export function religionLimit(state, ruleset) {
-  return Math.ceil(state.factions.length * (tun(ruleset).religionsPerFaction ?? 0.5));
+  // Major civs only: city-states and minor powers found no religions (docs/DEPTH.md 5).
+  return Math.ceil(state.factions.filter((f) => !f.minor).length * (tun(ruleset).religionsPerFaction ?? 0.5));
 }
 
 export const foundedBy = (state, factionId) => Object.values(state.religion?.religions ?? {}).find((r) => r.founder === factionId) ?? null;

@@ -1,5 +1,25 @@
 # Changelog
 
+## Atlas: the depth pass (Dec 2026, docs/DEPTH.md)
+
+What you can try:
+- **Real Era Stop.** Setup, Pace: *Final era (Real Era Stop)*. The game still starts in the starting era; when the world reaches the final era the trees end in repeatable techs and civics (Mastery of Craft, Statecraft), the calendar stops and the game goes on as a sandbox. Theatres have *At the end year: Play on* (the default) or *End the game*.
+- **A calendar.** Every new game shows its year beside the turn (4000 BC onwards; the Witcher and the Extrasolar War have their own years).
+- **Rendered scenery.** Mountains, hills, woods, reeds, dunes, farms, pastures, orchards, camps, forts and fishing boats are drawn with the Sprite Forge 3D scenery from the Woodland Witcher campaign map (base game, theatres and the Witcher).
+- **Witcher armies.** Nilfgaard, Redania, the Scoia'tael, Skellige, the monsters and the witcher use their Sprite Forge 3D soldiers. Other factions keep their sprites for now.
+- **Governors.** Empire, Governors: titles from civics, seven governors with promotions, sent to a city and settling in.
+- **Great people.** Empire, Great people: districts earn points; scientists, engineers, merchants, prophets, generals, admirals and writers, recruited automatically or bought early with gold or faith.
+- **City-states and envoys.** Generated maps have city-states (setup, World: City-states). Earn envoys, send them from Diplomacy, and become suzerain. Envoys replace influence in the theatres too.
+- **Ages.** Empire, Ages: era score from historic moments, golden, dark and heroic ages, a dedication for each age.
+- **Loyalty.** Each city shows its loyalty in the city panel; a city surrounded by a bigger neighbour can break away. Taking an original capital calls an emergency.
+- **The World Congress.** Empire, Congress: earn diplomatic favour, vote on two resolutions every 30 turns from the Classical era, buy extra votes, and win a new Diplomatic victory with 10 victory points.
+- **Stockpiles.** Empire, Resources: horses and iron now build up in a stockpile; units that need them take 10 when finished.
+- **Disasters.** With Disasters on in setup: river floods (richer land, washed away farms) and droughts.
+
+Look out for:
+- Old saves carry on without a year until their next round, and without city-states.
+- The computer uses governors, great people, envoys and dedications; tell me if any of them looks lopsided.
+
 ## Frontier Strike: Blight, a zombie survival mode (Dec 2026)
 
 - **New mode: Blight.** You and three bot squad mates hold out against endless waves of the blighted, colonists turned feral by spores from the mines.

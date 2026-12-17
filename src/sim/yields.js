@@ -54,6 +54,8 @@ export function tileYields(state, ruleset, tile, effects = [], factionId = null)
     }
   }
   if (effects.length) add(out, yieldHook('tileYield', state, ruleset, factionId, { tile, terrainId, featureId, resourceId, improvementId }, effects));
+  // Silt left by a flood (docs/DEPTH.md 7).
+  if (map.fertility?.[tile]) out.food += map.fertility[tile];
   return out;
 }
 

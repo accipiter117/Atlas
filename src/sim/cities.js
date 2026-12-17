@@ -19,6 +19,7 @@ import { knows, speedMultiplier } from './progression.js';
 import { receivedResources, givenResources } from './diplomacy.js';
 import { spyCount, spyCap } from './espionage.js';
 import { allCities, activeWorld } from './worlds.js';
+import { stockpilesOn, canAffordResource, spendResource } from './stockpiles.js';
 
 export function citiesOf(state, factionId) {
   return Object.values(state.cities ?? {}).filter((c) => c.faction === factionId);
@@ -186,7 +187,8 @@ export function canBuild(state, ruleset, city, item) {
     if (def.requires?.building && !city.buildings.includes(def.requires.building)) return false;
     // Spies: at most capBase + era index per faction (phase 15).
     if ((def.tags ?? []).includes('spy') && spyCount(state, ruleset, city.faction) >= spyCap(state, ruleset, city.faction)) return false;
-    if (def.requires?.resource && !hasResource(state, ruleset, city.faction, def.requires.resource)) return false;
+    // Stockpiles (docs/DEPTH.md 7): enough of the resource in store, rather than a source.
+    if (def.requires?.resource && (stockpilesOn(ruleset) ? !canAffordResource(state, ruleset, city.faction, def) : !hasResource(state, ruleset, city.faction, def.requires.resource))) return false;
     // A faction's unique unit hides the unit it replaces.
     for (const u of Object.values(ruleset.units)) {
       if (u.replaces === item.id && u.requires?.faction === f?.civ) return false;
@@ -283,6 +285,7 @@ export function buildOptions(state, ruleset, city) {
 export function completeItem(state, ruleset, city, item) {
   if (item.kind === 'unit') {
     const ev = spawnUnit(state, ruleset, city, item.id);
+    if (ev && stockpilesOn(ruleset)) spendResource(state, ruleset, city.faction, ruleset.units[item.id]);
     return ev ? [ev] : null;
   }
   if (item.kind === 'repair') {

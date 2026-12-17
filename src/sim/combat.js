@@ -19,7 +19,7 @@ import { sideOf } from './frontline.js';
 import { neighbourCache } from './map.js';
 import { distance } from './borders.js';
 import { unitsAt, slotOf, isEnemy, unitDef, isEmbarked } from './units.js';
-import { buildingDef } from './effects/index.js';
+import { buildingDef, sumHook } from './effects/index.js';
 import { random } from '../core/rng.js';
 import { knows } from './progression.js';
 
@@ -96,7 +96,9 @@ export function cityStrength(state, ruleset, city) {
   }
   for (const u of unitsAt(state, city.tile)) if (u.faction === city.faction) best = Math.max(best, unitDef(ruleset, u).strength);
   const walls = city.buildings.filter((b) => (buildingDef(ruleset, b)?.defence ?? 0) > 0).length;
-  return best + (t.cityStrengthBonus ?? 3) + walls * (t.wallsStrength ?? 5) + (state.map.hills[city.tile] ? t.hillsDefence ?? 3 : 0);
+  // cityDefence effects (a Castellan governor, docs/DEPTH.md 4).
+  const extra = state.governors ? sumHook('cityStrength', state, ruleset, city.faction, { city }) : 0;
+  return best + (t.cityStrengthBonus ?? 3) + walls * (t.wallsStrength ?? 5) + (state.map.hills[city.tile] ? t.hillsDefence ?? 3 : 0) + extra;
 }
 
 export function cityMaxHp(ruleset, city) {

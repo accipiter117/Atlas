@@ -62,7 +62,7 @@ function rgbOf(doc, colour) {
 const hexOf = ([r, g, b]) => `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
 const mixRgb = (a, b, k) => a.map((v, n) => Math.round(v + (b[n] - v) * k));
 
-export function createTerrainLayer(doc, initialMap, ruleset, registry, art = null) {
+export function createTerrainLayer(doc, initialMap, ruleset, registry, art = null, scenery = null) {
   let map = initialMap;
   const chunksX = Math.ceil(map.width / CHUNK);
   const chunksY = Math.ceil(map.height / CHUNK);
@@ -258,6 +258,9 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
     }
   }
 
+  const covered = (i, layer) => Boolean(scenery?.on && scenery.covers(map, i, layer));
+  const anyScenery = (i) => Boolean(scenery?.on) && ['ground', 'hill', 'mountain', 'wood', 'improvement'].some((l) => scenery.covers(map, i, l));
+
   function build(cx, cy, simple) {
     const b = bounds(cx, cy);
     const canvas = doc.createElement('canvas');
@@ -290,14 +293,14 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
       const t = map.terrain[i];
       if (t < 0) continue;
       const p = at(i);
-      if (mountain[t]) drawMountain(ctx, p.x, p.y, terrainColour[t], snow, i);
-      else if (map.hills[i]) drawHillMounds(ctx, p.x, p.y, terrainColour[t], i);
+      // Sprite Forge scenery (docs/DEPTH.md 3) draws its own mountains and hills, live.
+      if (mountain[t]) { if (!covered(i, 'mountain')) drawMountain(ctx, p.x, p.y, terrainColour[t], snow, i); } else if (map.hills[i] && !covered(i, 'hill')) drawHillMounds(ctx, p.x, p.y, terrainColour[t], i);
       // (Woods are drawn live by drawWoods, so they can sway in the wind.)
     }
     for (const i of tiles) {
       if (map.terrain[i] < 0) continue;
       const p = at(i);
-      if (map.improvement?.[i] >= 0) drawImprovementArt(ctx, p.x, p.y, map.improvementIds[map.improvement[i]], improvementColours);
+      if (map.improvement?.[i] >= 0 && !covered(i, 'improvement')) drawImprovementArt(ctx, p.x, p.y, map.improvementIds[map.improvement[i]], improvementColours);
 
     }
     return { canvas, b };
@@ -412,12 +415,22 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
         const i = r * map.width + c;
         const t = map.terrain[i];
         if (t < 0) continue;
+        // Sprite Forge scenery (docs/DEPTH.md 3): everything on the tile, back to front, live.
+        if (anyScenery(i)) {
+          if (fog && fog[i] === 0) continue;
+          const blowing = !still && (!fog || fog[i] === 2) && isWood(i) && gustLevel(i, GUST.wood, now) > 0.15;
+          const p = artCentre(map, i);
+          scenery.drawTile(ctx, cam, map, i, p.x * ART_SCALE, p.y * ART_SCALE, blowing, now);
+          // Pixel woods the scenery does not cover still sway as before.
+          if (isWood(i) && !covered(i, 'wood')) put(woodFrame(i, blowing ? Math.floor(now / 320) % 4 : null), p, TREE_BOX);
+          continue;
+        }
         if (isWood(i)) {
           const blowing = !still && (!fog || fog[i] === 2) && gustLevel(i, GUST.wood, now) > 0.15;
           put(woodFrame(i, blowing ? Math.floor(now / 320) % 4 : null), artCentre(map, i), TREE_BOX);
           // An improvement on a wood (a lumber camp) stays on top of its trees, as in the chunks.
           if (map.improvement?.[i] >= 0) put(improvementProp(i), artCentre(map, i), PROP_BOX);
-        } else if ((mountain[t] || map.hills[i]) && r > 0) {
+        } else if ((mountain[t] || map.hills[i]) && r > 0 && !covered(i, mountain[t] ? 'mountain' : 'hill')) {
           // Tree tops of the rows behind reach down over this prop: draw it again on top.
           let behind = false;
           for (let dr = 1; dr <= 2 && !behind; dr += 1) {
@@ -650,6 +663,7 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
     map = newMap;
     // Woods cut or planted, improvements built: their live frames are drawn afresh.
     if (changed.length) propFrames.clear();
+    scenery?.forget(changed);
     for (const i of changed) {
       const r = Math.floor(i / map.width);
       const c = i - r * map.width;

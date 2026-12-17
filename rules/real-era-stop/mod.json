@@ -1,0 +1,14 @@
+{
+  "id": "real-era-stop",
+  "name": "Real Era Stop",
+  "version": "1.0.0",
+  "type": "tweak",
+  "engine": ">=0.1.0",
+  "description": "Pick the final era. The game still starts in the starting era; when the world reaches the final era the trees end in repeatable techs and civics, the calendar stops at the era's closing year, and the game carries on as a sandbox of war, trade, industry and faith. Science victory and the turn limit switch off.",
+  "dependsOn": ["base-ancient"],
+  "options": [
+    { "id": "era", "labelKey": "opt.realEraStop.era", "type": "choice", "source": "eras", "default": "classical" }
+  ],
+  "files": ["rules.json", "text/en-GB.json"],
+  "credits": "Original Atlas content, MIT licence. Named after the Real Era Stop mod for Civilization VI, whose idea it follows."
+}

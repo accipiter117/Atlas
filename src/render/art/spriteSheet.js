@@ -39,7 +39,34 @@ export function recolour(data, rgb) {
   }
 }
 
-export function createSpriteSheet(doc, desc, { base = '' } = {}) {
+// Sprite Forge 3D sheets (December 2026 depth pass, docs/DEPTH.md section 3): a skin may name a
+// sheet made by forge/voxel (its own index format, eight facings, an origin per animation) and
+// it is drawn like any other. main.js gives the index its image path (src) when it loads it.
+const FORGE_DIR = Object.freeze({ e: 'E', w: 'W', n: 'N', s: 'S' });
+const FORGE_ANIM = Object.freeze({ die: 'death' });
+export const isForge = (desc) => String(desc?.format ?? '').startsWith('sprite-forge-voxel-sheet');
+
+/** The forge index's frame for an Atlas animation and facing at `ms`: source box, origin and mirror. */
+export function forgeFrame(desc, anim, dir, ms = 0) {
+  const a = desc.anims[FORGE_ANIM[anim] ?? anim] ?? desc.anims[anim === 'attack' ? 'walk' : 'idle'] ?? Object.values(desc.anims)[0];
+  const want = FORGE_DIR[dir] ?? String(dir ?? 'S').toUpperCase();
+  const rows = desc.rows ?? desc.directions;
+  let row = rows.indexOf(want);
+  let flip = false;
+  if (row < 0 && desc.mirror?.[want]) { row = rows.indexOf(desc.mirror[want]); flip = true; }
+  if (row < 0) row = Math.max(0, rows.indexOf('S'));
+  const i = Math.floor(ms / (a.ms ?? 120));
+  const n = a.loop === false ? Math.min(i, a.length - 1) : i % a.length;
+  const col = a.cols ? a.cols[n] : n;
+  return { sx: col * a.frame.w, sy: a.y + row * a.frame.h, sw: a.frame.w, sh: a.frame.h, ax: flip ? a.frame.w - a.origin.x : a.origin.x, ay: a.origin.y, flip };
+}
+
+export function createSpriteSheet(doc, given, { base = '' } = {}) {
+  // A forge index stands in for a descriptor: its idle frame and origin are the frame and anchor.
+  const forge = isForge(given);
+  const idle = forge ? (given.anims.idle ?? Object.values(given.anims)[0]) : null;
+  const desc = forge ? { ...given, frame: { ...idle.frame }, anchor: { ...idle.origin }, mapScale: given.mapScale ?? 0.85, smooth: true } : given;
+  const flipped = new Map();
   let image = null;
   let ready = false;
   const tinted = new Map();
@@ -69,6 +96,22 @@ export function createSpriteSheet(doc, desc, { base = '' } = {}) {
     return c;
   }
 
+  /** A mirrored copy of a forge frame (a sheet that keeps only one half of its facings). */
+  function mirrored(f) {
+    const key = `${f.sx}|${f.sy}`;
+    if (!flipped.has(key)) {
+      const c = doc.createElement('canvas');
+      c.width = f.sw;
+      c.height = f.sh;
+      const g = c.getContext('2d');
+      g.translate(f.sw, 0);
+      g.scale(-1, 1);
+      g.drawImage(image, f.sx, f.sy, f.sw, f.sh, 0, 0, f.sw, f.sh);
+      flipped.set(key, c);
+    }
+    return flipped.get(key);
+  }
+
   const sheet = {
     desc,
     get ready() { return ready; },
@@ -76,6 +119,7 @@ export function createSpriteSheet(doc, desc, { base = '' } = {}) {
     onReady: null,
     /** Source rectangle for an animation frame at time `ms`. */
     frame(anim, dir, ms = 0) {
+      if (forge) return forgeFrame(desc, anim, dir, ms);
       const a = desc.layout === 'lpc' ? lpcAnimation(anim, dir, desc.attackAnim) : gridAnimation(desc, anim, dir);
       const step = Math.floor((ms / 1000) * (desc.fps ?? 8)) % a.frames.length;
       const col = a.frames[step];
@@ -84,6 +128,7 @@ export function createSpriteSheet(doc, desc, { base = '' } = {}) {
     /** What to draw for a frame in a faction's colour: { img, sx, sy, sw, sh }. */
     frameFor(anim, dir, ms, colour) {
       const f = sheet.frame(anim, dir, ms);
+      if (f.flip) return { img: mirrored(f), ...f, sx: 0, sy: 0 };
       if (!desc.tint || !colour) return { img: image, ...f };
       return { img: tintedFrame(f.sx, f.sy, f.sw, f.sh, colour), sx: 0, sy: 0, sw: f.sw, sh: f.sh };
     },
@@ -94,6 +139,15 @@ export function createSpriteSheet(doc, desc, { base = '' } = {}) {
      */
     drawPortrait(ctx, size, colour) {
       if (!ready) return false;
+      if (forge) {
+        // Head and shoulders from the south-facing idle frame, above the origin.
+        const f = forgeFrame(desc, 'idle', 's', 0);
+        const box = desc.portrait ?? { x: f.ax - 13, y: Math.max(0, f.ay - 44), w: 26, h: 26 };
+        ctx.imageSmoothingEnabled = true;
+        ctx.clearRect(0, 0, size, size);
+        ctx.drawImage(image, f.sx + box.x, f.sy + box.y, box.w, box.h, 0, 0, size, size);
+        return true;
+      }
       const p = desc.portrait ?? { row: 10, col: 0, x: 16, y: 8, w: 32, h: 32 };
       const sx = p.col * desc.frame.w;
       const sy = p.row * desc.frame.h;

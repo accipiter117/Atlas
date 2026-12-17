@@ -105,7 +105,7 @@ test('a faction moves to the next era when it knows half of that era', () => {
 test('later start eras grant every tech of the eras before', () => {
   const s = game();
   grantErasBefore(s, ruleset, 'f0', 'medieval');
-  const want = Object.values(ruleset.techs).filter((t) => ['ancient', 'classical'].includes(t.era)).map((t) => t.id).sort();
+  const want = Object.values(ruleset.techs).filter((t) => !t.repeatable && ['ancient', 'classical'].includes(t.era)).map((t) => t.id).sort();
   assert.deepEqual([...researchOf(f0(s)).known].sort(), want);
 });
 

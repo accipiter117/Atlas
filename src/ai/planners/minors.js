@@ -33,6 +33,9 @@ export function nextCourtship(world, view, ruleset, memory) {
     }
   }
 
+  // Envoys (docs/DEPTH.md 5): send each one where it counts most.
+  if (ruleset.tuning?.envoys) return envoyChoice(world, view, ruleset, w);
+
   // Court: one gift every few turns, to the minor where gold buys the most.
   if (view.turn - (memory.court.last ?? -99) < (w.courtEvery ?? 3)) return null;
   const spare = (view.stocks?.gold ?? 0) - (w.giftReserve ?? 80);
@@ -64,6 +67,31 @@ export function nextCourtship(world, view, ruleset, memory) {
   if (!ok(world, ruleset, cmd)) return null;
   memory.court.last = view.turn;
   return { cmd, score: best.value, reasonKey: 'ai.reason.giftMinor', params: { minor: best.id, gold: best.gold } };
+}
+
+/**
+ * Where to send an envoy: to become suzerain (or stay one when a rival is close), to reach the
+ * next bonus tier (1, 3, 6), weighed by how much this faction values the city-state's type.
+ */
+function envoyChoice(world, view, ruleset, w) {
+  if ((view.envoys?.tokens ?? 0) < 1) return null;
+  const me = view.me;
+  const at = ruleset.tuning.envoys.suzerainAt ?? 3;
+  const tiers = (ruleset.tuning.envoys.tiers ?? []).map((t) => t.at);
+  let best = null;
+  for (const [mid, m] of Object.entries(view.minors)) {
+    const cmd = { type: 'sendEnvoy', faction: me, minor: mid };
+    if (!ok(world, ruleset, cmd)) continue;
+    const mine = m.influence[me] ?? 0;
+    const top = Math.max(0, ...Object.entries(m.influence).filter(([f]) => f !== me).map(([, v]) => v));
+    let score = (w.typeValue?.[ruleset.minors?.[m.id]?.type] ?? 1);
+    if (tiers.includes(mine + 1)) score += 2;
+    if (m.patron !== me && mine + 1 >= at && mine + 1 > top) score += 5;
+    if (m.patron === me && top >= mine - 1) score += 4;
+    if (m.patron !== me && top > mine + 3) score -= 2;
+    if (!best || score > best.score) best = { cmd, score, id: m.id };
+  }
+  return best ? { cmd: best.cmd, score: best.score, reasonKey: 'ai.reason.envoy', params: { minor: best.id } } : null;
 }
 
 /** A minor power's answers to offers: as anyone would, but no peace with its patron's enemies. */

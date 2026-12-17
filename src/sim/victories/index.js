@@ -16,8 +16,9 @@ import { teamOf } from '../diplomacy.js';
 import { theatreTurns } from '../theatre.js';
 import domination from './domination.js';
 import { historical } from '../goals.js';
+import { diplomatic } from '../congress.js';
 
-export const VICTORY_MODULES = Object.freeze({ conquest, science, score, religious, culture, sides, domination, historical });
+export const VICTORY_MODULES = Object.freeze({ conquest, science, score, religious, culture, sides, domination, historical, diplomatic });
 
 /** The victories this game can be won by: [{ id, def, module }]. */
 export function activeVictories(state, ruleset) {
@@ -29,9 +30,11 @@ export function activeVictories(state, ruleset) {
 
 /** The score victory's turn limit: the setup's own, else the default for the game speed. null means none. */
 export function turnLimit(state, ruleset) {
-  // H2: a historical theatre ends at its end year, whatever the setup says.
+  // H2: a historical theatre ends at its end year, unless the setup plays on past it (Real Era
+  // Stop, docs/DEPTH.md 2: the period closes and the sandbox carries on).
   const theatre = theatreTurns(ruleset);
-  if (theatre) return theatre;
+  if (theatre && state.setup?.periodEnd !== 'playOn') return theatre;
+  if (theatre) return null;
   if (state.setup?.turnLimit === null || state.setup?.turnLimit === 'none') return null;
   if (Number.isInteger(state.setup?.turnLimit)) return state.setup.turnLimit;
   // A mod can switch the default limit off (lock-era sets the score victory's turnLimit to null).

@@ -37,8 +37,14 @@ export function renderTrees(doc, host, { world, view, ruleset, text, tree = 'tec
   const say = (type, id) => ruleset.text[ruleset[type]?.[id]?.nameKey];
   const turns = (id) => Math.max(1, Math.ceil((costOf(world, ruleset, id, tree) - (r.progress[id] ?? 0)) / Math.max(1, perTurn)));
   const eras = Object.values(ruleset.eras).sort((a, b) => a.index - b.index);
-  const cols = Math.max(...Object.values(items).map((x) => x.treePos?.col ?? 0)) + 1;
-  const rows = Math.max(...Object.values(items).map((x) => x.treePos?.row ?? 0)) + 1;
+  // Repeatables (Real Era Stop, docs/DEPTH.md 2) stand in a column of their own after the rest.
+  const ordinary = Object.values(items).filter((x) => !x.repeatable);
+  const lastCol = Math.max(0, ...ordinary.map((x) => x.treePos?.col ?? 0));
+  const repeatRow = new Map(Object.values(items).filter((x) => x.repeatable).map((x, k) => [x.id, k]));
+  const posOf = (x) => (x.repeatable ? { col: lastCol + 1, row: repeatRow.get(x.id) } : { col: x.treePos?.col ?? 0, row: x.treePos?.row ?? 0 });
+  const cols = Math.max(...Object.values(items).map((x) => posOf(x).col)) + 1;
+  const rows = Math.max(...Object.values(items).map((x) => posOf(x).row)) + 1;
+  const repeats = r.repeats ?? {};
   const current = r.current;
   // The path to what you are researching, and what you have queued: drawn in gold.
   const onPath = new Set([...(current ? [current, ...pathTo(world, ruleset, view.me, current, tree)] : []), ...r.queue]);
@@ -52,14 +58,15 @@ export function renderTrees(doc, host, { world, view, ruleset, text, tree = 'tec
     el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'close-tree' }, onclick: onClose }, tt('tree.close')));
   const grid = el(doc, 'div', { class: 'tree-grid', style: `--cols:${cols};--rows:${rows}` },
     ...eras.flatMap((e, k) => {
-      const ids = Object.values(items).filter((x) => x.era === e.id).map((x) => x.treePos?.col ?? 0);
+      const ids = ordinary.filter((x) => x.era === e.id).map((x) => x.treePos?.col ?? 0);
       if (!ids.length) return [];
       const span = `grid-column:${Math.min(...ids) + 1} / ${Math.max(...ids) + 2}`;
       return [el(doc, 'div', { class: `tree-band${k % 2 ? ' odd' : ''}`, style: `${span};grid-row:1 / ${rows + 2}`, 'aria-hidden': 'true' }),
         el(doc, 'div', { class: 'tree-era', style: span }, ruleset.text[e.nameKey] ?? e.id)];
     }),
+    repeatRow.size ? el(doc, 'div', { class: 'tree-era tree-era-repeat', style: `grid-column:${lastCol + 2} / ${lastCol + 3}` }, tt('tree.repeatable')) : null,
     ...Object.values(items).map((item) => {
-      const known = r.known.includes(item.id);
+      const known = !item.repeatable && r.known.includes(item.id);
       const state = known ? 'known' : item.id === current ? 'current' : can.has(item.id) ? 'available' : r.queue.includes(item.id) ? 'queued' : 'locked';
       const boosted = r.boosted.includes(item.id);
       const u = item.unlocks ?? {};
@@ -68,15 +75,17 @@ export function renderTrees(doc, host, { world, view, ruleset, text, tree = 'tec
         ...(u.governments ?? []).map((x) => say('governments', x)), ...(u.policies ?? []).map((x) => say('policies', x))].filter(Boolean);
       const boost = item.boost ? (r.boosted.includes(item.id) ? tt('tree.boosted') : tt('tree.boost', { text: ruleset.text[item.boost.textKey] ?? '' })) : null;
       const progress = known ? 1 : Math.min(1, (r.progress[item.id] ?? 0) / costOf(world, ruleset, item.id, tree));
-      return el(doc, 'div', { class: `tech ${state}${onPath.has(item.id) ? ' onpath' : ''}`, dataset: { tech: item.id, name: name(item.id).toLowerCase() }, style: `grid-column:${(item.treePos?.col ?? 0) + 1};grid-row:${(item.treePos?.row ?? 0) + 2}` },
+      return el(doc, 'div', { class: `tech ${state}${onPath.has(item.id) ? ' onpath' : ''}`, dataset: { tech: item.id, name: name(item.id).toLowerCase() }, style: `grid-column:${posOf(item).col + 1};grid-row:${posOf(item).row + 2}` },
         el(doc, 'button', { type: 'button', class: 'tech-main', disabled: !can.has(item.id), onclick: () => onResearch(item.id, tree) },
           el(doc, 'span', { class: 'tech-name' }, name(item.id)),
           el(doc, 'span', { class: 'tech-turns' }, known ? tt('tree.known') : tt('tree.turns', { n: turns(item.id) })),
           el(doc, 'span', { class: 'tech-bar' }, el(doc, 'span', { style: `width:${Math.round(progress * 100)}%` })),
           unlocks.length ? el(doc, 'span', { class: 'tech-unlocks' }, tt('tree.unlocks', { list: unlocks.join(', ') })) : null,
+          item.repeatable ? el(doc, 'span', { class: 'tech-unlocks' }, ruleset.text[item.descriptionKey] ?? '') : null,
+          item.repeatable ? el(doc, 'span', { class: 'tech-boost', dataset: { field: 'repeats' } }, can.has(item.id) || repeats[item.id] ? tt('tree.repeats', { n: repeats[item.id] ?? 0 }) : tt('tree.repeatLocked')) : null,
           boost ? el(doc, 'span', { class: 'tech-boost' }, boost) : null,
           item.boost ? el(doc, 'span', { class: `boost-badge${boosted ? ' done' : ''}`, title: boost, 'aria-hidden': 'true' }, boosted ? '✓' : 'B') : null),
-        !known && !can.has(item.id) ? el(doc, 'button', { type: 'button', class: 'tech-queue', dataset: { queue: item.id }, onclick: () => onQueue(item.id, tree), title: pathTo(world, ruleset, view.me, item.id, tree).map(name).join(', ') }, tt('tree.queue')) : null);
+        !known && !can.has(item.id) && !item.repeatable ? el(doc, 'button', { type: 'button', class: 'tech-queue', dataset: { queue: item.id }, onclick: () => onQueue(item.id, tree), title: pathTo(world, ruleset, view.me, item.id, tree).map(name).join(', ') }, tt('tree.queue')) : null);
     }));
   const lines = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
   lines.setAttribute('class', 'tree-lines');

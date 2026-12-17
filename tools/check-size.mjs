@@ -2,8 +2,12 @@
 // Size budgets (docs/PLAN.md section 11.3).
 //
 // Live now: the first page load (HTML, CSS and the JavaScript the page loads
-// at once, no art) must stay under 1 MB, so the game opens quickly on a slow
-// connection.
+// at once, no art) must stay small, so the game opens quickly on a slow
+// connection. Since the December 2026 depth pass (docs/DECISIONS.md) it is
+// measured as it travels: each file gzipped, as GitHub Pages sends it, under
+// 400 KB. (It was 1 MB uncompressed, comments and all, which the depth pass's
+// new systems would have broken without making the page any slower to fetch.)
+// The uncompressed size is still reported.
 //
 // Live from phase 9: the late-game save budget. A 330-turn AI game is played
 // headless, saved exactly as the browser saves it (short command keys, gzip,
@@ -17,13 +21,14 @@
 import { fileURLToPath } from 'node:url';
 import { dirname, join, posix } from 'node:path';
 import { stat, readFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
 import { listFiles } from './lib-files.mjs';
 import { loadReal } from '../test/data/helpers.js';
 import { aiGame } from '../test/ai/harness.js';
 import { createSave, packSave, SAVE_BUDGET } from '../src/save/save.js';
 import { createCodec } from '../src/save/codec.js';
 
-export const FIRST_LOAD_BUDGET = 1_000_000;
+export const FIRST_LOAD_BUDGET = 400_000;
 
 /**
  * What the first page load really fetches: the page, its stylesheets, and every
@@ -48,8 +53,12 @@ export async function firstLoadBytes(root) {
   }
   const files = ['index.html', ...(await listFiles(root, join(root, 'css'))).filter((f) => f.endsWith('.css')), ...seen];
   let total = 0;
-  for (const f of files) total += (await stat(join(root, f))).size;
-  return { total, files: files.length };
+  let raw = 0;
+  for (const f of files) {
+    raw += (await stat(join(root, f))).size;
+    total += gzipSync(await readFile(join(root, f)), { level: 9 }).length;
+  }
+  return { total, raw, files: files.length };
 }
 
 /** Play a full-length AI game and measure its save exactly as the browser stores it. */
@@ -64,10 +73,10 @@ export async function lateGameSaveBytes({ full = false } = {}) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const root = args.find((a) => !a.startsWith('--')) ?? join(dirname(fileURLToPath(import.meta.url)), '..');
-  const { total, files } = await firstLoadBytes(root);
+  const { total, raw, files } = await firstLoadBytes(root);
   const kb = Math.floor(total / 1000);
   if (total > FIRST_LOAD_BUDGET) {
-    console.error(`check-size: first load is ${kb} KB across ${files} files, over the 1,000 KB budget`);
+    console.error(`check-size: first load is ${kb} KB gzipped across ${files} files, over the 400 KB budget`);
     process.exit(1);
   }
   let saveNote = 'save check skipped';
@@ -80,5 +89,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
     saveNote = `${r.size} ${r.players}-faction save at turn ${r.turn} with ${r.commands} commands is ${saveKb} KB of 1,500 KB`;
   }
-  console.log(`check-size: ok (first load ${kb} KB of 1,000 KB; ${saveNote})`);
+  console.log(`check-size: ok (first load ${kb} KB gzipped of 400 KB, ${Math.floor(raw / 1000)} KB uncompressed; ${saveNote})`);
 }

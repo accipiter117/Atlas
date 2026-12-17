@@ -17,9 +17,10 @@ import { importCode } from '../../src/save/save.js';
 import { hashValue } from '../../src/core/hash.js';
 
 const EXPECTED = {
-  // Rebuilt for the sea resources (crabs, whales and pearls; DECISIONS): an intended rule change.
-  base: { commands: 3571, digest: '71f9d3da', final: '3582fc31' },
-  witcher: { commands: 3825, digest: '013e0aff', final: 'a5b9ef4b' },
+  // Rebuilt for the depth pass (docs/DEPTH.md: calendar, governors, great people, envoys, ages,
+  // loyalty, the Congress, stockpiles; DECISIONS): an intended rule change.
+  base: { commands: 3612, digest: '6919ec36', final: '3feb918f' },
+  witcher: { commands: 3710, digest: 'be74a791', final: '812d4047' },
 };
 
 const print = (state) => { const { rulesetHash: _h, ...rest } = state; return hashValue(rest); };

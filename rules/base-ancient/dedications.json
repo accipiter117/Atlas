@@ -1,0 +1,14 @@
+{
+  "contentType": "dedications",
+  "entries": [
+    {"id": "monumentality", "nameKey": "dedication.monumentality.name", "effects": [{"effect": "costPercent", "target": "builder", "amount": -20}, {"effect": "costPercent", "target": "settler", "amount": -20}], "moments": {"districtBuilt": 1, "cityFounded": 1}, "descriptionKey": "dedication.monumentality.text"},
+    {"id": "free_inquiry", "nameKey": "dedication.free_inquiry.name", "effects": [{"effect": "yieldPercent", "yield": "science", "amount": 10}], "moments": {"greatPersonRecruited": 1, "repeatLearned": 1}, "descriptionKey": "dedication.free_inquiry.text"},
+    {"id": "pen_brush_voice", "nameKey": "dedication.pen_brush_voice.name", "effects": [{"effect": "yieldPercent", "yield": "culture", "amount": 10}], "moments": {"wonderBuilt": 2, "greatPersonRecruited": 1}, "descriptionKey": "dedication.pen_brush_voice.text"},
+    {"id": "reform_the_coinage", "nameKey": "dedication.reform_the_coinage.name", "effects": [{"effect": "yieldPercent", "yield": "gold", "amount": 10}], "moments": {"suzerain": 2, "tradeRouteStarted": 1}, "descriptionKey": "dedication.reform_the_coinage.text"},
+    {"id": "to_arms", "nameKey": "dedication.to_arms.name", "effects": [{"effect": "costPercent", "target": "landUnits", "amount": -15}], "moments": {"unitKilled": 1, "cityCaptured": 2}, "descriptionKey": "dedication.to_arms.text"},
+    {"id": "exodus_of_the_faithful", "nameKey": "dedication.exodus_of_the_faithful.name", "effects": [{"effect": "religiousPressure", "amount": 25}, {"effect": "yieldPercent", "yield": "faith", "amount": 10}], "moments": {"religionFounded": 2, "pantheonChosen": 1}, "descriptionKey": "dedication.exodus_of_the_faithful.text"},
+    {"id": "here_be_dragons", "nameKey": "dedication.here_be_dragons.name", "effects": [{"effect": "sightBonus", "amount": 1}], "moments": {"cityFounded": 2, "factionMet": 1, "campCleared": 1}, "descriptionKey": "dedication.here_be_dragons.text"},
+    {"id": "isolationism", "nameKey": "dedication.isolationism.name", "effects": [{"effect": "yieldPercent", "yield": "food", "amount": 10}, {"effect": "growthPercent", "amount": 10}, {"effect": "amenityBonus", "amount": 1}], "moments": {"districtBuilt": 1}, "ages": ["dark"], "descriptionKey": "dedication.isolationism.text"},
+    {"id": "robber_barons", "nameKey": "dedication.robber_barons.name", "effects": [{"effect": "yieldPercent", "yield": "gold", "amount": 15}, {"effect": "yieldPercent", "yield": "production", "amount": 5}], "moments": {"wonderBuilt": 1}, "ages": ["dark"], "descriptionKey": "dedication.robber_barons.text"}
+  ]
+}

@@ -53,8 +53,15 @@ export { raidTarget, sweepRadius } from './raids.js';
 
 // H2: historical theatres.
 export { theatreOf, yearOf, theatreTurns, rosterOf } from './theatre.js';
+export { yearNow, calendarStopped, finalEraOf, realEraStopOn, worldEra, closingYear } from './calendar.js';
+export { repeatsOf, isRepeatable } from './progression.js';
+export { governorsOn, titlesFree, promotionsOpen, establishTurns, governorIn } from './governors.js';
+export { congressOn, favourPerTurn, votesCost, voteCost } from './congress.js';
+export { stockpilesOn, sourcesOf, stockpileCap, unitResourceCost, strategicResources } from './stockpiles.js';
+export { agesOn, ageOf, ageBars, dedicationsOpen, loyaltyChange, pressureOn } from './ages.js';
+export { greatPeopleOn, greatKinds, nextGreat, greatCost, pointsPerTurn, patronPrice } from './greatPeople.js';
 export { regionsHeld } from './victories/domination.js';
-export { isMinor, minorsOf, protegesOf, giftInfluence, giftProblem } from './minors.js';
+export { isMinor, minorsOf, protegesOf, giftInfluence, giftProblem, envoysOn, envoyCost, envoyProblem } from './minors.js';
 export { goalsOf, goalProgress, goalTotal, conditionProgress, CONDITIONS } from './goals.js';
 export { canEmbark, isEmbarked } from './units.js';
 export { unificationOf, heartlandHeld } from './unification.js';

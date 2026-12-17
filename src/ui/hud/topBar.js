@@ -4,10 +4,10 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { eraOf, upkeepOf, costOf, yearOf } from '../../sim/index.js';
+import { eraOf, upkeepOf, costOf, yearNow, calendarStopped } from '../../sim/index.js';
 import { icon } from './icons.js';
 import { attachTooltip } from './tooltip.js';
-import { el, fill, knownWorld, fmt, signed } from './shared.js';
+import { el, fill, knownWorld, fmt, signed, yearText } from './shared.js';
 
 const SOURCE_GROUP = { tiles: 'tiles', city: 'city', citizens: 'citizens', building: 'buildings', adjacency: 'buildings', specialists: 'specialists', trade: 'trade', effects: 'bonuses', percent: 'bonuses' };
 const SOURCE_ORDER = ['tiles', 'city', 'citizens', 'buildings', 'specialists', 'trade', 'bonuses'];
@@ -25,9 +25,10 @@ export function createTopBar(g) {
   }
 
   function renderBar() {
-    // H2: a historical theatre shows the year as well as the turn.
-    const y = yearOf(g.ruleset, g.state.turn);
-    g.$('[data-field="turn"]').textContent = y === null ? g.tt('game.turn', { n: g.state.turn }) : g.tt('game.turnDate', { date: y < 0 ? g.tt('date.bc', { year: -y }) : g.tt('date.ad', { year: y }), n: g.state.turn });
+    // The year as well as the turn (a theatre's dates, or the calendar of docs/DEPTH.md 2).
+    const y = yearNow(g.state, g.ruleset);
+    g.$('[data-field="turn"]').textContent = y === null ? g.tt('game.turn', { n: g.state.turn }) : g.tt('game.turnDate', { date: yearText(g.tt, g.ruleset, y), n: g.state.turn });
+    g.$('[data-field="turn"]').classList.toggle('stopped', y !== null && calendarStopped(g.state, g.ruleset));
     g.$('[data-field="era"]').textContent = g.tt('game.era', { era: g.ruleset.text[g.ruleset.eras?.[eraOf(knownWorld(g.v), g.ruleset, g.human)]?.nameKey] ?? '' });
     // Your whole empire, on every world (K1b).
     const { total, netGold } = g.empireTotals();

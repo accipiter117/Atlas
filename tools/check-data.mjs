@@ -10,7 +10,7 @@
 // Run:  node tools/check-data.mjs [--quiet]
 
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, posix } from 'node:path';
 import { writeFile, readFile } from 'node:fs/promises';
 import { loadRuleset } from '../src/data/loader.js';
 import { formatMessage } from '../src/data/report.js';
@@ -82,7 +82,9 @@ export async function checkData(root) {
       }
       if (!layer.credits?.length) sheetProblems.push(`${path}: layer ${layer.def} has no credits`);
     }
-    try { await readFile(join(root, desc.src)); } catch { sheetProblems.push(`${path} points to image ${desc.src}, which is missing`); }
+    // A Sprite Forge 3D sheet (docs/DEPTH.md 3) keeps its image beside its index.
+    const image = String(desc.format ?? '').startsWith('sprite-forge-voxel-sheet') ? posix.join(posix.dirname(path), desc.image ?? '') : desc.src;
+    try { await readFile(join(root, image)); } catch { sheetProblems.push(`${path} points to image ${image}, which is missing`); }
     credits.push(`- **${id}** (\`${path}\`): ${desc.credits ?? 'MISSING CREDITS'}`);
   }
   // Bundled fonts (graphics overhaul G1), from assets/fonts/credits.json written by tools/copy-fonts.mjs.

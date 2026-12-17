@@ -1068,3 +1068,12 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .city-housing { margin: 0; font-size: 0.9em; }
 .city-housing.warn { color: var(--accent); font-weight: 600; }
 
+
+/* The depth pass (docs/DEPTH.md): Empire tabs for governors, great people and ages. */
+.depth-tab { display: flex; flex-direction: column; gap: 0.6rem; }
+.gov-promos { margin: 0.25rem 0 0; padding-left: 1rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.gp-row { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.5rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; }
+.gp-buy { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.age-bar { position: relative; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--line) 30%, transparent); overflow: hidden; }
+.age-fill { position: absolute; inset: 0 auto 0 0; background: var(--gold); }
+.age-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--danger); }

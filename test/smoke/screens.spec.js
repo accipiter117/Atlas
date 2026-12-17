@@ -76,7 +76,7 @@ test('G8: trees, city screen, Empire cities, Victory chart, journal and diplomac
   await page.locator('#game-map').focus();
   await page.keyboard.press('Shift+Enter');
   await page.keyboard.press('Shift+Enter');
-  await expect(page.locator('[data-field="turn"]')).toHaveText('Turn 2', { timeout: 30_000 });
+  await expect(page.locator('[data-field="turn"]')).toHaveText(/Turn 2$/, { timeout: 30_000 });
   await page.waitForFunction(() => !window.__atlasGame.busy);
   await page.locator('#game-map').focus();
   await page.keyboard.press('v');

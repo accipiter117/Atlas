@@ -149,6 +149,278 @@
         "medieval": "stone",
         "renaissance": "stone"
       }
+    },
+    "scenery": {
+      "path": "forge/voxel/sheets/",
+      "scale": 1.6,
+      "rules": [
+        {
+          "layer": "mountain",
+          "terrain": "mountain",
+          "sprites": [
+            "world-blue-0-cap",
+            "world-blue-1-cap",
+            "world-blue-2-bare",
+            "world-blue-3-cap",
+            "world-kestrel-0-cap",
+            "world-kestrel-1-bare",
+            "world-kestrel-2-cap",
+            "world-dragon-0-cap",
+            "world-dragon-1-bare",
+            "world-bald-mountain"
+          ],
+          "count": [
+            2,
+            3
+          ],
+          "size": 0.85
+        },
+        {
+          "layer": "hill",
+          "terrain": "snow",
+          "sprites": [
+            "world-hill-0-winter",
+            "world-hill-1-winter",
+            "world-hill-2-winter"
+          ],
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "layer": "hill",
+          "terrain": "tundra",
+          "sprites": [
+            "world-hill-0-autumn",
+            "world-hill-1-autumn",
+            "world-hill-2-winter"
+          ],
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "layer": "hill",
+          "terrain": "desert",
+          "sprites": [
+            "world-dune",
+            "world-dry-rock"
+          ],
+          "count": [
+            2,
+            3
+          ],
+          "size": 1.2
+        },
+        {
+          "layer": "hill",
+          "sprites": [
+            "world-hill-0-summer",
+            "world-hill-1-summer",
+            "world-hill-2-summer",
+            "world-hill-0-spring"
+          ],
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "layer": "wood",
+          "feature": "forest",
+          "terrain": "snow",
+          "sprites": [
+            "world-pine-0-snow",
+            "world-pine-1-snow"
+          ],
+          "count": [
+            4,
+            6
+          ]
+        },
+        {
+          "layer": "wood",
+          "feature": "forest",
+          "terrain": "tundra",
+          "sprites": [
+            "world-pine-0-green",
+            "world-pine-1-green",
+            "world-pine-0-snow",
+            "world-birch-autumn"
+          ],
+          "count": [
+            4,
+            6
+          ]
+        },
+        {
+          "layer": "wood",
+          "feature": "forest",
+          "sprites": [
+            "world-broad-0-summer",
+            "world-broad-1-summer",
+            "world-old-summer",
+            "world-birch-summer",
+            "world-pine-0-green",
+            "world-pine-1-green",
+            "world-broad-0-autumn"
+          ],
+          "count": [
+            4,
+            6
+          ]
+        },
+        {
+          "layer": "wood",
+          "feature": "jungle",
+          "sprites": [
+            "world-broad-1-summer",
+            "world-willow-summer",
+            "world-old-summer",
+            "world-broad-0-spring"
+          ],
+          "count": [
+            5,
+            7
+          ],
+          "size": 1.1
+        },
+        {
+          "layer": "ground",
+          "feature": "marsh",
+          "sprites": [
+            "world-reeds",
+            "world-bog-pool",
+            "world-reeds"
+          ],
+          "count": [
+            2,
+            3
+          ]
+        },
+        {
+          "layer": "ground",
+          "feature": "floodplain",
+          "sprites": [
+            "world-reeds"
+          ],
+          "count": 1,
+          "chance": 0.5
+        },
+        {
+          "layer": "ground",
+          "feature": "oasis",
+          "sprites": [
+            "world-willow-summer",
+            "world-bog-pool"
+          ],
+          "count": 2
+        },
+        {
+          "layer": "ground",
+          "terrain": "desert",
+          "sprites": [
+            "world-dune",
+            "world-dry-shrub",
+            "world-dry-rock",
+            "world-dune"
+          ],
+          "count": [
+            1,
+            2
+          ],
+          "chance": 0.45
+        },
+        {
+          "layer": "ground",
+          "terrain": "tundra",
+          "sprites": [
+            "world-stump",
+            "world-dead-green",
+            "world-dry-shrub"
+          ],
+          "count": 1,
+          "chance": 0.2
+        },
+        {
+          "layer": "ground",
+          "terrain": [
+            "grassland",
+            "plains"
+          ],
+          "sprites": [
+            "world-meadow-summer",
+            "world-meadow-spring",
+            "world-stump"
+          ],
+          "count": 1,
+          "chance": 0.12
+        },
+        {
+          "layer": "improvement",
+          "improvement": "farm",
+          "sprites": [
+            "world-farm-wheat-s-summer",
+            "world-farm-plough-s-summer",
+            "world-farm-greens-s-summer",
+            "world-farm-wheat-l-summer"
+          ],
+          "count": 1
+        },
+        {
+          "layer": "improvement",
+          "improvement": "pasture",
+          "sprites": [
+            "world-paddock"
+          ],
+          "count": 1
+        },
+        {
+          "layer": "improvement",
+          "improvement": [
+            "plantation",
+            "pairidaeza"
+          ],
+          "sprites": [
+            "world-orchard-summer",
+            "world-vines-summer"
+          ],
+          "count": 1
+        },
+        {
+          "layer": "improvement",
+          "improvement": "camp",
+          "sprites": [
+            "world-hut"
+          ],
+          "count": 1
+        },
+        {
+          "layer": "improvement",
+          "improvement": [
+            "fishing_boats",
+            "fishery"
+          ],
+          "sprites": [
+            "world-fishing-boat-red",
+            "world-fishing-boat-white"
+          ],
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "layer": "improvement",
+          "improvement": "fort",
+          "sprites": [
+            "world-fort"
+          ],
+          "count": 1
+        }
+      ]
     }
   }
 }

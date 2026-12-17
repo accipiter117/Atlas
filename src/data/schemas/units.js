@@ -21,6 +21,8 @@ export const units = entryType('units', {
   sight: int(1, 6),
   cost: req(int(1, 5000)),
   upkeep: int(0, 50),
+  // Stockpiles (docs/DEPTH.md 7): what it takes from the stockpile of its required resource.
+  resourceCost: int(0, 200),
   requires: obj({
     tech: ref('techs'),
     civic: ref('civics'),

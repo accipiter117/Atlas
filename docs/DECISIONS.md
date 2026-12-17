@@ -1230,3 +1230,18 @@ Matthew's choices: you plus a bot squad; blighted colonists (spores from the min
 - **Formation is by slots relative to the leader's facing** (data: bots.json squad.slots), widened on an objective, with a leash on chasing fights, so squads read as squads without bots blocking doorways in a single file.
 - **Exceptions:** a planted charge (everyone guards or rushes it) and the VIP's escorts (who stay with the VIP) are left to the mode's own logic.
 
+
+## The depth pass (Dec 2026, docs/DEPTH.md)
+
+- **Real Era Stop is a new tweak mod beside the setup's starting era**, not a change to lock-era: lock-era started the game in its era, which is not what Matthew asked for. lock-era stays (hidden, dev) so old saves load.
+- **The calendar waits for history.** It never runs past the world era's closing year, so a slow game does not reach AD 1000 in the Ancient era; in the final era it stops at that era's closing year. Pace and closing years are tuning per ruleset.
+- **A theatre played on closes its period instead of ending.** Games saved before keep ending at the end year (setup.periodEnd absent means End).
+- **Repeatables are priced from the tree.** A repeatable's cost is the dearest ordinary item left after Real Era Stop's removals, so the same data works for any final era.
+- **Sprite Forge scenery is drawn live, at screen scale (1.6 world pixels a Forge pixel), not baked into the pixel-art chunks**, so the rendered sprites stay sharp and woods keep swaying. The pixel props remain for any skin without scenery rules (Killzone).
+- **Forge armies only where they exist, and never two unit types on one soldier.** The unit art test now checks each faction's own set.
+- **Great people are used at once**, with no unit to walk to a district: their deeds happen when recruited and their lasting effect settles in the city with most of their district's buildings. One fewer unit to manage each time, the same decision (which district to invest in).
+- **Envoys replace influence everywhere tuning.envoys is set** (base-ancient sets it), theatres included. Influence code stays for any mod without envoys. Gifts buy whole envoys.
+- **City-states only when the setup asks.** A setup without the option (old saves, rule tests) has none, so old games replay unchanged; the setup screen asks for Normal.
+- **The religion limit counts major civs only**, so city-states do not raise it.
+- **Loyalty is gentle by design**: a city's own citizens count in full, so only small cities in a much bigger neighbour's shadow are at risk, and capitals never are. Cities flip straight to the civ pressing hardest (no free cities yet).
+- **First load is measured gzipped (400 KB budget)**, as GitHub Pages sends it. The old 1 MB uncompressed budget counted comments and would have blocked this pass without the page being any slower. The tactical battle screen now loads when first needed.

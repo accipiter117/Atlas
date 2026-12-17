@@ -1,9 +1,9 @@
 // Historical theatres H3: minor powers. In the 218 BC test theatre everyone already knows
 // everyone, Massalia and Numidia among them: they have their own colours on the map and their
-// own list in Diplomacy (type, bonus and patron), and a gift of gold buys influence.
+// own list in Diplomacy (type, bonus and suzerain), and a gift of gold buys envoys.
 import { test, expect } from '@playwright/test';
 
-test('H3: minor powers in Diplomacy: type, patron, influence and a gift of gold', async ({ page }, info) => {
+test('H3: minor powers in Diplomacy: type, suzerain, envoys and a gift of gold', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop-1366', 'the laptop layout');
   test.setTimeout(120_000);
   const errors = [];
@@ -29,17 +29,23 @@ test('H3: minor powers in Diplomacy: type, patron, influence and a gift of gold'
   const panel = page.locator('[data-field="minor"]');
   await expect(panel).toContainText('Numidia');
   await expect(panel).toContainText('Militaristic');
-  await expect(panel.locator('[data-field="minor-patron"]')).toHaveText('No patron yet');
-  await expect(panel.locator('[data-field="minor-influence"]')).toContainText('Your influence: 0.');
+  // Envoys (docs/DEPTH.md 5) have replaced influence: a suzerain, your envoys there, and gifts of
+  // gold that buy whole envoys.
+  await expect(panel.locator('[data-field="minor-patron"]')).toHaveText('No suzerain yet');
+  await expect(panel.locator('[data-field="minor-influence"]')).toContainText('Your envoys here: 0.');
+  await expect(panel.locator('[data-action="send-envoy"]')).toBeDisabled();
   const gold = () => page.evaluate(() => { const g = window.__atlasGame; return g.state.factions.find((f) => f.id === g.human).stocks.gold; });
-  const before = await gold();
-  await panel.locator('[data-gift="10"]').click();
-  await expect(page.locator('[data-field="minor"] [data-field="minor-influence"]')).toContainText('Your influence: 5.');
-  expect(await gold()).toBeCloseTo(before - 10, 5);
-  // Give until the treasury is below 10: then the gift is disabled (D1: Carthage's districts mean it
-  // no longer starts with exactly 10 gold).
-  while (await gold() >= 10) await page.locator('[data-field="minor"] [data-gift="10"]').click();
-  await expect(page.locator('[data-field="minor"] [data-gift="10"]')).toBeDisabled();
+  const per = await page.evaluate(() => window.__atlasGame.ruleset.tuning.envoys.goldPerEnvoy);
+  const gift = panel.locator(`[data-gift="${per}"]`);
+  await expect(gift).toHaveCount(1);
+  if (await gold() >= per) {
+    const before = await gold();
+    await gift.click();
+    await expect(page.locator('[data-field="minor"] [data-field="minor-influence"]')).toContainText('Your envoys here: 1.');
+    expect(await gold()).toBeCloseTo(before - per, 5);
+  } else {
+    await expect(gift).toBeDisabled();
+  }
   await page.screenshot({ path: `test-results/h3-diplomacy-${info.project.name}.png` });
   expect(errors).toEqual([]);
 });

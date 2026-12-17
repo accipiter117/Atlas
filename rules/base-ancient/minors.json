@@ -1,0 +1,25 @@
+{
+  "contentType": "minors",
+  "entries": [
+    {"id": "ur", "nameKey": "minor.ur.name", "type": "scientific", "colour": "#3b7dd8", "cities": [{"name": "Ur", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "byblos", "nameKey": "minor.byblos.name", "type": "mercantile", "colour": "#d9a521", "cities": [{"name": "Byblos", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "knossos", "nameKey": "minor.knossos.name", "type": "cultural", "colour": "#b35fb5", "cities": [{"name": "Knossos", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "jericho", "nameKey": "minor.jericho.name", "type": "religious", "colour": "#e8e2c8", "cities": [{"name": "Jericho", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "hattusa", "nameKey": "minor.hattusa.name", "type": "militaristic", "colour": "#a83a2a", "cities": [{"name": "Hattusa", "size": 2, "capital": true}], "units": ["warrior", "spearman", "archer"]},
+    {"id": "mohenjo_daro", "nameKey": "minor.mohenjo_daro.name", "type": "industrial", "colour": "#8c6b46", "cities": [{"name": "Mohenjo-daro", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "nineveh", "nameKey": "minor.nineveh.name", "type": "militaristic", "colour": "#7a2c2c", "cities": [{"name": "Nineveh", "size": 2, "capital": true}], "units": ["warrior", "spearman", "archer"]},
+    {"id": "kish", "nameKey": "minor.kish.name", "type": "scientific", "colour": "#5b9bd5", "cities": [{"name": "Kish", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "uruk", "nameKey": "minor.uruk.name", "type": "cultural", "colour": "#c286c9", "cities": [{"name": "Uruk", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "sidon", "nameKey": "minor.sidon.name", "type": "maritime", "colour": "#2f8f9d", "cities": [{"name": "Sidon", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "meroe", "nameKey": "minor.meroe.name", "type": "industrial", "colour": "#9b6a3c", "cities": [{"name": "Meroë", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "axum", "nameKey": "minor.axum.name", "type": "mercantile", "colour": "#c7932c", "cities": [{"name": "Axum", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "la_venta", "nameKey": "minor.la_venta.name", "type": "religious", "colour": "#d8d0a8", "cities": [{"name": "La Venta", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "caral", "nameKey": "minor.caral.name", "type": "cultural", "colour": "#a674b8", "cities": [{"name": "Caral", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "nan_madol", "nameKey": "minor.nan_madol.name", "type": "maritime", "colour": "#3aa0a8", "cities": [{"name": "Nan Madol", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "kerma", "nameKey": "minor.kerma.name", "type": "militaristic", "colour": "#8f3b2e", "cities": [{"name": "Kerma", "size": 2, "capital": true}], "units": ["warrior", "spearman", "archer"]},
+    {"id": "mycenae", "nameKey": "minor.mycenae.name", "type": "militaristic", "colour": "#9e4532", "cities": [{"name": "Mycenae", "size": 2, "capital": true}], "units": ["warrior", "spearman", "archer"]},
+    {"id": "ugarit", "nameKey": "minor.ugarit.name", "type": "mercantile", "colour": "#d4b040", "cities": [{"name": "Ugarit", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "dilmun", "nameKey": "minor.dilmun.name", "type": "maritime", "colour": "#2c7f8c", "cities": [{"name": "Dilmun", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
+    {"id": "ebla", "nameKey": "minor.ebla.name", "type": "scientific", "colour": "#4a86c8", "cities": [{"name": "Ebla", "size": 2, "capital": true}], "units": ["warrior", "archer"]}
+  ]
+}

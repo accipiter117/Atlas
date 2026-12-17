@@ -52,6 +52,9 @@ test('setup, autosave, Continue, export and import', async ({ page }, info) => {
   const next = page.locator('[data-action="next"]');
   const before = await turnOf(page);
   for (let i = 0; i < 40 && (await turnOf(page)) === before; i += 1) {
+    // The computer seats (city-states too, since the depth pass) may still be playing.
+    await page.waitForFunction(() => !window.__atlasGame.busy);
+    if ((await turnOf(page)) !== before) break;
     const skip = page.locator('[data-act="skip"]:not([disabled])');
     const option = page.locator('.choose-item:not([disabled])').first();
     if (await skip.count()) await skip.first().click();
@@ -62,10 +65,11 @@ test('setup, autosave, Continue, export and import', async ({ page }, info) => {
   expect(turn).toBe(before + 1);
   const fingerprint = await page.evaluate(() => JSON.stringify(window.__atlasGame.state.units));
 
-  // The victory panel shows every active path (conquest, science, score, religious, culture) for everyone.
+  // The victory panel shows every active path (conquest, science, score, religious, culture and,
+  // since the depth pass, diplomatic) for everyone.
   await page.locator('[data-action="victory"]').click();
   const panel = page.locator('[data-field="panel"]');
-  await expect(panel.locator('.victory-path')).toHaveCount(5);
+  await expect(panel.locator('.victory-path')).toHaveCount(6);
   await expect(panel.locator('[data-victory="culture"]')).toContainText('at least 100');
   await expect(panel.locator('[data-victory="score"] li')).toHaveCount(4);
   await expect(panel).toContainText('turns left');

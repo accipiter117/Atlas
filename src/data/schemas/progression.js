@@ -1,6 +1,6 @@
 // Techs, civics, eras, governments and policies (section 3.7).
 
-import { entryType, req, int, num, ref, refs, obj, oneOf, effects, key, str, map } from './fields.js';
+import { entryType, req, int, num, ref, refs, obj, oneOf, effects, key, str, map, bool } from './fields.js';
 
 const unlocks = obj({
   units: refs('units'),
@@ -22,6 +22,11 @@ export const techs = entryType('techs', {
   boost,
   unlocks,
   treePos,
+  // Real Era Stop (docs/DEPTH.md section 2): studied again and again once the rest of the tree is known.
+  repeatable: bool(),
+  maxRepeats: int(1, 500),
+  effects: effects(),
+  descriptionKey: key(),
 });
 
 export const civics = entryType('civics', {
@@ -31,6 +36,11 @@ export const civics = entryType('civics', {
   boost,
   unlocks,
   treePos,
+  // Real Era Stop (docs/DEPTH.md section 2): studied again and again once the rest of the tree is known.
+  repeatable: bool(),
+  maxRepeats: int(1, 500),
+  effects: effects(),
+  descriptionKey: key(),
 });
 
 export const eras = entryType('eras', {

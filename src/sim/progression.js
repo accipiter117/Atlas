@@ -20,6 +20,29 @@ export function emptyResearch() {
   return { current: null, queue: [], progress: {}, known: [], boosted: [], counters: {} };
 }
 
+// Repeatable items (December 2026 depth pass, docs/DEPTH.md section 2): a tech or civic marked
+// "repeatable" opens once every other item of its tree is known (the end of the tree, or the
+// final era under Real Era Stop) and can then be studied again and again. Each study costs a
+// little more (repeat.costGrowth per time, from tuning.progression) and adds its effects once
+// more (effects/index.js multiplies them by the count). Science or culture with nothing else
+// chosen goes on into it, so nothing is wasted in the long sandbox of the final era.
+
+/** Is this tech or civic a repeatable one? */
+export const isRepeatable = (ruleset, id, tree = 'techs') => Boolean(ruleset[tree]?.[id]?.repeatable);
+
+/** How many times a faction has studied a repeatable item. */
+export const repeatsOf = (faction, id, tree = 'techs') => faction?.[FIELD[tree]]?.repeats?.[id] ?? 0;
+
+/** Are all the ordinary items of a tree known (so its repeatables are open)? */
+function treeDone(ruleset, r, tree) {
+  return Object.values(ruleset[tree] ?? {}).every((t) => t.repeatable || r.known.includes(t.id));
+}
+
+function repeatOpen(ruleset, r, item, tree) {
+  const max = item.maxRepeats ?? ruleset.tuning?.progression?.repeat?.maxRepeats ?? 50;
+  return treeDone(ruleset, r, tree) && (r.repeats?.[item.id] ?? 0) < max;
+}
+
 export function researchOf(faction, tree = 'techs') {
   faction[FIELD[tree]] ??= emptyResearch();
   return faction[FIELD[tree]];
@@ -36,18 +59,27 @@ export function speedMultiplier(state, ruleset) {
   return ruleset.tuning?.speeds?.[state.setup?.speed ?? 'standard'] ?? 1;
 }
 
-export function costOf(state, ruleset, id, tree = 'techs') {
+export function costOf(state, ruleset, id, tree = 'techs', factionId = currentFactionId(state)) {
   const item = ruleset[tree]?.[id];
   if (!item) return Infinity;
   const era = ruleset.eras?.[item.era];
-  return Math.max(1, Math.round(item.cost * (era?.costMultiplier ?? 1) * speedMultiplier(state, ruleset)));
+  let cost = item.cost * (era?.costMultiplier ?? 1) * speedMultiplier(state, ruleset);
+  if (item.repeatable) {
+    // Priced from the dearest ordinary item left in the tree, so it fits whichever era is final.
+    const dearest = Math.max(0, ...Object.values(ruleset[tree]).filter((x) => !x.repeatable).map((x) => x.cost * (ruleset.eras?.[x.era]?.costMultiplier ?? 1)));
+    if (dearest) cost = dearest * (ruleset.tuning?.progression?.repeat?.costShare ?? 1) * speedMultiplier(state, ruleset);
+    const growth = ruleset.tuning?.progression?.repeat?.costGrowth ?? 0.15;
+    const f = state.factions?.find((x) => x.id === factionId);
+    cost *= 1 + growth * repeatsOf(f, id, tree);
+  }
+  return Math.max(1, Math.round(cost));
 }
 
 /** Items a faction could research now: not known, every prerequisite known. */
 export function available(state, ruleset, factionId, tree = 'techs') {
   const f = state.factions.find((x) => x.id === factionId);
   const r = researchOf(f, tree);
-  return Object.values(ruleset[tree] ?? {}).filter((t) => !r.known.includes(t.id) && (t.requires ?? []).every((q) => r.known.includes(q))).map((t) => t.id);
+  return Object.values(ruleset[tree] ?? {}).filter((t) => (t.repeatable ? repeatOpen(ruleset, r, t, tree) : !r.known.includes(t.id) && (t.requires ?? []).every((q) => r.known.includes(q)))).map((t) => t.id);
 }
 
 /** Every unknown item needed to reach `id`, prerequisites first (including id). */
@@ -57,7 +89,8 @@ export function pathTo(state, ruleset, factionId, id, tree = 'techs') {
   const out = [];
   const visit = (t) => {
     if (known.has(t) || out.includes(t)) return;
-    for (const q of ruleset[tree][t]?.requires ?? []) visit(q);
+    // A repeatable needs the whole tree first; asking for it queues nothing else.
+    if (!ruleset[tree][t]?.repeatable) for (const q of ruleset[tree][t]?.requires ?? []) visit(q);
     out.push(t);
   };
   visit(id);
@@ -85,6 +118,15 @@ export function eraOf(state, ruleset, factionId) {
 
 function learn(state, ruleset, f, id, tree, events) {
   const r = researchOf(f, tree);
+  if (ruleset[tree]?.[id]?.repeatable) {
+    r.repeats ??= {};
+    r.repeats[id] = (r.repeats[id] ?? 0) + 1;
+    delete r.progress[id];
+    r.queue = r.queue.filter((q) => q !== id);
+    if (r.current === id) r.current = null;
+    events.push({ type: 'repeatLearned', faction: f.id, item: id, tree, times: r.repeats[id] });
+    return;
+  }
   if (r.known.includes(id)) return;
   r.known.push(id);
   delete r.progress[id];
@@ -105,8 +147,10 @@ export function addResearch(state, ruleset, factionId, amount, events, tree = 't
   if (f.stocks) f.stocks[stock] = 0;
   for (let guard = 0; guard < 20; guard += 1) {
     if (!r.current) r.current = r.queue.find((q) => !r.known.includes(q)) ?? null;
+    // Nothing chosen and the tree done: carry on with a repeatable rather than bank it.
+    if (!r.current) r.current = available(state, ruleset, factionId, tree).find((id) => ruleset[tree][id].repeatable) ?? null;
     if (!r.current) break;
-    const cost = costOf(state, ruleset, r.current, tree);
+    const cost = costOf(state, ruleset, r.current, tree, factionId);
     const have = r.progress[r.current] ?? 0;
     const need = cost - have;
     if (pool < need) { r.progress[r.current] = have + pool; pool = 0; break; }
@@ -136,12 +180,12 @@ export function applyBoosts(state, ruleset, events, tree = 'techs') {
     const r = researchOf(f, tree);
     for (const item of Object.values(ruleset[tree] ?? {})) {
       const b = item.boost;
-      if (!b || r.known.includes(item.id) || r.boosted.includes(item.id)) continue;
+      if (!b || item.repeatable || r.known.includes(item.id) || r.boosted.includes(item.id)) continue;
       const key = b.id ? `${b.trigger}:${b.id}` : b.trigger;
       if ((r.counters[key] ?? 0) < (b.count ?? 1)) continue;
       r.boosted.push(item.id);
       const share = ruleset.tuning?.progression?.boostShare ?? 0.4;
-      r.progress[item.id] = (r.progress[item.id] ?? 0) + Math.round(costOf(state, ruleset, item.id, tree) * share);
+      r.progress[item.id] = (r.progress[item.id] ?? 0) + Math.round(costOf(state, ruleset, item.id, tree, f.id) * share);
       out.push({ type: 'boost', faction: f.id, item: item.id, tree });
     }
   }
@@ -157,7 +201,7 @@ export function grantErasBefore(state, ruleset, factionId, eraId) {
     if (!ruleset[tree] || (tree === 'civics' && !f[FIELD.civics])) continue;
     const r = researchOf(f, tree);
     for (const t of Object.values(ruleset[tree])) {
-      if ((ruleset.eras[t.era]?.index ?? 0) < era.index && !r.known.includes(t.id)) r.known.push(t.id);
+      if (!t.repeatable && (ruleset.eras[t.era]?.index ?? 0) < era.index && !r.known.includes(t.id)) r.known.push(t.id);
     }
   }
 }
@@ -182,6 +226,7 @@ export const queueResearch = {
     if (cmd.faction !== currentFactionId(state)) return refuse('notYourTurn', 'Wait for your turn');
     const tree = cmd.tree ?? 'techs';
     if (!ruleset[tree]?.[cmd.item] || knows(state, cmd.faction, cmd.item, tree)) return refuse('notAvailable', 'That cannot be queued');
+    if (ruleset[tree][cmd.item].repeatable && !available(state, ruleset, cmd.faction, tree).includes(cmd.item)) return refuse('notAvailable', 'That opens once the rest of the tree is known');
     return null;
   },
   apply(state, cmd, events, ruleset) {

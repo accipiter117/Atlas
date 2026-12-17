@@ -14,7 +14,12 @@
     },
     {
       "id": "lock-era",
-      "path": "rules/lock-era/"
+      "path": "rules/lock-era/",
+      "dev": true
+    },
+    {
+      "id": "real-era-stop",
+      "path": "rules/real-era-stop/"
     },
     {
       "id": "no-religious-victory",
@@ -98,6 +103,15 @@
     [
       "base-ancient",
       "test-two-worlds"
+    ],
+    [
+      "base-ancient",
+      "real-era-stop"
+    ],
+    [
+      "base-ancient",
+      "witcher",
+      "real-era-stop"
     ]
   ]
 }

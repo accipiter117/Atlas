@@ -2,7 +2,7 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { housingOf, knows, foodToGrow, districtAdjacency, districtProblem, bestDistrictTile, districtLimit, specialtyCount, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax } from '../../sim/index.js';
+import { housingOf, knows, foodToGrow, districtAdjacency, districtProblem, bestDistrictTile, districtLimit, specialtyCount, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax, loyaltyChange, governorIn } from '../../sim/index.js';
 import { el, fill, knownWorld, rankOptions, fmt, signed } from '../hud/shared.js';
 import { icon, unitIconName } from '../hud/icons.js';
 import { adjacencyLines, adjacencyTotal } from '../hud/districtText.js';
@@ -21,6 +21,18 @@ export function createCityDrawer(g) {
       return el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { faithBuy: item.id }, disabled: (g.v.stocks?.faith ?? 0) < price,
         onclick: () => g.cityCmd({ type: 'buyWithFaith', item }) }, g.tt('city.buyFaith', { item: label, price }));
     }).filter(Boolean);
+  }
+
+  // Loyalty and the city's governor (docs/DEPTH.md 4 and 6).
+  function loyaltyLine(c) {
+    const full = g.state.cities?.[c.id];
+    const gov = governorIn(g.state, c.id);
+    const govText = gov ? g.tt(gov.establishing > 0 ? 'city.governorSettling' : 'city.governor', { name: g.ruleset.text[g.ruleset.governors?.[gov.id]?.nameKey] ?? gov.id, n: gov.establishing }) : null;
+    if (!g.ruleset.tuning?.loyalty || !full || c.capital) return govText ? el(g.doc, 'p', { class: 'small', dataset: { field: 'city-governor' } }, govText) : null;
+    const ch = loyaltyChange(g.state, g.ruleset, full);
+    const why = Object.entries(ch.parts).filter(([, v]) => v).map(([k, v]) => g.tt(`loyalty.${k}`, { n: signed(v) })).join(', ');
+    return el(g.doc, 'p', { class: `small${(full.loyalty ?? 100) < 50 ? ' warn' : ''}`, dataset: { field: 'city-loyalty' }, title: why },
+      g.tt('city.loyalty', { n: Math.floor(full.loyalty ?? 100), change: signed(ch.total) }), govText ? ` · ${govText}` : '');
   }
 
   // D2: housing beside food: how many it houses, and whether that is slowing growth.
@@ -178,6 +190,7 @@ export function createCityDrawer(g) {
         el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'close-city' }, onclick: () => g.select(null) }, g.tt('city.close'))),
       el(g.doc, 'p', { class: 'muted' }, g.tt('city.pop', { pop: c.pop })),
       mood(y.amenities),
+      loyaltyLine(c),
       el(g.doc, 'p', { class: 'muted small', dataset: { field: 'city-hp' } }, g.tt('city.hp', { hp: c.hp ?? cityHpMax(g.ruleset, c), max: cityHpMax(g.ruleset, c), strength: cityStrength(world, g.ruleset, c) })),
       cityHasWalls(g.ruleset, c) ? el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'shoot' }, disabled: c.shotTurn === g.v.turn,
         onclick: () => { g.shootingCity = c.id; g.toast(g.tt('city.shootPick', { n: g.ruleset.tuning?.combat?.cityRange ?? 2 })); } },

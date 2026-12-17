@@ -33,6 +33,7 @@ import { createMapView } from '../render/canvas.js';
 import { createStarMapScreen } from './hud/starMap.js';
 import { briefingCard, homeWorldOf } from './hud/warInfo.js';
 import { warNews } from './hud/warNews.js';
+import { depthNews } from './hud/depthNews.js';
 import { createReference } from './screens/reference.js';
 import { createCredits } from './screens/credits.js';
 import { attachMapInput } from './input.js';
@@ -392,6 +393,13 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
           // K10: the war news of each round, as in play (the last round also fills the turn summary).
           if (state.warSupport && i < rounds - 1) { v = look(); noteNews(warNews(g, round)); }
         }
+        // Then on to your own seat, so the game is ready for you (it may not be first in the round).
+        if (!gameOver() && currentFactionId(state) !== human) {
+          const r = autoplayAi.play(state, { stopAt: human });
+          state = r.state;
+          log.push(...r.commands);
+          refusals.push(...r.refusals);
+        }
         journals = autoplayAi.journals();
         refresh();
         if (state.warSupport && round.length) showEvents(round, { rival: true });
@@ -677,6 +685,9 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     const ms = playback.play(events, { rival });
     for (const e of events) {
       if (e.type === 'battle') battleReport(e);
+      // The depth pass (docs/DEPTH.md): the calendar, Real Era Stop, ages, governors and the rest.
+      const news = depthNews(e, { tt, ruleset, human, civName, techName, civicName, view: v, state });
+      if (news) toast(news);
       // H7: an empire proclaimed by unifying the heartland.
       if (e.type === 'empireProclaimed') toast(tt(e.faction === human ? 'game.empireYou' : 'game.empireRival', { empire: ruleset.text[e.nameKey] ?? civName(e.faction) }));
       // H4: period goals met (yours, and rivals' as news).

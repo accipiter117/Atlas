@@ -56,6 +56,9 @@
         "bush": "#4f5a3a"
       }
     },
-    "raiderColour": "#2b2b2b"
+    "raiderColour": "#2b2b2b",
+    "scenery": {
+      "rules": []
+    }
   }
 }

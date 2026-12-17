@@ -48,10 +48,10 @@
         "sheet": "assets/sprites/witcher/drakkar.json"
       },
       "unit.drowner": {
-        "sheet": "assets/sprites/witcher/drowner.json"
+        "sheet": "forge/voxel/sheets/witcher-monsters-drowner.json"
       },
       "unit.ghoul": {
-        "sheet": "assets/sprites/witcher/ghoul.json"
+        "sheet": "forge/voxel/sheets/witcher-monsters-ghoul.json"
       },
       "unit.impera_guard": {
         "sheet": "assets/sprites/witcher/impera_guard.json"
@@ -63,7 +63,7 @@
         "sheet": "assets/sprites/witcher/kovirian_cuirassier.json"
       },
       "unit.nekker": {
-        "sheet": "assets/sprites/witcher/nekker.json"
+        "sheet": "forge/voxel/sheets/witcher-monsters-nekker.json"
       },
       "unit.redanian_crossbowman": {
         "sheet": "assets/sprites/witcher/redanian_crossbowman.json"
@@ -72,10 +72,64 @@
         "sheet": "assets/sprites/witcher/squirrel_archer.json"
       },
       "unit.witcher": {
-        "sheet": "assets/sprites/witcher/witcher.json"
+        "sheet": "forge/voxel/sheets/witcher-witchers-brute.json"
       },
       "unit.wyvern": {
         "sheet": "assets/sprites/witcher/wyvern.json"
+      },
+      "unit.warrior.nilfgaard": {
+        "sheet": "forge/voxel/sheets/witcher-nilfgaard-swordsman.json"
+      },
+      "unit.impera_guard.nilfgaard": {
+        "sheet": "forge/voxel/sheets/witcher-nilfgaard-heavy.json"
+      },
+      "unit.spearman.nilfgaard": {
+        "sheet": "forge/voxel/sheets/witcher-nilfgaard-spearman.json"
+      },
+      "unit.archer.nilfgaard": {
+        "sheet": "forge/voxel/sheets/witcher-nilfgaard-archer.json"
+      },
+      "unit.crossbowman.nilfgaard": {
+        "sheet": "forge/voxel/sheets/witcher-nilfgaard-crossbowman.json"
+      },
+      "unit.knight.nilfgaard": {
+        "sheet": "forge/voxel/sheets/witcher-nilfgaard-officer.json"
+      },
+      "unit.warrior.redania": {
+        "sheet": "forge/voxel/sheets/witcher-redania-infantry.json"
+      },
+      "unit.swordsman.redania": {
+        "sheet": "forge/voxel/sheets/witcher-redania-swordsman.json"
+      },
+      "unit.spearman.redania": {
+        "sheet": "forge/voxel/sheets/witcher-redania-spearman.json"
+      },
+      "unit.redanian_crossbowman.redania": {
+        "sheet": "forge/voxel/sheets/witcher-redania-crossbowman.json"
+      },
+      "unit.knight.redania": {
+        "sheet": "forge/voxel/sheets/witcher-redania-knight.json"
+      },
+      "unit.warrior.scoiatael": {
+        "sheet": "forge/voxel/sheets/witcher-scoiatael-skirmisher.json"
+      },
+      "unit.squirrel_archer.scoiatael": {
+        "sheet": "forge/voxel/sheets/witcher-scoiatael-archer.json"
+      },
+      "unit.horseman.scoiatael": {
+        "sheet": "forge/voxel/sheets/witcher-scoiatael-swordfighter.json"
+      },
+      "unit.warrior.skellige": {
+        "sheet": "forge/voxel/sheets/witcher-skellige-raider.json"
+      },
+      "unit.swordsman.skellige": {
+        "sheet": "forge/voxel/sheets/witcher-skellige-berserker.json"
+      },
+      "unit.spearman.skellige": {
+        "sheet": "forge/voxel/sheets/witcher-skellige-shieldmaiden.json"
+      },
+      "unit.drakkar.skellige": {
+        "sheet": "forge/voxel/sheets/witcher-skellige-longship.json"
       }
     },
     "cityArt": {

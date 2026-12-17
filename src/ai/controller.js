@@ -24,6 +24,7 @@ import { nextEspionage } from './planners/espionage.js';
 import { chooseEventChoice } from './planners/events.js';
 import { decideUnit, builderJobs } from './tactics.js';
 import { nextFleetOrder } from './planners/starmap.js';
+import { nextGovernor, nextPatronage, nextDedication, nextVote } from './planners/depth.js';
 import { weightsOf, dist } from './evaluate.js';
 
 export function createAi(ruleset, factionId, memory = {}) {
@@ -204,6 +205,31 @@ export function createAi(ruleset, factionId, memory = {}) {
       memory.done.policies = 99;
     }
 
+    // 2b2. The depth pass (docs/DEPTH.md): governors and great people.
+    if (full && !minor && ruleset.governors && (memory.done.governors ?? 0) < 6) {
+      memory.done.governors = (memory.done.governors ?? 0) + 1;
+      const g = nextGovernor(world, view, ruleset, memory);
+      if (g && valid(world, g.cmd)) return issue(view, world, g);
+      memory.done.governors = 99;
+    }
+    if (full && !minor && ruleset.dedications && (memory.done.dedication ?? 0) < 3) {
+      memory.done.dedication = (memory.done.dedication ?? 0) + 1;
+      const d = nextDedication(world, view, ruleset, memory);
+      if (d && valid(world, d.cmd)) return issue(view, world, d);
+      memory.done.dedication = 99;
+    }
+    if (full && !minor && ruleset.resolutions && (memory.done.vote ?? 0) < 4) {
+      memory.done.vote = (memory.done.vote ?? 0) + 1;
+      const v = nextVote(world, view, ruleset, memory);
+      if (v && valid(world, v.cmd)) return issue(view, world, v);
+      memory.done.vote = 99;
+    }
+    if (full && !minor && ruleset.greatPeople && !memory.done.patron) {
+      memory.done.patron = true;
+      const p = nextPatronage(world, view, ruleset);
+      if (p && valid(world, p.cmd)) return issue(view, world, p);
+    }
+
     // 2c. Diplomacy: answer offers, seek peace when losing, make friends, denounce (phase 12).
     if (full && minor && ruleset.diplomacy && (memory.done.diplomacy ?? 0) < 6) {
       memory.done.diplomacy = (memory.done.diplomacy ?? 0) + 1;
@@ -219,10 +245,11 @@ export function createAi(ruleset, factionId, memory = {}) {
     }
 
     // 2c2. Minor powers (H3): court the useful ones and protect our own.
-    if (full && !minor && view.minors && !memory.done.minors) {
-      memory.done.minors = true;
+    if (full && !minor && view.minors && (memory.done.minors ?? 0) < 3) {
+      memory.done.minors = (memory.done.minors ?? 0) + 1;
       const c = nextCourtship(world, view, ruleset, memory);
       if (c && valid(world, c.cmd)) return issue(view, world, c);
+      memory.done.minors = 99;
     }
 
     // 2d. Religion: pantheon, founding, missionaries (phase 13).

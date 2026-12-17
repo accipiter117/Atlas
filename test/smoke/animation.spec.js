@@ -21,7 +21,7 @@ async function playThreeTurns(page, settings) {
   });
   for (let turn = 2; turn <= 4; turn += 1) {
     await page.locator('[data-action="next"]').click();
-    await expect(page.locator('[data-field="turn"]')).toHaveText(`Turn ${turn}`, { timeout: 30_000 });
+    await expect(page.locator('[data-field="turn"]')).toHaveText(new RegExp(`Turn ${turn}$`), { timeout: 30_000 });
     await page.waitForFunction(() => !window.__atlasGame.busy);
   }
   expect(errors).toEqual([]);
@@ -33,7 +33,7 @@ test('G6: animations never change the game', async ({ browser }, info) => {
   test.setTimeout(120_000);
   const full = await browser.newPage();
   const fp1 = await playThreeTurns(full, { animSpeed: 'normal', rivalMoves: 'full', combatCamera: true, motion: 'full' });
-  await expect(full.locator('[data-field="turn-ribbon"]')).toHaveText('Turn 4');
+  await expect(full.locator('[data-field="turn-ribbon"]')).toHaveText(/Turn 4$/);
   await full.screenshot({ path: `test-results/g6-full-${info.project.name}.png` });
   const none = await browser.newPage();
   const fp2 = await playThreeTurns(none, { animSpeed: 'instant', rivalMoves: 'off', combatCamera: false, motion: 'reduce' });

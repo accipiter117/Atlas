@@ -4,7 +4,8 @@
 export default {
   name: 'healBonus',
   heal(e, { state, unit }) {
-    if (e.source?.kind === 'building') return state.owner?.[unit.tile] === e.source.city ? e.amount : 0;
+    // From a building, a governor or a great person: units standing in that city's land.
+    if (e.source?.city !== undefined) return state.owner?.[unit.tile] === e.source.city ? e.amount : 0;
     return e.amount;
   },
 };

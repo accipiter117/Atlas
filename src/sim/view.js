@@ -34,6 +34,16 @@ export function view(state, factionId, ruleset = null, opts = {}) {
     // H2: the historical theatre being played (public), so the era and dates read right.
     ...(state.theatre ? { theatre: state.theatre } : {}),
     turn: state.turn,
+    // The calendar (docs/DEPTH.md 2) and a theatre's closed period are public.
+    ...(state.calendar ? { calendar: { ...state.calendar } } : {}),
+    ...(state.period ? { period: { ...state.period } } : {}),
+    // Governors are your own; great person points your own, who recruited whom is public.
+    ...(state.governors?.[factionId] ? { governors: JSON.parse(JSON.stringify(state.governors[factionId])) } : {}),
+    // Ages (docs/DEPTH.md 6): your own record; everyone's current age is public.
+    ...(state.ages?.[factionId] ? { age: JSON.parse(JSON.stringify(state.ages[factionId])) } : {}),
+    ...(state.ages ? { ages: Object.fromEntries(Object.entries(state.ages).map(([f, a]) => [f, a.age])) } : {}),
+    ...(state.emergencies?.length ? { emergencies: JSON.parse(JSON.stringify(state.emergencies.filter((e) => !e.over))) } : {}),
+    ...(state.greatPeople ? { greatPeople: { points: { ...(state.greatPeople.points[factionId] ?? {}) }, recruited: JSON.parse(JSON.stringify(state.greatPeople.recruited)) } } : {}),
     me: factionId,
     current: state.seatOrder[state.seatIndex],
     seatOrder: state.seatOrder.slice(),
@@ -110,7 +120,7 @@ export function view(state, factionId, ruleset = null, opts = {}) {
   out.cities = [];
   for (const c of Object.values(state.cities ?? {})) {
     if (c.faction === factionId) out.cities.push(JSON.parse(JSON.stringify(c)));
-    else if (fog[c.tile] !== UNEXPLORED) out.cities.push({ id: c.id, name: c.name, faction: c.faction, tile: c.tile, pop: c.pop, capital: c.capital, hp: c.hp, buildings: c.buildings.slice(), originalCapital: c.originalCapital, foundedBy: c.foundedBy, districts: (c.districts ?? []).map((d) => ({ id: d.id, tile: d.tile, built: d.built, ...(d.pillaged ? { pillaged: true } : {}) })), followers: { ...(c.followers ?? {}) } });
+    else if (fog[c.tile] !== UNEXPLORED) out.cities.push({ id: c.id, name: c.name, faction: c.faction, tile: c.tile, pop: c.pop, ...(c.loyalty !== undefined ? { loyalty: c.loyalty } : {}), capital: c.capital, hp: c.hp, buildings: c.buildings.slice(), originalCapital: c.originalCapital, foundedBy: c.foundedBy, districts: (c.districts ?? []).map((d) => ({ id: d.id, tile: d.tile, built: d.built, ...(d.pillaged ? { pillaged: true } : {}) })), followers: { ...(c.followers ?? {}) } });
   }
   const mine = state.factions.find((f) => f.id === factionId);
   out.stocks = mine.stocks ? { ...mine.stocks } : null;
@@ -166,6 +176,17 @@ export function view(state, factionId, ruleset = null, opts = {}) {
   }
   // H3: the minor powers' patrons and everyone's influence with them are public.
   if (state.minors) out.minors = JSON.parse(JSON.stringify(state.minors));
+  // The World Congress (docs/DEPTH.md 7): sessions, resolutions in force and victory points are
+  // public; favour your own, and only your own votes until the count.
+  if (state.congress) {
+    const c = state.congress;
+    out.congress = { favour: c.favour[factionId] ?? 0, points: { ...c.points }, active: JSON.parse(JSON.stringify(c.active)), next: c.next,
+      session: c.session ? { opened: c.session.opened, resolutions: c.session.resolutions.map((r) => ({ id: r.id, mine: r.votes[factionId] ?? null })) } : null };
+  }
+  // Stockpiles (docs/DEPTH.md 7): your own.
+  if (state.stockpiles?.[factionId]) out.stockpiles = { ...state.stockpiles[factionId] };
+  // Envoys (docs/DEPTH.md 5): your own pool.
+  if (state.envoys?.[factionId]) out.envoys = { ...state.envoys[factionId] };
   // H7: an empire proclaimed by unification is public.
   if (state.empire) out.empire = { ...state.empire };
   // H4: goals scored are public; your own goals' progress is worked out when read.
@@ -238,6 +259,15 @@ export function worldFromView(v) {
     events: v.pendingEvent ? { pending: { [v.me]: v.pendingEvent }, last: {}, nextId: 0 } : undefined,
     espionage: v.espionage ? { spies: v.espionage.spies, intel: { [v.me]: v.espionage.intel }, nextSpy: v.espionage.nextSpy } : undefined,
     ...(v.minors ? { minors: v.minors } : {}),
+    ...(v.envoys ? { envoys: { [v.me]: v.envoys } } : {}),
+    ...(v.stockpiles ? { stockpiles: { [v.me]: v.stockpiles } } : {}),
+    ...(v.congress ? { congress: { favour: { [v.me]: v.congress.favour }, points: v.congress.points, active: v.congress.active, next: v.congress.next,
+      session: v.congress.session ? { opened: v.congress.session.opened, resolutions: v.congress.session.resolutions.map((r) => ({ id: r.id, votes: r.mine ? { [v.me]: r.mine } : {} })) } : null } } : {}),
+    ...(v.age ? { ages: { [v.me]: v.age } } : {}),
+    // The depth pass (docs/DEPTH.md): the calendar, your governors, great people.
+    ...(v.calendar ? { calendar: v.calendar } : {}),
+    ...(v.governors ? { governors: { [v.me]: v.governors } } : {}),
+    ...(v.greatPeople ? { greatPeople: { points: { [v.me]: v.greatPeople.points }, recruited: v.greatPeople.recruited } } : {}),
     wondersBuilt: v.wondersBuilt ?? {}, wonderTiles: v.wonderTiles ?? {}, projects: v.projects ?? {}, winner: v.winner ?? null,
     setup: v.setup ?? {},
     pendingCapture: v.pendingCapture ?? null,

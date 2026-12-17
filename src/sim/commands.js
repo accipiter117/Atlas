@@ -13,7 +13,7 @@ import { endTurn } from './turn.js';
 import { moveUnit, fortify, skip, sleep, wake, disband, buildImprovement } from './unitCommands.js';
 import { setResearch, queueResearch, applyBoosts } from './progression.js';
 import { declareWar, denounce, proposeDeal, answerDeal, noteDiplomacyEvents } from './diplomacy.js';
-import { giftMinor, noteMinorEvents } from './minors.js';
+import { giftMinor, noteMinorEvents, sendEnvoy } from './minors.js';
 import { noteGoalEvents } from './goals.js';
 import { setGovernment, setPolicy } from './government.js';
 import { choosePantheon, foundReligion, buyWithFaith as faithBuy, spreadReligion } from './religion.js';
@@ -25,6 +25,10 @@ import { multiWorld, activeWorld, switchTo } from './worlds.js';
 import { moveFleet, loadArmy, landArmy, orbitalStrike, supplyDrop, setBlockade, launchWarhead } from './space.js';
 import { councilVote, buyArms, setDelegation, noteWarEvents } from './sides.js';
 import { reconSweep, sabotage } from './raids.js';
+import { appointGovernor, promoteGovernor, assignGovernor } from './governors.js';
+import { patronGreatPerson } from './greatPeople.js';
+import { chooseDedication, noteAgeEvents, noteEmergencies } from './ages.js';
+import { castVotes } from './congress.js';
 
 // Buying a building with faith finishes it like any other, so it borrows the city rules.
 const buyWithFaith = {
@@ -92,6 +96,14 @@ export const COMMANDS = Object.freeze({
   buyArms,
   reconSweep,
   sabotage,
+  // The depth pass (docs/DEPTH.md 4).
+  appointGovernor,
+  promoteGovernor,
+  assignGovernor,
+  patronGreatPerson,
+  sendEnvoy,
+  chooseDedication,
+  castVotes,
 });
 
 const EMPTY = Object.freeze({});
@@ -172,6 +184,8 @@ export function applyCommand(state, cmd, ruleset = EMPTY) {
   if (next.minors) noteMinorEvents(next, ruleset, events);
   if (next.theatre) noteGoalEvents(next, ruleset, events);
   if (next.warSupport) noteWarEvents(next, ruleset, events);
+  // The depth pass (docs/DEPTH.md 6): historic moments, and emergencies when a capital falls.
+  if (ruleset.tuning?.ages) { noteEmergencies(next, ruleset, events); noteAgeEvents(next, ruleset, events); }
   next.commandCount += 1;
   return { ok: true, state: next, events };
 }

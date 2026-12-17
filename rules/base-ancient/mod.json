@@ -42,8 +42,13 @@
     "events.json",
     "victories.json",
     "minorTypes.json",
+    "minors.json",
     "focuses.json",
     "ui/advice.json",
+    "governors.json",
+    "greatPeople.json",
+    "dedications.json",
+    "resolutions.json",
     "text/en-GB.json",
     "skin/skin.json"
   ],

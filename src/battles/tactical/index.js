@@ -8,7 +8,10 @@
 // "Ask each time" or "Always fight my battles"; everything else auto-resolves.
 
 import { simulateBattle } from './sim/battle.js';
-import { mountBattle } from './ui/screen.js';
+
+// The battle screen (and its drawing code) loads only when a battle is first fought (a dynamic
+// import), so the first page load stays small; the rules above load at once for headless battles.
+let screen = null;
 
 const SEA = new Set(['naval_melee', 'naval_ranged']);
 
@@ -25,6 +28,9 @@ export default {
     return simulateBattle(spec, rng);
   },
   mount(spec, host) {
-    return mountBattle(spec, host);
+    let inner = null;
+    let gone = false;
+    (screen ??= import('./ui/screen.js')).then(({ mountBattle }) => { if (!gone) inner = mountBattle(spec, host); });
+    return { destroy() { gone = true; inner?.destroy?.(); } };
   },
 };

@@ -5,14 +5,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 import { loadReal, REPO } from './helpers.js';
 
 async function sheetOf(art, id) {
   const entry = art[id];
   if (!entry?.sheet) return null;
   const desc = JSON.parse(await readFile(join(REPO, entry.sheet), 'utf8'));
-  assert.ok((await stat(join(REPO, desc.src))).size > 0, `${desc.src} exists`);
+  const src = String(desc.format ?? '').startsWith('sprite-forge-voxel-sheet') ? join(dirname(entry.sheet), desc.image) : desc.src;
+  assert.ok((await stat(join(REPO, src))).size > 0, `${src} exists`);
   return desc;
 }
 
@@ -30,7 +31,11 @@ for (const stack of [['base-ancient'], ['base-ancient', 'witcher'], ['base-ancie
       assert.ok(shared || own.every(Boolean), `${u.id} has a sprite sheet`);
       for (const desc of [shared, ...own].filter(Boolean)) {
         assert.ok(desc.credits && desc.credits.length > 20, `${desc.id} has credits`);
-        assert.ok(desc.frame.w > 0 && desc.frame.h > 0 && Number.isFinite(desc.anchor.x) && Number.isFinite(desc.anchor.y), `${desc.id} frame and anchor`);
+        // A Sprite Forge 3D sheet (docs/DEPTH.md 3) has a frame and origin for each animation.
+        const forge = String(desc.format ?? '').startsWith('sprite-forge-voxel-sheet');
+        const frame = forge ? desc.anims.idle.frame : desc.frame;
+        const anchor = forge ? desc.anims.idle.origin : desc.anchor;
+        assert.ok(frame.w > 0 && frame.h > 0 && Number.isFinite(anchor.x) && Number.isFinite(anchor.y), `${desc.id ?? desc.unit} frame and anchor`);
         for (const layer of desc.layers ?? []) {
           assert.ok(layer.credits.length, `${desc.id}: ${layer.def} has credits`);
           for (const c of layer.credits) {
@@ -46,14 +51,23 @@ for (const stack of [['base-ancient'], ['base-ancient', 'witcher'], ['base-ancie
   });
 }
 
-test('every unit type looks different: no two sheets in a ruleset share an image', async () => {
+test('every unit type looks different: no two sheets a faction uses share an image', async () => {
   const { ruleset } = await loadReal(['base-ancient', 'witcher']);
-  const srcs = new Map();
-  for (const [id, entry] of Object.entries(ruleset.skin.art)) {
-    if (!id.startsWith('unit.') || !entry.sheet) continue;
+  const art = ruleset.skin.art;
+  const image = async (entry) => {
     const desc = JSON.parse(await readFile(join(REPO, entry.sheet), 'utf8'));
-    const bytes = (await readFile(join(REPO, desc.src))).toString('base64');
-    assert.ok(!srcs.has(bytes), `${id} looks the same as ${srcs.get(bytes)}`);
-    srcs.set(bytes, id);
+    const src = String(desc.format ?? '').startsWith('sprite-forge-voxel-sheet') ? join(dirname(entry.sheet), desc.image) : desc.src;
+    return (await readFile(join(REPO, src))).toString('base64');
+  };
+  // Each faction sees its own sheets (Sprite Forge armies, docs/DEPTH.md 3) and the shared ones.
+  for (const civ of Object.keys(ruleset.factions)) {
+    const srcs = new Map();
+    for (const u of Object.keys(ruleset.units)) {
+      const entry = art[`unit.${u}.${civ}`] ?? art[`unit.${u}`];
+      if (!entry?.sheet) continue;
+      const bytes = await image(entry);
+      assert.ok(!srcs.has(bytes), `${civ}: ${u} looks the same as ${srcs.get(bytes)}`);
+      srcs.set(bytes, u);
+    }
   }
 });

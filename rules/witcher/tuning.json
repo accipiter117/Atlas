@@ -22,5 +22,22 @@
         "unit": "wyvern"
       }
     ]
+  },
+  "calendar": {
+    "start": 800,
+    "style": "plain",
+    "pace": {
+      "ancient": 4,
+      "classical": 2,
+      "medieval": 1,
+      "renaissance": 1
+    },
+    "eraEnd": {
+      "ancient": 1150,
+      "classical": 1230,
+      "medieval": 1268,
+      "renaissance": 1290
+    },
+    "stopEra": null
   }
 }

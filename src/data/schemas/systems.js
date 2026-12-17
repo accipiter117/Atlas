@@ -198,6 +198,8 @@ export const minorTypes = entryType('minorTypes', {
   descriptionKey: key(),
   effects: effects(),
   gift: obj({ unit: req(str()), every: req(int(1, 100)) }),
+  // Envoys (docs/DEPTH.md 5): the yield its envoys bring at 1, 3 and 6.
+  envoyYield: oneOf(['food', 'production', 'gold', 'science', 'culture', 'faith']),
 });
 
 // A minor power: 1 to 3 cities placed at the start, a small army at home, and its type.
@@ -205,7 +207,8 @@ export const minors = entryType('minors', {
   descriptionKey: key(),
   type: req(ref('minorTypes')),
   colour: colour(),
-  cities: req(list(obj({ ...at, name: str(), size: int(1, 40), buildings: list(str()), capital: bool(), borders: int(0, 4) }, { open: true }), { min: 1, max: 3 })),
+  // A city-state for generated maps (docs/DEPTH.md 5) has no place: it is given one at the start.
+  cities: req(list(obj({ col: int(0, 200), row: int(0, 200), name: str(), size: int(1, 40), buildings: list(str()), capital: bool(), borders: int(0, 4) }, { open: true }), { min: 1, max: 3 })),
   units: refs('units'),
   techs: refs('techs'),
   // H8: how its cities are drawn (a style in src/render/art/cityArt.js).
@@ -223,4 +226,43 @@ export const goals = entryType('goals', {
   earlyBonus: obj({ beforeYear: req(int(-5000, 3000)), points: req(int(0, 100)) }),
   condition: req(obj({}, { open: true })),
   textKey: req(key()),
+});
+
+// The December 2026 depth pass (docs/DEPTH.md section 4): governors and great people.
+export const governors = entryType('governors', {
+  descriptionKey: key(),
+  effects: effects(),
+  // The district of his trade: he settles in faster where one is built.
+  district: ref('districts', { cascade: 'clear' }),
+  establish: int(0, 20),
+  promotions: list(obj({ id: req(str()), nameKey: key(), descriptionKey: key(), tier: int(1, 5), effects: effects() })),
+});
+
+export const greatPeople = entryType('greatPeople', {
+  kind: req(str()),
+  era: req(ref('eras', { cascade: 'clear' })),
+  descriptionKey: key(),
+  cost: int(1, 10000),
+  deeds: list(obj({ gold: int(0, 5000), faith: int(0, 5000), production: int(0, 5000), boostTechs: int(0, 5), boostCivics: int(0, 5), unit: ref('units', { cascade: 'clear' }), governorTitles: int(0, 3), envoys: int(0, 10) })),
+  effects: effects(),
+});
+
+// Ages (docs/DEPTH.md 6): a dedication chosen at the start of an age, its effects for the age and
+// extra era score for some historic moments.
+export const dedications = entryType('dedications', {
+  descriptionKey: key(),
+  effects: effects(),
+  moments: map(str(), int(0, 10)),
+  ages: list(oneOf(['dark', 'normal', 'golden', 'heroic'])),
+});
+
+// The World Congress (docs/DEPTH.md 7): two options, each with effects for everyone and/or for the
+// civ the votes name (target: true).
+export const resolutions = entryType('resolutions', {
+  descriptionKey: key(),
+  target: bool(),
+  options: req(obj({
+    A: req(obj({ textKey: key(), everyone: effects(), target: effects() })),
+    B: req(obj({ textKey: key(), everyone: effects(), target: effects() })),
+  })),
 });

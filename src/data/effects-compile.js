@@ -56,6 +56,10 @@ export const EFFECTS = Object.freeze({
   opinionModifier: { amount, reasonKey: str(), target: str() },
   popChange: { amount: req(int(-20, 20)) },
   autoRoad: {},
+  // The December 2026 depth pass (docs/DEPTH.md): city strength, influence and favour.
+  cityDefence: { amount: req(int(-50, 50)) },
+  influencePerTurn: { amount: req(num(-20, 20)) },
+  favourPerTurn: { amount: req(num(-20, 20)) },
 });
 
 /** The full field schema for one effect name, or null if the name is unknown. */

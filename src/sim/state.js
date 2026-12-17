@@ -26,6 +26,7 @@ import { worldsOn, park, unpark, forEachWorld } from './worlds.js';
 import { captureRound } from './war.js';
 import { sidesOn, setUpSides } from './sides.js';
 import { spaceOn, setUpSpace } from './space.js';
+import { startCalendar } from './calendar.js';
 
 export const STATE_VERSION = 1;
 export const ENGINE_VERSION = '0.1.0';
@@ -63,7 +64,7 @@ export function createGame(ruleset, setup) {
   }));
   // H3: a theatre's minor powers are factions too, after the players (they never take a seat's setup).
   const majors = factions.length;
-  factions.push(...minorFactions(ruleset ?? {}, majors));
+  factions.push(...minorFactions(ruleset ?? {}, majors, setup));
 
   const state = {
     stateVersion: STATE_VERSION,
@@ -116,6 +117,8 @@ export function createGame(ruleset, setup) {
   if (ruleset?.espionage) state.espionage = emptyEspionage();
   if (ruleset?.events) state.events = emptyEvents();
   if (majors < factions.length) state.minors = emptyMinors(state);
+  // The calendar (docs/DEPTH.md 2): the year the game opens in.
+  startCalendar(state, ruleset);
 
   // The world, when the setup asks for one and the ruleset can build it.
   // A front-line game (phase 19) is fought on a fixed map from mapPresets.json.
@@ -158,6 +161,22 @@ export function createGame(ruleset, setup) {
   return state;
 }
 
+/** Fair spots for city-states on a generated map: starts found for everyone, the players' taken first. */
+function cityStateSpots(state, ruleset, setup, majors) {
+  const n = state.factions.filter((f) => f.minor).length;
+  if (!n || theatreOf(ruleset)) return null;
+  const all = startsOnMap(state.map, ruleset, majors + n, (setup.seed + 104729) | 0);
+  const taken = state.map.starts.slice(0, majors);
+  const far = (a, b) => { const x = tileHex(state.map, a); const y = tileHex(state.map, b); return (Math.abs(x.q - y.q) + Math.abs(x.r - y.r) + Math.abs(x.q + x.r - y.q - y.r)) / 2 >= (ruleset.tuning?.cityStates?.minDistance ?? 5); };
+  const out = [];
+  for (const t of all) {
+    if (out.length >= n) break;
+    if (state.owner[t] !== null || ![...taken, ...out].every((x) => far(t, x))) continue;
+    out.push(t);
+  }
+  return out;
+}
+
 /**
  * Build one world's map, borders, units and cities at the top of the state (the active
  * world). preset: a front-line map; otherwise generated from the setup's map options,
@@ -190,8 +209,9 @@ function buildWorld(state, ruleset, setup, factions, { preset = null, worldMap =
     if (theatre || worldMap) orderStarts(state, ruleset, factions, worldMap);
     placeStartingUnits(state, ruleset);
   }
-  // H3: the minor powers, already settled.
-  if (state.minors) placeMinors(state, ruleset, { foundCity, createUnit, assignCitizens });
+  // H3: the minor powers, already settled. City-states on a generated map (docs/DEPTH.md 5) get
+  // spots of their own, well away from the players' starts.
+  if (state.minors) placeMinors(state, ruleset, { foundCity, createUnit, assignCitizens }, cityStateSpots(state, ruleset, setup, factions.length));
   // H6: faiths founded before the start date, and who follows them.
   if (theatre) setUpReligions(state, ruleset);
   updateAllVisibility(state, ruleset);

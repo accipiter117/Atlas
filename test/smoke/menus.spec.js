@@ -78,7 +78,7 @@ test('G7: the new settings change the game', async ({ page }, info) => {
   await expect(page.locator('[data-toast]')).toContainText('Shift+Enter again');
   expect(await page.evaluate(() => window.__atlasGame.state.turn)).toBe(1);
   await page.keyboard.press('Shift+Enter');
-  await expect(page.locator('[data-field="turn"]')).toHaveText('Turn 2', { timeout: 30_000 });
+  await expect(page.locator('[data-field="turn"]')).toHaveText(/Turn 2$/, { timeout: 30_000 });
 });
 
 test('G7: auto end turn when nothing needs you', async ({ page }, info) => {

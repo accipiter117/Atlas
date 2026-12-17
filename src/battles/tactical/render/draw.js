@@ -148,7 +148,7 @@ function soldier(g, x, y, band, colour, step, sheet = null, now = 0) {
     const s = (band.mounted || band.siege ? 30 : 24) / sheet.desc.frame.h;
     const smooth = g.imageSmoothingEnabled;
     g.imageSmoothingEnabled = true;
-    g.drawImage(f.img, f.sx, f.sy, f.sw, f.sh, X - sheet.desc.anchor.x * s, Y + 4 - sheet.desc.anchor.y * s, f.sw * s, f.sh * s);
+    g.drawImage(f.img, f.sx, f.sy, f.sw, f.sh, X - (f.ax ?? sheet.desc.anchor.x) * s, Y + 4 - (f.ay ?? sheet.desc.anchor.y) * s, f.sw * s, f.sh * s);
     g.imageSmoothingEnabled = smooth;
     return;
   }

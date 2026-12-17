@@ -30,7 +30,7 @@ function slotEmblem(doc, kind) {
   return icon(doc, { military: 'strength', economic: 'gold', diplomatic: 'diplomacy', wildcard: 'victory' }[kind] ?? 'empire', { size: 16 });
 }
 
-export function renderEmpire(doc, host, { world, view, ruleset, text, pick = null, onGovernment, onPolicy, onPick, onClose, tab = 'government', onTab = null, religionTab = null, tradeTab = null, spiesTab = null, citiesTab = null }) {
+export function renderEmpire(doc, host, { world, view, ruleset, text, pick = null, onGovernment, onPolicy, onPick, onClose, tab = 'government', onTab = null, religionTab = null, tradeTab = null, spiesTab = null, citiesTab = null, extraTabs = [] }) {
   const tt = (k, a) => t(text, k, a);
   const say = (key, fallback = '') => ruleset.text[key] ?? fallback;
   const me = view.me;
@@ -97,9 +97,12 @@ export function renderEmpire(doc, host, { world, view, ruleset, text, pick = nul
         citiesTab ? el(doc, 'button', { type: 'button', class: `btn small${tab === 'cities' ? ' primary' : ''}`, role: 'tab', 'aria-selected': String(tab === 'cities'), dataset: { tab: 'cities' }, onclick: () => onTab?.('cities') }, tt('empire.tab.cities')) : null,
         religionTab ? el(doc, 'button', { type: 'button', class: `btn small${tab === 'religion' ? ' primary' : ''}`, role: 'tab', 'aria-selected': String(tab === 'religion'), dataset: { tab: 'religion' }, onclick: () => onTab?.('religion') }, tt('empire.tab.religion')) : null,
         tradeTab ? el(doc, 'button', { type: 'button', class: `btn small${tab === 'trade' ? ' primary' : ''}`, role: 'tab', 'aria-selected': String(tab === 'trade'), dataset: { tab: 'trade' }, onclick: () => onTab?.('trade') }, tt('empire.tab.trade')) : null,
-        spiesTab ? el(doc, 'button', { type: 'button', class: `btn small${tab === 'spies' ? ' primary' : ''}`, role: 'tab', 'aria-selected': String(tab === 'spies'), dataset: { tab: 'spies' }, onclick: () => onTab?.('spies') }, tt('empire.tab.spies')) : null),
+        spiesTab ? el(doc, 'button', { type: 'button', class: `btn small${tab === 'spies' ? ' primary' : ''}`, role: 'tab', 'aria-selected': String(tab === 'spies'), dataset: { tab: 'spies' }, onclick: () => onTab?.('spies') }, tt('empire.tab.spies')) : null,
+        // The depth pass (docs/DEPTH.md): governors, great people and the rest.
+        ...extraTabs.map((x) => el(doc, 'button', { type: 'button', class: `btn small${tab === x.id ? ' primary' : ''}`, role: 'tab', 'aria-selected': String(tab === x.id), dataset: { tab: x.id }, onclick: () => onTab?.(x.id) }, x.label))),
       el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'close-empire' }, onclick: onClose }, tt('tree.close'))),
-    tab === 'cities' && citiesTab ? el(doc, 'div', { class: 'empire-body single' }, citiesTab())
+    extraTabs.some((x) => x.id === tab) ? el(doc, 'div', { class: 'empire-body single' }, extraTabs.find((x) => x.id === tab).render())
+      : tab === 'cities' && citiesTab ? el(doc, 'div', { class: 'empire-body single' }, citiesTab())
       : tab === 'religion' && religionTab ? el(doc, 'div', { class: 'empire-body single' }, religionTab())
       : tab === 'trade' && tradeTab ? el(doc, 'div', { class: 'empire-body single' }, tradeTab())
         : tab === 'spies' && spiesTab ? el(doc, 'div', { class: 'empire-body single' }, spiesTab()) : el(doc, 'div', { class: 'empire-body' },

@@ -3,6 +3,12 @@
 
 import { worldFromView, cityYields, buildOptions, itemCost, buildingDef, adjacencyBonus, UNEXPLORED, districtAdjacency } from '../../sim/index.js';
 
+/** A year as the rules write it: "500 BC" and "AD 400", or just "1272" (tuning.calendar.style "plain"). */
+export function yearText(tt, ruleset, y) {
+  if (ruleset.tuning?.calendar?.style === 'plain' && !Object.keys(ruleset.theatres ?? {}).length) return tt('date.plain', { year: y });
+  return y < 0 ? tt('date.bc', { year: -y }) : tt('date.ad', { year: y });
+}
+
 export function el(doc, tag, props = {}, ...children) {
   const node = doc.createElement(tag);
   for (const [k, v] of Object.entries(props)) {

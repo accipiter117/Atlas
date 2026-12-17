@@ -11,6 +11,7 @@
     {"id": "fleet_doctrine", "nameKey": "civic.fleet_doctrine.name", "era": "classical", "cost": 50, "requires": ["war_economy"], "treePos": {"col": 1, "row": 3}, "unlocks": {"governments": ["fleet_command"], "policies": ["orbital_supremacy"]}},
     {"id": "home_defence_doctrine", "nameKey": "civic.home_defence_doctrine.name", "era": "classical", "cost": 50, "requires": ["propaganda_ministry"], "treePos": {"col": 1, "row": 4}, "unlocks": {"governments": ["home_defence"], "policies": ["partisan_warfare"]}},
     {"id": "combined_arms", "nameKey": "civic.combined_arms.name", "era": "medieval", "cost": 110, "requires": ["defence_in_depth", "blitz_assault"], "treePos": {"col": 2, "row": 1}, "unlocks": {"policies": ["combined_arms_card"]}},
-    {"id": "total_war_doctrine", "nameKey": "civic.total_war_doctrine.name", "era": "medieval", "cost": 110, "requires": ["corporate_charter_doctrine", "propaganda_ministry"], "treePos": {"col": 2, "row": 2}, "unlocks": {"policies": ["total_war_card"]}}
+    {"id": "total_war_doctrine", "nameKey": "civic.total_war_doctrine.name", "era": "medieval", "cost": 110, "requires": ["corporate_charter_doctrine", "propaganda_ministry"], "treePos": {"col": 2, "row": 2}, "unlocks": {"policies": ["total_war_card"]}},
+    {"id": "war_doctrine", "nameKey": "civic.war_doctrine.name", "descriptionKey": "civic.war_doctrine.text", "era": "ancient", "cost": 110, "requires": [], "repeatable": true, "effects": [{"effect": "yieldPercent", "yield": "gold", "amount": 3}, {"effect": "yieldPercent", "yield": "faith", "amount": 3}]}
   ]
 }

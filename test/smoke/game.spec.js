@@ -98,7 +98,7 @@ test('select a warrior, plan and walk a path over turns, fog in three states, un
   // Nothing needs orders now: Next turn ends it; the warrior arrives at the start of turn 2.
   await expect(page.locator('[data-action="next"]')).toHaveText('Next turn');
   await page.locator('[data-action="next"]').click();
-  await expect(page.locator('[data-field="turn"]')).toHaveText('Turn 2');
+  await expect(page.locator('[data-field="turn"]')).toHaveText(/Turn 2$/);
   await expect.poll(() => page.evaluate((id) => window.__atlasGame.state.units[id].tile, warrior.id)).toBe(target);
 
   // Fog: unexplored, explored and visible tiles all exist; the view hides unexplored terrain.
@@ -135,7 +135,7 @@ test('keyboard: Space selects the next unit, S skips, Enter ends the turn', asyn
   for (let k = 0; k < 3; k += 1) await page.keyboard.press('s');
   await expect(page.locator('[data-action="next"]')).toHaveText('Next turn');
   await page.keyboard.press('Enter');
-  await expect(page.locator('[data-field="turn"]')).toHaveText('Turn 2');
+  await expect(page.locator('[data-field="turn"]')).toHaveText(/Turn 2$/);
   expect(first.length).toBeGreaterThan(0);
 });
 

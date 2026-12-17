@@ -14,7 +14,10 @@ import { checkVictory } from '../../src/sim/victories/index.js';
 import { canBuild } from '../../src/sim/cities.js';
 import { nextCourtship } from '../../src/ai/planners/minors.js';
 
-const rs = (await loadReal(['base-ancient', 'earth-maps', 'test-theatre-tsl'])).ruleset;
+// These tests are about influence and patrons, the system envoys replace when tuning.envoys is set
+// (docs/DEPTH.md 5; envoys have their own tests in envoys.test.js): here it is switched off.
+const withEnvoys = (await loadReal(['base-ancient', 'earth-maps', 'test-theatre-tsl'])).ruleset;
+const rs = { ...withEnvoys, tuning: { ...withEnvoys.tuning, envoys: null } };
 const hist = (await loadReal(['base-ancient', 'earth-maps', 'test-theatre-218bc'])).ruleset;
 const players = (n) => [{ kind: 'human', faction: 'rome' }, ...Array.from({ length: n - 1 }, () => ({ kind: 'ai' }))];
 const fresh = () => cloneState(createGame(rs, { seed: 5, players: players(6), map: {} }));

@@ -104,5 +104,49 @@
         ]
       ]
     }
+  },
+  "calendar": {
+    "start": 2350,
+    "style": "plain",
+    "pace": {
+      "ancient": 1,
+      "classical": 1,
+      "medieval": 1,
+      "renaissance": 1
+    },
+    "eraEnd": {
+      "ancient": 2380,
+      "classical": 2400,
+      "medieval": 2420,
+      "renaissance": 2440
+    },
+    "stopEra": null
+  },
+  "governors": {
+    "titles": {
+      "war_economy": 1,
+      "propaganda_ministry": 1,
+      "defence_in_depth": 1,
+      "corporate_charter_doctrine": 1,
+      "fleet_doctrine": 1,
+      "combined_arms": 1,
+      "total_war_doctrine": 1
+    }
+  },
+  "cityStates": {
+    "bySize": {
+      "duel": 0,
+      "tiny": 0,
+      "small": 0,
+      "standard": 0,
+      "large": 0,
+      "huge": 0
+    }
+  },
+  "stockpiles": {
+    "on": false
+  },
+  "congress": {
+    "every": 0
   }
 }
