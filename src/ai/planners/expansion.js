@@ -10,7 +10,7 @@ import { weightsOf, siteScore, dist } from '../evaluate.js';
 export function surroundingsKnown(view, ruleset, t) {
   const map = view.map;
   const fog = view.fog;
-  const minDist = ruleset.tuning?.cities?.minCityDistance ?? 4;
+  const minDist = ruleset.tuning?.cities?.minCityDistance ?? 3;
   const r = Math.floor(t / map.width);
   for (let rr = Math.max(0, r - minDist); rr <= Math.min(map.height - 1, r + minDist); rr += 1) {
     for (let c = 0; c < map.width; c += 1) {

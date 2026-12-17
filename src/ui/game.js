@@ -551,7 +551,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   }
 
   function refusal(error) {
-    const n = ruleset.tuning?.cities?.minCityDistance ?? 4;
+    const n = ruleset.tuning?.cities?.minCityDistance ?? 3;
     return text[`game.refused.${error.code}`] ? formatText(text[`game.refused.${error.code}`], { n }) : error.message;
   }
 

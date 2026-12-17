@@ -338,7 +338,7 @@
     "game.refused.notYourTurn": "Wait for your turn.",
     "game.loading": "Building the world...",
     "game.action.found": "Found city",
-    "game.refused.tooClose": "Too close to another city (cities need {n} hexes between them).",
+    "game.refused.tooClose": "Too close to another city (city centres must be at least {n} hexes apart).",
     "game.refused.badSite": "Cities cannot be founded here.",
     "game.refused.foreignLand": "This land belongs to another faction.",
     "game.refused.notEnoughGold": "Not enough gold.",

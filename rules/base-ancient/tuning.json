@@ -8,7 +8,7 @@
       "bridgeTech": null
     },
     "cities": {
-      "minCityDistance": 4,
+      "minCityDistance": 3,
       "claimRadius": 1,
       "workRadius": 3,
       "foodPerCitizen": 2,

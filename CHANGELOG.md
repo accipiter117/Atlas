@@ -1,5 +1,9 @@
 # Changelog
 
+## Atlas: closer cities (Dec 2026)
+
+- City centres now need to be at least 3 hexes apart (was 4), so you can pack cities tighter, as you asked. The AI settles to the same rule.
+
 ## Atlas: leaders who talk back, familiar city-states, new yield icons (Dec 2026)
 
 What you can try:
