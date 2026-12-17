@@ -94,6 +94,11 @@ const GLINT_SIZE = 0.08;
 /** The dot's size on screen (a fixed size however far away the soldier is). */
 const DOT_SIZE = 0.014;
 
+/** Distance versions of a 3D soldier, finest first. */
+const LEVELS = ['near', 'mid', 'far'];
+/** Where each version takes over, in metres (rules/game.json graphics presets override). */
+const LOD_DEFAULT = { near: 30, mid: 80, band: 0.1, buildsPerFrame: 2, keepMs: 15000 };
+
 /** Roughly how tall a 3D soldier stands in each stance (the models' own heights), for sinking behind cover. */
 const MODEL_HEIGHT = { stand: 1.8, crouch: 1.2, prone: 0.65 };
 
@@ -104,8 +109,11 @@ export class SoldierView {
    * use3d: asked each frame, so the setting can change mid match; squadColour: your own
    * squad's map dots.
    */
-  constructor(scene, sheets, teamColours, { models = new Map(), brighten = [], use3d = () => true, squadColour = null } = {}) {
+  constructor(scene, sheets, teamColours, { models = new Map(), brighten = [], use3d = () => true, squadColour = null, lod = () => LOD_DEFAULT, baseFov = () => 75 } = {}) {
     this.squadColour = squadColour;
+    this.lod = lod;
+    this.baseFov = baseFov;
+    this.buildsLeft = 0;
     this.scene = scene;
     this.sheets = sheets;
     this.models = models;
@@ -151,18 +159,78 @@ export class SoldierView {
   }
 
   /** A 3D soldier: his own skinned mesh (so his own team colour), with the same shadow and marker as a sprite. */
+  /**
+   * A 3D soldier: an outer group we place and turn, holding whichever distance version is
+   * showing. Each version is built the first time it is needed (a few a frame at most, so a
+   * crowd coming into view never stalls a frame), kept while it is in use, and freed when it
+   * has gone unused for a while. Each soldier builds his own, for his own team colour.
+   */
   ensureModel(s) {
-    const model = buildModel(THREE, this.models.get(s.unit), { teamColour: this.teamColours[s.team], brighten: this.brighten[s.team] || 1 });
-    const group = model.object;
-    const mat = model.mesh.material;
-    mat.emissive = new THREE.Color(0, 0, 0);
+    const files = this.models.get(s.unit);
+    const group = new THREE.Group();
     const shadow = new THREE.Mesh(this.shadowGeo, this.shadowMat);
     const marker = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTexture(), color: this.teamColours[s.team], fog: false, sizeAttenuation: false, depthWrite: false }));
     marker.scale.set(DOT_SIZE, DOT_SIZE, 1);
     this.scene.add(group, shadow, marker);
-    const v = { kind: 'model', unit: s.unit, model, group, mat, shadow, marker, anim: '', animStart: 0, flash: 0, warmth: 1, wasAlive: s.alive };
+    const v = { kind: 'model', unit: s.unit, team: s.team, built: {}, usedAt: {}, level: '', model: null, group, mat: null, shadow, marker, anim: '', animStart: 0, flash: 0, warmth: 1, heat: false, wasAlive: s.alive };
     this.views.set(s.id, v);
+    // The first version always builds at once (the coarsest loaded), so nobody is ever invisible.
+    const first = [...LEVELS].reverse().find((l) => files[l]);
+    this.showLevel(v, first, true);
     return v;
+  }
+
+  /** Build a distance version for this soldier (false if the frame's budget is spent and force is off). */
+  buildLevel(v, level, force) {
+    if (v.built[level]) return true;
+    if (!force && this.buildsLeft <= 0) return false;
+    this.buildsLeft--;
+    const m = buildModel(THREE, this.models.get(v.unit)[level], { teamColour: this.teamColours[v.team], brighten: this.brighten[v.team] || 1 });
+    m.mesh.material.emissive = m.mesh.material.emissive || new THREE.Color(0, 0, 0);
+    v.built[level] = m;
+    return true;
+  }
+
+  /** Show a distance version in place of the current one, carrying over glow, heat and pose. */
+  showLevel(v, level, force = false) {
+    if (!level || level === v.level) return;
+    if (!this.buildLevel(v, level, force)) return;
+    const next = v.built[level], prev = v.model;
+    if (prev) {
+      v.group.remove(prev.object);
+      next.mesh.material.emissive.copy(prev.mesh.material.emissive);
+      next.mesh.material.color.copy(prev.mesh.material.color);
+    }
+    v.group.add(next.object);
+    v.model = next; v.mat = next.mesh.material; v.level = level;
+  }
+
+  /**
+   * Which version a soldier should show: by his distance from the camera, scaled by zoom (through
+   * a scope a far soldier fills the view, so he gets the close version). A band either side of
+   * each switch stops a soldier on the line flicking back and forth.
+   */
+  pickLevel(v, d, camera) {
+    const L = { ...LOD_DEFAULT, ...this.lod() };
+    const zoom = Math.tan((camera.fov * Math.PI) / 360) / Math.tan((this.baseFov() * Math.PI) / 360);
+    const seen = d * Math.min(1, zoom);
+    const cur = LEVELS.indexOf(v.level);
+    const edge = (i) => (i === 0 ? L.near : L.mid) * (1 + (cur > i ? -L.band : L.band));
+    let want = seen < edge(0) ? 0 : seen < edge(1) ? 1 : 2;
+    // A version not loaded yet (they arrive coarsest first): the nearest coarser one, else finer.
+    const files = this.models.get(v.unit) ?? {};
+    while (want < 2 && !files[LEVELS[want]]) want++;
+    while (want > 0 && !files[LEVELS[want]]) want--;
+    return LEVELS[want];
+  }
+
+  /** Free versions a soldier hasn't shown for a while (a crowd that passed close by). */
+  trimLevels(v, nowMs) {
+    const keep = (this.lod().keepMs ?? LOD_DEFAULT.keepMs);
+    v.usedAt[v.level] = nowMs;
+    for (const l of LEVELS) {
+      if (l !== v.level && v.built[l] && nowMs - (v.usedAt[l] ?? 0) > keep) { v.built[l].dispose(); delete v.built[l]; }
+    }
   }
 
   remove(id) {
@@ -171,7 +239,7 @@ export class SoldierView {
     this.scene.remove(v.group, v.shadow, v.marker);
     if (v.beam) this.scene.remove(v.beam);
     if (v.glint) this.scene.remove(v.glint);
-    if (v.kind === 'model') v.model.dispose(); else v.mat.dispose();
+    if (v.kind === 'model') for (const m of Object.values(v.built)) m.dispose(); else v.mat.dispose();
     v.marker.material.dispose();
     this.views.delete(id);
   }
@@ -195,6 +263,8 @@ export class SoldierView {
   /** Draw every soldier for this frame. alpha blends between the last two ticks. */
   update(state, rules, camera, playerId, alpha, nowMs, dtMs) {
     const camX = camera.position.x, camZ = camera.position.z;
+    this.buildsLeft = this.lod().buildsPerFrame ?? LOD_DEFAULT.buildsPerFrame;
+    this.camera = camera;
     const me = state.soldiers.find((s) => s.id === playerId);
     for (const s of state.soldiers) {
       if (s.id === playerId) continue;
@@ -230,6 +300,9 @@ export class SoldierView {
 
   /** A 3D soldier: placed, turned to his heading, animated, aiming where he looks. */
   poseModel(v, s, state, rules, x, feet, z, nowMs) {
+    const cam = this.camera.position;
+    this.showLevel(v, this.pickLevel(v, Math.hypot(x - cam.x, feet + 1 - cam.y, z - cam.z), this.camera));
+    this.trimLevels(v, nowMs);
     // The sim's heading 0 faces -z; the models face +z.
     v.group.rotation.y = s.yaw + Math.PI;
     const { name, start, hold } = this.pickAnim(s, state, rules, v);
@@ -315,8 +388,10 @@ export class SoldierView {
       else {
         // A model is lit by the scene already; a torch or flare on him in the dark lifts him
         // the same amount as a sprite, and a hit flashes him pale.
-        const lift = Math.max(0, shade - env.shade) * 0.5, f = v.flash * 0.6;
-        v.mat.emissive.setRGB(lift + f, lift + f * 0.95, lift + f * 0.85);
+        // The lift brightens his own colours (not a white glow, which flattened him to a cut-out).
+        const lift = Math.max(0, shade - env.shade), f = v.flash * 0.6;
+        v.mat.color.setScalar(1 + lift * 6);
+        v.mat.emissive.setRGB(f + lift * 0.05, f * 0.95 + lift * 0.05, f * 0.85 + lift * 0.05);
       }
       // Their torch beam, when on in the dark.
       const beamOn = !!(env.cond?.dark && s.alive && !s.downed && s.torch && env.torch);

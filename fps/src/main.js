@@ -191,14 +191,20 @@ function showLoading() {
   if (loaded >= units.length) drawClassCards();
 }
 showLoading();
-// Soldiers' 3D models (Sprite Forge 3D), loaded in the background too. A unit whose model is
-// missing or fails to load is drawn from its sprite sheet, as is everyone when Settings asks.
+// Soldiers' 3D models (Sprite Forge 3D, the preview look), loaded in the background in three
+// distance versions: every soldier's far version first (smallest, so the whole roster shows
+// quickly), then the middle ones, then the close-up ones. A unit with no model, or whose files
+// fail to load, is drawn from its sprite sheet, as is everyone when Settings asks.
+const MODELS = 'assets/models/preview';
 const models = new Map();
-fetch('assets/models/index.json').then((r) => r.json()).then((ix) => {
-  const have = new Set((ix.units ?? ix.models ?? []).map((u) => (typeof u === 'string' ? u : u.id)));
-  for (const u of units) {
-    if (have.size && !have.has(u)) continue;
-    fetch(`assets/models/${u}.json`).then((r) => r.json()).then((m) => models.set(u, m)).catch(() => {});
+const LOD_FILES = [['far', '.far.json'], ['mid', '.mid.json'], ['near', '.json']];
+fetch(`${MODELS}/index.json`).then((r) => r.json()).then(async (ix) => {
+  const have = new Set((ix.units ?? []).map((u) => (typeof u === 'string' ? u : u.id)));
+  const wanted = units.filter((u) => have.has(u));
+  for (const [level, ext] of LOD_FILES) {
+    await Promise.all(wanted.map((u) => fetch(`${MODELS}/${u}${ext}`).then((r) => r.json()).then((m) => {
+      models.set(u, { ...(models.get(u) ?? {}), [level]: m });
+    }).catch(() => {})));
   }
 }).catch(() => {});
 const soldierView = new SoldierView(scene, sheets, colours, {
@@ -206,6 +212,8 @@ const soldierView = new SoldierView(scene, sheets, colours, {
   squadColour: rules.game.squads?.colour,
   brighten: rules.factions.order.map((side) => rules.factions.sides[side].modelBrighten ?? 1),
   use3d: () => settings.soldierLook !== 'sprites',
+  lod: () => (rules.game.graphics[settings.quality] ?? rules.game.graphics.high).soldierLod ?? rules.game.look.soldierLod,
+  baseFov: () => settings.fov,
 });
 const droneView = new DroneView(scene, soldierView.teamColours);
 const blightView = new BlightView(scene);
@@ -509,7 +517,7 @@ async function startMatch() {
   deathClass = settings.classId; deathSpawn = 'base';
   acc = 0; last = performance.now();
   input.lock();
-  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => draw(16, performance.now()), hud: () => hud, match: () => match, fx: () => fx, world: () => world, freeze: (on) => { frozen = on; } };
+  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => draw(16, performance.now()), hud: () => hud, match: () => match, fx: () => fx, world: () => world, freeze: (on) => { frozen = on; }, soldiers: () => soldierView };
 }
 $('deploy').addEventListener('click', startMatch);
 

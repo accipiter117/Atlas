@@ -1,5 +1,19 @@
 # Changelog
 
+## Frontier Strike: the next-look soldiers (Dec 2026)
+
+What you can try:
+- **New soldiers.** Every bot uses Sprite Forge 3D's next look: real body proportions, smooth shapes, gunmetal weapons, cloth with a faint weave, and lenses and visors that glow (red for the Legion, blue and green for the Coalition), day and night.
+- **Three versions by distance.** Soldiers within about 30 m use the detailed version, the middle version takes over to about 80 m, and simple block versions beyond. Through a scope the detailed version comes back sooner, as the soldier fills more of the view. Lower graphics settings swap earlier.
+- **A proper Legion medic** (white helmet) in place of the special operations trooper, in 3D and in the sprite fallback.
+- **Torch-carrying soldiers at night** now keep their detail instead of turning into white cut-outs.
+- Settings, Soldiers still switches back to the old sprites.
+
+Look out for:
+- Your frame counter (Settings) in big close fights: 20 soldiers within 30 m is about 210,000 triangles of soldier, more than the old models.
+- The first few seconds of a match: soldiers start as the simple version and upgrade as the detailed files arrive (about 11 MB in all, cached after the first load).
+- The Legion medic's white helmet looks grey on the far version, so it changes shade when he crosses 80 m.
+
 ## Atlas: the depth pass (Dec 2026, docs/DEPTH.md)
 
 What you can try:

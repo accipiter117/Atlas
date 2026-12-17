@@ -144,7 +144,7 @@
     32
   ],
   "graphics": {
-    "_note": "Graphics quality presets (presentation only): shadow map size (0 = no shadows), the most screen pixels per CSS pixel, how much weather to draw, and how much ground clutter (pebbles, tufts) to scatter (applies from the next map loaded).",
+    "_note": "Graphics quality presets (presentation only): shadow map size (0 = no shadows), the most screen pixels per CSS pixel, how much weather to draw, and how much ground clutter (pebbles, tufts) to scatter (applies from the next map loaded). soldierLod: where 3D soldiers swap to their simpler distance versions (see look.soldierLod); high uses look.soldierLod.",
     "order": [
       "high",
       "medium",
@@ -160,18 +160,32 @@
       "shadow": 1024,
       "pixelRatio": 1,
       "particles": 0.6,
-      "clutter": 0.6
+      "clutter": 0.6,
+      "soldierLod": {
+        "near": 22,
+        "mid": 65,
+        "band": 0.1,
+        "buildsPerFrame": 1,
+        "keepMs": 15000
+      }
     },
     "low": {
       "shadow": 0,
       "pixelRatio": 0.75,
       "particles": 0.3,
-      "clutter": 0.25
+      "clutter": 0.25,
+      "soldierLod": {
+        "near": 12,
+        "mid": 45,
+        "band": 0.1,
+        "buildsPerFrame": 1,
+        "keepMs": 8000
+      }
     },
     "fovDefault": 75
   },
   "look": {
-    "_note": "How worn the world looks (presentation only). weathering: per kind of surface, patches (light and dark blotches), grit (fine texture up close), streaks (rain marks down walls), grime (dirt rising from the ground at a wall's foot), dust (the map's ground colour settled on upward faces); each 0 to about 1. byMaterial picks a preset by the start of a material's name, anything else is 'surface'. clutter: pebbles per open ground tile (2 m square) and their size in metres; tufts come from each map's theme (tufts per tile, tuft colour).",
+    "_note": "How worn the world looks (presentation only). weathering: per kind of surface, patches (light and dark blotches), grit (fine texture up close), streaks (rain marks down walls), grime (dirt rising from the ground at a wall's foot), dust (the map's ground colour settled on upward faces); each 0 to about 1. byMaterial picks a preset by the start of a material's name, anything else is 'surface'. clutter: pebbles per open ground tile (2 m square) and their size in metres; tufts come from each map's theme (tufts per tile, tuft colour). soldierLod: 3D soldiers swap between three versions by distance from the camera (scaled down through a scope): the close-up version within near metres, the middle one to mid, the far one beyond; band is the share either side of each switch that stops flicking; buildsPerFrame caps how many versions are built in one frame; keepMs frees a version unused for that long. Graphics presets may set their own soldierLod.",
     "weathering": {
       "surface": {
         "patches": 0.7,
@@ -228,6 +242,13 @@
       "pebbles": 2.2,
       "pebbleSize": 0.1,
       "tuftHeight": 0.35
+    },
+    "soldierLod": {
+      "near": 30,
+      "mid": 80,
+      "band": 0.1,
+      "buildsPerFrame": 1,
+      "keepMs": 15000
     }
   },
   "headBob": {

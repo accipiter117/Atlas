@@ -1245,3 +1245,11 @@ Matthew's choices: you plus a bot squad; blighted colonists (spores from the min
 - **The religion limit counts major civs only**, so city-states do not raise it.
 - **Loyalty is gentle by design**: a city's own citizens count in full, so only small cities in a much bigger neighbour's shadow are at risk, and capitals never are. Cities flip straight to the civ pressing hardest (no free cities yet).
 - **First load is measured gzipped (400 KB budget)**, as GitHub Pages sends it. The old 1 MB uncompressed budget counted comments and would have blocked this pass without the page being any slower. The tactical battle screen now loads when first needed.
+
+## Frontier Strike: preview soldiers and distance versions (Dec 2026)
+- **Loads fps/assets/models/preview/** (the game had still been on the first cube set; the smooth set was never wired in). Per unit, every far file loads first, then every middle, then every close-up, so the whole roster shows within a moment and sharpens as files arrive.
+- **Distance versions per soldier, built when first needed** with one build a frame at most (a close-up version takes 3 to 4 ms to build), kept while in use and freed after 15 s unused (8 s on Low). Each soldier builds his own so his team colour stays his. The switch distance is camera distance scaled by zoom (narrower field of view counts as closer) with a 10 percent band either side so a soldier on the line does not flick. All numbers in rules/game.json (look.soldierLod; graphics presets override).
+- **Torch lift on models brightens their own colours** (material colour times up to 7) instead of adding white glow, which flattened lit soldiers into white shapes under the new physically lit material. Hit flash stays a short pale glow.
+- **The Legion medic class is ironlegion-medic**; his sprite sheet was packed from forge/voxel/sheets with tools/fps-pack-sprites.py's own pack function (the Forge files are untouched).
+- Measured with 19 bots all close (software rendering): about 210,000 soldier triangles, under 1 ms of main-thread work a frame for all soldiers. Real frame rate needs a check on a laptop.
+

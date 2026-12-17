@@ -578,3 +578,41 @@ test('Halvard Valley (large map, grey box): loads for Breakthrough, warns when y
   await page.screenshot({ path: 'test-results/fps-halvard-oob.png' });
   expect(errors).toEqual([]);
 });
+
+test('3D soldiers: the preview models load, close soldiers get the fine version and far ones a simpler one; Settings swaps to sprites', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(150000); // about 11 MB of models, close-up versions last
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?autostart&test&seed=7&map=colony');
+  await page.waitForFunction(() => window.__fps?.state);
+  // Every roster unit (the Legion medic included) has all three distance versions.
+  await page.waitForFunction(() => {
+    const m = window.__fps.soldiers().models;
+    const roster = Object.values(window.__fps.rules.factions.sides).flatMap((side) => Object.values(side.classes).flat());
+    return roster.every((u) => m.get(u)?.near && m.get(u)?.mid && m.get(u)?.far);
+  }, null, { timeout: 90000 });
+  const levels = await page.evaluate(async () => {
+    const f = window.__fps, st = f.state, me = st.soldiers.find((q) => q.id === f.match().playerId);
+    f.freeze(true);
+    me.x = me.px = 5; me.z = me.pz = 40; f.forceStep(1); me.x = me.px = 5; me.z = me.pz = 40;
+    const others = st.soldiers.filter((q) => q.id !== me.id);
+    const at = [10, 55, 88];
+    others.slice(0, 3).forEach((q, i) => { q.x = q.px = 5 + at[i]; q.z = q.pz = 40; q.alive = true; q.downed = false; });
+    for (let k = 0; k < 30; k++) f.drawNow();
+    const sv = f.soldiers();
+    return others.slice(0, 3).map((q) => sv.views.get(q.id).level);
+  });
+  expect(levels).toEqual(['near', 'mid', 'far']);
+  // The Legion's medic class is the Legion medic now, not the special operations trooper.
+  expect(await page.evaluate(() => window.__fps.rules.factions.sides.legion.classes.medic)).toEqual(['ironlegion-medic']);
+  await page.screenshot({ path: 'test-results/fps-soldiers-3d.png' });
+  // The old sprites are still there as a fallback.
+  await page.evaluate(() => { localStorage.setItem('frontier-strike-settings', JSON.stringify({ soldierLook: 'sprites' })); });
+  await page.goto('fps/?autostart&test&seed=7&map=colony');
+  await page.waitForFunction(() => window.__fps?.state);
+  await page.waitForTimeout(1500);
+  const kinds = await page.evaluate(() => { window.__fps.drawNow(); return [...new Set([...window.__fps.soldiers().views.values()].map((v) => v.kind))]; });
+  expect(kinds).toEqual(['sprite']);
+  expect(errors).toEqual([]);
+});
