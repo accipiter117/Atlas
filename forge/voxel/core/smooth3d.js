@@ -278,7 +278,17 @@ export function smoothOf(u, library, opts = {}) {
   for (const p of parts) {
     if (!byBone.has(p.bone)) byBone.set(p.bone, []); const g = glowOf(p.id || '');
     if (g) Object.assign(glowColours, g.colours || {});
-    byBone.get(p.bone).push(...p.shapes.map((sh) => (g && sh.c && g.letters.includes(sh.c) ? lens({ ...sh, glow: true }, g.depth) : sh)));
+    let shapes = p.shapes;
+    if (g && g.size && g.size !== 1) {
+      // Each lens (the first glowing ellipsoid round each centre) and everything ringed round it shrink about its centre.
+      const centres = []; for (const sh of shapes) if (sh.ell && g.letters.includes(sh.c) && !centres.some((c) => Math.hypot(c[1] - sh.ell[1], c[2] - sh.ell[2]) < 0.6)) centres.push(sh.ell.slice(0, 3));
+      shapes = shapes.map((sh) => {
+        if (!sh.ell) return sh; const c = centres.find((q) => Math.hypot(q[1] - sh.ell[1], q[2] - sh.ell[2]) < 0.6); if (!c) return sh;
+        const k = g.size; const e = sh.ell;
+        return { ...sh, ell: [e[0], c[1] + (e[1] - c[1]) * k, c[2] + (e[2] - c[2]) * k, e[3], e[4] * k, e[5] * k] };
+      });
+    }
+    byBone.get(p.bone).push(...shapes.map((sh) => (g && sh.c && g.letters.includes(sh.c) ? lens({ ...sh, glow: true }, g.depth) : sh)));
   }
   const boneIndex = Object.fromEntries(base.skeleton.map((b, i) => [b.name, i]));
   const traced = [];

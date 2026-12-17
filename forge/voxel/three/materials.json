@@ -1,6 +1,6 @@
 {
   "format": "sprite-forge-3d-materials/1",
-  "about": "How each kind of surface catches the light in the 3D soldiers, by palette role: rough (0 polished to 1 matt), metal (0 to 1; kept at 0.35 or under), fabric (0 to 1, a faint woven texture with wear), glow (lights itself, for lenses and visors). glow lists parts whose letters glow: slot:part id, then the letters, or { letters, depth (flattens those shapes front to back, for lenses set into a mask), colours (the glowing letters' own colours, letter plus *) }. Any 3D detail shape can also glow with glow: true.",
+  "about": "How each kind of surface catches the light in the 3D soldiers, by palette role: rough (0 polished to 1 matt), metal (0 to 1; kept at 0.35 or under), fabric (0 to 1, a faint woven texture with wear), glow (lights itself, for lenses and visors). glow lists parts whose letters glow: slot:part id, then the letters, or { letters, depth (flattens those shapes front to back, for lenses set into a mask), size (shrinks each lens and its rim about the lens's centre), colours (the glowing letters' own colours, letter plus *) }. Any 3D detail shape can also glow with glow: true.",
   "roles": {
     "skin": {
       "rough": 0.7,
@@ -62,7 +62,8 @@
         "2*": "#e0141c",
         "3*": "#ff4a36",
         "4*": "#ffd2c8"
-      }
+      },
+      "size": 0.68
     }
   }
 }
