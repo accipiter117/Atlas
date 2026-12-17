@@ -14,8 +14,11 @@ test('clear woods button', async ({ page }) => {
     const m = g.state.map;
     const fi = m.featureIds.indexOf('forest');
     const c = Object.values(g.state.cities)[0];
-    const t = m.feature.findIndex((f, i) => f === fi && g.state.owner[i] === c.id && !g.view.units.some((u) => u.tile === i));
+    // Any land hex of the new city without a unit; put woods on it.
+    const t = g.state.owner.findIndex((o, i) => o === c.id && i !== c.tile && !/ocean|coast|lake|mountain|snow/.test(m.terrainIds[m.terrain[i]]) && !g.view.units.some((u) => u.tile === i));
     if (t < 0) return 'no forest';
+    m.feature = m.feature.slice();
+    m.feature[t] = fi;
     const id = g.debug.spawn('builder', g.human, t);
     g.state.units[id].charges = 3;
     g.selectUnit(id);
