@@ -180,6 +180,19 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Sprite Forge 3D: every sci-fi soldier in the next look, and an Iron Legion medic (Dec 2026)
+
+What you can try (the 3D viewer, **Next look**):
+- **All 19 Frontier Strike soldiers** now have the rifleman's treatment: real body shapes, finer detail up close, metal, cloth and glowing materials, lighter versions for the middle distance and far away, the head set lower, gunmetal weapons.
+- **Iron Legion lenses** glow red on every Legion mask and helmet; the paired eyepieces (rifleman, medic, heavy, engineer, officer) have the frowning cut. The armband is bright crimson on every Legion soldier.
+- **Coalition visors and optics glow** (Commonwealth goggles and visors, the Pacific visors and the sniper's and engineer's slits).
+- **Caps and helmets built as piles of rings** (the engineer's sidecap, the officer's and heavy's helmets) are smooth instead of stepped.
+- **New: the Iron Legion medic**, the rifleman with a white steel helmet, as a sprite (with every animation) and in 3D. In the viewer he is at the end of the list.
+
+Look out for:
+- Only the rifleman and the medic have the extra kit (pouches, knee pads, antenna, rifle optic) and the WW2-style helmet; the others keep their own designs.
+- This is still the preview: the game uses the smooth set until you say so, and the Frontier Strike roster still uses the special ops trooper as the Legion medic.
+
 ## Sprite Forge 3D: trying real body shapes on the Legion rifleman (Dec 2026)
 
 What you can try:

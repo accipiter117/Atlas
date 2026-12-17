@@ -1,6 +1,6 @@
 {
   "format": "sprite-forge-3d-body/1",
-  "about": "3D-only body shapes: each bone's parts are scaled about the bone's own joint (x forward, y across, z up), children move with them, and the whole body is then stood back on the ground. The Forge soldiers are built to read as small sprites (big head, broad chest, short legs); these turn them towards real proportions for a first-person game. The 2D sprites are untouched. offset: a bone moved (model units) with everything on it (the head set lower, for a shorter neck). bend: how far (metres) from each joint the skin blends towards the parent bone, so the waist, neck, shoulders, hips and knees bend smoothly.",
+  "about": "3D-only body shapes: each bone's parts are scaled about the bone's own joint (x forward, y across, z up), children move with them, and the whole body is then stood back on the ground. The Forge soldiers are built to read as small sprites (big head, broad chest, short legs); these turn them towards real proportions for a first-person game. The 2D sprites are untouched. offset: a bone moved (model units) with everything on it (the head set lower, for a shorter neck). bend: how far (metres) from each joint the skin blends towards the parent bone, so the waist, neck, shoulders, hips and knees bend smoothly. smoothRings: helmets and caps built as piles of thin cylinders become smooth cones.",
   "scale": {
     "thighL": [
       1.15,
@@ -64,5 +64,6 @@
       0,
       -1.5
     ]
-  }
+  },
+  "smoothRings": true
 }

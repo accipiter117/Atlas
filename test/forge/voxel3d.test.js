@@ -218,3 +218,23 @@ test('next look (preview): the rifleman with real body shapes, finer up close, s
   assert.equal(s.mesh.geometry.attributes.surface.count, s.mesh.geometry.attributes.position.count);
   s.dispose();
 });
+
+test('next look (preview): every soldier on the roster and the new Iron Legion medic, each with all its versions', async () => {
+  const index = await json('fps/assets/models/preview/index.json');
+  const ids = index.units.map((u) => u.id);
+  assert.deepEqual(ids, [...ROSTER, 'ironlegion-medic']);
+  for (const id of ids) {
+    const near = JSON.parse(await text(`fps/assets/models/preview/${id}.json`));
+    const mid = JSON.parse(await text(`fps/assets/models/preview/${id}.mid.json`));
+    const far = JSON.parse(await text(`fps/assets/models/preview/${id}.far.json`));
+    assert.equal(near.format, 'sprite-forge-smooth-mesh/1'); assert.equal(far.format, 'sprite-forge-voxel-mesh/1');
+    for (const a of NEEDED) assert.ok(near.anims[a] && mid.anims[a] && far.anims[a], `${id} ${a}`);
+    assert.ok(near.triangles <= 11500 && mid.triangles < near.triangles && far.triangles < mid.triangles, `${id} ${near.triangles} ${mid.triangles} ${far.triangles}`);
+    assert.ok(Math.abs(boundsOf(near, 'idle', 0, ['head']).max[1] - 1.8) <= 0.09, `${id} head top`);
+    assert.ok(near.surfaces.every((x) => x[1] <= 0.35), `${id} metal`);
+  }
+  // The medic is the rifleman with a white helmet.
+  const med = JSON.parse(await text('fps/assets/models/preview/ironlegion-medic.json'));
+  const white = med.palette.filter((c) => parseInt(c.slice(1, 3), 16) > 0xc8 && parseInt(c.slice(3, 5), 16) > 0xc8 && parseInt(c.slice(5, 7), 16) > 0xc8);
+  assert.ok(white.length >= 1, 'a white helmet');
+});

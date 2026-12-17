@@ -3,7 +3,8 @@
 // and, with --shots, the comparison images in docs/shots/forge/voxel/. Units marked hd also get
 // sharper sheets for high-density screens in forge/voxel/sheets/hd/ (see writeHd). With --hd [ids],
 // only those are made.
-// Run: node tools/gen/forge-voxel.mjs [--shots] | node tools/gen/forge-voxel.mjs --hd [id ...]
+// With --only id ..., only those units are drawn and the unit list keeps every other entry.
+// Run: node tools/gen/forge-voxel.mjs [--shots] | node tools/gen/forge-voxel.mjs --hd [id ...] | node tools/gen/forge-voxel.mjs --only id ...
 
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
@@ -33,6 +34,7 @@ const blank = (w, h, S, bg) => { const c = { w: w * S, h: h * S, data: new Uint8
 const shots = process.argv.includes('--shots');
 const hdOnly = process.argv.includes('--hd');
 const hdIds = process.argv.slice(process.argv.indexOf('--hd') + 1).filter((a) => !a.startsWith('--'));
+const only = process.argv.includes('--only') ? process.argv.slice(process.argv.indexOf('--only') + 1).filter((a) => !a.startsWith('--')) : null;
 
 /**
  * The high-density sheets of a unit marked hd: the same unit at size hd (twice large), meant to be
@@ -57,6 +59,7 @@ await mkdir(join(repo, 'forge/voxel/sheets'), { recursive: true });
 const list = [];
 for (const file of (await readdir(join(repo, 'forge/voxel/models'))).filter((f) => f.endsWith('.json')).sort((a, b) => (a.slice(0, -5) < b.slice(0, -5) ? -1 : 1))) {
   const model = await json(`forge/voxel/models/${file}`);
+  if (only && !only.includes(model.id)) continue;
   if (hdOnly && (!model.hd || (hdIds.length && !hdIds.includes(model.id)))) continue;
   const template = await json(`forge/voxel/templates/${model.template}.json`);
   const pack = await json(`forge/presets/packs/${model.pack}.json`);
@@ -124,4 +127,9 @@ for (const file of (await readdir(join(repo, 'forge/voxel/models'))).filter((f) 
   await writeFile(join(repo, `docs/shots/forge/voxel/anims-${model.id}-se-3x.png`), pngOf(strip));
 }
 // The list of units, for the gallery and the preview.
-if (!hdOnly) await writeFile(join(repo, 'forge/voxel/sheets/index.json'), `${JSON.stringify({ format: 'sprite-forge-voxel-list/1', units: list }, null, 2)}\n`);
+if (!hdOnly) {
+  // With --only, the other units keep their entries, in id order.
+  const old = only ? (await json('forge/voxel/sheets/index.json')).units.filter((x) => !only.includes(x.id)) : [];
+  const units = [...old, ...list].sort((a, b) => (a.id < b.id ? -1 : 1));
+  await writeFile(join(repo, 'forge/voxel/sheets/index.json'), `${JSON.stringify({ format: 'sprite-forge-voxel-list/1', units }, null, 2)}\n`);
+}

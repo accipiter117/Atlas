@@ -48,6 +48,10 @@ function showLooks(id) {
   // "Next look" only for soldiers being tried in it (fps/assets/models/preview/).
   const btn = $('look').querySelector('[data-look="preview/"]'); btn.hidden = !previews.has(id);
   if (btn.hidden && look === 'preview/') look = 'smooth/';
+  // A soldier that exists only in the next look has no cube or smooth version to show.
+  const only = onlyNext.has(id);
+  for (const x of $('look').children) if (x.dataset.look !== 'preview/') x.hidden = only;
+  if (only) look = 'preview/';
   for (const x of $('look').children) x.classList.toggle('on', x.dataset.look === look);
   // The next look comes in three versions by distance.
   $('lod').hidden = look !== 'preview/'; if (look !== 'preview/') lod = '';
@@ -129,7 +133,13 @@ $('pause').addEventListener('click', () => { paused = !paused; if (paused) tPaus
 $('crowd').addEventListener('click', () => { if (crowd.length) { for (const c of crowd) c.dispose(); crowd = []; $('crowd').textContent = '20 soldiers'; } else makeCrowd(); });
 
 index = await (await fetch(`${ROOT}index.json`)).json();
-try { previews = new Set((await (await fetch(`${ROOT}preview/index.json`)).json()).units.map((u) => u.id)); } catch { previews = new Set(); }
+let previewIndex = { units: [] };
+try { previewIndex = await (await fetch(`${ROOT}preview/index.json`)).json(); } catch { /* no next look yet */ }
+previews = new Set(previewIndex.units.map((u) => u.id));
+// Soldiers that so far exist only in the next look (a new unit) join the list too.
+const mainIds = new Set(index.units.map((u) => u.id));
+index.units.push(...previewIndex.units.filter((u) => !mainIds.has(u.id)));
+const onlyNext = new Set(previewIndex.units.filter((u) => !mainIds.has(u.id)).map((u) => u.id));
 for (const u of index.units) { const o = document.createElement('option'); o.value = u.id; o.textContent = u.name; $('unit').append(o); }
 const want = new URLSearchParams(location.search).get('unit');
 $('unit').value = index.units.some((u) => u.id === want) ? want : index.units[0].id;

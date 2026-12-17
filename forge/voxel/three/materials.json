@@ -1,6 +1,6 @@
 {
   "format": "sprite-forge-3d-materials/1",
-  "about": "How each kind of surface catches the light in the 3D soldiers, by palette role: rough (0 polished to 1 matt), metal (0 to 1; kept at 0.35 or under), fabric (0 to 1, a faint woven texture with wear), glow (lights itself, for lenses and visors). glow lists parts whose letters glow: slot:part id, then the letters, or { letters, depth (flattens those shapes front to back, for lenses set into a mask), size (shrinks each lens and its rim about the lens's centre), brow (cuts the top of each lens on a slant, lower towards the nose, for a frown: slant in degrees, top above the lens centre, rim how much higher the rim's cut is), colours (the glowing letters' own colours, letter plus *) }. Any 3D detail shape can also glow with glow: true.",
+  "about": "How each kind of surface catches the light in the 3D soldiers, by palette role (letters: a letter's own, over its role): rough (0 polished to 1 matt), metal (0 to 1; kept at 0.35 or under), fabric (0 to 1, a faint woven texture with wear), glow (lights itself, for lenses and visors). glow lists parts whose letters glow: slot:part id, then the letters, or { letters, depth (flattens those shapes front to back, for lenses set into a mask), size (shrinks each lens and its rim about the lens's centre), brow (cuts the top of each lens on a slant, lower towards the nose, for a frown: slant in degrees, top above the lens centre, rim how much higher the rim's cut is), colours (the glowing letters' own colours, letter plus *) }. Any 3D detail shape can also glow with glow: true. strength: how brightly a glow entry's letters light themselves (glowStrength otherwise).",
   "roles": {
     "skin": {
       "rough": 0.7,
@@ -69,6 +69,120 @@
         "top": 0.15,
         "rim": 0
       }
+    },
+    "head:engineer-respirator": {
+      "letters": "234",
+      "depth": 0.8,
+      "colours": {
+        "2*": "#d40c16",
+        "3*": "#d40c16",
+        "4*": "#d40c16"
+      },
+      "size": 0.68,
+      "brow": {
+        "slant": 28,
+        "top": 0.15,
+        "rim": 0
+      }
+    },
+    "head:officer-respirator": {
+      "letters": "234",
+      "depth": 0.8,
+      "colours": {
+        "2*": "#d40c16",
+        "3*": "#d40c16",
+        "4*": "#d40c16"
+      },
+      "size": 0.68,
+      "brow": {
+        "slant": 28,
+        "top": 0.15,
+        "rim": 0
+      }
+    },
+    "head:heavy-helmet": {
+      "letters": "234",
+      "depth": 0.8,
+      "colours": {
+        "2*": "#d40c16",
+        "3*": "#d40c16",
+        "4*": "#d40c16"
+      },
+      "size": 0.68,
+      "brow": {
+        "slant": 28,
+        "top": 0.15,
+        "rim": 0
+      }
+    },
+    "headgear:specops-helmet": {
+      "letters": "234",
+      "depth": 0.8,
+      "colours": {
+        "2*": "#d40c16",
+        "3*": "#d40c16",
+        "4*": "#d40c16"
+      }
+    },
+    "head:sniper-face": {
+      "letters": "234",
+      "depth": 0.8,
+      "size": 0.7,
+      "colours": {
+        "2*": "#d40c16",
+        "3*": "#d40c16",
+        "4*": "#d40c16"
+      }
+    },
+    "headgear:cfi-helmet": {
+      "letters": "pt",
+      "strength": 0.9
+    },
+    "headgear:cfh-helmet": {
+      "letters": "t",
+      "strength": 0.9
+    },
+    "headgear:cfm-helmet": {
+      "letters": "pt",
+      "strength": 0.8
+    },
+    "headgear:pli-helmet": {
+      "letters": "ptv",
+      "strength": 0.9
+    },
+    "headgear:pme-helmet": {
+      "letters": "ptv",
+      "strength": 0.8
+    },
+    "head:psniper-lens": {
+      "letters": "234",
+      "strength": 1.0
+    },
+    "head:pengineer-slit": {
+      "letters": "34",
+      "strength": 1.0
+    }
+  },
+  "letters": {
+    "P": {
+      "rough": 0.45,
+      "metal": 0.3,
+      "fabric": 0.05
+    },
+    "U": {
+      "rough": 0.55,
+      "metal": 0.2,
+      "fabric": 0.05
+    },
+    "R": {
+      "rough": 0.5,
+      "metal": 0.15,
+      "fabric": 0.05
+    },
+    "T": {
+      "rough": 0.4,
+      "metal": 0,
+      "fabric": 0
     }
   }
 }

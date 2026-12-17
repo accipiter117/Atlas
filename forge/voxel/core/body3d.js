@@ -34,24 +34,70 @@ function moveShape(sh, map, k) {
   return out;
 }
 
+/**
+ * Stacked rings to smooth cones. A sprite helmet or cap is often a pile of thin upright cylinders
+ * (an ellipsoid stretched tall, clipped to a slice of height), each a little wider or narrower than
+ * the last, which reads as steps in 3D. Each slice becomes a cone from its own size at its bottom to
+ * the next slice's size at the next slice's bottom, so the pile becomes one smooth surface. Colours
+ * and side clips (a face opening) stay as they were.
+ */
+export function smoothRings(shapes) {
+  const ring = (sh) => sh.ell && sh.ell[5] >= 20 && sh.clip && sh.clip.z && !sh.cut;
+  const key = (sh) => `${sh.ell[1].toFixed(2)}|${sh.ell[2].toFixed(2)}`;
+  const groups = new Map();
+  shapes.forEach((sh) => { if (ring(sh)) { const k = key(sh); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(sh); } });
+  return shapes.map((sh) => {
+    if (!ring(sh)) return sh;
+    const lo = Math.min(...sh.clip.z); const hi = Math.max(...sh.clip.z);
+    const above = groups.get(key(sh)).filter((o) => Math.min(...o.clip.z) > lo + 0.01).sort((a, b) => Math.min(...a.clip.z) - Math.min(...b.clip.z))[0];
+    const [cx, cy, , rx, ry] = sh.ell;
+    const clip = { ...sh.clip }; delete clip.z;
+    const out = { c: sh.c, ...(Object.keys(clip).length ? { clip } : {}) };
+    if (above) {
+      const top = Math.min(...above.clip.z);
+      out.frustum = [above.ell[0], cy, lo, top, rx, ry, above.ell[3], above.ell[4], cx - above.ell[0]];
+    } else out.frustum = [cx, cy, lo, hi + 0.5, rx, ry, rx, ry];
+    return out;
+  });
+}
+
 /** The unit with its body reshaped for 3D. body: { scale: { bone: [kx, ky, kz] } }. */
+/**
+ * The entries of a detail.json table that apply to a unit: "*" (every unit), then patterns ending in
+ * "*" (ironlegion-* for the whole Iron Legion), then the unit's own id, later ones winning.
+ */
+export function forUnit(table, id) {
+  // (A key may list several, comma separated.)
+  const hit = (k) => k.split(',').some((q) => q === '*' || q === id || (q.endsWith('*') && id.startsWith(q.slice(0, -1))));
+  const exact = (k) => k.split(',').includes(id);
+  const keys = Object.keys(table || {}).filter(hit);
+  keys.sort((x, y) => exact(x) - exact(y) || x.length - y.length);
+  return keys.map((k) => table[k]);
+}
+const partMatch = (key, pattern) => pattern === key || (pattern.endsWith('*') && key.startsWith(pattern.slice(0, -1)));
+
+/** The unit with its body reshaped for 3D. body: { scale, offset }; detail: forge/voxel/three/detail.json. */
 export function reshape(u, library, body, detail = null) {
-  // 3D-only detail for this unit (forge/voxel/three/detail.json) joins its parts first.
-  const extra = ((detail && detail.units) || {})[u.id] || [];
-  // Letters swapped on named parts (detail.json recolour), so a part can take its own 3D colours.
-  const swaps = ((detail && detail.recolour) || {})[u.id] || {};
+  const d = detail || {};
+  // 3D-only extra pieces for this unit, and for parts it wears (detail.json parts: by slot:part id).
+  const extra = forUnit(d.units, u.id).flat();
+  // Letters swapped on named parts (recolour: by unit, then slot:part id or slot:*), so a part can take its own 3D colours.
+  const swapsAll = forUnit(d.recolour, u.id);
+  const swapFor = (key) => Object.assign({}, ...swapsAll.flatMap((t) => Object.entries(t).filter(([pat]) => partMatch(key, pat)).sort(([x], [y]) => x.length - y.length).map(([, m]) => m)));
   const swap = (sh, m) => ({ ...sh, ...(sh.c && m[sh.c] ? { c: m[sh.c] } : {}), ...(sh.cut ? { cut: swap(sh.cut, m) } : {}) });
-  // Whole parts can be swapped for 3D versions (detail.json replace: by unit, slot:part id, a list of { bone, shapes }).
-  const repl = ((detail && detail.replace) || {})[u.id] || {};
+  // Whole parts can be swapped for 3D versions (replace: by unit, slot:part id, a list of { bone, shapes }).
+  const repl = Object.assign({}, ...forUnit(d.replace, u.id));
   // A replacement is painted first, so its own cuts (a hollow, an opening) cannot cut into other parts.
-  const kept = []; const first = [];
+  const kept = []; const first = []; const worn = [];
   for (const p of resolve(u.model, library).parts) {
     const key = p.id.split(':').slice(0, 2).join(':');
+    if (p.id.endsWith(':0')) worn.push(key);
     if (repl[key]) { if (p.id.endsWith(':0')) first.push(...repl[key].map((r, i) => ({ id: `${key}:3d${i}`, bone: r.bone, shapes: r.shapes }))); continue; }
-    const m = swaps[key]; kept.push(m ? { ...p, shapes: p.shapes.map((sh) => swap(sh, m)) } : p);
+    const m = swapFor(key); kept.push(Object.keys(m).length ? { ...p, shapes: p.shapes.map((sh) => swap(sh, m)) } : p);
   }
-  const own = [...first, ...kept];
-  const parts = [...own, ...extra.map((d, i) => ({ id: `detail3d:${i}`, bone: d.bone, shapes: d.shapes }))];
+  const own = [...first, ...(body.smoothRings ? kept.map((p) => ({ ...p, shapes: smoothRings(p.shapes) })) : kept)];
+  const forParts = worn.flatMap((key) => (d.parts || {})[key] || []);
+  const parts = [...own, ...[...extra, ...forParts].map((x, i) => ({ id: `detail3d:${i}`, bone: x.bone, shapes: x.shapes }))];
   const bones = u.skeleton.bones; const byId = Object.fromEntries(bones.map((b) => [b.id, b]));
   const K = (id) => (body.scale || {})[id] || [1, 1, 1];
   const newJoint = {};
@@ -90,5 +136,5 @@ export function reshape(u, library, body, detail = null) {
     if (!byId[a.bone]) return [n, a];
     const at = mapOf(a.bone)(a.at); return [n, { ...a, at: [at[0], at[1], at[2] + (dz || 0)] }];
   }));
-  return { ...u, skeleton, anchors, parts3d: moved, colours3d: ((detail && detail.colours) || {})[u.id] || null, before: { skeleton: u.skeleton, parts } };
+  return { ...u, skeleton, anchors, parts3d: moved, colours3d: Object.assign({}, ...forUnit(d.colours, u.id)), before: { skeleton: u.skeleton, parts } };
 }

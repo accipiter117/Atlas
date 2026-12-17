@@ -287,12 +287,12 @@ export function smoothOf(u, library, opts = {}) {
   const parts = u.parts3d || resolve(u.model, library).parts;
   // Glowing letters on named parts (materials.glow: { 'slot:part': 'letters' }) are kept apart from the same letters elsewhere.
   const glowOf = (id) => { const k = id.split(':').slice(0, 2).join(':'); const g = (materials?.glow || {})[k]; return !g ? null : typeof g === 'string' ? { letters: g } : g; };
-  const glowColours = {};
+  const glowColours = {}; const glowStrength = {};
   const lens = (sh, depth) => (depth && sh.ell ? { ...sh, ell: [sh.ell[0], sh.ell[1], sh.ell[2], sh.ell[3] * depth, sh.ell[4], sh.ell[5]] } : sh);
   const byBone = new Map();
   for (const p of parts) {
     if (!byBone.has(p.bone)) byBone.set(p.bone, []); const g = glowOf(p.id || '');
-    if (g) Object.assign(glowColours, g.colours || {});
+    if (g) { Object.assign(glowColours, g.colours || {}); if (g.strength !== undefined) for (const ch of g.letters) glowStrength[`${ch}*`] = g.strength; }
     let shapes = p.shapes;
     if (g && g.size && g.size !== 1) {
       // Each lens (the first glowing ellipsoid round each centre) and everything ringed round it shrink about its centre.
@@ -333,7 +333,7 @@ export function smoothOf(u, library, opts = {}) {
   const team = letters.map((l, i) => ('efghi'.includes(l[0]) ? i : -1)).filter((i) => i >= 0);
   // How each colour catches the light: [rough, metal, glow, fabric] from its palette role (materials.json).
   const roleOf = (ch) => Object.keys(ROLE_LETTERS).find((r) => ROLE_LETTERS[r].includes(ch)) || 'other';
-  const surfaces = materials ? letters.map((l) => { const r = materials.roles[roleOf(l[0])] || materials.roles.other; return [r.rough, r.metal, l.endsWith('*') ? materials.glowStrength ?? 1 : 0, r.fabric ?? 0]; }) : null;
+  const surfaces = materials ? letters.map((l) => { const r = (materials.letters || {})[l[0]] || materials.roles[roleOf(l[0])] || materials.roles.other; return [r.rough, r.metal, l.endsWith('*') ? glowStrength[l] ?? materials.glowStrength ?? 1 : 0, r.fabric ?? 0]; }) : null;
   // Corners: split wherever the colour changes or the surface folds sharply, so each flat-coloured
   // patch gets its own corners and folds stay crisp; elsewhere the shading is smooth.
   const cosCrease = Math.cos((crease * Math.PI) / 180);

@@ -68,6 +68,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // The list: rewritten whole for the roster, or updated for the units named.
   let old = { units: [] }; try { old = JSON.parse(await readFile(join(repo, out, 'index.json'), 'utf8')); } catch { /* none yet */ }
   const merged = ids.length ? [...old.units.filter((x) => !list.includes(x.id)), ...index.units] : index.units;
-  const order = await rosterOf(); merged.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  const order = await rosterOf(); const at = (x) => (order.includes(x) ? order.indexOf(x) : order.length); merged.sort((a, b) => at(a.id) - at(b.id) || (a.id < b.id ? -1 : 1));
   await writeFile(join(repo, out, 'index.json'), JSON.stringify({ ...index, units: merged }, null, 1) + '\n');
 }

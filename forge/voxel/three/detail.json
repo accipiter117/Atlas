@@ -1,8 +1,8 @@
 {
   "format": "sprite-forge-3d-detail/1",
-  "about": "Extra detail for the 3D soldiers only, by unit id: pieces too small to read on a sprite but visible up close in a first-person game. Shapes are in the unit's model space (as its parts are) and are added before the 3D body shapes are applied. The 2D sprites are untouched. colours: 3D-only colour changes by unit and letter (a brighter armband, say). recolour: by unit, part (slot:part id) and letter, a part's letter swapped for another (so a rifle can take its own gunmetal colours without changing boots that share its letters). replace: by unit, a part (slot:part id) swapped whole for a 3D version, a list of { bone, shapes }.",
+  "about": "Extra detail for the 3D soldiers only. Shapes are in model space (as a unit's parts are) and are added before the 3D body shapes are applied; the 2D sprites are untouched. Each table is keyed by unit: '*' for every unit, a pattern ending in * (ironlegion-* for the whole Iron Legion), or unit ids (several may be listed, comma separated); later, more exact keys win. units: extra pieces { bone, shapes }. parts: extra pieces for any unit wearing a part (slot:part id). colours: 3D-only colours by letter. recolour: by unit, then part (slot:part id, or slot:* for every part in a slot), a part's letters swapped for others (so every rifle can take gunmetal without changing boots that share its letters). replace: a part (slot:part id) swapped whole for a 3D version, a list of { bone, shapes }, painted first on its bone so its own cuts touch nothing else.",
   "units": {
-    "ironlegion-infantry": [
+    "ironlegion-infantry,ironlegion-medic": [
       {
         "bone": "chest",
         "name": "Ammunition pouches on the right hip, with flaps and snaps",
@@ -255,7 +255,11 @@
             "c": "a"
           }
         ]
-      },
+      }
+    ]
+  },
+  "parts": {
+    "weapon:bullpup-plain": [
       {
         "bone": "arms",
         "name": "Rifle: optic with a red lens, top rail, heavier handguard and a muzzle brake",
@@ -305,7 +309,7 @@
               0.55,
               0.55
             ],
-            "c": "9",
+            "c": "T",
             "glow": true
           },
           {
@@ -349,19 +353,21 @@
     ]
   },
   "colours": {
-    "ironlegion-infantry": {
+    "*": {
+      "P": "#3d4148",
+      "U": "#5a606a",
+      "T": "#ff3b2e"
+    },
+    "ironlegion-*": {
       "e": "#6e0b19",
-      "f": "#b3142a",
-      "9": "#ff3b2e",
-      "o": "#3d4148",
-      "p": "#5a606a"
+      "f": "#b3142a"
     }
   },
   "recolour": {
-    "ironlegion-infantry": {
-      "weapon:bullpup-plain": {
-        "~": "o",
-        "a": "p"
+    "*": {
+      "weapon:*": {
+        "~": "P",
+        "a": "U"
       }
     }
   },
@@ -436,6 +442,273 @@
                 4.22
               ],
               "c": "=",
+              "half": [
+                2.0,
+                0.5,
+                0,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "frustum": [
+                -0.2,
+                0.5,
+                34.6,
+                37.25,
+                6.52,
+                5.87,
+                5.27,
+                4.67,
+                -0.5
+              ],
+              "c": "?",
+              "half": [
+                [
+                  0,
+                  0.5,
+                  35.0,
+                  0,
+                  0,
+                  -1
+                ],
+                [
+                  0,
+                  0.5,
+                  35.24,
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "and": [
+                {
+                  "frustum": [
+                    -0.2,
+                    0.5,
+                    34.6,
+                    37.25,
+                    6.52,
+                    5.87,
+                    5.27,
+                    4.67,
+                    -0.5
+                  ]
+                },
+                {
+                  "ell": [
+                    5.2,
+                    0.5,
+                    34.4,
+                    3.6399999999999997,
+                    7.24,
+                    3.24
+                  ]
+                }
+              ],
+              "c": "?",
+              "half": [
+                0,
+                0.5,
+                35.0,
+                0,
+                0,
+                -1
+              ]
+            },
+            {
+              "and": [
+                {
+                  "frustum": [
+                    -0.2,
+                    0.5,
+                    37.1,
+                    37.9,
+                    6.0,
+                    5.0,
+                    5.12,
+                    4.52
+                  ]
+                },
+                {
+                  "ell": [
+                    5.2,
+                    0.5,
+                    34.4,
+                    3.6399999999999997,
+                    7.24,
+                    3.24
+                  ]
+                }
+              ],
+              "c": "?",
+              "half": [
+                2.0,
+                0.5,
+                0,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "cut": {
+                "ell": [
+                  5.2,
+                  0.5,
+                  34.4,
+                  3.4,
+                  7.0,
+                  3.0
+                ]
+              }
+            },
+            {
+              "cut": {
+                "frustum": [
+                  -0.2,
+                  0.5,
+                  34.6,
+                  37.25,
+                  5.72,
+                  5.07,
+                  4.47,
+                  3.87,
+                  -0.5
+                ]
+              }
+            },
+            {
+              "cut": {
+                "frustum": [
+                  -0.2,
+                  0.5,
+                  37.1,
+                  38.5,
+                  4.47,
+                  3.87,
+                  4.37,
+                  3.77
+                ]
+              }
+            },
+            {
+              "cut": {
+                "ell": [
+                  -0.2,
+                  0.5,
+                  38.4,
+                  4.37,
+                  3.77,
+                  3.32
+                ],
+                "clip": {
+                  "z": [
+                    38,
+                    42
+                  ]
+                }
+              }
+            },
+            {
+              "ell": [
+                1.2,
+                4.5,
+                38.6,
+                0.32,
+                0.25,
+                0.32
+              ],
+              "c": "^"
+            },
+            {
+              "ell": [
+                1.2,
+                -3.5,
+                38.6,
+                0.32,
+                0.25,
+                0.32
+              ],
+              "c": "^"
+            }
+          ]
+        }
+      ]
+    },
+    "ironlegion-medic": {
+      "headgear:legion-helmet": [
+        {
+          "bone": "head",
+          "name": "Stahlhelm painted white (after a WW2 M35 seen side on): a long rounded dome, a short visor over the brow, the edge curving down over the temple to a deep skirt that flares out over the ears and the back of the neck, with a lip round the edge; hollow and open at the face",
+          "shapes": [
+            {
+              "ell": [
+                -0.2,
+                0.5,
+                38.4,
+                4.75,
+                4.15,
+                3.7
+              ],
+              "c": "R",
+              "clip": {
+                "z": [
+                  38,
+                  46
+                ]
+              }
+            },
+            {
+              "frustum": [
+                -0.2,
+                0.5,
+                37.2,
+                38.45,
+                4.85,
+                4.25,
+                4.75,
+                4.15
+              ],
+              "c": "R"
+            },
+            {
+              "frustum": [
+                -0.2,
+                0.5,
+                34.6,
+                37.25,
+                6.1,
+                5.45,
+                4.85,
+                4.25,
+                -0.5
+              ],
+              "c": "R",
+              "half": [
+                0,
+                0.5,
+                35.0,
+                0,
+                0,
+                -1
+              ]
+            },
+            {
+              "frustum": [
+                -0.2,
+                0.5,
+                37.1,
+                37.9,
+                5.7,
+                4.7,
+                4.82,
+                4.22
+              ],
+              "c": "R",
               "half": [
                 2.0,
                 0.5,
