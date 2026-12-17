@@ -271,9 +271,15 @@ export function smoothOf(u, library, opts = {}) {
   const s = base.voxel * base.detail; // metres per model unit
   const parts = u.parts3d || resolve(u.model, library).parts;
   // Glowing letters on named parts (materials.glow: { 'slot:part': 'letters' }) are kept apart from the same letters elsewhere.
-  const glowOf = (id) => { const k = id.split(':').slice(0, 2).join(':'); return (materials?.glow || {})[k] || ''; };
+  const glowOf = (id) => { const k = id.split(':').slice(0, 2).join(':'); const g = (materials?.glow || {})[k]; return !g ? null : typeof g === 'string' ? { letters: g } : g; };
+  const glowColours = {};
+  const lens = (sh, depth) => (depth && sh.ell ? { ...sh, ell: [sh.ell[0], sh.ell[1], sh.ell[2], sh.ell[3] * depth, sh.ell[4], sh.ell[5]] } : sh);
   const byBone = new Map();
-  for (const p of parts) { if (!byBone.has(p.bone)) byBone.set(p.bone, []); const g = glowOf(p.id || ''); byBone.get(p.bone).push(...p.shapes.map((sh) => (g && sh.c && g.includes(sh.c) ? { ...sh, glow: true } : sh))); }
+  for (const p of parts) {
+    if (!byBone.has(p.bone)) byBone.set(p.bone, []); const g = glowOf(p.id || '');
+    if (g) Object.assign(glowColours, g.colours || {});
+    byBone.get(p.bone).push(...p.shapes.map((sh) => (g && sh.c && g.letters.includes(sh.c) ? lens({ ...sh, glow: true }, g.depth) : sh)));
+  }
   const boneIndex = Object.fromEntries(base.skeleton.map((b, i) => [b.name, i]));
   const traced = [];
   const solidsByBone = new Map();
@@ -283,7 +289,9 @@ export function smoothOf(u, library, opts = {}) {
   const meshes = traced.map(([bone, m]) => [bone, thin(m, Math.max(60, Math.round((m.tris.length / total) * triangles)))]);
   // Flat colour table, as the cube export: one colour per letter.
   const letters = [...new Set(meshes.flatMap(([, m]) => m.col))].sort();
-  const palette = letters.map((l) => { const k = base.letters.indexOf(l[0]); return k >= 0 ? base.palette[k] : (u.palette[l[0]] || '#ff00ff').slice(0, 7); });
+  // 3D-only colours: glowing letters' own (materials.json), then the unit's (detail.json colours).
+  const own = u.colours3d || {};
+  const palette = letters.map((l) => { if (glowColours[l]) return glowColours[l]; if (own[l[0]]) return own[l[0]]; const k = base.letters.indexOf(l[0]); return k >= 0 ? base.palette[k] : (u.palette[l[0]] || '#ff00ff').slice(0, 7); });
   const team = letters.map((l, i) => ('efghi'.includes(l[0]) ? i : -1)).filter((i) => i >= 0);
   // How each colour catches the light: [rough, metal, glow, fabric] from its palette role (materials.json).
   const roleOf = (ch) => Object.keys(ROLE_LETTERS).find((r) => ROLE_LETTERS[r].includes(ch)) || 'other';

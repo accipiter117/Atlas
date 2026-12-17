@@ -211,7 +211,7 @@ export function meshOf(u, library, { detail = 1, height = 1.8, anims = null, ext
   for (const q of quads) q[7] = remap.get(q[7]);
   quads.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3] || a[4] - b[4]);
   const AO = [1, 0.82, 0.66];
-  const palette = order.map(([k]) => darken(hexOf(u.palette[k[0]]), AO[Number(k[1])]));
+  const palette = order.map(([k]) => darken(hexOf((u.colours3d || {})[k[0]] || u.palette[k[0]]), AO[Number(k[1])]));
   const letters = order.map(([k]) => k[0]);
   const teamLetters = ({ accent: 'efghi', clothA: '56789', clothB: '#$%&*', coat: 'jklmn', trim: 'oprtv', snow: 'PQRTU' })[teamRole] || '';
   const team = order.map(([k], i) => (teamLetters.includes(k[0]) ? i : -1)).filter((i) => i >= 0);

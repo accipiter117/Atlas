@@ -186,6 +186,7 @@ What you can try:
 - In the 3D viewer, pick the Iron Legion infantryman and press **Next look**: longer legs, a smaller head and narrower shoulders, closer to a real soldier than the sprite-sized build. Switch back to Smooth to compare. Only the rifleman has it for now; nothing in the game or the sprites has changed.
 - **Next look, steps 2 and 3:** he is now traced twice as finely up close (about 10,000 triangles), and lit by surface: armour and helmet with a slight metal sheen, cloth matt with a faint weave and worn patches, and the gas mask's eyepieces glowing. Under Next look, **Close up**, **Middle** and **Far** show the three versions a game swaps between by distance (10,000, 5,000 and 3,100 triangles; the far one is cubes).
 - **Next look, more detail and better joints:** knee pads, ammunition pouches and a canteen on the belt, a belt buckle, a cargo pocket and a radio antenna on the pack (3D only, from forge/voxel/three/detail.json). His waist, neck and shoulders now bend smoothly as well as his hips and knees.
+- **Next look, your tweaks:** the gas mask's eyepieces are glowing red lenses set into the mask, not orange bulges; thicker legs; a bright crimson armband; the rifle has its own gunmetal colours, an optic with a red lens, a top rail, a heavier handguard and a muzzle brake; the head sits lower and the neck is shorter.
 
 ## Sprite Forge 3D: smooth 3D soldiers (Dec 2026)
 

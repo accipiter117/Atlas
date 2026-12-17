@@ -35,7 +35,11 @@ function moveShape(sh, map, k) {
 export function reshape(u, library, body, detail = null) {
   // 3D-only detail for this unit (forge/voxel/three/detail.json) joins its parts first.
   const extra = ((detail && detail.units) || {})[u.id] || [];
-  const parts = [...resolve(u.model, library).parts, ...extra.map((d, i) => ({ id: `detail3d:${i}`, bone: d.bone, shapes: d.shapes }))];
+  // Letters swapped on named parts (detail.json recolour), so a part can take its own 3D colours.
+  const swaps = ((detail && detail.recolour) || {})[u.id] || {};
+  const swap = (sh, m) => ({ ...sh, ...(sh.c && m[sh.c] ? { c: m[sh.c] } : {}), ...(sh.cut ? { cut: swap(sh.cut, m) } : {}) });
+  const own = resolve(u.model, library).parts.map((p) => { const m = swaps[p.id.split(':').slice(0, 2).join(':')]; return m ? { ...p, shapes: p.shapes.map((sh) => swap(sh, m)) } : p; });
+  const parts = [...own, ...extra.map((d, i) => ({ id: `detail3d:${i}`, bone: d.bone, shapes: d.shapes }))];
   const bones = u.skeleton.bones; const byId = Object.fromEntries(bones.map((b) => [b.id, b]));
   const K = (id) => (body.scale || {})[id] || [1, 1, 1];
   const newJoint = {};
@@ -46,7 +50,9 @@ export function reshape(u, library, body, detail = null) {
   };
   function jointOf(id) {
     if (newJoint[id]) return newJoint[id];
-    const b = byId[id]; newJoint[id] = b.parent ? mapOf(b.parent)(b.joint) : b.joint.slice();
+    const b = byId[id]; const o = (body.offset || {})[id] || [0, 0, 0];
+    const j = b.parent ? mapOf(b.parent)(b.joint) : b.joint.slice();
+    newJoint[id] = [j[0] + o[0], j[1] + o[1], j[2] + o[2]];
     return newJoint[id];
   }
   for (const b of bones) jointOf(b.id);
@@ -72,5 +78,5 @@ export function reshape(u, library, body, detail = null) {
     if (!byId[a.bone]) return [n, a];
     const at = mapOf(a.bone)(a.at); return [n, { ...a, at: [at[0], at[1], at[2] + (dz || 0)] }];
   }));
-  return { ...u, skeleton, anchors, parts3d: moved, before: { skeleton: u.skeleton, parts } };
+  return { ...u, skeleton, anchors, parts3d: moved, colours3d: ((detail && detail.colours) || {})[u.id] || null, before: { skeleton: u.skeleton, parts } };
 }
