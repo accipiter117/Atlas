@@ -6,7 +6,7 @@
    "id": "ironlegion-infantry",
    "name": "Iron Legion infantryman",
    "triangles": 6022,
-   "bytes": 186945,
+   "bytes": 186994,
    "height": 1.799,
    "anims": [
     "idle",
@@ -33,7 +33,7 @@
    "id": "ironlegion-heavy",
    "name": "Iron Legion heavy trooper",
    "triangles": 6236,
-   "bytes": 202139,
+   "bytes": 201736,
    "height": 1.783,
    "anims": [
     "idle",
@@ -59,7 +59,7 @@
    "id": "ironlegion-sniper",
    "name": "Iron Legion sniper",
    "triangles": 6016,
-   "bytes": 173402,
+   "bytes": 173375,
    "height": 1.779,
    "anims": [
     "idle",
@@ -86,7 +86,7 @@
    "id": "ironlegion-special-ops",
    "name": "Iron Legion special operations trooper",
    "triangles": 6014,
-   "bytes": 186887,
+   "bytes": 186808,
    "height": 1.824,
    "anims": [
     "idle",
@@ -113,7 +113,7 @@
    "id": "ironlegion-engineer",
    "name": "Iron Legion combat engineer",
    "triangles": 6022,
-   "bytes": 187596,
+   "bytes": 187557,
    "height": 1.789,
    "anims": [
     "idle",
@@ -191,7 +191,7 @@
    "id": "directorate-infantry",
    "name": "People's Directorate infantryman",
    "triangles": 6016,
-   "bytes": 181535,
+   "bytes": 181284,
    "height": 1.806,
    "anims": [
     "idle",
@@ -217,7 +217,7 @@
    "id": "pacific-line",
    "name": "Pacific Imperial Compact line infantryman",
    "triangles": 6006,
-   "bytes": 179908,
+   "bytes": 179893,
    "height": 1.762,
    "anims": [
     "idle",
@@ -243,7 +243,7 @@
    "id": "directorate-mg",
    "name": "People's Directorate machine gunner",
    "triangles": 6018,
-   "bytes": 196947,
+   "bytes": 196892,
    "height": 1.806,
    "anims": [
     "idle",
@@ -295,7 +295,7 @@
    "id": "pacific-sniper",
    "name": "Pacific Imperial Compact sniper",
    "triangles": 6018,
-   "bytes": 203666,
+   "bytes": 203511,
    "height": 1.787,
    "anims": [
     "idle",
@@ -321,7 +321,7 @@
    "id": "commonwealth-recon",
    "name": "Commonwealth Federation recon scout",
    "triangles": 6006,
-   "bytes": 182750,
+   "bytes": 182802,
    "height": 1.894,
    "anims": [
     "idle",
@@ -348,7 +348,7 @@
    "id": "commonwealth-medic",
    "name": "Commonwealth Federation combat medic",
    "triangles": 6088,
-   "bytes": 190632,
+   "bytes": 190461,
    "height": 1.785,
    "anims": [
     "idle",
@@ -375,7 +375,7 @@
    "id": "pacific-medic",
    "name": "Pacific Imperial Compact combat medic",
    "triangles": 6058,
-   "bytes": 192737,
+   "bytes": 192802,
    "height": 1.762,
    "anims": [
     "idle",
@@ -402,7 +402,7 @@
    "id": "directorate-engineer",
    "name": "People's Directorate combat engineer",
    "triangles": 6020,
-   "bytes": 194828,
+   "bytes": 194501,
    "height": 1.812,
    "anims": [
     "idle",
@@ -429,7 +429,7 @@
    "id": "pacific-engineer",
    "name": "Pacific Imperial Compact combat engineer",
    "triangles": 6020,
-   "bytes": 205070,
+   "bytes": 204939,
    "height": 1.785,
    "anims": [
     "idle",
@@ -455,7 +455,7 @@
    "id": "commonwealth-officer",
    "name": "Commonwealth Federation senior officer",
    "triangles": 6000,
-   "bytes": 170695,
+   "bytes": 170484,
    "height": 1.789,
    "anims": [
     "idle",
@@ -481,7 +481,7 @@
    "id": "directorate-officer",
    "name": "People's Directorate officer",
    "triangles": 6012,
-   "bytes": 176409,
+   "bytes": 176290,
    "height": 1.8,
    "anims": [
     "idle",

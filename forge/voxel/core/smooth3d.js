@@ -11,6 +11,7 @@
 
 import { resolve } from './parts.js';
 import { meshOf } from './mesh3d.js';
+import { ROLE_LETTERS } from './unit.js';
 
 // ---- Distances to each shape (negative inside) ----
 const len3 = (x, y, z) => Math.sqrt(x * x + y * y + z * z);
@@ -65,7 +66,7 @@ export function solidsOf(shapes) {
   const out = [];
   for (const sh of shapes) {
     if (sh.cut) { const s = solidOf({ ...sh.cut, clip: sh.cut.clip || sh.clip }); if (s) out.push({ ...s, cut: true }); continue; }
-    const s = solidOf(sh); if (s) out.push({ ...s, c: sh.c });
+    const s = solidOf(sh); if (s) out.push({ ...s, c: sh.glow ? `${sh.c}*` : sh.c });
   }
   return out;
 }
@@ -90,6 +91,7 @@ function colourAt(solids, p, tol) {
     if (ds <= tol) c = s.c;
     if (ds < bestD) { bestD = ds; best = s.c; }
   }
+  if (c === null && best === null) for (const s of solids) { if (s.cut) continue; const ds = s.d(p); if (ds < bestD) { bestD = ds; best = s.c; } }
   return c ?? best;
 }
 
@@ -264,11 +266,14 @@ const QUANT = 4096; // positions are stored in 1/4096 m
  * folds than this keep a hard edge, default 70), bend (joints that bend smoothly: { bone: metres }).
  */
 export function smoothOf(u, library, opts = {}) {
-  const { step = 0.35, triangles = 6000, crease = 70, bend = { thighL: 0.1, thighR: 0.1, shinL: 0.08, shinR: 0.08 } } = opts;
+  const { step = 0.35, triangles = 6000, crease = 70, materials = null, bend = { thighL: 0.1, thighR: 0.1, shinL: 0.08, shinR: 0.08 } } = opts;
   const base = meshOf(u, library, opts);
   const s = base.voxel * base.detail; // metres per model unit
   const parts = u.parts3d || resolve(u.model, library).parts;
-  const byBone = new Map(); for (const p of parts) { if (!byBone.has(p.bone)) byBone.set(p.bone, []); byBone.get(p.bone).push(...p.shapes); }
+  // Glowing letters on named parts (materials.glow: { 'slot:part': 'letters' }) are kept apart from the same letters elsewhere.
+  const glowOf = (id) => { const k = id.split(':').slice(0, 2).join(':'); return (materials?.glow || {})[k] || ''; };
+  const byBone = new Map();
+  for (const p of parts) { if (!byBone.has(p.bone)) byBone.set(p.bone, []); const g = glowOf(p.id || ''); byBone.get(p.bone).push(...p.shapes.map((sh) => (g && sh.c && g.includes(sh.c) ? { ...sh, glow: true } : sh))); }
   const boneIndex = Object.fromEntries(base.skeleton.map((b, i) => [b.name, i]));
   const traced = [];
   const solidsByBone = new Map();
@@ -278,8 +283,11 @@ export function smoothOf(u, library, opts = {}) {
   const meshes = traced.map(([bone, m]) => [bone, thin(m, Math.max(60, Math.round((m.tris.length / total) * triangles)))]);
   // Flat colour table, as the cube export: one colour per letter.
   const letters = [...new Set(meshes.flatMap(([, m]) => m.col))].sort();
-  const palette = letters.map((l) => { const k = base.letters.indexOf(l); return k >= 0 ? base.palette[k] : (u.palette[l] || '#ff00ff').slice(0, 7); });
-  const team = letters.map((l, i) => ('efghi'.includes(l) ? i : -1)).filter((i) => i >= 0);
+  const palette = letters.map((l) => { const k = base.letters.indexOf(l[0]); return k >= 0 ? base.palette[k] : (u.palette[l[0]] || '#ff00ff').slice(0, 7); });
+  const team = letters.map((l, i) => ('efghi'.includes(l[0]) ? i : -1)).filter((i) => i >= 0);
+  // How each colour catches the light: [rough, metal, glow, fabric] from its palette role (materials.json).
+  const roleOf = (ch) => Object.keys(ROLE_LETTERS).find((r) => ROLE_LETTERS[r].includes(ch)) || 'other';
+  const surfaces = materials ? letters.map((l) => { const r = materials.roles[roleOf(l[0])] || materials.roles.other; return [r.rough, r.metal, l.endsWith('*') ? materials.glowStrength ?? 1 : 0, r.fabric ?? 0]; }) : null;
   // Corners: split wherever the colour changes or the surface folds sharply, so each flat-coloured
   // patch gets its own corners and folds stay crisp; elsewhere the shading is smooth.
   const cosCrease = Math.cos((crease * Math.PI) / 180);
@@ -329,7 +337,7 @@ export function smoothOf(u, library, opts = {}) {
   const big = P.length / 3 > 65535;
   return {
     ...rest, format: SMOOTH_FORMAT, look: 'smooth',
-    palette, letters, team: { role: base.team.role, colours: team },
+    palette, letters, team: { role: base.team.role, colours: team }, ...(surfaces ? { surfaces } : {}),
     vertices: P.length / 3, triangles: I.length / 3, quant: QUANT,
     position: b64(new Int16Array(P)), normal: b64(new Int8Array(N)), colour: b64(new Uint8Array(C)), bones: b64(new Uint8Array(B)), weight: b64(new Uint8Array(W)),
     index: b64(big ? new Uint32Array(I) : new Uint16Array(I)), indexBits: big ? 32 : 16,

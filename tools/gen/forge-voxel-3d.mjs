@@ -3,7 +3,8 @@
 // With no ids it exports every soldier on the Frontier Strike roster (fps/rules/factions.json).
 // --smooth makes the smooth look instead (forge/voxel/core/smooth3d.js), into fps/assets/models/smooth/.
 // --preview makes the look being tried next (smooth, with the 3D body shapes of forge/voxel/three/body.json),
-// into fps/assets/models/preview/, for comparing in the viewer before it replaces the smooth look.
+// into fps/assets/models/preview/, for comparing in the viewer before it replaces the smooth look. It
+// comes in three versions by distance: <id>.json up close (finest), <id>.mid.json and <id>.far.json (cubes).
 // Run: node tools/gen/forge-voxel-3d.mjs [id ...] [--smooth] [--out dir]
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -27,14 +28,19 @@ export async function rosterOf(path = 'fps/rules/factions.json') {
 
 export { textOf };
 
+/** The three versions by distance for the next look: finest up close, lighter in the middle, cubes far away. */
+export const LODS = { near: { step: 0.25, triangles: 10000 }, mid: { step: 0.35, triangles: 5000 } };
+
 /** One unit's 3D model, made the same way every time. */
 export async function exportUnit(id, { smooth = false, body = false, smoothOpts = {} } = {}) {
+  if (body && smooth && !Object.keys(smoothOpts).length) smoothOpts = LODS.near;
   const model = await json(`forge/voxel/models/${id}.json`);
   const library = await json(`forge/voxel/parts/${model.template}.json`);
   let u = prepare(model, await json(`forge/voxel/templates/${model.template}.json`), await json(`forge/presets/packs/${model.pack}.json`), library);
   if (body) u = reshape(u, library, await json('forge/voxel/three/body.json'));
   const crouch = await json('forge/voxel/three/crouch.json');
-  return smooth ? smoothOf(u, library, { crouch, ...smoothOpts }) : meshOf(u, library, { crouch });
+  const materials = body ? await json('forge/voxel/three/materials.json') : null;
+  return smooth ? smoothOf(u, library, { crouch, materials, ...smoothOpts }) : meshOf(u, library, { crouch });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -48,6 +54,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const id of list) {
     const m = await exportUnit(id, { smooth, body: preview }); const text = smooth ? `${JSON.stringify(m)}\n` : textOf(m);
     await writeFile(join(repo, out, `${id}.json`), text);
+    if (preview) {
+      const mid = await exportUnit(id, { smooth: true, body: true, smoothOpts: LODS.mid }); const far = await exportUnit(id, { body: true });
+      await writeFile(join(repo, out, `${id}.mid.json`), `${JSON.stringify(mid)}\n`); await writeFile(join(repo, out, `${id}.far.json`), textOf(far));
+      console.log(`  middle distance ${mid.triangles} triangles, far ${far.triangles} (cubes)`);
+    }
     const h = boundsOf(m, 'idle', 0).max[1];
     index.units.push({ id, name: m.name, triangles: m.triangles, bytes: Buffer.byteLength(text), height: Math.round(h * 1000) / 1000, anims: Object.keys(m.anims) });
     console.log(`${id}: ${m.triangles} triangles, ${(Buffer.byteLength(text) / 1024).toFixed(1)} KB, ${Object.keys(m.anims).length} animations, ${h.toFixed(2)} m`);

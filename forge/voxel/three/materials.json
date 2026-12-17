@@ -1,0 +1,20 @@
+{
+  "format": "sprite-forge-3d-materials/1",
+  "about": "How each kind of surface catches the light in the 3D soldiers, by palette role: rough (0 polished to 1 matt), metal (0 to 1; kept at 0.35 or under), fabric (0 to 1, a faint woven texture with wear), glow (lights itself, for lenses and visors). glow lists parts whose letters glow: slot:part id, then the letters.",
+  "roles": {
+    "skin": { "rough": 0.7, "metal": 0, "fabric": 0 },
+    "clothA": { "rough": 0.92, "metal": 0, "fabric": 1 },
+    "clothB": { "rough": 0.92, "metal": 0, "fabric": 1 },
+    "metal": { "rough": 0.42, "metal": 0.35, "fabric": 0.15 },
+    "leather": { "rough": 0.68, "metal": 0, "fabric": 0.35 },
+    "accent": { "rough": 0.88, "metal": 0, "fabric": 0.8 },
+    "coat": { "rough": 0.85, "metal": 0, "fabric": 0.6 },
+    "trim": { "rough": 0.6, "metal": 0.1, "fabric": 0.3 },
+    "snow": { "rough": 0.9, "metal": 0, "fabric": 0 },
+    "other": { "rough": 0.7, "metal": 0, "fabric": 0.2 }
+  },
+  "glowStrength": 1.4,
+  "glow": {
+    "head:gasmask-legion": "234"
+  }
+}

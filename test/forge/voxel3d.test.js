@@ -184,7 +184,7 @@ test('smooth look: three.js r128 builds one skinned mesh with true normals, lit 
   const scene = new THREE.Scene(); scene.add(s.object); s.dispose(); assert.equal(scene.children.length, 0);
 });
 
-test('3D body shapes (preview): the rifleman stands 1.8 m with longer legs and a smaller head, crouches to 1.2 m, and never sinks', async () => {
+test('next look (preview): the rifleman with real body shapes, finer up close, surfaces and glow, and lighter versions by distance', async () => {
   const before = JSON.parse(SMOOTH['ironlegion-infantry']);
   const now = await exportUnit('ironlegion-infantry', { smooth: true, body: true });
   assert.equal(`${JSON.stringify(now)}\n`, await text('fps/assets/models/preview/ironlegion-infantry.json'), 'run node tools/gen/forge-voxel-3d.mjs ironlegion-infantry --preview');
@@ -196,4 +196,22 @@ test('3D body shapes (preview): the rifleman stands 1.8 m with longer legs and a
   assert.ok(Math.abs(boundsOf(now, 'idle', 0, ['head']).max[1] - 1.8) <= 0.09);
   assert.ok(Math.abs(boundsOf(now, 'crouch', 0, ['head']).max[1] - 1.2) <= 0.08);
   for (const [a, an] of Object.entries(now.anims)) for (let f = 0; f < an.frames; f += 3) assert.ok(boundsOf(now, a, f, BODY).min[1] > -0.05, `${a} ${f}`);
+  // Finer up close, with surfaces (rough, metal, glow, fabric) for each colour; the gas mask's eyepieces glow.
+  assert.ok(now.triangles > 8000 && now.triangles <= 10500, `${now.triangles} triangles up close`);
+  assert.equal(now.surfaces.length, now.palette.length);
+  assert.ok(now.surfaces.every((x) => x.length === 4 && x.every(Number.isFinite) && x[1] <= 0.35), 'metal kept at 0.35 or under');
+  assert.ok(now.letters.some((l, i) => l.endsWith('*') && now.surfaces[i][2] > 0), 'eyepieces glow');
+  // Lighter versions for further away.
+  const mid = JSON.parse(await text('fps/assets/models/preview/ironlegion-infantry.mid.json'));
+  const far = JSON.parse(await text('fps/assets/models/preview/ironlegion-infantry.far.json'));
+  assert.ok(mid.triangles < now.triangles * 0.6 && far.triangles < mid.triangles, `${mid.triangles} and ${far.triangles}`);
+  assert.equal(far.format, 'sprite-forge-voxel-mesh/1');
+  for (const m of [mid, far]) assert.ok(Math.abs(boundsOf(m, 'idle', 0, ['head']).max[1] - 1.8) <= 0.09);
+  // It loads as one physically lit material in three.js r128.
+  const ctx = { console, atob }; ctx.globalThis = ctx; ctx.self = ctx; vm.createContext(ctx);
+  vm.runInContext(await text('fps/vendor/three.min.js'), ctx);
+  const s = build(ctx.THREE, now, { teamColour: '#d0452f' });
+  assert.ok(s.mesh.material.isMeshStandardMaterial && s.mesh.material.skinning && typeof s.mesh.material.onBeforeCompile === 'function');
+  assert.equal(s.mesh.geometry.attributes.surface.count, s.mesh.geometry.attributes.position.count);
+  s.dispose();
 });

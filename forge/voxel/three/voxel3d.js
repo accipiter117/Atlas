@@ -58,6 +58,36 @@ export function smoothGeometryOf(model) {
 }
 
 /**
+ * One material for every surface of a soldier: MeshStandardMaterial with vertex colours, whose
+ * roughness, metalness, glow and fabric come from a per-corner attribute `surface` (x rough, y metal,
+ * z glow, w fabric). Fabric is a faint woven grain with soft wear patches, worked out from the
+ * corner's rest position, so it sticks to the body as he moves.
+ */
+export function surfaceMaterial(THREE) {
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0 });
+  m.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec4 surface;\nvarying vec4 vSurface;\nvarying vec3 vRest;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSurface = surface;\nvRest = position;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+varying vec4 vSurface;
+varying vec3 vRest;
+float h3(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float n3(vec3 x) { vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
+             mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z); }`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+{ float weave = n3(vRest * 260.0) * 0.6 + n3(vRest * 90.0) * 0.4; float wear = smoothstep(0.55, 0.85, n3(vRest * 9.0));
+  diffuseColor.rgb *= 1.0 + vSurface.w * ((weave - 0.5) * 0.16 + wear * 0.10); }`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vSurface.x;')
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vSurface.y;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vSurface.z;');
+  };
+  return m;
+}
+
+/**
  * Build one soldier. opts: { teamColour (hex, default none: the model's own colours),
  * material (a material to use instead of the default MeshLambertMaterial with vertex colours),
  * castShadow (default true), receiveShadow (default true), aimBone (default 'chest'),
@@ -99,8 +129,15 @@ export function build(THREE, model, opts = {}) {
   const byName = Object.fromEntries(model.skeleton.map((b, i) => [b.name, i]));
   const rest = model.skeleton.map((b) => { const pp = b.parent ? model.skeleton[byName[b.parent]].pivot : [0, 0, 0]; return [b.pivot[0] - pp[0], b.pivot[1] - pp[1], b.pivot[2] - pp[2]]; });
   model.skeleton.forEach((b, i) => { bones[i].position.set(...rest[i]); if (b.parent) bones[byName[b.parent]].add(bones[i]); });
-  // The smooth look is lit per pixel (Phong, nearly matt), so its curves shade smoothly; cubes stay Lambert.
-  const material = opts.material || (smooth ? new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 12, specular: 0x161616 }) : new THREE.MeshLambertMaterial({ vertexColors: true }));
+  // The smooth look is lit per pixel, so its curves shade smoothly; cubes stay Lambert. A model with
+  // surfaces (materials.json) gets one physically lit material whose roughness, metal, glow and
+  // fabric come per corner from its colour, so it is still one draw call.
+  if (model.surfaces) {
+    const sf = new Float32Array(g.colour.length * 4);
+    for (let i = 0; i < g.colour.length; i++) sf.set(model.surfaces[g.colour[i]], i * 4);
+    geometry.setAttribute('surface', new THREE.BufferAttribute(sf, 4));
+  }
+  const material = opts.material || (model.surfaces ? surfaceMaterial(THREE) : smooth ? new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 12, specular: 0x161616 }) : new THREE.MeshLambertMaterial({ vertexColors: true }));
   // three.js before r129 only skins a mesh whose material asks for it.
   if (Number.parseInt(THREE.REVISION, 10) < 129) material.skinning = true;
   const mesh = new THREE.SkinnedMesh(geometry, material);

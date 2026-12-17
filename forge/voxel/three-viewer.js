@@ -8,6 +8,7 @@ const ROOT = '../../fps/assets/models/';
 const LOOKS = { cubes: '', smooth: 'smooth/', preview: 'preview/' };
 let look = LOOKS[new URLSearchParams(location.search).get('look')] ?? 'smooth/';
 let previews = new Set();
+let lod = '';
 const BASE = () => `${ROOT}${look}`;
 const $ = (id) => document.getElementById(id);
 const canvas = $('view');
@@ -48,12 +49,15 @@ function showLooks(id) {
   const btn = $('look').querySelector('[data-look="preview/"]'); btn.hidden = !previews.has(id);
   if (btn.hidden && look === 'preview/') look = 'smooth/';
   for (const x of $('look').children) x.classList.toggle('on', x.dataset.look === look);
+  // The next look comes in three versions by distance.
+  $('lod').hidden = look !== 'preview/'; if (look !== 'preview/') lod = '';
+  for (const x of $('lod').children) x.classList.toggle('on', x.dataset.lod === lod);
 }
 async function loadUnit(id) {
   showLooks(id);
   // Picking quickly: only the last soldier asked for is shown, and the old one always goes first.
   const ticket = ++loading;
-  const r = await fetch(`${BASE()}${id}.json`); const text = await r.text();
+  const r = await fetch(`${BASE()}${id}${lod}.json`); const text = await r.text();
   if (ticket !== loading) return;
   fileBytes = text.length; model = JSON.parse(text);
   if (soldier) { soldier.dispose(); soldier = null; }
@@ -131,6 +135,7 @@ const want = new URLSearchParams(location.search).get('unit');
 $('unit').value = index.units.some((u) => u.id === want) ? want : index.units[0].id;
 $('team').children[0].classList.add('on');
 for (const x of $('look').children) x.classList.toggle('on', x.dataset.look === look);
+$('lod').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; lod = b.dataset.lod; loadUnit($('unit').value); });
 $('look').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; look = b.dataset.look; for (const x of $('look').children) x.classList.toggle('on', x === b); loadUnit($('unit').value); }); $('range').children[0].classList.add('on');
 await loadUnit($('unit').value);
 const anim = new URLSearchParams(location.search).get('anim'); if (anim && soldier.anims[anim]) $('anim').value = anim;
