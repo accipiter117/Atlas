@@ -201,6 +201,9 @@ test('next look (preview): the rifleman with real body shapes, finer up close, s
   assert.equal(now.surfaces.length, now.palette.length);
   assert.ok(now.surfaces.every((x) => x.length === 4 && x.every(Number.isFinite) && x[1] <= 0.35), 'metal kept at 0.35 or under');
   assert.ok(now.letters.some((l, i) => l.endsWith('*') && now.surfaces[i][2] > 0), 'eyepieces glow');
+  // Smooth bends at the waist, neck and shoulders as well as the legs: some corners of each follow their parent.
+  const bw = new Uint8Array(Buffer.from(now.bones, 'base64')); const ww = new Uint8Array(Buffer.from(now.weight, 'base64'));
+  for (const bone of ['chest', 'head', 'armL', 'armR', 'thighL', 'shinL']) { const bi = now.skeleton.findIndex((b) => b.name === bone); let n = 0; for (let i = 0; i < ww.length; i++) if (bw[i * 2] === bi && ww[i] > 0) n++; assert.ok(n > 0, `${bone} bends`); }
   // Lighter versions for further away.
   const mid = JSON.parse(await text('fps/assets/models/preview/ironlegion-infantry.mid.json'));
   const far = JSON.parse(await text('fps/assets/models/preview/ironlegion-infantry.far.json'));

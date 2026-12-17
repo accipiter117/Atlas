@@ -1,15 +1,61 @@
 {
   "format": "sprite-forge-3d-body/1",
-  "about": "3D-only body shapes: each bone's parts are scaled about the bone's own joint (x forward, y across, z up), children move with them, and the whole body is then stood back on the ground. The Forge soldiers are built to read as small sprites (big head, broad chest, short legs); these turn them towards real proportions for a first-person game. The 2D sprites are untouched.",
+  "about": "3D-only body shapes: each bone's parts are scaled about the bone's own joint (x forward, y across, z up), children move with them, and the whole body is then stood back on the ground. The Forge soldiers are built to read as small sprites (big head, broad chest, short legs); these turn them towards real proportions for a first-person game. The 2D sprites are untouched. bend: how far (metres) from each joint the skin blends towards the parent bone, so the waist, neck, shoulders, hips and knees bend smoothly.",
   "scale": {
-    "thighL": [1, 1, 1.3],
-    "thighR": [1, 1, 1.3],
-    "shinL": [1, 1, 1.3],
-    "shinR": [1, 1, 1.3],
-    "head": [0.82, 0.82, 0.82],
-    "chest": [1, 0.9, 1],
-    "arms": [1, 0.9, 1],
-    "armL": [1, 0.9, 1],
-    "armR": [1, 0.9, 1]
+    "thighL": [
+      1,
+      1,
+      1.3
+    ],
+    "thighR": [
+      1,
+      1,
+      1.3
+    ],
+    "shinL": [
+      1,
+      1,
+      1.3
+    ],
+    "shinR": [
+      1,
+      1,
+      1.3
+    ],
+    "head": [
+      0.82,
+      0.82,
+      0.82
+    ],
+    "chest": [
+      1,
+      0.9,
+      1
+    ],
+    "arms": [
+      1,
+      0.9,
+      1
+    ],
+    "armL": [
+      1,
+      0.9,
+      1
+    ],
+    "armR": [
+      1,
+      0.9,
+      1
+    ]
+  },
+  "bend": {
+    "chest": 0.12,
+    "head": 0.07,
+    "armL": 0.07,
+    "armR": 0.07,
+    "thighL": 0.1,
+    "thighR": 0.1,
+    "shinL": 0.08,
+    "shinR": 0.08
   }
 }

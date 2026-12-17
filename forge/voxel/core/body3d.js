@@ -32,8 +32,10 @@ function moveShape(sh, map, k) {
 }
 
 /** The unit with its body reshaped for 3D. body: { scale: { bone: [kx, ky, kz] } }. */
-export function reshape(u, library, body) {
-  const { parts } = resolve(u.model, library);
+export function reshape(u, library, body, detail = null) {
+  // 3D-only detail for this unit (forge/voxel/three/detail.json) joins its parts first.
+  const extra = ((detail && detail.units) || {})[u.id] || [];
+  const parts = [...resolve(u.model, library).parts, ...extra.map((d, i) => ({ id: `detail3d:${i}`, bone: d.bone, shapes: d.shapes }))];
   const bones = u.skeleton.bones; const byId = Object.fromEntries(bones.map((b) => [b.id, b]));
   const K = (id) => (body.scale || {})[id] || [1, 1, 1];
   const newJoint = {};

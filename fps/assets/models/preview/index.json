@@ -5,8 +5,8 @@
   {
    "id": "ironlegion-infantry",
    "name": "Iron Legion infantryman",
-   "triangles": 9994,
-   "bytes": 265173,
+   "triangles": 9992,
+   "bytes": 267601,
    "height": 1.784,
    "anims": [
     "idle",

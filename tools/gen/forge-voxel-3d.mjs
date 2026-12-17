@@ -37,10 +37,11 @@ export async function exportUnit(id, { smooth = false, body = false, smoothOpts 
   const model = await json(`forge/voxel/models/${id}.json`);
   const library = await json(`forge/voxel/parts/${model.template}.json`);
   let u = prepare(model, await json(`forge/voxel/templates/${model.template}.json`), await json(`forge/presets/packs/${model.pack}.json`), library);
-  if (body) u = reshape(u, library, await json('forge/voxel/three/body.json'));
+  const bodySpec = body ? await json('forge/voxel/three/body.json') : null;
+  if (body) u = reshape(u, library, bodySpec, await json('forge/voxel/three/detail.json'));
   const crouch = await json('forge/voxel/three/crouch.json');
   const materials = body ? await json('forge/voxel/three/materials.json') : null;
-  return smooth ? smoothOf(u, library, { crouch, materials, ...smoothOpts }) : meshOf(u, library, { crouch });
+  return smooth ? smoothOf(u, library, { crouch, materials, ...(bodySpec?.bend ? { bend: bodySpec.bend } : {}), ...smoothOpts }) : meshOf(u, library, { crouch });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
