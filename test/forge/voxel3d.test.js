@@ -197,7 +197,7 @@ test('next look (preview): the rifleman with real body shapes, finer up close, s
   assert.ok(Math.abs(boundsOf(now, 'crouch', 0, ['head']).max[1] - 1.2) <= 0.08);
   for (const [a, an] of Object.entries(now.anims)) for (let f = 0; f < an.frames; f += 3) assert.ok(boundsOf(now, a, f, BODY).min[1] > -0.05, `${a} ${f}`);
   // Finer up close, with surfaces (rough, metal, glow, fabric) for each colour; the gas mask's eyepieces glow.
-  assert.ok(now.triangles > 8000 && now.triangles <= 10500, `${now.triangles} triangles up close`);
+  assert.ok(now.triangles > 8000 && now.triangles <= 11500, `${now.triangles} triangles up close`);
   assert.equal(now.surfaces.length, now.palette.length);
   assert.ok(now.surfaces.every((x) => x.length === 4 && x.every(Number.isFinite) && x[1] <= 0.35), 'metal kept at 0.35 or under');
   assert.ok(now.letters.some((l, i) => l.endsWith('*') && now.surfaces[i][2] > 0), 'eyepieces glow');

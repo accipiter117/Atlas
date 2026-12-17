@@ -268,10 +268,10 @@ const QUANT = 4096; // positions are stored in 1/4096 m
 /**
  * The smooth 3D export of a prepared unit. opts: everything meshOf takes, plus step (grid spacing
  * in model units, default 0.35), triangles (the budget, default 6000), crease (degrees: sharper
- * folds than this keep a hard edge, default 70), bend (joints that bend smoothly: { bone: metres }).
+ * folds than this keep a hard edge, default 70), bend (joints that bend smoothly: { bone: metres }), perBone ({ bone: { step, share } }: a finer grid and a bigger share of the budget for a bone, such as the head).
  */
 export function smoothOf(u, library, opts = {}) {
-  const { step = 0.35, triangles = 6000, crease = 70, materials = null, bend = { thighL: 0.1, thighR: 0.1, shinL: 0.08, shinR: 0.08 } } = opts;
+  const { step = 0.35, triangles = 6000, crease = 70, materials = null, perBone = {}, bend = { thighL: 0.1, thighR: 0.1, shinL: 0.08, shinR: 0.08 } } = opts;
   const base = meshOf(u, library, opts);
   const s = base.voxel * base.detail; // metres per model unit
   const parts = u.parts3d || resolve(u.model, library).parts;
@@ -309,10 +309,12 @@ export function smoothOf(u, library, opts = {}) {
   const boneIndex = Object.fromEntries(base.skeleton.map((b, i) => [b.name, i]));
   const traced = [];
   const solidsByBone = new Map();
-  for (const [bone, shapes] of byBone) { if (boneIndex[bone] === undefined) continue; const sol = solidsOf(shapes); solidsByBone.set(bone, sol); const m = traceBone(sol, step); if (m.tris.length) traced.push([bone, m]); }
-  const total = traced.reduce((t, [, m]) => t + m.tris.length, 0);
+  for (const [bone, shapes] of byBone) { if (boneIndex[bone] === undefined) continue; const sol = solidsOf(shapes); solidsByBone.set(bone, sol); const bs = (perBone[bone] || {}).step || step; const m = traceBone(sol, bs); if (m.tris.length) traced.push([bone, m, bs]); }
+  // Each bone's share of the budget: its surface (traced triangles, scaled back to the main grid), times its share (perBone).
+  const weightOf = ([bone, m, bs]) => m.tris.length * (bs / step) ** 2 * ((perBone[bone] || {}).share || 1);
+  const total = traced.reduce((t, x) => t + weightOf(x), 0);
   // Every bone keeps its share of the budget (small bones at least a few dozen triangles).
-  const meshes = traced.map(([bone, m]) => [bone, thin(m, Math.max(60, Math.round((m.tris.length / total) * triangles)))]);
+  const meshes = traced.map((x) => [x[0], thin(x[1], Math.max(60, Math.round((weightOf(x) / total) * triangles))), x[2]]);
   // Flat colour table, as the cube export: one colour per letter.
   const letters = [...new Set(meshes.flatMap(([, m]) => m.col))].sort();
   // 3D-only colours: glowing letters' own (materials.json), then the unit's (detail.json colours).
@@ -328,11 +330,11 @@ export function smoothOf(u, library, opts = {}) {
   const P = []; const N = []; const C = []; const B = []; const W = []; const I = [];
   const pivot = Object.fromEntries(base.skeleton.map((b) => [b.name, b.pivot]));
   const parentOf = Object.fromEntries(base.skeleton.map((b) => [b.name, b.parent]));
-  for (const [bone, m] of meshes) {
+  for (const [bone, m, bstep] of meshes) {
     const fn = m.tris.map((t) => { const n = normalOf(m.pos[t[0]], m.pos[t[1]], m.pos[t[2]]); const l = len3(...n) || 1; return n.map((x) => x / l); });
     const vfaces = m.pos.map(() => []); m.tris.forEach((t, f) => t.forEach((v) => vfaces[v].push(f)));
     const corner = new Map(); // `${v}|${colour}|${group}` -> index
-    const sol = solidsByBone.get(bone); const e = step * 0.5; const cap = 3 * step;
+    const sol = solidsByBone.get(bone); const e = bstep * 0.5; const cap = 3 * bstep;
     // Shading follows the true shape (the slope of its distance field), not the thinned triangles.
     const trueNormal = (p) => {
       const g = [0, 1, 2].map((a) => { const hi = p.slice(); const lo = p.slice(); hi[a] += e; lo[a] -= e; return fieldAt(sol, hi, cap) - fieldAt(sol, lo, cap); });
