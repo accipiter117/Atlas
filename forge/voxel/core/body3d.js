@@ -16,6 +16,8 @@ function moveShape(sh, map, k) {
   if (sh.rbox) { out.rbox = mapBox(sh.rbox); out.r = (sh.r ?? 0.5) * Math.min(...k); }
   if (sh.ell) { const c = map(sh.ell.slice(0, 3)); out.ell = [...c, sh.ell[3] * k[0], sh.ell[4] * k[1], sh.ell[5] * k[2]]; }
   if (sh.rod) { out.rod = [...map(sh.rod.slice(0, 3)), ...map(sh.rod.slice(3, 6))]; out.r = (sh.r ?? 0.6) * (k[0] + k[1] + k[2]) / 3; }
+  if (sh.frustum) { const f = sh.frustum; const a = map([f[0], f[1], f[2]]); const b = map([f[0], f[1], f[3]]); out.frustum = [a[0], a[1], a[2], b[2], f[4] * k[0], f[5] * k[1], f[6] * k[0], f[7] * k[1]]; }
+  if (sh.half) { const h = sh.half; const q = map(h.slice(0, 3)); out.half = [...q, h[3] / k[0], h[4] / k[1], h[5] / k[2]]; }
   if (sh.cut) out.cut = moveShape(sh.cut, map, k);
   if (sh.clip) {
     // Clip ranges are whole cells, lo to hi inclusive (hi + 1 as a coordinate).
@@ -38,7 +40,13 @@ export function reshape(u, library, body, detail = null) {
   // Letters swapped on named parts (detail.json recolour), so a part can take its own 3D colours.
   const swaps = ((detail && detail.recolour) || {})[u.id] || {};
   const swap = (sh, m) => ({ ...sh, ...(sh.c && m[sh.c] ? { c: m[sh.c] } : {}), ...(sh.cut ? { cut: swap(sh.cut, m) } : {}) });
-  const own = resolve(u.model, library).parts.map((p) => { const m = swaps[p.id.split(':').slice(0, 2).join(':')]; return m ? { ...p, shapes: p.shapes.map((sh) => swap(sh, m)) } : p; });
+  // Whole parts can be swapped for 3D versions (detail.json replace: by unit, slot:part id, a list of { bone, shapes }).
+  const repl = ((detail && detail.replace) || {})[u.id] || {};
+  const own = resolve(u.model, library).parts.flatMap((p) => {
+    const key = p.id.split(':').slice(0, 2).join(':');
+    if (repl[key]) return p.id.endsWith(':0') ? repl[key].map((r, i) => ({ id: `${key}:3d${i}`, bone: r.bone, shapes: r.shapes })) : [];
+    const m = swaps[key]; return [m ? { ...p, shapes: p.shapes.map((sh) => swap(sh, m)) } : p];
+  });
   const parts = [...own, ...extra.map((d, i) => ({ id: `detail3d:${i}`, bone: d.bone, shapes: d.shapes }))];
   const bones = u.skeleton.bones; const byId = Object.fromEntries(bones.map((b) => [b.id, b]));
   const K = (id) => (body.scale || {})[id] || [1, 1, 1];

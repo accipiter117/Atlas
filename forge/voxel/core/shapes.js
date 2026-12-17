@@ -6,17 +6,33 @@
 //   { ell: [cx, cy, cz, rx, ry, rz], c }       an ellipsoid (rounded body, head, helmet)
 //   { rod: [x0, y0, z0, x1, y1, z1], r, c }    a rounded rod between two points (limbs, rifle)
 //   { rbox: [x0, y0, z0, x1, y1, z1], r, c }   a box with rounded edges, to the fraction (a pack, a cartridge box)
+//   { frustum: [cx, cy, z0, z1, rx0, ry0, rx1, ry1], c } an upright oval cone cut flat at z0 (radii rx0, ry0) and z1 (a helmet's flared skirt)
 //   { cut: <any shape above> }                  removes voxels (the hollow under a helmet brim)
 //   { at: [x, y, z], c }                        one voxel
-// Any shape may add `clip: { x: [lo, hi], y: [lo, hi], z: [lo, hi] }` to keep only voxels inside
+// Any shape may add `half: [px, py, pz, nx, ny, nz]` to keep only the side of a plane away from its normal,
+// and `clip: { x: [lo, hi], y: [lo, hi], z: [lo, hi] }` to keep only voxels inside
 // those ranges (a belt as a band of the body, a helmet rim as a ring).
 // Model space: x forward, y to the unit's left, z up, the ground at z = 0, feet round x = y = 0.
 // Voxel (x, y, z) fills the unit cube from (x, y, z) to (x + 1, y + 1, z + 1).
 
 const key = (x, y, z) => `${x},${y},${z}`;
 
+/** About how far p is from an upright oval cone [cx, cy, z0, z1, rx0, ry0, rx1, ry1] (negative inside). */
+export function frustumDist(p, [cx, cy, z0, z1, rx0, ry0, rx1, ry1]) {
+  const lo = Math.min(z0, z1); const hi = Math.max(z0, z1);
+  const t = Math.max(0, Math.min(1, (p[2] - z0) / ((z1 - z0) || 1)));
+  const rx = rx0 + (rx1 - rx0) * t; const ry = ry0 + (ry1 - ry0) * t;
+  const rho = Math.hypot((p[0] - cx) / rx, (p[1] - cy) / ry);
+  return Math.max((rho - 1) * Math.min(rx, ry), lo - p[2], p[2] - hi);
+}
+
 function cells(shape) {
-  const all = rawCells(shape);
+  let all = rawCells(shape);
+  if (shape.half) {
+    // Only the side of a plane (point, then the normal pointing away from what is kept), at cell centres.
+    const [px, py, pz, nx, ny, nz] = shape.half;
+    all = all.filter(([x, y, z]) => (x + 0.5 - px) * nx + (y + 0.5 - py) * ny + (z + 0.5 - pz) * nz <= 0);
+  }
   const k = shape.clip;
   if (!k) return all;
   const ok = (v, r) => !r || (v >= r[0] && v <= r[1]);
@@ -50,6 +66,13 @@ function rawCells(shape) {
       const p = [x + 0.5, y + 0.5, z + 0.5]; let d2 = 0;
       for (let i = 0; i < 3; i++) { const e = p[i] < ilo[i] ? ilo[i] - p[i] : p[i] > ihi[i] ? p[i] - ihi[i] : 0; d2 += e * e; }
       if (p.every((v, i) => v >= lo[i] && v <= hi[i]) && d2 <= r * r + 1e-9) out.push([x, y, z]);
+    }
+    return out;
+  }
+  if (shape.frustum) {
+    const f = shape.frustum; const R = Math.max(f[4], f[5], f[6], f[7]);
+    for (let x = Math.floor(f[0] - R); x <= Math.ceil(f[0] + R); x++) for (let y = Math.floor(f[1] - R); y <= Math.ceil(f[1] + R); y++) for (let z = Math.floor(Math.min(f[2], f[3])); z <= Math.ceil(Math.max(f[2], f[3])); z++) {
+      if (frustumDist([x + 0.5, y + 0.5, z + 0.5], f) <= 0) out.push([x, y, z]);
     }
     return out;
   }

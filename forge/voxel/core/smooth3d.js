@@ -11,6 +11,7 @@
 
 import { resolve } from './parts.js';
 import { meshOf } from './mesh3d.js';
+import { frustumDist } from './shapes.js';
 import { ROLE_LETTERS } from './unit.js';
 
 // ---- Distances to each shape (negative inside) ----
@@ -40,6 +41,9 @@ export function solidOf(shape) {
     const [lo, hi] = lohi(shape.rbox); const r = Math.max(0, Math.min(shape.r ?? 0.5, ...[0, 1, 2].map((i) => (hi[i] - lo[i]) / 2)));
     const ilo = lo.map((v) => v + r); const ihi = hi.map((v) => v - r);
     s = { d: (p) => sdBox(p, ilo, ihi) - r, lo, hi };
+  } else if (shape.frustum) {
+    const f = shape.frustum; const R = Math.max(f[4], f[5], f[6], f[7]);
+    s = { d: (p) => frustumDist(p, f), lo: [f[0] - R, f[1] - R, Math.min(f[2], f[3])], hi: [f[0] + R, f[1] + R, Math.max(f[2], f[3])] };
   } else if (shape.rod) {
     const [x0, y0, z0, x1, y1, z1] = shape.rod; const r = shape.r ?? 0.6;
     const vx = x1 - x0; const vy = y1 - y0; const vz = z1 - z0; const l2 = vx * vx + vy * vy + vz * vz || 1;

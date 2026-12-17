@@ -1,6 +1,6 @@
 {
   "format": "sprite-forge-3d-detail/1",
-  "about": "Extra detail for the 3D soldiers only, by unit id: pieces too small to read on a sprite but visible up close in a first-person game. Shapes are in the unit's model space (as its parts are) and are added before the 3D body shapes are applied. The 2D sprites are untouched. colours: 3D-only colour changes by unit and letter (a brighter armband, say). recolour: by unit, part (slot:part id) and letter, a part's letter swapped for another (so a rifle can take its own gunmetal colours without changing boots that share its letters).",
+  "about": "Extra detail for the 3D soldiers only, by unit id: pieces too small to read on a sprite but visible up close in a first-person game. Shapes are in the unit's model space (as its parts are) and are added before the 3D body shapes are applied. The 2D sprites are untouched. colours: 3D-only colour changes by unit and letter (a brighter armband, say). recolour: by unit, part (slot:part id) and letter, a part's letter swapped for another (so a rifle can take its own gunmetal colours without changing boots that share its letters). replace: by unit, a part (slot:part id) swapped whole for a 3D version, a list of { bone, shapes }.",
   "units": {
     "ironlegion-infantry": [
       {
@@ -363,6 +363,161 @@
         "~": "o",
         "a": "p"
       }
+    }
+  },
+  "replace": {
+    "ironlegion-infantry": {
+      "headgear:legion-helmet": [
+        {
+          "bone": "head",
+          "name": "Stahlhelm in black steel: a round dome, a short upright band, then the skirt flaring out, low at the back and over the ears, short over the brow, open at the face",
+          "shapes": [
+            {
+              "ell": [
+                0.1,
+                0.5,
+                38.6,
+                4.3,
+                4.05,
+                3.25
+              ],
+              "c": "=",
+              "clip": {
+                "z": [
+                  38,
+                  46
+                ]
+              }
+            },
+            {
+              "frustum": [
+                0.0,
+                0.5,
+                37.5,
+                39.0,
+                4.5,
+                4.25,
+                4.28,
+                4.03
+              ],
+              "c": "=",
+              "half": [
+                -5.5,
+                0.5,
+                34.9,
+                0.27,
+                0,
+                -1
+              ]
+            },
+            {
+              "frustum": [
+                0.0,
+                0.5,
+                34.4,
+                37.55,
+                5.75,
+                5.5,
+                4.5,
+                4.25
+              ],
+              "c": "=",
+              "half": [
+                -5.5,
+                0.5,
+                34.9,
+                0.27,
+                0,
+                -1
+              ]
+            },
+            {
+              "cut": {
+                "frustum": [
+                  0.0,
+                  0.5,
+                  37.4,
+                  39.05,
+                  4.12,
+                  3.87,
+                  3.9,
+                  3.65
+                ],
+                "half": [
+                  -5.5,
+                  0.5,
+                  34.9,
+                  0.27,
+                  0,
+                  -1
+                ]
+              }
+            },
+            {
+              "cut": {
+                "frustum": [
+                  0.0,
+                  0.5,
+                  33.9,
+                  37.5,
+                  5.35,
+                  5.1,
+                  4.12,
+                  3.87
+                ],
+                "half": [
+                  -5.5,
+                  0.5,
+                  34.9,
+                  0.27,
+                  0,
+                  -1
+                ]
+              }
+            },
+            {
+              "cut": {
+                "ell": [
+                  0.1,
+                  0.5,
+                  38.6,
+                  3.92,
+                  3.67,
+                  2.9
+                ],
+                "clip": {
+                  "z": [
+                    38,
+                    41
+                  ]
+                }
+              }
+            },
+            {
+              "ell": [
+                1.0,
+                4.3,
+                39.4,
+                0.35,
+                0.25,
+                0.35
+              ],
+              "c": "^"
+            },
+            {
+              "ell": [
+                1.0,
+                -3.3,
+                39.4,
+                0.35,
+                0.25,
+                0.35
+              ],
+              "c": "^"
+            }
+          ]
+        }
+      ]
     }
   }
 }
