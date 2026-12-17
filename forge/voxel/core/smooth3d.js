@@ -58,6 +58,11 @@ export function solidOf(shape) {
     s = { d: (p) => Math.max(inner(p), sdBox(p, clo, chi)), lo: s.lo.map((v, i) => Math.max(v, clo[i])), hi: s.hi.map((v, i) => Math.min(s.hi[i], chi[i])) };
     if (s.lo.some((v, i) => v > s.hi[i])) return null;
   }
+  if (shape.half) {
+    // Keep only the side of a plane (point, then the normal pointing away from what is kept).
+    const [px, py, pz, nx, ny, nz] = shape.half; const l = len3(nx, ny, nz) || 1; const inner = s.d;
+    s = { ...s, d: (p) => Math.max(inner(p), ((p[0] - px) * nx + (p[1] - py) * ny + (p[2] - pz) * nz) / l) };
+  }
   return s;
 }
 
@@ -286,6 +291,17 @@ export function smoothOf(u, library, opts = {}) {
         if (!sh.ell) return sh; const c = centres.find((q) => Math.hypot(q[1] - sh.ell[1], q[2] - sh.ell[2]) < 0.6); if (!c) return sh;
         const k = g.size; const e = sh.ell;
         return { ...sh, ell: [e[0], c[1] + (e[1] - c[1]) * k, c[2] + (e[2] - c[2]) * k, e[3], e[4] * k, e[5] * k] };
+      });
+    }
+    if (g && g.brow) {
+      // A frown: each lens (and its rim, a little higher) is cut off by a slanted line across its top,
+      // lower towards the nose (the middle of the lenses) and higher at the outside.
+      const centres = []; for (const sh of shapes) if (sh.ell && g.letters.includes(sh.c) && !centres.some((c) => Math.hypot(c[1] - sh.ell[1], c[2] - sh.ell[2]) < 0.6)) centres.push(sh.ell.slice(0, 3));
+      const mid = centres.reduce((t, c) => t + c[1], 0) / Math.max(1, centres.length); const t = Math.tan((g.brow.slant * Math.PI) / 180);
+      shapes = shapes.map((sh) => {
+        if (!sh.ell) return sh; const c = centres.find((q) => Math.hypot(q[1] - sh.ell[1], q[2] - sh.ell[2]) < 0.9); if (!c) return sh;
+        const out = c[1] > mid ? -1 : 1; const top = g.brow.top + (g.letters.includes(sh.c) ? 0 : g.brow.rim || 0);
+        return { ...sh, half: [c[0], c[1], c[2] + top, 0, out * t, 1] };
       });
     }
     byBone.get(p.bone).push(...shapes.map((sh) => (g && sh.c && g.letters.includes(sh.c) ? lens({ ...sh, glow: true }, g.depth) : sh)));

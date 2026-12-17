@@ -34,7 +34,7 @@ scene.add(post);
 let index = null; let soldier = null; let model = null; let fileBytes = 0; let crowd = [];
 let team = ''; let paused = false; let t0 = performance.now(); let tPaused = 0;
 const q0 = new URLSearchParams(location.search);
-const orbit = { yaw: Number(q0.get('yaw') ?? 0.6), pitch: 0.05, dist: Number(q0.get('d') || 3), target: new THREE.Vector3(0, 1.0, 0) };
+const orbit = { yaw: Number(q0.get('yaw') ?? 0.6), pitch: 0.05, dist: Number(q0.get('d') || 3), target: new THREE.Vector3(0, Number(q0.get('ty') || 1.0), 0) };
 
 function placeCamera() {
   const eye = 1.7; // eye level: the camera looks at him from where a player stands
