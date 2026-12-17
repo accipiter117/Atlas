@@ -1,5 +1,5 @@
 {
- "credits": "Original Atlas pixel icons drawn in code by tools/gen/icons.mjs, MIT licence.",
+ "credits": "Original Atlas pixel icons (yields as smooth badges) drawn in code by tools/gen/icons.mjs, MIT licence.",
  "size": 32,
  "icons": {
   "food": {

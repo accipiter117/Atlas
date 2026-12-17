@@ -6,7 +6,9 @@
 // (from what you can see, so "likely"). Offers made to you wait at the top.
 
 import { t, formatText } from '../data/text.js';
-import { statusOf, wouldAccept, dealProblem, atWar, pairKey, giftInfluence, giftProblem, envoyProblem } from '../sim/index.js';
+import { icon } from './hud/icons.js';
+import { statusOf, wouldAccept, dealProblem, atWar, pairKey, giftInfluence, giftProblem, envoyProblem, areFriends, allianceLevel, counterOffer } from '../sim/index.js';
+import { leaderLine, leaderOf, greetingFor } from './leaderVoice.js';
 
 function el(doc, tag, props = {}, ...children) {
   const node = doc.createElement(tag);
@@ -36,18 +38,20 @@ export function knownResources(world, ruleset, factionId) {
 }
 
 /** One sentence for a deal item. */
-function itemText(tt, ruleset, name, x) {
+function itemText(tt, ruleset, name, x, cityName = (id) => id) {
   if (x.type === 'gold') return tt('dip.item.gold', { n: x.amount });
   if (x.type === 'goldPerTurn') return tt('dip.item.goldPerTurn', { n: x.amount, turns: ruleset.tuning?.diplomacy?.dealValues?.goldPerTurnTurns ?? 30 });
   if (x.type === 'resource') return ruleset.text[ruleset.resources[x.resource]?.nameKey] ?? x.resource;
   if (x.type === 'jointWar') return tt('dip.item.jointWar', { faction: name(x.target) });
+  if (x.type === 'city') return tt('dip.item.city', { city: cityName(x.city) });
+  if (x.type === 'alliance' && x.alliance) return tt('dip.item.allianceType', { type: ruleset.text[ruleset.allianceTypes?.[x.alliance]?.nameKey] ?? x.alliance });
   return tt(`dip.item.${x.type}`);
 }
 
-export function dealSentence(tt, ruleset, name, me, deal) {
+export function dealSentence(tt, ruleset, name, me, deal, cityName = (id) => id) {
   const theyGive = deal.from === me ? deal.get : deal.give;
   const youGive = deal.from === me ? deal.give : deal.get;
-  const list = (xs) => (xs.length ? xs.map((x) => itemText(tt, ruleset, name, x)).join(', ') : tt('dip.nothing'));
+  const list = (xs) => (xs.length ? xs.map((x) => itemText(tt, ruleset, name, x, cityName)).join(', ') : tt('dip.nothing'));
   return tt('dip.dealLine', { give: list(youGive), get: list(theyGive) });
 }
 
@@ -71,18 +75,28 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
     const treaty = d.treaties?.[k];
     if (treaty?.team) return tt('dip.status.team');
     // A treaty with no end date (a historical alliance, H2) just names itself.
-    if (treaty) return treaty.until === null ? tt(`dip.item.${treaty.kind}`) : tt(`dip.status.${treaty.kind}`, { n: Math.max(0, treaty.until - view.turn) });
+    const friends = areFriends(world, me, id) ? d.friendships?.[k] : null;
+    const friendText = friends ? tt('dip.status.friends', { n: Math.max(0, (friends.until ?? view.turn) - view.turn) }) : null;
+    if (treaty) {
+      const base = treaty.until === null ? tt(`dip.item.${treaty.kind}`) : tt(`dip.status.${treaty.kind}`, { n: Math.max(0, treaty.until - view.turn) });
+      return friendText ? `${friendText} · ${base}` : base;
+    }
+    if (friendText) return friendText;
     const lock = (d.peaceUntil?.[k] ?? 0) - view.turn;
     return lock > 0 ? tt('dip.status.peaceTreaty', { n: lock }) : tt('dip.status.peace');
   };
   const signed = (n) => (n > 0 ? `+${n}` : String(n));
+  const cityName = (id) => world.cities?.[id]?.name ?? view.cities.find((c) => c.id === id)?.name ?? id;
+  const line = (fid, moment) => leaderLine(ruleset, text, leaderOf(ruleset, view, fid), moment, { civ: name(me) });
 
   // Offers made to you.
   const incoming = (view.diplomacy?.deals ?? []).filter((x) => x.to === me);
   const offers = incoming.length ? el(doc, 'section', { class: 'dip-offers', dataset: { field: 'offers' } },
     el(doc, 'h3', {}, tt('dip.offers')),
-    ...incoming.map((deal) => el(doc, 'div', { class: 'dip-offer', dataset: { deal: deal.id } },
-      el(doc, 'p', {}, el(doc, 'strong', {}, name(deal.from)), ' ', dealSentence(tt, ruleset, name, me, deal)),
+    ...incoming.map((deal) => el(doc, 'div', { class: `dip-offer kind-${deal.kind ?? 'offer'}`, dataset: { deal: deal.id } },
+      el(doc, 'p', { class: 'dip-kind small' }, tt(`dip.kind.${deal.kind ?? 'offer'}`)),
+      el(doc, 'blockquote', { class: 'dip-quote' }, line(deal.from, deal.kind === 'counter' ? 'counter' : deal.kind === 'demand' ? 'demand' : deal.kind === 'request' ? 'request' : 'offer')),
+      el(doc, 'p', {}, el(doc, 'strong', {}, name(deal.from)), ' ', dealSentence(tt, ruleset, name, me, deal, cityName)),
       el(doc, 'div', { class: 'end-actions' },
         el(doc, 'button', { type: 'button', class: 'btn small primary', dataset: { accept: deal.id }, onclick: () => act.answer(deal.id, true) }, tt('dip.accept')),
         el(doc, 'button', { type: 'button', class: 'btn small', dataset: { decline: deal.id }, onclick: () => act.answer(deal.id, false) }, tt('dip.decline')))))) : null;
@@ -107,7 +121,7 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
   const minorList = minors.length ? el(doc, 'ul', { class: 'dip-leaders', dataset: { field: 'minors' } }, ...minors.map((f) => {
     const m = view.minors[f.id];
     return el(doc, 'li', {}, el(doc, 'button', { type: 'button', class: `dip-leader dip-minor${ui.selected === f.id ? ' selected' : ''}${m.patron === me ? ' mine' : ''}`, dataset: { leader: f.id, minor: f.minor }, onclick: () => act.select(f.id) },
-      el(doc, 'span', { class: 'minor-swatch', style: `background:${ruleset.minors?.[f.minor]?.colour ?? 'var(--muted)'}` }),
+      el(doc, 'span', { class: 'minor-swatch', style: `background:${ruleset.minors?.[f.minor]?.colour ?? 'var(--muted)'}` }, minorType(f)?.icon ? icon(doc, minorType(f).icon, { size: 16 }) : null),
       el(doc, 'strong', {}, name(f.id)),
       el(doc, 'span', { class: 'small' }, say(minorType(f)?.nameKey)),
       el(doc, 'span', { class: 'small' }, atWar(world, me, f.id) ? tt('dip.status.war', { n: Math.max(0, view.turn - (view.diplomacy?.warSince?.[pairKey(me, f.id)] ?? view.turn)) }) : patronText(m))));
@@ -134,7 +148,7 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
     detail = el(doc, 'section', { class: 'dip-detail dip-minor-detail', dataset: { field: 'minor' } },
       el(doc, 'h3', {}, name(selMinor.id)),
       el(doc, 'p', { class: 'small muted' }, say(def?.descriptionKey)),
-      el(doc, 'p', {}, el(doc, 'strong', {}, tt('dip.minor.type', { type: say(type?.nameKey) })), ' ', say(type?.descriptionKey)),
+      el(doc, 'p', { class: 'minor-type-line' }, type?.icon ? icon(doc, type.icon, { size: 32 }) : null, el(doc, 'span', {}, el(doc, 'strong', {}, tt('dip.minor.type', { type: say(type?.nameKey) })), ' ', say(type?.descriptionKey))),
       el(doc, 'p', { class: 'dip-status', dataset: { field: 'minor-patron' } }, war ? statusText(selMinor.id) : patronText(m)),
       env ? el(doc, 'p', { dataset: { field: 'minor-influence' } }, tt('dip.minor.yourEnvoys', { n: mine, tokens: view.envoys?.tokens ?? 0 }), ' ',
         el(doc, 'span', { class: 'small muted' }, tt('dip.minor.envoyTiers', { tiers: (env.tiers ?? []).map((x) => `${x.at}: +${x.amount} ${tt(`yield.${type?.envoyYield}`)}${x.scope === 'capital' ? ` ${tt('dip.minor.inCapital')}` : ''}`).join(', '), at: env.suzerainAt ?? 3 })))
@@ -149,6 +163,19 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
         war ? el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'propose-peace' }, onclick: () => act.propose(selMinor.id, [{ type: 'peace' }], []) }, tt('dip.proposePeace')) : null,
         !war ? el(doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'dip-declare-war' }, onclick: () => act.declareWar(selMinor.id) }, tt('dip.declareWar')) : null));
   }
+  /** An alliance's kind and level, and when it reaches the next. */
+  const allianceInfo = (id) => {
+    const tr = view.diplomacy?.treaties?.[pairKey(me, id)];
+    if (tr?.kind !== 'alliance' || tr.team || !ruleset.allianceTypes) return null;
+    const type = ruleset.allianceTypes[tr.type ?? 'military'];
+    const level = allianceLevel(world, ruleset, me, id);
+    const max = type?.levels?.length ?? 1;
+    const every = ruleset.tuning?.diplomacy?.allianceLevelTurns ?? 15;
+    const next = level < max ? (tr.since ?? view.turn) + level * every - view.turn : null;
+    return el(doc, 'p', { class: 'dip-alliance small', dataset: { field: 'alliance' } }, type?.icon ? icon(doc, type.icon, { size: 16 }) : null, ' ',
+      tt('dip.allianceLevel', { type: say(type?.nameKey), level, max }), ' ', el(doc, 'span', { class: 'muted' }, say(type?.descriptionKey)),
+      next !== null ? el(doc, 'span', { class: 'muted' }, ` ${tt('dip.allianceNext', { level: level + 1, n: Math.max(1, next) })}`) : null);
+  };
   if (sel) {
     const theirs = view.opinions[sel.id].theirs;
     const war = atWar(world, me, sel.id);
@@ -165,7 +192,7 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
       const likely = !problem && wouldAccept(world, ruleset, sel.id, full, { opinion: theirs.total });
       const has = (side, type, extra = {}) => deal[side].some((x) => x.type === type && Object.entries(extra).every(([k, v]) => x[k] === v));
       const toggle = (side, item) => {
-        const exists = deal[side].findIndex((x) => x.type === item.type && (x.resource ?? null) === (item.resource ?? null) && (x.target ?? null) === (item.target ?? null));
+        const exists = deal[side].findIndex((x) => x.type === item.type && (x.resource ?? null) === (item.resource ?? null) && (x.target ?? null) === (item.target ?? null) && (x.city ?? null) === (item.city ?? null));
         const nextSide = exists >= 0 ? deal[side].filter((_, i) => i !== exists) : [...deal[side], item];
         act.editDeal({ ...deal, [side]: nextSide });
       };
@@ -179,29 +206,53 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
           } }));
       };
       const tick = (side, item, label) => el(doc, 'label', { class: 'tick small' },
-        el(doc, 'input', { type: 'checkbox', checked: has(side, item.type, item.resource ? { resource: item.resource } : item.target ? { target: item.target } : {}), dataset: { item: `${side}:${item.type}:${item.resource ?? item.target ?? ''}` }, onchange: () => toggle(side, item) }), el(doc, 'span', {}, label));
+        el(doc, 'input', { type: 'checkbox', checked: has(side, item.type, item.resource ? { resource: item.resource } : item.target ? { target: item.target } : item.city ? { city: item.city } : {}), dataset: { item: `${side}:${item.type}:${item.resource ?? item.target ?? item.city ?? ''}` }, onchange: () => toggle(side, item) }), el(doc, 'span', {}, label));
       const mineRes = knownResources(world, ruleset, me);
       const theirRes = knownResources(world, ruleset, sel.id);
-      const mutual = war ? [{ type: 'peace' }] : ['openBorders', 'defensivePact', 'alliance'].map((type) => ({ type }));
+      const friendsNow = areFriends(world, me, sel.id);
+      const mutual = war ? [{ type: 'peace' }] : [...(friendsNow ? [] : ['friendship']), 'openBorders', 'defensivePact'].map((type) => ({ type }));
+      // An alliance with the kind chosen from a list (December 2026).
+      const allianceItem = deal.give.find((x) => x.type === 'alliance');
+      const allianceTypes = Object.values(ruleset.allianceTypes ?? {});
+      const allianceRow = war ? null : el(doc, 'div', { class: 'dip-alliance-row' },
+        tick('give', { type: 'alliance', ...(allianceTypes[0] ? { alliance: allianceItem?.alliance ?? allianceTypes[0].id } : {}) }, tt('dip.item.alliance')),
+        allianceTypes.length ? el(doc, 'select', { name: 'allianceType', 'aria-label': tt('dip.chooseAlliance'), onchange: (e) => {
+          const rest = deal.give.filter((x) => x.type !== 'alliance');
+          act.editDeal({ ...deal, give: [...rest, { type: 'alliance', alliance: e.target.value }] });
+        } }, ...allianceTypes.map((a) => { const o = el(doc, 'option', { value: a.id }, say(a.nameKey)); if ((allianceItem?.alliance ?? allianceTypes[0].id) === a.id) o.selected = true; return o; })) : null);
+      const myTowns = world ? Object.values(world.cities ?? {}).filter((c) => c.faction === me && !c.capital) : [];
+      const theirTowns = Object.values(world.cities ?? {}).filter((c) => c.faction === sel.id && !c.capital);
+      const ask = () => {
+        const c = counterOffer(world, ruleset, sel.id, full, { opinion: theirs.total });
+        ui.note = c ? 'dip.counterFound' : 'dip.counterNone';
+        act.editDeal(c ? { give: c.give, get: c.get } : deal);
+      };
       const thirds = met.filter((f) => f.id !== sel.id && view.opinions[f.id]);
       dealPanel = el(doc, 'section', { class: 'dip-deal', dataset: { field: 'deal' } },
         el(doc, 'h3', {}, tt('dip.makeDeal')),
         el(doc, 'div', { class: 'dip-sides' },
-          el(doc, 'div', {}, el(doc, 'h4', {}, tt('dip.youGive')), amount('give', 'gold'), amount('give', 'goldPerTurn'), ...mineRes.map((r) => tick('give', { type: 'resource', resource: r }, say(ruleset.resources[r].nameKey)))),
-          el(doc, 'div', {}, el(doc, 'h4', {}, tt('dip.theyGive')), amount('get', 'gold'), amount('get', 'goldPerTurn'), ...theirRes.map((r) => tick('get', { type: 'resource', resource: r }, say(ruleset.resources[r].nameKey)))),
-          el(doc, 'div', {}, el(doc, 'h4', {}, tt('dip.both')), ...mutual.map((x) => tick('give', x, tt(`dip.item.${x.type}`))),
+          el(doc, 'div', {}, el(doc, 'h4', {}, tt('dip.youGive')), amount('give', 'gold'), amount('give', 'goldPerTurn'), ...mineRes.map((r) => tick('give', { type: 'resource', resource: r }, say(ruleset.resources[r].nameKey))),
+            tick('give', { type: 'shareMaps' }, tt('dip.item.shareMaps')), ...myTowns.map((c) => tick('give', { type: 'city', city: c.id }, tt('dip.item.city', { city: c.name })))),
+          el(doc, 'div', {}, el(doc, 'h4', {}, tt('dip.theyGive')), amount('get', 'gold'), amount('get', 'goldPerTurn'), ...theirRes.map((r) => tick('get', { type: 'resource', resource: r }, say(ruleset.resources[r].nameKey))),
+            tick('get', { type: 'shareMaps' }, tt('dip.item.shareMaps')), ...theirTowns.map((c) => tick('get', { type: 'city', city: c.id }, tt('dip.item.city', { city: c.name })))),
+          el(doc, 'div', {}, el(doc, 'h4', {}, tt('dip.both')), ...mutual.map((x) => tick('give', x, tt(`dip.item.${x.type}`))), allianceRow,
             ...(war ? [] : thirds.map((f) => tick('give', { type: 'jointWar', target: f.id }, tt('dip.item.jointWar', { faction: name(f.id) })))))),
         el(doc, 'p', { class: `dip-preview ${problem ? 'muted' : likely ? 'good' : 'bad'}`, dataset: { field: 'likely' } },
           problem ? tt(`dip.problem.${problem}`, {}) : tt(likely ? 'dip.likelyYes' : 'dip.likelyNo')),
+        ui.note ? el(doc, 'p', { class: 'small', dataset: { field: 'counter-note' } }, tt(ui.note)) : null,
+        el(doc, 'p', { class: 'small muted' }, tt('dip.instant')),
         el(doc, 'div', { class: 'end-actions' },
           el(doc, 'button', { type: 'button', class: 'btn small primary', dataset: { action: 'send-deal' }, disabled: Boolean(problem), onclick: () => act.propose(sel.id, deal.give, deal.get) }, tt('dip.send')),
+          !problem && !likely ? el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'ask-counter' }, onclick: ask }, tt('dip.counterAsk')) : null,
           el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'cancel-deal' }, onclick: () => act.editDeal(null) }, tt('dip.cancel'))));
     }
     const pendingMine = (view.diplomacy?.deals ?? []).find((x) => x.from === me && x.to === sel.id);
     detail = el(doc, 'section', { class: 'dip-detail', dataset: { field: 'leader' } },
       face(sel.id, 'dip-face'),
       el(doc, 'h3', {}, tt('dip.leaderTitle', { faction: name(sel.id), leader: leaderName(sel.id) })),
+      el(doc, 'blockquote', { class: 'dip-quote', dataset: { field: 'leader-says' } }, ui.reply?.faction === sel.id ? ui.reply.text : line(sel.id, war ? 'greetBad' : greetingFor(theirs.total))),
       el(doc, 'p', { class: 'dip-status' }, statusText(sel.id)),
+      allianceInfo(sel.id),
       el(doc, 'p', {}, tt('dip.opinion', { n: signed(theirs.total) })),
       // The opinion meter (graphics overhaul G8): hostile on the left, friendly on the right.
       (() => {
@@ -217,6 +268,9 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
       pendingMine ? el(doc, 'p', { class: 'small muted' }, tt('dip.waiting')) : null,
       el(doc, 'div', { class: 'end-actions' },
         war ? el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'propose-peace' }, onclick: () => act.editDeal({ give: [{ type: 'peace' }], get: [] }) }, tt('dip.proposePeace')) : null,
+        !war && !areFriends(world, me, sel.id) ? el(doc, 'button', { type: 'button', class: 'btn small primary', dataset: { action: 'declare-friendship' }, onclick: () => act.propose(sel.id, [{ type: 'friendship' }], []) }, tt('dip.declareFriendship')) : null,
+        !war && statusOf(world, me, sel.id) !== 'alliance' ? el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'propose-alliance' }, disabled: !areFriends(world, me, sel.id), title: areFriends(world, me, sel.id) ? '' : tt('dip.friendNeeded'),
+          onclick: () => act.editDeal({ give: [{ type: 'alliance', alliance: Object.keys(ruleset.allianceTypes ?? {})[0] }], get: [] }) }, tt('dip.proposeAlliance')) : null,
         el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'make-deal' }, onclick: () => act.editDeal({ give: [], get: [] }) }, tt('dip.makeDeal')),
         !war ? el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'denounce' }, onclick: () => act.denounce(sel.id) }, tt('dip.denounce')) : null,
         !war ? el(doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'dip-declare-war' }, onclick: () => act.declareWar(sel.id) }, tt('dip.declareWar')) : null),

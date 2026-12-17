@@ -6,7 +6,7 @@
 // a time (military.maxWars in data). Threat map: for each hex, the strength of enemy units at war with
 // it that could reach it next turn.
 
-import { atWar } from '../../sim/index.js';
+import { atWar, areFriends } from '../../sim/index.js';
 import { weightsOf, personalityOf, militaryPower, dist } from '../evaluate.js';
 import { goalWarPull } from './goals.js';
 
@@ -37,7 +37,7 @@ export function considerWar(world, view, ruleset, memory) {
   const pathBoost = memory.path === 'conquest' || memory.path === 'sandbox' ? 0.85 : 1.15;
   let best = null;
   for (const f of others) {
-    if (atWar(world, view.me, f.id)) continue;
+    if (atWar(world, view.me, f.id) || areFriends(world, view.me, f.id)) continue;
     const theirCities = view.cities.filter((c) => c.faction === f.id);
     if (!theirCities.length) continue; // not met
     const theirs = militaryPower(ruleset, view.units.filter((u) => u.faction === f.id)) + theirCities.length * 12;

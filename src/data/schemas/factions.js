@@ -47,6 +47,9 @@ export const leaders = entryType('leaders', {
     victoryBias: obj(Object.fromEntries(VICTORIES.map((v) => [v, num(0, 5)])), { open: true }),
   }),
   portrait: str(),
+  // How the leader talks in diplomacy (December 2026): the voice.<voice>.* lines, unless the
+  // leader has its own leader.<id>.say.* line for the moment.
+  voice: oneOf(['proud', 'warm', 'cunning', 'stern', 'fierce']),
 });
 
 export const cityNames = entryType('cityNames', {

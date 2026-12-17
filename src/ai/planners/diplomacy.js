@@ -5,10 +5,13 @@
 //   3. befriend those we like (open borders, defensive pact, alliance);
 //   4. denounce those we dislike most, which also turns a planned war into a
 //      formal one rather than a surprise attack.
+// December 2026, leaders that come to you: friendship before alliances (with a type that
+// suits the leader's situation), trades of a spare luxury, calls for help against an enemy,
+// and demands of tribute from a weaker neighbour it dislikes.
 // Every threshold and pause lives in ai/weights.json ("diplomacy").
 
-import { evaluateDeal, dealProblem, atWar, statusOf, pairKey, COMMANDS } from '../../sim/index.js';
-import { weightsOf } from '../evaluate.js';
+import { evaluateDeal, dealProblem, atWar, statusOf, pairKey, COMMANDS, areFriends, keptCopies, receivedResources, eraOf } from '../../sim/index.js';
+import { weightsOf, militaryPower } from '../evaluate.js';
 
 const ok = (world, ruleset, cmd) => COMMANDS[cmd.type].validate(world, cmd, ruleset) === null;
 
@@ -49,13 +52,21 @@ export function nextDiplomacy(world, view, ruleset, memory) {
     if (ok(world, ruleset, cmd)) return { cmd, score: mine, reasonKey: 'ai.reason.offerPeace', params: { target: f.id } };
   }
 
-  // 3. Friendship: the best treaty both sides should want.
+  // 3. Friendship, then the best treaty both sides should want (alliances need friendship).
+  const allianceType = () => {
+    if (others.some((f) => atWar(world, me, f.id))) return 'military';
+    const order = w.allianceOrder ?? ['research', 'economic', 'cultural', 'religious', 'military'];
+    return order.find((t) => ruleset.allianceTypes?.[t]) ?? null;
+  };
   for (const f of others.slice().sort((a, b) => ops[b.id].mine.total - ops[a.id].mine.total || (a.id < b.id ? -1 : 1))) {
     if (atWar(world, me, f.id) || pending(f.id) || recently(`friend:${f.id}`, w.friendEvery ?? 10)) continue;
     const status = statusOf(world, me, f.id);
-    for (const kind of ['alliance', 'defensivePact', 'openBorders']) {
-      if (status === kind || (status === 'alliance') || (status === 'defensivePact' && kind === 'openBorders')) break;
-      const offer = { from: me, to: f.id, give: [{ type: kind }], get: [] };
+    const kinds = [...(areFriends(world, me, f.id) ? [] : ['friendship']), 'alliance', 'defensivePact', 'openBorders'];
+    for (const kind of kinds) {
+      if (kind !== 'friendship' && (status === kind || status === 'alliance' || (status === 'defensivePact' && kind === 'openBorders'))) break;
+      const item = kind === 'alliance' ? { type: kind, alliance: allianceType() ?? undefined } : { type: kind };
+      if (kind === 'alliance' && !item.alliance) delete item.alliance;
+      const offer = { from: me, to: f.id, give: [item], get: [] };
       if (dealProblem(world, ruleset, offer)) continue;
       const mine = evaluateDeal(world, ruleset, me, offer, { opinion: ops[f.id].mine.total }).value;
       const theirs = evaluateDeal(world, ruleset, f.id, offer, { opinion: ops[f.id].theirs.total }).value;
@@ -65,6 +76,58 @@ export function nextDiplomacy(world, view, ruleset, memory) {
         if (ok(world, ruleset, cmd)) return { cmd, score: mine, reasonKey: 'ai.reason.offerTreaty', params: { target: f.id, treaty: kind } };
       }
     }
+  }
+
+  // 3b. Trade a spare luxury for one of theirs, or for a little gold each turn.
+  const luxuries = Object.entries(ruleset.resources ?? {}).filter(([, r]) => r.class === 'luxury').map(([id]) => id);
+  const traders = view.traders ?? {};
+  const has = (f, id) => (f === me ? keptCopies(world, ruleset, me, id) > 0 || receivedResources(world, me).includes(id) : (traders[f]?.has ?? luxuries).includes(id));
+  const spare = luxuries.filter((id) => keptCopies(world, ruleset, me, id) >= 2);
+  for (const f of others.filter((x) => !x.minor && !atWar(world, me, x.id) && !pending(x.id) && !recently(`trade:${x.id}`, w.tradeEvery ?? 15))) {
+    const give = spare.find((id) => !has(f.id, id));
+    if (!give) continue;
+    const theirSpare = luxuries.find((id) => (traders[f.id]?.spare ?? []).includes(id) && !has(me, id));
+    for (const get of [theirSpare ? [{ type: 'resource', resource: theirSpare }] : null, [{ type: 'goldPerTurn', amount: w.luxuryPrice ?? 2 }], [{ type: 'goldPerTurn', amount: 1 }]].filter(Boolean)) {
+      const offer = { from: me, to: f.id, give: [{ type: 'resource', resource: give }], get };
+      if (dealProblem(world, ruleset, offer)) continue;
+      const mine = evaluateDeal(world, ruleset, me, offer, { opinion: ops[f.id].mine.total }).value;
+      const theirs = evaluateDeal(world, ruleset, f.id, offer, { opinion: ops[f.id].theirs.total }).value;
+      if (mine <= 0 || theirs <= 0) continue;
+      memory.dip[`trade:${f.id}`] = view.turn;
+      const cmd = { type: 'proposeDeal', faction: me, target: f.id, give: offer.give, get, kind: 'offer' };
+      if (ok(world, ruleset, cmd)) return { cmd, score: mine, reasonKey: 'ai.reason.offerTrade', params: { target: f.id } };
+    }
+  }
+
+  // 3c. A call for help: ask a friend (or someone who dislikes our enemy) to join a war.
+  for (const enemy of others.filter((x) => atWar(world, me, x.id) && !x.minor)) {
+    for (const f of others.filter((x) => x.id !== enemy.id && !x.minor && !atWar(world, me, x.id) && !atWar(world, x.id, enemy.id) && !pending(x.id))) {
+      if (recently(`request:${f.id}`, w.requestEvery ?? 20)) continue;
+      if (!areFriends(world, me, f.id) && ops[f.id].mine.total < (w.requestLikeAbove ?? 8)) continue;
+      const offer = { from: me, to: f.id, give: [{ type: 'jointWar', target: enemy.id }], get: [] };
+      if (dealProblem(world, ruleset, offer)) continue;
+      memory.dip[`request:${f.id}`] = view.turn;
+      const cmd = { type: 'proposeDeal', faction: me, target: f.id, give: offer.give, get: [], kind: 'request' };
+      if (ok(world, ruleset, cmd)) return { cmd, score: 5, reasonKey: 'ai.reason.request', params: { target: f.id, enemy: enemy.id } };
+    }
+  }
+
+  // 3d. A demand for tribute from a much weaker neighbour we dislike.
+  const myPower = militaryPower(ruleset, view.units.filter((u) => u.faction === me));
+  for (const f of others.filter((x) => !x.minor && !atWar(world, me, x.id) && !areFriends(world, me, x.id) && !pending(x.id))) {
+    if (recently(`demand:${f.id}`, w.demandEvery ?? 30) || ops[f.id].mine.total > (w.demandBelow ?? -4)) continue;
+    const theirs = militaryPower(ruleset, view.units.filter((u) => u.faction === f.id)) + view.cities.filter((c) => c.faction === f.id).length * 12;
+    if (!view.cities.some((c) => c.faction === f.id) || myPower < theirs * (w.demandPowerRatio ?? 1.6)) continue;
+    let era = 0;
+    try { era = Object.keys(ruleset.eras ?? {}).indexOf(eraOf(world, ruleset, me)); } catch { era = 0; }
+    // No more than half of what they hold (their treasury shows in the deal screen).
+    const amount = Math.floor(Math.min((w.demandGold ?? 40) + Math.max(0, era) * (w.demandGoldPerEra ?? 30), (view.diplomacy.gold?.[f.id] ?? 0) * (w.demandShare ?? 0.5)) / 5) * 5;
+    if (amount < (w.demandMin ?? 20)) continue;
+    const offer = { from: me, to: f.id, give: [], get: [{ type: 'gold', amount }] };
+    if (dealProblem(world, ruleset, offer)) continue;
+    memory.dip[`demand:${f.id}`] = view.turn;
+    const cmd = { type: 'proposeDeal', faction: me, target: f.id, give: [], get: offer.get, kind: 'demand' };
+    if (ok(world, ruleset, cmd)) return { cmd, score: 3, reasonKey: 'ai.reason.demand', params: { target: f.id } };
   }
 
   // 4. Denounce the one we dislike most, or the one we mean to fight.

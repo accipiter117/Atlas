@@ -1,5 +1,20 @@
 # Changelog
 
+## Atlas: leaders who talk back, familiar city-states, new yield icons (Dec 2026)
+
+What you can try:
+- **Leaders come to you.** A card under the top bar when a leader greets you on first meeting (in their own voice, with their agenda), makes an offer, demands tribute, asks you to join a war, denounces you or declares war. Offers have Accept, Refuse, Make a counter-offer (opens the deal in Diplomacy) and Decide later. Paying a demand pleases them; refusing is remembered, and a much stronger neighbour you refuse may be back with an army.
+- **Answers at once.** Offers to computer leaders are answered immediately, in their own words in Diplomacy. If they say no, they may send back a counter-offer, and *What would make this work?* fills the deal with what they would accept.
+- **Richer deals.** Besides gold, luxuries and treaties: share maps, hand over a city (never a capital), declare friendship, and alliances with a type. Leaders asked for peace while winning may want a city for it.
+- **Friendship and alliances.** Declared friendship lasts 30 turns; friends cannot go to war on each other, and denouncing a friend is remembered by everyone. Alliances need friendship first and come in five kinds (military, research, economic, cultural, religious). They level up every 15 turns to level 3, and both allies get the bonus in their capital.
+- **Leader personalities.** Every leader speaks in a voice (proud, warm, cunning, stern or fierce) and the eight base-game leaders have their own greetings and demands.
+- **City-states you will recognise.** Babylon, Troy, Sparta, Delphi, Jerusalem, Tyre, Petra, Damascus, Rhodes, Syracuse, Corinth and Pergamon join Ur, Uruk, Byblos, Knossos, Jericho, Hattusa, Nineveh and Mohenjo-daro. Meeting one shows a card with its history, its type and what its suzerain gets. Their type icon is on the city's name plate and in Diplomacy.
+- **New yield icons.** Food, production, gold, science, culture and faith are bold symbols on coloured discs (wheat, hammer, coin, flask, note, dove), easier to tell apart at a glance.
+
+Look out for:
+- Older saves still show their old city-states (they are kept in the rules for that reason, just never picked for a new game).
+- Computer leaders now trade, befriend and ally with each other too, so rival blocs form; tell me if a game feels too friendly or too hostile.
+
 ## Atlas: city production, chopping, menu and maps (Dec 2026)
 
 What you can try:

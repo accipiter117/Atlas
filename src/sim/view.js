@@ -6,7 +6,7 @@
 // faction can see right now, with only what can be seen from outside.
 
 import { VISIBLE, UNEXPLORED } from './visibility.js';
-import { opinionOf } from './diplomacy.js';
+import { opinionOf, keptCopies, receivedResources } from './diplomacy.js';
 import { multiWorld, lookAt, activeWorld } from './worlds.js';
 import { spaceView, warheadsOf } from './space.js';
 import { hiddenFrom, suppliedTiles } from './war.js';
@@ -149,6 +149,10 @@ export function view(state, factionId, ruleset = null, opts = {}) {
       goldPerTurn: d.goldPerTurn.filter(mine).map((g) => ({ ...g })),
       modifiers: {},
       nextDeal: d.nextDeal,
+      // Declared friendships are public (December 2026).
+      friendships: JSON.parse(JSON.stringify(d.friendships ?? {})),
+      // The treasuries of leaders you have met, as their deal screen shows them.
+      gold: Object.fromEntries(state.factions.filter((f) => f.id !== factionId && !f.minor && f.alive && d.met.includes(factionId < f.id ? `${factionId}|${f.id}` : `${f.id}|${factionId}`)).map((f) => [f.id, Math.floor(f.stocks?.gold ?? 0)])),
     };
     // Worked out only when read (the AI reads them once a turn, but asks for a view after every move).
     let opinions = null;
@@ -165,6 +169,25 @@ export function view(state, factionId, ruleset = null, opts = {}) {
           }
         }
         return opinions;
+      },
+    });
+    // What the leaders you have met can trade, as their deal screen shows it (December 2026):
+    // their gold, the luxuries they have and the ones they have spare.
+    let open = null;
+    Object.defineProperty(out, 'traders', {
+      enumerable: true,
+      get() {
+        if (!open) {
+          open = {};
+          const lux = Object.entries(ruleset?.resources ?? {}).filter(([, r]) => r.class === 'luxury' || r.class === 'strategic').map(([id]) => id);
+          for (const f of state.factions) {
+            if (f.id === factionId || f.minor || !f.alive || !d.met.includes(factionId < f.id ? `${factionId}|${f.id}` : `${f.id}|${factionId}`)) continue;
+            const kept = Object.fromEntries(lux.map((id) => [id, keptCopies(state, ruleset, f.id, id)]));
+            const got = receivedResources(state, f.id);
+            open[f.id] = { has: lux.filter((id) => kept[id] > 0 || got.includes(id)), spare: lux.filter((id) => kept[id] >= 2) };
+          }
+        }
+        return open;
       },
     });
   }
@@ -246,7 +269,7 @@ export function worldFromView(v) {
     units: Object.fromEntries(v.units.map((u) => [u.id, u])),
     cities: Object.fromEntries(v.cities.map((c) => [c.id, c])),
     owner: v.map?.owner ?? null,
-    factions: v.factions.map((f) => (f.id === v.me ? { ...f, research: v.research, civicResearch: v.civicResearch, government: v.government, pendingGovernment: v.pendingGovernment, stocks: v.stocks } : f)),
+    factions: v.factions.map((f) => (f.id === v.me ? { ...f, research: v.research, civicResearch: v.civicResearch, government: v.government, pendingGovernment: v.pendingGovernment, stocks: v.stocks } : v.diplomacy?.gold?.[f.id] !== undefined ? { ...f, stocks: { gold: v.diplomacy.gold[f.id] } } : f)),
     turn: v.turn,
     seatOrder: v.seatOrder,
     seatIndex: v.seatOrder.indexOf(v.current),

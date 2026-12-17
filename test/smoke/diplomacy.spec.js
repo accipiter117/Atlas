@@ -22,20 +22,21 @@ test('diplomacy: opinions with reasons, likely answers, war and peace', async ({
   await expect(panel.locator('[data-field="leader"]')).toContainText('Their opinion of you');
   await expect(panel.locator('[data-field="leader"]')).toContainText('Agenda');
 
-  // A deal they would refuse: they give us all their gold for nothing.
+  // A deal they would refuse: they pay us 20 gold a turn for nothing.
   await panel.locator('[data-action="make-deal"]').click();
-  await panel.locator('input[name="get-gold"]').fill('500');
-  await panel.locator('input[name="get-gold"]').dispatchEvent('change');
+  await panel.locator('input[name="get-goldPerTurn"]').fill('20');
+  await panel.locator('input[name="get-goldPerTurn"]').dispatchEvent('change');
   await expect(panel.locator('[data-field="likely"]')).toHaveText('Likely no');
   await page.screenshot({ path: `test-results/diplomacy-${info.project.name}.png` });
   // A gift they would accept: we give them gold.
-  await panel.locator('input[name="get-gold"]').fill('0');
-  await panel.locator('input[name="get-gold"]').dispatchEvent('change');
+  await panel.locator('input[name="get-goldPerTurn"]').fill('0');
+  await panel.locator('input[name="get-goldPerTurn"]').dispatchEvent('change');
   await panel.locator('input[name="give-gold"]').fill('10');
   await panel.locator('input[name="give-gold"]').dispatchEvent('change');
   await expect(panel.locator('[data-field="likely"]')).toHaveText('Likely yes');
+  // December 2026: a computer leader answers at once, in their own words.
   await panel.locator('[data-action="send-deal"]').click();
-  await expect(panel).toContainText('Your offer is waiting');
+  await expect(panel.locator('[data-field="leader-says"]')).not.toBeEmpty();
 
   // Denounce, which then shows in their reasons; then war, and a peace offer.
   await panel.locator('[data-action="denounce"]').click();

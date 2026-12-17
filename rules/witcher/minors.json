@@ -1,7 +1,7 @@
 {
   "contentType": "minors",
   "entries": [
-    {"op": "remove", "where": {"id": {"in": ["ur", "byblos", "knossos", "jericho", "hattusa", "mohenjo_daro", "nineveh", "kish", "uruk", "sidon", "meroe", "axum", "la_venta", "caral", "nan_madol", "kerma", "mycenae", "ugarit", "dilmun", "ebla"]}}},
+    {"op": "remove", "where": {"id": {"in": ["ur", "byblos", "knossos", "jericho", "hattusa", "mohenjo_daro", "nineveh", "kish", "uruk", "sidon", "meroe", "axum", "la_venta", "caral", "nan_madol", "kerma", "mycenae", "ugarit", "dilmun", "ebla", "babylon", "pergamon", "corinth", "jerusalem", "delphi", "troy", "sparta", "tyre", "petra", "damascus", "rhodes", "syracuse"]}}},
     {"id": "novigrad", "nameKey": "minor.novigrad.name", "type": "mercantile", "colour": "#c9a227", "cities": [{"name": "Novigrad", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
     {"id": "oxenfurt", "nameKey": "minor.oxenfurt.name", "type": "scientific", "colour": "#3d6fb5", "cities": [{"name": "Oxenfurt", "size": 2, "capital": true}], "units": ["warrior", "archer"]},
     {"id": "gors_velen", "nameKey": "minor.gors_velen.name", "type": "scientific", "colour": "#5a86c4", "cities": [{"name": "Gors Velen", "size": 2, "capital": true}], "units": ["warrior", "archer"]},

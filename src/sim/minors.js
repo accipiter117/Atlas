@@ -52,7 +52,7 @@ export function minorsOf(ruleset, setup = null) {
   const t = theatreOf(ruleset);
   if (t) return (t.minors ?? []).filter((id) => ruleset.minors?.[id]);
   if (!setup?.map || setup.map.preset || !ruleset.tuning?.cityStates) return [];
-  const pool = Object.values(ruleset.minors ?? {}).filter((m) => m.cities.every((c) => c.col === undefined)).map((m) => m.id);
+  const pool = Object.values(ruleset.minors ?? {}).filter((m) => !m.retired && m.cities.every((c) => c.col === undefined)).map((m) => m.id);
   const size = setup.map.size ?? ruleset.tuning?.map?.defaultSize;
   const base = ruleset.tuning.cityStates.bySize?.[size] ?? 0;
   // A setup that does not ask (an old save, a rule test) has none; the setup screen asks for Normal.

@@ -13,6 +13,13 @@
 //   weariness    { faction: points } war weariness, which costs amenities
 //   counters     { faction: { razed, warsDeclared, surprise } }
 //   deals        pending proposals; resources and goldPerTurn running deals
+//   friendships  { "a|b": { since, until } } declared friendships (December 2026): no war
+//                between friends, and the step before an alliance
+//
+// Alliances (December 2026) have a type (military, research, economic, cultural,
+// religious, from allianceTypes.json) and level up the longer they last; each level's
+// effects reach both allies. A deal offered to a computer leader is answered at once
+// with evaluateDeal (as in Civ VI), and a refusal may come back as a counter-offer.
 //
 // Opinion is what one faction thinks of another: the remembered modifiers,
 // live ones (at war, allies, close borders...) and the leader's agenda, each
@@ -41,7 +48,7 @@ export function atWar(state, a, b) {
 // ---------- State ----------
 
 export function emptyDiplomacy() {
-  return { met: [], treaties: {}, peaceUntil: {}, warSince: {}, modifiers: {}, denounced: {}, weariness: {}, counters: {}, deals: [], resources: [], goldPerTurn: [], nextDeal: 1 };
+  return { met: [], treaties: {}, peaceUntil: {}, warSince: {}, modifiers: {}, denounced: {}, weariness: {}, counters: {}, deals: [], resources: [], goldPerTurn: [], nextDeal: 1, friendships: {} };
 }
 
 const dip = (state) => (state.diplomacy ??= emptyDiplomacy());
@@ -92,6 +99,37 @@ export function hasTreaty(state, a, b, kind) {
 /** Factions that are friends of `f` (defensive pact or better). */
 export function friendsOf(state, f) {
   return state.factions.filter((x) => x.id !== f && x.alive && hasTreaty(state, f, x.id, 'defensivePact')).map((x) => x.id);
+}
+
+/** Have the two declared friendship? */
+export function areFriends(state, a, b) {
+  const f = state.diplomacy?.friendships?.[pairKey(a, b)];
+  return Boolean(f) && (f.until === null || f.until > state.turn);
+}
+
+/** An alliance's level (1 to the type's last), by how long it has lasted. */
+export function allianceLevel(state, ruleset, a, b) {
+  const t = treatyOf(state, a, b);
+  if (t?.kind !== 'alliance') return 0;
+  const type = ruleset.allianceTypes?.[t.type ?? 'military'];
+  const levels = type?.levels?.length ?? 1;
+  const every = tun(ruleset).allianceLevelTurns ?? 15;
+  return Math.min(levels, 1 + Math.floor(Math.max(0, state.turn - (t.since ?? state.turn)) / every));
+}
+
+/** The effects a faction gets from its alliances, each at its level. */
+export function allianceEffects(state, ruleset, factionId) {
+  const out = [];
+  if (!ruleset.allianceTypes) return out;
+  for (const [k, t] of Object.entries(state.diplomacy?.treaties ?? {})) {
+    if (t.kind !== 'alliance' || t.team) continue;
+    const [a, b] = k.split('|');
+    if (a !== factionId && b !== factionId) continue;
+    const type = ruleset.allianceTypes[t.type ?? 'military'];
+    const level = allianceLevel(state, ruleset, a, b);
+    for (const e of type?.levels?.[level - 1]?.effects ?? []) out.push({ ...e, scope: e.scope ?? 'everyCity', source: { kind: 'alliance', id: type.id, level } });
+  }
+  return out;
 }
 
 // ---------- Opinion ----------
@@ -186,6 +224,7 @@ export function opinionOf(state, ruleset, holder, about) {
     else if (t?.kind === 'openBorders') add('openBorders', D.openBorders?.amount ?? 2);
     const shared = state.factions.some((x) => x.alive && x.id !== holder && x.id !== about && atWar(state, holder, x.id) && atWar(state, about, x.id));
     if (shared) add('sharedEnemy', D.sharedEnemy?.amount ?? 4);
+    if (areFriends(state, holder, about)) add('friends', D.friends?.amount ?? 8);
   }
   if (state.map && closest(state, holder, about) <= (tun(ruleset).closeBordersDistance ?? 5)) add('closeBorders', D.closeBorders?.amount ?? -4);
   const ag = agendaVerdict(state, ruleset, holder, about);
@@ -271,6 +310,13 @@ export function diplomacyRound(state, ruleset, events) {
       events.push({ type: 'treatyEnded', faction: a, other: b, kind: t.kind });
     }
   }
+  for (const [k, f] of Object.entries(d.friendships ?? {})) {
+    if (f.until !== null && state.turn >= f.until) {
+      delete d.friendships[k];
+      const [a, b] = k.split('|');
+      events.push({ type: 'friendshipEnded', faction: a, other: b });
+    }
+  }
   d.resources = d.resources.filter((r) => state.turn < r.until && !atWar(state, r.from, r.to));
   d.goldPerTurn = d.goldPerTurn.filter((g) => state.turn < g.until);
 }
@@ -304,6 +350,7 @@ function warProblem(state, faction, target) {
   if (!factionOf(state, target)?.alive || target === faction) return refuse('unknownFaction', 'No such faction');
   if (atWar(state, faction, target)) return refuse('alreadyAtWar', 'Already at war');
   if (teammates(state, faction, target)) return refuse('teammate', 'You cannot fight your own team');
+  if (areFriends(state, faction, target)) return refuse('friends', 'You declared friendship with them');
   if ((state.diplomacy?.peaceUntil?.[pairKey(faction, target)] ?? -1) > state.turn) return refuse('peaceTreaty', 'A peace treaty is still in force');
   return null;
 }
@@ -360,13 +407,21 @@ export const denounce = {
     addModifier(state, ruleset, cmd.target, cmd.faction, 'denouncedUs');
     const k = pairKey(cmd.faction, cmd.target);
     if (d.treaties[k] && !d.treaties[k].team) delete d.treaties[k];
+    // Denouncing a friend ends the friendship, and everyone who knows them remembers.
+    if (d.friendships?.[k]) {
+      delete d.friendships[k];
+      for (const f of state.factions) if (f.id !== cmd.faction && f.alive && hasMet(state, f.id, cmd.faction)) addModifier(state, ruleset, f.id, cmd.faction, 'betrayedFriend');
+      events.push({ type: 'friendshipEnded', faction: cmd.faction, other: cmd.target, betrayed: true });
+    }
     events.push({ type: 'denounced', faction: cmd.faction, target: cmd.target, global: true });
   },
 };
 
 // ---------- Deals ----------
 
-export const DEAL_ITEMS = Object.freeze(['gold', 'goldPerTurn', 'resource', 'openBorders', 'defensivePact', 'alliance', 'peace', 'jointWar']);
+export const DEAL_ITEMS = Object.freeze(['gold', 'goldPerTurn', 'resource', 'openBorders', 'defensivePact', 'alliance', 'peace', 'jointWar', 'friendship', 'shareMaps', 'city']);
+/** What a deal is: an offer, a demand (they ask, giving nothing), a request for help, or a counter-offer. */
+export const DEAL_KINDS = Object.freeze(['offer', 'demand', 'request', 'counter']);
 const TREATY_ITEMS = new Set(['openBorders', 'defensivePact', 'alliance']);
 
 function ownsResource(state, ruleset, f, resourceId) {
@@ -448,6 +503,21 @@ export function dealProblem(state, ruleset, deal) {
       if (teammates(state, from, to)) return 'teammate';
       if (hasTreaty(state, from, to, x.type)) return 'alreadyTreaty';
     }
+    if (x.type === 'friendship') {
+      if (war) return 'atWarNeedsPeace';
+      if (areFriends(state, from, to)) return 'alreadyFriends';
+    }
+    if (x.type === 'alliance' && !teammates(state, from, to)) {
+      if (!areFriends(state, from, to) && !all.some((y) => y.type === 'friendship')) return 'needsFriendship';
+      if (x.alliance && !ruleset.allianceTypes?.[x.alliance]) return 'badItem';
+    }
+    if (x.type === 'shareMaps' && all.filter((y) => y.type === 'shareMaps' && y.giver === x.giver).length > 1) return 'badItem';
+    if (x.type === 'city') {
+      const c = state.cities?.[x.city];
+      if (!c || c.faction !== x.giver) return 'notYourCity';
+      if (c.capital) return 'capitalCity';
+      if (all.filter((y) => y.type === 'city' && y.city === x.city).length > 1) return 'badItem';
+    }
     if (x.type === 'jointWar') {
       const t = x.target;
       if (!t || t === from || t === to || !factionOf(state, t)?.alive) return 'unknownFaction';
@@ -486,6 +556,13 @@ export function evaluateDeal(state, ruleset, holder, deal, { opinion = null } = 
       const spare = keptCopies(state, ruleset, x.giver, x.resource) >= 2;
       return -(V[kind] ?? 40) * (spare ? (V.spareShare ?? 0.15) : (V.lastShare ?? 0.8));
     }
+    if (x.type === 'shareMaps') return sign > 0 ? (V.shareMaps ?? 20) : -(V.shareMaps ?? 20) * (V.giveMapsShare ?? 0.5);
+    if (x.type === 'city') {
+      const c = state.cities?.[x.city];
+      const worth = (V.cityBase ?? 120) + (c?.pop ?? 1) * (V.cityPerPop ?? 30) + (c?.buildings?.length ?? 0) * (V.cityPerBuilding ?? 15);
+      // A leader gives up a city very unwillingly.
+      return sign > 0 ? worth : -worth * (V.cityGiveMultiplier ?? 2);
+    }
     return 0;
   };
   for (const x of receives) add(`get:${x.type}`, item(x, 1));
@@ -498,6 +575,7 @@ export function evaluateDeal(state, ruleset, holder, deal, { opinion = null } = 
     const base = V[kind] ?? 10;
     add(kind, op >= need ? base * 0.5 : -base);
   }
+  if (mutual.some((x) => x.type === 'friendship')) add('friendship', op >= (V.minFriendshipOpinion ?? 6) ? (V.friendship ?? 20) * 0.5 : -(V.friendship ?? 20));
   if (mutual.some((x) => x.type === 'peace')) {
     const weariness = state.diplomacy?.weariness?.[holder] ?? 0;
     const ratio = myPower / Math.max(1, theirPower);
@@ -508,6 +586,8 @@ export function evaluateDeal(state, ruleset, holder, deal, { opinion = null } = 
     const vsTarget = myPower / Math.max(1, militaryPower(state, ruleset, x.target));
     add('jointWar', theirOp < 0 && vsTarget >= 0.8 ? (V.jointWar ?? 40) * 0.5 : -(V.jointWar ?? 40));
   }
+  // A demand is weighed against fear: a much stronger neighbour is paid off (December 2026).
+  if (deal.kind === 'demand' && holder === deal.to) add('fear', Math.max(0, theirPower / Math.max(1, myPower) - (V.demandFearFrom ?? 1.3)) * (V.demandFear ?? 60));
   // Opinion weighs less on peace: even a bitter enemy takes peace when losing.
   const peaceDeal = mutual.some((x) => x.type === 'peace');
   add('opinion', op * (V.opinionWeight ?? 3) * (peaceDeal ? (V.peaceOpinionShare ?? 0.25) : 1));
@@ -538,10 +618,21 @@ function enact(state, ruleset, deal, events) {
     if (x.type === 'goldPerTurn') d.goldPerTurn.push({ from: x.giver, to: x.taker, amount: x.amount, until: state.turn + (dv(ruleset).goldPerTurnTurns ?? 30) });
     if (x.type === 'resource') d.resources.push({ from: x.giver, to: x.taker, resource: x.resource, until: state.turn + treatyTurns });
   }
+  if (all.some((y) => y.type === 'friendship')) {
+    (d.friendships ??= {})[k] = { since: state.turn, until: state.turn + (tun(ruleset).friendshipTurns ?? 30) };
+    events.push({ type: 'friendshipDeclared', faction: deal.from, target: deal.to, global: true });
+  }
+  for (const x of all.filter((y) => y.type === 'shareMaps')) {
+    const from = state.fog?.[x.giver];
+    const to = state.fog?.[x.taker];
+    if (from && to) state.fog[x.taker] = to.map((f, i) => (f === 0 && from[i] > 0 ? 1 : f));
+  }
+  for (const x of all.filter((y) => y.type === 'city')) cedeCity(state, ruleset, state.cities[x.city], x.taker, events);
   const best = all.filter((y) => TREATY_ITEMS.has(y.type)).map((y) => y.type).sort((a, b) => levelOf(b) - levelOf(a))[0];
   if (best) {
-    d.treaties[k] = { kind: best, until: state.turn + treatyTurns, team: false };
-    events.push({ type: 'treatySigned', faction: deal.from, target: deal.to, kind: best, global: true });
+    const ally = all.find((y) => y.type === 'alliance');
+    d.treaties[k] = { kind: best, until: state.turn + treatyTurns, team: false, ...(best === 'alliance' ? { type: ally?.alliance ?? 'military', since: state.turn } : {}) };
+    events.push({ type: 'treatySigned', faction: deal.from, target: deal.to, kind: best, alliance: best === 'alliance' ? d.treaties[k].type : undefined, global: true });
   }
   for (const x of all.filter((y) => y.type === 'jointWar')) {
     for (const p of [deal.from, deal.to]) if (!atWar(state, p, x.target)) startWar(state, ruleset, p, x.target, events, { joint: true });
@@ -552,6 +643,78 @@ function enact(state, ruleset, deal, events) {
   addModifier(state, ruleset, deal.to, deal.from, 'dealMade');
 }
 
+/** A city handed over in a deal (working copy): as a city that changes sides by loyalty, not by force. */
+function cedeCity(state, ruleset, city, to, events) {
+  if (!city) return;
+  const from = city.faction;
+  city.faction = to;
+  city.queue = [];
+  city.progress = 0;
+  city.locks = [];
+  if (city.loyalty !== undefined) city.loyalty = ruleset.tuning?.loyalty?.afterFlip ?? 50;
+  for (const u of Object.values(state.units ?? {})) if (u.tile === city.tile && u.faction === from) delete state.units[u.id];
+  if (state.governors) for (const g of Object.values(state.governors[from] ?? {})) if (g?.city === city.id) g.city = null;
+  events.push({ type: 'cityCeded', city: city.id, name: city.name, faction: to, from, global: true });
+}
+
+/**
+ * What `holder` would take instead of a deal it would refuse (null if nothing fits): the
+ * proposer adds gold, then gold per turn, then a spare luxury, then (for peace) a city; or
+ * leaves out what it asked for. The same function gives the screen "What would make this work?".
+ */
+export function counterOffer(state, ruleset, holder, deal, { opinion = null } = {}) {
+  const proposer = holder === deal.from ? deal.to : deal.from;
+  // Work with the proposer's side as `give` (what the proposer hands over).
+  let give = [...(holder === deal.to ? deal.give ?? [] : deal.get ?? [])];
+  let get = [...(holder === deal.to ? deal.get ?? [] : deal.give ?? [])];
+  const value = () => evaluateDeal(state, ruleset, holder, { from: proposer, to: holder, give, get }, { opinion }).value;
+  const okDeal = () => !dealProblem(state, ruleset, { from: proposer, to: holder, give, get });
+  if (value() > 0) return null;
+  // Friendship and alliances are not for sale: no counter-offer buys them.
+  if ([...give, ...get].some((y) => ['friendship', 'alliance', 'defensivePact'].includes(y.type))) return null;
+  const goldNow = factionOf(state, proposer)?.stocks?.gold;
+  const step = (n) => Math.max(5, Math.ceil(n / 5) * 5);
+  // 1. Drop what the proposer asked for, most valuable first, while it still says no.
+  const asked = get.slice();
+  for (const x of asked) {
+    if (value() > 0) break;
+    if (['peace', 'friendship', 'alliance', 'defensivePact', 'openBorders', 'jointWar'].includes(x.type)) continue;
+    get = get.filter((y) => y !== x);
+  }
+  // 2. Gold now, if the proposer has it.
+  if (value() <= 0 && goldNow !== undefined && goldNow > 0) {
+    const old = give.find((y) => y.type === 'gold');
+    const need = step(-value() + 1);
+    const amount = Math.min(goldNow, (old?.amount ?? 0) + need);
+    give = [...give.filter((y) => y.type !== 'gold'), { type: 'gold', amount }];
+  }
+  // 3. Gold per turn.
+  if (value() <= 0) {
+    const V = dv(ruleset);
+    const per = (V.goldPerTurnTurns ?? 30) * (V.goldPerTurnDiscount ?? 0.7) * (V.perGold ?? 1);
+    const n = Math.min(100, Math.ceil((-value() + 1) / per));
+    if (n > 0) give = [...give.filter((y) => y.type !== 'goldPerTurn'), { type: 'goldPerTurn', amount: n }];
+    if (!okDeal()) give = give.filter((y) => y.type !== 'goldPerTurn');
+  }
+  // 4. A spare luxury the holder lacks.
+  if (value() <= 0) {
+    for (const [id, r] of Object.entries(ruleset.resources ?? {})) {
+      if (r.class !== 'luxury' || give.some((y) => y.type === 'resource' && y.resource === id)) continue;
+      const x = { type: 'resource', resource: id };
+      give.push(x);
+      if (!okDeal()) give.pop();
+      else if (value() > 0) break;
+    }
+  }
+  // 5. Peace bought with a city: the proposer's smallest, never the capital.
+  if (value() <= 0 && [...give, ...get].some((y) => y.type === 'peace')) {
+    const towns = Object.values(state.cities ?? {}).filter((c) => c.faction === proposer && !c.capital).sort((a, b) => a.pop - b.pop || (a.id < b.id ? -1 : 1));
+    if (towns[0]) give.push({ type: 'city', city: towns[0].id });
+  }
+  if (value() <= 0 || !okDeal()) return null;
+  return holder === deal.to ? { ...deal, give, get } : { ...deal, give: get, get: give };
+}
+
 export const proposeDeal = {
   validate(state, cmd, ruleset) {
     if (cmd.faction !== currentFactionId(state)) return refuse('notYourTurn', 'Wait for your turn');
@@ -559,11 +722,30 @@ export const proposeDeal = {
     const problem = dealProblem(state, ruleset, { from: cmd.faction, to: cmd.target, give: cmd.give ?? [], get: cmd.get ?? [] });
     return problem ? refuse(problem, 'That deal cannot be made') : null;
   },
-  apply(state, cmd, events) {
+  apply(state, cmd, events, ruleset) {
     const d = dip(state);
-    const deal = { id: `d${d.nextDeal++}`, from: cmd.faction, to: cmd.target, give: cmd.give ?? [], get: cmd.get ?? [], turn: state.turn };
+    const kind = DEAL_KINDS.includes(cmd.kind) ? cmd.kind : 'offer';
+    const deal = { id: `d${d.nextDeal++}`, from: cmd.faction, to: cmd.target, give: cmd.give ?? [], get: cmd.get ?? [], turn: state.turn, kind };
+    // A computer leader answers at once (December 2026), and may come back with a counter-offer.
+    if (factionOf(state, cmd.target)?.kind === 'ai' && tun(ruleset).instantAnswers !== false) {
+      events.push({ type: 'dealProposed', deal: deal.id, faction: deal.from, target: deal.to, kind });
+      if (wouldAccept(state, ruleset, deal.to, deal)) {
+        enact(state, ruleset, deal, events);
+        events.push({ type: 'dealAccepted', deal: deal.id, faction: deal.to, target: deal.from, kind, global: true });
+        return;
+      }
+      addModifier(state, ruleset, deal.from, deal.to, 'refusedOurDeal');
+      events.push({ type: 'dealRefused', deal: deal.id, faction: deal.to, target: deal.from, kind });
+      const counter = kind === 'demand' || kind === 'request' ? null : counterOffer(state, ruleset, deal.to, deal);
+      if (counter && wouldAccept(state, ruleset, deal.to, counter)) {
+        const back = { id: `d${d.nextDeal++}`, from: deal.to, to: deal.from, give: counter.get, get: counter.give, turn: state.turn, kind: 'counter' };
+        d.deals.push(back);
+        events.push({ type: 'dealProposed', deal: back.id, faction: back.from, target: back.to, kind: 'counter' });
+      }
+      return;
+    }
     d.deals.push(deal);
-    events.push({ type: 'dealProposed', deal: deal.id, faction: deal.from, target: deal.to });
+    events.push({ type: 'dealProposed', deal: deal.id, faction: deal.from, target: deal.to, kind });
   },
 };
 
@@ -579,12 +761,15 @@ export const answerDeal = {
     const d = dip(state);
     const deal = d.deals.find((x) => x.id === cmd.deal);
     d.deals = d.deals.filter((x) => x.id !== cmd.deal);
+    const kind = deal.kind ?? 'offer';
     if (cmd.accept) {
       enact(state, ruleset, deal, events);
-      events.push({ type: 'dealAccepted', deal: deal.id, faction: deal.to, target: deal.from, global: true });
+      if (kind === 'demand') addModifier(state, ruleset, deal.from, deal.to, 'metDemand');
+      if (kind === 'request') addModifier(state, ruleset, deal.from, deal.to, 'answeredCall');
+      events.push({ type: 'dealAccepted', deal: deal.id, faction: deal.to, target: deal.from, kind, global: true });
     } else {
-      addModifier(state, ruleset, deal.from, deal.to, 'refusedOurDeal');
-      events.push({ type: 'dealRefused', deal: deal.id, faction: deal.to, target: deal.from });
+      addModifier(state, ruleset, deal.from, deal.to, kind === 'demand' ? 'refusedDemand' : kind === 'request' ? 'refusedRequest' : 'refusedOurDeal');
+      events.push({ type: 'dealRefused', deal: deal.id, faction: deal.to, target: deal.from, kind });
     }
   },
 };

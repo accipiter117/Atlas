@@ -14,6 +14,7 @@ import { renderVictory, renderEnd } from '../victoryPanel.js';
 import { renderGameMenu, codeBox } from '../gameMenu.js';
 import { el, knownWorld, yearText } from '../hud/shared.js';
 import { icon } from '../hud/icons.js';
+import { leaderLine, leaderOf } from '../leaderVoice.js';
 import { yearNow, eraOf } from '../../sim/index.js';
 import { governorsTab, greatPeopleTab, agesTab, congressTab, resourcesTab } from '../depthTabs.js';
 
@@ -41,9 +42,28 @@ export function createOverlays(g) {
       // Graphics overhaul G4: the leader's portrait, if the skin has one.
       portrait: (id) => g.sheets[`leader.${g.ruleset.factions?.[civOf(id)]?.leaders?.[0]}`]?.src ?? null,
       act: {
-        select: (id) => { g.dipUi.selected = id; g.dipUi.deal = null; openDiplomacy(id); },
-        editDeal: (deal) => { g.dipUi.deal = deal; openDiplomacy(); },
-        propose: (target, give, get) => { if (g.run({ type: 'proposeDeal', faction: g.human, target, give, get })) { g.toast(g.tt('dip.sent', { faction: g.civName(target) })); g.dipUi.deal = null; } openDiplomacy(); },
+        select: (id) => { g.dipUi.selected = id; g.dipUi.deal = null; g.dipUi.note = null; g.dipUi.reply = null; openDiplomacy(id); },
+        editDeal: (deal) => { g.dipUi.deal = deal; if (!deal) g.dipUi.note = null; openDiplomacy(); },
+        // A computer leader answers at once (December 2026): their reply shows in their own words.
+        propose: (target, give, get) => {
+          const r = g.run({ type: 'proposeDeal', faction: g.human, target, give, get });
+          g.dipUi.note = null;
+          if (r) {
+            const leader = leaderOf(g.ruleset, g.v, target);
+            const say = (moment) => leaderLine(g.ruleset, g.text, leader, moment, { civ: g.civName(g.human) });
+            const yes = r.events.some((e) => e.type === 'dealAccepted' && e.target === g.human);
+            const no = r.events.some((e) => e.type === 'dealRefused' && e.target === g.human);
+            const counter = r.events.some((e) => e.type === 'dealProposed' && e.kind === 'counter' && e.target === g.human);
+            const friendship = give.some((x) => x.type === 'friendship');
+            const alliance = give.some((x) => x.type === 'alliance');
+            if (yes) g.dipUi.reply = { faction: target, text: say(alliance ? 'alliance' : friendship ? 'friendship' : 'accepted') };
+            else if (counter) g.dipUi.reply = { faction: target, text: say('counter') };
+            else if (no) g.dipUi.reply = { faction: target, text: say('refused') };
+            else g.toast(g.tt('dip.sent', { faction: g.civName(target) }));
+            g.dipUi.deal = null;
+          }
+          openDiplomacy();
+        },
         answer: (deal, accept) => { g.run({ type: 'answerDeal', faction: g.human, deal, accept }); openDiplomacy(); },
         denounce: (target) => { g.run({ type: 'denounce', faction: g.human, target }); openDiplomacy(); },
         declareWar: (target) => { g.run({ type: 'declareWar', faction: g.human, target }); openDiplomacy(); },

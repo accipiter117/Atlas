@@ -19,6 +19,7 @@ import { createMapHud } from './hud/mapHud.js';
 import { createPlayback } from './hud/playback.js';
 import { mapThumb } from './thumb.js';
 import { hideTooltip } from './hud/tooltip.js';
+import { createEncounters } from './screens/encounters.js';
 import { createUnitCard } from './hud/unitCard.js';
 import { createCityDrawer } from './screens/cityDrawer.js';
 import { createDialogs } from './screens/dialogs.js';
@@ -132,6 +133,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   let aimPinned = false;      // a click (not just pointing) chose this enemy: moving the mouse keeps it
   let shootingCity = null;    // a city choosing what to shoot
   let lastTouch = false;
+  let encounters = null;       // leaders and city-states that come to you (December 2026)
   let autoplayAi = null;      // ?debug=1 autoplay: an AI plays your seat too
 
   // Everything the HUD and screen modules (src/ui/hud, src/ui/screens) share with
@@ -321,6 +323,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   const { faithBuys, canBuildHere, mood, buildingList, renderCityDrawer, setCityTab } = createCityDrawer(g);
   const { showCaptureDialog, frontData, sideName, showBattleCard, openBattle, showEventDialog } = createDialogs(g);
   const { openTrees, openDiplomacy, openEmpire, openJournal, nameOf, openVictory, exportInto, openMenu, showEnd } = createOverlays(g);
+  // December 2026: leaders and city-states that come to you.
+  encounters = createEncounters(g);
   // K2: the star map (M, or the top bar's button) and the order waiting for a hex on a world's map.
   const starMap = createStarMapScreen(g);
   let spaceTarget = null;
@@ -635,6 +639,10 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
         const h = housingOf(world, ruleset, c);
         if (h && Math.floor(h.total) - c.pop <= 1) extra.housing = { text: `${c.pop}/${Math.floor(h.total)}`, full: Math.floor(h.total) - c.pop <= 0 };
       }
+      // City-states show their type (science, trade, military...) on the name plate.
+      const minor = v.factions.find((f) => f.id === c.faction)?.minor;
+      const typeIcon = minor ? ruleset.minorTypes?.[ruleset.minors?.[minor]?.type]?.icon : null;
+      if (typeIcon) extra.typeIcon = typeIcon;
       out[c.id] = extra;
     }
     return out;
@@ -683,6 +691,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   /** Toasts for what happened, and the animations and sounds (G6). Returns how long the animations run. */
   function showEvents(events, { rival = false } = {}) {
     const ms = playback.play(events, { rival });
+    encounters?.onEvents(events);
     for (const e of events) {
       if (e.type === 'battle') battleReport(e);
       // The depth pass (docs/DEPTH.md): the calendar, Real Era Stop, ages, governors and the rest.
@@ -708,8 +717,11 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
       if (e.type === 'dealRefused' && e.target === human) toast(tt('game.dealRefused', { faction: civName(e.faction) }));
       if (e.type === 'dealLapsed' && e.faction === human) toast(tt('game.dealLapsed', { faction: civName(e.target) }));
       if (e.type === 'factionMet' && e.faction === human) toast(tt('game.factionMet', { faction: civName(e.other) }));
+      if (e.type === 'friendshipDeclared' && (e.faction === human || e.target === human || v.opinions?.[e.faction])) toast(tt('game.friendshipDeclared', { faction: civName(e.faction), target: civName(e.target) }));
+      if (e.type === 'friendshipEnded' && (e.faction === human || e.other === human)) toast(tt('game.friendshipEnded', { faction: civName(e.faction), target: civName(e.other) }));
+      if (e.type === 'cityCeded' && (e.faction === human || e.from === human || v.cities.some((c) => c.id === e.city))) toast(tt('game.cityCeded', { city: e.name, faction: civName(e.faction), from: civName(e.from) }));
       if (e.type === 'treatyEnded' && (e.faction === human || e.other === human)) toast(tt('game.treatyEnded', { faction: civName(e.faction === human ? e.other : e.faction) }));
-      if (e.type === 'dealProposed' && e.target === human) toast(tt('game.attention.offer', { faction: civName(e.faction) }));
+      if (e.type === 'dealProposed' && e.target === human && e.kind !== 'counter') toast(tt('game.attention.offer', { faction: civName(e.faction) }));
       if (e.type === 'pantheonChosen' && (e.faction === human || v.opinions?.[e.faction])) toast(tt('game.pantheonChosen', { faction: civName(e.faction), belief: ruleset.text[ruleset.beliefs?.[e.belief]?.nameKey] ?? '' }));
       if (e.type === 'religionFounded') toast(tt('game.religionFounded', { faction: civName(e.faction), religion: e.name || religionName(ruleset, v, e.religion) }));
       if (e.type === 'cityConverted' && e.faction === human && e.religion) toast(tt('game.cityConverted', { city: e.name, religion: religionName(ruleset, v, e.religion) }));

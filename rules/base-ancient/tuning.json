@@ -216,7 +216,17 @@
         "minOpenBordersOpinion": -5,
         "peaceOpinionShare": 0.25,
         "spareShare": 0.15,
-        "lastShare": 0.8
+        "lastShare": 0.8,
+        "shareMaps": 20,
+        "giveMapsShare": 0.5,
+        "cityBase": 120,
+        "cityPerPop": 30,
+        "cityPerBuilding": 15,
+        "cityGiveMultiplier": 2,
+        "friendship": 20,
+        "minFriendshipOpinion": 6,
+        "demandFear": 60,
+        "demandFearFrom": 1.3
       },
       "agenda": {
         "largeEmpireRatio": 1.0,
@@ -228,7 +238,10 @@
         "invaderUnits": 2,
         "settledNearDistance": 6,
         "peaceTurns": 20
-      }
+      },
+      "friendshipTurns": 30,
+      "allianceLevelTurns": 15,
+      "instantAnswers": true
     },
     "victory": {
       "turnLimits": {

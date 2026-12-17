@@ -161,7 +161,7 @@ function drawPlate(ctx, c, p, z, colour, selectedCity, religionLens, strategic, 
   const label = c.name;
   const tw = ctx.measureText(label).width;
   const bh = Math.round(fs * 1.6);
-  const star = c.capital ? bh * 0.7 : 0;
+  const star = c.capital || extra.typeIcon ? bh * 0.7 : 0;
   const build = !strategic && extra.build ? extra.build : null;
   const buildText = build ? String(build.turns) : '';
   const bwBuild = build ? bh * 0.8 + ctx.measureText(buildText).width + 6 : 0;
@@ -188,7 +188,7 @@ function drawPlate(ctx, c, p, z, colour, selectedCity, religionLens, strategic, 
   ctx.fillText(String(c.pop), bx + bh / 2, by + bh / 2 + 0.5);
   let x = bx + bh + 6;
   if (star) {
-    if (!drawIcon(ctx, atlas, 'capital', x + star / 2, by + bh / 2, Math.round(bh * 0.7))) {
+    if (!drawIcon(ctx, atlas, extra.typeIcon ?? 'capital', x + star / 2, by + bh / 2, Math.round(bh * 0.75))) {
       ctx.fillStyle = '#ffd34d';
       ctx.beginPath();
       ctx.arc(x + star / 2, by + bh / 2, 3.5, 0, Math.PI * 2);

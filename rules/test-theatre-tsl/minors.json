@@ -22,6 +22,7 @@
       ]
     },
     {
+      "op": "replace",
       "id": "syracuse",
       "nameKey": "minor.syracuse.name",
       "descriptionKey": "minor.syracuse.text",
@@ -42,6 +43,7 @@
       ]
     },
     {
+      "op": "replace",
       "id": "tyre",
       "nameKey": "minor.tyre.name",
       "descriptionKey": "minor.tyre.text",

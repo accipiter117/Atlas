@@ -10,8 +10,9 @@ import { diplomacyRound, pairKey } from '../../src/sim/diplomacy.js';
 import { createAi } from '../../src/ai/index.js';
 
 /** Three (or more) AI factions on a real Small map, all having met, no wars, at f0's turn. */
-function game({ players = 3, teams = null, fog = 'on' } = {}) {
-  const s = createGame(ruleset, { seed: 5, fog, players: Array.from({ length: players }, (_, i) => ({ kind: 'ai', ...(teams ? { team: teams[i] } : {}) })), map: { size: 'small', type: 'continents' } });
+function game({ players = 3, teams = null, fog = 'on', kind = 'ai' } = {}) {
+  // kind 'human': offers wait for an answer (a computer leader answers at once).
+  const s = createGame(ruleset, { seed: 5, fog, players: Array.from({ length: players }, (_, i) => ({ kind, ...(teams ? { team: teams[i] } : {}) })), map: { size: 'small', type: 'continents' } });
   const ids = s.factions.map((f) => f.id);
   for (const a of ids) for (const b of ids) if (a < b && !s.diplomacy.met.includes(pairKey(a, b))) s.diplomacy.met.push(pairKey(a, b));
   return s;
@@ -49,7 +50,7 @@ test('opinion modifiers fade by decayAmount every decayEveryTurns rounds, then v
 });
 
 test('peace treaties hold for the minimum number of turns', () => {
-  let s = game();
+  let s = game({ kind: 'human' });
   s = as(s, 'f0', { type: 'declareWar', target: 'f1' }).state;
   assert.equal(statusOf(s, 'f0', 'f1'), 'war');
   s = as(s, 'f0', { type: 'proposeDeal', target: 'f1', give: [{ type: 'peace' }], get: [] }).state;
@@ -81,7 +82,7 @@ test('gold and gold per turn are worth the same to both sides (with no opinion i
 });
 
 test('AI answers are deterministic and follow evaluateDeal', () => {
-  let s = game();
+  let s = game({ kind: 'human' });
   s.factions[0].stocks.gold = 300;
   s = as(s, 'f0', { type: 'proposeDeal', target: 'f1', give: [{ type: 'gold', amount: 100 }], get: [] }).state;
   s = { ...s, seatIndex: s.seatOrder.indexOf('f1') };
@@ -99,7 +100,7 @@ test('AI answers are deterministic and follow evaluateDeal', () => {
   assert.equal(answers[0].type, 'answerDeal');
   assert.equal(answers[0].accept, true, 'free gold is a yes');
   // A gift the other way (they pay us everything) is a no.
-  let t = game();
+  let t = game({ kind: 'human' });
   t.factions[1].stocks.gold = 300;
   t = as(t, 'f0', { type: 'proposeDeal', target: 'f1', give: [], get: [{ type: 'gold', amount: 300 }] }).state;
   t = { ...t, seatIndex: t.seatOrder.indexOf('f1') };
@@ -152,12 +153,14 @@ test('a defensive pact pulls the partner into a war on its friend', () => {
 });
 
 test('treaties by deal, with a likely answer from the same function; deals that cannot be made are refused', () => {
-  let s = game();
+  let s = game({ kind: 'human' });
   const deal = { from: 'f0', to: 'f1', give: [{ type: 'openBorders' }], get: [] };
   assert.equal(typeof evaluateDeal(s, ruleset, 'f1', deal).value, 'number');
   assert.equal(as(s, 'f0', { type: 'proposeDeal', target: 'f1', give: [{ type: 'peace' }], get: [] }).error, 'notAtWar');
   assert.equal(as(s, 'f0', { type: 'proposeDeal', target: 'f1', give: [{ type: 'gold', amount: 99999 }], get: [] }).error, 'notEnoughGold');
-  s = as(s, 'f0', { type: 'proposeDeal', target: 'f1', give: [{ type: 'alliance' }], get: [] }).state;
+  // December 2026: an alliance grows out of a declared friendship.
+  assert.equal(as(s, 'f0', { type: 'proposeDeal', target: 'f1', give: [{ type: 'alliance' }], get: [] }).error, 'needsFriendship');
+  s = as(s, 'f0', { type: 'proposeDeal', target: 'f1', give: [{ type: 'friendship' }, { type: 'alliance', alliance: 'research' }], get: [] }).state;
   assert.equal(as(s, 'f0', { type: 'proposeDeal', target: 'f1', give: [{ type: 'openBorders' }], get: [] }).error, 'dealPending');
   s = as(s, 'f1', { type: 'answerDeal', deal: s.diplomacy.deals[0].id, accept: true }).state;
   assert.equal(statusOf(s, 'f0', 'f1'), 'alliance');

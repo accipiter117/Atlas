@@ -196,6 +196,8 @@ export const theatres = entryType('theatres', {
 // patron gets: effects through the effects registry, and for some a unit every few turns.
 export const minorTypes = entryType('minorTypes', {
   descriptionKey: key(),
+  // The icon on its city's name plate and in Diplomacy (December 2026).
+  icon: str(),
   effects: effects(),
   gift: obj({ unit: req(str()), every: req(int(1, 100)) }),
   // Envoys (docs/DEPTH.md 5): the yield its envoys bring at 1, 3 and 6.
@@ -215,6 +217,8 @@ export const minors = entryType('minors', {
   cityStyle: oneOf(['ancient', 'stone', 'timber', 'bunker', 'mediterranean', 'northern', 'east_asian', 'steppe']),
   // A unit given to the patron every few turns, in place of the type's own (Numidia's horsemen).
   gift: obj({ unit: req(str()), every: req(int(1, 100)) }),
+  // Kept so old saves still find it, but never drawn for a new game (December 2026).
+  retired: bool(),
 });
 
 // Historical theatres H4: period goals (docs/THEATRES.md 5.3). A civ's goal is worth points,
@@ -265,4 +269,12 @@ export const resolutions = entryType('resolutions', {
     A: req(obj({ textKey: key(), everyone: effects(), target: effects() })),
     B: req(obj({ textKey: key(), everyone: effects(), target: effects() })),
   })),
+});
+
+// Alliances (December 2026): a type chosen when the alliance is signed, whose effects grow with
+// its level (tuning diplomacy.allianceLevelTurns per level). Both allies get the level's effects.
+export const allianceTypes = entryType('allianceTypes', {
+  descriptionKey: key(),
+  icon: str(),
+  levels: req(list(obj({ effects: effects() }), { min: 1, max: 5 })),
 });

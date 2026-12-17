@@ -469,8 +469,10 @@ button.y-chip:hover { border-color: var(--brass-inner); background: var(--brass-
 .dip-leader .dip-op { grid-column: 2; grid-row: 1 / 3; align-self: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .dip-leader.selected { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
 /* H3: minor powers in the diplomacy list: a swatch of their colour, type and patron. */
-.dip-minor { grid-template-columns: 14px 1fr; }
-.dip-minor .minor-swatch { grid-row: 1 / 4; width: 14px; height: 14px; border-radius: 50%; align-self: center; border: 1px solid var(--line); }
+.dip-minor { grid-template-columns: 26px 1fr; }
+.dip-minor .minor-swatch { grid-row: 1 / 4; width: 26px; height: 26px; border-radius: 50%; align-self: center; border: 2px solid var(--line); display: grid; place-items: center; }
+.minor-type-line { display: flex; gap: 10px; align-items: flex-start; }
+.minor-type-line .icon { flex: none; }
 .dip-minor strong, .dip-minor .small { grid-column: 2; }
 .dip-minor.mine { border-color: var(--gold); }
 .dip-minor-detail [data-field="gifts"] { flex-wrap: wrap; }
@@ -1104,3 +1106,21 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .choose-side { display: grid; grid-template-rows: 1fr 1fr; gap: 4px; }
 .choose-side .queue-add { width: 40px; min-height: 0; padding: 0; }
 .suggest-pick { display: flex; align-items: center; gap: 8px; text-align: left; justify-content: flex-start; border-color: var(--gold); margin-bottom: 8px; white-space: normal; }
+
+/* Leaders and city-states that come to you (December 2026): a card under the top bar. */
+.encounter { position: fixed; top: 58px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); z-index: 14;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--brass-inner); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 14px; display: grid; gap: 8px; zoom: var(--ui-scale); }
+.encounter[hidden] { display: none; }
+.encounter h3 { margin: 0 0 4px; font-family: var(--font-heading); font-size: 17px; }
+.encounter p { margin: 0; }
+.encounter-head { display: flex; gap: 12px; align-items: flex-start; }
+.encounter-face { width: 80px; height: 80px; flex: none; border: 2px solid var(--brass-inner); border-radius: var(--radius); object-fit: cover; image-rendering: pixelated; background: var(--paper-deep); }
+.encounter-face.blank, .encounter-face.cs { display: grid; place-items: center; }
+.encounter-face.cs { border-radius: 50%; width: 64px; height: 64px; background: var(--cs); border-color: var(--ink); }
+.encounter-kind { text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.encounter-deal { font-weight: 600; }
+.dip-quote { margin: 4px 0; padding: 6px 10px; border-left: 3px solid var(--gold); font-style: italic; background: color-mix(in srgb, var(--gold) 8%, transparent); border-radius: 0 var(--radius) var(--radius) 0; }
+.dip-offer.kind-demand { border-color: var(--danger); }
+.dip-kind { text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin: 0; }
+.dip-alliance-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.dip-alliance { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }

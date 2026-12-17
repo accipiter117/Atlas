@@ -166,6 +166,93 @@ export const ICONS = {
   'res-iron': (k) => k.poly([[2, 11], [5, 7], [11, 7], [14, 11], [11, 13], [5, 13]], C.steelD).poly([[5, 7], [11, 7], [10, 9], [6, 9]], C.steel),
 };
 
+
+// Yields (December 2026, Civ VI style): a bold pale symbol on a coloured disc with a dark rim,
+// drawn as smooth shapes (vector in the SVG, antialiased in the map atlas) so they read at 16px.
+// Shapes, in a 16x16 box: ['disc', cx, cy, r, fill], ['ell', cx, cy, rx, ry, fill, angleDeg],
+// ['poly', [[x, y]...], fill]. Later shapes sit on top.
+const Y = { cream: '#fff8e6', ink: '#2a1f14' };
+/** Points turned by `deg` degrees round the middle of the box. */
+const turn = (pts, deg) => { const a = (deg * Math.PI) / 180; return pts.map(([x, y]) => [8 + (x - 8) * Math.cos(a) - (y - 8.3) * Math.sin(a), 8.3 + (x - 8) * Math.sin(a) + (y - 8.3) * Math.cos(a)]); };
+const badge = (fill, rim) => [['disc', 8, 8, 7.8, rim], ['disc', 8, 8, 6.7, fill], ['ell', 6.2, 5.2, 3.2, 1.6, 'rgba(255,255,255,0.18)', -35]];
+export const VECTOR_ICONS = {
+  food: [...badge('#5c9e2e', '#2c5a12'),
+    ['poly', [[7.45, 4.2], [8.55, 4.2], [8.55, 13.2], [7.45, 13.2]], Y.cream],
+    ['ell', 8, 3.9, 1.05, 1.7, Y.cream, 0],
+    ...[5.6, 7.9, 10.2].flatMap((y) => [['ell', 6.3, y, 0.95, 1.6, Y.cream, -40], ['ell', 9.7, y, 0.95, 1.6, Y.cream, 40]])],
+  production: [...badge('#d26f22', '#7a370c'),
+    ['poly', turn([[7.25, 6.4], [8.75, 6.4], [9.05, 13.6], [6.95, 13.6]], 40), Y.cream],
+    ['poly', turn([[3.6, 3], [11, 3], [12.6, 4.2], [12.6, 6.8], [3.6, 6.8]], 40), Y.cream]],
+  gold: [...badge('#e3ad1c', '#8a650a'),
+    ['disc', 8, 8, 4.6, '#fff1b8'], ['disc', 8, 8, 3.4, '#f1c73a'],
+    ['poly', [[7.3, 5.6], [8.7, 5.6], [8.7, 10.4], [7.3, 10.4]], '#8a650a']],
+  science: [...badge('#3487d1', '#173f6b'),
+    ['poly', [[6.7, 3.2], [9.3, 3.2], [9.3, 7], [12.6, 12.4], [12, 13.1], [4, 13.1], [3.4, 12.4], [6.7, 7]], Y.cream],
+    ['poly', [[5.1, 10.2], [10.9, 10.2], [12.1, 12.2], [11.7, 12.6], [4.3, 12.6], [3.9, 12.2]], '#7fc2f2'],
+    ['poly', [[6.2, 2.6], [9.8, 2.6], [9.8, 3.4], [6.2, 3.4]], Y.cream]],
+  culture: [...badge('#9a4cc6', '#4e1f6e'),
+    ['poly', [[9.2, 3.2], [10.5, 3.2], [10.5, 10.8], [9.2, 10.8]], Y.cream],
+    ['poly', [[10.5, 3.2], [13, 5.2], [13, 7.2], [10.5, 5.6]], Y.cream],
+    ['ell', 7.9, 11, 2.5, 1.85, Y.cream, -20]],
+  faith: [...badge('#7c86b8', '#363d6b'),
+    ['ell', 8.4, 8.6, 3.6, 2.1, Y.cream, -15],
+    ['disc', 11.4, 6.4, 1.6, Y.cream],
+    ['poly', [[12.6, 6.1], [14.1, 6.6], [12.7, 7.2]], '#f2c14e'],
+    ['poly', [[5.4, 8.4], [9.6, 3], [10.4, 7.4]], Y.cream],
+    ['poly', [[5.4, 9], [2.4, 7.6], [3.2, 10.8]], Y.cream]],
+};
+
+function insideShape(sh, x, y) {
+  if (sh[0] === 'disc') return (x - sh[1]) ** 2 + (y - sh[2]) ** 2 <= sh[3] ** 2;
+  if (sh[0] === 'ell') {
+    const a = (-(sh[6] ?? 0) * Math.PI) / 180;
+    const dx = x - sh[1]; const dy = y - sh[2];
+    const u = dx * Math.cos(a) - dy * Math.sin(a); const v = dx * Math.sin(a) + dy * Math.cos(a);
+    return (u / sh[3]) ** 2 + (v / sh[4]) ** 2 <= 1;
+  }
+  const pts = sh[1];
+  let inside = false;
+  for (let a = 0, b = pts.length - 1; a < pts.length; b = a, a += 1) {
+    const [xa, ya] = pts[a]; const [xb, yb] = pts[b];
+    if ((ya > y) !== (yb > y) && x < ((xb - xa) * (y - ya)) / (yb - ya) + xa) inside = !inside;
+  }
+  return inside;
+}
+
+const rgba = (c) => {
+  const m = /rgba\((\d+),(\d+),(\d+),([\d.]+)\)/.exec(c.replace(/\s/g, ''));
+  if (m) return [+m[1], +m[2], +m[3], +m[4]];
+  return [Number.parseInt(c.slice(1, 3), 16), Number.parseInt(c.slice(3, 5), 16), Number.parseInt(c.slice(5, 7), 16), 1];
+};
+
+/** One pixel of a vector icon at `size` px, 4x4 supersampled: [r, g, b, a]. */
+function vectorPixel(shapes, px, py, size) {
+  let r = 0; let g = 0; let b = 0; let a = 0;
+  const S = 4;
+  for (let j = 0; j < S; j += 1) for (let i = 0; i < S; i += 1) {
+    const x = ((px + (i + 0.5) / S) * 16) / size; const y = ((py + (j + 0.5) / S) * 16) / size;
+    let c = [0, 0, 0, 0];
+    for (const sh of shapes) if (insideShape(sh, x, y)) {
+      const col = rgba(sh[sh[0] === 'poly' ? 2 : sh[0] === 'disc' ? 4 : 5]);
+      const t = col[3];
+      c = [c[0] * (1 - t) + col[0] * t, c[1] * (1 - t) + col[1] * t, c[2] * (1 - t) + col[2] * t, Math.min(1, c[3] + t * (1 - c[3]))];
+    }
+    r += c[0] * c[3]; g += c[1] * c[3]; b += c[2] * c[3]; a += c[3];
+  }
+  if (!a) return [0, 0, 0, 0];
+  return [Math.round(r / a), Math.round(g / a), Math.round(b / a), Math.round((a / (S * S)) * 255)];
+}
+
+function vectorSymbol(name, shapes) {
+  const f = (n) => Math.round(n * 100) / 100;
+  const parts = shapes.map((sh) => {
+    if (sh[0] === 'disc') return `<circle cx="${f(sh[1])}" cy="${f(sh[2])}" r="${f(sh[3])}" fill="${sh[4]}"/>`;
+    if (sh[0] === 'ell') return `<ellipse cx="${f(sh[1])}" cy="${f(sh[2])}" rx="${f(sh[3])}" ry="${f(sh[4])}" fill="${sh[5]}"${sh[6] ? ` transform="rotate(${sh[6]} ${f(sh[1])} ${f(sh[2])})"` : ''}/>`;
+    return `<polygon points="${sh[1].map(([x, y]) => `${f(x)},${f(y)}`).join(' ')}" fill="${sh[2]}"/>`;
+  });
+  return `<symbol id="i-${name}" viewBox="0 0 16 16"><g shape-rendering="geometricPrecision">${parts.join('')}</g></symbol>`;
+}
+
 /** Draw every icon; returns { name: 16x16 colour grid }. */
 export function drawIcons() {
   const out = {};
@@ -222,7 +309,7 @@ export async function writeIcons(root = ROOT) {
   const icons = drawIcons();
   const names = Object.keys(icons);
   await mkdir(join(root, 'assets'), { recursive: true });
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n<!-- Atlas icons: original pixel art drawn by tools/gen/icons.mjs. Do not edit by hand. -->\n${names.map((n) => svgSymbol(n, icons[n])).join('\n')}\n</svg>\n`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n<!-- Atlas icons: original pixel art drawn by tools/gen/icons.mjs. Do not edit by hand. -->\n${names.map((n) => (VECTOR_ICONS[n] ? vectorSymbol(n, VECTOR_ICONS[n]) : svgSymbol(n, icons[n]))).join('\n')}\n</svg>\n`;
   await writeFile(join(root, 'assets', 'icons.svg'), svg);
   // The atlas for the map: 16 icons a row, each at 2x.
   const cols = 16;
@@ -235,11 +322,12 @@ export async function writeIcons(root = ROOT) {
     const i = Math.floor(y / S) * cols + Math.floor(x / S);
     const name = names[i];
     if (!name) return [0, 0, 0, 0];
+    if (VECTOR_ICONS[name]) return vectorPixel(VECTOR_ICONS[name], x % S, y % S, S);
     const c = icons[name][Math.floor((y % S) / 2)][Math.floor((x % S) / 2)];
     return c ? hex(c) : [0, 0, 0, 0];
   });
   await writeFile(join(root, 'assets', 'icons.png'), image);
-  await writeFile(join(root, 'assets', 'icons.json'), `${JSON.stringify({ credits: 'Original Atlas pixel icons drawn in code by tools/gen/icons.mjs, MIT licence.', size: S, icons: at }, null, 1)}\n`);
+  await writeFile(join(root, 'assets', 'icons.json'), `${JSON.stringify({ credits: 'Original Atlas pixel icons (yields as smooth badges) drawn in code by tools/gen/icons.mjs, MIT licence.', size: S, icons: at }, null, 1)}\n`);
   return names;
 }
 

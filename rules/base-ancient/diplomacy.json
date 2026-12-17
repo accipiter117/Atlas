@@ -21,6 +21,12 @@
     {"id": "closeBorders", "amount": -4, "reasonKey": "opinion.closeBorders", "decays": false, "trigger": "live"},
     {"id": "teammates", "amount": 20, "reasonKey": "opinion.teammates", "decays": false, "trigger": "live"},
     {"id": "agendaLike", "amount": 6, "reasonKey": "opinion.agendaLike", "decays": false, "trigger": "agenda"},
-    {"id": "agendaHate", "amount": -6, "reasonKey": "opinion.agendaHate", "decays": false, "trigger": "agenda"}
+    {"id": "agendaHate", "amount": -6, "reasonKey": "opinion.agendaHate", "decays": false, "trigger": "agenda"},
+    {"id": "friends", "amount": 8, "reasonKey": "opinion.friends", "decays": false, "trigger": "live"},
+    {"id": "betrayedFriend", "amount": -10, "reasonKey": "opinion.betrayedFriend", "decays": true, "trigger": "friendshipEnded"},
+    {"id": "metDemand", "amount": 2, "reasonKey": "opinion.metDemand", "decays": true, "trigger": "dealAccepted"},
+    {"id": "refusedDemand", "amount": -6, "reasonKey": "opinion.refusedDemand", "decays": true, "trigger": "dealRefused"},
+    {"id": "answeredCall", "amount": 6, "reasonKey": "opinion.answeredCall", "decays": true, "trigger": "dealAccepted"},
+    {"id": "refusedRequest", "amount": -4, "reasonKey": "opinion.refusedRequest", "decays": true, "trigger": "dealRefused"}
   ]
 }

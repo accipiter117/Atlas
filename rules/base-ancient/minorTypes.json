@@ -1,12 +1,12 @@
 {
   "contentType": "minorTypes",
   "entries": [
-    {"id": "maritime", "nameKey": "minorType.maritime.name", "descriptionKey": "minorType.maritime.text", "effects": [{"effect": "yieldBonus", "yield": "food", "amount": 1, "scope": "coastalCities"}], "envoyYield": "food"},
-    {"id": "mercantile", "nameKey": "minorType.mercantile.name", "descriptionKey": "minorType.mercantile.text", "effects": [{"effect": "yieldBonus", "yield": "gold", "amount": 4, "scope": "capital"}], "envoyYield": "gold"},
-    {"id": "militaristic", "nameKey": "minorType.militaristic.name", "descriptionKey": "minorType.militaristic.text", "gift": {"unit": "spearman", "every": 15}, "envoyYield": "production"},
-    {"id": "cultural", "nameKey": "minorType.cultural.name", "descriptionKey": "minorType.cultural.text", "effects": [{"effect": "yieldBonus", "yield": "culture", "amount": 3, "scope": "capital"}], "envoyYield": "culture"},
-    {"id": "religious", "nameKey": "minorType.religious.name", "descriptionKey": "minorType.religious.text", "effects": [{"effect": "yieldBonus", "yield": "faith", "amount": 3, "scope": "capital"}], "envoyYield": "faith"},
-    {"id": "scientific", "nameKey": "minorType.scientific.name", "descriptionKey": "minorType.scientific.text", "effects": [{"effect": "yieldBonus", "yield": "science", "amount": 3, "scope": "capital"}], "envoyYield": "science"},
-    {"id": "industrial", "nameKey": "minorType.industrial.name", "descriptionKey": "minorType.industrial.text", "effects": [{"effect": "yieldBonus", "yield": "production", "amount": 2, "scope": "capital"}], "envoyYield": "production"}
+    {"id": "maritime", "nameKey": "minorType.maritime.name", "descriptionKey": "minorType.maritime.text", "effects": [{"effect": "yieldBonus", "yield": "food", "amount": 1, "scope": "coastalCities"}], "envoyYield": "food", "icon": "fleet"},
+    {"id": "mercantile", "nameKey": "minorType.mercantile.name", "descriptionKey": "minorType.mercantile.text", "effects": [{"effect": "yieldBonus", "yield": "gold", "amount": 4, "scope": "capital"}], "envoyYield": "gold", "icon": "gold"},
+    {"id": "militaristic", "nameKey": "minorType.militaristic.name", "descriptionKey": "minorType.militaristic.text", "gift": {"unit": "spearman", "every": 15}, "envoyYield": "production", "icon": "strength"},
+    {"id": "cultural", "nameKey": "minorType.cultural.name", "descriptionKey": "minorType.cultural.text", "effects": [{"effect": "yieldBonus", "yield": "culture", "amount": 3, "scope": "capital"}], "envoyYield": "culture", "icon": "culture"},
+    {"id": "religious", "nameKey": "minorType.religious.name", "descriptionKey": "minorType.religious.text", "effects": [{"effect": "yieldBonus", "yield": "faith", "amount": 3, "scope": "capital"}], "envoyYield": "faith", "icon": "faith"},
+    {"id": "scientific", "nameKey": "minorType.scientific.name", "descriptionKey": "minorType.scientific.text", "effects": [{"effect": "yieldBonus", "yield": "science", "amount": 3, "scope": "capital"}], "envoyYield": "science", "icon": "science"},
+    {"id": "industrial", "nameKey": "minorType.industrial.name", "descriptionKey": "minorType.industrial.text", "effects": [{"effect": "yieldBonus", "yield": "production", "amount": 2, "scope": "capital"}], "envoyYield": "production", "icon": "production"}
   ]
 }

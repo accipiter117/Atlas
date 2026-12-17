@@ -1263,3 +1263,14 @@ Matthew's choices: you plus a bot squad; blighted colonists (spores from the min
 - Map layers that states share (terrain, feature, resource) are now changed only through setLayer, which copies the layer first. Clearing woods, districts and wonders had been changing the shared array, so an earlier state could see a later change.
 - Battles are always resolved on the map (setup battleMode auto). The tactical and Killzone battle modules stay in the code, unused, for a later return.
 - Map generation turns coastal mountains into hills and opens a hill pass wherever a range splits a landmass's lowlands, so every coast can reach the sea and every region can be walked to.
+
+## December 2026: diplomacy with leaders, city-states, yield icons
+
+- A deal offered to a computer leader is answered inside proposeDeal with evaluateDeal on the full state (tuning diplomacy.instantAnswers), as Civ VI answers on the spot. The same function the AI planner uses, so the answer matches what the AI would have said on its turn. A refusal may come back as a counter-offer (counterOffer), which never buys friendship or alliances.
+- Deals carry a kind (offer, demand, request, counter). Refusing a demand or a call for help costs opinion (refusedDemand, refusedRequest); paying or answering earns a little (metDemand, answeredCall). A demand is weighed with fear of the demander's army (dealValues.demandFear).
+- Declared friendship is its own record (diplomacy.friendships) beside the treaty ladder: it blocks war between the two and is required for an alliance. Alliances store a type and the turn they began; their level (allianceLevel) and effects (allianceEffects, through the effects registry) follow from that, so nothing ticks each turn.
+- New deal items: friendship, shareMaps (explored land becomes explored for the taker), city (any city but a capital; it changes hands the way a city flips by loyalty).
+- What a met leader can trade is public, as on Civ VI's deal screen: their gold (view.diplomacy.gold) and the luxuries and strategic resources they have and have spare (view.traders, worked out when read). The AI needs this so its offers are never refused for reasons it could not see.
+- Leaders speak through text keys only: leader.<id>.say.<moment> if a leader has its own line, else voice.<voice>.<moment> by the leader's voice field, else the stern voice.
+- City-states: twelve obscure ones are marked retired (kept so old saves load, never drawn for a new game) and twelve well-known ones added. The theatres that define their own Syracuse, Sparta, Tyre and Rhodes replace the base entries. Minor types carry an icon for name plates and Diplomacy.
+- Yield icons are drawn as smooth vector badges (VECTOR_ICONS in tools/gen/icons.mjs), antialiased in the map atlas, instead of 16x16 pixel art, because the pixel versions were hard to read at small sizes.
