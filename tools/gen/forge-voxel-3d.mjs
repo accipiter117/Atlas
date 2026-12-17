@@ -30,7 +30,7 @@ export { textOf };
 
 /** The three versions by distance for the next look: finest up close, lighter in the middle, cubes far away. */
 // Up close the head (the mask's lenses and rims) is traced finer and given a bigger share.
-export const LODS = { near: { step: 0.25, triangles: 11000, perBone: { head: { step: 0.08, share: 3 } } }, mid: { step: 0.35, triangles: 5000 } };
+export const LODS = { near: { step: 0.25, triangles: 11000, perBone: { head: { step: 0.08, share: 3 } } }, mid: { step: 0.45, triangles: 5000 } };
 
 /** One unit's 3D model, made the same way every time. */
 export async function exportUnit(id, { smooth = false, body = false, smoothOpts = {} } = {}) {
