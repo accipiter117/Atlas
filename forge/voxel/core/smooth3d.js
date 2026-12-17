@@ -41,8 +41,11 @@ export function solidOf(shape) {
     const [lo, hi] = lohi(shape.rbox); const r = Math.max(0, Math.min(shape.r ?? 0.5, ...[0, 1, 2].map((i) => (hi[i] - lo[i]) / 2)));
     const ilo = lo.map((v) => v + r); const ihi = hi.map((v) => v - r);
     s = { d: (p) => sdBox(p, ilo, ihi) - r, lo, hi };
+  } else if (shape.and) {
+    const parts = shape.and.map(solidOf).filter(Boolean); if (parts.length < shape.and.length) return null;
+    s = { d: (p) => Math.max(...parts.map((q) => q.d(p))), lo: [0, 1, 2].map((i) => Math.max(...parts.map((q) => q.lo[i]))), hi: [0, 1, 2].map((i) => Math.min(...parts.map((q) => q.hi[i]))) };
   } else if (shape.frustum) {
-    const f = shape.frustum; const R = Math.max(f[4], f[5], f[6], f[7]);
+    const f = shape.frustum; const R = Math.max(f[4], f[5], f[6], f[7]) + Math.abs(f[8] || 0);
     s = { d: (p) => frustumDist(p, f), lo: [f[0] - R, f[1] - R, Math.min(f[2], f[3])], hi: [f[0] + R, f[1] + R, Math.max(f[2], f[3])] };
   } else if (shape.rod) {
     const [x0, y0, z0, x1, y1, z1] = shape.rod; const r = shape.r ?? 0.6;

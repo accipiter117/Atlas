@@ -16,7 +16,8 @@ function moveShape(sh, map, k) {
   if (sh.rbox) { out.rbox = mapBox(sh.rbox); out.r = (sh.r ?? 0.5) * Math.min(...k); }
   if (sh.ell) { const c = map(sh.ell.slice(0, 3)); out.ell = [...c, sh.ell[3] * k[0], sh.ell[4] * k[1], sh.ell[5] * k[2]]; }
   if (sh.rod) { out.rod = [...map(sh.rod.slice(0, 3)), ...map(sh.rod.slice(3, 6))]; out.r = (sh.r ?? 0.6) * (k[0] + k[1] + k[2]) / 3; }
-  if (sh.frustum) { const f = sh.frustum; const a = map([f[0], f[1], f[2]]); const b = map([f[0], f[1], f[3]]); out.frustum = [a[0], a[1], a[2], b[2], f[4] * k[0], f[5] * k[1], f[6] * k[0], f[7] * k[1]]; }
+  if (sh.frustum) { const f = sh.frustum; const a = map([f[0], f[1], f[2]]); const b = map([f[0], f[1], f[3]]); out.frustum = [a[0], a[1], a[2], b[2], f[4] * k[0], f[5] * k[1], f[6] * k[0], f[7] * k[1], (f[8] || 0) * k[0]]; }
+  if (sh.and) out.and = sh.and.map((x) => moveShape(x, map, k));
   if (sh.half) { const one = (h) => [...map(h.slice(0, 3)), h[3] / k[0], h[4] / k[1], h[5] / k[2]]; out.half = Array.isArray(sh.half[0]) ? sh.half.map(one) : one(sh.half); }
   if (sh.cut) out.cut = moveShape(sh.cut, map, k);
   if (sh.clip) {
@@ -42,11 +43,14 @@ export function reshape(u, library, body, detail = null) {
   const swap = (sh, m) => ({ ...sh, ...(sh.c && m[sh.c] ? { c: m[sh.c] } : {}), ...(sh.cut ? { cut: swap(sh.cut, m) } : {}) });
   // Whole parts can be swapped for 3D versions (detail.json replace: by unit, slot:part id, a list of { bone, shapes }).
   const repl = ((detail && detail.replace) || {})[u.id] || {};
-  const own = resolve(u.model, library).parts.flatMap((p) => {
+  // A replacement is painted first, so its own cuts (a hollow, an opening) cannot cut into other parts.
+  const kept = []; const first = [];
+  for (const p of resolve(u.model, library).parts) {
     const key = p.id.split(':').slice(0, 2).join(':');
-    if (repl[key]) return p.id.endsWith(':0') ? repl[key].map((r, i) => ({ id: `${key}:3d${i}`, bone: r.bone, shapes: r.shapes })) : [];
-    const m = swaps[key]; return [m ? { ...p, shapes: p.shapes.map((sh) => swap(sh, m)) } : p];
-  });
+    if (repl[key]) { if (p.id.endsWith(':0')) first.push(...repl[key].map((r, i) => ({ id: `${key}:3d${i}`, bone: r.bone, shapes: r.shapes }))); continue; }
+    const m = swaps[key]; kept.push(m ? { ...p, shapes: p.shapes.map((sh) => swap(sh, m)) } : p);
+  }
+  const own = [...first, ...kept];
   const parts = [...own, ...extra.map((d, i) => ({ id: `detail3d:${i}`, bone: d.bone, shapes: d.shapes }))];
   const bones = u.skeleton.bones; const byId = Object.fromEntries(bones.map((b) => [b.id, b]));
   const K = (id) => (body.scale || {})[id] || [1, 1, 1];

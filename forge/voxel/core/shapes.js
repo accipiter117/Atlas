@@ -6,7 +6,9 @@
 //   { ell: [cx, cy, cz, rx, ry, rz], c }       an ellipsoid (rounded body, head, helmet)
 //   { rod: [x0, y0, z0, x1, y1, z1], r, c }    a rounded rod between two points (limbs, rifle)
 //   { rbox: [x0, y0, z0, x1, y1, z1], r, c }   a box with rounded edges, to the fraction (a pack, a cartridge box)
-//   { frustum: [cx, cy, z0, z1, rx0, ry0, rx1, ry1], c } an upright oval cone cut flat at z0 (radii rx0, ry0) and z1 (a helmet's flared skirt)
+//   { frustum: [cx, cy, z0, z1, rx0, ry0, rx1, ry1, dx], c } an upright oval cone cut flat at z0 (radii rx0, ry0) and z1 (a helmet's flared skirt);
+//                                             dx (optional) moves the bottom's centre forward or back
+//   { and: [<shapes>], c }                     only where all the shapes overlap (a rim along an edge)
 //   { cut: <any shape above> }                  removes voxels (the hollow under a helmet brim)
 //   { at: [x, y, z], c }                        one voxel
 // Any shape may add `half: [px, py, pz, nx, ny, nz]` (or a list of them) to keep only the side of a plane away from its normal,
@@ -18,11 +20,11 @@
 const key = (x, y, z) => `${x},${y},${z}`;
 
 /** About how far p is from an upright oval cone [cx, cy, z0, z1, rx0, ry0, rx1, ry1] (negative inside). */
-export function frustumDist(p, [cx, cy, z0, z1, rx0, ry0, rx1, ry1]) {
+export function frustumDist(p, [cx, cy, z0, z1, rx0, ry0, rx1, ry1, dx = 0]) {
   const lo = Math.min(z0, z1); const hi = Math.max(z0, z1);
   const t = Math.max(0, Math.min(1, (p[2] - z0) / ((z1 - z0) || 1)));
-  const rx = rx0 + (rx1 - rx0) * t; const ry = ry0 + (ry1 - ry0) * t;
-  const rho = Math.hypot((p[0] - cx) / rx, (p[1] - cy) / ry);
+  const rx = rx0 + (rx1 - rx0) * t; const ry = ry0 + (ry1 - ry0) * t; const x0 = cx + dx * (1 - t);
+  const rho = Math.hypot((p[0] - x0) / rx, (p[1] - cy) / ry);
   return Math.max((rho - 1) * Math.min(rx, ry), lo - p[2], p[2] - hi);
 }
 
@@ -68,8 +70,13 @@ function rawCells(shape) {
     }
     return out;
   }
+  if (shape.and) {
+    // Cells inside every one of the shapes.
+    const sets = shape.and.map((sh) => new Set(cells(sh).map((c) => c.join(','))));
+    return [...sets[0]].filter((k) => sets.every((st) => st.has(k))).map((k) => k.split(',').map(Number));
+  }
   if (shape.frustum) {
-    const f = shape.frustum; const R = Math.max(f[4], f[5], f[6], f[7]);
+    const f = shape.frustum; const R = Math.max(f[4], f[5], f[6], f[7]) + Math.abs(f[8] || 0);
     for (let x = Math.floor(f[0] - R); x <= Math.ceil(f[0] + R); x++) for (let y = Math.floor(f[1] - R); y <= Math.ceil(f[1] + R); y++) for (let z = Math.floor(Math.min(f[2], f[3])); z <= Math.ceil(Math.max(f[2], f[3])); z++) {
       if (frustumDist([x + 0.5, y + 0.5, z + 0.5], f) <= 0) out.push([x, y, z]);
     }
