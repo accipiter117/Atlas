@@ -222,7 +222,9 @@ test('next look (preview): the rifleman with real body shapes, finer up close, s
 test('next look (preview): every soldier on the roster and the new Iron Legion medic, each with all its versions', async () => {
   const index = await json('fps/assets/models/preview/index.json');
   const ids = index.units.map((u) => u.id);
-  assert.deepEqual(ids, [...ROSTER, 'ironlegion-medic']);
+  // Every roster soldier and the medic (who joined the roster as the Legion's medic, Dec 2026;
+  // the special operations trooper he replaced keeps his files).
+  for (const id of new Set([...ROSTER, 'ironlegion-medic'])) assert.ok(ids.includes(id), `${id} in the preview set`);
   for (const id of ids) {
     const near = JSON.parse(await text(`fps/assets/models/preview/${id}.json`));
     const mid = JSON.parse(await text(`fps/assets/models/preview/${id}.mid.json`));

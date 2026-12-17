@@ -1252,4 +1252,5 @@ Matthew's choices: you plus a bot squad; blighted colonists (spores from the min
 - **Torch lift on models brightens their own colours** (material colour times up to 7) instead of adding white glow, which flattened lit soldiers into white shapes under the new physically lit material. Hit flash stays a short pale glow.
 - **The Legion medic class is ironlegion-medic**; his sprite sheet was packed from forge/voxel/sheets with tools/fps-pack-sprites.py's own pack function (the Forge files are untouched).
 - Measured with 19 bots all close (software rendering): about 210,000 soldier triangles, under 1 ms of main-thread work a frame for all soldiers. Real frame rate needs a check on a laptop.
+- **Roster change knock-ons**: with the medic on the roster, the Forge's 3D tests expect him in every model set, so the cube and smooth sets were re-exported with tools/gen/forge-voxel-3d.mjs (writes only under fps/assets/models; adds his files and rewrites the two index files to the roster). The preview test in test/forge/voxel3d.test.js had listed the medic as an extra beyond the roster; it now checks that every roster soldier and the medic are in the preview set.
 

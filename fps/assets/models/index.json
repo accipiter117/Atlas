@@ -1,5 +1,6 @@
 {
  "format": "sprite-forge-voxel-mesh-index/1",
+ "look": "cubes",
  "units": [
   {
    "id": "ironlegion-infantry",
@@ -82,11 +83,11 @@
    ]
   },
   {
-   "id": "ironlegion-special-ops",
-   "name": "Iron Legion special operations trooper",
-   "triangles": 2958,
-   "bytes": 76540,
-   "height": 1.828,
+   "id": "ironlegion-medic",
+   "name": "Iron Legion medic",
+   "triangles": 3392,
+   "bytes": 72660,
+   "height": 1.802,
    "anims": [
     "idle",
     "walk",
@@ -94,18 +95,18 @@
     "hurt",
     "death",
     "run",
+    "charge",
     "reload",
     "prone",
     "crawl",
     "rise",
     "proneShoot",
-    "crouch",
-    "crouchWalk",
-    "crouchRise",
-    "crouchShoot",
     "throw",
     "knife",
-    "order"
+    "order",
+    "crouch",
+    "crouchShoot",
+    "crouchWalk"
    ]
   },
   {

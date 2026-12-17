@@ -83,11 +83,11 @@
    ]
   },
   {
-   "id": "ironlegion-special-ops",
-   "name": "Iron Legion special operations trooper",
-   "triangles": 6014,
-   "bytes": 186808,
-   "height": 1.824,
+   "id": "ironlegion-medic",
+   "name": "Iron Legion medic",
+   "triangles": 6022,
+   "bytes": 185999,
+   "height": 1.799,
    "anims": [
     "idle",
     "walk",
@@ -95,18 +95,18 @@
     "hurt",
     "death",
     "run",
+    "charge",
     "reload",
     "prone",
     "crawl",
     "rise",
     "proneShoot",
-    "crouch",
-    "crouchWalk",
-    "crouchRise",
-    "crouchShoot",
     "throw",
     "knife",
-    "order"
+    "order",
+    "crouch",
+    "crouchShoot",
+    "crouchWalk"
    ]
   },
   {
