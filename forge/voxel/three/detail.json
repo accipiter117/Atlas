@@ -370,7 +370,7 @@
       "headgear:legion-helmet": [
         {
           "bone": "head",
-          "name": "Stahlhelm in black steel: a round dome, a short upright band, then the skirt flaring out, low at the back and over the ears, short over the brow, open at the face",
+          "name": "Stahlhelm in black steel: a round dome, a short upright band, then the skirt flaring out, low at the back and over the ears, short over the brow, open at the face, with a rolled rim round its edge",
           "shapes": [
             {
               "ell": [
@@ -429,6 +429,37 @@
                 0.27,
                 0,
                 -1
+              ]
+            },
+            {
+              "frustum": [
+                0.0,
+                0.5,
+                34.4,
+                38.2,
+                6.15,
+                5.9,
+                4.62,
+                4.37
+              ],
+              "c": "?",
+              "half": [
+                [
+                  -5.5,
+                  0.5,
+                  34.9,
+                  0.27,
+                  0,
+                  -1
+                ],
+                [
+                  -5.5,
+                  0.5,
+                  35.6,
+                  -0.27,
+                  0,
+                  1
+                ]
               ]
             },
             {

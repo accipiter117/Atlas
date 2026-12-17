@@ -17,7 +17,7 @@ function moveShape(sh, map, k) {
   if (sh.ell) { const c = map(sh.ell.slice(0, 3)); out.ell = [...c, sh.ell[3] * k[0], sh.ell[4] * k[1], sh.ell[5] * k[2]]; }
   if (sh.rod) { out.rod = [...map(sh.rod.slice(0, 3)), ...map(sh.rod.slice(3, 6))]; out.r = (sh.r ?? 0.6) * (k[0] + k[1] + k[2]) / 3; }
   if (sh.frustum) { const f = sh.frustum; const a = map([f[0], f[1], f[2]]); const b = map([f[0], f[1], f[3]]); out.frustum = [a[0], a[1], a[2], b[2], f[4] * k[0], f[5] * k[1], f[6] * k[0], f[7] * k[1]]; }
-  if (sh.half) { const h = sh.half; const q = map(h.slice(0, 3)); out.half = [...q, h[3] / k[0], h[4] / k[1], h[5] / k[2]]; }
+  if (sh.half) { const one = (h) => [...map(h.slice(0, 3)), h[3] / k[0], h[4] / k[1], h[5] / k[2]]; out.half = Array.isArray(sh.half[0]) ? sh.half.map(one) : one(sh.half); }
   if (sh.cut) out.cut = moveShape(sh.cut, map, k);
   if (sh.clip) {
     // Clip ranges are whole cells, lo to hi inclusive (hi + 1 as a coordinate).

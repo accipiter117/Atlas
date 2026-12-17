@@ -64,8 +64,11 @@ export function solidOf(shape) {
   }
   if (shape.half) {
     // Keep only the side of a plane (point, then the normal pointing away from what is kept).
-    const [px, py, pz, nx, ny, nz] = shape.half; const l = len3(nx, ny, nz) || 1; const inner = s.d;
-    s = { ...s, d: (p) => Math.max(inner(p), ((p[0] - px) * nx + (p[1] - py) * ny + (p[2] - pz) * nz) / l) };
+    // (One plane, or a list of planes: a band between two.)
+    for (const [px, py, pz, nx, ny, nz] of Array.isArray(shape.half[0]) ? shape.half : [shape.half]) {
+      const l = len3(nx, ny, nz) || 1; const inner = s.d;
+      s = { ...s, d: (p) => Math.max(inner(p), ((p[0] - px) * nx + (p[1] - py) * ny + (p[2] - pz) * nz) / l) };
+    }
   }
   return s;
 }

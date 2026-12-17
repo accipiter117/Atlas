@@ -9,7 +9,7 @@
 //   { frustum: [cx, cy, z0, z1, rx0, ry0, rx1, ry1], c } an upright oval cone cut flat at z0 (radii rx0, ry0) and z1 (a helmet's flared skirt)
 //   { cut: <any shape above> }                  removes voxels (the hollow under a helmet brim)
 //   { at: [x, y, z], c }                        one voxel
-// Any shape may add `half: [px, py, pz, nx, ny, nz]` to keep only the side of a plane away from its normal,
+// Any shape may add `half: [px, py, pz, nx, ny, nz]` (or a list of them) to keep only the side of a plane away from its normal,
 // and `clip: { x: [lo, hi], y: [lo, hi], z: [lo, hi] }` to keep only voxels inside
 // those ranges (a belt as a band of the body, a helmet rim as a ring).
 // Model space: x forward, y to the unit's left, z up, the ground at z = 0, feet round x = y = 0.
@@ -30,8 +30,7 @@ function cells(shape) {
   let all = rawCells(shape);
   if (shape.half) {
     // Only the side of a plane (point, then the normal pointing away from what is kept), at cell centres.
-    const [px, py, pz, nx, ny, nz] = shape.half;
-    all = all.filter(([x, y, z]) => (x + 0.5 - px) * nx + (y + 0.5 - py) * ny + (z + 0.5 - pz) * nz <= 0);
+    for (const [px, py, pz, nx, ny, nz] of Array.isArray(shape.half[0]) ? shape.half : [shape.half]) all = all.filter(([x, y, z]) => (x + 0.5 - px) * nx + (y + 0.5 - py) * ny + (z + 0.5 - pz) * nz <= 0);
   }
   const k = shape.clip;
   if (!k) return all;
