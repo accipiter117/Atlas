@@ -161,7 +161,8 @@ export function crouchTimelines(u, spec, ground, topAt) {
  * default; 3 = creases in two darker steps, which costs triangles), teamRole }.
  */
 export function meshOf(u, library, { detail = 1, height = 1.8, anims = null, extra = {}, aoSteps = 1, teamRole = 'accent', crouch = null } = {}) {
-  const { parts } = resolve(u.model, library);
+  // A unit reshaped for 3D (body3d.js) brings its parts already moved.
+  const parts = u.parts3d || resolve(u.model, library).parts;
   const compiled = compile({ parts }, { detail, smooth: false, ao: aoSteps > 1 });
   const vs = 1 / detail;
   const bones = u.skeleton.bones;
@@ -179,7 +180,9 @@ export function meshOf(u, library, { detail = 1, height = 1.8, anims = null, ext
   // The crouches are lowered until the lowest point of the legs touches the ground.
   const legVox = compiled.voxels.filter((v) => LEGS.includes(v.bone));
   const lowOf = (pose) => { const T = boneTransforms(u.skeleton, pose); let b = Infinity; for (const v of legVox) b = Math.min(b, apply(T[v.bone], [(v.x + 0.5) * vs, (v.y + 0.5) * vs, v.z * vs])[2]); return b; };
+  const built3d = new Set();
   if (crouch) Object.assign(timelines, crouchTimelines(u, crouch, (t) => -lowOf(posesOf(u, 'crouch', t)[0] || {}), (t) => topOf(posesOf(u, 'crouch', t)[0] || {}) * s * stretch[2]));
+  if (crouch) for (const n of ['crouch', 'crouchWalk', 'crouchShoot']) built3d.add(n);
   // Small 3D-only corrections from crouch.json: turns added to every key of an animation (the
   // 2D look is seen from above, so a rifle pointing into the floor never showed).
   for (const [a, tw] of Object.entries(crouch?.tweaks || {})) {
@@ -191,6 +194,12 @@ export function meshOf(u, library, { detail = 1, height = 1.8, anims = null, ext
   // No frame may sink the body (legs, pelvis, chest, head) into the ground: such frames are lifted.
   const bodyVox = compiled.voxels.filter((v) => [...LEGS, 'pelvis', 'chest', 'head'].includes(v.bone));
   const bodyLow = (pose) => { const T = boneTransforms(u.skeleton, pose); let b = Infinity; for (const v of bodyVox) b = Math.min(b, apply(T[v.bone], [(v.x + 0.5) * vs, (v.y + 0.5) * vs, v.z * vs])[2]); return b; };
+  let before = null;
+  if (u.before) {
+    const bc = compile({ parts: u.before.parts }, { detail, smooth: false, ao: false });
+    const bv = bc.voxels.filter((v) => [...LEGS, 'pelvis', 'chest', 'head'].includes(v.bone));
+    before = { low: (pose) => { const T = boneTransforms(u.before.skeleton, pose); let b = Infinity; for (const v of bv) b = Math.min(b, apply(T[v.bone], [(v.x + 0.5) * vs, (v.y + 0.5) * vs, v.z * vs])[2]); return b; } };
+  }
   // Colours: one per letter (the letter's own step of its ramp), darker copies for creases.
   const keys = []; const keyIndex = new Map();
   const aoLevel = (v) => (aoSteps < 2 || !(v.ao > 0.3) ? 0 : v.ao > 0.55 ? 2 : 1);
@@ -214,6 +223,9 @@ export function meshOf(u, library, { detail = 1, height = 1.8, anims = null, ext
   for (const a of anims || Object.keys(timelines)) {
     const t = timelines[a]; if (!t) continue;
     const poses = posesOf(u, a, t);
+    // A reshaped body keeps each frame's contact with the ground as the original had it (a longer-legged
+    // soldier lying down would otherwise hover).
+    if (before && !built3d.has(a)) for (const p of poses) { const d = before.low(p) - bodyLow(p); if (Math.abs(d) > 1e-6) { const r = (p.root || [0, 0, 0]).slice(); r[2] += d; p.root = r; } }
     for (const p of poses) { const low = bodyLow(p); if (low < -0.01 / (s * stretch[2])) { const r = (p.root || [0, 0, 0]).slice(); r[2] -= low; p.root = r; } }
     const sp = u.speeds || {}; const ms = sp[a] || (a === 'crouch' ? sp.idle : a === 'crouchShoot' ? sp.shoot : a === 'crouchWalk' && sp.walk ? Math.round(sp.walk * (crouch?.walk?.speed || 1.2)) : 0) || 100;
     const tracks = {};

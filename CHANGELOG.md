@@ -180,6 +180,11 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Sprite Forge 3D: trying real body shapes on the Legion rifleman (Dec 2026)
+
+What you can try:
+- In the 3D viewer, pick the Iron Legion infantryman and press **Next look**: longer legs, a smaller head and narrower shoulders, closer to a real soldier than the sprite-sized build. Switch back to Smooth to compare. Only the rifleman has it for now; nothing in the game or the sprites has changed.
+
 ## Sprite Forge 3D: smooth 3D soldiers (Dec 2026)
 
 What you can try:

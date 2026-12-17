@@ -267,7 +267,7 @@ export function smoothOf(u, library, opts = {}) {
   const { step = 0.35, triangles = 6000, crease = 70, bend = { thighL: 0.1, thighR: 0.1, shinL: 0.08, shinR: 0.08 } } = opts;
   const base = meshOf(u, library, opts);
   const s = base.voxel * base.detail; // metres per model unit
-  const { parts } = resolve(u.model, library);
+  const parts = u.parts3d || resolve(u.model, library).parts;
   const byBone = new Map(); for (const p of parts) { if (!byBone.has(p.bone)) byBone.set(p.bone, []); byBone.get(p.bone).push(...p.shapes); }
   const boneIndex = Object.fromEntries(base.skeleton.map((b, i) => [b.name, i]));
   const traced = [];

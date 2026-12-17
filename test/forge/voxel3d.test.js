@@ -183,3 +183,17 @@ test('smooth look: three.js r128 builds one skinned mesh with true normals, lit 
   for (let i = 0; i < pos.count; i += 31) { v.fromBufferAttribute(pos, i); s.mesh.boneTransform(i, v); assert.ok(Number.isFinite(v.x + v.y + v.z)); }
   const scene = new THREE.Scene(); scene.add(s.object); s.dispose(); assert.equal(scene.children.length, 0);
 });
+
+test('3D body shapes (preview): the rifleman stands 1.8 m with longer legs and a smaller head, crouches to 1.2 m, and never sinks', async () => {
+  const before = JSON.parse(SMOOTH['ironlegion-infantry']);
+  const now = await exportUnit('ironlegion-infantry', { smooth: true, body: true });
+  assert.equal(`${JSON.stringify(now)}\n`, await text('fps/assets/models/preview/ironlegion-infantry.json'), 'run node tools/gen/forge-voxel-3d.mjs ironlegion-infantry --preview');
+  const legs = ['thighL', 'shinL', 'thighR', 'shinR'];
+  const ratio = (m) => boundsOf(m, 'idle', 0, legs).max[1] / boundsOf(m, 'idle', 0).max[1];
+  const headH = (m) => { const h = boundsOf(m, 'idle', 0, ['head']); return h.max[1] - h.min[1]; };
+  assert.ok(ratio(now) > ratio(before) + 0.04, 'longer legs');
+  assert.ok(headH(now) < headH(before) * 0.92, 'smaller head');
+  assert.ok(Math.abs(boundsOf(now, 'idle', 0, ['head']).max[1] - 1.8) <= 0.09);
+  assert.ok(Math.abs(boundsOf(now, 'crouch', 0, ['head']).max[1] - 1.2) <= 0.08);
+  for (const [a, an] of Object.entries(now.anims)) for (let f = 0; f < an.frames; f += 3) assert.ok(boundsOf(now, a, f, BODY).min[1] > -0.05, `${a} ${f}`);
+});

@@ -5,7 +5,9 @@ import { build } from './three/voxel3d.js';
 
 const THREE = window.THREE;
 const ROOT = '../../fps/assets/models/';
-let look = new URLSearchParams(location.search).get('look') === 'cubes' ? '' : 'smooth/';
+const LOOKS = { cubes: '', smooth: 'smooth/', preview: 'preview/' };
+let look = LOOKS[new URLSearchParams(location.search).get('look')] ?? 'smooth/';
+let previews = new Set();
 const BASE = () => `${ROOT}${look}`;
 const $ = (id) => document.getElementById(id);
 const canvas = $('view');
@@ -41,7 +43,14 @@ function placeCamera() {
 }
 
 let loading = 0;
+function showLooks(id) {
+  // "Next look" only for soldiers being tried in it (fps/assets/models/preview/).
+  const btn = $('look').querySelector('[data-look="preview/"]'); btn.hidden = !previews.has(id);
+  if (btn.hidden && look === 'preview/') look = 'smooth/';
+  for (const x of $('look').children) x.classList.toggle('on', x.dataset.look === look);
+}
 async function loadUnit(id) {
+  showLooks(id);
   // Picking quickly: only the last soldier asked for is shown, and the old one always goes first.
   const ticket = ++loading;
   const r = await fetch(`${BASE()}${id}.json`); const text = await r.text();
@@ -116,6 +125,7 @@ $('pause').addEventListener('click', () => { paused = !paused; if (paused) tPaus
 $('crowd').addEventListener('click', () => { if (crowd.length) { for (const c of crowd) c.dispose(); crowd = []; $('crowd').textContent = '20 soldiers'; } else makeCrowd(); });
 
 index = await (await fetch(`${ROOT}index.json`)).json();
+try { previews = new Set((await (await fetch(`${ROOT}preview/index.json`)).json()).units.map((u) => u.id)); } catch { previews = new Set(); }
 for (const u of index.units) { const o = document.createElement('option'); o.value = u.id; o.textContent = u.name; $('unit').append(o); }
 const want = new URLSearchParams(location.search).get('unit');
 $('unit').value = index.units.some((u) => u.id === want) ? want : index.units[0].id;
