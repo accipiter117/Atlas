@@ -61,6 +61,12 @@ function place(t, target) {
   let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), win.innerWidth - w - 8);
   let y = r.bottom + 8;
   if (y + h > win.innerHeight - 8) y = Math.max(8, r.top - h - 8);
+  // Inside the side panel (the city screen), open beside the panel so it hides none of the list.
+  const side = target.closest?.('.unit-panel')?.getBoundingClientRect();
+  if (side && side.right + w + 16 < win.innerWidth) {
+    x = side.right + 8;
+    y = Math.min(Math.max(8, r.top), win.innerHeight - h - 8);
+  }
   t.style.left = `${Math.round(x)}px`;
   t.style.top = `${Math.round(y)}px`;
 }
@@ -106,6 +112,7 @@ export function hideTooltip() {
 
 /** Give an element a tooltip. contentFn() returns { title, lines, key } (or null for none). */
 export function attachTooltip(target, contentFn) {
+  target.dataset.tipManaged = '1';
   const win = target.ownerDocument.defaultView;
   let press = null;
   const later = (ms) => {
@@ -132,4 +139,36 @@ export function attachTooltip(target, contentFn) {
     press = null;
   }, true);
   target.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTooltip(); });
+}
+
+/**
+ * Every plain `title` in the page shows as one of these cards too (December 2026), after the
+ * same delay, instead of the browser's slow grey box. The title moves to data-tip while the
+ * mouse is on it (so the browser's own does not show as well) and comes back after.
+ */
+export function installTitleTips(doc) {
+  const win = doc.defaultView;
+  let on = null;
+  doc.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse' || mode === 'off') return;
+    const target = e.target.closest?.('[title], [data-tip]');
+    if (!target || target === on || target.dataset.tipManaged) return;
+    if (target.hasAttribute('title')) { target.dataset.tip = target.getAttribute('title'); target.removeAttribute('title'); }
+    on = target;
+    const text = target.dataset.tip;
+    if (!text) return;
+    clearTimeout(timer);
+    timer = win.setTimeout(() => {
+      if (!target.isConnected) return;
+      const [first, ...rest] = text.split('\n');
+      showTooltip(target, rest.length ? { title: first, lines: rest.map((t) => ({ text: t })) } : { lines: [{ text: first }] });
+    }, DELAYS[mode] ?? 400);
+  });
+  doc.addEventListener('pointerout', (e) => {
+    if (!on || on.contains(e.relatedTarget)) return;
+    if (on.dataset.tip) on.setAttribute('title', on.dataset.tip);
+    on = null;
+    hideTooltip();
+  });
+  doc.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && on) hideTooltip(); });
 }

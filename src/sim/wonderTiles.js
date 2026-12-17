@@ -10,7 +10,7 @@
 //   placement { terrain: [...], water, flat, hills, river, nextToDistrict, districtBuilding,
 //               nextToImprovement, nextToResource }
 
-import { neighbourCache } from './map.js';
+import { neighbourCache, setLayer } from './map.js';
 import { distance } from './borders.js';
 import { knows } from './progression.js';
 import { districtAt } from './districts.js';
@@ -99,8 +99,8 @@ export function placeWonder(state, ruleset, city, id, tile, cost) {
   state.wonderTiles = { ...(state.wonderTiles ?? {}), [tile]: { id, city: city.id, built: false, cost } };
   const map = state.map;
   const f = map.feature[tile] >= 0 ? map.featureIds[map.feature[tile]] : null;
-  if (f && (ruleset.tuning?.districts?.clears ?? ['forest', 'jungle', 'marsh']).includes(f)) map.feature[tile] = -1;
-  if (map.resource[tile] >= 0 && ruleset.resources[map.resourceIds[map.resource[tile]]]?.class === 'bonus') map.resource[tile] = -1;
+  if (f && (ruleset.tuning?.districts?.clears ?? ['forest', 'jungle', 'marsh']).includes(f)) setLayer(map, 'feature', tile, -1);
+  if (map.resource[tile] >= 0 && ruleset.resources[map.resourceIds[map.resource[tile]]]?.class === 'bonus') setLayer(map, 'resource', tile, -1);
   if (map.improvement && map.improvement[tile] >= 0) map.improvement[tile] = -1;
   city.worked = (city.worked ?? []).filter((t) => t !== tile);
   city.locks = (city.locks ?? []).filter((t) => t !== tile);

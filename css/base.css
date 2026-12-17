@@ -724,14 +724,22 @@ kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1px soli
 .save-list { display: grid; gap: 8px; }
 .save-item { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; align-items: center; gap: 12px; }
 .save-group { margin-top: 8px; font: 600 12px/1.2 var(--font-heading); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
-.game-menu { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: start; }
+.game-menu { display: grid; gap: 12px; }
+/* The menu is a compact card in the middle of the screen (December 2026). */
+.panel-overlay:has(.game-menu) { place-items: center; }
+.panel-overlay:has(.game-menu) .panel-card { width: min(440px, 100%); max-height: 100%; overflow-y: auto; border: 2px solid var(--brass-inner); }
+.menu-summary { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); }
+.menu-summary dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.menu-summary dd { margin: 0; font-weight: 600; }
+.menu-screens { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.menu-screens .btn { justify-content: flex-start; display: inline-flex; align-items: center; gap: 8px; }
 .menu-list { display: grid; gap: 8px; }
 .save-dialog { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 8px; }
 .save-dialog h3 { margin: 0; font: 600 18px/1.3 var(--font-heading); }
 .help-glossary { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
 .help-glossary dt { font-weight: 700; }
 .help-glossary dd { margin: 0; }
-@media (max-width: 899px) { .game-menu { grid-template-columns: 1fr; } .save-item { grid-template-columns: 1fr; } }
+@media (max-width: 899px) { .save-item { grid-template-columns: 1fr; } }
 .save-dialog[hidden] { display: none; }
 
 /* Setup (graphics overhaul G7): two panes that fit a 1366x768 screen without scrolling the page. */
@@ -1077,3 +1085,22 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .age-bar { position: relative; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--line) 30%, transparent); overflow: hidden; }
 .age-fill { position: absolute; inset: 0 auto 0 0; background: var(--gold); }
 .age-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--danger); }
+
+/* Production list (December 2026): grouped rows with what each choice gives. */
+.choose-groups { display: grid; gap: 10px; }
+.choose-group h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.choose-item .turns { display: inline-flex; align-items: center; gap: 3px; font-variant-numeric: tabular-nums; }
+.choose-item .gives { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.choose-item .gives:empty { display: none; }
+.choose-item .chip { display: inline-flex; align-items: center; gap: 3px; }
+.choose-item .reason { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.choose-item.suggested { border-color: var(--gold); }
+.choose-item.suggested .reason { color: var(--ink); font-weight: 600; white-space: normal; }
+/* City status (December 2026): food, housing, mood, loyalty and defence in one tight block. */
+.city-status { display: grid; gap: 2px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius); font-size: 12.5px; line-height: 1.35; }
+.city-status p { margin: 0; }
+.city-status .city-pop { font-weight: 600; }
+.city-status .city-food, .city-status .city-housing, .city-status .mood { font-size: 12.5px; font-weight: 400; }
+.choose-side { display: grid; grid-template-rows: 1fr 1fr; gap: 4px; }
+.choose-side .queue-add { width: 40px; min-height: 0; padding: 0; }
+.suggest-pick { display: flex; align-items: center; gap: 8px; text-align: left; justify-content: flex-start; border-color: var(--gold); margin-bottom: 8px; white-space: normal; }

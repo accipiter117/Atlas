@@ -25,7 +25,7 @@ import { random, createRng } from '../core/rng.js';
 import { atWar, addModifier } from './diplomacy.js';
 import { activeWorld, multiWorld, worldData, lookAt } from './worlds.js';
 import { canStand, unitsAt } from './units.js';
-import { neighbourCache } from './map.js';
+import { neighbourCache, setLayer } from './map.js';
 import { distance } from './borders.js';
 import { currentFactionId } from './queries.js';
 import { sideOf } from './frontline.js';
@@ -595,9 +595,9 @@ export const launchWarhead = {
     const strength = def.warhead.strength ?? 60;
     const zone = new Set(area);
     for (const t of area) {
-      map.terrain[t] = k;
-      map.hills[t] = 0;
-      map.feature[t] = -1;
+      setLayer(map, 'terrain', t, k);
+      setLayer(map, 'hills', t, 0);
+      setLayer(map, 'feature', t, -1);
       if (map.improvement) map.improvement[t] = -1;
       if (map.works) delete map.works[t];
     }

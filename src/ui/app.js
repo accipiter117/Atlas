@@ -24,7 +24,7 @@ async function loadSetup() {
   if (!renderSetup) ({ renderSetup, defaultSetup, toSetup, selectionOf, optionsOf } = await import('./setup.js'));
 }
 import { codeBox } from './gameMenu.js';
-import { setTooltipDelay } from './hud/tooltip.js';
+import { setTooltipDelay, installTitleTips } from './hud/tooltip.js';
 import { drawThumb } from './thumb.js';
 import { helpBody } from './helpContent.js';
 import { createAudio } from '../render/audio/index.js';
@@ -98,6 +98,7 @@ function el(doc, tag, props = {}, ...children) {
 }
 
 export function startApp(doc, { loadModSources, loadSheets } = {}) {
+  installTitleTips(doc);
   const win = doc.defaultView;
   const storage = browserStorage(win);
   const modsScreen = doc.getElementById('mods');

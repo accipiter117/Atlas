@@ -41,11 +41,12 @@ export function codeBox(doc, text, code, fileName) {
 }
 
 /**
- * The in-game menu (graphics overhaul G7, docs/OVERHAUL.md 5.1): Resume, Save, Load,
- * Settings, Help and Exit to title. Save opens a small dialog in place with the save's
- * name, Save, and "Share as code".
+ * The in-game menu (graphics overhaul G7, redrawn December 2026): a compact card in the middle
+ * of the screen, like Civ VI's pause menu. The game at a glance (your civ, the date, era and
+ * difficulty), quick links to the main screens, then Resume, Save, Load, Settings, Help and
+ * Exit to title. Save opens a small form in place with the save's name, Save, and "Share as code".
  */
-export function renderGameMenu(doc, host, { text, label, onSave, onExport, onLoad, onSettings, onHelp, onTitle, onClose }) {
+export function renderGameMenu(doc, host, { text, label, summary = [], screens = [], onSave, onExport, onLoad, onSettings, onHelp, onTitle, onClose, icon = null }) {
   const tt = (k, a) => t(text, k, a);
   const name = el(doc, 'input', { type: 'text', name: 'saveName', maxlength: '60', value: label, 'aria-label': tt('menu.saveName') });
   const out = el(doc, 'div', { dataset: { field: 'menu-out' }, 'aria-live': 'polite' });
@@ -61,13 +62,19 @@ export function renderGameMenu(doc, host, { text, label, onSave, onExport, onLoa
   host.replaceChildren(
     el(doc, 'div', { class: 'tree-head' }, el(doc, 'h2', {}, tt('menu.title')), el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'close-menu' }, onclick: onClose }, tt('tree.close'))),
     el(doc, 'div', { class: 'menu-body game-menu' },
+      summary.length ? el(doc, 'dl', { class: 'menu-summary', dataset: { field: 'menu-summary' } }, ...summary.map((r) => el(doc, 'div', {}, el(doc, 'dt', {}, r.label), el(doc, 'dd', {}, r.value)))) : null,
       el(doc, 'div', { class: 'menu-list' },
         item('resume', tt('menu.resume'), onClose, true),
-        item('open-save', tt('menu.saveGame'), () => { dialog.hidden = false; name.focus({ preventScroll: true }); }),
-        item('open-load', tt('menu.load'), onLoad),
-        item('open-settings', tt('menu.settings'), onSettings),
+        item('open-save', tt('menu.saveGame'), () => { dialog.hidden = !dialog.hidden; if (!dialog.hidden) name.focus({ preventScroll: true }); }),
+        dialog,
+        el(doc, 'div', { class: 'menu-pair' },
+          item('open-load', tt('menu.load'), onLoad),
+          item('open-settings', tt('menu.settings'), onSettings))),
+      screens.length ? el(doc, 'div', { class: 'menu-screens', dataset: { field: 'menu-screens' } },
+        ...screens.map((x) => el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: `menu-${x.id}` }, title: x.key ? `${x.label} (${x.key})` : x.label, onclick: x.open },
+          icon ? icon(doc, x.icon, { size: 16 }) : null, el(doc, 'span', {}, x.label)))) : null,
+      el(doc, 'div', { class: 'menu-pair' },
         item('open-help', tt('menu.help'), onHelp),
-        item('to-title', tt('menu.toTitle'), onTitle)),
-      dialog));
+        item('to-title', tt('menu.toTitle'), onTitle))));
   host.querySelector('[data-action="resume"]').focus({ preventScroll: true });
 }

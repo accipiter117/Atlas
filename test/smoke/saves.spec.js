@@ -56,7 +56,7 @@ test('setup, autosave, Continue, export and import', async ({ page }, info) => {
     await page.waitForFunction(() => !window.__atlasGame.busy);
     if ((await turnOf(page)) !== before) break;
     const skip = page.locator('[data-act="skip"]:not([disabled])');
-    const option = page.locator('.choose-item:not([disabled])').first();
+    const option = page.locator('.choose-item[data-kind="unit"]:not([disabled])').first();
     if (await skip.count()) await skip.first().click();
     else if (await option.count() && await option.isVisible()) await option.click();
     else { await next.click(); await page.waitForFunction(() => !window.__atlasGame.busy); }
@@ -120,7 +120,9 @@ test('a whole Small Quick game with the AI on every seat reaches the end screen'
     expect(r.refusals).toEqual([]);
     if (r.winner) break;
   }
-  expect(r.winner).not.toBeNull();
+  // The game ends with a winner, or earlier when your own seat (played by an AI here) is knocked out.
+  const out = await page.evaluate(() => { const g = window.__atlasGame; return !g.state.cities || Object.values(g.state.cities).every((c) => c.faction !== g.human); });
+  expect(r.winner !== null || out).toBe(true);
   expect(r.turn).toBeLessThanOrEqual(221);
   const panel = page.locator('[data-field="panel"]');
   await expect(panel.locator('[data-field="end-title"]')).toBeVisible();
@@ -128,6 +130,6 @@ test('a whole Small Quick game with the AI on every seat reaches the end screen'
   await expect(panel).toContainText('World seed 4242');
   await page.screenshot({ path: `test-results/end-${info.project.name}.png` });
   // A finished game refuses more turns.
-  expect(await page.evaluate(() => window.__atlasGame.state.winner.victory)).toBe(r.winner.victory);
+  if (r.winner) expect(await page.evaluate(() => window.__atlasGame.state.winner.victory)).toBe(r.winner.victory);
   expect(errors).toEqual([]);
 });

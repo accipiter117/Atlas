@@ -399,6 +399,19 @@
         },
         {
           "layer": "improvement",
+          "improvement": "lumber_mill",
+          "sprites": [
+            "world-hut",
+            "world-stump"
+          ],
+          "count": [
+            2,
+            2
+          ],
+          "size": 0.9
+        },
+        {
+          "layer": "improvement",
           "improvement": [
             "fishing_boats",
             "fishery"

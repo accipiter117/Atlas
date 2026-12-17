@@ -16,7 +16,7 @@
 //               Minor bonuses (0.5) add up and the total is rounded down, as in Civ VI.
 //   boostAdjacent   every specialty district next to this one gets this much of its own yield
 
-import { neighbourCache } from './map.js';
+import { neighbourCache, setLayer } from './map.js';
 import { distance } from './borders.js';
 import { knows, speedMultiplier } from './progression.js';
 import { sumHook } from './effects/index.js';
@@ -281,8 +281,8 @@ export function placeDistrict(state, ruleset, city, id, tile) {
   city.districts = [...districtsOf(city), entry];
   const map = state.map;
   const f = featureOf(state, tile);
-  if (f && (ruleset.tuning?.districts?.clears ?? ['forest', 'jungle', 'marsh']).includes(f)) map.feature[tile] = -1;
-  if (resourceOf(state, ruleset, tile)?.class === 'bonus') map.resource[tile] = -1;
+  if (f && (ruleset.tuning?.districts?.clears ?? ['forest', 'jungle', 'marsh']).includes(f)) setLayer(map, 'feature', tile, -1);
+  if (resourceOf(state, ruleset, tile)?.class === 'bonus') setLayer(map, 'resource', tile, -1);
   if (map.improvement && map.improvement[tile] >= 0) map.improvement[tile] = -1;
   city.worked = (city.worked ?? []).filter((t) => t !== tile);
   city.locks = (city.locks ?? []).filter((t) => t !== tile);

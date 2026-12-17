@@ -13,7 +13,7 @@
 
 import { missionaryMove } from './planners/religion.js';
 import { traderMove } from './planners/trade.js';
-import { attackProblem, combatKind, rangeOf, improvementProblem, builderTargets, foundingProblem, findPath, atWar, tileYields, housingOf, UNEXPLORED, VISIBLE } from '../sim/index.js';
+import { harvestProblem, attackProblem, combatKind, rangeOf, improvementProblem, builderTargets, foundingProblem, findPath, atWar, tileYields, housingOf, UNEXPLORED, VISIBLE } from '../sim/index.js';
 import { neighbourCache } from '../sim/index.js';
 import { weightsOf, odds, dist } from './evaluate.js';
 import { surroundingsKnown } from './planners/expansion.js';
@@ -117,6 +117,16 @@ export function decideUnit(world, view, ruleset, memory, unit, ctx) {
   }
 
   if (tags.includes('worker')) {
+    // Clear the woods under it to rush a wonder or district its city is building (and keep the
+    // last few woods of a city for lumber mills).
+    if (!harvestProblem(world, ruleset, me, unit.tile)) {
+      const city = world.cities?.[world.owner?.[unit.tile]];
+      const head = city?.queue?.[0];
+      const woods = city ? (world.owner ?? []).filter((o, i) => o === city.id && world.map.feature[i] >= 0 && ruleset.features[world.map.featureIds[world.map.feature[i]]]?.harvest).length : 0;
+      if (head && ['wonder', 'district'].includes(head.kind) && woods > (th.keepWoods ?? 2)) {
+        return { cmd: { type: 'harvestFeature', faction: me, unit: unit.id }, score: 5, reasonKey: 'ai.reason.harvest', params: { city: city.name } };
+      }
+    }
     const job = ctx.builderJob(unit);
     if (!job) return null;
     if (job.from === unit.tile) return { cmd: { type: 'buildImprovement', faction: me, unit: unit.id, improvement: job.improvement, tile: job.tile }, score: job.gain, reasonKey: 'ai.reason.improve', params: { improvement: job.improvement } };

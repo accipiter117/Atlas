@@ -1,9 +1,9 @@
-// Killzone Extrasolar War: a front line instead of settlers; attacking opens the platoon battle,
-// and its result comes back to the map and moves the front. (Once Phase 19's test of Killzone:
+// Killzone Extrasolar War: a front line instead of settlers; an attack settles at once on the map
+// (no battle screen since December 2026) and moves the front. (Once Phase 19's test of Killzone:
 // The Front, which was folded into the war.)
 import { test, expect } from '@playwright/test';
 
-test('Killzone: a front instead of settlers, and a platoon battle that moves it', async ({ page }, info) => {
+test('Killzone: a front instead of settlers, and an attack that moves it', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop-1366', 'the laptop layout');
   test.setTimeout(120_000);
   const errors = [];
@@ -14,9 +14,9 @@ test('Killzone: a front instead of settlers, and a platoon battle that moves it'
   await page.locator('select[name="conversion"]').selectOption('killzone-war');
   // Killzone: The Front is gone from the list; the war is the one Killzone game.
   await expect(page.locator('select[name="conversion"] option[value="killzone"]')).toHaveCount(0);
+  // Battles are always one unit against another on the map: no battle settings.
   await page.locator('[data-tab="advanced"]').click();
-  await expect(page.locator('select[name="battleMode"]')).toHaveValue('ask');
-  await expect(page.locator('select[name="battleModule"]')).toHaveValue('killzone');
+  await expect(page.locator('select[name="battleMode"]')).toHaveCount(0);
   await page.locator('[data-tab="players"]').click();
   await page.locator('select[name="faction"]').selectOption('isa');
   await page.locator('[data-action="start-game"]').click();
@@ -57,24 +57,12 @@ test('Killzone: a front instead of settlers, and a platoon battle that moves it'
   });
   const res = await page.evaluate(({ mine, spot }) => window.__atlasGame.debug.run({ type: 'attack', faction: window.__atlasGame.human, unit: mine, target: spot }), setup);
   expect(res?.ok).toBe(true);
-  const card = page.locator('[data-field="overlay"]');
-  await expect(card.locator('[data-battle="fight"]')).toBeVisible();
-  await card.locator('[data-battle="fight"]').click();
-  const screen = page.locator('[data-field="battle-screen"]');
-  await expect(screen.locator('[data-field="kz-platoons"]')).toContainText('Your platoons');
-  await screen.locator('[data-kz="begin"]').click();
-  await screen.locator('[data-kz="speed-8"]').click();
-  await page.waitForTimeout(2000);
-  await page.screenshot({ path: `test-results/killzone-battle-${info.project.name}.png` });
-  await screen.locator('[data-kz="finish"]').click();
-  await expect(screen.locator('[data-field="kz-outcome"]')).toBeVisible({ timeout: 60_000 });
-  await screen.locator('[data-kz="continue"]').click();
-  await expect(screen).toBeHidden();
+  await expect(page.locator('[data-field="battle-screen"]')).toBeHidden();
   const after = await page.evaluate(({ spot }) => {
     const g = window.__atlasGame;
-    return { module: g.state.battleLog.at(-1).module, control: g.state.frontline.control[spot], pending: g.state.pendingBattle };
+    return { module: g.state.battleLog.at(-1).module, control: g.state.frontline.control[spot], pending: g.state.pendingBattle ?? null };
   }, setup);
-  expect(after.module).toBe('killzone');
+  expect(after.module).toBe('auto');
   expect(after.pending).toBeNull();
   expect(after.control).not.toBe(setup.control);
   expect(errors).toEqual([]);

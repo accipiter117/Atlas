@@ -56,6 +56,16 @@ test('found a city, read the drawer, focus, lock a tile, follow the advice', asy
   await expect(page.locator('.choose-item').first().locator('.reason')).not.toBeEmpty();
   // An empty entry must never show up as the word "null" in the panel.
   await expect(page.locator('.unit-panel')).not.toContainText('null');
+  // December 2026: grouped like Civ VI, each row says what it gives, and hovering shows the full card.
+  await expect(page.locator('.choose-group[data-group="unit"] h4')).toBeVisible();
+  await expect(page.locator('.choose-item[data-item="warrior"] .gives')).toContainText(/\d/);
+  if (!touch) {
+    await page.locator('.choose-item[data-item="warrior"]').hover();
+    await expect(page.locator('#atlas-tooltip')).toBeVisible();
+    await expect(page.locator('#atlas-tooltip')).toContainText(/Combat strength \d+/);
+    await page.screenshot({ path: `test-results/city-tooltip-${info.project.name}.png` });
+    await page.mouse.move(5, 400);
+  }
   await page.screenshot({ path: `test-results/city-drawer-${info.project.name}.png` });
 
   // The advice now says to choose production; Do it opens this city.

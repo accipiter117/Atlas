@@ -11,7 +11,7 @@
     "frontline.winBonus": 0.5,
     "frontline.startSoftness": 25,
     "setup.maxAis": 1,
-    "setup.battleMode": "ask",
+    "setup.battleMode": "auto",
     "setup.battleModule": "killzone",
     "battle.killzone": {
       "durationSec": 300,

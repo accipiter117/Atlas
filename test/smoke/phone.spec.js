@@ -93,7 +93,7 @@ test('the phone layout plays with taps only, every target big enough', async ({ 
     if (await close.count() && await close.isVisible()) {
       // A city with nothing to build: pick the first choice, then close it.
       const idleCity = await page.locator('.unit-panel').innerText().then((t) => t.includes('nothing yet'));
-      const option = page.locator('.choose-item:not([disabled])').first();
+      const option = page.locator('.choose-item[data-kind="unit"]:not([disabled])').first();
       if (idleCity && await option.count()) { await option.scrollIntoViewIfNeeded(); await option.tap(); continue; }
       await close.tap();
       continue;

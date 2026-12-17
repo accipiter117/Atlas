@@ -1254,3 +1254,12 @@ Matthew's choices: you plus a bot squad; blighted colonists (spores from the min
 - Measured with 19 bots all close (software rendering): about 210,000 soldier triangles, under 1 ms of main-thread work a frame for all soldiers. Real frame rate needs a check on a laptop.
 - **Roster change knock-ons**: with the medic on the roster, the Forge's 3D tests expect him in every model set, so the cube and smooth sets were re-exported with tools/gen/forge-voxel-3d.mjs (writes only under fps/assets/models; adds his files and rewrites the two index files to the roster). The preview test in test/forge/voxel3d.test.js had listed the medic as an extra beyond the roster; it now checks that every roster soldier and the medic are in the preview set.
 
+
+## December 2026: production list, chopping, battles, maps
+
+- The production list shows every option grouped by kind (Districts, Buildings, Wonders, Units), cheapest first, with what each gives as icon chips and a hover card. The ranked "best first" order is kept only for the single Suggested pick, as the old top-four list hid most choices and gave no way to compare them.
+- Plain `title` hints become the shared tooltip card through one delegated listener (installTitleTips), so every hint looks and times the same without wiring each button.
+- Clearing a feature (harvestFeature) pays its harvest yields, scaled by era (tuning builders.harvestPerEra) and game speed, straight into the owning city's production or food. It needs the feature's harvest tech and a hex inside your borders, as in Civ VI.
+- Map layers that states share (terrain, feature, resource) are now changed only through setLayer, which copies the layer first. Clearing woods, districts and wonders had been changing the shared array, so an earlier state could see a later change.
+- Battles are always resolved on the map (setup battleMode auto). The tactical and Killzone battle modules stay in the code, unused, for a later return.
+- Map generation turns coastal mountains into hills and opens a hill pass wherever a range splits a landmass's lowlands, so every coast can reach the sea and every region can be walked to.

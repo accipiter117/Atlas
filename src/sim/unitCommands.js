@@ -9,6 +9,8 @@ import { maxMoves, slotOf, unitsAt, isEnemy, promotionSum, isEmbarked } from './
 import { sumHook } from './effects/index.js';
 import { improvementProblem, builderTargets, placeImprovement } from './improvements.js';
 import { assignCitizens } from './cities.js';
+import { setLayer } from './map.js';
+import { eraOf, speedMultiplier, knows } from './progression.js';
 import { clearCampAt } from './raiders.js';
 import { onEnter, afterMove, theatreHealPenalty } from './war.js';
 
@@ -250,4 +252,65 @@ export function finishImprovement(state, ruleset, improvement, tile, unit, event
     if (owner && state.cities[owner]) assignCitizens(state, ruleset, state.cities[owner]);
     updateVisibility(state, ruleset, unit.faction);
   }
+}
+
+/**
+ * harvestFeature (December 2026): a builder clears the woods, jungle or marsh on its hex, as in
+ * Civilization VI. It spends a charge, and what the feature gives (its harvest yields, grown by a
+ * quarter for each era its owner has passed, times the game speed's pace) goes to the city that
+ * owns the hex: production into its current build, food into its store.
+ */
+export const harvestFeature = {
+  validate(state, cmd, ruleset) {
+    const [unit, problem] = ownUnit(state, cmd);
+    if (problem) return problem;
+    if (!(ruleset.units[unit.type]?.tags ?? []).includes('worker')) return refuse('notBuilder', 'Only builders can clear land');
+    if (unit.moves <= 0) return refuse('noMoves', 'This unit has no moves left');
+    if ((unit.charges ?? 0) < 1) return refuse('noCharges', 'This builder has no charges left');
+    const why = harvestProblem(state, ruleset, cmd.faction, unit.tile);
+    return why ? refuse(why, `Nothing to clear there (${why})`) : null;
+  },
+  apply(state, cmd, events, ruleset) {
+    const unit = state.units[cmd.unit];
+    const tile = unit.tile;
+    const map = state.map;
+    const feature = map.featureIds[map.feature[tile]];
+    const city = state.cities[state.owner[tile]];
+    const got = harvestYields(state, ruleset, cmd.faction, feature);
+    setLayer(map, 'feature', tile, -1);
+    // A lumber mill or other improvement that needed the feature goes with it.
+    if (map.improvement?.[tile] >= 0 && (ruleset.improvements[map.improvementIds[map.improvement[tile]]]?.validFeatures ?? []).includes(feature) && !ruleset.improvements[map.improvementIds[map.improvement[tile]]]?.validTerrain) map.improvement[tile] = -1;
+    if (got.production) city.progress = (city.progress ?? 0) + got.production;
+    if (got.food) city.food = (city.food ?? 0) + got.food;
+    unit.charges -= 1;
+    unit.moves = 0;
+    unit.acted = true;
+    events.push({ type: 'featureHarvested', faction: unit.faction, tile, feature, city: city.id, yields: got, unit: unit.id, charges: unit.charges });
+    if (unit.charges <= 0) {
+      delete state.units[unit.id];
+      events.push({ type: 'unitRemoved', unit: unit.id, reason: 'noCharges' });
+    }
+    assignCitizens(state, ruleset, city);
+  },
+};
+
+/** What clearing a feature gives a faction now: { production, food }. */
+export function harvestYields(state, ruleset, factionId, feature) {
+  const h = ruleset.features?.[feature]?.harvest;
+  if (!h) return {};
+  const era = ruleset.eras?.[eraOf(state, ruleset, factionId)]?.index ?? 0;
+  const k = (1 + era * (ruleset.tuning?.builders?.harvestPerEra ?? 0.25)) * speedMultiplier(state, ruleset);
+  return Object.fromEntries(Object.entries(h.yields ?? {}).map(([y, n]) => [y, Math.round(n * k)]));
+}
+
+/** Why the builder's hex cannot be cleared by this faction (a code), or null. */
+export function harvestProblem(state, ruleset, factionId, tile) {
+  const map = state.map;
+  const feature = map.feature[tile] >= 0 ? map.featureIds[map.feature[tile]] : null;
+  const def = feature ? ruleset.features[feature] : null;
+  if (!def?.removable || !def.harvest) return 'nothingToClear';
+  const owner = state.owner?.[tile];
+  if (owner === null || owner === undefined || state.cities[owner]?.faction !== factionId) return 'notYourLand';
+  if (def.harvest.requires?.tech && !knows(state, factionId, def.harvest.requires.tech)) return 'needsTech';
+  return null;
 }

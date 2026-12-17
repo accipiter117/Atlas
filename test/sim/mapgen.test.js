@@ -133,3 +133,39 @@ test('a new game builds its map from a fork of the seed, leaving the main dice u
   assert.equal(hashValue(generated), hashValue(generateMap(ruleset, { seed: 777, size: 'small', type: 'pangaea', factions: 2 })));
   assert.equal(state.map.starts.length, 2);
 });
+
+test('December 2026: no mountain on a coast, and mountains never cut a landmass into pieces', async () => {
+  for (const type of ['continents', 'pangaea', 'islands', 'highlands']) {
+    for (const seed of [1, 2]) {
+      const m = generateMap(ruleset, { seed, size: 'small', type });
+      const id = (i) => m.terrainIds[m.terrain[i]];
+      const water = (i) => /ocean|coast|lake/.test(id(i));
+      const land = m.terrain.map((_, i) => i).filter((i) => !water(i));
+      for (const i of land) if (id(i) === 'mountain') assert.ok(!neighbourTiles(m, i).some(water), `${type} ${seed}: coastal mountain at ${i}`);
+      // Lowland reachable from lowland: walk the land without crossing mountains; every lowland
+      // hex of a landmass is in one group.
+      const group = new Map();
+      let n = 0;
+      for (const s of land) {
+        if (id(s) === 'mountain' || group.has(s)) continue;
+        n += 1;
+        const stack = [s];
+        group.set(s, n);
+        while (stack.length) for (const k of neighbourTiles(m, stack.pop())) if (!water(k) && id(k) !== 'mountain' && !group.has(k)) { group.set(k, n); stack.push(k); }
+      }
+      // Each lowland group touches a different landmass (no two groups joined by land through mountains).
+      const mass = new Map();
+      let masses = 0;
+      for (const s of land) {
+        if (mass.has(s)) continue;
+        masses += 1;
+        const stack = [s];
+        mass.set(s, masses);
+        while (stack.length) for (const k of neighbourTiles(m, stack.pop())) if (!water(k) && !mass.has(k)) { mass.set(k, masses); stack.push(k); }
+      }
+      const groupsPerMass = new Map();
+      for (const [t, gid] of group) { const ms = mass.get(t); groupsPerMass.set(ms, new Set([...(groupsPerMass.get(ms) ?? []), gid])); }
+      for (const [ms, set] of groupsPerMass) assert.equal(set.size, 1, `${type} ${seed}: landmass ${ms} split by mountains`);
+    }
+  }
+});

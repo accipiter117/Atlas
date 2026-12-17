@@ -209,6 +209,20 @@ export function drawImprovementArt(ctx, cx, cy, id, colours) {
       ctx.fillRect(cx - 1, cy + 3, 6, 2);
       break;
     }
+    case 'lumber_mill': {
+      // A stack of logs beside a saw-shed roof.
+      for (let k = 0; k < 3; k += 1) {
+        ctx.fillStyle = shade(colours.hide, -0.25 + k * 0.08);
+        ctx.fillRect(cx - 7 + k, cy + 2 - k * 2, 8, 2);
+        ctx.fillStyle = shade(colours.hide, 0.2);
+        ctx.fillRect(cx - 7 + k, cy + 2 - k * 2, 1, 2);
+      }
+      ctx.fillStyle = ink;
+      ctx.fillRect(cx + 2, cy - 5, 7, 1);
+      ctx.fillRect(cx + 3, cy - 4, 1, 7);
+      ctx.fillRect(cx + 8, cy - 4, 1, 7);
+      break;
+    }
     case 'camp': {
       // Two hide tents and a fire.
       for (const [ox, oy] of [[-4, -1], [4, 2]]) {

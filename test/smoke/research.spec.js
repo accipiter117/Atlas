@@ -47,7 +47,7 @@ test('research tree, queueing, and the AI journal', async ({ page }, info) => {
   const next = page.locator('[data-action="next"]');
   for (let turn = 1, clicks = 0; turn < 5 && clicks < 60; clicks += 1) {
     const skip = page.locator('[data-act="skip"]:not([disabled])');
-    const option = page.locator('.choose-item:not([disabled])').first();
+    const option = page.locator('.choose-item[data-kind="unit"]:not([disabled])').first();
     if (await skip.count()) await skip.first().click();
     else if (await option.count() && await option.isVisible()) await option.click();
     else { await next.click(); await page.waitForFunction(() => !window.__atlasGame.busy); }

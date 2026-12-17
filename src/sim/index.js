@@ -15,6 +15,7 @@ export { foodToGrow } from './growth.js';
 export { buildOptions, foundingProblem, workable, itemCost, citiesOf, specialistSlots, hasResource } from './cities.js';
 export { adjacencyBonus, buildingProblem } from './buildings.js';
 export { improvementProblem, builderTargets } from './improvements.js';
+export { harvestProblem, harvestYields } from './unitCommands.js';
 export { amenitiesFor, luxuriesOf } from './amenities.js';
 export { upkeepOf } from './economy.js';
 export { effectsFor, HANDLERS, buildingDef } from './effects/index.js';

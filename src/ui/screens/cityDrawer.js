@@ -3,8 +3,10 @@
 // everything the game screen shares comes in through `g` (see game.js).
 
 import { housingOf, knows, foodToGrow, districtAdjacency, districtProblem, bestDistrictTile, districtLimit, specialtyCount, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax, loyaltyChange, governorIn } from '../../sim/index.js';
+import { describeItem, itemIcon } from '../hud/itemInfo.js';
+import { attachTooltip } from '../hud/tooltip.js';
 import { el, fill, knownWorld, rankOptions, fmt, signed } from '../hud/shared.js';
-import { icon, unitIconName } from '../hud/icons.js';
+import { icon } from '../hud/icons.js';
 import { adjacencyLines, adjacencyTotal } from '../hud/districtText.js';
 
 // Which city tab is open, kept as you move between cities.
@@ -113,7 +115,6 @@ export function createCityDrawer(g) {
     const prod = Math.max(1, y.total.production);
     const price = head ? buyPrice(g.ruleset, c, world) : null;
     const options = rankOptions(g.v, g.ruleset, c, g.tt);
-    const shown = g.showAllOptions ? options : options.slice(0, 4);
     const borderIn = Math.max(1, Math.ceil((borderCost(c, g.ruleset.tuning) - c.culture) / Math.max(0.1, y.total.culture)));
     const focuses = Object.values(g.ruleset.focuses ?? {});
 
@@ -130,14 +131,34 @@ export function createCityDrawer(g) {
         el(g.doc, 'button', { type: 'button', class: 'icon-btn', disabled: i === 0, 'aria-label': g.tt('city.queueUp', { item: g.itemName(item) }), dataset: { queueUp: String(i) }, onclick: () => g.cityCmd({ type: 'moveQueueItem', index: i, to: i - 1 }) }, '▲'),
         el(g.doc, 'button', { type: 'button', class: 'icon-btn', disabled: i === c.queue.length - 1, 'aria-label': g.tt('city.queueDown', { item: g.itemName(item) }), dataset: { queueDown: String(i) }, onclick: () => g.cityCmd({ type: 'moveQueueItem', index: i, to: i + 1 }) }, '▼'),
         el(g.doc, 'button', { type: 'button', class: 'icon-btn', 'aria-label': g.tt('city.queueRemove', { item: g.itemName(item) }), dataset: { queueRemove: String(i) }, onclick: () => g.cityCmd({ type: 'removeQueueItem', index: i }) }, '✕'))));
-    const chooseList = (list) => el(g.doc, 'ul', { class: 'choose', dataset: { field: 'options' } }, ...list.map((o) => el(g.doc, 'li', {},
-      el(g.doc, 'button', { type: 'button', class: `choose-item${head?.id === o.item.id ? ' current' : ''}`, dataset: { item: o.item.id }, onclick: () => (g.placesOnTile(o.item) ? g.startPlacement(o.item, 'setProduction') : g.cityCmd({ type: 'setProduction', item: o.item })) },
-        el(g.doc, 'span', { class: 'name' }, icon(g.doc, o.item.kind === 'unit' ? unitIconName(g.ruleset, o.item.id) : o.item.kind === 'district' ? 'city' : 'production', { size: 16 }), g.itemName(o.item)),
-        el(g.doc, 'span', { class: 'turns' }, g.tt('city.turns', { n: o.turns })),
-        el(g.doc, 'span', { class: 'reason' }, o.reason)),
-      el(g.doc, 'button', { type: 'button', class: 'queue-add', 'aria-label': g.tt('city.queueAdd', { item: g.itemName(o.item) }), title: g.tt('city.queueAdd', { item: g.itemName(o.item) }), onclick: () => (g.placesOnTile(o.item) ? g.startPlacement(o.item, 'queueProduction') : g.cityCmd({ type: 'queueProduction', item: o.item })) }, '+'),
-      // K8: what this item is and does, in the reference screen (click or tap).
-      el(g.doc, 'button', { type: 'button', class: 'queue-add ref-info', dataset: { refItem: `${o.item.kind}:${o.item.id}` }, 'aria-label': g.tt('ref.about', { item: g.itemName(o.item) }), title: g.tt('ref.about', { item: g.itemName(o.item) }), onclick: () => g.openReference({ kind: o.item.kind, id: o.item.id }) }, '?'))));
+    // The production list (December 2026): grouped like Civ VI's panel (districts, buildings,
+    // wonders, units), each row with what it gives and its turns, the full detail on hover, and the
+    // single best pick for this city marked Suggested with the reason.
+    const best = options[0];
+    const row = (o) => {
+      const info = describeItem(world, g.ruleset, c, o.item, g.tt, o.turns);
+      const pick = el(g.doc, 'button', { type: 'button', class: `choose-item${head?.id === o.item.id ? ' current' : ''}${o === best ? ' suggested' : ''}`, dataset: { item: o.item.id, kind: o.item.kind },
+        onclick: () => (g.placesOnTile(o.item) ? g.startPlacement(o.item, 'setProduction') : g.cityCmd({ type: 'setProduction', item: o.item })) },
+      el(g.doc, 'span', { class: 'name' }, icon(g.doc, itemIcon(g.ruleset, o.item), { size: 16 }), g.itemName(o.item)),
+      el(g.doc, 'span', { class: 'turns' }, icon(g.doc, 'turn', { size: 16 }), String(o.turns)),
+      el(g.doc, 'span', { class: 'gives' }, ...info.chips.map((ch) => el(g.doc, 'span', { class: 'chip' }, icon(g.doc, ch.icon, { size: 16 }), ch.text))),
+      el(g.doc, 'span', { class: 'reason' }, o === best ? g.tt('prod.suggested', { reason: o.reason }) : (info.blurb || o.reason)));
+      attachTooltip(pick, () => ({ title: info.title, lines: [...(info.blurb ? [{ text: info.blurb, muted: true }] : []), ...info.lines, { text: o.reason, muted: true }] }));
+      return el(g.doc, 'li', {}, pick, el(g.doc, 'div', { class: 'choose-side' },
+        el(g.doc, 'button', { type: 'button', class: 'queue-add', 'aria-label': g.tt('city.queueAdd', { item: g.itemName(o.item) }), title: g.tt('city.queueAdd', { item: g.itemName(o.item) }), onclick: () => (g.placesOnTile(o.item) ? g.startPlacement(o.item, 'queueProduction') : g.cityCmd({ type: 'queueProduction', item: o.item })) }, '+'),
+        // K8: what this item is and does, in the reference screen (click or tap).
+        el(g.doc, 'button', { type: 'button', class: 'queue-add ref-info', dataset: { refItem: `${o.item.kind}:${o.item.id}` }, 'aria-label': g.tt('ref.about', { item: g.itemName(o.item) }), title: g.tt('ref.about', { item: g.itemName(o.item) }), onclick: () => g.openReference({ kind: o.item.kind, id: o.item.id }) }, '?')));
+    };
+    const GROUPS = ['repair', 'district', 'building', 'wonder', 'unit'];
+    const chooseList = (list) => el(g.doc, 'div', { class: 'choose-groups', dataset: { field: 'options' } }, ...GROUPS.map((kind) => {
+      const inGroup = list.filter((o) => o.item.kind === kind);
+      if (!inGroup.length) return null;
+      // Inside a group, cheapest first (as in Civ VI), so the list reads the same each turn.
+      inGroup.sort((a, b) => a.turns - b.turns || g.itemName(a.item).localeCompare(g.itemName(b.item)));
+      return el(g.doc, 'section', { class: 'choose-group', dataset: { group: kind } },
+        el(g.doc, 'h4', {}, g.tt(`prod.group.${kind}`), el(g.doc, 'span', { class: 'muted' }, ` ${inGroup.length}`)),
+        el(g.doc, 'ul', { class: 'choose' }, ...inGroup.map(row)));
+    }));
 
     // K3: your command posts on this world (works with war.deploy), for buying units to the front.
     const commandPosts = () => Object.entries(g.v.map?.works ?? {}).filter(([t, wk]) => {
@@ -149,17 +170,18 @@ export function createCityDrawer(g) {
         el(g.doc, 'p', { dataset: { field: 'building' } }, head
           ? g.tt('city.building', { item: g.itemName(head), n: Math.max(1, Math.ceil((itemCost(g.ruleset, head, world, c) - c.progress) / prod)) })
           : g.tt('city.buildingNothing')),
-        head && price !== null ? el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'buy' }, disabled: (g.v.stocks?.gold ?? 0) < price, onclick: () => g.cityCmd({ type: 'buyItem' }) }, icon(g.doc, 'gold', { size: 16 }), g.tt('city.buy', { price })) : null,
+        head && price > 0 ? el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'buy' }, disabled: (g.v.stocks?.gold ?? 0) < price, onclick: () => g.cityCmd({ type: 'buyItem' }) }, icon(g.doc, 'gold', { size: 16 }), g.tt('city.buy', { price })) : null,
         // K3: buy a unit straight to one of your command posts on this world.
         ...(head?.kind === 'unit' && price !== null ? commandPosts().map((t, i) => el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: `buy-deploy-${i}` }, disabled: (g.v.stocks?.gold ?? 0) < price,
           onclick: () => g.cityCmd({ type: 'buyItem', deploy: t }) }, icon(g.doc, 'gold', { size: 16 }), g.tt('city.buyDeploy', { price, n: i + 1 }))) : []),
         ...faithBuys(c, world)),
-      c.queue.length ? el(g.doc, 'h3', {}, g.tt('city.queueTitle')) : null,
-      c.queue.length ? el(g.doc, 'ol', { class: 'city-queue', dataset: { field: 'queue' } }, ...queueRows) : null,
+      c.queue.length > 1 ? el(g.doc, 'h3', {}, g.tt('city.queueTitle')) : null,
+      c.queue.length > 1 ? el(g.doc, 'ol', { class: 'city-queue', dataset: { field: 'queue' } }, ...queueRows) : null,
       el(g.doc, 'h3', {}, g.tt('city.choose')),
-      chooseList(shown),
-      options.length > 4 ? el(g.doc, 'button', { type: 'button', class: 'btn small link', onclick: () => { g.showAllOptions = !g.showAllOptions; g.render(); } },
-        g.showAllOptions ? g.tt('city.showFewer') : g.tt('city.showAll', { n: options.length })) : null,
+      best ? el(g.doc, 'button', { type: 'button', class: 'btn small suggest-pick', dataset: { action: 'suggested-pick' },
+        onclick: () => (g.placesOnTile(best.item) ? g.startPlacement(best.item, 'setProduction') : g.cityCmd({ type: 'setProduction', item: best.item })) },
+      icon(g.doc, itemIcon(g.ruleset, best.item), { size: 16 }), el(g.doc, 'span', {}, g.tt('prod.suggestedPick', { item: g.itemName(best.item), reason: best.reason }))) : null,
+      chooseList(options),
     ];
     const canAlsoBuild = options.filter((o) => o.item.kind !== 'unit');
     const buildingsTab = [
@@ -188,20 +210,21 @@ export function createCityDrawer(g) {
         el(g.doc, 'h2', {}, c.name),
         el(g.doc, 'button', { type: 'button', class: 'icon-btn city-step', dataset: { action: 'city-next' }, disabled: mine.length < 2, 'aria-label': g.tt('city.next'), title: g.tt('city.next'), onclick: () => step(1) }, '▶'),
         el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'close-city' }, onclick: () => g.select(null) }, g.tt('city.close'))),
-      el(g.doc, 'p', { class: 'muted' }, g.tt('city.pop', { pop: c.pop })),
-      mood(y.amenities),
-      loyaltyLine(c),
-      el(g.doc, 'p', { class: 'muted small', dataset: { field: 'city-hp' } }, g.tt('city.hp', { hp: c.hp ?? cityHpMax(g.ruleset, c), max: cityHpMax(g.ruleset, c), strength: cityStrength(world, g.ruleset, c) })),
+      el(g.doc, 'div', { class: 'city-yields', title: [g.tt('city.production', { n: fmt(y.total.production) }), g.tt('city.gold', { n: fmt(y.total.gold) }), g.tt('city.science', { n: fmt(y.total.science) }), g.tt('city.culture', { n: fmt(y.total.culture) }), g.tt('city.faith', { n: fmt(y.total.faith) })].join(', ') },
+        yieldChip('production', fmt(y.total.production)), yieldChip('gold', fmt(y.total.gold)), yieldChip('science', fmt(y.total.science)), yieldChip('culture', fmt(y.total.culture)), yieldChip('faith', fmt(y.total.faith))),
+      el(g.doc, 'div', { class: 'city-status' },
+        el(g.doc, 'p', { class: 'city-pop' }, g.tt('city.pop', { pop: c.pop })),
+        el(g.doc, 'p', { class: 'city-food', dataset: { field: 'city-food' } }, `${g.tt('city.food', { rate: signed(y.surplus) })} (${growth})`),
+        housingLine(world, c),
+        mood(y.amenities),
+        loyaltyLine(c),
+        el(g.doc, 'p', { class: 'muted small', dataset: { field: 'city-hp' } }, g.tt('city.hp', { hp: c.hp ?? cityHpMax(g.ruleset, c), max: cityHpMax(g.ruleset, c), strength: cityStrength(world, g.ruleset, c) }))),
       cityHasWalls(g.ruleset, c) ? el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'shoot' }, disabled: c.shotTurn === g.v.turn,
         onclick: () => { g.shootingCity = c.id; g.toast(g.tt('city.shootPick', { n: g.ruleset.tuning?.combat?.cityRange ?? 2 })); } },
       c.shotTurn === g.v.turn ? g.tt('city.shot') : g.tt('city.shoot', { n: g.ruleset.tuning?.combat?.cityRange ?? 2 })) : null,
       // D4: an Encampment (or the Oppidum) shoots from its own tile once walls are known.
       ...(c.districts ?? []).filter((d) => d.built && !d.pillaged && g.ruleset.districts?.[d.id]?.shoots && knows(world, g.human, g.ruleset.buildings?.walls?.requires?.tech)).map((d) => el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: `shoot-${d.id}` }, disabled: d.shotTurn === g.v.turn,
         onclick: () => { g.shootingCity = { city: c.id, from: d.tile }; g.toast(g.tt('city.shootPick', { n: g.ruleset.tuning?.combat?.cityRange ?? 2 })); } }, g.tt('district.shoot', { district: g.ruleset.text[g.ruleset.districts[d.id].nameKey] ?? d.id }))),
-      el(g.doc, 'p', { class: 'city-food', dataset: { field: 'city-food' } }, `${g.tt('city.food', { rate: signed(y.surplus) })} (${growth})`),
-      housingLine(world, c),
-      el(g.doc, 'div', { class: 'city-yields', title: [g.tt('city.production', { n: fmt(y.total.production) }), g.tt('city.gold', { n: fmt(y.total.gold) }), g.tt('city.science', { n: fmt(y.total.science) }), g.tt('city.culture', { n: fmt(y.total.culture) }), g.tt('city.faith', { n: fmt(y.total.faith) })].join(', ') },
-        yieldChip('production', fmt(y.total.production)), yieldChip('gold', fmt(y.total.gold)), yieldChip('science', fmt(y.total.science)), yieldChip('culture', fmt(y.total.culture)), yieldChip('faith', fmt(y.total.faith))),
       el(g.doc, 'div', { class: 'city-tabs', role: 'tablist' }, tabButton('production'), Object.keys(g.ruleset.districts ?? {}).length > 1 ? tabButton('districts') : null, tabButton('buildings'), tabButton('citizens')),
       el(g.doc, 'div', { class: 'city-tabpanel', role: 'tabpanel', dataset: { cityPanel: cityTab } }, ...(cityTab === 'buildings' ? buildingsTab : cityTab === 'citizens' ? citizens : cityTab === 'districts' ? districtsTab(c) : production)),
     ].filter(Boolean));

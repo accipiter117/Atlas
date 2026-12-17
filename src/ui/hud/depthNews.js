@@ -29,6 +29,7 @@ const NEWS = {
     const near = Object.values(c.state.cities ?? {}).find((x) => x.faction === c.human && c.state.owner?.[e.tile] === x.id);
     return c.tt('game.flood', { city: near?.name ?? '', n: e.washed });
   },
+  featureHarvested: (e, c) => (e.faction === c.human ? c.tt('game.harvested', { city: c.state.cities?.[e.city]?.name ?? '', gain: Object.entries(e.yields).map(([y, n]) => `${n} ${c.tt(`yieldShort.${y}`)}`).join(', '), feature: (c.ruleset.text[c.ruleset.features?.[e.feature]?.nameKey] ?? e.feature).toLowerCase() }) : null),
   repeatLearned: (e, c) => (e.faction === c.human ? c.tt('game.repeatLearned', { item: e.tree === 'civics' ? c.civicName(e.item) : c.techName(e.item), n: e.times }) : null),
 };
 

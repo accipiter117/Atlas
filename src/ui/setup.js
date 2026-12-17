@@ -111,9 +111,10 @@ export function toSetup(ruleset, cfg, { manifests, text }) {
     fog: cfg.fog,
     recordAI: cfg.recordAI,
     autosave: cfg.autosave,
-    battleMode: cfg.battleMode ?? ruleset.tuning?.setup?.battleMode ?? 'auto',
+    // Battles are one unit against another on the map (December 2026): the battle screens are off.
+    battleMode: 'auto',
     // Fighting your own battles needs an interactive module: the chosen one, the rules' own, else the first installed.
-    battleModule: (cfg.battleMode ?? ruleset.tuning?.setup?.battleMode ?? 'auto') === 'auto' ? 'auto' : interactiveModule(cfg.battleModule, ruleset.tuning?.setup?.battleModule),
+    battleModule: 'auto',
     difficulty: cfg.difficulty ?? 'prince',
   };
   if (cfg.turnLimit === 'none') setup.turnLimit = null;
@@ -335,7 +336,7 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
       cfg.turnLimit === 'custom' ? el(doc, 'input', { type: 'number', name: 'customTurns', min: '10', max: '2000', value: String(cfg.customTurns), onchange: (e) => { cfg.customTurns = e.target.value; } }) : null)),
     cfg.victories.length ? null : el(doc, 'p', { class: 'warn' }, tt('setup.noVictory')));
 
-  // Pace, difficulty, world, battles, advanced.
+  // Pace, difficulty, world, advanced.
   const eras = Object.values(ruleset.eras ?? {}).sort((a, b) => a.index - b.index);
   // Real Era Stop (docs/DEPTH.md 2): the final era, chosen here and loaded as the real-era-stop
   // mod. The game still opens in the starting era; the starting era can be no later than the final.
@@ -371,13 +372,6 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
     row(tt('setup.disasters'), select('disasters', cfg.disasters ?? 'off', choose('setup.raidersOpt', ['off', 'on']), (v) => { cfg.disasters = v; })),
     // City-states on a generated map (docs/DEPTH.md 5).
     !theatre && Object.values(ruleset.tuning?.cityStates?.bySize ?? {}).some(Boolean) ? row(tt('setup.cityStates'), select('cityStates', cfg.cityStates ?? 'normal', choose('setup.cityStatesOpt', ['none', 'few', 'normal', 'many']), (v) => { cfg.cityStates = v; })) : null);
-  // Battles (phase 18): auto-resolve, or fight your own with an interactive module.
-  const interactive = moduleIds().filter((id) => getModule(id).kind === 'interactive');
-  const mode = cfg.battleMode ?? conf.battleMode ?? 'auto';
-  const battles = group(tt('setup.group.battles'),
-    row(tt('setup.battleMode'), select('battleMode', mode, [{ value: 'auto', label: tt('setup.battleAuto') }, { value: 'ask', label: tt('setup.battleAsk'), disabled: !interactive.length }, { value: 'fight', label: tt('setup.battleFight'), disabled: !interactive.length }], (v) => { cfg.battleMode = v; })),
-    row(tt('setup.battleModule'), select('battleModule', mode === 'auto' ? 'auto' : interactiveModule(cfg.battleModule, conf.battleModule), mode === 'auto' ? [{ value: 'auto', label: tt('setup.moduleAuto') }] : interactive.map((id) => ({ value: id, label: tt(`setup.module.${id}`) })), (v) => { cfg.battleModule = v; }, { disabled: mode === 'auto' })),
-    el(doc, 'p', { class: 'small muted' }, tt(mode === 'auto' ? 'setup.battleNoteAuto' : 'setup.battleNoteFight')));
   const advanced = group(tt('setup.group.advanced'),
     row(tt('setup.fog'), select('fog', cfg.fog, choose('setup.onOff', ['on', 'off']), (v) => { cfg.fog = v; })),
     row(tt('setup.recorder'), select('recordAI', cfg.recordAI, choose('setup.journalOpt', ['on', 'off']), (v) => { cfg.recordAI = v; })));
@@ -386,7 +380,7 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
   // Two panes (graphics overhaul G7, docs/OVERHAUL.md 5.1): tabs on the left, the chosen tab in the
   // middle, and a summary card with your faction and the Start button always on the right.
   const stack = (...groups) => el(doc, 'div', { class: 'setup-stack' }, ...groups);
-  const tabs = [['rules', rules, stack(pace, difficulty)], ['map', map, world], ['players', players], ['victory', victory], ['advanced', battles, advanced]];
+  const tabs = [['rules', rules, stack(pace, difficulty)], ['map', map, world], ['players', players], ['victory', victory], ['advanced', advanced]];
   if (!tabs.some(([id]) => id === activeTab)) activeTab = 'rules';
   const tabButtons = tabs.map(([id]) => el(doc, 'button', { type: 'button', role: 'tab', class: `setup-tab${id === activeTab ? ' on' : ''}`, dataset: { tab: id }, 'aria-selected': String(id === activeTab),
     onclick: () => {

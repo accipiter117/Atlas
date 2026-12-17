@@ -1050,6 +1050,9 @@
     "resolution.military_advisors.text": "Help, or hindrance, for one civ's armies.",
     "resolution.military_advisors.a": "The named civ's land units are 20% cheaper",
     "resolution.military_advisors.b": "The named civ's land units are 20% dearer",
-    "ai.reason.vote": "Voted {option} on {resolution} ({votes} votes)."
+    "ai.reason.vote": "Voted {option} on {resolution} ({votes} votes).",
+    "improvement.lumber_mill.name": "Lumber Mill",
+    "improvement.lumber_mill.text": "+2 production on a wooded hex, and the woods stay.",
+    "ai.reason.harvest": "Cleared the woods to speed {city}'s build."
   }
 }

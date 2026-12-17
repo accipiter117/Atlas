@@ -12,7 +12,9 @@ import { renderCityTable } from '../cityTable.js';
 import { renderJournal } from '../journal.js';
 import { renderVictory, renderEnd } from '../victoryPanel.js';
 import { renderGameMenu, codeBox } from '../gameMenu.js';
-import { el, knownWorld } from '../hud/shared.js';
+import { el, knownWorld, yearText } from '../hud/shared.js';
+import { icon } from '../hud/icons.js';
+import { yearNow, eraOf } from '../../sim/index.js';
 import { governorsTab, greatPeopleTab, agesTab, congressTab, resourcesTab } from '../depthTabs.js';
 
 export function createOverlays(g) {
@@ -144,8 +146,26 @@ export function createOverlays(g) {
   }
 
   function openMenu() {
+    const y = yearNow(g.state, g.ruleset);
+    const era = g.ruleset.text[g.ruleset.eras?.[eraOf(g.state, g.ruleset, g.human)]?.nameKey] ?? '';
+    const diff = g.ruleset.difficulty?.[g.state.setup?.difficulty];
+    const summary = [
+      { label: g.tt('menu.sumCiv'), value: nameOf(g.human) },
+      { label: g.tt('menu.sumDate'), value: y === null ? g.tt('game.turn', { n: g.state.turn }) : g.tt('game.turnDate', { date: yearText(g.tt, g.ruleset, y), n: g.state.turn }) },
+      era ? { label: g.tt('menu.sumEra'), value: era } : null,
+      diff ? { label: g.tt('menu.sumDifficulty'), value: g.ruleset.text[diff.nameKey] ?? diff.id } : null,
+    ].filter(Boolean);
+    const close = (fn) => () => { g.panel.hidden = true; fn(); };
+    const screens = [
+      { id: 'techs', icon: 'techs', label: g.tt('menu.toTechs'), key: 'R', open: close(() => openTrees('techs')) },
+      g.ruleset.civics ? { id: 'civics', icon: 'civics', label: g.tt('menu.toCivics'), key: 'C', open: close(() => openTrees('civics')) } : null,
+      { id: 'empire', icon: 'empire', label: g.tt('menu.toEmpire'), open: close(() => openEmpire()) },
+      { id: 'diplomacy', icon: 'diplomacy', label: g.tt('menu.toDiplomacy'), open: close(() => openDiplomacy()) },
+      { id: 'victory', icon: 'victory', label: g.tt('menu.toVictory'), key: 'V', open: close(() => openVictory()) },
+      { id: 'journal', icon: 'journal', label: g.tt('menu.toJournal'), open: close(() => openJournal()) },
+    ].filter(Boolean);
     renderGameMenu(g.doc, g.panel.querySelector('[data-field="panel-body"]'), {
-      text: g.text, label: g.saveLabel(),
+      text: g.text, label: g.saveLabel(), summary, screens, icon,
       onSave: async (label, out) => {
         out.replaceChildren(el(g.doc, 'p', { class: 'small muted' }, g.tt('menu.working')));
         const r = await g.hooks.saveSlot?.(g.snapshot(), label);

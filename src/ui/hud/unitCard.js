@@ -4,7 +4,7 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { foundingProblem, improvementProblem, builderTargets, preachTarget, combatKind, promotionOptions, raidTarget, neighbourCache, atWar } from '../../sim/index.js';
+import { foundingProblem, improvementProblem, builderTargets, preachTarget, combatKind, promotionOptions, raidTarget, neighbourCache, atWar, harvestProblem, harvestYields } from '../../sim/index.js';
 import { renderTraderList } from '../tradeTab.js';
 import { el, fill, knownWorld } from './shared.js';
 import { icon, unitIconName } from './icons.js';
@@ -120,10 +120,23 @@ export function createUnitCard(g) {
         for (const tile of builderTargets(world, g.ruleset, id, u.tile)) {
           if (improvementProblem(world, g.ruleset, g.human, id, tile)) continue;
           const label = (imp.turns ?? 1) > 1 ? g.tt('game.action.improveTurns', { name: g.ruleset.text[imp.nameKey] ?? id, turns: imp.turns }) : g.tt('game.action.improve', { name: g.ruleset.text[imp.nameKey] ?? id });
-          improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { improve: id }, title: g.ruleset.text[imp.descriptionKey] ?? '', disabled: u.moves <= 0,
+          improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { improve: id }, title: [g.ruleset.text[imp.descriptionKey] ?? '', Object.entries(imp.yields ?? {}).map(([y, n]) => `+${n} ${g.tt(`yieldShort.${y}`)}`).join(', ')].filter(Boolean).join(' '), disabled: u.moves <= 0,
             onclick: () => { const r = g.run({ type: 'buildImprovement', faction: g.human, unit: u.id, improvement: id, tile }); if (r) g.afterOrders(); } }, label));
           break;
         }
+      }
+      // Clear woods, jungle or marsh for a burst of production or food (December 2026).
+      const map = g.state.map;
+      const feature = map.feature[u.tile] >= 0 ? map.featureIds[map.feature[u.tile]] : null;
+      const fdef = feature ? g.ruleset.features[feature] : null;
+      if (fdef?.harvest && g.state.cities?.[g.state.owner?.[u.tile]]?.faction === g.human) {
+        const fname = (g.ruleset.text[fdef.nameKey] ?? feature).toLowerCase();
+        const why = harvestProblem(g.state, g.ruleset, g.human, u.tile);
+        const gain = Object.entries(harvestYields(g.state, g.ruleset, g.human, feature)).map(([y, n]) => `+${n} ${g.tt(`yieldShort.${y}`)}`).join(', ');
+        const tech = fdef.harvest.requires?.tech;
+        improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'harvest' }, disabled: u.moves <= 0 || Boolean(why),
+          title: why === 'needsTech' ? g.tt('unit.harvestNeeds', { tech: g.techName(tech), feature: fname }) : g.tt('unit.harvestTip', { feature: fname, gain, city: g.state.cities[g.state.owner[u.tile]].name }),
+          onclick: () => { if (g.run({ type: 'harvestFeature', faction: g.human, unit: u.id })) g.afterOrders(); } }, g.tt('unit.harvest', { feature: fname })));
       }
     }
     // D4: pillage an enemy district this unit stands on.

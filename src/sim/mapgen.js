@@ -40,6 +40,44 @@ function distanceField(n, nbs, isSource, cap) {
  * @param {object} ruleset  the merged ruleset (terrain, features, resources, mapSizes, mapTypes, tuning)
  * @param {object} opts     { seed, size, type, factions, resources, seaLevel, age }
  */
+/**
+ * Join the lowlands of each landmass through its mountains (working arrays): from the largest
+ * lowland in a landmass, the shortest way through mountains to any other lowland is cut as a pass
+ * of hills, until every lowland in the landmass is joined.
+ */
+function openPasses(landTiles, land, mountain, hills, nbs) {
+  const comp = new Array(land.length).fill(-1);
+  let k = 0;
+  for (const s of landTiles) {
+    if (mountain[s] || comp[s] >= 0) continue;
+    const q = [s];
+    comp[s] = k;
+    for (let h = 0; h < q.length; h += 1) for (const j of nbs[q[h]]) if (j >= 0 && land[j] && !mountain[j] && comp[j] < 0) { comp[j] = k; q.push(j); }
+    k += 1;
+  }
+  for (let c = 0; c < k; c += 1) {
+    // Keep joining lowland c to its nearest neighbour lowland across mountains, until none is left.
+    for (let guard = 0; guard < 50; guard += 1) {
+      const prev = new Map();
+      const q = [];
+      for (const i of landTiles) if (comp[i] === c) { prev.set(i, -1); q.push(i); }
+      let hit = -1;
+      for (let h = 0; h < q.length && hit < 0; h += 1) {
+        for (const j of nbs[q[h]]) {
+          if (j < 0 || !land[j] || prev.has(j)) continue;
+          prev.set(j, q[h]);
+          if (!mountain[j]) { hit = j; break; }
+          q.push(j);
+        }
+      }
+      if (hit < 0) break;
+      for (let t = prev.get(hit); t >= 0 && mountain[t]; t = prev.get(t)) { mountain[t] = false; hills[t] = 1; comp[t] = c; }
+      const other = comp[hit];
+      for (const i of landTiles) if (comp[i] === other) comp[i] = c;
+    }
+  }
+}
+
 export function generateMap(ruleset, opts) {
   const sizeDef = ruleset.mapSizes?.[opts.size];
   const typeDef = ruleset.mapTypes?.[opts.type];
@@ -117,6 +155,11 @@ export function generateMap(ruleset, opts) {
   const byRidge = landTiles.slice().sort((a, b) => ridge(b) - ridge(a) || a - b);
   const mountains = Math.round(landTiles.length * recipe.mountainShare * ageFactor);
   for (let j = 0; j < mountains; j += 1) mountain[byRidge[j]] = true;
+  // 3b. No mountain walls along the shore, and no land cut off by a range: a coastal mountain
+  // becomes hills, and each landmass's lowlands are joined through passes (the fewest mountains
+  // on the way become hills). Cities on the coast reach the sea; every valley can be walked to.
+  for (const i of landTiles) if (mountain[i] && nbs[i].some((j) => j < 0 || !land[j])) { mountain[i] = false; hills[i] = 1; }
+  openPasses(landTiles, land, mountain, hills, nbs);
   const hillScore = (i) => fractalNoise(px[i] * 22, py[i] * 22, seeds.hill, 3) + (nbs[i].some((x) => x >= 0 && mountain[x]) ? 0.25 : 0);
   const flat = landTiles.filter((i) => !mountain[i]).sort((a, b) => hillScore(b) - hillScore(a) || a - b);
   const hillCount = Math.round(landTiles.length * (recipe.hillShare ?? 0.18) * ageFactor);

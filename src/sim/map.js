@@ -14,6 +14,17 @@
 
 import { DIRECTIONS } from '../core/hex.js';
 
+/**
+ * Change one hex of a map layer that commands share between states (terrain, hills, feature,
+ * resource: commands.js FIXED_MAP_LAYERS). The layer is copied first, so earlier states (undo,
+ * replays, the AI's looks ahead) keep theirs.
+ */
+export function setLayer(map, key, tile, value) {
+  if (map[key][tile] === value) return;
+  map[key] = map[key].slice();
+  map[key][tile] = value;
+}
+
 export function tileIndex(map, q, r) {
   if (r < 0 || r >= map.height) return -1;
   const c = q + Math.floor(r / 2);

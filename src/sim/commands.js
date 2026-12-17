@@ -10,7 +10,7 @@
 
 import { clone } from '../core/clone.js';
 import { endTurn } from './turn.js';
-import { moveUnit, fortify, skip, sleep, wake, disband, buildImprovement } from './unitCommands.js';
+import { moveUnit, fortify, skip, sleep, wake, disband, buildImprovement, harvestFeature } from './unitCommands.js';
 import { setResearch, queueResearch, applyBoosts } from './progression.js';
 import { declareWar, denounce, proposeDeal, answerDeal, noteDiplomacyEvents } from './diplomacy.js';
 import { giftMinor, noteMinorEvents, sendEnvoy } from './minors.js';
@@ -48,6 +48,7 @@ export const COMMANDS = Object.freeze({
   wake,
   disband,
   buildImprovement,
+  harvestFeature,
   foundCity,
   setProduction,
   queueProduction,

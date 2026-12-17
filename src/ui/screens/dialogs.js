@@ -42,7 +42,9 @@ export function createDialogs(g) {
   function showBattleCard() {
     const p = g.v.pendingBattle;
     if (!p || g.battleScreen?.battleId === p.spec.battleId) return;
-    // A battle the module cannot fight (or a module no longer installed) settles at once.
+    // Every battle settles at once on the map (December 2026: the battle screens are off), even
+    // one waiting in a game saved with "Ask each time" or "Always fight".
+    if (!g.allowBattleScreens) { setTimeout(() => { if (g.v.pendingBattle) g.run({ type: 'autoResolveBattle' }); }, 0); return; }
     const mod = getModule(p.module);
     if (!mod?.mount || !mod.canHandle(p.spec)) { setTimeout(() => { if (g.v.pendingBattle) g.run({ type: 'autoResolveBattle' }); }, 0); return; }
     if ((g.setup.battleMode ?? 'auto') === 'fight') { openBattle(p); return; }

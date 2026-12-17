@@ -1,5 +1,21 @@
 # Changelog
 
+## Atlas: city production, chopping, menu and maps (Dec 2026)
+
+What you can try:
+- **A Civ-style production list.** The city's Production tab lists everything at once in groups (Districts, Buildings, Wonders, Units), cheapest first in each group. Every row shows what it gives with icons (yields, housing, amenities, strength, moves) and the turns it takes here. The best pick for the city sits at the top as *Suggested*, with its reason, one click to choose.
+- **Hover tooltips.** Rest the mouse on a production row for a full card (yields, adjacency here, housing, upkeep, cost and turns), beside the panel. Every other button with a hint now shows the same styled card quickly instead of the browser's slow grey box (Settings, Tooltip delay still applies).
+- **A tidier city panel.** Yields at the top, the city's status (food, housing, mood, loyalty, defence) in one compact box, and the queue only when more than one thing is waiting.
+- **Clear woods.** A builder standing on woods, rainforest or marsh in your borders has a *Clear* button: one charge for a burst of production (or food) into that city's build, bigger in later eras. Woods need Mining, rainforest Bronze Working, marsh Irrigation. The AI clears spare woods to rush wonders and districts.
+- **Lumber Mills.** With Construction, builders can put a Lumber Mill on woods: +2 production and the woods stay.
+- **Battles are just attacks.** The separate battle screens and the Battles setting are gone; every fight is one unit attacking another on the map, with the odds shown first (the Killzone war too).
+- **A proper game menu.** A compact card in the middle of the screen with your civ, date, era and difficulty, quick links to the main screens, and Save, Load, Settings, Help and Exit.
+- **Fairer maps.** Generated maps never put a mountain on the coast, and mountain ranges always leave a pass (as hills) so no part of a continent is walled off.
+
+Look out for:
+- Saved games keep their old maps; the map fixes show on new games.
+- The Witcher and Killzone rulesets have no Lumber Mill yet (clearing works wherever woods are clearable).
+
 ## Frontier Strike: the next-look soldiers (Dec 2026)
 
 What you can try:

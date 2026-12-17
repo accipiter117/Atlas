@@ -38,6 +38,8 @@ export const features = entryType('features', {
   blocksSight: bool(),
   validTerrain: refs('terrain'),
   removable: bool(),
+  // What a builder gets for clearing it (harvestFeature): yields to the owning city, and the tech it needs.
+  harvest: obj({ yields: yields(), requires: obj({ tech: ref('techs', { cascade: 'clear' }) }) }),
   art: str(),
   // Where the generator places this feature: a chance per valid tile within a climate window.
   mapgen: obj({
