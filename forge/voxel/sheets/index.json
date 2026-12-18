@@ -2,6 +2,34 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "atlas-mediterranean-swordsman",
+      "name": "Swordsman (Mediterranean)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-rome-legionary",
+      "name": "Legionary (Rome)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "bard-old",
       "name": "The Court Bard (old)",
       "template": "ruler",

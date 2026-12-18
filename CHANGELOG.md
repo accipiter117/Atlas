@@ -262,6 +262,13 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Atlas unit sprites: a first test pair, the Roman Legionary and the Mediterranean swordsman (Dec 2026)
+
+The first two units of the new Atlas unit art (project doc `claude/atlas-unit-sprites-plan.md`), drawn as a pair so the unique can be checked against the unit it replaces. They are in the Sprite Forge gallery and workshop; they are not in the game yet (that wiring comes once the pair is approved).
+- **Mediterranean swordsman** (the standard unit every Mediterranean civilisation shares): a knee-length tunic and a big round shield, both in the owner's colour, a knobbed bronze helmet, a small bronze chest plate and a short sword.
+- **Roman Legionary** (Rome's unique): segmented iron plate, an imperial helmet with a neck guard, a tall curved red scutum with brass fittings, a gladius held point forward with a stab for his attack, and a pick on his back. The owner's colour is only a trim: the crest and a stripe inside the shield rim.
+- Both under the 90 KB target (71 KB and 87 KB).
+
 ## Sprite Forge 3D: every sci-fi soldier in the next look, and an Iron Legion medic (Dec 2026)
 
 What you can try (the 3D viewer, **Next look**):
