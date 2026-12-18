@@ -21,10 +21,14 @@ function poison(state, me) {
       s.map.resource[i] = (i % 5) - 1;
     }
   });
-  for (const u of Object.values(s.units)) if (u.faction !== me && fog[u.tile] !== VISIBLE) { u.hp = 7; u.type = 'warrior'; }
+  // A met leader's military strength is public (Civ VI's score screen; their agendas about armies
+  // say what they think of yours), so only unmet factions' hidden units are scrambled (December 2026).
+  const metWith = (id) => s.diplomacy?.met?.includes(me < id ? `${me}|${id}` : `${id}|${me}`);
+  for (const u of Object.values(s.units)) if (u.faction !== me && fog[u.tile] !== VISIBLE && !metWith(u.faction)) { u.hp = 7; u.type = 'warrior'; }
   for (const f of s.factions) {
     if (f.id === me) continue;
-    f.stocks = { ...f.stocks, gold: 99999, science: 777 };
+    // A met leader's treasury is public, as on Civ VI's deal screen (December 2026); others' is scrambled.
+    f.stocks = { ...f.stocks, gold: metWith(f.id) ? f.stocks?.gold : 99999, science: 777 };
     f.research = { ...f.research, known: Object.keys(ruleset.techs), current: null };
   }
   return s;

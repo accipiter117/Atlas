@@ -28,7 +28,7 @@ test('loads with no errors: 300 BC to AD 220 with no year 0, Classical to Mediev
   assert.ok(rs.victories.historical.enabled && rs.victories.domination.enabled && !rs.victories.religious.enabled && !rs.victories.score.enabled);
 });
 
-test('ten civs, each with a leader and portrait, a trait, three uniques for three different units and three goals', () => {
+test('ten civs, each with a leader and portrait, a trait, one or two uniques for different units (Civ VI style) and three goals', () => {
   assert.equal(theatre.civs.length, 10);
   const kinds = (cond) => { const k = Object.keys(cond).find((x) => CONDITIONS.includes(x)); return k === 'anyOf' || k === 'allOf' ? cond[k].flatMap(kinds) : [k]; };
   for (const civ of theatre.civs) {
@@ -36,7 +36,8 @@ test('ten civs, each with a leader and portrait, a trait, three uniques for thre
     const leader = rs.leaders[f.leaders[0]];
     assert.ok(rs.text[leader.nameKey] && rs.skin.art[`leader.${leader.id}`], `${civ}'s leader has a name and a portrait`);
     assert.ok(f.trait.effects.length);
-    assert.equal(new Set(f.uniqueUnits.map((u) => rs.units[u].replaces)).size, 3, `${civ}: three uniques, three different units`);
+    assert.ok(f.uniqueUnits.length >= 1 && f.uniqueUnits.length <= 2, `${civ}: one or two uniques`);
+    assert.equal(new Set(f.uniqueUnits.map((u) => rs.units[u].replaces)).size, f.uniqueUnits.length, `${civ}: uniques for different units`);
     for (const u of f.uniqueUnits) {
       const art = rs.skin.art[rs.units[u].sprite];
       assert.ok(art && existsSync(art.sheet), `${u} has a sprite`);

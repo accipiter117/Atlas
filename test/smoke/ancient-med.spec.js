@@ -21,7 +21,7 @@ test('H5: the Ancient Mediterranean from New game: roster, portraits, 600 BC and
   await expect(page.locator('.roster-card')).toHaveCount(8);
   const macedon = page.locator('.roster-card[data-civ="macedon"]');
   await expect(macedon).toContainText('Alexander the Great');
-  await expect(macedon).toContainText('Sarissa phalanx');
+  await expect(macedon).toContainText('Companion cavalry');
   await expect(macedon.locator('[data-field="goals"] li')).toHaveCount(3);
   await expect(page.locator('.roster-card img.roster-face')).toHaveCount(8);
   await macedon.click();

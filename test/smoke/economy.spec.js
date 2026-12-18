@@ -14,7 +14,8 @@ test('faction picker, faction card, a builder farms, the drawer shows buildings 
   // The setup screen: a Small map with 3 rivals (Quick preset), then see the faction cards.
   await page.locator('[data-preset="quick"]').click();
   await page.locator('[data-action="see-cards"]').click();
-  await expect(page.locator('.faction-card')).toHaveCount(8);
+  // December 2026: every civilisation is in the main game.
+  await expect(page.locator('.faction-card')).toHaveCount(31);
   for (const card of await page.locator('.faction-card').all()) {
     await expect(card.locator('.trait').first()).not.toBeEmpty();
     await expect(card.locator('.unique')).toContainText('Unique unit');

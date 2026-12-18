@@ -180,6 +180,7 @@ export function canBuild(state, ruleset, city, item) {
     const f = state.factions.find((x) => x.id === city.faction);
     // H3: a minor power never founds a city, so never trains a settler.
     if (f?.minor && (def.tags ?? []).includes('founder')) return false;
+    if (def.retired) return false;
     if (def.requires?.faction && def.requires.faction !== f?.civ) return false;
     if (def.requires?.side !== undefined && sideOf(state, ruleset, city.faction) !== def.requires.side) return false;
     if (def.requires?.tech && !knows(state, city.faction, def.requires.tech)) return false;
@@ -191,7 +192,7 @@ export function canBuild(state, ruleset, city, item) {
     if (def.requires?.resource && (stockpilesOn(ruleset) ? !canAffordResource(state, ruleset, city.faction, def) : !hasResource(state, ruleset, city.faction, def.requires.resource))) return false;
     // A faction's unique unit hides the unit it replaces.
     for (const u of Object.values(ruleset.units)) {
-      if (u.replaces === item.id && u.requires?.faction === f?.civ) return false;
+      if (u.replaces === item.id && !u.retired && u.requires?.faction === f?.civ) return false;
     }
     const domain = def.domain ?? ruleset.unitClasses[def.class]?.domain ?? 'land';
     // K2: ships are built at bases on the kinds of world their data names, in a star map game.

@@ -35,7 +35,7 @@ test('stack everything: base-ancient + witcher + lock-era (Classical) + no-relig
   // The summary says what the conversion removed and added.
   const text = await engineText();
   const summary = r.report.messages.filter((m) => m.code === 'modSummary' && m.mod === 'witcher').map((m) => formatMessage(text, m)).join(' ');
-  assert.match(summary, /removed .*8 factions/);
+  assert.match(summary, /removed .*31 factions/);
   assert.match(summary, /added .*8 factions/);
 });
 

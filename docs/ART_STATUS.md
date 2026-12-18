@@ -5,7 +5,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient
 
-91 art ids: 38 with art, 53 on placeholders.
+145 art ids: 89 with art, 56 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -13,6 +13,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.arena` | placeholder |
 | `building.bank` | placeholder |
 | `building.barracks` | placeholder |
+| `building.basilikoi_paides` | placeholder |
 | `building.caravanserai` | placeholder |
 | `building.castle` | placeholder |
 | `building.chancery` | placeholder |
@@ -37,20 +38,45 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.scriptorium` | placeholder |
 | `building.shrine` | placeholder |
 | `building.stable` | placeholder |
+| `building.stave_church` | placeholder |
 | `building.temple` | placeholder |
+| `building.thermal_bath` | placeholder |
 | `building.university` | placeholder |
 | `building.walls` | placeholder |
 | `building.watchtower` | placeholder |
 | `building.water_mill` | placeholder |
 | `building.workshop` | placeholder |
+| `leader.alexander` | real art |
+| `leader.alexios` | real art |
+| `leader.alfonso_vi` | real art |
+| `leader.alp_arslan` | real art |
 | `leader.ambiorix` | real art |
+| `leader.ateas` | real art |
+| `leader.barbarossa` | real art |
 | `leader.boudica` | real art |
+| `leader.casimir` | real art |
 | `leader.cyrus` | real art |
 | `leader.dido` | real art |
 | `leader.emperor_wu` | real art |
+| `leader.harald` | real art |
 | `leader.hatshepsut` | real art |
+| `leader.himiko` | real art |
+| `leader.huai` | real art |
+| `leader.jun` | real art |
+| `leader.ladislaus` | real art |
+| `leader.min_of_qi` | real art |
+| `leader.modu` | real art |
 | `leader.pericles` | real art |
+| `leader.philip_augustus` | real art |
+| `leader.robert_bruce` | real art |
 | `leader.trajan` | real art |
+| `leader.vladimir_monomakh` | real art |
+| `leader.william` | real art |
+| `leader.wuling` | real art |
+| `leader.xiang_of_hann` | real art |
+| `leader.xiang_of_wei` | real art |
+| `leader.ying_zheng` | real art |
+| `leader.zhao_of_yan` | real art |
 | `religion.flame_covenant` | placeholder |
 | `religion.grove_circle` | placeholder |
 | `religion.path_of_stone` | placeholder |
@@ -60,35 +86,63 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `religion.solar_way` | placeholder |
 | `religion.starward_faith` | placeholder |
 | `unit.archer` | real art |
+| `unit.black_army` | real art |
 | `unit.bombard` | real art |
+| `unit.bronze_dagger_warrior` | real art |
 | `unit.builder` | real art |
 | `unit.caravel` | real art |
 | `unit.catapult` | real art |
 | `unit.chariot` | real art |
+| `unit.chevalier` | real art |
+| `unit.chu_chariot` | real art |
+| `unit.companion_cavalry` | real art |
 | `unit.crossbowman` | real art |
+| `unit.dromon` | real art |
+| `unit.druzhina` | real art |
+| `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
+| `unit.ghulam` | real art |
+| `unit.hann_swordsman` | real art |
+| `unit.hirdman` | real art |
 | `unit.hoplite` | real art |
+| `unit.horse_archer` | real art |
 | `unit.horseman` | real art |
+| `unit.hussar` | real art |
+| `unit.hypaspist` | real art |
 | `unit.immortal` | real art |
+| `unit.jinete` | real art |
 | `unit.knight` | real art |
 | `unit.legionary` | real art |
+| `unit.longbowman` | real art |
+| `unit.longship` | real art |
 | `unit.man_at_arms` | real art |
 | `unit.maryannu` | real art |
 | `unit.missionary` | real art |
 | `unit.musketman` | real art |
 | `unit.pikeman` | real art |
+| `unit.polish_knight` | real art |
+| `unit.qin_crossbowman` | real art |
 | `unit.quinquereme` | real art |
+| `unit.schiltron` | real art |
 | `unit.scout` | real art |
+| `unit.sea_canoe` | real art |
 | `unit.settler` | real art |
 | `unit.slinger` | real art |
 | `unit.spearman` | real art |
 | `unit.spy` | real art |
+| `unit.steppe_horse_archer` | real art |
 | `unit.swordsman` | real art |
+| `unit.teutonic_knight` | real art |
 | `unit.trader` | real art |
 | `unit.trebuchet` | real art |
 | `unit.trireme` | real art |
+| `unit.varangian_guard` | real art |
+| `unit.war_elephant` | real art |
 | `unit.warrior` | real art |
 | `unit.woad_raider` | real art |
+| `unit.wu_zu` | real art |
+| `unit.yan_border_cavalry` | real art |
+| `unit.zhao_horse_archer` | real art |
 | `wonder.atlas_of_the_world` | placeholder |
 | `wonder.colossus` | placeholder |
 | `wonder.great_library` | placeholder |
@@ -279,167 +333,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + earth-maps + test-theatre-tsl
 
-73 art ids: 31 with art, 42 on placeholders.
-
-| Art id | Status |
-| --- | --- |
-| `building.amphitheatre` | placeholder |
-| `building.arena` | placeholder |
-| `building.barracks` | placeholder |
-| `building.caravanserai` | placeholder |
-| `building.chancery` | placeholder |
-| `building.consulate` | placeholder |
-| `building.courthouse` | placeholder |
-| `building.dockyard` | placeholder |
-| `building.examination_hall` | placeholder |
-| `building.granary` | placeholder |
-| `building.herbalist` | placeholder |
-| `building.library` | placeholder |
-| `building.lighthouse` | placeholder |
-| `building.market` | placeholder |
-| `building.monument` | placeholder |
-| `building.mortuary_temple` | placeholder |
-| `building.observatory` | placeholder |
-| `building.palace` | placeholder |
-| `building.roundhouse` | placeholder |
-| `building.sawmill` | placeholder |
-| `building.shrine` | placeholder |
-| `building.stable` | placeholder |
-| `building.temple` | placeholder |
-| `building.walls` | placeholder |
-| `building.watchtower` | placeholder |
-| `building.water_mill` | placeholder |
-| `leader.ambiorix` | real art |
-| `leader.boudica` | real art |
-| `leader.cyrus` | real art |
-| `leader.dido` | real art |
-| `leader.emperor_wu` | real art |
-| `leader.hatshepsut` | real art |
-| `leader.pericles` | real art |
-| `leader.trajan` | real art |
-| `religion.flame_covenant` | placeholder |
-| `religion.grove_circle` | placeholder |
-| `religion.path_of_stone` | placeholder |
-| `religion.river_church` | placeholder |
-| `religion.sea_communion` | placeholder |
-| `religion.sky_lodge` | placeholder |
-| `religion.solar_way` | placeholder |
-| `religion.starward_faith` | placeholder |
-| `unit.archer` | real art |
-| `unit.builder` | real art |
-| `unit.catapult` | real art |
-| `unit.chariot` | real art |
-| `unit.crossbowman` | real art |
-| `unit.gaesatae` | real art |
-| `unit.hoplite` | real art |
-| `unit.horseman` | real art |
-| `unit.immortal` | real art |
-| `unit.legionary` | real art |
-| `unit.maryannu` | real art |
-| `unit.missionary` | real art |
-| `unit.quinquereme` | real art |
-| `unit.scout` | real art |
-| `unit.settler` | real art |
-| `unit.slinger` | real art |
-| `unit.spearman` | real art |
-| `unit.spy` | real art |
-| `unit.swordsman` | real art |
-| `unit.trader` | real art |
-| `unit.trireme` | real art |
-| `unit.warrior` | real art |
-| `unit.woad_raider` | real art |
-| `wonder.colossus` | placeholder |
-| `wonder.great_library` | placeholder |
-| `wonder.great_lighthouse` | placeholder |
-| `wonder.hanging_gardens` | placeholder |
-| `wonder.oracle` | placeholder |
-| `wonder.pyramids` | placeholder |
-| `wonder.stonehenge` | placeholder |
-| `wonder.temple_of_artemis` | placeholder |
-
-## base-ancient + earth-maps + test-theatre-218bc
-
-73 art ids: 31 with art, 42 on placeholders.
-
-| Art id | Status |
-| --- | --- |
-| `building.amphitheatre` | placeholder |
-| `building.arena` | placeholder |
-| `building.barracks` | placeholder |
-| `building.caravanserai` | placeholder |
-| `building.chancery` | placeholder |
-| `building.consulate` | placeholder |
-| `building.courthouse` | placeholder |
-| `building.dockyard` | placeholder |
-| `building.examination_hall` | placeholder |
-| `building.granary` | placeholder |
-| `building.herbalist` | placeholder |
-| `building.library` | placeholder |
-| `building.lighthouse` | placeholder |
-| `building.market` | placeholder |
-| `building.monument` | placeholder |
-| `building.mortuary_temple` | placeholder |
-| `building.observatory` | placeholder |
-| `building.palace` | placeholder |
-| `building.roundhouse` | placeholder |
-| `building.sawmill` | placeholder |
-| `building.shrine` | placeholder |
-| `building.stable` | placeholder |
-| `building.temple` | placeholder |
-| `building.walls` | placeholder |
-| `building.watchtower` | placeholder |
-| `building.water_mill` | placeholder |
-| `leader.ambiorix` | real art |
-| `leader.boudica` | real art |
-| `leader.cyrus` | real art |
-| `leader.dido` | real art |
-| `leader.emperor_wu` | real art |
-| `leader.hatshepsut` | real art |
-| `leader.pericles` | real art |
-| `leader.trajan` | real art |
-| `religion.flame_covenant` | placeholder |
-| `religion.grove_circle` | placeholder |
-| `religion.path_of_stone` | placeholder |
-| `religion.river_church` | placeholder |
-| `religion.sea_communion` | placeholder |
-| `religion.sky_lodge` | placeholder |
-| `religion.solar_way` | placeholder |
-| `religion.starward_faith` | placeholder |
-| `unit.archer` | real art |
-| `unit.builder` | real art |
-| `unit.catapult` | real art |
-| `unit.chariot` | real art |
-| `unit.crossbowman` | real art |
-| `unit.gaesatae` | real art |
-| `unit.hoplite` | real art |
-| `unit.horseman` | real art |
-| `unit.immortal` | real art |
-| `unit.legionary` | real art |
-| `unit.maryannu` | real art |
-| `unit.missionary` | real art |
-| `unit.quinquereme` | real art |
-| `unit.scout` | real art |
-| `unit.settler` | real art |
-| `unit.slinger` | real art |
-| `unit.spearman` | real art |
-| `unit.spy` | real art |
-| `unit.swordsman` | real art |
-| `unit.trader` | real art |
-| `unit.trireme` | real art |
-| `unit.warrior` | real art |
-| `unit.woad_raider` | real art |
-| `wonder.colossus` | placeholder |
-| `wonder.great_library` | placeholder |
-| `wonder.great_lighthouse` | placeholder |
-| `wonder.hanging_gardens` | placeholder |
-| `wonder.oracle` | placeholder |
-| `wonder.pyramids` | placeholder |
-| `wonder.stonehenge` | placeholder |
-| `wonder.temple_of_artemis` | placeholder |
-
-## base-ancient + earth-maps + theatre-ancient-med
-
-101 art ids: 55 with art, 46 on placeholders.
+117 art ids: 72 with art, 45 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -466,24 +360,295 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.sawmill` | placeholder |
 | `building.shrine` | placeholder |
 | `building.stable` | placeholder |
+| `building.stave_church` | placeholder |
 | `building.temple` | placeholder |
+| `building.thermal_bath` | placeholder |
 | `building.walls` | placeholder |
 | `building.watchtower` | placeholder |
 | `building.water_mill` | placeholder |
 | `leader.alexander` | real art |
+| `leader.alexios` | real art |
+| `leader.alfonso_vi` | real art |
+| `leader.alp_arslan` | real art |
 | `leader.ambiorix` | real art |
 | `leader.ateas` | real art |
+| `leader.barbarossa` | real art |
+| `leader.boudica` | real art |
+| `leader.casimir` | real art |
+| `leader.cyrus` | real art |
+| `leader.dido` | real art |
+| `leader.emperor_wu` | real art |
+| `leader.harald` | real art |
+| `leader.hatshepsut` | real art |
+| `leader.himiko` | real art |
+| `leader.huai` | real art |
+| `leader.jun` | real art |
+| `leader.ladislaus` | real art |
+| `leader.min_of_qi` | real art |
+| `leader.modu` | real art |
+| `leader.pericles` | real art |
+| `leader.philip_augustus` | real art |
+| `leader.robert_bruce` | real art |
+| `leader.trajan` | real art |
+| `leader.vladimir_monomakh` | real art |
+| `leader.william` | real art |
+| `leader.wuling` | real art |
+| `leader.xiang_of_hann` | real art |
+| `leader.xiang_of_wei` | real art |
+| `leader.ying_zheng` | real art |
+| `leader.zhao_of_yan` | real art |
+| `religion.flame_covenant` | placeholder |
+| `religion.grove_circle` | placeholder |
+| `religion.path_of_stone` | placeholder |
+| `religion.river_church` | placeholder |
+| `religion.sea_communion` | placeholder |
+| `religion.sky_lodge` | placeholder |
+| `religion.solar_way` | placeholder |
+| `religion.starward_faith` | placeholder |
+| `unit.archer` | real art |
+| `unit.bronze_dagger_warrior` | real art |
+| `unit.builder` | real art |
+| `unit.catapult` | real art |
+| `unit.chariot` | real art |
+| `unit.chu_chariot` | real art |
+| `unit.companion_cavalry` | real art |
+| `unit.crossbowman` | real art |
+| `unit.dromon` | real art |
+| `unit.fire_ox` | real art |
+| `unit.gaesatae` | real art |
+| `unit.hann_swordsman` | real art |
+| `unit.hirdman` | real art |
+| `unit.hoplite` | real art |
+| `unit.horse_archer` | real art |
+| `unit.horseman` | real art |
+| `unit.hypaspist` | real art |
+| `unit.immortal` | real art |
+| `unit.jinete` | real art |
+| `unit.legionary` | real art |
+| `unit.longship` | real art |
+| `unit.maryannu` | real art |
+| `unit.missionary` | real art |
+| `unit.qin_crossbowman` | real art |
+| `unit.quinquereme` | real art |
+| `unit.scout` | real art |
+| `unit.sea_canoe` | real art |
+| `unit.settler` | real art |
+| `unit.slinger` | real art |
+| `unit.spearman` | real art |
+| `unit.spy` | real art |
+| `unit.steppe_horse_archer` | real art |
+| `unit.swordsman` | real art |
+| `unit.trader` | real art |
+| `unit.trireme` | real art |
+| `unit.war_elephant` | real art |
+| `unit.warrior` | real art |
+| `unit.woad_raider` | real art |
+| `unit.wu_zu` | real art |
+| `unit.yan_border_cavalry` | real art |
+| `unit.zhao_horse_archer` | real art |
+| `wonder.colossus` | placeholder |
+| `wonder.great_library` | placeholder |
+| `wonder.great_lighthouse` | placeholder |
+| `wonder.hanging_gardens` | placeholder |
+| `wonder.oracle` | placeholder |
+| `wonder.pyramids` | placeholder |
+| `wonder.stonehenge` | placeholder |
+| `wonder.temple_of_artemis` | placeholder |
+
+## base-ancient + earth-maps + test-theatre-218bc
+
+117 art ids: 72 with art, 45 on placeholders.
+
+| Art id | Status |
+| --- | --- |
+| `building.amphitheatre` | placeholder |
+| `building.arena` | placeholder |
+| `building.barracks` | placeholder |
+| `building.basilikoi_paides` | placeholder |
+| `building.caravanserai` | placeholder |
+| `building.chancery` | placeholder |
+| `building.consulate` | placeholder |
+| `building.courthouse` | placeholder |
+| `building.dockyard` | placeholder |
+| `building.examination_hall` | placeholder |
+| `building.granary` | placeholder |
+| `building.herbalist` | placeholder |
+| `building.library` | placeholder |
+| `building.lighthouse` | placeholder |
+| `building.market` | placeholder |
+| `building.monument` | placeholder |
+| `building.mortuary_temple` | placeholder |
+| `building.observatory` | placeholder |
+| `building.palace` | placeholder |
+| `building.roundhouse` | placeholder |
+| `building.sawmill` | placeholder |
+| `building.shrine` | placeholder |
+| `building.stable` | placeholder |
+| `building.stave_church` | placeholder |
+| `building.temple` | placeholder |
+| `building.thermal_bath` | placeholder |
+| `building.walls` | placeholder |
+| `building.watchtower` | placeholder |
+| `building.water_mill` | placeholder |
+| `leader.alexander` | real art |
+| `leader.alexios` | real art |
+| `leader.alfonso_vi` | real art |
+| `leader.alp_arslan` | real art |
+| `leader.ambiorix` | real art |
+| `leader.ateas` | real art |
+| `leader.barbarossa` | real art |
+| `leader.boudica` | real art |
+| `leader.casimir` | real art |
+| `leader.cyrus` | real art |
+| `leader.dido` | real art |
+| `leader.emperor_wu` | real art |
+| `leader.harald` | real art |
+| `leader.hatshepsut` | real art |
+| `leader.himiko` | real art |
+| `leader.huai` | real art |
+| `leader.jun` | real art |
+| `leader.ladislaus` | real art |
+| `leader.min_of_qi` | real art |
+| `leader.modu` | real art |
+| `leader.pericles` | real art |
+| `leader.philip_augustus` | real art |
+| `leader.robert_bruce` | real art |
+| `leader.trajan` | real art |
+| `leader.vladimir_monomakh` | real art |
+| `leader.william` | real art |
+| `leader.wuling` | real art |
+| `leader.xiang_of_hann` | real art |
+| `leader.xiang_of_wei` | real art |
+| `leader.ying_zheng` | real art |
+| `leader.zhao_of_yan` | real art |
+| `religion.flame_covenant` | placeholder |
+| `religion.grove_circle` | placeholder |
+| `religion.path_of_stone` | placeholder |
+| `religion.river_church` | placeholder |
+| `religion.sea_communion` | placeholder |
+| `religion.sky_lodge` | placeholder |
+| `religion.solar_way` | placeholder |
+| `religion.starward_faith` | placeholder |
+| `unit.archer` | real art |
+| `unit.bronze_dagger_warrior` | real art |
+| `unit.builder` | real art |
+| `unit.catapult` | real art |
+| `unit.chariot` | real art |
+| `unit.chu_chariot` | real art |
+| `unit.companion_cavalry` | real art |
+| `unit.crossbowman` | real art |
+| `unit.dromon` | real art |
+| `unit.fire_ox` | real art |
+| `unit.gaesatae` | real art |
+| `unit.hann_swordsman` | real art |
+| `unit.hirdman` | real art |
+| `unit.hoplite` | real art |
+| `unit.horse_archer` | real art |
+| `unit.horseman` | real art |
+| `unit.hypaspist` | real art |
+| `unit.immortal` | real art |
+| `unit.jinete` | real art |
+| `unit.legionary` | real art |
+| `unit.longship` | real art |
+| `unit.maryannu` | real art |
+| `unit.missionary` | real art |
+| `unit.qin_crossbowman` | real art |
+| `unit.quinquereme` | real art |
+| `unit.scout` | real art |
+| `unit.sea_canoe` | real art |
+| `unit.settler` | real art |
+| `unit.slinger` | real art |
+| `unit.spearman` | real art |
+| `unit.spy` | real art |
+| `unit.steppe_horse_archer` | real art |
+| `unit.swordsman` | real art |
+| `unit.trader` | real art |
+| `unit.trireme` | real art |
+| `unit.war_elephant` | real art |
+| `unit.warrior` | real art |
+| `unit.woad_raider` | real art |
+| `unit.wu_zu` | real art |
+| `unit.yan_border_cavalry` | real art |
+| `unit.zhao_horse_archer` | real art |
+| `wonder.colossus` | placeholder |
+| `wonder.great_library` | placeholder |
+| `wonder.great_lighthouse` | placeholder |
+| `wonder.hanging_gardens` | placeholder |
+| `wonder.oracle` | placeholder |
+| `wonder.pyramids` | placeholder |
+| `wonder.stonehenge` | placeholder |
+| `wonder.temple_of_artemis` | placeholder |
+
+## base-ancient + earth-maps + theatre-ancient-med
+
+139 art ids: 91 with art, 48 on placeholders.
+
+| Art id | Status |
+| --- | --- |
+| `building.amphitheatre` | placeholder |
+| `building.arena` | placeholder |
+| `building.barracks` | placeholder |
+| `building.basilikoi_paides` | placeholder |
+| `building.caravanserai` | placeholder |
+| `building.chancery` | placeholder |
+| `building.consulate` | placeholder |
+| `building.courthouse` | placeholder |
+| `building.dockyard` | placeholder |
+| `building.examination_hall` | placeholder |
+| `building.granary` | placeholder |
+| `building.herbalist` | placeholder |
+| `building.library` | placeholder |
+| `building.lighthouse` | placeholder |
+| `building.market` | placeholder |
+| `building.monument` | placeholder |
+| `building.mortuary_temple` | placeholder |
+| `building.observatory` | placeholder |
+| `building.palace` | placeholder |
+| `building.roundhouse` | placeholder |
+| `building.sawmill` | placeholder |
+| `building.shrine` | placeholder |
+| `building.stable` | placeholder |
+| `building.stave_church` | placeholder |
+| `building.temple` | placeholder |
+| `building.thermal_bath` | placeholder |
+| `building.walls` | placeholder |
+| `building.watchtower` | placeholder |
+| `building.water_mill` | placeholder |
+| `leader.alexander` | real art |
+| `leader.alexios` | real art |
+| `leader.alfonso_vi` | real art |
+| `leader.alp_arslan` | real art |
+| `leader.ambiorix` | real art |
+| `leader.ateas` | real art |
+| `leader.barbarossa` | real art |
 | `leader.boudica` | real art |
 | `leader.caesar` | real art |
+| `leader.casimir` | real art |
 | `leader.cleopatra` | real art |
 | `leader.cyrus` | real art |
 | `leader.dido` | real art |
 | `leader.emperor_wu` | real art |
 | `leader.hannibal` | real art |
+| `leader.harald` | real art |
 | `leader.hatshepsut` | real art |
+| `leader.himiko` | real art |
+| `leader.huai` | real art |
+| `leader.jun` | real art |
+| `leader.ladislaus` | real art |
+| `leader.min_of_qi` | real art |
+| `leader.modu` | real art |
 | `leader.pericles` | real art |
+| `leader.philip_augustus` | real art |
+| `leader.robert_bruce` | real art |
 | `leader.trajan` | real art |
 | `leader.vercingetorix` | real art |
+| `leader.vladimir_monomakh` | real art |
+| `leader.william` | real art |
+| `leader.wuling` | real art |
+| `leader.xiang_of_hann` | real art |
+| `leader.xiang_of_wei` | real art |
+| `leader.ying_zheng` | real art |
+| `leader.zhao_of_yan` | real art |
 | `religion.flame_covenant` | placeholder |
 | `religion.grove_circle` | placeholder |
 | `religion.path_of_stone` | placeholder |
@@ -494,37 +659,49 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `religion.starward_faith` | placeholder |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
+| `unit.bronze_dagger_warrior` | real art |
 | `unit.builder` | real art |
 | `unit.carian_mercenary` | real art |
 | `unit.catapult` | real art |
 | `unit.chariot` | real art |
+| `unit.chu_chariot` | real art |
 | `unit.companion_cavalry` | real art |
 | `unit.crossbowman` | real art |
+| `unit.dromon` | real art |
+| `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
 | `unit.gallic_horseman` | real art |
+| `unit.hann_swordsman` | real art |
+| `unit.hirdman` | real art |
 | `unit.hoplite` | real art |
 | `unit.horse_archer` | real art |
 | `unit.horseman` | real art |
 | `unit.hypaspist` | real art |
 | `unit.immortal` | real art |
+| `unit.jinete` | real art |
 | `unit.legionary` | real art |
+| `unit.longship` | real art |
 | `unit.machimoi` | real art |
+| `unit.maryannu` | real art |
 | `unit.missionary` | real art |
 | `unit.nile_war_galley` | real art |
 | `unit.noble_lancer` | real art |
 | `unit.numidian_cavalry` | real art |
 | `unit.peltast` | real art |
+| `unit.qin_crossbowman` | real art |
 | `unit.quinquereme` | real art |
 | `unit.sacred_band` | real art |
 | `unit.sarissa_phalanx` | real art |
 | `unit.scout` | real art |
 | `unit.scythed_chariot` | real art |
 | `unit.scythian_axeman` | real art |
+| `unit.sea_canoe` | real art |
 | `unit.settler` | real art |
 | `unit.slinger` | real art |
 | `unit.soldurii` | real art |
 | `unit.spearman` | real art |
 | `unit.spy` | real art |
+| `unit.steppe_horse_archer` | real art |
 | `unit.swordsman` | real art |
 | `unit.takabara` | real art |
 | `unit.trader` | real art |
@@ -533,6 +710,9 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.war_elephant` | real art |
 | `unit.warrior` | real art |
 | `unit.woad_raider` | real art |
+| `unit.wu_zu` | real art |
+| `unit.yan_border_cavalry` | real art |
+| `unit.zhao_horse_archer` | real art |
 | `wonder.colosseum` | placeholder |
 | `wonder.colossus` | placeholder |
 | `wonder.great_library` | placeholder |
@@ -547,7 +727,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + earth-maps + theatre-medieval-europe
 
-135 art ids: 82 with art, 53 on placeholders.
+162 art ids: 108 with art, 54 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -555,6 +735,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.arena` | placeholder |
 | `building.bank` | placeholder |
 | `building.barracks` | placeholder |
+| `building.basilikoi_paides` | placeholder |
 | `building.caravanserai` | placeholder |
 | `building.castle` | placeholder |
 | `building.chancery` | placeholder |
@@ -587,10 +768,12 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.watchtower` | placeholder |
 | `building.water_mill` | placeholder |
 | `building.workshop` | placeholder |
+| `leader.alexander` | real art |
 | `leader.alexios` | real art |
 | `leader.alfonso_vi` | real art |
 | `leader.alp_arslan` | real art |
 | `leader.ambiorix` | real art |
+| `leader.ateas` | real art |
 | `leader.barbarossa` | real art |
 | `leader.boudica` | real art |
 | `leader.casimir` | real art |
@@ -599,13 +782,23 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `leader.emperor_wu` | real art |
 | `leader.harald` | real art |
 | `leader.hatshepsut` | real art |
+| `leader.himiko` | real art |
+| `leader.huai` | real art |
+| `leader.jun` | real art |
 | `leader.ladislaus` | real art |
+| `leader.min_of_qi` | real art |
+| `leader.modu` | real art |
 | `leader.pericles` | real art |
 | `leader.philip_augustus` | real art |
 | `leader.robert_bruce` | real art |
 | `leader.trajan` | real art |
 | `leader.vladimir_monomakh` | real art |
 | `leader.william` | real art |
+| `leader.wuling` | real art |
+| `leader.xiang_of_hann` | real art |
+| `leader.xiang_of_wei` | real art |
+| `leader.ying_zheng` | real art |
+| `leader.zhao_of_yan` | real art |
 | `religion.catholic` | placeholder |
 | `religion.islam` | placeholder |
 | `religion.orthodox` | placeholder |
@@ -614,25 +807,32 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.black_hoods` | real art |
 | `unit.bombard` | real art |
 | `unit.border_reiver` | real art |
+| `unit.bronze_dagger_warrior` | real art |
 | `unit.builder` | real art |
 | `unit.caravel` | real art |
 | `unit.catapult` | real art |
 | `unit.chariot` | real art |
 | `unit.chevalier` | real art |
+| `unit.chu_chariot` | real art |
+| `unit.companion_cavalry` | real art |
 | `unit.concejo_militia` | real art |
 | `unit.crossbowman` | real art |
 | `unit.dromon` | real art |
 | `unit.druzhina` | real art |
+| `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
 | `unit.galloglass` | real art |
 | `unit.ghulam` | real art |
+| `unit.hann_swordsman` | real art |
 | `unit.hanseatic_cog` | real art |
 | `unit.hirdman` | real art |
 | `unit.hobelar` | real art |
 | `unit.hoplite` | real art |
+| `unit.horse_archer` | real art |
 | `unit.horseman` | real art |
 | `unit.huscarl` | real art |
 | `unit.hussar` | real art |
+| `unit.hypaspist` | real art |
 | `unit.immortal` | real art |
 | `unit.imperial_knight` | real art |
 | `unit.jinete` | real art |
@@ -653,15 +853,18 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.pavise_crossbowman` | real art |
 | `unit.pikeman` | real art |
 | `unit.polish_knight` | real art |
+| `unit.qin_crossbowman` | real art |
 | `unit.quinquereme` | real art |
 | `unit.royal_trebuchet` | real art |
 | `unit.schiltron` | real art |
 | `unit.scout` | real art |
+| `unit.sea_canoe` | real art |
 | `unit.sergeant` | real art |
 | `unit.settler` | real art |
 | `unit.slinger` | real art |
 | `unit.spearman` | real art |
 | `unit.spy` | real art |
+| `unit.steppe_horse_archer` | real art |
 | `unit.swordsman` | real art |
 | `unit.teutonic_knight` | real art |
 | `unit.trader` | real art |
@@ -670,8 +873,12 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.turkmen_raider` | real art |
 | `unit.ushkuinik` | real art |
 | `unit.varangian_guard` | real art |
+| `unit.war_elephant` | real art |
 | `unit.warrior` | real art |
 | `unit.woad_raider` | real art |
+| `unit.wu_zu` | real art |
+| `unit.yan_border_cavalry` | real art |
+| `unit.zhao_horse_archer` | real art |
 | `wonder.alhambra` | placeholder |
 | `wonder.atlas_of_the_world` | placeholder |
 | `wonder.colossus` | placeholder |
@@ -689,7 +896,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient + earth-maps + theatre-east-asia
 
-125 art ids: 75 with art, 50 on placeholders.
+159 art ids: 106 with art, 53 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -697,6 +904,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.arena` | placeholder |
 | `building.bank` | placeholder |
 | `building.barracks` | placeholder |
+| `building.basilikoi_paides` | placeholder |
 | `building.caravanserai` | placeholder |
 | `building.castle` | placeholder |
 | `building.chancery` | placeholder |
@@ -721,25 +929,40 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `building.scriptorium` | placeholder |
 | `building.shrine` | placeholder |
 | `building.stable` | placeholder |
+| `building.stave_church` | placeholder |
 | `building.temple` | placeholder |
+| `building.thermal_bath` | placeholder |
 | `building.university` | placeholder |
 | `building.walls` | placeholder |
 | `building.watchtower` | placeholder |
 | `building.water_mill` | placeholder |
 | `building.workshop` | placeholder |
+| `leader.alexander` | real art |
+| `leader.alexios` | real art |
+| `leader.alfonso_vi` | real art |
+| `leader.alp_arslan` | real art |
 | `leader.ambiorix` | real art |
+| `leader.ateas` | real art |
+| `leader.barbarossa` | real art |
 | `leader.boudica` | real art |
+| `leader.casimir` | real art |
 | `leader.cyrus` | real art |
 | `leader.dido` | real art |
 | `leader.emperor_wu` | real art |
+| `leader.harald` | real art |
 | `leader.hatshepsut` | real art |
 | `leader.himiko` | real art |
 | `leader.huai` | real art |
 | `leader.jun` | real art |
+| `leader.ladislaus` | real art |
 | `leader.min_of_qi` | real art |
 | `leader.modu` | real art |
 | `leader.pericles` | real art |
+| `leader.philip_augustus` | real art |
+| `leader.robert_bruce` | real art |
 | `leader.trajan` | real art |
+| `leader.vladimir_monomakh` | real art |
+| `leader.william` | real art |
 | `leader.wuling` | real art |
 | `leader.xiang_of_hann` | real art |
 | `leader.xiang_of_wei` | real art |
@@ -751,37 +974,52 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `religion.ru` | placeholder |
 | `religion.tengri` | placeholder |
 | `unit.archer` | real art |
+| `unit.black_army` | real art |
 | `unit.bronze_dagger_warrior` | real art |
 | `unit.bronze_spearman` | real art |
 | `unit.builder` | real art |
 | `unit.catapult` | real art |
 | `unit.chariot` | real art |
+| `unit.chevalier` | real art |
 | `unit.chu_armoured_infantry` | real art |
 | `unit.chu_chariot` | real art |
+| `unit.companion_cavalry` | real art |
 | `unit.crossbowman` | real art |
+| `unit.dromon` | real art |
+| `unit.druzhina` | real art |
 | `unit.dyke_engineer` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
+| `unit.ghulam` | real art |
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
 | `unit.hillfort_militia` | real art |
+| `unit.hirdman` | real art |
 | `unit.hoplite` | real art |
+| `unit.horse_archer` | real art |
 | `unit.horseman` | real art |
+| `unit.hussar` | real art |
+| `unit.hypaspist` | real art |
 | `unit.immortal` | real art |
 | `unit.jiji` | real art |
+| `unit.jinete` | real art |
 | `unit.knight` | real art |
 | `unit.legionary` | real art |
+| `unit.longbowman` | real art |
+| `unit.longship` | real art |
 | `unit.man_at_arms` | real art |
 | `unit.maryannu` | real art |
 | `unit.missionary` | real art |
 | `unit.moat_guard` | real art |
 | `unit.noble_lancer` | real art |
 | `unit.pikeman` | real art |
+| `unit.polish_knight` | real art |
 | `unit.qi_crossbowman` | real art |
 | `unit.qin_cavalry` | real art |
 | `unit.qin_crossbowman` | real art |
 | `unit.qin_halberdier` | real art |
 | `unit.quinquereme` | real art |
+| `unit.schiltron` | real art |
 | `unit.scout` | real art |
 | `unit.sea_canoe` | real art |
 | `unit.settler` | real art |
@@ -792,10 +1030,13 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.steppe_horse_archer` | real art |
 | `unit.steppe_raider` | real art |
 | `unit.swordsman` | real art |
+| `unit.teutonic_knight` | real art |
 | `unit.trader` | real art |
 | `unit.trebuchet` | real art |
 | `unit.trireme` | real art |
+| `unit.varangian_guard` | real art |
 | `unit.wall_garrison` | real art |
+| `unit.war_elephant` | real art |
 | `unit.warrior` | real art |
 | `unit.wei_chariot` | real art |
 | `unit.woad_raider` | real art |

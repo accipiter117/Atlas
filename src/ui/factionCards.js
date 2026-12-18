@@ -20,7 +20,8 @@ export function factionCard(doc, ruleset, text, civId, { onPick, portrait = null
   const f = ruleset.factions[civId];
   const leader = ruleset.leaders[f.leaders[0]];
   const say = (key) => text[key] ?? key;
-  const uu = ruleset.units[f.uniqueUnits?.[0]];
+  // One or two unique units (December 2026), named together.
+  const uus = (f.uniqueUnits ?? []).map((id) => ruleset.units[id]).filter(Boolean);
   const ub = ruleset.districts?.[f.uniqueDistricts?.[0]] ?? ruleset.buildings[f.uniqueBuildings?.[0]];
   const name = say(f.nameKey);
   const card = el(doc, 'article', { class: 'faction-card', dataset: { faction: civId }, style: `--faction:${f.colours.primary};--faction2:${f.colours.secondary}` },
@@ -30,7 +31,7 @@ export function factionCard(doc, ruleset, text, civId, { onPick, portrait = null
       el(doc, 'p', { class: 'leader' }, t(text, 'pick.leader', { leader: say(leader.nameKey) }))),
     el(doc, 'p', { class: 'trait' }, t(text, 'pick.trait', { name: say(f.trait.nameKey), text: say(f.trait.descriptionKey) })),
     el(doc, 'p', { class: 'trait' }, t(text, 'pick.trait', { name: say(leader.trait.nameKey), text: say(leader.trait.descriptionKey) })),
-    el(doc, 'p', { class: 'unique' }, t(text, 'pick.unique', { unit: uu ? say(uu.nameKey) : '-', building: ub ? say(ub.nameKey) : '-' })),
+    el(doc, 'p', { class: 'unique' }, t(text, 'pick.unique', { unit: uus.length ? uus.map((u) => say(u.nameKey)).join(', ') : '-', building: ub ? say(ub.nameKey) : '-' })),
     leader.agenda ? el(doc, 'p', { class: 'agenda' }, t(text, 'pick.agenda', { name: say(leader.agenda.nameKey), text: say(leader.agenda.descriptionKey) })) : null,
     onPick ? el(doc, 'button', { type: 'button', class: 'btn primary', dataset: { pick: civId }, onclick: () => onPick(civId) }, t(text, 'pick.choose', { faction: name })) : null);
   return card;

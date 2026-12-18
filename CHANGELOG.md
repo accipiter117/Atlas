@@ -1,5 +1,12 @@
 # Changelog
 
+## Atlas: one list of civilisations (Dec 2026)
+
+- Every civilisation is now in the main game: the original eight plus Macedon and Scythia, the Warring States and their neighbours (Qin, Zhao, Chu, Qi, Wei, Hann, Yan, the Xiongnu, Gojoseon, Wa) and medieval Europe's (England, France, the Holy Roman Empire, Byzantium, Norway, Scotland, Castile and León, Hungary, Kievan Rus', the Seljuks, Poland). 31 in all, playable on any map; the historical periods pick their rosters from the same list.
+- As in Civ VI, a civ has one or two unique units, the same on every map: Rome the Legionary, Carthage the Quinquereme and War Elephant, Macedon the Hypaspist and Companion Cavalry, England the Longbowman, Byzantium the Dromon and Varangian Guard, Norway the Longship and Hirdman, Hungary the Black Army and Hussar, and so on. Unique buildings and districts (Hippodrome, Stave Church, Kurgan and the rest) came with their civs.
+- The extra uniques each period used to hand out are retired: never built again, but kept so saved games still load. Historical starting armies use the ordinary unit instead (England's huscarls of 1066 start as men-at-arms).
+- A period still picks its own leader and city names for the original eight (Caesar for Rome on the Mediterranean, for example).
+
 ## Atlas: choose a theatre's final era (Dec 2026)
 
 - The Final era choice is back for the historical periods. The Mediterranean (600 BC) can end in the classical era as history did, or run on into the medieval or renaissance era; the Warring States can run on to the renaissance; medieval Europe can stop at the medieval era. The setup screen says where the period's own end is and how far a later choice runs.

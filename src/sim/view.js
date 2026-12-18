@@ -181,7 +181,8 @@ export function view(state, factionId, ruleset = null, opts = {}) {
       get() {
         if (!open) {
           open = {};
-          const lux = Object.entries(ruleset?.resources ?? {}).filter(([, r]) => r.class === 'luxury' || r.class === 'strategic').map(([id]) => id);
+          // Luxuries only: strategic resources stay hidden behind their revealing techs.
+          const lux = Object.entries(ruleset?.resources ?? {}).filter(([, r]) => r.class === 'luxury').map(([id]) => id);
           for (const f of state.factions) {
             if (f.id === factionId || f.minor || !f.alive || !d.met.includes(factionId < f.id ? `${factionId}|${f.id}` : `${f.id}|${factionId}`)) continue;
             const kept = Object.fromEntries(lux.map((id) => [id, keptCopies(state, ruleset, f.id, id)]));

@@ -391,7 +391,7 @@
     "prod.reason.building": "A new building for {city}",
     "pick.leader": "Led by {leader}",
     "pick.trait": "{name}: {text}",
-    "pick.unique": "Unique unit: {unit}. Unique building: {building}.",
+    "pick.unique": "Unique units: {unit}. Unique building: {building}.",
     "pick.agenda": "Agenda, {name}: {text}",
     "pick.choose": "Play as {faction}",
     "game.factionCard": "{faction}",

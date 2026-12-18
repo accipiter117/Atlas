@@ -12,6 +12,8 @@ export const unitClasses = entryType('unitClasses', {
 
 export const units = entryType('units', {
   class: req(ref('unitClasses')),
+  // Kept so old saves still find it, never built (December 2026: one set of uniques per civ).
+  retired: bool(),
   domain: oneOf(['land', 'sea', 'space']),
   era: ref('eras'),
   strength: req(int(0, 200)),

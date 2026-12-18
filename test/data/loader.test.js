@@ -137,10 +137,10 @@ test('base-ancient loads cleanly; lock-era warns until techs exist; the test pai
   assert.equal(base.ok, true);
   assert.deepEqual(codes(base, 'error'), []);
   assert.deepEqual(codes(base, 'warning'), []);
-  assert.equal(Object.keys(base.ruleset.factions).length, 8);
+  assert.equal(Object.keys(base.ruleset.factions).length, 31); // December 2026: every civ of the theatres is in the main game
   assert.equal(Object.keys(base.ruleset.wonders).length, 11); // 8 wonders and the 3 science projects
   assert.ok(Object.keys(base.ruleset.buildings).length >= 30);
-  assert.equal(Object.keys(base.ruleset.improvements).length, 12); // D2 added the Fishery, D4 Persia's Pairidaeza, Dec 2026 the Lumber Mill
+  assert.equal(Object.keys(base.ruleset.improvements).length, 13); // D2 added the Fishery, D4 Persia's Pairidaeza, Dec 2026 the Lumber Mill and Scythia's Kurgan
 
   const locked = await loadReal(['base-ancient', 'lock-era', 'no-religious-victory']);
   assert.equal(locked.ok, true);

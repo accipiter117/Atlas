@@ -18,19 +18,21 @@ test('the theatre loads with no errors, 600 BC to 30 BC in the Ancient and Class
   assert.deepEqual([theatre.dates.start, theatre.dates.end, theatre.eras.from, theatre.eras.to], [-600, -30, 'ancient', 'classical']);
   assert.deepEqual(theatre.civs, ['rome', 'carthage', 'greece', 'macedon', 'persia', 'egypt', 'gaul', 'scythia']);
   assert.equal(theatre.minors.length, 11);
-  assert.ok(!rs.units.knight && !rs.units.maryannu, 'no medieval units, and no New Kingdom chariots in 600 BC');
+  assert.ok(!rs.units.knight, 'no medieval units');
+  // December 2026: a civ's uniques are the same on every map, so Egypt keeps its Maryannu here too.
+  assert.equal(rs.units.maryannu.requires.faction, 'egypt');
 });
 
-test('every civ: a leader with a portrait, a trait, and exactly three uniques replacing three different units', () => {
+test('every civ: a leader with a portrait, a trait, and one or two uniques (as in Civ VI, the same on every map) replacing different units', () => {
   for (const civ of theatre.civs) {
     const f = rs.factions[civ];
     const leader = rs.leaders[f.leaders[0]];
     assert.ok(leader && rs.text[leader.nameKey], `${civ} has a named leader`);
     assert.ok(rs.skin.art[`leader.${leader.id}`] ?? rs.skin.art[leader.portrait], `${leader.id} has a portrait`);
     assert.ok(f.trait?.effects?.length && rs.text[f.trait.nameKey], `${civ} has a trait`);
-    assert.equal(f.uniqueUnits.length, 3, `${civ} has three uniques`);
+    assert.ok(f.uniqueUnits.length >= 1 && f.uniqueUnits.length <= 2, `${civ} has one or two uniques`);
     const replaced = f.uniqueUnits.map((u) => rs.units[u].replaces);
-    assert.equal(new Set(replaced).size, 3, `${civ}'s uniques replace three different units`);
+    assert.equal(new Set(replaced).size, f.uniqueUnits.length, `${civ}'s uniques replace different units`);
     for (const u of f.uniqueUnits) {
       assert.equal(rs.units[u].requires.faction, civ, `${u} is ${civ}'s alone`);
       assert.ok(rs.text[rs.units[u].nameKey] && rs.text[rs.units[u].descriptionKey], `${u} has text`);
@@ -82,7 +84,10 @@ test('a civ builds its own uniques and never the units they replace', () => {
   const city = { id: 'cx', faction: me.id, tile: theatre.starts.carthage.row * s.map.width + theatre.starts.carthage.col, buildings: [], queue: [] };
   assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'war_elephant' }), true);
   assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'horseman' }), false);
-  assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'sacred_band' }), true);
+  // December 2026: the Sacred Band was retired (one or two uniques a civ); old saves still know it.
+  assert.equal(rs.units.sacred_band.retired, true);
+  assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'sacred_band' }), false);
+  assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'spearman' }), true, 'a retired unique hides nothing');
   assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'triarii' }), false, 'not Rome\'s triarii');
 });
 

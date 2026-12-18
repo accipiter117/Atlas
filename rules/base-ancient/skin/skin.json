@@ -739,6 +739,330 @@
       },
       "unit.woad_raider": {
         "sheet": "forge/voxel/sheets/atlas-britons-woad-raider.json"
+      },
+      "leader.alexander": {
+        "sheet": "assets/sprites/ancient-med/leader.alexander.json"
+      },
+      "leader.ateas": {
+        "sheet": "assets/sprites/ancient-med/leader.ateas.json"
+      },
+      "leader.caesar": {
+        "sheet": "assets/sprites/ancient-med/leader.caesar.json"
+      },
+      "leader.cleopatra": {
+        "sheet": "assets/sprites/ancient-med/leader.cleopatra.json"
+      },
+      "leader.hannibal": {
+        "sheet": "assets/sprites/ancient-med/leader.hannibal.json"
+      },
+      "leader.vercingetorix": {
+        "sheet": "assets/sprites/ancient-med/leader.vercingetorix.json"
+      },
+      "unit.athenian_trireme": {
+        "sheet": "forge/voxel/sheets/atlas-greece-athenian-trireme.json"
+      },
+      "unit.carian_mercenary": {
+        "sheet": "forge/voxel/sheets/atlas-egypt-carian-mercenary.json"
+      },
+      "unit.companion_cavalry": {
+        "sheet": "forge/voxel/sheets/atlas-macedon-companion-cavalry.json"
+      },
+      "unit.gallic_horseman": {
+        "sheet": "forge/voxel/sheets/atlas-gaul-gallic-horseman.json"
+      },
+      "unit.horse_archer": {
+        "sheet": "forge/voxel/sheets/atlas-scythia-horse-archer.json"
+      },
+      "unit.hypaspist": {
+        "sheet": "forge/voxel/sheets/atlas-macedon-hypaspist.json"
+      },
+      "unit.machimoi": {
+        "sheet": "forge/voxel/sheets/atlas-egypt-machimoi.json"
+      },
+      "unit.nile_war_galley": {
+        "sheet": "forge/voxel/sheets/atlas-egypt-nile-war-galley.json"
+      },
+      "unit.noble_lancer": {
+        "sheet": "forge/voxel/sheets/atlas-scythia-noble-lancer.json"
+      },
+      "unit.numidian_cavalry": {
+        "sheet": "forge/voxel/sheets/atlas-carthage-numidian-cavalry.json"
+      },
+      "unit.peltast": {
+        "sheet": "forge/voxel/sheets/atlas-greece-peltast.json"
+      },
+      "unit.sacred_band": {
+        "sheet": "forge/voxel/sheets/atlas-carthage-sacred-band.json"
+      },
+      "unit.sarissa_phalanx": {
+        "sheet": "forge/voxel/sheets/atlas-macedon-sarissa-phalanx.json"
+      },
+      "unit.scythed_chariot": {
+        "sheet": "forge/voxel/sheets/atlas-persia-scythed-chariot.json"
+      },
+      "unit.scythian_axeman": {
+        "sheet": "forge/voxel/sheets/atlas-scythia-scythian-axeman.json"
+      },
+      "unit.soldurii": {
+        "sheet": "forge/voxel/sheets/atlas-gaul-soldurii.json"
+      },
+      "unit.takabara": {
+        "sheet": "forge/voxel/sheets/atlas-persia-takabara.json"
+      },
+      "unit.triarii": {
+        "sheet": "forge/voxel/sheets/atlas-rome-triarii.json"
+      },
+      "unit.war_elephant": {
+        "sheet": "forge/voxel/sheets/atlas-carthage-war-elephant.json"
+      },
+      "leader.himiko": {
+        "sheet": "assets/sprites/east-asia/leader.himiko.json"
+      },
+      "leader.huai": {
+        "sheet": "assets/sprites/east-asia/leader.huai.json"
+      },
+      "leader.jun": {
+        "sheet": "assets/sprites/east-asia/leader.jun.json"
+      },
+      "leader.min_of_qi": {
+        "sheet": "assets/sprites/east-asia/leader.min_of_qi.json"
+      },
+      "leader.modu": {
+        "sheet": "assets/sprites/east-asia/leader.modu.json"
+      },
+      "leader.wuling": {
+        "sheet": "assets/sprites/east-asia/leader.wuling.json"
+      },
+      "leader.xiang_of_hann": {
+        "sheet": "assets/sprites/east-asia/leader.xiang_of_hann.json"
+      },
+      "leader.xiang_of_wei": {
+        "sheet": "assets/sprites/east-asia/leader.xiang_of_wei.json"
+      },
+      "leader.ying_zheng": {
+        "sheet": "assets/sprites/east-asia/leader.ying_zheng.json"
+      },
+      "leader.zhao_of_yan": {
+        "sheet": "assets/sprites/east-asia/leader.zhao_of_yan.json"
+      },
+      "unit.bronze_dagger_warrior": {
+        "sheet": "assets/sprites/east-asia/bronze_dagger_warrior.json"
+      },
+      "unit.bronze_spearman": {
+        "sheet": "assets/sprites/east-asia/bronze_spearman.json"
+      },
+      "unit.chu_armoured_infantry": {
+        "sheet": "assets/sprites/east-asia/chu_armoured_infantry.json"
+      },
+      "unit.chu_chariot": {
+        "sheet": "assets/sprites/east-asia/chu_chariot.json"
+      },
+      "unit.dyke_engineer": {
+        "sheet": "assets/sprites/east-asia/dyke_engineer.json"
+      },
+      "unit.fire_ox": {
+        "sheet": "assets/sprites/east-asia/fire_ox.json"
+      },
+      "unit.hann_crossbowman": {
+        "sheet": "assets/sprites/east-asia/hann_crossbowman.json"
+      },
+      "unit.hann_swordsman": {
+        "sheet": "assets/sprites/east-asia/hann_swordsman.json"
+      },
+      "unit.hillfort_militia": {
+        "sheet": "assets/sprites/east-asia/hillfort_militia.json"
+      },
+      "unit.jiji": {
+        "sheet": "assets/sprites/east-asia/jiji.json"
+      },
+      "unit.moat_guard": {
+        "sheet": "assets/sprites/east-asia/moat_guard.json"
+      },
+      "unit.qi_crossbowman": {
+        "sheet": "assets/sprites/east-asia/qi_crossbowman.json"
+      },
+      "unit.qin_cavalry": {
+        "sheet": "assets/sprites/east-asia/qin_cavalry.json"
+      },
+      "unit.qin_crossbowman": {
+        "sheet": "assets/sprites/east-asia/qin_crossbowman.json"
+      },
+      "unit.qin_halberdier": {
+        "sheet": "assets/sprites/east-asia/qin_halberdier.json"
+      },
+      "unit.sea_canoe": {
+        "sheet": "assets/sprites/east-asia/sea_canoe.json"
+      },
+      "unit.shangdang_scout": {
+        "sheet": "assets/sprites/east-asia/shangdang_scout.json"
+      },
+      "unit.steppe_horse_archer": {
+        "sheet": "assets/sprites/east-asia/steppe_horse_archer.json"
+      },
+      "unit.steppe_raider": {
+        "sheet": "assets/sprites/east-asia/steppe_raider.json"
+      },
+      "unit.wall_garrison": {
+        "sheet": "assets/sprites/east-asia/wall_garrison.json"
+      },
+      "unit.wei_chariot": {
+        "sheet": "assets/sprites/east-asia/wei_chariot.json"
+      },
+      "unit.wu_zu": {
+        "sheet": "assets/sprites/east-asia/wu_zu.json"
+      },
+      "unit.yan_border_cavalry": {
+        "sheet": "assets/sprites/east-asia/yan_border_cavalry.json"
+      },
+      "unit.yangtze_warboat": {
+        "sheet": "assets/sprites/east-asia/yangtze_warboat.json"
+      },
+      "unit.yanmen_garrison": {
+        "sheet": "assets/sprites/east-asia/yanmen_garrison.json"
+      },
+      "unit.yemaek_archer": {
+        "sheet": "assets/sprites/east-asia/yemaek_archer.json"
+      },
+      "unit.yue_yi_assault": {
+        "sheet": "assets/sprites/east-asia/yue_yi_assault.json"
+      },
+      "unit.zhao_halberdier": {
+        "sheet": "assets/sprites/east-asia/zhao_halberdier.json"
+      },
+      "unit.zhao_horse_archer": {
+        "sheet": "assets/sprites/east-asia/zhao_horse_archer.json"
+      },
+      "leader.alexios": {
+        "sheet": "assets/sprites/medieval-europe/leader.alexios.json"
+      },
+      "leader.alfonso_vi": {
+        "sheet": "assets/sprites/medieval-europe/leader.alfonso_vi.json"
+      },
+      "leader.alp_arslan": {
+        "sheet": "assets/sprites/medieval-europe/leader.alp_arslan.json"
+      },
+      "leader.barbarossa": {
+        "sheet": "assets/sprites/medieval-europe/leader.barbarossa.json"
+      },
+      "leader.casimir": {
+        "sheet": "assets/sprites/medieval-europe/leader.casimir.json"
+      },
+      "leader.harald": {
+        "sheet": "assets/sprites/medieval-europe/leader.harald.json"
+      },
+      "leader.ladislaus": {
+        "sheet": "assets/sprites/medieval-europe/leader.ladislaus.json"
+      },
+      "leader.philip_augustus": {
+        "sheet": "assets/sprites/medieval-europe/leader.philip_augustus.json"
+      },
+      "leader.robert_bruce": {
+        "sheet": "assets/sprites/medieval-europe/leader.robert_bruce.json"
+      },
+      "leader.vladimir_monomakh": {
+        "sheet": "assets/sprites/medieval-europe/leader.vladimir_monomakh.json"
+      },
+      "leader.william": {
+        "sheet": "assets/sprites/medieval-europe/leader.william.json"
+      },
+      "unit.black_army": {
+        "sheet": "forge/voxel/sheets/atlas-hungary-black-army.json"
+      },
+      "unit.black_hoods": {
+        "sheet": "forge/voxel/sheets/atlas-rus-black-hoods.json"
+      },
+      "unit.border_reiver": {
+        "sheet": "forge/voxel/sheets/atlas-scotland-border-reiver.json"
+      },
+      "unit.chevalier": {
+        "sheet": "forge/voxel/sheets/atlas-france-chevalier.json"
+      },
+      "unit.concejo_militia": {
+        "sheet": "forge/voxel/sheets/atlas-castile-concejo-militia.json"
+      },
+      "unit.dromon": {
+        "sheet": "forge/voxel/sheets/atlas-byzantium-dromon.json"
+      },
+      "unit.druzhina": {
+        "sheet": "forge/voxel/sheets/atlas-rus-druzhina.json"
+      },
+      "unit.galloglass": {
+        "sheet": "forge/voxel/sheets/atlas-scotland-galloglass.json"
+      },
+      "unit.ghulam": {
+        "sheet": "forge/voxel/sheets/atlas-seljuks-ghulam.json"
+      },
+      "unit.hanseatic_cog": {
+        "sheet": "forge/voxel/sheets/atlas-hre-hanseatic-cog.json"
+      },
+      "unit.hirdman": {
+        "sheet": "forge/voxel/sheets/atlas-norway-hirdman.json"
+      },
+      "unit.hobelar": {
+        "sheet": "forge/voxel/sheets/atlas-england-hobelar.json"
+      },
+      "unit.huscarl": {
+        "sheet": "forge/voxel/sheets/atlas-england-huscarl.json"
+      },
+      "unit.hussar": {
+        "sheet": "forge/voxel/sheets/atlas-hungary-hussar.json"
+      },
+      "unit.imperial_knight": {
+        "sheet": "forge/voxel/sheets/atlas-hre-imperial-knight.json"
+      },
+      "unit.jinete": {
+        "sheet": "forge/voxel/sheets/atlas-castile-jinete.json"
+      },
+      "unit.kataphraktos": {
+        "sheet": "forge/voxel/sheets/atlas-byzantium-kataphraktos.json"
+      },
+      "unit.knight_of_santiago": {
+        "sheet": "forge/voxel/sheets/atlas-castile-knight-of-santiago.json"
+      },
+      "unit.leidang": {
+        "sheet": "forge/voxel/sheets/atlas-norway-leidang.json"
+      },
+      "unit.lithuanian_horse": {
+        "sheet": "forge/voxel/sheets/atlas-poland-lithuanian-horse.json"
+      },
+      "unit.longbowman": {
+        "sheet": "forge/voxel/sheets/atlas-england-longbowman.json"
+      },
+      "unit.longship": {
+        "sheet": "forge/voxel/sheets/atlas-norway-longship.json"
+      },
+      "unit.magyar_horse_archer": {
+        "sheet": "forge/voxel/sheets/atlas-hungary-magyar-horse-archer.json"
+      },
+      "unit.naffatun": {
+        "sheet": "forge/voxel/sheets/atlas-seljuks-naffatun.json"
+      },
+      "unit.pavise_crossbowman": {
+        "sheet": "forge/voxel/sheets/atlas-poland-pavise-crossbowman.json"
+      },
+      "unit.polish_knight": {
+        "sheet": "forge/voxel/sheets/atlas-poland-polish-knight.json"
+      },
+      "unit.royal_trebuchet": {
+        "sheet": "forge/voxel/sheets/atlas-france-royal-trebuchet.json"
+      },
+      "unit.schiltron": {
+        "sheet": "forge/voxel/sheets/atlas-scotland-schiltron.json"
+      },
+      "unit.sergeant": {
+        "sheet": "forge/voxel/sheets/atlas-france-sergeant.json"
+      },
+      "unit.teutonic_knight": {
+        "sheet": "forge/voxel/sheets/atlas-hre-teutonic-knight.json"
+      },
+      "unit.turkmen_raider": {
+        "sheet": "forge/voxel/sheets/atlas-seljuks-turkmen-raider.json"
+      },
+      "unit.ushkuinik": {
+        "sheet": "forge/voxel/sheets/atlas-rus-ushkuinik.json"
+      },
+      "unit.varangian_guard": {
+        "sheet": "forge/voxel/sheets/atlas-byzantium-varangian-guard.json"
       }
     },
     "sounds": {},

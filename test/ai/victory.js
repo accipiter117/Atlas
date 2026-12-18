@@ -23,7 +23,10 @@ export function victoryGames(seeds) {
         for (const [k, v] of Object.entries(f.stocks ?? {})) assert.ok(Number.isFinite(v), `${f.id} ${k} is ${v}`);
       }
       for (const c of cities) assert.ok(Number.isFinite(c.pop) && c.pop >= 1, `${c.id} population ${c.pop}`);
-      assert.ok(s.factions.some((f) => f.research.known.length >= 20), 'nobody researched much');
+      // Somebody kept researching: 20 techs, or about one every 6 turns for a game won early
+      // (a religious win near turn 80 with 31 civs on the list, December 2026).
+      const want = Math.min(20, Math.floor(s.winner.turn / 6));
+      assert.ok(s.factions.some((f) => f.research.known.length >= want), `nobody researched much (wanted ${want})`);
     });
   }
 }

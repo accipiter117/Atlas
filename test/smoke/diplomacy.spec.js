@@ -31,7 +31,9 @@ test('diplomacy: opinions with reasons, likely answers, war and peace', async ({
   // A gift they would accept: we give them gold.
   await panel.locator('input[name="get-goldPerTurn"]').fill('0');
   await panel.locator('input[name="get-goldPerTurn"]').dispatchEvent('change');
-  await panel.locator('input[name="give-gold"]').fill('10');
+  // (Enough to outweigh a leader who starts out disliking Rome, December 2026.)
+  await page.evaluate(() => { const g = window.__atlasGame; g.state.factions.find((f) => f.id === g.human).stocks.gold = 500; g.debug.refresh(); });
+  await panel.locator('input[name="give-gold"]').fill('150');
   await panel.locator('input[name="give-gold"]').dispatchEvent('change');
   await expect(panel.locator('[data-field="likely"]')).toHaveText('Likely yes');
   // December 2026: a computer leader answers at once, in their own words.

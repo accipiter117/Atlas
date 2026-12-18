@@ -88,6 +88,7 @@ export function cityStrength(state, ruleset, city) {
   let best = 0;
   for (const def of Object.values(ruleset.units)) {
     if (ruleset.unitClasses[def.class]?.combat !== 'melee') continue;
+    if (def.retired) continue;
     if (def.requires?.faction && def.requires.faction !== state.factions.find((f) => f.id === city.faction)?.civ) continue;
     if (def.unique || (def.requires?.side !== undefined && sideOf(state, ruleset, city.faction) !== def.requires.side)) continue;
     if (def.requires?.tech && !knows(state, city.faction, def.requires.tech)) continue;
