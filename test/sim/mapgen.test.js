@@ -169,3 +169,18 @@ test('December 2026: no mountain on a coast, and mountains never cut a landmass 
     }
   }
 });
+
+test('December 2026: the real-world maps have no mountain on a coast either', async () => {
+  const { loadReal } = await import('../data/helpers.js');
+  const { buildPresetMap } = await import('../../src/sim/index.js');
+  const { ruleset: rs } = await loadReal(['base-ancient', 'earth-maps']);
+  for (const id of Object.keys(rs.mapPresets)) {
+    const m = buildPresetMap(rs, id);
+    const mid = m.terrainIds.indexOf('mountain');
+    const water = (t) => rs.terrain[m.terrainIds[m.terrain[t]]]?.water;
+    for (let t = 0; t < m.terrain.length; t += 1) {
+      if (m.terrain[t] === mid) assert.ok(!neighbourTiles(m, t).some((j) => j < 0 || water(j)), `${id}: coastal mountain at ${t}`);
+    }
+    assert.ok(m.terrain.some((x) => x === mid), `${id} keeps its inland ranges`);
+  }
+});

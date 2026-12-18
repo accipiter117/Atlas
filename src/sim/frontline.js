@@ -59,6 +59,28 @@ export function buildPresetMap(ruleset, presetId) {
       map.river.push(0);
     }
   }
+  // December 2026: no mountain on a coast, as on generated maps. A mountain touching water (or
+  // the map edge) becomes hills on the land most common around it, so coastal cities can reach
+  // the sea and use the hex. Inland ranges (the Alps, the Pyrenees) stay as drawn.
+  const mountainId = terrainIds.indexOf('mountain');
+  if (mountainId >= 0) {
+    const nbs = neighbourCache(map);
+    const isWater = (t) => Boolean(ruleset.terrain[terrainIds[map.terrain[t]]]?.water);
+    const coastal = [];
+    for (let t = 0; t < map.terrain.length; t += 1) {
+      if (map.terrain[t] === mountainId && nbs[t].some((j) => j < 0 || isWater(j))) coastal.push(t);
+    }
+    for (const t of coastal) {
+      const counts = new Map();
+      for (const j of nbs[t]) {
+        if (j < 0 || isWater(j) || map.terrain[j] === mountainId) continue;
+        counts.set(map.terrain[j], (counts.get(map.terrain[j]) ?? 0) + 1);
+      }
+      const best = [...counts].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0];
+      map.terrain[t] = best ?? Math.max(0, terrainIds.indexOf('plains'));
+      map.hills[t] = 1;
+    }
+  }
   // H1: rivers along hex edges ([[tile, direction], ...] per river; both sides of each edge).
   for (const edges of p.rivers ?? []) {
     const kept = [];

@@ -1,5 +1,10 @@
 # Changelog
 
+## Atlas: coasts on the real-world maps (Dec 2026)
+
+- The Europe, Mediterranean and East Asia maps no longer have mountains on the coast: every mountain touching the sea becomes hills on the land around it, so coastal hexes can be settled, worked and reach the sea. Inland ranges (the Alps, the Pyrenees, the Apennine spine) stay. This takes 90 coastal mountains off the Mediterranean map, 63 off Europe and 31 off East Asia.
+- Games already saved keep their maps; start a new game to see it.
+
 ## Atlas: city centres, nitre and city-state quests (Dec 2026)
 
 - **City centres** always yield at least 2 food and 1 production wherever you settle (a richer tile keeps its own higher yields), and the map, tooltips and city screen all show the same numbers.
