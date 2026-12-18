@@ -1,0 +1,708 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-greece-peltast",
+ "name": "Peltast (Greece)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Greek unique unit",
+ "text": "Greece's Peltast: a light skirmisher with a crescent wicker pelta and a Thracian cap in the owner's colour, throwing javelins.",
+ "parts": {
+  "legs": "bare-legs",
+  "boots": "sandals",
+  "body": "tunic",
+  "head": "face",
+  "headgear": "thracian",
+  "arms": "short-sleeves",
+  "weapon": "javelins",
+  "shield": "pelta"
+ },
+ "ownParts": {
+  "legs": {
+   "bare-legs": {
+    "name": "Bare legs",
+    "text": "Bare legs under the tunic.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "sandals": {
+    "name": "Sandals",
+    "text": "Strapped leather sandals.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         5.3,
+         1.5,
+         0.8,
+         5.0,
+         2.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          2.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         5.0,
+         1.9,
+         0.8,
+         4.95,
+         2.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         -4.3,
+         1.5,
+         0.8,
+         -4.0,
+         2.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          2.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         -4.0,
+         1.9,
+         0.8,
+         -3.95,
+         2.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "tunic": {
+    "name": "Tunic",
+    "text": "A short tunic in the owner's colour with a leather belt.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.6,
+         6.2,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "6",
+        "clip": {
+         "z": [
+          31,
+          32
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         12,
+         4.7,
+         5.9,
+         5.6,
+         6.9
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         13,
+         12,
+         5.45,
+         6.75,
+         5.6,
+         6.9
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "thracian": {
+    "name": "Thracian cap",
+    "text": "A soft cap whose tip curls forward, with flaps over the ears, in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.4,
+         0.5,
+         38.6,
+         3.4,
+         3.3,
+         3.0
+        ],
+        "c": "g",
+        "clip": {
+         "z": [
+          37.8,
+          44
+         ]
+        }
+       },
+       {
+        "rod": [
+         0,
+         0.5,
+         41,
+         2.8,
+         0.5,
+         44.4
+        ],
+        "r": 1.3,
+        "c": "g"
+       },
+       {
+        "ell": [
+         3.6,
+         0.5,
+         44.2,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "c": "h"
+       },
+       {
+        "box": [
+         -1,
+         -3,
+         34.5,
+         1.5,
+         -3,
+         38
+        ],
+        "c": "f"
+       },
+       {
+        "box": [
+         -1,
+         4,
+         34.5,
+         1.5,
+         4,
+         38
+        ],
+        "c": "f"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "short-sleeves": {
+    "name": "Short sleeves",
+    "text": "Bare arms with short tunic sleeves.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         0.6,
+         -6.6,
+         28
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         5,
+         -8.5,
+         24
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         0.5,
+         7.4,
+         28.3
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         4,
+         8,
+         25.5
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "javelins": {
+    "name": "Javelins",
+    "text": "A bundle of light javelins, one ready to throw.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -1,
+         -8.6,
+         22,
+         13,
+         -8.4,
+         28.6
+        ],
+        "r": 0.35,
+        "c": "c"
+       },
+       {
+        "rod": [
+         13,
+         -8.4,
+         28.6,
+         15,
+         -8.3,
+         29.5
+        ],
+        "r": 0.4,
+        "c": "^"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         3,
+         7.8,
+         21,
+         6.2,
+         8.6,
+         36
+        ],
+        "r": 0.3,
+        "c": "c"
+       },
+       {
+        "rod": [
+         3.6,
+         8.4,
+         21,
+         6.8,
+         9.2,
+         36
+        ],
+        "r": 0.3,
+        "c": "c"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       15,
+       -8.3,
+       29.5
+      ]
+     }
+    }
+   }
+  },
+  "shield": {
+   "pelta": {
+    "name": "Pelta",
+    "text": "A light crescent-shaped wicker shield with a coloured rim.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         6.2,
+         9,
+         25,
+         0.6,
+         5.0,
+         5.0
+        ],
+        "c": "g",
+        "clip": {
+         "x": [
+          5,
+          6
+         ]
+        }
+       },
+       {
+        "ell": [
+         6.5,
+         9,
+         25,
+         0.6,
+         4.4,
+         4.4
+        ],
+        "c": "c",
+        "clip": {
+         "x": [
+          6,
+          6
+         ]
+        }
+       },
+       {
+        "cut": {
+         "ell": [
+          6.2,
+          9,
+          30.6,
+          2,
+          3.4,
+          3.4
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#c48a5c",
+  "clothA": "#7a5a3a",
+  "clothB": "#e6dcc4",
+  "metal": "#b07c3a",
+  "leather": "#5e4028",
+  "accent": "#3050a0",
+  "trim": "#8d9298"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: draw back, thrust the spear, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       0,
+       -2.5,
+       0,
+       0.5
+      ],
+      "chest": [
+       0,
+       -4,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       4,
+       0,
+       4,
+       0,
+       -0.5
+      ],
+      "chest": [
+       0,
+       10,
+       8
+      ],
+      "thighL": [
+       0,
+       -10,
+       0
+      ],
+      "armL": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       2,
+       0,
+       2.5,
+       0,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

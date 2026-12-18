@@ -1,0 +1,661 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-macedon-companion-cavalry",
+ "name": "Companion cavalry (Macedon)",
+ "template": "cavalry",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Macedonian unique unit",
+ "text": "Macedon's Companions: a Boeotian helmet, a linen cuirass and a riding cloak in the owner's colour, a long xyston, on a grey horse with a saddle cloth.",
+ "parts": {
+  "legs": "greaves",
+  "boots": "sandals",
+  "kit": "chlamys",
+  "body": "linothorax",
+  "head": "face-beard",
+  "headgear": "boeotian",
+  "arms": "short-sleeves",
+  "weapon": "xyston",
+  "horse-legs": "socks",
+  "horse-body": "plain",
+  "horse-head": "plain",
+  "horse-tail": "pale",
+  "tack": "saddle"
+ },
+ "ownParts": {
+  "legs": {
+   "greaves": {
+    "name": "Bronze greaves",
+    "text": "Bare thighs and bronze greaves over the shins.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         2.5,
+         31,
+         -1.2,
+         4.2,
+         23
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         -1.5,
+         31,
+         -1.2,
+         -3.2,
+         23
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         -1.2,
+         4.2,
+         23,
+         -1.2,
+         5.4,
+         15.5
+        ],
+        "r": 1.2,
+        "c": "?"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         -1.2,
+         -3.2,
+         23,
+         -1.2,
+         -4.4,
+         15.5
+        ],
+        "r": 1.2,
+        "c": "?"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "sandals": {
+    "name": "Sandals",
+    "text": "Strapped leather sandals.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -3,
+         5,
+         14,
+         1,
+         6,
+         15
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         -1.2,
+         5.3,
+         15.5,
+         -1.2,
+         5.0,
+         16.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          15,
+          16.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         -1.2,
+         5.0,
+         15.9,
+         -1.2,
+         4.95,
+         16.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -3,
+         -5,
+         14,
+         1,
+         -4,
+         15
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         -1.2,
+         -4.3,
+         15.5,
+         -1.2,
+         -4.0,
+         16.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          15,
+          16.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         -1.2,
+         -4.0,
+         15.9,
+         -1.2,
+         -3.95,
+         16.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "kit": {
+   "chlamys": {
+    "name": "Chlamys",
+    "text": "A short riding cloak in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "cape",
+      "shapes": [
+       {
+        "ell": [
+         -3.5,
+         0.5,
+         40,
+         4.2,
+         6.6,
+         6.5
+        ],
+        "c": "g",
+        "clip": {
+         "x": [
+          -9,
+          -4
+         ],
+         "z": [
+          35,
+          46
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "linothorax": {
+    "name": "Linen cuirass",
+    "text": "A white linen cuirass with shoulder flaps over a tunic.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.5,
+         4.6,
+         6.2,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "6",
+        "clip": {
+         "z": [
+          45,
+          46
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         33.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         39,
+         5.0,
+         6.6,
+         6.6
+        ],
+        "c": "%",
+        "clip": {
+         "z": [
+          33.5,
+          45
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2.2,
+         -4.6,
+         44.6,
+         2.6,
+         1.9,
+         1.3
+        ],
+        "c": "&"
+       },
+       {
+        "ell": [
+         -2.2,
+         5.6,
+         44.6,
+         2.6,
+         1.9,
+         1.3
+        ],
+        "c": "&"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         39,
+         5.1,
+         6.7,
+         6.6
+        ],
+        "c": "$",
+        "clip": {
+         "z": [
+          36,
+          36
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         -2,
+         0.5,
+         32,
+         26,
+         4.7,
+         5.9,
+         5.6,
+         6.9
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         -2,
+         0.5,
+         27,
+         26,
+         5.45,
+         6.75,
+         5.6,
+         6.9
+        ],
+        "c": "6"
+       },
+       {
+        "frustum": [
+         -2,
+         0.5,
+         32.5,
+         28.5,
+         5.0,
+         6.3,
+         5.6,
+         6.9
+        ],
+        "c": "%"
+       },
+       {
+        "frustum": [
+         -2,
+         0.5,
+         32.5,
+         28.5,
+         5.05,
+         6.35,
+         5.65,
+         6.95
+        ],
+        "c": "$",
+        "clip": {
+         "y": [
+          -1,
+          -1
+         ]
+        }
+       },
+       {
+        "frustum": [
+         -2,
+         0.5,
+         32.5,
+         28.5,
+         5.05,
+         6.35,
+         5.65,
+         6.95
+        ],
+        "c": "$",
+        "clip": {
+         "y": [
+          2,
+          2
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "boeotian": {
+    "name": "Boeotian helmet",
+    "text": "An open bronze helmet with a wide flaring brim, a plume in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         -1.4,
+         0.5,
+         53.8,
+         3.4,
+         3.3,
+         3.0
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          52.5,
+          60
+         ]
+        }
+       },
+       {
+        "frustum": [
+         -1.6,
+         0.5,
+         53.6,
+         51.4,
+         3.6,
+         3.5,
+         4.8,
+         4.6
+        ],
+        "c": "=",
+        "half": [
+         1.2000000000000002,
+         0,
+         14,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "rod": [
+         -1.6,
+         0.5,
+         56.6,
+         -4.8,
+         0.5,
+         59
+        ],
+        "r": 0.8,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "short-sleeves": {
+    "name": "Short sleeves",
+    "text": "Bare arms with short tunic sleeves.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -2,
+         -5,
+         44,
+         -0.5,
+         -8.5,
+         39
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         -2,
+         -5,
+         44,
+         -1.4,
+         -6.6,
+         42
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -0.5,
+         -8.5,
+         39,
+         3,
+         -8.5,
+         38
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         3.5,
+         -8.5,
+         38,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         -2,
+         6,
+         44,
+         -1,
+         8.5,
+         39.5
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         -2,
+         6,
+         44,
+         -1.5,
+         7.4,
+         42.3
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -1,
+         8.5,
+         39.5,
+         2,
+         8,
+         39.5
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         2.5,
+         8,
+         39.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "xyston": {
+    "name": "Xyston",
+    "text": "A long cornel-wood lance for the charge.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -8,
+         -8.8,
+         36,
+         15,
+         -8.2,
+         41.5
+        ],
+        "r": 0.4,
+        "c": "c"
+       },
+       {
+        "rod": [
+         15,
+         -8.2,
+         41.5,
+         17.6,
+         -8.1,
+         42.2
+        ],
+        "r": 0.55,
+        "c": "^"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       17.6,
+       -8.1,
+       42.2
+      ]
+     }
+    }
+   }
+  }
+ },
+ "colours": {
+  "skin": "#c48a5c",
+  "clothA": "#6a2a3a",
+  "clothB": "#e6dcc4",
+  "metal": "#b07c3a",
+  "leather": "#5e4028",
+  "accent": "#c03028",
+  "trim": "#8d9298",
+  "coat": "#8a8a86"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

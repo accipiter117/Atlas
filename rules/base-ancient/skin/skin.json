@@ -14,6 +14,24 @@
       "body": "Inter"
     },
     "art": {
+      "unit.trireme.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+      },
+      "unit.spy.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-spy.json"
+      },
+      "unit.missionary.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-missionary.json"
+      },
+      "unit.trader.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trader.json"
+      },
+      "unit.builder.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-builder.json"
+      },
+      "unit.settler.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-settler.json"
+      },
       "unit.horseman.mediterranean": {
         "sheet": "forge/voxel/sheets/atlas-mediterranean-horseman.json"
       },
@@ -81,7 +99,7 @@
         "sheet": "assets/sprites/base/gaesatae.json"
       },
       "unit.hoplite": {
-        "sheet": "assets/sprites/base/hoplite.json"
+        "sheet": "forge/voxel/sheets/atlas-greece-hoplite.json"
       },
       "unit.horseman": {
         "sheet": "assets/sprites/base/horseman.json"
@@ -111,7 +129,7 @@
         "sheet": "assets/sprites/base/pikeman.json"
       },
       "unit.quinquereme": {
-        "sheet": "assets/sprites/base/quinquereme.json"
+        "sheet": "forge/voxel/sheets/atlas-carthage-quinquereme.json"
       },
       "unit.scout": {
         "sheet": "assets/sprites/base/scout.json"

@@ -1,0 +1,949 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-macedon-hypaspist",
+ "name": "Hypaspist (Macedon)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Macedonian unique unit",
+ "text": "Macedon's Hypaspist: an elite shield-bearer in a linen cuirass and Phrygian helmet, a big aspis with a star in the owner's colour, and a kopis.",
+ "parts": {
+  "legs": "greaves",
+  "boots": "sandals",
+  "body": "linothorax",
+  "head": "face-beard",
+  "headgear": "phrygian",
+  "arms": "short-sleeves",
+  "weapon": "kopis",
+  "shield": "aspis"
+ },
+ "ownParts": {
+  "legs": {
+   "greaves": {
+    "name": "Bronze greaves",
+    "text": "Bare thighs and bronze greaves over the shins.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "?"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "?"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "sandals": {
+    "name": "Sandals",
+    "text": "Strapped leather sandals.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         5.3,
+         1.5,
+         0.8,
+         5.0,
+         2.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          2.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         5.0,
+         1.9,
+         0.8,
+         4.95,
+         2.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         -4.3,
+         1.5,
+         0.8,
+         -4.0,
+         2.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          2.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         -4.0,
+         1.9,
+         0.8,
+         -3.95,
+         2.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "linothorax": {
+    "name": "Linen cuirass",
+    "text": "A white linen cuirass with shoulder flaps over a tunic.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.6,
+         6.2,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "6",
+        "clip": {
+         "z": [
+          31,
+          32
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.0,
+         6.6,
+         6.6
+        ],
+        "c": "%",
+        "clip": {
+         "z": [
+          19.5,
+          31
+         ]
+        }
+       },
+       {
+        "ell": [
+         -0.2,
+         -4.6,
+         30.6,
+         2.6,
+         1.9,
+         1.3
+        ],
+        "c": "&"
+       },
+       {
+        "ell": [
+         -0.2,
+         5.6,
+         30.6,
+         2.6,
+         1.9,
+         1.3
+        ],
+        "c": "&"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.1,
+         6.7,
+         6.6
+        ],
+        "c": "$",
+        "clip": {
+         "z": [
+          22,
+          22
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         12,
+         4.7,
+         5.9,
+         5.6,
+         6.9
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         13,
+         12,
+         5.45,
+         6.75,
+         5.6,
+         6.9
+        ],
+        "c": "6"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         18.5,
+         14.5,
+         5.0,
+         6.3,
+         5.6,
+         6.9
+        ],
+        "c": "%"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         18.5,
+         14.5,
+         5.05,
+         6.35,
+         5.65,
+         6.95
+        ],
+        "c": "$",
+        "clip": {
+         "y": [
+          -1,
+          -1
+         ]
+        }
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         18.5,
+         14.5,
+         5.05,
+         6.35,
+         5.65,
+         6.95
+        ],
+        "c": "$",
+        "clip": {
+         "y": [
+          2,
+          2
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "phrygian": {
+    "name": "Phrygian helmet",
+    "text": "A bronze helmet with a tall crown curving forward and cheek pieces, a plume in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.6,
+         3.5,
+         3.4,
+         3.2
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          38.5,
+          46
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.2,
+         0.5,
+         41,
+         2.6,
+         0.5,
+         45.4
+        ],
+        "r": 1.6,
+        "c": "?"
+       },
+       {
+        "ell": [
+         0.2,
+         0.5,
+         38.9,
+         4.0,
+         3.8,
+         0.7
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          38.5,
+          39
+         ]
+        },
+        "half": [
+         2.5,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "box": [
+         1,
+         -3,
+         34.5,
+         3,
+         -3,
+         38
+        ],
+        "c": "="
+       },
+       {
+        "box": [
+         1,
+         4,
+         34.5,
+         3,
+         4,
+         38
+        ],
+        "c": "="
+       },
+       {
+        "rod": [
+         -0.5,
+         0.5,
+         44,
+         -3.6,
+         0.5,
+         46.4
+        ],
+        "r": 0.7,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "short-sleeves": {
+    "name": "Short sleeves",
+    "text": "Bare arms with short tunic sleeves.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         0.6,
+         -6.6,
+         28
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         5,
+         -8.5,
+         24
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         0.5,
+         7.4,
+         28.3
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         4,
+         8,
+         25.5
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "kopis": {
+    "name": "Kopis",
+    "text": "A heavy forward-curved chopping sword.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         5.5,
+         -8.5,
+         22.4,
+         5.5,
+         -8.5,
+         25.2
+        ],
+        "r": 0.5,
+        "c": "b"
+       },
+       {
+        "at": [
+         5,
+         -9,
+         26
+        ],
+        "c": "="
+       },
+       {
+        "rod": [
+         5.7,
+         -8.7,
+         26.4,
+         6.6,
+         -9.3,
+         31
+        ],
+        "r": 0.5,
+        "c": "^"
+       },
+       {
+        "rod": [
+         6.6,
+         -9.3,
+         31,
+         8.4,
+         -10.2,
+         34.8
+        ],
+        "r": 0.75,
+        "c": "^"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       8.4,
+       -10.2,
+       34.8
+      ]
+     }
+    }
+   }
+  },
+  "shield": {
+   "aspis": {
+    "name": "Aspis",
+    "text": "A big round bronze-faced shield with a broad rim and an emblem in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         6.2,
+         9,
+         25,
+         0.8,
+         7.0,
+         7.0
+        ],
+        "c": "=",
+        "clip": {
+         "x": [
+          5,
+          7
+         ]
+        }
+       },
+       {
+        "ell": [
+         6.9,
+         9,
+         25,
+         0.8,
+         6.0,
+         6.0
+        ],
+        "c": "?",
+        "clip": {
+         "x": [
+          7,
+          7
+         ]
+        }
+       },
+       {
+        "ell": [
+         7.6,
+         9,
+         25,
+         0.5,
+         2.0,
+         2.0
+        ],
+        "c": "g",
+        "clip": {
+         "x": [
+          7,
+          8
+         ]
+        }
+       },
+       {
+        "rod": [
+         7.6,
+         9,
+         25,
+         7.6,
+         13.0,
+         25.0
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         7.6,
+         9,
+         25,
+         7.6,
+         11.82842712474619,
+         27.82842712474619
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         7.6,
+         9,
+         25,
+         7.6,
+         9.0,
+         29.0
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         7.6,
+         9,
+         25,
+         7.6,
+         6.17157287525381,
+         27.82842712474619
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         7.6,
+         9,
+         25,
+         7.6,
+         5.0,
+         25.0
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         7.6,
+         9,
+         25,
+         7.6,
+         6.171572875253809,
+         22.17157287525381
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         7.6,
+         9,
+         25,
+         7.6,
+         9.0,
+         21.0
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         7.6,
+         9,
+         25,
+         7.6,
+         11.82842712474619,
+         22.17157287525381
+        ],
+        "r": 0.4,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#c48a5c",
+  "clothA": "#6a2a3a",
+  "clothB": "#e6dcc4",
+  "metal": "#b07c3a",
+  "leather": "#5e4028",
+  "accent": "#c03028",
+  "trim": "#8d9298"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: a short classical cut, sword drawn back at shoulder height behind the shield, slashed across and down, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.3,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -50,
+       35
+      ],
+      "chest": [
+       0,
+       -2,
+       16
+      ],
+      "armL": [
+       0,
+       -4,
+       -4
+      ],
+      "head": [
+       0,
+       0,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1.0,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       28,
+       -30
+      ],
+      "chest": [
+       0,
+       8,
+       -14
+      ],
+      "armL": [
+       0,
+       0,
+       6
+      ],
+      "head": [
+       0,
+       4,
+       6
+      ],
+      "thighL": [
+       0,
+       -14,
+       0
+      ],
+      "shinL": [
+       0,
+       10,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.7,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       22,
+       -20
+      ],
+      "chest": [
+       0,
+       5,
+       -8
+      ],
+      "armL": [
+       0,
+       0,
+       3
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

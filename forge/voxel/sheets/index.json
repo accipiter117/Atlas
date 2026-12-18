@@ -2,8 +2,148 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "atlas-carthage-numidian-cavalry",
+      "name": "Numidian cavalry (Carthage)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-carthage-quinquereme",
+      "name": "Quinquereme (Carthage)",
+      "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-carthage-sacred-band",
+      "name": "Sacred Band (Carthage)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-greece-athenian-trireme",
+      "name": "Athenian trireme (Greece)",
+      "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-greece-hoplite",
+      "name": "Hoplite (Greece)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-greece-peltast",
+      "name": "Peltast (Greece)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-macedon-companion-cavalry",
+      "name": "Companion cavalry (Macedon)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-macedon-hypaspist",
+      "name": "Hypaspist (Macedon)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-macedon-sarissa-phalanx",
+      "name": "Sarissa phalanx (Macedon)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-mediterranean-archer",
       "name": "Archer (Mediterranean)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-mediterranean-builder",
+      "name": "Builder (Mediterranean)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [
@@ -30,8 +170,36 @@
       "directions": 8
     },
     {
+      "id": "atlas-mediterranean-missionary",
+      "name": "Missionary (Mediterranean)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-mediterranean-scout",
       "name": "Scout (Mediterranean)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-mediterranean-settler",
+      "name": "Settler (Mediterranean)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [
@@ -72,9 +240,51 @@
       "directions": 8
     },
     {
+      "id": "atlas-mediterranean-spy",
+      "name": "Spy (Mediterranean)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-mediterranean-swordsman",
       "name": "Swordsman (Mediterranean)",
       "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-mediterranean-trader",
+      "name": "Trader (Mediterranean)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-mediterranean-trireme",
+      "name": "Trireme (Mediterranean)",
+      "template": "boat",
       "pack": "medieval",
       "anims": [
         "idle",

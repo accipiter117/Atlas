@@ -1,0 +1,588 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-carthage-numidian-cavalry",
+ "name": "Numidian cavalry (Carthage)",
+ "template": "cavalry",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Carthaginian unique unit",
+ "text": "Carthage's Numidian horsemen: a light rider in a tunic with javelins and a small round shield in the owner's colour, on a small horse with no saddle or bridle.",
+ "parts": {
+  "legs": "bare-legs",
+  "boots": "sandals",
+  "body": "tunic",
+  "head": "face-beard",
+  "headgear": "bare",
+  "arms": "short-sleeves",
+  "weapon": "javelins",
+  "shield": "small-round",
+  "horse-legs": "plain",
+  "horse-body": "plain",
+  "horse-head": "light-mane",
+  "horse-tail": "plain",
+  "tack": "none"
+ },
+ "ownParts": {
+  "legs": {
+   "bare-legs": {
+    "name": "Bare legs",
+    "text": "Bare legs under the tunic.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         2.5,
+         31,
+         -1.2,
+         4.2,
+         23
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         -1.5,
+         31,
+         -1.2,
+         -3.2,
+         23
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         -1.2,
+         4.2,
+         23,
+         -1.2,
+         5.4,
+         15.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         -1.2,
+         -3.2,
+         23,
+         -1.2,
+         -4.4,
+         15.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "sandals": {
+    "name": "Sandals",
+    "text": "Strapped leather sandals.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -3,
+         5,
+         14,
+         1,
+         6,
+         15
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         -1.2,
+         5.3,
+         15.5,
+         -1.2,
+         5.0,
+         16.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          15,
+          16.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         -1.2,
+         5.0,
+         15.9,
+         -1.2,
+         4.95,
+         16.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -3,
+         -5,
+         14,
+         1,
+         -4,
+         15
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         -1.2,
+         -4.3,
+         15.5,
+         -1.2,
+         -4.0,
+         16.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          15,
+          16.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         -1.2,
+         -4.0,
+         15.9,
+         -1.2,
+         -3.95,
+         16.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "tunic": {
+    "name": "Tunic",
+    "text": "A short tunic in the owner's colour with a leather belt.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.5,
+         4.6,
+         6.2,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "6",
+        "clip": {
+         "z": [
+          45,
+          46
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         33.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         -2,
+         0.5,
+         32,
+         26,
+         4.7,
+         5.9,
+         5.6,
+         6.9
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         -2,
+         0.5,
+         27,
+         26,
+         5.45,
+         6.75,
+         5.6,
+         6.9
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "bare": {
+    "name": "Bare head, tied hair",
+    "text": "No helmet: hair tied back with a cloth band.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         -1.6,
+         0.5,
+         52.4,
+         3.1,
+         3.0,
+         2.2
+        ],
+        "c": "a",
+        "clip": {
+         "z": [
+          51.5,
+          55
+         ]
+        },
+        "half": [
+         0.6000000000000001,
+         0,
+         14,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "ell": [
+         -1.4,
+         0.5,
+         52.3,
+         3.2,
+         3.1,
+         0.6
+        ],
+        "c": "%",
+        "clip": {
+         "z": [
+          52,
+          52
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "short-sleeves": {
+    "name": "Short sleeves",
+    "text": "Bare arms with short tunic sleeves.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -2,
+         -5,
+         44,
+         -0.5,
+         -8.5,
+         39
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         -2,
+         -5,
+         44,
+         -1.4,
+         -6.6,
+         42
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -0.5,
+         -8.5,
+         39,
+         3,
+         -8.5,
+         38
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         3.5,
+         -8.5,
+         38,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         -2,
+         6,
+         44,
+         -1,
+         8.5,
+         39.5
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         -2,
+         6,
+         44,
+         -1.5,
+         7.4,
+         42.3
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -1,
+         8.5,
+         39.5,
+         2,
+         8,
+         39.5
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         2.5,
+         8,
+         39.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "javelins": {
+    "name": "Javelins",
+    "text": "A bundle of light javelins, one ready to throw.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -3,
+         -8.6,
+         36,
+         11,
+         -8.4,
+         42.6
+        ],
+        "r": 0.35,
+        "c": "c"
+       },
+       {
+        "rod": [
+         11,
+         -8.4,
+         42.6,
+         13,
+         -8.3,
+         43.5
+        ],
+        "r": 0.4,
+        "c": "^"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         1,
+         7.8,
+         35,
+         4.2,
+         8.6,
+         50
+        ],
+        "r": 0.3,
+        "c": "c"
+       },
+       {
+        "rod": [
+         1.6,
+         8.4,
+         35,
+         4.8,
+         9.2,
+         50
+        ],
+        "r": 0.3,
+        "c": "c"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       13,
+       -8.3,
+       43.5
+      ]
+     }
+    }
+   }
+  },
+  "shield": {
+   "small-round": {
+    "name": "Small round shield",
+    "text": "A small round hide shield in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         4,
+         9,
+         39.5,
+         0.6,
+         3.6,
+         3.6
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          3,
+          4
+         ]
+        }
+       },
+       {
+        "ell": [
+         4.4,
+         9,
+         39.5,
+         0.6,
+         3.0,
+         3.0
+        ],
+        "c": "g",
+        "clip": {
+         "x": [
+          4,
+          4
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#8a5a3a",
+  "clothA": "#e6dcc4",
+  "clothB": "#f0ece0",
+  "metal": "#c8a040",
+  "leather": "#4e3422",
+  "accent": "#d0a020",
+  "trim": "#8d9298",
+  "coat": "#5a3a22"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

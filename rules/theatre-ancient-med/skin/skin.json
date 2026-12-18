@@ -21,13 +21,13 @@
         "sheet": "assets/sprites/ancient-med/leader.vercingetorix.json"
       },
       "unit.athenian_trireme": {
-        "sheet": "assets/sprites/ancient-med/athenian_trireme.json"
+        "sheet": "forge/voxel/sheets/atlas-greece-athenian-trireme.json"
       },
       "unit.carian_mercenary": {
         "sheet": "assets/sprites/ancient-med/carian_mercenary.json"
       },
       "unit.companion_cavalry": {
-        "sheet": "assets/sprites/ancient-med/companion_cavalry.json"
+        "sheet": "forge/voxel/sheets/atlas-macedon-companion-cavalry.json"
       },
       "unit.gallic_horseman": {
         "sheet": "assets/sprites/ancient-med/gallic_horseman.json"
@@ -36,7 +36,7 @@
         "sheet": "assets/sprites/ancient-med/horse_archer.json"
       },
       "unit.hypaspist": {
-        "sheet": "assets/sprites/ancient-med/hypaspist.json"
+        "sheet": "forge/voxel/sheets/atlas-macedon-hypaspist.json"
       },
       "unit.machimoi": {
         "sheet": "assets/sprites/ancient-med/machimoi.json"
@@ -48,16 +48,16 @@
         "sheet": "assets/sprites/ancient-med/noble_lancer.json"
       },
       "unit.numidian_cavalry": {
-        "sheet": "assets/sprites/ancient-med/numidian_cavalry.json"
+        "sheet": "forge/voxel/sheets/atlas-carthage-numidian-cavalry.json"
       },
       "unit.peltast": {
-        "sheet": "assets/sprites/ancient-med/peltast.json"
+        "sheet": "forge/voxel/sheets/atlas-greece-peltast.json"
       },
       "unit.sacred_band": {
-        "sheet": "assets/sprites/ancient-med/sacred_band.json"
+        "sheet": "forge/voxel/sheets/atlas-carthage-sacred-band.json"
       },
       "unit.sarissa_phalanx": {
-        "sheet": "assets/sprites/ancient-med/sarissa_phalanx.json"
+        "sheet": "forge/voxel/sheets/atlas-macedon-sarissa-phalanx.json"
       },
       "unit.scythed_chariot": {
         "sheet": "assets/sprites/ancient-med/scythed_chariot.json"

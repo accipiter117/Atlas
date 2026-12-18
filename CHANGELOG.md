@@ -267,6 +267,19 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Atlas unit sprites: Mediterranean civilians and ships, Greek, Macedonian and Carthaginian uniques (Dec 2026)
+
+What you can try:
+- **Civilians for Rome, Greece, Macedon and Carthage** in your colour: a settler with his bundle and staff, a builder with a mallet and tool basket, a trader carrying amphorae, a missionary in a white robe with a coloured stole, and a hooded spy.
+- **Ships**: the Mediterranean trireme (three banks of oars, a painted eye, a bronze ram), Carthage's Quinquereme (taller, a fighting tower, a bigger ram) and, on the Ancient Mediterranean map, the Athenian trireme with an owl on its sail.
+- **Greece**: the Hoplite (Corinthian helmet, crest, bronze cuirass and greaves, a big round shield with a lambda) and the Peltast (crescent shield, Thracian cap, javelins).
+- **Macedon**: the sarissa phalanx (a very long pike that lowers level to attack), the Hypaspist (a big shield with a star, a curved kopis) and the Companion cavalry on grey horses.
+- **Carthage**: the Sacred Band in white linen and gilded helmets, and Numidian horsemen riding without saddle or bridle.
+
+Look out for:
+- Ships are small at map zoom; the oars show best side-on.
+- Still to come for these civs: chariots, the catapult and Carthage's war elephant (new body types).
+
 ## Atlas unit sprites: Rome's Triarii and the Mediterranean foot and horse (Dec 2026)
 
 What you can try (Rome, Greece, Macedon or Carthage):

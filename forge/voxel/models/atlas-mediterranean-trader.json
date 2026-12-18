@@ -1,0 +1,558 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-mediterranean-trader",
+ "name": "Trader (Mediterranean)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Mediterranean culture look",
+ "text": "A merchant in a long tunic in the owner's colour and a pale cloak, carrying two amphorae on a pack frame and a purse at his belt.",
+ "parts": {
+  "legs": "bare-legs",
+  "boots": "sandals",
+  "kit": "amphorae",
+  "body": "long-tunic",
+  "head": "face-beard",
+  "headgear": "felt-cap",
+  "arms": "short-sleeves",
+  "weapon": "staff"
+ },
+ "ownParts": {
+  "legs": {
+   "bare-legs": {
+    "name": "Bare legs",
+    "text": "Bare legs under the tunic.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "sandals": {
+    "name": "Sandals",
+    "text": "Strapped leather sandals.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         5.3,
+         1.5,
+         0.8,
+         5.0,
+         2.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          2.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         5.0,
+         1.9,
+         0.8,
+         4.95,
+         2.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         -4.3,
+         1.5,
+         0.8,
+         -4.0,
+         2.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          2.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         -4.0,
+         1.9,
+         0.8,
+         -3.95,
+         2.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "kit": {
+   "amphorae": {
+    "name": "Amphorae pack",
+    "text": "A wooden pack frame with two amphorae of wine or oil.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "box": [
+         -5.4,
+         -3.5,
+         17,
+         -5.4,
+         4.5,
+         31
+        ],
+        "c": "b"
+       },
+       {
+        "rod": [
+         -7.4,
+         -1.8,
+         19,
+         -7.4,
+         -1.8,
+         31
+        ],
+        "r": 1.6,
+        "c": "~"
+       },
+       {
+        "rod": [
+         -7.4,
+         2.8,
+         19,
+         -7.4,
+         2.8,
+         31
+        ],
+        "r": 1.6,
+        "c": "~"
+       },
+       {
+        "rod": [
+         -7.4,
+         -1.8,
+         31,
+         -7.4,
+         -1.8,
+         33.5
+        ],
+        "r": 0.6,
+        "c": "~"
+       },
+       {
+        "rod": [
+         -7.4,
+         2.8,
+         31,
+         -7.4,
+         2.8,
+         33.5
+        ],
+        "r": 0.6,
+        "c": "~"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "long-tunic": {
+    "name": "Long tunic",
+    "text": "An ankle-length tunic in the owner's colour, a pale cloak over one shoulder and a purse.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "ell": [
+         -0.4,
+         0.5,
+         26,
+         4.9,
+         6.5,
+         6.0
+        ],
+        "c": "%",
+        "half": [
+         0,
+         0.5,
+         0,
+         0.3,
+         1,
+         0
+        ]
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         4,
+         4.7,
+         5.9,
+         5.4,
+         6.6
+        ],
+        "c": "7"
+       },
+       {
+        "ell": [
+         3.6,
+         -5.2,
+         17,
+         1.1,
+         0.8,
+         1.3
+        ],
+        "c": "b"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "felt-cap": {
+    "name": "Felt cap",
+    "text": "A soft brown felt cap.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.4,
+         0.5,
+         38.8,
+         3.3,
+         3.2,
+         2.8
+        ],
+        "c": "c",
+        "clip": {
+         "z": [
+          38,
+          43
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.4,
+         0.5,
+         38.4,
+         3.4,
+         3.3,
+         0.6
+        ],
+        "c": "b",
+        "clip": {
+         "z": [
+          38,
+          38
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "short-sleeves": {
+    "name": "Short sleeves",
+    "text": "Bare arms with short tunic sleeves.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         0.6,
+         -6.6,
+         28
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         5,
+         -8.5,
+         24
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         0.5,
+         7.4,
+         28.3
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         4,
+         8,
+         25.5
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "staff": {
+    "name": "Walking staff",
+    "text": "A long wooden staff.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         5.5,
+         -8.5,
+         13,
+         6.4,
+         -8.8,
+         37
+        ],
+        "r": 0.45,
+        "c": "c"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       6.4,
+       -8.8,
+       37
+      ]
+     }
+    }
+   }
+  }
+ },
+ "colours": {
+  "skin": "#b77e52",
+  "clothA": "#3e5f98",
+  "clothB": "#dcd2b4",
+  "metal": "#9a6a2e",
+  "leather": "#6b4a2e",
+  "accent": "#c9a24a",
+  "trim": "#8d9298"
+ },
+ "team": "clothA",
+ "style": "rendered"
+}
