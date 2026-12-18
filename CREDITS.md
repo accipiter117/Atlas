@@ -23,6 +23,22 @@ Atlas engine code: original work under the MIT licence (see `LICENSE`).
 ## Sprite sheets
 
 - **unit.trireme.mediterranean** (`forge/voxel/sheets/atlas-mediterranean-trireme.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Mediterranean culture look
+- **unit.spy.chinese** (`forge/voxel/sheets/atlas-chinese-spy.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look
+- **unit.missionary.chinese** (`forge/voxel/sheets/atlas-chinese-missionary.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look
+- **unit.trader.chinese** (`forge/voxel/sheets/atlas-chinese-trader.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look
+- **unit.builder.chinese** (`forge/voxel/sheets/atlas-chinese-builder.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look
+- **unit.settler.chinese** (`forge/voxel/sheets/atlas-chinese-settler.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look
+- **unit.horseman.chinese** (`forge/voxel/sheets/atlas-chinese-horseman.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look
+- **unit.swordsman.chinese** (`forge/voxel/sheets/atlas-chinese-swordsman.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look
+- **unit.spearman.chinese** (`forge/voxel/sheets/atlas-chinese-spearman.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look
+- **unit.archer.chinese** (`forge/voxel/sheets/atlas-chinese-archer.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look
+- **unit.slinger.chinese** (`forge/voxel/sheets/atlas-chinese-slinger.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look
+- **unit.scout.chinese** (`forge/voxel/sheets/atlas-chinese-scout.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look
+- **unit.warrior.chinese** (`forge/voxel/sheets/atlas-chinese-warrior.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look
+- **unit.catapult.mediterranean** (`forge/voxel/sheets/atlas-mediterranean-catapult.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Mediterranean culture look
+- **unit.chariot.chinese** (`forge/voxel/sheets/atlas-chinese-chariot.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas chinese culture look
+- **unit.chariot.celtic** (`forge/voxel/sheets/atlas-celtic-chariot.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas celtic culture look
+- **unit.chariot.mediterranean** (`forge/voxel/sheets/atlas-mediterranean-chariot.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas mediterranean culture look
 - **unit.spy.steppe** (`forge/voxel/sheets/atlas-steppe-spy.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Steppe culture look
 - **unit.missionary.steppe** (`forge/voxel/sheets/atlas-steppe-missionary.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Steppe culture look
 - **unit.trader.steppe** (`forge/voxel/sheets/atlas-steppe-trader.json`): Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Steppe culture look

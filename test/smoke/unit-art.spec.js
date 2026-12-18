@@ -45,7 +45,7 @@ test('Rome\'s Legionary and Mediterranean swordsman on the map, in Rome\'s colou
   expect(await unitOf('legionary', 'f0')).toBe('atlas-rome-legionary');
   for (const t of ['warrior', 'scout', 'slinger', 'archer', 'spearman', 'swordsman', 'horseman']) expect(await unitOf(t, 'f0')).toBe(`atlas-mediterranean-${t}`);
   // Another civ's swordsman: its own look's sheet once that look is drawn, else the old shared one.
-  const drawn = ['mediterranean', 'nile_persia', 'celtic', 'steppe'];
+  const drawn = ['mediterranean', 'nile_persia', 'celtic', 'steppe', 'chinese'];
   expect(await unitOf('swordsman', setup.other)).toBe(drawn.includes(setup.otherLook) ? `atlas-${setup.otherLook.replace('_', '-')}-swordsman` : null);
 
   // Drawn: both sheets (and their player colour masks) load once the units are on screen.

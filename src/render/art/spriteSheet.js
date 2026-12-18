@@ -66,7 +66,8 @@ export const isForge = (desc) => String(desc?.format ?? '').startsWith('sprite-f
 
 /** The forge index's frame for an Atlas animation and facing at `ms`: source box, origin and mirror. */
 export function forgeFrame(desc, anim, dir, ms = 0) {
-  const a = desc.anims[FORGE_ANIM[anim] ?? anim] ?? desc.anims[anim === 'attack' ? 'walk' : 'idle'] ?? Object.values(desc.anims)[0];
+  // An attack falls back to a gun's or engine's shoot or fire (a catapult's throw), then to the walk.
+  const a = desc.anims[FORGE_ANIM[anim] ?? anim] ?? (anim === 'attack' ? desc.anims.shoot ?? desc.anims.fire ?? desc.anims.walk : desc.anims.idle) ?? Object.values(desc.anims)[0];
   const want = FORGE_DIR[dir] ?? String(dir ?? 'S').toUpperCase();
   const rows = desc.rows ?? desc.directions;
   let row = rows.indexOf(want);

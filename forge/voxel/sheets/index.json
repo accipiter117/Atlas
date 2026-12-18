@@ -100,6 +100,20 @@
       "directions": 8
     },
     {
+      "id": "atlas-celtic-chariot",
+      "name": "Heavy chariot (Celtic)",
+      "template": "beast4",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-celtic-horseman",
       "name": "Horseman (Celtic)",
       "template": "cavalry",
@@ -228,6 +242,188 @@
     {
       "id": "atlas-celtic-warrior",
       "name": "Warrior (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-archer",
+      "name": "Archer (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-builder",
+      "name": "Builder (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-chariot",
+      "name": "Heavy chariot (Chinese)",
+      "template": "beast4",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-horseman",
+      "name": "Horseman (Chinese)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-missionary",
+      "name": "Missionary (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-scout",
+      "name": "Scout (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-settler",
+      "name": "Settler (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-slinger",
+      "name": "Slinger (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-spearman",
+      "name": "Spearman (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-spy",
+      "name": "Spy (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-swordsman",
+      "name": "Swordsman (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-trader",
+      "name": "Trader (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-warrior",
+      "name": "Warrior (Chinese)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [
@@ -453,6 +649,35 @@
       "id": "atlas-mediterranean-builder",
       "name": "Builder (Mediterranean)",
       "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-mediterranean-catapult",
+      "name": "Catapult (ancient)",
+      "template": "field-gun",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "fire",
+        "run-up",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-mediterranean-chariot",
+      "name": "Heavy chariot (Mediterranean)",
+      "template": "beast4",
       "pack": "medieval",
       "anims": [
         "idle",

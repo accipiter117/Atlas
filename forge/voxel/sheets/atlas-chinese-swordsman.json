@@ -1,0 +1,115 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "atlas-chinese-swordsman",
+  "name": "Swordsman (Chinese)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 60,
+        "h": 64
+      },
+      "origin": {
+        "x": 30,
+        "y": 56
+      }
+    },
+    "walk": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 512,
+      "frame": {
+        "w": 60,
+        "h": 64
+      },
+      "origin": {
+        "x": 30,
+        "y": 56
+      }
+    },
+    "attack": {
+      "ms": 85,
+      "length": 8,
+      "loop": false,
+      "y": 1024,
+      "frame": {
+        "w": 60,
+        "h": 64
+      },
+      "origin": {
+        "x": 30,
+        "y": 56
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 1536,
+      "frame": {
+        "w": 60,
+        "h": 64
+      },
+      "origin": {
+        "x": 30,
+        "y": 56
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 2048,
+      "frame": {
+        "w": 80,
+        "h": 76
+      },
+      "origin": {
+        "x": 40,
+        "y": 56
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look",
+  "team": {
+    "role": "clothA",
+    "letters": "56789",
+    "image": "atlas-chinese-swordsman-team.png"
+  },
+  "size": {
+    "w": 800,
+    "h": 2656
+  },
+  "image": "atlas-chinese-swordsman.png"
+}

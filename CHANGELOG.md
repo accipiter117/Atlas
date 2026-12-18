@@ -267,6 +267,17 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Atlas unit sprites: heavy chariots, the catapult and the Chinese set (Dec 2026)
+
+What you can try:
+- **Heavy chariots in your colour**: a Mediterranean one (also for Egypt and Persia), a Celtic one (also for Scythia) and a Chinese one with three crew. The fighter thrusts his spear as the car runs in.
+- **The catapult**: a torsion engine on small wheels with a pennant in your colour; its arm flies up and hurls a stone when it attacks. Every ancient civ uses it for now.
+- **Han and the Chinese set**: robes in your colour, topknots, wide straw hats, lacquered lamellar, tall shields, dagger-axes and jian swords, plus their own settler, builder, trader, missionary and spy.
+- The chariot horses are now a darker bay instead of the crew's skin colour.
+
+Look out for:
+- Chinese ships still use the Mediterranean galley.
+
 ## Atlas unit sprites: the last ancient uniques, chariots, the war elephant and the Han crossbowman (Dec 2026)
 
 What you can try:

@@ -14,6 +14,75 @@
       "body": "Inter"
     },
     "art": {
+      "unit.trireme.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+      },
+      "unit.spy.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-spy.json"
+      },
+      "unit.missionary.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-missionary.json"
+      },
+      "unit.trader.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-trader.json"
+      },
+      "unit.builder.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-builder.json"
+      },
+      "unit.settler.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-settler.json"
+      },
+      "unit.horseman.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-horseman.json"
+      },
+      "unit.swordsman.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-swordsman.json"
+      },
+      "unit.spearman.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-spearman.json"
+      },
+      "unit.archer.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-archer.json"
+      },
+      "unit.slinger.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-slinger.json"
+      },
+      "unit.scout.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-scout.json"
+      },
+      "unit.warrior.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-warrior.json"
+      },
+      "unit.catapult.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-catapult.json"
+      },
+      "unit.chariot.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-chariot.json"
+      },
+      "unit.catapult.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-catapult.json"
+      },
+      "unit.chariot.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-chariot.json"
+      },
+      "unit.catapult.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-catapult.json"
+      },
+      "unit.chariot.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-chariot.json"
+      },
+      "unit.catapult.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-catapult.json"
+      },
+      "unit.chariot.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-chariot.json"
+      },
+      "unit.catapult.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-catapult.json"
+      },
+      "unit.chariot.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-chariot.json"
+      },
       "unit.trireme.steppe": {
         "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
       },

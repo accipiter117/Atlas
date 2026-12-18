@@ -1,0 +1,147 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "atlas-mediterranean-catapult",
+  "name": "Catapult (ancient)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 200,
+      "length": 4,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 218,
+        "h": 122
+      },
+      "origin": {
+        "x": 102,
+        "y": 80
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    "walk": {
+      "ms": 100,
+      "length": 8,
+      "loop": true,
+      "y": 976,
+      "frame": {
+        "w": 218,
+        "h": 122
+      },
+      "origin": {
+        "x": 102,
+        "y": 80
+      }
+    },
+    "fire": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 1952,
+      "frame": {
+        "w": 352,
+        "h": 240
+      },
+      "origin": {
+        "x": 176,
+        "y": 179
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        5,
+        0
+      ]
+    },
+    "run-up": {
+      "ms": 110,
+      "length": 8,
+      "loop": false,
+      "y": 3872,
+      "frame": {
+        "w": 256,
+        "h": 154
+      },
+      "origin": {
+        "x": 122,
+        "y": 102
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 5104,
+      "frame": {
+        "w": 218,
+        "h": 122
+      },
+      "origin": {
+        "x": 102,
+        "y": 80
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 6080,
+      "frame": {
+        "w": 352,
+        "h": 240
+      },
+      "origin": {
+        "x": 176,
+        "y": 179
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Mediterranean culture look",
+  "team": {
+    "role": "clothA",
+    "letters": "56789",
+    "image": "atlas-mediterranean-catapult-team.png"
+  },
+  "size": {
+    "w": 2464,
+    "h": 8000
+  },
+  "image": "atlas-mediterranean-catapult.png"
+}

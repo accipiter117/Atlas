@@ -60,6 +60,14 @@ test('player colour on a forge sheet: the team mask\'s greys become five shades 
   assert.deepEqual([...pixels.slice(8, 11)], ramp[4]); // grey 240: the lightest
 });
 
+test('a forge sheet with no attack plays its fire (a catapult\'s throw), else its walk', () => {
+  const anim = (y) => ({ y, frame: { w: 10, h: 10 }, origin: { x: 5, y: 9 }, length: 1 });
+  const desc = { directions: ['S'], anims: { idle: anim(0), walk: anim(10), fire: anim(20) } };
+  assert.equal(forgeFrame(desc, 'attack', 'S').sy, 20);
+  assert.equal(forgeFrame({ ...desc, anims: { idle: anim(0), walk: anim(10) } }, 'attack', 'S').sy, 10);
+  assert.equal(forgeFrame(desc, 'hurt', 'S').sy, 0);
+});
+
 test('cosmetic randomness is repeatable and separate from the game', () => {
   const a = fxRandom(5, 9);
   const b = fxRandom(5, 9);
@@ -82,7 +90,7 @@ test('hex drawing geometry: edges sit between the right corners; rows interlock'
 });
 
 import { lpcAnimation } from '../../src/render/art/lpc.js';
-import { createSpriteSheet, HEX_FACING, teamRamp, recolourTeam } from '../../src/render/art/spriteSheet.js';
+import { createSpriteSheet, HEX_FACING, teamRamp, recolourTeam, forgeFrame } from '../../src/render/art/spriteSheet.js';
 import { facingBetween } from '../../src/render/layers/units.js';
 import { readFile } from 'node:fs/promises';
 

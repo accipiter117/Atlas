@@ -1,0 +1,99 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "atlas-mediterranean-chariot",
+  "name": "Heavy chariot (Mediterranean)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 122,
+        "h": 111
+      },
+      "origin": {
+        "x": 61,
+        "y": 87
+      }
+    },
+    "walk": {
+      "ms": 90,
+      "length": 8,
+      "loop": true,
+      "y": 888,
+      "frame": {
+        "w": 122,
+        "h": 111
+      },
+      "origin": {
+        "x": 61,
+        "y": 87
+      }
+    },
+    "attack": {
+      "ms": 85,
+      "length": 8,
+      "loop": false,
+      "y": 1776,
+      "frame": {
+        "w": 134,
+        "h": 116
+      },
+      "origin": {
+        "x": 61,
+        "y": 93
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 2704,
+      "frame": {
+        "w": 122,
+        "h": 111
+      },
+      "origin": {
+        "x": 61,
+        "y": 87
+      }
+    },
+    "death": {
+      "ms": 105,
+      "length": 10,
+      "loop": false,
+      "y": 3592,
+      "frame": {
+        "w": 140,
+        "h": 102
+      },
+      "origin": {
+        "x": 70,
+        "y": 81
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas mediterranean culture look",
+  "team": {
+    "role": "clothA",
+    "letters": "56789",
+    "image": "atlas-mediterranean-chariot-team.png"
+  },
+  "size": {
+    "w": 1400,
+    "h": 4408
+  },
+  "image": "atlas-mediterranean-chariot.png"
+}

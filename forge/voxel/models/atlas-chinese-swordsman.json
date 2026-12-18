@@ -1,0 +1,787 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-chinese-swordsman",
+ "name": "Swordsman (Chinese)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Chinese culture look",
+ "text": "A swordsman in lacquered lamellar over a robe in the owner's colour, a topknot, a jian and a tall shield.",
+ "parts": {
+  "legs": "trousers",
+  "boots": "none",
+  "body": "lamellar",
+  "head": "face",
+  "headgear": "topknot",
+  "arms": "sleeves",
+  "weapon": "jian",
+  "shield": "tall"
+ },
+ "ownParts": {
+  "legs": {
+   "trousers": {
+    "name": "Trousers and boots",
+    "text": "Trousers with a woven check, tucked into soft boots.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.5,
+         2.5,
+         13,
+         0.8,
+         4.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         13,
+         0.8,
+         -3.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.8,
+         4.9,
+         5,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.8,
+         -3.9,
+         5,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "none": {
+    "name": "No extra boots",
+    "text": "Boots are part of the trousers.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "at": [
+         0,
+         5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "at": [
+         0,
+         -5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "lamellar": {
+    "name": "Robe",
+    "text": "A wrapped knee-length robe in the owner's colour with a dark sash.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         5.0,
+         6.6,
+         1.0
+        ],
+        "c": "$"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.0,
+         6.6,
+         6.4
+        ],
+        "c": "$",
+        "clip": {
+         "z": [
+          19.5,
+          30.5
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "&",
+        "clip": {
+         "z": [
+          21,
+          21
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "&",
+        "clip": {
+         "z": [
+          23.5,
+          23.5
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "&",
+        "clip": {
+         "z": [
+          26,
+          26
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "&",
+        "clip": {
+         "z": [
+          28.5,
+          28.5
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         10,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         11,
+         10,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "topknot": {
+    "name": "Topknot",
+    "text": "Hair gathered in a topknot tied with a cloth.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.2,
+         0.5,
+         38.6,
+         3.3,
+         3.2,
+         2.6
+        ],
+        "c": "a",
+        "clip": {
+         "z": [
+          38,
+          42
+         ]
+        },
+        "half": [
+         2.6,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "ell": [
+         -0.6,
+         1.8,
+         41.6,
+         1.3,
+         1.3,
+         1.4
+        ],
+        "c": "a"
+       },
+       {
+        "ell": [
+         -0.6,
+         1.8,
+         41.6,
+         1.4,
+         1.4,
+         0.5
+        ],
+        "c": "7"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "sleeves": {
+    "name": "Long sleeves",
+    "text": "Long sleeves to the wrist.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         4.6,
+         -8.5,
+         24.1
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         3.6,
+         8.1,
+         25.5
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "jian": {
+    "name": "Jian",
+    "text": "A straight double-edged sword.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         5.5,
+         -8.5,
+         22.4,
+         5.5,
+         -8.5,
+         25.2
+        ],
+        "r": 0.5,
+        "c": "b"
+       },
+       {
+        "box": [
+         5,
+         -9.5,
+         25.6,
+         6,
+         -7.5,
+         26
+        ],
+        "c": "g"
+       },
+       {
+        "rod": [
+         5.7,
+         -8.7,
+         26.6,
+         8,
+         -10.1,
+         37.5
+        ],
+        "r": 0.45,
+        "c": "^"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       8,
+       -10.1,
+       37.5
+      ]
+     }
+    }
+   }
+  },
+  "shield": {
+   "tall": {
+    "name": "Tall shield",
+    "text": "A tall wooden shield with a rounded top, painted in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "box": [
+         5,
+         5.5,
+         14,
+         6,
+         12.5,
+         30
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         5.5,
+         9,
+         30,
+         0.6,
+         3.5,
+         2.5
+        ],
+        "c": "b",
+        "clip": {
+         "z": [
+          30,
+          33
+         ]
+        }
+       },
+       {
+        "box": [
+         6,
+         6,
+         15,
+         6,
+         12,
+         29.5
+        ],
+        "c": "7"
+       },
+       {
+        "ell": [
+         6,
+         9,
+         30,
+         0.6,
+         3.0,
+         2.0
+        ],
+        "c": "7",
+        "clip": {
+         "z": [
+          30,
+          32
+         ],
+         "x": [
+          6,
+          6
+         ]
+        }
+       },
+       {
+        "ell": [
+         6.6,
+         9,
+         23,
+         0.5,
+         1.0,
+         1.0
+        ],
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#d0a070",
+  "clothA": "#3e5f98",
+  "clothB": "#2a2224",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "accent": "#c8a040",
+  "trim": "#7a2a22"
+ },
+ "team": "clothA",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: a short classical cut, sword drawn back at shoulder height behind the shield, slashed across and down, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.3,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -50,
+       35
+      ],
+      "chest": [
+       0,
+       -2,
+       16
+      ],
+      "armL": [
+       0,
+       -4,
+       -4
+      ],
+      "head": [
+       0,
+       0,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1.0,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       28,
+       -30
+      ],
+      "chest": [
+       0,
+       8,
+       -14
+      ],
+      "armL": [
+       0,
+       0,
+       6
+      ],
+      "head": [
+       0,
+       4,
+       6
+      ],
+      "thighL": [
+       0,
+       -14,
+       0
+      ],
+      "shinL": [
+       0,
+       10,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.7,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       22,
+       -20
+      ],
+      "chest": [
+       0,
+       5,
+       -8
+      ],
+      "armL": [
+       0,
+       0,
+       3
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}
