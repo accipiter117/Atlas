@@ -1,6 +1,7 @@
 {
   "contentType": "tuning",
   "set": {
+    "mapgen.topUpWorldMaps": false,
     "supply.enabled": true,
     "warSupport.enabled": true,
     "warSupport.gloryBattle": 5,

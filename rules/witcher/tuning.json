@@ -1,6 +1,7 @@
 {
   "contentType": "tuning",
   "set": {
+    "mapgen.topUpWorldMaps": false,
     "raiders.nameKey": "raiders.monsters",
     "raiders.spawnEvery": 5,
     "raiders.campEvery": 8,

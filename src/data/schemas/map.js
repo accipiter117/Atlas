@@ -64,6 +64,9 @@ export const resources = entryType('resources', {
   validTerrain: refs('terrain'),
   validFeatures: refs('features'),
   needsHills: bool(),
+  // December 2026: only on flat land, or only under one of validFeatures.
+  flatOnly: bool(),
+  featureOnly: bool(),
   frequency: num(0, 10),
   amenities: int(0, 10),
   art: str(),

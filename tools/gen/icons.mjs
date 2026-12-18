@@ -166,6 +166,27 @@ export const ICONS = {
   // December 2026: nitre, a heap of pale crystals.
   'res-nitre': (k) => k.poly([[2, 13], [5, 8], [8, 5], [11, 8], [14, 13]], C.cream).poly([[5, 8], [8, 5], [9, 8], [6, 10]], C.white).set(6, 11, C.faithD).set(10, 10, C.faithD).set(8, 12, C.faithD).set(11, 12, C.faithD),
   'res-iron': (k) => k.poly([[2, 11], [5, 7], [11, 7], [14, 11], [11, 13], [5, 13]], C.steelD).poly([[5, 7], [11, 7], [10, 9], [6, 9]], C.steel),
+  // December 2026: more resources for variety.
+  'res-sheep': (k) => k.disc(6, 8, 3, C.white).disc(10, 8, 3, C.white).disc(8, 6, 3, C.white).rect(12, 6, 3, 3, C.dark).rect(5, 11, 1, 3, C.dark).rect(10, 11, 1, 3, C.dark).set(13, 7, C.white),
+  'res-copper': (k) => k.poly([[2, 13], [4, 8], [8, 6], [12, 8], [14, 13]], C.grey).disc(6, 10, 1.6, C.orange).disc(10, 9, 1.4, C.orangeL).disc(9, 12, 1.2, C.orange),
+  'res-bananas': (k) => { k.line(8, 2, 8, 5, C.greenD); for (const [x, y] of [[5, 6], [8, 6], [11, 6], [6, 9], [10, 9]]) k.poly([[x - 1.5, y], [x + 1.5, y], [x + 1, y + 5], [x - 0.5, y + 4]], C.gold); k.set(5, 10, C.goldD).set(10, 13, C.goldD); },
+  'res-turtles': (k) => k.disc(8, 8, 4.5, C.greenD).disc(8, 8, 3, C.green).set(7, 7, C.greenL).rect(12, 7, 3, 2, C.greenL).rect(3, 4, 2, 2, C.greenL).rect(3, 11, 2, 2, C.greenL).rect(11, 3, 2, 2, C.greenL).rect(11, 12, 2, 2, C.greenL),
+  'res-olives': (k) => { k.line(2, 13, 13, 3, C.woodL); for (const [x, y] of [[5, 8], [9, 5], [11, 8], [7, 11]]) k.poly([[x - 2, y], [x, y - 1], [x + 2, y], [x, y + 1]], C.green); k.disc(6, 6, 1.4, C.greenD).disc(10, 10, 1.4, C.purpleD); },
+  'res-marble': (k) => k.poly([[2, 13], [3, 5], [8, 3], [13, 5], [14, 13]], C.white).line(4, 6, 7, 10, C.steel).line(7, 10, 6, 13, C.steel).line(10, 5, 12, 9, C.grey),
+  'res-salt': (k) => k.poly([[2, 13], [8, 4], [14, 13]], C.white).poly([[8, 4], [14, 13], [9, 13]], C.faith).rect(1, 13, 14, 2, C.sand),
+  'res-silver': (k) => k.rect(3, 6, 10, 4, C.steel).rect(3, 6, 10, 1, C.white).rect(4, 10, 10, 4, C.steelD).rect(4, 10, 10, 1, C.steel),
+  'res-dyes': (k) => k.disc(5, 6, 2.6, C.blue).disc(11, 6, 2.6, C.red).disc(8, 11, 2.6, C.gold).set(4, 5, C.blueL).set(10, 5, C.redL).set(7, 10, C.goldL),
+  'res-furs': (k) => k.poly([[3, 3], [13, 3], [14, 8], [12, 14], [4, 14], [2, 8]], C.brown).poly([[5, 5], [11, 5], [12, 9], [10, 12], [6, 12], [4, 9]], C.woodL).rect(1, 2, 3, 2, C.brown).rect(12, 2, 3, 2, C.brown),
+  'res-ivory': (k) => k.poly([[3, 13], [5, 8], [9, 4], [13, 3], [10, 6], [7, 10], [5, 14]], C.cream).line(5, 8, 9, 4, C.white),
+  'res-spices': (k) => k.poly([[3, 9], [13, 9], [12, 14], [4, 14]], C.wood).poly([[4, 9], [8, 4], [12, 9]], C.orange).set(7, 7, C.red).set(9, 6, C.redD).set(10, 8, C.red).set(6, 8, C.goldD),
+  'res-jade': (k) => k.ring(8, 8, 5, C.green).ring(8, 8, 4, C.greenD).ring(8, 8, 3, C.green).set(5, 5, C.greenL).set(6, 4, C.greenL),
+  'res-tea': (k) => k.poly([[8, 2], [13, 6], [12, 11], [8, 14], [4, 11], [3, 6]], C.green).line(8, 3, 8, 13, C.greenD).line(8, 7, 11, 5, C.greenD).line(8, 10, 5, 8, C.greenD),
+  'res-cotton': (k) => k.line(8, 9, 8, 14, C.greenD).disc(6, 6, 2.4, C.white).disc(10, 6, 2.4, C.white).disc(8, 4, 2.4, C.white).disc(8, 8, 2, C.white).set(5, 9, C.brown).set(11, 9, C.brown),
+  'res-sugar': (k) => { for (const x of [4, 8, 12]) { k.line(x, 3, x, 14, C.greenL); k.set(x, 6, C.greenD).set(x, 10, C.greenD); } k.line(4, 3, 2, 1, C.green).line(8, 3, 10, 1, C.green).line(12, 3, 14, 1, C.green); },
+  'res-truffles': (k) => k.disc(6, 10, 3, C.dark).disc(10, 9, 2.6, C.brown).set(5, 9, C.ink).set(7, 11, C.ink).set(10, 8, C.ink).rect(2, 13, 12, 2, C.greenD),
+  'res-papyrus': (k) => { for (const x of [5, 8, 11]) k.line(x, 7, x, 14, C.green); for (const x of [5, 8, 11]) k.poly([[x - 2.5, 6], [x, 2], [x + 2.5, 6]], C.greenL); },
+  'res-amber': (k) => k.poly([[8, 2], [13, 6], [12, 12], [8, 14], [4, 12], [3, 6]], C.orange).poly([[8, 2], [13, 6], [8, 8], [3, 6]], C.orangeL).set(7, 9, C.brown),
+  'res-murex': (k) => k.poly([[3, 12], [6, 4], [9, 2], [12, 5], [13, 11], [8, 14]], C.purple).line(6, 5, 11, 11, C.purpleD).line(8, 3, 12, 8, C.purpleD).poly([[3, 12], [6, 11], [5, 14]], C.cream),
 };
 
 

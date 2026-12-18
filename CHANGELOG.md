@@ -1,5 +1,12 @@
 # Changelog
 
+## Atlas: more resources, more kinds (Dec 2026)
+
+- Resources now cover a fifth of all land and just over a fifth of shallow sea and lake hexes, on random maps and on the real-world maps (Europe, Mediterranean, East Asia). The real-world maps keep their own resources and get more scattered on top, so coasts in particular are much richer.
+- 21 new resources, 35 in all. Bonus: sheep (hills), rice, copper, bananas (jungle), turtles (reefs). Luxury: olives, marble (hills), salt, silver (hills), dyes, furs, ivory, spices, jade, tea (hills), cotton, sugar, truffles, papyrus, amber and murex (both at sea). Each has a map icon.
+- Fewer clumps: a resource never sits next to one of its own kind where it is scattered, is less likely two hexes away, and kinds that are already common are picked less often.
+- The Witcher and Killzone maps keep their own resources unchanged.
+
 ## Witcher monsters pass (Dec 2026)
 
 - All nine Witcher monsters keep their original heads, now with a firmer outline round the head (a new `rim` option on models: chosen bones get a darker edge line, see forge/voxel/FORMAT.md).

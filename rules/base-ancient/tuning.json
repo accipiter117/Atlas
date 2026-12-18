@@ -338,7 +338,10 @@
       "startSoftness": 25
     },
     "mapgen": {
-      "resourceDensity": 0.022,
+      "resourceShare": {"land": 0.2, "water": 0.22},
+      "resourceVarietyPull": 0.6,
+      "resourceTwoAway": 0.3,
+      "topUpWorldMaps": true,
       "resourceLevels": {
         "sparse": 0.6,
         "standard": 1.0,

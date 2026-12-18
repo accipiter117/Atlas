@@ -15,7 +15,7 @@
 import { createRng, forkSeed } from '../core/rng.js';
 import { fractalNoise } from '../core/noise.js';
 import { hexToPixel } from '../core/hex.js';
-import { tileHex, neighbourTiles } from './map.js';
+import { tileHex, neighbourTiles, neighbourCache } from './map.js';
 
 export class MapgenError extends Error {}
 
@@ -324,18 +324,10 @@ export function generateMap(ruleset, opts) {
     }
   }
 
-  // 9. Resources, by frequency, only where their data allows.
-  const resourceList = Object.values(ruleset.resources ?? {});
-  const resourceIds = resourceList.map((r) => r.id);
+  // 9. Resources: placed after the map fields are set (scatterResources below).
+  const resourceIds = Object.values(ruleset.resources ?? {}).map((r) => r.id);
   const resource = new Array(N).fill(-1);
   const level = tuning.resourceLevels?.[opts.resources ?? 'standard'] ?? 1;
-  resourceList.forEach((res, ri) => {
-    const valid = [];
-    for (let i = 0; i < N; i += 1) if (resource[i] < 0 && resourceAllowed(res, terrainIds[terrain[i]], feature[i] >= 0 ? featureIds[feature[i]] : null, hills[i], roleOf[i])) valid.push(i);
-    const count = Math.min(valid.length, Math.round(landTiles.length * (tuning.resourceDensity ?? 0.02) * (res.frequency ?? 1) * level));
-    const chosen = rng.shuffle(valid).slice(0, count);
-    for (const i of chosen) resource[i] = ri;
-  });
 
   map.terrainIds = terrainIds;
   map.featureIds = featureIds;
@@ -346,6 +338,7 @@ export function generateMap(ruleset, opts) {
   map.resource = resource;
   map.river = river;
   map.rivers = rivers;
+  scatterResources(map, ruleset, rng, { level, roleOf });
 
   // 10. Fair starts.
   map.starts = placeStarts(map, ruleset, { factions, spacing: sizeDef.startSpacing, nbs, roleOf, rng, tuning });
@@ -359,8 +352,61 @@ export function resourceAllowed(res, terrainId, featureId, hilly, role) {
   if (role === 'mountain' || role === 'ocean') return false;
   if (res.validTerrain && !res.validTerrain.includes(terrainId)) return false;
   if (featureId !== null && !(res.validFeatures ?? []).includes(featureId)) return false;
+  if (res.featureOnly && featureId === null) return false;
   if (res.needsHills && !hilly) return false;
+  if (res.flatOnly && hilly) return false;
   return true;
+}
+
+/**
+ * Scatter resources over a map until land and shore hexes reach their share
+ * (tuning mapgen.resourceShare, times the setup's resource level), keeping any
+ * already there (a world map's own). December 2026, Matthew: more resources,
+ * more variety and fewer clumps of one kind. Each hex picks among the kinds
+ * allowed there, weighted by frequency and away from kinds already common; a
+ * kind never sits next to itself and is less likely two hexes from itself.
+ * rng: { next(), shuffle(list) }. roleOf: per-hex role (generated maps); else
+ * from each terrain's mapgen.role.
+ */
+export function scatterResources(map, ruleset, rng, { level = 1, roleOf = null } = {}) {
+  const g = ruleset.tuning?.mapgen ?? {};
+  const share = g.resourceShare ?? { land: 0.2, water: 0.22 };
+  const list = Object.values(ruleset.resources ?? {}).filter((r) => (r.frequency ?? 1) > 0);
+  const index = Object.fromEntries(map.resourceIds.map((id, i) => [id, i]));
+  const N = map.terrain.length;
+  const nbs = neighbourCache(map);
+  const role = (i) => roleOf?.[i] ?? ruleset.terrain[map.terrainIds[map.terrain[i]]]?.mapgen?.role ?? 'land';
+  const count = {};
+  for (let i = 0; i < N; i += 1) if (map.resource[i] >= 0) count[map.resourceIds[map.resource[i]]] = (count[map.resourceIds[map.resource[i]]] ?? 0) + 1;
+  const near = (i, id, ring) => nbs[i].some((j) => j >= 0 && (map.resource[j] === index[id] || (ring > 1 && nbs[j].some((k) => k >= 0 && map.resource[k] === index[id]))));
+  const pull = g.resourceVarietyPull ?? 0.6;
+  const twoAway = g.resourceTwoAway ?? 0.3;
+  for (const [group, roles] of [['land', ['land']], ['water', ['coast', 'lake']]]) {
+    const tiles = [];
+    for (let i = 0; i < N; i += 1) if (map.terrain[i] >= 0 && roles.includes(role(i))) tiles.push(i);
+    let have = tiles.filter((i) => map.resource[i] >= 0).length;
+    const want = Math.round(tiles.length * (share[group] ?? 0) * level);
+    for (const i of rng.shuffle(tiles.filter((t) => map.resource[t] < 0))) {
+      if (have >= want) break;
+      const terrainId = map.terrainIds[map.terrain[i]];
+      const featureId = map.feature[i] >= 0 ? map.featureIds[map.feature[i]] : null;
+      const options = [];
+      let total = 0;
+      for (const r of list) {
+        if (index[r.id] === undefined || !resourceAllowed(r, terrainId, featureId, Boolean(map.hills[i]), role(i)) || near(i, r.id, 1)) continue;
+        const w = (r.frequency ?? 1) / (1 + (count[r.id] ?? 0) * pull) * (near(i, r.id, 2) ? twoAway : 1);
+        options.push([r.id, w]);
+        total += w;
+      }
+      if (!options.length) continue;
+      let roll = rng.next() * total;
+      let pick = options[options.length - 1][0];
+      for (const [id, w] of options) { roll -= w; if (roll <= 0) { pick = id; break; } }
+      map.resource[i] = index[pick];
+      count[pick] = (count[pick] ?? 0) + 1;
+      have += 1;
+    }
+  }
 }
 
 /** Food a tile gives before any improvement: terrain + feature + resource. */

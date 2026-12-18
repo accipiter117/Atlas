@@ -76,10 +76,12 @@ test('found a city, read the drawer, focus, lock a tile, follow the advice', asy
   await expect(page.locator('.city-head h2')).toHaveText(c.name);
 
   // Focus: Production never gives less production than Food.
-  const prodOf = () => page.evaluate(() => {
+  // (December 2026: counted from real tile yields, now that resources give production on flat land.)
+  const prodOf = () => page.evaluate(async () => {
+    const { tileYields } = await import('/src/sim/index.js');
     const g = window.__atlasGame;
     const cc = g.view.cities.find((x) => x.faction === 'f0');
-    return cc.worked.map((t) => g.view.map.hills[t] + (g.view.map.feature[t] >= 0 ? 1 : 0));
+    return cc.worked.map((t) => tileYields(g.state, g.ruleset, t).production ?? 0);
   });
   await page.locator('[data-city-tab="citizens"]').click();
   await page.locator('[data-focus="food"]').click();

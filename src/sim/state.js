@@ -4,10 +4,10 @@
 // objects. That keeps it easy to save, copy, hash and send over the network
 // later (online play replays the same commands on every device).
 
-import { normaliseSeed, fork } from '../core/rng.js';
+import { normaliseSeed, fork, createRng, forkSeed } from '../core/rng.js';
 import { hashValue } from '../core/hash.js';
 import { clone, deepFreeze } from '../core/clone.js';
-import { generateMap, startsOnMap } from './mapgen.js';
+import { generateMap, startsOnMap, scatterResources } from './mapgen.js';
 import { tileHex } from './map.js';
 import { theatreOf, rosterOf, orderStarts, setUpHistory, setUpReligions } from './theatre.js';
 import { minorFactions, emptyMinors, placeMinors } from './minors.js';
@@ -187,6 +187,12 @@ function buildWorld(state, ruleset, setup, factions, { preset = null, worldMap =
   // Each extra world draws its own map from a seed of its own, so worlds never repeat.
   if (state.world && state.worldOrder?.indexOf(state.world) > 0) mapOpts.seed = (setup.seed + 7919 * state.worldOrder.indexOf(state.world)) | 0;
   state.map = preset ? buildPresetMap(ruleset, preset) : worldMap ? buildPresetMap(ruleset, worldMap) : generateMap(ruleset, mapOpts);
+  // December 2026: a real-world map keeps its own resources and gets more scattered on top, to
+  // the same share of land and shore as a generated map (tuning mapgen.topUpWorldMaps).
+  if (worldMap && ruleset.tuning?.mapgen?.topUpWorldMaps) {
+    const level = ruleset.tuning.mapgen.resourceLevels?.[mapOpts.resources ?? 'standard'] ?? 1;
+    scatterResources(state.map, ruleset, createRng(forkSeed(mapOpts.seed, 'resources')), { level });
+  }
   // A world map keeps its start markers; any more players get fair starts found on it (as a
   // generated map would), at least 4 hexes from every marker.
   if (worldMap && state.map.starts.length < factions.length) {
