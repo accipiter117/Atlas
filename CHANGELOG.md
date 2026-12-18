@@ -1,5 +1,10 @@
 # Changelog
 
+## Atlas: borders before cities (Dec 2026)
+
+- Other civs' borders now show on every hex you have explored, even when you have not found the city yet, so improved land at the edge of the fog has an owner. Hovering it says "Land of Rome (a city you have not found)"; the city itself stays hidden until you see it.
+- Settling stays as it was: no one can found a city on another civ's land (city-states included); just outside it is fine, as long as it is 3 hexes from every city centre. A new test checks both.
+
 ## Unit art: stand-ins replaced and a coverage report (Dec 2026)
 
 - The four medieval looks (latin, orthodox, norse, islamic) now have their own early units: warrior, scout, slinger, archer, spearman, swordsman and horseman (28 new sheets). Before, they borrowed Celtic, Mediterranean or Nile and Persia art.

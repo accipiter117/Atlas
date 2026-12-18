@@ -169,7 +169,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     view.terrain.drawFog(ctx, cam, visible, view.fog);
     if (view.front) drawFront(ctx, view.map, cam, visible, view.front, neighbourCache(view.map));
     const cityById = new Map(view.cities.map((c) => [c.id, c]));
-    drawBorders(ctx, view.map, cam, view.owner, (cityId) => cityById.get(cityId)?.faction ?? null, (f) => colours[f] ?? '#888', neighbourCache(view.map), view.atWar, visible);
+    drawBorders(ctx, view.map, cam, view.owner, (cityId) => cityById.get(cityId)?.faction ?? view.map.cityFaction?.[cityId] ?? null, (f) => colours[f] ?? '#888', neighbourCache(view.map), view.atWar, visible);
     if (!strategic) drawResources(ctx, view.map, cam, visible, atlas, (id) => placeholderColour(registry, 'resource', ruleset.resources[id]?.class ?? id));
     drawCityWork(ctx, view.map, cam, view.cityOverlay);
     if (view.zones) drawZones(ctx, view.map, cam, visible, view.zones);

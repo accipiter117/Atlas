@@ -115,6 +115,16 @@ export function view(state, factionId, ruleset = null, opts = {}) {
     improvement: map.improvement ? mask(map.improvement).map((v, i) => (v >= 0 && map.works?.[i] && hiddenFrom(state, ruleset ?? {}, factionId, i) ? -1 : v)) : null,
     works: map.works ? Object.fromEntries(Object.entries(map.works).filter(([t]) => fog[t] !== UNEXPLORED && !hiddenFrom(state, ruleset ?? {}, factionId, Number(t))).map(([t, w]) => [t, { faction: w.faction }])) : undefined,
     owner: state.owner ? mask(state.owner, null) : null,
+    // December 2026: whose land an explored hex is, even before you find the city it belongs to
+    // (borders are public, as in Civ VI); the city itself stays unknown until you find it.
+    cityFaction: state.owner ? (() => {
+      const out = {};
+      for (let i = 0; i < state.owner.length; i += 1) {
+        const o = state.owner[i];
+        if (o !== null && fog[i] !== UNEXPLORED && !(o in out)) out[o] = state.cities?.[o]?.faction ?? null;
+      }
+      return out;
+    })() : null,
     // H1/H4: the named regions of a real-world map (geography is public once explored).
     ...(map.region ? { region: mask(map.region), regionIds: map.regionIds.slice() } : {}),
   };

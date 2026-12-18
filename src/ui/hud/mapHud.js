@@ -184,6 +184,8 @@ export function createMapHud(g) {
     }
     if (here) lines.push({ icon: here.capital ? 'capital' : 'city', text: g.tt('hex.city', { city: here.name, faction: g.civName(here.faction) }) });
     else if (city) lines.push({ icon: 'city', text: g.tt('hex.owner', { city: city.name, faction: g.civName(city.faction) }) });
+    // Land of a city you have not found yet: whose it is, not which city.
+    else if (ownerCity !== null && ownerCity !== undefined && map.cityFaction?.[ownerCity]) lines.push({ icon: 'city', text: g.tt('hex.ownerUnknownCity', { faction: g.civName(map.cityFaction[ownerCity]) }) });
     if (v.fog[tile] === VISIBLE) {
       for (const u of v.units.filter((x) => x.tile === tile)) {
         const def = g.ruleset.units[u.type];
