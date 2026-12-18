@@ -1,0 +1,157 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "atlas-rome-ballista",
+  "name": "Ballista (Rome)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 200,
+      "length": 4,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 184,
+        "h": 103
+      },
+      "origin": {
+        "x": 86,
+        "y": 68
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    "walk": {
+      "ms": 100,
+      "length": 8,
+      "loop": true,
+      "y": 824,
+      "frame": {
+        "w": 184,
+        "h": 103
+      },
+      "origin": {
+        "x": 86,
+        "y": 68
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    "fire": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 1648,
+      "frame": {
+        "w": 297,
+        "h": 203
+      },
+      "origin": {
+        "x": 149,
+        "y": 151
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        0
+      ]
+    },
+    "run-up": {
+      "ms": 110,
+      "length": 8,
+      "loop": false,
+      "y": 3272,
+      "frame": {
+        "w": 216,
+        "h": 130
+      },
+      "origin": {
+        "x": 103,
+        "y": 86
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 4312,
+      "frame": {
+        "w": 184,
+        "h": 103
+      },
+      "origin": {
+        "x": 86,
+        "y": 68
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 5136,
+      "frame": {
+        "w": 297,
+        "h": 203
+      },
+      "origin": {
+        "x": 149,
+        "y": 151
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Roman unique unit",
+  "team": {
+    "role": "accent",
+    "letters": "efghi",
+    "image": "atlas-rome-ballista-team.png"
+  },
+  "size": {
+    "w": 2079,
+    "h": 6760
+  },
+  "image": "atlas-rome-ballista.png"
+}

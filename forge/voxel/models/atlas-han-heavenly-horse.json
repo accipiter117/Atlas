@@ -1,0 +1,642 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-han-heavenly-horse",
+ "name": "Heavenly horse cavalry (Han)",
+ "template": "cavalry",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Han unique unit",
+ "text": "The Han heavenly horse cavalry: riders in lacquered lamellar over a red robe and a dark helmet, a ji halberd, on tall long-legged Ferghana horses that stand well above the steppe ponies; the owner's colour is on the tassel and ji.",
+ "parts": {
+  "legs": "trousers",
+  "boots": "none",
+  "body": "lamellar",
+  "head": "face",
+  "headgear": "helm",
+  "arms": "sleeves",
+  "weapon": "ji",
+  "horse-legs": "socks",
+  "horse-body": "plain",
+  "horse-head": "light-mane",
+  "horse-tail": "plain",
+  "tack": "saddle"
+ },
+ "ownParts": {
+  "legs": {
+   "trousers": {
+    "name": "Trousers and boots",
+    "text": "Trousers with a woven check, tucked into soft boots.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         2.5,
+         31,
+         -1.2,
+         4.2,
+         23
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -1.5,
+         2.5,
+         27,
+         -1.2,
+         4.2,
+         27
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         -1.5,
+         31,
+         -1.2,
+         -3.2,
+         23
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -1.5,
+         -1.5,
+         27,
+         -1.2,
+         -3.2,
+         27
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         -1.2,
+         4.2,
+         23,
+         -1.2,
+         5.4,
+         15.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -1.2,
+         4.9,
+         19,
+         -1.2,
+         5.4,
+         15.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -3,
+         5,
+         14,
+         1,
+         6,
+         15
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         -1.2,
+         -3.2,
+         23,
+         -1.2,
+         -4.4,
+         15.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -1.2,
+         -3.9,
+         19,
+         -1.2,
+         -4.4,
+         15.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -3,
+         -5,
+         14,
+         1,
+         -4,
+         15
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "none": {
+    "name": "No extra boots",
+    "text": "Boots are part of the trousers.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "at": [
+         -2,
+         5,
+         14
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "at": [
+         -2,
+         -5,
+         14
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "lamellar": {
+    "name": "Robe",
+    "text": "A wrapped knee-length robe in the owner's colour with a dark sash.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         2.7,
+         -2,
+         45,
+         2.9000000000000004,
+         2.8,
+         33.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         33.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         33.8,
+         5.0,
+         6.6,
+         1.0
+        ],
+        "c": "$"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         39,
+         5.0,
+         6.6,
+         6.4
+        ],
+        "c": "$",
+        "clip": {
+         "z": [
+          33.5,
+          44.5
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         39,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "&",
+        "clip": {
+         "z": [
+          35,
+          35
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         39,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "&",
+        "clip": {
+         "z": [
+          37.5,
+          37.5
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         39,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "&",
+        "clip": {
+         "z": [
+          40,
+          40
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         39,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "&",
+        "clip": {
+         "z": [
+          42.5,
+          42.5
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         -2,
+         0.5,
+         32,
+         24,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         -2,
+         0.5,
+         25,
+         24,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "helm": {
+    "name": "Lacquered helmet",
+    "text": "A rounded lamellar helmet lacquered dark, with a tassel in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         -1.6,
+         0.5,
+         53.4,
+         3.7,
+         3.6,
+         3.5
+        ],
+        "c": "$",
+        "clip": {
+         "z": [
+          51.5,
+          60
+         ]
+        }
+       },
+       {
+        "ell": [
+         -1.6,
+         0.5,
+         53.4,
+         3.8,
+         3.7,
+         3.5
+        ],
+        "c": "&",
+        "clip": {
+         "z": [
+          53,
+          53
+         ]
+        }
+       },
+       {
+        "ell": [
+         -1.6,
+         0.5,
+         53.4,
+         3.8,
+         3.7,
+         3.5
+        ],
+        "c": "&",
+        "clip": {
+         "z": [
+          55,
+          55
+         ]
+        }
+       },
+       {
+        "rod": [
+         -1.6,
+         0.5,
+         56.6,
+         -1.6,
+         0.5,
+         58.2
+        ],
+        "r": 0.5,
+        "c": "?"
+       },
+       {
+        "ell": [
+         -1.8,
+         0.5,
+         58.6,
+         0.9,
+         0.9,
+         1.0
+        ],
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "sleeves": {
+    "name": "Long sleeves",
+    "text": "Long sleeves to the wrist.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -2,
+         -5,
+         44,
+         -0.5,
+         -8.5,
+         39
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -0.5,
+         -8.5,
+         39,
+         2.5999999999999996,
+         -8.5,
+         38.1
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         3.5,
+         -8.5,
+         38,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         -2,
+         6,
+         44,
+         -1,
+         8.5,
+         39.5
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -1,
+         8.5,
+         39.5,
+         1.6,
+         8.1,
+         39.5
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         2.5,
+         8,
+         39.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "ji": {
+    "name": "Cavalry ji",
+    "text": "A ji on a long shaft: a spear point with a dagger-axe blade at the side.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -6,
+         -8.8,
+         34.5,
+         14,
+         -8.2,
+         43.5
+        ],
+        "r": 0.42,
+        "c": "c"
+       },
+       {
+        "rod": [
+         14,
+         -8.2,
+         43.5,
+         16.6,
+         -8.1,
+         44.7
+        ],
+        "r": 0.5,
+        "c": "?"
+       },
+       {
+        "box": [
+         12,
+         -8.6,
+         44,
+         13.5,
+         -8,
+         47
+        ],
+        "c": "?"
+       },
+       {
+        "rod": [
+         11.4,
+         -8.4,
+         42.6,
+         11.4,
+         -8.4,
+         44.2
+        ],
+        "r": 0.6,
+        "c": "g"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       16.6,
+       -8.1,
+       44.7
+      ]
+     }
+    }
+   }
+  }
+ },
+ "colours": {
+  "skin": "#d0a070",
+  "clothA": "#7a2a22",
+  "clothB": "#2a2224",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "accent": "#c03028",
+  "trim": "#c8a040",
+  "coat": "#c8924a"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "stretch": [
+  1.08,
+  1.08,
+  1.2
+ ]
+}

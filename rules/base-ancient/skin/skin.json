@@ -1080,19 +1080,19 @@
         "sheet": "forge/voxel/sheets/atlas-xiongnu-noble-lancer.json"
       },
       "unit.ballista": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-catapult.json"
+        "sheet": "forge/voxel/sheets/atlas-rome-ballista.json"
       },
       "unit.hillfort_slinger": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-slinger.json"
+        "sheet": "forge/voxel/sheets/atlas-britons-hillfort-slinger.json"
       },
       "unit.essedarius": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-chariot.json"
+        "sheet": "forge/voxel/sheets/atlas-britons-essedarius.json"
       },
       "unit.heavenly_horse": {
-        "sheet": "forge/voxel/sheets/atlas-chinese-horseman.json"
+        "sheet": "forge/voxel/sheets/atlas-han-heavenly-horse.json"
       },
       "unit.louchuan": {
-        "sheet": "forge/voxel/sheets/atlas-eastern-junk.json"
+        "sheet": "forge/voxel/sheets/atlas-han-louchuan.json"
       }
     },
     "sounds": {},

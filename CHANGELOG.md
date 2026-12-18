@@ -1,5 +1,14 @@
 # Changelog
 
+## Unit art: the five new uniques drawn (Dec 2026)
+
+- Ballista (Rome): a torsion bolt-thrower on a low wooden frame with two springs, arms, a winch and a crew of two; it shoots a bolt flat rather than lobbing a stone.
+- Hillfort slinger (Britons): checked trousers, woad-marked bare arms, a fat bag of sling stones, and a heap of stones at his feet while he stands (hidden while he walks).
+- Essedarius (Britons): a light wicker chariot with an open front; the warrior leaps down beside the car to throw a javelin and springs back aboard.
+- Heavenly horse cavalry (Han): lacquered lamellar, a dark helmet and a ji, on a golden Ferghana horse drawn taller than the ordinary horsemen.
+- Louchuan (Han): a tower ship with three stacked, crenellated fighting decks, banners in the owner's colour and oars below.
+- All five replace the borrowed sheets they used since the units were added.
+
 ## Atlas: three uniques for every civ (Dec 2026)
 
 - Rome gains the Ballista (replaces the catapult); the Britons the Hillfort slinger (slinger) and the Essedarius war chariot (heavy chariot); Han the Heavenly horse cavalry (horseman) and the Louchuan tower ship (trireme). Every civ now has at least three unique units.

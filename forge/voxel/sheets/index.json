@@ -2,6 +2,34 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "atlas-britons-essedarius",
+      "name": "Essedarius (Britons)",
+      "template": "beast4",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-britons-hillfort-slinger",
+      "name": "Hillfort slinger (Britons)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-britons-woad-raider",
       "name": "Woad raider (Britons)",
       "template": "man-at-arms",
@@ -1056,6 +1084,34 @@
       "id": "atlas-han-crossbowman",
       "name": "Han crossbowman (Han)",
       "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-han-heavenly-horse",
+      "name": "Heavenly horse cavalry (Han)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-han-louchuan",
+      "name": "Louchuan (Han)",
+      "template": "boat",
       "pack": "medieval",
       "anims": [
         "idle",
@@ -2422,6 +2478,21 @@
         "idle",
         "walk",
         "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-rome-ballista",
+      "name": "Ballista (Rome)",
+      "template": "field-gun",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "fire",
+        "run-up",
         "hurt",
         "death"
       ],
