@@ -72,7 +72,7 @@
         "sheet": "assets/sprites/ancient-med/takabara.json"
       },
       "unit.triarii": {
-        "sheet": "assets/sprites/ancient-med/triarii.json"
+        "sheet": "forge/voxel/sheets/atlas-rome-triarii.json"
       },
       "unit.war_elephant": {
         "sheet": "assets/sprites/ancient-med/war_elephant.json"

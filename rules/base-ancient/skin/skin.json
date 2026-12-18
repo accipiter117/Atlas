@@ -14,6 +14,24 @@
       "body": "Inter"
     },
     "art": {
+      "unit.horseman.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-horseman.json"
+      },
+      "unit.spearman.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-spearman.json"
+      },
+      "unit.archer.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-archer.json"
+      },
+      "unit.slinger.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-slinger.json"
+      },
+      "unit.scout.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-scout.json"
+      },
+      "unit.warrior.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-warrior.json"
+      },
       "leader.ambiorix": {
         "sheet": "assets/sprites/base/leader.ambiorix.json"
       },

@@ -2,6 +2,76 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "atlas-mediterranean-archer",
+      "name": "Archer (Mediterranean)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-mediterranean-horseman",
+      "name": "Horseman (Mediterranean)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-mediterranean-scout",
+      "name": "Scout (Mediterranean)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-mediterranean-slinger",
+      "name": "Slinger (Mediterranean)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-mediterranean-spearman",
+      "name": "Spearman (Mediterranean)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-mediterranean-swordsman",
       "name": "Swordsman (Mediterranean)",
       "template": "man-at-arms",
@@ -16,8 +86,36 @@
       "directions": 8
     },
     {
+      "id": "atlas-mediterranean-warrior",
+      "name": "Warrior (Mediterranean)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-rome-legionary",
       "name": "Legionary (Rome)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-rome-triarii",
+      "name": "Triarii (Rome)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [

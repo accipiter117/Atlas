@@ -267,6 +267,15 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Atlas unit sprites: Rome's Triarii and the Mediterranean foot and horse (Dec 2026)
+
+What you can try (Rome, Greece, Macedon or Carthage):
+- **New warriors, scouts, slingers, archers, spearmen and horsemen**, all in your colour: a club and hide shield, a scout in a wide sun hat with javelins, a slinger who whirls his sling overhead, an archer with a recurved bow and hip quiver, a spearman with a tall oval shield, and a light horseman on a bay horse.
+- **Rome's Triarii** (Ancient Mediterranean theatre): veterans in mail with three tall feathers in your colour, kneeling braced behind a red oval shield until they move.
+
+Look out for:
+- Ships, chariots, the catapult and the civilians still use the old sprites; they come next, with new body types.
+
 ## Atlas unit sprites: the test pair in the game, culture looks and player colours (Dec 2026)
 
 What you can try:

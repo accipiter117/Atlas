@@ -1,0 +1,945 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-rome-triarii",
+ "name": "Triarii (Rome)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Roman unique unit",
+ "text": "Rome's Triarii: veterans in mail with a bronze helmet crowned by three tall feathers in the owner's colour, a red oval scutum and a long spear; they wait kneeling behind their shields.",
+ "parts": {
+  "legs": "bare-legs",
+  "boots": "caligae",
+  "body": "mail",
+  "head": "face-beard",
+  "headgear": "feathered",
+  "arms": "short-sleeves",
+  "weapon": "hasta",
+  "shield": "oval-scutum"
+ },
+ "ownParts": {
+  "legs": {
+   "bare-legs": {
+    "name": "Bare legs",
+    "text": "Bare legs under the tunic.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "caligae": {
+    "name": "Caligae",
+    "text": "Strapped leather sandals.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         5.3,
+         1.5,
+         0.8,
+         5.0,
+         4.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          4.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         5.0,
+         3.9,
+         0.8,
+         4.95,
+         4.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         -4.3,
+         1.5,
+         0.8,
+         -4.0,
+         4.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          4.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         -4.0,
+         3.9,
+         0.8,
+         -3.95,
+         4.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "mail": {
+    "name": "Mail shirt",
+    "text": "A mail shirt over a red tunic, with a broad belt.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.6,
+         6.2,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "6",
+        "clip": {
+         "z": [
+          31,
+          32
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         24.2,
+         4.9,
+         6.5,
+         7.0
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          17,
+          31
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         24.2,
+         5.0,
+         6.6,
+         7.0
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          22,
+          22
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         24.2,
+         5.0,
+         6.6,
+         7.0
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          26,
+          26
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         30.4,
+         4.8,
+         6.4,
+         1.4
+        ],
+        "c": "?"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         5.2,
+         6.8,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "at": [
+         5,
+         0,
+         19
+        ],
+        "c": "p"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         12,
+         4.7,
+         5.9,
+         5.6,
+         6.9
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         13,
+         12,
+         5.45,
+         6.75,
+         5.6,
+         6.9
+        ],
+        "c": "6"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         17.5,
+         14.5,
+         4.9,
+         6.1,
+         5.4,
+         6.6
+        ],
+        "c": "="
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "feathered": {
+    "name": "Montefortino helmet with feathers",
+    "text": "A bronze helmet with a top knob holding three tall feathers in the owner's colour, and cheek pieces.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.8,
+         3.5,
+         3.4,
+         3.2
+        ],
+        "c": "p",
+        "clip": {
+         "z": [
+          38.5,
+          46
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.2,
+         0.5,
+         38.9,
+         4.0,
+         3.8,
+         0.7
+        ],
+        "c": "o",
+        "clip": {
+         "z": [
+          38.5,
+          39
+         ]
+        },
+        "half": [
+         2.5,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "rod": [
+         0.6,
+         0.5,
+         42.6,
+         0.6,
+         0.5,
+         43.6
+        ],
+        "r": 0.6,
+        "c": "r"
+       },
+       {
+        "rod": [
+         0.6,
+         0.5,
+         43.4,
+         0.2,
+         0.5,
+         50
+        ],
+        "r": 0.45,
+        "c": "g"
+       },
+       {
+        "rod": [
+         0.6,
+         0.0,
+         43.4,
+         0.4,
+         -1.6,
+         49
+        ],
+        "r": 0.4,
+        "c": "f"
+       },
+       {
+        "rod": [
+         0.6,
+         1.0,
+         43.4,
+         0.4,
+         2.6,
+         49
+        ],
+        "r": 0.4,
+        "c": "f"
+       },
+       {
+        "box": [
+         1,
+         -3,
+         34.5,
+         3,
+         -3,
+         38
+        ],
+        "c": "o"
+       },
+       {
+        "box": [
+         1,
+         4,
+         34.5,
+         3,
+         4,
+         38
+        ],
+        "c": "o"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "short-sleeves": {
+    "name": "Short sleeves",
+    "text": "Bare arms with short tunic sleeves.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         0.6,
+         -6.6,
+         28
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         5,
+         -8.5,
+         24
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         0.5,
+         7.4,
+         28.3
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         4,
+         8,
+         25.5
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "hasta": {
+    "name": "Hasta",
+    "text": "A long thrusting spear.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -8,
+         -9,
+         19.5,
+         15.5,
+         -8,
+         30
+        ],
+        "r": 0.45,
+        "c": "c"
+       },
+       {
+        "rod": [
+         15.5,
+         -8,
+         30,
+         18.8,
+         -7.8,
+         31.6
+        ],
+        "r": 0.6,
+        "c": "^"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       18.8,
+       -7.8,
+       31.6
+      ]
+     }
+    }
+   }
+  },
+  "shield": {
+   "oval-scutum": {
+    "name": "Oval scutum",
+    "text": "A tall oval shield in red with a brass rim, a long boss and a stripe in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         6.6,
+         6.4,
+         21,
+         0.7,
+         4.8,
+         11.0
+        ],
+        "c": "p",
+        "clip": {
+         "x": [
+          6,
+          7
+         ]
+        }
+       },
+       {
+        "ell": [
+         7.0,
+         6.4,
+         21,
+         0.7,
+         4.3,
+         10.5
+        ],
+        "c": "f",
+        "clip": {
+         "x": [
+          7,
+          7
+         ]
+        }
+       },
+       {
+        "ell": [
+         7.0,
+         6.4,
+         21,
+         0.7,
+         3.8,
+         10.0
+        ],
+        "c": "7",
+        "clip": {
+         "x": [
+          7,
+          7
+         ]
+        }
+       },
+       {
+        "rod": [
+         7.9,
+         6.4,
+         13,
+         7.9,
+         6.4,
+         29
+        ],
+        "r": 0.45,
+        "c": "b"
+       },
+       {
+        "ell": [
+         8.0,
+         6.4,
+         21,
+         1.0,
+         1.5,
+         1.7
+        ],
+        "c": "r"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#c48a5c",
+  "clothA": "#9c2a22",
+  "clothB": "#dcd2b4",
+  "metal": "#7c8086",
+  "leather": "#5a3c24",
+  "accent": "#2a2a30",
+  "trim": "#c09040"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "idle": {
+   "name": "Idle: kneeling braced behind the shield, spear forward",
+   "frames": 8,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      -7.5
+     ],
+     "bones": {
+      "thighR": [
+       0,
+       5,
+       0
+      ],
+      "shinR": [
+       0,
+       95,
+       0
+      ],
+      "thighL": [
+       0,
+       -80,
+       0
+      ],
+      "shinL": [
+       0,
+       82,
+       0
+      ],
+      "chest": [
+       0,
+       12,
+       0
+      ],
+      "head": [
+       0,
+       -10,
+       0
+      ],
+      "armR": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      -7.3
+     ],
+     "bones": {
+      "thighR": [
+       0,
+       5,
+       0
+      ],
+      "shinR": [
+       0,
+       95,
+       0
+      ],
+      "thighL": [
+       0,
+       -80,
+       0
+      ],
+      "shinL": [
+       0,
+       82,
+       0
+      ],
+      "chest": [
+       0,
+       10,
+       0
+      ],
+      "head": [
+       0,
+       -10,
+       8
+      ],
+      "armR": [
+       0,
+       3,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "attack": {
+   "name": "Attack: draw back, thrust the spear, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       0,
+       -2.5,
+       0,
+       0.5
+      ],
+      "chest": [
+       0,
+       -4,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       4,
+       0,
+       4,
+       0,
+       -0.5
+      ],
+      "chest": [
+       0,
+       10,
+       8
+      ],
+      "thighL": [
+       0,
+       -10,
+       0
+      ],
+      "armL": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       2,
+       0,
+       2.5,
+       0,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

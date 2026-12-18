@@ -43,7 +43,7 @@ test('Rome\'s Legionary and Mediterranean swordsman on the map, in Rome\'s colou
 
   const unitOf = (type, faction) => page.evaluate(([t, f]) => window.__atlasGame.mapView.sheetFor(t, f)?.desc?.unit ?? null, [type, faction]);
   expect(await unitOf('legionary', 'f0')).toBe('atlas-rome-legionary');
-  expect(await unitOf('swordsman', 'f0')).toBe('atlas-mediterranean-swordsman');
+  for (const t of ['warrior', 'scout', 'slinger', 'archer', 'spearman', 'swordsman', 'horseman']) expect(await unitOf(t, 'f0')).toBe(`atlas-mediterranean-${t}`);
   // Another civ's swordsman: the Mediterranean sheet only if its look is Mediterranean.
   expect(await unitOf('swordsman', setup.other)).toBe(setup.otherLook === 'mediterranean' ? 'atlas-mediterranean-swordsman' : null);
 
@@ -54,7 +54,7 @@ test('Rome\'s Legionary and Mediterranean swordsman on the map, in Rome\'s colou
     return mv.sheetFor('legionary', 'f0').ready && mv.sheetFor('swordsman', 'f0').ready;
   }, null, { timeout: 15000 });
   await page.waitForTimeout(300);
-  expect(fetched.filter((u) => /atlas-[a-z-]+-team\.png/.test(u)).length).toBe(2);
+  for (const id of ['atlas-rome-legionary', 'atlas-mediterranean-swordsman']) expect(fetched.some((u) => u.includes(`${id}-team.png`))).toBe(true);
   await page.locator('#game-map').screenshot({ path: `test-results/unit-art-${info.project.name}.png` });
   expect(errors).toEqual([]);
 });
