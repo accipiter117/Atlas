@@ -1,0 +1,658 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-qi-qi-crossbowman",
+ "name": "Qi crossbowman (Qi)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Qi unique unit",
+ "text": "Qi's crossbowmen: a robe, a band in the owner's colour, a crossbow, and a big shield slung on the back.",
+ "parts": {
+  "legs": "trousers",
+  "boots": "none",
+  "body": "body",
+  "head": "face",
+  "headgear": "hat",
+  "arms": "arms",
+  "weapon": "weapon",
+  "kit": "kit"
+ },
+ "ownParts": {
+  "legs": {
+   "trousers": {
+    "name": "Trousers and boots",
+    "text": "Trousers with a woven check, tucked into soft boots.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.5,
+         2.5,
+         13,
+         0.8,
+         4.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         13,
+         0.8,
+         -3.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.8,
+         4.9,
+         5,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.8,
+         -3.9,
+         5,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "none": {
+    "name": "No extra boots",
+    "text": "Boots are part of the trousers.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "at": [
+         0,
+         5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "at": [
+         0,
+         -5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "body": {
+    "name": "Robe",
+    "text": "A wrapped knee-length robe in the owner's colour with a dark sash.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         5.0,
+         6.6,
+         1.0
+        ],
+        "c": "$"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         10,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         11,
+         10,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "hat": {
+    "name": "Headband",
+    "text": "Topknot with a headband in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.2,
+         0.5,
+         38.6,
+         3.3,
+         3.2,
+         2.6
+        ],
+        "c": "a",
+        "clip": {
+         "z": [
+          38,
+          42
+         ]
+        },
+        "half": [
+         2.6,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "ell": [
+         -0.6,
+         1.8,
+         41.6,
+         1.3,
+         1.3,
+         1.4
+        ],
+        "c": "a"
+       },
+       {
+        "ell": [
+         0.3,
+         0.5,
+         38.4,
+         3.4,
+         3.3,
+         0.6
+        ],
+        "c": "g",
+        "clip": {
+         "z": [
+          38,
+          38
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "arms": {
+    "name": "Sleeves, two-handed grip",
+    "text": "Both hands on a long haft or a great sword.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         2,
+         -7,
+         25
+        ],
+        "r": 0.95,
+        "c": "7"
+       },
+       {
+        "rod": [
+         2,
+         -7,
+         25,
+         4.5,
+         -3.5,
+         23.5
+        ],
+        "r": 0.9,
+        "c": "7"
+       },
+       {
+        "ell": [
+         5,
+         -3.2,
+         23.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         3,
+         7.5,
+         27
+        ],
+        "r": 0.95,
+        "c": "7"
+       },
+       {
+        "rod": [
+         3,
+         7.5,
+         27,
+         7,
+         1.5,
+         26.5
+        ],
+        "r": 0.9,
+        "c": "7"
+       },
+       {
+        "ell": [
+         7.5,
+         1.2,
+         26.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "weapon": {
+    "name": "Trigger crossbow",
+    "text": "A crossbow with a bronze trigger mechanism, held level at the shoulder.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         3.5,
+         -3.2,
+         25,
+         14,
+         -3.2,
+         25.6
+        ],
+        "r": 0.55,
+        "c": "c"
+       },
+       {
+        "box": [
+         4.6,
+         -4,
+         24,
+         6,
+         -2.6,
+         24
+        ],
+        "c": "?"
+       },
+       {
+        "rod": [
+         13,
+         -9.5,
+         25.4,
+         13,
+         3.2,
+         25.4
+        ],
+        "r": 0.45,
+        "c": "b"
+       },
+       {
+        "rod": [
+         13,
+         -9.5,
+         25.4,
+         6,
+         -3.2,
+         25.4
+        ],
+        "r": 0.12,
+        "c": "%"
+       },
+       {
+        "rod": [
+         13,
+         3.2,
+         25.4,
+         6,
+         -3.2,
+         25.4
+        ],
+        "r": 0.12,
+        "c": "%"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       14,
+       -3.2,
+       25.6
+      ]
+     }
+    }
+   }
+  },
+  "kit": {
+   "kit": {
+    "name": "Big shield on the back",
+    "text": "A big shield slung on the back.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "box": [
+         -5.8,
+         -4.5,
+         14,
+         -5.8,
+         5.5,
+         32
+        ],
+        "c": "b"
+       },
+       {
+        "box": [
+         -6,
+         -3,
+         20,
+         -6,
+         4,
+         26
+        ],
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#d0a070",
+  "clothA": "#2a6a4a",
+  "clothB": "#2a2224",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "accent": "#d0a020",
+  "trim": "#c03028"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: aim, loose with a kick, and wind the string back",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       0
+      ],
+      "armL": [
+       0,
+       -6,
+       0
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "chest": [
+       0,
+       2,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -16,
+       0
+      ],
+      "armL": [
+       0,
+       -16,
+       0
+      ],
+      "chest": [
+       0,
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       0,
+       10,
+       0
+      ],
+      "armL": [
+       0,
+       14,
+       0
+      ],
+      "chest": [
+       0,
+       8,
+       0
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

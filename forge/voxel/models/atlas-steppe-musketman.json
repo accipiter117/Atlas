@@ -1,0 +1,623 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-steppe-musketman",
+ "name": "Musketman (Steppe)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Steppe culture look",
+ "text": "A musketman in the owner's colour firing a matchlock with a flash and a cloud of smoke.",
+ "parts": {
+  "legs": "legs",
+  "boots": "none",
+  "body": "coat",
+  "head": "face",
+  "headgear": "hat",
+  "arms": "two-hand",
+  "weapon": "matchlock"
+ },
+ "ownParts": {
+  "legs": {
+   "legs": {
+    "name": "Trousers and boots",
+    "text": "Trousers with a woven check, tucked into soft boots.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "%"
+       },
+       {
+        "rod": [
+         0.5,
+         2.5,
+         13,
+         0.8,
+         4.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "r"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "%"
+       },
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         13,
+         0.8,
+         -3.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "r"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "%"
+       },
+       {
+        "rod": [
+         0.8,
+         4.9,
+         5,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "%"
+       },
+       {
+        "rod": [
+         0.8,
+         -3.9,
+         5,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "none": {
+    "name": "No extra boots",
+    "text": "Boots are part of the trousers.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "at": [
+         0,
+         5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "at": [
+         0,
+         -5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "coat": {
+    "name": "Wrapped coat",
+    "text": "A wrapped riding coat in the owner's colour, belted, with a red trim.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.5,
+        "c": "r"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         12,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         13,
+         12,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "hat": {
+    "name": "Fur hat",
+    "text": "A fur-brimmed hat with a cloth crown in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.4,
+         0.5,
+         39.2,
+         3.9,
+         3.8,
+         1.8
+        ],
+        "c": "c",
+        "clip": {
+         "z": [
+          38,
+          41
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.4,
+         0.5,
+         41.4,
+         2.8,
+         2.7,
+         2.6
+        ],
+        "c": "7",
+        "clip": {
+         "z": [
+          40.5,
+          44.5
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "two-hand": {
+    "name": "Sleeves, two-handed grip",
+    "text": "Both hands on a long haft or a great sword.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         2,
+         -7,
+         25
+        ],
+        "r": 0.95,
+        "c": "7"
+       },
+       {
+        "rod": [
+         2,
+         -7,
+         25,
+         4.5,
+         -3.5,
+         23.5
+        ],
+        "r": 0.9,
+        "c": "7"
+       },
+       {
+        "ell": [
+         5,
+         -3.2,
+         23.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         3,
+         7.5,
+         27
+        ],
+        "r": 0.95,
+        "c": "7"
+       },
+       {
+        "rod": [
+         3,
+         7.5,
+         27,
+         7,
+         1.5,
+         26.5
+        ],
+        "r": 0.9,
+        "c": "7"
+       },
+       {
+        "ell": [
+         7.5,
+         1.2,
+         26.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "matchlock": {
+    "name": "Matchlock",
+    "text": "A matchlock musket with a smouldering match and a powder flask.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         1.5,
+         -4.5,
+         23.5,
+         7.5,
+         0.5,
+         26
+        ],
+        "r": 0.75,
+        "c": "c"
+       },
+       {
+        "rod": [
+         7.5,
+         0.5,
+         26,
+         17,
+         3.4,
+         28.4
+        ],
+        "r": 0.45,
+        "c": "?"
+       },
+       {
+        "at": [
+         6,
+         -1,
+         25
+        ],
+        "c": "="
+       },
+       {
+        "at": [
+         5,
+         -2,
+         26
+        ],
+        "c": "y"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "ell": [
+         1.5,
+         5.8,
+         16.5,
+         1.0,
+         0.7,
+         1.5
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "muzzle": {
+      "bone": "armR",
+      "at": [
+       17.6,
+       3.6,
+       28.6
+      ]
+     },
+     "tip": {
+      "bone": "armR",
+      "at": [
+       17.6,
+       3.6,
+       28.6
+      ]
+     }
+    }
+   }
+  }
+ },
+ "colours": {
+  "skin": "#c89060",
+  "clothA": "#3e5f98",
+  "clothB": "#d8c8a0",
+  "metal": "#a87a3a",
+  "leather": "#5e4028",
+  "accent": "#d8a828",
+  "trim": "#a83a2a"
+ },
+ "team": "clothA",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: level the matchlock, fire with a flash, and a cloud of smoke",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    4,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       0,
+       -10,
+       0
+      ],
+      "armL": [
+       0,
+       -10,
+       0
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "chest": [
+       0,
+       2,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       0,
+       -10,
+       0
+      ],
+      "armL": [
+       0,
+       -10,
+       0
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -22,
+       0
+      ],
+      "armL": [
+       0,
+       -22,
+       0
+      ],
+      "chest": [
+       0,
+       -6,
+       0
+      ]
+     }
+    },
+    {}
+   ],
+   "fx": {
+    "3": [
+     "flash"
+    ],
+    "4": [
+     "smoke:0"
+    ],
+    "5": [
+     "smoke:1"
+    ],
+    "6": [
+     "smoke:2"
+    ]
+   }
+  }
+ }
+}

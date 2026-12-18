@@ -1,0 +1,627 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-gojoseon-hillfort-militia",
+ "name": "Hill fort militia (Gojoseon)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Gojoseon unique unit",
+ "text": "Gojoseon's hill fort militia: a padded coat, a straw hat with a band in the owner's colour, a spear and a wooden shield.",
+ "parts": {
+  "legs": "trousers",
+  "boots": "none",
+  "body": "body",
+  "head": "face",
+  "headgear": "hat",
+  "arms": "arms",
+  "weapon": "weapon",
+  "shield": "shield"
+ },
+ "ownParts": {
+  "legs": {
+   "trousers": {
+    "name": "Trousers and boots",
+    "text": "Trousers with a woven check, tucked into soft boots.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.5,
+         2.5,
+         13,
+         0.8,
+         4.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         13,
+         0.8,
+         -3.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.8,
+         4.9,
+         5,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.8,
+         -3.9,
+         5,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "none": {
+    "name": "No extra boots",
+    "text": "Boots are part of the trousers.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "at": [
+         0,
+         5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "at": [
+         0,
+         -5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "body": {
+    "name": "Padded coat",
+    "text": "A padded coat.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         10,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         11,
+         10,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "hat": {
+    "name": "Straw hat",
+    "text": "A straw hat with a band in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.6,
+         6.4,
+         6.2,
+         0.7
+        ],
+        "c": "h",
+        "clip": {
+         "z": [
+          39,
+          40
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         40.2,
+         4.4,
+         4.2,
+         2.6
+        ],
+        "c": "h",
+        "clip": {
+         "z": [
+          40,
+          44
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.6,
+         6.5,
+         6.3,
+         0.7
+        ],
+        "c": "g",
+        "clip": {
+         "z": [
+          39,
+          39
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "arms": {
+    "name": "Long sleeves",
+    "text": "Long sleeves to the wrist.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         4.6,
+         -8.5,
+         24.1
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         3.6,
+         8.1,
+         25.5
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "weapon": {
+    "name": "Spear",
+    "text": "A long ash spear with a leaf-shaped head, held under the arm.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -5,
+         -9,
+         20.5,
+         16,
+         -8,
+         30.2
+        ],
+        "r": 0.45,
+        "c": "c"
+       },
+       {
+        "rod": [
+         16,
+         -8,
+         30.2,
+         19.4,
+         -7.8,
+         31.8
+        ],
+        "r": 0.55,
+        "c": "^"
+       },
+       {
+        "at": [
+         16,
+         -9,
+         30
+        ],
+        "c": "="
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       19.4,
+       -7.8,
+       31.8
+      ]
+     }
+    }
+   }
+  },
+  "shield": {
+   "shield": {
+    "name": "Wooden shield",
+    "text": "A wooden shield.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "box": [
+         5,
+         5.5,
+         15,
+         6,
+         12.5,
+         31
+        ],
+        "c": "b"
+       },
+       {
+        "box": [
+         6,
+         6,
+         15.5,
+         6,
+         12,
+         30.5
+        ],
+        "c": "c"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#d8a878",
+  "clothA": "#cbb890",
+  "clothB": "#cbb890",
+  "metal": "#a87a3a",
+  "leather": "#5e4028",
+  "accent": "#3050a0",
+  "trim": "#8a8e94"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: draw back, thrust the spear, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       0,
+       -2.5,
+       0,
+       0.5
+      ],
+      "chest": [
+       0,
+       -4,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       4,
+       0,
+       4,
+       0,
+       -0.5
+      ],
+      "chest": [
+       0,
+       10,
+       8
+      ],
+      "thighL": [
+       0,
+       -10,
+       0
+      ],
+      "armL": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       2,
+       0,
+       2.5,
+       0,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

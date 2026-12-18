@@ -267,6 +267,16 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Atlas unit sprites: Warring States, the East Sea set and the last medieval sets (Dec 2026)
+
+What you can try (Warring States, or Han in a base game):
+- **All 30 Warring States uniques**: Qin's kneeling crossbowmen, long dagger-axe halberdiers and stirrupless cavalry; Zhao's nomad-dressed horse archers, ji halberdiers with back banners and the Yanmen garrison; Chu's lacquered chariot, rhino-hide infantry and Yangtze war boat; Qi's jiji, crossbowmen and fire oxen with burning tails; Wei's Wu Zu, armoured chariot and dyke engineers; Hann's crossbowmen, swordsmen and Shangdang scouts; Yan's border cavalry, Liaodong wall garrison and Yue Yi's assault troops with ladders; the Xiongnu horse archers, noble lancer and raider with a lasso; Gojoseon's bronze dagger warriors, Yemaek archers and hill fort militia; Wa's bronze spearmen, moat guards and sea canoe.
+- **The East Sea set** for Gojoseon and Wa: hemp tunics in your colour, tied hair, plank shields, bronze swords and broad spears. Their civilians share the Chinese ones.
+- **Medieval units for the Chinese, Steppe and East Sea looks**: pikemen, men-at-arms (brimmed helmets, fur hats, kabuto with gilded horns), knights and musketmen (straw hats, fur hats, jingasa).
+
+Look out for:
+- Every unit in the base game and all three theatres now has Sprite Forge art; a few stand-ins remain (East Asian and steppe ships use the Mediterranean galley, and the Medieval Europe civs' ancient units borrow the nearest ancient set).
+
 ## Atlas unit sprites: Medieval Europe, its four looks and all 33 uniques (Dec 2026)
 
 What you can try (Medieval Europe 1066, or a base game that reaches the medieval era):

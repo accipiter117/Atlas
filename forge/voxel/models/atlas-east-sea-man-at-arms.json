@@ -1,0 +1,660 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-east-sea-man-at-arms",
+ "name": "Man-at-arms (East Sea)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas East Sea culture look",
+ "text": "A heavily armoured soldier with a sabre and shield, in the owner's colour.",
+ "parts": {
+  "legs": "legs",
+  "boots": "none",
+  "body": "armour",
+  "head": "face-moustache",
+  "headgear": "helm",
+  "arms": "sleeves",
+  "weapon": "weapon",
+  "shield": "shield"
+ },
+ "ownParts": {
+  "legs": {
+   "legs": {
+    "name": "Trousers and boots",
+    "text": "Trousers with a woven check, tucked into soft boots.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "%"
+       },
+       {
+        "rod": [
+         0.5,
+         2.5,
+         13,
+         0.8,
+         4.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "$"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "%"
+       },
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         13,
+         0.8,
+         -3.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "$"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "%"
+       },
+       {
+        "rod": [
+         0.8,
+         4.9,
+         5,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "%"
+       },
+       {
+        "rod": [
+         0.8,
+         -3.9,
+         5,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "none": {
+    "name": "No extra boots",
+    "text": "Boots are part of the trousers.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "at": [
+         0,
+         5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "at": [
+         0,
+         -5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "armour": {
+    "name": "Hemp tunic",
+    "text": "A wrapped hemp tunic in the owner's colour, belted with cord.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         0.8
+        ],
+        "c": "$"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.0,
+         6.6,
+         6.4
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          19.5,
+          30.5
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "7",
+        "clip": {
+         "z": [
+          22,
+          22
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "7",
+        "clip": {
+         "z": [
+          25,
+          25
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "7",
+        "clip": {
+         "z": [
+          28,
+          28
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         12,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         13,
+         12,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "helm": {
+    "name": "Kabuto",
+    "text": "A riveted helmet with a flared neck guard and gilded crescent horns.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.8,
+         3.5,
+         3.4,
+         3.2
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          38.5,
+          46
+         ]
+        }
+       },
+       {
+        "frustum": [
+         -0.4,
+         0.5,
+         39,
+         35.5,
+         3.6,
+         4.0,
+         4.8,
+         5.4
+        ],
+        "c": "=",
+        "half": [
+         1.8,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "rod": [
+         3.6,
+         -2.2,
+         40.6,
+         3.0,
+         -3.8,
+         44.4
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         3.6,
+         3.2,
+         40.6,
+         3.0,
+         4.8,
+         44.4
+        ],
+        "r": 0.4,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "sleeves": {
+    "name": "Long sleeves",
+    "text": "Long sleeves to the wrist.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         4.6,
+         -8.5,
+         24.1
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         3.6,
+         8.1,
+         25.5
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "weapon": {
+    "name": "Dao",
+    "text": "A single-edged sabre.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         5.5,
+         -8.5,
+         22.4,
+         5.5,
+         -8.5,
+         25.2
+        ],
+        "r": 0.5,
+        "c": "b"
+       },
+       {
+        "box": [
+         5,
+         -9.5,
+         25.6,
+         6,
+         -7.5,
+         26
+        ],
+        "c": "?"
+       },
+       {
+        "rod": [
+         5.7,
+         -8.7,
+         26.6,
+         7.2,
+         -9.6,
+         33
+        ],
+        "r": 0.55,
+        "c": "^"
+       },
+       {
+        "rod": [
+         7.2,
+         -9.6,
+         33,
+         8.6,
+         -10.6,
+         36
+        ],
+        "r": 0.5,
+        "c": "^"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       8.6,
+       -10.6,
+       36
+      ]
+     }
+    }
+   }
+  },
+  "shield": {
+   "shield": {
+    "name": "Wooden shield",
+    "text": "A tall plank shield, painted in the owner's colour with a dark rim.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "box": [
+         5,
+         5.5,
+         15,
+         6,
+         12.5,
+         32
+        ],
+        "c": "b"
+       },
+       {
+        "box": [
+         6,
+         6,
+         15.5,
+         6,
+         12,
+         31.5
+        ],
+        "c": "7"
+       },
+       {
+        "box": [
+         6,
+         6,
+         20,
+         6,
+         12,
+         20
+        ],
+        "c": "6"
+       },
+       {
+        "box": [
+         6,
+         6,
+         27,
+         6,
+         12,
+         27
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#d8a878",
+  "clothA": "#3e5f98",
+  "clothB": "#cbb890",
+  "metal": "#a87a3a",
+  "leather": "#5e4028",
+  "accent": "#c8a040",
+  "trim": "#8a8e94"
+ },
+ "team": "clothA",
+ "style": "rendered"
+}

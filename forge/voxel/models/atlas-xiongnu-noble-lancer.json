@@ -1,0 +1,829 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-xiongnu-noble-lancer",
+ "name": "Noble lancer (Xiongnu)",
+ "template": "cavalry",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Xiongnu unique unit",
+ "text": "A Xiongnu noble: bronze ornaments on scale armour, a long lance and a horse with a plume; the owner's colour is on the hat and plume.",
+ "parts": {
+  "legs": "trousers",
+  "boots": "none",
+  "body": "body",
+  "head": "face",
+  "headgear": "hat",
+  "arms": "arms",
+  "weapon": "weapon",
+  "horse-legs": "plain",
+  "horse-body": "plain",
+  "horse-head": "plume",
+  "horse-tail": "plain",
+  "tack": "saddle",
+  "kit": "kit"
+ },
+ "ownParts": {
+  "legs": {
+   "trousers": {
+    "name": "Trousers and boots",
+    "text": "Trousers with a woven check, tucked into soft boots.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         2.5,
+         31,
+         -1.2,
+         4.2,
+         23
+        ],
+        "r": 1.25,
+        "c": "%"
+       },
+       {
+        "rod": [
+         -1.5,
+         2.5,
+         27,
+         -1.2,
+         4.2,
+         27
+        ],
+        "r": 1.32,
+        "c": "r"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         -1.5,
+         31,
+         -1.2,
+         -3.2,
+         23
+        ],
+        "r": 1.25,
+        "c": "%"
+       },
+       {
+        "rod": [
+         -1.5,
+         -1.5,
+         27,
+         -1.2,
+         -3.2,
+         27
+        ],
+        "r": 1.32,
+        "c": "r"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         -1.2,
+         4.2,
+         23,
+         -1.2,
+         5.4,
+         15.5
+        ],
+        "r": 1.2,
+        "c": "%"
+       },
+       {
+        "rod": [
+         -1.2,
+         4.9,
+         19,
+         -1.2,
+         5.4,
+         15.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -3,
+         5,
+         14,
+         1,
+         6,
+         15
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         -1.2,
+         -3.2,
+         23,
+         -1.2,
+         -4.4,
+         15.5
+        ],
+        "r": 1.2,
+        "c": "%"
+       },
+       {
+        "rod": [
+         -1.2,
+         -3.9,
+         19,
+         -1.2,
+         -4.4,
+         15.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -3,
+         -5,
+         14,
+         1,
+         -4,
+         15
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "none": {
+    "name": "No extra boots",
+    "text": "Boots are part of the trousers.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "at": [
+         -2,
+         5,
+         14
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "at": [
+         -2,
+         -5,
+         14
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "body": {
+    "name": "Wrapped coat",
+    "text": "A wrapped riding coat in the owner's colour, belted, with a red trim.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         2.7,
+         -2,
+         45,
+         2.9000000000000004,
+         2.8,
+         33.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         33.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "rod": [
+         2.7,
+         -2,
+         45,
+         2.9000000000000004,
+         2.8,
+         33.5
+        ],
+        "r": 0.5,
+        "c": "r"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.6,
+         4.9,
+         6.5,
+         7.0
+        ],
+        "c": "@",
+        "clip": {
+         "z": [
+          31.5,
+          45
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.6,
+         5.0,
+         6.6,
+         7.0
+        ],
+        "c": "^",
+        "clip": {
+         "z": [
+          33,
+          33
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.6,
+         5.0,
+         6.6,
+         7.0
+        ],
+        "c": "^",
+        "clip": {
+         "z": [
+          36,
+          36
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.6,
+         5.0,
+         6.6,
+         7.0
+        ],
+        "c": "^",
+        "clip": {
+         "z": [
+          39,
+          39
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.6,
+         5.0,
+         6.6,
+         7.0
+        ],
+        "c": "^",
+        "clip": {
+         "z": [
+          42,
+          42
+         ]
+        }
+       },
+       {
+        "ell": [
+         -1.4,
+         0.5,
+         45.8,
+         2.8,
+         3.4,
+         0.6
+        ],
+        "c": "r"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         -2,
+         0.5,
+         32,
+         26,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         -2,
+         0.5,
+         27,
+         26,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "hat": {
+    "name": "Fur hat",
+    "text": "A fur hat in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         -1.6,
+         0.5,
+         53.2,
+         3.9,
+         3.8,
+         1.8
+        ],
+        "c": "c",
+        "clip": {
+         "z": [
+          52,
+          55
+         ]
+        }
+       },
+       {
+        "ell": [
+         -1.6,
+         0.5,
+         55.4,
+         2.8,
+         2.7,
+         2.6
+        ],
+        "c": "g",
+        "clip": {
+         "z": [
+          54.5,
+          58.5
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "arms": {
+    "name": "Long sleeves",
+    "text": "Long sleeves to the wrist.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -2,
+         -5,
+         44,
+         -0.5,
+         -8.5,
+         39
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -0.5,
+         -8.5,
+         39,
+         2.5999999999999996,
+         -8.5,
+         38.1
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         3.5,
+         -8.5,
+         38,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         -2,
+         6,
+         44,
+         -1,
+         8.5,
+         39.5
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -1,
+         8.5,
+         39.5,
+         1.6,
+         8.1,
+         39.5
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         2.5,
+         8,
+         39.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "weapon": {
+    "name": "Lance",
+    "text": "A long lance with a broad blade.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -9,
+         -8.8,
+         36,
+         15.5,
+         -8.2,
+         42
+        ],
+        "r": 0.42,
+        "c": "c"
+       },
+       {
+        "rod": [
+         15.5,
+         -8.2,
+         42,
+         18.4,
+         -8.1,
+         42.8
+        ],
+        "r": 0.65,
+        "c": "?"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       18.4,
+       -8.1,
+       42.8
+      ]
+     }
+    }
+   }
+  },
+  "kit": {
+   "kit": {
+    "name": "Gorytos",
+    "text": "A combined bow case and quiver at the left hip, with gold fittings.",
+    "pieces": [
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "rbox": [
+         -5.6,
+         6.4,
+         25,
+         -0.19999999999999996,
+         7.4,
+         34
+        ],
+        "r": 0.6,
+        "c": "b"
+       },
+       {
+        "box": [
+         -4,
+         7,
+         27,
+         -1.5,
+         7.6,
+         30
+        ],
+        "c": "g"
+       },
+       {
+        "rod": [
+         -5,
+         7,
+         34,
+         -5.6,
+         7,
+         37
+        ],
+        "r": 0.5,
+        "c": "c"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "horse-head": {
+   "plume": {
+    "name": "Plumed head",
+    "text": "A horse's head with a plume in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "hNeck",
+      "shapes": [
+       {
+        "rod": [
+         9,
+         0,
+         24.75,
+         15,
+         0,
+         34.5
+        ],
+        "r": 3.9,
+        "c": "l"
+       },
+       {
+        "rod": [
+         7.5,
+         0,
+         30,
+         13.5,
+         0,
+         38.25
+        ],
+        "r": 1.5,
+        "c": "a"
+       },
+       {
+        "rod": [
+         6.9,
+         0,
+         27.75,
+         9,
+         0,
+         31.5
+        ],
+        "r": 1.35,
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "hHead",
+      "shapes": [
+       {
+        "ell": [
+         16.5,
+         0,
+         36,
+         4.2,
+         3.3,
+         3.6
+        ],
+        "c": "l"
+       },
+       {
+        "rod": [
+         17.25,
+         0,
+         35.25,
+         23.25,
+         0,
+         31.8
+        ],
+        "r": 2.4,
+        "c": "l"
+       },
+       {
+        "ell": [
+         23.1,
+         0,
+         31.5,
+         1.8,
+         2.1,
+         1.5
+        ],
+        "c": "m"
+       },
+       {
+        "c": "K",
+        "ell": [
+         20.25,
+         2.25,
+         36.75,
+         0.8,
+         0.8,
+         0.8
+        ]
+       },
+       {
+        "c": "K",
+        "ell": [
+         20.25,
+         -2.25,
+         36.75,
+         0.8,
+         0.8,
+         0.8
+        ]
+       },
+       {
+        "rod": [
+         15,
+         2.1,
+         39,
+         14.25,
+         2.7,
+         42
+        ],
+        "r": 0.75,
+        "c": "l"
+       },
+       {
+        "rod": [
+         15,
+         -2.1,
+         39,
+         14.25,
+         -2.7,
+         42
+        ],
+        "r": 0.75,
+        "c": "l"
+       },
+       {
+        "rod": [
+         14.7,
+         0,
+         39,
+         17.25,
+         0,
+         39.9
+        ],
+        "r": 0.9,
+        "c": "a"
+       },
+       {
+        "rod": [
+         18,
+         2.55,
+         36.75,
+         22.5,
+         2.25,
+         32.7
+        ],
+        "r": 0.45,
+        "c": "b"
+       },
+       {
+        "rod": [
+         18,
+         -2.55,
+         36.75,
+         22.5,
+         -2.25,
+         32.7
+        ],
+        "r": 0.45,
+        "c": "b"
+       },
+       {
+        "rod": [
+         18.9,
+         -2.7,
+         37.5,
+         18.9,
+         2.7,
+         37.5
+        ],
+        "r": 0.45,
+        "c": "b"
+       },
+       {
+        "rod": [
+         16,
+         0,
+         40,
+         15,
+         0,
+         45
+        ],
+        "r": 0.8,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#c89060",
+  "clothA": "#6a4a2e",
+  "clothB": "#d8c8a0",
+  "metal": "#b88a3a",
+  "leather": "#5e4028",
+  "accent": "#c03028",
+  "trim": "#a83a2a",
+  "coat": "#5a4a3a"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

@@ -394,8 +394,64 @@
       "directions": 8
     },
     {
+      "id": "atlas-chinese-knight",
+      "name": "Knight (Chinese)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-man-at-arms",
+      "name": "Man-at-arms (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-chinese-missionary",
       "name": "Missionary (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-musketman",
+      "name": "Musketman (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-pikeman",
+      "name": "Pikeman (Chinese)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [
@@ -508,6 +564,202 @@
     {
       "id": "atlas-chinese-warrior",
       "name": "Warrior (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chu-chu-armoured-infantry",
+      "name": "Chu armoured infantry (Chu)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chu-chu-chariot",
+      "name": "Chu war chariot (Chu)",
+      "template": "beast4",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chu-yangtze-warboat",
+      "name": "Yangtze war boat (Chu)",
+      "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-east-sea-archer",
+      "name": "Archer (East Sea)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-east-sea-horseman",
+      "name": "Horseman (East Sea)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-east-sea-knight",
+      "name": "Knight (East Sea)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-east-sea-man-at-arms",
+      "name": "Man-at-arms (East Sea)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-east-sea-musketman",
+      "name": "Musketman (East Sea)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-east-sea-pikeman",
+      "name": "Pikeman (East Sea)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-east-sea-scout",
+      "name": "Scout (East Sea)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-east-sea-slinger",
+      "name": "Slinger (East Sea)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-east-sea-spearman",
+      "name": "Spearman (East Sea)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-east-sea-swordsman",
+      "name": "Swordsman (East Sea)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-east-sea-warrior",
+      "name": "Warrior (East Sea)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [
@@ -703,6 +955,48 @@
       "directions": 8
     },
     {
+      "id": "atlas-gojoseon-bronze-dagger-warrior",
+      "name": "Bronze dagger warrior (Gojoseon)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-gojoseon-hillfort-militia",
+      "name": "Hill fort militia (Gojoseon)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-gojoseon-yemaek-archer",
+      "name": "Yemaek archer (Gojoseon)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-greece-athenian-trireme",
       "name": "Athenian trireme (Greece)",
       "template": "boat",
@@ -747,6 +1041,48 @@
     {
       "id": "atlas-han-crossbowman",
       "name": "Han crossbowman (Han)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-hann-hann-crossbowman",
+      "name": "Hann crossbowman (Hann)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-hann-hann-swordsman",
+      "name": "Hann swordsman (Hann)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-hann-shangdang-scout",
+      "name": "Shangdang scout (Hann)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [
@@ -1588,6 +1924,90 @@
       "directions": 8
     },
     {
+      "id": "atlas-qi-fire-ox",
+      "name": "Fire oxen (Qi)",
+      "template": "beast4",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-qi-jiji",
+      "name": "Jiji (Qi)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-qi-qi-crossbowman",
+      "name": "Qi crossbowman (Qi)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-qin-qin-cavalry",
+      "name": "Qin cavalry (Qin)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-qin-qin-crossbowman",
+      "name": "Qin crossbowman (Qin)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-qin-qin-halberdier",
+      "name": "Qin halberdier (Qin)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-rome-legionary",
       "name": "Legionary (Rome)",
       "template": "man-at-arms",
@@ -1826,8 +2246,64 @@
       "directions": 8
     },
     {
+      "id": "atlas-steppe-knight",
+      "name": "Knight (Steppe)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-man-at-arms",
+      "name": "Man-at-arms (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-steppe-missionary",
       "name": "Missionary (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-musketman",
+      "name": "Musketman (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-pikeman",
+      "name": "Pikeman (Steppe)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [
@@ -1941,6 +2417,216 @@
       "id": "atlas-steppe-warrior",
       "name": "Warrior (Steppe)",
       "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-wa-bronze-spearman",
+      "name": "Bronze spearman (Wa)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-wa-moat-guard",
+      "name": "Moated village guard (Wa)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-wa-sea-canoe",
+      "name": "Sea canoe (Wa)",
+      "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-wei-dyke-engineer",
+      "name": "Dyke engineers (Wei)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-wei-wei-chariot",
+      "name": "Wei chariot (Wei)",
+      "template": "beast4",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-wei-wu-zu",
+      "name": "Wu Zu (Wei)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-xiongnu-noble-lancer",
+      "name": "Noble lancer (Xiongnu)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-xiongnu-steppe-horse-archer",
+      "name": "Steppe horse archer (Xiongnu)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-xiongnu-steppe-raider",
+      "name": "Steppe raider (Xiongnu)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-yan-wall-garrison",
+      "name": "Liaodong wall garrison (Yan)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-yan-yan-border-cavalry",
+      "name": "Yan border cavalry (Yan)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-yan-yue-yi-assault",
+      "name": "Yue Yi's assault troops (Yan)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-zhao-yanmen-garrison",
+      "name": "Yanmen garrison (Zhao)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-zhao-zhao-halberdier",
+      "name": "Zhao halberdier (Zhao)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-zhao-zhao-horse-archer",
+      "name": "Zhao horse archer (Zhao)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",

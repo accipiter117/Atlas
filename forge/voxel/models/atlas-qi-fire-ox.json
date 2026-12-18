@@ -1,0 +1,1147 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-qi-fire-ox",
+ "name": "Fire oxen (Qi)",
+ "template": "beast4",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Qi unique unit",
+ "text": "Qi's fire oxen, from Tian Dan's stratagem: oxen painted in stripes with blades bound to their horns and burning reeds tied to their tails; the owner's colour is on their cloths.",
+ "parts": {
+  "legs": "ox",
+  "body": "ox",
+  "head": "ox",
+  "tail": "ox"
+ },
+ "ownParts": {
+  "legs": {
+   "ox": {
+    "name": "Ox legs",
+    "text": "Thick legs with cloven hooves.",
+    "pieces": [
+     {
+      "bone": "legFL",
+      "shapes": [
+       {
+        "rod": [
+         5,
+         2.6,
+         13,
+         5,
+         2.6,
+         6.5
+        ],
+        "r": 1.4,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "legFL2",
+      "shapes": [
+       {
+        "rod": [
+         5,
+         2.6,
+         6.5,
+         5,
+         2.6,
+         1
+        ],
+        "r": 1.1,
+        "c": "2"
+       },
+       {
+        "box": [
+         4,
+         1.6,
+         0,
+         6,
+         3.6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "legFR",
+      "shapes": [
+       {
+        "rod": [
+         5,
+         -2.6,
+         13,
+         5,
+         -2.6,
+         6.5
+        ],
+        "r": 1.4,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "legFR2",
+      "shapes": [
+       {
+        "rod": [
+         5,
+         -2.6,
+         6.5,
+         5,
+         -2.6,
+         1
+        ],
+        "r": 1.1,
+        "c": "2"
+       },
+       {
+        "box": [
+         4,
+         -3.6,
+         0,
+         6,
+         -1.6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "legBL",
+      "shapes": [
+       {
+        "rod": [
+         -8,
+         2.6,
+         13,
+         -8,
+         2.6,
+         6.5
+        ],
+        "r": 1.4,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "legBL2",
+      "shapes": [
+       {
+        "rod": [
+         -8,
+         2.6,
+         6.5,
+         -8,
+         2.6,
+         1
+        ],
+        "r": 1.1,
+        "c": "2"
+       },
+       {
+        "box": [
+         -9,
+         1.6,
+         0,
+         -7,
+         3.6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "legBR",
+      "shapes": [
+       {
+        "rod": [
+         -8,
+         -2.6,
+         13,
+         -8,
+         -2.6,
+         6.5
+        ],
+        "r": 1.4,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "legBR2",
+      "shapes": [
+       {
+        "rod": [
+         -8,
+         -2.6,
+         6.5,
+         -8,
+         -2.6,
+         1
+        ],
+        "r": 1.1,
+        "c": "2"
+       },
+       {
+        "box": [
+         -9,
+         -3.6,
+         0,
+         -7,
+         -1.6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "ox": {
+    "name": "Ox body",
+    "text": "A heavy body with a hump, painted in red and dark stripes, a cloth in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "hips",
+      "shapes": [
+       {
+        "ell": [
+         -6,
+         0,
+         14.5,
+         6.6,
+         4.4,
+         4.8
+        ],
+        "c": "2"
+       },
+       {
+        "ell": [
+         -6,
+         0,
+         14.5,
+         6.7,
+         4.5,
+         4.9
+        ],
+        "c": "r",
+        "clip": {
+         "x": [
+          -9,
+          -9
+         ]
+        }
+       },
+       {
+        "ell": [
+         -6,
+         0,
+         14.5,
+         6.7,
+         4.5,
+         4.9
+        ],
+        "c": "r",
+        "clip": {
+         "x": [
+          -5,
+          -5
+         ]
+        }
+       },
+       {
+        "ell": [
+         -6,
+         0,
+         14.5,
+         6.7,
+         4.5,
+         4.9
+        ],
+        "c": "r",
+        "clip": {
+         "x": [
+          -1,
+          -1
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         2,
+         0,
+         15,
+         6.4,
+         4.8,
+         5.6
+        ],
+        "c": "2"
+       },
+       {
+        "ell": [
+         1,
+         0,
+         19.4,
+         3.6,
+         3,
+         2
+        ],
+        "c": "2"
+       },
+       {
+        "ell": [
+         0,
+         0,
+         18.6,
+         4,
+         4.9,
+         2.4
+        ],
+        "c": "g",
+        "clip": {
+         "z": [
+          17.5,
+          21
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "head": {
+   "ox": {
+    "name": "Ox head",
+    "text": "A broad head with horns bound with blades.",
+    "pieces": [
+     {
+      "bone": "neck",
+      "shapes": [
+       {
+        "ell": [
+         7,
+         0,
+         16,
+         3,
+         3.2,
+         3.4
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         10.6,
+         0,
+         16.6,
+         2.8,
+         2.6,
+         2.8
+        ],
+        "c": "2"
+       },
+       {
+        "ell": [
+         12.4,
+         0,
+         15.4,
+         1.4,
+         1.8,
+         1.4
+        ],
+        "c": "3"
+       },
+       {
+        "rod": [
+         10,
+         -2,
+         18.6,
+         10.6,
+         -5.6,
+         20.4
+        ],
+        "r": 0.5,
+        "c": "%"
+       },
+       {
+        "rod": [
+         10,
+         2,
+         18.6,
+         10.6,
+         5.6,
+         20.4
+        ],
+        "r": 0.5,
+        "c": "%"
+       },
+       {
+        "rod": [
+         10.6,
+         -5.6,
+         20.4,
+         13.6,
+         -6,
+         20.8
+        ],
+        "r": 0.35,
+        "c": "^"
+       },
+       {
+        "rod": [
+         10.6,
+         5.6,
+         20.4,
+         13.6,
+         6,
+         20.8
+        ],
+        "r": 0.35,
+        "c": "^"
+       },
+       {
+        "at": [
+         11,
+         -2,
+         17
+        ],
+        "c": "X"
+       },
+       {
+        "at": [
+         11,
+         1,
+         17
+        ],
+        "c": "X"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "tail": {
+   "ox": {
+    "name": "Burning tail",
+    "text": "A tail tied with oil-soaked reeds, alight.",
+    "pieces": [
+     {
+      "bone": "tail",
+      "shapes": [
+       {
+        "rod": [
+         -12.4,
+         0,
+         16,
+         -14,
+         0,
+         11
+        ],
+        "r": 0.4,
+        "c": "2"
+       },
+       {
+        "ell": [
+         -14.4,
+         0,
+         10,
+         1.4,
+         1.4,
+         1.8
+        ],
+        "c": "d"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "anchors": {
+  "flame": {
+   "bone": "tail",
+   "at": [
+    -14.4,
+    0,
+    11
+   ]
+  }
+ },
+ "timelines": {
+  "death": {
+   "name": "Death: the ox stumbles and goes down on its knees",
+   "frames": 10,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    5,
+    9
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "neck": [
+       0,
+       -20,
+       6
+      ],
+      "legFL": [
+       0,
+       -20,
+       0
+      ],
+      "legFR": [
+       0,
+       -10,
+       0
+      ]
+     },
+     "root": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "legFL": [
+       0.0,
+       -42.0,
+       0.0
+      ],
+      "legFR": [
+       0.0,
+       -42.0,
+       0.0
+      ],
+      "legFL2": [
+       0.0,
+       72.0,
+       0.0
+      ],
+      "legFR2": [
+       0.0,
+       72.0,
+       0.0
+      ],
+      "legBL": [
+       0.0,
+       36.0,
+       0.0
+      ],
+      "legBR": [
+       0.0,
+       36.0,
+       0.0
+      ],
+      "legBL2": [
+       0.0,
+       -60.0,
+       0.0
+      ],
+      "legBR2": [
+       0.0,
+       -60.0,
+       0.0
+      ],
+      "neck": [
+       0,
+       20,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      -4
+     ]
+    },
+    {
+     "bones": {
+      "legFL": [
+       0,
+       -70,
+       0
+      ],
+      "legFR": [
+       0,
+       -70,
+       0
+      ],
+      "legFL2": [
+       0,
+       120,
+       0
+      ],
+      "legFR2": [
+       0,
+       120,
+       0
+      ],
+      "legBL": [
+       0,
+       60,
+       0
+      ],
+      "legBR": [
+       0,
+       60,
+       0
+      ],
+      "legBL2": [
+       0,
+       -100,
+       0
+      ],
+      "legBR2": [
+       0,
+       -100,
+       0
+      ],
+      "neck": [
+       0,
+       40,
+       0
+      ],
+      "head": [
+       0,
+       20,
+       0
+      ],
+      "tail": [
+       0,
+       10,
+       20
+      ]
+     },
+     "root": [
+      0,
+      0,
+      -8
+     ]
+    }
+   ],
+   "fx": {
+    "0": [
+     "hit"
+    ],
+    "7": [
+     "dust:0"
+    ],
+    "8": [
+     "dust:1"
+    ]
+   }
+  },
+  "walk": {
+   "name": "Walk: a trot, diagonal legs together, the head nodding",
+   "frames": 8,
+   "eased": false,
+   "keys": [
+    {
+     "bones": {
+      "legFL": [
+       0,
+       -30,
+       0
+      ],
+      "legFL2": [
+       0,
+       10,
+       0
+      ],
+      "legBR": [
+       0,
+       -26,
+       0
+      ],
+      "legBR2": [
+       0,
+       4,
+       0
+      ],
+      "legFR": [
+       0,
+       24,
+       0
+      ],
+      "legFR2": [
+       0,
+       40,
+       0
+      ],
+      "legBL": [
+       0,
+       22,
+       0
+      ],
+      "legBL2": [
+       0,
+       -30,
+       0
+      ],
+      "neck": [
+       0,
+       4,
+       0
+      ],
+      "tail": [
+       0,
+       -10,
+       6
+      ],
+      "riderArm": [
+       0,
+       -6,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.6
+     ]
+    },
+    {
+     "bones": {
+      "legFL": [
+       0,
+       0,
+       0
+      ],
+      "legBR": [
+       0,
+       0,
+       0
+      ],
+      "legFR": [
+       0,
+       -8,
+       0
+      ],
+      "legFR2": [
+       0,
+       60,
+       0
+      ],
+      "legBL": [
+       0,
+       -6,
+       0
+      ],
+      "legBL2": [
+       0,
+       -50,
+       0
+      ],
+      "neck": [
+       0,
+       -2,
+       0
+      ],
+      "tail": [
+       0,
+       -4,
+       0
+      ],
+      "riderArm": [
+       0,
+       0,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      -0.4
+     ]
+    },
+    {
+     "bones": {
+      "legFR": [
+       0,
+       -30,
+       0
+      ],
+      "legFR2": [
+       0,
+       10,
+       0
+      ],
+      "legBL": [
+       0,
+       -26,
+       0
+      ],
+      "legBL2": [
+       0,
+       4,
+       0
+      ],
+      "legFL": [
+       0,
+       24,
+       0
+      ],
+      "legFL2": [
+       0,
+       40,
+       0
+      ],
+      "legBR": [
+       0,
+       22,
+       0
+      ],
+      "legBR2": [
+       0,
+       -30,
+       0
+      ],
+      "neck": [
+       0,
+       4,
+       0
+      ],
+      "tail": [
+       0,
+       -10,
+       -6
+      ],
+      "riderArm": [
+       0,
+       -6,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.6
+     ]
+    },
+    {
+     "bones": {
+      "legFR": [
+       0,
+       0,
+       0
+      ],
+      "legBL": [
+       0,
+       0,
+       0
+      ],
+      "legFL": [
+       0,
+       -8,
+       0
+      ],
+      "legFL2": [
+       0,
+       60,
+       0
+      ],
+      "legBR": [
+       0,
+       -6,
+       0
+      ],
+      "legBR2": [
+       0,
+       -50,
+       0
+      ],
+      "neck": [
+       0,
+       -2,
+       0
+      ],
+      "tail": [
+       0,
+       -4,
+       0
+      ],
+      "riderArm": [
+       0,
+       0,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      -0.4
+     ]
+    }
+   ],
+   "fx": {
+    "0": [
+     "fire"
+    ],
+    "2": [
+     "fire"
+    ],
+    "4": [
+     "fire"
+    ],
+    "6": [
+     "fire"
+    ]
+   }
+  },
+  "attack": {
+   "name": "Attack: gather back on the haunches, then lunge forward, head and forelegs striking",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "hips": [
+       0,
+       -14,
+       0
+      ],
+      "legBL": [
+       0,
+       -10,
+       0
+      ],
+      "legBR": [
+       0,
+       -10,
+       0
+      ],
+      "legBL2": [
+       0,
+       -20,
+       0
+      ],
+      "legBR2": [
+       0,
+       -20,
+       0
+      ],
+      "legFL": [
+       0,
+       -40,
+       0
+      ],
+      "legFL2": [
+       0,
+       60,
+       0
+      ],
+      "legFR": [
+       0,
+       -30,
+       0
+      ],
+      "legFR2": [
+       0,
+       50,
+       0
+      ],
+      "neck": [
+       0,
+       -20,
+       0
+      ],
+      "head": [
+       0,
+       10,
+       0
+      ],
+      "riderArm": [
+       0,
+       -120,
+       -10
+      ],
+      "tail": [
+       0,
+       -20,
+       0
+      ]
+     },
+     "root": [
+      -2,
+      0,
+      0
+     ]
+    },
+    {
+     "bones": {
+      "hips": [
+       0,
+       4,
+       0
+      ],
+      "legBL": [
+       0,
+       30,
+       0
+      ],
+      "legBR": [
+       0,
+       34,
+       0
+      ],
+      "legFL": [
+       0,
+       -55,
+       0
+      ],
+      "legFL2": [
+       0,
+       10,
+       0
+      ],
+      "legFR": [
+       0,
+       -50,
+       0
+      ],
+      "legFR2": [
+       0,
+       20,
+       0
+      ],
+      "neck": [
+       0,
+       22,
+       0
+      ],
+      "head": [
+       0,
+       10,
+       0
+      ],
+      "riderArm": [
+       0,
+       45,
+       -10
+      ],
+      "tail": [
+       0,
+       10,
+       0
+      ]
+     },
+     "root": [
+      5,
+      0,
+      1
+     ]
+    },
+    {
+     "bones": {
+      "hips": [
+       0,
+       2,
+       0
+      ],
+      "legFL": [
+       0,
+       -20,
+       0
+      ],
+      "legFR": [
+       0,
+       -10,
+       0
+      ],
+      "neck": [
+       0,
+       16,
+       0
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "riderArm": [
+       0,
+       35,
+       0
+      ]
+     },
+     "root": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    {}
+   ],
+   "fx": {
+    "0": [
+     "fire"
+    ],
+    "1": [
+     "fire"
+    ],
+    "2": [
+     "fire"
+    ],
+    "3": [
+     "fire"
+    ],
+    "4": [
+     "fire"
+    ],
+    "5": [
+     "fire"
+    ],
+    "6": [
+     "fire"
+    ],
+    "7": [
+     "fire"
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#8a5a3a",
+  "clothA": "#2a6a4a",
+  "clothB": "#e8e0cc",
+  "metal": "#8a8e94",
+  "leather": "#4e3422",
+  "accent": "#d0a020",
+  "trim": "#a02a22"
+ },
+ "team": "accent",
+ "stretch": [
+  1.3,
+  1.3,
+  1.3
+ ],
+ "style": "rendered"
+}

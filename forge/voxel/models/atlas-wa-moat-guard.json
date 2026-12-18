@@ -1,0 +1,565 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-wa-moat-guard",
+ "name": "Moated village guard (Wa)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Wa unique unit",
+ "text": "Guards of the moated villages: wooden plank armour, a club, and hair tied with a band in the owner's colour.",
+ "parts": {
+  "legs": "trousers",
+  "boots": "none",
+  "body": "body",
+  "head": "face",
+  "headgear": "hat",
+  "arms": "arms",
+  "weapon": "weapon"
+ },
+ "ownParts": {
+  "legs": {
+   "trousers": {
+    "name": "Trousers and boots",
+    "text": "Trousers with a woven check, tucked into soft boots.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.5,
+         2.5,
+         13,
+         0.8,
+         4.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         13,
+         0.8,
+         -3.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.8,
+         4.9,
+         5,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.8,
+         -3.9,
+         5,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "none": {
+    "name": "No extra boots",
+    "text": "Boots are part of the trousers.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "at": [
+         0,
+         5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "at": [
+         0,
+         -5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "body": {
+    "name": "Hemp tunic",
+    "text": "A wrapped hemp tunic in the owner's colour, belted with cord.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         0.8
+        ],
+        "c": "$"
+       },
+       {
+        "box": [
+         4.4,
+         -3.6,
+         20,
+         5.2,
+         4.6,
+         30
+        ],
+        "c": "c"
+       },
+       {
+        "box": [
+         5.2,
+         -3.6,
+         22,
+         5.4,
+         4.6,
+         22
+        ],
+        "c": "b"
+       },
+       {
+        "box": [
+         5.2,
+         -3.6,
+         25,
+         5.4,
+         4.6,
+         25
+        ],
+        "c": "b"
+       },
+       {
+        "box": [
+         5.2,
+         -3.6,
+         28,
+         5.4,
+         4.6,
+         28
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         12,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         13,
+         12,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "hat": {
+    "name": "Tied hair",
+    "text": "Hair tied in loops at the ears and a band in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.2,
+         0.5,
+         38.8,
+         3.3,
+         3.2,
+         2.4
+        ],
+        "c": "a",
+        "clip": {
+         "z": [
+          38,
+          41.5
+         ]
+        },
+        "half": [
+         2.6,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "ell": [
+         0.4,
+         -2.9,
+         36,
+         0.9,
+         0.8,
+         1.6
+        ],
+        "c": "a"
+       },
+       {
+        "ell": [
+         0.4,
+         3.9,
+         36,
+         0.9,
+         0.8,
+         1.6
+        ],
+        "c": "a"
+       },
+       {
+        "ell": [
+         0.4,
+         0.5,
+         38.6,
+         3.4,
+         3.3,
+         0.5
+        ],
+        "c": "7",
+        "clip": {
+         "z": [
+          38,
+          38
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "arms": {
+    "name": "Long sleeves",
+    "text": "Long sleeves to the wrist.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         4.6,
+         -8.5,
+         24.1
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         3.6,
+         8.1,
+         25.5
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "weapon": {
+    "name": "Club",
+    "text": "A knotted wooden club, thick at the end.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         5.5,
+         -8.5,
+         22.4,
+         6.6,
+         -9.4,
+         30
+        ],
+        "r": 0.55,
+        "c": "b"
+       },
+       {
+        "rod": [
+         6.6,
+         -9.4,
+         30,
+         7.6,
+         -10.1,
+         35
+        ],
+        "r": 1.05,
+        "c": "c"
+       },
+       {
+        "at": [
+         7,
+         -10,
+         33
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       7.6,
+       -10.1,
+       35.5
+      ]
+     }
+    }
+   }
+  }
+ },
+ "colours": {
+  "skin": "#d8a878",
+  "clothA": "#cbb890",
+  "clothB": "#cbb890",
+  "metal": "#a87a3a",
+  "leather": "#5e4028",
+  "accent": "#a02a22",
+  "trim": "#8a8e94"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

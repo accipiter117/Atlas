@@ -14,6 +14,84 @@
       "body": "Inter"
     },
     "art": {
+      "unit.trireme.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+      },
+      "unit.chariot.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-chariot.json"
+      },
+      "unit.spy.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-spy.json"
+      },
+      "unit.missionary.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-missionary.json"
+      },
+      "unit.trader.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-trader.json"
+      },
+      "unit.builder.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-builder.json"
+      },
+      "unit.settler.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-settler.json"
+      },
+      "unit.horseman.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-east-sea-horseman.json"
+      },
+      "unit.swordsman.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-east-sea-swordsman.json"
+      },
+      "unit.spearman.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-east-sea-spearman.json"
+      },
+      "unit.archer.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-east-sea-archer.json"
+      },
+      "unit.slinger.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-east-sea-slinger.json"
+      },
+      "unit.scout.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-east-sea-scout.json"
+      },
+      "unit.warrior.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-east-sea-warrior.json"
+      },
+      "unit.musketman.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-east-sea-musketman.json"
+      },
+      "unit.knight.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-east-sea-knight.json"
+      },
+      "unit.man_at_arms.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-east-sea-man-at-arms.json"
+      },
+      "unit.pikeman.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-east-sea-pikeman.json"
+      },
+      "unit.musketman.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-musketman.json"
+      },
+      "unit.knight.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-knight.json"
+      },
+      "unit.man_at_arms.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-man-at-arms.json"
+      },
+      "unit.pikeman.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-pikeman.json"
+      },
+      "unit.musketman.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-musketman.json"
+      },
+      "unit.knight.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-knight.json"
+      },
+      "unit.man_at_arms.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-man-at-arms.json"
+      },
+      "unit.pikeman.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-pikeman.json"
+      },
       "unit.caravel.islamic": {
         "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
       },
