@@ -5,7 +5,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient
 
-199 art ids: 143 with art, 56 on placeholders.
+204 art ids: 148 with art, 56 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -87,6 +87,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `religion.starward_faith` | placeholder |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
+| `unit.ballista` | real art |
 | `unit.black_army` | real art |
 | `unit.black_hoods` | real art |
 | `unit.bombard` | real art |
@@ -107,6 +108,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.dromon` | real art |
 | `unit.druzhina` | real art |
 | `unit.dyke_engineer` | real art |
+| `unit.essedarius` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
 | `unit.gallic_horseman` | real art |
@@ -115,7 +117,9 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
 | `unit.hanseatic_cog` | real art |
+| `unit.heavenly_horse` | real art |
 | `unit.hillfort_militia` | real art |
+| `unit.hillfort_slinger` | real art |
 | `unit.hirdman` | real art |
 | `unit.hobelar` | real art |
 | `unit.hoplite` | real art |
@@ -136,6 +140,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.lithuanian_horse` | real art |
 | `unit.longbowman` | real art |
 | `unit.longship` | real art |
+| `unit.louchuan` | real art |
 | `unit.machimoi` | real art |
 | `unit.magyar_horse_archer` | real art |
 | `unit.man_at_arms` | real art |
@@ -215,7 +220,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| britons | celtic, then latin | 22 | 1 | 16 | 5 | 0 | 0 |
+| britons | celtic, then latin | 22 | 3 | 14 | 5 | 0 | 0 |
 | byzantium | orthodox | 22 | 3 | 9 | 10 | 0 | 0 |
 | carthage | mediterranean, then islamic | 22 | 4 | 15 | 3 | 0 | 0 |
 | castile | latin | 22 | 3 | 8 | 11 | 0 | 0 |
@@ -226,7 +231,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | gaul | celtic, then latin | 22 | 3 | 14 | 5 | 0 | 0 |
 | gojoseon | east_sea | 22 | 3 | 8 | 11 | 0 | 0 |
 | greece | mediterranean, then orthodox | 22 | 3 | 16 | 3 | 0 | 0 |
-| han | chinese | 22 | 1 | 16 | 5 | 0 | 0 |
+| han | chinese | 22 | 3 | 15 | 4 | 0 | 0 |
 | hann | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
 | hre | latin | 22 | 3 | 9 | 10 | 0 | 0 |
 | hungary | latin | 22 | 3 | 8 | 11 | 0 | 0 |
@@ -236,7 +241,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | poland | latin | 22 | 3 | 8 | 11 | 0 | 0 |
 | qi | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
 | qin | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
-| rome | mediterranean, then orthodox | 22 | 2 | 17 | 3 | 0 | 0 |
+| rome | mediterranean, then orthodox | 22 | 3 | 16 | 3 | 0 | 0 |
 | rus | orthodox | 22 | 3 | 9 | 10 | 0 | 0 |
 | scotland | latin | 22 | 3 | 8 | 11 | 0 | 0 |
 | scythia | steppe | 22 | 3 | 13 | 6 | 0 | 0 |
@@ -425,7 +430,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + test-theatre-tsl
 
-157 art ids: 112 with art, 45 on placeholders.
+162 art ids: 117 with art, 45 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -499,6 +504,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `religion.starward_faith` | placeholder |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
+| `unit.ballista` | real art |
 | `unit.black_hoods` | real art |
 | `unit.bronze_dagger_warrior` | real art |
 | `unit.bronze_spearman` | real art |
@@ -512,12 +518,15 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.crossbowman` | real art |
 | `unit.dromon` | real art |
 | `unit.dyke_engineer` | real art |
+| `unit.essedarius` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
 | `unit.gallic_horseman` | real art |
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
+| `unit.heavenly_horse` | real art |
 | `unit.hillfort_militia` | real art |
+| `unit.hillfort_slinger` | real art |
 | `unit.hirdman` | real art |
 | `unit.hoplite` | real art |
 | `unit.horse_archer` | real art |
@@ -529,6 +538,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.legionary` | real art |
 | `unit.leidang` | real art |
 | `unit.longship` | real art |
+| `unit.louchuan` | real art |
 | `unit.machimoi` | real art |
 | `unit.magyar_horse_archer` | real art |
 | `unit.maryannu` | real art |
@@ -593,7 +603,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| britons | celtic, then latin | 15 | 1 | 12 | 2 | 0 | 0 |
+| britons | celtic, then latin | 15 | 3 | 10 | 2 | 0 | 0 |
 | byzantium | orthodox | 15 | 1 | 7 | 7 | 0 | 0 |
 | carthage | mediterranean, then islamic | 15 | 4 | 11 | 0 | 0 | 0 |
 | castile | latin | 15 | 1 | 6 | 8 | 0 | 0 |
@@ -604,7 +614,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | gaul | celtic, then latin | 15 | 3 | 10 | 2 | 0 | 0 |
 | gojoseon | east_sea | 15 | 3 | 4 | 8 | 0 | 0 |
 | greece | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
-| han | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| han | chinese | 15 | 3 | 11 | 1 | 0 | 0 |
 | hann | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
 | hre | latin | 15 | 0 | 7 | 8 | 0 | 0 |
 | hungary | latin | 15 | 1 | 6 | 8 | 0 | 0 |
@@ -614,7 +624,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | poland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
 | qi | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
 | qin | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| rome | mediterranean, then orthodox | 15 | 2 | 13 | 0 | 0 | 0 |
+| rome | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
 | rus | orthodox | 15 | 2 | 6 | 7 | 0 | 0 |
 | scotland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
 | scythia | steppe | 15 | 3 | 9 | 3 | 0 | 0 |
@@ -627,7 +637,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + test-theatre-218bc
 
-157 art ids: 112 with art, 45 on placeholders.
+162 art ids: 117 with art, 45 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -701,6 +711,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `religion.starward_faith` | placeholder |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
+| `unit.ballista` | real art |
 | `unit.black_hoods` | real art |
 | `unit.bronze_dagger_warrior` | real art |
 | `unit.bronze_spearman` | real art |
@@ -714,12 +725,15 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.crossbowman` | real art |
 | `unit.dromon` | real art |
 | `unit.dyke_engineer` | real art |
+| `unit.essedarius` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
 | `unit.gallic_horseman` | real art |
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
+| `unit.heavenly_horse` | real art |
 | `unit.hillfort_militia` | real art |
+| `unit.hillfort_slinger` | real art |
 | `unit.hirdman` | real art |
 | `unit.hoplite` | real art |
 | `unit.horse_archer` | real art |
@@ -731,6 +745,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.legionary` | real art |
 | `unit.leidang` | real art |
 | `unit.longship` | real art |
+| `unit.louchuan` | real art |
 | `unit.machimoi` | real art |
 | `unit.magyar_horse_archer` | real art |
 | `unit.maryannu` | real art |
@@ -795,7 +810,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| britons | celtic, then latin | 15 | 1 | 12 | 2 | 0 | 0 |
+| britons | celtic, then latin | 15 | 3 | 10 | 2 | 0 | 0 |
 | byzantium | orthodox | 15 | 1 | 7 | 7 | 0 | 0 |
 | carthage | mediterranean, then islamic | 15 | 4 | 11 | 0 | 0 | 0 |
 | castile | latin | 15 | 1 | 6 | 8 | 0 | 0 |
@@ -806,7 +821,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | gaul | celtic, then latin | 15 | 3 | 10 | 2 | 0 | 0 |
 | gojoseon | east_sea | 15 | 3 | 4 | 8 | 0 | 0 |
 | greece | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
-| han | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| han | chinese | 15 | 3 | 11 | 1 | 0 | 0 |
 | hann | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
 | hre | latin | 15 | 0 | 7 | 8 | 0 | 0 |
 | hungary | latin | 15 | 1 | 6 | 8 | 0 | 0 |
@@ -816,7 +831,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | poland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
 | qi | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
 | qin | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| rome | mediterranean, then orthodox | 15 | 2 | 13 | 0 | 0 | 0 |
+| rome | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
 | rus | orthodox | 15 | 2 | 6 | 7 | 0 | 0 |
 | scotland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
 | scythia | steppe | 15 | 3 | 9 | 3 | 0 | 0 |
@@ -829,7 +844,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + theatre-ancient-med
 
-164 art ids: 116 with art, 48 on placeholders.
+169 art ids: 121 with art, 48 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -907,6 +922,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `religion.starward_faith` | placeholder |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
+| `unit.ballista` | real art |
 | `unit.black_hoods` | real art |
 | `unit.bronze_dagger_warrior` | real art |
 | `unit.bronze_spearman` | real art |
@@ -920,12 +936,15 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.crossbowman` | real art |
 | `unit.dromon` | real art |
 | `unit.dyke_engineer` | real art |
+| `unit.essedarius` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
 | `unit.gallic_horseman` | real art |
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
+| `unit.heavenly_horse` | real art |
 | `unit.hillfort_militia` | real art |
+| `unit.hillfort_slinger` | real art |
 | `unit.hirdman` | real art |
 | `unit.hoplite` | real art |
 | `unit.horse_archer` | real art |
@@ -937,6 +956,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.legionary` | real art |
 | `unit.leidang` | real art |
 | `unit.longship` | real art |
+| `unit.louchuan` | real art |
 | `unit.machimoi` | real art |
 | `unit.magyar_horse_archer` | real art |
 | `unit.maryannu` | real art |
@@ -1004,7 +1024,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| britons | celtic, then latin | 15 | 1 | 12 | 2 | 0 | 0 |
+| britons | celtic, then latin | 15 | 3 | 10 | 2 | 0 | 0 |
 | byzantium | orthodox | 15 | 1 | 7 | 7 | 0 | 0 |
 | carthage | mediterranean, then islamic | 15 | 4 | 11 | 0 | 0 | 0 |
 | castile | latin | 15 | 1 | 6 | 8 | 0 | 0 |
@@ -1015,7 +1035,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | gaul | celtic, then latin | 15 | 3 | 10 | 2 | 0 | 0 |
 | gojoseon | east_sea | 15 | 3 | 4 | 8 | 0 | 0 |
 | greece | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
-| han | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| han | chinese | 15 | 3 | 11 | 1 | 0 | 0 |
 | hann | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
 | hre | latin | 15 | 0 | 7 | 8 | 0 | 0 |
 | hungary | latin | 15 | 1 | 6 | 8 | 0 | 0 |
@@ -1025,7 +1045,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | poland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
 | qi | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
 | qin | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| rome | mediterranean, then orthodox | 15 | 2 | 13 | 0 | 0 | 0 |
+| rome | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
 | rus | orthodox | 15 | 2 | 6 | 7 | 0 | 0 |
 | scotland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
 | scythia | steppe | 15 | 3 | 9 | 3 | 0 | 0 |
@@ -1038,7 +1058,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + theatre-medieval-europe
 
-197 art ids: 143 with art, 54 on placeholders.
+202 art ids: 148 with art, 54 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -1115,6 +1135,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `religion.orthodox` | placeholder |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
+| `unit.ballista` | real art |
 | `unit.black_army` | real art |
 | `unit.black_hoods` | real art |
 | `unit.bombard` | real art |
@@ -1135,6 +1156,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.dromon` | real art |
 | `unit.druzhina` | real art |
 | `unit.dyke_engineer` | real art |
+| `unit.essedarius` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
 | `unit.gallic_horseman` | real art |
@@ -1143,7 +1165,9 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
 | `unit.hanseatic_cog` | real art |
+| `unit.heavenly_horse` | real art |
 | `unit.hillfort_militia` | real art |
+| `unit.hillfort_slinger` | real art |
 | `unit.hirdman` | real art |
 | `unit.hobelar` | real art |
 | `unit.hoplite` | real art |
@@ -1164,6 +1188,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.lithuanian_horse` | real art |
 | `unit.longbowman` | real art |
 | `unit.longship` | real art |
+| `unit.louchuan` | real art |
 | `unit.machimoi` | real art |
 | `unit.magyar_horse_archer` | real art |
 | `unit.man_at_arms` | real art |
@@ -1246,7 +1271,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| britons | celtic, then latin | 22 | 1 | 16 | 5 | 0 | 0 |
+| britons | celtic, then latin | 22 | 3 | 14 | 5 | 0 | 0 |
 | byzantium | orthodox | 22 | 3 | 9 | 10 | 0 | 0 |
 | carthage | mediterranean, then islamic | 22 | 4 | 15 | 3 | 0 | 0 |
 | castile | latin | 22 | 3 | 8 | 11 | 0 | 0 |
@@ -1257,7 +1282,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | gaul | celtic, then latin | 22 | 3 | 14 | 5 | 0 | 0 |
 | gojoseon | east_sea | 22 | 3 | 8 | 11 | 0 | 0 |
 | greece | mediterranean, then orthodox | 22 | 3 | 16 | 3 | 0 | 0 |
-| han | chinese | 22 | 1 | 16 | 5 | 0 | 0 |
+| han | chinese | 22 | 3 | 15 | 4 | 0 | 0 |
 | hann | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
 | hre | latin | 22 | 3 | 9 | 10 | 0 | 0 |
 | hungary | latin | 22 | 3 | 8 | 11 | 0 | 0 |
@@ -1267,7 +1292,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | poland | latin | 22 | 3 | 8 | 11 | 0 | 0 |
 | qi | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
 | qin | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
-| rome | mediterranean, then orthodox | 22 | 2 | 17 | 3 | 0 | 0 |
+| rome | mediterranean, then orthodox | 22 | 3 | 16 | 3 | 0 | 0 |
 | rus | orthodox | 22 | 3 | 9 | 10 | 0 | 0 |
 | scotland | latin | 22 | 3 | 8 | 11 | 0 | 0 |
 | scythia | steppe | 22 | 3 | 13 | 6 | 0 | 0 |
@@ -1280,7 +1305,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + theatre-east-asia
 
-193 art ids: 140 with art, 53 on placeholders.
+198 art ids: 145 with art, 53 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -1359,6 +1384,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `religion.tengri` | placeholder |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
+| `unit.ballista` | real art |
 | `unit.black_army` | real art |
 | `unit.black_hoods` | real art |
 | `unit.border_reiver` | real art |
@@ -1377,6 +1403,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.dromon` | real art |
 | `unit.druzhina` | real art |
 | `unit.dyke_engineer` | real art |
+| `unit.essedarius` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
 | `unit.gallic_horseman` | real art |
@@ -1385,7 +1412,9 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
 | `unit.hanseatic_cog` | real art |
+| `unit.heavenly_horse` | real art |
 | `unit.hillfort_militia` | real art |
+| `unit.hillfort_slinger` | real art |
 | `unit.hirdman` | real art |
 | `unit.hobelar` | real art |
 | `unit.hoplite` | real art |
@@ -1406,6 +1435,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.lithuanian_horse` | real art |
 | `unit.longbowman` | real art |
 | `unit.longship` | real art |
+| `unit.louchuan` | real art |
 | `unit.machimoi` | real art |
 | `unit.magyar_horse_archer` | real art |
 | `unit.man_at_arms` | real art |
@@ -1484,7 +1514,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| britons | celtic, then latin | 19 | 1 | 15 | 3 | 0 | 0 |
+| britons | celtic, then latin | 19 | 3 | 13 | 3 | 0 | 0 |
 | byzantium | orthodox | 19 | 3 | 8 | 8 | 0 | 0 |
 | carthage | mediterranean, then islamic | 19 | 4 | 14 | 1 | 0 | 0 |
 | castile | latin | 19 | 3 | 7 | 9 | 0 | 0 |
@@ -1495,7 +1525,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | gaul | celtic, then latin | 19 | 3 | 13 | 3 | 0 | 0 |
 | gojoseon | east_sea | 19 | 3 | 7 | 9 | 0 | 0 |
 | greece | mediterranean, then orthodox | 19 | 3 | 15 | 1 | 0 | 0 |
-| han | chinese | 19 | 1 | 15 | 3 | 0 | 0 |
+| han | chinese | 19 | 3 | 14 | 2 | 0 | 0 |
 | hann | chinese | 19 | 3 | 13 | 3 | 0 | 0 |
 | hre | latin | 19 | 3 | 8 | 8 | 0 | 0 |
 | hungary | latin | 19 | 3 | 7 | 9 | 0 | 0 |
@@ -1505,7 +1535,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | poland | latin | 19 | 3 | 7 | 9 | 0 | 0 |
 | qi | chinese | 19 | 3 | 13 | 3 | 0 | 0 |
 | qin | chinese | 19 | 3 | 13 | 3 | 0 | 0 |
-| rome | mediterranean, then orthodox | 19 | 2 | 16 | 1 | 0 | 0 |
+| rome | mediterranean, then orthodox | 19 | 3 | 15 | 1 | 0 | 0 |
 | rus | orthodox | 19 | 3 | 8 | 8 | 0 | 0 |
 | scotland | latin | 19 | 3 | 7 | 9 | 0 | 0 |
 | scythia | steppe | 19 | 3 | 12 | 4 | 0 | 0 |

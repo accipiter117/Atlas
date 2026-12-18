@@ -1518,6 +1518,16 @@
     "unit.pavise_crossbowman.name": "Pavise crossbowman",
     "unit.pavise_crossbowman.text": "Crossbowmen behind a great standing shield, who could hold their ground against knights. +5 when defending.",
     "unit.lithuanian_horse.name": "Lithuanian light horse",
-    "unit.lithuanian_horse.text": "Riders from the forests of Lithuania, Poland's partner after 1385: they see far and move fast."
+    "unit.lithuanian_horse.text": "Riders from the forests of Lithuania, Poland's partner after 1385: they see far and move fast.",
+    "unit.ballista.name": "Ballista",
+    "unit.ballista.text": "Roman bolt-thrower: hits harder at range than the catapult it replaces.",
+    "unit.hillfort_slinger.name": "Hillfort slinger",
+    "unit.hillfort_slinger.text": "British sling troops from the great hillforts, with stone hoards to hand; tougher than the slinger it replaces.",
+    "unit.essedarius.name": "Essedarius",
+    "unit.essedarius.text": "British war chariot that runs in, drops its fighter and is away again; faster than the heavy chariot it replaces. Needs horses.",
+    "unit.heavenly_horse.name": "Heavenly horse cavalry",
+    "unit.heavenly_horse.text": "Han cavalry on the great Ferghana horses, bred to ride down the steppe; stronger than the horseman it replaces. Needs horses.",
+    "unit.louchuan.name": "Louchuan",
+    "unit.louchuan.text": "Han tower ship, a floating fort of decks and archers; tougher and sees further than the trireme it replaces."
   }
 }

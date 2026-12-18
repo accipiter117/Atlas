@@ -1,5 +1,10 @@
 # Changelog
 
+## Atlas: three uniques for every civ (Dec 2026)
+
+- Rome gains the Ballista (replaces the catapult); the Britons the Hillfort slinger (slinger) and the Essedarius war chariot (heavy chariot); Han the Heavenly horse cavalry (horseman) and the Louchuan tower ship (trireme). Every civ now has at least three unique units.
+- Until the Sprite Forge draws them, they wear their look's sprite of the unit they replace.
+
 ## Atlas: borders before cities (Dec 2026)
 
 - Other civs' borders now show on every hex you have explored, even when you have not found the city yet, so improved land at the edge of the fog has an owner. Hovering it says "Land of Rome (a city you have not found)"; the city itself stays hidden until you see it.
