@@ -95,3 +95,18 @@ export function siteScore(world, ruleset, tile, capitalTile, w) {
   if (capitalTile !== null && capitalTile !== undefined) score -= dist(map, tile, capitalTile) * (w.capitalDistance ?? 0.6);
   return score;
 }
+
+/**
+ * The runaway leader as this faction sees it: the major power (not us) with the
+ * most known cities, when it has at least `share` times the average of the
+ * other known majors. Skilled AIs gang up on it (difficulty aiSkill).
+ */
+export function runawayLeader(view, share = 1.5) {
+  const majors = view.factions.filter((f) => f.alive && !f.minor && view.cities.some((c) => c.faction === f.id));
+  if (majors.length < 2) return null;
+  const counts = majors.map((f) => ({ id: f.id, n: view.cities.filter((c) => c.faction === f.id).length })).sort((a, b) => b.n - a.n || (a.id < b.id ? -1 : 1));
+  const top = counts[0];
+  const rest = counts.slice(1);
+  const avg = rest.reduce((n, c) => n + c.n, 0) / rest.length;
+  return top.id !== view.me && top.n >= Math.max(2, avg * share) ? top.id : null;
+}

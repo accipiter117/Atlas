@@ -26,9 +26,12 @@ import { decideUnit, builderJobs } from './tactics.js';
 import { nextFleetOrder } from './planners/starmap.js';
 import { nextGovernor, nextPatronage, nextDedication, nextVote } from './planners/depth.js';
 import { weightsOf, dist } from './evaluate.js';
+import { skilledRuleset } from './skill.js';
 
-export function createAi(ruleset, factionId, memory = {}) {
+export function createAi(baseRuleset, factionId, memory = {}) {
   memory.journal ??= [];
+  // The difficulty level shapes how well this AI thinks (src/ai/skill.js), set from the view each call.
+  let ruleset = baseRuleset;
   const ai = { memory, refusals: [] };
 
   function valid(world, cmd) {
@@ -143,6 +146,7 @@ export function createAi(ruleset, factionId, memory = {}) {
   }
 
   ai.next = function next(view) {
+    ruleset = skilledRuleset(baseRuleset, view.setup?.difficulty);
     const world = worldFromView(view);
     const me = view.me;
     if (memory.turn !== view.turn) {

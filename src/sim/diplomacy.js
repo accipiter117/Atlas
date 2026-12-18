@@ -588,10 +588,22 @@ export function evaluateDeal(state, ruleset, holder, deal, { opinion = null } = 
   }
   // A demand is weighed against fear: a much stronger neighbour is paid off (December 2026).
   if (deal.kind === 'demand' && holder === deal.to) add('fear', Math.max(0, theirPower / Math.max(1, myPower) - (V.demandFearFrom ?? 1.3)) * (V.demandFear ?? 60));
+  // Difficulty as skill: a shrewd AI wants a margin on what it gives a human player
+  // (difficulty aiSkill.dealMargin, a share of the value of its side of the deal).
+  const margin = aiDealMargin(state, ruleset, holder, other);
+  if (margin) add('shrewd', -margin * parts.filter((p) => p.key.startsWith('give:')).reduce((n, p) => n - p.value, 0));
   // Opinion weighs less on peace: even a bitter enemy takes peace when losing.
   const peaceDeal = mutual.some((x) => x.type === 'peace');
   add('opinion', op * (V.opinionWeight ?? 3) * (peaceDeal ? (V.peaceOpinionShare ?? 0.25) : 1));
   return { value: parts.reduce((n, p) => n + p.value, 0), parts, opinion: op };
+}
+
+function aiDealMargin(state, ruleset, holder, other) {
+  const kind = (id) => state.factions?.find((f) => f.id === id)?.kind;
+  if (kind(holder) !== 'ai' || kind(other) !== 'human') return 0;
+  const all = ruleset.difficulty ?? {};
+  const level = all[state.setup?.difficulty] ?? Object.values(all).find((d) => d.default);
+  return level?.aiSkill?.dealMargin ?? 0;
 }
 
 /** Would `holder` accept? (the AI's answer, and the screen's likely answer) */

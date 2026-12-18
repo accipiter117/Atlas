@@ -1,0 +1,46 @@
+{
+  "id": "skill-deity",
+  "description": "Difficulty as skill (December 2026): the Deity aiSkill weights as a challenger against the plain (Prince) weights.",
+  "aiWeights": {
+    "military": {
+      "weights": {
+        "musterPaths": null,
+        "musterUnits": 6,
+        "runawayPull": 0.5,
+        "minTurnForWar": 20,
+        "warCheckEvery": 3,
+        "armyPerCityAtWar": 3
+      }
+    },
+    "thresholds": {
+      "weights": {
+        "focusFire": 10,
+        "retreatHp": 45,
+        "declareWarMinStrengthRatio": 1.2
+      }
+    },
+    "economy": {
+      "weights": {
+        "wakeCivilians": 1,
+        "maxBuilders": 6,
+        "builderPerCities": 2,
+        "reconsiderEvery": 3
+      }
+    },
+    "expansion": {
+      "weights": {
+        "targetCities": 11,
+        "earlyCities": 4,
+        "earlyBoost": 4
+      }
+    },
+    "diplomacy": {
+      "weights": {
+        "coalition": 1,
+        "demandEvery": 20,
+        "demandPowerRatio": 1.4,
+        "luxuryPrice": 3
+      }
+    }
+  }
+}

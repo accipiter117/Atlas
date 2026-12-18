@@ -74,7 +74,9 @@ export function bestAttack(world, view, ruleset, unit, path = null, stance = nul
       ok = o.win >= (th.attackMinWinChance ?? 0.6)
         || (o.dealt >= o.taken * (th.attackMinDamageRatio ?? 1.3) && o.attackerHp - o.taken >= (th.attackMinHpAfter ?? 35));
     }
-    if (ok) candidates.push({ t, score: o.win * 10 + o.dealt / 10 - o.taken / 20, reasonKey: o.city ? 'ai.reason.attackCity' : 'ai.reason.attack', o });
+    // Difficulty as skill: focus fire on what is already hurt, to finish it (thresholds.focusFire).
+    const focus = (th.focusFire ?? 0) * (1 - (o.defenderHp ?? 100) / 100);
+    if (ok) candidates.push({ t, score: o.win * 10 + o.dealt / 10 - o.taken / 20 + focus, reasonKey: o.city ? 'ai.reason.attackCity' : 'ai.reason.attack', o });
   }
   candidates.sort((a, b) => b.score - a.score || a.t - b.t);
   const best = candidates[0];

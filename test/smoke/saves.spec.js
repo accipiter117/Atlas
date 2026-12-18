@@ -21,7 +21,7 @@ async function setUpQuick(page, info) {
   await expect(page.locator('select[name="speed"]')).toHaveValue('quick');
   await expect(page.locator('select[name="difficulty"]')).toHaveValue('prince');
   await page.locator('select[name="difficulty"]').selectOption('emperor');
-  await expect(page.locator('[data-field="difficulty-bonus"]')).toContainText('+1 settler');
+  await expect(page.locator('[data-field="difficulty-bonus"]')).toContainText('skilled AI');
   await page.locator('select[name="difficulty"]').selectOption('prince');
   await expect(page.locator('select[name="conversion"] option')).toHaveText(['None', 'The Witcher: Northern Wars', 'Killzone: Extrasolar War']);
   await page.locator('[data-tab="players"]').click();

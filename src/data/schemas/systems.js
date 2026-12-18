@@ -52,6 +52,8 @@ export const difficulty = entryType('difficulty', {
   aiEffects: effects(),
   humanEffects: effects(),
   aiStartUnits: refs('units'),
+  // Difficulty as skill (December 2026): planner weight overrides and a deal margin for the AI's thinking (src/ai/skill.js).
+  aiSkill: obj({}, { open: true }),
   summaryKey: req(key()),
 });
 

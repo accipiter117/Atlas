@@ -5,6 +5,14 @@
 - Every Witcher kingdom now has a culture look, so its standard units use Sprite Forge art instead of the older sprites: Temeria, Redania, Kaedwen, Aedirn and Kovir look Latin, Nilfgaard Orthodox, Skellige Norse, and the Scoia'tael Celtic, then Latin from the medieval era. Their own Witcher sheets still come first.
 - New sheets for the last units on older art: Blue Stripes (Temeria), Kaedweni halberdier, Aedirnian militia, Kovirian cuirassier and the wyvern.
 - Killzone needed no new art (its ground units already use the Killzone RTS sheets and its fleets are drawn on the star map).
+## Atlas: difficulty is skill, not bonuses (Dec 2026)
+
+- No level gives the AI (or you) free yields or extra starting units any more. Every level plays by the same rules; difficulty changes how well the AI plays.
+- Settler, Chieftain and Warlord: the AI plays fairly but cautiously. It keeps more defenders, wants a big edge before any war, and on Settler never starts a war with you at all.
+- Prince: the standard AI, as before.
+- King and up: armies gather near the target before attacking on every strategy (not only on the conquest path), units finish off wounded enemies first, wounded units pull back to heal sooner, sleeping settlers and builders look for work again, the AI will not befriend whoever is running away with the game and is more likely to attack them, and it wants a margin in its favour on deals with you.
+- Emperor, Immortal and Deity add more of each: more cities and builders, earlier and better timed wars with bigger mustered armies, more frequent rethinking of builds, harder bargains and tribute demands.
+- The setup screen summaries say what each level does.
 
 ## Unit art: the five new uniques drawn (Dec 2026)
 

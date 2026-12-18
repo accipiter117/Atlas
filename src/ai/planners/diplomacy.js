@@ -11,7 +11,7 @@
 // Every threshold and pause lives in ai/weights.json ("diplomacy").
 
 import { evaluateDeal, dealProblem, atWar, statusOf, pairKey, COMMANDS, areFriends, keptCopies, receivedResources, eraOf } from '../../sim/index.js';
-import { weightsOf, militaryPower } from '../evaluate.js';
+import { weightsOf, militaryPower, runawayLeader } from '../evaluate.js';
 
 const ok = (world, ruleset, cmd) => COMMANDS[cmd.type].validate(world, cmd, ruleset) === null;
 
@@ -53,6 +53,7 @@ export function nextDiplomacy(world, view, ruleset, memory) {
   }
 
   // 3. Friendship, then the best treaty both sides should want (alliances need friendship).
+  const leader = (w.coalition ?? 0) ? runawayLeader(view, w.runawayShare ?? 1.5) : null;
   const allianceType = () => {
     if (others.some((f) => atWar(world, me, f.id))) return 'military';
     const order = w.allianceOrder ?? ['research', 'economic', 'cultural', 'religious', 'military'];
@@ -70,6 +71,8 @@ export function nextDiplomacy(world, view, ruleset, memory) {
       if (dealProblem(world, ruleset, offer)) continue;
       const mine = evaluateDeal(world, ruleset, me, offer, { opinion: ops[f.id].mine.total }).value;
       const theirs = evaluateDeal(world, ruleset, f.id, offer, { opinion: ops[f.id].theirs.total }).value;
+      // Difficulty as skill: no friendship or treaty with the runaway leader (diplomacy.coalition).
+      if (f.id === leader) break;
       if (mine > (w.friendWantAbove ?? 10) && theirs > 0) {
         memory.dip[`friend:${f.id}`] = view.turn;
         const cmd = { type: 'proposeDeal', faction: me, target: f.id, give: offer.give, get: [] };

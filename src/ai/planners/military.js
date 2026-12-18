@@ -7,7 +7,7 @@
 // it that could reach it next turn.
 
 import { atWar, areFriends } from '../../sim/index.js';
-import { weightsOf, personalityOf, militaryPower, dist } from '../evaluate.js';
+import { weightsOf, personalityOf, militaryPower, dist, runawayLeader } from '../evaluate.js';
 import { goalWarPull } from './goals.js';
 
 export function threatMap(world, view, ruleset) {
@@ -35,6 +35,9 @@ export function considerWar(world, view, ruleset, memory) {
   const bold = personalityOf(ruleset, view).boldness;
   const need = (th.declareWarMinStrengthRatio ?? 1.4) / Math.max(0.3, bold);
   const pathBoost = memory.path === 'conquest' || memory.path === 'sandbox' ? 0.85 : 1.15;
+  // Difficulty as skill: a skilled AI turns on the runaway leader (military.runawayPull), and
+  // an easy one needs a far bigger edge before it attacks the player (military.humanWarNeed).
+  const leader = (w.runawayPull ?? 0) ? runawayLeader(view, w.runawayShare ?? 1.5) : null;
   let best = null;
   for (const f of others) {
     if (atWar(world, view.me, f.id) || areFriends(world, view.me, f.id)) continue;
@@ -43,7 +46,9 @@ export function considerWar(world, view, ruleset, memory) {
     const theirs = militaryPower(ruleset, view.units.filter((u) => u.faction === f.id)) + theirCities.length * 12;
     // H3: a minor power is worth more as a friend; attacking one needs a bigger edge (data: minors.warNeed).
     const ratio = (mine / Math.max(1, theirs) / (f.minor ? (weightsOf(ruleset, 'minors').warNeed ?? 1) : 1)) * goalWarPull(ruleset, memory, f.civ);
-    if (ratio >= need * pathBoost && (!best || ratio > best.ratio)) best = { target: f.id, ratio };
+    const pull = f.id === leader ? 1 + (w.runawayPull ?? 0) : 1;
+    const humanNeed = f.kind === 'human' ? (w.humanWarNeed ?? 1) : 1;
+    if (ratio * pull >= need * pathBoost * humanNeed && (!best || ratio * pull > best.ratio)) best = { target: f.id, ratio: ratio * pull };
   }
   if (!best) return null;
   // Denounce first (diplomacy planner), then declare once the warning has stood a few turns,
