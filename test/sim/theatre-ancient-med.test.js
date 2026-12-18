@@ -23,14 +23,14 @@ test('the theatre loads with no errors, 600 BC to 30 BC in the Ancient and Class
   assert.equal(rs.units.maryannu.requires.faction, 'egypt');
 });
 
-test('every civ: a leader with a portrait, a trait, and one or two uniques (as in Civ VI, the same on every map) replacing different units', () => {
+test('every civ: a leader with a portrait, a trait, and its uniques (the same on every map), each replacing a different unit', () => {
   for (const civ of theatre.civs) {
     const f = rs.factions[civ];
     const leader = rs.leaders[f.leaders[0]];
     assert.ok(leader && rs.text[leader.nameKey], `${civ} has a named leader`);
     assert.ok(rs.skin.art[`leader.${leader.id}`] ?? rs.skin.art[leader.portrait], `${leader.id} has a portrait`);
     assert.ok(f.trait?.effects?.length && rs.text[f.trait.nameKey], `${civ} has a trait`);
-    assert.ok(f.uniqueUnits.length >= 1 && f.uniqueUnits.length <= 2, `${civ} has one or two uniques`);
+    assert.ok(f.uniqueUnits.length >= 2, `${civ} has at least two uniques`);
     const replaced = f.uniqueUnits.map((u) => rs.units[u].replaces);
     assert.equal(new Set(replaced).size, f.uniqueUnits.length, `${civ}'s uniques replace different units`);
     for (const u of f.uniqueUnits) {
@@ -84,10 +84,8 @@ test('a civ builds its own uniques and never the units they replace', () => {
   const city = { id: 'cx', faction: me.id, tile: theatre.starts.carthage.row * s.map.width + theatre.starts.carthage.col, buildings: [], queue: [] };
   assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'war_elephant' }), true);
   assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'horseman' }), false);
-  // December 2026: the Sacred Band was retired (one or two uniques a civ); old saves still know it.
-  assert.equal(rs.units.sacred_band.retired, true);
-  assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'sacred_band' }), false);
-  assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'spearman' }), true, 'a retired unique hides nothing');
+  assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'sacred_band' }), true);
+  assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'spearman' }), false, 'the Sacred Band replaces the spearman');
   assert.equal(canBuild(s, rs, city, { kind: 'unit', id: 'triarii' }), false, 'not Rome\'s triarii');
 });
 

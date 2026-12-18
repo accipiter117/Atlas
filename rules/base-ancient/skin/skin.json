@@ -795,7 +795,7 @@
         "sheet": "forge/voxel/sheets/atlas-egypt-nile-war-galley.json"
       },
       "unit.noble_lancer": {
-        "sheet": "forge/voxel/sheets/atlas-xiongnu-noble-lancer.json"
+        "sheet": "forge/voxel/sheets/atlas-scythia-noble-lancer.json"
       },
       "unit.numidian_cavalry": {
         "sheet": "forge/voxel/sheets/atlas-carthage-numidian-cavalry.json"
@@ -1075,6 +1075,9 @@
       },
       "unit.varangian_guard": {
         "sheet": "forge/voxel/sheets/atlas-byzantium-varangian-guard.json"
+      },
+      "unit.steppe_lancer": {
+        "sheet": "forge/voxel/sheets/atlas-xiongnu-noble-lancer.json"
       }
     },
     "sounds": {},

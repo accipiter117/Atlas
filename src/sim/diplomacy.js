@@ -424,7 +424,7 @@ export const DEAL_ITEMS = Object.freeze(['gold', 'goldPerTurn', 'resource', 'ope
 export const DEAL_KINDS = Object.freeze(['offer', 'demand', 'request', 'counter']);
 const TREATY_ITEMS = new Set(['openBorders', 'defensivePact', 'alliance']);
 
-function ownsResource(state, ruleset, f, resourceId) {
+export function ownsResource(state, ruleset, f, resourceId) {
   const map = state.map;
   const want = ruleset.resources?.[resourceId];
   if (!want || !map?.improvement) return false;

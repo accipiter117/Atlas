@@ -25,7 +25,7 @@ test('loads with no errors: 1066 to 1453, Medieval and Renaissance, embarking on
   assert.deepEqual(Object.keys(rs.religions).sort(), ['catholic', 'islam', 'orthodox'], 'only the three historical faiths');
 });
 
-test('eleven civs, each with a leader and portrait, a trait, one or two uniques for different units (Civ VI style) and three goals', () => {
+test('eleven civs, each with a leader and portrait, a trait, three uniques for three different units and three goals', () => {
   assert.equal(theatre.civs.length, 11);
   const kinds = (cond) => { const k = Object.keys(cond).find((x) => CONDITIONS.includes(x)); return k === 'anyOf' || k === 'allOf' ? cond[k].flatMap(kinds) : [k]; };
   for (const civ of theatre.civs) {
@@ -33,8 +33,8 @@ test('eleven civs, each with a leader and portrait, a trait, one or two uniques 
     const leader = rs.leaders[f.leaders[0]];
     assert.ok(rs.text[leader.nameKey] && rs.skin.art[`leader.${leader.id}`], `${civ}'s leader has a name and a portrait`);
     assert.ok(f.trait.effects.length);
-    assert.ok(f.uniqueUnits.length >= 1 && f.uniqueUnits.length <= 2, `${civ}: one or two uniques`);
-    assert.equal(new Set(f.uniqueUnits.map((u) => rs.units[u].replaces)).size, f.uniqueUnits.length, `${civ}: uniques for different units`);
+    assert.equal(f.uniqueUnits.length, 3, `${civ}: three uniques`);
+    assert.equal(new Set(f.uniqueUnits.map((u) => rs.units[u].replaces)).size, 3, `${civ}: three uniques, three different units`);
     for (const u of f.uniqueUnits) {
       const art = rs.skin.art[rs.units[u].sprite];
       assert.ok(art && existsSync(art.sheet), `${u} has a sprite`);
@@ -59,8 +59,7 @@ test('the 1066 setup: real cities and capitals, armies, wars and alliances', () 
   assert.ok(cityNamed(s, 'Baghdad').faction === civId(s, 'seljuks'));
   assert.equal(cityNamed(s, 'Jerusalem').faction, civId(s, 'fatimids'), 'Jerusalem starts Fatimid');
   assert.deepEqual(own('normans'), ['Melfi', 'Messina']);
-  // (England's huscarls start as men-at-arms since its unique became the Longbowman, December 2026.)
-  assert.ok(Object.values(s.units).some((u) => u.type === 'man_at_arms' && u.faction === civId(s, 'england')));
+  assert.ok(Object.values(s.units).some((u) => u.type === 'huscarl' && u.faction === civId(s, 'england')));
   const war = (a, b) => s.wars.includes([civId(s, a), civId(s, b)].sort().join('|'));
   assert.ok(war('norway', 'england') && war('seljuks', 'byzantium'));
   assert.equal(s.diplomacy.treaties[[civId(s, 'poland'), civId(s, 'rus')].sort().join('|')]?.kind, 'alliance');

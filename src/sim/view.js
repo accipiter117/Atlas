@@ -6,7 +6,7 @@
 // faction can see right now, with only what can be seen from outside.
 
 import { VISIBLE, UNEXPLORED } from './visibility.js';
-import { opinionOf, keptCopies, receivedResources } from './diplomacy.js';
+import { opinionOf, keptCopies, receivedResources, ownsResource } from './diplomacy.js';
 import { envoyRate, envoyCost } from './minors.js';
 import { sumHook } from './effects/index.js';
 import { multiWorld, lookAt, activeWorld } from './worlds.js';
@@ -187,7 +187,7 @@ export function view(state, factionId, ruleset = null, opts = {}) {
             if (f.id === factionId || f.minor || !f.alive || !d.met.includes(factionId < f.id ? `${factionId}|${f.id}` : `${f.id}|${factionId}`)) continue;
             const kept = Object.fromEntries(lux.map((id) => [id, keptCopies(state, ruleset, f.id, id)]));
             const got = receivedResources(state, f.id);
-            open[f.id] = { has: lux.filter((id) => kept[id] > 0 || got.includes(id)), spare: lux.filter((id) => kept[id] >= 2) };
+            open[f.id] = { has: lux.filter((id) => kept[id] > 0 || got.includes(id) || ownsResource(state, ruleset, f.id, id)), spare: lux.filter((id) => kept[id] >= 2) };
           }
         }
         return open;

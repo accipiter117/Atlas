@@ -5,7 +5,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient
 
-145 art ids: 89 with art, 56 on placeholders.
+199 art ids: 143 with art, 56 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -86,62 +86,116 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `religion.solar_way` | placeholder |
 | `religion.starward_faith` | placeholder |
 | `unit.archer` | real art |
+| `unit.athenian_trireme` | real art |
 | `unit.black_army` | real art |
+| `unit.black_hoods` | real art |
 | `unit.bombard` | real art |
+| `unit.border_reiver` | real art |
 | `unit.bronze_dagger_warrior` | real art |
+| `unit.bronze_spearman` | real art |
 | `unit.builder` | real art |
 | `unit.caravel` | real art |
+| `unit.carian_mercenary` | real art |
 | `unit.catapult` | real art |
 | `unit.chariot` | real art |
 | `unit.chevalier` | real art |
+| `unit.chu_armoured_infantry` | real art |
 | `unit.chu_chariot` | real art |
 | `unit.companion_cavalry` | real art |
+| `unit.concejo_militia` | real art |
 | `unit.crossbowman` | real art |
 | `unit.dromon` | real art |
 | `unit.druzhina` | real art |
+| `unit.dyke_engineer` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
+| `unit.gallic_horseman` | real art |
+| `unit.galloglass` | real art |
 | `unit.ghulam` | real art |
+| `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
+| `unit.hanseatic_cog` | real art |
+| `unit.hillfort_militia` | real art |
 | `unit.hirdman` | real art |
+| `unit.hobelar` | real art |
 | `unit.hoplite` | real art |
 | `unit.horse_archer` | real art |
 | `unit.horseman` | real art |
+| `unit.huscarl` | real art |
 | `unit.hussar` | real art |
 | `unit.hypaspist` | real art |
 | `unit.immortal` | real art |
+| `unit.imperial_knight` | real art |
+| `unit.jiji` | real art |
 | `unit.jinete` | real art |
+| `unit.kataphraktos` | real art |
 | `unit.knight` | real art |
+| `unit.knight_of_santiago` | real art |
 | `unit.legionary` | real art |
+| `unit.leidang` | real art |
+| `unit.lithuanian_horse` | real art |
 | `unit.longbowman` | real art |
 | `unit.longship` | real art |
+| `unit.machimoi` | real art |
+| `unit.magyar_horse_archer` | real art |
 | `unit.man_at_arms` | real art |
 | `unit.maryannu` | real art |
 | `unit.missionary` | real art |
+| `unit.moat_guard` | real art |
 | `unit.musketman` | real art |
+| `unit.naffatun` | real art |
+| `unit.nile_war_galley` | real art |
+| `unit.noble_lancer` | real art |
+| `unit.numidian_cavalry` | real art |
+| `unit.pavise_crossbowman` | real art |
+| `unit.peltast` | real art |
 | `unit.pikeman` | real art |
 | `unit.polish_knight` | real art |
+| `unit.qi_crossbowman` | real art |
+| `unit.qin_cavalry` | real art |
 | `unit.qin_crossbowman` | real art |
+| `unit.qin_halberdier` | real art |
 | `unit.quinquereme` | real art |
+| `unit.royal_trebuchet` | real art |
+| `unit.sacred_band` | real art |
+| `unit.sarissa_phalanx` | real art |
 | `unit.schiltron` | real art |
 | `unit.scout` | real art |
+| `unit.scythed_chariot` | real art |
+| `unit.scythian_axeman` | real art |
 | `unit.sea_canoe` | real art |
+| `unit.sergeant` | real art |
 | `unit.settler` | real art |
+| `unit.shangdang_scout` | real art |
 | `unit.slinger` | real art |
+| `unit.soldurii` | real art |
 | `unit.spearman` | real art |
 | `unit.spy` | real art |
 | `unit.steppe_horse_archer` | real art |
+| `unit.steppe_lancer` | real art |
+| `unit.steppe_raider` | real art |
 | `unit.swordsman` | real art |
+| `unit.takabara` | real art |
 | `unit.teutonic_knight` | real art |
 | `unit.trader` | real art |
 | `unit.trebuchet` | real art |
+| `unit.triarii` | real art |
 | `unit.trireme` | real art |
+| `unit.turkmen_raider` | real art |
+| `unit.ushkuinik` | real art |
 | `unit.varangian_guard` | real art |
+| `unit.wall_garrison` | real art |
 | `unit.war_elephant` | real art |
 | `unit.warrior` | real art |
+| `unit.wei_chariot` | real art |
 | `unit.woad_raider` | real art |
 | `unit.wu_zu` | real art |
 | `unit.yan_border_cavalry` | real art |
+| `unit.yangtze_warboat` | real art |
+| `unit.yanmen_garrison` | real art |
+| `unit.yemaek_archer` | real art |
+| `unit.yue_yi_assault` | real art |
+| `unit.zhao_halberdier` | real art |
 | `unit.zhao_horse_archer` | real art |
 | `wonder.atlas_of_the_world` | placeholder |
 | `wonder.colossus` | placeholder |
@@ -371,7 +425,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + test-theatre-tsl
 
-117 art ids: 72 with art, 45 on placeholders.
+157 art ids: 112 with art, 45 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -444,45 +498,85 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `religion.solar_way` | placeholder |
 | `religion.starward_faith` | placeholder |
 | `unit.archer` | real art |
+| `unit.athenian_trireme` | real art |
+| `unit.black_hoods` | real art |
 | `unit.bronze_dagger_warrior` | real art |
+| `unit.bronze_spearman` | real art |
 | `unit.builder` | real art |
+| `unit.carian_mercenary` | real art |
 | `unit.catapult` | real art |
 | `unit.chariot` | real art |
+| `unit.chu_armoured_infantry` | real art |
 | `unit.chu_chariot` | real art |
 | `unit.companion_cavalry` | real art |
 | `unit.crossbowman` | real art |
 | `unit.dromon` | real art |
+| `unit.dyke_engineer` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
+| `unit.gallic_horseman` | real art |
+| `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
+| `unit.hillfort_militia` | real art |
 | `unit.hirdman` | real art |
 | `unit.hoplite` | real art |
 | `unit.horse_archer` | real art |
 | `unit.horseman` | real art |
 | `unit.hypaspist` | real art |
 | `unit.immortal` | real art |
+| `unit.jiji` | real art |
 | `unit.jinete` | real art |
 | `unit.legionary` | real art |
+| `unit.leidang` | real art |
 | `unit.longship` | real art |
+| `unit.machimoi` | real art |
+| `unit.magyar_horse_archer` | real art |
 | `unit.maryannu` | real art |
 | `unit.missionary` | real art |
+| `unit.moat_guard` | real art |
+| `unit.nile_war_galley` | real art |
+| `unit.noble_lancer` | real art |
+| `unit.numidian_cavalry` | real art |
+| `unit.peltast` | real art |
+| `unit.qi_crossbowman` | real art |
+| `unit.qin_cavalry` | real art |
 | `unit.qin_crossbowman` | real art |
+| `unit.qin_halberdier` | real art |
 | `unit.quinquereme` | real art |
+| `unit.sacred_band` | real art |
+| `unit.sarissa_phalanx` | real art |
 | `unit.scout` | real art |
+| `unit.scythed_chariot` | real art |
+| `unit.scythian_axeman` | real art |
 | `unit.sea_canoe` | real art |
 | `unit.settler` | real art |
+| `unit.shangdang_scout` | real art |
 | `unit.slinger` | real art |
+| `unit.soldurii` | real art |
 | `unit.spearman` | real art |
 | `unit.spy` | real art |
 | `unit.steppe_horse_archer` | real art |
+| `unit.steppe_lancer` | real art |
+| `unit.steppe_raider` | real art |
 | `unit.swordsman` | real art |
+| `unit.takabara` | real art |
 | `unit.trader` | real art |
+| `unit.triarii` | real art |
 | `unit.trireme` | real art |
+| `unit.turkmen_raider` | real art |
+| `unit.ushkuinik` | real art |
+| `unit.wall_garrison` | real art |
 | `unit.war_elephant` | real art |
 | `unit.warrior` | real art |
+| `unit.wei_chariot` | real art |
 | `unit.woad_raider` | real art |
 | `unit.wu_zu` | real art |
 | `unit.yan_border_cavalry` | real art |
+| `unit.yangtze_warboat` | real art |
+| `unit.yanmen_garrison` | real art |
+| `unit.yemaek_archer` | real art |
+| `unit.yue_yi_assault` | real art |
+| `unit.zhao_halberdier` | real art |
 | `unit.zhao_horse_archer` | real art |
 | `wonder.colossus` | placeholder |
 | `wonder.great_library` | placeholder |
@@ -533,7 +627,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + test-theatre-218bc
 
-117 art ids: 72 with art, 45 on placeholders.
+157 art ids: 112 with art, 45 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -606,45 +700,85 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `religion.solar_way` | placeholder |
 | `religion.starward_faith` | placeholder |
 | `unit.archer` | real art |
+| `unit.athenian_trireme` | real art |
+| `unit.black_hoods` | real art |
 | `unit.bronze_dagger_warrior` | real art |
+| `unit.bronze_spearman` | real art |
 | `unit.builder` | real art |
+| `unit.carian_mercenary` | real art |
 | `unit.catapult` | real art |
 | `unit.chariot` | real art |
+| `unit.chu_armoured_infantry` | real art |
 | `unit.chu_chariot` | real art |
 | `unit.companion_cavalry` | real art |
 | `unit.crossbowman` | real art |
 | `unit.dromon` | real art |
+| `unit.dyke_engineer` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
+| `unit.gallic_horseman` | real art |
+| `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
+| `unit.hillfort_militia` | real art |
 | `unit.hirdman` | real art |
 | `unit.hoplite` | real art |
 | `unit.horse_archer` | real art |
 | `unit.horseman` | real art |
 | `unit.hypaspist` | real art |
 | `unit.immortal` | real art |
+| `unit.jiji` | real art |
 | `unit.jinete` | real art |
 | `unit.legionary` | real art |
+| `unit.leidang` | real art |
 | `unit.longship` | real art |
+| `unit.machimoi` | real art |
+| `unit.magyar_horse_archer` | real art |
 | `unit.maryannu` | real art |
 | `unit.missionary` | real art |
+| `unit.moat_guard` | real art |
+| `unit.nile_war_galley` | real art |
+| `unit.noble_lancer` | real art |
+| `unit.numidian_cavalry` | real art |
+| `unit.peltast` | real art |
+| `unit.qi_crossbowman` | real art |
+| `unit.qin_cavalry` | real art |
 | `unit.qin_crossbowman` | real art |
+| `unit.qin_halberdier` | real art |
 | `unit.quinquereme` | real art |
+| `unit.sacred_band` | real art |
+| `unit.sarissa_phalanx` | real art |
 | `unit.scout` | real art |
+| `unit.scythed_chariot` | real art |
+| `unit.scythian_axeman` | real art |
 | `unit.sea_canoe` | real art |
 | `unit.settler` | real art |
+| `unit.shangdang_scout` | real art |
 | `unit.slinger` | real art |
+| `unit.soldurii` | real art |
 | `unit.spearman` | real art |
 | `unit.spy` | real art |
 | `unit.steppe_horse_archer` | real art |
+| `unit.steppe_lancer` | real art |
+| `unit.steppe_raider` | real art |
 | `unit.swordsman` | real art |
+| `unit.takabara` | real art |
 | `unit.trader` | real art |
+| `unit.triarii` | real art |
 | `unit.trireme` | real art |
+| `unit.turkmen_raider` | real art |
+| `unit.ushkuinik` | real art |
+| `unit.wall_garrison` | real art |
 | `unit.war_elephant` | real art |
 | `unit.warrior` | real art |
+| `unit.wei_chariot` | real art |
 | `unit.woad_raider` | real art |
 | `unit.wu_zu` | real art |
 | `unit.yan_border_cavalry` | real art |
+| `unit.yangtze_warboat` | real art |
+| `unit.yanmen_garrison` | real art |
+| `unit.yemaek_archer` | real art |
+| `unit.yue_yi_assault` | real art |
+| `unit.zhao_halberdier` | real art |
 | `unit.zhao_horse_archer` | real art |
 | `wonder.colossus` | placeholder |
 | `wonder.great_library` | placeholder |
@@ -695,7 +829,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + theatre-ancient-med
 
-139 art ids: 91 with art, 48 on placeholders.
+164 art ids: 116 with art, 48 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -773,36 +907,49 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `religion.starward_faith` | placeholder |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
+| `unit.black_hoods` | real art |
 | `unit.bronze_dagger_warrior` | real art |
+| `unit.bronze_spearman` | real art |
 | `unit.builder` | real art |
 | `unit.carian_mercenary` | real art |
 | `unit.catapult` | real art |
 | `unit.chariot` | real art |
+| `unit.chu_armoured_infantry` | real art |
 | `unit.chu_chariot` | real art |
 | `unit.companion_cavalry` | real art |
 | `unit.crossbowman` | real art |
 | `unit.dromon` | real art |
+| `unit.dyke_engineer` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
 | `unit.gallic_horseman` | real art |
+| `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
+| `unit.hillfort_militia` | real art |
 | `unit.hirdman` | real art |
 | `unit.hoplite` | real art |
 | `unit.horse_archer` | real art |
 | `unit.horseman` | real art |
 | `unit.hypaspist` | real art |
 | `unit.immortal` | real art |
+| `unit.jiji` | real art |
 | `unit.jinete` | real art |
 | `unit.legionary` | real art |
+| `unit.leidang` | real art |
 | `unit.longship` | real art |
 | `unit.machimoi` | real art |
+| `unit.magyar_horse_archer` | real art |
 | `unit.maryannu` | real art |
 | `unit.missionary` | real art |
+| `unit.moat_guard` | real art |
 | `unit.nile_war_galley` | real art |
 | `unit.noble_lancer` | real art |
 | `unit.numidian_cavalry` | real art |
 | `unit.peltast` | real art |
+| `unit.qi_crossbowman` | real art |
+| `unit.qin_cavalry` | real art |
 | `unit.qin_crossbowman` | real art |
+| `unit.qin_halberdier` | real art |
 | `unit.quinquereme` | real art |
 | `unit.sacred_band` | real art |
 | `unit.sarissa_phalanx` | real art |
@@ -811,21 +958,33 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.scythian_axeman` | real art |
 | `unit.sea_canoe` | real art |
 | `unit.settler` | real art |
+| `unit.shangdang_scout` | real art |
 | `unit.slinger` | real art |
 | `unit.soldurii` | real art |
 | `unit.spearman` | real art |
 | `unit.spy` | real art |
 | `unit.steppe_horse_archer` | real art |
+| `unit.steppe_lancer` | real art |
+| `unit.steppe_raider` | real art |
 | `unit.swordsman` | real art |
 | `unit.takabara` | real art |
 | `unit.trader` | real art |
 | `unit.triarii` | real art |
 | `unit.trireme` | real art |
+| `unit.turkmen_raider` | real art |
+| `unit.ushkuinik` | real art |
+| `unit.wall_garrison` | real art |
 | `unit.war_elephant` | real art |
 | `unit.warrior` | real art |
+| `unit.wei_chariot` | real art |
 | `unit.woad_raider` | real art |
 | `unit.wu_zu` | real art |
 | `unit.yan_border_cavalry` | real art |
+| `unit.yangtze_warboat` | real art |
+| `unit.yanmen_garrison` | real art |
+| `unit.yemaek_archer` | real art |
+| `unit.yue_yi_assault` | real art |
+| `unit.zhao_halberdier` | real art |
 | `unit.zhao_horse_archer` | real art |
 | `wonder.colosseum` | placeholder |
 | `wonder.colossus` | placeholder |
@@ -879,7 +1038,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + theatre-medieval-europe
 
-162 art ids: 108 with art, 54 on placeholders.
+197 art ids: 143 with art, 54 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -955,28 +1114,36 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `religion.islam` | placeholder |
 | `religion.orthodox` | placeholder |
 | `unit.archer` | real art |
+| `unit.athenian_trireme` | real art |
 | `unit.black_army` | real art |
 | `unit.black_hoods` | real art |
 | `unit.bombard` | real art |
 | `unit.border_reiver` | real art |
 | `unit.bronze_dagger_warrior` | real art |
+| `unit.bronze_spearman` | real art |
 | `unit.builder` | real art |
 | `unit.caravel` | real art |
+| `unit.carian_mercenary` | real art |
 | `unit.catapult` | real art |
 | `unit.chariot` | real art |
 | `unit.chevalier` | real art |
+| `unit.chu_armoured_infantry` | real art |
 | `unit.chu_chariot` | real art |
 | `unit.companion_cavalry` | real art |
 | `unit.concejo_militia` | real art |
 | `unit.crossbowman` | real art |
 | `unit.dromon` | real art |
 | `unit.druzhina` | real art |
+| `unit.dyke_engineer` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
+| `unit.gallic_horseman` | real art |
 | `unit.galloglass` | real art |
 | `unit.ghulam` | real art |
+| `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
 | `unit.hanseatic_cog` | real art |
+| `unit.hillfort_militia` | real art |
 | `unit.hirdman` | real art |
 | `unit.hobelar` | real art |
 | `unit.hoplite` | real art |
@@ -987,6 +1154,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.hypaspist` | real art |
 | `unit.immortal` | real art |
 | `unit.imperial_knight` | real art |
+| `unit.jiji` | real art |
 | `unit.jinete` | real art |
 | `unit.kataphraktos` | real art |
 | `unit.knight` | real art |
@@ -996,40 +1164,66 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.lithuanian_horse` | real art |
 | `unit.longbowman` | real art |
 | `unit.longship` | real art |
+| `unit.machimoi` | real art |
 | `unit.magyar_horse_archer` | real art |
 | `unit.man_at_arms` | real art |
 | `unit.maryannu` | real art |
 | `unit.missionary` | real art |
+| `unit.moat_guard` | real art |
 | `unit.musketman` | real art |
 | `unit.naffatun` | real art |
+| `unit.nile_war_galley` | real art |
+| `unit.noble_lancer` | real art |
+| `unit.numidian_cavalry` | real art |
 | `unit.pavise_crossbowman` | real art |
+| `unit.peltast` | real art |
 | `unit.pikeman` | real art |
 | `unit.polish_knight` | real art |
+| `unit.qi_crossbowman` | real art |
+| `unit.qin_cavalry` | real art |
 | `unit.qin_crossbowman` | real art |
+| `unit.qin_halberdier` | real art |
 | `unit.quinquereme` | real art |
 | `unit.royal_trebuchet` | real art |
+| `unit.sacred_band` | real art |
+| `unit.sarissa_phalanx` | real art |
 | `unit.schiltron` | real art |
 | `unit.scout` | real art |
+| `unit.scythed_chariot` | real art |
+| `unit.scythian_axeman` | real art |
 | `unit.sea_canoe` | real art |
 | `unit.sergeant` | real art |
 | `unit.settler` | real art |
+| `unit.shangdang_scout` | real art |
 | `unit.slinger` | real art |
+| `unit.soldurii` | real art |
 | `unit.spearman` | real art |
 | `unit.spy` | real art |
 | `unit.steppe_horse_archer` | real art |
+| `unit.steppe_lancer` | real art |
+| `unit.steppe_raider` | real art |
 | `unit.swordsman` | real art |
+| `unit.takabara` | real art |
 | `unit.teutonic_knight` | real art |
 | `unit.trader` | real art |
 | `unit.trebuchet` | real art |
+| `unit.triarii` | real art |
 | `unit.trireme` | real art |
 | `unit.turkmen_raider` | real art |
 | `unit.ushkuinik` | real art |
 | `unit.varangian_guard` | real art |
+| `unit.wall_garrison` | real art |
 | `unit.war_elephant` | real art |
 | `unit.warrior` | real art |
+| `unit.wei_chariot` | real art |
 | `unit.woad_raider` | real art |
 | `unit.wu_zu` | real art |
 | `unit.yan_border_cavalry` | real art |
+| `unit.yangtze_warboat` | real art |
+| `unit.yanmen_garrison` | real art |
+| `unit.yemaek_archer` | real art |
+| `unit.yue_yi_assault` | real art |
+| `unit.zhao_halberdier` | real art |
 | `unit.zhao_horse_archer` | real art |
 | `wonder.alhambra` | placeholder |
 | `wonder.atlas_of_the_world` | placeholder |
@@ -1086,7 +1280,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + theatre-east-asia
 
-159 art ids: 106 with art, 53 on placeholders.
+193 art ids: 140 with art, 53 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -1164,44 +1358,66 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `religion.ru` | placeholder |
 | `religion.tengri` | placeholder |
 | `unit.archer` | real art |
+| `unit.athenian_trireme` | real art |
 | `unit.black_army` | real art |
+| `unit.black_hoods` | real art |
+| `unit.border_reiver` | real art |
 | `unit.bronze_dagger_warrior` | real art |
 | `unit.bronze_spearman` | real art |
 | `unit.builder` | real art |
+| `unit.carian_mercenary` | real art |
 | `unit.catapult` | real art |
 | `unit.chariot` | real art |
 | `unit.chevalier` | real art |
 | `unit.chu_armoured_infantry` | real art |
 | `unit.chu_chariot` | real art |
 | `unit.companion_cavalry` | real art |
+| `unit.concejo_militia` | real art |
 | `unit.crossbowman` | real art |
 | `unit.dromon` | real art |
 | `unit.druzhina` | real art |
 | `unit.dyke_engineer` | real art |
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
+| `unit.gallic_horseman` | real art |
+| `unit.galloglass` | real art |
 | `unit.ghulam` | real art |
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
+| `unit.hanseatic_cog` | real art |
 | `unit.hillfort_militia` | real art |
 | `unit.hirdman` | real art |
+| `unit.hobelar` | real art |
 | `unit.hoplite` | real art |
 | `unit.horse_archer` | real art |
 | `unit.horseman` | real art |
+| `unit.huscarl` | real art |
 | `unit.hussar` | real art |
 | `unit.hypaspist` | real art |
 | `unit.immortal` | real art |
+| `unit.imperial_knight` | real art |
 | `unit.jiji` | real art |
 | `unit.jinete` | real art |
+| `unit.kataphraktos` | real art |
 | `unit.knight` | real art |
+| `unit.knight_of_santiago` | real art |
 | `unit.legionary` | real art |
+| `unit.leidang` | real art |
+| `unit.lithuanian_horse` | real art |
 | `unit.longbowman` | real art |
 | `unit.longship` | real art |
+| `unit.machimoi` | real art |
+| `unit.magyar_horse_archer` | real art |
 | `unit.man_at_arms` | real art |
 | `unit.maryannu` | real art |
 | `unit.missionary` | real art |
 | `unit.moat_guard` | real art |
+| `unit.naffatun` | real art |
+| `unit.nile_war_galley` | real art |
 | `unit.noble_lancer` | real art |
+| `unit.numidian_cavalry` | real art |
+| `unit.pavise_crossbowman` | real art |
+| `unit.peltast` | real art |
 | `unit.pikeman` | real art |
 | `unit.polish_knight` | real art |
 | `unit.qi_crossbowman` | real art |
@@ -1209,21 +1425,33 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.qin_crossbowman` | real art |
 | `unit.qin_halberdier` | real art |
 | `unit.quinquereme` | real art |
+| `unit.royal_trebuchet` | real art |
+| `unit.sacred_band` | real art |
+| `unit.sarissa_phalanx` | real art |
 | `unit.schiltron` | real art |
 | `unit.scout` | real art |
+| `unit.scythed_chariot` | real art |
+| `unit.scythian_axeman` | real art |
 | `unit.sea_canoe` | real art |
+| `unit.sergeant` | real art |
 | `unit.settler` | real art |
 | `unit.shangdang_scout` | real art |
 | `unit.slinger` | real art |
+| `unit.soldurii` | real art |
 | `unit.spearman` | real art |
 | `unit.spy` | real art |
 | `unit.steppe_horse_archer` | real art |
+| `unit.steppe_lancer` | real art |
 | `unit.steppe_raider` | real art |
 | `unit.swordsman` | real art |
+| `unit.takabara` | real art |
 | `unit.teutonic_knight` | real art |
 | `unit.trader` | real art |
 | `unit.trebuchet` | real art |
+| `unit.triarii` | real art |
 | `unit.trireme` | real art |
+| `unit.turkmen_raider` | real art |
+| `unit.ushkuinik` | real art |
 | `unit.varangian_guard` | real art |
 | `unit.wall_garrison` | real art |
 | `unit.war_elephant` | real art |

@@ -72,7 +72,15 @@ export function foundCity(state, ruleset, factionId, tile) {
   };
   state.cities[id] = city;
   const radius = ruleset.tuning?.cities?.claimRadius ?? 1;
+  // Settling on a hex another of your cities owned (possible with cities 3 apart, December 2026):
+  // that city stops working it and places the citizen elsewhere.
+  const before = state.owner[tile] !== null ? state.cities[state.owner[tile]] : null;
   state.owner[tile] = id;
+  if (before && before.worked.includes(tile)) {
+    before.worked = before.worked.filter((t) => t !== tile);
+    before.locks = (before.locks ?? []).filter((t) => t !== tile);
+    assignCitizens(state, ruleset, before);
+  }
   for (let i = 0; i < state.owner.length; i += 1) {
     if (state.owner[i] === null && distance(state.map, tile, i) <= radius) state.owner[i] = id;
   }
