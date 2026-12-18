@@ -178,6 +178,7 @@ A unit may also give:
 - `timelines` and `speeds`: its own animations (the workshop's Pose tab makes these);
 - `size`: `"large"` draws the unit half as big again, for games that show units at game size (frames, scale and shadow all grow by 1.5); `"hd"` draws it three times as big (twice large), for drawing at half scale on high-density screens;
 - `frame`, `frames` or `directions` (8 or 16);
+- `rim`: `{ "bones": ["head"], "inner": 1, "outer": 2 }`, a firmer line round chosen bones: their own edge pixels `inner` steps darker where they meet empty space or something behind them, and the outline outside them `outer` steps darker still (a monster's head standing out from its shoulders);
 - `stretch`: `[sx, sy, sz]`, the whole figure scaled along its own axes after posing: `[1.16, 1.16, 0.76]` makes a dwarf short and broad, `[1.12, 1.12, 1.1]` a big jarl. Frames and the shadow grow to fit;
 - `aura`: `["fire"]` or `["frost"]`, flames or ice glints that flicker on every frame of every animation, at the part's `flame` or `frost` anchor (or the weapon tip);
 - `anchors`: anchors of its own, `{ name: { bone, at } }`, beside the parts' anchors;

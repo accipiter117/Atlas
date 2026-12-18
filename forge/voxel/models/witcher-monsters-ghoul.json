@@ -6,10 +6,10 @@
  "name": "Ghoul",
  "template": "beast",
  "pack": "witcher-monsters",
- "text": "A corpse-eater the size of a man bent double: pale grey hide, a spiny back, a long toothy skull and red eyes.",
+ "text": "A corpse-eater the size of a man bent double: pale grey hide stretched over ribs, a row of bone spines down the back, a long toothy skull and red eyes.",
  "parts": {
   "legs": "hind-legs",
-  "body": "hunched-ridge",
+  "body": "gaunt",
   "head": "ghoul",
   "arms": "claws-long",
   "extra": "none"
@@ -25,5 +25,882 @@
   1
  ],
  "mirror": true,
- "style": "rendered"
+ "style": "rendered",
+ "ownParts": {
+  "body": {
+   "gaunt": {
+    "name": "Gaunt spined body",
+    "text": "A gaunt body bent double, ribs showing, a pale belly and a row of bone spines down the back.",
+    "pieces": [
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0,
+         13.5,
+         3.4,
+         3.8,
+         2.8
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         1.4,
+         0,
+         16.4,
+         3.8,
+         4.2,
+         3.8
+        ],
+        "c": "2"
+       },
+       {
+        "ell": [
+         3.8,
+         0,
+         19.6,
+         4.6,
+         5.4,
+         3.6
+        ],
+        "c": "2"
+       },
+       {
+        "ell": [
+         4.6,
+         0,
+         17.4,
+         2.8,
+         3.2,
+         3.0
+        ],
+        "c": "3",
+        "clip": {
+         "x": [
+          5,
+          9
+         ]
+        }
+       },
+       {
+        "rod": [
+         6.9,
+         2.4,
+         16,
+         6.9,
+         0.96,
+         16.2
+        ],
+        "r": 0.35,
+        "c": "1"
+       },
+       {
+        "rod": [
+         6.9,
+         -2.4,
+         16,
+         6.9,
+         -0.96,
+         16.2
+        ],
+        "r": 0.35,
+        "c": "1"
+       },
+       {
+        "rod": [
+         6.9,
+         2.4,
+         17.8,
+         6.9,
+         0.96,
+         18.0
+        ],
+        "r": 0.35,
+        "c": "1"
+       },
+       {
+        "rod": [
+         6.9,
+         -2.4,
+         17.8,
+         6.9,
+         -0.96,
+         18.0
+        ],
+        "r": 0.35,
+        "c": "1"
+       },
+       {
+        "rod": [
+         -1.2,
+         0,
+         18.6,
+         -2.4,
+         0,
+         21.200000000000003
+        ],
+        "r": 0.55,
+        "c": "@"
+       },
+       {
+        "rod": [
+         0.6,
+         0,
+         21.2,
+         -0.6,
+         0,
+         23.8
+        ],
+        "r": 0.55,
+        "c": "@"
+       },
+       {
+        "rod": [
+         2.4,
+         0,
+         22.6,
+         1.2,
+         0,
+         25.200000000000003
+        ],
+        "r": 0.55,
+        "c": "@"
+       },
+       {
+        "rod": [
+         4.2,
+         0,
+         22.8,
+         3.0,
+         0,
+         25.400000000000002
+        ],
+        "r": 0.55,
+        "c": "@"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "timelines": {
+  "idle": {
+   "name": "Idle: crouched over the ground, sniffing for carrion, the head jerking up, the back heaving",
+   "frames": 8,
+   "keys": [
+    {
+     "bones": {
+      "chest": [
+       0,
+       26,
+       0
+      ],
+      "head": [
+       0,
+       -6,
+       0
+      ],
+      "armR": [
+       0,
+       -20,
+       0
+      ],
+      "armL": [
+       0,
+       -20,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       32,
+       4
+      ],
+      "head": [
+       0,
+       8,
+       6
+      ],
+      "armR": [
+       0,
+       -26,
+       0
+      ],
+      "armL": [
+       0,
+       -18,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      -0.3
+     ]
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       34,
+       -2
+      ],
+      "head": [
+       0,
+       12,
+       -6
+      ],
+      "armR": [
+       0,
+       -16,
+       0
+      ],
+      "armL": [
+       0,
+       -28,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      -0.4
+     ]
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       30,
+       0
+      ],
+      "head": [
+       0,
+       4,
+       0
+      ],
+      "armR": [
+       0,
+       -22,
+       0
+      ],
+      "armL": [
+       0,
+       -22,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       18,
+       0
+      ],
+      "head": [
+       0,
+       -30,
+       0
+      ],
+      "armR": [
+       0,
+       -14,
+       0
+      ],
+      "armL": [
+       0,
+       -14,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.5
+     ]
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       16,
+       6
+      ],
+      "head": [
+       0,
+       -32,
+       20
+      ],
+      "armR": [
+       0,
+       -12,
+       0
+      ],
+      "armL": [
+       0,
+       -16,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.6
+     ]
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       18,
+       -6
+      ],
+      "head": [
+       0,
+       -30,
+       -18
+      ],
+      "armR": [
+       0,
+       -16,
+       0
+      ],
+      "armL": [
+       0,
+       -12,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.5
+     ]
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       24,
+       0
+      ],
+      "head": [
+       0,
+       -12,
+       0
+      ],
+      "armR": [
+       0,
+       -20,
+       0
+      ],
+      "armL": [
+       0,
+       -20,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "walk": {
+   "name": "Walk: a hungry lope on feet and knuckles, low to the ground",
+   "frames": 8,
+   "eased": false,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      -0.4
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       0,
+       10
+      ],
+      "thighL": [
+       0,
+       -36,
+       0
+      ],
+      "shinL": [
+       0,
+       14,
+       0
+      ],
+      "thighR": [
+       0,
+       28,
+       0
+      ],
+      "shinR": [
+       0,
+       -8,
+       0
+      ],
+      "chest": [
+       0,
+       34,
+       -10
+      ],
+      "head": [
+       0,
+       -30,
+       8
+      ],
+      "armR": [
+       0,
+       -46,
+       0
+      ],
+      "armL": [
+       0,
+       24,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      1.0
+     ],
+     "bones": {
+      "thighL": [
+       0,
+       6,
+       0
+      ],
+      "thighR": [
+       0,
+       -14,
+       0
+      ],
+      "shinR": [
+       0,
+       -44,
+       0
+      ],
+      "chest": [
+       0,
+       30,
+       0
+      ],
+      "head": [
+       0,
+       -22,
+       0
+      ],
+      "armR": [
+       0,
+       -14,
+       0
+      ],
+      "armL": [
+       0,
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      -0.4
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       0,
+       -10
+      ],
+      "thighR": [
+       0,
+       -36,
+       0
+      ],
+      "shinR": [
+       0,
+       14,
+       0
+      ],
+      "thighL": [
+       0,
+       28,
+       0
+      ],
+      "shinL": [
+       0,
+       -8,
+       0
+      ],
+      "chest": [
+       0,
+       34,
+       10
+      ],
+      "head": [
+       0,
+       -30,
+       -8
+      ],
+      "armR": [
+       0,
+       24,
+       0
+      ],
+      "armL": [
+       0,
+       -46,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0,
+      0,
+      1.0
+     ],
+     "bones": {
+      "thighR": [
+       0,
+       6,
+       0
+      ],
+      "thighL": [
+       0,
+       -14,
+       0
+      ],
+      "shinL": [
+       0,
+       -44,
+       0
+      ],
+      "chest": [
+       0,
+       30,
+       0
+      ],
+      "head": [
+       0,
+       -22,
+       0
+      ],
+      "armR": [
+       0,
+       -6,
+       0
+      ],
+      "armL": [
+       0,
+       -14,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "attack": {
+   "name": "Attack: drops low, pounces with claws spread, bites down and tears, then backs off",
+   "frames": 10,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9
+   ],
+   "keys": [
+    {
+     "bones": {
+      "chest": [
+       0,
+       24,
+       0
+      ],
+      "head": [
+       0,
+       -22,
+       0
+      ],
+      "armR": [
+       0,
+       -20,
+       0
+      ],
+      "armL": [
+       0,
+       -20,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -1.5,
+      0,
+      -1.5
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       14,
+       0
+      ],
+      "thighL": [
+       0,
+       -40,
+       0
+      ],
+      "shinL": [
+       0,
+       50,
+       0
+      ],
+      "thighR": [
+       0,
+       -40,
+       0
+      ],
+      "shinR": [
+       0,
+       50,
+       0
+      ],
+      "chest": [
+       0,
+       34,
+       0
+      ],
+      "head": [
+       0,
+       -36,
+       0
+      ],
+      "armR": [
+       0,
+       10,
+       -10
+      ],
+      "armL": [
+       0,
+       10,
+       10
+      ]
+     }
+    },
+    {
+     "root": [
+      3,
+      0,
+      2
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -4,
+       0
+      ],
+      "thighL": [
+       0,
+       30,
+       0
+      ],
+      "thighR": [
+       0,
+       30,
+       0
+      ],
+      "chest": [
+       0,
+       8,
+       0
+      ],
+      "head": [
+       0,
+       -16,
+       0,
+       0,
+       0,
+       0,
+       1.08,
+       1.08,
+       1.08
+      ],
+      "armR": [
+       0,
+       -95,
+       -10
+      ],
+      "armL": [
+       0,
+       -95,
+       10
+      ]
+     }
+    },
+    {
+     "root": [
+      5,
+      0,
+      1.5
+     ],
+     "bones": {
+      "chest": [
+       0,
+       30,
+       0
+      ],
+      "head": [
+       0,
+       14,
+       0
+      ],
+      "armR": [
+       0,
+       30,
+       -4
+      ],
+      "armL": [
+       0,
+       -40,
+       4
+      ]
+     }
+    },
+    {
+     "root": [
+      5,
+      0,
+      0.5
+     ],
+     "bones": {
+      "chest": [
+       0,
+       34,
+       0
+      ],
+      "head": [
+       0,
+       4,
+       0
+      ],
+      "armR": [
+       0,
+       -40,
+       -4
+      ],
+      "armL": [
+       0,
+       34,
+       4
+      ]
+     }
+    },
+    {
+     "root": [
+      2,
+      0,
+      0
+     ],
+     "bones": {
+      "chest": [
+       0,
+       26,
+       0
+      ],
+      "head": [
+       0,
+       -18,
+       0
+      ],
+      "armR": [
+       0,
+       -24,
+       0
+      ],
+      "armL": [
+       0,
+       -10,
+       0
+      ],
+      "thighL": [
+       0,
+       16,
+       0
+      ],
+      "thighR": [
+       0,
+       -16,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "chest": [
+       0,
+       24,
+       0
+      ],
+      "head": [
+       0,
+       -22,
+       0
+      ],
+      "armR": [
+       0,
+       -20,
+       0
+      ],
+      "armL": [
+       0,
+       -20,
+       0
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "5": [
+     "hit"
+    ],
+    "6": [
+     "dust:0"
+    ],
+    "7": [
+     "dust:1"
+    ]
+   }
+  }
+ },
+ "rim": {
+  "bones": [
+   "head"
+  ],
+  "inner": 1,
+  "outer": 2
+ }
 }

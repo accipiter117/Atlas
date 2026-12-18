@@ -59,7 +59,7 @@ function shade(ch, ramps, b, lift = 0, strong = false) {
  * Returns { w, h, rows: [string], clipped }.
  */
 export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
-  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null, water = false, sink = false, pitch = PITCH, edgeStyle = 'ink', castShadow = false, yaw = 0, light = null } = opts;
+  const { dir = 0, dirs = DIRECTIONS, frame = { w: 56, h: 60, ox: 28, oy: 52 }, scale = 1, samples: S = 4, edges = 2.6, shadow = { rx: 8, ry: 3 }, outline = 'K', anchors = {}, stretch = null, water = false, sink = false, pitch = PITCH, edgeStyle = 'ink', castShadow = false, yaw = 0, light = null, rim = null } = opts;
   // light: [x, y, z] towards the light, for a piece that wants it lower and more from the left (scenery).
   const LIGHT = light ? norm(light) : LIGHT0;
   // The camera: tilted down by pitch degrees (30 for the isometric view), looking along +y.
@@ -70,6 +70,8 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   const fx = pose.fx || [];
   const W = frame.w * S; const H = frame.h * S;
   const letters = new Array(W * H).fill(null); const depth = new Float32Array(W * H).fill(-Infinity);
+  // rim: which samples belong to the chosen bones, so their outline can be drawn firmer.
+  const rimBones = rim && rim.bones ? new Set(rim.bones) : null; const tags = rimBones ? new Uint8Array(W * H) : null;
   const bones = boneTransforms(skeleton, pose);
   const heading = rotZ(-dir * (360 / dirs) - yaw); // yaw: a set turn (a piece seen only from the south east)
   const total = {}; for (const [id, m] of Object.entries(bones)) total[id] = mul(heading, m);
@@ -93,6 +95,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
   const gated = gate > -Infinity || gate2 < Infinity;
   for (const v of compiled.voxels) {
     const m = total[v.bone];
+    const tag = rimBones && rimBones.has(v.bone) ? 1 : 0;
     if (!m) continue; // a part on a bone this unit does not have (free arms on a plain soldier) is not drawn
     if (size[v.bone] < 0.04) continue;
     if (gated && !v.bone.startsWith('fx')) { const gx = apply(bones[v.bone], [(v.x + 0.5) * vs, (v.y + 0.5) * vs, (v.z + 0.5) * vs])[0]; if (gx < gate || gx > gate2) continue; }
@@ -118,12 +121,13 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
       if (v.n) { let sn = turn(m, v.n); if (sc) { const l = Math.hypot(...sn) || 1; sn = sn.map((q) => q / l); } b = 0.7 * (sn[0] * LIGHT[0] + sn[1] * LIGHT[1] + sn[2] * LIGHT[2]) + 0.3 * b; }
       let ch = shade(v.c, ramps, b, 0, !!v.n);
       if (v.ao > 0.3) ch = shade(ch, ramps, 0, v.ao > 0.55 ? -2 : -1); // a crease: darker
-      clipped += fillQuad(pts, near, ch, letters, depth, W, H);
+      clipped += fillQuad(pts, near, ch, letters, depth, W, H, tags, tag);
     }
   }
   // Shrink: the most common letter among a pixel's samples, if enough of the pixel is covered.
   const w = frame.w; const h = frame.h;
   const out = new Array(w * h).fill('.'); const od = new Float32Array(w * h).fill(-Infinity);
+  const rimAt = new Set();
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const count = new Map(); let filled = 0; const best = new Map();
     for (let sy = 0; sy < S; sy++) for (let sx = 0; sx < S; sx++) {
@@ -135,6 +139,7 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
     let pick = null; let n = -1;
     for (const [ch, c] of count) if (c > n || (c === n && best.get(ch) > best.get(pick))) { pick = ch; n = c; }
     out[y * w + x] = pick; od[y * w + x] = best.get(pick);
+    if (tags) { let t = 0; for (let sy = 0; sy < S; sy++) for (let sx = 0; sx < S; sx++) t += tags[(y * S + sy) * W + x * S + sx]; if (t * 2 >= filled) rimAt.add(y * w + x); }
   }
   // A hit flash: the whole figure two steps lighter for one frame (no blood).
   if (fx.includes('hit')) for (let i = 0; i < out.length; i++) if (out[i] !== '.') out[i] = shade(out[i], ramps, 0, 2);
@@ -158,6 +163,22 @@ export function renderFrame(compiled, skeleton, ramps, pose, opts = {}) {
     if (edgeStyle === 'none') continue;
     const by = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([dx, dy]) => solid(x + dx, y + dy));
     if (by) result[y * w + x] = edgeStyle === 'self' ? darker(out[(y + by[1]) * w + x + by[0]], 2) : outline;
+  }
+  // A firmer line round the rim bones: their own edge pixels a step darker where they meet empty
+  // space or something behind them, and the outline outside them darker still.
+  if (rimAt.size && edgeStyle !== 'none') {
+    const inner = rim.inner ?? 1; const outer = rim.outer ?? 1;
+    const step = (ch, k) => { const r = ramps[ch]; return r ? r.ramp[Math.max(0, r.i - k)] : ch; };
+    const was = result.slice();
+    for (const i of rimAt) {
+      const x = i % w; const y = (i - x) / w;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const X = x + dx; const Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
+        const j = Y * w + X;
+        if (out[j] === '.') { if (outer && was[j] !== '.') result[j] = step(was[j], outer); continue; }
+        if (!rimAt.has(j) && od[j] < od[i] - 0.5 && inner) { result[i] = step(was[i], inner); }
+      }
+    }
   }
   if (shadow && castShadow && casters.length) {
     // A real shadow: every voxel dropped to the ground along the light (from the top left, high
@@ -338,7 +359,7 @@ const FLASH = [[0, 0, 'W'], [1, 0, 'y'], [-1, 0, 'y'], [0, 1, 'y'], [0, -1, 'y']
 
 // Fill a convex quad (four screen points, in samples) at one depth. Returns how many of its
 // samples fell outside the frame (to warn about clipping).
-function fillQuad(p, near, ch, letters, depth, W, H) {
+function fillQuad(p, near, ch, letters, depth, W, H, tags = null, tag = 0) {
   const xs = p.map((q) => q[0]); const ys = p.map((q) => q[1]);
   const x0 = Math.floor(Math.min(...xs)); const x1 = Math.ceil(Math.max(...xs));
   const y0 = Math.floor(Math.min(...ys)); const y1 = Math.ceil(Math.max(...ys));
@@ -351,7 +372,7 @@ function fillQuad(p, near, ch, letters, depth, W, H) {
     if (!(e.every((v) => v >= 0) || e.every((v) => v <= 0))) continue;
     if (x < 0 || y < 0 || x >= W || y >= H) { out++; continue; }
     const i = y * W + x;
-    if (near > depth[i]) { depth[i] = near; letters[i] = ch; }
+    if (near > depth[i]) { depth[i] = near; letters[i] = ch; if (tags) tags[i] = tag; }
   }
   return out;
 }

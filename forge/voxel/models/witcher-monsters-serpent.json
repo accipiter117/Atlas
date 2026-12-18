@@ -23,5 +23,12 @@
   1.6
  ],
  "mirror": true,
- "style": "rendered"
+ "style": "rendered",
+ "rim": {
+  "bones": [
+   "head"
+  ],
+  "inner": 1,
+  "outer": 2
+ }
 }

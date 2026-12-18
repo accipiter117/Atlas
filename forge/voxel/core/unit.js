@@ -68,6 +68,8 @@ export function prepare(model, template, pack, library = null) {
     // model.joints moves a template bone's joint; model.bones adds bones of its own (a right arm
     // that moves apart from the rifle, a grenade), each after its parent.
     skeleton: model.joints || model.bones ? { ...template.skeleton, bones: [...template.skeleton.bones.map((b) => (model.joints?.[b.id] ? { ...b, joint: model.joints[b.id] } : b)), ...(model.bones || [])] } : template.skeleton,
+    // rim: { bones, inner, outer }: a firmer line round chosen bones (a monster's head against its body).
+    rim: model.rim || null,
     yaw: model.yaw ?? template.yaw ?? 0,
     light: model.light ?? template.light ?? null,
     ramps: rampsOf(pack.roles),
@@ -183,7 +185,7 @@ export const frameOf = (u, anim) => u.frames[anim] || u.frame;
 export function renderOne(u, anim, dir, i, timeline = u.timelines[anim]) {
   const poses = posesOf(u, anim, timeline);
   const n = Math.min(i, poses.length - 1);
-  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir: u.face ?? dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light });
+  return renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, poses[n], n), { dir: u.face ?? dir, dirs: u.directions, frame: frameOf(u, anim), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light, rim: u.rim });
 }
 /**
  * An animation's poses, with secondary motion added: bones the template lists in `follow` (a
@@ -228,8 +230,8 @@ export function renderUnit(u, { dirs = u.directions, anims = Object.keys(u.timel
   const out = {};
   for (const a of anims) {
     const poses = posesOf(u, a);
-    if (u.face !== null && u.face !== undefined) { const one = poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: u.face, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light })); out[a] = Array.from({ length: dirs }, () => one); continue; }
-    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light })));
+    if (u.face !== null && u.face !== undefined) { const one = poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: u.face, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light, rim: u.rim })); out[a] = Array.from({ length: dirs }, () => one); continue; }
+    out[a] = Array.from({ length: dirs }, (_, d) => poses.map((pose, i) => renderFrame(u.compiled, u.skeleton, u.ramps, withAura(u, pose, i), { dir: d, dirs, frame: frameOf(u, a), scale: u.scale, anchors: u.anchors, shadow: u.shadow, stretch: u.stretch, water: u.water, pitch: u.pitch, edgeStyle: u.edgeStyle, castShadow: u.castShadow, sink: u.sink, yaw: u.yaw, light: u.light, rim: u.rim })));
   }
   return out;
 }

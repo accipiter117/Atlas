@@ -701,3 +701,19 @@ test('units marked hd have sharper sheets, one per animation, twice the large si
     }
   }
 });
+
+test('rim: a firmer line round chosen bones only darkens edge pixels, and only near those bones', async () => {
+  const model = await json('forge/voxel/models/witcher-monsters-nekker.json');
+  const lib = Array.isArray(model.parts) ? null : await json(`forge/voxel/parts/${model.template}.json`);
+  const tpl = await json(`forge/voxel/templates/${model.template}.json`); const pack = await json(`forge/presets/packs/${model.pack}.json`);
+  const withRim = prepare(model, tpl, pack, lib); const without = prepare({ ...model, rim: null }, tpl, pack, lib);
+  const a = renderOne(withRim, 'idle', 1, 0).rows; const b = renderOne(without, 'idle', 1, 0).rows;
+  let changed = 0;
+  for (let y = 0; y < a.length; y++) for (let x = 0; x < a[y].length; x++) {
+    if (a[y][x] === b[y][x]) continue;
+    changed++;
+    assert.notEqual(b[y][x], '.', 'the rim never paints empty space');
+    assert.notEqual(a[y][x], '.', 'the rim never removes a pixel');
+  }
+  assert.ok(changed > 0 && changed < 80, `a thin line, not a repaint (${changed} pixels)`);
+});

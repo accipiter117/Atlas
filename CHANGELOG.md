@@ -1,5 +1,15 @@
 # Changelog
 
+## Witcher monsters pass (Dec 2026)
+
+- All nine Witcher monsters keep their original heads, now with a firmer outline round the head (a new `rim` option on models: chosen bones get a darker edge line, see forge/voxel/FORMAT.md).
+- Nekker: a scrawny ribbed body with spine bumps, bowed legs and long knuckle-walking arms, a little bigger; new panting and scratching idle, scuttling walk, and a coil, spring and rake attack.
+- Drowner: long webbed legs and claws with forearm fins, torn shirt strips and weed; a swaying, gulping idle, a rolling shamble and a two-claw slashing attack.
+- Ghoul: a gaunt body with ribs and a row of bone spines; a sniffing crouch, a low lope and a pounce.
+- Water hag: a swaying idle with a beckoning claw, a hobble and a two-claw lunge.
+- Fleder, harpy and griffin: fuller wingbeats with the wingtips trailing each stroke, the head looking about, the legs swinging; the griffin's tail swishes in time.
+- Siren and sea serpent: the head outline only.
+
 ## Unit art: the Witcher kingdoms (Dec 2026)
 
 - Every Witcher kingdom now has a culture look, so its standard units use Sprite Forge art instead of the older sprites: Temeria, Redania, Kaedwen, Aedirn and Kovir look Latin, Nilfgaard Orthodox, Skellige Norse, and the Scoia'tael Celtic, then Latin from the medieval era. Their own Witcher sheets still come first.
