@@ -1,0 +1,157 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "atlas-france-royal-trebuchet",
+  "name": "Royal trebuchet (France)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 200,
+      "length": 4,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 225,
+        "h": 126
+      },
+      "origin": {
+        "x": 106,
+        "y": 83
+      },
+      "cols": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "walk": {
+      "ms": 100,
+      "length": 8,
+      "loop": true,
+      "y": 1008,
+      "frame": {
+        "w": 225,
+        "h": 126
+      },
+      "origin": {
+        "x": 106,
+        "y": 83
+      },
+      "cols": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2
+      ]
+    },
+    "fire": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 2016,
+      "frame": {
+        "w": 363,
+        "h": 248
+      },
+      "origin": {
+        "x": 182,
+        "y": 185
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    "run-up": {
+      "ms": 110,
+      "length": 8,
+      "loop": false,
+      "y": 4000,
+      "frame": {
+        "w": 264,
+        "h": 159
+      },
+      "origin": {
+        "x": 125,
+        "y": 106
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 5272,
+      "frame": {
+        "w": 225,
+        "h": 126
+      },
+      "origin": {
+        "x": 106,
+        "y": 83
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 6280,
+      "frame": {
+        "w": 363,
+        "h": 248
+      },
+      "origin": {
+        "x": 182,
+        "y": 185
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas French unique unit",
+  "team": {
+    "role": "accent",
+    "letters": "efghi",
+    "image": "atlas-france-royal-trebuchet-team.png"
+  },
+  "size": {
+    "w": 2541,
+    "h": 8264
+  },
+  "image": "atlas-france-royal-trebuchet.png"
+}

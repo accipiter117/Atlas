@@ -1,0 +1,493 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-scotland-schiltron",
+ "name": "Schiltron (Scotland)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Scottish unique unit",
+ "text": "Scotland's schiltron spearmen: a padded jack and a kettle hat with a plume in the owner's colour, and a long spear braced against the charge.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "gambeson",
+  "head": "face-beard",
+  "headgear": "hat",
+  "arms": "two-hand-cloth",
+  "weapon": "pike"
+ },
+ "ownParts": {
+  "headgear": {
+   "hat": {
+    "name": "Helmet with a plume",
+    "text": "A helmet with a plume in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.6,
+         0.5,
+         36,
+         3.4,
+         3.3,
+         3.6
+        ],
+        "c": "=",
+        "clip": {
+         "x": [
+          -5,
+          2
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.5,
+         0.5,
+         40.4,
+         3.3,
+         3.2,
+         2.4
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          40,
+          46
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.5,
+         0.5,
+         40,
+         5.3,
+         5.1,
+         0.9
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          40,
+          40
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.5,
+         0.5,
+         40,
+         4.8,
+         4.6,
+         0.9
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          40,
+          40
+         ]
+        }
+       },
+       {
+        "rod": [
+         0,
+         0.5,
+         44,
+         -3,
+         0.5,
+         47.5
+        ],
+        "r": 0.8,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "pike": {
+    "name": "Pike",
+    "text": "A long pike held in both hands, raised until it is lowered to receive a charge.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -8,
+         -6,
+         14,
+         24,
+         4,
+         47
+        ],
+        "r": 0.42,
+        "c": "c"
+       },
+       {
+        "rod": [
+         24,
+         4,
+         47,
+         25.8,
+         4.6,
+         49
+        ],
+        "r": 0.5,
+        "c": "^"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       25.8,
+       4.6,
+       49
+      ]
+     }
+    }
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e8bc94",
+  "clothA": "#2a4a7a",
+  "clothB": "#8a7a5a",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#4a6a3a"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: the pike lowered level and driven forward",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       0,
+       38,
+       0
+      ],
+      "armL": [
+       0,
+       38,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      1.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       42,
+       -4
+      ],
+      "armL": [
+       0,
+       42,
+       -4
+      ],
+      "chest": [
+       0,
+       12,
+       0
+      ],
+      "thighL": [
+       0,
+       -20,
+       0
+      ],
+      "shinL": [
+       0,
+       14,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      1.2,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       40,
+       0
+      ],
+      "armL": [
+       0,
+       40,
+       0
+      ],
+      "chest": [
+       0,
+       8,
+       0
+      ]
+     }
+    },
+    {}
+   ]
+  },
+  "death": {
+   "name": "Death: struck, the knees go, falls back and lies still",
+   "frames": 10,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    7,
+    9
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -1,
+      0,
+      0
+     ],
+     "bones": {
+      "chest": [
+       0,
+       -14,
+       0
+      ],
+      "head": [
+       0,
+       -16,
+       0
+      ],
+      "armR": [
+       0,
+       -20,
+       0
+      ],
+      "armL": [
+       0.0,
+       -14.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "root": [
+      -1,
+      0,
+      -6
+     ],
+     "bones": {
+      "thighL": [
+       0,
+       -50,
+       0
+      ],
+      "shinL": [
+       0,
+       80,
+       0
+      ],
+      "thighR": [
+       0,
+       -40,
+       0
+      ],
+      "shinR": [
+       0,
+       75,
+       0
+      ],
+      "chest": [
+       0,
+       -10,
+       0
+      ],
+      "head": [
+       0,
+       -10,
+       0
+      ],
+      "armR": [
+       0,
+       130,
+       10
+      ],
+      "armL": [
+       0.0,
+       130,
+       7.0
+      ]
+     }
+    },
+    {
+     "root": [
+      2,
+      0,
+      -9
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -55,
+       0
+      ],
+      "thighL": [
+       0,
+       -20,
+       0
+      ],
+      "shinL": [
+       0,
+       40,
+       0
+      ],
+      "thighR": [
+       0,
+       -15,
+       0
+      ],
+      "shinR": [
+       0,
+       35,
+       0
+      ],
+      "chest": [
+       0,
+       -8,
+       0
+      ],
+      "head": [
+       0,
+       -12,
+       0
+      ],
+      "armR": [
+       0,
+       130,
+       20
+      ],
+      "armL": [
+       0.0,
+       130,
+       14.0
+      ]
+     }
+    },
+    {
+     "root": [
+      4,
+      0,
+      -10.5
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -88,
+       0
+      ],
+      "thighL": [
+       0,
+       6,
+       0
+      ],
+      "shinL": [
+       0,
+       4,
+       0
+      ],
+      "thighR": [
+       0,
+       2,
+       0
+      ],
+      "shinR": [
+       0,
+       10,
+       0
+      ],
+      "chest": [
+       0,
+       -2,
+       0
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "armR": [
+       0,
+       130,
+       25
+      ],
+      "armL": [
+       0.0,
+       130,
+       17.5
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "hit"
+    ],
+    "8": [
+     "dust:0"
+    ],
+    "9": [
+     "dust:1"
+    ]
+   }
+  }
+ },
+ "frame": {
+  "w": 100,
+  "h": 80,
+  "ox": 50,
+  "oy": 66
+ },
+ "frames": {
+  "death": {
+   "w": 110,
+   "h": 86,
+   "ox": 55,
+   "oy": 66
+  }
+ }
+}

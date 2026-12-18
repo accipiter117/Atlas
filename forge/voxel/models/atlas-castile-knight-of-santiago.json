@@ -1,0 +1,292 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-castile-knight-of-santiago",
+ "name": "Knight of Santiago (Castile)",
+ "template": "cavalry",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Castilian unique unit",
+ "text": "The Order of Santiago: a white mantle with the red sword-cross, a great helm and a lance; the owner's colour is the cross and the horse's cloth.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "mantle",
+  "head": "face",
+  "headgear": "great-helm",
+  "arms": "mail-arms",
+  "weapon": "lance",
+  "shield": "cross",
+  "horse-legs": "plain",
+  "horse-body": "caparison",
+  "horse-head": "plain",
+  "horse-tail": "plain",
+  "tack": "saddle"
+ },
+ "ownParts": {
+  "body": {
+   "mantle": {
+    "name": "White mantle",
+    "text": "A white mantle with the sword-cross.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.5,
+         5.0,
+         6.6,
+         7.6
+        ],
+        "c": "%"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         33.8,
+         5.1,
+         6.7,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "rod": [
+         3.2,
+         0.5,
+         33,
+         3.2,
+         0.5,
+         43
+        ],
+        "r": 0.5,
+        "c": "f"
+       },
+       {
+        "rod": [
+         3.2,
+         -2.6,
+         41,
+         3.2,
+         3.6,
+         41
+        ],
+        "r": 0.6,
+        "c": "f"
+       },
+       {
+        "ell": [
+         3.2,
+         0.5,
+         43.5,
+         0.6,
+         0.8,
+         0.8
+        ],
+        "c": "f"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         -2,
+         0.5,
+         32,
+         22,
+         4.8,
+         6.0,
+         5.8,
+         7.0
+        ],
+        "c": "%"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "lance": {
+    "name": "Lance",
+    "text": "A long lance with a pennant in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -8,
+         -8.8,
+         36,
+         16,
+         -8.2,
+         44
+        ],
+        "r": 0.45,
+        "c": "c"
+       },
+       {
+        "rod": [
+         16,
+         -8.2,
+         44,
+         18.6,
+         -8.1,
+         44.8
+        ],
+        "r": 0.5,
+        "c": "^"
+       },
+       {
+        "box": [
+         12,
+         -8.2,
+         44.5,
+         15,
+         -8.2,
+         46.5
+        ],
+        "c": "7"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       18.6,
+       -8.1,
+       44.8
+      ]
+     }
+    }
+   }
+  },
+  "shield": {
+   "cross": {
+    "name": "Heater shield",
+    "text": "A heater shield with its own device.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         4,
+         9,
+         44,
+         0.6,
+         4.6,
+         4
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          3,
+          4
+         ],
+         "z": [
+          41,
+          46
+         ]
+        }
+       },
+       {
+        "frustum": [
+         4,
+         9,
+         41.5,
+         32,
+         0.6,
+         4.6,
+         0.6,
+         0.6
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          3,
+          4
+         ]
+        }
+       },
+       {
+        "box": [
+         4,
+         5,
+         41.5,
+         4,
+         13,
+         44.5
+        ],
+        "c": "%"
+       },
+       {
+        "frustum": [
+         4.4,
+         9,
+         41.5,
+         33,
+         0.6,
+         4.0,
+         0.6,
+         0.4
+        ],
+        "c": "%",
+        "clip": {
+         "x": [
+          4,
+          4
+         ]
+        }
+       },
+       {
+        "rod": [
+         4.8,
+         9,
+         34,
+         4.8,
+         9,
+         43
+        ],
+        "r": 0.5,
+        "c": "f"
+       },
+       {
+        "rod": [
+         4.8,
+         6.4,
+         41,
+         4.8,
+         11.6,
+         41
+        ],
+        "r": 0.5,
+        "c": "f"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#d0a070",
+  "clothA": "#ece4d0",
+  "clothB": "#ece4d0",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#b02a22",
+  "trim": "#d0a020",
+  "coat": "#e8e0d0"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

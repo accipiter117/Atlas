@@ -1,0 +1,179 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-england-longbowman",
+ "name": "Longbowman (England)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas English unique unit",
+ "text": "England's longbowmen: a padded jack, a flat cap with a feather in the owner's colour, a bow as tall as the man and a quiver on the back.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "kit": "back-quiver",
+  "body": "gambeson",
+  "head": "face-moustache",
+  "headgear": "flat-cap",
+  "arms": "bow-arms",
+  "weapon": "arrow",
+  "shield": "tall-bow"
+ },
+ "ownParts": {
+  "shield": {
+   "tall-bow": {
+    "name": "Longbow",
+    "text": "A self bow taller than the archer.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         10,
+         4.5,
+         28,
+         8.6,
+         4.2,
+         42
+        ],
+        "r": 0.5,
+        "c": "c"
+       },
+       {
+        "rod": [
+         10,
+         4.5,
+         28,
+         8.6,
+         4.2,
+         12
+        ],
+        "r": 0.5,
+        "c": "c"
+       },
+       {
+        "rod": [
+         8.6,
+         4.2,
+         42,
+         8.6,
+         4.2,
+         12
+        ],
+        "r": 0.15,
+        "c": "%"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "clothA": "#7a6a4a",
+  "clothB": "#d8c8a0",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#8a8e94"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: raise the bow, draw, loose, lower",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armL": [
+       0,
+       -6,
+       0
+      ],
+      "armR": [
+       0,
+       -6,
+       0
+      ],
+      "head": [
+       0,
+       4,
+       -6
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armL": [
+       0,
+       -10,
+       -6
+      ],
+      "armR": [
+       0,
+       -8,
+       -6,
+       -5.5,
+       -1.2,
+       0.6
+      ],
+      "head": [
+       0,
+       4,
+       -8
+      ],
+      "chest": [
+       0,
+       -3,
+       10
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armL": [
+       0,
+       -11,
+       -6
+      ],
+      "armR": [
+       0,
+       -6,
+       14,
+       -1.6,
+       -1.6,
+       0.4
+      ],
+      "head": [
+       0,
+       4,
+       -8
+      ],
+      "chest": [
+       0,
+       -2,
+       8
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

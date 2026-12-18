@@ -1,0 +1,161 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "atlas-medieval-bombard",
+  "name": "Bombard (renaissance)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 200,
+      "length": 4,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 177,
+        "h": 99
+      },
+      "origin": {
+        "x": 83,
+        "y": 65
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    "walk": {
+      "ms": 100,
+      "length": 8,
+      "loop": true,
+      "y": 792,
+      "frame": {
+        "w": 177,
+        "h": 99
+      },
+      "origin": {
+        "x": 83,
+        "y": 65
+      },
+      "cols": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2
+      ]
+    },
+    "fire": {
+      "ms": 90,
+      "length": 12,
+      "loop": false,
+      "y": 1584,
+      "frame": {
+        "w": 286,
+        "h": 195
+      },
+      "origin": {
+        "x": 143,
+        "y": 146
+      },
+      "cols": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "run-up": {
+      "ms": 110,
+      "length": 8,
+      "loop": false,
+      "y": 3144,
+      "frame": {
+        "w": 208,
+        "h": 125
+      },
+      "origin": {
+        "x": 99,
+        "y": 83
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 4144,
+      "frame": {
+        "w": 177,
+        "h": 99
+      },
+      "origin": {
+        "x": 83,
+        "y": 65
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 4936,
+      "frame": {
+        "w": 286,
+        "h": 195
+      },
+      "origin": {
+        "x": 143,
+        "y": 146
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas renaissance siege engines",
+  "team": {
+    "role": "clothA",
+    "letters": "56789",
+    "image": "atlas-medieval-bombard-team.png"
+  },
+  "size": {
+    "w": 3146,
+    "h": 6496
+  },
+  "image": "atlas-medieval-bombard.png"
+}

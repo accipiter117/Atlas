@@ -1,0 +1,288 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-france-chevalier",
+ "name": "Chevalier (France)",
+ "template": "cavalry",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas French unique unit",
+ "text": "France's chevaliers: a great helm with a crest, a lance, a blue shield with golden lilies, and a caparison in the owner's colour.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "plate-tabard",
+  "head": "face",
+  "headgear": "great-helm-plume",
+  "arms": "plate-arms",
+  "weapon": "lance",
+  "shield": "lilies",
+  "horse-legs": "plain",
+  "horse-body": "caparison",
+  "horse-head": "chanfron",
+  "horse-tail": "plain",
+  "tack": "saddle"
+ },
+ "ownParts": {
+  "weapon": {
+   "lance": {
+    "name": "Lance",
+    "text": "A long lance with a pennant in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -8,
+         -8.8,
+         36,
+         16,
+         -8.2,
+         44
+        ],
+        "r": 0.45,
+        "c": "c"
+       },
+       {
+        "rod": [
+         16,
+         -8.2,
+         44,
+         18.6,
+         -8.1,
+         44.8
+        ],
+        "r": 0.5,
+        "c": "^"
+       },
+       {
+        "box": [
+         12,
+         -8.2,
+         44.5,
+         15,
+         -8.2,
+         46.5
+        ],
+        "c": "7"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       18.6,
+       -8.1,
+       44.8
+      ]
+     }
+    }
+   }
+  },
+  "shield": {
+   "lilies": {
+    "name": "Heater shield",
+    "text": "A heater shield with its own device.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         4,
+         9,
+         44,
+         0.6,
+         4.6,
+         4
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          3,
+          4
+         ],
+         "z": [
+          41,
+          46
+         ]
+        }
+       },
+       {
+        "frustum": [
+         4,
+         9,
+         41.5,
+         32,
+         0.6,
+         4.6,
+         0.6,
+         0.6
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          3,
+          4
+         ]
+        }
+       },
+       {
+        "box": [
+         4,
+         5,
+         41.5,
+         4,
+         13,
+         44.5
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         4.4,
+         9,
+         41.5,
+         33,
+         0.6,
+         4.0,
+         0.6,
+         0.4
+        ],
+        "c": "7",
+        "clip": {
+         "x": [
+          4,
+          4
+         ]
+        }
+       },
+       {
+        "rod": [
+         4.8,
+         7,
+         40,
+         4.8,
+         7,
+         42.6
+        ],
+        "r": 0.5,
+        "c": "g"
+       },
+       {
+        "rod": [
+         4.8,
+         7,
+         41,
+         4.8,
+         5.8,
+         42.2
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         4.8,
+         7,
+         41,
+         4.8,
+         8.2,
+         42.2
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         4.8,
+         11,
+         40,
+         4.8,
+         11,
+         42.6
+        ],
+        "r": 0.5,
+        "c": "g"
+       },
+       {
+        "rod": [
+         4.8,
+         11,
+         41,
+         4.8,
+         9.8,
+         42.2
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         4.8,
+         11,
+         41,
+         4.8,
+         12.2,
+         42.2
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         4.8,
+         9,
+         35,
+         4.8,
+         9,
+         37.6
+        ],
+        "r": 0.5,
+        "c": "g"
+       },
+       {
+        "rod": [
+         4.8,
+         9,
+         36,
+         4.8,
+         7.8,
+         37.2
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         4.8,
+         9,
+         36,
+         4.8,
+         10.2,
+         37.2
+        ],
+        "r": 0.4,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "clothA": "#2a4a9a",
+  "clothB": "#d8c8a0",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#d0a020",
+  "coat": "#e8e0d0"
+ },
+ "team": "clothA",
+ "style": "rendered"
+}

@@ -1,0 +1,85 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-england-hobelar",
+ "name": "Hobelar (England)",
+ "template": "cavalry",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas English unique unit",
+ "text": "England's hobelars: mounted infantry in a padded jack and kettle hat on a small horse, with a spear; the owner's colour is on the hat's plume.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "gambeson",
+  "head": "face-moustache",
+  "headgear": "flat-cap",
+  "arms": "mail-arms",
+  "weapon": "spear",
+  "horse-legs": "plain",
+  "horse-body": "plain",
+  "horse-head": "light-mane",
+  "horse-tail": "plain",
+  "tack": "saddle"
+ },
+ "ownParts": {
+  "weapon": {
+   "spear": {
+    "name": "Cavalry spear",
+    "text": "A light spear for thrusting or throwing from the saddle.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -5,
+         -8.8,
+         35,
+         13,
+         -8.2,
+         43
+        ],
+        "r": 0.4,
+        "c": "c"
+       },
+       {
+        "rod": [
+         13,
+         -8.2,
+         43,
+         15.600000000000001,
+         -8.1,
+         44.2
+        ],
+        "r": 0.5,
+        "c": "^"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       15.600000000000001,
+       -8.1,
+       44.2
+      ]
+     }
+    }
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "clothA": "#7a6a4a",
+  "clothB": "#d8c8a0",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#8a8e94",
+  "coat": "#6a4a32"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

@@ -1,0 +1,386 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-norway-leidang",
+ "name": "Leidang levy (Norway)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Norwegian unique unit",
+ "text": "Norway's leidang: farmers called out for war in a wool tunic and hood, with a spear and a round shield in the owner's colour, and no mail.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "tunic",
+  "head": "face-beard",
+  "headgear": "hood",
+  "arms": "sleeves",
+  "weapon": "spear",
+  "shield": "round"
+ },
+ "ownParts": {
+  "body": {
+   "tunic": {
+    "name": "Tunic and torc",
+    "text": "A tunic in the owner's colour, belted, with a gold torc at the neck.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         31.8,
+         2.8,
+         3.4,
+         0.6
+        ],
+        "c": "g"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         13,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         14,
+         13,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "sleeves": {
+    "name": "Short sleeves",
+    "text": "Bare arms with short tunic sleeves.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         0.6,
+         -6.6,
+         28
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         5,
+         -8.5,
+         24
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         0.5,
+         7.4,
+         28.3
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         4,
+         8,
+         25.5
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "shield": {
+   "round": {
+    "name": "Round shield",
+    "text": "A plain round shield in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         6,
+         9,
+         26.5,
+         0.6,
+         4.6,
+         4.6
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          5,
+          5
+         ]
+        }
+       },
+       {
+        "ell": [
+         6,
+         9,
+         26.5,
+         0.6,
+         4.4,
+         4.4
+        ],
+        "c": "g",
+        "clip": {
+         "x": [
+          6,
+          6
+         ]
+        }
+       },
+       {
+        "ell": [
+         6.8,
+         9,
+         26.5,
+         0.6,
+         1.1,
+         1.1
+        ],
+        "c": "?"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e8bc94",
+  "clothA": "#8a7a5a",
+  "clothB": "#b8a080",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#2a4a7a"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: draw back, thrust the spear, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       0,
+       -2.5,
+       0,
+       0.5
+      ],
+      "chest": [
+       0,
+       -4,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       4,
+       0,
+       4,
+       0,
+       -0.5
+      ],
+      "chest": [
+       0,
+       10,
+       8
+      ],
+      "thighL": [
+       0,
+       -10,
+       0
+      ],
+      "armL": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       2,
+       0,
+       2.5,
+       0,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

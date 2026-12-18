@@ -1,0 +1,246 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-france-sergeant",
+ "name": "Sergeant (France)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas French unique unit",
+ "text": "France's sergeants: a padded gambeson, a kettle hat, a spear and a heater shield with a lily in the owner's colour.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "gambeson",
+  "head": "face-moustache",
+  "headgear": "kettle-hat",
+  "arms": "mail-arms",
+  "weapon": "spear",
+  "shield": "lily"
+ },
+ "ownParts": {
+  "shield": {
+   "lily": {
+    "name": "Heater shield",
+    "text": "A heater shield with its own device.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         6,
+         9,
+         30,
+         0.6,
+         4.6,
+         4
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          5,
+          6
+         ],
+         "z": [
+          27,
+          32
+         ]
+        }
+       },
+       {
+        "frustum": [
+         6,
+         9,
+         27.5,
+         18,
+         0.6,
+         4.6,
+         0.6,
+         0.6
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          5,
+          6
+         ]
+        }
+       },
+       {
+        "box": [
+         6,
+         5,
+         27.5,
+         6,
+         13,
+         30.5
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         6.4,
+         9,
+         27.5,
+         19,
+         0.6,
+         4.0,
+         0.6,
+         0.4
+        ],
+        "c": "7",
+        "clip": {
+         "x": [
+          6,
+          6
+         ]
+        }
+       },
+       {
+        "rod": [
+         6.8,
+         9,
+         25,
+         6.8,
+         9,
+         27.6
+        ],
+        "r": 0.5,
+        "c": "g"
+       },
+       {
+        "rod": [
+         6.8,
+         9,
+         26,
+         6.8,
+         7.8,
+         27.2
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "rod": [
+         6.8,
+         9,
+         26,
+         6.8,
+         10.2,
+         27.2
+        ],
+        "r": 0.4,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "clothA": "#3a5aa0",
+  "clothB": "#d8c8a0",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#d0a020"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: draw back, thrust the spear, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       0,
+       -2.5,
+       0,
+       0.5
+      ],
+      "chest": [
+       0,
+       -4,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       4,
+       0,
+       4,
+       0,
+       -0.5
+      ],
+      "chest": [
+       0,
+       10,
+       8
+      ],
+      "thighL": [
+       0,
+       -10,
+       0
+      ],
+      "armL": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       2,
+       0,
+       2.5,
+       0,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-byzantium-varangian-guard",
+ "name": "Varangian Guard (Byzantium)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Byzantine unique unit",
+ "text": "The emperor's Varangian Guard: Norse axemen in mail and a purple cloak, a nasal helmet and a round shield painted in the owner's colour, wielding a long Dane axe.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "kit": "cloak",
+  "body": "mail-tabard",
+  "head": "face-beard",
+  "headgear": "nasal-helm",
+  "arms": "two-hand-mail",
+  "weapon": "great-axe"
+ },
+ "ownParts": {},
+ "colours": {
+  "skin": "#d0a070",
+  "clothA": "#6a2a6a",
+  "clothB": "#d8c8a0",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "accent": "#d0a020",
+  "trim": "#c8a040"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

@@ -16,6 +16,48 @@
       "directions": 8
     },
     {
+      "id": "atlas-byzantium-dromon",
+      "name": "Dromon (Byzantium)",
+      "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-byzantium-kataphraktos",
+      "name": "Kataphraktos (Byzantium)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-byzantium-varangian-guard",
+      "name": "Varangian Guard (Byzantium)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-carthage-numidian-cavalry",
       "name": "Numidian cavalry (Carthage)",
       "template": "cavalry",
@@ -61,6 +103,48 @@
       "id": "atlas-carthage-war-elephant",
       "name": "War elephant (Carthage)",
       "template": "beast4",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-castile-concejo-militia",
+      "name": "Concejo militia (Castile)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-castile-jinete",
+      "name": "Jinete (Castile)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-castile-knight-of-santiago",
+      "name": "Knight of Santiago (Castile)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",
@@ -492,6 +576,91 @@
       "directions": 8
     },
     {
+      "id": "atlas-england-hobelar",
+      "name": "Hobelar (England)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-england-huscarl",
+      "name": "Huscarl (England)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-england-longbowman",
+      "name": "Longbowman (England)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-france-chevalier",
+      "name": "Chevalier (France)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-france-royal-trebuchet",
+      "name": "Royal trebuchet (France)",
+      "template": "field-gun",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "fire",
+        "run-up",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-france-sergeant",
+      "name": "Sergeant (France)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-gaul-gaesatae",
       "name": "Gaesatae (Gaul)",
       "template": "man-at-arms",
@@ -590,6 +759,202 @@
       "directions": 8
     },
     {
+      "id": "atlas-hre-hanseatic-cog",
+      "name": "Hanseatic cog (Holy Roman Empire)",
+      "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-hre-imperial-knight",
+      "name": "Imperial knight (Holy Roman Empire)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-hre-teutonic-knight",
+      "name": "Teutonic knight (Holy Roman Empire)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-hungary-black-army",
+      "name": "Black Army (Hungary)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-hungary-hussar",
+      "name": "Hussar (Hungary)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-hungary-magyar-horse-archer",
+      "name": "Magyar horse archer (Hungary)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-islamic-knight",
+      "name": "Knight (Islamic)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-islamic-man-at-arms",
+      "name": "Man-at-arms (Islamic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-islamic-musketman",
+      "name": "Musketman (Islamic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-islamic-pikeman",
+      "name": "Pikeman (Islamic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-latin-knight",
+      "name": "Knight (Latin)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-latin-man-at-arms",
+      "name": "Man-at-arms (Latin)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-latin-musketman",
+      "name": "Musketman (Latin)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-latin-pikeman",
+      "name": "Pikeman (Latin)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-macedon-companion-cavalry",
       "name": "Companion cavalry (Macedon)",
       "template": "cavalry",
@@ -626,6 +991,50 @@
         "idle",
         "walk",
         "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-medieval-bombard",
+      "name": "Bombard (renaissance)",
+      "template": "field-gun",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "fire",
+        "run-up",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-medieval-caravel",
+      "name": "Caravel (renaissance)",
+      "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-medieval-trebuchet",
+      "name": "Trebuchet (medieval)",
+      "template": "field-gun",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "fire",
+        "run-up",
         "hurt",
         "death"
       ],
@@ -941,6 +1350,160 @@
       "directions": 8
     },
     {
+      "id": "atlas-norse-knight",
+      "name": "Knight (Norse)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-norse-man-at-arms",
+      "name": "Man-at-arms (Norse)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-norse-musketman",
+      "name": "Musketman (Norse)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-norse-pikeman",
+      "name": "Pikeman (Norse)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-norway-hirdman",
+      "name": "Hirdman (Norway)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-norway-leidang",
+      "name": "Leidang levy (Norway)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-norway-longship",
+      "name": "Longship (Norway)",
+      "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-orthodox-knight",
+      "name": "Knight (Orthodox)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-orthodox-man-at-arms",
+      "name": "Man-at-arms (Orthodox)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-orthodox-musketman",
+      "name": "Musketman (Orthodox)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-orthodox-pikeman",
+      "name": "Pikeman (Orthodox)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-persia-immortal",
       "name": "Immortal (Persia)",
       "template": "man-at-arms",
@@ -983,6 +1546,48 @@
       "directions": 8
     },
     {
+      "id": "atlas-poland-lithuanian-horse",
+      "name": "Lithuanian light horse (Poland)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-poland-pavise-crossbowman",
+      "name": "Pavise crossbowman (Poland)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-poland-polish-knight",
+      "name": "Polish knight (Poland)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-rome-legionary",
       "name": "Legionary (Rome)",
       "template": "man-at-arms",
@@ -999,6 +1604,90 @@
     {
       "id": "atlas-rome-triarii",
       "name": "Triarii (Rome)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-rus-black-hoods",
+      "name": "Black Hoods (Kievan Rus')",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-rus-druzhina",
+      "name": "Druzhina (Kievan Rus')",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-rus-ushkuinik",
+      "name": "Ushkuinik (Kievan Rus')",
+      "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-scotland-border-reiver",
+      "name": "Border reiver (Scotland)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-scotland-galloglass",
+      "name": "Galloglass (Scotland)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-scotland-schiltron",
+      "name": "Schiltron (Scotland)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [
@@ -1042,6 +1731,48 @@
       "id": "atlas-scythia-scythian-axeman",
       "name": "Scythian axeman (Scythia)",
       "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-seljuks-ghulam",
+      "name": "Ghulam (Seljuk Turks)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-seljuks-naffatun",
+      "name": "Naffatun (Seljuk Turks)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-seljuks-turkmen-raider",
+      "name": "Turkmen raider (Seljuk Turks)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",

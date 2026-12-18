@@ -1,0 +1,27 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-norway-longship",
+ "name": "Longship (Norway)",
+ "template": "boat",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Norwegian unique unit",
+ "text": "Norway's longship: a dragon prow, a row of shields along the side and a striped square sail; the owner's colour is on the sail's stripes.",
+ "parts": {
+  "hull": "longship",
+  "rig": "longship",
+  "oars": "longship"
+ },
+ "colours": {
+  "skin": "#e8bc94",
+  "clothA": "#d0a020",
+  "clothB": "#b8a080",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#2a4a7a"
+ },
+ "team": "clothA",
+ "mirror": true,
+ "style": "rendered"
+}

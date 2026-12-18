@@ -1,0 +1,246 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-scotland-galloglass",
+ "name": "Galloglass (Scotland)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Scottish unique unit",
+ "text": "The galloglass: a long mail coat to the knee, a conical helmet with a plume in the owner's colour and a long sparth axe.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "long-mail",
+  "head": "face-beard",
+  "headgear": "conical",
+  "arms": "two-hand-mail",
+  "weapon": "great-axe"
+ },
+ "ownParts": {
+  "body": {
+   "long-mail": {
+    "name": "Long mail coat",
+    "text": "A mail coat to the knee over a padded jack.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "="
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         24.2,
+         4.9,
+         6.5,
+         7.0
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          17,
+          31
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         24.2,
+         5.0,
+         6.6,
+         7.0
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          23,
+          23
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         9,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "="
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         10,
+         9,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "conical": {
+    "name": "Conical helmet",
+    "text": "A tall conical helmet with a plume.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.6,
+         3.5,
+         3.4,
+         3.2
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          38.5,
+          46
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.6,
+         0.5,
+         42,
+         0.6,
+         0.5,
+         46.5
+        ],
+        "r": 1.2,
+        "c": "?"
+       },
+       {
+        "rod": [
+         0.6,
+         0.5,
+         46,
+         0.6,
+         0.5,
+         47.5
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "ell": [
+         -0.4,
+         0.5,
+         36.4,
+         3.4,
+         3.6,
+         2.6
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          34,
+          39
+         ]
+        },
+        "half": [
+         2.6,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "box": [
+         4,
+         0,
+         36,
+         4,
+         1,
+         39
+        ],
+        "c": "="
+       },
+       {
+        "rod": [
+         0.6,
+         0.5,
+         47,
+         -2,
+         0.5,
+         49
+        ],
+        "r": 0.7,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e8bc94",
+  "clothA": "#2a4a7a",
+  "clothB": "#8a7a5a",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#4a6a3a"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

@@ -14,6 +14,315 @@
       "body": "Inter"
     },
     "art": {
+      "unit.caravel.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
+      },
+      "unit.bombard.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-bombard.json"
+      },
+      "unit.trebuchet.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-trebuchet.json"
+      },
+      "unit.catapult.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-catapult.json"
+      },
+      "unit.caravel.norse": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
+      },
+      "unit.bombard.norse": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-bombard.json"
+      },
+      "unit.trebuchet.norse": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-trebuchet.json"
+      },
+      "unit.catapult.norse": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-catapult.json"
+      },
+      "unit.caravel.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
+      },
+      "unit.bombard.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-bombard.json"
+      },
+      "unit.trebuchet.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-trebuchet.json"
+      },
+      "unit.catapult.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-catapult.json"
+      },
+      "unit.caravel.latin": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
+      },
+      "unit.bombard.latin": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-bombard.json"
+      },
+      "unit.trebuchet.latin": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-trebuchet.json"
+      },
+      "unit.catapult.latin": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-catapult.json"
+      },
+      "unit.caravel.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
+      },
+      "unit.bombard.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-bombard.json"
+      },
+      "unit.trebuchet.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-trebuchet.json"
+      },
+      "unit.caravel.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
+      },
+      "unit.bombard.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-bombard.json"
+      },
+      "unit.trebuchet.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-trebuchet.json"
+      },
+      "unit.caravel.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
+      },
+      "unit.bombard.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-bombard.json"
+      },
+      "unit.trebuchet.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-trebuchet.json"
+      },
+      "unit.caravel.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
+      },
+      "unit.bombard.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-bombard.json"
+      },
+      "unit.trebuchet.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-trebuchet.json"
+      },
+      "unit.caravel.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
+      },
+      "unit.bombard.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-bombard.json"
+      },
+      "unit.trebuchet.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-trebuchet.json"
+      },
+      "unit.trireme.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+      },
+      "unit.chariot.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-chariot.json"
+      },
+      "unit.spy.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-spy.json"
+      },
+      "unit.missionary.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-missionary.json"
+      },
+      "unit.trader.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trader.json"
+      },
+      "unit.builder.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-builder.json"
+      },
+      "unit.settler.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-settler.json"
+      },
+      "unit.horseman.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-horseman.json"
+      },
+      "unit.swordsman.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-swordsman.json"
+      },
+      "unit.spearman.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-spearman.json"
+      },
+      "unit.archer.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-archer.json"
+      },
+      "unit.slinger.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-slinger.json"
+      },
+      "unit.scout.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-scout.json"
+      },
+      "unit.warrior.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-warrior.json"
+      },
+      "unit.musketman.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-islamic-musketman.json"
+      },
+      "unit.knight.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-islamic-knight.json"
+      },
+      "unit.man_at_arms.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-islamic-man-at-arms.json"
+      },
+      "unit.pikeman.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-islamic-pikeman.json"
+      },
+      "unit.trireme.norse": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+      },
+      "unit.chariot.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-chariot.json"
+      },
+      "unit.spy.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-spy.json"
+      },
+      "unit.missionary.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-missionary.json"
+      },
+      "unit.trader.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-trader.json"
+      },
+      "unit.builder.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-builder.json"
+      },
+      "unit.settler.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-settler.json"
+      },
+      "unit.horseman.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-horseman.json"
+      },
+      "unit.swordsman.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-swordsman.json"
+      },
+      "unit.spearman.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-spearman.json"
+      },
+      "unit.archer.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-archer.json"
+      },
+      "unit.slinger.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-slinger.json"
+      },
+      "unit.scout.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-scout.json"
+      },
+      "unit.warrior.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-warrior.json"
+      },
+      "unit.musketman.norse": {
+        "sheet": "forge/voxel/sheets/atlas-norse-musketman.json"
+      },
+      "unit.knight.norse": {
+        "sheet": "forge/voxel/sheets/atlas-norse-knight.json"
+      },
+      "unit.man_at_arms.norse": {
+        "sheet": "forge/voxel/sheets/atlas-norse-man-at-arms.json"
+      },
+      "unit.pikeman.norse": {
+        "sheet": "forge/voxel/sheets/atlas-norse-pikeman.json"
+      },
+      "unit.trireme.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+      },
+      "unit.chariot.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-chariot.json"
+      },
+      "unit.spy.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-spy.json"
+      },
+      "unit.missionary.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-missionary.json"
+      },
+      "unit.trader.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trader.json"
+      },
+      "unit.builder.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-builder.json"
+      },
+      "unit.settler.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-settler.json"
+      },
+      "unit.horseman.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-horseman.json"
+      },
+      "unit.swordsman.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-swordsman.json"
+      },
+      "unit.spearman.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-spearman.json"
+      },
+      "unit.archer.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-archer.json"
+      },
+      "unit.slinger.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-slinger.json"
+      },
+      "unit.scout.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-scout.json"
+      },
+      "unit.warrior.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-warrior.json"
+      },
+      "unit.musketman.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-orthodox-musketman.json"
+      },
+      "unit.knight.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-orthodox-knight.json"
+      },
+      "unit.man_at_arms.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-orthodox-man-at-arms.json"
+      },
+      "unit.pikeman.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-orthodox-pikeman.json"
+      },
+      "unit.trireme.latin": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+      },
+      "unit.chariot.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-chariot.json"
+      },
+      "unit.spy.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-spy.json"
+      },
+      "unit.missionary.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-missionary.json"
+      },
+      "unit.trader.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-trader.json"
+      },
+      "unit.builder.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-builder.json"
+      },
+      "unit.settler.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-settler.json"
+      },
+      "unit.horseman.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-horseman.json"
+      },
+      "unit.swordsman.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-swordsman.json"
+      },
+      "unit.spearman.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-spearman.json"
+      },
+      "unit.archer.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-archer.json"
+      },
+      "unit.slinger.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-slinger.json"
+      },
+      "unit.scout.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-scout.json"
+      },
+      "unit.warrior.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-warrior.json"
+      },
+      "unit.musketman.latin": {
+        "sheet": "forge/voxel/sheets/atlas-latin-musketman.json"
+      },
+      "unit.knight.latin": {
+        "sheet": "forge/voxel/sheets/atlas-latin-knight.json"
+      },
+      "unit.man_at_arms.latin": {
+        "sheet": "forge/voxel/sheets/atlas-latin-man-at-arms.json"
+      },
+      "unit.pikeman.latin": {
+        "sheet": "forge/voxel/sheets/atlas-latin-pikeman.json"
+      },
       "unit.trireme.chinese": {
         "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
       },

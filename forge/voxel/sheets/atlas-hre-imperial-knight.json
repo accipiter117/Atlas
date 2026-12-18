@@ -1,0 +1,99 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "atlas-hre-imperial-knight",
+  "name": "Imperial knight (Holy Roman Empire)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 120,
+        "h": 104
+      },
+      "origin": {
+        "x": 60,
+        "y": 76
+      }
+    },
+    "walk": {
+      "ms": 85,
+      "length": 8,
+      "loop": true,
+      "y": 832,
+      "frame": {
+        "w": 120,
+        "h": 104
+      },
+      "origin": {
+        "x": 60,
+        "y": 76
+      }
+    },
+    "attack": {
+      "ms": 85,
+      "length": 8,
+      "loop": false,
+      "y": 1664,
+      "frame": {
+        "w": 120,
+        "h": 104
+      },
+      "origin": {
+        "x": 60,
+        "y": 76
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 2496,
+      "frame": {
+        "w": 120,
+        "h": 104
+      },
+      "origin": {
+        "x": 60,
+        "y": 76
+      }
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 3328,
+      "frame": {
+        "w": 132,
+        "h": 100
+      },
+      "origin": {
+        "x": 66,
+        "y": 72
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Holy Roman unique unit",
+  "team": {
+    "role": "accent",
+    "letters": "efghi",
+    "image": "atlas-hre-imperial-knight-team.png"
+  },
+  "size": {
+    "w": 1320,
+    "h": 4128
+  },
+  "image": "atlas-hre-imperial-knight.png"
+}

@@ -1,0 +1,417 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-poland-pavise-crossbowman",
+ "name": "Pavise crossbowman (Poland)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Polish unique unit",
+ "text": "Poland's pavise crossbowmen: a padded coat, a kettle hat and a crossbow, sheltering behind a big painted pavise in the owner's colour.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "kit": "quiver-pack",
+  "body": "gambeson",
+  "head": "face-moustache",
+  "headgear": "kettle-hat",
+  "arms": "cloth-arms-crossbow",
+  "weapon": "crossbow",
+  "shield": "pavise"
+ },
+ "ownParts": {
+  "shield": {
+   "pavise": {
+    "name": "Pavise",
+    "text": "A big painted pavise shield standing in front, half in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "box": [
+         6.5,
+         2,
+         6,
+         7.5,
+         13,
+         34
+        ],
+        "c": "b"
+       },
+       {
+        "box": [
+         7.5,
+         2.5,
+         6.5,
+         7.5,
+         12.5,
+         33.5
+        ],
+        "c": "%"
+       },
+       {
+        "box": [
+         7.5,
+         2.5,
+         20,
+         7.5,
+         12.5,
+         33.5
+        ],
+        "c": "f"
+       },
+       {
+        "rod": [
+         7.7,
+         7.5,
+         9,
+         7.7,
+         7.5,
+         31
+        ],
+        "r": 0.6,
+        "c": "7"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "clothA": "#8a6a4a",
+  "clothB": "#ece4d0",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#8a8e94"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: raise the crossbow, loose, lower",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    4,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       -6,
+       0,
+       0,
+       2.5
+      ],
+      "armL": [
+       0,
+       -6,
+       -6,
+       0,
+       0,
+       2.5
+      ],
+      "head": [
+       0,
+       8,
+       0
+      ],
+      "chest": [
+       0,
+       3,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.5,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -12,
+       -6,
+       -0.6,
+       0,
+       3
+      ],
+      "armL": [
+       0,
+       -12,
+       -6,
+       -0.6,
+       0,
+       3
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "chest": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       -6,
+       0,
+       0,
+       2.5
+      ],
+      "armL": [
+       0,
+       -6,
+       -6,
+       0,
+       0,
+       2.5
+      ],
+      "head": [
+       0,
+       8,
+       0
+      ],
+      "chest": [
+       0,
+       3,
+       0
+      ]
+     }
+    },
+    {}
+   ]
+  },
+  "death": {
+   "name": "Death: struck, the knees go, falls back and lies still",
+   "frames": 10,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    7,
+    9
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -1,
+      0,
+      0
+     ],
+     "bones": {
+      "chest": [
+       0,
+       -14,
+       0
+      ],
+      "head": [
+       0,
+       -16,
+       0
+      ],
+      "armR": [
+       0,
+       -20,
+       0
+      ],
+      "armL": [
+       0.0,
+       -14.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "root": [
+      -1,
+      0,
+      -6
+     ],
+     "bones": {
+      "thighL": [
+       0,
+       -50,
+       0
+      ],
+      "shinL": [
+       0,
+       80,
+       0
+      ],
+      "thighR": [
+       0,
+       -40,
+       0
+      ],
+      "shinR": [
+       0,
+       75,
+       0
+      ],
+      "chest": [
+       0,
+       -10,
+       0
+      ],
+      "head": [
+       0,
+       -10,
+       0
+      ],
+      "armR": [
+       0,
+       15,
+       10
+      ],
+      "armL": [
+       0.0,
+       95,
+       7.0
+      ]
+     }
+    },
+    {
+     "root": [
+      2,
+      0,
+      -9
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -55,
+       0
+      ],
+      "thighL": [
+       0,
+       -20,
+       0
+      ],
+      "shinL": [
+       0,
+       40,
+       0
+      ],
+      "thighR": [
+       0,
+       -15,
+       0
+      ],
+      "shinR": [
+       0,
+       35,
+       0
+      ],
+      "chest": [
+       0,
+       -8,
+       0
+      ],
+      "head": [
+       0,
+       -12,
+       0
+      ],
+      "armR": [
+       0,
+       45,
+       20
+      ],
+      "armL": [
+       0.0,
+       95,
+       14.0
+      ]
+     }
+    },
+    {
+     "root": [
+      4,
+      0,
+      -10.5
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -88,
+       0
+      ],
+      "thighL": [
+       0,
+       6,
+       0
+      ],
+      "shinL": [
+       0,
+       4,
+       0
+      ],
+      "thighR": [
+       0,
+       2,
+       0
+      ],
+      "shinR": [
+       0,
+       10,
+       0
+      ],
+      "chest": [
+       0,
+       -2,
+       0
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "armR": [
+       0,
+       80,
+       25
+      ],
+      "armL": [
+       0.0,
+       95,
+       17.5
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "hit"
+    ],
+    "8": [
+     "dust:0"
+    ],
+    "9": [
+     "dust:1"
+    ]
+   }
+  }
+ }
+}

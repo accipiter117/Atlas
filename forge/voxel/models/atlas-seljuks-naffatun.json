@@ -1,0 +1,678 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-seljuks-naffatun",
+ "name": "Naffatun (Seljuk Turks)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Seljuk unique unit",
+ "text": "The naffatun: fire troops in quilted kaftans and turbans who whirl and fling clay pots of burning naphtha; the owner's colour is on the kaftan.",
+ "parts": {
+  "legs": "trousers",
+  "boots": "none",
+  "body": "kaftan",
+  "head": "face-beard",
+  "headgear": "turban",
+  "arms": "sleeves",
+  "weapon": "pot"
+ },
+ "ownParts": {
+  "legs": {
+   "trousers": {
+    "name": "Trousers and boots",
+    "text": "Trousers with a woven check, tucked into soft boots.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.5,
+         2.5,
+         13,
+         0.8,
+         4.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         13,
+         0.8,
+         -3.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.8,
+         4.9,
+         5,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.8,
+         -3.9,
+         5,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "none": {
+    "name": "No extra boots",
+    "text": "Boots are part of the trousers.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "at": [
+         0,
+         5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "at": [
+         0,
+         -5,
+         0
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "kaftan": {
+    "name": "Quilted kaftan",
+    "text": "A quilted kaftan in the owner's colour with a sash.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         5.0,
+         6.6,
+         1.0
+        ],
+        "c": "%"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         9,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         10,
+         9,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "turban": {
+    "name": "Turban helmet",
+    "text": "A steel helmet with a spike, wrapped round with a white turban.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.8,
+         3.5,
+         3.4,
+         3.2
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          38.5,
+          46
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.6,
+         0.5,
+         42.6,
+         0.6,
+         0.5,
+         45.5
+        ],
+        "r": 0.45,
+        "c": "?"
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.6,
+         4.0,
+         3.9,
+         1.6
+        ],
+        "c": "%",
+        "clip": {
+         "z": [
+          38.5,
+          41
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         40.2,
+         4.1,
+         4.0,
+         1.6
+        ],
+        "c": "&",
+        "clip": {
+         "z": [
+          40,
+          40
+         ]
+        }
+       },
+       {
+        "box": [
+         4,
+         0,
+         36,
+         4,
+         1,
+         39
+        ],
+        "c": "="
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "sleeves": {
+    "name": "Long sleeves",
+    "text": "Long sleeves to the wrist.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         4.6,
+         -8.5,
+         24.1
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         3.6,
+         8.1,
+         25.5
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "pot": {
+    "name": "Naphtha pot",
+    "text": "A clay pot of burning naphtha on a cord, and a bag of pots at the hip.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         5.6,
+         -8.6,
+         23.4,
+         5.8,
+         -8.8,
+         19.4
+        ],
+        "r": 0.25,
+        "c": "a"
+       },
+       {
+        "ell": [
+         5.8,
+         -8.8,
+         18.6,
+         1.2,
+         1.2,
+         1.3
+        ],
+        "c": "~"
+       },
+       {
+        "at": [
+         5,
+         -9,
+         19
+        ],
+        "c": "y"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "ell": [
+         1.5,
+         -6.4,
+         15.6,
+         1.6,
+         1.2,
+         1.8
+        ],
+        "c": "b"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       5.8,
+       -8.8,
+       18.4
+      ]
+     },
+     "flame": {
+      "bone": "armR",
+      "at": [
+       5.8,
+       -8.8,
+       18.4
+      ]
+     }
+    }
+   }
+  }
+ },
+ "colours": {
+  "skin": "#b07a50",
+  "clothA": "#2a8a8a",
+  "clothB": "#ece4cc",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "accent": "#d0a020",
+  "trim": "#c8a040"
+ },
+ "team": "clothA",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: the burning pot whirled on its cord and flung",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       0,
+       -150,
+       10
+      ],
+      "chest": [
+       0,
+       -4,
+       14
+      ],
+      "armL": [
+       0,
+       -30,
+       0
+      ],
+      "head": [
+       0,
+       0,
+       -6
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       0,
+       -150,
+       120
+      ],
+      "chest": [
+       0,
+       -4,
+       8
+      ],
+      "armL": [
+       0,
+       -34,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       0,
+       -150,
+       -110
+      ],
+      "chest": [
+       0,
+       -2,
+       14
+      ],
+      "armL": [
+       0,
+       -34,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      1.0,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -60,
+       -20
+      ],
+      "chest": [
+       0,
+       10,
+       -14
+      ],
+      "armL": [
+       0,
+       -10,
+       0
+      ],
+      "head": [
+       0,
+       4,
+       4
+      ]
+     }
+    },
+    {}
+   ],
+   "fx": {
+    "1": [
+     "fire"
+    ],
+    "2": [
+     "fire"
+    ],
+    "3": [
+     "fire"
+    ],
+    "4": [
+     "fire"
+    ]
+   }
+  }
+ }
+}

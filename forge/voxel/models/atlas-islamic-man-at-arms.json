@@ -1,0 +1,735 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-islamic-man-at-arms",
+ "name": "Man-at-arms (Islamic)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Islamic culture look",
+ "text": "A heavily armoured man-at-arms, his coat or shield in the owner's colour.",
+ "parts": {
+  "legs": "legs",
+  "boots": "shoes",
+  "body": "armour",
+  "head": "face-moustache",
+  "headgear": "helm",
+  "arms": "mail",
+  "weapon": "weapon",
+  "shield": "shield"
+ },
+ "ownParts": {
+  "legs": {
+   "legs": {
+    "name": "Trousers and boots",
+    "text": "Trousers with a woven check, tucked into soft boots.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.5,
+         2.5,
+         13,
+         0.8,
+         4.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.25,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         13,
+         0.8,
+         -3.2,
+         13
+        ],
+        "r": 1.32,
+        "c": "6"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.8,
+         4.9,
+         5,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.2,
+        "c": "7"
+       },
+       {
+        "rod": [
+         0.8,
+         -3.9,
+         5,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "shoes": {
+    "name": "Leather shoes",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "armour": {
+    "name": "Lamellar over a coat",
+    "text": "Rows of small iron plates laced over a quilted coat in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.0,
+         6.6,
+         6.4
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          19.5,
+          30.5
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          21,
+          21
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          23.5,
+          23.5
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          26,
+          26
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         25,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          28.5,
+          28.5
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         5.2,
+         6.8,
+         0.9
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         11,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         12,
+         11,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "helm": {
+    "name": "Turban helmet",
+    "text": "A steel helmet with a spike, wrapped round with a white turban.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.8,
+         3.5,
+         3.4,
+         3.2
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          38.5,
+          46
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.6,
+         0.5,
+         42.6,
+         0.6,
+         0.5,
+         45.5
+        ],
+        "r": 0.45,
+        "c": "?"
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.6,
+         4.0,
+         3.9,
+         1.6
+        ],
+        "c": "%",
+        "clip": {
+         "z": [
+          38.5,
+          41
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         40.2,
+         4.1,
+         4.0,
+         1.6
+        ],
+        "c": "&",
+        "clip": {
+         "z": [
+          40,
+          40
+         ]
+        }
+       },
+       {
+        "box": [
+         4,
+         0,
+         36,
+         4,
+         1,
+         39
+        ],
+        "c": "="
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "mail": {
+    "name": "Mail sleeves, sword arm raised",
+    "text": "The right hand holds a weapon up and forward; the left forearm comes across to hold a shield.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 0.95,
+        "c": "?"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         5,
+         -8.5,
+         24
+        ],
+        "r": 0.9,
+        "c": "?"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 0.95,
+        "c": "?"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         4,
+         8,
+         25.5
+        ],
+        "r": 0.9,
+        "c": "?"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "b"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "weapon": {
+    "name": "Curved sabre",
+    "text": "A light curved blade.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         5.5,
+         -8.5,
+         22.6,
+         5.5,
+         -8.5,
+         25.2
+        ],
+        "r": 0.5,
+        "c": "b"
+       },
+       {
+        "box": [
+         5,
+         -9,
+         26,
+         6,
+         -8,
+         26
+        ],
+        "c": "g"
+       },
+       {
+        "rod": [
+         5.7,
+         -8.6,
+         26.6,
+         7.6,
+         -9.2,
+         32
+        ],
+        "r": 0.45,
+        "c": "^"
+       },
+       {
+        "rod": [
+         7.6,
+         -9.2,
+         32,
+         10.4,
+         -9.8,
+         36
+        ],
+        "r": 0.42,
+        "c": "^"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       10.4,
+       -9.8,
+       36
+      ]
+     }
+    }
+   }
+  },
+  "shield": {
+   "shield": {
+    "name": "Round shield",
+    "text": "A round wooden shield with a steel boss and rim.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         6,
+         9,
+         26.5,
+         0.6,
+         4.6,
+         4.6
+        ],
+        "c": "d",
+        "clip": {
+         "x": [
+          6,
+          6
+         ]
+        }
+       },
+       {
+        "ell": [
+         5,
+         9,
+         26.5,
+         0.6,
+         4.8,
+         4.8
+        ],
+        "c": "=",
+        "clip": {
+         "x": [
+          5,
+          5
+         ]
+        }
+       },
+       {
+        "ell": [
+         7,
+         9,
+         26.5,
+         0.8,
+         1.3,
+         1.3
+        ],
+        "c": "?",
+        "clip": {
+         "x": [
+          7,
+          8
+         ]
+        }
+       },
+       {
+        "ell": [
+         6,
+         9,
+         26.5,
+         0.6,
+         4.9,
+         4.9
+        ],
+        "c": "=",
+        "clip": {
+         "x": [
+          6,
+          6
+         ]
+        }
+       },
+       {
+        "ell": [
+         6.1,
+         9,
+         26.5,
+         0.6,
+         4.2,
+         4.2
+        ],
+        "c": "d",
+        "clip": {
+         "x": [
+          6,
+          6
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#b07a50",
+  "clothA": "#3e5f98",
+  "clothB": "#ece4cc",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "accent": "#d0a020",
+  "trim": "#c8a040"
+ },
+ "team": "clothA",
+ "style": "rendered"
+}

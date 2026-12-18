@@ -1,0 +1,794 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-orthodox-pikeman",
+ "name": "Pikeman (Orthodox)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Orthodox culture look",
+ "text": "A pikeman in padded armour in the owner's colour, with a long pike that he lowers to receive a charge.",
+ "parts": {
+  "legs": "legs",
+  "boots": "shoes",
+  "body": "padded",
+  "head": "face-beard",
+  "headgear": "hat",
+  "arms": "two-hand",
+  "weapon": "pike"
+ },
+ "ownParts": {
+  "legs": {
+   "legs": {
+    "name": "Hose and knee boots",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "%"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "%"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.5,
+         2
+        ],
+        "r": 1.15,
+        "c": "b"
+       },
+       {
+        "rod": [
+         0.8,
+         4.25,
+         8.5,
+         0.8,
+         4.3,
+         8.5
+        ],
+        "r": 1.25,
+        "c": "c"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.5,
+         2
+        ],
+        "r": 1.15,
+        "c": "b"
+       },
+       {
+        "rod": [
+         0.8,
+         -3.25,
+         8.5,
+         0.8,
+         -3.3,
+         8.5
+        ],
+        "r": 1.25,
+        "c": "c"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "shoes": {
+    "name": "Leather shoes",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "padded": {
+    "name": "Padded coat",
+    "text": "A long padded coat in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         10,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         11,
+         10,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "hat": {
+    "name": "Pointed helmet",
+    "text": "A tall pointed iron helmet with a mail aventail.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.6,
+         3.5,
+         3.4,
+         3.2
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          38.5,
+          46
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.6,
+         0.5,
+         42,
+         0.6,
+         0.5,
+         46.5
+        ],
+        "r": 1.2,
+        "c": "?"
+       },
+       {
+        "rod": [
+         0.6,
+         0.5,
+         46,
+         0.6,
+         0.5,
+         47.5
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "ell": [
+         -0.4,
+         0.5,
+         36.4,
+         3.4,
+         3.6,
+         2.6
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          34,
+          39
+         ]
+        },
+        "half": [
+         2.6,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "box": [
+         4,
+         0,
+         36,
+         4,
+         1,
+         39
+        ],
+        "c": "="
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "two-hand": {
+    "name": "Sleeves, two-handed grip",
+    "text": "Both hands on a long haft or a great sword.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         2,
+         -7,
+         25
+        ],
+        "r": 0.95,
+        "c": "7"
+       },
+       {
+        "rod": [
+         2,
+         -7,
+         25,
+         4.5,
+         -3.5,
+         23.5
+        ],
+        "r": 0.9,
+        "c": "7"
+       },
+       {
+        "ell": [
+         5,
+         -3.2,
+         23.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         3,
+         7.5,
+         27
+        ],
+        "r": 0.95,
+        "c": "7"
+       },
+       {
+        "rod": [
+         3,
+         7.5,
+         27,
+         7,
+         1.5,
+         26.5
+        ],
+        "r": 0.9,
+        "c": "7"
+       },
+       {
+        "ell": [
+         7.5,
+         1.2,
+         26.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "pike": {
+    "name": "Pike",
+    "text": "A long pike held in both hands, raised until it is lowered to receive a charge.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -8,
+         -6,
+         14,
+         24,
+         4,
+         47
+        ],
+        "r": 0.42,
+        "c": "c"
+       },
+       {
+        "rod": [
+         24,
+         4,
+         47,
+         25.8,
+         4.6,
+         49
+        ],
+        "r": 0.5,
+        "c": "^"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       25.8,
+       4.6,
+       49
+      ]
+     }
+    }
+   }
+  }
+ },
+ "colours": {
+  "skin": "#d0a070",
+  "clothA": "#3e5f98",
+  "clothB": "#d8c8a0",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "accent": "#d0a020",
+  "trim": "#c8a040"
+ },
+ "team": "clothA",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: the pike lowered level and driven forward",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       0,
+       38,
+       0
+      ],
+      "armL": [
+       0,
+       38,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      1.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       42,
+       -4
+      ],
+      "armL": [
+       0,
+       42,
+       -4
+      ],
+      "chest": [
+       0,
+       12,
+       0
+      ],
+      "thighL": [
+       0,
+       -20,
+       0
+      ],
+      "shinL": [
+       0,
+       14,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      1.2,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       40,
+       0
+      ],
+      "armL": [
+       0,
+       40,
+       0
+      ],
+      "chest": [
+       0,
+       8,
+       0
+      ]
+     }
+    },
+    {}
+   ]
+  },
+  "death": {
+   "name": "Death: struck, the knees go, falls back and lies still",
+   "frames": 10,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    7,
+    9
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -1,
+      0,
+      0
+     ],
+     "bones": {
+      "chest": [
+       0,
+       -14,
+       0
+      ],
+      "head": [
+       0,
+       -16,
+       0
+      ],
+      "armR": [
+       0,
+       -20,
+       0
+      ],
+      "armL": [
+       0.0,
+       -14.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "root": [
+      -1,
+      0,
+      -6
+     ],
+     "bones": {
+      "thighL": [
+       0,
+       -50,
+       0
+      ],
+      "shinL": [
+       0,
+       80,
+       0
+      ],
+      "thighR": [
+       0,
+       -40,
+       0
+      ],
+      "shinR": [
+       0,
+       75,
+       0
+      ],
+      "chest": [
+       0,
+       -10,
+       0
+      ],
+      "head": [
+       0,
+       -10,
+       0
+      ],
+      "armR": [
+       0,
+       130,
+       10
+      ],
+      "armL": [
+       0.0,
+       130,
+       7.0
+      ]
+     }
+    },
+    {
+     "root": [
+      2,
+      0,
+      -9
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -55,
+       0
+      ],
+      "thighL": [
+       0,
+       -20,
+       0
+      ],
+      "shinL": [
+       0,
+       40,
+       0
+      ],
+      "thighR": [
+       0,
+       -15,
+       0
+      ],
+      "shinR": [
+       0,
+       35,
+       0
+      ],
+      "chest": [
+       0,
+       -8,
+       0
+      ],
+      "head": [
+       0,
+       -12,
+       0
+      ],
+      "armR": [
+       0,
+       130,
+       20
+      ],
+      "armL": [
+       0.0,
+       130,
+       14.0
+      ]
+     }
+    },
+    {
+     "root": [
+      4,
+      0,
+      -10.5
+     ],
+     "bones": {
+      "pelvis": [
+       0,
+       -88,
+       0
+      ],
+      "thighL": [
+       0,
+       6,
+       0
+      ],
+      "shinL": [
+       0,
+       4,
+       0
+      ],
+      "thighR": [
+       0,
+       2,
+       0
+      ],
+      "shinR": [
+       0,
+       10,
+       0
+      ],
+      "chest": [
+       0,
+       -2,
+       0
+      ],
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "armR": [
+       0,
+       130,
+       25
+      ],
+      "armL": [
+       0.0,
+       130,
+       17.5
+      ]
+     }
+    }
+   ],
+   "fx": {
+    "0": [
+     "hit"
+    ],
+    "8": [
+     "dust:0"
+    ],
+    "9": [
+     "dust:1"
+    ]
+   }
+  }
+ },
+ "frame": {
+  "w": 100,
+  "h": 80,
+  "ox": 50,
+  "oy": 66
+ },
+ "frames": {
+  "death": {
+   "w": 110,
+   "h": 86,
+   "ox": 55,
+   "oy": 66
+  }
+ }
+}

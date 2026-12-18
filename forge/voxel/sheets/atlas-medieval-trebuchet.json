@@ -1,0 +1,157 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "atlas-medieval-trebuchet",
+  "name": "Trebuchet (medieval)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 200,
+      "length": 4,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 191,
+        "h": 107
+      },
+      "origin": {
+        "x": 90,
+        "y": 70
+      },
+      "cols": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "walk": {
+      "ms": 100,
+      "length": 8,
+      "loop": true,
+      "y": 856,
+      "frame": {
+        "w": 191,
+        "h": 107
+      },
+      "origin": {
+        "x": 90,
+        "y": 70
+      },
+      "cols": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2
+      ]
+    },
+    "fire": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 1712,
+      "frame": {
+        "w": 308,
+        "h": 210
+      },
+      "origin": {
+        "x": 154,
+        "y": 157
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    "run-up": {
+      "ms": 110,
+      "length": 8,
+      "loop": false,
+      "y": 3392,
+      "frame": {
+        "w": 224,
+        "h": 135
+      },
+      "origin": {
+        "x": 106,
+        "y": 90
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 4472,
+      "frame": {
+        "w": 191,
+        "h": 107
+      },
+      "origin": {
+        "x": 90,
+        "y": 70
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 5328,
+      "frame": {
+        "w": 308,
+        "h": 210
+      },
+      "origin": {
+        "x": 154,
+        "y": 157
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas medieval siege engines",
+  "team": {
+    "role": "clothA",
+    "letters": "56789",
+    "image": "atlas-medieval-trebuchet-team.png"
+  },
+  "size": {
+    "w": 2156,
+    "h": 7008
+  },
+  "image": "atlas-medieval-trebuchet.png"
+}

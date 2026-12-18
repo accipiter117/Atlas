@@ -1,0 +1,163 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-england-huscarl",
+ "name": "Huscarl (England)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas English unique unit",
+ "text": "England's huscarls: long mail, a nasal helmet with a plume in the owner's colour, a two-handed Dane axe and a kite shield slung on the back.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "kit": "kite-back",
+  "body": "mail-tabard",
+  "head": "face-beard",
+  "headgear": "nasal",
+  "arms": "two-hand-mail",
+  "weapon": "great-axe"
+ },
+ "ownParts": {
+  "kit": {
+   "kite-back": {
+    "name": "Kite shield on the back",
+    "text": "A kite shield slung on the back.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         -5.6,
+         0.5,
+         27,
+         0.6,
+         4,
+         3.4
+        ],
+        "c": "7",
+        "clip": {
+         "z": [
+          27,
+          31
+         ]
+        }
+       },
+       {
+        "frustum": [
+         -5.6,
+         0.5,
+         27,
+         15,
+         0.6,
+         4,
+         0.6,
+         0.4
+        ],
+        "c": "7"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "nasal": {
+    "name": "Helmet with a plume",
+    "text": "A helmet with a plume in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.6,
+         0.5,
+         36,
+         3.4,
+         3.3,
+         3.6
+        ],
+        "c": "=",
+        "clip": {
+         "x": [
+          -5,
+          2
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.4,
+         3.6,
+         3.4,
+         4.2
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          39,
+          47
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.4,
+         3.7,
+         3.5,
+         4.2
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          39,
+          39
+         ]
+        }
+       },
+       {
+        "box": [
+         4,
+         0,
+         35,
+         4,
+         1,
+         38
+        ],
+        "c": "="
+       },
+       {
+        "rod": [
+         0,
+         0.5,
+         44,
+         -3,
+         0.5,
+         47.5
+        ],
+        "r": 0.8,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "clothA": "#a8302a",
+  "clothB": "#d8c8a0",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#8a8e94"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

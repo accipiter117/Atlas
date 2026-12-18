@@ -1,0 +1,309 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-hre-teutonic-knight",
+ "name": "Teutonic knight (Holy Roman Empire)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Holy Roman unique unit",
+ "text": "The Teutonic Order's knights: a white mantle with a black cross, a great helm with a crest in the owner's colour, a sword and a white shield with the cross.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "mantle",
+  "head": "face",
+  "headgear": "crested",
+  "arms": "mail-arms",
+  "weapon": "arming-sword",
+  "shield": "cross"
+ },
+ "ownParts": {
+  "body": {
+   "mantle": {
+    "name": "White mantle",
+    "text": "A white mantle with a black cross.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         5.0,
+         6.6,
+         7.6
+        ],
+        "c": "%"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         5.1,
+         6.7,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "rod": [
+         5.2,
+         0.5,
+         21,
+         5.2,
+         0.5,
+         30
+        ],
+        "r": 0.8,
+        "c": "K"
+       },
+       {
+        "rod": [
+         5.2,
+         -3,
+         27,
+         5.2,
+         4,
+         27
+        ],
+        "r": 0.8,
+        "c": "K"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         8,
+         4.8,
+         6.0,
+         5.8,
+         7.0
+        ],
+        "c": "%"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "crested": {
+    "name": "Helmet with a plume",
+    "text": "A helmet with a plume in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.8,
+         0.5,
+         37.6,
+         3.6,
+         3.4,
+         4.4
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          33,
+          43
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.8,
+         0.5,
+         41.8,
+         3.3,
+         3.1,
+         1.2
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          42,
+          44
+         ]
+        }
+       },
+       {
+        "box": [
+         4,
+         -2,
+         37,
+         4,
+         3,
+         37
+        ],
+        "c": "K"
+       },
+       {
+        "box": [
+         4,
+         0,
+         34,
+         4,
+         1,
+         36
+        ],
+        "c": "g"
+       },
+       {
+        "box": [
+         4,
+         -1,
+         35,
+         4,
+         2,
+         35
+        ],
+        "c": "g"
+       },
+       {
+        "rod": [
+         0,
+         0.5,
+         44,
+         -3,
+         0.5,
+         47.5
+        ],
+        "r": 0.8,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "shield": {
+   "cross": {
+    "name": "Heater shield",
+    "text": "A heater shield with its own device.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         6,
+         9,
+         30,
+         0.6,
+         4.6,
+         4
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          5,
+          6
+         ],
+         "z": [
+          27,
+          32
+         ]
+        }
+       },
+       {
+        "frustum": [
+         6,
+         9,
+         27.5,
+         18,
+         0.6,
+         4.6,
+         0.6,
+         0.6
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          5,
+          6
+         ]
+        }
+       },
+       {
+        "box": [
+         6,
+         5,
+         27.5,
+         6,
+         13,
+         30.5
+        ],
+        "c": "%"
+       },
+       {
+        "frustum": [
+         6.4,
+         9,
+         27.5,
+         19,
+         0.6,
+         4.0,
+         0.6,
+         0.4
+        ],
+        "c": "%",
+        "clip": {
+         "x": [
+          6,
+          6
+         ]
+        }
+       },
+       {
+        "rod": [
+         6.8,
+         9,
+         21,
+         6.8,
+         9,
+         29.5
+        ],
+        "r": 0.7,
+        "c": "K"
+       },
+       {
+        "rod": [
+         6.8,
+         5.6,
+         27,
+         6.8,
+         12.4,
+         27
+        ],
+        "r": 0.7,
+        "c": "K"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "clothA": "#d0a020",
+  "clothB": "#ece8e0",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "accent": "#a8302a",
+  "trim": "#2a2224"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

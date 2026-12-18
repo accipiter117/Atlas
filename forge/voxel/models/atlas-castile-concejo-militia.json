@@ -1,0 +1,174 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-castile-concejo-militia",
+ "name": "Concejo militia (Castile)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Castilian unique unit",
+ "text": "Castile's town militia: a mix of padded coat and kettle hat, a spear and a round shield in the owner's colour.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "gambeson",
+  "head": "face-moustache",
+  "headgear": "kettle-hat",
+  "arms": "cloth-arms",
+  "weapon": "spear",
+  "shield": "round"
+ },
+ "ownParts": {
+  "shield": {
+   "round": {
+    "name": "Round shield",
+    "text": "A round shield in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         6,
+         9,
+         26.5,
+         0.6,
+         4.6,
+         4.6
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          5,
+          5
+         ]
+        }
+       },
+       {
+        "ell": [
+         6,
+         9,
+         26.5,
+         0.6,
+         4.4,
+         4.4
+        ],
+        "c": "g",
+        "clip": {
+         "x": [
+          6,
+          6
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#d0a070",
+  "clothA": "#8a6a4a",
+  "clothB": "#ece4d0",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#d0a020"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: draw back, thrust the spear, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       0,
+       -2.5,
+       0,
+       0.5
+      ],
+      "chest": [
+       0,
+       -4,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       4,
+       0,
+       4,
+       0,
+       -0.5
+      ],
+      "chest": [
+       0,
+       10,
+       8
+      ],
+      "thighL": [
+       0,
+       -10,
+       0
+      ],
+      "armL": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       2,
+       0,
+       2.5,
+       0,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

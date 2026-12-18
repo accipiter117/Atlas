@@ -1,0 +1,253 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-norway-hirdman",
+ "name": "Hirdman (Norway)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Norwegian unique unit",
+ "text": "Norway's hirdmen: a king's retainer in mail with a spectacle helmet, a sword and a round shield painted in the owner's colour.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "mail-tabard",
+  "head": "face-beard",
+  "headgear": "spectacle",
+  "arms": "mail-arms",
+  "weapon": "arming-sword",
+  "shield": "round"
+ },
+ "ownParts": {
+  "headgear": {
+   "spectacle": {
+    "name": "Spectacle helmet",
+    "text": "A round iron helmet with spectacle guards round the eyes, and a plume in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.6,
+         3.5,
+         3.4,
+         3.4
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          38.5,
+          46
+         ]
+        }
+       },
+       {
+        "ell": [
+         3.6,
+         -0.6,
+         37.6,
+         0.6,
+         1.1,
+         0.9
+        ],
+        "c": "=",
+        "clip": {
+         "x": [
+          3,
+          4
+         ]
+        }
+       },
+       {
+        "ell": [
+         3.6,
+         1.6,
+         37.6,
+         0.6,
+         1.1,
+         0.9
+        ],
+        "c": "=",
+        "clip": {
+         "x": [
+          3,
+          4
+         ]
+        }
+       },
+       {
+        "box": [
+         4,
+         0,
+         35.5,
+         4,
+         1,
+         38
+        ],
+        "c": "="
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         36.5,
+         3.4,
+         3.6,
+         2.4
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          34,
+          38
+         ]
+        },
+        "half": [
+         2.4,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "rod": [
+         0.4,
+         0.5,
+         42.8,
+         -2,
+         0.5,
+         45.5
+        ],
+        "r": 0.7,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "shield": {
+   "round": {
+    "name": "Round shield",
+    "text": "A round shield painted in quarters, two in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         6,
+         9,
+         26.5,
+         0.6,
+         4.8,
+         4.8
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          5,
+          5
+         ]
+        }
+       },
+       {
+        "ell": [
+         6,
+         9,
+         26.5,
+         0.6,
+         4.6,
+         4.6
+        ],
+        "c": "%",
+        "clip": {
+         "x": [
+          6,
+          6
+         ]
+        }
+       },
+       {
+        "ell": [
+         6.1,
+         9,
+         26.5,
+         0.6,
+         4.6,
+         4.6
+        ],
+        "c": "g",
+        "clip": {
+         "x": [
+          6,
+          6
+         ],
+         "y": [
+          9,
+          14
+         ],
+         "z": [
+          26.5,
+          32
+         ]
+        }
+       },
+       {
+        "ell": [
+         6.1,
+         9,
+         26.5,
+         0.6,
+         4.6,
+         4.6
+        ],
+        "c": "g",
+        "clip": {
+         "x": [
+          6,
+          6
+         ],
+         "y": [
+          4,
+          9
+         ],
+         "z": [
+          21,
+          26.5
+         ]
+        }
+       },
+       {
+        "ell": [
+         6.8,
+         9,
+         26.5,
+         0.6,
+         1.1,
+         1.1
+        ],
+        "c": "?"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e8bc94",
+  "clothA": "#a8302a",
+  "clothB": "#b8a080",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#2a4a7a"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

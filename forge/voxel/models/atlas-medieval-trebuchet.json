@@ -1,0 +1,331 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-medieval-trebuchet",
+ "name": "Trebuchet (medieval)",
+ "template": "field-gun",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas medieval siege engines",
+ "text": "A counterweight trebuchet: an A-frame on a timber base, a long throwing arm with a box of stones on the short end and a sling on the long one, and a banner in the owner's colour.",
+ "parts": {},
+ "bones": [
+  {
+   "id": "tarm",
+   "parent": "trail",
+   "joint": [
+    0,
+    0,
+    27
+   ]
+  }
+ ],
+ "extra": [
+  {
+   "bone": "trail",
+   "shapes": [
+    {
+     "box": [
+      -14,
+      -6,
+      0,
+      12,
+      -5,
+      2
+     ],
+     "c": "c"
+    },
+    {
+     "box": [
+      -14,
+      5,
+      0,
+      12,
+      6,
+      2
+     ],
+     "c": "c"
+    },
+    {
+     "box": [
+      -14,
+      -6,
+      0,
+      -13,
+      6,
+      2
+     ],
+     "c": "b"
+    },
+    {
+     "box": [
+      11,
+      -6,
+      0,
+      12,
+      6,
+      2
+     ],
+     "c": "b"
+    },
+    {
+     "rod": [
+      -7,
+      -5.5,
+      2,
+      0,
+      -5,
+      27.5
+     ],
+     "r": 0.8,
+     "c": "c"
+    },
+    {
+     "rod": [
+      7,
+      -5.5,
+      2,
+      0,
+      -5,
+      27.5
+     ],
+     "r": 0.8,
+     "c": "c"
+    },
+    {
+     "rod": [
+      -7,
+      5.5,
+      2,
+      0,
+      5,
+      27.5
+     ],
+     "r": 0.8,
+     "c": "c"
+    },
+    {
+     "rod": [
+      7,
+      5.5,
+      2,
+      0,
+      5,
+      27.5
+     ],
+     "r": 0.8,
+     "c": "c"
+    },
+    {
+     "rod": [
+      0,
+      -5.5,
+      27,
+      0,
+      5.5,
+      27
+     ],
+     "r": 0.7,
+     "c": "b"
+    },
+    {
+     "rod": [
+      -3.5,
+      -5.5,
+      14,
+      3.5,
+      -5.5,
+      14
+     ],
+     "r": 0.5,
+     "c": "b"
+    },
+    {
+     "rod": [
+      -3.5,
+      5.5,
+      14,
+      3.5,
+      5.5,
+      14
+     ],
+     "r": 0.5,
+     "c": "b"
+    },
+    {
+     "rod": [
+      0,
+      5.5,
+      27.5,
+      0,
+      5.5,
+      36
+     ],
+     "r": 0.3,
+     "c": "a"
+    },
+    {
+     "box": [
+      0,
+      5.8,
+      32,
+      0,
+      10.5,
+      36
+     ],
+     "c": "7"
+    },
+    {
+     "box": [
+      0,
+      5.8,
+      32,
+      0,
+      10.5,
+      32
+     ],
+     "c": "6"
+    }
+   ]
+  },
+  {
+   "bone": "tarm",
+   "shapes": [
+    {
+     "rod": [
+      6,
+      0,
+      21,
+      -22,
+      0,
+      33
+     ],
+     "r": 0.8,
+     "c": "c"
+    },
+    {
+     "rbox": [
+      4,
+      -2.6,
+      13,
+      9,
+      2.6,
+      19
+     ],
+     "r": 0.6,
+     "c": "b"
+    },
+    {
+     "rbox": [
+      4.4,
+      -2.2,
+      18,
+      8.6,
+      2.2,
+      19
+     ],
+     "r": 0.4,
+     "c": "&"
+    },
+    {
+     "rod": [
+      -22,
+      0,
+      33,
+      -20,
+      0,
+      24
+     ],
+     "r": 0.15,
+     "c": "a"
+    },
+    {
+     "ell": [
+      -20,
+      0,
+      23.5,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "c": "&"
+    }
+   ]
+  }
+ ],
+ "timelines": {
+  "fire": {
+   "name": "Attack: the counterweight drops, the arm whips over and the sling lets fly, then it is hauled back",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "tarm": [
+       0,
+       50,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "tarm": [
+       0,
+       110,
+       0
+      ]
+     },
+     "root": [
+      0,
+      0,
+      0.4
+     ]
+    },
+    {
+     "bones": {
+      "tarm": [
+       0,
+       130,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "tarm": [
+       0,
+       70,
+       0
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ },
+ "colours": {
+  "skin": "#d0a070",
+  "clothA": "#3e5f98",
+  "clothB": "#c8b890",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#8a8e94"
+ },
+ "team": "clothA",
+ "stretch": [
+  1.4,
+  1.4,
+  1.4
+ ],
+ "style": "rendered"
+}

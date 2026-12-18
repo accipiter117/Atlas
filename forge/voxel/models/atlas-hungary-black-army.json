@@ -1,0 +1,195 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-hungary-black-army",
+ "name": "Black Army (Hungary)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Hungarian unique unit",
+ "text": "King Matthias's Black Army: dark plate, a halberd and a pavise on the back edged in the owner's colour.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "kit": "pavise",
+  "body": "plate-tabard",
+  "head": "face-moustache",
+  "headgear": "kettle-hat",
+  "arms": "two-hand-plate",
+  "weapon": "halberd"
+ },
+ "ownParts": {
+  "kit": {
+   "pavise": {
+    "name": "Pavise on the back",
+    "text": "A painted pavise slung on the back, edged in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "box": [
+         -5.8,
+         -4.5,
+         15,
+         -5.8,
+         5.5,
+         33
+        ],
+        "c": "7"
+       },
+       {
+        "box": [
+         -6,
+         -4.5,
+         15,
+         -6,
+         5.5,
+         15
+        ],
+        "c": "g"
+       },
+       {
+        "box": [
+         -6,
+         -4.5,
+         33,
+         -6,
+         5.5,
+         33
+        ],
+        "c": "g"
+       },
+       {
+        "box": [
+         -6,
+         -4.5,
+         15,
+         -6,
+         -4.5,
+         33
+        ],
+        "c": "g"
+       },
+       {
+        "box": [
+         -6,
+         5.5,
+         15,
+         -6,
+         5.5,
+         33
+        ],
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "clothA": "#2a2224",
+  "clothB": "#d8c8a0",
+  "metal": "#4a4c52",
+  "leather": "#5e4028",
+  "accent": "#3a7a3a",
+  "trim": "#d0a020"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: draw back, thrust the spear, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       0,
+       -2.5,
+       0,
+       0.5
+      ],
+      "chest": [
+       0,
+       -4,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       4,
+       0,
+       4,
+       0,
+       -0.5
+      ],
+      "chest": [
+       0,
+       10,
+       8
+      ],
+      "thighL": [
+       0,
+       -10,
+       0
+      ],
+      "armL": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       2,
+       0,
+       2.5,
+       0,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

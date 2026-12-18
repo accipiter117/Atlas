@@ -1,0 +1,543 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-byzantium-kataphraktos",
+ "name": "Kataphraktos (Byzantium)",
+ "template": "cavalry",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Byzantine unique unit",
+ "text": "Byzantium's kataphraktoi: rider and horse armoured in iron scales, a pointed helmet with a plume in the owner's colour, a mace and a lance.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "lamellar",
+  "head": "face-beard",
+  "headgear": "plumed",
+  "arms": "mail-arms",
+  "weapon": "lance",
+  "horse-legs": "plain",
+  "horse-body": "scales",
+  "horse-head": "chanfron",
+  "horse-tail": "plain",
+  "tack": "saddle"
+ },
+ "ownParts": {
+  "body": {
+   "lamellar": {
+    "name": "Lamellar over a coat",
+    "text": "Rows of small iron plates laced over a quilted coat in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         2.7,
+         -2,
+         45,
+         2.9000000000000004,
+         2.8,
+         33.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         33.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         39,
+         5.0,
+         6.6,
+         6.4
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          33.5,
+          44.5
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         39,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          35,
+          35
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         39,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          37.5,
+          37.5
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         39,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          40,
+          40
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         39,
+         5.1,
+         6.7,
+         6.4
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          42.5,
+          42.5
+         ]
+        }
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         33.8,
+         5.2,
+         6.8,
+         0.9
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         -2,
+         0.5,
+         32,
+         25,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         -2,
+         0.5,
+         26,
+         25,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "plumed": {
+    "name": "Pointed helmet",
+    "text": "A pointed helmet with a plume.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         -1.4,
+         0.5,
+         53.6,
+         3.5,
+         3.4,
+         3.2
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          52.5,
+          60
+         ]
+        }
+       },
+       {
+        "rod": [
+         -1.4,
+         0.5,
+         56,
+         -1.4,
+         0.5,
+         60.5
+        ],
+        "r": 1.2,
+        "c": "?"
+       },
+       {
+        "rod": [
+         -1.4,
+         0.5,
+         60,
+         -1.4,
+         0.5,
+         61.5
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "ell": [
+         -2.4,
+         0.5,
+         50.4,
+         3.4,
+         3.6,
+         2.6
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          48,
+          53
+         ]
+        },
+        "half": [
+         0.6000000000000001,
+         0,
+         14,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "box": [
+         2,
+         0,
+         50,
+         2,
+         1,
+         53
+        ],
+        "c": "="
+       },
+       {
+        "rod": [
+         -1.4,
+         0.5,
+         61,
+         -4,
+         0.5,
+         63
+        ],
+        "r": 0.7,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "lance": {
+    "name": "Lance",
+    "text": "A long lance with a pennant in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -8,
+         -8.8,
+         36,
+         16,
+         -8.2,
+         44
+        ],
+        "r": 0.45,
+        "c": "c"
+       },
+       {
+        "rod": [
+         16,
+         -8.2,
+         44,
+         18.6,
+         -8.1,
+         44.8
+        ],
+        "r": 0.5,
+        "c": "^"
+       },
+       {
+        "box": [
+         12,
+         -8.2,
+         44.5,
+         15,
+         -8.2,
+         46.5
+        ],
+        "c": "7"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       18.6,
+       -8.1,
+       44.8
+      ]
+     }
+    }
+   }
+  },
+  "horse-body": {
+   "scales": {
+    "name": "Scale barding",
+    "text": "A horse armoured in scales from head to tail.",
+    "pieces": [
+     {
+      "bone": "hChest",
+      "shapes": [
+       {
+        "ell": [
+         3,
+         0,
+         24,
+         9,
+         5.4,
+         6.4
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          17,
+          30
+         ]
+        }
+       },
+       {
+        "ell": [
+         3,
+         0,
+         24,
+         9.1,
+         5.5,
+         6.5
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          19,
+          19
+         ]
+        }
+       },
+       {
+        "ell": [
+         3,
+         0,
+         24,
+         9.1,
+         5.5,
+         6.5
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          22,
+          22
+         ]
+        }
+       },
+       {
+        "ell": [
+         3,
+         0,
+         24,
+         9.1,
+         5.5,
+         6.5
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          25,
+          25
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "bone": "hHips",
+      "shapes": [
+       {
+        "ell": [
+         -10,
+         0,
+         24,
+         8,
+         5.4,
+         6.2
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          17,
+          30
+         ]
+        }
+       },
+       {
+        "ell": [
+         -10,
+         0,
+         24,
+         8.1,
+         5.5,
+         6.3
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          19,
+          19
+         ]
+        }
+       },
+       {
+        "ell": [
+         -10,
+         0,
+         24,
+         8.1,
+         5.5,
+         6.3
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          22,
+          22
+         ]
+        }
+       },
+       {
+        "ell": [
+         -10,
+         0,
+         24,
+         8.1,
+         5.5,
+         6.3
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          25,
+          25
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "bone": "hNeck",
+      "shapes": [
+       {
+        "rod": [
+         9,
+         0,
+         25,
+         13,
+         0,
+         32
+        ],
+        "r": 3.0,
+        "c": "="
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#d0a070",
+  "clothA": "#6a2a6a",
+  "clothB": "#d8c8a0",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "accent": "#d0a020",
+  "trim": "#c8a040",
+  "coat": "#5a4a3a"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

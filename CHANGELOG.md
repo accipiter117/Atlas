@@ -267,6 +267,17 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Atlas unit sprites: Medieval Europe, its four looks and all 33 uniques (Dec 2026)
+
+What you can try (Medieval Europe 1066, or a base game that reaches the medieval era):
+- **Latin, Orthodox, Norse and Islamic sets** in your colour: pikemen with long pikes that lower to receive a charge, men-at-arms (great helms and heater shields, pointed helmets and kite shields, nasal helmets and axes, turbaned helmets and sabres), mounted knights with lances, and musketmen who fire with a flash and a cloud of smoke.
+- **New engines and a ship for everyone**: a counterweight trebuchet, a hooped iron bombard that fires with smoke, and a caravel with a square foresail and a lateen mizzen.
+- **Rome, Greece, Egypt, Persia, Carthage, Gaul and the Britons** now wear their later look on medieval units (Orthodox, Islamic or Latin).
+- **All 33 uniques**: England's longbowman, huscarl and hobelar; France's chevalier, sergeant and royal trebuchet; the Empire's imperial knight, Teutonic knight and Hanseatic cog; Byzantium's Varangian Guard, kataphraktos and dromon (Greek fire); Norway's longship, hirdman and leidang; Scotland's schiltron, galloglass and border reiver; Castile's jinete, knight of Santiago and town militia; Hungary's Black Army, Magyar horse archer and hussar; the Rus' druzhina, Black Hoods and ushkuiniki; the Seljuks' ghulam, Turkmen raider and naffatun (who fling burning naphtha); Poland's knight, pavise crossbowman and Lithuanian light horse.
+
+Look out for:
+- The Medieval Europe civs' earlier units (warriors, archers and so on) borrow the nearest ancient set for now: Celtic for Latin and Norse, Mediterranean for Orthodox, Nile and Persia for Islamic.
+
 ## Atlas unit sprites: heavy chariots, the catapult and the Chinese set (Dec 2026)
 
 What you can try:
