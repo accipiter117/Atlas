@@ -783,7 +783,7 @@
         "sheet": "forge/voxel/sheets/atlas-egypt-nile-war-galley.json"
       },
       "unit.noble_lancer": {
-        "sheet": "forge/voxel/sheets/atlas-scythia-noble-lancer.json"
+        "sheet": "forge/voxel/sheets/atlas-xiongnu-noble-lancer.json"
       },
       "unit.numidian_cavalry": {
         "sheet": "forge/voxel/sheets/atlas-carthage-numidian-cavalry.json"
@@ -846,91 +846,91 @@
         "sheet": "assets/sprites/east-asia/leader.zhao_of_yan.json"
       },
       "unit.bronze_dagger_warrior": {
-        "sheet": "assets/sprites/east-asia/bronze_dagger_warrior.json"
+        "sheet": "forge/voxel/sheets/atlas-gojoseon-bronze-dagger-warrior.json"
       },
       "unit.bronze_spearman": {
-        "sheet": "assets/sprites/east-asia/bronze_spearman.json"
+        "sheet": "forge/voxel/sheets/atlas-wa-bronze-spearman.json"
       },
       "unit.chu_armoured_infantry": {
-        "sheet": "assets/sprites/east-asia/chu_armoured_infantry.json"
+        "sheet": "forge/voxel/sheets/atlas-chu-chu-armoured-infantry.json"
       },
       "unit.chu_chariot": {
-        "sheet": "assets/sprites/east-asia/chu_chariot.json"
+        "sheet": "forge/voxel/sheets/atlas-chu-chu-chariot.json"
       },
       "unit.dyke_engineer": {
-        "sheet": "assets/sprites/east-asia/dyke_engineer.json"
+        "sheet": "forge/voxel/sheets/atlas-wei-dyke-engineer.json"
       },
       "unit.fire_ox": {
-        "sheet": "assets/sprites/east-asia/fire_ox.json"
+        "sheet": "forge/voxel/sheets/atlas-qi-fire-ox.json"
       },
       "unit.hann_crossbowman": {
-        "sheet": "assets/sprites/east-asia/hann_crossbowman.json"
+        "sheet": "forge/voxel/sheets/atlas-hann-hann-crossbowman.json"
       },
       "unit.hann_swordsman": {
-        "sheet": "assets/sprites/east-asia/hann_swordsman.json"
+        "sheet": "forge/voxel/sheets/atlas-hann-hann-swordsman.json"
       },
       "unit.hillfort_militia": {
-        "sheet": "assets/sprites/east-asia/hillfort_militia.json"
+        "sheet": "forge/voxel/sheets/atlas-gojoseon-hillfort-militia.json"
       },
       "unit.jiji": {
-        "sheet": "assets/sprites/east-asia/jiji.json"
+        "sheet": "forge/voxel/sheets/atlas-qi-jiji.json"
       },
       "unit.moat_guard": {
-        "sheet": "assets/sprites/east-asia/moat_guard.json"
+        "sheet": "forge/voxel/sheets/atlas-wa-moat-guard.json"
       },
       "unit.qi_crossbowman": {
-        "sheet": "assets/sprites/east-asia/qi_crossbowman.json"
+        "sheet": "forge/voxel/sheets/atlas-qi-qi-crossbowman.json"
       },
       "unit.qin_cavalry": {
-        "sheet": "assets/sprites/east-asia/qin_cavalry.json"
+        "sheet": "forge/voxel/sheets/atlas-qin-qin-cavalry.json"
       },
       "unit.qin_crossbowman": {
-        "sheet": "assets/sprites/east-asia/qin_crossbowman.json"
+        "sheet": "forge/voxel/sheets/atlas-qin-qin-crossbowman.json"
       },
       "unit.qin_halberdier": {
-        "sheet": "assets/sprites/east-asia/qin_halberdier.json"
+        "sheet": "forge/voxel/sheets/atlas-qin-qin-halberdier.json"
       },
       "unit.sea_canoe": {
-        "sheet": "assets/sprites/east-asia/sea_canoe.json"
+        "sheet": "forge/voxel/sheets/atlas-wa-sea-canoe.json"
       },
       "unit.shangdang_scout": {
-        "sheet": "assets/sprites/east-asia/shangdang_scout.json"
+        "sheet": "forge/voxel/sheets/atlas-hann-shangdang-scout.json"
       },
       "unit.steppe_horse_archer": {
-        "sheet": "assets/sprites/east-asia/steppe_horse_archer.json"
+        "sheet": "forge/voxel/sheets/atlas-xiongnu-steppe-horse-archer.json"
       },
       "unit.steppe_raider": {
-        "sheet": "assets/sprites/east-asia/steppe_raider.json"
+        "sheet": "forge/voxel/sheets/atlas-xiongnu-steppe-raider.json"
       },
       "unit.wall_garrison": {
-        "sheet": "assets/sprites/east-asia/wall_garrison.json"
+        "sheet": "forge/voxel/sheets/atlas-yan-wall-garrison.json"
       },
       "unit.wei_chariot": {
-        "sheet": "assets/sprites/east-asia/wei_chariot.json"
+        "sheet": "forge/voxel/sheets/atlas-wei-wei-chariot.json"
       },
       "unit.wu_zu": {
-        "sheet": "assets/sprites/east-asia/wu_zu.json"
+        "sheet": "forge/voxel/sheets/atlas-wei-wu-zu.json"
       },
       "unit.yan_border_cavalry": {
-        "sheet": "assets/sprites/east-asia/yan_border_cavalry.json"
+        "sheet": "forge/voxel/sheets/atlas-yan-yan-border-cavalry.json"
       },
       "unit.yangtze_warboat": {
-        "sheet": "assets/sprites/east-asia/yangtze_warboat.json"
+        "sheet": "forge/voxel/sheets/atlas-chu-yangtze-warboat.json"
       },
       "unit.yanmen_garrison": {
-        "sheet": "assets/sprites/east-asia/yanmen_garrison.json"
+        "sheet": "forge/voxel/sheets/atlas-zhao-yanmen-garrison.json"
       },
       "unit.yemaek_archer": {
-        "sheet": "assets/sprites/east-asia/yemaek_archer.json"
+        "sheet": "forge/voxel/sheets/atlas-gojoseon-yemaek-archer.json"
       },
       "unit.yue_yi_assault": {
-        "sheet": "assets/sprites/east-asia/yue_yi_assault.json"
+        "sheet": "forge/voxel/sheets/atlas-yan-yue-yi-assault.json"
       },
       "unit.zhao_halberdier": {
-        "sheet": "assets/sprites/east-asia/zhao_halberdier.json"
+        "sheet": "forge/voxel/sheets/atlas-zhao-zhao-halberdier.json"
       },
       "unit.zhao_horse_archer": {
-        "sheet": "assets/sprites/east-asia/zhao_horse_archer.json"
+        "sheet": "forge/voxel/sheets/atlas-zhao-zhao-horse-archer.json"
       },
       "leader.alexios": {
         "sheet": "assets/sprites/medieval-europe/leader.alexios.json"
