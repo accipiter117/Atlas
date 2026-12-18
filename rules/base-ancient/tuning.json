@@ -659,7 +659,8 @@
         "medieval": 1400,
         "renaissance": 1700
       },
-      "stopEra": null
+      "stopEra": null,
+      "theatreExtendYearsPerTurn": 10
     },
     "governors": {
       "establishTurns": 5,

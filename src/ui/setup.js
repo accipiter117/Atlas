@@ -8,7 +8,7 @@
 
 import { theatrePreview } from './theatrePreview.js';
 import { t } from '../data/text.js';
-import { VICTORY_MODULES, theatreOf, theatreTurns } from '../sim/index.js';
+import { VICTORY_MODULES, theatreOf, theatreTurns, theatreEndYear } from '../sim/index.js';
 import { getModule, moduleIds } from '../battles/index.js';
 
 function el(doc, tag, props = {}, ...children) {
@@ -220,6 +220,8 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
     theatres.length ? row(tt('setup.theatre'), el(doc, 'select', { name: 'theatre', onchange: (e) => {
       cfg.theatre = e.target.value || null;
       if (cfg.theatre) { cfg.conversion = 'none'; cfg.fillRoster = true; }
+      // A new period starts from its own final era (the choice can be changed below).
+      cfg.tweaks = cfg.tweaks.filter((x) => x !== STOP_MOD);
       cfg.faction = null;
       cfg.aiFactions = [];
       cfg.victoriesPicked = false;
@@ -254,7 +256,7 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
     theatre.introKey ? el(doc, 'p', { class: 'theatre-intro', dataset: { field: 'theatre-intro' } }, say(theatre.introKey, '')) : null,
     el(doc, 'figure', { class: 'theatre-figure' }, theatrePreview(doc, ruleset, theatre), el(doc, 'figcaption', { class: 'small muted' }, tt(theatre.startStyle === 'tsl' ? 'setup.theatrePreviewTsl' : 'setup.theatrePreview'))),
     el(doc, 'p', { dataset: { field: 'theatre-map' } }, el(doc, 'strong', {}, say(ruleset.mapPresets?.[theatre.map]?.nameKey, theatre.map)), ` ${say(ruleset.mapPresets?.[theatre.map]?.descriptionKey, '')}`),
-    el(doc, 'p', {}, tt('setup.theatreDates', { from: year(theatre.dates.start), to: year(theatre.dates.end), years: theatre.dates.yearsPerTurn, turns: theatreTurns(ruleset) })),
+    el(doc, 'p', {}, tt('setup.theatreDates', { from: year(theatre.dates.start), to: year(theatreEndYear(ruleset)), years: theatre.dates.yearsPerTurn, turns: theatreTurns(ruleset) })),
     el(doc, 'p', {}, tt('setup.theatreEras', { from: say(ruleset.eras?.[theatre.eras.from]?.nameKey, theatre.eras.from), to: say(ruleset.eras?.[theatre.eras.to]?.nameKey, theatre.eras.to) })),
     el(doc, 'p', { class: 'small muted' }, tt(theatre.startStyle === 'tsl' ? 'setup.theatreTsl' : 'setup.theatreSetup'))) : scenarios.length ? group(tt('setup.group.map'),
     row(tt('setup.scenario'), select('scenario', cfg.scenario, scenarios.map((x) => ({ value: x.id, label: say(x.nameKey, x.id) })), (v) => { cfg.scenario = v; changed(); const p = doc.querySelector('[data-field="scenario-text"]'); if (p) p.textContent = say(ruleset.scenarios[v]?.descriptionKey, ''); })),
@@ -349,8 +351,16 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
     if (v) { cfg.tweaks.push(STOP_MOD); cfg.modOptions[STOP_MOD] = { ...(cfg.modOptions[STOP_MOD] ?? {}), era: v }; }
     rulesChanged();
   };
+  // December 2026: a theatre's final era is a choice too, from its first era on; its own
+  // (historical) last era is the default, and a later one runs the period on to that era's close.
+  const ownTo = theatre ? theatre.eras?.historicalTo ?? theatre.eras?.to : null;
+  const theatreEras = theatre ? eras.filter((e) => e.index >= (ruleset.eras?.[theatre.eras?.from]?.index ?? 0)) : [];
   const finalEraRow = theatre
-    ? el(doc, 'p', { class: 'small', dataset: { field: 'final-era' } }, tt('setup.finalEraTheatre', { era: say(ruleset.eras?.[theatre.eras?.to]?.nameKey, theatre.eras?.to ?? '') }))
+    ? row(tt('setup.finalEra'), el(doc, 'select', { name: 'finalEra', onchange: (e) => setStop(e.target.value === ownTo ? '' : e.target.value) },
+      ...theatreEras.map((e) => el(doc, 'option', { value: e.id, selected: e.id === (stopEra || ownTo) }, e.id === ownTo ? tt('setup.finalEraHistorical', { era: say(e.nameKey, e.id) }) : say(e.nameKey, e.id)))),
+    el(doc, 'p', { class: 'small muted', dataset: { field: 'final-era' } }, stopEra && stopEra !== ownTo
+      ? tt('setup.finalEraTheatreLater', { era: say(ruleset.eras?.[stopEra]?.nameKey, stopEra), to: year(theatreEndYear(ruleset)) })
+      : tt('setup.finalEraTheatre', { era: say(ruleset.eras?.[ownTo]?.nameKey, ownTo ?? '') })), 'finalEra')
     : stopMod ? row(tt('setup.finalEra'), el(doc, 'select', { name: 'finalEra', onchange: (e) => setStop(e.target.value) },
       el(doc, 'option', { value: '', selected: !stopEra }, tt('setup.finalEraOff')),
       ...eras.map((e) => el(doc, 'option', { value: e.id, selected: e.id === stopEra }, say(e.nameKey, e.id)))),
@@ -416,7 +426,7 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
       uniques.length ? el(doc, 'p', { class: 'small' }, tt('setup.uniques', { list: uniques.join(', ') })) : null,
       el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'see-cards' }, onclick: () => onPickFaction(cfg) }, tt('setup.seeCards')),
       el(doc, 'ul', { class: 'summary-lines' },
-        el(doc, 'li', {}, theatre ? tt('setup.sumTheatre', { from: year(theatre.dates.start), to: year(theatre.dates.end) }) : scenarios.length ? typeName : tt('setup.sumMap', { size: sizeName, type: typeName })),
+        el(doc, 'li', {}, theatre ? tt('setup.sumTheatre', { from: year(theatre.dates.start), to: year(theatreEndYear(ruleset)) }) : scenarios.length ? typeName : tt('setup.sumMap', { size: sizeName, type: typeName })),
         el(doc, 'li', {}, tt('setup.sumRivals', { n: cfg.ais })),
         el(doc, 'li', {}, tt('setup.sumPace', { speed: tt(`setup.speed.${cfg.speed}`), level: say(ruleset.difficulty?.[cfg.difficulty]?.nameKey, cfg.difficulty) })),
         el(doc, 'li', {}, tt('setup.sumVictories', { n: cfg.victories.length }))),

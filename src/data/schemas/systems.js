@@ -168,7 +168,7 @@ export const theatres = entryType('theatres', {
   // Years: negative is BC. The game ends and is scored at the end year.
   dates: req(obj({ start: req(int(-5000, 3000)), end: req(int(-5000, 3000)), yearsPerTurn: req(num(0.1, 100)) })),
   // The eras that exist: later ones are removed (with what needs them), earlier ones granted.
-  eras: req(obj({ from: req(ref('eras')), to: req(ref('eras')) })),
+  eras: req(obj({ from: req(ref('eras')), to: req(ref('eras')), historicalTo: ref('eras') })),
   civs: req(refs('factions', { min: 2 })),
   minors: refs('minors'),
   startStyle: req(oneOf(['tsl', 'setup'])),

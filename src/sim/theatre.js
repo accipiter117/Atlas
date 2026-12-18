@@ -15,21 +15,52 @@ export function theatreOf(ruleset) {
   return list.length ? list[0] : null;
 }
 
+/** Years between two dates, with no year 0 between 1 BC and AD 1. */
+const spanOf = (a, b) => b - a - (a < 0 && b > 0 ? 1 : 0);
+/** A date plus some years, with no year 0. */
+const plusYears = (a, n) => { const y = Math.round(a + n); return a < 0 && y >= 0 ? y + 1 : y; };
+
+/**
+ * The year the theatre's period ends. With a final era chosen later than the theatre's own
+ * (December 2026: setup's Final era in a theatre), the period runs on to that era's closing year
+ * (tuning calendar.eraEnd), at tuning calendar.theatreExtendYearsPerTurn after the historical end.
+ */
+export function theatreEndYear(ruleset) {
+  const t = theatreOf(ruleset);
+  if (!t) return null;
+  const eras = ruleset.eras ?? {};
+  const own = t.eras?.historicalTo;
+  if (!own || (eras[t.eras.to]?.index ?? 0) <= (eras[own]?.index ?? 0)) return t.dates.end;
+  return Math.max(t.dates.end, ruleset.tuning?.calendar?.eraEnd?.[t.eras.to] ?? t.dates.end);
+}
+const extendPace = (ruleset) => ruleset.tuning?.calendar?.theatreExtendYearsPerTurn ?? 10;
+
+/** Turns of the historical window (start year to the theatre's own end year). */
+function historicalTurns(t) {
+  return Math.max(1, Math.floor(spanOf(t.dates.start, t.dates.end) / t.dates.yearsPerTurn) + 1);
+}
+
 /** The year a turn falls in (negative is BC); null outside a theatre. */
 export function yearOf(ruleset, turn) {
   const t = theatreOf(ruleset);
   if (!t) return null;
+  const base = historicalTurns(t);
+  if (turn > base && theatreEndYear(ruleset) > t.dates.end) {
+    return Math.min(theatreEndYear(ruleset), plusYears(t.dates.end, (turn - base) * extendPace(ruleset)));
+  }
   const y = Math.round(t.dates.start + (turn - 1) * t.dates.yearsPerTurn);
   // There is no year 0: 1 BC is followed by AD 1 (H7, a theatre that crosses the turn of the era).
   return t.dates.start < 0 && y >= 0 ? y + 1 : y;
 }
 
-/** How many turns the theatre runs: from the start year to the end year. */
+/** How many turns the theatre runs: from the start year to the end year (and on to a later final era's close). */
 export function theatreTurns(ruleset) {
   const t = theatreOf(ruleset);
   if (!t) return null;
-  const span = t.dates.end - t.dates.start - (t.dates.start < 0 && t.dates.end > 0 ? 1 : 0);
-  return Math.max(1, Math.floor(span / t.dates.yearsPerTurn) + 1);
+  const base = historicalTurns(t);
+  const end = theatreEndYear(ruleset);
+  if (end <= t.dates.end) return base;
+  return base + Math.ceil(spanOf(t.dates.end, end) / extendPace(ruleset));
 }
 
 /** The civs a theatre's players draw from (its roster, in order). */

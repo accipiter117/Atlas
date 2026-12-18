@@ -1704,6 +1704,8 @@
     "dip.envoyPoints": "Envoy points: {points} of {cost} for the next envoy (+{rate} a turn). Envoys ready to send: {tokens}.",
     "game.questGiven": "{minor} asks: {quest}",
     "game.questCompleted": "{minor}: request done. +{n} envoy there.",
-    "game.questLapsed": "{minor} has given up on its request."
+    "game.questLapsed": "{minor} has given up on its request.",
+    "setup.finalEraHistorical": "{era} (the period's own end)",
+    "setup.finalEraTheatreLater": "The period runs on into the {era} era until {to}, ten years a turn after its historical end; later techs, civics and units are open."
   }
 }

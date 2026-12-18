@@ -41,5 +41,19 @@ test('H2: a historical theatre from New game, its roster, and its date in the to
   await expect(page.locator('[data-field="turn"]')).toHaveText('600 BC · Turn 1');
   const at = await page.evaluate(() => { const g = window.__atlasGame; const u = g.view.units.find((x) => x.faction === g.human && x.type === 'settler'); return [u.tile % g.view.map.width, Math.floor(u.tile / g.view.map.width)]; });
   expect(at).toEqual([28, 22]);
+
+  // December 2026: a theatre's final era is a choice. The 600 BC Mediterranean run on to the medieval era.
+  await page.goto('/?seed=4&nosw=1');
+  await page.getByRole('button', { name: 'New game' }).click();
+  await page.locator('select[name="theatre"]').selectOption('test-theatre-tsl');
+  await page.locator('[data-tab="rules"]').click();
+  const finalEra = page.locator('select[name="finalEra"]');
+  await expect(finalEra).toHaveValue('classical');
+  await finalEra.selectOption('medieval');
+  await expect(page.locator('select[name="finalEra"]')).toHaveValue('medieval');
+  await expect(page.locator('[data-field="final-era"]')).toContainText('AD 1400');
+  await page.locator('[data-action="start-game"]').click();
+  await page.waitForFunction(() => window.__atlasGame && !window.__atlasGame.busy, null, { timeout: 60_000 });
+  expect(await page.evaluate(() => Boolean(window.__atlasGame.ruleset.units.knight))).toBe(true);
   expect(errors).toEqual([]);
 });

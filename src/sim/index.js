@@ -54,7 +54,7 @@ export { armsPrice, STANCES } from './sides.js';
 export { raidTarget, sweepRadius } from './raids.js';
 
 // H2: historical theatres.
-export { theatreOf, yearOf, theatreTurns, rosterOf } from './theatre.js';
+export { theatreOf, yearOf, theatreTurns, rosterOf, theatreEndYear } from './theatre.js';
 export { yearNow, calendarStopped, finalEraOf, realEraStopOn, worldEra, closingYear } from './calendar.js';
 export { repeatsOf, isRepeatable } from './progression.js';
 export { governorsOn, titlesFree, promotionsOpen, establishTurns, governorIn } from './governors.js';

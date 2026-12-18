@@ -1,5 +1,10 @@
 # Changelog
 
+## Atlas: choose a theatre's final era (Dec 2026)
+
+- The Final era choice is back for the historical periods. The Mediterranean (600 BC) can end in the classical era as history did, or run on into the medieval or renaissance era; the Warring States can run on to the renaissance; medieval Europe can stop at the medieval era. The setup screen says where the period's own end is and how far a later choice runs.
+- A later final era opens that era's techs, civics, wonders and units. The historical dates and pace stay as they were; after the period's own end year the calendar runs on at ten years a turn to the chosen era's closing year (AD 1400 for medieval, AD 1700 for renaissance).
+
 ## Atlas: coasts on the real-world maps (Dec 2026)
 
 - The Europe, Mediterranean and East Asia maps no longer have mountains on the coast: every mountain touching the sea becomes hills on the land around it, so coastal hexes can be settled, worked and reach the sea. Inland ranges (the Alps, the Pyrenees, the Apennine spine) stay. This takes 90 coastal mountains off the Mediterranean map, 63 off Europe and 31 off East Asia.

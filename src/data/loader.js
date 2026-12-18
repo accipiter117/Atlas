@@ -205,7 +205,9 @@ export function loadRuleset({ available, selection, options = {}, engineVersion 
     // the game starts in its first era with every earlier one known.
     if (manifest.type === 'theatre') {
       annotateEras(ctx);
-      for (const block of eraWindowBlocks(ctx)) applyBlock(ctx, id, manifest.type, 'theatres.json', block);
+      // December 2026: the setup's Final era (Real Era Stop's option) moves the window's end.
+      const stop = requested.includes('real-era-stop') ? options['real-era-stop']?.era ?? null : null;
+      for (const block of eraWindowBlocks(ctx, stop)) applyBlock(ctx, id, manifest.type, 'theatres.json', block);
     }
   }
   annotateEras(ctx);
@@ -280,12 +282,16 @@ export function loadRuleset({ available, selection, options = {}, engineVersion 
 
 
 /** The removals and start settings for the loaded theatre's era window (none without one). */
-function eraWindowBlocks(ctx) {
+function eraWindowBlocks(ctx, stopEra = null) {
   const theatre = Object.values(ctx.content.theatres ?? {})[0];
   const eras = ctx.content.eras ?? {};
-  const to = eras[theatre?.eras?.to]?.index;
   const from = theatre?.eras?.from;
-  if (!theatre || !Number.isInteger(to) || !eras[from]) return [];
+  if (!theatre || !eras[theatre.eras?.to] || !eras[from]) return [];
+  // A final era chosen in setup (never before the theatre's first era) replaces the theatre's own.
+  if (stopEra && eras[stopEra] && eras[stopEra].index >= eras[from].index && stopEra !== theatre.eras.to) {
+    theatre.eras = { ...theatre.eras, historicalTo: theatre.eras.historicalTo ?? theatre.eras.to, to: stopEra };
+  }
+  const to = eras[theatre.eras.to].index;
   const later = { eraIndex: { gt: to } };
   return [
     { contentType: 'techs', entries: [{ op: 'remove', where: later, cascade: true }] },
