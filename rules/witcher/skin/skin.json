@@ -39,10 +39,10 @@
         "sheet": "assets/sprites/witcher/leader.radovid.json"
       },
       "unit.aedirnian_militia": {
-        "sheet": "assets/sprites/witcher/aedirnian_militia.json"
+        "sheet": "forge/voxel/sheets/atlas-aedirn-aedirnian-militia.json"
       },
       "unit.blue_stripes": {
-        "sheet": "assets/sprites/witcher/blue_stripes.json"
+        "sheet": "forge/voxel/sheets/atlas-temeria-blue-stripes.json"
       },
       "unit.drakkar": {
         "sheet": "assets/sprites/witcher/drakkar.json"
@@ -57,10 +57,10 @@
         "sheet": "assets/sprites/witcher/impera_guard.json"
       },
       "unit.kaedweni_halberdier": {
-        "sheet": "assets/sprites/witcher/kaedweni_halberdier.json"
+        "sheet": "forge/voxel/sheets/atlas-kaedwen-kaedweni-halberdier.json"
       },
       "unit.kovirian_cuirassier": {
-        "sheet": "assets/sprites/witcher/kovirian_cuirassier.json"
+        "sheet": "forge/voxel/sheets/atlas-kovir-kovirian-cuirassier.json"
       },
       "unit.nekker": {
         "sheet": "forge/voxel/sheets/witcher-monsters-nekker.json"
@@ -75,7 +75,7 @@
         "sheet": "forge/voxel/sheets/witcher-witchers-brute.json"
       },
       "unit.wyvern": {
-        "sheet": "assets/sprites/witcher/wyvern.json"
+        "sheet": "forge/voxel/sheets/atlas-witcher-wyvern.json"
       },
       "unit.warrior.nilfgaard": {
         "sheet": "forge/voxel/sheets/witcher-nilfgaard-swordsman.json"

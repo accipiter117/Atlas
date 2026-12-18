@@ -360,6 +360,21 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `wonder.temple_of_artemis` | placeholder |
 | `wonder.voyage_beyond` | placeholder |
 
+### Unit art by civ
+
+Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its culture look's), shared (another look's, or an engine or ship every look uses). Older art: a sprite from before the Sprite Forge.
+
+| Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| aedirn | latin | 27 | 6 | 10 | 11 | 0 | 0 |
+| kaedwen | latin | 27 | 6 | 10 | 11 | 0 | 0 |
+| kovir | latin | 27 | 6 | 10 | 11 | 0 | 0 |
+| nilfgaard | orthodox | 27 | 10 | 6 | 11 | 0 | 0 |
+| redania | latin | 27 | 10 | 6 | 11 | 0 | 0 |
+| scoiatael | celtic, then latin | 27 | 8 | 14 | 5 | 0 | 0 |
+| skellige | norse | 27 | 9 | 8 | 10 | 0 | 0 |
+| temeria | latin | 27 | 6 | 10 | 11 | 0 | 0 |
+
 ## base-ancient + killzone-war
 
 61 art ids: 6 with art, 55 on placeholders.

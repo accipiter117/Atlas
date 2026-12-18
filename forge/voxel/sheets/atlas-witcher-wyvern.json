@@ -1,0 +1,124 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "atlas-witcher-wyvern",
+  "name": "Wyvern",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 90,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 122,
+        "h": 108
+      },
+      "origin": {
+        "x": 61,
+        "y": 97
+      }
+    },
+    "walk": {
+      "ms": 80,
+      "length": 8,
+      "loop": true,
+      "y": 540,
+      "frame": {
+        "w": 122,
+        "h": 108
+      },
+      "origin": {
+        "x": 61,
+        "y": 97
+      }
+    },
+    "attack": {
+      "ms": 80,
+      "length": 10,
+      "loop": false,
+      "y": 1080,
+      "frame": {
+        "w": 141,
+        "h": 130
+      },
+      "origin": {
+        "x": 62,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 1730,
+      "frame": {
+        "w": 122,
+        "h": 108
+      },
+      "origin": {
+        "x": 61,
+        "y": 97
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 2270,
+      "frame": {
+        "w": 135,
+        "h": 130
+      },
+      "origin": {
+        "x": 68,
+        "y": 97
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design after the wyverns of folklore, not a copy of any game's artwork",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
+  "size": {
+    "w": 1350,
+    "h": 2920
+  },
+  "image": "atlas-witcher-wyvern.png"
+}

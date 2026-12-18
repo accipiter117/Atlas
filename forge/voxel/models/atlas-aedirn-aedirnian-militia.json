@@ -1,0 +1,91 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-aedirn-aedirnian-militia",
+ "name": "Aedirnian militia (Aedirn)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Aedirnian unique unit in the Atlas Witcher mod, not a copy of any game's artwork",
+ "text": "Aedirn's militia: farmers and townsmen in padded coats and broad hats, a woodsman's axe and a round shield painted in the owner's colour.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "gambeson",
+  "head": "face-beard",
+  "headgear": "wide-hat",
+  "arms": "cloth-arms",
+  "weapon": "axe",
+  "shield": "round"
+ },
+ "ownParts": {
+  "shield": {
+   "round": {
+    "name": "Round shield",
+    "text": "A round wooden shield painted in the owner's colour with a dark rim.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         6,
+         9,
+         26.5,
+         0.6,
+         4.6,
+         4.6
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          5,
+          5
+         ]
+        }
+       },
+       {
+        "ell": [
+         6,
+         9,
+         26.5,
+         0.6,
+         4.3,
+         4.3
+        ],
+        "c": "g",
+        "clip": {
+         "x": [
+          6,
+          6
+         ]
+        }
+       },
+       {
+        "ell": [
+         6.8,
+         9,
+         26.5,
+         0.6,
+         1.0,
+         1.0
+        ],
+        "c": "?"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "trim": "#8a8e94",
+  "clothA": "#8a6a3a",
+  "clothB": "#5a1e1e",
+  "accent": "#c8a028"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

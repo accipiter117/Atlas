@@ -1,0 +1,327 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-temeria-blue-stripes",
+ "name": "Blue Stripes (Temeria)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Temerian unique unit in the Atlas Witcher mod, not a copy of any game's artwork",
+ "text": "Temeria's Blue Stripes: commandos in a dark quilted coat striped in the owner's colour, a hood, a short sword and a buckler; quick and hard to pin down.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "kit": "cloak",
+  "body": "striped",
+  "head": "face-moustache",
+  "headgear": "hood",
+  "arms": "leather-arms",
+  "weapon": "arming-sword",
+  "shield": "buckler"
+ },
+ "ownParts": {
+  "body": {
+   "striped": {
+    "name": "Striped commando coat",
+    "text": "A dark quilted coat with bold vertical stripes in the owner's colour and a belt of pouches.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.8,
+         6.4,
+         7.4
+        ],
+        "c": "g",
+        "clip": {
+         "y": [
+          -4,
+          -3
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.8,
+         6.4,
+         7.4
+        ],
+        "c": "g",
+        "clip": {
+         "y": [
+          0,
+          1
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.8,
+         6.4,
+         7.4
+        ],
+        "c": "g",
+        "clip": {
+         "y": [
+          4,
+          5
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         3.6,
+         -2.5,
+         19.4,
+         0.9,
+         0.8,
+         1.0
+        ],
+        "c": "a"
+       },
+       {
+        "ell": [
+         3.6,
+         3.5,
+         19.4,
+         0.9,
+         0.8,
+         1.0
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         12,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         12,
+         4.8,
+         6.0,
+         5.6,
+         6.9
+        ],
+        "c": "g",
+        "clip": {
+         "y": [
+          -4,
+          -3
+         ]
+        }
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         12,
+         4.8,
+         6.0,
+         5.6,
+         6.9
+        ],
+        "c": "g",
+        "clip": {
+         "y": [
+          0,
+          1
+         ]
+        }
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         12,
+         4.8,
+         6.0,
+         5.6,
+         6.9
+        ],
+        "c": "g",
+        "clip": {
+         "y": [
+          4,
+          5
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "trim": "#8a8e94",
+  "clothA": "#1f2a3a",
+  "clothB": "#3a3a40",
+  "accent": "#e8e0d0"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: a short classical cut, sword drawn back at shoulder height behind the shield, slashed across and down, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.3,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -50,
+       35
+      ],
+      "chest": [
+       0,
+       -2,
+       16
+      ],
+      "armL": [
+       0,
+       -4,
+       -4
+      ],
+      "head": [
+       0,
+       0,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1.0,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       28,
+       -30
+      ],
+      "chest": [
+       0,
+       8,
+       -14
+      ],
+      "armL": [
+       0,
+       0,
+       6
+      ],
+      "head": [
+       0,
+       4,
+       6
+      ],
+      "thighL": [
+       0,
+       -14,
+       0
+      ],
+      "shinL": [
+       0,
+       10,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.7,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       22,
+       -20
+      ],
+      "chest": [
+       0,
+       5,
+       -8
+      ],
+      "armL": [
+       0,
+       0,
+       3
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

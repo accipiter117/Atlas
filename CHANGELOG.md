@@ -1,5 +1,11 @@
 # Changelog
 
+## Unit art: the Witcher kingdoms (Dec 2026)
+
+- Every Witcher kingdom now has a culture look, so its standard units use Sprite Forge art instead of the older sprites: Temeria, Redania, Kaedwen, Aedirn and Kovir look Latin, Nilfgaard Orthodox, Skellige Norse, and the Scoia'tael Celtic, then Latin from the medieval era. Their own Witcher sheets still come first.
+- New sheets for the last units on older art: Blue Stripes (Temeria), Kaedweni halberdier, Aedirnian militia, Kovirian cuirassier and the wyvern.
+- Killzone needed no new art (its ground units already use the Killzone RTS sheets and its fleets are drawn on the star map).
+
 ## Unit art: the five new uniques drawn (Dec 2026)
 
 - Ballista (Rome): a torsion bolt-thrower on a low wooden frame with two springs, arms, a winch and a crew of two; it shoots a bolt flat rather than lobbing a stone.

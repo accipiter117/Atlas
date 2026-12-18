@@ -2,6 +2,20 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "atlas-aedirn-aedirnian-militia",
+      "name": "Aedirnian militia (Aedirn)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-britons-essedarius",
       "name": "Essedarius (Britons)",
       "template": "beast4",
@@ -1392,6 +1406,34 @@
       "id": "atlas-islamic-warrior",
       "name": "Warrior (Islamic)",
       "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-kaedwen-kaedweni-halberdier",
+      "name": "Kaedweni halberdier (Kaedwen)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-kovir-kovirian-cuirassier",
+      "name": "Kovirian cuirassier (Kovir)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",
@@ -2919,6 +2961,20 @@
       "directions": 8
     },
     {
+      "id": "atlas-temeria-blue-stripes",
+      "name": "Blue Stripes (Temeria)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-wa-bronze-spearman",
       "name": "Bronze spearman (Wa)",
       "template": "man-at-arms",
@@ -2993,6 +3049,20 @@
       "name": "Wu Zu (Wei)",
       "template": "man-at-arms",
       "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-witcher-wyvern",
+      "name": "Wyvern",
+      "template": "flyer",
+      "pack": "witcher-monsters",
       "anims": [
         "idle",
         "walk",

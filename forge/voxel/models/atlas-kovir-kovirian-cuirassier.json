@@ -1,0 +1,224 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-kovir-kovirian-cuirassier",
+ "name": "Kovirian cuirassier (Kovir)",
+ "template": "cavalry",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Kovirian unique unit in the Atlas Witcher mod, not a copy of any game's artwork",
+ "text": "Kovir's cuirassiers, paid for by the richest crown in the North: a polished breastplate, a plumed helmet, a long sword, and a horse cloth in the owner's colour.",
+ "parts": {
+  "legs": "hose",
+  "boots": "shoes",
+  "body": "cuirass",
+  "head": "face-moustache",
+  "headgear": "plumed",
+  "arms": "plate-arms",
+  "weapon": "longsword",
+  "horse-legs": "plain",
+  "horse-body": "caparison",
+  "horse-head": "chanfron",
+  "horse-tail": "plain",
+  "tack": "saddle"
+ },
+ "ownParts": {
+  "body": {
+   "cuirass": {
+    "name": "Breastplate",
+    "text": "A polished steel breastplate over a coat in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "ell": [
+         -1.7,
+         0.5,
+         39,
+         4.9,
+         6.5,
+         6.4
+        ],
+        "c": "^",
+        "clip": {
+         "z": [
+          33.5,
+          45
+         ]
+        }
+       },
+       {
+        "ell": [
+         -1.7,
+         0.5,
+         39,
+         5.0,
+         6.6,
+         6.4
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          35,
+          35
+         ]
+        }
+       },
+       {
+        "rod": [
+         2.9000000000000004,
+         0.5,
+         44,
+         3.2,
+         0.5,
+         34.5
+        ],
+        "r": 0.4,
+        "c": "&"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         33.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         -2,
+         0.5,
+         32,
+         26,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "plumed": {
+    "name": "Plumed helmet",
+    "text": "An open steel helmet with a peak, cheek plates and a plume in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         -1.4,
+         0.5,
+         53.6,
+         3.6,
+         3.5,
+         3.3
+        ],
+        "c": "^",
+        "clip": {
+         "z": [
+          52.5,
+          60
+         ]
+        }
+       },
+       {
+        "box": [
+         1,
+         -2.5,
+         52.5,
+         3,
+         3.5,
+         53
+        ],
+        "c": "?"
+       },
+       {
+        "box": [
+         -1,
+         -3.2,
+         48.5,
+         1,
+         -3.2,
+         52.5
+        ],
+        "c": "?"
+       },
+       {
+        "box": [
+         -1,
+         4.2,
+         48.5,
+         1,
+         4.2,
+         52.5
+        ],
+        "c": "?"
+       },
+       {
+        "rod": [
+         -1.4,
+         0.5,
+         56.5,
+         -3,
+         0.5,
+         60
+        ],
+        "r": 0.9,
+        "c": "g"
+       },
+       {
+        "rod": [
+         -3,
+         0.5,
+         60,
+         -6,
+         0.5,
+         59
+        ],
+        "r": 0.8,
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "trim": "#8a8e94",
+  "clothA": "#3a2a50",
+  "clothB": "#e3d5a5",
+  "accent": "#6b4c9a",
+  "coat": "#3a2a22"
+ },
+ "team": "accent",
+ "style": "rendered"
+}

@@ -1,0 +1,125 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-kaedwen-kaedweni-halberdier",
+ "name": "Kaedweni halberdier (Kaedwen)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Kaedweni unique unit in the Atlas Witcher mod, not a copy of any game's artwork",
+ "text": "Kaedwen's halberdiers: a kettle hat, mail under a tabard in the owner's colour, and a long halberd that keeps horsemen at bay.",
+ "parts": {
+  "legs": "mail-chausses",
+  "boots": "shoes",
+  "body": "mail-tabard",
+  "head": "face-beard",
+  "headgear": "kettle-hat",
+  "arms": "two-hand-mail",
+  "weapon": "halberd"
+ },
+ "ownParts": {},
+ "colours": {
+  "skin": "#e0b08a",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "trim": "#8a8e94",
+  "clothA": "#4a5d3a",
+  "clothB": "#d9c27a",
+  "accent": "#d9c27a"
+ },
+ "team": "clothA",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: draw back, thrust the spear, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       0,
+       -2.5,
+       0,
+       0.5
+      ],
+      "chest": [
+       0,
+       -4,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       4,
+       0,
+       4,
+       0,
+       -0.5
+      ],
+      "chest": [
+       0,
+       10,
+       8
+      ],
+      "thighL": [
+       0,
+       -10,
+       0
+      ],
+      "armL": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       2,
+       0,
+       2.5,
+       0,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

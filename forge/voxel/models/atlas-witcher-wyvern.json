@@ -1,0 +1,345 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-witcher-wyvern",
+ "name": "Wyvern",
+ "template": "flyer",
+ "pack": "witcher-monsters",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design after the wyverns of folklore, not a copy of any game's artwork",
+ "text": "A wyvern: a two-legged winged drake, scaled dark green with a pale belly, leathery wings, a horned head and a long barbed tail.",
+ "parts": {
+  "legs": "talons",
+  "body": "wyvern",
+  "wings": "bat",
+  "head": "wyvern"
+ },
+ "ownParts": {
+  "body": {
+   "wyvern": {
+    "name": "Scaled body and tail",
+    "text": "A lean scaly body with a pale belly and a long tail ending in a barbed sting.",
+    "pieces": [
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0,
+         11,
+         3.0,
+         3.2,
+         3.0
+        ],
+        "c": "2"
+       },
+       {
+        "rod": [
+         -2,
+         0,
+         11.0,
+         -5,
+         0,
+         10.2
+        ],
+        "r": 2.0,
+        "c": "2"
+       },
+       {
+        "rod": [
+         -5,
+         0,
+         10.2,
+         -8,
+         0,
+         9.399999999999999
+        ],
+        "r": 1.65,
+        "c": "2"
+       },
+       {
+        "rod": [
+         -8,
+         0,
+         9.4,
+         -11,
+         0,
+         8.6
+        ],
+        "r": 1.3,
+        "c": "2"
+       },
+       {
+        "rod": [
+         -11,
+         0,
+         8.6,
+         -14,
+         0,
+         7.799999999999999
+        ],
+        "r": 0.9500000000000002,
+        "c": "2"
+       },
+       {
+        "rod": [
+         -14,
+         0,
+         7.8,
+         -17,
+         0,
+         6.999999999999999
+        ],
+        "r": 0.6000000000000001,
+        "c": "2"
+       },
+       {
+        "rod": [
+         -17,
+         0,
+         7,
+         -20,
+         0,
+         8.5
+        ],
+        "r": 0.5,
+        "c": "3"
+       },
+       {
+        "ell": [
+         -20.4,
+         0,
+         8.6,
+         1.3,
+         0.6,
+         0.9
+        ],
+        "c": "&"
+       },
+       {
+        "at": [
+         -3,
+         0,
+         13.0
+        ],
+        "c": "3"
+       },
+       {
+        "at": [
+         -6,
+         0,
+         12.2
+        ],
+        "c": "3"
+       },
+       {
+        "at": [
+         -9,
+         0,
+         11.4
+        ],
+        "c": "3"
+       },
+       {
+        "at": [
+         -12,
+         0,
+         10.6
+        ],
+        "c": "3"
+       },
+       {
+        "at": [
+         -15,
+         0,
+         9.8
+        ],
+        "c": "3"
+       }
+      ]
+     },
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0,
+         15.5,
+         3.3,
+         3.8,
+         4.0
+        ],
+        "c": "2"
+       },
+       {
+        "ell": [
+         1.6,
+         0,
+         15,
+         2.0,
+         2.8,
+         3.2
+        ],
+        "c": "%",
+        "clip": {
+         "x": [
+          2,
+          6
+         ]
+        }
+       },
+       {
+        "at": [
+         -1,
+         0,
+         18
+        ],
+        "c": "3"
+       },
+       {
+        "at": [
+         -1,
+         0,
+         20
+        ],
+        "c": "3"
+       },
+       {
+        "rod": [
+         1,
+         0,
+         18,
+         3,
+         0,
+         21
+        ],
+        "r": 1.6,
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "head": {
+   "wyvern": {
+    "name": "Horned drake head",
+    "text": "A long narrow drake head with swept-back horns, yellow eyes and a fanged jaw.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         3.4,
+         0,
+         23,
+         2.2,
+         2.0,
+         1.9
+        ],
+        "c": "2"
+       },
+       {
+        "rod": [
+         4.5,
+         0,
+         22.6,
+         8.5,
+         0,
+         21.8
+        ],
+        "r": 1.2,
+        "c": "2"
+       },
+       {
+        "rod": [
+         5,
+         0,
+         21.4,
+         8.3,
+         0,
+         21
+        ],
+        "r": 0.7,
+        "c": "3"
+       },
+       {
+        "at": [
+         8,
+         1,
+         20
+        ],
+        "c": "&"
+       },
+       {
+        "at": [
+         8,
+         -2,
+         20
+        ],
+        "c": "&"
+       },
+       {
+        "at": [
+         5,
+         1,
+         23
+        ],
+        "c": "e"
+       },
+       {
+        "at": [
+         5,
+         -2,
+         23
+        ],
+        "c": "e"
+       },
+       {
+        "rod": [
+         2.6,
+         1.3,
+         24.2,
+         -1.2,
+         2.2,
+         26.4
+        ],
+        "r": 0.5,
+        "c": "&"
+       },
+       {
+        "rod": [
+         2.6,
+         -1.3,
+         24.2,
+         -1.2,
+         -2.2,
+         26.4
+        ],
+        "r": 0.5,
+        "c": "&"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#4a6a3a",
+  "clothA": "#3a4a2a",
+  "clothB": "#c8c090",
+  "metal": "#ece6dc",
+  "leather": "#2a3022",
+  "accent": "#b8a050"
+ },
+ "mirror": true,
+ "stretch": [
+  1.35,
+  1.35,
+  1.35
+ ],
+ "style": "rendered"
+}
