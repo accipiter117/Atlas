@@ -155,6 +155,44 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `wonder.temple_of_artemis` | placeholder |
 | `wonder.voyage_beyond` | placeholder |
 
+### Unit art by civ
+
+Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its culture look's), shared (another look's, or an engine or ship every look uses). Older art: a sprite from before the Sprite Forge.
+
+| Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| britons | celtic, then latin | 22 | 1 | 16 | 5 | 0 | 0 |
+| byzantium | orthodox | 22 | 2 | 10 | 10 | 0 | 0 |
+| carthage | mediterranean, then islamic | 22 | 2 | 17 | 3 | 0 | 0 |
+| castile | latin | 22 | 1 | 10 | 11 | 0 | 0 |
+| chu | chinese | 22 | 1 | 16 | 5 | 0 | 0 |
+| egypt | nile_persia, then islamic | 22 | 1 | 11 | 10 | 0 | 0 |
+| england | latin | 22 | 1 | 10 | 11 | 0 | 0 |
+| france | latin | 22 | 1 | 10 | 11 | 0 | 0 |
+| gaul | celtic, then latin | 22 | 1 | 16 | 5 | 0 | 0 |
+| gojoseon | east_sea | 22 | 1 | 10 | 11 | 0 | 0 |
+| greece | mediterranean, then orthodox | 22 | 1 | 18 | 3 | 0 | 0 |
+| han | chinese | 22 | 1 | 16 | 5 | 0 | 0 |
+| hann | chinese | 22 | 1 | 16 | 5 | 0 | 0 |
+| hre | latin | 22 | 1 | 10 | 11 | 0 | 0 |
+| hungary | latin | 22 | 2 | 9 | 11 | 0 | 0 |
+| macedon | mediterranean, then orthodox | 22 | 2 | 17 | 3 | 0 | 0 |
+| norway | norse | 22 | 2 | 10 | 10 | 0 | 0 |
+| persia | nile_persia, then islamic | 22 | 1 | 10 | 11 | 0 | 0 |
+| poland | latin | 22 | 1 | 10 | 11 | 0 | 0 |
+| qi | chinese | 22 | 1 | 16 | 5 | 0 | 0 |
+| qin | chinese | 22 | 1 | 16 | 5 | 0 | 0 |
+| rome | mediterranean, then orthodox | 22 | 1 | 18 | 3 | 0 | 0 |
+| rus | orthodox | 22 | 1 | 10 | 11 | 0 | 0 |
+| scotland | latin | 22 | 1 | 10 | 11 | 0 | 0 |
+| scythia | steppe | 22 | 1 | 15 | 6 | 0 | 0 |
+| seljuks | islamic | 22 | 1 | 10 | 11 | 0 | 0 |
+| wa | east_sea | 22 | 1 | 11 | 10 | 0 | 0 |
+| wei | chinese | 22 | 1 | 16 | 5 | 0 | 0 |
+| xiongnu | steppe | 22 | 1 | 15 | 6 | 0 | 0 |
+| yan | chinese | 22 | 1 | 16 | 5 | 0 | 0 |
+| zhao | chinese | 22 | 1 | 16 | 5 | 0 | 0 |
+
 ## base-ancient + witcher
 
 101 art ids: 41 with art, 60 on placeholders.
@@ -455,6 +493,44 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `wonder.stonehenge` | placeholder |
 | `wonder.temple_of_artemis` | placeholder |
 
+### Unit art by civ
+
+Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its culture look's), shared (another look's, or an engine or ship every look uses). Older art: a sprite from before the Sprite Forge.
+
+| Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| britons | celtic, then latin | 15 | 1 | 12 | 2 | 0 | 0 |
+| byzantium | orthodox | 15 | 1 | 7 | 7 | 0 | 0 |
+| carthage | mediterranean, then islamic | 15 | 2 | 13 | 0 | 0 | 0 |
+| castile | latin | 15 | 1 | 6 | 8 | 0 | 0 |
+| chu | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| egypt | nile_persia, then islamic | 15 | 1 | 7 | 7 | 0 | 0 |
+| england | latin | 15 | 0 | 7 | 8 | 0 | 0 |
+| france | latin | 15 | 0 | 7 | 8 | 0 | 0 |
+| gaul | celtic, then latin | 15 | 1 | 12 | 2 | 0 | 0 |
+| gojoseon | east_sea | 15 | 1 | 6 | 8 | 0 | 0 |
+| greece | mediterranean, then orthodox | 15 | 1 | 14 | 0 | 0 | 0 |
+| han | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| hann | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| hre | latin | 15 | 0 | 7 | 8 | 0 | 0 |
+| hungary | latin | 15 | 0 | 7 | 8 | 0 | 0 |
+| macedon | mediterranean, then orthodox | 15 | 2 | 13 | 0 | 0 | 0 |
+| norway | norse | 15 | 2 | 6 | 7 | 0 | 0 |
+| persia | nile_persia, then islamic | 15 | 1 | 6 | 8 | 0 | 0 |
+| poland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
+| qi | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| qin | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| rome | mediterranean, then orthodox | 15 | 1 | 14 | 0 | 0 | 0 |
+| rus | orthodox | 15 | 0 | 7 | 8 | 0 | 0 |
+| scotland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
+| scythia | steppe | 15 | 1 | 11 | 3 | 0 | 0 |
+| seljuks | islamic | 15 | 0 | 7 | 8 | 0 | 0 |
+| wa | east_sea | 15 | 1 | 7 | 7 | 0 | 0 |
+| wei | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| xiongnu | steppe | 15 | 1 | 11 | 3 | 0 | 0 |
+| yan | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| zhao | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+
 ## base-ancient + earth-maps + test-theatre-218bc
 
 117 art ids: 72 with art, 45 on placeholders.
@@ -578,6 +654,44 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `wonder.pyramids` | placeholder |
 | `wonder.stonehenge` | placeholder |
 | `wonder.temple_of_artemis` | placeholder |
+
+### Unit art by civ
+
+Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its culture look's), shared (another look's, or an engine or ship every look uses). Older art: a sprite from before the Sprite Forge.
+
+| Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| britons | celtic, then latin | 15 | 1 | 12 | 2 | 0 | 0 |
+| byzantium | orthodox | 15 | 1 | 7 | 7 | 0 | 0 |
+| carthage | mediterranean, then islamic | 15 | 2 | 13 | 0 | 0 | 0 |
+| castile | latin | 15 | 1 | 6 | 8 | 0 | 0 |
+| chu | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| egypt | nile_persia, then islamic | 15 | 1 | 7 | 7 | 0 | 0 |
+| england | latin | 15 | 0 | 7 | 8 | 0 | 0 |
+| france | latin | 15 | 0 | 7 | 8 | 0 | 0 |
+| gaul | celtic, then latin | 15 | 1 | 12 | 2 | 0 | 0 |
+| gojoseon | east_sea | 15 | 1 | 6 | 8 | 0 | 0 |
+| greece | mediterranean, then orthodox | 15 | 1 | 14 | 0 | 0 | 0 |
+| han | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| hann | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| hre | latin | 15 | 0 | 7 | 8 | 0 | 0 |
+| hungary | latin | 15 | 0 | 7 | 8 | 0 | 0 |
+| macedon | mediterranean, then orthodox | 15 | 2 | 13 | 0 | 0 | 0 |
+| norway | norse | 15 | 2 | 6 | 7 | 0 | 0 |
+| persia | nile_persia, then islamic | 15 | 1 | 6 | 8 | 0 | 0 |
+| poland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
+| qi | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| qin | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| rome | mediterranean, then orthodox | 15 | 1 | 14 | 0 | 0 | 0 |
+| rus | orthodox | 15 | 0 | 7 | 8 | 0 | 0 |
+| scotland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
+| scythia | steppe | 15 | 1 | 11 | 3 | 0 | 0 |
+| seljuks | islamic | 15 | 0 | 7 | 8 | 0 | 0 |
+| wa | east_sea | 15 | 1 | 7 | 7 | 0 | 0 |
+| wei | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| xiongnu | steppe | 15 | 1 | 11 | 3 | 0 | 0 |
+| yan | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
+| zhao | chinese | 15 | 1 | 12 | 2 | 0 | 0 |
 
 ## base-ancient + earth-maps + theatre-ancient-med
 
@@ -724,6 +838,44 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `wonder.pyramids` | placeholder |
 | `wonder.stonehenge` | placeholder |
 | `wonder.temple_of_artemis` | placeholder |
+
+### Unit art by civ
+
+Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its culture look's), shared (another look's, or an engine or ship every look uses). Older art: a sprite from before the Sprite Forge.
+
+| Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| britons | celtic, then latin | 30 | 16 | 12 | 2 | 0 | 0 |
+| byzantium | orthodox | 30 | 16 | 7 | 7 | 0 | 0 |
+| carthage | mediterranean, then islamic | 30 | 17 | 13 | 0 | 0 | 0 |
+| castile | latin | 30 | 16 | 6 | 8 | 0 | 0 |
+| chu | chinese | 30 | 16 | 12 | 2 | 0 | 0 |
+| egypt | nile_persia, then islamic | 30 | 16 | 7 | 7 | 0 | 0 |
+| england | latin | 30 | 15 | 7 | 8 | 0 | 0 |
+| france | latin | 30 | 15 | 7 | 8 | 0 | 0 |
+| gaul | celtic, then latin | 30 | 16 | 12 | 2 | 0 | 0 |
+| gojoseon | east_sea | 30 | 16 | 6 | 8 | 0 | 0 |
+| greece | mediterranean, then orthodox | 30 | 16 | 14 | 0 | 0 | 0 |
+| han | chinese | 30 | 16 | 12 | 2 | 0 | 0 |
+| hann | chinese | 30 | 16 | 12 | 2 | 0 | 0 |
+| hre | latin | 30 | 15 | 7 | 8 | 0 | 0 |
+| hungary | latin | 30 | 15 | 7 | 8 | 0 | 0 |
+| macedon | mediterranean, then orthodox | 30 | 17 | 13 | 0 | 0 | 0 |
+| norway | norse | 30 | 17 | 6 | 7 | 0 | 0 |
+| persia | nile_persia, then islamic | 30 | 16 | 6 | 8 | 0 | 0 |
+| poland | latin | 30 | 15 | 7 | 8 | 0 | 0 |
+| qi | chinese | 30 | 16 | 12 | 2 | 0 | 0 |
+| qin | chinese | 30 | 16 | 12 | 2 | 0 | 0 |
+| rome | mediterranean, then orthodox | 30 | 16 | 14 | 0 | 0 | 0 |
+| rus | orthodox | 30 | 15 | 7 | 8 | 0 | 0 |
+| scotland | latin | 30 | 15 | 7 | 8 | 0 | 0 |
+| scythia | steppe | 30 | 16 | 11 | 3 | 0 | 0 |
+| seljuks | islamic | 30 | 15 | 7 | 8 | 0 | 0 |
+| wa | east_sea | 30 | 16 | 7 | 7 | 0 | 0 |
+| wei | chinese | 30 | 16 | 12 | 2 | 0 | 0 |
+| xiongnu | steppe | 30 | 16 | 11 | 3 | 0 | 0 |
+| yan | chinese | 30 | 16 | 12 | 2 | 0 | 0 |
+| zhao | chinese | 30 | 16 | 12 | 2 | 0 | 0 |
 
 ## base-ancient + earth-maps + theatre-medieval-europe
 
@@ -894,6 +1046,44 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `wonder.temple_of_artemis` | placeholder |
 | `wonder.voyage_beyond` | placeholder |
 
+### Unit art by civ
+
+Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its culture look's), shared (another look's, or an engine or ship every look uses). Older art: a sprite from before the Sprite Forge.
+
+| Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| britons | celtic, then latin | 41 | 20 | 16 | 5 | 0 | 0 |
+| byzantium | orthodox | 41 | 21 | 10 | 10 | 0 | 0 |
+| carthage | mediterranean, then islamic | 41 | 21 | 17 | 3 | 0 | 0 |
+| castile | latin | 41 | 20 | 10 | 11 | 0 | 0 |
+| chu | chinese | 41 | 20 | 16 | 5 | 0 | 0 |
+| egypt | nile_persia, then islamic | 41 | 20 | 11 | 10 | 0 | 0 |
+| england | latin | 41 | 20 | 10 | 11 | 0 | 0 |
+| france | latin | 41 | 20 | 10 | 11 | 0 | 0 |
+| gaul | celtic, then latin | 41 | 20 | 16 | 5 | 0 | 0 |
+| gojoseon | east_sea | 41 | 20 | 10 | 11 | 0 | 0 |
+| greece | mediterranean, then orthodox | 41 | 20 | 18 | 3 | 0 | 0 |
+| han | chinese | 41 | 20 | 16 | 5 | 0 | 0 |
+| hann | chinese | 41 | 20 | 16 | 5 | 0 | 0 |
+| hre | latin | 41 | 20 | 10 | 11 | 0 | 0 |
+| hungary | latin | 41 | 21 | 9 | 11 | 0 | 0 |
+| macedon | mediterranean, then orthodox | 41 | 21 | 17 | 3 | 0 | 0 |
+| norway | norse | 41 | 21 | 10 | 10 | 0 | 0 |
+| persia | nile_persia, then islamic | 41 | 20 | 10 | 11 | 0 | 0 |
+| poland | latin | 41 | 20 | 10 | 11 | 0 | 0 |
+| qi | chinese | 41 | 20 | 16 | 5 | 0 | 0 |
+| qin | chinese | 41 | 20 | 16 | 5 | 0 | 0 |
+| rome | mediterranean, then orthodox | 41 | 20 | 18 | 3 | 0 | 0 |
+| rus | orthodox | 41 | 20 | 10 | 11 | 0 | 0 |
+| scotland | latin | 41 | 20 | 10 | 11 | 0 | 0 |
+| scythia | steppe | 41 | 20 | 15 | 6 | 0 | 0 |
+| seljuks | islamic | 41 | 20 | 10 | 11 | 0 | 0 |
+| wa | east_sea | 41 | 20 | 11 | 10 | 0 | 0 |
+| wei | chinese | 41 | 20 | 16 | 5 | 0 | 0 |
+| xiongnu | steppe | 41 | 20 | 15 | 6 | 0 | 0 |
+| yan | chinese | 41 | 20 | 16 | 5 | 0 | 0 |
+| zhao | chinese | 41 | 20 | 16 | 5 | 0 | 0 |
+
 ## base-ancient + earth-maps + theatre-east-asia
 
 159 art ids: 106 with art, 53 on placeholders.
@@ -1059,3 +1249,41 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `wonder.stonehenge` | placeholder |
 | `wonder.temple_of_artemis` | placeholder |
 | `wonder.terracotta_army` | placeholder |
+
+### Unit art by civ
+
+Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its culture look's), shared (another look's, or an engine or ship every look uses). Older art: a sprite from before the Sprite Forge.
+
+| Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| britons | celtic, then latin | 39 | 21 | 15 | 3 | 0 | 0 |
+| byzantium | orthodox | 39 | 22 | 9 | 8 | 0 | 0 |
+| carthage | mediterranean, then islamic | 39 | 22 | 16 | 1 | 0 | 0 |
+| castile | latin | 39 | 21 | 9 | 9 | 0 | 0 |
+| chu | chinese | 39 | 21 | 15 | 3 | 0 | 0 |
+| egypt | nile_persia, then islamic | 39 | 21 | 10 | 8 | 0 | 0 |
+| england | latin | 39 | 21 | 9 | 9 | 0 | 0 |
+| france | latin | 39 | 21 | 9 | 9 | 0 | 0 |
+| gaul | celtic, then latin | 39 | 21 | 15 | 3 | 0 | 0 |
+| gojoseon | east_sea | 39 | 21 | 9 | 9 | 0 | 0 |
+| greece | mediterranean, then orthodox | 39 | 21 | 17 | 1 | 0 | 0 |
+| han | chinese | 39 | 21 | 15 | 3 | 0 | 0 |
+| hann | chinese | 39 | 21 | 15 | 3 | 0 | 0 |
+| hre | latin | 39 | 21 | 9 | 9 | 0 | 0 |
+| hungary | latin | 39 | 22 | 8 | 9 | 0 | 0 |
+| macedon | mediterranean, then orthodox | 39 | 22 | 16 | 1 | 0 | 0 |
+| norway | norse | 39 | 22 | 9 | 8 | 0 | 0 |
+| persia | nile_persia, then islamic | 39 | 21 | 9 | 9 | 0 | 0 |
+| poland | latin | 39 | 21 | 9 | 9 | 0 | 0 |
+| qi | chinese | 39 | 21 | 15 | 3 | 0 | 0 |
+| qin | chinese | 39 | 21 | 15 | 3 | 0 | 0 |
+| rome | mediterranean, then orthodox | 39 | 21 | 17 | 1 | 0 | 0 |
+| rus | orthodox | 39 | 21 | 9 | 9 | 0 | 0 |
+| scotland | latin | 39 | 21 | 9 | 9 | 0 | 0 |
+| scythia | steppe | 39 | 21 | 14 | 4 | 0 | 0 |
+| seljuks | islamic | 39 | 21 | 9 | 9 | 0 | 0 |
+| wa | east_sea | 39 | 21 | 10 | 8 | 0 | 0 |
+| wei | chinese | 39 | 21 | 15 | 3 | 0 | 0 |
+| xiongnu | steppe | 39 | 21 | 14 | 4 | 0 | 0 |
+| yan | chinese | 39 | 21 | 15 | 3 | 0 | 0 |
+| zhao | chinese | 39 | 21 | 15 | 3 | 0 | 0 |

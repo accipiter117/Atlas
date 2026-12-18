@@ -14,8 +14,20 @@
       "body": "Inter"
     },
     "art": {
+      "unit.caravel.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
+      },
+      "unit.bombard.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-bombard.json"
+      },
+      "unit.trebuchet.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-trebuchet.json"
+      },
+      "unit.catapult.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-catapult.json"
+      },
       "unit.trireme.east_sea": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+        "sheet": "forge/voxel/sheets/atlas-eastern-junk.json"
       },
       "unit.chariot.east_sea": {
         "sheet": "forge/voxel/sheets/atlas-chinese-chariot.json"
@@ -207,25 +219,25 @@
         "sheet": "forge/voxel/sheets/atlas-mediterranean-settler.json"
       },
       "unit.horseman.islamic": {
-        "sheet": "forge/voxel/sheets/atlas-nile-persia-horseman.json"
+        "sheet": "forge/voxel/sheets/atlas-islamic-horseman.json"
       },
       "unit.swordsman.islamic": {
-        "sheet": "forge/voxel/sheets/atlas-nile-persia-swordsman.json"
+        "sheet": "forge/voxel/sheets/atlas-islamic-swordsman.json"
       },
       "unit.spearman.islamic": {
-        "sheet": "forge/voxel/sheets/atlas-nile-persia-spearman.json"
+        "sheet": "forge/voxel/sheets/atlas-islamic-spearman.json"
       },
       "unit.archer.islamic": {
-        "sheet": "forge/voxel/sheets/atlas-nile-persia-archer.json"
+        "sheet": "forge/voxel/sheets/atlas-islamic-archer.json"
       },
       "unit.slinger.islamic": {
-        "sheet": "forge/voxel/sheets/atlas-nile-persia-slinger.json"
+        "sheet": "forge/voxel/sheets/atlas-islamic-slinger.json"
       },
       "unit.scout.islamic": {
-        "sheet": "forge/voxel/sheets/atlas-nile-persia-scout.json"
+        "sheet": "forge/voxel/sheets/atlas-islamic-scout.json"
       },
       "unit.warrior.islamic": {
-        "sheet": "forge/voxel/sheets/atlas-nile-persia-warrior.json"
+        "sheet": "forge/voxel/sheets/atlas-islamic-warrior.json"
       },
       "unit.musketman.islamic": {
         "sheet": "forge/voxel/sheets/atlas-islamic-musketman.json"
@@ -240,7 +252,7 @@
         "sheet": "forge/voxel/sheets/atlas-islamic-pikeman.json"
       },
       "unit.trireme.norse": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+        "sheet": "forge/voxel/sheets/atlas-northern-ship.json"
       },
       "unit.chariot.norse": {
         "sheet": "forge/voxel/sheets/atlas-celtic-chariot.json"
@@ -261,25 +273,25 @@
         "sheet": "forge/voxel/sheets/atlas-celtic-settler.json"
       },
       "unit.horseman.norse": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-horseman.json"
+        "sheet": "forge/voxel/sheets/atlas-norse-horseman.json"
       },
       "unit.swordsman.norse": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-swordsman.json"
+        "sheet": "forge/voxel/sheets/atlas-norse-swordsman.json"
       },
       "unit.spearman.norse": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-spearman.json"
+        "sheet": "forge/voxel/sheets/atlas-norse-spearman.json"
       },
       "unit.archer.norse": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-archer.json"
+        "sheet": "forge/voxel/sheets/atlas-norse-archer.json"
       },
       "unit.slinger.norse": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-slinger.json"
+        "sheet": "forge/voxel/sheets/atlas-norse-slinger.json"
       },
       "unit.scout.norse": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-scout.json"
+        "sheet": "forge/voxel/sheets/atlas-norse-scout.json"
       },
       "unit.warrior.norse": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-warrior.json"
+        "sheet": "forge/voxel/sheets/atlas-norse-warrior.json"
       },
       "unit.musketman.norse": {
         "sheet": "forge/voxel/sheets/atlas-norse-musketman.json"
@@ -315,25 +327,25 @@
         "sheet": "forge/voxel/sheets/atlas-mediterranean-settler.json"
       },
       "unit.horseman.orthodox": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-horseman.json"
+        "sheet": "forge/voxel/sheets/atlas-orthodox-horseman.json"
       },
       "unit.swordsman.orthodox": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-swordsman.json"
+        "sheet": "forge/voxel/sheets/atlas-orthodox-swordsman.json"
       },
       "unit.spearman.orthodox": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-spearman.json"
+        "sheet": "forge/voxel/sheets/atlas-orthodox-spearman.json"
       },
       "unit.archer.orthodox": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-archer.json"
+        "sheet": "forge/voxel/sheets/atlas-orthodox-archer.json"
       },
       "unit.slinger.orthodox": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-slinger.json"
+        "sheet": "forge/voxel/sheets/atlas-orthodox-slinger.json"
       },
       "unit.scout.orthodox": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-scout.json"
+        "sheet": "forge/voxel/sheets/atlas-orthodox-scout.json"
       },
       "unit.warrior.orthodox": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-warrior.json"
+        "sheet": "forge/voxel/sheets/atlas-orthodox-warrior.json"
       },
       "unit.musketman.orthodox": {
         "sheet": "forge/voxel/sheets/atlas-orthodox-musketman.json"
@@ -348,7 +360,7 @@
         "sheet": "forge/voxel/sheets/atlas-orthodox-pikeman.json"
       },
       "unit.trireme.latin": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+        "sheet": "forge/voxel/sheets/atlas-northern-ship.json"
       },
       "unit.chariot.latin": {
         "sheet": "forge/voxel/sheets/atlas-celtic-chariot.json"
@@ -369,25 +381,25 @@
         "sheet": "forge/voxel/sheets/atlas-celtic-settler.json"
       },
       "unit.horseman.latin": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-horseman.json"
+        "sheet": "forge/voxel/sheets/atlas-latin-horseman.json"
       },
       "unit.swordsman.latin": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-swordsman.json"
+        "sheet": "forge/voxel/sheets/atlas-latin-swordsman.json"
       },
       "unit.spearman.latin": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-spearman.json"
+        "sheet": "forge/voxel/sheets/atlas-latin-spearman.json"
       },
       "unit.archer.latin": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-archer.json"
+        "sheet": "forge/voxel/sheets/atlas-latin-archer.json"
       },
       "unit.slinger.latin": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-slinger.json"
+        "sheet": "forge/voxel/sheets/atlas-latin-slinger.json"
       },
       "unit.scout.latin": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-scout.json"
+        "sheet": "forge/voxel/sheets/atlas-latin-scout.json"
       },
       "unit.warrior.latin": {
-        "sheet": "forge/voxel/sheets/atlas-celtic-warrior.json"
+        "sheet": "forge/voxel/sheets/atlas-latin-warrior.json"
       },
       "unit.musketman.latin": {
         "sheet": "forge/voxel/sheets/atlas-latin-musketman.json"
@@ -402,7 +414,7 @@
         "sheet": "forge/voxel/sheets/atlas-latin-pikeman.json"
       },
       "unit.trireme.chinese": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+        "sheet": "forge/voxel/sheets/atlas-eastern-junk.json"
       },
       "unit.spy.chinese": {
         "sheet": "forge/voxel/sheets/atlas-chinese-spy.json"
@@ -510,7 +522,7 @@
         "sheet": "forge/voxel/sheets/atlas-steppe-warrior.json"
       },
       "unit.trireme.celtic": {
-        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+        "sheet": "forge/voxel/sheets/atlas-northern-ship.json"
       },
       "unit.spy.celtic": {
         "sheet": "forge/voxel/sheets/atlas-celtic-spy.json"

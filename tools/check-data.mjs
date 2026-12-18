@@ -16,6 +16,7 @@ import { loadRuleset } from '../src/data/loader.js';
 import { formatMessage } from '../src/data/report.js';
 import { ENGINE_VERSION } from '../src/sim/index.js';
 import { readRules, readEngineText } from './lib-mods.mjs';
+import { unitArtKeys } from '../src/render/art/registry.js';
 
 /** A mod plus everything it depends on, dependencies first. */
 function withDependencies(id, available, seen = new Set()) {
@@ -119,8 +120,50 @@ function artStatus(stacks) {
     out.push(`## ${name}`, '', `${unique.length} art ids: ${real} with art, ${unique.length - real} on placeholders.`, '', '| Art id | Status |', '| --- | --- |');
     for (const [id, s] of unique) out.push(`| \`${id}\` | ${s} |`);
     out.push('');
+    out.push(...unitCoverage(ruleset));
   }
   return out.join('\n');
+}
+
+/**
+ * Unit art per civ (claude/atlas-unit-sprites-plan.md, task A5): for every civ with a culture look,
+ * which of the units it can build show Sprite Forge art of their own (a unique or a civ's own sheet),
+ * their look's, another look's or a shared engine or ship, an older sprite, or a placeholder.
+ */
+function unitCoverage(ruleset) {
+  const factions = Object.values(ruleset.factions ?? {}).filter((f) => f.look);
+  if (!factions.length) return [];
+  const art = ruleset.skin?.art ?? {};
+  const units = Object.values(ruleset.units ?? {});
+  const uniques = new Set(factions.flatMap((f) => f.uniqueUnits ?? []));
+  const out = ['### Unit art by civ', '', 'Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its culture look\'s), shared (another look\'s, or an engine or ship every look uses). Older art: a sprite from before the Sprite Forge.', '',
+    '| Civ | Look | Units | Own | Look | Shared | Older | Placeholder |', '| --- | --- | --- | --- | --- | --- | --- | --- |'];
+  const notes = [];
+  for (const f of factions.sort((a, b) => a.id.localeCompare(b.id))) {
+    const mine = new Set(f.uniqueUnits ?? []);
+    const replaced = new Set(units.filter((u) => mine.has(u.id)).map((u) => u.replaces));
+    const list = units.filter((u) => (mine.has(u.id) || (!uniques.has(u.id) && !replaced.has(u.id))) && !u.hidden);
+    const counts = { own: 0, look: 0, shared: 0, older: 0, placeholder: 0 };
+    const older = [];
+    for (const u of list) {
+      const key = unitArtKeys(ruleset, u.id, f.id).find((k) => art[k]);
+      const sheet = key ? String(art[key].sheet ?? '') : '';
+      let kind = 'placeholder';
+      if (key && !sheet.startsWith('forge/voxel/sheets/')) kind = 'older';
+      else if (key) {
+        const look = key.split('.')[2];
+        if (!look || look === f.id || mine.has(u.id)) kind = 'own';
+        else kind = sheet.includes(`atlas-${look.replace('_', '-')}-`) ? 'look' : 'shared';
+      }
+      counts[kind] += 1;
+      if (kind === 'older' || kind === 'placeholder') older.push(u.id);
+    }
+    out.push(`| ${f.id} | ${f.look}${f.lookLater ? `, then ${f.lookLater.look}` : ''} | ${list.length} | ${counts.own} | ${counts.look} | ${counts.shared} | ${counts.older} | ${counts.placeholder} |`);
+    if (older.length) notes.push(`- **${f.id}**: ${older.sort().join(', ')}`);
+  }
+  out.push('');
+  if (notes.length) out.push('Units still on older art or placeholders:', '', ...notes, '');
+  return out;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

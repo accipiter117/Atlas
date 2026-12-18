@@ -772,6 +772,20 @@
       "directions": 8
     },
     {
+      "id": "atlas-eastern-junk",
+      "name": "Junk",
+      "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-egypt-carian-mercenary",
       "name": "Carian mercenary (Egypt)",
       "template": "man-at-arms",
@@ -1179,6 +1193,34 @@
       "directions": 8
     },
     {
+      "id": "atlas-islamic-archer",
+      "name": "Archer (Islamic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-islamic-horseman",
+      "name": "Horseman (Islamic)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-islamic-knight",
       "name": "Knight (Islamic)",
       "template": "cavalry",
@@ -1235,6 +1277,104 @@
       "directions": 8
     },
     {
+      "id": "atlas-islamic-scout",
+      "name": "Scout (Islamic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-islamic-slinger",
+      "name": "Slinger (Islamic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-islamic-spearman",
+      "name": "Spearman (Islamic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-islamic-swordsman",
+      "name": "Swordsman (Islamic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-islamic-warrior",
+      "name": "Warrior (Islamic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-latin-archer",
+      "name": "Archer (Latin)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-latin-horseman",
+      "name": "Horseman (Latin)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-latin-knight",
       "name": "Knight (Latin)",
       "template": "cavalry",
@@ -1279,6 +1419,76 @@
     {
       "id": "atlas-latin-pikeman",
       "name": "Pikeman (Latin)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-latin-scout",
+      "name": "Scout (Latin)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-latin-slinger",
+      "name": "Slinger (Latin)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-latin-spearman",
+      "name": "Spearman (Latin)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-latin-swordsman",
+      "name": "Swordsman (Latin)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-latin-warrior",
+      "name": "Warrior (Latin)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [
@@ -1686,6 +1896,34 @@
       "directions": 8
     },
     {
+      "id": "atlas-norse-archer",
+      "name": "Archer (Norse)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-norse-horseman",
+      "name": "Horseman (Norse)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-norse-knight",
       "name": "Knight (Norse)",
       "template": "cavalry",
@@ -1742,6 +1980,90 @@
       "directions": 8
     },
     {
+      "id": "atlas-norse-scout",
+      "name": "Scout (Norse)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-norse-slinger",
+      "name": "Slinger (Norse)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-norse-spearman",
+      "name": "Spearman (Norse)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-norse-swordsman",
+      "name": "Swordsman (Norse)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-norse-warrior",
+      "name": "Warrior (Norse)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-northern-ship",
+      "name": "Northern ship",
+      "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-norway-hirdman",
       "name": "Hirdman (Norway)",
       "template": "man-at-arms",
@@ -1773,6 +2095,34 @@
       "id": "atlas-norway-longship",
       "name": "Longship (Norway)",
       "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-orthodox-archer",
+      "name": "Archer (Orthodox)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-orthodox-horseman",
+      "name": "Horseman (Orthodox)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",
@@ -1828,6 +2178,76 @@
     {
       "id": "atlas-orthodox-pikeman",
       "name": "Pikeman (Orthodox)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-orthodox-scout",
+      "name": "Scout (Orthodox)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-orthodox-slinger",
+      "name": "Slinger (Orthodox)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-orthodox-spearman",
+      "name": "Spearman (Orthodox)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-orthodox-swordsman",
+      "name": "Swordsman (Orthodox)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-orthodox-warrior",
+      "name": "Warrior (Orthodox)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [

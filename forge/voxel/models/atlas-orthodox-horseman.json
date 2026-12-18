@@ -1,0 +1,590 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-orthodox-horseman",
+ "name": "Horseman (Orthodox)",
+ "template": "cavalry",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Orthodox culture look",
+ "text": "A light horseman in the owner's colour with a helmet, a spear and a shield.",
+ "parts": {
+  "legs": "legs",
+  "boots": "shoes",
+  "body": "tunic",
+  "head": "face-beard",
+  "headgear": "helm",
+  "arms": "sleeves",
+  "weapon": "spear",
+  "shield": "shield",
+  "horse-legs": "plain",
+  "horse-body": "plain",
+  "horse-head": "light-mane",
+  "horse-tail": "plain",
+  "tack": "saddle"
+ },
+ "ownParts": {
+  "legs": {
+   "legs": {
+    "name": "Hose and knee boots",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         2.5,
+         31,
+         -1.2,
+         4.2,
+         23
+        ],
+        "r": 1.15,
+        "c": "%"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         -1.5,
+         31,
+         -1.2,
+         -3.2,
+         23
+        ],
+        "r": 1.15,
+        "c": "%"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         -1.2,
+         4.2,
+         23,
+         -1.2,
+         5.5,
+         16
+        ],
+        "r": 1.15,
+        "c": "b"
+       },
+       {
+        "rod": [
+         -1.2,
+         4.25,
+         22.5,
+         -1.2,
+         4.3,
+         22.5
+        ],
+        "r": 1.25,
+        "c": "c"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         -1.2,
+         -3.2,
+         23,
+         -1.2,
+         -4.5,
+         16
+        ],
+        "r": 1.15,
+        "c": "b"
+       },
+       {
+        "rod": [
+         -1.2,
+         -3.25,
+         22.5,
+         -1.2,
+         -3.3,
+         22.5
+        ],
+        "r": 1.25,
+        "c": "c"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "shoes": {
+    "name": "Leather shoes",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -3,
+         5,
+         14,
+         1,
+         6,
+         15
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -3,
+         -5,
+         14,
+         1,
+         -4,
+         15
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "tunic": {
+    "name": "Tunic",
+    "text": "A long tunic in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         2.7,
+         -2,
+         45,
+         2.9000000000000004,
+         2.8,
+         33.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         33.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         -2,
+         0.5,
+         32,
+         25,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         -2,
+         0.5,
+         26,
+         25,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "helm": {
+    "name": "Pointed helmet",
+    "text": "A tall pointed iron helmet with a mail aventail.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         -1.4,
+         0.5,
+         53.6,
+         3.5,
+         3.4,
+         3.2
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          52.5,
+          60
+         ]
+        }
+       },
+       {
+        "rod": [
+         -1.4,
+         0.5,
+         56,
+         -1.4,
+         0.5,
+         60.5
+        ],
+        "r": 1.2,
+        "c": "?"
+       },
+       {
+        "rod": [
+         -1.4,
+         0.5,
+         60,
+         -1.4,
+         0.5,
+         61.5
+        ],
+        "r": 0.4,
+        "c": "g"
+       },
+       {
+        "ell": [
+         -2.4,
+         0.5,
+         50.4,
+         3.4,
+         3.6,
+         2.6
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          48,
+          53
+         ]
+        },
+        "half": [
+         0.6000000000000001,
+         0,
+         14,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "box": [
+         2,
+         0,
+         50,
+         2,
+         1,
+         53
+        ],
+        "c": "="
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "sleeves": {
+    "name": "Long sleeves",
+    "text": "Long sleeves to the wrist.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -2,
+         -5,
+         44,
+         -0.5,
+         -8.5,
+         39
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -0.5,
+         -8.5,
+         39,
+         2.5999999999999996,
+         -8.5,
+         38.1
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         3.5,
+         -8.5,
+         38,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         -2,
+         6,
+         44,
+         -1,
+         8.5,
+         39.5
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -1,
+         8.5,
+         39.5,
+         1.6,
+         8.1,
+         39.5
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         2.5,
+         8,
+         39.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "spear": {
+    "name": "Cavalry spear",
+    "text": "A light spear for thrusting or throwing from the saddle.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -5,
+         -8.8,
+         35,
+         13,
+         -8.2,
+         43
+        ],
+        "r": 0.4,
+        "c": "c"
+       },
+       {
+        "rod": [
+         13,
+         -8.2,
+         43,
+         15.600000000000001,
+         -8.1,
+         44.2
+        ],
+        "r": 0.5,
+        "c": "^"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       15.600000000000001,
+       -8.1,
+       44.2
+      ]
+     }
+    }
+   }
+  },
+  "shield": {
+   "shield": {
+    "name": "Kite shield",
+    "text": "A tall kite shield, its face in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         4,
+         9,
+         42,
+         0.6,
+         4.2,
+         3.6
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          3,
+          4
+         ],
+         "z": [
+          42,
+          46
+         ]
+        }
+       },
+       {
+        "frustum": [
+         4,
+         9,
+         42,
+         28,
+         0.6,
+         4.2,
+         0.6,
+         0.5
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          3,
+          4
+         ]
+        }
+       },
+       {
+        "ell": [
+         4.4,
+         9,
+         42,
+         0.6,
+         3.6,
+         3.0
+        ],
+        "c": "7",
+        "clip": {
+         "x": [
+          4,
+          4
+         ],
+         "z": [
+          42,
+          45.4
+         ]
+        }
+       },
+       {
+        "frustum": [
+         4.4,
+         9,
+         42,
+         29,
+         0.6,
+         3.6,
+         0.6,
+         0.3
+        ],
+        "c": "7",
+        "clip": {
+         "x": [
+          4,
+          4
+         ]
+        }
+       },
+       {
+        "ell": [
+         4.8,
+         9,
+         40,
+         0.6,
+         1.0,
+         1.0
+        ],
+        "c": "g",
+        "clip": {
+         "x": [
+          5,
+          5
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#d0a070",
+  "clothA": "#3e5f98",
+  "clothB": "#d8c8a0",
+  "metal": "#8a8e94",
+  "leather": "#5e4028",
+  "accent": "#d0a020",
+  "trim": "#c8a040",
+  "coat": "#5a3a26"
+ },
+ "team": "clothA",
+ "style": "rendered"
+}

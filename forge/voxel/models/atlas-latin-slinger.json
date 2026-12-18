@@ -1,0 +1,577 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-latin-slinger",
+ "name": "Slinger (Latin)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Latin culture look",
+ "text": "A slinger in a tunic in the owner's colour.",
+ "parts": {
+  "legs": "legs",
+  "boots": "shoes",
+  "body": "tunic",
+  "head": "face-beard",
+  "headgear": "hat",
+  "arms": "sleeves",
+  "weapon": "sling"
+ },
+ "ownParts": {
+  "legs": {
+   "legs": {
+    "name": "Hose and knee boots",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "%"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "%"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.5,
+         2
+        ],
+        "r": 1.15,
+        "c": "b"
+       },
+       {
+        "rod": [
+         0.8,
+         4.25,
+         8.5,
+         0.8,
+         4.3,
+         8.5
+        ],
+        "r": 1.25,
+        "c": "c"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.5,
+         2
+        ],
+        "r": 1.15,
+        "c": "b"
+       },
+       {
+        "rod": [
+         0.8,
+         -3.25,
+         8.5,
+         0.8,
+         -3.3,
+         8.5
+        ],
+        "r": 1.25,
+        "c": "c"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "shoes": {
+    "name": "Leather shoes",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "tunic": {
+    "name": "Tunic and torc",
+    "text": "A tunic in the owner's colour, belted, with a gold torc at the neck.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         31.8,
+         2.8,
+         3.4,
+         0.6
+        ],
+        "c": "g"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         13,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         14,
+         13,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "hat": {
+    "name": "Hood",
+    "text": "A cloth hood and shoulder cape.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.4,
+         0.5,
+         37.6,
+         3.5,
+         3.4,
+         3.8
+        ],
+        "c": "#",
+        "clip": {
+         "x": [
+          -5,
+          2
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.6,
+         3.4,
+         3.3,
+         2
+        ],
+        "c": "#",
+        "clip": {
+         "z": [
+          39,
+          42
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         32.5,
+         3.4,
+         4.6,
+         1.6
+        ],
+        "c": "#"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "sleeves": {
+    "name": "Long sleeves",
+    "text": "Long sleeves to the wrist.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         4.6,
+         -8.5,
+         24.1
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 1.0,
+        "c": "7"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         3.6,
+         8.1,
+         25.5
+        ],
+        "r": 0.92,
+        "c": "7"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "sling": {
+    "name": "Sling",
+    "text": "A braided cord sling with a stone in its pouch, and a bag of stones at the hip.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         5.6,
+         -8.6,
+         23.4,
+         5.8,
+         -8.8,
+         18.4
+        ],
+        "r": 0.25,
+        "c": "%"
+       },
+       {
+        "ell": [
+         5.8,
+         -8.8,
+         18,
+         0.7,
+         0.6,
+         0.8
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "ell": [
+         1.5,
+         -6.4,
+         15.6,
+         1.4,
+         1.0,
+         1.5
+        ],
+        "c": "c"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       5.8,
+       -8.8,
+       18
+      ]
+     }
+    }
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "clothA": "#3e5f98",
+  "clothB": "#c8b48a",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#8a8e94"
+ },
+ "team": "clothA",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: the sling whirled overhead and let fly",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       0,
+       -150,
+       10
+      ],
+      "chest": [
+       0,
+       -4,
+       14
+      ],
+      "armL": [
+       0,
+       -30,
+       0
+      ],
+      "head": [
+       0,
+       0,
+       -6
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       0,
+       -150,
+       120
+      ],
+      "chest": [
+       0,
+       -4,
+       8
+      ],
+      "armL": [
+       0,
+       -34,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       0,
+       -150,
+       -110
+      ],
+      "chest": [
+       0,
+       -2,
+       14
+      ],
+      "armL": [
+       0,
+       -34,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      1.0,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -60,
+       -20
+      ],
+      "chest": [
+       0,
+       10,
+       -14
+      ],
+      "armL": [
+       0,
+       -10,
+       0
+      ],
+      "head": [
+       0,
+       4,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

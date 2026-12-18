@@ -1,0 +1,597 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-norse-archer",
+ "name": "Archer (Norse)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Norse culture look",
+ "text": "An archer in a tunic in the owner's colour with a bow and a quiver.",
+ "parts": {
+  "legs": "legs",
+  "boots": "shoes",
+  "body": "tunic",
+  "head": "face-beard",
+  "headgear": "hat",
+  "arms": "bow-arms",
+  "kit": "hip-quiver",
+  "weapon": "arrow",
+  "shield": "bow"
+ },
+ "ownParts": {
+  "legs": {
+   "legs": {
+    "name": "Hose and knee boots",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "%"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "%"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.5,
+         2
+        ],
+        "r": 1.15,
+        "c": "b"
+       },
+       {
+        "rod": [
+         0.8,
+         4.25,
+         8.5,
+         0.8,
+         4.3,
+         8.5
+        ],
+        "r": 1.25,
+        "c": "c"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.5,
+         2
+        ],
+        "r": 1.15,
+        "c": "b"
+       },
+       {
+        "rod": [
+         0.8,
+         -3.25,
+         8.5,
+         0.8,
+         -3.3,
+         8.5
+        ],
+        "r": 1.25,
+        "c": "c"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "shoes": {
+    "name": "Leather shoes",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "tunic": {
+    "name": "Tunic and torc",
+    "text": "A tunic in the owner's colour, belted, with a gold torc at the neck.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         4.7,
+         -2,
+         31,
+         4.9,
+         2.8,
+         19.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         31.8,
+         2.8,
+         3.4,
+         0.6
+        ],
+        "c": "g"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18,
+         13,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         0,
+         0.5,
+         14,
+         13,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "hat": {
+    "name": "Hood",
+    "text": "A cloth hood and shoulder cape.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.4,
+         0.5,
+         37.6,
+         3.5,
+         3.4,
+         3.8
+        ],
+        "c": "#",
+        "clip": {
+         "x": [
+          -5,
+          2
+         ]
+        }
+       },
+       {
+        "ell": [
+         0.6,
+         0.5,
+         39.6,
+         3.4,
+         3.3,
+         2
+        ],
+        "c": "#",
+        "clip": {
+         "z": [
+          39,
+          42
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         32.5,
+         3.4,
+         4.6,
+         1.6
+        ],
+        "c": "#"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "bow-arms": {
+    "name": "Sleeves, bow held out",
+    "text": "The left arm holds a bow out in front; the right hand holds an arrow at the chest.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         3,
+         -5.5,
+         27
+        ],
+        "r": 0.95,
+        "c": "7"
+       },
+       {
+        "rod": [
+         3,
+         -5.5,
+         27,
+         5,
+         -1,
+         28.5
+        ],
+        "r": 0.9,
+        "c": "7"
+       },
+       {
+        "ell": [
+         5.5,
+         -0.8,
+         28.5,
+         1,
+         1,
+         1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         4,
+         7.5,
+         29
+        ],
+        "r": 0.95,
+        "c": "7"
+       },
+       {
+        "rod": [
+         4,
+         7.5,
+         29,
+         9,
+         4.5,
+         28
+        ],
+        "r": 0.9,
+        "c": "7"
+       },
+       {
+        "ell": [
+         9.5,
+         4.5,
+         28,
+         1,
+         1,
+         1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "kit": {
+   "hip-quiver": {
+    "name": "Hip quiver",
+    "text": "A leather quiver of arrows on the right hip.",
+    "pieces": [
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "rod": [
+         -1,
+         -6.4,
+         12.5,
+         -2.2,
+         -6.6,
+         20.5
+        ],
+        "r": 1.0,
+        "c": "b"
+       },
+       {
+        "rod": [
+         -2.2,
+         -6.6,
+         20.5,
+         -2.6,
+         -6.6,
+         22.5
+        ],
+        "r": 0.6,
+        "c": "%"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "shield": {
+   "bow": {
+    "name": "Self bow",
+    "text": "A plain wooden bow.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         10,
+         4.5,
+         28,
+         9,
+         4.2,
+         37
+        ],
+        "r": 0.5,
+        "c": "c"
+       },
+       {
+        "rod": [
+         10,
+         4.5,
+         28,
+         9,
+         4.2,
+         19
+        ],
+        "r": 0.5,
+        "c": "c"
+       },
+       {
+        "rod": [
+         9,
+         4.2,
+         37,
+         9,
+         4.2,
+         19
+        ],
+        "r": 0.18,
+        "c": "%"
+       },
+       {
+        "at": [
+         9,
+         4,
+         28
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e8bc94",
+  "clothA": "#3e5f98",
+  "clothB": "#b8a080",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#c8a040",
+  "trim": "#8a8e94"
+ },
+ "team": "clothA",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: raise the bow, draw, loose, lower",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armL": [
+       0,
+       -6,
+       0
+      ],
+      "armR": [
+       0,
+       -6,
+       0
+      ],
+      "head": [
+       0,
+       4,
+       -6
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armL": [
+       0,
+       -10,
+       -6
+      ],
+      "armR": [
+       0,
+       -8,
+       -6,
+       -5.5,
+       -1.2,
+       0.6
+      ],
+      "head": [
+       0,
+       4,
+       -8
+      ],
+      "chest": [
+       0,
+       -3,
+       10
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armL": [
+       0,
+       -11,
+       -6
+      ],
+      "armR": [
+       0,
+       -6,
+       14,
+       -1.6,
+       -1.6,
+       0.4
+      ],
+      "head": [
+       0,
+       4,
+       -8
+      ],
+      "chest": [
+       0,
+       -2,
+       8
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

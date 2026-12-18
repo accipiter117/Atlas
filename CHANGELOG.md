@@ -1,5 +1,12 @@
 # Changelog
 
+## Unit art: stand-ins replaced and a coverage report (Dec 2026)
+
+- The four medieval looks (latin, orthodox, norse, islamic) now have their own early units: warrior, scout, slinger, archer, spearman, swordsman and horseman (28 new sheets). Before, they borrowed Celtic, Mediterranean or Nile and Persia art.
+- Two new ships: a northern clinker ship for the Celtic, latin and norse looks, and an eastern junk with a battened sail for the Chinese and East Sea looks. Both replace the Mediterranean galley there.
+- Gojoseon and Wa had four units (catapult, trebuchet, bombard, caravel) still on pre Sprite Forge art; they now use the shared engines and caravel.
+- tools/check-data.mjs now writes a per-civ table to docs/ART_STATUS.md for every stack: how many units use the civ's own art, its look's, shared art, older art or placeholders, and lists any unit still on older art. Every civ in all four stacks is now fully on Sprite Forge art.
+
 ## Atlas: one list of civilisations (Dec 2026)
 
 - Every civilisation is now in the main game: the original eight plus Macedon and Scythia, the Warring States and their neighbours (Qin, Zhao, Chu, Qi, Wei, Hann, Yan, the Xiongnu, Gojoseon, Wa) and medieval Europe's (England, France, the Holy Roman Empire, Byzantium, Norway, Scotland, Castile and León, Hungary, Kievan Rus', the Seljuks, Poland). 31 in all, playable on any map; the historical periods pick their rosters from the same list.
