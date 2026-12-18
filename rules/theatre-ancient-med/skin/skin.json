@@ -24,28 +24,28 @@
         "sheet": "forge/voxel/sheets/atlas-greece-athenian-trireme.json"
       },
       "unit.carian_mercenary": {
-        "sheet": "assets/sprites/ancient-med/carian_mercenary.json"
+        "sheet": "forge/voxel/sheets/atlas-egypt-carian-mercenary.json"
       },
       "unit.companion_cavalry": {
         "sheet": "forge/voxel/sheets/atlas-macedon-companion-cavalry.json"
       },
       "unit.gallic_horseman": {
-        "sheet": "assets/sprites/ancient-med/gallic_horseman.json"
+        "sheet": "forge/voxel/sheets/atlas-gaul-gallic-horseman.json"
       },
       "unit.horse_archer": {
-        "sheet": "assets/sprites/ancient-med/horse_archer.json"
+        "sheet": "forge/voxel/sheets/atlas-scythia-horse-archer.json"
       },
       "unit.hypaspist": {
         "sheet": "forge/voxel/sheets/atlas-macedon-hypaspist.json"
       },
       "unit.machimoi": {
-        "sheet": "assets/sprites/ancient-med/machimoi.json"
+        "sheet": "forge/voxel/sheets/atlas-egypt-machimoi.json"
       },
       "unit.nile_war_galley": {
-        "sheet": "assets/sprites/ancient-med/nile_war_galley.json"
+        "sheet": "forge/voxel/sheets/atlas-egypt-nile-war-galley.json"
       },
       "unit.noble_lancer": {
-        "sheet": "assets/sprites/ancient-med/noble_lancer.json"
+        "sheet": "forge/voxel/sheets/atlas-scythia-noble-lancer.json"
       },
       "unit.numidian_cavalry": {
         "sheet": "forge/voxel/sheets/atlas-carthage-numidian-cavalry.json"
@@ -63,13 +63,13 @@
         "sheet": "assets/sprites/ancient-med/scythed_chariot.json"
       },
       "unit.scythian_axeman": {
-        "sheet": "assets/sprites/ancient-med/scythian_axeman.json"
+        "sheet": "forge/voxel/sheets/atlas-scythia-scythian-axeman.json"
       },
       "unit.soldurii": {
-        "sheet": "assets/sprites/ancient-med/soldurii.json"
+        "sheet": "forge/voxel/sheets/atlas-gaul-soldurii.json"
       },
       "unit.takabara": {
-        "sheet": "assets/sprites/ancient-med/takabara.json"
+        "sheet": "forge/voxel/sheets/atlas-persia-takabara.json"
       },
       "unit.triarii": {
         "sheet": "forge/voxel/sheets/atlas-rome-triarii.json"

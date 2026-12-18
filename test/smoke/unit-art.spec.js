@@ -44,8 +44,9 @@ test('Rome\'s Legionary and Mediterranean swordsman on the map, in Rome\'s colou
   const unitOf = (type, faction) => page.evaluate(([t, f]) => window.__atlasGame.mapView.sheetFor(t, f)?.desc?.unit ?? null, [type, faction]);
   expect(await unitOf('legionary', 'f0')).toBe('atlas-rome-legionary');
   for (const t of ['warrior', 'scout', 'slinger', 'archer', 'spearman', 'swordsman', 'horseman']) expect(await unitOf(t, 'f0')).toBe(`atlas-mediterranean-${t}`);
-  // Another civ's swordsman: the Mediterranean sheet only if its look is Mediterranean.
-  expect(await unitOf('swordsman', setup.other)).toBe(setup.otherLook === 'mediterranean' ? 'atlas-mediterranean-swordsman' : null);
+  // Another civ's swordsman: its own look's sheet once that look is drawn, else the old shared one.
+  const drawn = ['mediterranean', 'nile_persia', 'celtic', 'steppe'];
+  expect(await unitOf('swordsman', setup.other)).toBe(drawn.includes(setup.otherLook) ? `atlas-${setup.otherLook.replace('_', '-')}-swordsman` : null);
 
   // Drawn: both sheets (and their player colour masks) load once the units are on screen.
   await page.waitForFunction(() => {

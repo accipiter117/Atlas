@@ -2,6 +2,20 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "atlas-britons-woad-raider",
+      "name": "Woad raider (Britons)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-carthage-numidian-cavalry",
       "name": "Numidian cavalry (Carthage)",
       "template": "cavalry",
@@ -32,6 +46,258 @@
     {
       "id": "atlas-carthage-sacred-band",
       "name": "Sacred Band (Carthage)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-archer",
+      "name": "Archer (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-builder",
+      "name": "Builder (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-horseman",
+      "name": "Horseman (Celtic)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-missionary",
+      "name": "Missionary (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-scout",
+      "name": "Scout (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-settler",
+      "name": "Settler (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-slinger",
+      "name": "Slinger (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-spearman",
+      "name": "Spearman (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-spy",
+      "name": "Spy (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-swordsman",
+      "name": "Swordsman (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-trader",
+      "name": "Trader (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-warrior",
+      "name": "Warrior (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-egypt-carian-mercenary",
+      "name": "Carian mercenary (Egypt)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-egypt-machimoi",
+      "name": "Machimoi (Egypt)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-egypt-nile-war-galley",
+      "name": "Nile war galley (Egypt)",
+      "template": "boat",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-gaul-gaesatae",
+      "name": "Gaesatae (Gaul)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-gaul-gallic-horseman",
+      "name": "Gallic horseman (Gaul)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-gaul-soldurii",
+      "name": "Soldurii (Gaul)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [
@@ -310,6 +576,132 @@
       "directions": 8
     },
     {
+      "id": "atlas-nile-persia-archer",
+      "name": "Archer (Nile and Persia)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-nile-persia-horseman",
+      "name": "Horseman (Nile and Persia)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-nile-persia-scout",
+      "name": "Scout (Nile and Persia)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-nile-persia-slinger",
+      "name": "Slinger (Nile and Persia)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-nile-persia-spearman",
+      "name": "Spearman (Nile and Persia)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-nile-persia-swordsman",
+      "name": "Swordsman (Nile and Persia)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-nile-persia-warrior",
+      "name": "Warrior (Nile and Persia)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-persia-immortal",
+      "name": "Immortal (Persia)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-persia-takabara",
+      "name": "Takabara (Persia)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-rome-legionary",
       "name": "Legionary (Rome)",
       "template": "man-at-arms",
@@ -326,6 +718,216 @@
     {
       "id": "atlas-rome-triarii",
       "name": "Triarii (Rome)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-scythia-horse-archer",
+      "name": "Scythian horse archer (Scythia)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-scythia-noble-lancer",
+      "name": "Scythian noble (Scythia)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-scythia-scythian-axeman",
+      "name": "Scythian axeman (Scythia)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-archer",
+      "name": "Archer (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-builder",
+      "name": "Builder (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-horseman",
+      "name": "Horseman (Steppe)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-missionary",
+      "name": "Missionary (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-scout",
+      "name": "Scout (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-settler",
+      "name": "Settler (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-slinger",
+      "name": "Slinger (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-spearman",
+      "name": "Spearman (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-spy",
+      "name": "Spy (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-swordsman",
+      "name": "Swordsman (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-trader",
+      "name": "Trader (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-warrior",
+      "name": "Warrior (Steppe)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [

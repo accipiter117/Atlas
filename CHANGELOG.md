@@ -267,6 +267,18 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Atlas unit sprites: Egypt and Persia, Gaul and the Britons, Scythia (Dec 2026)
+
+What you can try:
+- **Egypt and Persia** share a Nile and Persia set in your colour: kilted warriors with maces, scouts, slingers, archers with composite bows, spearmen and swordsmen with round-topped shields, and a Persian-style horseman in trousers and a felt cap. Their civilians share the Mediterranean ones.
+- **Gaul and the Britons** share a Celtic set: checked trousers, tunics in your colour, gold torcs, long oval shields, long swords; plus their own settler, builder, trader, missionary and spy.
+- **Scythia** gets a Steppe set: wrapped coats in your colour, felt hoods, gorytos bow cases, scale coats, battle axes, a stocky horse; plus its own civilians.
+- **Uniques**: Persia's Immortal (purple robe, spara on the back) and Takabara; Egypt's Machimoi (khopesh), Carian mercenary and Nile war galley (papyrus hull, lotus ends); Gaul's Gaesatae (bare-chested, limed hair), Soldurii and Gallic horseman; the Britons' woad raider; Scythia's horse archer, noble lancer and axeman.
+
+Look out for:
+- These civs' triremes use the Mediterranean galley for now.
+- Still old: chariots (Egypt's Maryannu, Persia's scythed chariot), catapults and the war elephant, which need new body types.
+
 ## Atlas unit sprites: Mediterranean civilians and ships, Greek, Macedonian and Carthaginian uniques (Dec 2026)
 
 What you can try:

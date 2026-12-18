@@ -1,0 +1,685 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-nile-persia-slinger",
+ "name": "Slinger (Nile and Persia)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Nile and Persia culture look",
+ "text": "A slinger in a kilt in the owner's colour and a headcloth, whirling his sling.",
+ "parts": {
+  "legs": "bare-legs",
+  "boots": "sandals",
+  "body": "kilt",
+  "head": "face",
+  "headgear": "headcloth",
+  "arms": "bare",
+  "weapon": "sling"
+ },
+ "ownParts": {
+  "legs": {
+   "bare-legs": {
+    "name": "Bare legs",
+    "text": "Bare legs under the tunic.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "sandals": {
+    "name": "Sandals",
+    "text": "Strapped leather sandals.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         5.3,
+         1.5,
+         0.8,
+         5.0,
+         2.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          2.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         5.0,
+         1.9,
+         0.8,
+         4.95,
+         2.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         -4.3,
+         1.5,
+         0.8,
+         -4.0,
+         2.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          2.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         -4.0,
+         1.9,
+         0.8,
+         -3.95,
+         2.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "kilt": {
+    "name": "Kilt",
+    "text": "A pleated linen kilt with a belt and a hanging apron.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.4,
+         6.0,
+         7.4
+        ],
+        "c": "2"
+       },
+       {
+        "ell": [
+         3.3,
+         -1.5,
+         27.5,
+         1.2,
+         1.6,
+         1.0
+        ],
+        "c": "3"
+       },
+       {
+        "ell": [
+         3.3,
+         2.5,
+         27.5,
+         1.2,
+         1.6,
+         1.0
+        ],
+        "c": "3"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.7,
+         6.3,
+         1.0
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18.5,
+         10,
+         4.6,
+         5.8,
+         5.6,
+         6.9
+        ],
+        "c": "7"
+       },
+       {
+        "box": [
+         5.4,
+         0,
+         10.2,
+         5.9,
+         1,
+         18.5
+        ],
+        "c": "%"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "headcloth": {
+    "name": "Striped headcloth",
+    "text": "A linen headcloth falling to the shoulders, striped in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.3,
+         0.5,
+         38.6,
+         3.5,
+         3.5,
+         3.0
+        ],
+        "c": "%",
+        "clip": {
+         "z": [
+          37.5,
+          42.5
+         ]
+        },
+        "half": [
+         2.6,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "ell": [
+         0.3,
+         0.5,
+         38.6,
+         3.55,
+         3.55,
+         3.0
+        ],
+        "c": "7",
+        "clip": {
+         "z": [
+          39,
+          39
+         ]
+        },
+        "half": [
+         2.6,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "box": [
+         -1,
+         -3.2,
+         32,
+         1.4,
+         -2.6,
+         37.5
+        ],
+        "c": "%"
+       },
+       {
+        "box": [
+         -1,
+         3.6,
+         32,
+         1.4,
+         4.2,
+         37.5
+        ],
+        "c": "%"
+       },
+       {
+        "box": [
+         -1.2,
+         -3.3,
+         34,
+         1.4,
+         -2.7,
+         34
+        ],
+        "c": "7"
+       },
+       {
+        "box": [
+         -1.2,
+         3.7,
+         34,
+         1.4,
+         4.3,
+         34
+        ],
+        "c": "7"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "bare": {
+    "name": "Bare arms",
+    "text": "Bare arms with short tunic sleeves.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         0.6,
+         -6.6,
+         28
+        ],
+        "r": 1.15,
+        "c": "2"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         5,
+         -8.5,
+         24
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         0.5,
+         7.4,
+         28.3
+        ],
+        "r": 1.15,
+        "c": "2"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         4,
+         8,
+         25.5
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "sling": {
+    "name": "Sling",
+    "text": "A braided cord sling with a stone in its pouch, and a bag of stones at the hip.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         5.6,
+         -8.6,
+         23.4,
+         5.8,
+         -8.8,
+         18.4
+        ],
+        "r": 0.25,
+        "c": "%"
+       },
+       {
+        "ell": [
+         5.8,
+         -8.8,
+         18,
+         0.7,
+         0.6,
+         0.8
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "ell": [
+         1.5,
+         -6.4,
+         15.6,
+         1.4,
+         1.0,
+         1.5
+        ],
+        "c": "c"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       5.8,
+       -8.8,
+       18
+      ]
+     }
+    }
+   }
+  }
+ },
+ "colours": {
+  "skin": "#a8714a",
+  "clothA": "#3e5f98",
+  "clothB": "#ece4cc",
+  "metal": "#a87a3a",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#2a8a8a"
+ },
+ "team": "clothA",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: the sling whirled overhead and let fly",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armR": [
+       0,
+       -150,
+       10
+      ],
+      "chest": [
+       0,
+       -4,
+       14
+      ],
+      "armL": [
+       0,
+       -30,
+       0
+      ],
+      "head": [
+       0,
+       0,
+       -6
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       0,
+       -150,
+       120
+      ],
+      "chest": [
+       0,
+       -4,
+       8
+      ],
+      "armL": [
+       0,
+       -34,
+       0
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armR": [
+       0,
+       -150,
+       -110
+      ],
+      "chest": [
+       0,
+       -2,
+       14
+      ],
+      "armL": [
+       0,
+       -34,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      1.0,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -60,
+       -20
+      ],
+      "chest": [
+       0,
+       10,
+       -14
+      ],
+      "armL": [
+       0,
+       -10,
+       0
+      ],
+      "head": [
+       0,
+       4,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

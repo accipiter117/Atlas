@@ -14,6 +14,123 @@
       "body": "Inter"
     },
     "art": {
+      "unit.trireme.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+      },
+      "unit.spy.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-spy.json"
+      },
+      "unit.missionary.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-missionary.json"
+      },
+      "unit.trader.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-trader.json"
+      },
+      "unit.builder.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-builder.json"
+      },
+      "unit.settler.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-settler.json"
+      },
+      "unit.horseman.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-horseman.json"
+      },
+      "unit.swordsman.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-swordsman.json"
+      },
+      "unit.spearman.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-spearman.json"
+      },
+      "unit.archer.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-archer.json"
+      },
+      "unit.slinger.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-slinger.json"
+      },
+      "unit.scout.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-scout.json"
+      },
+      "unit.warrior.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-warrior.json"
+      },
+      "unit.trireme.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+      },
+      "unit.spy.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-spy.json"
+      },
+      "unit.missionary.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-missionary.json"
+      },
+      "unit.trader.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-trader.json"
+      },
+      "unit.builder.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-builder.json"
+      },
+      "unit.settler.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-settler.json"
+      },
+      "unit.horseman.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-horseman.json"
+      },
+      "unit.swordsman.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-swordsman.json"
+      },
+      "unit.spearman.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-spearman.json"
+      },
+      "unit.archer.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-archer.json"
+      },
+      "unit.slinger.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-slinger.json"
+      },
+      "unit.scout.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-scout.json"
+      },
+      "unit.warrior.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-warrior.json"
+      },
+      "unit.trireme.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
+      },
+      "unit.spy.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-spy.json"
+      },
+      "unit.missionary.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-missionary.json"
+      },
+      "unit.trader.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-trader.json"
+      },
+      "unit.builder.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-builder.json"
+      },
+      "unit.settler.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-settler.json"
+      },
+      "unit.horseman.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-horseman.json"
+      },
+      "unit.swordsman.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-swordsman.json"
+      },
+      "unit.spearman.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-spearman.json"
+      },
+      "unit.archer.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-archer.json"
+      },
+      "unit.slinger.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-slinger.json"
+      },
+      "unit.scout.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-scout.json"
+      },
+      "unit.warrior.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-warrior.json"
+      },
       "unit.trireme.mediterranean": {
         "sheet": "forge/voxel/sheets/atlas-mediterranean-trireme.json"
       },
@@ -96,7 +213,7 @@
         "sheet": "assets/sprites/base/crossbowman.json"
       },
       "unit.gaesatae": {
-        "sheet": "assets/sprites/base/gaesatae.json"
+        "sheet": "forge/voxel/sheets/atlas-gaul-gaesatae.json"
       },
       "unit.hoplite": {
         "sheet": "forge/voxel/sheets/atlas-greece-hoplite.json"
@@ -105,7 +222,7 @@
         "sheet": "assets/sprites/base/horseman.json"
       },
       "unit.immortal": {
-        "sheet": "assets/sprites/base/immortal.json"
+        "sheet": "forge/voxel/sheets/atlas-persia-immortal.json"
       },
       "unit.knight": {
         "sheet": "assets/sprites/base/knight.json"
@@ -165,7 +282,7 @@
         "sheet": "assets/sprites/base/warrior.json"
       },
       "unit.woad_raider": {
-        "sheet": "assets/sprites/base/woad_raider.json"
+        "sheet": "forge/voxel/sheets/atlas-britons-woad-raider.json"
       }
     },
     "sounds": {},

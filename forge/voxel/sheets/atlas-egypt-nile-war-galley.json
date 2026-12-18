@@ -1,0 +1,117 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "atlas-egypt-nile-war-galley",
+  "name": "Nile war galley (Egypt)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 160,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 120,
+        "h": 96
+      },
+      "origin": {
+        "x": 60,
+        "y": 64
+      }
+    },
+    "walk": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 480,
+      "frame": {
+        "w": 120,
+        "h": 96
+      },
+      "origin": {
+        "x": 60,
+        "y": 64
+      }
+    },
+    "attack": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 960,
+      "frame": {
+        "w": 120,
+        "h": 96
+      },
+      "origin": {
+        "x": 60,
+        "y": 64
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 1440,
+      "frame": {
+        "w": 120,
+        "h": 96
+      },
+      "origin": {
+        "x": 60,
+        "y": 64
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 1920,
+      "frame": {
+        "w": 120,
+        "h": 96
+      },
+      "origin": {
+        "x": 60,
+        "y": 64
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Egyptian unique unit",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
+  "team": {
+    "role": "accent",
+    "letters": "efghi",
+    "image": "atlas-egypt-nile-war-galley-team.png"
+  },
+  "size": {
+    "w": 1200,
+    "h": 2400
+  },
+  "image": "atlas-egypt-nile-war-galley.png"
+}

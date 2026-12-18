@@ -1,0 +1,671 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-nile-persia-spearman",
+ "name": "Spearman (Nile and Persia)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Nile and Persia culture look",
+ "text": "A spearman in a quilted linen corslet over a kilt in the owner's colour, a leather war cap, a spear and a round-topped shield.",
+ "parts": {
+  "legs": "bare-legs",
+  "boots": "sandals",
+  "body": "kilt",
+  "head": "face",
+  "headgear": "war-cap",
+  "arms": "bare",
+  "weapon": "spear",
+  "shield": "round-top"
+ },
+ "ownParts": {
+  "legs": {
+   "bare-legs": {
+    "name": "Bare legs",
+    "text": "Bare legs under the tunic.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "sandals": {
+    "name": "Sandals",
+    "text": "Strapped leather sandals.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         5.3,
+         1.5,
+         0.8,
+         5.0,
+         2.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          2.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         5.0,
+         1.9,
+         0.8,
+         4.95,
+         2.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         -4.3,
+         1.5,
+         0.8,
+         -4.0,
+         2.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          2.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         -4.0,
+         1.9,
+         0.8,
+         -3.95,
+         2.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "kilt": {
+    "name": "Kilt",
+    "text": "A pleated linen kilt with a belt and a hanging apron, a broad collar.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.6,
+         6.2,
+         7.4
+        ],
+        "c": "%"
+       },
+       {
+        "ell": [
+         0.4,
+         0.5,
+         31.2,
+         3.6,
+         4.4,
+         1.4
+        ],
+        "c": "t"
+       },
+       {
+        "ell": [
+         0.4,
+         0.5,
+         31.0,
+         3.7,
+         4.5,
+         0.6
+        ],
+        "c": "g",
+        "clip": {
+         "z": [
+          30,
+          30
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.7,
+         6.3,
+         1.0
+        ],
+        "c": "b"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         0,
+         0.5,
+         18.5,
+         10,
+         4.6,
+         5.8,
+         5.6,
+         6.9
+        ],
+        "c": "7"
+       },
+       {
+        "box": [
+         5.4,
+         0,
+         10.2,
+         5.9,
+         1,
+         18.5
+        ],
+        "c": "%"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "war-cap": {
+    "name": "Leather war cap",
+    "text": "A tall rounded leather war cap studded with bronze discs.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         -0.2,
+         0.5,
+         40,
+         3.6,
+         3.4,
+         4.2
+        ],
+        "c": "b",
+        "clip": {
+         "z": [
+          38,
+          47
+         ]
+        }
+       },
+       {
+        "at": [
+         2.5,
+         -1,
+         42
+        ],
+        "c": "g"
+       },
+       {
+        "at": [
+         2.5,
+         2,
+         42
+        ],
+        "c": "g"
+       },
+       {
+        "at": [
+         0,
+         -3,
+         41
+        ],
+        "c": "g"
+       },
+       {
+        "at": [
+         0,
+         4,
+         41
+        ],
+        "c": "g"
+       },
+       {
+        "at": [
+         2,
+         0.5,
+         44
+        ],
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "bare": {
+    "name": "Bare arms",
+    "text": "Bare arms with short tunic sleeves.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         1.5,
+         -8.5,
+         25
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         0.6,
+         -6.6,
+         28
+        ],
+        "r": 1.15,
+        "c": "2"
+       },
+       {
+        "rod": [
+         1.5,
+         -8.5,
+         25,
+         5,
+         -8.5,
+         24
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         5.5,
+         -8.5,
+         24,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         1,
+         8.5,
+         25.5
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         0.5,
+         7.4,
+         28.3
+        ],
+        "r": 1.15,
+        "c": "2"
+       },
+       {
+        "rod": [
+         1,
+         8.5,
+         25.5,
+         4,
+         8,
+         25.5
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         4.5,
+         8,
+         25.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "shield": {
+   "round-top": {
+    "name": "Round-topped shield",
+    "text": "A tall wooden shield with a rounded top, faced with hide in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         6,
+         9,
+         27,
+         0.6,
+         4.2,
+         5.2
+        ],
+        "c": "b",
+        "clip": {
+         "x": [
+          5,
+          6
+         ],
+         "z": [
+          27,
+          33
+         ]
+        }
+       },
+       {
+        "box": [
+         5,
+         5,
+         17,
+         6,
+         13,
+         27
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         6.4,
+         9,
+         27,
+         0.6,
+         3.6,
+         4.6
+        ],
+        "c": "7",
+        "clip": {
+         "x": [
+          6,
+          6
+         ],
+         "z": [
+          27,
+          33
+         ]
+        }
+       },
+       {
+        "box": [
+         6,
+         6,
+         18,
+         6,
+         12,
+         27
+        ],
+        "c": "7"
+       },
+       {
+        "ell": [
+         6.8,
+         9,
+         26,
+         0.5,
+         1.0,
+         1.0
+        ],
+        "c": "g",
+        "clip": {
+         "x": [
+          7,
+          7
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#a8714a",
+  "clothA": "#3e5f98",
+  "clothB": "#ece4cc",
+  "metal": "#a87a3a",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#2a8a8a"
+ },
+ "team": "clothA",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: draw back, thrust the spear, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -6,
+       0,
+       -2.5,
+       0,
+       0.5
+      ],
+      "chest": [
+       0,
+       -4,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       4,
+       0,
+       4,
+       0,
+       -0.5
+      ],
+      "chest": [
+       0,
+       10,
+       8
+      ],
+      "thighL": [
+       0,
+       -10,
+       0
+      ],
+      "armL": [
+       0,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.6,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       2,
+       0,
+       2.5,
+       0,
+       0
+      ],
+      "chest": [
+       0,
+       6,
+       4
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

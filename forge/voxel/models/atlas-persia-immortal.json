@@ -1,0 +1,718 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-persia-immortal",
+ "name": "Immortal (Persia)",
+ "template": "man-at-arms",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Persian unique unit",
+ "text": "Persia's Immortals: guardsmen in long pleated purple robes, a twisted headband in the owner's colour, a bow and a wicker spara on the back.",
+ "parts": {
+  "legs": "bare-legs",
+  "boots": "sandals",
+  "kit": "spara",
+  "body": "robe",
+  "head": "face-beard",
+  "headgear": "band",
+  "arms": "bow-arms",
+  "weapon": "arrow",
+  "shield": "recurve"
+ },
+ "ownParts": {
+  "legs": {
+   "bare-legs": {
+    "name": "Bare legs",
+    "text": "Bare legs under the tunic.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         2.5,
+         17,
+         0.8,
+         4.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         0.5,
+         -1.5,
+         17,
+         0.8,
+         -3.2,
+         9
+        ],
+        "r": 1.15,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         4.2,
+         9,
+         0.8,
+         5.4,
+         1.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         0.8,
+         -3.2,
+         9,
+         0.8,
+         -4.4,
+         1.5
+        ],
+        "r": 1.05,
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "sandals": {
+    "name": "Sandals",
+    "text": "Strapped leather sandals.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         5,
+         0,
+         3,
+         6,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         5.3,
+         1.5,
+         0.8,
+         5.0,
+         4.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          4.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         5.0,
+         3.9,
+         0.8,
+         4.95,
+         4.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "box": [
+         -1,
+         -5,
+         0,
+         3,
+         -4,
+         1
+        ],
+        "c": "a"
+       },
+       {
+        "rod": [
+         0.8,
+         -4.3,
+         1.5,
+         0.8,
+         -4.0,
+         4.5
+        ],
+        "r": 1.15,
+        "c": "b",
+        "clip": {
+         "z": [
+          1,
+          4.5
+         ]
+        }
+       },
+       {
+        "rod": [
+         0.8,
+         -4.0,
+         3.9,
+         0.8,
+         -3.95,
+         4.5
+        ],
+        "r": 1.2,
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "kit": {
+   "spara": {
+    "name": "Spara on the back",
+    "text": "A wicker spara shield slung on the back, edged in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "box": [
+         -5.6,
+         -4.5,
+         16,
+         -5.6,
+         5.5,
+         31
+        ],
+        "c": "c"
+       },
+       {
+        "box": [
+         -5.8,
+         -4.5,
+         16,
+         -5.8,
+         5.5,
+         16
+        ],
+        "c": "g"
+       },
+       {
+        "box": [
+         -5.8,
+         -4.5,
+         31,
+         -5.8,
+         5.5,
+         31
+        ],
+        "c": "g"
+       },
+       {
+        "box": [
+         -5.8,
+         -4.5,
+         16,
+         -5.8,
+         -4.5,
+         31
+        ],
+        "c": "g"
+       },
+       {
+        "box": [
+         -5.8,
+         5.5,
+         16,
+         -5.8,
+         5.5,
+         31
+        ],
+        "c": "g"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "robe": {
+    "name": "Pleated court robe",
+    "text": "A long pleated robe in purple and cream, belted, with gold trim.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         24.5,
+         4.8,
+         6.4,
+         7.6
+        ],
+        "c": "7"
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         19.8,
+         4.9,
+         6.5,
+         0.9
+        ],
+        "c": "r"
+       },
+       {
+        "rod": [
+         4.8,
+         0.5,
+         31,
+         4.9,
+         0.5,
+         21
+        ],
+        "r": 0.5,
+        "c": "r"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "ell": [
+         0,
+         0.5,
+         11,
+         5.2,
+         6.4,
+         12
+        ],
+        "c": "7",
+        "clip": {
+         "z": [
+          3,
+          19
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         11,
+         5.25,
+         6.45,
+         12
+        ],
+        "c": "%",
+        "clip": {
+         "z": [
+          6,
+          6
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         11,
+         5.25,
+         6.45,
+         12
+        ],
+        "c": "%",
+        "clip": {
+         "z": [
+          10,
+          10
+         ]
+        }
+       },
+       {
+        "ell": [
+         0,
+         0.5,
+         11,
+         5.25,
+         6.45,
+         12
+        ],
+        "c": "%",
+        "clip": {
+         "z": [
+          14,
+          14
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "band": {
+    "name": "Twisted headband",
+    "text": "A twisted cloth band round the head, in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         0.4,
+         0.5,
+         39.2,
+         3.3,
+         3.2,
+         2.4
+        ],
+        "c": "a",
+        "clip": {
+         "z": [
+          38,
+          42
+         ]
+        },
+        "half": [
+         2.6,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "ell": [
+         0.5,
+         0.5,
+         39.0,
+         3.5,
+         3.4,
+         0.8
+        ],
+        "c": "g",
+        "clip": {
+         "z": [
+          38.5,
+          39.5
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "bow-arms": {
+    "name": "Sleeves, bow held out",
+    "text": "The left arm holds a bow out in front; the right hand holds an arrow at the chest.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         -5,
+         30,
+         3,
+         -5.5,
+         27
+        ],
+        "r": 0.95,
+        "c": "7"
+       },
+       {
+        "rod": [
+         3,
+         -5.5,
+         27,
+         5,
+         -1,
+         28.5
+        ],
+        "r": 0.9,
+        "c": "7"
+       },
+       {
+        "ell": [
+         5.5,
+         -0.8,
+         28.5,
+         1,
+         1,
+         1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         0,
+         6,
+         30,
+         4,
+         7.5,
+         29
+        ],
+        "r": 0.95,
+        "c": "7"
+       },
+       {
+        "rod": [
+         4,
+         7.5,
+         29,
+         9,
+         4.5,
+         28
+        ],
+        "r": 0.9,
+        "c": "7"
+       },
+       {
+        "ell": [
+         9.5,
+         4.5,
+         28,
+         1,
+         1,
+         1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "shield": {
+   "recurve": {
+    "name": "Recurve bow",
+    "text": "A short recurved composite bow held in the left hand.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         10,
+         4.5,
+         28,
+         8.6,
+         4.3,
+         36
+        ],
+        "r": 0.6,
+        "c": "c"
+       },
+       {
+        "rod": [
+         8.6,
+         4.3,
+         36,
+         9.8,
+         4.2,
+         39.5
+        ],
+        "r": 0.5,
+        "c": "d"
+       },
+       {
+        "rod": [
+         10,
+         4.5,
+         28,
+         8.6,
+         4.3,
+         20
+        ],
+        "r": 0.6,
+        "c": "c"
+       },
+       {
+        "rod": [
+         8.6,
+         4.3,
+         20,
+         9.8,
+         4.2,
+         16.5
+        ],
+        "r": 0.5,
+        "c": "d"
+       },
+       {
+        "rod": [
+         9.8,
+         4.2,
+         39.5,
+         9.8,
+         4.2,
+         16.5
+        ],
+        "r": 0.2,
+        "c": "%"
+       },
+       {
+        "at": [
+         9,
+         4,
+         28
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#b07a50",
+  "clothA": "#7a3a6a",
+  "clothB": "#e8dcb8",
+  "metal": "#a87a3a",
+  "leather": "#5e4028",
+  "accent": "#3050c0",
+  "trim": "#d0a020"
+ },
+ "team": "accent",
+ "style": "rendered",
+ "timelines": {
+  "attack": {
+   "name": "Attack: raise the bow, draw, loose, lower",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    4,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "bones": {
+      "armL": [
+       0,
+       -6,
+       0
+      ],
+      "armR": [
+       0,
+       -6,
+       0
+      ],
+      "head": [
+       0,
+       4,
+       -6
+      ]
+     }
+    },
+    {
+     "bones": {
+      "armL": [
+       0,
+       -10,
+       -6
+      ],
+      "armR": [
+       0,
+       -8,
+       -6,
+       -5.5,
+       -1.2,
+       0.6
+      ],
+      "head": [
+       0,
+       4,
+       -8
+      ],
+      "chest": [
+       0,
+       -3,
+       10
+      ]
+     }
+    },
+    {
+     "root": [
+      -0.4,
+      0,
+      0
+     ],
+     "bones": {
+      "armL": [
+       0,
+       -11,
+       -6
+      ],
+      "armR": [
+       0,
+       -6,
+       14,
+       -1.6,
+       -1.6,
+       0.4
+      ],
+      "head": [
+       0,
+       4,
+       -8
+      ],
+      "chest": [
+       0,
+       -2,
+       8
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ }
+}
