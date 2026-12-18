@@ -210,7 +210,7 @@
         "sheet": "assets/sprites/base/chariot.json"
       },
       "unit.crossbowman": {
-        "sheet": "assets/sprites/base/crossbowman.json"
+        "sheet": "forge/voxel/sheets/atlas-han-crossbowman.json"
       },
       "unit.gaesatae": {
         "sheet": "forge/voxel/sheets/atlas-gaul-gaesatae.json"
@@ -234,7 +234,7 @@
         "sheet": "assets/sprites/base/man_at_arms.json"
       },
       "unit.maryannu": {
-        "sheet": "assets/sprites/base/maryannu.json"
+        "sheet": "forge/voxel/sheets/atlas-egypt-maryannu-chariot.json"
       },
       "unit.missionary": {
         "sheet": "assets/sprites/base/missionary.json"

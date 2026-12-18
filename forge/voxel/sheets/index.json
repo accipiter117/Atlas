@@ -58,6 +58,20 @@
       "directions": 8
     },
     {
+      "id": "atlas-carthage-war-elephant",
+      "name": "War elephant (Carthage)",
+      "template": "beast4",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-celtic-archer",
       "name": "Archer (Celtic)",
       "template": "man-at-arms",
@@ -254,6 +268,20 @@
       "directions": 8
     },
     {
+      "id": "atlas-egypt-maryannu-chariot",
+      "name": "Maryannu chariot (Egypt)",
+      "template": "beast4",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-egypt-nile-war-galley",
       "name": "Nile war galley (Egypt)",
       "template": "boat",
@@ -340,6 +368,20 @@
     {
       "id": "atlas-greece-peltast",
       "name": "Peltast (Greece)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-han-crossbowman",
+      "name": "Han crossbowman (Han)",
       "template": "man-at-arms",
       "pack": "medieval",
       "anims": [
@@ -677,6 +719,20 @@
       "id": "atlas-persia-immortal",
       "name": "Immortal (Persia)",
       "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-persia-scythed-chariot",
+      "name": "Scythed chariot (Persia)",
+      "template": "beast4",
       "pack": "medieval",
       "anims": [
         "idle",

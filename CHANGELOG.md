@@ -267,6 +267,18 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Atlas unit sprites: the last ancient uniques, chariots, the war elephant and the Han crossbowman (Dec 2026)
+
+What you can try:
+- **Egypt's Maryannu chariot** (base game): two plumed horses, a driver and an archer who draws and looses from the car, a painted shield on its side.
+- **Persia's scythed chariot** (Ancient Mediterranean): four horses abreast in cloths of your colour, blades on the wheel hubs, an armoured driver who lashes the team into a charge.
+- **Carthage's war elephant** (Ancient Mediterranean): a smaller African forest elephant with big fan ears, a mahout on its neck and no tower; it lunges with trunk and tusks.
+- **Han crossbowman** (base game): lacquered lamellar over a red robe, a topknot, a trigger crossbow fired from the shoulder.
+
+Look out for:
+- When a chariot is destroyed the team goes down on its knees and the crew pitch forward, rather than the horses rolling over.
+- Every unique unit of the base game and the Ancient Mediterranean theatre now has new art. The standard heavy chariot, the catapult and the Chinese set are still the old sprites.
+
 ## Atlas unit sprites: Egypt and Persia, Gaul and the Britons, Scythia (Dec 2026)
 
 What you can try:

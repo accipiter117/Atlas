@@ -1,0 +1,99 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "atlas-persia-scythed-chariot",
+  "name": "Scythed chariot (Persia)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 110,
+        "h": 99
+      },
+      "origin": {
+        "x": 55,
+        "y": 78
+      }
+    },
+    "walk": {
+      "ms": 90,
+      "length": 8,
+      "loop": true,
+      "y": 792,
+      "frame": {
+        "w": 110,
+        "h": 99
+      },
+      "origin": {
+        "x": 55,
+        "y": 78
+      }
+    },
+    "attack": {
+      "ms": 85,
+      "length": 8,
+      "loop": false,
+      "y": 1584,
+      "frame": {
+        "w": 120,
+        "h": 104
+      },
+      "origin": {
+        "x": 55,
+        "y": 83
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 2416,
+      "frame": {
+        "w": 110,
+        "h": 99
+      },
+      "origin": {
+        "x": 55,
+        "y": 78
+      }
+    },
+    "death": {
+      "ms": 105,
+      "length": 10,
+      "loop": false,
+      "y": 3208,
+      "frame": {
+        "w": 125,
+        "h": 91
+      },
+      "origin": {
+        "x": 62,
+        "y": 73
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Persian unique unit",
+  "team": {
+    "role": "accent",
+    "letters": "efghi",
+    "image": "atlas-persia-scythed-chariot-team.png"
+  },
+  "size": {
+    "w": 1250,
+    "h": 3936
+  },
+  "image": "atlas-persia-scythed-chariot.png"
+}

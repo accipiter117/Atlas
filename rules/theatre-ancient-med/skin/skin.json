@@ -60,7 +60,7 @@
         "sheet": "forge/voxel/sheets/atlas-macedon-sarissa-phalanx.json"
       },
       "unit.scythed_chariot": {
-        "sheet": "assets/sprites/ancient-med/scythed_chariot.json"
+        "sheet": "forge/voxel/sheets/atlas-persia-scythed-chariot.json"
       },
       "unit.scythian_axeman": {
         "sheet": "forge/voxel/sheets/atlas-scythia-scythian-axeman.json"
@@ -75,7 +75,7 @@
         "sheet": "forge/voxel/sheets/atlas-rome-triarii.json"
       },
       "unit.war_elephant": {
-        "sheet": "assets/sprites/ancient-med/war_elephant.json"
+        "sheet": "forge/voxel/sheets/atlas-carthage-war-elephant.json"
       }
     }
   }
