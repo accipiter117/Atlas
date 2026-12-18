@@ -6,6 +6,7 @@
 - Two new ships: a northern clinker ship for the Celtic, latin and norse looks, and an eastern junk with a battened sail for the Chinese and East Sea looks. Both replace the Mediterranean galley there.
 - Gojoseon and Wa had four units (catapult, trebuchet, bombard, caravel) still on pre Sprite Forge art; they now use the shared engines and caravel.
 - tools/check-data.mjs now writes a per-civ table to docs/ART_STATUS.md for every stack: how many units use the civ's own art, its look's, shared art, older art or placeholders, and lists any unit still on older art. Every civ in all four stacks is now fully on Sprite Forge art.
+
 ## Atlas: every unique back (Dec 2026)
 
 - The uniques retired a few hours ago are back, on the civs they belong to, on every map: most civs now have three (Carthage and Egypt four, Rome two, the Britons and Han one). The historical starting armies have their own troops again (England's huscarls of 1066).
