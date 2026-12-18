@@ -5,6 +5,7 @@
 - Every Witcher kingdom now has a culture look, so its standard units use Sprite Forge art instead of the older sprites: Temeria, Redania, Kaedwen, Aedirn and Kovir look Latin, Nilfgaard Orthodox, Skellige Norse, and the Scoia'tael Celtic, then Latin from the medieval era. Their own Witcher sheets still come first.
 - New sheets for the last units on older art: Blue Stripes (Temeria), Kaedweni halberdier, Aedirnian militia, Kovirian cuirassier and the wyvern.
 - Killzone needed no new art (its ground units already use the Killzone RTS sheets and its fleets are drawn on the star map).
+
 ## Atlas: difficulty is skill, not bonuses (Dec 2026)
 
 - No level gives the AI (or you) free yields or extra starting units any more. Every level plays by the same rules; difficulty changes how well the AI plays.
