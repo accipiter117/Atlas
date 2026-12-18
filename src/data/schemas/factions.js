@@ -2,6 +2,9 @@
 
 import { entryType, req, key, ref, refs, obj, colour, effects, str, list, num, int, oneOf } from './fields.js';
 
+// Culture looks for unit art: civs in one look share its standard unit sheets.
+export const LOOKS = Object.freeze(['mediterranean', 'nile_persia', 'celtic', 'steppe', 'chinese', 'east_sea', 'latin', 'orthodox', 'norse', 'islamic']);
+
 const trait = obj({ id: req(str()), nameKey: key(), descriptionKey: key(), effects: effects() });
 
 export const factions = entryType('factions', {
@@ -20,6 +23,10 @@ export const factions = entryType('factions', {
   cityNames: ref('cityNames', { cascade: 'clear' }),
   // H8: how its cities are drawn (a style in src/render/art/cityArt.js), whatever the era.
   cityStyle: oneOf(['ancient', 'stone', 'timber', 'bunker', 'mediterranean', 'northern', 'east_asian', 'steppe']),
+  // Unit art (claude/atlas-unit-sprites-plan.md): the culture look whose shared unit sheets
+  // this civ's units wear (unit.<type>.<look>), and the look its units of a later era wear.
+  look: oneOf(LOOKS),
+  lookLater: obj({ look: req(oneOf(LOOKS)), from: req(ref('eras')) }),
   // Phase 19: which side of a front-line war (0 or 1) the faction fights on.
   frontSide: int(0, 1),
   // K4b: what earns this faction glory beyond battles and conquest (src/sim/sides.js).

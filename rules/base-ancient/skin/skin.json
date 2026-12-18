@@ -75,7 +75,7 @@
         "sheet": "assets/sprites/base/knight.json"
       },
       "unit.legionary": {
-        "sheet": "assets/sprites/base/legionary.json"
+        "sheet": "forge/voxel/sheets/atlas-rome-legionary.json"
       },
       "unit.man_at_arms": {
         "sheet": "assets/sprites/base/man_at_arms.json"
@@ -112,6 +112,9 @@
       },
       "unit.swordsman": {
         "sheet": "assets/sprites/base/swordsman.json"
+      },
+      "unit.swordsman.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-swordsman.json"
       },
       "unit.trader": {
         "sheet": "assets/sprites/base/trader.json"

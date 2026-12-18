@@ -187,6 +187,10 @@ civ('wa', 'Wa', 'Wa', ('#c94f7c', '#fff6e8'), 'himiko', ('wet_rice', 'Wet Rice',
 CITY_STYLE = {'xiongnu': 'steppe'}
 for f_ in F:
     f_['cityStyle'] = CITY_STYLE.get(f_['id'], 'east_asian')
+# Unit art (claude/atlas-unit-sprites-plan.md): which culture look's shared unit sheets each civ wears.
+LOOK = {'xiongnu': 'steppe', 'gojoseon': 'east_sea', 'wa': 'east_sea'}
+for f_ in F:
+    f_['look'] = LOOK.get(f_['id'], 'chinese')
 # Districts D4: the period's wonders and the civs' unique districts, buildings and improvements.
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

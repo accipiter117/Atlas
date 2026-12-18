@@ -659,6 +659,116 @@
    }
   }
  },
+ "timelines": {
+  "attack": {
+   "name": "Attack: a short classical cut, sword drawn back at shoulder height behind the shield, slashed across and down, recover",
+   "frames": 8,
+   "loop": false,
+   "at": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "keys": [
+    {},
+    {
+     "root": [
+      -0.3,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       -50,
+       35
+      ],
+      "chest": [
+       0,
+       -2,
+       16
+      ],
+      "armL": [
+       0,
+       -4,
+       -4
+      ],
+      "head": [
+       0,
+       0,
+       -8
+      ]
+     }
+    },
+    {
+     "root": [
+      1.0,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       28,
+       -30
+      ],
+      "chest": [
+       0,
+       8,
+       -14
+      ],
+      "armL": [
+       0,
+       0,
+       6
+      ],
+      "head": [
+       0,
+       4,
+       6
+      ],
+      "thighL": [
+       0,
+       -14,
+       0
+      ],
+      "shinL": [
+       0,
+       10,
+       0
+      ]
+     }
+    },
+    {
+     "root": [
+      0.7,
+      0,
+      0
+     ],
+     "bones": {
+      "armR": [
+       0,
+       22,
+       -20
+      ],
+      "chest": [
+       0,
+       5,
+       -8
+      ],
+      "armL": [
+       0,
+       0,
+       3
+      ]
+     }
+    },
+    {}
+   ]
+  }
+ },
  "colours": {
   "skin": "#c48a5c",
   "clothA": "#3e5f98",

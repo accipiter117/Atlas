@@ -5,6 +5,7 @@
 
 import { HEX_SCREEN, tileCentre } from '../hexDraw.js';
 import { HEX_FACING } from '../art/spriteSheet.js';
+import { unitArtKeys } from '../art/registry.js';
 import { drawIcon, unitIconName } from '../art/icons.js';
 
 const SPRITE_PX = 48;
@@ -19,8 +20,11 @@ export function facingBetween(map, a, b) {
 }
 
 export function createUnitsLayer({ map, ruleset, sheets, colours, civs = {}, reducedMotion }) {
-  /** A faction's own sheet for a unit (Killzone's ISA and Helghast troopers), else the shared one. */
-  const sheetFor = (type, faction) => sheets[`unit.${type}.${civs[faction]}`] ?? sheets[`unit.${type}`] ?? null;
+  /** A faction's own sheet for a unit (Rome's Legionary, Killzone's troopers), else its culture look's, else the shared one. */
+  const sheetFor = (type, faction) => {
+    for (const k of unitArtKeys(ruleset, type, civs[faction])) if (sheets[k]) return sheets[k];
+    return null;
+  };
   const anims = new Map(); // unit id -> { path, start, msPerTile }
   const lunges = new Map(); // unit id -> { to, start, dur } (graphics overhaul G6)
   const facing = new Map(); // unit id -> last facing, kept between redraws

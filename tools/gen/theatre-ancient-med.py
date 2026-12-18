@@ -159,6 +159,13 @@ civ('scythia', 'The Scythians', 'Scythian', ('#b5651d', '#2f2a24'), ('people_of_
 CITY_STYLE = {'gaul': 'northern', 'scythia': 'steppe'}
 for f_ in F:
     (f_['set'] if f_.get('op') == 'change' else f_)['cityStyle'] = CITY_STYLE.get(f_['id'], 'mediterranean')
+# Unit art (claude/atlas-unit-sprites-plan.md): the culture look of the two civs new to this theatre (the others keep base-ancient's).
+LOOK = {'macedon': ('mediterranean', 'orthodox'), 'scythia': ('steppe', None)}
+for f_ in F:
+    if f_['id'] in LOOK:
+        f_['look'] = LOOK[f_['id']][0]
+        if LOOK[f_['id']][1]:
+            f_['lookLater'] = OD(look=LOOK[f_['id']][1], **{'from': 'medieval'})
 # Districts D4: the period's wonders and the civs' unique districts, buildings and improvements.
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

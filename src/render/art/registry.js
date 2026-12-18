@@ -16,6 +16,24 @@ export function fallbackChain(kind, id, { faction, class: cls } = {}) {
   return chain;
 }
 
+/**
+ * The art ids to try for a unit of `type` in `civ`'s army, most specific first: the civ's own
+ * (unit.legionary.rome), its culture look's (unit.swordsman.mediterranean, or the later look's
+ * for a unit of that era or after), then the shared one (unit.swordsman).
+ */
+export function unitArtKeys(ruleset, type, civ) {
+  const keys = [];
+  const f = civ ? ruleset?.factions?.[civ] : null;
+  if (civ) keys.push(`unit.${type}.${civ}`);
+  const later = f?.lookLater;
+  const eraOf = (id) => ruleset?.eras?.[id]?.index;
+  const unitEra = eraOf(ruleset?.units?.[type]?.era) ?? 0;
+  if (later && unitEra >= (eraOf(later.from) ?? Infinity)) keys.push(`unit.${type}.${later.look}`);
+  if (f?.look) keys.push(`unit.${type}.${f.look}`);
+  keys.push(`unit.${type}`);
+  return keys;
+}
+
 export function createRegistry(skin = {}) {
   return { entries: skin.art ?? {}, palette: skin.palette ?? {}, placeholders: skin.placeholders ?? {} };
 }

@@ -193,6 +193,10 @@ civ('poland', 'Poland', 'Polish', ('#dc143c', '#f5f5f5'), 'casimir', ('piast_cro
 CITY_STYLE = {'byzantium': 'mediterranean', 'castile': 'mediterranean', 'seljuks': 'mediterranean'}
 for f_ in F:
     f_['cityStyle'] = CITY_STYLE.get(f_['id'], 'northern')
+# Unit art (claude/atlas-unit-sprites-plan.md): which culture look's shared unit sheets each civ wears.
+LOOK = {'byzantium': 'orthodox', 'rus': 'orthodox', 'norway': 'norse', 'seljuks': 'islamic'}
+for f_ in F:
+    f_['look'] = LOOK.get(f_['id'], 'latin')
 # Districts D4: the period's wonders and the civs' unique districts, buildings and improvements.
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

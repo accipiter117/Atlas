@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createCamera, zoomAt, pan, screenToWorld, worldToScreen, MIN_ZOOM, MAX_ZOOM, clampZoom } from '../../src/render/camera.js';
-import { fallbackChain, createRegistry, getArt } from '../../src/render/art/registry.js';
+import { fallbackChain, createRegistry, getArt, unitArtKeys } from '../../src/render/art/registry.js';
 import { fxRandom } from '../../src/render/fxRandom.js';
 import { edgeCorners, tileCentre, HEX_SCREEN } from '../../src/render/hexDraw.js';
 import { shade } from '../../src/render/art/placeholders.js';
@@ -32,6 +32,34 @@ test('art registry tries the most specific id first, then falls back to a placeh
   assert.equal(getArt(reg, 'terrain', 'grassland').placeholder, true);
 });
 
+test('unit art: the civ\'s own sheet, then its culture look (the later look for later units), then the shared one', () => {
+  const ruleset = {
+    eras: { ancient: { index: 0 }, classical: { index: 1 }, medieval: { index: 2 }, renaissance: { index: 3 } },
+    units: { swordsman: { era: 'classical' }, man_at_arms: { era: 'medieval' }, musketman: { era: 'renaissance' } },
+    factions: { rome: { look: 'mediterranean', lookLater: { look: 'orthodox', from: 'medieval' } }, england: { look: 'latin' } },
+  };
+  assert.deepEqual(unitArtKeys(ruleset, 'swordsman', 'rome'), ['unit.swordsman.rome', 'unit.swordsman.mediterranean', 'unit.swordsman']);
+  // A medieval unit wears the later look first, and the early look if the later one has no sheet.
+  assert.deepEqual(unitArtKeys(ruleset, 'man_at_arms', 'rome'), ['unit.man_at_arms.rome', 'unit.man_at_arms.orthodox', 'unit.man_at_arms.mediterranean', 'unit.man_at_arms']);
+  assert.deepEqual(unitArtKeys(ruleset, 'musketman', 'england'), ['unit.musketman.england', 'unit.musketman.latin', 'unit.musketman']);
+  // No civ (a raider or a minor power) or a civ with no look: only the shared sheet.
+  assert.deepEqual(unitArtKeys(ruleset, 'swordsman', undefined), ['unit.swordsman']);
+  assert.deepEqual(unitArtKeys({}, 'swordsman', 'qin'), ['unit.swordsman.qin', 'unit.swordsman']);
+});
+
+test('player colour on a forge sheet: the team mask\'s greys become five shades of the colour, the rest is untouched', () => {
+  const ramp = teamRamp('#204080');
+  assert.deepEqual(ramp[2], [32, 64, 128]);
+  assert.equal(ramp.length, 5);
+  for (const c of ramp) for (const v of c) assert.ok(v >= 0 && v <= 255 && Number.isInteger(v));
+  const pixels = new Uint8ClampedArray([10, 20, 30, 255, 10, 20, 30, 255, 10, 20, 30, 255]);
+  const mask = new Uint8ClampedArray([140, 140, 140, 255, 0, 0, 0, 0, 240, 240, 240, 255]);
+  recolourTeam(pixels, mask, '#204080');
+  assert.deepEqual([...pixels.slice(0, 3)], ramp[2]); // grey 140: the middle shade
+  assert.deepEqual([...pixels.slice(4, 8)], [10, 20, 30, 255]); // not in the mask
+  assert.deepEqual([...pixels.slice(8, 11)], ramp[4]); // grey 240: the lightest
+});
+
 test('cosmetic randomness is repeatable and separate from the game', () => {
   const a = fxRandom(5, 9);
   const b = fxRandom(5, 9);
@@ -54,7 +82,7 @@ test('hex drawing geometry: edges sit between the right corners; rows interlock'
 });
 
 import { lpcAnimation } from '../../src/render/art/lpc.js';
-import { createSpriteSheet, HEX_FACING } from '../../src/render/art/spriteSheet.js';
+import { createSpriteSheet, HEX_FACING, teamRamp, recolourTeam } from '../../src/render/art/spriteSheet.js';
 import { facingBetween } from '../../src/render/layers/units.js';
 import { readFile } from 'node:fs/promises';
 

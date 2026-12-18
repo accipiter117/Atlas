@@ -267,6 +267,17 @@ What you can try:
 Look out for:
 - Anything that now reads as cover but isn't (it shouldn't: nothing new is taller than about 40 cm).
 - Frame rate on a slower laptop. The world has about twice the triangles it had (still around 120,000 on most maps); the Low graphics setting cuts the clutter to a quarter.
+## Atlas unit sprites: the test pair in the game, culture looks and player colours (Dec 2026)
+
+What you can try:
+- **Play Rome**: when you train a Legionary he is the new Sprite Forge soldier with a crest in your colour, and your swordsmen are the new Mediterranean swordsman in your colour from tunic to shield.
+- **Every civ now has a culture look** (Mediterranean, Nile and Persia, Celtic, Steppe, Chinese, East Sea, Latin, Orthodox, Norse, Islamic). Greece, Macedon and Carthage already share Rome's new swordsman; other civs keep the old sprites until their look is drawn.
+- The swordsman's attack is now a short low cut, more like a classical soldier than a medieval knight.
+
+Look out for:
+- The new soldiers are drawn a little smaller and finer than the old sprites beside them; that evens out as the rest are replaced.
+- New sprites load the first time one appears, so on a slow connection a unit may show its placeholder for a moment.
+
 ## Atlas unit sprites: a first test pair, the Roman Legionary and the Mediterranean swordsman (Dec 2026)
 
 The first two units of the new Atlas unit art (project doc `claude/atlas-unit-sprites-plan.md`), drawn as a pair so the unique can be checked against the unit it replaces. They are in the Sprite Forge gallery and workshop; they are not in the game yet (that wiring comes once the pair is approved).
