@@ -1,0 +1,308 @@
+{
+ "wheat": {
+  "image": "wheat.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "cattle": {
+  "image": "cattle.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "stone": {
+  "image": "stone.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "fish": {
+  "image": "fish.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "wine": {
+  "image": "wine.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "silk": {
+  "image": "silk.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "incense": {
+  "image": "incense.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "horses": {
+  "image": "horses.png",
+  "w": 64,
+  "h": 64,
+  "class": "strategic"
+ },
+ "iron": {
+  "image": "iron.png",
+  "w": 64,
+  "h": 64,
+  "class": "strategic"
+ },
+ "nitre": {
+  "image": "nitre.png",
+  "w": 64,
+  "h": 64,
+  "class": "strategic"
+ },
+ "deer": {
+  "image": "deer.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "crabs": {
+  "image": "crabs.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "whales": {
+  "image": "whales.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "pearls": {
+  "image": "pearls.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "sheep": {
+  "image": "sheep.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "rice": {
+  "image": "rice.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "copper": {
+  "image": "copper.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "bananas": {
+  "image": "bananas.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "turtles": {
+  "image": "turtles.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "olives": {
+  "image": "olives.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "marble": {
+  "image": "marble.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "salt": {
+  "image": "salt.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "silver": {
+  "image": "silver.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "dyes": {
+  "image": "dyes.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "furs": {
+  "image": "furs.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "ivory": {
+  "image": "ivory.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "spices": {
+  "image": "spices.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "jade": {
+  "image": "jade.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "tea": {
+  "image": "tea.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "cotton": {
+  "image": "cotton.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "sugar": {
+  "image": "sugar.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "truffles": {
+  "image": "truffles.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "papyrus": {
+  "image": "papyrus.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "amber": {
+  "image": "amber.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "murex": {
+  "image": "murex.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "seals": {
+  "image": "seals.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "squid": {
+  "image": "squid.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "salmon": {
+  "image": "salmon.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "mussels": {
+  "image": "mussels.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "coral": {
+  "image": "coral.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "sponges": {
+  "image": "sponges.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "caviar": {
+  "image": "caviar.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "gold_ore": {
+  "image": "gold_ore.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "cheese": {
+  "image": "cheese.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "camels": {
+  "image": "camels.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "honey": {
+  "image": "honey.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "citrus": {
+  "image": "citrus.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "dates": {
+  "image": "dates.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "saffron": {
+  "image": "saffron.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ },
+ "bamboo": {
+  "image": "bamboo.png",
+  "w": 64,
+  "h": 64,
+  "class": "bonus"
+ },
+ "cherry": {
+  "image": "cherry.png",
+  "w": 64,
+  "h": 64,
+  "class": "luxury"
+ }
+}
