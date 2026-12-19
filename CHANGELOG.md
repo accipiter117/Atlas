@@ -1,5 +1,10 @@
 # Changelog
 
+## Atlas: 16 more resources and kelp forests (Dec 2026)
+
+- 16 more resources, 51 in all, picked from the Civ VI resource mods (Sukritact's Resources and Oceans, CIVITAS, Resourceful 2) and the official set, with our own yields and icons. Sea: seals (by tundra and snow coasts), squid, salmon (lakes and cooler coasts), mussels, coral (on reefs), sponges and caviar. Land: gold, cheese, camels, honey, citrus, dates (oases at last have a resource), saffron, bamboo and cherry trees.
+- Kelp forests: a new sea feature on cooler coasts (beside grassland, tundra or snow), +1 food, slows ships, clearable with Sailing. Fish, crabs, seals, squid, salmon and mussels can sit in them. They grow on generated maps and are scattered onto the real-world maps, which also gain a few reefs on warm coasts.
+
 ## Atlas: more resources, more kinds (Dec 2026)
 
 - Resources now cover a fifth of all land and just over a fifth of shallow sea and lake hexes, on random maps and on the real-world maps (Europe, Mediterranean, East Asia). The real-world maps keep their own resources and get more scattered on top, so coasts in particular are much richer.

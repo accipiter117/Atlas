@@ -68,3 +68,21 @@ test('every resource has a name and a map icon', async () => {
     assert.ok(names.includes(`res-${r.id}`), `no icon res-${r.id}`);
   }
 });
+
+test('kelp grows on real-world coasts beside cooler land, and seals only by tundra or snow', () => {
+  const m = game({ preset: 'earth_europe' }).map;
+  const nbs = neighbourCache(m);
+  const kelp = m.featureIds.indexOf('kelp');
+  const tiles = m.feature.map((f, i) => (f === kelp ? i : -1)).filter((i) => i >= 0);
+  assert.ok(tiles.length > 10, `only ${tiles.length} kelp`);
+  const near = ruleset.features.kelp.mapgen.nearLandTerrain;
+  for (const i of tiles) {
+    assert.equal(m.terrainIds[m.terrain[i]], 'coast');
+    assert.ok(nbs[i].some((j) => j >= 0 && near.includes(m.terrainIds[m.terrain[j]])), `kelp at ${i}`);
+  }
+  for (const s of [7, 8, 9]) {
+    const g = game({ size: 'standard', type: 'continents' }, s).map;
+    const seals = g.resourceIds.indexOf('seals');
+    for (let i = 0; i < g.resource.length; i += 1) if (g.resource[i] === seals) assert.ok(neighbourCache(g)[i].some((j) => j >= 0 && ['tundra', 'snow'].includes(g.terrainIds[g.terrain[j]])), `seals at ${i}`);
+  }
+});

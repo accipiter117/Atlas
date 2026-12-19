@@ -52,6 +52,12 @@ export const features = entryType('features', {
     avoidsRiver: bool(),
     flatOnly: bool(),
     nearLand: bool(),
+    // December 2026 (kelp): only beside land of these terrains, and also scattered onto real-world maps.
+    nearLandTerrain: refs('terrain'),
+    worldTopUp: bool(),
+    // On real-world maps (no climate data there): beside which land, and at what chance (else nearLandTerrain and chance).
+    worldNearLandTerrain: refs('terrain'),
+    worldChance: num(0, 1),
   }),
 });
 
@@ -67,6 +73,8 @@ export const resources = entryType('resources', {
   // December 2026: only on flat land, or only under one of validFeatures.
   flatOnly: bool(),
   featureOnly: bool(),
+  // Only beside land of one of these terrains (seals by tundra and snow coasts).
+  nearTerrain: refs('terrain'),
   frequency: num(0, 10),
   amenities: int(0, 10),
   art: str(),

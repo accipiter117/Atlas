@@ -320,6 +320,7 @@ export function generateMap(ruleset, opts) {
       if (g.avoidsRiver && river[i] !== 0) continue;
       if (g.flatOnly && hills[i]) continue;
       if (g.nearLand && !nbs[i].some((j) => j >= 0 && land[j])) continue;
+      if (g.nearLandTerrain && !nbs[i].some((j) => j >= 0 && land[j] && g.nearLandTerrain.includes(terrainIds[terrain[j]]))) continue;
       if (rng.next() < g.chance) { feature[i] = fIndex[f.id]; break; }
     }
   }
@@ -359,6 +360,28 @@ export function resourceAllowed(res, terrainId, featureId, hilly, role) {
 }
 
 /**
+ * December 2026: water features marked mapgen.worldTopUp (kelp) are scattered onto a real-world
+ * map's coast at their chance, beside land of their nearLandTerrain, where no feature or
+ * resource is yet. Generated maps place them with the other features.
+ */
+export function scatterWorldFeatures(map, ruleset, rng) {
+  const nbs = neighbourCache(map);
+  const role = (i) => ruleset.terrain[map.terrainIds[map.terrain[i]]]?.mapgen?.role ?? 'land';
+  for (const f of Object.values(ruleset.features ?? {}).filter((x) => x.mapgen?.worldTopUp)) {
+    const fi = map.featureIds.indexOf(f.id);
+    if (fi < 0) continue;
+    for (let i = 0; i < map.terrain.length; i += 1) {
+      if (map.terrain[i] < 0 || map.feature[i] >= 0 || map.resource[i] >= 0) continue;
+      if (f.validTerrain && !f.validTerrain.includes(map.terrainIds[map.terrain[i]])) continue;
+      const g = f.mapgen;
+      const near = g.worldNearLandTerrain ?? g.nearLandTerrain;
+      if (near && !nbs[i].some((j) => j >= 0 && map.terrain[j] >= 0 && role(j) === 'land' && near.includes(map.terrainIds[map.terrain[j]]))) continue;
+      if (rng.next() < (g.worldChance ?? g.chance)) map.feature[i] = fi;
+    }
+  }
+}
+
+/**
  * Scatter resources over a map until land and shore hexes reach their share
  * (tuning mapgen.resourceShare, times the setup's resource level), keeping any
  * already there (a world map's own). December 2026, Matthew: more resources,
@@ -394,6 +417,7 @@ export function scatterResources(map, ruleset, rng, { level = 1, roleOf = null }
       let total = 0;
       for (const r of list) {
         if (index[r.id] === undefined || !resourceAllowed(r, terrainId, featureId, Boolean(map.hills[i]), role(i)) || near(i, r.id, 1)) continue;
+        if (r.nearTerrain && !nbs[i].some((j) => j >= 0 && map.terrain[j] >= 0 && role(j) === 'land' && r.nearTerrain.includes(map.terrainIds[map.terrain[j]]))) continue;
         const w = (r.frequency ?? 1) / (1 + (count[r.id] ?? 0) * pull) * (near(i, r.id, 2) ? twoAway : 1);
         options.push([r.id, w]);
         total += w;

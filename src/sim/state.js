@@ -7,7 +7,7 @@
 import { normaliseSeed, fork, createRng, forkSeed } from '../core/rng.js';
 import { hashValue } from '../core/hash.js';
 import { clone, deepFreeze } from '../core/clone.js';
-import { generateMap, startsOnMap, scatterResources } from './mapgen.js';
+import { generateMap, startsOnMap, scatterResources, scatterWorldFeatures } from './mapgen.js';
 import { tileHex } from './map.js';
 import { theatreOf, rosterOf, orderStarts, setUpHistory, setUpReligions } from './theatre.js';
 import { minorFactions, emptyMinors, placeMinors } from './minors.js';
@@ -191,6 +191,7 @@ function buildWorld(state, ruleset, setup, factions, { preset = null, worldMap =
   // the same share of land and shore as a generated map (tuning mapgen.topUpWorldMaps).
   if (worldMap && ruleset.tuning?.mapgen?.topUpWorldMaps) {
     const level = ruleset.tuning.mapgen.resourceLevels?.[mapOpts.resources ?? 'standard'] ?? 1;
+    scatterWorldFeatures(state.map, ruleset, createRng(forkSeed(mapOpts.seed, 'features')));
     scatterResources(state.map, ruleset, createRng(forkSeed(mapOpts.seed, 'resources')), { level });
   }
   // A world map keeps its start markers; any more players get fair starts found on it (as a

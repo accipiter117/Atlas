@@ -14,7 +14,7 @@ import { el, knownWorld, fmt } from './shared.js';
 import { helpBody } from '../helpContent.js';
 
 const YIELDS = ['food', 'production', 'gold', 'science', 'culture', 'faith'];
-const RESOURCE_ICONS = new Set(['wheat', 'rice', 'cattle', 'deer', 'fish', 'crabs', 'whales', 'pearls', 'stone', 'wine', 'silk', 'incense', 'horses', 'iron', 'nitre', 'sheep', 'copper', 'bananas', 'turtles', 'olives', 'marble', 'salt', 'silver', 'dyes', 'furs', 'ivory', 'spices', 'jade', 'tea', 'cotton', 'sugar', 'truffles', 'papyrus', 'amber', 'murex']);
+const RESOURCE_ICONS = new Set(['wheat', 'rice', 'cattle', 'deer', 'fish', 'crabs', 'whales', 'pearls', 'stone', 'wine', 'silk', 'incense', 'horses', 'iron', 'nitre', 'sheep', 'copper', 'bananas', 'turtles', 'olives', 'marble', 'salt', 'silver', 'dyes', 'furs', 'ivory', 'spices', 'jade', 'tea', 'cotton', 'sugar', 'truffles', 'papyrus', 'amber', 'murex', 'seals', 'squid', 'salmon', 'mussels', 'coral', 'sponges', 'caviar', 'gold_ore', 'cheese', 'camels', 'honey', 'citrus', 'dates', 'saffron', 'bamboo', 'cherry']);
 export function createMapHud(g) {
   let yieldIcons = false;
   let grid = false;
