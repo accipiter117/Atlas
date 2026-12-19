@@ -18,7 +18,8 @@ import { drawDistrictArt, propOf } from './art/districtArt.js';
 import { createEffects } from './layers/effects.js';
 import { drawBorders, drawCities, drawCityWork, drawCamps } from './layers/cities.js';
 import { neighbourCache } from '../sim/index.js';
-import { createSpriteSheet } from './art/spriteSheet.js';
+import { createSpriteSheet, recolourTeam } from './art/spriteSheet.js';
+import { districtSpriteId, resourceSpriteId } from './art/forgeArt.js';
 import { createScenery } from './layers/scenery.js';
 
 export function createMapView(host, { map, ruleset, fog = null, units = [], colours = {}, civs = {}, sheets: descriptors = {}, world: firstWorld = null }) {
@@ -51,6 +52,76 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     image.src = `${sceneryPath}${index.image}`;
     await image.decode();
     return { index, image };
+  };
+  // Sprite Forge districts and resources (skin districtArt, resourceArt): sheets, floors and markers load the first
+  // time they are wanted; until then (or if one is missing) the code-drawn art stands in.
+  const forgeArt = new Map(); // url -> { image, index? } | null while loading | false if missing
+  const fetchArt = (url, sheet) => {
+    if (!forgeArt.has(url)) {
+      forgeArt.set(url, null);
+      (async () => {
+        let index = null;
+        let src = url;
+        if (sheet) { index = await (await win.fetch(url)).json(); src = url.replace(/[^/]+$/, '') + index.image; }
+        const image = new (win.Image)();
+        image.src = src;
+        await image.decode();
+        let mask = null;
+        if (index?.team?.image) {
+          mask = new (win.Image)();
+          mask.src = url.replace(/[^/]+$/, '') + index.team.image;
+          await mask.decode();
+        }
+        return { image, index, mask };
+      })().then((v) => { forgeArt.set(url, v); dirty = true; }).catch(() => { forgeArt.set(url, false); });
+    }
+    return forgeArt.get(url) || null;
+  };
+  const tinted = new Map(); // sheet url | colour -> canvas with the team mask painted in the owner's colour
+  const teamImage = (url, art, colour) => {
+    if (!art.mask || !colour || !doc.createElement) return art.image;
+    const key = `${url}|${colour}`;
+    if (!tinted.has(key)) {
+      const w = art.image.naturalWidth || art.image.width;
+      const h = art.image.naturalHeight || art.image.height;
+      const c = doc.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d');
+      g.drawImage(art.image, 0, 0);
+      const m = doc.createElement('canvas'); m.width = w; m.height = h;
+      const mg = m.getContext('2d');
+      mg.drawImage(art.mask, 0, 0);
+      const px = g.getImageData(0, 0, w, h);
+      recolourTeam(px.data, mg.getImageData(0, 0, w, h).data, colour);
+      g.putImageData(px, 0, 0);
+      if (tinted.size > 200) tinted.clear();
+      tinted.set(key, c);
+    }
+    return tinted.get(key);
+  };
+  const districtForge = (d, c, fullness) => {
+    const art = ruleset.skin?.districtArt;
+    const look = ruleset.factions?.[civs[c?.faction] ?? c?.faction]?.look;
+    const id = districtSpriteId(art, d.id, { look, fullness, built: d.built, pillaged: Boolean(d.pillaged) });
+    if (!id || !win.fetch) return null;
+    const url = `${art.path}${id}.json`;
+    const sheet = fetchArt(url, true);
+    if (!sheet) return null;
+    const floor = fetchArt(`${art.floors}${id}.png`, false);
+    return { image: teamImage(url, sheet, colours[c?.faction]), index: sheet.index, floor: floor?.image ?? null, scale: art.scale };
+  };
+  const resourceForge = {
+    sprite(id, improved) {
+      const art = ruleset.skin?.resourceArt;
+      const name = resourceSpriteId(art, id, improved);
+      if (!name || !win.fetch) return null;
+      const sheet = fetchArt(`${art.path}${name}.json`, true);
+      return sheet ? { image: sheet.image, index: sheet.index, scale: art.scale } : null;
+    },
+    marker(id) {
+      const art = ruleset.skin?.resourceArt;
+      if (!art || !win.fetch) return null;
+      return fetchArt(`${art.markers}${id}.png`, false)?.image ?? null;
+    },
   };
   const newScenery = () => (ruleset.skin?.scenery && win.fetch ? createScenery(ruleset.skin.scenery, ruleset, { load: loadForge, onReady: () => { dirty = true; } }) : null);
   const view = {
@@ -170,7 +241,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     if (view.front) drawFront(ctx, view.map, cam, visible, view.front, neighbourCache(view.map));
     const cityById = new Map(view.cities.map((c) => [c.id, c]));
     drawBorders(ctx, view.map, cam, view.owner, (cityId) => cityById.get(cityId)?.faction ?? view.map.cityFaction?.[cityId] ?? null, (f) => colours[f] ?? '#888', neighbourCache(view.map), view.atWar, visible);
-    if (!strategic) drawResources(ctx, view.map, cam, visible, atlas, (id) => placeholderColour(registry, 'resource', ruleset.resources[id]?.class ?? id));
+    if (!strategic) drawResources(ctx, view.map, cam, visible, atlas, (id) => placeholderColour(registry, 'resource', ruleset.resources[id]?.class ?? id), resourceForge);
     drawCityWork(ctx, view.map, cam, view.cityOverlay);
     if (view.zones) drawZones(ctx, view.map, cam, visible, view.zones);
     // D1: districts on the map, and the valid tiles while placing one.
@@ -185,6 +256,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
         const head = c.queue?.[0];
         const progress = !d.built && head?.kind === 'district' && head.id === d.id && d.cost ? Math.min(1, (c.progress ?? 0) / d.cost) : null;
         ds.push({ tile: d.tile, id: d.id, built: d.built, pillaged: Boolean(d.pillaged), progress, colour: districtColour(d.id, def),
+          forge: districtForge(d, c, fullness),
           look: districtArt.get({ prop: propOf(def, d.id), city: c, fullness, pillaged: Boolean(d.pillaged), built: d.built, seed: d.tile }) });
       }
       for (const [t, w] of Object.entries(view.wonderTiles ?? {})) {

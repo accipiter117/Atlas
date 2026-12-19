@@ -1,12 +1,19 @@
 # Changelog
 
+## Map art in the game: Mediterranean districts and every resource (Dec 2026)
+
+- Cities whose civ has a Mediterranean, Nile and Persian, Orthodox or Islamic look (Rome, Greece, Carthage, Egypt, Persia, Byzantium, the Seljuks and the rest) now draw their districts with the new Sprite Forge art: the stage follows the number of buildings inside, each stage with its floor beneath, the owner's colour on banners and awnings. Rome's Bath, Carthage's Cothon, Greece's Acropolis and Byzantium's Hippodrome use their own sheets. Planned, pillaged and other cultures' districts keep the code-drawn art until their sets are drawn.
+- Every resource on the map shows its object on the tile (hidden once the tile is improved) and the new icon medallion over it in place of the old circle.
+- Data in the base skin (`districtArt`, `resourceArt` in rules/base-ancient/skin/skin.json: paths, which looks use which set, the last stage of each district, draw scale 0.627, about a hex across); helpers in src/render/art/forgeArt.js. Sheets, floors and markers load the first time they are wanted, so nothing breaks while one is missing or loading. Screenshots: docs/shots/map-art/m4-in-game-full.png and m4-in-game-stage0.png.
+- The Killzone war fixture save was rebuilt for the new base skin's ruleset hash (the game itself replays the same).
+
 ## Map art: every Mediterranean district and all 51 resources (Dec 2026)
 
 - The rest of the Mediterranean districts in the strategic-map style, one building added per stage: Campus (open-air school with an armillary sphere, library, school hall, observatory), Holy Site (sacred grove and altar, round shrine, temple), Harbour (jetty and boat, lighthouse, shipyard), Theatre Square (stage, theatre), Entertainment Complex (games field, arena), Industrial Zone (kilns, workshop, watermill), Government Plaza, Preserve (sacred grove with a gate), Aqueduct (arches and a water tower), Diplomatic Quarter (guesthouse with flags, consulate, chancery with a walled garden). Floors for each stage in forge/voxel/floors/ (none for water pieces, the preserve and the aqueduct).
 - Unique districts: the Bath (Rome), the Cothon (Carthage, three stages), the Acropolis (Greece, two) and the Hippodrome (Byzantium, two).
 - All 51 resources as small objects on the tile (`world-res-<id>`): animals for cattle, sheep, horses, camels, deer, ivory, furs, truffles; plants and trees for the crops; rock and ore outcrops; sea life on the water. Drawn at the districts' detail, so the map draws them at 1.241 / 4 too. Still pictures for now (no idle movement yet).
 - Resource icon markers to float above the objects on the tile, as the game's fish icon does: a round medallion per resource with a flat, ink-outlined pixel icon of what it is (a wheat sheaf, a horse's head, a fish, grapes, an iron ingot), the rim green for bonus, purple for luxury, red for strategic, sea resources on a pale sea-blue face. `forge/voxel/markers/<id>.png`, 64 pixels, so the map draws them at about a third; index in `forge/voxel/markers/index.json`. Drawn by `tools/gen/forge-map-markers.py`. The objects on the tile (`world-res-<id>`) stay as they are.
-- Contact sheets in docs/shots/map-art/. Not wired into the game yet (the Atlas chat's tasks A2 and A3).
+- Contact sheets in docs/shots/map-art/.
 
 ## Map art: the Mediterranean Commercial Hub and Encampment (Dec 2026)
 

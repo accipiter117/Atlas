@@ -1326,3 +1326,7 @@ Matthew's choices: you plus a bot squad; blighted colonists (spores from the min
 - Matthew rejected districts drawn as a plate filling the hex, scattered props and a single icon per stage. Chosen: several chunky buildings per tile, one added at each stage, each on its own spot with the terrain visible between them and round the edge, in the manner of Civ VI's strategic map icons (bold outline, simple shapes, strong colour, three-quarter view), with our own designs. Stage 0 must say what the district is at a glance; no people on districts.
 - Sprites are drawn at 4 voxels and 4 pixels per model unit (one pixel per voxel, which keeps striped and thin parts clean). The map draws them at 1.241 / 4, so they hold detail when zoomed in.
 - The floor (earth that is paved as the district grows) is a separate flat image per stage in forge/voxel/floors/, not part of the voxel sheet: sheets may hold palette colours only and are checked against a fresh render, and a separate floor lets the map fade or tint it.
+
+## Map art in the game (Dec 2026)
+
+District and resource art are skin data, not code: the skin names the sheet folders, maps each faction look to a district set, and lists the last stage of each district, so the Northern and Asian sets (and other mods' sets) can be added by data. A look with no set, a planned or a pillaged district falls back to the code-drawn prop. The look is read from the seat's civ (the map view's `civs`), not the seat id. Floors are separate PNGs drawn under the sheet, because sheets may only hold palette colours.

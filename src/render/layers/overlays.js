@@ -202,7 +202,7 @@ export function drawFront(ctx, map, cam, view, front, nbs) {
  * resource's icon (assets/icons.svg, "res-<id>"), at the bottom right of its hex, at screen
  * resolution so it stays crisp at any zoom. Without the icon, a gem in the class's colour.
  */
-export function drawResources(ctx, map, cam, view, atlas, classColour) {
+export function drawResources(ctx, map, cam, view, atlas, classColour, forge = null) {
   const rowH = HEX_SCREEN * 1.5;
   const colW = HEX_SCREEN * Math.sqrt(3);
   const r0 = Math.max(0, Math.floor(view.y / rowH) - 1);
@@ -217,8 +217,25 @@ export function drawResources(ctx, map, cam, view, atlas, classColour) {
       if (map.resource[i] < 0 || map.terrain[i] < 0) continue;
       const id = map.resourceIds[map.resource[i]];
       const p = tileCentre(map, i);
+      // The resource's object stands on the tile (hidden once improved: the improvement shows it), a little left of
+      // centre so a unit or district can stand beside it.
+      const sprite = forge?.sprite(id, map.improvement?.[i] >= 0);
+      if (sprite) {
+        const a = sprite.index.anims.idle ?? sprite.index.anims.walk;
+        const k = sprite.scale * z;
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(sprite.image, 0, a.y, a.frame.w, a.frame.h, Math.round((p.x - cam.x - HEX_SCREEN * 0.3) * z - a.origin.x * k), Math.round((p.y - cam.y + HEX_SCREEN * 0.22) * z - a.origin.y * k), Math.ceil(a.frame.w * k), Math.ceil(a.frame.h * k));
+      }
       const x = Math.round((p.x - cam.x) * z + 18 * z);
       const y = Math.round((p.y - cam.y) * z + 16 * z);
+      // The icon marker floats above it; the plain circle and small icon stand in until it loads.
+      const marker = forge?.marker(id);
+      if (marker) {
+        const s = Math.round(r * 2 * 64 / 58);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(marker, Math.round(x - s / 2), Math.round(y - s / 2), s, s);
+        continue;
+      }
       ctx.fillStyle = 'rgba(20, 14, 8, 0.35)';
       ctx.beginPath();
       ctx.arc(x + 1.5, y + 2, r, 0, Math.PI * 2);
@@ -297,7 +314,17 @@ export function drawDistricts(ctx, map, cam, visible, districts, { now = 0, smok
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.globalAlpha = 1;
-    if (d.look) {
+    if (d.forge) {
+      // A Sprite Forge district: its floor, then its buildings, both drawn at the hex centre.
+      const a = d.forge.index.anims.idle ?? d.forge.index.anims.walk;
+      const fk = d.forge.scale * cam.zoom;
+      const fx = Math.round(x - a.origin.x * fk);
+      const fy = Math.round(y - a.origin.y * fk);
+      const fw = Math.ceil(a.frame.w * fk);
+      const fh = Math.ceil(a.frame.h * fk);
+      if (d.forge.floor) ctx.drawImage(d.forge.floor, 0, 0, a.frame.w, a.frame.h, fx, fy, fw, fh);
+      ctx.drawImage(d.forge.image, 0, a.y, a.frame.w, a.frame.h, fx, fy, fw, fh);
+    } else if (d.look) {
       const ax = Math.round(x - (DIST_W / 2) * k);
       const ay = Math.round(y - DIST_BASE * k + 7 * k);
       ctx.drawImage(d.look.canvas, ax, ay, Math.round(DIST_W * k), Math.round(DIST_H * k));
