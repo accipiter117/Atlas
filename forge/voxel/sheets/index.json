@@ -7262,6 +7262,94 @@
       "directions": 1
     },
     {
+      "id": "world-district-mediterranean-commercial_hub-0",
+      "name": "Commercial Hub (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-commercial_hub-1",
+      "name": "Commercial Hub (Mediterranean, stage 1)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-commercial_hub-2",
+      "name": "Commercial Hub (Mediterranean, stage 2)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-commercial_hub-3",
+      "name": "Commercial Hub (Mediterranean, stage 3)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-encampment-0",
+      "name": "Encampment (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-encampment-1",
+      "name": "Encampment (Mediterranean, stage 1)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-encampment-2",
+      "name": "Encampment (Mediterranean, stage 2)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-encampment-3",
+      "name": "Encampment (Mediterranean, stage 3)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-dragon",
       "name": "Dragon",
       "template": "scenery",

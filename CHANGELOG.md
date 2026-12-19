@@ -1,5 +1,14 @@
 # Changelog
 
+## Map art: the Mediterranean Commercial Hub and Encampment (Dec 2026)
+
+- First district drawn for the strategic-map style Matthew chose: several chunky buildings on the tile, one added per stage, each on its own spot with the terrain showing between them; bold outlines, strong colour, a three-quarter view, few props. Stage 0 a market stall in the owner's colour; 1 adds a trading house; 2 a stone treasury; 3 a round exchange hall with a tiled cone roof. Sheets `world-district-mediterranean-commercial_hub-0` to `-3`.
+- Encampment: 0 a marching camp (two pale bell tents, a row of sharpened stakes, a spear rack with shields, a cook fire, the owner's pennant); 1 adds a whitewashed barrack block with shields on its front; 2 a stone smithy with a tall chimney and a glowing hearth; 3 a timber-framed watchtower with a lookout gallery and a pyramid roof. Sheets `world-district-mediterranean-encampment-0` to `-3`.
+- Districts are drawn at four times the map's pixel size (one pixel per voxel), so the map must draw these sheets at 1.241 / 4 of their size; they look sharp when zoomed in.
+- Each stage has a floor of its own, `forge/voxel/floors/<id>.png` (index in `forge/voxel/floors/index.json`, same frame and origin as the sheet): faint beaten earth over most of the hex, breaking into pixels at its edge, with stone paving spreading from the middle as the district grows. The map draws it under the sprite. Made by `tools/gen/forge-map-floor.py`.
+- Sprite Forge: a new style option `exact` scales cone (`frustum`), half-space and `and` shapes with the detail (without it they stay in model units, as every existing sheet was drawn, so those keep their pixels). The map art also draws its boxes as sharp-cornered `rbox`, because a plain box fills a whole extra unit past its far corner at high detail and makes thin posts and rails fat.
+- Generator: `tools/gen/forge-map-art.py`. Not wired into the game yet (the Atlas chat's task A2); contact sheet in docs/shots/map-art/.
+
 ## Atlas: 16 more resources and kelp forests (Dec 2026)
 
 - 16 more resources, 51 in all, picked from the Civ VI resource mods (Sukritact's Resources and Oceans, CIVITAS, Resourceful 2) and the official set, with our own yields and icons. Sea: seals (by tundra and snow coasts), squid, salmon (lakes and cooler coasts), mussels, coral (on reefs), sponges and caviar. Land: gold, cheese, camels, honey, citrus, dates (oases at last have a resource), saffron, bamboo and cherry trees.

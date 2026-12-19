@@ -1,0 +1,50 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "world-district-mediterranean-encampment-3",
+  "name": "Encampment (Mediterranean, stage 3)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 190,
+        "h": 200
+      },
+      "origin": {
+        "x": 95,
+        "y": 122
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 200,
+      "frame": {
+        "w": 190,
+        "h": 200
+      },
+      "origin": {
+        "x": 95,
+        "y": 122
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode, in code from simple shapes; original designs, not copies of any game or artwork",
+  "team": {
+    "role": "accent",
+    "letters": "efghi",
+    "image": "world-district-mediterranean-encampment-3-team.png"
+  },
+  "size": {
+    "w": 190,
+    "h": 400
+  },
+  "image": "world-district-mediterranean-encampment-3.png"
+}

@@ -105,11 +105,11 @@ function rawCells(shape) {
  * each voxel lists the faces that touch empty space (the only ones that can ever be seen),
  * as indexes into FACES.
  */
-export function compile(model, { detail = 1, smooth = false, ao = false } = {}) {
+export function compile(model, { detail = 1, smooth = false, ao = false, exact = false } = {}) {
   const grid = new Map();
   for (const part of model.parts) {
     for (const raw of part.shapes) {
-      const shape = detail === 1 ? raw : finer(raw, detail);
+      const shape = detail === 1 ? raw : finer(raw, detail, exact);
       if (shape.cut) { for (const [x, y, z] of cells({ ...shape.cut, clip: shape.cut.clip || shape.clip })) grid.delete(key(x, y, z)); continue; }
       for (const [x, y, z] of cells(shape)) grid.set(key(x, y, z), { x, y, z, c: shape.c, bone: part.bone });
     }
@@ -152,8 +152,12 @@ export function compile(model, { detail = 1, smooth = false, ao = false } = {}) 
   return { voxels: shown, count: voxels.length, detail };
 }
 
-/** A shape in finer voxels: every coordinate and size times `d` (each old voxel becomes d x d x d). */
-function finer(shape, d) {
+/**
+ * A shape in finer voxels: every coordinate and size times `d` (each old voxel becomes d x d x d).
+ * `exact` (style option, used by the map art) also scales cones, half-spaces and `and` shapes; without it they stay in
+ * model units as they always have, so sheets drawn before the option keep their pixels.
+ */
+function finer(shape, d, exact = false) {
   const out = { ...shape };
   const span = (a, b) => [Math.min(a, b) * d, Math.max(a, b) * d + d - 1];
   if (shape.box) { const [x0, y0, z0, x1, y1, z1] = shape.box; const [a, b] = span(x0, x1); const [c, e] = span(y0, y1); const [f, g] = span(z0, z1); out.box = [a, c, f, b, e, g]; }
@@ -161,7 +165,11 @@ function finer(shape, d) {
   if (shape.rbox) { out.rbox = shape.rbox.map((v) => v * d); out.r = (shape.r ?? 0.5) * d; }
   if (shape.rod) { out.rod = shape.rod.map((v) => v * d); out.r = (shape.r ?? 0.6) * d; }
   if (shape.at) { const [x, y, z] = shape.at.map(Math.floor); out.box = [x * d, y * d, z * d, x * d + d - 1, y * d + d - 1, z * d + d - 1]; delete out.at; }
-  if (shape.cut) out.cut = finer(shape.cut, d);
+  if (exact && shape.frustum) out.frustum = shape.frustum.map((v) => v * d);
+  // A half-space keeps its direction; only its point moves to the finer grid.
+  if (exact && shape.half) out.half = (Array.isArray(shape.half[0]) ? shape.half : [shape.half]).map(([px, py, pz, nx, ny, nz]) => [px * d, py * d, pz * d, nx, ny, nz]);
+  if (exact && shape.and) out.and = shape.and.map((sh) => finer(sh, d, exact));
+  if (shape.cut) out.cut = finer(shape.cut, d, exact);
   if (shape.clip) out.clip = Object.fromEntries(Object.entries(shape.clip).map(([k, [lo, hi]]) => [k, [lo * d, hi * d + d - 1]]));
   return out;
 }
