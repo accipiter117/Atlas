@@ -20,7 +20,8 @@ export function districtSpriteId(art, districtId, { look, fullness = 0, built = 
 
 /** The forge sheet for a resource's object on the tile, or null once the tile is improved (the improvement shows it). */
 export function resourceSpriteId(art, resourceId, improved = false) {
-  if (!art || improved) return null;
+  // objects: false (Matthew, 19 Dec 2026: the objects on the hex were unclear) shows the icon marker alone.
+  if (!art || improved || art.objects === false) return null;
   return `world-res-${resourceId}`;
 }
 

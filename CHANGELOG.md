@@ -1,5 +1,9 @@
 # Changelog
 
+## Atlas: resources back to their icon markers alone (Dec 2026)
+
+- Matthew found the resource objects on the hex unclear, so each resource now shows only its round icon marker, as before. The object sheets and the scatter layout stay in the repo, switched off in the skin (resourceArt.objects: false).
+
 ## Atlas: resource objects scattered round the hex (Dec 2026)
 
 - Each unimproved resource now shows three of its objects (two whales), scattered round the edge of the hex instead of one beside the centre, so the hex reads as a field of wheat or a herd of cattle. The centre stays clear for units and the bottom right for the icon marker. Copies vary a little in size and some face the other way; the layout is fixed per hex, so the map always looks the same.

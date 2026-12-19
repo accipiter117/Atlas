@@ -34,10 +34,11 @@ test('every sheet the skin can ask for exists, with a floor where the district h
   }
   const res = JSON.parse(readFileSync(new URL('../../rules/base-ancient/resources.json', import.meta.url), 'utf8')).entries;
   for (const r of res) {
-    assert.ok(readFileSync(new URL(`${resourceSpriteId(resArt, r.id)}.json`, sheets)), r.id);
+    // (Objects are switched off in the skin for now; their sheets are kept, so check them as if on.)
+    assert.ok(readFileSync(new URL(`${resourceSpriteId({ ...resArt, objects: true }, r.id)}.json`, sheets)), r.id);
     assert.ok(readFileSync(new URL(`../../forge/voxel/markers/${r.id}.png`, import.meta.url)), r.id);
   }
-  assert.equal(resourceSpriteId(resArt, 'wheat', true), null);
+  assert.equal(resourceSpriteId({ ...resArt, objects: true }, 'wheat', true), null);
 });
 
 test('crispFrame needs a document and a real size, and stands aside otherwise', async () => {
@@ -67,4 +68,10 @@ test('resource objects: a few per hex, scattered round the edge, the same every 
     for (let k = 1; k < spots.length; k += 1) assert.ok(spots[k].dy >= spots[k - 1].dy, 'back to front');
   }
   assert.equal(resourceSpots(null, 'wheat', 1, fxRandom).length, 1, 'no layout: one object');
+});
+
+test('resources can show their icon marker alone (objects: false)', () => {
+  assert.equal(resourceSpriteId({ path: 'x/', objects: false }, 'whales'), null);
+  assert.equal(resourceSpriteId({ path: 'x/' }, 'whales'), 'world-res-whales');
+  assert.equal(skin.values.resourceArt.objects, false, 'Matthew chose markers only');
 });

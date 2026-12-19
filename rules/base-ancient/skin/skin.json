@@ -1547,6 +1547,8 @@
       "_note": "Sprite Forge resource objects (forge/voxel/sheets/world-res-<id>) stand on unimproved resource tiles; the icon marker (forge/voxel/markers/<id>.png) floats above every resource. Same 4 pixels per unit as the districts.",
       "path": "forge/voxel/sheets/",
       "markers": "forge/voxel/markers/",
+      "objects": false,
+      "_objectsNote": "Matthew, 19 Dec 2026: the objects on the hex were unclear, so resources show only their icon marker. Set objects to true to bring them back (the sheets and layout are kept).",
       "scale": 0.85,
       "layout": {
         "_note": "Where the objects stand (src/render/art/forgeArt.js resourceSpots): copies per hex, chosen from slots round the edge (fractions of the hex radius, x right, y down; clear of the centre for units and the bottom right for the marker), with jitter, size variety and mirroring, seeded per tile.",
