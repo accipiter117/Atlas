@@ -23,3 +23,27 @@ export function resourceSpriteId(art, resourceId, improved = false) {
   if (!art || improved) return null;
   return `world-res-${resourceId}`;
 }
+
+/**
+ * Where a resource's objects stand on its hex (Matthew, 19 Dec 2026: a few of them, scattered, not centred).
+ * The skin's resourceArt.layout gives the number of copies (copies, or copiesOf[id]), the candidate spots as
+ * fractions of the hex radius (slots: round the edge, clear of the centre where a unit stands and of the
+ * bottom right where the icon marker sits), a little jitter, and whether copies may face either way. The
+ * choice is seeded from the tile, so a hex always looks the same and drawing never touches game randomness.
+ * Returns [{ dx, dy, mirror, size }], back to front (by dy) so nearer objects overlap farther ones.
+ */
+export function resourceSpots(art, resourceId, tile, random) {
+  const lay = art?.layout;
+  if (!lay?.slots?.length) return [{ dx: -0.3, dy: 0.22, mirror: false, size: 1 }];
+  const rnd = random(tile, 7177);
+  const n = Math.max(1, Math.min(lay.slots.length, lay.copiesOf?.[resourceId] ?? lay.copies ?? 1));
+  const order = lay.slots.map((s, i) => ({ s, k: rnd(), i })).sort((a, b) => a.k - b.k || a.i - b.i).slice(0, n);
+  const j = lay.jitter ?? 0;
+  const sj = lay.sizeJitter ?? 0;
+  return order.map(({ s }) => ({
+    dx: s[0] + (rnd() * 2 - 1) * j,
+    dy: s[1] + (rnd() * 2 - 1) * j,
+    mirror: Boolean(lay.mirror) && rnd() < 0.5,
+    size: 1 - sj + rnd() * sj,
+  })).sort((a, b) => a.dy - b.dy);
+}

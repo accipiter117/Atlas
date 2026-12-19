@@ -45,3 +45,26 @@ test('crispFrame needs a document and a real size, and stands aside otherwise', 
   assert.equal(crispFrame(null, {}, 0, 0, 10, 10, 5, 5, 'x'), null);
   assert.equal(crispFrame({ createElement: () => ({}) }, {}, 0, 0, 10, 10, 1, 1, 'x'), null);
 });
+
+test('resource objects: a few per hex, scattered round the edge, the same every time', async () => {
+  const { resourceSpots } = await import('../../src/render/art/forgeArt.js');
+  const { fxRandom } = await import('../../src/render/fxRandom.js');
+  const { loadReal } = await import('../data/helpers.js');
+  const { ruleset } = await loadReal(['base-ancient']);
+  const art = ruleset.skin.resourceArt;
+  const a = resourceSpots(art, 'wheat', 120, fxRandom);
+  assert.equal(a.length, art.layout.copies);
+  assert.deepEqual(a, resourceSpots(art, 'wheat', 120, fxRandom), 'same tile, same layout');
+  assert.notDeepEqual(a, resourceSpots(art, 'wheat', 121, fxRandom), 'tiles differ');
+  assert.equal(resourceSpots(art, 'whales', 120, fxRandom).length, art.layout.copiesOf.whales);
+  for (let t = 0; t < 200; t += 1) {
+    const spots = resourceSpots(art, 'cattle', t, fxRandom);
+    for (const s of spots) {
+      assert.ok(Math.hypot(s.dx, s.dy) > 0.25, 'clear of the centre');
+      assert.ok(!(s.dx > 0.25 && s.dy > 0.2), 'clear of the marker');
+      assert.ok(s.size > 0.8 && s.size <= 1);
+    }
+    for (let k = 1; k < spots.length; k += 1) assert.ok(spots[k].dy >= spots[k - 1].dy, 'back to front');
+  }
+  assert.equal(resourceSpots(null, 'wheat', 1, fxRandom).length, 1, 'no layout: one object');
+});

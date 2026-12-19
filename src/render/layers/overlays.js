@@ -218,20 +218,32 @@ export function drawResources(ctx, map, cam, view, atlas, classColour, forge = n
       if (map.resource[i] < 0 || map.terrain[i] < 0) continue;
       const id = map.resourceIds[map.resource[i]];
       const p = tileCentre(map, i);
-      // The resource's object stands on the tile (hidden once improved: the improvement shows it), a little left of
-      // centre so a unit or district can stand beside it.
+      // The resource's objects stand round the hex (hidden once improved: the improvement shows it), a few of
+      // them scattered by the skin's layout (art/forgeArt.js resourceSpots), clear of the centre for units.
       const sprite = forge?.sprite(id, map.improvement?.[i] >= 0);
       if (sprite) {
         const a = sprite.index.anims.idle ?? sprite.index.anims.walk;
-        // Shrunk once, cleanly, at a size rounded to 2 percent steps (art/crispScale.js), with a pixel of ink round it.
-        const k = Math.round(sprite.scale * z * 50) / 50;
-        const w = Math.ceil(a.frame.w * k); const h = Math.ceil(a.frame.h * k);
-        const fx = Math.round((p.x - cam.x - HEX_SCREEN * 0.3) * z - a.origin.x * k);
-        const fy = Math.round((p.y - cam.y + HEX_SCREEN * 0.22) * z - a.origin.y * k);
-        const crisp = k < 1 ? crispFrame(ctx.canvas?.ownerDocument, sprite.image, 0, a.y, a.frame.w, a.frame.h, w, h, sprite.key) : null;
         ctx.imageSmoothingEnabled = false;
-        if (crisp) ctx.drawImage(crisp, fx - 1, fy - 1);
-        else ctx.drawImage(sprite.image, 0, a.y, a.frame.w, a.frame.h, fx, fy, w, h);
+        for (const s of forge.spots(id, i)) {
+          // Shrunk once, cleanly, at a size rounded to 2 percent steps (art/crispScale.js), with a pixel of ink round it.
+          const k = Math.round(sprite.scale * z * s.size * 50) / 50;
+          const w = Math.ceil(a.frame.w * k);
+          const h = Math.ceil(a.frame.h * k);
+          const sx = Math.round((p.x - cam.x + s.dx * HEX_SCREEN) * z);
+          const sy = Math.round((p.y - cam.y + s.dy * HEX_SCREEN) * z);
+          const ox = Math.round(a.origin.x * k);
+          const oy = Math.round(a.origin.y * k);
+          const crisp = k < 1 ? crispFrame(ctx.canvas?.ownerDocument, sprite.image, 0, a.y, a.frame.w, a.frame.h, w, h, sprite.key) : null;
+          if (s.mirror) {
+            ctx.save();
+            ctx.translate(sx, 0);
+            ctx.scale(-1, 1);
+          }
+          const fx = s.mirror ? -ox : sx - ox;
+          if (crisp) ctx.drawImage(crisp, fx - 1, sy - oy - 1);
+          else ctx.drawImage(sprite.image, 0, a.y, a.frame.w, a.frame.h, fx, sy - oy, w, h);
+          if (s.mirror) ctx.restore();
+        }
       }
       const x = Math.round((p.x - cam.x) * z + 18 * z);
       const y = Math.round((p.y - cam.y) * z + 16 * z);

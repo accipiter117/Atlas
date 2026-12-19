@@ -1,5 +1,10 @@
 # Changelog
 
+## Atlas: resource objects scattered round the hex (Dec 2026)
+
+- Each unimproved resource now shows three of its objects (two whales), scattered round the edge of the hex instead of one beside the centre, so the hex reads as a field of wheat or a herd of cattle. The centre stays clear for units and the bottom right for the icon marker. Copies vary a little in size and some face the other way; the layout is fixed per hex, so the map always looks the same.
+- All of it is skin data (resourceArt.layout: copies, copiesOf, slots, jitter, sizeJitter, mirror), so it can be tuned when the larger resource sprites arrive. Screenshot: docs/shots/map-art/resources-scattered.png.
+
 ## Resource sprites bigger and clearer (Dec 2026)
 
 - Resource objects on the map are drawn about a third bigger (resourceArt scale 0.627 to 0.85) and stay sharp: a sprite drawn smaller than its own size is shrunk once with averaging, its edge hardened and a one-pixel ink outline drawn round it, then kept for that size (src/render/art/crispScale.js). Before, shrinking dropped whole rows of pixels, outline included, so the objects blurred into the grass. Before and after: docs/shots/map-art/m4-resources-bigger-before-after.png.

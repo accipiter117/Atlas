@@ -19,7 +19,7 @@ import { createEffects } from './layers/effects.js';
 import { drawBorders, drawCities, drawCityWork, drawCamps } from './layers/cities.js';
 import { neighbourCache } from '../sim/index.js';
 import { createSpriteSheet, recolourTeam } from './art/spriteSheet.js';
-import { districtSpriteId, resourceSpriteId } from './art/forgeArt.js';
+import { districtSpriteId, resourceSpriteId, resourceSpots } from './art/forgeArt.js';
 import { createScenery } from './layers/scenery.js';
 import { seasonOf, snowCover, rgbOfHex } from './art/seasons.js';
 
@@ -132,6 +132,9 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
       if (!name || !win.fetch || !listed(art.markers)?.has(id)) return null;
       const sheet = fetchArt(`${art.path}${name}.json`, true);
       return sheet ? { image: sheet.image, index: sheet.index, scale: art.scale, key: name } : null;
+    },
+    spots(id, tile) {
+      return resourceSpots(ruleset.skin?.resourceArt, id, tile, fxRandom);
     },
     marker(id) {
       const art = ruleset.skin?.resourceArt;
