@@ -1,5 +1,12 @@
 # Changelog
 
+## Map art: every Mediterranean district and all 51 resources (Dec 2026)
+
+- The rest of the Mediterranean districts in the strategic-map style, one building added per stage: Campus (open-air school with an armillary sphere, library, school hall, observatory), Holy Site (sacred grove and altar, round shrine, temple), Harbour (jetty and boat, lighthouse, shipyard), Theatre Square (stage, theatre), Entertainment Complex (games field, arena), Industrial Zone (kilns, workshop, watermill), Government Plaza, Preserve (sacred grove with a gate), Aqueduct (arches and a water tower), Diplomatic Quarter (guesthouse with flags, consulate, chancery with a walled garden). Floors for each stage in forge/voxel/floors/ (none for water pieces, the preserve and the aqueduct).
+- Unique districts: the Bath (Rome), the Cothon (Carthage, three stages), the Acropolis (Greece, two) and the Hippodrome (Byzantium, two).
+- All 51 resources as small objects on the tile (`world-res-<id>`): animals for cattle, sheep, horses, camels, deer, ivory, furs, truffles; plants and trees for the crops; rock and ore outcrops; sea life on the water. Drawn at the districts' detail, so the map draws them at 1.241 / 4 too. Still pictures for now (no idle movement yet).
+- Contact sheets in docs/shots/map-art/. Not wired into the game yet (the Atlas chat's tasks A2 and A3).
+
 ## Map art: the Mediterranean Commercial Hub and Encampment (Dec 2026)
 
 - First district drawn for the strategic-map style Matthew chose: several chunky buildings on the tile, one added per stage, each on its own spot with the terrain showing between them; bold outlines, strong colour, a three-quarter view, few props. Stage 0 a market stall in the owner's colour; 1 adds a trading house; 2 a stone treasury; 3 a round exchange hall with a tiled cone roof. Sheets `world-district-mediterranean-commercial_hub-0` to `-3`.

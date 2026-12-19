@@ -1,4 +1,64 @@
 {
+ "world-district-bath-0": {
+  "image": "world-district-bath-0.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.7
+ },
+ "world-district-hippodrome-1": {
+  "image": "world-district-hippodrome-1.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.3
+ },
+ "world-district-mediterranean-campus-0": {
+  "image": "world-district-mediterranean-campus-0.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.0
+ },
+ "world-district-mediterranean-campus-1": {
+  "image": "world-district-mediterranean-campus-1.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.35
+ },
+ "world-district-mediterranean-campus-2": {
+  "image": "world-district-mediterranean-campus-2.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.62
+ },
+ "world-district-mediterranean-campus-3": {
+  "image": "world-district-mediterranean-campus-3.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 1.1
+ },
  "world-district-mediterranean-commercial_hub-0": {
   "image": "world-district-mediterranean-commercial_hub-0.png",
   "w": 190,
@@ -39,6 +99,36 @@
   },
   "paved": 1.1
  },
+ "world-district-mediterranean-diplomatic_quarter-0": {
+  "image": "world-district-mediterranean-diplomatic_quarter-0.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.0
+ },
+ "world-district-mediterranean-diplomatic_quarter-1": {
+  "image": "world-district-mediterranean-diplomatic_quarter-1.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.4
+ },
+ "world-district-mediterranean-diplomatic_quarter-2": {
+  "image": "world-district-mediterranean-diplomatic_quarter-2.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.9
+ },
  "world-district-mediterranean-encampment-0": {
   "image": "world-district-mediterranean-encampment-0.png",
   "w": 190,
@@ -78,5 +168,115 @@
    "y": 122
   },
   "paved": 0.85
+ },
+ "world-district-mediterranean-entertainment_complex-0": {
+  "image": "world-district-mediterranean-entertainment_complex-0.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.0
+ },
+ "world-district-mediterranean-entertainment_complex-1": {
+  "image": "world-district-mediterranean-entertainment_complex-1.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.6
+ },
+ "world-district-mediterranean-government-0": {
+  "image": "world-district-mediterranean-government-0.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 1.1
+ },
+ "world-district-mediterranean-holy_site-0": {
+  "image": "world-district-mediterranean-holy_site-0.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.0
+ },
+ "world-district-mediterranean-holy_site-1": {
+  "image": "world-district-mediterranean-holy_site-1.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.3
+ },
+ "world-district-mediterranean-holy_site-2": {
+  "image": "world-district-mediterranean-holy_site-2.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.9
+ },
+ "world-district-mediterranean-industrial_zone-0": {
+  "image": "world-district-mediterranean-industrial_zone-0.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.0
+ },
+ "world-district-mediterranean-industrial_zone-1": {
+  "image": "world-district-mediterranean-industrial_zone-1.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.2
+ },
+ "world-district-mediterranean-industrial_zone-2": {
+  "image": "world-district-mediterranean-industrial_zone-2.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.5
+ },
+ "world-district-mediterranean-theatre-0": {
+  "image": "world-district-mediterranean-theatre-0.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.2
+ },
+ "world-district-mediterranean-theatre-1": {
+  "image": "world-district-mediterranean-theatre-1.png",
+  "w": 190,
+  "h": 200,
+  "origin": {
+   "x": 95,
+   "y": 122
+  },
+  "paved": 0.8
  }
 }

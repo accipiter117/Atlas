@@ -1,0 +1,241 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode, in code from simple shapes; original designs, not copies of any game or artwork",
+ "id": "world-district-mediterranean-holy_site-0",
+ "name": "Holy Site (Mediterranean, stage 0)",
+ "text": "Mediterranean holy site, stage 0, in the strategic-map style: one chunky building per stage on its own spot.",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "parts": {},
+ "extra": [
+  {
+   "bone": "base",
+   "shapes": [
+    {
+     "c": "3",
+     "rbox": [
+      8.25,
+      -14.75,
+      0.0,
+      11.25,
+      -13.25,
+      1.75
+     ],
+     "r": 0
+    },
+    {
+     "c": "4",
+     "rbox": [
+      8.0,
+      -15.0,
+      1.75,
+      11.5,
+      -13.0,
+      2.0
+     ],
+     "r": 0
+    },
+    {
+     "ell": [
+      9.75,
+      -14.0,
+      2.4499999999999997,
+      0.7,
+      0.5599999999999999,
+      0.48999999999999994
+     ],
+     "c": "r"
+    },
+    {
+     "ell": [
+      9.75,
+      -14.0,
+      3.08,
+      0.42,
+      0.35,
+      0.5599999999999999
+     ],
+     "c": "t"
+    },
+    {
+     "ell": [
+      9.89,
+      -14.0,
+      3.6399999999999997,
+      0.16799999999999998,
+      0.16799999999999998,
+      0.35
+     ],
+     "c": "v"
+    },
+    {
+     "rod": [
+      6.95,
+      -11.76,
+      0.0,
+      6.95,
+      -11.76,
+      4.76
+     ],
+     "r": 0.42,
+     "c": "4"
+    },
+    {
+     "rod": [
+      12.55,
+      -11.76,
+      0.0,
+      12.55,
+      -11.76,
+      4.76
+     ],
+     "r": 0.42,
+     "c": "4"
+    },
+    {
+     "c": "4",
+     "rbox": [
+      6.5,
+      -12.25,
+      4.75,
+      13.0,
+      -11.25,
+      5.25
+     ],
+     "r": 0
+    },
+    {
+     "rod": [
+      4.99,
+      -13.44,
+      0.0,
+      4.99,
+      -13.44,
+      1.4
+     ],
+     "r": 0.48999999999999994,
+     "c": "b"
+    },
+    {
+     "ell": [
+      4.99,
+      -13.44,
+      6.3,
+      1.26,
+      1.26,
+      4.8999999999999995
+     ],
+     "c": "l"
+    },
+    {
+     "rod": [
+      14.51,
+      -13.16,
+      0.0,
+      14.51,
+      -13.16,
+      1.4
+     ],
+     "r": 0.48999999999999994,
+     "c": "b"
+    },
+    {
+     "ell": [
+      14.51,
+      -13.16,
+      6.3,
+      1.26,
+      1.26,
+      4.8999999999999995
+     ],
+     "c": "l"
+    },
+    {
+     "rod": [
+      9.75,
+      -9.24,
+      0.0,
+      9.75,
+      -9.24,
+      1.4
+     ],
+     "r": 0.48999999999999994,
+     "c": "b"
+    },
+    {
+     "ell": [
+      9.75,
+      -9.24,
+      7.0,
+      1.26,
+      1.26,
+      5.6
+     ],
+     "c": "l"
+    }
+   ]
+  }
+ ],
+ "colours": {
+  "skin": "#ece4d2",
+  "clothA": "#b0502e",
+  "clothB": "#a39b88",
+  "metal": "#d6a83e",
+  "leather": "#6a4a2c",
+  "accent": "#b03028",
+  "coat": "#4f7a34",
+  "trim": "#e8a040"
+ },
+ "style": {
+  "detail": 4,
+  "smooth": true,
+  "ao": true,
+  "edges": "ink",
+  "cast": true,
+  "exact": true
+ },
+ "yaw": 35,
+ "fit": [
+  36,
+  80
+ ],
+ "team": "accent",
+ "timelines": {
+  "walk": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  },
+  "idle": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ },
+ "scale": 4.0,
+ "frame": {
+  "w": 190,
+  "h": 200,
+  "ox": 95,
+  "oy": 122
+ }
+}

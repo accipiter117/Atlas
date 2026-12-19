@@ -1,0 +1,177 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode, in code from simple shapes; original designs, not copies of any game or artwork",
+ "id": "world-res-mussels",
+ "name": "Mussels (resource)",
+ "text": "The mussels resource as a small object standing on the tile, in the strategic-map style.",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "parts": {},
+ "extra": [
+  {
+   "bone": "base",
+   "shapes": [
+    {
+     "ell": [
+      0.0,
+      0.66,
+      1.32,
+      2.64,
+      2.244,
+      1.848
+     ],
+     "c": "%"
+    },
+    {
+     "ell": [
+      2.4200000000000004,
+      1.54,
+      0.924,
+      1.848,
+      1.5708,
+      1.2936
+     ],
+     "c": "%"
+    },
+    {
+     "ell": [
+      -1.9800000000000002,
+      1.7600000000000002,
+      0.792,
+      1.584,
+      1.3464,
+      1.1088
+     ],
+     "c": "%"
+    },
+    {
+     "ell": [
+      -1.7600000000000002,
+      -1.54,
+      0.44000000000000006,
+      0.48400000000000004,
+      0.264,
+      0.33
+     ],
+     "c": "~"
+    },
+    {
+     "ell": [
+      -0.8800000000000001,
+      -1.21,
+      0.44000000000000006,
+      0.48400000000000004,
+      0.264,
+      0.33
+     ],
+     "c": "~"
+    },
+    {
+     "ell": [
+      0.0,
+      -1.54,
+      0.44000000000000006,
+      0.48400000000000004,
+      0.264,
+      0.33
+     ],
+     "c": "~"
+    },
+    {
+     "ell": [
+      0.8800000000000003,
+      -1.21,
+      0.44000000000000006,
+      0.48400000000000004,
+      0.264,
+      0.33
+     ],
+     "c": "~"
+    },
+    {
+     "ell": [
+      1.7600000000000002,
+      -1.54,
+      0.44000000000000006,
+      0.48400000000000004,
+      0.264,
+      0.33
+     ],
+     "c": "~"
+    },
+    {
+     "ell": [
+      2.64,
+      -1.21,
+      0.44000000000000006,
+      0.48400000000000004,
+      0.264,
+      0.33
+     ],
+     "c": "~"
+    }
+   ]
+  }
+ ],
+ "colours": {
+  "skin": "#ece4d2",
+  "clothA": "#b0502e",
+  "clothB": "#a39b88",
+  "metal": "#d6a83e",
+  "leather": "#6a4a2c",
+  "accent": "#b03028",
+  "coat": "#4f7a34",
+  "trim": "#3f78a8"
+ },
+ "style": {
+  "detail": 4,
+  "smooth": true,
+  "ao": true,
+  "edges": "ink",
+  "cast": true,
+  "exact": true
+ },
+ "yaw": 35,
+ "fit": [
+  36,
+  80
+ ],
+ "timelines": {
+  "walk": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  },
+  "idle": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ },
+ "scale": 4.0,
+ "frame": {
+  "w": 110,
+  "h": 104,
+  "ox": 55,
+  "oy": 70
+ }
+}

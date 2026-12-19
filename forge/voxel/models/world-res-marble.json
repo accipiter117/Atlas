@@ -1,0 +1,126 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode, in code from simple shapes; original designs, not copies of any game or artwork",
+ "id": "world-res-marble",
+ "name": "Marble (resource)",
+ "text": "The marble resource as a small object standing on the tile, in the strategic-map style.",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "parts": {},
+ "extra": [
+  {
+   "bone": "base",
+   "shapes": [
+    {
+     "rbox": [
+      -3.08,
+      -1.32,
+      0.0,
+      3.08,
+      2.2,
+      4.4
+     ],
+     "r": 0.66,
+     "c": "4"
+    },
+    {
+     "rbox": [
+      2.2,
+      -0.44000000000000006,
+      0.0,
+      4.840000000000001,
+      1.9800000000000002,
+      2.64
+     ],
+     "r": 0.55,
+     "c": "4"
+    },
+    {
+     "rod": [
+      -2.64,
+      -1.364,
+      3.5200000000000005,
+      0.44000000000000006,
+      -1.364,
+      1.32
+     ],
+     "r": 0.11000000000000001,
+     "c": "$"
+    },
+    {
+     "rod": [
+      0.8800000000000001,
+      -1.364,
+      3.9600000000000004,
+      2.64,
+      -1.364,
+      1.9800000000000002
+     ],
+     "r": 0.11000000000000001,
+     "c": "$"
+    }
+   ]
+  }
+ ],
+ "colours": {
+  "skin": "#ece4d2",
+  "clothA": "#b0502e",
+  "clothB": "#a39b88",
+  "metal": "#d6a83e",
+  "leather": "#6a4a2c",
+  "accent": "#b03028",
+  "coat": "#4f7a34",
+  "trim": "#3f78a8"
+ },
+ "style": {
+  "detail": 4,
+  "smooth": true,
+  "ao": true,
+  "edges": "ink",
+  "cast": true,
+  "exact": true
+ },
+ "yaw": 35,
+ "fit": [
+  36,
+  80
+ ],
+ "timelines": {
+  "walk": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  },
+  "idle": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ },
+ "scale": 4.0,
+ "frame": {
+  "w": 110,
+  "h": 104,
+  "ox": 55,
+  "oy": 70
+ }
+}

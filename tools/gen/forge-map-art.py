@@ -1490,8 +1490,7 @@ def holy_site(stage):
 
 # Harbour (a water piece: no floor, the sea shows round it)
 def jetty():
-    out = water(5.4, 4.0, 0, -0.4)
-    out += [box(-4.2, 0.6, 0.5, 2.8, 1.8, 0.9, 'c')] + [rod((x, y, 0), (x, y, 0.9), 0.18, 'a') for x in (-3.8, -1.6, 0.6, 2.6) for y in (0.7, 1.7)]
+    out = [box(-4.2, 0.6, 0.5, 2.8, 1.8, 0.9, 'c')] + [rod((x, y, 0), (x, y, 0.9), 0.18, 'a') for x in (-3.8, -1.6, 0.6, 2.6) for y in (0.7, 1.7)]
     out += boat(0.6, -1.4) + [crate(-3.6, 0.9, 0.9, 0.7), jar(-1.8, 1.2, 1.2)][0] + jar(-1.8, 1.2, 1.2)
     out += [rod((2.6, 1.2, 0.9), (2.6, 1.2, 3.6), 0.1, 'b'), box(2.7, 1.15, 2.6, 3.7, 1.25, 3.5, 'g')]
     return out
@@ -1513,9 +1512,9 @@ def shipyard():
 
 
 def harbour(stage):
-    s = place(jetty(), 1.6, (0, -12))
-    if stage >= 1: s += place(lighthouse(), 1.35, (-7.4, 6))
-    if stage >= 2: s += place(shipyard(), 1.3, (6.4, 8))
+    s = place(jetty(), 2.0, (0, -13))
+    if stage >= 1: s += place(lighthouse(), 1.6, (-6.6, 5))
+    if stage >= 2: s += place(shipyard(), 1.5, (4.6, 9))
     return s
 
 
@@ -1531,9 +1530,9 @@ def stage_platform():
 
 def theatre():
     R, H = 6.0, 3.6
-    out = [{'frustum': [0, 0, 0, H, R, R, R, R], 'c': '3', 'clip': {'y': [-0.6, R]}}]
+    out = [{'frustum': [0, 0, 0, H, R, R, R, R], 'c': '$', 'clip': {'y': [-0.6, R]}}]
     for k, (r, z) in enumerate(((5.2, 3.0), (4.4, 2.4), (3.6, 1.8), (2.8, 1.2))):
-        out.append({'cut': {'frustum': [0, 0, z, H + 1, r, r, r, r], 'c': '3', 'clip': {'y': [-0.6, R]}}})
+        out.append({'cut': {'frustum': [0, 0, z, H + 1, r, r, r, r], 'c': '$', 'clip': {'y': [-0.6, R]}}})
     out += [{'cut': {'frustum': [0, 0, 0.3, H + 1, 2.2, 2.2, 2.2, 2.2], 'c': '3'}}, {'frustum': [0, 0, 0, 0.3, 2.2, 2.2, 2.2, 2.2], 'c': '%'}]
     for k, (r, z) in enumerate(((5.2, 3.0), (4.4, 2.4), (3.6, 1.8), (2.8, 1.2))):
         out.append({'frustum': [0, 0, z - 0.12, z, r + 0.02, r + 0.02, r + 0.02, r + 0.02], 'c': '4', 'clip': {'y': [-0.6, R]}})
@@ -1577,8 +1576,8 @@ def arena():
 
 
 def entertainment(stage):
-    s = place(games_field(), 1.55, (0, -14))
-    if stage >= 1: s += place(arena(), 1.2, (0, 10))
+    s = place(games_field(), 2.0, (0, -12))
+    if stage >= 1: s += place(arena(), 1.35, (0, 11))
     for at in ((-9.8, -10), (9.8, -9)): s += place(cypress(0, 0, 6), 1.1, at)
     return s
 
@@ -1644,7 +1643,7 @@ def preserve(stage):
     out = [rbx(-2.6, -0.5, 0, -1.6, 0.5, 4.2, '3', 0.1), rbx(1.6, -0.5, 0, 2.6, 0.5, 4.2, '3', 0.1), box(-3.0, -0.7, 4.2, 3.0, 0.7, 5.0, '4')]
     out += [box(-2.0, -0.75, 4.4, 2.0, -0.75, 4.8, '?')]
     s = place(out, 1.4, (0, -12))
-    for at, k, kind in (((-6, -6), 1.3, 'o'), ((6, -5), 1.3, 'o'), ((-8, 4), 1.1, 'c'), ((-3, 8), 1.3, 'o'), ((4, 6), 1.2, 'c'), ((8, 10), 1.3, 'o'), ((-7, 13), 1.2, 'o'), ((1, 15), 1.1, 'c'), ((-1, -1), 1.0, 'o')):
+    for at, k, kind in (((-7, -8), 1.3, 'o'), ((7, -7), 1.3, 'o'), ((-9, 3), 1.1, 'c'), ((-4, 10), 1.3, 'o'), ((5, 7), 1.2, 'c'), ((9, 1), 1.3, 'o'), ((0, 17), 1.2, 'o'), ((-2, 3), 1.0, 'c')):
         s += place(olive(0, 0, 1.3) if kind == 'o' else cypress(0, 0, 7), k, at)
     s += place([rbx(-0.5, -0.5, 0, 0.5, 0.5, 1.2, '3', 0.1), rod((0, 0, 1.2), (0, 0, 3.0), 0.35, '4'), ell(0, 0, 3.3, 0.35, 0.35, 0.4, '4')], 1.3, (2, -1))
     return s
@@ -1660,7 +1659,7 @@ def aqueduct(stage):
         x = -9 + i * 3.4 + 1.7
         out.append({'cut': {'rod': [x, -1, 2.4, x, 1, 2.4], 'r': 1.1, 'c': '$'}}); out.append({'cut': {'box': [x - 1.1, -1, 0, x + 1.1, 1, 2.4], 'c': '$'}})
     out += [{'frustum': [10.2, 0, 0, 4.6, 1.8, 1.8, 1.8, 1.8], 'c': '$'}, {'frustum': [10.2, 0, 4.6, 5.0, 2.0, 2.0, 2.0, 2.0], 'c': '4'}, {'frustum': [10.2, 0, 4.9, 5.05, 1.6, 1.6, 1.6, 1.6], 'c': 'r'}]
-    return place(out, 1.05, (-0.6, 2))
+    return place(out, 1.22, (0, -2))
 
 
 # Diplomatic Quarter
@@ -1758,7 +1757,7 @@ def hippodrome(stage):
                 out.append(box(-L, min(y0, y0 + side * 0.7), 0, L - 0.6, max(y0, y0 + side * 0.7), 0.8 + k * 0.8, '3'))
         out += [box(-L - 1.2, -W - 2.3, 0, -L, W + 2.3, 3.0, '2')] + [box(-L - 1.25, -W + 0.2 + i * 1.3, 0.3, -L - 1.25, -W + 1.0 + i * 1.3, 2.0, 'a') for i in range(5)]
         out += banner_pole(-L - 0.6, -W - 2.6, 5.6) + banner_pole(-L - 0.6, W + 2.6, 5.6)
-    return place(out, 1.05, (0, 0))
+    return place(out, 1.3, (0, -1))
 
 
 DISTRICTS_MED = {
@@ -1783,6 +1782,123 @@ UNIQUE_IDS = {'bath', 'cothon', 'acropolis', 'hippodrome'}
 
 def district_id(name, st):
     return f'world-district-{name}-{st}' if name in UNIQUE_IDS else f'world-district-mediterranean-{name}-{st}'
+
+
+# ---------------- Resources on the tile (strategic-map style) ----------------
+# One small object per resource, standing in the middle of the hex (the map places it beside units and districts).
+# Drawn at the districts' detail (4 pixels per unit), so the map draws them at the same 1.241 / 4.
+RES_K = 2.2   # resource objects are drawn small in their own frame, then grown to about 10 units across (fit 10 to 14 at map size)
+RES_FRAME = {'scale': 4.0, 'frame': {'w': 110, 'h': 104, 'ox': 55, 'oy': 70}}
+RES_BASE = {'skin': '#ece4d2', 'clothA': '#b0502e', 'clothB': '#a39b88', 'metal': '#d6a83e', 'leather': '#6a4a2c', 'accent': '#b03028', 'coat': '#4f7a34', 'trim': '#3f78a8'}
+
+
+def quad(x, y, L=2.4, H=1.6, c='b', head=None, f=1, neck=0.6, leg=0.18):
+    # A four-legged animal side on, facing east (f 1) or west (-1): body, legs, neck, head, tail.
+    head = head or c
+    out = [ell(x, y, H + 0.45, L / 2, 0.55, 0.55, c)] + [rod((x + dx, y + dy, 0), (x + dx, y + dy, H + 0.2), leg, c) for dx in (-L * 0.32, L * 0.32) for dy in (-0.25, 0.25)]
+    hx = x + f * (L / 2 + 0.25)
+    out += [rod((x + f * L * 0.38, y, H + 0.6), (hx, y, H + 0.6 + neck), 0.28, c), ell(hx + f * 0.35, y, H + 0.55 + neck, 0.45, 0.28, 0.3, head)]
+    out += [rod((x - f * L / 2, y, H + 0.6), (x - f * (L / 2 + 0.35), y, H - 0.1), 0.08, c)]
+    return out
+
+
+def tuft(x, y, h, c, head=None, n=5, spread=0.5):
+    out = []
+    for i in range(n):
+        a = i / n * 6.28; dx, dy = spread * math.cos(a), spread * math.sin(a) * 0.6
+        out.append(rod((x, y, 0), (x + dx, y + dy, h), 0.07, c))
+        if head: out.append(ell(x + dx, y + dy, h + 0.15, 0.12, 0.12, 0.28, head))
+    return out
+
+
+def bush(x, y, r, c, dots=None, dc=None):
+    out = [ell(x, y, r * 0.8, r, r * 0.9, r * 0.8, c)]
+    if dots:
+        for i in range(dots):
+            a = i * 2.4; out.append(ell(x + r * 0.75 * math.cos(a), y - r * 0.5 + 0.2 * math.sin(a), r * 0.8 + r * 0.45 * math.sin(a * 1.3), 0.16, 0.16, 0.16, dc))
+    return out
+
+
+def tree(x, y, h, crown, c='k', trunk='b', dots=None, dc=None):
+    out = [rod((x, y, 0), (x, y, h), 0.22, trunk), ell(x, y, h + crown * 0.4, crown, crown * 0.9, crown * 0.75, c)]
+    if dots:
+        for i in range(dots):
+            a = i * 2.39; out.append(ell(x + crown * 0.85 * math.cos(a), y - crown * 0.6, h + crown * (0.4 + 0.55 * math.sin(a * 1.7)), 0.2, 0.2, 0.2, dc))
+    return out
+
+
+def rocks(x, y, c, n=3, r=1.0):
+    return [ell(x + dx, y + dy, r * k * 0.5, r * k, r * k * 0.85, r * k * 0.7, c) for (dx, dy, k) in ((0, 0, 1.0), (1.1, 0.4, 0.7), (-0.9, 0.5, 0.6))[:n]]
+
+
+def fishes(x, y, n, c, L=1.0, z=0.15):
+    out = []
+    for i in range(n):
+        fx, fy = x + 1.3 * math.cos(i * 2.1), y + 0.9 * math.sin(i * 2.1)
+        out += [ell(fx, fy, z, L * 0.5, 0.2, 0.08, c), half({'box': [fx - L * 0.75, fy - 0.25, z - 0.05, fx - L * 0.45, fy + 0.25, z + 0.05], 'c': c}, (fx - L * 0.45, fy, 0, 0.3, -1, 0), (fx - L * 0.45, fy, 0, 0.3, 1, 0))]
+    return out
+
+
+def ripple(x, y, r): return [{'frustum': [x, y, 0, 0.08, r, r * 0.6, r, r * 0.6], 'c': 'v'}, {'cut': {'frustum': [x, y, 0, 0.1, r - 0.25, r * 0.6 - 0.2, r - 0.25, r * 0.6 - 0.2], 'c': 'v'}}]
+
+
+def shell(x, y, c, r=0.45): return [{'ell': [x, y, 0.1, r, r * 0.8, r * 0.6], 'c': c, 'clip': {'z': [0, r]}}]
+
+
+RES = {
+    # id: (builder, colour overrides)
+    'wheat': (lambda: sum([tuft(x, y, 1.9, '?', '@', 6, 0.35) for x, y in ((-1.4, 0), (0, 0.4), (1.4, -0.1), (-0.7, -0.8), (0.8, -0.9))], []), {}),
+    'rice': (lambda: [{'frustum': [0, 0, 0, 0.1, 2.6, 1.8, 2.6, 1.8], 'c': 'r'}] + sum([tuft(x, y, 1.4, 'l', 'm', 6, 0.3) for x, y in ((-1.2, 0), (0, 0.5), (1.2, 0), (-0.5, -0.8), (0.7, -0.8))], []), {}),
+    'cattle': (lambda: quad(-1.0, 0, c='b', head='~') + [rod((-2.2, 0, 2.7), (-2.6, 0.3, 3.0), 0.06, '4')] + quad(1.6, 1.0, 2.2, 1.5, c='1', head='~', f=-1), {}),
+    'sheep': (lambda: sum([[ell(x, y, 0.95, 0.9, 0.6, 0.6, '3')] + [rod((x + dx, y, 0), (x + dx, y, 0.5), 0.1, '~') for dx in (-0.45, 0.45)] + [ell(x + 0.95 * f, y, 1.15, 0.3, 0.22, 0.25, '~')] for x, y, f in ((-1.4, 0, 1), (0.6, 0.6, -1), (1.4, -0.7, 1))], []) + rocks(-0.2, 1.6, '$', 1, 0.6), {}),
+    'horses': (lambda: quad(-0.9, 0, 2.6, 1.9, '7', '7', neck=0.9) + [rod((-0.6 + 1.3, 0, 2.9), (-0.6 + 1.6, 0, 3.4), 0.12, '~')] + quad(1.6, 1.2, 2.4, 1.8, '~', '~', -1, 0.9), {'clothA': '#8a4a26'}),
+    'camels': (lambda: quad(-0.6, 0, 2.6, 2.0, 'd', neck=1.1) + [ell(-0.6, 0, 3.0, 0.6, 0.45, 0.55, 'd')] + [ell(1.6, 1.2, 0.5, 1.2, 0.5, 0.5, 'd'), ell(1.0, 1.2, 1.1, 0.45, 0.35, 0.45, 'd'), rod((2.6, 1.2, 0.6), (3.0, 1.2, 1.3), 0.22, 'd'), ell(3.2, 1.2, 1.35, 0.35, 0.22, 0.22, 'd')], {'leather': '#a07a44'}),
+    'deer': (lambda: quad(-0.8, 0, 2.0, 1.5, 'c', neck=0.8) + [rod((0.5, 0, 3.0), (0.4 + dx, 0, 3.9), 0.06, 'b') for dx in (-0.4, 0.3)] + quad(1.4, 1.0, 1.8, 1.4, 'c', f=-1, neck=0.5) + tree(-2.6, 1.2, 2.4, 1.2), {'leather': '#8a5a34'}),
+    'stone': (lambda: rocks(0, 0, '3', 3, 1.3) + rocks(-1.6, -0.6, '$', 1, 0.7), {}),
+    'copper': (lambda: rocks(0, 0, '%', 3, 1.4) + [ell(-0.4, -0.9, 0.8, 0.5, 0.15, 0.35, 'l'), ell(0.5, -0.95, 1.0, 0.35, 0.12, 0.3, '7'), ell(1.2, -0.3, 0.6, 0.3, 0.12, 0.2, 'l')], {'coat': '#3f9a7a'}),
+    'bananas': (lambda: [rod((0, 0, 0), (0, 0, 2.4), 0.3, 'k')] + [rod((0, 0, 2.3), (1.6 * math.cos(a), 1.0 * math.sin(a), 2.2 + 0.6 * math.sin(a * 2)), 0.35, 'l') for a in (0, 1.3, 2.6, 3.9, 5.2)] + [ell(0.45, -0.3, 1.7, 0.35, 0.3, 0.55, '?')] + [rod((-1.6, 0.8, 0), (-1.6, 0.8, 1.4), 0.2, 'k'), ell(-1.6, 0.8, 1.6, 0.8, 0.5, 0.25, 'l')], {}),
+    'dates': (lambda: sum([[rod((x, y, 0), (x + 0.2, y, h), 0.2, 'b')] + [rod((x + 0.2, y, h), (x + 0.2 + 1.3 * math.cos(a), y + 0.8 * math.sin(a), h - 0.6), 0.16, 'l') for a in (0, 1.05, 2.1, 3.15, 4.2, 5.25)] + [ell(x + 0.3, y - 0.2, h - 0.4, 0.3, 0.25, 0.4, '7')] for x, y, h in ((-0.9, 0, 3.6), (1.0, 0.6, 3.0))], []), {}),
+    'bamboo': (lambda: sum([[rod((x, y, 0), (x + 0.15, y, h), 0.14, 'l')] + [ell(x + 0.1, y, z, 0.17, 0.17, 0.06, 'k') for z in (1.0, 2.0, 3.0) if z < h] + [ell(x + 0.35, y, h - 0.2, 0.4, 0.15, 0.12, 'm')] for x, y, h in ((-1.0, 0, 3.6), (-0.4, 0.5, 4.0), (0.2, -0.2, 3.4), (0.8, 0.4, 3.9), (1.3, -0.3, 3.0))], []), {}),
+    'wine': (lambda: [rod((x, 0, 0), (x, 0, 1.8), 0.1, 'b') for x in (-1.8, 0, 1.8)] + [rod((-1.8, 0, 1.6), (1.8, 0, 1.6), 0.06, 'b')] + sum([[ell(x, 0, 1.6, 0.55, 0.45, 0.4, 'l'), ell(x + 0.2, -0.3, 1.1, 0.25, 0.2, 0.35, '6')] for x in (-1.3, -0.4, 0.5, 1.4)], []), {'clothA': '#5a2a6a'}),
+    'silk': (lambda: tree(-0.6, 0, 1.8, 1.3, 'k') + [ell(-0.6 + 1.0 * math.cos(a), -0.9, 2.2 + 0.6 * math.sin(a), 0.2, 0.15, 0.3, '4') for a in (0.3, 1.4, 2.5, 4.0)] + tree(1.5, 0.8, 1.5, 1.0, 'k'), {}),
+    'incense': (lambda: [rod((0, 0, 0), (0.3, 0, 1.2), 0.28, 'b'), rod((0.3, 0, 1.2), (-0.6, 0, 2.2), 0.18, 'b'), rod((0.3, 0, 1.2), (1.1, 0, 2.0), 0.18, 'b'), ell(-0.7, 0, 2.4, 0.8, 0.6, 0.4, 'k'), ell(1.2, 0, 2.2, 0.7, 0.5, 0.35, 'k')] + [rod((-1.8, 0.6, 0), (-1.6, 0.6, 1.0), 0.2, 'b'), ell(-1.6, 0.6, 1.2, 0.6, 0.45, 0.3, 'k')], {'coat': '#7a8a52'}),
+    'olives': (lambda: tree(-0.8, 0, 1.4, 1.2, 'l', 'b', 6, '~') + tree(1.2, 0.8, 1.2, 1.0, 'l', 'b', 4, '~'), {'coat': '#8a9a72'}),
+    'citrus': (lambda: tree(-0.8, 0, 1.3, 1.2, 'k', 'b', 7, '7') + tree(1.2, 0.8, 1.2, 1.0, 'k', 'b', 5, '?'), {'clothA': '#e07a20'}),
+    'saffron': (lambda: sum([[rod((x, y, 0), (x, y, 0.6), 0.05, 'l'), ell(x, y, 0.75, 0.22, 0.22, 0.25, '7'), ell(x, y - 0.1, 0.9, 0.06, 0.06, 0.12, '?')] for x, y in [(-1.6 + i * 0.55, (i % 3) * 0.4 - 0.4) for i in range(7)]], []), {'clothA': '#8a5ac0', 'metal': '#d03020'}),
+    'cherry': (lambda: tree(-0.8, 0, 1.5, 1.3, '7', 'b', 6, '9') + tree(1.3, 0.8, 1.3, 1.1, '8', 'b', 4, '9'), {'clothA': '#e89ab4'}),
+    'honey': (lambda: [{'frustum': [0, 0, 0, 2.2, 0.9, 0.9, 0.75, 0.75], 'c': 'b'}, box(-0.25, -0.9, 0.7, 0.25, -0.9, 1.3, '~')] + [ell(0.6 * math.cos(a), -1.1 + 0.3 * math.sin(a), 1.4 + 0.5 * math.sin(a * 2), 0.1, 0.1, 0.1, '?') for a in range(6)] + [{'frustum': [1.8, 0.4, 0, 1.2, 0.7, 0.7, 0.3, 0.3], 'c': 'd'}], {}),
+    'cheese': (lambda: quad(-1.3, 0.2, 2.0, 1.4, '1', '~') + [rbx(0.8, 0.0, 0, 2.6, 1.6, 1.4, '3', 0.15)] + roof_x(0.8, 2.6, 0.0, 1.6, 1.4, 0.7) + [{'frustum': [x, -0.8, 0, 0.45, 0.45, 0.45, 0.45, 0.45], 'c': '?'} for x in (1.0, 1.9)], {}),
+    'marble': (lambda: [rbx(-1.4, -0.6, 0, 1.4, 1.0, 2.0, '4', 0.3), rbx(1.0, -0.2, 0, 2.2, 0.9, 1.2, '4', 0.25)] + [rod((-1.2, -0.62, 1.6), (0.2, -0.62, 0.6), 0.05, '$'), rod((0.4, -0.62, 1.8), (1.2, -0.62, 0.9), 0.05, '$')], {}),
+    'salt': (lambda: [{'frustum': [0, 0, 0, 0.1, 2.4, 1.6, 2.4, 1.6], 'c': '4'}, {'frustum': [0.5, 0.3, 0.1, 1.4, 0.9, 0.7, 0.1, 0.1], 'c': '4'}, {'frustum': [-1.0, -0.4, 0.1, 0.8, 0.6, 0.5, 0.1, 0.1], 'c': '4'}], {}),
+    'silver': (lambda: rocks(0, 0, '#', 3, 1.4) + [rod((-0.6, -0.95, 0.4), (0.3, -0.95, 1.3), 0.07, '^'), rod((0.6, -0.8, 0.5), (1.3, -0.6, 1.0), 0.07, '^')], {'metal': '#b8c0c8', 'clothB': '#5a5650'}),
+    'gold_ore': (lambda: [{'frustum': [0, 0, 0, 0.1, 2.6, 1.0, 2.6, 1.0], 'c': 'r'}] + rocks(-1.6, 0.8, '%', 2, 0.6) + rocks(1.5, -0.6, '%', 2, 0.5) + [ell(x, y, 0.15, 0.15, 0.12, 0.1, '^') for x, y in ((-0.6, 0.1), (0.4, -0.2), (0.9, 0.3), (-0.1, -0.4))], {}),
+    'jade': (lambda: rocks(0, 0, 'l', 3, 1.3) + [ell(0.3, -0.9, 0.9, 0.3, 0.1, 0.3, 'm')], {'coat': '#3f9a6a'}),
+    'iron': (lambda: rocks(0, 0, '6', 3, 1.5) + [ell(-0.4, -1.0, 0.6, 0.6, 0.15, 0.3, '5')], {'clothA': '#8a3e22'}),
+    'nitre': (lambda: [{'frustum': [0, 0, 0, 0.1, 2.4, 1.6, 2.4, 1.6], 'c': '3'}] + rocks(0.3, 0.3, '$', 2, 1.0) + [ell(-1.2, -0.4, 0.15, 0.5, 0.3, 0.12, '4')], {}),
+    'dyes': (lambda: bush(-1.1, 0, 0.9, 'k', 6, 'r') + bush(0.6, 0.6, 0.9, 'k', 6, '7') + bush(0.8, -0.8, 0.7, 'k', 5, '?'), {'trim': '#3a62c8'}),
+    'spices': (lambda: bush(-1.0, 0, 1.0, 'k', 8, '7') + [rod((1.2, 0.4, 0), (1.2, 0.4, 2.4), 0.1, 'b')] + [ell(1.2 + 0.3 * math.cos(z), 0.4, z * 0.8 + 0.4, 0.3, 0.3, 0.25, 'l') for z in (0.5, 1.3, 2.1, 2.7)], {'clothA': '#c02818'}),
+    'tea': (lambda: bush(-1.1, 0, 0.9, 'j') + bush(0.6, 0.5, 0.9, 'j') + bush(0.4, -0.7, 0.75, 'j') + bush(1.8, -0.2, 0.6, 'j'), {}),
+    'cotton': (lambda: sum([bush(x, y, 0.7, 'k', 5, '4') for x, y in ((-1.2, 0), (0.3, 0.5), (0.5, -0.8), (1.6, 0.1))], []), {}),
+    'sugar': (lambda: sum([[rod((x, y, 0), (x + 0.2, y, h), 0.1, 'l'), ell(x + 0.4, y, h - 0.3, 0.45, 0.12, 0.1, 'm')] for x, y, h in [(-1.6 + i * 0.45, (i % 3) * 0.35 - 0.3, 2.8 + (i % 2) * 0.6) for i in range(8)]], []), {}),
+    'truffles': (lambda: [rod((-1.0, 0.6, 0), (-1.0, 0.6, 2.2), 0.4, 'b'), ell(-1.0, 0.6, 3.0, 1.4, 1.2, 1.0, 'k')] + [rod((-1.0, 0.6, 0.2), (-1.0 + dx, 0.6 + dy, 0), 0.15, 'b') for dx, dy in ((0.9, -0.3), (-0.8, -0.4))] + quad(1.0, -0.2, 1.6, 0.8, '~', '~', -1, 0.1, 0.16) + [ell(0.0, -0.2, 0.2, 0.15, 0.15, 0.12, 'b')], {}),
+    'papyrus': (lambda: [{'frustum': [0, 0, 0, 0.1, 2.2, 1.4, 2.2, 1.4], 'c': 'r'}] + sum([[rod((x, y, 0), (x, y, h), 0.06, 'l'), ell(x, y, h + 0.2, 0.35, 0.35, 0.2, 'm')] for x, y, h in [(-1.3 + i * 0.45, (i % 3) * 0.3 - 0.3, 2.4 + (i % 2) * 0.5) for i in range(7)]], []), {}),
+    'furs': (lambda: [box(-1.8, 0.2, 0, -0.2, 0.4, 2.0, 'b'), box(-1.7, 0.15, 0.6, -0.3, 0.15, 1.7, 'c')] + quad(1.0, -0.3, 1.4, 0.7, 'r', 'r', -1, 0.3, 0.12) + [ell(2.0, -0.3, 1.0, 0.6, 0.25, 0.25, 'r')], {'trim': '#c8642a'}),
+    'ivory': (lambda: quad(0, 0, 3.2, 2.0, '%', '%', 1, 0.2, 0.45) + [ell(1.9, 0, 3.0, 0.8, 0.7, 0.8, '%'), rod((2.5, 0, 2.6), (2.9, 0, 0.6), 0.22, '%'), rod((2.3, -0.3, 2.3), (2.9, -0.3, 1.6), 0.1, '4'), ell(1.5, -0.6, 3.0, 0.5, 0.1, 0.6, '%')], {'clothB': '#8a8a88'}),
+    'fish': (lambda: fishes(0, 0, 5, '$') + ripple(0.4, 0.3, 1.4), {'clothB': '#2a4a5a'}),
+    'crabs': (lambda: rocks(0, 0.4, '%', 2, 1.0) + sum([[ell(x, y, 0.3, 0.35, 0.25, 0.15, '7')] + [rod((x + dx, y, 0.3), (x + dx * 1.6, y - 0.3, 0.1), 0.05, '7') for dx in (-0.3, 0.3)] for x, y in ((-0.6, -0.8), (0.9, -0.6))], []), {}),
+    'whales': (lambda: [{'ell': [0, 0, 0, 2.8, 1.0, 0.9], 'c': '#', 'clip': {'z': [0, 0.9]}}, {'ell': [2.9, 0, 0.3, 0.6, 0.5, 0.4], 'c': '#', 'clip': {'z': [0, 0.8]}}] + [rod((-0.8, 0, 0.8), (-0.9, 0, 1.6 + i * 0.3), 0.15 + i * 0.05, '4') for i in range(3)] + ripple(0, 0, 3.2), {'clothB': '#3a4a5a'}),
+    'turtles': (lambda: sum([[{'ell': [x, y, 0.15, 0.75, 0.6, 0.4], 'c': 'l', 'clip': {'z': [0, 0.6]}}, ell(x + 0.85, y, 0.2, 0.25, 0.2, 0.15, 'k')] + [ell(x + dx, y + dy, 0.12, 0.3, 0.12, 0.05, 'k') for dx, dy in ((0.4, 0.6), (0.4, -0.6), (-0.5, 0.5), (-0.5, -0.5))] for x, y in ((-1.0, 0), (1.0, 0.8))], []), {'coat': '#5a8a4a'}),
+    'seals': (lambda: rocks(0, 0.3, '%', 2, 1.3) + [ell(-0.6, -0.4, 1.0, 0.8, 0.35, 0.35, '$'), ell(-1.3, -0.4, 1.3, 0.3, 0.25, 0.25, '$'), ell(0.9, -0.6, 0.4, 0.7, 0.3, 0.3, '$'), ell(1.5, -0.6, 0.7, 0.28, 0.24, 0.24, '$')], {'clothB': '#7a7e80'}),
+    'squid': (lambda: sum([[ell(x, y, 0.2, 0.6, 0.3, 0.1, '8')] + [rod((x - 0.5, y + dy, 0.15), (x - 1.4, y + dy * 2, 0.1), 0.05, '8') for dy in (-0.15, 0, 0.15)] for x, y in ((0.2, 0), (1.4, 0.9))], []) + ripple(0.6, 0.4, 2.0), {'clothA': '#d8a0a8'}),
+    'salmon': (lambda: rocks(0, 0.8, '%', 2, 0.8) + [{'ell': [0.4, -0.4, 1.5, 0.7, 0.2, 0.28], 'c': '7'}, half({'box': [-0.6, -0.5, 1.2, -0.3, -0.3, 1.9], 'c': '7'}, (-0.3, 0, 1.55, 0.3, 0, -1), (-0.3, 0, 1.55, 0.3, 0, 1))] + fishes(-0.6, 0.2, 2, '7', 0.9) + ripple(0.3, -0.4, 1.2), {'clothA': '#d87a68'}),
+    'mussels': (lambda: rocks(0, 0.3, '%', 3, 1.2) + [ell(-0.8 + i * 0.4, -0.7 + (i % 2) * 0.15, 0.2, 0.22, 0.12, 0.15, '~') for i in range(6)], {}),
+    'pearls': (lambda: sum([[{'ell': [x, y, 0.1, 0.6, 0.5, 0.3], 'c': '$', 'clip': {'z': [0, 0.3]}}, {'ell': [x, y + 0.25, 0.35, 0.6, 0.15, 0.35], 'c': '$'}, ell(x, y - 0.05, 0.35, 0.2, 0.2, 0.2, '4')] for x, y in ((-0.8, 0), (0.9, 0.5))], []) + ripple(0, 0, 2.0), {}),
+    'amber': (lambda: [ell(x, y, 0.1, 0.3, 0.25, 0.15, '%') for x, y in ((-1.5, 0.3), (-0.6, 0.7), (0.4, 0.8), (1.3, 0.4), (0.1, -0.6), (-1.0, -0.6))] + [ell(x, y, 0.25, 0.32, 0.28, 0.25, '?') for x, y in ((-0.4, -0.1), (0.8, -0.2), (-1.2, 0.0), (0.3, 0.3))], {'metal': '#d88a20'}),
+    'murex': (lambda: rocks(0, 0.6, '%', 2, 0.8) + sum([[{'frustum': [x, y, 0, 0.6, 0.35, 0.35, 0.05, 0.05], 'c': '7'}] + [rod((x, y, 0.25), (x + 0.4 * math.cos(a), y + 0.3 * math.sin(a), 0.3), 0.05, '7') for a in (0, 2.1, 4.2)] for x, y in ((-0.7, -0.6), (0.5, -0.4), (1.3, -0.8))], []), {'clothA': '#8a3a8a'}),
+    'coral': (lambda: sum([[rod((x, y, 0), (x + 0.4 * math.cos(a), y + 0.3 * math.sin(a), 1.4 + 0.3 * k), 0.12, c) for k, a in enumerate((0.3, 1.8, 3.4, 5.0))] for x, y, c in ((-0.9, 0, '7'), (0.6, 0.4, '9'), (1.2, -0.5, '7'))], []) + rocks(0, 0.2, '%', 1, 0.6), {'clothA': '#d84a5a'}),
+    'sponges': (lambda: [ell(x, y, r * 0.6, r, r, r * 0.7, '?') for x, y, r in ((-0.8, 0, 0.6), (0.4, 0.4, 0.7), (1.2, -0.4, 0.45))] + [ell(x, y - r * 0.9, r * 0.6, r * 0.3, 0.05, r * 0.3, '+') for x, y, r in ((-0.8, 0, 0.6), (0.4, 0.4, 0.7))], {'metal': '#c8a040'}),
+    'caviar': (lambda: [ell(0, 0, 0.2, 2.2, 0.35, 0.2, '$'), half({'box': [-2.9, -0.5, 0.1, -2.1, 0.5, 0.3], 'c': '$'}, (-2.1, 0, 0, 0.8, -1, 0), (-2.1, 0, 0, 0.8, 1, 0)), rod((2.2, 0, 0.2), (2.7, 0, 0.2), 0.12, '$')] + ripple(0, 0, 2.6), {'clothB': '#3a4a52'}),
+}
 
 
 # ---------------- Farms ----------------
@@ -1903,6 +2019,12 @@ def build(ids):
                 OUT[did].update(json.loads(json.dumps(FIXED)))
                 OUT[did]['style'].update({'detail': HI, 'smooth': True, 'edges': 'ink', 'exact': True})
                 FLOOR_OUT[did] = floors[st]
+    for rid, (fn, cols) in RES.items():
+        if 'all-res' in ids or f'world-res-{rid}' in ids:
+            model(f'world-res-{rid}', f'{rid.replace("_", " ").title()} (resource)', f'The {rid.replace("_", " ")} resource as a small object standing on the tile, in the strategic-map style.',
+                  'scenery', [exact_box(scl(x, RES_K)) for x in fn()], {**RES_BASE, **cols}, [36, 80], yaw=35, idle=STILL)
+            OUT[f'world-res-{rid}'].update(json.loads(json.dumps(RES_FRAME)))
+            OUT[f'world-res-{rid}']['style'].update({'detail': HI, 'smooth': True, 'edges': 'ink', 'exact': True})
     if 'world-imp-farm-grassland' in ids:
         model('world-imp-farm-grassland', 'Farm (grassland)', 'Small fields of ripe wheat, young green crop and ploughed furrows, divided by hedges, with a haystack and a field tree.',
               'scenery', farm_fields_grassland(), FARM, [34, 26], yaw=15)

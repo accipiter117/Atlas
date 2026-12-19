@@ -1,0 +1,45 @@
+{
+  "format": "sprite-forge-voxel-sheet/2",
+  "unit": "world-res-horses",
+  "name": "Horses (resource)",
+  "directions": [
+    "E"
+  ],
+  "anims": {
+    "walk": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 110,
+        "h": 104
+      },
+      "origin": {
+        "x": 55,
+        "y": 70
+      }
+    },
+    "idle": {
+      "ms": 200,
+      "length": 1,
+      "loop": true,
+      "y": 104,
+      "frame": {
+        "w": 110,
+        "h": 104
+      },
+      "origin": {
+        "x": 55,
+        "y": 70
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode, in code from simple shapes; original designs, not copies of any game or artwork",
+  "size": {
+    "w": 110,
+    "h": 208
+  },
+  "image": "world-res-horses.png"
+}

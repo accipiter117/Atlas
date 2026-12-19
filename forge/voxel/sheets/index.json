@@ -7262,6 +7262,149 @@
       "directions": 1
     },
     {
+      "id": "world-district-acropolis-0",
+      "name": "Acropolis (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-acropolis-1",
+      "name": "Acropolis (Mediterranean, stage 1)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-bath-0",
+      "name": "Bath (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-cothon-0",
+      "name": "Cothon (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-cothon-1",
+      "name": "Cothon (Mediterranean, stage 1)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-cothon-2",
+      "name": "Cothon (Mediterranean, stage 2)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-hippodrome-0",
+      "name": "Hippodrome (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-hippodrome-1",
+      "name": "Hippodrome (Mediterranean, stage 1)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-aqueduct-0",
+      "name": "Aqueduct (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-campus-0",
+      "name": "Campus (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-campus-1",
+      "name": "Campus (Mediterranean, stage 1)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-campus-2",
+      "name": "Campus (Mediterranean, stage 2)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-campus-3",
+      "name": "Campus (Mediterranean, stage 3)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-district-mediterranean-commercial_hub-0",
       "name": "Commercial Hub (Mediterranean, stage 0)",
       "template": "scenery",
@@ -7306,6 +7449,39 @@
       "directions": 1
     },
     {
+      "id": "world-district-mediterranean-diplomatic_quarter-0",
+      "name": "Diplomatic Quarter (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-diplomatic_quarter-1",
+      "name": "Diplomatic Quarter (Mediterranean, stage 1)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-diplomatic_quarter-2",
+      "name": "Diplomatic Quarter (Mediterranean, stage 2)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
       "id": "world-district-mediterranean-encampment-0",
       "name": "Encampment (Mediterranean, stage 0)",
       "template": "scenery",
@@ -7341,6 +7517,171 @@
     {
       "id": "world-district-mediterranean-encampment-3",
       "name": "Encampment (Mediterranean, stage 3)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-entertainment_complex-0",
+      "name": "Entertainment Complex (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-entertainment_complex-1",
+      "name": "Entertainment Complex (Mediterranean, stage 1)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-government-0",
+      "name": "Government (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-harbour-0",
+      "name": "Harbour (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-harbour-1",
+      "name": "Harbour (Mediterranean, stage 1)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-harbour-2",
+      "name": "Harbour (Mediterranean, stage 2)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-holy_site-0",
+      "name": "Holy Site (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-holy_site-1",
+      "name": "Holy Site (Mediterranean, stage 1)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-holy_site-2",
+      "name": "Holy Site (Mediterranean, stage 2)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-industrial_zone-0",
+      "name": "Industrial Zone (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-industrial_zone-1",
+      "name": "Industrial Zone (Mediterranean, stage 1)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-industrial_zone-2",
+      "name": "Industrial Zone (Mediterranean, stage 2)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-preserve-0",
+      "name": "Preserve (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-theatre-0",
+      "name": "Theatre (Mediterranean, stage 0)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-district-mediterranean-theatre-1",
+      "name": "Theatre (Mediterranean, stage 1)",
       "template": "scenery",
       "pack": "ww1-france",
       "anims": [
@@ -9168,6 +9509,567 @@
     {
       "id": "world-reeds-snow",
       "name": "Reeds (snow)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-amber",
+      "name": "Amber (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-bamboo",
+      "name": "Bamboo (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-bananas",
+      "name": "Bananas (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-camels",
+      "name": "Camels (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-cattle",
+      "name": "Cattle (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-caviar",
+      "name": "Caviar (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-cheese",
+      "name": "Cheese (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-cherry",
+      "name": "Cherry (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-citrus",
+      "name": "Citrus (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-copper",
+      "name": "Copper (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-coral",
+      "name": "Coral (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-cotton",
+      "name": "Cotton (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-crabs",
+      "name": "Crabs (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-dates",
+      "name": "Dates (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-deer",
+      "name": "Deer (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-dyes",
+      "name": "Dyes (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-fish",
+      "name": "Fish (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-furs",
+      "name": "Furs (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-gold_ore",
+      "name": "Gold Ore (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-honey",
+      "name": "Honey (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-horses",
+      "name": "Horses (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-incense",
+      "name": "Incense (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-iron",
+      "name": "Iron (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-ivory",
+      "name": "Ivory (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-jade",
+      "name": "Jade (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-marble",
+      "name": "Marble (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-murex",
+      "name": "Murex (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-mussels",
+      "name": "Mussels (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-nitre",
+      "name": "Nitre (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-olives",
+      "name": "Olives (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-papyrus",
+      "name": "Papyrus (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-pearls",
+      "name": "Pearls (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-rice",
+      "name": "Rice (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-saffron",
+      "name": "Saffron (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-salmon",
+      "name": "Salmon (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-salt",
+      "name": "Salt (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-seals",
+      "name": "Seals (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-sheep",
+      "name": "Sheep (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-silk",
+      "name": "Silk (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-silver",
+      "name": "Silver (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-spices",
+      "name": "Spices (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-sponges",
+      "name": "Sponges (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-squid",
+      "name": "Squid (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-stone",
+      "name": "Stone (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-sugar",
+      "name": "Sugar (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-tea",
+      "name": "Tea (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-truffles",
+      "name": "Truffles (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-turtles",
+      "name": "Turtles (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-whales",
+      "name": "Whales (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-wheat",
+      "name": "Wheat (resource)",
+      "template": "scenery",
+      "pack": "ww1-france",
+      "anims": [
+        "walk",
+        "idle"
+      ],
+      "directions": 1
+    },
+    {
+      "id": "world-res-wine",
+      "name": "Wine (resource)",
       "template": "scenery",
       "pack": "ww1-france",
       "anims": [

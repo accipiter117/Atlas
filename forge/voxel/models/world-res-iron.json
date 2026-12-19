@@ -1,0 +1,122 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode, in code from simple shapes; original designs, not copies of any game or artwork",
+ "id": "world-res-iron",
+ "name": "Iron (resource)",
+ "text": "The iron resource as a small object standing on the tile, in the strategic-map style.",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "parts": {},
+ "extra": [
+  {
+   "bone": "base",
+   "shapes": [
+    {
+     "ell": [
+      0.0,
+      0.0,
+      1.6500000000000001,
+      3.3000000000000003,
+      2.805,
+      2.3099999999999996
+     ],
+     "c": "6"
+    },
+    {
+     "ell": [
+      2.4200000000000004,
+      0.8800000000000001,
+      1.1549999999999998,
+      2.3099999999999996,
+      1.9634999999999998,
+      1.6169999999999998
+     ],
+     "c": "6"
+    },
+    {
+     "ell": [
+      -1.9800000000000002,
+      1.1,
+      0.99,
+      1.98,
+      1.6829999999999998,
+      1.386
+     ],
+     "c": "6"
+    },
+    {
+     "ell": [
+      -0.8800000000000001,
+      -2.2,
+      1.32,
+      1.32,
+      0.33,
+      0.66
+     ],
+     "c": "5"
+    }
+   ]
+  }
+ ],
+ "colours": {
+  "skin": "#ece4d2",
+  "clothA": "#8a3e22",
+  "clothB": "#a39b88",
+  "metal": "#d6a83e",
+  "leather": "#6a4a2c",
+  "accent": "#b03028",
+  "coat": "#4f7a34",
+  "trim": "#3f78a8"
+ },
+ "style": {
+  "detail": 4,
+  "smooth": true,
+  "ao": true,
+  "edges": "ink",
+  "cast": true,
+  "exact": true
+ },
+ "yaw": 35,
+ "fit": [
+  36,
+  80
+ ],
+ "timelines": {
+  "walk": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  },
+  "idle": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ },
+ "scale": 4.0,
+ "frame": {
+  "w": 110,
+  "h": 104,
+  "ox": 55,
+  "oy": 70
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode, in code from simple shapes; original designs, not copies of any game or artwork",
+ "id": "world-res-bananas",
+ "name": "Bananas (resource)",
+ "text": "The bananas resource as a small object standing on the tile, in the strategic-map style.",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "parts": {},
+ "extra": [
+  {
+   "bone": "base",
+   "shapes": [
+    {
+     "rod": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.28
+     ],
+     "r": 0.66,
+     "c": "k"
+    },
+    {
+     "rod": [
+      0.0,
+      0.0,
+      5.06,
+      3.5200000000000005,
+      0.0,
+      4.840000000000001
+     ],
+     "r": 0.77,
+     "c": "l"
+    },
+    {
+     "rod": [
+      0.0,
+      0.0,
+      5.06,
+      0.9415958767585476,
+      2.1198280079178247,
+      5.520461810804334
+     ],
+     "r": 0.77,
+     "c": "l"
+    },
+    {
+     "rod": [
+      0.0,
+      0.0,
+      5.06,
+      -3.0162484118586947,
+      1.1341030180072214,
+      3.6738398544493984
+     ],
+     "r": 0.77,
+     "c": "l"
+    },
+    {
+     "rod": [
+      0.0,
+      0.0,
+      5.06,
+      -2.555281710784494,
+      -1.5130855502047424,
+      6.15807721589448
+     ],
+     "r": 0.77,
+     "c": "l"
+    },
+    {
+     "rod": [
+      0.0,
+      0.0,
+      5.06,
+      1.6491786829773278,
+      -1.943600242584337,
+      3.747269060806938
+     ],
+     "r": 0.77,
+     "c": "l"
+    },
+    {
+     "ell": [
+      0.9900000000000001,
+      -0.66,
+      3.74,
+      0.77,
+      0.66,
+      1.2100000000000002
+     ],
+     "c": "?"
+    },
+    {
+     "rod": [
+      -3.5200000000000005,
+      1.7600000000000002,
+      0.0,
+      -3.5200000000000005,
+      1.7600000000000002,
+      3.08
+     ],
+     "r": 0.44000000000000006,
+     "c": "k"
+    },
+    {
+     "ell": [
+      -3.5200000000000005,
+      1.7600000000000002,
+      3.5200000000000005,
+      1.7600000000000002,
+      1.1,
+      0.55
+     ],
+     "c": "l"
+    }
+   ]
+  }
+ ],
+ "colours": {
+  "skin": "#ece4d2",
+  "clothA": "#b0502e",
+  "clothB": "#a39b88",
+  "metal": "#d6a83e",
+  "leather": "#6a4a2c",
+  "accent": "#b03028",
+  "coat": "#4f7a34",
+  "trim": "#3f78a8"
+ },
+ "style": {
+  "detail": 4,
+  "smooth": true,
+  "ao": true,
+  "edges": "ink",
+  "cast": true,
+  "exact": true
+ },
+ "yaw": 35,
+ "fit": [
+  36,
+  80
+ ],
+ "timelines": {
+  "walk": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  },
+  "idle": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ },
+ "scale": 4.0,
+ "frame": {
+  "w": 110,
+  "h": 104,
+  "ox": 55,
+  "oy": 70
+ }
+}

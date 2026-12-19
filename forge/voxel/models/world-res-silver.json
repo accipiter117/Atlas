@@ -1,0 +1,135 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode, in code from simple shapes; original designs, not copies of any game or artwork",
+ "id": "world-res-silver",
+ "name": "Silver (resource)",
+ "text": "The silver resource as a small object standing on the tile, in the strategic-map style.",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "parts": {},
+ "extra": [
+  {
+   "bone": "base",
+   "shapes": [
+    {
+     "ell": [
+      0.0,
+      0.0,
+      1.54,
+      3.08,
+      2.618,
+      2.1559999999999997
+     ],
+     "c": "#"
+    },
+    {
+     "ell": [
+      2.4200000000000004,
+      0.8800000000000001,
+      1.0779999999999998,
+      2.1559999999999997,
+      1.8325999999999998,
+      1.5091999999999997
+     ],
+     "c": "#"
+    },
+    {
+     "ell": [
+      -1.9800000000000002,
+      1.1,
+      0.924,
+      1.848,
+      1.5708,
+      1.2936
+     ],
+     "c": "#"
+    },
+    {
+     "rod": [
+      -1.32,
+      -2.09,
+      0.8800000000000001,
+      0.66,
+      -2.09,
+      2.8600000000000003
+     ],
+     "r": 0.15400000000000003,
+     "c": "^"
+    },
+    {
+     "rod": [
+      1.32,
+      -1.7600000000000002,
+      1.1,
+      2.8600000000000003,
+      -1.32,
+      2.2
+     ],
+     "r": 0.15400000000000003,
+     "c": "^"
+    }
+   ]
+  }
+ ],
+ "colours": {
+  "skin": "#ece4d2",
+  "clothA": "#b0502e",
+  "clothB": "#5a5650",
+  "metal": "#b8c0c8",
+  "leather": "#6a4a2c",
+  "accent": "#b03028",
+  "coat": "#4f7a34",
+  "trim": "#3f78a8"
+ },
+ "style": {
+  "detail": 4,
+  "smooth": true,
+  "ao": true,
+  "edges": "ink",
+  "cast": true,
+  "exact": true
+ },
+ "yaw": 35,
+ "fit": [
+  36,
+  80
+ ],
+ "timelines": {
+  "walk": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  },
+  "idle": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ },
+ "scale": 4.0,
+ "frame": {
+  "w": 110,
+  "h": 104,
+  "ox": 55,
+  "oy": 70
+ }
+}

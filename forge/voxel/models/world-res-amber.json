@@ -1,0 +1,188 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode, in code from simple shapes; original designs, not copies of any game or artwork",
+ "id": "world-res-amber",
+ "name": "Amber (resource)",
+ "text": "The amber resource as a small object standing on the tile, in the strategic-map style.",
+ "template": "scenery",
+ "pack": "ww1-france",
+ "parts": {},
+ "extra": [
+  {
+   "bone": "base",
+   "shapes": [
+    {
+     "ell": [
+      -3.3000000000000003,
+      0.66,
+      0.22000000000000003,
+      0.66,
+      0.55,
+      0.33
+     ],
+     "c": "%"
+    },
+    {
+     "ell": [
+      -1.32,
+      1.54,
+      0.22000000000000003,
+      0.66,
+      0.55,
+      0.33
+     ],
+     "c": "%"
+    },
+    {
+     "ell": [
+      0.8800000000000001,
+      1.7600000000000002,
+      0.22000000000000003,
+      0.66,
+      0.55,
+      0.33
+     ],
+     "c": "%"
+    },
+    {
+     "ell": [
+      2.8600000000000003,
+      0.8800000000000001,
+      0.22000000000000003,
+      0.66,
+      0.55,
+      0.33
+     ],
+     "c": "%"
+    },
+    {
+     "ell": [
+      0.22000000000000003,
+      -1.32,
+      0.22000000000000003,
+      0.66,
+      0.55,
+      0.33
+     ],
+     "c": "%"
+    },
+    {
+     "ell": [
+      -2.2,
+      -1.32,
+      0.22000000000000003,
+      0.66,
+      0.55,
+      0.33
+     ],
+     "c": "%"
+    },
+    {
+     "ell": [
+      -0.8800000000000001,
+      -0.22000000000000003,
+      0.55,
+      0.7040000000000001,
+      0.6160000000000001,
+      0.55
+     ],
+     "c": "?"
+    },
+    {
+     "ell": [
+      1.7600000000000002,
+      -0.44000000000000006,
+      0.55,
+      0.7040000000000001,
+      0.6160000000000001,
+      0.55
+     ],
+     "c": "?"
+    },
+    {
+     "ell": [
+      -2.64,
+      0.0,
+      0.55,
+      0.7040000000000001,
+      0.6160000000000001,
+      0.55
+     ],
+     "c": "?"
+    },
+    {
+     "ell": [
+      0.66,
+      0.66,
+      0.55,
+      0.7040000000000001,
+      0.6160000000000001,
+      0.55
+     ],
+     "c": "?"
+    }
+   ]
+  }
+ ],
+ "colours": {
+  "skin": "#ece4d2",
+  "clothA": "#b0502e",
+  "clothB": "#a39b88",
+  "metal": "#d88a20",
+  "leather": "#6a4a2c",
+  "accent": "#b03028",
+  "coat": "#4f7a34",
+  "trim": "#3f78a8"
+ },
+ "style": {
+  "detail": 4,
+  "smooth": true,
+  "ao": true,
+  "edges": "ink",
+  "cast": true,
+  "exact": true
+ },
+ "yaw": 35,
+ "fit": [
+  36,
+  80
+ ],
+ "timelines": {
+  "walk": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  },
+  "idle": {
+   "name": "Still",
+   "frames": 1,
+   "keys": [
+    {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "bones": {}
+    }
+   ]
+  }
+ },
+ "scale": 4.0,
+ "frame": {
+  "w": 110,
+  "h": 104,
+  "ox": 55,
+  "oy": 70
+ }
+}
