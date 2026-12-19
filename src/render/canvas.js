@@ -21,6 +21,7 @@ import { neighbourCache } from '../sim/index.js';
 import { createSpriteSheet, recolourTeam } from './art/spriteSheet.js';
 import { districtSpriteId, resourceSpriteId } from './art/forgeArt.js';
 import { createScenery } from './layers/scenery.js';
+import { seasonOf, snowCover, rgbOfHex } from './art/seasons.js';
 
 export function createMapView(host, { map, ruleset, fog = null, units = [], colours = {}, civs = {}, sheets: descriptors = {}, world: firstWorld = null }) {
   const doc = host.ownerDocument;
@@ -45,8 +46,12 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     sheets[id].onReady = () => { dirty = true; };
   }
   // Sprite Forge scenery (docs/DEPTH.md 3): forge sheets loaded the first time a tile needs them.
-  const sceneryPath = ruleset.skin?.scenery?.path ?? 'forge/voxel/sheets/';
+  // A sheet's folder: the first of the skin's "paths" whose id prefix fits (Woodland's pixel trees
+  // live in assets/trees/), else the scenery path.
+  const sceneryPaths = ruleset.skin?.scenery?.paths ?? {};
+  const folderOf = (id) => Object.entries(sceneryPaths).find(([pre]) => id.startsWith(pre))?.[1] ?? ruleset.skin?.scenery?.path ?? 'forge/voxel/sheets/';
   const loadForge = async (id) => {
+    const sceneryPath = folderOf(id);
     const index = await (await win.fetch(`${sceneryPath}${id}.json`)).json();
     const image = new (win.Image)();
     image.src = `${sceneryPath}${index.image}`;
@@ -98,6 +103,17 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     }
     return tinted.get(key);
   };
+  // Which art a folder holds (the keys of its index.json): districts without a floor (water, the preserve) and
+  // resources without art (a theatre's own goods) ask for nothing.
+  const indexLists = new Map(); // folder -> Set once loaded, null while loading
+  const listed = (folder) => {
+    if (!indexLists.has(folder)) {
+      indexLists.set(folder, null);
+      win.fetch(`${folder}index.json`).then((r) => r.json()).then((ix) => { indexLists.set(folder, new Set(Object.keys(ix))); dirty = true; })
+        .catch(() => indexLists.set(folder, new Set()));
+    }
+    return indexLists.get(folder);
+  };
   const districtForge = (d, c, fullness) => {
     const art = ruleset.skin?.districtArt;
     const look = ruleset.factions?.[civs[c?.faction] ?? c?.faction]?.look;
@@ -106,24 +122,39 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     const url = `${art.path}${id}.json`;
     const sheet = fetchArt(url, true);
     if (!sheet) return null;
-    const floor = fetchArt(`${art.floors}${id}.png`, false);
+    const floor = listed(art.floors)?.has(id) ? fetchArt(`${art.floors}${id}.png`, false) : null;
     return { image: teamImage(url, sheet, colours[c?.faction]), index: sheet.index, floor: floor?.image ?? null, scale: art.scale };
   };
   const resourceForge = {
     sprite(id, improved) {
       const art = ruleset.skin?.resourceArt;
       const name = resourceSpriteId(art, id, improved);
-      if (!name || !win.fetch) return null;
+      if (!name || !win.fetch || !listed(art.markers)?.has(id)) return null;
       const sheet = fetchArt(`${art.path}${name}.json`, true);
       return sheet ? { image: sheet.image, index: sheet.index, scale: art.scale } : null;
     },
     marker(id) {
       const art = ruleset.skin?.resourceArt;
-      if (!art || !win.fetch) return null;
+      if (!art || !win.fetch || !listed(art.markers)?.has(id)) return null;
       return fetchArt(`${art.markers}${id}.png`, false)?.image ?? null;
     },
   };
-  const newScenery = () => (ruleset.skin?.scenery && win.fetch ? createScenery(ruleset.skin.scenery, ruleset, { load: loadForge, onReady: () => { dirty = true; } }) : null);
+  const seasonCfg = ruleset.skin?.seasons ?? null;
+  const newScenery = () => (ruleset.skin?.scenery && win.fetch ? createScenery(ruleset.skin.scenery, ruleset, { load: loadForge, onReady: () => { dirty = true; }, seasons: seasonCfg }) : null);
+  const scenery = newScenery();
+  // Seasons (art/seasons.js): presentation only, from the turn number.
+  let season = null;
+  const applySeason = (terrain) => {
+    if (!seasonCfg || !season) return;
+    const cover = snowCover(seasonCfg, season, view.map.width, view.map.height);
+    const land = seasonCfg.land?.[season];
+    terrain.setSeason({
+      tint: land?.tint ? { rgb: rgbOfHex(land.tint), k: land.k ?? 0.15 } : null,
+      snowy: cover, noSnow: seasonCfg.noSnow ?? [],
+      snow: cover ? { rgb: rgbOfHex(seasonCfg.snow?.colour ?? '#e4e9ec'), k: seasonCfg.snow?.k ?? 0.82 } : null,
+    });
+    if (terrain === firstTerrain) scenery?.setSeason(season, cover);
+  };
   const view = {
     cam: createCamera(),
     showGrid: false,
@@ -141,7 +172,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     hover: null,
     path: null,
     pathFrom: null,
-    terrain: createTerrainLayer(doc, map, ruleset, registry, ruleset.worlds?.[firstWorld]?.art ?? null, newScenery()),
+    terrain: createTerrainLayer(doc, map, ruleset, registry, ruleset.worlds?.[firstWorld]?.art ?? null, scenery),
     atWar: new Set(),
     cityExtras: {},
     ambient: true,
@@ -149,6 +180,8 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     frames: 0,
     lastFrameMs: 0,
   };
+  const firstTerrain = view.terrain;
+
   const effects = createEffects();
   let unitsLayer = createUnitsLayer({ map, ruleset, sheets, colours, civs, reducedMotion });
   // Several worlds (K1b): each world's terrain chunks are kept, so switching back is instant.
@@ -684,6 +717,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
       view.map = newMap;
       world = worldSize(newMap);
       view.terrain = kept?.terrain ?? createTerrainLayer(doc, newMap, ruleset, registry, ruleset.worlds?.[key]?.art ?? null);
+      if (!kept) applySeason(view.terrain);
       if (kept) {
         // Redraw what was explored, built or paved there while you were away.
         const changed = [];
@@ -728,6 +762,12 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     /** D6: a lens (Districts, Appeal): [{ tile, colour, label? }] tinted on the map, or null. */
     setLensTiles(tiles) { view.lensTiles = tiles; dirty = true; },
     /** K7: a storm on the world shown (true or false). */
+    /** Show the season of turn `turn` (the skin's "seasons"; presentation only). Returns its name, or null. */
+    setSeason(turn) {
+      const next = seasonOf(seasonCfg, turn);
+      if (next !== season) { season = next; applySeason(view.terrain); dirty = true; }
+      return season;
+    },
     setStorm(on) { if (view.storm !== Boolean(on)) { view.storm = Boolean(on); dirty = true; } },
     stormForTest() { return Boolean(view.storm); },
     zonesForTest() { return view.zones ?? null; },

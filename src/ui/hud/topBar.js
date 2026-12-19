@@ -8,6 +8,7 @@ import { eraOf, upkeepOf, costOf, yearNow, calendarStopped } from '../../sim/ind
 import { icon } from './icons.js';
 import { attachTooltip } from './tooltip.js';
 import { el, fill, knownWorld, fmt, signed, yearText } from './shared.js';
+import { seasonOf } from '../../render/art/seasons.js';
 
 const SOURCE_GROUP = { tiles: 'tiles', city: 'city', citizens: 'citizens', building: 'buildings', adjacency: 'buildings', specialists: 'specialists', trade: 'trade', effects: 'bonuses', percent: 'bonuses' };
 const SOURCE_ORDER = ['tiles', 'city', 'citizens', 'buildings', 'specialists', 'trade', 'bonuses'];
@@ -29,7 +30,9 @@ export function createTopBar(g) {
     const y = yearNow(g.state, g.ruleset);
     g.$('[data-field="turn"]').textContent = y === null ? g.tt('game.turn', { n: g.state.turn }) : g.tt('game.turnDate', { date: yearText(g.tt, g.ruleset, y), n: g.state.turn });
     g.$('[data-field="turn"]').classList.toggle('stopped', y !== null && calendarStopped(g.state, g.ruleset));
-    g.$('[data-field="era"]').textContent = g.tt('game.era', { era: g.ruleset.text[g.ruleset.eras?.[eraOf(knownWorld(g.v), g.ruleset, g.human)]?.nameKey] ?? '' });
+    const eraText = g.tt('game.era', { era: g.ruleset.text[g.ruleset.eras?.[eraOf(knownWorld(g.v), g.ruleset, g.human)]?.nameKey] ?? '' });
+    const season = seasonOf(g.ruleset.skin?.seasons, g.state.turn);
+    g.$('[data-field="era"]').textContent = season ? g.tt('game.eraSeason', { era: eraText, season: g.tt(`season.${season}`) }) : eraText;
     // Your whole empire, on every world (K1b).
     const { total, netGold } = g.empireTotals();
     const s = g.v.stocks ?? { gold: 0, faith: 0 };

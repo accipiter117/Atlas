@@ -1,5 +1,13 @@
 # Changelog
 
+## Woodland's trees and seasons on the map (Dec 2026)
+
+- Trees are now Woodland's pixel trees, as on the Witcher campaign map (Matthew's pick): small two-tone pines and broadleaf trees scattered across each forest hex in a loose grid, each leaning a pixel in the wind, instead of a few big Sprite Forge trees. Jungles use the same shape in deep evergreen greens; tundra forests mix pines with a few dead trees. Sheets in assets/trees/ (34), made by `tools/gen/pixel-trees.mjs`, which ports Woodland's `pixelTree()` exactly and takes winter's bare trees and the dead trees from the 2D Sprite Forge tree pack the campaign uses.
+- Seasons on the map, presentation only (nothing in the game changes): spring, summer, autumn and winter, two turns each, starting in spring. The top bar names the season beside the era. Spring brings blossom and fresher grass; summer is green with the odd tree already turning; autumn turns the woods gold, rust and red and warms the land; winter leaves broadleaf trees bare, dulls the land and brings snow down from both poles over the ground, pines, hills, farms, paddocks, reeds and mountain caps. Hills and farms outside the snow keep their autumn look in winter, and meadow flowers are gone.
+- Everything is skin data: the `seasons` block (turns per season, land tints, snow lines, snow colour, swap tables) and scenery ids with `{season}` and `{snow}` in rules/base-ancient/skin/skin.json; code in src/render/art/seasons.js. Scenery rules can now scatter small pieces over the hex (`place: "scatter"`) at their own crisp scale, and read sheets from more than one folder (`paths`).
+- District floors are only fetched where they exist (the Cothon and other water districts asked for missing floors).
+- Screenshots: docs/shots/seasons/.
+
 ## Map art in the game: Mediterranean districts and every resource (Dec 2026)
 
 - Cities whose civ has a Mediterranean, Nile and Persian, Orthodox or Islamic look (Rome, Greece, Carthage, Egypt, Persia, Byzantium, the Seljuks and the rest) now draw their districts with the new Sprite Forge art: the stage follows the number of buildings inside, each stage with its floor beneath, the owner's colour on banners and awnings. Rome's Bath, Carthage's Cothon, Greece's Acropolis and Byzantium's Hippodrome use their own sheets. Planned, pillaged and other cultures' districts keep the code-drawn art until their sets are drawn.

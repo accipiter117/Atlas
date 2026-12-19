@@ -94,6 +94,14 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
   };
   // Shallow water by the shore is a touch lighter than open water of the same kind.
   const shoreRgb = terrainRgb.map((c) => mixRgb(c, [255, 255, 255], 0.08));
+  // Seasons (presentation only, skin "seasons"): each land tile's ground colour, tinted for the
+  // season and whitened where snow lies. null: every tile keeps its terrain's own colour.
+  let seasonRgb = null; // { tinted: rgb per terrain, snowed: rgb per terrain (null: never snowy), snowy: flag per tile }
+  const tileRgb = (i) => {
+    const t = map.terrain[i];
+    if (!seasonRgb) return terrainRgb[t];
+    return seasonRgb.snowy?.[i] && seasonRgb.snowed[t] ? seasonRgb.snowed[t] : seasonRgb.tinted[t];
+  };
 
   const nbs = neighbourCache(map);
   // Neighbour offsets in art pixels, by direction (the same for every hex).
@@ -151,7 +159,7 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
         // Deep inside the hex nothing blends: skip the edge search.
         if (dx * dx + dy * dy < INNER2) {
           const k = (py * b.w + px) * 4;
-          const rgb = terrainRgb[t];
+          const rgb = tileRgb(i);
           data[k] = rgb[0];
           data[k + 1] = rgb[1];
           data[k + 2] = rgb[2];
@@ -165,7 +173,7 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
         const j = nbs[i][dir];
         const tj = j >= 0 ? map.terrain[j] : -1;
         const B = BAYER[(Y & 3) * 4 + (X & 3)];
-        let rgb = terrainRgb[t];
+        let rgb = tileRgb(i);
         if (tj < 0) {
           // Fray into the unexplored (or the world's edge): leave it see-through.
           if (s < FRAY && B > s / FRAY) continue;
@@ -176,7 +184,7 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
           if (s < 1.6 && B < 0.75 && !mountain[t]) rgb = mixRgb(beachRgb, rgb, 0.25);
         } else if (t !== tj) {
           const w = water[t] ? WATER_BLEND : BLEND;
-          if (s < w && B < 0.5 * (1 - s / w)) rgb = terrainRgb[tj];
+          if (s < w && B < 0.5 * (1 - s / w)) rgb = tileRgb(j);
         }
         const k = (py * b.w + px) * 4;
         data[k] = rgb[0];
@@ -700,5 +708,18 @@ export function createTerrainLayer(doc, initialMap, ruleset, registry, art = nul
     return false;
   }
 
-  return { draw, drawWoods, drawSparkle, drawFog, update, prebuild, chunkCount: chunksX * chunksY, builtCount: () => cache.size, shade };
+  /**
+   * A season's ground: tint { rgb, k } mixed into every land tile, snowy (one flag per tile) mixed
+   * towards snow { rgb, k }. Pass null to go back to the terrains' own colours. Clears the drawn chunks.
+   */
+  function setSeason(season) {
+    if (!season) { seasonRgb = null; cache.clear(); return; }
+    const { tint = null, snowy = null, snow: sn = null, noSnow = [] } = season;
+    const tinted = terrainRgb.map((c, t) => (tint && !water[t] && !mountain[t] ? mixRgb(c, tint.rgb, tint.k) : c));
+    const snowed = tinted.map((c, t) => (sn && !water[t] && !noSnow.includes(map.terrainIds[t]) ? mixRgb(c, sn.rgb, sn.k) : null));
+    seasonRgb = { tinted, snowed, snowy };
+    cache.clear();
+  }
+
+  return { draw, drawWoods, drawSparkle, drawFog, update, prebuild, setSeason, chunkCount: chunksX * chunksY, builtCount: () => cache.size, shade };
 }

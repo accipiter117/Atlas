@@ -1183,10 +1183,9 @@
         {
           "layer": "hill",
           "sprites": [
-            "world-hill-0-summer",
-            "world-hill-1-summer",
-            "world-hill-2-summer",
-            "world-hill-0-spring"
+            "world-hill-0-{season}",
+            "world-hill-1-{season}",
+            "world-hill-2-{season}"
           ],
           "count": [
             1,
@@ -1198,60 +1197,78 @@
           "feature": "forest",
           "terrain": "snow",
           "sprites": [
-            "world-pine-0-snow",
-            "world-pine-1-snow"
+            "pixel-pine-0-snow",
+            "pixel-pine-1-snow"
           ],
-          "count": [
-            4,
-            6
-          ]
+          "place": "scatter",
+          "scale": 1.5,
+          "jitter": false,
+          "step": 12,
+          "density": 0.8
         },
         {
           "layer": "wood",
           "feature": "forest",
           "terrain": "tundra",
           "sprites": [
-            "world-pine-0-green",
-            "world-pine-1-green",
-            "world-pine-0-snow",
-            "world-birch-autumn"
+            "pixel-pine-0-{snow}",
+            "pixel-pine-1-{snow}",
+            "pixel-pine-0-{snow}",
+            "pixel-pine-1-{snow}",
+            "pixel-pine-0-{snow}",
+            "pixel-pine-1-{snow}",
+            "pixel-pine-0-snow",
+            "pixel-dead-{snow}"
           ],
-          "count": [
-            4,
-            6
-          ]
+          "place": "scatter",
+          "scale": 1.5,
+          "jitter": false,
+          "step": 13,
+          "density": 0.62
         },
         {
           "layer": "wood",
           "feature": "forest",
           "sprites": [
-            "world-broad-0-summer",
-            "world-broad-1-summer",
-            "world-old-summer",
-            "world-birch-summer",
-            "world-pine-0-green",
-            "world-pine-1-green",
-            "world-broad-0-autumn"
+            "pixel-broad-0-{season}",
+            "pixel-broad-1-{season}",
+            "pixel-broad-2-{season}",
+            "pixel-broad-3-{season}",
+            "pixel-broad-0-{season}",
+            "pixel-broad-1-{season}",
+            "pixel-broad-2-{season}",
+            "pixel-broad-3-{season}",
+            "pixel-broad-0-{season}",
+            "pixel-broad-1-{season}",
+            "pixel-broad-2-{season}",
+            "pixel-broad-3-{season}",
+            "pixel-broad-4-{season}",
+            "pixel-broad-5-{season}",
+            "pixel-pine-0-{snow}",
+            "pixel-pine-1-{snow}",
+            "pixel-pine-0-{snow}",
+            "pixel-pine-1-{snow}"
           ],
-          "count": [
-            4,
-            6
-          ]
+          "place": "scatter",
+          "scale": 1.5,
+          "jitter": false,
+          "step": 12,
+          "density": 0.78
         },
         {
           "layer": "wood",
           "feature": "jungle",
           "sprites": [
-            "world-broad-1-summer",
-            "world-willow-summer",
-            "world-old-summer",
-            "world-broad-0-spring"
+            "pixel-jungle-0",
+            "pixel-jungle-1",
+            "pixel-jungle-2",
+            "pixel-jungle-3"
           ],
-          "count": [
-            5,
-            7
-          ],
-          "size": 1.1
+          "place": "scatter",
+          "scale": 1.5,
+          "jitter": false,
+          "step": 12,
+          "density": 0.74
         },
         {
           "layer": "ground",
@@ -1279,7 +1296,7 @@
           "layer": "ground",
           "feature": "oasis",
           "sprites": [
-            "world-willow-summer",
+            "pixel-jungle-0",
             "world-bog-pool"
           ],
           "count": 2
@@ -1304,7 +1321,7 @@
           "terrain": "tundra",
           "sprites": [
             "world-stump",
-            "world-dead-green",
+            "pixel-dead-{snow}",
             "world-dry-shrub"
           ],
           "count": 1,
@@ -1317,8 +1334,8 @@
             "plains"
           ],
           "sprites": [
-            "world-meadow-summer",
-            "world-meadow-spring",
+            "world-meadow-{season}",
+            "world-meadow-{season}",
             "world-stump"
           ],
           "count": 1,
@@ -1328,10 +1345,10 @@
           "layer": "improvement",
           "improvement": "farm",
           "sprites": [
-            "world-farm-wheat-s-summer",
-            "world-farm-plough-s-summer",
-            "world-farm-greens-s-summer",
-            "world-farm-wheat-l-summer"
+            "world-farm-wheat-s-{season}",
+            "world-farm-plough-s-{season}",
+            "world-farm-greens-s-{season}",
+            "world-farm-wheat-l-{season}"
           ],
           "count": 1
         },
@@ -1350,8 +1367,8 @@
             "pairidaeza"
           ],
           "sprites": [
-            "world-orchard-summer",
-            "world-vines-summer"
+            "world-orchard-{season}",
+            "world-vines-{season}"
           ],
           "count": 1
         },
@@ -1399,7 +1416,92 @@
           ],
           "count": 1
         }
-      ]
+      ],
+      "_note_trees": "Trees are Woodland's pixel trees (assets/trees/, made by tools/gen/pixel-trees.mjs), scattered over the hex as on the Witcher campaign map and drawn at 1.5 world pixels per sheet pixel. {season} and {snow} in an id follow the season (skin seasons, src/render/art/seasons.js).",
+      "paths": {
+        "pixel-": "assets/trees/"
+      }
+    },
+    "seasons": {
+      "_note": "Seasons on the map, presentation only (src/render/art/seasons.js): the season follows the turn number, and changes the trees, hills, farms, orchards and meadows, tints the land and brings snow down from the poles. Colours from Woodland's Witcher campaign map. turns is how many turns each season lasts.",
+      "turns": 2,
+      "order": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "start": "spring",
+      "land": {
+        "spring": {
+          "tint": "#6f8f45",
+          "k": 0.08
+        },
+        "autumn": {
+          "tint": "#9a8038",
+          "k": 0.2
+        },
+        "winter": {
+          "tint": "#7c8478",
+          "k": 0.24
+        }
+      },
+      "snowLine": {
+        "spring": 0.74,
+        "autumn": 0.8,
+        "winter": 0.46
+      },
+      "snowNoise": 0.14,
+      "snow": {
+        "colour": "#e4e9ec",
+        "k": 0.8
+      },
+      "noSnow": [
+        "desert"
+      ],
+      "swap": {
+        "autumn": {
+          "world-meadow-autumn": "world-meadow-summer"
+        },
+        "winter": {
+          "world-meadow-winter": ""
+        }
+      },
+      "snowSwap": {
+        "world-blue-0-cap": "world-blue-0-snow",
+        "world-blue-0-bare": "world-blue-0-cap",
+        "world-blue-1-cap": "world-blue-1-snow",
+        "world-blue-1-bare": "world-blue-1-cap",
+        "world-blue-2-cap": "world-blue-2-snow",
+        "world-blue-2-bare": "world-blue-2-cap",
+        "world-blue-3-cap": "world-blue-3-snow",
+        "world-blue-3-bare": "world-blue-3-cap",
+        "world-kestrel-0-cap": "world-kestrel-0-snow",
+        "world-kestrel-0-bare": "world-kestrel-0-cap",
+        "world-kestrel-1-cap": "world-kestrel-1-snow",
+        "world-kestrel-1-bare": "world-kestrel-1-cap",
+        "world-kestrel-2-cap": "world-kestrel-2-snow",
+        "world-kestrel-2-bare": "world-kestrel-2-cap",
+        "world-dragon-0-cap": "world-dragon-0-snow",
+        "world-dragon-0-bare": "world-dragon-0-cap",
+        "world-dragon-1-cap": "world-dragon-1-snow",
+        "world-dragon-1-bare": "world-dragon-1-cap",
+        "world-paddock": "world-paddock-snow",
+        "world-reeds": "world-reeds-snow"
+      },
+      "thaw": {
+        "winter": {
+          "world-hill-0-winter": "world-hill-0-autumn",
+          "world-hill-1-winter": "world-hill-1-autumn",
+          "world-hill-2-winter": "world-hill-2-autumn",
+          "world-farm-wheat-s-winter": "world-farm-plough-s-autumn",
+          "world-farm-plough-s-winter": "world-farm-plough-s-autumn",
+          "world-farm-greens-s-winter": "world-farm-greens-s-autumn",
+          "world-farm-wheat-l-winter": "world-farm-plough-l-autumn",
+          "world-orchard-winter": "world-orchard-autumn",
+          "world-vines-winter": "world-vines-autumn"
+        }
+      }
     },
     "districtArt": {
       "_note": "Sprite Forge district sprites (forge/voxel/sheets/world-district-<culture>-<art id>-<stage>, uniques world-district-<id>-<stage>) with a floor image each (forge/voxel/floors/). Drawn at 4 pixels per model unit with the hex 29 units across, so scale is the hex width in world pixels (72.7) over 116. A civ's unit look picks the culture; looks not listed keep the code-drawn districts until their set is drawn.",

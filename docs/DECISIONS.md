@@ -1330,3 +1330,9 @@ Matthew's choices: you plus a bot squad; blighted colonists (spores from the min
 ## Map art in the game (Dec 2026)
 
 District and resource art are skin data, not code: the skin names the sheet folders, maps each faction look to a district set, and lists the last stage of each district, so the Northern and Asian sets (and other mods' sets) can be added by data. A look with no set, a planned or a pillaged district falls back to the code-drawn prop. The look is read from the seat's civ (the map view's `civs`), not the seat id. Floors are separate PNGs drawn under the sheet, because sheets may only hold palette colours.
+
+## Woodland's trees and seasons (Dec 2026)
+
+Matthew chose the Woodland Witcher campaign's hand-made pixel trees over the Sprite Forge trees that Conquest uses. They are ported as sheets (not drawn in code) so they go through the same scenery data as everything else, at two sheet pixels per art pixel so the campaign's bare winter trees (half an art pixel each) keep the same size against them, as on the campaign map.
+
+Seasons are presentation only: the season follows the turn number and never reaches the rules, saves or the AI, so no balance or save changes. Two turns a season (as in Woodland, where a season is two rounds), so a year passes every eight turns and the map does not flicker every turn. Snow follows distance from the map's middle row towards either edge (both poles alike) with a ragged edge from cosmetic noise, and deserts never snow. Jungles stay green all year. Seasons in the rules (harvests, winter campaigning) would be a separate, balanced change.
