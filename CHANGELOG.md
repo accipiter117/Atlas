@@ -1,5 +1,9 @@
 # Changelog
 
+## Resource sprites bigger and clearer (Dec 2026)
+
+- Resource objects on the map are drawn about a third bigger (resourceArt scale 0.627 to 0.85) and stay sharp: a sprite drawn smaller than its own size is shrunk once with averaging, its edge hardened and a one-pixel ink outline drawn round it, then kept for that size (src/render/art/crispScale.js). Before, shrinking dropped whole rows of pixels, outline included, so the objects blurred into the grass. Before and after: docs/shots/map-art/m4-resources-bigger-before-after.png.
+
 ## Woodland's trees and seasons on the map (Dec 2026)
 
 - Trees are now Woodland's pixel trees, as on the Witcher campaign map (Matthew's pick): small two-tone pines and broadleaf trees scattered across each forest hex in a loose grid, each leaning a pixel in the wind, instead of a few big Sprite Forge trees. Jungles use the same shape in deep evergreen greens; tundra forests mix pines with a few dead trees. Sheets in assets/trees/ (34), made by `tools/gen/pixel-trees.mjs`, which ports Woodland's `pixelTree()` exactly and takes winter's bare trees and the dead trees from the 2D Sprite Forge tree pack the campaign uses.

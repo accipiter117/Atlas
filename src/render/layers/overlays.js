@@ -1,6 +1,7 @@
 // Things drawn fresh each frame on top of the terrain: the hex grid and
 // markers (start positions in the dev viewer, later selection and paths).
 
+import { crispFrame } from '../art/crispScale.js';
 import { HEX_SCREEN, ART_SCALE, cornerOffsets, edgeCorners, tileCentre, tracePath } from '../hexDraw.js';
 import { DIST_W, DIST_H, DIST_BASE } from '../art/districtArt.js';
 import { drawIcon } from '../art/icons.js';
@@ -222,9 +223,15 @@ export function drawResources(ctx, map, cam, view, atlas, classColour, forge = n
       const sprite = forge?.sprite(id, map.improvement?.[i] >= 0);
       if (sprite) {
         const a = sprite.index.anims.idle ?? sprite.index.anims.walk;
-        const k = sprite.scale * z;
+        // Shrunk once, cleanly, at a size rounded to 2 percent steps (art/crispScale.js), with a pixel of ink round it.
+        const k = Math.round(sprite.scale * z * 50) / 50;
+        const w = Math.ceil(a.frame.w * k); const h = Math.ceil(a.frame.h * k);
+        const fx = Math.round((p.x - cam.x - HEX_SCREEN * 0.3) * z - a.origin.x * k);
+        const fy = Math.round((p.y - cam.y + HEX_SCREEN * 0.22) * z - a.origin.y * k);
+        const crisp = k < 1 ? crispFrame(ctx.canvas?.ownerDocument, sprite.image, 0, a.y, a.frame.w, a.frame.h, w, h, sprite.key) : null;
         ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(sprite.image, 0, a.y, a.frame.w, a.frame.h, Math.round((p.x - cam.x - HEX_SCREEN * 0.3) * z - a.origin.x * k), Math.round((p.y - cam.y + HEX_SCREEN * 0.22) * z - a.origin.y * k), Math.ceil(a.frame.w * k), Math.ceil(a.frame.h * k));
+        if (crisp) ctx.drawImage(crisp, fx - 1, fy - 1);
+        else ctx.drawImage(sprite.image, 0, a.y, a.frame.w, a.frame.h, fx, fy, w, h);
       }
       const x = Math.round((p.x - cam.x) * z + 18 * z);
       const y = Math.round((p.y - cam.y) * z + 16 * z);

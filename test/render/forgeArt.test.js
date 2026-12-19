@@ -39,3 +39,9 @@ test('every sheet the skin can ask for exists, with a floor where the district h
   }
   assert.equal(resourceSpriteId(resArt, 'wheat', true), null);
 });
+
+test('crispFrame needs a document and a real size, and stands aside otherwise', async () => {
+  const { crispFrame } = await import('../../src/render/art/crispScale.js');
+  assert.equal(crispFrame(null, {}, 0, 0, 10, 10, 5, 5, 'x'), null);
+  assert.equal(crispFrame({ createElement: () => ({}) }, {}, 0, 0, 10, 10, 1, 1, 'x'), null);
+});

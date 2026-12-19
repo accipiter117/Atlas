@@ -1547,7 +1547,7 @@
       "_note": "Sprite Forge resource objects (forge/voxel/sheets/world-res-<id>) stand on unimproved resource tiles; the icon marker (forge/voxel/markers/<id>.png) floats above every resource. Same 4 pixels per unit as the districts.",
       "path": "forge/voxel/sheets/",
       "markers": "forge/voxel/markers/",
-      "scale": 0.627
+      "scale": 0.85
     }
   }
 }

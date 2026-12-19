@@ -131,7 +131,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
       const name = resourceSpriteId(art, id, improved);
       if (!name || !win.fetch || !listed(art.markers)?.has(id)) return null;
       const sheet = fetchArt(`${art.path}${name}.json`, true);
-      return sheet ? { image: sheet.image, index: sheet.index, scale: art.scale } : null;
+      return sheet ? { image: sheet.image, index: sheet.index, scale: art.scale, key: name } : null;
     },
     marker(id) {
       const art = ruleset.skin?.resourceArt;
