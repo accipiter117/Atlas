@@ -67,6 +67,7 @@ async function main() {
   text.strings[preset.nameKey] = config.name;
   text.strings[preset.descriptionKey] = config.text;
   for (const [id, name] of Object.entries(preset.source.regionNames)) text.strings[`region.${id}.name`] = name;
+  for (const a of config.areas ?? []) text.strings[`area.${a.id}.name`] = a.name;
   text.strings = Object.fromEntries(Object.entries(text.strings).sort(([a], [b]) => (a < b ? -1 : 1)));
   writeFileSync(textFile, `${JSON.stringify(text, null, 2)}\n`);
   writeFileSync(join(ROOT, 'maps', 'earth', `${config.id}.coast.json`), `${JSON.stringify(overlay)}\n`);

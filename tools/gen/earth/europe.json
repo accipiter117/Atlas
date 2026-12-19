@@ -606,5 +606,23 @@
       "lat": 33.5,
       "lon": -5.0
     }
+  ],
+  "areas": [
+    {"id": "britannia", "name": "Britannia", "provinces": ["anglia", "cambria", "scotia", "insulae", "hibernia"], "resources": ["silver", "cheese", "salt"]},
+    {"id": "francia", "name": "Francia", "provinces": ["normannia", "francia", "flandria", "aquitania", "burgundia", "provincia"], "resources": ["wine", "salt", "truffles", "cheese"]},
+    {"id": "iberia", "name": "Iberia", "provinces": ["castella", "legio", "lusitania", "aragonia", "catalonia", "al_andalus"], "resources": ["olives", "citrus", "silver", "saffron"]},
+    {"id": "germania", "name": "Germania", "provinces": ["saxonia", "franconia", "bavaria", "lotharingia", "bohemia"], "resources": ["silver", "salt", "honey"]},
+    {"id": "italia", "name": "Italia", "provinces": ["lombardia", "venetia", "tuscia", "latium", "apulia", "sicilia", "sardinia"], "resources": ["wine", "olives", "marble"]},
+    {"id": "scandinavia", "name": "Scandinavia", "provinces": ["dania", "norvegia", "suecia"], "resources": ["furs", "amber"]},
+    {"id": "baltic", "name": "The Baltic", "provinces": ["pomerania", "prussia", "livonia"], "resources": ["amber", "furs", "honey"]},
+    {"id": "polonia", "name": "Polonia", "provinces": ["polonia_maior", "polonia_minor", "silesia", "masovia"], "resources": ["salt", "honey", "furs"]},
+    {"id": "pannonia", "name": "Pannonia", "provinces": ["hungaria", "transilvania", "croatia", "wallachia"], "resources": ["gold_ore", "wine", "salt"]},
+    {"id": "balkans", "name": "The Balkans", "provinces": ["serbia", "bulgaria", "thracia", "macedonia", "graecia"], "resources": ["silver", "marble", "honey"]},
+    {"id": "rus", "name": "Rus'", "provinces": ["rus_kiev", "novgorod", "galicia_ruthenia"], "resources": ["furs", "honey", "caviar"]},
+    {"id": "pontic_steppe", "name": "The Pontic Steppe", "provinces": ["cumania"], "resources": ["caviar", "salt"]},
+    {"id": "anatolia", "name": "Anatolia", "provinces": ["anatolia", "cappadocia", "armenia"], "resources": ["silk", "wine", "saffron", "marble", "dyes"]},
+    {"id": "levant_mesopotamia", "name": "The Levant and Mesopotamia", "provinces": ["syria", "palaestina", "mesopotamia"], "resources": ["murex", "sugar", "cotton", "citrus", "dates", "camels"]},
+    {"id": "egypt", "name": "Egypt", "provinces": ["aegyptus"], "resources": ["papyrus", "cotton", "sugar", "rice", "dates", "camels"]},
+    {"id": "maghreb", "name": "The Maghreb", "provinces": ["maghreb", "ifriqiya"], "resources": ["coral", "ivory", "olives", "dates", "camels"]}
   ]
 }

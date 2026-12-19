@@ -480,6 +480,8 @@ export function toPreset(grid, config, m) {
     regions: { ids, legend: rLegend, rows: rRows, labels: Object.fromEntries(ids.filter((id) => m.labels[id]).map((id) => [id, m.labels[id]])) },
     starts: m.markers.filter((x) => x.kind === 'start').map((x) => ({ col: x.col, row: x.row, ...(x.civ ? { civ: x.civ } : {}) })),
     source: { generator: 'tools/gen/earth-map.mjs', data: 'Natural Earth', kmPerHex: config.kmPerHex, lat0: config.lat0, box: config.box, size: config.size, regionNames: m.regionNames, cities: m.markers.filter((x) => x.kind === 'city') },
+    // December 2026: the larger regions and their resources, straight from the config (names go to the text).
+    ...(config.areas ? { areas: config.areas.map(({ name, ...a }) => a) } : {}),
   };
 }
 

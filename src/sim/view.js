@@ -127,6 +127,8 @@ export function view(state, factionId, ruleset = null, opts = {}) {
     })() : null,
     // H1/H4: the named regions of a real-world map (geography is public once explored).
     ...(map.region ? { region: mask(map.region), regionIds: map.regionIds.slice() } : {}),
+    // December 2026: the larger regions that stand in for continents (public geography too).
+    ...(map.area ? { area: mask(map.area), areaIds: map.areaIds.slice() } : {}),
   };
   // Cities: your own in full; others where you have explored, outside details only.
   out.cities = [];

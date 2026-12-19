@@ -420,5 +420,21 @@
       "lat": 30.3,
       "lon": 107.8
     }
+  ],
+  "areas": [
+    {"id": "guanzhong", "name": "Guanzhong and the West", "provinces": ["guanzhong", "longxi", "hanzhong", "hexi"], "resources": ["jade", "silk", "rice"]},
+    {"id": "central_plain", "name": "The Central Plain", "provinces": ["zhou_domain", "yingchuan", "liang", "nanyang"], "resources": ["silk", "dyes", "rice"]},
+    {"id": "north_china", "name": "The North China Plain", "provinces": ["zhao_lands", "zhongshan", "dai", "youyan"], "resources": ["salt", "furs", "rice"]},
+    {"id": "shandong", "name": "Shandong", "provinces": ["qi_lands"], "resources": ["silk", "salt", "rice"]},
+    {"id": "chu", "name": "Chu and the Huai", "provinces": ["huai", "chu_east", "jianghan", "xiang"], "resources": ["gold_ore", "dyes", "tea", "rice", "bamboo"]},
+    {"id": "jiangnan", "name": "Jiangnan", "provinces": ["wu_yue", "yuezhang", "min", "taiwan"], "resources": ["tea", "silk", "pearls", "rice", "bamboo"]},
+    {"id": "bashu", "name": "Ba and Shu", "provinces": ["shu", "ba"], "resources": ["tea", "salt", "spices", "rice", "bamboo"]},
+    {"id": "southwest", "name": "The Southwest", "provinces": ["dian", "qianzhong"], "resources": ["silver", "tea", "ivory", "rice", "bamboo", "bananas"]},
+    {"id": "lingnan", "name": "Lingnan", "provinces": ["lingnan", "hainan", "red_river"], "resources": ["pearls", "citrus", "sugar", "ivory", "rice", "bamboo", "bananas"]},
+    {"id": "northern_steppe", "name": "The Northern Steppe", "provinces": ["mongolia", "donghu", "ordos", "hetao"], "resources": ["furs", "gold_ore", "camels"]},
+    {"id": "manchuria", "name": "Manchuria", "provinces": ["buyeo", "liaodong", "liaoxi"], "resources": ["furs", "pearls", "honey", "rice"]},
+    {"id": "korea", "name": "Korea", "provinces": ["wanggeom", "jin_korea"], "resources": ["gold_ore", "silver", "rice"]},
+    {"id": "japan", "name": "Japan", "provinces": ["kyushu", "west_honshu", "kinai", "shikoku"], "resources": ["cherry", "silver", "pearls", "rice", "bamboo"]},
+    {"id": "western_highlands", "name": "The Western Highlands", "provinces": ["qiang", "tibet"], "resources": ["gold_ore", "salt", "camels"]}
   ]
 }

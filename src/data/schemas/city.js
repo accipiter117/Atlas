@@ -117,7 +117,7 @@ export const improvements = entryType('improvements', {
 // Districts (docs/DISTRICTS.md, src/sim/districts.js): placed on a tile, earn adjacency, hold buildings.
 const fromTile = obj({
   terrain: ref('terrain'), feature: ref('features'), resource: ref('resources'), improvement: ref('improvements'),
-  resourceClass: oneOf(['bonus', 'luxury', 'strategic']), district: str(), anyDistrict: bool(), river: bool(), wonder: bool(), seaResource: bool(),
+  resourceClass: oneOf(['bonus', 'luxury', 'strategic', 'fuel']), district: str(), anyDistrict: bool(), river: bool(), wonder: bool(), seaResource: bool(),
 });
 export const districts = entryType('districts', {
   era: ref('eras'),

@@ -1336,3 +1336,13 @@ District and resource art are skin data, not code: the skin names the sheet fold
 Matthew chose the Woodland Witcher campaign's hand-made pixel trees over the Sprite Forge trees that Conquest uses. They are ported as sheets (not drawn in code) so they go through the same scenery data as everything else, at two sheet pixels per art pixel so the campaign's bare winter trees (half an art pixel each) keep the same size against them, as on the campaign map.
 
 Seasons are presentation only: the season follows the turn number and never reaches the rules, saves or the AI, so no balance or save changes. Two turns a season (as in Woodland, where a season is two rounds), so a year passes every eight turns and the map does not flicker every turn. Snow follows distance from the map's middle row towards either edge (both poles alike) with a ragged edge from cosmetic noise, and deserts never snow. Jungles stay green all year. Seasons in the rules (harvests, winter campaigning) would be a separate, balanced change.
+
+## December 2026: regions instead of continents
+
+- Matthew: our maps are too small for continents, so they have regions (Anatolia, Iberia, Britannia...), and resources are tied to regions so that civs do not all start with the full variety. Plan and lists: project doc claude/atlas-regions-plan.md.
+- In code a region is an "area" (src/sim/areas.js), because "region" already names the smaller provinces of the real-world maps (map.region, used by the AI's goals and theatre domination). Players see Region and Province.
+- Real-world maps: mapPresets areas [{ id, provinces, resources }] (source of truth in tools/gen/earth/<map>.json, copied by the generator; names in text area.<id>.name). Sea hexes take the region of the land they touch most.
+- Rule: a resource tied to any region of a map appears only in those regions; a luxury tied nowhere does not appear on that map; untied bonus and strategic resources go anywhere their terrain allows. Each tied resource is placed at least mapgen.areaTiedMin (2) times per region before the shares fill in.
+- Random maps: generateAreas splits each landmass into regions of about mapgen.areaSize (150) land hexes from far-apart seeds, names them from mapgen.areaNames, and deals mapgen.areaLuxuries (3) luxuries to each, least-dealt first, among those that can grow there.
+- Baked resources on real-world maps are kept unless their region forbids them (keeping them protects the theatres' set-up cities, whose food came from them). Europe's Anatolia also has wine (Armenia), which Ani needs.
+- Resource class fuel added: stockpiled like strategic, counts as a strategic in deals and blocks districts like other special resources.

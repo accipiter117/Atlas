@@ -97,7 +97,7 @@ export function placementProblem(state, ruleset, city, id, tile) {
   } else if (terrain.water) return 'badTerrain';
   // Only resources the faction can see block a district (one still hidden by a tech does not).
   const res = resourceOf(state, ruleset, tile);
-  if (res && (res.class === 'strategic' || res.class === 'luxury') && (!res.revealedBy || knows(state, city.faction, res.revealedBy))) return 'resource';
+  if (res && (res.class === 'strategic' || res.class === 'fuel' || res.class === 'luxury') && (!res.revealedBy || knows(state, city.faction, res.revealedBy))) return 'resource';
   // Another city's centre next door (only one the faction has found: unexplored land hides it).
   const fog = state.fog?.[city.faction];
   for (const j of nbs) if (j !== city.tile && (!fog || fog[j] !== 0) && isCentre(state, j)) return 'nextToOtherCity';

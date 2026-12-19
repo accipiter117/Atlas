@@ -147,6 +147,14 @@ export function createMapHud(g) {
     const featureId = map.feature[tile] >= 0 ? map.featureIds[map.feature[tile]] : null;
     const resourceId = map.resource[tile] >= 0 ? map.resourceIds[map.resource[tile]] : null;
     const improvementId = map.improvement && map.improvement[tile] >= 0 ? map.improvementIds[map.improvement[tile]] : null;
+    // December 2026: the region (Civ VI's continent) and, on real-world maps, the province.
+    const areaId = map.area?.[tile] >= 0 ? map.areaIds[map.area[tile]] : null;
+    const provinceId = map.region?.[tile] >= 0 ? map.regionIds[map.region[tile]] : null;
+    if (areaId) {
+      const area = name(`area.${areaId}.name`, areaId);
+      const province = provinceId ? name(`region.${provinceId}.name`, provinceId) : null;
+      lines.push({ text: province && province !== area ? g.tt('hex.areaProvince', { area, province }) : g.tt('hex.area', { area }), muted: true });
+    }
     if (featureId) lines.push({ text: name(g.ruleset.features[featureId]?.nameKey, featureId) });
     if (map.river?.[tile]) lines.push({ text: g.tt('hex.river') });
     if (resourceId) lines.push({ icon: RESOURCE_ICONS.has(resourceId) ? `res-${resourceId}` : null, text: g.tt('hex.resource', { name: name(g.ruleset.resources[resourceId]?.nameKey, resourceId) }) });

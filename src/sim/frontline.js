@@ -23,6 +23,7 @@
 
 import { grantStartBuildings } from './districts.js';
 import { neighbourCache } from './map.js';
+import { setAreas } from './areas.js';
 import { distance } from './borders.js';
 
 const tun = (ruleset) => ruleset?.tuning?.frontline ?? {};
@@ -107,6 +108,8 @@ export function buildPresetMap(ruleset, presetId) {
       }
     }
   }
+  // December 2026: the larger regions (areas) that stand in for continents, and the resources tied to each.
+  if (p.areas?.length && map.region) setAreas(map, p.areas.map((a) => ({ id: a.id, resources: a.resources ?? [], provinces: a.provinces.map((x) => map.regionIds.indexOf(x)) })));
   // Start tiles: each side's first city, so anything that asks for starts still works.
   // H1: a world map lists its start markers instead (or none, and the game finds fair ones).
   if (p.kind === 'world') {

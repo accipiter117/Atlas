@@ -16,6 +16,7 @@ import { createRng, forkSeed } from '../core/rng.js';
 import { fractalNoise } from '../core/noise.js';
 import { hexToPixel } from '../core/hex.js';
 import { tileHex, neighbourTiles, neighbourCache } from './map.js';
+import { generateAreas, homesOf } from './areas.js';
 
 export class MapgenError extends Error {}
 
@@ -339,6 +340,9 @@ export function generateMap(ruleset, opts) {
   map.resource = resource;
   map.river = river;
   map.rivers = rivers;
+  // December 2026: regions in place of continents, with luxuries dealt out among them.
+  const allowedAt = (id, i) => resourceAllowed(ruleset.resources[id], terrainIds[terrain[i]], feature[i] >= 0 ? featureIds[feature[i]] : null, Boolean(hills[i]), roleOf[i]);
+  generateAreas(map, ruleset, rng, (i) => roleOf[i] === 'land' || roleOf[i] === 'mountain', allowedAt);
   scatterResources(map, ruleset, rng, { level, roleOf });
 
   // 10. Fair starts.
@@ -403,6 +407,35 @@ export function scatterResources(map, ruleset, rng, { level = 1, roleOf = null }
   for (let i = 0; i < N; i += 1) if (map.resource[i] >= 0) count[map.resourceIds[map.resource[i]]] = (count[map.resourceIds[map.resource[i]]] ?? 0) + 1;
   const near = (i, id, ring) => nbs[i].some((j) => j >= 0 && (map.resource[j] === index[id] || (ring > 1 && nbs[j].some((k) => k >= 0 && map.resource[k] === index[id]))));
   const pull = g.resourceVarietyPull ?? 0.6;
+  const homes = homesOf(map, ruleset);
+  const allowedHere = (r, i) => {
+    const terrainId = map.terrainIds[map.terrain[i]];
+    const featureId = map.feature[i] >= 0 ? map.featureIds[map.feature[i]] : null;
+    if (!resourceAllowed(r, terrainId, featureId, Boolean(map.hills[i]), role(i)) || near(i, r.id, 1)) return false;
+    const home = homes(r.id);
+    if (home && !home.has(map.area?.[i])) return false;
+    return !r.nearTerrain || nbs[i].some((j) => j >= 0 && map.terrain[j] >= 0 && role(j) === 'land' && r.nearTerrain.includes(map.terrainIds[map.terrain[j]]));
+  };
+  // December 2026: first, every region gets a few of each resource tied to it (mapgen.areaTiedMin), so a
+  // small region still has its goods; the shares below then fill in the rest.
+  if (map.areaResources) {
+    const byArea = map.areaIds.map(() => []);
+    for (let i = 0; i < N; i += 1) if (map.terrain[i] >= 0 && map.area[i] >= 0) byArea[map.area[i]].push(i);
+    map.areaResources.forEach((list, k) => {
+      for (const id of list) {
+        const r = ruleset.resources?.[id];
+        if (!r || index[id] === undefined) continue;
+        let placed = 0;
+        for (const i of rng.shuffle(byArea[k].slice())) {
+          if (placed >= (g.areaTiedMin ?? 2)) break;
+          if (map.resource[i] >= 0 || !allowedHere(r, i)) continue;
+          map.resource[i] = index[id];
+          count[id] = (count[id] ?? 0) + 1;
+          placed += 1;
+        }
+      }
+    });
+  }
   const twoAway = g.resourceTwoAway ?? 0.3;
   for (const [group, roles] of [['land', ['land']], ['water', ['coast', 'lake']]]) {
     const tiles = [];
@@ -411,13 +444,10 @@ export function scatterResources(map, ruleset, rng, { level = 1, roleOf = null }
     const want = Math.round(tiles.length * (share[group] ?? 0) * level);
     for (const i of rng.shuffle(tiles.filter((t) => map.resource[t] < 0))) {
       if (have >= want) break;
-      const terrainId = map.terrainIds[map.terrain[i]];
-      const featureId = map.feature[i] >= 0 ? map.featureIds[map.feature[i]] : null;
       const options = [];
       let total = 0;
       for (const r of list) {
-        if (index[r.id] === undefined || !resourceAllowed(r, terrainId, featureId, Boolean(map.hills[i]), role(i)) || near(i, r.id, 1)) continue;
-        if (r.nearTerrain && !nbs[i].some((j) => j >= 0 && map.terrain[j] >= 0 && role(j) === 'land' && r.nearTerrain.includes(map.terrainIds[map.terrain[j]]))) continue;
+        if (index[r.id] === undefined || !allowedHere(r, i)) continue;
         const w = (r.frequency ?? 1) / (1 + (count[r.id] ?? 0) * pull) * (near(i, r.id, 2) ? twoAway : 1);
         options.push([r.id, w]);
         total += w;

@@ -42,7 +42,7 @@ export function unitResourceCost(ruleset, def) {
 }
 
 /** The strategic resources in these rules. */
-export const strategicResources = (ruleset) => Object.values(ruleset.resources ?? {}).filter((r) => r.class === 'strategic').map((r) => r.id);
+export const strategicResources = (ruleset) => Object.values(ruleset.resources ?? {}).filter((r) => r.class === 'strategic' || r.class === 'fuel').map((r) => r.id);
 
 /** Start of a faction's turn (working copy): each source adds to the stockpile. */
 export function startStockpileTurn(state, ruleset, factionId) {

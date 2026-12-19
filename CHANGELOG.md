@@ -1,5 +1,15 @@
 # Changelog
 
+## Atlas: regions in place of continents, and luxuries tied to them (Dec 2026)
+
+- Every map now has regions, Atlas's version of Civ VI's continents. The real-world maps group their provinces into 14 to 16 named regions each (the Mediterranean: Iberia, Gaul, Italia, Hellas, Anatolia, Egypt and more; Europe: Britannia, Francia, Scandinavia, Germania, Rus' and more; East Asia: the Central Plain, Jiangnan, Korea, Japan and more). Random maps split each landmass into regions with invented names (the Westmarch, Highvale, the Amber Coast).
+- Zoomed out, the map names the regions; the hex tooltip shows the region (and the province on real-world maps).
+- Luxuries belong to regions: on the real-world maps each region has its own two to five (Italia: wine, olives, marble; Egypt: papyrus, cotton, salt; Japan: cherry trees, silver, pearls), and they appear only there, so each civ starts with its own goods and the rest must be traded or taken. Random maps deal three luxuries to each region. Every region gets at least a couple of each of its goods.
+- A few bonus resources have homes too (bamboo, bananas, rice, dates, camels); the rest, and the strategic resources, still go wherever their terrain allows.
+- The real-world maps' own resources stay only where their region allows (no more silk and jade beside Rome).
+- A fourth resource type, fuel (coal, oil, uranium), for later eras: stockpiled like strategic resources. None are in the game yet.
+- Salt and silver can now also sit on grassland; furs need a forest; coral no longer needs a reef.
+
 ## Atlas: resources back to their icon markers alone (Dec 2026)
 
 - Matthew found the resource objects on the hex unclear, so each resource now shows only its round icon marker, as before. The object sheets and the scatter layout stay in the repo, switched off in the skin (resourceArt.objects: false).

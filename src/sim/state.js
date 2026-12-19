@@ -8,6 +8,7 @@ import { normaliseSeed, fork, createRng, forkSeed } from '../core/rng.js';
 import { hashValue } from '../core/hash.js';
 import { clone, deepFreeze } from '../core/clone.js';
 import { generateMap, startsOnMap, scatterResources, scatterWorldFeatures } from './mapgen.js';
+import { homesOf } from './areas.js';
 import { tileHex } from './map.js';
 import { theatreOf, rosterOf, orderStarts, setUpHistory, setUpReligions } from './theatre.js';
 import { minorFactions, emptyMinors, placeMinors } from './minors.js';
@@ -191,6 +192,15 @@ function buildWorld(state, ruleset, setup, factions, { preset = null, worldMap =
   // the same share of land and shore as a generated map (tuning mapgen.topUpWorldMaps).
   if (worldMap && ruleset.tuning?.mapgen?.topUpWorldMaps) {
     const level = ruleset.tuning.mapgen.resourceLevels?.[mapOpts.resources ?? 'standard'] ?? 1;
+    // December 2026: on a map with regions, the map's own resources (scattered by terrain alone: silk
+    // next to Rome) are kept only where their region allows them; the scatter then adds the rest.
+    if (state.map.areaResources) {
+      const homes = homesOf(state.map, ruleset);
+      state.map.resource = state.map.resource.map((r, i) => {
+        const home = r >= 0 ? homes(state.map.resourceIds[r]) : null;
+        return home && !home.has(state.map.area[i]) ? -1 : r;
+      });
+    }
     scatterWorldFeatures(state.map, ruleset, createRng(forkSeed(mapOpts.seed, 'features')));
     scatterResources(state.map, ruleset, createRng(forkSeed(mapOpts.seed, 'resources')), { level });
   }

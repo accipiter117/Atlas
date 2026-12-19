@@ -62,7 +62,8 @@ export const features = entryType('features', {
 });
 
 export const resources = entryType('resources', {
-  class: req(oneOf(['bonus', 'luxury', 'strategic'])),
+  // December 2026: fuel (coal, oil, uranium) for later eras; stockpiled like strategic resources.
+  class: req(oneOf(['bonus', 'luxury', 'strategic', 'fuel'])),
   yields: yields(),
   revealedBy: ref('techs'),
   improvement: ref('improvements', { cascade: 'clear' }),

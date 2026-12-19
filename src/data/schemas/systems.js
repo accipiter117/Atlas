@@ -95,6 +95,10 @@ export const mapPresets = entryType('mapPresets', {
   rivers: list(list(list(int(0, 99999)))),
   // H1: named regions: ids, a letter per hex (rows), the letter legend, label positions.
   regions: obj({ ids: req(list(str())), legend: req(obj({}, { open: true })), rows: req(list(str())), labels: obj({}, { open: true }) }),
+  // December 2026: the larger regions (Iberia, Britannia, Anatolia) that stand in for Civ VI's continents: each
+  // groups provinces from regions.ids and names the resources tied to it (a resource tied anywhere on the map
+  // appears only in its regions; a luxury tied nowhere does not appear). Names: text area.<id>.name.
+  areas: list(obj({ id: req(str()), provinces: req(list(str())), resources: list(ref('resources')) })),
   // H1: start markers on a world map (true start locations), optionally for a named faction.
   starts: list(obj({ col: req(int(0, 200)), row: req(int(0, 200)), civ: str() }, { open: true })),
   // A world map offered in Setup beside the generated map types (the Witcher's Continent).

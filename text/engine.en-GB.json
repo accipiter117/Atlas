@@ -1307,6 +1307,7 @@
     "district.from.class.bonus": "bonus resource",
     "district.from.class.luxury": "luxury resource",
     "district.from.class.strategic": "strategic resource",
+    "district.from.class.fuel": "fuel resource",
     "district.adjLine": "{amount} {yield}: {from} x{count}",
     "district.adjNone": "no adjacency bonus",
     "district.why.badTerrain": "It can not go on this kind of land.",

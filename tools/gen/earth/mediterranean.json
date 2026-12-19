@@ -95,5 +95,22 @@
     { "id": "numidia", "name": "Numidia", "lat": 35.8, "lon": 5.5 },
     { "id": "mauretania", "name": "Mauretania", "lat": 33.8, "lon": -5.5 },
     { "id": "sahara", "name": "The Sahara", "lat": 27.0, "lon": 2.0 }
+  ],
+  "areas": [
+    {"id": "iberia", "name": "Iberia", "provinces": ["hispania", "baetica", "lusitania", "baleares"], "resources": ["silver", "olives", "gold_ore"]},
+    {"id": "gaul", "name": "Gaul", "provinces": ["gallia", "narbonensis"], "resources": ["wine", "salt", "cheese"]},
+    {"id": "germania", "name": "Germania", "provinces": ["germania"], "resources": ["furs", "honey"]},
+    {"id": "italia", "name": "Italia", "provinces": ["italia", "cisalpina", "alpes", "magna_graecia", "sicilia", "sardinia", "corsica"], "resources": ["wine", "olives", "marble"]},
+    {"id": "illyricum", "name": "Illyricum and Dacia", "provinces": ["illyria", "pannonia", "dacia"], "resources": ["gold_ore", "salt", "honey"]},
+    {"id": "hellas", "name": "Hellas", "provinces": ["hellas", "macedonia", "thracia", "creta", "aegean"], "resources": ["marble", "olives", "honey", "sponges"]},
+    {"id": "anatolia", "name": "Anatolia", "provinces": ["anatolia", "asia", "pontus", "cyprus"], "resources": ["saffron", "silver", "dyes"]},
+    {"id": "caucasus", "name": "Armenia and the Caucasus", "provinces": ["armenia", "caucasus"], "resources": ["wine", "silver", "furs"]},
+    {"id": "scythia", "name": "Scythia", "provinces": ["scythia", "sarmatia"], "resources": ["gold_ore", "furs", "caviar"]},
+    {"id": "levant", "name": "The Levant", "provinces": ["levant", "syria"], "resources": ["murex", "dyes", "citrus", "dates", "camels"]},
+    {"id": "persia", "name": "Mesopotamia and Persia", "provinces": ["mesopotamia", "media", "persis"], "resources": ["saffron", "cotton", "pearls", "silk", "rice", "dates", "camels"]},
+    {"id": "arabia", "name": "Arabia", "provinces": ["arabia"], "resources": ["incense", "pearls", "gold_ore", "dates", "camels"]},
+    {"id": "egypt", "name": "Egypt", "provinces": ["aegyptus"], "resources": ["papyrus", "cotton", "salt", "rice", "dates", "camels"]},
+    {"id": "libya", "name": "Libya", "provinces": ["cyrenaica", "libya", "sahara"], "resources": ["salt", "ivory", "dates", "camels"]},
+    {"id": "africa", "name": "Africa", "provinces": ["africa", "numidia", "mauretania"], "resources": ["ivory", "coral", "olives", "dates", "camels"]}
   ]
 }

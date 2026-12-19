@@ -340,6 +340,11 @@
     "mapgen": {
       "resourceShare": {"land": 0.2, "water": 0.22},
       "resourceVarietyPull": 0.6,
+      "areaSize": 150,
+      "areaMinSize": 12,
+      "areaLuxuries": 3,
+      "areaTiedMin": 2,
+      "areaNames": ["gen_westmarch", "gen_highvale", "gen_amber_coast", "gen_stonereach", "gen_greenlands", "gen_dunmere", "gen_salt_flats", "gen_ashford_downs", "gen_long_shore", "gen_redcliff", "gen_sunward_plains", "gen_frostmoor", "gen_heartlands", "gen_eastwold", "gen_golden_vale", "gen_thornfield", "gen_iron_hills", "gen_lowmarsh", "gen_windward_isles", "gen_oakhollow", "gen_silver_coast", "gen_brackenridge", "gen_far_steppe", "gen_mistvale", "gen_southern_reach", "gen_kingsmoor", "gen_cedar_hills", "gen_blackwater", "gen_painted_desert", "gen_harrowdale", "gen_twin_rivers", "gen_stormhaven", "gen_northern_wilds", "gen_larkspur", "gen_bronze_coast", "gen_fernwood", "gen_dry_uplands", "gen_whitecliff", "gen_lake_country", "gen_hollowmere"],
       "resourceTwoAway": 0.3,
       "topUpWorldMaps": true,
       "resourceLevels": {

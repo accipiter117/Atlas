@@ -308,7 +308,8 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     if (view.hover !== null) drawTileOutline(ctx, view.map, cam, view.hover, 'rgba(255,255,255,0.5)');
     if (view.path) drawPath(ctx, view.map, cam, view.pathFrom, view.path);
     // H8: region names (Italia, Guanzhong) at strategic zoom, like an old campaign map.
-    if (strategic && view.map.regionIds?.length) drawRegionNames(cam, visible);
+    // December 2026: zoomed out, the larger regions (Civ VI's continents) are named; maps without them name their provinces.
+    if (strategic && (view.map.areaIds?.length || view.map.regionIds?.length)) drawRegionNames(cam, visible);
     drawCamps(ctx, view.map, cam, view.camps);
     const cities = (pass) => drawCities(ctx, view.map, cam, view.cities, (f) => colours[f] ?? '#888', view.selectedCity, view.religionLens, strategic,
       { art: cityArt, extras: view.cityExtras, atlas, now: t0, smoke: ambient(), pass });
@@ -350,20 +351,24 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
   function regionLabelSpots() {
     if (regionSpots?.map === view.map) return regionSpots.spots;
     const m = view.map;
-    const tiles = m.regionIds.map(() => []);
-    for (let t = 0; t < m.region.length; t += 1) if (m.region[t] >= 0) tiles[m.region[t]].push(t);
+    const areas = Boolean(m.areaIds?.length);
+    const ids = areas ? m.areaIds : m.regionIds;
+    const of = areas ? m.area : m.region;
+    const land = (t) => !ruleset.terrain?.[m.terrainIds[m.terrain[t]]]?.water;
+    const tiles = ids.map(() => []);
+    for (let t = 0; t < of.length; t += 1) if (of[t] >= 0 && (!areas || land(t))) tiles[of[t]].push(t);
     const spots = [];
-    m.regionIds.forEach((id, k) => {
+    ids.forEach((id, k) => {
       if (!tiles[k].length) return;
       // Candidates: the map's own label first, then the region's hexes nearest its middle.
-      const lab = m.regionLabels?.[id];
+      const lab = areas ? null : m.regionLabels?.[id];
       let x = 0; let y = 0;
       for (const t of tiles[k]) { const c = tileCentre(m, t); x += c.x; y += c.y; }
       x /= tiles[k].length; y /= tiles[k].length;
       const near = tiles[k].map((t) => { const c = tileCentre(m, t); return { t, d: (c.x - x) ** 2 + (c.y - y) ** 2 }; }).sort((a, b) => a.d - b.d).slice(0, 16).map((e) => e.t);
       const own = lab && lab.col >= 0 && lab.col < m.width && lab.row >= 0 && lab.row < m.height ? [lab.row * m.width + lab.col] : [];
-      const name = ruleset.text?.[`region.${id}.name`] ?? m.regionNames?.[id] ?? id;
-      spots.push({ candidates: [...own, ...near], name, size: tiles[k].length });
+      const name = areas ? ruleset.text?.[`area.${id}.name`] ?? id : ruleset.text?.[`region.${id}.name`] ?? m.regionNames?.[id] ?? id;
+      spots.push({ candidates: [...own, ...near], name, size: tiles[k].length * (areas ? 1.6 : 1) });
     });
     regionSpots = { map: m, spots };
     return spots;

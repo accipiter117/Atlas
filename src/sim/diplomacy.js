@@ -550,7 +550,7 @@ export function evaluateDeal(state, ruleset, holder, deal, { opinion = null } = 
     if (x.type === 'gold') return sign * x.amount * (V.perGold ?? 1);
     if (x.type === 'goldPerTurn') return sign * x.amount * (V.goldPerTurnTurns ?? 30) * (V.goldPerTurnDiscount ?? 0.7) * (V.perGold ?? 1);
     if (x.type === 'resource') {
-      const kind = ruleset.resources?.[x.resource]?.class === 'strategic' ? 'strategic' : 'luxury';
+      const kind = ['strategic', 'fuel'].includes(ruleset.resources?.[x.resource]?.class) ? 'strategic' : 'luxury';
       if (sign > 0) return V[kind] ?? 40;
       // Giving away a spare copy (one you have twice) costs little; your last one costs its amenity or units.
       const spare = keptCopies(state, ruleset, x.giver, x.resource) >= 2;

@@ -43,7 +43,7 @@ export function wonderPlacementProblem(state, ruleset, city, id, tile) {
   if (!terrain || terrain.impassable || tid === 'mountain') return 'badTerrain';
   if (Boolean(p.water) !== Boolean(terrain.water)) return p.water ? 'needsWater' : 'badTerrain';
   const res = map.resource[tile] >= 0 ? ruleset.resources[map.resourceIds[map.resource[tile]]] : null;
-  if (res && (res.class === 'strategic' || res.class === 'luxury') && (!res.revealedBy || knows(state, city.faction, res.revealedBy))) return 'resource';
+  if (res && (res.class === 'strategic' || res.class === 'fuel' || res.class === 'luxury') && (!res.revealedBy || knows(state, city.faction, res.revealedBy))) return 'resource';
   if (p.terrain?.length && !p.terrain.includes(tid)) return 'badTerrain';
   // D4: on the shore (a water tile with land next to it), as Civ VI's Colossus and Great Lighthouse.
   if (p.shore && !neighbourCache(map)[tile].some((j) => j >= 0 && !ruleset.terrain[terrainId(state, j)]?.water)) return 'needsShore';
