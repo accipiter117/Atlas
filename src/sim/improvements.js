@@ -48,6 +48,10 @@ export function improvementProblem(state, ruleset, factionId, id, tile) {
   const resourceId = map.resource[tile] >= 0 ? map.resourceIds[map.resource[tile]] : null;
   const resource = resourceId ? ruleset.resources[resourceId] : null;
   if (resource?.improvement === id) return null; // the resource asks for exactly this
+  // December 2026 (Matthew): a resource takes only its own improvement (no mine on marble hills:
+  // stone and marble want a quarry); forts and roads still go anywhere.
+  // (Only a resource you can see: iron or nitre you have not discovered does not stop a farm.)
+  if (resource?.improvement && !def.defence && !def.war && !def.nextToSeaResource && (!resource.revealedBy || knows(state, factionId, resource.revealedBy))) return 'resourceImprovement';
   if (def.needsResource) return 'needsResource';
   // D2: the Fishery goes on water next to land and next to a sea resource (not on one).
   if (def.nextToSeaResource) {
@@ -98,4 +102,27 @@ export function roadBetween(state, ruleset, from, to) {
     if (!map.road[t]) { map.road[t] = 1; tiles.push(t); }
   }
   return tiles;
+}
+
+/**
+ * December 2026: bring a saved game's improvements in line with the current rules when it is
+ * loaded, so a rules change reaches a match in progress. An improvement on a resource that now
+ * asks for a different one (a mine on marble, from before quarries took stone and marble) becomes
+ * that resource's own improvement. Forts and war works are left alone. Returns how many changed.
+ */
+export function reconcileImprovements(state, ruleset) {
+  const map = state.map;
+  if (!map?.improvement || !map.improvementIds) return 0;
+  let changed = 0;
+  for (let i = 0; i < map.improvement.length; i += 1) {
+    if (map.improvement[i] < 0 || map.resource[i] < 0) continue;
+    const id = map.improvementIds[map.improvement[i]];
+    const def = ruleset.improvements?.[id];
+    const want = ruleset.resources?.[map.resourceIds[map.resource[i]]]?.improvement;
+    if (!def || !want || want === id || def.defence || def.war || def.road) continue;
+    if (!map.improvementIds.includes(want)) map.improvementIds.push(want);
+    map.improvement[i] = map.improvementIds.indexOf(want);
+    changed += 1;
+  }
+  return changed;
 }

@@ -109,3 +109,32 @@ test('the theatres bring their period wonders, with Civ VI placement rules', asy
   s.map.resource[t] = -1;
   assert.equal(wonderPlacementProblem(s, asia, city, 'forbidden_city', t), null);
 });
+
+test('Mining unlocks quarries; stone and marble take a quarry, never a mine; a save picks this up', async () => {
+  const { reconcileImprovements } = await import('../../src/sim/index.js');
+  assert.equal(rs.improvements.quarry.requires.tech, 'mining');
+  assert.equal(rs.resources.stone.improvement, 'quarry');
+  assert.equal(rs.resources.marble.improvement, 'quarry');
+  const { s, me, city, f } = oneCity();
+  const t = ring(s, city.tile).find((j) => s.owner[j] === city.id && !rs.terrain[s.map.terrainIds[s.map.terrain[j]]].water);
+  s.map.terrain[t] = s.map.terrainIds.indexOf('grassland');
+  s.map.feature[t] = -1;
+  s.map.improvement[t] = -1;
+  // Stone on flat grassland: a quarry with only Mining known.
+  s.map.hills[t] = 0;
+  s.map.resource[t] = s.map.resourceIds.indexOf('stone');
+  f.research.known = ['mining'];
+  assert.equal(improvementProblem(s, rs, me, 'quarry', t), null);
+  // Marble on hills: a quarry, not a mine.
+  s.map.hills[t] = 1;
+  s.map.resource[t] = s.map.resourceIds.indexOf('marble');
+  assert.equal(improvementProblem(s, rs, me, 'mine', t), 'resourceImprovement');
+  assert.equal(improvementProblem(s, rs, me, 'quarry', t), null);
+  // An old save's mine on marble becomes a quarry when it is loaded.
+  s.map.improvementIds ??= [];
+  if (!s.map.improvementIds.includes('mine')) s.map.improvementIds.push('mine');
+  s.map.improvement[t] = s.map.improvementIds.indexOf('mine');
+  assert.equal(reconcileImprovements(s, rs), 1);
+  assert.equal(s.map.improvementIds[s.map.improvement[t]], 'quarry');
+  assert.equal(reconcileImprovements(s, rs), 0);
+});

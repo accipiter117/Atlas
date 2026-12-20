@@ -1,5 +1,11 @@
 # Changelog
 
+## Atlas: quarries with Mining, and each resource takes its own improvement (Dec 2026)
+
+- Mining now unlocks quarries as well as mines (quarries used to need Masonry), so stone on flat land can be quarried early.
+- A resource hex takes only its own improvement: stone and marble a quarry, iron and silver a mine, and so on. A mine can no longer go on marble hills. Forts and roads still go anywhere.
+- Games in progress pick this up when loaded: a mine already built on stone or marble becomes a quarry.
+
 ## Atlas: city-states in their region's troops (Dec 2026)
 
 - City-states now field the new Sprite Forge troops of their region instead of the old flat sprites: Syracuse, Sparta and Tyre in Mediterranean kit, Babylon and Damascus in Nile and Persian kit (Islamic from the medieval era), the Warring States city-states in Chinese kit, Yue and Yemaek in East Sea kit, the Qiang in steppe kit, Venice, Genoa and the Papal States in Latin kit, the Taifas and the Fatimids in Islamic kit. They have no uniques; their districts also use their region's building set.

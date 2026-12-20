@@ -6,7 +6,7 @@
 // so the screen cannot show what your units and cities cannot see. Every
 // change goes through applyCommand.
 
-import { validDistrictTiles, districtAdjacency, builderTargets, improvementProblem, validWonderTiles, plannedWonderTile, placesOnTile, tileYields, placementProblem, wonderPlacementProblem, housingOf } from '../sim/index.js';
+import { reconcileImprovements, validDistrictTiles, districtAdjacency, builderTargets, improvementProblem, validWonderTiles, plannedWonderTile, placesOnTile, tileYields, placementProblem, wonderPlacementProblem, housingOf } from '../sim/index.js';
 import { adjacencyLines, adjacencySummary, adjacencyTotal, problemText } from './hud/districtText.js';
 import { createGame, applyCommand, view, findPath, currentFactionId, VISIBLE, UNEXPLORED, fingerprint, cityYields, itemCost, claimable, tilePrice, upkeepOf, atWar, buildSpec, attackProblem, combatKind, rangeOf, defenderAt, eraOf, cityHasWalls, cityMaxHp, scoreOf, sideOf, tileDistance, orderZones } from '../sim/index.js';
 import { estimateOdds } from './odds.js';
@@ -54,6 +54,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     map: { size: mapSize, type: mapType },
     raiders: 'on',
   };
+  // December 2026: a saved game picks up rule changes to improvements (a mine on marble becomes a quarry).
+  if (resume) reconcileImprovements(resume.state, ruleset);
   let state = resume ? resume.state : createGame(ruleset, setup);
   // Every command that changed the game, in order: with the seed, this rebuilds it exactly (saves, replays).
   const log = resume ? resume.log.slice() : [];

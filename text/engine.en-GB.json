@@ -404,6 +404,7 @@
     "game.unit.charges": "Charges {n}",
     "game.refused.alreadyBuilt": "That is already built here.",
     "game.refused.needsHills": "That needs hills.",
+    "game.refused.resourceImprovement": "This resource needs its own improvement here.",
     "game.refused.needsResource": "That needs a matching resource on this hex.",
     "game.refused.notYourLand": "Builders can only improve your own land.",
     "game.refused.badTerrain": "That cannot go on this terrain.",

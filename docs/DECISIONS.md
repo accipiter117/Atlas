@@ -1350,3 +1350,8 @@ Seasons are presentation only: the season follows the turn number and never reac
 ## December 2026: city-state troops
 
 - City-states (minors) get look and lookLater like civs; unitArtKeys and the district culture lookup fall back from factions to minors, and the map view's civ table maps a city-state's seat to its minor id. Ancient Mediterranean and Near Eastern city-states move to Orthodox or Islamic kit for medieval units, as the civs of their looks do; Armenia goes Orthodox. Witcher city-states are unchanged (the Witcher stack has its own armies).
+
+## December 2026: quarries and resource improvements
+
+- Matthew: Mining unlocks mines and quarries; stone and marble take quarries, not mines. improvementProblem now refuses any improvement other than a resource's own on its hex ("resourceImprovement"), except forts (defence) and war works; roads were never affected.
+- reconcileImprovements (src/sim/improvements.js) runs when a save is resumed (src/ui/game.js) so a rules change reaches a match in progress: an improvement on a resource that now wants a different one becomes that one. It is a load-time repair, like a migration, not a player action; it does not touch the command log, so an old game's replay from its log is not exact after it (saves load from their snapshot, so play is unaffected).
