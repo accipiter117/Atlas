@@ -71,3 +71,17 @@ test('fuel resources are stockpiled like strategic ones', () => {
   const rs = { resources: { coal: { id: 'coal', class: 'fuel' }, iron: { id: 'iron', class: 'strategic' }, wine: { id: 'wine', class: 'luxury' } } };
   assert.deepEqual(strategicResources(rs).sort(), ['coal', 'iron']);
 });
+
+test('regional bonus resources stay in their regions on real-world maps: no bamboo in Spain', () => {
+  const regional = Object.values(ruleset.resources).filter((r) => r.regional).map((r) => r.id);
+  assert.deepEqual(regional.sort(), ['bamboo', 'bananas', 'camels', 'dates', 'rice']);
+  for (const id of WORLD) for (const seed of [7, 8]) {
+    const m = game({ preset: id }, seed).map;
+    for (let i = 0; i < m.resource.length; i += 1) {
+      const r = m.resource[i] >= 0 ? m.resourceIds[m.resource[i]] : null;
+      if (r && regional.includes(r)) assert.ok(m.areaResources[m.area[i]].includes(r), `${id}: ${r} in ${m.areaIds[m.area[i]]}`);
+    }
+  }
+  const med = game({ preset: 'earth_mediterranean' }).map;
+  assert.equal(med.resource.filter((r) => r >= 0 && med.resourceIds[r] === 'bamboo').length, 0);
+});

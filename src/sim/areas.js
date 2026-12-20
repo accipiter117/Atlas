@@ -14,6 +14,7 @@ import { neighbourCache } from './map.js';
 /** Give a map its regions: [{ id, provinces: [province index], resources: [resource id] }]. */
 export function setAreas(map, areas) {
   map.areaIds = areas.map((a) => a.id);
+  map.areaFixed = true; // regions from the map's own data, with a real-world resource list
   map.areaResources = areas.map((a) => (a.resources ?? []).slice());
   map.area = new Array(map.terrain.length).fill(-1);
   const byProvince = new Map();
@@ -130,5 +131,11 @@ export function homesOf(map, ruleset) {
   const tied = new Map();
   map.areaResources.forEach((list, k) => { for (const id of list) { if (!tied.has(id)) tied.set(id, new Set()); tied.get(id).add(k); } });
   const none = new Set();
-  return (id) => tied.get(id) ?? (ruleset.resources?.[id]?.class === 'luxury' ? none : null);
+  // December 2026: a regional bonus resource (bamboo, rice, dates) is also kept off a real-world map
+  // where no region lists it (no bamboo in Spain); on random maps it goes anywhere its terrain allows.
+  return (id) => {
+    if (tied.has(id)) return tied.get(id);
+    const r = ruleset.resources?.[id];
+    return r?.class === 'luxury' || (r?.regional && map.areaFixed) ? none : null;
+  };
 }

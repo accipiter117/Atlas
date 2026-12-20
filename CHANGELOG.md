@@ -1,5 +1,9 @@
 # Changelog
 
+## Atlas: regional bonus resources stay in their regions (Dec 2026)
+
+- Bamboo, bananas, rice, dates and camels now appear on a real-world map only in the regions that list them (bamboo in southern China and Japan, dates and camels in the deserts, rice in East Asia, Egypt and Persia). Before, a map with no region listing them let them grow anywhere (bamboo in Spain). Random maps still have them wherever the terrain allows. New games only.
+
 ## Atlas: quarries with Mining, and each resource takes its own improvement (Dec 2026)
 
 - Mining now unlocks quarries as well as mines (quarries used to need Masonry), so stone on flat land can be quarried early.

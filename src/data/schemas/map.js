@@ -76,6 +76,8 @@ export const resources = entryType('resources', {
   featureOnly: bool(),
   // Only beside land of one of these terrains (seals by tundra and snow coasts).
   nearTerrain: refs('terrain'),
+  // December 2026: on real-world maps, only in regions that list it (bamboo in East Asia, dates in the deserts).
+  regional: bool(),
   frequency: num(0, 10),
   amenities: int(0, 10),
   art: str(),
