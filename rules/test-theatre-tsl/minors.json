@@ -19,7 +19,12 @@
       "units": [
         "spearman",
         "archer"
-      ]
+      ],
+      "look": "mediterranean",
+      "lookLater": {
+        "look": "orthodox",
+        "from": "medieval"
+      }
     },
     {
       "op": "replace",
@@ -40,7 +45,12 @@
       "units": [
         "spearman",
         "archer"
-      ]
+      ],
+      "look": "mediterranean",
+      "lookLater": {
+        "look": "orthodox",
+        "from": "medieval"
+      }
     },
     {
       "op": "replace",
@@ -61,7 +71,12 @@
       "units": [
         "spearman",
         "archer"
-      ]
+      ],
+      "look": "mediterranean",
+      "lookLater": {
+        "look": "orthodox",
+        "from": "medieval"
+      }
     },
     {
       "id": "judea",
@@ -80,7 +95,12 @@
       ],
       "units": [
         "spearman"
-      ]
+      ],
+      "look": "nile_persia",
+      "lookLater": {
+        "look": "islamic",
+        "from": "medieval"
+      }
     },
     {
       "id": "numidia",
@@ -104,6 +124,11 @@
       "gift": {
         "unit": "horseman",
         "every": 15
+      },
+      "look": "nile_persia",
+      "lookLater": {
+        "look": "islamic",
+        "from": "medieval"
       }
     }
   ]

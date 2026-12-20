@@ -1,5 +1,10 @@
 # Changelog
 
+## Atlas: city-states in their region's troops (Dec 2026)
+
+- City-states now field the new Sprite Forge troops of their region instead of the old flat sprites: Syracuse, Sparta and Tyre in Mediterranean kit, Babylon and Damascus in Nile and Persian kit (Islamic from the medieval era), the Warring States city-states in Chinese kit, Yue and Yemaek in East Sea kit, the Qiang in steppe kit, Venice, Genoa and the Papal States in Latin kit, the Taifas and the Fatimids in Islamic kit. They have no uniques; their districts also use their region's building set.
+- Each city-state's look is data (look and lookLater in minors.json), like a civ's.
+
 ## Atlas: regions in place of continents, and luxuries tied to them (Dec 2026)
 
 - Every map now has regions, Atlas's version of Civ VI's continents. The real-world maps group their provinces into 14 to 16 named regions each (the Mediterranean: Iberia, Gaul, Italia, Hellas, Anatolia, Egypt and more; Europe: Britannia, Francia, Scandinavia, Germania, Rus' and more; East Asia: the Central Plain, Jiangnan, Korea, Japan and more). Random maps split each landmass into regions with invented names (the Westmarch, Highvale, the Amber Coast).

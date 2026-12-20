@@ -23,7 +23,8 @@ export function fallbackChain(kind, id, { faction, class: cls } = {}) {
  */
 export function unitArtKeys(ruleset, type, civ) {
   const keys = [];
-  const f = civ ? ruleset?.factions?.[civ] : null;
+  // A city-state (December 2026) wears its region's look the same way a civ does.
+  const f = civ ? ruleset?.factions?.[civ] ?? ruleset?.minors?.[civ] : null;
   if (civ) keys.push(`unit.${type}.${civ}`);
   const later = f?.lookLater;
   const eraOf = (id) => ruleset?.eras?.[id]?.index;

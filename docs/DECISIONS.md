@@ -1346,3 +1346,7 @@ Seasons are presentation only: the season follows the turn number and never reac
 - Random maps: generateAreas splits each landmass into regions of about mapgen.areaSize (150) land hexes from far-apart seeds, names them from mapgen.areaNames, and deals mapgen.areaLuxuries (3) luxuries to each, least-dealt first, among those that can grow there.
 - Baked resources on real-world maps are kept unless their region forbids them (keeping them protects the theatres' set-up cities, whose food came from them). Europe's Anatolia also has wine (Armenia), which Ani needs.
 - Resource class fuel added: stockpiled like strategic, counts as a strategic in deals and blocks districts like other special resources.
+
+## December 2026: city-state troops
+
+- City-states (minors) get look and lookLater like civs; unitArtKeys and the district culture lookup fall back from factions to minors, and the map view's civ table maps a city-state's seat to its minor id. Ancient Mediterranean and Near Eastern city-states move to Orthodox or Islamic kit for medieval units, as the civs of their looks do; Armenia goes Orthodox. Witcher city-states are unchanged (the Witcher stack has its own armies).

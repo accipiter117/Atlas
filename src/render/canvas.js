@@ -116,7 +116,8 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
   };
   const districtForge = (d, c, fullness) => {
     const art = ruleset.skin?.districtArt;
-    const look = ruleset.factions?.[civs[c?.faction] ?? c?.faction]?.look;
+    const civ = civs[c?.faction] ?? c?.faction;
+    const look = (ruleset.factions?.[civ] ?? ruleset.minors?.[civ])?.look;
     const id = districtSpriteId(art, d.id, { look, fullness, built: d.built, pillaged: Boolean(d.pillaged) });
     if (!id || !win.fetch) return null;
     const url = `${art.path}${id}.json`;

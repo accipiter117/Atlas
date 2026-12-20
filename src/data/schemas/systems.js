@@ -3,6 +3,7 @@
 // checked against them from day one.
 
 import { entryType, req, int, num, bool, oneOf, effects, key, str, obj, list, any, yields, refs, ref, colour, map } from './fields.js';
+import { LOOKS } from './factions.js';
 
 export const trade = entryType('trade', {
   kind: req(oneOf(['domestic', 'foreign'])),
@@ -221,6 +222,9 @@ export const minors = entryType('minors', {
   techs: refs('techs'),
   // H8: how its cities are drawn (a style in src/render/art/cityArt.js).
   cityStyle: oneOf(['ancient', 'stone', 'timber', 'bunker', 'mediterranean', 'northern', 'east_asian', 'steppe']),
+  // December 2026: the regional look its troops wear (and its district culture), as for civs: no uniques of its own.
+  look: oneOf(LOOKS),
+  lookLater: obj({ look: req(oneOf(LOOKS)), from: req(ref('eras')) }),
   // A unit given to the patron every few turns, in place of the type's own (Numidia's horsemen).
   gift: obj({ unit: req(str()), every: req(int(1, 100)) }),
   // Kept so old saves still find it, but never drawn for a new game (December 2026).
