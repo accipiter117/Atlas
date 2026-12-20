@@ -13,7 +13,7 @@
 
 import { missionaryMove } from './planners/religion.js';
 import { traderMove } from './planners/trade.js';
-import { harvestProblem, attackProblem, combatKind, rangeOf, improvementProblem, builderTargets, foundingProblem, findPath, atWar, tileYields, housingOf, UNEXPLORED, VISIBLE } from '../sim/index.js';
+import { harvestProblem, pillageableRoute, attackProblem, combatKind, rangeOf, improvementProblem, builderTargets, foundingProblem, findPath, atWar, tileYields, housingOf, UNEXPLORED, VISIBLE } from '../sim/index.js';
 import { neighbourCache } from '../sim/index.js';
 import { weightsOf, odds, dist } from './evaluate.js';
 import { surroundingsKnown } from './planners/expansion.js';
@@ -138,6 +138,8 @@ export function decideUnit(world, view, ruleset, memory, unit, ctx) {
   if (combatKind(ruleset, unit) === 'none') return null;
   const attack = bestAttack(world, view, ruleset, unit, memory.path ?? null, memory.stance ?? null);
   if (attack) return attack;
+  // December 2026: standing on an enemy's trade route, wreck it.
+  if (unit.moves > 0 && pillageableRoute(world, me, unit.tile)) return { cmd: { type: 'pillageTradeRoute', faction: me, unit: unit.id }, score: 3, reasonKey: 'ai.reason.pillageRoute', params: {} };
 
   // K5: outnumbered near the front, fall back to the nearest of our own fortifications.
   const fallBack = fortifiedRefuge(view, ruleset, unit);

@@ -18,7 +18,7 @@ import { noteGoalEvents } from './goals.js';
 import { setGovernment, setPolicy } from './government.js';
 import { choosePantheon, foundReligion, buyWithFaith as faithBuy, spreadReligion } from './religion.js';
 import { canBuild, completeItem } from './cities.js';
-import { startTradeRoute } from './trade.js';
+import { startTradeRoute, pillageTradeRoute } from './trade.js';
 import { assignSpy, startMission } from './espionage.js';
 import { chooseEvent } from './events.js';
 import { multiWorld, activeWorld, switchTo } from './worlds.js';
@@ -62,6 +62,7 @@ export const COMMANDS = Object.freeze({
   attack,
   cityAttack,
   pillageDistrict,
+  pillageTradeRoute,
   resolveBattle,
   autoResolveBattle,
   captureChoice,

@@ -1,5 +1,14 @@
 # Changelog
 
+## Atlas: trade routes overhauled (Dec 2026)
+
+- Traders now walk their route on the map, three hexes a turn to the other city and back, and take ship on water. A route can now run over land and sea together (any route that crosses water counts as a sea route, up to 30 hexes).
+- Roads are laid behind the trader on its first journey instead of all at once. Roads now bridge rivers: a road on both banks crosses the river at road speed.
+- Route yields now depend on the route: more for each region it crosses (up to three), for each improved resource in either city, and for the districts in the destination (more for each building in them). Domestic routes give food, production and science (campus gives science, industrial zone and encampment production, harbour and aqueduct food). Foreign routes give gold, culture and faith (commercial hub and harbour gold, theatre square culture, holy site faith). The sender gets much more; the destination gets its base plus a quarter of the extra. Foreign routes no longer give science.
+- A route to a city-state earns one envoy there. An AI leader likes each of your routes into its cities (+3 each, up to three).
+- An enemy combat unit standing on a route (at war with its owner) can pillage it for 30 gold; the trader is lost. The AI does this too. Rivals' routes you can see are now visible on the map.
+- Routes already running keep going; their traders appear where they would be by now.
+
 ## Atlas: every tile improvement gives at least +1 food and +1 production (Dec 2026)
 
 - Farms, mines, pastures, plantations, quarries, camps, fishing boats, fisheries, lumber mills and the unique Pairidaeza and Kurgan now each give at least +1 food and +1 production on top of what they gave before. Forts and roads are unchanged. Games in progress pick this up at once.

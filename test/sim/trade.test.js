@@ -5,7 +5,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ruleset, fixtureGame, play, passRound } from './fixtures.js';
-import { applyCommand, cityTradeYields, previewRoute, routeProblem } from '../../src/sim/index.js';
+import { applyCommand, cityTradeYields, previewRoute, routeProblem, routeYields, traderPlace } from '../../src/sim/index.js';
+import { opinionOf } from '../../src/sim/diplomacy.js';
 import { religionRound } from '../../src/sim/religion.js';
 import { luxuriesOf } from '../../src/sim/amenities.js';
 import { pairKey } from '../../src/sim/diplomacy.js';
@@ -60,14 +61,91 @@ test('yields by the tables: domestic feeds both ends; foreign pays the origin', 
   assert.equal(s.trade.routes[0].kind, 'foreign');
 });
 
-test('a road is laid along a land route, and the trader becomes the route', () => {
-  const { s: s0, city, trader } = cities([1, 9]);
-  const p = previewRoute(s0, ruleset, city(1).id, city(9).id);
-  const s = play(s0, { type: 'startTradeRoute', faction: 'f0', unit: trader, city: city(9).id }).state;
-  assert.ok(p.path.length >= 9);
-  for (const t of p.path) assert.equal(s.map.road[t], 1, `road on ${t}`);
+test('the trader becomes the route and lays road behind it on its first journey (December 2026)', () => {
+  const { s: s0, city, trader } = cities([1, 13], { theirs: [1] });
+  const p = previewRoute(s0, ruleset, city(1).id, city(13).id);
+  let s = play(s0, { type: 'startTradeRoute', faction: 'f0', unit: trader, city: city(13).id }).state;
+  assert.ok(p.path.length >= 13);
   assert.equal(s.units[trader], undefined);
   assert.equal(s.trade.routes[0].until, s.turn + T.routeTurns);
+  assert.ok(p.path.slice(T.traderSpeed + 1, -1).every((t) => !s.map.road[t]), 'no road ahead of the trader yet');
+  s = passRound(s);
+  const r = s.trade.routes[0];
+  const { reached } = traderPlace(ruleset, r, s.turn);
+  assert.ok(reached > 0 && reached < p.path.length - 1);
+  for (let k = 0; k <= reached; k += 1) assert.equal(s.map.road[r.path[k]], 1, `road on step ${k}`);
+  assert.ok(!s.map.road[r.path[reached + 1]], 'not yet beyond');
+  for (let i = 0; i < 6; i += 1) s = passRound(s);
+  for (const t of r.path) assert.equal(s.map.road[t], 1, 'the whole way once the first journey is done');
+});
+
+test('the trader walks back and forth along the route', () => {
+  const r = { path: [10, 11, 12, 13, 14, 15, 16], started: 1, until: 31 };
+  const at = (turn) => traderPlace(ruleset, r, turn).index;
+  assert.equal(at(1), 0);
+  assert.equal(at(2), Math.min(6, T.traderSpeed));
+  const leg = 6;
+  const seq = Array.from({ length: 12 }, (_, i) => at(1 + i));
+  assert.ok(seq.includes(leg) || seq.some((x, i) => i > 0 && x < seq[i - 1]), 'it turns round at the far end');
+  assert.ok(seq.every((x) => x >= 0 && x <= leg));
+});
+
+test('mixed land and sea: a trader takes ship across water between land', () => {
+  const rows = ['....~~~~....' + '.'.repeat(W - 12), '....~~~~....' + '.'.repeat(W - 12), '....~~~~....' + '.'.repeat(W - 12)];
+  const { s, city } = cities([1, 10], { rows });
+  const p = previewRoute(s, ruleset, city(1).id, city(10).id);
+  assert.equal(p.domain, 'sea');
+  assert.ok(p.path.some((t) => s.map.terrainIds[s.map.terrain[t]] !== 'grassland' && ruleset.terrain[s.map.terrainIds[s.map.terrain[t]]].water));
+});
+
+test('yields grow with regions crossed, improved resources and destination districts', () => {
+  const dom = cities([1, 9]);
+  let s = play(dom.s, { type: 'startTradeRoute', faction: 'f0', unit: dom.trader, city: dom.city(9).id }).state;
+  const r = s.trade.routes[0];
+  const base = routeYields(s, ruleset, r);
+  // Two regions along the way.
+  s.map.area = new Array(s.map.terrain.length).fill(0);
+  for (const t of r.path.slice(Math.floor(r.path.length / 2))) s.map.area[t] = 1;
+  const regions = routeYields(s, ruleset, r);
+  assert.ok(regions.origin.food > base.origin.food, 'more food for crossing a region');
+  // A campus in the destination gives science, more with a building in it.
+  const dest = s.cities[r.dest];
+  dest.districts = [{ id: 'campus', tile: dest.tile + 1, built: true }];
+  const campus = routeYields(s, ruleset, r);
+  assert.ok((campus.origin.science ?? 0) >= 1);
+  const lib = Object.values(ruleset.buildings).find((b) => b.district === 'campus');
+  dest.buildings = [...(dest.buildings ?? []), lib.id];
+  dest.districts.push({ id: 'campus', tile: dest.tile + 2, built: true });
+  assert.ok(routeYields(s, ruleset, r).origin.science > campus.origin.science);
+  // The origin gets much more than the destination.
+  const sum = (y) => Object.values(y).reduce((a, b) => a + b, 0);
+  assert.ok(sum(routeYields(s, ruleset, r).origin) > sum(routeYields(s, ruleset, r).dest));
+});
+
+test('a route to a city-state earns an envoy; a rival likes routes into its cities', () => {
+  const fx = cities([1, 7], { theirs: [1] });
+  const before = opinionOf(fx.s, ruleset, 'f1', 'f0').total ?? opinionOf(fx.s, ruleset, 'f1', 'f0');
+  const s = play(fx.s, { type: 'startTradeRoute', faction: 'f0', unit: fx.trader, city: fx.city(7).id }).state;
+  const after = opinionOf(s, ruleset, 'f1', 'f0').total ?? opinionOf(s, ruleset, 'f1', 'f0');
+  assert.ok(after > before, `opinion ${before} -> ${after}`);
+});
+
+test('an enemy combat unit on a route pillages it for gold', () => {
+  const fx = cities([1, 9], { theirs: [1] });
+  let s = play(fx.s, { type: 'startTradeRoute', faction: 'f0', unit: fx.trader, city: fx.city(9).id }).state;
+  const r = s.trade.routes[0];
+  s.wars = [pairKey('f0', 'f1')];
+  const id = 'u_9999';
+  s.units[id] = { id, type: 'warrior', faction: 'f1', tile: r.path[3], hp: 100, moves: 2, activity: 'none', goto: null, promotions: [], xp: 0 };
+  s = { ...s, seatIndex: s.seatOrder.indexOf('f1') };
+  const gold = s.factions.find((f) => f.id === 'f1').stocks.gold;
+  const out = applyCommand(s, { type: 'pillageTradeRoute', faction: 'f1', unit: id }, ruleset);
+  assert.ok(out.ok, out.reason?.message);
+  assert.equal(out.state.trade.routes.length, 0);
+  assert.equal(out.state.factions.find((f) => f.id === 'f1').stocks.gold, gold + T.pillageGold);
+  assert.equal(out.state.units[id].moves, 0);
+  s.wars = [];
+  assert.equal(applyCommand(s, { type: 'pillageTradeRoute', faction: 'f1', unit: id }, ruleset).ok, false, 'not at peace');
 });
 
 test('routes end after 30 turns and the trader comes home; war ends them early', () => {

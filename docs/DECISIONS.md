@@ -1356,3 +1356,12 @@ Seasons are presentation only: the season follows the turn number and never reac
 - Matthew: Mining unlocks mines and quarries; stone and marble take quarries, not mines. improvementProblem now refuses any improvement other than a resource's own on its hex ("resourceImprovement"), except forts (defence) and war works; roads were never affected.
 - reconcileImprovements (src/sim/improvements.js) runs when a save is resumed (src/ui/game.js) so a rules change reaches a match in progress: an improvement on a resource that now wants a different one becomes that one. It is a load-time repair, like a migration, not a player action; it does not touch the command log, so an old game's replay from its log is not exact after it (saves load from their snapshot, so play is unaffected).
 - 20 Dec: resources marked regional (bamboo, bananas, rice, dates, camels) are kept off a real-world map (map.areaFixed) where no region lists them, as luxuries already were. Random maps (generated regions, luxuries only dealt) still place them by terrain.
+
+## December 2026: trade route overhaul
+
+Matthew asked for traders that travel their routes, roads laid as they go, bridges, ships on water, yields that depend on the route, envoys for city-state routes, AI goodwill and pillaging. Choices:
+- The trader's place is worked out from the route (started turn, traderSpeed), not stored or moved by commands, so it costs nothing to save and stays deterministic. The map shows it as a pseudo unit that is not selectable.
+- Pillaging needs a unit standing on the route (not on either city), at war with the route's owner; it ends the route at once (no respawn). Wars with the destination already end routes at turn start.
+- Yields: origin = table base + perRegion x regions crossed (cap maxRegions) + perResource x improved resources in both cities + perDistrict for each working destination district x (1 + perBuildingShare x buildings in it); destination = destinationYields + destShare of the extra. Unique districts count as the district they replace.
+- Mixed land and sea paths are allowed when an all-land path is not in landRange; they use seaRange. waterTerrains can limit this to shallow water later (e.g. with a tech), but is unset for now.
+- Roads crossing rivers count as bridges (tuning movement.roadsBridgeRivers, default true), matching how terrain.js already draws them.

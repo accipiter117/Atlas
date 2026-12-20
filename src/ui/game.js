@@ -8,7 +8,7 @@
 
 import { reconcileImprovements, validDistrictTiles, districtAdjacency, builderTargets, improvementProblem, validWonderTiles, plannedWonderTile, placesOnTile, tileYields, placementProblem, wonderPlacementProblem, housingOf } from '../sim/index.js';
 import { adjacencyLines, adjacencySummary, adjacencyTotal, problemText } from './hud/districtText.js';
-import { createGame, applyCommand, view, findPath, currentFactionId, VISIBLE, UNEXPLORED, fingerprint, cityYields, itemCost, claimable, tilePrice, upkeepOf, atWar, buildSpec, attackProblem, combatKind, rangeOf, defenderAt, eraOf, cityHasWalls, cityMaxHp, scoreOf, sideOf, tileDistance, orderZones } from '../sim/index.js';
+import { createGame, applyCommand, view, findPath, currentFactionId, VISIBLE, UNEXPLORED, fingerprint, cityYields, itemCost, claimable, tilePrice, upkeepOf, atWar, buildSpec, attackProblem, combatKind, rangeOf, defenderAt, eraOf, cityHasWalls, cityMaxHp, scoreOf, sideOf, tileDistance, orderZones, traderPlace } from '../sim/index.js';
 import { estimateOdds } from './odds.js';
 
 import { el, knownWorld } from './hud/shared.js';
@@ -650,9 +650,35 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     return out;
   }
 
+  // December 2026: each trade route's trader walks its route on the map (presentation only, not
+  // selectable), as a ship on water; it walks to its new place when the turn moves on.
+  const traderAt = new Map(); // route id -> { index, turn }
+  function traderUnits() {
+    const out = [];
+    const shipType = ruleset.tuning.trade?.shipUnit ?? 'trireme';
+    for (const r of v.trade?.routes ?? []) {
+      const place = traderPlace(ruleset, r, state.turn);
+      const mine = r.faction === human;
+      if (!mine && v.fog[place.tile] !== VISIBLE) continue;
+      const water = ruleset.terrain[v.map.terrainIds[v.map.terrain[place.tile]]]?.water;
+      const id = `trader:${r.id}`;
+      out.push({ id, type: water && ruleset.units[shipType] ? shipType : r.unitType, faction: r.faction, tile: place.tile, hp: 100, activity: 'none', trader: true, promotions: [] });
+      const was = traderAt.get(r.id);
+      if (was && was.turn !== state.turn && was.index !== place.index) {
+        const a = was.index, b = place.index;
+        const step = a < b ? 1 : -1;
+        const path = [];
+        for (let k = a; k !== b + step; k += step) path.push(r.path[k]);
+        if (path.length > 1 && path.length <= 12) mapView.animateMove(id, path, { msPerTile: 200 });
+      }
+      traderAt.set(r.id, { index: place.index, turn: state.turn });
+    }
+    return out;
+  }
+
   function refresh() {
     v = look();
-    mapView.setWorld({ map: v.map, fog: v.fog, units: v.units, cities: v.cities, camps: v.camps, wonderTiles: v.wonderTiles ?? {} });
+    mapView.setWorld({ map: v.map, fog: v.fog, units: [...v.units, ...traderUnits()], cities: v.cities, camps: v.camps, wonderTiles: v.wonderTiles ?? {} });
     // Seasons on the map (presentation only, the skin's "seasons"): from the turn number.
     mapView.setSeason(state.turn);
     // K7: a storm on the world on screen (Helghan, one turn in four) darkens and streaks the map.
@@ -736,6 +762,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
       if (e.type === 'religionFounded') toast(tt('game.religionFounded', { faction: civName(e.faction), religion: e.name || religionName(ruleset, v, e.religion) }));
       if (e.type === 'cityConverted' && e.faction === human && e.religion) toast(tt('game.cityConverted', { city: e.name, religion: religionName(ruleset, v, e.religion) }));
       if (e.type === 'religionSpread' && e.faction === human) toast(tt('game.religionSpread', { n: e.converted, city: e.name }));
+      if (e.type === 'tradeRoutePillaged' && e.victim === human) toast(tt('game.routePillaged', { faction: civName(e.faction), from: cityNameOf(e.origin), to: cityNameOf(e.dest) }));
+      if (e.type === 'tradeRoutePillaged' && e.faction === human) toast(tt('game.youPillagedRoute', { gold: e.gold }));
       if (e.type === 'tradeRouteStarted' && e.faction === human) toast(tt('game.routeStarted', { from: cityNameOf(e.origin), to: cityNameOf(e.dest) }));
       if (e.type === 'tradeRouteStarted' && e.faction !== human && e.destFaction === human) toast(tt('game.routeToYou', { faction: civName(e.faction), to: cityNameOf(e.dest) }));
       if (e.type === 'tradeRouteEnded' && e.faction === human) toast(tt('game.routeEnded', { from: cityNameOf(e.origin), to: cityNameOf(e.dest) }));

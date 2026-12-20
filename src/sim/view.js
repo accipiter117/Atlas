@@ -240,10 +240,12 @@ export function view(state, factionId, ruleset = null, opts = {}) {
       },
     });
   }
-  // Trade routes that start or end in your cities (phase 14).
+  // Trade routes that start or end in your cities (phase 14), and others' routes you can see some of
+  // (December 2026: their traders walk the map, and enemies' routes can be pillaged).
   if (state.trade) {
     const own = new Set(Object.values(state.cities ?? {}).filter((c) => c.faction === factionId).map((c) => c.id));
-    out.trade = { routes: state.trade.routes.filter((r) => r.faction === factionId || own.has(r.dest)).map((r) => ({ ...r, path: r.path.slice() })), nextRoute: state.trade.nextRoute };
+    const shown = (r) => r.faction === factionId || own.has(r.dest) || r.path.some((t) => fog[t] === VISIBLE);
+    out.trade = { routes: state.trade.routes.filter(shown).map((r) => ({ ...r, path: r.path.slice() })), nextRoute: state.trade.nextRoute };
   }
   // Your own spies and the intel they brought back (phase 15); rivals' spies stay hidden.
   if (state.espionage) {

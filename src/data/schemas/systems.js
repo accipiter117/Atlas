@@ -11,6 +11,9 @@ export const trade = entryType('trade', {
   originYields: yields(),
   destinationYields: yields(),
   perResource: yields(),
+  // December 2026: per region the way crosses, and per working district at the destination (by district id).
+  perRegion: yields(),
+  perDistrict: obj({}, { open: true }),
 });
 
 export const espionage = entryType('espionage', {

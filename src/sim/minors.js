@@ -168,7 +168,7 @@ export function envoyPool(state, factionId) {
 /** Influence needed for the next envoy. */
 export const envoyCost = (ruleset, pool) => (ruleset.tuning.envoys.firstCost ?? 40) + (ruleset.tuning.envoys.costStep ?? 10) * (pool?.earned ?? 0);
 
-const addInfluence = (state, ruleset, mid, factionId, amount) => {
+export const addInfluence = (state, ruleset, mid, factionId, amount) => {
   const m = state.minors?.[mid];
   if (!m || isMinor(state, factionId) || factionId === mid || atWar(state, factionId, mid)) return;
   if (envoysOn(ruleset)) { m.influence[factionId] = (m.influence[factionId] ?? 0) + Math.floor(amount); return; }

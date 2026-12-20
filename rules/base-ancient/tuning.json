@@ -76,6 +76,7 @@
     },
     "movement": {
       "roadCost": 0.5,
+      "roadsBridgeRivers": true,
       "hillsExtraCost": 1,
       "minimumOneTile": true,
       "riverCrossingEndsMove": true
@@ -152,6 +153,12 @@
       "routeTurns": 30,
       "routesPerCity": 3,
       "religiousPressureShare": 1.0,
+      "traderSpeed": 3,
+      "destShare": 0.25,
+      "perBuildingShare": 0.5,
+      "maxRegions": 3,
+      "pillageGold": 30,
+      "envoysPerMinorRoute": 1,
       "roads": true
     },
     "espionage": {

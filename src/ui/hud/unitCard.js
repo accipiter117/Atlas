@@ -4,7 +4,7 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { foundingProblem, improvementProblem, builderTargets, preachTarget, combatKind, promotionOptions, raidTarget, neighbourCache, atWar, harvestProblem, harvestYields } from '../../sim/index.js';
+import { foundingProblem, improvementProblem, builderTargets, preachTarget, combatKind, promotionOptions, raidTarget, neighbourCache, atWar, harvestProblem, harvestYields, pillageableRoute } from '../../sim/index.js';
 import { renderTraderList } from '../tradeTab.js';
 import { el, fill, knownWorld } from './shared.js';
 import { icon, unitIconName } from './icons.js';
@@ -148,6 +148,14 @@ export function createUnitCard(g) {
           improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'pillage' }, onclick: () => { if (g.run({ type: 'pillageDistrict', faction: g.human, unit: u.id })) g.afterOrders(); } },
             g.tt('district.pillage', { district: g.ruleset.text[g.ruleset.districts?.[d.id]?.nameKey] ?? d.id })));
         }
+      }
+    }
+    // December 2026: pillage an enemy trade route this unit stands on.
+    if (!worker && u.moves > 0 && !g.ruleset.unitClasses?.[g.ruleset.units[u.type]?.class]?.civilian) {
+      const r = pillageableRoute(knownWorld(g.v), g.human, u.tile);
+      if (r) {
+        improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'pillage-route' }, title: g.tt('trade.pillageTip', { gold: g.ruleset.tuning.trade?.pillageGold ?? 30 }),
+          onclick: () => { if (g.run({ type: 'pillageTradeRoute', faction: g.human, unit: u.id })) g.afterOrders(); } }, g.tt('trade.pillage', { faction: g.civName(r.faction) })));
       }
     }
     const preach = g.ruleset.units[u.type]?.faithOnly && u.religion ? preachTarget(g.world0(), u) : null;

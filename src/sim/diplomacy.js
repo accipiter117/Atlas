@@ -225,6 +225,9 @@ export function opinionOf(state, ruleset, holder, about) {
     const shared = state.factions.some((x) => x.alive && x.id !== holder && x.id !== about && atWar(state, holder, x.id) && atWar(state, about, x.id));
     if (shared) add('sharedEnemy', D.sharedEnemy?.amount ?? 4);
     if (areFriends(state, holder, about)) add('friends', D.friends?.amount ?? 8);
+    // December 2026: a leader likes trade routes sent into its cities (up to three count).
+    const routes = (state.trade?.routes ?? []).filter((r) => r.faction === about && state.cities?.[r.dest]?.faction === holder).length;
+    if (routes) add('tradeRoutes', Math.min(3, routes) * (D.tradeRoutes?.amount ?? 3), { count: routes });
   }
   if (state.map && closest(state, holder, about) <= (tun(ruleset).closeBordersDistance ?? 5)) add('closeBorders', D.closeBorders?.amount ?? -4);
   const ag = agendaVerdict(state, ruleset, holder, about);

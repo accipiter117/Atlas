@@ -4,7 +4,8 @@
 //   - entering a tile costs its terrain's moveCost, +1 for hills (tuning),
 //     plus the feature's extra cost (forest 2 means +1); a road on both ends
 //     costs roadCost instead
-//   - crossing a river edge uses all remaining movement (until bridges exist)
+//   - crossing a river edge uses all remaining movement, unless a road crosses it
+//     (a bridge, December 2026: tuning roadsBridgeRivers)
 //   - a unit with full movement may always move one tile, however costly
 //   - entering a tile next to an enemy combat unit ends movement (zone of
 //     control), unless the unit's class has ignoresZoc
@@ -53,7 +54,7 @@ export function enterCost(state, ruleset, from, to) {
   const terrain = terrainAt(state, ruleset, to);
   const d = neighbourCache(map)[from].indexOf(to);
   const river = d >= 0 && (map.river[from] & (1 << d)) !== 0;
-  if (map.road && map.road[from] && map.road[to] && !river) return { cost: tun.roadCost ?? 0.5, river: false };
+  if (map.road && map.road[from] && map.road[to] && (!river || (tun.roadsBridgeRivers ?? true))) return { cost: tun.roadCost ?? 0.5, river: false };
   let cost = terrain.moveCost ?? 1;
   if (map.hills[to]) cost += tun.hillsExtraCost ?? 1;
   const f = map.feature[to] >= 0 ? ruleset.features[map.featureIds[map.feature[to]]] : null;

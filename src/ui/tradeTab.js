@@ -61,7 +61,7 @@ export function renderTradeTab(doc, { world, view, ruleset, text, name }) {
   const routes = view.trade?.routes ?? [];
   const cityName = (id) => world.cities?.[id]?.name ?? '?';
   const mine = routes.filter((r) => r.faction === view.me);
-  const theirs = routes.filter((r) => r.faction !== view.me);
+  const theirs = routes.filter((r) => r.faction !== view.me && world.cities?.[r.dest]?.faction === view.me);
   const row = (r) => {
     const y = routeYields(world, ruleset, r);
     return el(doc, 'li', { dataset: { route: r.id } },
