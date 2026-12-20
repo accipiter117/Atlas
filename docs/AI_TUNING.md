@@ -782,3 +782,7 @@ Map change, not tuning. One Conquest game on each map (10 a side, Veteran, seed 
 - Balanced on paper first: each level's aiSkill (difficulty.json) only moves existing weights in one direction (bolder, sooner, more cities, more builders going up; more defenders and a bigger edge before war going down) plus the new focusFire, runawayPull, humanWarNeed and coalition levers. Prince is unchanged.
 - Check: rules-dev/ai/skill-deity.json (Deity's weights) as challenger against the committed weights, small map, quick speed, seeds 1000 and 1001, seats swapped: 4 games, 0 refusals, 0 NaN, 0 crashes. Deity's seats won 1 of 4 (a religious win at turn 138); the others were science and score wins by the plain weights.
 - Reading: in AI-only games on small maps the extra aggression costs as much as it gains, since every rival also wants war and science or score decides. Four games say nothing statistically; the levers are about how the AI plays against a human (mustered attacks, focus fire, ganging up on a runaway player, harder bargains), which the simulator cannot measure. Matthew's play is the real test; if Deity feels weak, the first things to raise are musterUnits and focusFire, and the first to lower is runawayPull.
+
+## December 2026: wars need a casus belli
+
+The military planner skips targets with no real casus belli. Sound on paper (Matthew's rule: no war without a reason). Checked with the existing AI test suite (full Small Quick AI games to a victory, no refused commands): all pass.

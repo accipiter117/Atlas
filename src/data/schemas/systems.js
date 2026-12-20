@@ -34,6 +34,8 @@ export const diplomacy = entryType('diplomacy', {
   reasonKey: key(),
   decays: bool(),
   trigger: str(),
+  // December 2026: the most a live reason can come to (the warmonger reason).
+  cap: int(-100, 100),
 });
 
 export const events = entryType('events', {

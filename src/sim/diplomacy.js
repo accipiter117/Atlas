@@ -163,6 +163,83 @@ function militaryPower(state, ruleset, f) {
 
 const citiesOfF = (state, f) => Object.values(state.cities ?? {}).filter((c) => c.faction === f);
 
+// ---------- Casus belli, warmongering and fear (December 2026) ----------
+//
+// A leader needs a reason to go to war (Matthew). casusBelli lists the reasons one faction has
+// against another; the best one sets how much the world holds the war against it (warmonger
+// points, tuning diplomacy.casusBelli.<id>.warmonger). A war with no reason at all is an
+// unprovoked war: the most points, and everyone remembers it. The AI only declares war with a
+// real reason (not just a formal warning). Warmonger points fade slowly; they cost the warmonger
+// everyone's opinion (the live "warmonger" reason), and a warmonger who is also strong is feared:
+// fearOf grows with its strength over yours and its warmongering, and fear makes leaders give way
+// in deals (alliances, trade, resources, demands) even when they dislike you.
+
+const cbTun = (ruleset) => tun(ruleset).casusBelli ?? {};
+const majority = (city) => {
+  let best = null; let n = 0; let tie = false;
+  for (const [id, k] of Object.entries(city?.followers ?? {}).sort()) { if (k > n) { best = id; n = k; tie = false; } else if (k === n && k > 0) tie = true; }
+  return n > 0 && !tie ? best : null;
+};
+
+/** The reasons `faction` has to go to war with `target`, best (least warmongering) first: [{ id, params }]. */
+export function casusBelli(state, ruleset, faction, target) {
+  const out = [];
+  const cb = cbTun(ruleset);
+  const memory = cb.memoryTurns ?? 30;
+  const d = state.diplomacy ?? {};
+  // Protecting a friend: the target is at war with an ally, defensive partner or declared friend.
+  const friends = state.factions.filter((x) => x.alive && x.id !== faction && x.id !== target && (hasTreaty(state, faction, x.id, 'defensivePact') || areFriends(state, faction, x.id) || (state.minors?.[x.id]?.patron === faction)));
+  const victim = friends.find((x) => atWar(state, x.id, target));
+  if (victim) out.push({ id: 'protectAlly', params: { other: victim.id } });
+  // A broken promise: they betrayed a friendship, were caught spying, denounced you or attacked you before.
+  const grudges = ['betrayedFriend', 'caughtSpying', 'declaredWarOnUs', 'denouncedUs'];
+  const held = (d.modifiers?.[`${faction}>${target}`] ?? []).find((m) => grudges.includes(m.id) && m.amount !== 0 && (m.turn === undefined || state.turn - m.turn <= memory));
+  if (held) out.push({ id: 'brokenPromise', params: { why: held.id } });
+  // A holy war: your religion against theirs, which has taken hold in one of your cities.
+  const religions = Object.values(state.religion?.religions ?? {});
+  const mine = religions.find((r) => r.founder === faction);
+  const theirs = religions.find((r) => r.founder === target);
+  if (mine && theirs && citiesOfF(state, faction).some((c) => majority(c) === theirs.id)) out.push({ id: 'religiousWar', params: { religion: theirs.id } });
+  // Competing control: they hold a city you founded, or their cities press on your borders.
+  const lost = citiesOfF(state, target).find((c) => c.foundedBy === faction);
+  if (lost) out.push({ id: 'competingControl', params: { city: lost.id, why: 'reconquest' } });
+  else if (state.map && closest(state, faction, target) <= (cb.borderDistance ?? tun(ruleset).closeBordersDistance ?? 5)) out.push({ id: 'competingControl', params: { why: 'borders' } });
+  // A formal war: you denounced them long enough ago (a warning, not a reason).
+  const said = d.denounced?.[`${faction}>${target}`];
+  if (said !== undefined && state.turn - said >= (tun(ruleset).denounceWarDelay ?? 5) && state.turn - said <= (tun(ruleset).surpriseWarWindow ?? 20)) out.push({ id: 'formalWar', params: {} });
+  const points = (id) => cb[id]?.warmonger ?? 5;
+  return out.sort((a, b) => points(a.id) - points(b.id));
+}
+
+/** A real reason for war (not a formal warning alone): what the AI needs before it declares. */
+export const justCause = (state, ruleset, faction, target) => casusBelli(state, ruleset, faction, target).find((c) => c.id !== 'formalWar') ?? null;
+
+/** A faction's warmonger points (fading). */
+export const warmongerOf = (state, f) => state.diplomacy?.warmonger?.[f] ?? 0;
+
+function addWarmonger(state, f, n) {
+  if (!n) return;
+  const d = dip(state);
+  (d.warmonger ??= {})[f] = Math.round(((d.warmonger[f] ?? 0) + n) * 10) / 10;
+}
+
+/** How much `holder` fears `about`, 0 to 100: their strength over yours, more if they are a warmonger. */
+export function fearOf(state, ruleset, holder, about) {
+  if (holder === about) return 0;
+  const F = tun(ruleset).fear ?? {};
+  const ratio = militaryPower(state, ruleset, about) / Math.max(1, militaryPower(state, ruleset, holder));
+  const edge = Math.max(0, ratio - (F.from ?? 1.2));
+  if (!edge) return 0;
+  const monger = Math.min(1, warmongerOf(state, about) / (F.warmongerFull ?? 20));
+  return Math.min(100, Math.round(edge * (F.perStrength ?? 30) * (1 + monger * (F.warmongerBoost ?? 1.5))));
+}
+
+/** A word for a fear level (for the screens): null, wary, afraid or terrified. */
+export function fearLevel(ruleset, n) {
+  const F = tun(ruleset).fear ?? {};
+  return n >= (F.terrified ?? 60) ? 'terrified' : n >= (F.afraid ?? 30) ? 'afraid' : n >= (F.wary ?? 10) ? 'wary' : null;
+}
+
 function closest(state, a, b) {
   const map = state.map;
   let best = Infinity;
@@ -230,6 +307,9 @@ export function opinionOf(state, ruleset, holder, about) {
     if (routes) add('tradeRoutes', Math.min(3, routes) * (D.tradeRoutes?.amount ?? 3), { count: routes });
   }
   if (state.map && closest(state, holder, about) <= (tun(ruleset).closeBordersDistance ?? 5)) add('closeBorders', D.closeBorders?.amount ?? -4);
+  // December 2026: everyone distrusts a warmonger (by its fading warmonger points).
+  const monger = warmongerOf(state, about);
+  if (monger >= 1 && hasMet(state, holder, about)) add('warmonger', Math.max(D.warmonger?.cap ?? -25, Math.round(monger * (D.warmonger?.amount ?? -1))), { points: Math.floor(monger) });
   const ag = agendaVerdict(state, ruleset, holder, about);
   if (ag.verdict > 0) add('agendaLike', ag.weight ?? D.agendaLike?.amount ?? 6, { agendaKey: ag.agenda.nameKey });
   if (ag.verdict < 0) add('agendaHate', -(ag.weight ?? -(D.agendaHate?.amount ?? -6)), { agendaKey: ag.agenda.nameKey });
@@ -305,6 +385,11 @@ export function diplomacyRound(state, ruleset, events) {
       if (!d.modifiers[key].length) delete d.modifiers[key];
     }
   }
+  // December 2026: warmonger points fade.
+  for (const [f, n] of Object.entries(d.warmonger ?? {})) {
+    const left = Math.round(Math.max(0, n - (cbTun(ruleset).decayPerTurn ?? 0.2)) * 100) / 100;
+    if (left > 0) d.warmonger[f] = left; else delete d.warmonger[f];
+  }
   // Treaties and running deals end.
   for (const [k, t] of Object.entries(d.treaties)) {
     if (!t.team && t.until !== null && state.turn >= t.until) {
@@ -337,8 +422,13 @@ export function noteDiplomacyEvents(state, ruleset, events) {
     if (e.type === 'cityCaptured' && e.from && factionOf(state, e.from)) {
       d.weariness[e.from] = (d.weariness[e.from] ?? 0) + (w.perCityLost ?? 5);
       addModifier(state, ruleset, e.from, e.faction, 'capturedOurCity');
+      // December 2026: taking cities in a war you started makes you a warmonger; in one you did not, a little.
+      const started = d.warBy?.[pairKey(e.faction, e.from)] === e.faction;
+      const W = cbTun(ruleset);
+      if (e.faction !== RAIDERS) addWarmonger(state, e.faction, started ? (W.perCityTaken ?? 3) : (W.perCityTakenDefending ?? 1));
     }
     if (e.type === 'cityRazed') {
+      addWarmonger(state, e.faction, cbTun(ruleset).perCityRazed ?? 6);
       (d.counters[e.faction] ??= {}).razed = (d.counters[e.faction].razed ?? 0) + 1;
       for (const f of state.factions) if (f.id !== e.faction && hasMet(state, f.id, e.faction)) addModifier(state, ruleset, f.id, e.faction, 'razedACity');
     }
@@ -368,7 +458,11 @@ function startWar(state, ruleset, faction, target, events, { joint = false } = {
   if (d.treaties[k] && !d.treaties[k].team) delete d.treaties[k];
   if (!d.met.includes(k)) { d.met.push(k); d.met.sort(); }
   const warnWindow = tun(ruleset).surpriseWarWindow ?? 20;
-  const warned = (d.denounced[`${faction}>${target}`] ?? -999) >= state.turn - warnWindow;
+  // December 2026: the best reason this war has (computed before the war changes anything).
+  const reasons = joint ? [{ id: 'protectAlly', params: {} }] : casusBelli(state, ruleset, faction, target);
+  const cb = reasons[0] ?? null;
+  const warned = cb !== null || (d.denounced[`${faction}>${target}`] ?? -999) >= state.turn - warnWindow;
+  (d.warBy ??= {})[k] = faction;
   const counters = (d.counters[faction] ??= {});
   counters.warsDeclared = (counters.warsDeclared ?? 0) + 1;
   addModifier(state, ruleset, target, faction, 'declaredWarOnUs');
@@ -376,7 +470,8 @@ function startWar(state, ruleset, faction, target, events, { joint = false } = {
     counters.surprise = (counters.surprise ?? 0) + 1;
     for (const f of state.factions) if (f.id !== faction && f.alive && hasMet(state, f.id, faction)) addModifier(state, ruleset, f.id, faction, 'surpriseWar');
   }
-  events.push({ type: 'warDeclared', faction, target, surprise: !warned && !joint, global: true });
+  if (!joint) addWarmonger(state, faction, cbTun(ruleset)[cb?.id ?? 'none']?.warmonger ?? (cb ? 4 : 12));
+  events.push({ type: 'warDeclared', faction, target, surprise: !warned && !joint, casusBelli: cb?.id ?? null, cbParams: cb?.params ?? null, joint, global: true });
   // Friends of the target remember; defensive pacts and alliances join in.
   for (const friend of friendsOf(state, target)) {
     if (friend === faction) continue;
@@ -547,6 +642,9 @@ export function evaluateDeal(state, ruleset, holder, deal, { opinion = null } = 
   const op = opinion ?? opinionOf(state, ruleset, holder, other).total;
   const myPower = militaryPower(state, ruleset, holder);
   const theirPower = militaryPower(state, ruleset, other);
+  // December 2026: a feared leader gets its way more easily (treaties need less goodwill).
+  const fear = holder === deal.to ? fearOf(state, ruleset, holder, other) : 0;
+  const treatyOp = op + fear * (V.fearTreatyShare ?? 0.3);
   const parts = [];
   const add = (key, value) => { if (value) parts.push({ key, value: Math.round(value) }); };
   const item = (x, sign) => {
@@ -576,9 +674,9 @@ export function evaluateDeal(state, ruleset, holder, deal, { opinion = null } = 
     if (!mutual.some((x) => x.type === kind)) continue;
     const need = { openBorders: V.minOpenBordersOpinion ?? -5, defensivePact: V.minPactOpinion ?? 5, alliance: V.minAllianceOpinion ?? 10 }[kind];
     const base = V[kind] ?? 10;
-    add(kind, op >= need ? base * 0.5 : -base);
+    add(kind, treatyOp >= need ? base * 0.5 : -base);
   }
-  if (mutual.some((x) => x.type === 'friendship')) add('friendship', op >= (V.minFriendshipOpinion ?? 6) ? (V.friendship ?? 20) * 0.5 : -(V.friendship ?? 20));
+  if (mutual.some((x) => x.type === 'friendship')) add('friendship', treatyOp >= (V.minFriendshipOpinion ?? 6) ? (V.friendship ?? 20) * 0.5 : -(V.friendship ?? 20));
   if (mutual.some((x) => x.type === 'peace')) {
     const weariness = state.diplomacy?.weariness?.[holder] ?? 0;
     const ratio = myPower / Math.max(1, theirPower);
@@ -591,6 +689,8 @@ export function evaluateDeal(state, ruleset, holder, deal, { opinion = null } = 
   }
   // A demand is weighed against fear: a much stronger neighbour is paid off (December 2026).
   if (deal.kind === 'demand' && holder === deal.to) add('fear', Math.max(0, theirPower / Math.max(1, myPower) - (V.demandFearFrom ?? 1.3)) * (V.demandFear ?? 60));
+  // December 2026: fear of the asker (a strong warmonger) sweetens anything it asks for.
+  else if (fear) add('fear', fear * (V.fearDealWeight ?? 1));
   // Difficulty as skill: a shrewd AI wants a margin on what it gives a human player
   // (difficulty aiSkill.dealMargin, a share of the value of its side of the deal).
   const margin = aiDealMargin(state, ruleset, holder, other);

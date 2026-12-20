@@ -457,6 +457,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
         refresh();
       },
       /** Add faith to your stock (religion tests). */
+      /** December 2026: feed events to the leader and war cards (tests). */
+      encounterEvents(events) { encounters?.onEvents(events); },
       faith(n) {
         const next = JSON.parse(JSON.stringify(state));
         next.factions.find((x) => x.id === human).stocks.faith += n;
@@ -1360,7 +1362,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
       el(doc, 'p', { class: 'map-menu-title' }, civName(f)),
       met ? item('diplomacy', tt('mapMenu.diplomacy', { faction: civName(f) }), () => openDiplomacy(f)) : el(doc, 'p', { class: 'small muted' }, tt('mapMenu.notMet')),
       met && !war ? item('deal', tt('mapMenu.deal'), () => { dipUi.selected = f; dipUi.deal = { give: [], get: [] }; openDiplomacy(f); }) : null,
-      met && !war ? item('declare-war', tt('game.declareWar', { faction: civName(f) }), () => {
+      met && !war ? item('declare-war', (v.casusBelli?.[f] ?? []).length ? tt('game.declareWarCb', { faction: civName(f), reason: tt(`cb.name.${v.casusBelli[f][0].id}`) }) : tt('game.declareWarUnprovoked', { faction: civName(f) }), () => {
         if (run({ type: 'declareWar', faction: human, target: f })) { toast(tt('mapMenu.warDeclared', { faction: civName(f) })); if (u && enemyAt(tile)) aimAt(tile); }
       }, ' danger') : null,
       war && u && combatKind(ruleset, u) !== 'none' && enemyAt(tile) ? item('attack', tt('mapMenu.attack'), () => attackAt(tile), ' danger') : null,

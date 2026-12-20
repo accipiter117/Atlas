@@ -1382,3 +1382,12 @@ Each civ lists its religions in factions.json ("religions", first choice first).
 ## December 2026: wonder effects
 
 Matthew: wonders gave a couple of yields rather than big, unique or snowballing bonuses. Every non-project wonder (8 base, 9 theatre) now has empire-wide or compounding effects modelled loosely on Civ VI, with smaller local yields. Four new effect handlers: greatPersonPoints (flat, or perDistrict), freeGreatPerson (onBuilt; faith instead if none can be recruited), researchBoost (onBuilt), housingBonus (housingOf). tileYield now honours a non-everyCity scope (only traits and beliefs used it before, all everyCity), so a wonder's thisCity tile bonus stays in its city. boostResearch was factored out of the great people deeds. Test: every base wonder has at least one effect.
+
+## December 2026: casus belli, warmongering and fear
+
+Matthew: declarations of war must be much clearer; any nation needs a solid reason (broken promise, religious war, competing control) and war should colour the world's opinion; a powerful warmonger should be feared as well as distrusted, and fear should win alliances, trade and resources.
+- casusBelli(state, faction, target) lists reasons, least warmongering first; the war's best reason is on the warDeclared event. joint wars (pacts) count as defending an ally and cost nothing.
+- The human may still declare an unprovoked war (with the button saying so); the AI needs a reason other than formalWar (military planner reads view.casusBelli).
+- Warmonger points (state.diplomacy.warmonger, public) replace nothing: the surpriseWar modifier stays for unprovoked wars, now worded as such. Live opinion reason warmonger: -1 per point, cap -25.
+- fearOf: strength ratio over tuning fear.from (1.2), times perStrength, boosted up to 2.5x by warmonger points. In evaluateDeal, fear is added to anything a feared leader asks for, and lifts the opinion used for treaty thresholds by fearTreatyShare. Fear never adds to liking.
+- City-states: spawnUnit refuses founder units for minors.

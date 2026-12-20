@@ -8,6 +8,7 @@ import { el } from '../hud/shared.js';
 import { icon } from '../hud/icons.js';
 import { leaderLine, leaderOf } from '../leaderVoice.js';
 import { dealSentence } from '../diplomacy.js';
+import { cbText } from '../casusBelli.js';
 
 export function createEncounters(g) {
   const queue = [];
@@ -31,6 +32,7 @@ export function createEncounters(g) {
   function close() {
     showing = null;
     host().hidden = true;
+    host().classList.remove('war');
     pump();
   }
 
@@ -91,6 +93,17 @@ export function createEncounters(g) {
             g.openDiplomacy(deal.from);
           }),
           button(g.tt('dip.respond.later'), 'encounter-later', close)));
+    } else if (item.kind === 'war') {
+      const names = { civ: (id) => g.civName(id), city: (id) => g.v.cities.find((c) => c.id === id)?.name ?? '?', religion: (id) => g.ruleset.text[g.ruleset.religions?.[id]?.nameKey] ?? id };
+      box.classList.add('war');
+      parts.push(
+        el(g.doc, 'p', { class: 'encounter-kind war-title', dataset: { field: 'war-title' } }, g.tt('war.alert.title', { faction: g.civName(item.faction) })),
+        item.major ? leaderHead(item.faction, 'war') : null,
+        el(g.doc, 'p', { dataset: { field: 'war-reason' } }, item.joint ? g.tt('war.alert.joint') : g.tt('war.alert.reason', { reason: cbText(g.tt, item.cb, names) })),
+        !item.cb && !item.joint ? el(g.doc, 'p', { class: 'small' }, g.tt('war.alert.unprovoked')) : null,
+        el(g.doc, 'div', { class: 'end-actions' },
+          button(g.tt('war.alert.toArms'), 'encounter-ok', close, ' primary danger'),
+          button(g.tt('dip.talk'), 'encounter-open', () => { close(); g.openDiplomacy(item.faction); })));
     } else {
       parts.push(leaderHead(item.faction, item.moment),
         item.moment === 'meet' && item.agenda ? el(g.doc, 'p', { class: 'small muted' }, item.agenda) : null,
@@ -123,7 +136,8 @@ export function createEncounters(g) {
       }
       if (e.type === 'dealProposed' && e.target === me && major(e.faction)) queue.push({ kind: 'deal', deal: e.deal });
       if (e.type === 'denounced' && e.target === me && major(e.faction)) queue.push({ kind: 'say', faction: e.faction, moment: 'denounce' });
-      if (e.type === 'warDeclared' && e.target === me && major(e.faction)) queue.push({ kind: 'say', faction: e.faction, moment: 'war' });
+      // December 2026: war on you is an alert you cannot miss, with their reason.
+      if (e.type === 'warDeclared' && e.target === me && e.faction !== 'raiders') queue.unshift({ kind: 'war', faction: e.faction, cb: e.casusBelli ? { id: e.casusBelli, params: e.cbParams } : null, joint: e.joint, major: major(e.faction) });
     }
     pump();
   }

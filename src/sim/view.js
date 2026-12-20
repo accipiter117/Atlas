@@ -6,7 +6,7 @@
 // faction can see right now, with only what can be seen from outside.
 
 import { VISIBLE, UNEXPLORED } from './visibility.js';
-import { opinionOf, keptCopies, receivedResources, ownsResource } from './diplomacy.js';
+import { opinionOf, keptCopies, receivedResources, ownsResource, casusBelli, fearOf } from './diplomacy.js';
 import { envoyRate, envoyCost } from './minors.js';
 import { sumHook } from './effects/index.js';
 import { multiWorld, lookAt, activeWorld } from './worlds.js';
@@ -163,6 +163,9 @@ export function view(state, factionId, ruleset = null, opts = {}) {
       goldPerTurn: d.goldPerTurn.filter(mine).map((g) => ({ ...g })),
       modifiers: {},
       nextDeal: d.nextDeal,
+      // December 2026: warmonger points are public (the world judges them).
+      warmonger: { ...(d.warmonger ?? {}) },
+      warBy: { ...(d.warBy ?? {}) },
       // Declared friendships are public (December 2026).
       friendships: JSON.parse(JSON.stringify(d.friendships ?? {})),
       // The treasuries of leaders you have met, as their deal screen shows them.
@@ -183,6 +186,29 @@ export function view(state, factionId, ruleset = null, opts = {}) {
           }
         }
         return opinions;
+      },
+    });
+    // December 2026: your reasons for war with each leader you have met, and fear each way.
+    let reasons = null;
+    Object.defineProperty(out, 'casusBelli', {
+      enumerable: true,
+      get() {
+        if (!reasons) {
+          reasons = {};
+          if (ruleset) for (const f of state.factions) if (f.id !== factionId && f.alive && d.met.includes(factionId < f.id ? `${factionId}|${f.id}` : `${f.id}|${factionId}`)) reasons[f.id] = casusBelli(state, ruleset, factionId, f.id);
+        }
+        return reasons;
+      },
+    });
+    let fears = null;
+    Object.defineProperty(out, 'fear', {
+      enumerable: true,
+      get() {
+        if (!fears) {
+          fears = {};
+          if (ruleset) for (const f of state.factions) if (f.id !== factionId && f.alive && !f.minor && d.met.includes(factionId < f.id ? `${factionId}|${f.id}` : `${f.id}|${factionId}`)) fears[f.id] = { ofThem: fearOf(state, ruleset, factionId, f.id), ofYou: fearOf(state, ruleset, f.id, factionId) };
+        }
+        return fears;
       },
     });
     // What the leaders you have met can trade, as their deal screen shows it (December 2026):

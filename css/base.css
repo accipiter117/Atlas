@@ -1119,6 +1119,8 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .encounter-face.cs { border-radius: 50%; width: 64px; height: 64px; background: var(--cs); border-color: var(--ink); }
 .encounter-kind { text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
 .encounter-deal { font-weight: 600; }
+.encounter.war { border: 3px solid var(--danger, #a3221a); box-shadow: 0 0 0 4px rgba(163, 34, 26, 0.25), 0 8px 24px rgba(0, 0, 0, 0.35); }
+.encounter .war-title { font-family: var(--font-heading); font-size: 20px; color: var(--danger, #a3221a); letter-spacing: 0.04em; }
 .dip-quote { margin: 4px 0; padding: 6px 10px; border-left: 3px solid var(--gold); font-style: italic; background: color-mix(in srgb, var(--gold) 8%, transparent); border-radius: 0 var(--radius) var(--radius) 0; }
 .dip-offer.kind-demand { border-color: var(--danger); }
 .dip-kind { text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin: 0; }

@@ -41,6 +41,8 @@ export function considerWar(world, view, ruleset, memory) {
   let best = null;
   for (const f of others) {
     if (atWar(world, view.me, f.id) || areFriends(world, view.me, f.id)) continue;
+    // December 2026: no war without a real reason (a casus belli beyond a formal warning).
+    if (view.casusBelli && !(view.casusBelli[f.id] ?? []).some((c) => c.id !== 'formalWar')) continue;
     const theirCities = view.cities.filter((c) => c.faction === f.id);
     if (!theirCities.length) continue; // not met
     const theirs = militaryPower(ruleset, view.units.filter((u) => u.faction === f.id)) + theirCities.length * 12;

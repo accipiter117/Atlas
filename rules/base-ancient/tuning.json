@@ -200,6 +200,29 @@
       "denounceWarDelay": 5,
       "closeBordersDistance": 5,
       "modifierCap": 30,
+      "casusBelli": {
+        "memoryTurns": 30,
+        "borderDistance": 5,
+        "none": {"warmonger": 12},
+        "formalWar": {"warmonger": 7},
+        "competingControl": {"warmonger": 4},
+        "religiousWar": {"warmonger": 4},
+        "brokenPromise": {"warmonger": 2},
+        "protectAlly": {"warmonger": 0},
+        "perCityTaken": 3,
+        "perCityTakenDefending": 1,
+        "perCityRazed": 6,
+        "decayPerTurn": 0.2
+      },
+      "fear": {
+        "from": 1.2,
+        "perStrength": 30,
+        "warmongerFull": 20,
+        "warmongerBoost": 1.5,
+        "wary": 10,
+        "afraid": 30,
+        "terrified": 60
+      },
       "weariness": {
         "perTurnAtWar": 1,
         "perUnitLost": 2,
@@ -218,6 +241,8 @@
         "defensivePact": 30,
         "alliance": 60,
         "peaceBase": 30,
+        "fearTreatyShare": 0.3,
+        "fearDealWeight": 1,
         "peacePerStrength": 60,
         "jointWar": 40,
         "opinionWeight": 3,

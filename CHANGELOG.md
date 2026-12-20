@@ -1,5 +1,14 @@
 # Changelog
 
+## Atlas: casus belli, warmongering and fear, and a war alert you cannot miss (Dec 2026)
+
+- When anyone declares war on you, a red war alert opens at the top of the screen: who it is, their leader's words, and their casus belli (or that they had none). It jumps the queue ahead of other cards.
+- Casus belli: a leader's reasons for war. Defending an ally (they attacked your friend, partner or city-state), a broken promise (they betrayed a friendship, were caught spying, denounced you or attacked you before), a holy war (their religion has taken hold in your cities), competing control (they hold a city you founded, or their cities press on your border), and a formal war (you denounced them five or more turns ago, a warning rather than a reason).
+- The computer leaders now only declare war when they have a real reason (not a formal warning alone).
+- Warmongering: every war adds warmonger points by its reason (none for defending an ally, 2 for a broken promise, 4 for a holy war or competing control, 7 for a formal war, 12 for an unprovoked war), plus 3 for each city taken in a war you started and 6 for each city razed. Everyone who has met you thinks less of you for it (up to -25), and it fades in peace.
+- Fear: a leader much stronger than you fears you, much more so if you are a warmonger. A frightened leader gives way in deals: it values what you ask for more, and agrees to treaties (open borders, pacts, alliances, friendship) with less goodwill. The Diplomacy screen shows who fears whom, who is a warmonger, and your casus belli against each leader; the war buttons say whether a war would be justified or unprovoked.
+- City-states can now never get a settler from any source (they could already never train one or found a city).
+
 ## Atlas: wonders with real, lasting bonuses (Dec 2026)
 
 - Pyramids: districts 15% and builders 25% cheaper in every city, a free builder, +1 production on every desert tile you work.

@@ -6,6 +6,7 @@
 // (from what you can see, so "likely"). Offers made to you wait at the top.
 
 import { t, formatText } from '../data/text.js';
+import { cbText, cbName } from './casusBelli.js';
 import { icon } from './hud/icons.js';
 import { statusOf, wouldAccept, dealProblem, atWar, pairKey, giftInfluence, giftProblem, envoyProblem, areFriends, allianceLevel, counterOffer, resourceImproved } from '../sim/index.js';
 import { leaderLine, leaderOf, greetingFor } from './leaderVoice.js';
@@ -67,6 +68,24 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
   // H3: minor powers have their own list and panel.
   const met = metAll.filter((f) => !f.minor);
   const minors = metAll.filter((f) => f.minor && view.minors?.[f.id]);
+  // December 2026: casus belli, warmongering and fear.
+  const cbNames = { civ: (id) => name(id), city: (id) => world.cities?.[id]?.name ?? '?', religion: (id) => say(ruleset.religions?.[id]?.nameKey) || id };
+  const bestCb = (id) => (view.casusBelli?.[id] ?? [])[0] ?? null;
+  const cbLine = (id) => (bestCb(id) ? tt('dip.cbYours', { reason: cbText(tt, bestCb(id), cbNames) }) : tt('dip.cbNone'));
+  const warLabel = (id) => (bestCb(id) ? tt('dip.declareWarCb', { reason: cbName(tt, bestCb(id)) }) : tt('dip.declareWarUnprovoked'));
+  const warStanding = (id) => {
+    const fear = view.fear?.[id];
+    const level = (n) => (n >= 60 ? 'terrified' : n >= 30 ? 'afraid' : n >= 10 ? 'wary' : null);
+    const monger = Math.floor(view.diplomacy?.warmonger?.[id] ?? 0);
+    const mine = Math.floor(view.diplomacy?.warmonger?.[me] ?? 0);
+    const war = atWar(world, me, id);
+    return el(doc, 'div', { class: 'dip-war-standing small', dataset: { field: 'war-standing' } },
+      !war ? el(doc, 'p', { class: bestCb(id) ? '' : 'muted', dataset: { field: 'casus-belli' } }, cbLine(id)) : null,
+      fear && level(fear.ofYou) ? el(doc, 'p', { class: 'good', dataset: { field: 'fear-of-you' } }, tt(`dip.fearOfYou.${level(fear.ofYou)}`, { faction: name(id) })) : null,
+      fear && level(fear.ofThem) ? el(doc, 'p', { class: 'bad', dataset: { field: 'fear-of-them' } }, tt(`dip.fearOfThem.${level(fear.ofThem)}`, { faction: name(id) })) : null,
+      monger >= 5 ? el(doc, 'p', { class: 'bad' }, tt('dip.warmonger', { faction: name(id), n: monger })) : null,
+      mine >= 5 ? el(doc, 'p', { class: 'muted' }, tt('dip.warmongerYou', { n: mine })) : null);
+  };
   const statusText = (id) => {
     const s = statusOf(world, me, id);
     const d = view.diplomacy ?? {};
@@ -169,7 +188,7 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
         ...(war ? [] : steps.map((g) => el(doc, 'button', { type: 'button', class: 'btn small primary', dataset: { gift: String(g) }, disabled: Boolean(giftProblem(world, ruleset, me, selMinor.id, g)) || g > gold, onclick: () => act.gift(selMinor.id, g) },
           tt(env ? 'dip.minor.giftEnvoys' : 'dip.minor.gift', { gold: g, n: giftInfluence(ruleset, g) })))),
         war ? el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'propose-peace' }, onclick: () => act.propose(selMinor.id, [{ type: 'peace' }], []) }, tt('dip.proposePeace')) : null,
-        !war ? el(doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'dip-declare-war' }, onclick: () => act.declareWar(selMinor.id) }, tt('dip.declareWar')) : null));
+        !war ? el(doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'dip-declare-war' }, title: cbLine(selMinor.id), onclick: () => act.declareWar(selMinor.id) }, warLabel(selMinor.id)) : null));
   }
   /** An alliance's kind and level, and when it reaches the next. */
   const allianceInfo = (id) => {
@@ -261,6 +280,7 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
       el(doc, 'blockquote', { class: 'dip-quote', dataset: { field: 'leader-says' } }, ui.reply?.faction === sel.id ? ui.reply.text : line(sel.id, war ? 'greetBad' : greetingFor(theirs.total))),
       el(doc, 'p', { class: 'dip-status' }, statusText(sel.id)),
       allianceInfo(sel.id),
+      warStanding(sel.id),
       el(doc, 'p', {}, tt('dip.opinion', { n: signed(theirs.total) })),
       // The opinion meter (graphics overhaul G8): hostile on the left, friendly on the right.
       (() => {
@@ -281,7 +301,7 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
           onclick: () => act.editDeal({ give: [{ type: 'alliance', alliance: Object.keys(ruleset.allianceTypes ?? {})[0] }], get: [] }) }, tt('dip.proposeAlliance')) : null,
         el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'make-deal' }, onclick: () => act.editDeal({ give: [], get: [] }) }, tt('dip.makeDeal')),
         !war ? el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'denounce' }, onclick: () => act.denounce(sel.id) }, tt('dip.denounce')) : null,
-        !war ? el(doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'dip-declare-war' }, onclick: () => act.declareWar(sel.id) }, tt('dip.declareWar')) : null),
+        !war ? el(doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'dip-declare-war' }, title: cbLine(sel.id), onclick: () => act.declareWar(sel.id) }, warLabel(sel.id)) : null),
       dealPanel);
   }
 

@@ -91,6 +91,8 @@ export function adjacencyBonus(state, ruleset, city, id) {
 /** Put a new unit in or next to a city. Returns the event, or null if there is no room. */
 export function spawnUnit(state, ruleset, city, typeId) {
   if (!ruleset.units[typeId]) return null;
+  // A city-state never gets a settler, from any source (December 2026).
+  if ((ruleset.units[typeId].tags ?? []).includes('founder') && state.factions?.find((f) => f.id === city.faction)?.minor) return null;
   // K2: a ship joins its faction's fleet in this world's orbit.
   if (domainOf(ruleset, typeId) === 'space') return state.space ? spawnShip(state, ruleset, city, typeId) : null;
   const spots = [city.tile, ...neighbourCache(state.map)[city.tile].filter((j) => j >= 0)];
