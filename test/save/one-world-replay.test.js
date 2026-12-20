@@ -19,8 +19,8 @@ import { hashValue } from '../../src/core/hash.js';
 const EXPECTED = {
   // Rebuilt for the depth pass (docs/DEPTH.md: calendar, governors, great people, envoys, ages,
   // loyalty, the Congress, stockpiles; DECISIONS): an intended rule change.
-  base: { commands: 4447, digest: '97ad6168', final: 'd2109991' },
-  witcher: { commands: 4152, digest: 'abc1bccb', final: '8f1b24ee' },
+  base: { commands: 4409, digest: '3ded6782', final: 'b8b5e852' },
+  witcher: { commands: 4469, digest: 'faecfd19', final: '1e35d185' },
 };
 
 const print = (state) => { const { rulesetHash: _h, ...rest } = state; return hashValue(rest); };

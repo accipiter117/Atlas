@@ -1,5 +1,9 @@
 # Changelog
 
+## Atlas: every tile improvement gives at least +1 food and +1 production (Dec 2026)
+
+- Farms, mines, pastures, plantations, quarries, camps, fishing boats, fisheries, lumber mills and the unique Pairidaeza and Kurgan now each give at least +1 food and +1 production on top of what they gave before. Forts and roads are unchanged. Games in progress pick this up at once.
+
 ## Atlas: regional bonus resources stay in their regions (Dec 2026)
 
 - Bamboo, bananas, rice, dates and camels now appear on a real-world map only in the regions that list them (bamboo in southern China and Japan, dates and camels in the deserts, rice in East Asia, Egypt and Persia). Before, a map with no region listing them let them grow anywhere (bamboo in Spain). Random maps still have them wherever the terrain allows. New games only.
