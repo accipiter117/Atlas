@@ -3,7 +3,7 @@
 // every religion in the world with its founder, beliefs and followers.
 
 import { t } from '../data/text.js';
-import { takenBeliefs, pantheonOf, foundedBy, religionLimit, holyCityOptions, followerCities, pantheonFaith, foundFaith, missionaryFaith } from '../sim/index.js';
+import { takenBeliefs, pantheonOf, foundedBy, religionLimit, holyCityOptions, followerCities, pantheonFaith, foundFaith, missionaryFaith, prophetFounding, prophetWaiting, prophetKind, nextGreat, greatCost, pointsPerTurn } from '../sim/index.js';
 
 function el(doc, tag, props = {}, ...children) {
   const node = doc.createElement(tag);
@@ -48,9 +48,18 @@ export function renderReligionTab(doc, { world, view, ruleset, text, name, form,
     const slotsLeft = Object.keys(view.religion?.religions ?? {}).length < religionLimit(world, ruleset);
     const holy = holyCityOptions(world, ruleset, me);
     const need = foundFaith(world, ruleset);
+    // December 2026: with Great Prophets, the prophet founds it (no faith cost).
+    const byProphet = prophetFounding(ruleset);
+    const waiting = byProphet ? prophetWaiting(world, me) : null;
+    const prophetLine = () => {
+      const next = nextGreat(world, ruleset, prophetKind(ruleset));
+      if (!next) return tt('rel.noProphetLeft');
+      return tt('rel.needProphet', { person: say(next.nameKey), have: Math.floor(view.greatPeople?.points?.[prophetKind(ruleset)] ?? 0), cost: greatCost(world, ruleset, next), rate: pointsPerTurn(world, ruleset, me)[prophetKind(ruleset)] ?? 0 });
+    };
     if (!slotsLeft) parts.push(el(doc, 'p', { class: 'muted' }, tt('rel.noneLeft')));
-    else if (!holy.length) parts.push(el(doc, 'p', { class: 'muted' }, tt('rel.needShrine', { n: need })));
-    else if (faith < need) parts.push(el(doc, 'p', { class: 'muted' }, tt('rel.foundAt', { n: need })));
+    else if (byProphet && !waiting) parts.push(el(doc, 'p', { class: 'muted', dataset: { field: 'need-prophet' } }, prophetLine()));
+    else if (!holy.length) parts.push(el(doc, 'p', { class: 'muted' }, tt(byProphet ? 'rel.needHolySite' : 'rel.needShrine', { n: need })));
+    else if (!byProphet && faith < need) parts.push(el(doc, 'p', { class: 'muted' }, tt('rel.foundAt', { n: need })));
     else {
       const free = (kind) => Object.values(ruleset.beliefs).filter((b) => b.kind === kind && !taken.has(b.id));
       const religions = Object.values(ruleset.religions).filter((r) => !view.religion?.religions?.[r.id]);
@@ -66,7 +75,7 @@ export function renderReligionTab(doc, { world, view, ruleset, text, name, form,
         pick(tt('rel.follower'), 'follower', free('follower').map((b) => [b.id, `${say(b.nameKey)}: ${say(b.descriptionKey)}`])),
         pick(tt('rel.founder'), 'founder', free('founder').map((b) => [b.id, `${say(b.nameKey)}: ${say(b.descriptionKey)}`])),
         pick(tt('rel.holyCity'), 'city', holy.map((id) => [id, world.cities[id]?.name ?? id])),
-        el(doc, 'button', { type: 'button', class: 'btn small primary', dataset: { action: 'found-religion' }, onclick: () => act.found({ religion: f.religion, follower: f.follower, founder: f.founder, city: f.city, ...(f.name.trim() ? { name: f.name.trim() } : {}) }) }, tt('rel.foundButton', { n: need }))));
+        el(doc, 'button', { type: 'button', class: 'btn small primary', dataset: { action: 'found-religion' }, onclick: () => act.found({ religion: f.religion, follower: f.follower, founder: f.founder, city: f.city, ...(f.name.trim() ? { name: f.name.trim() } : {}) }) }, byProphet ? tt('rel.foundByProphet', { person: say(ruleset.greatPeople?.[waiting]?.nameKey) || waiting }) : tt('rel.foundButton', { n: need }))));
     }
   }
   if (mine) {

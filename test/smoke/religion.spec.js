@@ -23,10 +23,15 @@ test('religion: pantheon, founding a named religion, the lens and a missionary',
   await expect(panel.locator('[data-tab="religion"]')).toHaveAttribute('aria-selected', 'true');
   await panel.locator('[data-pantheon="forge_spirit"]').click();
   await expect(panel.locator('[data-field="pantheon"]')).toContainText('Forge Spirit');
-  await expect(panel).toContainText('shrine or temple');
+  await expect(panel.locator('[data-field="need-prophet"]')).toContainText('Great Prophet');
 
-  // Faith and a shrine: found and name a religion.
-  await page.evaluate((id) => { window.__atlasGame.debug.faith(400); window.__atlasGame.debug.addBuilding(id, 'shrine'); }, city);
+  // A shrine, and a Great Prophet bought with faith (December 2026: prophets found religions): found and name it.
+  await page.evaluate((id) => {
+    const g = window.__atlasGame;
+    g.debug.faith(400);
+    g.debug.addBuilding(id, 'shrine');
+    g.debug.run({ type: 'patronGreatPerson', faction: g.human, kind: 'prophet', with: 'faith' });
+  }, city);
   await panel.locator('[data-tab="government"]').click();
   await panel.locator('[data-tab="religion"]').click();
   await expect(panel.locator('[data-field="found"]')).toBeVisible();

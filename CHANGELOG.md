@@ -1,5 +1,15 @@
 # Changelog
 
+## Atlas: Great Prophets found religions, and great people are easier to see (Dec 2026)
+
+- Religions are now founded by a Great Prophet, as in Civilization VI, not by saving faith. Holy Sites earn Great Prophet points (+1 a turn, +1 more for each building in them); when your prophet comes they wait for you to found your religion in a city with a Holy Site (or a shrine or temple). Founding costs no faith. You can also buy the prophet with faith in Empire, Great people.
+- Each civ gets one Great Prophet, and none are left once every religion is founded.
+- Saved games: a civ that already recruited a Great Prophet but has no religion gets that prophet waiting to found one when the game loads.
+- Great people come sooner: they cost 40 points in the ancient era (was 60), 90 classical (120), 160 medieval (200), 250 renaissance (300).
+- Every district now shows the great person points it earns, on the map tooltip and in the city screen's Districts tab. The Religion tab shows your progress to your Great Prophet.
+- The AI now values the great person points of districts and their buildings (the Great Prophet double until it has a religion), and buys its prophet with faith. In test games, every religion is now founded; before, AI civs never founded one.
+- A religious victory cannot happen before the world reaches the medieval era.
+
 ## Atlas: trade routes overhauled (Dec 2026)
 
 - Traders now walk their route on the map, three hexes a turn to the other city and back, and take ship on water. A route can now run over land and sea together (any route that crosses water counts as a sea route, up to 30 hexes).

@@ -2,7 +2,7 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { housingOf, knows, foodToGrow, districtAdjacency, districtProblem, bestDistrictTile, districtLimit, specialtyCount, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax, loyaltyChange, governorIn } from '../../sim/index.js';
+import { housingOf, knows, foodToGrow, districtAdjacency, districtProblem, bestDistrictTile, districtLimit, specialtyCount, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax, loyaltyChange, governorIn, districtPoints } from '../../sim/index.js';
 import { describeItem, itemIcon } from '../hud/itemInfo.js';
 import { attachTooltip } from '../hud/tooltip.js';
 import { el, fill, knownWorld, rankOptions, fmt, signed } from '../hud/shared.js';
@@ -77,6 +77,10 @@ export function createCityDrawer(g) {
     const nm = (def, id) => rs.text[def?.nameKey] ?? id;
     const options = buildOptions(world, rs, c);
     const out = [el(g.doc, 'p', { class: 'muted small', dataset: { field: 'district-limit' } }, g.tt('city.districtLimit', { used: specialtyCount(rs, c), limit: districtLimit(rs, c) }))];
+    const gpLine = (city, d) => {
+      const pts = Object.entries(districtPoints(rs, city, d));
+      return pts.length ? el(g.doc, 'p', { class: 'small', dataset: { field: 'great-points' } }, g.tt('city.districtGreatPoints', { list: pts.map(([k, n]) => `+${n} ${rs.text[`gpkind.${k}`] ?? g.tt(`gpkind.${k}`)}`).join(', ') })) : null;
+    };
     const items = (c.districts ?? []).map((d) => {
       const def = rs.districts?.[d.id];
       const base = def?.replaces ?? d.id;
@@ -89,6 +93,7 @@ export function createCityDrawer(g) {
         el(g.doc, 'div', { class: 'district-head' }, el(g.doc, 'strong', {}, nm(def, d.id)), state ? el(g.doc, 'span', { class: 'muted small' }, ` (${state})`) : null,
           el(g.doc, 'span', { class: 'adjacency' }, ` ${adjacencyTotal(g.tt, adj.total)}`)),
         adj.parts.length ? el(g.doc, 'p', { class: 'muted small' }, adjacencyLines(rs, g.tt, adj.parts).map((l) => l.text).join(' · ')) : null,
+        gpLine(c, d),
         el(g.doc, 'p', { class: 'small' }, g.tt('city.districtBuilt', { list: built.length ? built.map((b) => nm(rs.buildings[b], b)).join(', ') : g.tt('city.districtNothing') })),
         can.length ? el(g.doc, 'p', { class: 'small muted' }, g.tt('city.districtCan', { list: can.map((o) => nm(rs.buildings[o.id], o.id)).join(', ') })) : null);
     });

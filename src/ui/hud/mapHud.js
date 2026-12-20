@@ -4,7 +4,7 @@
 // hide the selected unit) and the Help sheet. Everything the game screen
 // shares comes in through `g` (see src/ui/game.js).
 
-import { tileYields, UNEXPLORED, VISIBLE, improvementProblem, districtAdjacency, districtProblem, bestDistrictTile, appealAt, appealBand } from '../../sim/index.js';
+import { tileYields, UNEXPLORED, VISIBLE, improvementProblem, districtAdjacency, districtProblem, bestDistrictTile, appealAt, appealBand, districtPoints } from '../../sim/index.js';
 import { adjacencyLines } from './districtText.js';
 import { createMinimap } from '../../render/minimap.js';
 import { districtColour as districtColourOf } from '../../render/layers/overlays.js';
@@ -183,6 +183,7 @@ export function createMapHud(g) {
       }
       const base = def?.replaces ?? d.id;
       const inside = (c.buildings ?? []).filter((b) => { const h = g.ruleset.buildings?.[b]?.district; return h === d.id || h === base; });
+      if (d.built && !d.pillaged && c.faction === g.human) for (const [k, n] of Object.entries(districtPoints(g.ruleset, c, d))) lines.splice(at++, 0, { text: g.tt('district.tipGreatPoints', { n, kind: g.ruleset.text[`gpkind.${k}`] ?? g.tt(`gpkind.${k}`) }) });
       if (inside.length) lines.splice(at, 0, { text: g.tt('district.tipBuildings', { list: inside.map((b) => name(g.ruleset.buildings[b]?.nameKey, b)).join(', ') }) });
     }
     const wt = v.wonderTiles?.[tile];

@@ -1365,3 +1365,12 @@ Matthew asked for traders that travel their routes, roads laid as they go, bridg
 - Yields: origin = table base + perRegion x regions crossed (cap maxRegions) + perResource x improved resources in both cities + perDistrict for each working destination district x (1 + perBuildingShare x buildings in it); destination = destinationYields + destShare of the extra. Unique districts count as the district they replace.
 - Mixed land and sea paths are allowed when an all-land path is not in landRange; they use seaRange. waterTerrains can limit this to shallow water later (e.g. with a tech), but is unset for now.
 - Roads crossing rivers count as bridges (tuning movement.roadsBridgeRivers, default true), matching how terrain.js already draws them.
+
+## December 2026: Great Prophets found religions
+
+Matthew saw no great people from his districts and no religion beyond a pantheon. Findings: the great people system worked but was invisible (no per-district display) and slow (first recruit around turn 70 in AI games); founding a religion needed 200 faith plus a shrine or temple, and the AI never built shrines, so in the turn-120 fixture game no civ founded a religion. Choices:
+- Civ VI model behind tuning religion.foundWith "prophet" (base only; rulesets without prophets keep the faith route): a recruited Great Prophet waits in state.religion.prophets; foundReligion then costs no faith. Holy city: a working district in foundNeedsDistrict (holy_site) or a shrine or temple.
+- One prophet per civ: mayRecruit bars a civ with a religion or a waiting prophet, and nextGreat offers no prophet once religions are full.
+- reconcileProphets on load gives a waiting prophet to civs that recruited one before this change.
+- Costs cut by about a third (ancient 40). The AI adds great person points to district and building values (economy.greatPoint, prophet x2) and patronises its prophet with faith.
+- Religious victory gets params.minEra medieval: with religions founded early, a small Quick game fell to a religious win on turn 56.

@@ -43,7 +43,7 @@ export { scoreOf, scoreParts } from './score.js';
 export { influencePerTurn } from './culture.js';
 export { previewRoute, routeYields, routeProblem, routesFrom, cityTradeYields, traderPlace, pillageableRoute, regionsCrossed } from './trade.js';
 export { spyCap, spyCount, missionOdds, outcomeChances, cityDefence } from './espionage.js';
-export { majorityOf, religionLimit, foundedBy, pantheonOf, takenBeliefs, followerCities, faithPrice, holyCityOptions, preachTarget, missionaryFaith, pantheonFaith, foundFaith } from './religion.js';
+export { majorityOf, religionLimit, foundedBy, pantheonOf, takenBeliefs, followerCities, faithPrice, holyCityOptions, preachTarget, missionaryFaith, pantheonFaith, foundFaith, prophetFounding, prophetWaiting, prophetKind, religionsFull, reconcileProphets } from './religion.js';
 export { activeVictories, victoryProgress, turnLimit, VICTORY_MODULES } from './victories/index.js';
 export { damage, strengths } from '../battles/index.js';
 export { frontlineOn, sideOf, frontShares, buildPresetMap } from './frontline.js';
@@ -61,7 +61,7 @@ export { governorsOn, titlesFree, promotionsOpen, establishTurns, governorIn } f
 export { congressOn, favourPerTurn, votesCost, voteCost } from './congress.js';
 export { stockpilesOn, sourcesOf, stockpileCap, unitResourceCost, strategicResources } from './stockpiles.js';
 export { agesOn, ageOf, ageBars, dedicationsOpen, loyaltyChange, pressureOn } from './ages.js';
-export { greatPeopleOn, greatKinds, nextGreat, greatCost, pointsPerTurn, patronPrice } from './greatPeople.js';
+export { greatPeopleOn, greatKinds, nextGreat, greatCost, pointsPerTurn, patronPrice, districtPoints, mayRecruit } from './greatPeople.js';
 export { regionsHeld } from './victories/domination.js';
 export { isMinor, minorsOf, protegesOf, giftInfluence, giftProblem, envoysOn, envoyCost, envoyProblem, envoyRate } from './minors.js';
 export { questCount } from './quests.js';

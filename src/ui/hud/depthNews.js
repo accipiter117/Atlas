@@ -13,6 +13,7 @@ const NEWS = {
     if (e.faction === c.human) return c.tt('game.greatPersonYou', { person, city: c.state.cities?.[e.city]?.name ?? '' });
     return c.view.opinions?.[e.faction] ? c.tt('game.greatPersonRival', { faction: c.civName(e.faction), person }) : null;
   },
+  prophetReady: (e, c) => (e.faction === c.human ? c.tt('game.prophetReady', { person: c.ruleset.text[c.ruleset.greatPeople?.[e.person]?.nameKey] ?? e.person }) : null),
   governorTitle: (e, c) => (e.faction === c.human ? c.tt('game.governorTitle') : null),
   governorEstablished: (e, c) => (e.faction === c.human ? c.tt('game.governorEstablished', { governor: c.ruleset.text[c.ruleset.governors?.[e.governor]?.nameKey] ?? e.governor, city: c.state.cities?.[e.city]?.name ?? '' }) : null),
   envoyEarned: (e, c) => (e.faction === c.human ? c.tt('game.envoyEarned', { n: e.tokens }) : null),

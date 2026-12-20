@@ -2,7 +2,7 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { slotsOf, workingGovernment, governmentAvailable, policyAvailable, pantheonOf, foundedBy, pantheonFaith, foundFaith, holyCityOptions, religionLimit, housingOf, cityYields } from '../../sim/index.js';
+import { slotsOf, workingGovernment, governmentAvailable, policyAvailable, pantheonOf, foundedBy, pantheonFaith, foundFaith, prophetFounding, prophetWaiting, holyCityOptions, religionLimit, housingOf, cityYields } from '../../sim/index.js';
 import { rankTechs, rankCivics } from '../../ai/index.js';
 import { el, fill, knownWorld } from './shared.js';
 
@@ -50,7 +50,8 @@ export function createAdvice(g) {
       pantheonReady: () => hasBeliefs() && !pantheonOf(knownWorld(g.v), g.human) && (g.v.stocks?.faith ?? 0) >= pantheonFaith(knownWorld(g.v), g.ruleset) && {},
       religionReady: () => {
         const w = knownWorld(g.v);
-        return hasBeliefs() && pantheonOf(w, g.human) && !foundedBy(w, g.human) && (g.v.stocks?.faith ?? 0) >= foundFaith(w, g.ruleset)
+        const canPay = prophetFounding(g.ruleset) ? Boolean(prophetWaiting(w, g.human)) : (g.v.stocks?.faith ?? 0) >= foundFaith(w, g.ruleset);
+        return hasBeliefs() && pantheonOf(w, g.human) && !foundedBy(w, g.human) && canPay
           && holyCityOptions(w, g.ruleset, g.human).length && Object.keys(g.v.religion?.religions ?? {}).length < religionLimit(w, g.ruleset) && {};
       },
       goldRunningOut: () => g.goldTurnsLeft() <= (g.ruleset.tuning?.economy?.bankruptcyWarningTurns ?? 2) && { n: g.goldTurnsLeft() },

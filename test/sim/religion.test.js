@@ -4,6 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ruleset, fixtureGame, play } from './fixtures.js';
+import { districtPoints, nextGreat } from '../../src/sim/index.js';
+import { greatPeopleRound } from '../../src/sim/greatPeople.js';
 import { applyCommand, majorityOf, religionLimit, cityYields, createGame, pantheonFaith, foundFaith, missionaryFaith } from '../../src/sim/index.js';
 import { religionRound, pressureFrom, convert } from '../../src/sim/religion.js';
 import { checkVictory } from '../../src/sim/victories/index.js';
@@ -72,7 +74,7 @@ test('the religion limit is half the factions, rounded up', () => {
   assert.equal(r.error.code, 'noReligionsLeft');
 });
 
-test('pantheon then founding: faith costs, a name, beliefs taken once', () => {
+test('pantheon then founding by a Great Prophet: a name, beliefs taken once (December 2026)', () => {
   let { s, A } = threeCities();
   s.factions[0].stocks.faith = pantheonFaith(s, ruleset) - 1;
   assert.equal(applyCommand(s, { type: 'choosePantheon', faction: 'f0', belief: 'forge_spirit' }, ruleset).error.code, 'notEnoughFaith');
@@ -80,11 +82,19 @@ test('pantheon then founding: faith costs, a name, beliefs taken once', () => {
   s = play(s, { type: 'choosePantheon', faction: 'f0', belief: 'forge_spirit' }).state;
   const found = { type: 'foundReligion', faction: 'f0', religion: 'solar_way', follower: 'choral_music', founder: 'tithe', city: A, name: 'The Way of Dawn' };
   assert.equal(applyCommand(s, found, ruleset).error.code, 'needsHolyCity');
-  s.cities[A].buildings.push('shrine');
+  s.cities[A].districts = [...(s.cities[A].districts ?? []), { id: 'holy_site', tile: s.cities[A].tile + 1, built: true }];
+  assert.equal(applyCommand(s, found, ruleset).error.code, 'needsProphet', 'faith alone no longer founds one');
+  // A Great Prophet recruited (here bought with faith) waits to found it.
+  s.factions[0].stocks.faith = 10000;
+  s = play(s, { type: 'patronGreatPerson', faction: 'f0', kind: 'prophet', with: 'faith' }).state;
+  assert.ok(s.religion.prophets.f0, 'the prophet is waiting');
+  assert.equal(applyCommand(s, { type: 'patronGreatPerson', faction: 'f0', kind: 'prophet', with: 'faith' }, ruleset).error.code, 'hasReligion', 'one prophet each');
+  const faith = s.factions[0].stocks.faith;
   s = play(s, found).state;
   assert.equal(s.religion.religions.solar_way.name, 'The Way of Dawn');
   assert.equal(majorityOf(s.cities[A]), 'solar_way', 'the holy city converts at once');
-  assert.equal(s.factions[0].stocks.faith, 0);
+  assert.equal(s.factions[0].stocks.faith, faith, 'founding costs no faith');
+  assert.equal(s.religion.prophets.f0, undefined);
   assert.equal(applyCommand(s, { type: 'choosePantheon', faction: 'f0', belief: 'war_drums' }, ruleset).error.code, 'hasPantheon');
 });
 
@@ -139,4 +149,18 @@ test('religious victory fires when more than half of every faction\'s cities fol
   checkVictory(s, ruleset, []);
   assert.equal(s.winner.victory, 'religious');
   assert.equal(s.winner.faction, 'f0');
+});
+
+test('Great Prophets earned by points wait to found a religion; none once every religion is founded (December 2026)', () => {
+  const { s, A } = threeCities();
+  s.cities[A].districts = [...(s.cities[A].districts ?? []), { id: 'holy_site', tile: s.cities[A].tile + 1, built: true }];
+  s.cities[A].buildings.push('shrine');
+  assert.deepEqual(districtPoints(ruleset, s.cities[A], s.cities[A].districts.at(-1)), { prophet: 2 }, 'a Holy Site and its shrine');
+  s.greatPeople = { points: { f0: { prophet: 1000 } }, recruited: {} };
+  const events = [];
+  greatPeopleRound(s, ruleset, events);
+  assert.ok(s.religion.prophets.f0);
+  assert.ok(events.some((e) => e.type === 'prophetReady' && e.faction === 'f0'));
+  for (let i = 0; i < religionLimit(s, ruleset); i += 1) s.religion.religions[`r${i}`] = { id: `r${i}`, founder: `x${i}`, beliefs: [] };
+  assert.equal(nextGreat(s, ruleset, 'prophet'), null);
 });

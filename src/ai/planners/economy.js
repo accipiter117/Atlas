@@ -6,12 +6,13 @@
 
 import { wantedTraders } from './trade.js';
 import { wantsSpy } from './espionage.js';
-import { buildOptions, itemCost, cityYields, adjacencyBonus, buildingDef, districtAdjacency, housingOf, housingGain, placementProblem } from '../../sim/index.js';
+import { buildOptions, itemCost, cityYields, adjacencyBonus, buildingDef, districtAdjacency, housingOf, housingGain, placementProblem, mayRecruit, prophetFounding, prophetKind } from '../../sim/index.js';
 import { planCity } from '../cityPlan.js';
 import { categoryWeight, weightsOf, dist } from '../evaluate.js';
 
 export function rankProduction(world, view, ruleset, memory, city, ctx) {
   const w = weightsOf(ruleset, 'economy');
+  const gpWeight = (kind) => (mayRecruit(world, ruleset, view.me, kind) ? (w.greatPoint ?? 1) * (prophetFounding(ruleset) && kind === prophetKind(ruleset) ? 2 : 1) : 0);
   const exp = weightsOf(ruleset, 'expansion');
   const mil = weightsOf(ruleset, 'military');
   const prod = Math.max(1, cityYields(world, ruleset, city).total.production);
@@ -122,6 +123,8 @@ export function rankProduction(world, view, ruleset, memory, city, ctx) {
         opens = Math.max(opens, v);
       }
       const def = ruleset.districts[item.id];
+      // December 2026: great person points (the Great Prophet who founds a religion counts double).
+      for (const [kind, n] of Object.entries(def?.greatPeople ?? {})) value += n * gpWeight(kind);
       value += opens * (w.districtOpens ?? 0.6) + (def?.effects?.length ?? 0) * 1.5 + (def?.amenities ?? 0) * 0.8 + Object.values(def?.yields ?? {}).reduce((a2, n) => a2 + n, 0);
       value += housingValue(item);
       // Unique districts are a civ's strength: pushed up (economy.districtUnique).
@@ -137,6 +140,9 @@ export function rankProduction(world, view, ruleset, memory, city, ctx) {
       for (const a of adjacencyBonus(world, ruleset, { ...city, buildings: [...city.buildings, item.id] }, item.id)) value += a.amount * categoryWeight(ruleset, view, memory, a.yield);
       value += (def.amenities ?? 0) * amen + (def.effects?.length ?? 0) * 1.2 + (def.defence ? (ctx.threatAt(city.tile) ? 4 : 0.3) : 0);
       value += (def.influence ?? 0) * categoryWeight(ruleset, view, memory, 'influence');
+      // December 2026: a building in a district earns that district's great person points.
+      const host = def.district ? ruleset.districts?.[def.district] : null;
+      for (const kind of Object.keys(host?.greatPeople ?? {})) value += (ruleset.tuning.greatPeople?.perBuilding ?? 1) * gpWeight(kind);
       value -= (def.upkeep ?? 0) * 0.6;
       value += housingValue(item);
       // K5: orbital guns when the enemy holds or threatens our home orbit.

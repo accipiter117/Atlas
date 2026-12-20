@@ -142,6 +142,9 @@
       "missionaryFaith": 80,
       "missionaryFollowers": 2,
       "faithPerProduction": 2,
+      "foundWith": "prophet",
+      "prophetKind": "prophet",
+      "foundNeedsDistrict": ["holy_site"],
       "foundNeedsBuilding": [
         "shrine",
         "temple"
@@ -695,10 +698,10 @@
     },
     "greatPeople": {
       "cost": {
-        "ancient": 60,
-        "classical": 120,
-        "medieval": 200,
-        "renaissance": 300
+        "ancient": 40,
+        "classical": 90,
+        "medieval": 160,
+        "renaissance": 250
       },
       "perBuilding": 1,
       "goldPerPoint": 3,

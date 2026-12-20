@@ -67,6 +67,22 @@ export function followerCities(state, religionId) {
 export const pantheonFaith = (state, ruleset) => Math.round((tun(ruleset).pantheonFaith ?? 25) * speedMultiplier(state, ruleset));
 export const foundFaith = (state, ruleset) => Math.round((tun(ruleset).foundReligionFaith ?? 200) * speedMultiplier(state, ruleset));
 
+/**
+ * December 2026 (Civilization VI): where the rules have Great Prophets (the kind named by tuning
+ * religion.prophetKind) and religion.foundWith is "prophet", a religion is founded by a Great
+ * Prophet, not by saving faith. Recruiting one with no religion of your own (and religions still
+ * left to found) leaves them waiting in state.religion.prophets until you found it.
+ */
+export function prophetFounding(ruleset) {
+  const kind = tun(ruleset).prophetKind ?? 'prophet';
+  return tun(ruleset).foundWith === 'prophet' && Object.values(ruleset.greatPeople ?? {}).some((g) => g.kind === kind);
+}
+export const prophetKind = (ruleset) => tun(ruleset).prophetKind ?? 'prophet';
+/** The Great Prophet waiting to found this faction's religion, or null. */
+export const prophetWaiting = (state, factionId) => state.religion?.prophets?.[factionId] ?? null;
+/** Whether every religion this world allows has been founded. */
+export const religionsFull = (state, ruleset) => Object.keys(state.religion?.religions ?? {}).length >= religionLimit(state, ruleset);
+
 /** Faith cost of a missionary (scaled by game speed). */
 export const missionaryFaith = (state, ruleset) => Math.round((tun(ruleset).missionaryFaith ?? 80) * speedMultiplier(state, ruleset));
 
@@ -205,10 +221,12 @@ export const choosePantheon = {
   },
 };
 
-/** Cities that could be a holy city: your own, with one of the buildings in foundNeedsBuilding. */
+/** Cities that could be a holy city: your own, with a working district in foundNeedsDistrict (a Holy Site) or one of the buildings in foundNeedsBuilding. */
 export function holyCityOptions(state, ruleset, factionId) {
   const need = tun(ruleset).foundNeedsBuilding ?? ['shrine', 'temple'];
-  return Object.values(state.cities ?? {}).filter((c) => c.faction === factionId && c.buildings.some((b) => need.includes(b))).map((c) => c.id);
+  const districts = tun(ruleset).foundNeedsDistrict ?? [];
+  const hasDistrict = (c) => (c.districts ?? []).some((d) => d.built && !d.pillaged && (districts.includes(d.id) || districts.includes(ruleset.districts?.[d.id]?.replaces)));
+  return Object.values(state.cities ?? {}).filter((c) => c.faction === factionId && (c.buildings.some((b) => need.includes(b)) || hasDistrict(c))).map((c) => c.id);
 }
 
 export const foundReligion = {
@@ -221,13 +239,15 @@ export const foundReligion = {
     const taken = takenBeliefs(state);
     if (ruleset.beliefs?.[cmd.follower]?.kind !== 'follower' || taken.has(cmd.follower)) return refuse('badBelief', 'Choose a free follower belief');
     if (ruleset.beliefs?.[cmd.founder]?.kind !== 'founder' || taken.has(cmd.founder)) return refuse('badBelief', 'Choose a free founder belief');
-    if (!holyCityOptions(state, ruleset, cmd.faction).includes(cmd.city)) return refuse('needsHolyCity', 'Found it in a city with a shrine or temple');
+    if (!holyCityOptions(state, ruleset, cmd.faction).includes(cmd.city)) return refuse('needsHolyCity', 'Found it in a city with a Holy Site, shrine or temple');
     if (cmd.name !== undefined && (typeof cmd.name !== 'string' || !cmd.name.trim() || cmd.name.length > 30)) return refuse('badName', 'Give the religion a name of up to 30 letters');
+    if (prophetFounding(ruleset)) return prophetWaiting(state, cmd.faction) ? null : refuse('needsProphet', 'A Great Prophet founds a religion');
     if ((factionOf(state, cmd.faction).stocks.faith ?? 0) < foundFaith(state, ruleset)) return refuse('notEnoughFaith', 'Not enough faith');
     return null;
   },
   apply(state, cmd, events, ruleset) {
-    factionOf(state, cmd.faction).stocks.faith -= foundFaith(state, ruleset);
+    if (prophetFounding(ruleset)) delete state.religion.prophets[cmd.faction];
+    else factionOf(state, cmd.faction).stocks.faith -= foundFaith(state, ruleset);
     const r = { id: cmd.religion, name: cmd.name?.trim() ?? null, founder: cmd.faction, holyCity: cmd.city, beliefs: [cmd.follower, cmd.founder], founded: state.turn };
     rel(state).religions[cmd.religion] = r;
     const city = state.cities[cmd.city];
@@ -316,3 +336,17 @@ export const spreadReligion = {
     }
   },
 };
+
+/**
+ * December 2026: when a saved game is loaded under prophet founding, a faction that already
+ * recruited a Great Prophet but has no religion gets that prophet waiting to found one.
+ */
+export function reconcileProphets(state, ruleset) {
+  if (!prophetFounding(ruleset) || !state.greatPeople) return;
+  for (const [person, r] of Object.entries(state.greatPeople.recruited ?? {}).sort((a, b) => a[1].turn - b[1].turn)) {
+    if (ruleset.greatPeople?.[person]?.kind !== prophetKind(ruleset)) continue;
+    if (foundedBy(state, r.faction) || prophetWaiting(state, r.faction) || religionsFull(state, ruleset)) continue;
+    state.religion ??= emptyReligion();
+    (state.religion.prophets ??= {})[r.faction] = person;
+  }
+}

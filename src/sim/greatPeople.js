@@ -17,6 +17,7 @@ import { worldEra } from './calendar.js';
 import { available, costOf, researchOf, speedMultiplier } from './progression.js';
 import { districtDef } from './districts.js';
 import { spawnUnit } from './buildings.js';
+import { prophetFounding, prophetKind, religionsFull, foundedBy, prophetWaiting } from './religion.js';
 
 const tun = (ruleset) => ruleset.tuning?.greatPeople ?? {};
 const refuse = (code, message) => ({ code, message });
@@ -34,8 +35,30 @@ function record(state) {
   return state.greatPeople;
 }
 
+/**
+ * Whether a faction may recruit this kind: with prophets founding religions (December 2026, Civ VI),
+ * no more Great Prophets once every religion is founded, and none for a faction that already has a
+ * religion or a prophet waiting to found one.
+ */
+export function mayRecruit(state, ruleset, factionId, kind) {
+  if (!prophetFounding(ruleset) || kind !== prophetKind(ruleset)) return true;
+  return !religionsFull(state, ruleset) && !foundedBy(state, factionId) && !prophetWaiting(state, factionId);
+}
+
+/** Great person points one working district earns each turn, by kind (one more per building in it). */
+export function districtPoints(ruleset, city, d) {
+  const out = {};
+  if (!d?.built || d.pillaged) return out;
+  const def = districtDef(ruleset, d.id);
+  const base = def?.replaces ?? d.id;
+  const inside = (city.buildings ?? []).filter((b) => { const h = ruleset.buildings?.[b]?.district; return h && (h === d.id || h === base); }).length;
+  for (const [kind, n] of Object.entries(def?.greatPeople ?? {})) out[kind] = n + inside * (tun(ruleset).perBuilding ?? 1);
+  return out;
+}
+
 /** The next great person of a kind, open now (their era reached by the world), or null. */
 export function nextGreat(state, ruleset, kind) {
+  if (prophetFounding(ruleset) && kind === prophetKind(ruleset) && religionsFull(state, ruleset)) return null;
   const era = ruleset.eras?.[worldEra(state, ruleset)]?.index ?? 0;
   const taken = state.greatPeople?.recruited ?? {};
   for (const g of Object.values(ruleset.greatPeople ?? {})) {
@@ -57,11 +80,7 @@ export function pointsPerTurn(state, ruleset, factionId) {
   for (const city of Object.values(state.cities ?? {})) {
     if (city.faction !== factionId) continue;
     for (const d of city.districts ?? []) {
-      if (!d.built || d.pillaged) continue;
-      const def = districtDef(ruleset, d.id);
-      const base = def?.replaces ?? d.id;
-      const inside = (city.buildings ?? []).filter((b) => { const h = ruleset.buildings?.[b]?.district; return h && (h === d.id || h === base); }).length;
-      for (const [kind, n] of Object.entries(def?.greatPeople ?? {})) out[kind] = (out[kind] ?? 0) + n + inside * (tun(ruleset).perBuilding ?? 1);
+      for (const [kind, n] of Object.entries(districtPoints(ruleset, city, d))) out[kind] = (out[kind] ?? 0) + n;
     }
   }
   return out;
@@ -120,6 +139,12 @@ export function recruit(state, ruleset, factionId, person, events) {
     if (deed.envoys) { state.envoys ??= {}; const e = (state.envoys[factionId] ??= { tokens: 0, points: 0, sent: {} }); e.tokens += deed.envoys; }
   }
   events.push({ type: 'greatPersonRecruited', faction: factionId, person: person.id, kind: person.kind, city: city?.id ?? null, global: true });
+  // December 2026: a Great Prophet waits to found your religion.
+  if (prophetFounding(ruleset) && person.kind === prophetKind(ruleset) && !foundedBy(state, factionId) && !religionsFull(state, ruleset)) {
+    state.religion ??= { pantheons: {}, religions: {} };
+    (state.religion.prophets ??= {})[factionId] = person.id;
+    events.push({ type: 'prophetReady', faction: factionId, person: person.id });
+  }
 }
 
 /** End of each round (working copy): each kind's open great person goes to whoever has earned them. */
@@ -133,7 +158,7 @@ export function greatPeopleRound(state, ruleset, events) {
     let best = null;
     for (const id of state.seatOrder) {
       const f = state.factions.find((x) => x.id === id);
-      if (!f?.alive || f.minor) continue;
+      if (!f?.alive || f.minor || !mayRecruit(state, ruleset, id, kind)) continue;
       const p = rec.points[id]?.[kind] ?? 0;
       if (p >= cost && (!best || p > best.p)) best = { id, p };
     }
@@ -157,6 +182,7 @@ export const patronGreatPerson = {
     if (!greatPeopleOn(ruleset)) return refuse('noGreatPeople', 'There are no great people in these rules');
     const price = patronPrice(state, ruleset, cmd.faction, cmd.kind);
     if (!price) return refuse('noneOpen', 'Nobody of that kind can be recruited yet');
+    if (!mayRecruit(state, ruleset, cmd.faction, cmd.kind)) return refuse('hasReligion', 'Your Great Prophet has already come');
     if (!['gold', 'faith'].includes(cmd.with)) return refuse('badPayment', 'Pay with gold or faith');
     const f = state.factions.find((x) => x.id === cmd.faction);
     if ((f.stocks?.[cmd.with] ?? 0) < price[cmd.with]) return refuse('tooDear', `Not enough ${cmd.with}`);

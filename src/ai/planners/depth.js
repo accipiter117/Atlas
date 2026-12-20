@@ -7,7 +7,7 @@
 // one with his district first. Great people: it patronises when it can afford the points it
 // lacks and still keep its reserve.
 
-import { titlesFree, promotionsOpen, greatKinds, patronPrice, greatCost, dedicationsOpen, votesCost, scoreOf } from '../../sim/index.js';
+import { titlesFree, promotionsOpen, greatKinds, patronPrice, greatCost, dedicationsOpen, votesCost, scoreOf, mayRecruit, prophetFounding, prophetKind, pantheonOf } from '../../sim/index.js';
 import { weightsOf } from '../evaluate.js';
 
 /** Which governors to appoint first, by grand strategy (weights may reorder them). */
@@ -58,8 +58,13 @@ export function nextPatronage(world, view, ruleset) {
   const reserve = weightsOf(ruleset, 'economy').goldReserve ?? 60;
   for (const kind of greatKinds(ruleset)) {
     const price = patronPrice(world, ruleset, view.me, kind);
-    // Only to close a gap, never to buy a great person from scratch.
-    if (!price || !price.short || price.short > greatCost(world, ruleset, ruleset.greatPeople[price.person]) * (weightsOf(ruleset, 'governors').patronShare ?? 0.35)) continue;
+    if (!price || !price.short || !mayRecruit(world, ruleset, view.me, kind)) continue;
+    // December 2026: with faith to spare and no religion yet, buy the Great Prophet who founds one.
+    if (prophetFounding(ruleset) && kind === prophetKind(ruleset) && pantheonOf(world, view.me) && (view.stocks?.faith ?? 0) >= price.faith) {
+      return { cmd: { type: 'patronGreatPerson', faction: view.me, kind, with: 'faith' }, reasonKey: 'ai.reason.patron', params: { person: price.person, price: price.faith } };
+    }
+    // Otherwise only to close a gap, never to buy a great person from scratch.
+    if (price.short > greatCost(world, ruleset, ruleset.greatPeople[price.person]) * (weightsOf(ruleset, 'governors').patronShare ?? 0.35)) continue;
     if (price.gold > 0 && (view.stocks?.gold ?? 0) - price.gold >= reserve * 2) {
       return { cmd: { type: 'patronGreatPerson', faction: view.me, kind, with: 'gold' }, reasonKey: 'ai.reason.patron', params: { person: price.person, price: price.gold } };
     }

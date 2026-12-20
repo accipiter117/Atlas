@@ -36,7 +36,8 @@
       "module": "religious",
       "enabled": true,
       "params": {
-        "shareOfCities": 0.5
+        "shareOfCities": 0.5,
+        "minEra": "medieval"
       }
     },
     {
