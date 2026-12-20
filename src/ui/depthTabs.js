@@ -23,6 +23,8 @@ export function effectText(tt, ruleset, e) {
     case 'tradeRouteYield': return tt('fx.tradeRoute', { n: n(e.amount), yield: y(e.yield) });
     case 'influencePerTurn': return tt('fx.influence', { n: n(e.amount) });
     case 'favourPerTurn': return tt('fx.favour', { n: n(e.amount) });
+    case 'housingBonus': return tt('fx.housing', { n: n(e.amount) });
+    case 'greatPersonPoints': return tt('fx.greatPoints', { n: n(e.amount), kind: e.kind ? (ruleset.text[`gpkind.${e.kind}`] ?? e.kind) : tt('fx.greatPointsAny') });
     default: return e.effect;
   }
 }

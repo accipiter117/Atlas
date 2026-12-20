@@ -46,6 +46,10 @@ import popChange from './popChange.js';
 import cityDefence from './cityDefence.js';
 import influencePerTurn from './influencePerTurn.js';
 import favourPerTurn from './favourPerTurn.js';
+import greatPersonPoints from './greatPersonPoints.js';
+import freeGreatPerson from './freeGreatPerson.js';
+import researchBoost from './researchBoost.js';
+import housingBonus from './housingBonus.js';
 import { siteEffects } from '../frontline.js';
 import { neighbourCache } from '../map.js';
 import { religionEffects, majorityOf } from '../religion.js';
@@ -60,7 +64,7 @@ import { allianceEffects } from '../diplomacy.js';
 
 export const HANDLERS = Object.freeze(Object.fromEntries(
   [yieldBonus, yieldPercent, cityYieldPercent, tileYield, costPercent, upkeepPercent, growthPercent,
-    amenityBonus, freeBuilding, freeUnit, moveBonus, sightBonus, healBonus, autoRoad, freePolicySlot, borderGrowthPercent, religiousPressure, faithPurchase, tradeRouteYield, popChange, cityDefence, influencePerTurn, favourPerTurn, fleetRange, extraStrikes, workSpeed, partisans, reconSweep, spyCapacity].map((h) => [h.name, h]),
+    amenityBonus, freeBuilding, freeUnit, moveBonus, sightBonus, healBonus, autoRoad, freePolicySlot, borderGrowthPercent, religiousPressure, faithPurchase, tradeRouteYield, popChange, cityDefence, influencePerTurn, favourPerTurn, fleetRange, extraStrikes, workSpeed, partisans, reconSweep, spyCapacity, greatPersonPoints, freeGreatPerson, researchBoost, housingBonus].map((h) => [h.name, h]),
 ));
 
 /** A building's definition, whether a building or a wonder. */

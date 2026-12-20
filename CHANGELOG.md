@@ -1,5 +1,18 @@
 # Changelog
 
+## Atlas: wonders with real, lasting bonuses (Dec 2026)
+
+- Pyramids: districts 15% and builders 25% cheaper in every city, a free builder, +1 production on every desert tile you work.
+- Hanging Gardens: 20% faster growth and +1 housing in every city; this city's farms +1 food.
+- Colossus: a free trader, +2 gold on every trade route you send, +1 gold on this city's coast.
+- Great Library: boosts your three cheapest techs when built, +10% science in every city, +2 Great Scientist points a turn.
+- Temple of Artemis: +1 amenity in every city, +1 food on every camp, pasture and plantation, +2 housing here.
+- Stonehenge: a free Great Prophet, ready to found your religion.
+- Oracle: every district that earns great person points earns 1 more, in every city; borders grow 25% faster.
+- Great Lighthouse: ships move and see one hex further and cost 25% less; +2 Great Admiral points a turn.
+- Colosseum, Petra, Mausoleum, Terracotta Army, Forbidden City, Kotoku-in, Hagia Sophia, Mont Saint-Michel and Alhambra (the theatre wonders) get the same treatment. The Colosseum's amenities, promised in its text, now actually work.
+- New effects behind these: great person points, a free great person, tech boosts on completion and housing. Tile bonuses scoped to one city now stay in that city.
+
 ## Atlas: historical religions for every civ, and more great people (Dec 2026)
 
 - Every civ now founds its own historical religion: Rome Religio Romana, Greece and Macedon Hellenic Polytheism, Egypt Kemetism, Persia Zoroastrianism, Carthage the Cult of Baal Hammon, Gaul and the Britons Druidism, Han and Qi Confucianism, Chu and Yan Taoism, Wei Mohism, Qin, Zhao and Hann Chinese Folk Religion, the Xiongnu Tengrism, Scythia the Cult of Tabiti, Gojoseon Muism, Wa Shinto, Norway Norse Paganism, Byzantium and the Rus Eastern Orthodoxy, the Seljuks Sunni Islam, Scotland Celtic Christianity, and the Latin kingdoms Catholicism. If theirs is already taken, a civ falls back to a second historical choice (England Anglicanism, France Catharism, the Empire Lutheranism, Castile Arianism, Poland Slavic Paganism and so on). The AI still picks its beliefs to suit its situation.

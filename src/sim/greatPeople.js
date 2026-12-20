@@ -17,6 +17,7 @@ import { worldEra } from './calendar.js';
 import { available, costOf, researchOf, speedMultiplier } from './progression.js';
 import { districtDef } from './districts.js';
 import { spawnUnit } from './buildings.js';
+import { effectsFor, yieldHook } from './effects/index.js';
 import { prophetFounding, prophetKind, religionsFull, foundedBy, prophetWaiting } from './religion.js';
 
 const tun = (ruleset) => ruleset.tuning?.greatPeople ?? {};
@@ -77,11 +78,15 @@ export function greatCost(state, ruleset, person) {
 /** Great person points a faction earns each turn, by kind. */
 export function pointsPerTurn(state, ruleset, factionId) {
   const out = {};
+  let effects = null;
   for (const city of Object.values(state.cities ?? {})) {
     if (city.faction !== factionId) continue;
     for (const d of city.districts ?? []) {
       for (const [kind, n] of Object.entries(districtPoints(ruleset, city, d))) out[kind] = (out[kind] ?? 0) + n;
     }
+    // December 2026: wonders and other effects that earn great person points (greatPersonPoints).
+    effects ??= effectsFor(state, ruleset, factionId).filter((e) => e.effect === 'greatPersonPoints');
+    if (effects.length) for (const [kind, n] of Object.entries(yieldHook('greatPoints', state, ruleset, factionId, { city }, effects))) out[kind] = (out[kind] ?? 0) + n;
   }
   return out;
 }
@@ -112,6 +117,20 @@ function homeCity(state, ruleset, factionId, kind) {
   return (best?.c ?? cities.find((c) => c.capital) ?? cities[0] ?? null);
 }
 
+/** Boost the n cheapest open, unboosted techs (or civics) of a faction (working copy). */
+export function boostResearch(state, ruleset, factionId, tree, n) {
+  const f = state.factions.find((x) => x.id === factionId);
+  if (!f || !ruleset[tree]) return;
+  const r = researchOf(f, tree);
+  const share = ruleset.tuning?.progression?.boostShare ?? 0.4;
+  const open = available(state, ruleset, factionId, tree).filter((id) => !ruleset[tree][id].repeatable && !r.boosted.includes(id))
+    .sort((a, b) => costOf(state, ruleset, a, tree, factionId) - costOf(state, ruleset, b, tree, factionId) || (a < b ? -1 : 1));
+  for (const id of open.slice(0, n)) {
+    r.boosted.push(id);
+    r.progress[id] = (r.progress[id] ?? 0) + Math.round(costOf(state, ruleset, id, tree, factionId) * share);
+  }
+}
+
 /** Recruit a great person for a faction (working copy): their deeds now, their effects from now on. */
 export function recruit(state, ruleset, factionId, person, events) {
   const rec = record(state);
@@ -123,16 +142,7 @@ export function recruit(state, ruleset, factionId, person, events) {
     if (deed.faith) f.stocks.faith = (f.stocks.faith ?? 0) + deed.faith;
     if (deed.production && city?.queue?.length) city.progress = (city.progress ?? 0) + deed.production;
     if (deed.boostTechs || deed.boostCivics) {
-      const tree = deed.boostTechs ? 'techs' : 'civics';
-      const r = researchOf(f, tree);
-      const share = ruleset.tuning?.progression?.boostShare ?? 0.4;
-      // The cheapest open items first, that are not boosted yet.
-      const open = available(state, ruleset, factionId, tree).filter((id) => !ruleset[tree][id].repeatable && !r.boosted.includes(id))
-        .sort((a, b) => costOf(state, ruleset, a, tree, factionId) - costOf(state, ruleset, b, tree, factionId) || (a < b ? -1 : 1));
-      for (const id of open.slice(0, deed.boostTechs ?? deed.boostCivics)) {
-        r.boosted.push(id);
-        r.progress[id] = (r.progress[id] ?? 0) + Math.round(costOf(state, ruleset, id, tree, factionId) * share);
-      }
+      boostResearch(state, ruleset, factionId, deed.boostTechs ? 'techs' : 'civics', deed.boostTechs ?? deed.boostCivics);
     }
     if (deed.unit && city && ruleset.units?.[deed.unit]) { const e = spawnUnit(state, ruleset, city, deed.unit); if (e) events.push(e); }
     if (deed.governorTitles) { state.governors ??= {}; const g = (state.governors[factionId] ??= { titles: 0, spent: 0, list: {} }); g.bonus = (g.bonus ?? 0) + deed.governorTitles; g.titles += deed.governorTitles; }

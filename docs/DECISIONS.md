@@ -1378,3 +1378,7 @@ Matthew saw no great people from his districts and no religion beyond a pantheon
 ## December 2026: historical religions per civ
 
 Each civ lists its religions in factions.json ("religions", first choice first). religionChoices gives a faction's free choices: its own, then any other free religion; the AI founds the first, the Religion tab lists them first. The 27 historical religions are tagged base, so the Witcher (remove by tag) drops them; the two theatres now remove all base religions by tag and add their own as before. The 8 invented religions stay as last-resort fallbacks and for old saves. Great people: 29 more for the scientist, merchant, admiral and general lines, kept in era order within each line (Imhotep and Archimedes are already engineers).
+
+## December 2026: wonder effects
+
+Matthew: wonders gave a couple of yields rather than big, unique or snowballing bonuses. Every non-project wonder (8 base, 9 theatre) now has empire-wide or compounding effects modelled loosely on Civ VI, with smaller local yields. Four new effect handlers: greatPersonPoints (flat, or perDistrict), freeGreatPerson (onBuilt; faith instead if none can be recruited), researchBoost (onBuilt), housingBonus (housingOf). tileYield now honours a non-everyCity scope (only traits and beliefs used it before, all everyCity), so a wonder's thisCity tile bonus stays in its city. boostResearch was factored out of the great people deeds. Test: every base wonder has at least one effect.

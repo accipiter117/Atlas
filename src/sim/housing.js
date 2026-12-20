@@ -8,6 +8,7 @@
 
 import { neighbourCache } from './map.js';
 import { distance } from './borders.js';
+import { sumHook } from './effects/index.js';
 
 const terrainId = (state, t) => state.map.terrainIds[state.map.terrain[t]];
 const featureId = (state, t) => (state.map.feature[t] >= 0 ? state.map.featureIds[state.map.feature[t]] : null);
@@ -61,6 +62,9 @@ export function housingOf(state, ruleset, city) {
     }
     if (n) parts.push({ source: 'improvements', amount: n });
   }
+  // December 2026: effects that add housing (the Hanging Gardens).
+  const extra = state.factions ? sumHook('housing', state, ruleset, city.faction, { city }) : 0;
+  if (extra) parts.push({ source: 'effects', amount: extra });
   const total = parts.reduce((a, p) => a + p.amount, 0);
   return { total, parts };
 }

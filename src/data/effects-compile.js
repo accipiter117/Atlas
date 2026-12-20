@@ -60,6 +60,11 @@ export const EFFECTS = Object.freeze({
   cityDefence: { amount: req(int(-50, 50)) },
   influencePerTurn: { amount: req(num(-20, 20)) },
   favourPerTurn: { amount: req(num(-20, 20)) },
+  // December 2026: wonders with lasting and snowballing effects.
+  greatPersonPoints: { amount, kind: str(), perDistrict: any() },
+  freeGreatPerson: { kind: req(str()), faith: int(0, 2000) },
+  researchBoost: { tree: oneOf(['techs', 'civics']), count: req(int(1, 10)) },
+  housingBonus: { amount },
 });
 
 /** The full field schema for one effect name, or null if the name is unknown. */
