@@ -43,7 +43,7 @@ export { scoreOf, scoreParts } from './score.js';
 export { influencePerTurn } from './culture.js';
 export { previewRoute, routeYields, routeProblem, routesFrom, cityTradeYields, traderPlace, pillageableRoute, regionsCrossed } from './trade.js';
 export { spyCap, spyCount, missionOdds, outcomeChances, cityDefence } from './espionage.js';
-export { majorityOf, religionLimit, foundedBy, pantheonOf, takenBeliefs, followerCities, faithPrice, holyCityOptions, preachTarget, missionaryFaith, pantheonFaith, foundFaith, prophetFounding, prophetWaiting, prophetKind, religionsFull, reconcileProphets } from './religion.js';
+export { majorityOf, religionLimit, foundedBy, pantheonOf, takenBeliefs, followerCities, faithPrice, holyCityOptions, preachTarget, missionaryFaith, pantheonFaith, foundFaith, prophetFounding, prophetWaiting, prophetKind, religionsFull, reconcileProphets, religionChoices } from './religion.js';
 export { activeVictories, victoryProgress, turnLimit, VICTORY_MODULES } from './victories/index.js';
 export { damage, strengths } from '../battles/index.js';
 export { frontlineOn, sideOf, frontShares, buildPresetMap } from './frontline.js';

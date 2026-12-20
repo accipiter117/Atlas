@@ -3,7 +3,7 @@
 // every religion in the world with its founder, beliefs and followers.
 
 import { t } from '../data/text.js';
-import { takenBeliefs, pantheonOf, foundedBy, religionLimit, holyCityOptions, followerCities, pantheonFaith, foundFaith, missionaryFaith, prophetFounding, prophetWaiting, prophetKind, nextGreat, greatCost, pointsPerTurn } from '../sim/index.js';
+import { takenBeliefs, pantheonOf, foundedBy, religionLimit, holyCityOptions, followerCities, pantheonFaith, foundFaith, missionaryFaith, prophetFounding, prophetWaiting, prophetKind, nextGreat, greatCost, pointsPerTurn, religionChoices } from '../sim/index.js';
 
 function el(doc, tag, props = {}, ...children) {
   const node = doc.createElement(tag);
@@ -62,7 +62,8 @@ export function renderReligionTab(doc, { world, view, ruleset, text, name, form,
     else if (!byProphet && faith < need) parts.push(el(doc, 'p', { class: 'muted' }, tt('rel.foundAt', { n: need })));
     else {
       const free = (kind) => Object.values(ruleset.beliefs).filter((b) => b.kind === kind && !taken.has(b.id));
-      const religions = Object.values(ruleset.religions).filter((r) => !view.religion?.religions?.[r.id]);
+      // December 2026: your civ's historical religions first.
+      const religions = religionChoices(world, ruleset, me).map((id) => ruleset.religions[id]);
       const f = { religion: religions[0]?.id, follower: free('follower')[0]?.id, founder: free('founder')[0]?.id, city: holy[0], name: '', ...form };
       const pick = (label, field, options) => el(doc, 'label', { class: 'setup-row' }, el(doc, 'span', { class: 'setup-label' }, label),
         el(doc, 'select', { name: `found-${field}`, onchange: (e) => act.form({ ...f, [field]: e.target.value }) },

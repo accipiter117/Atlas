@@ -5,7 +5,7 @@
 // estimates as policy cards. Missionaries themselves are moved by tactics
 // (missionaryMove below). Weights live in ai/weights.json ("religion").
 
-import { takenBeliefs, pantheonOf, foundedBy, religionLimit, holyCityOptions, majorityOf, faithPrice, preachTarget, pantheonFaith, foundFaith, prophetFounding, prophetWaiting } from '../../sim/index.js';
+import { takenBeliefs, pantheonOf, foundedBy, religionLimit, holyCityOptions, majorityOf, faithPrice, preachTarget, pantheonFaith, foundFaith, prophetFounding, prophetWaiting, religionChoices } from '../../sim/index.js';
 import { weightsOf, categoryWeight, dist } from '../evaluate.js';
 import { effectValue, empireFacts } from './government.js';
 
@@ -42,7 +42,8 @@ export function nextReligion(world, view, ruleset, memory) {
   const canPay = prophetFounding(ruleset) ? Boolean(prophetWaiting(world, me)) : faith >= foundFaith(world, ruleset);
   if (pantheonOf(world, me) && !foundedBy(world, me) && canPay && holy.length
     && Object.keys(view.religion.religions).length < religionLimit(world, ruleset)) {
-    const religion = Object.keys(ruleset.religions).find((id) => !view.religion.religions[id]);
+    // December 2026: its civ's historical religion if still free.
+    const religion = religionChoices(world, ruleset, me)[0];
     const follower = best(ruleset, view, memory, facts, 'follower', taken)[0];
     const founder = best(ruleset, view, memory, facts, 'founder', taken)[0];
     const city = view.cities.filter((c) => holy.includes(c.id)).sort((a, b) => (b.capital ? 1 : 0) - (a.capital ? 1 : 0) || b.pop - a.pop || (a.id < b.id ? -1 : 1))[0];

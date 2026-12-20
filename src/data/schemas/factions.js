@@ -18,6 +18,8 @@ export const factions = entryType('factions', {
   uniqueBuildings: refs('buildings'),
   // D1: unique districts (Rome's Bath, Carthage's Cothon).
   uniqueDistricts: refs('districts'),
+  // December 2026: the historical religions this civ founds, first choice first (religions.json ids).
+  religions: list(str()),
   // D4: improvements only this civ's builders make (Persia's Pairidaeza).
   uniqueImprovements: refs('improvements'),
   cityNames: ref('cityNames', { cascade: 'clear' }),

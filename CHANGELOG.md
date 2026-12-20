@@ -1,5 +1,11 @@
 # Changelog
 
+## Atlas: historical religions for every civ, and more great people (Dec 2026)
+
+- Every civ now founds its own historical religion: Rome Religio Romana, Greece and Macedon Hellenic Polytheism, Egypt Kemetism, Persia Zoroastrianism, Carthage the Cult of Baal Hammon, Gaul and the Britons Druidism, Han and Qi Confucianism, Chu and Yan Taoism, Wei Mohism, Qin, Zhao and Hann Chinese Folk Religion, the Xiongnu Tengrism, Scythia the Cult of Tabiti, Gojoseon Muism, Wa Shinto, Norway Norse Paganism, Byzantium and the Rus Eastern Orthodoxy, the Seljuks Sunni Islam, Scotland Celtic Christianity, and the Latin kingdoms Catholicism. If theirs is already taken, a civ falls back to a second historical choice (England Anglicanism, France Catharism, the Empire Lutheranism, Castile Arianism, Poland Slavic Paganism and so on). The AI still picks its beliefs to suit its situation.
+- Your own civ's religions are listed first when you found yours.
+- 29 more great people for the Campus, Commercial Hub, Harbour and Encampment: scientists (Pythagoras, Eratosthenes, Zhang Heng, Aryabhata, Ibn Sina, Hildegard of Bingen, Copernicus, Kepler), merchants (Ea-nasir, Colaeus, Lü Buwei, Ibn Fadlan, Piero de' Bardi, Giovanni de' Medici, Raja Todar Mal), admirals (Hanno, Gaius Duilius, Agrippa, Leif Erikson, Roger of Lauria, Yi Sun-sin, Álvaro de Bazán) and generals (Bai Qi, Scipio Africanus, Belisarius, Æthelflæd, Subutai, Gonzalo de Córdoba, Gustavus Adolphus).
+
 ## Atlas: Great Prophets found religions, and great people are easier to see (Dec 2026)
 
 - Religions are now founded by a Great Prophet, as in Civilization VI, not by saving faith. Holy Sites earn Great Prophet points (+1 a turn, +1 more for each building in them); when your prophet comes they wait for you to found your religion in a city with a Holy Site (or a shrine or temple). Founding costs no faith. You can also buy the prophet with faith in Empire, Great people.

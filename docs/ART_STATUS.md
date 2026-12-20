@@ -5,7 +5,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient
 
-204 art ids: 148 with art, 56 on placeholders.
+231 art ids: 148 with art, 83 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -77,14 +77,41 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `leader.xiang_of_wei` | real art |
 | `leader.ying_zheng` | real art |
 | `leader.zhao_of_yan` | real art |
+| `religion.anglicanism` | placeholder |
+| `religion.arianism` | placeholder |
+| `religion.baal_hammon` | placeholder |
+| `religion.buddhism` | placeholder |
+| `religion.catharism` | placeholder |
+| `religion.catholic` | placeholder |
+| `religion.celtic_christianity` | placeholder |
+| `religion.dao` | placeholder |
+| `religion.druidism` | placeholder |
 | `religion.flame_covenant` | placeholder |
 | `religion.grove_circle` | placeholder |
+| `religion.hellenism` | placeholder |
+| `religion.hinduism` | placeholder |
+| `religion.islam` | placeholder |
+| `religion.judaism` | placeholder |
+| `religion.kami` | placeholder |
+| `religion.kemetism` | placeholder |
+| `religion.lutheranism` | placeholder |
+| `religion.mohism` | placeholder |
+| `religion.muism` | placeholder |
+| `religion.norse` | placeholder |
+| `religion.orthodox` | placeholder |
 | `religion.path_of_stone` | placeholder |
+| `religion.religio_romana` | placeholder |
 | `religion.river_church` | placeholder |
+| `religion.ru` | placeholder |
+| `religion.scythian` | placeholder |
 | `religion.sea_communion` | placeholder |
+| `religion.shenism` | placeholder |
 | `religion.sky_lodge` | placeholder |
+| `religion.slavic` | placeholder |
 | `religion.solar_way` | placeholder |
 | `religion.starward_faith` | placeholder |
+| `religion.tengri` | placeholder |
+| `religion.zoroastrianism` | placeholder |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
 | `unit.ballista` | real art |
@@ -445,7 +472,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + test-theatre-tsl
 
-162 art ids: 117 with art, 45 on placeholders.
+189 art ids: 117 with art, 72 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -509,14 +536,41 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `leader.xiang_of_wei` | real art |
 | `leader.ying_zheng` | real art |
 | `leader.zhao_of_yan` | real art |
+| `religion.anglicanism` | placeholder |
+| `religion.arianism` | placeholder |
+| `religion.baal_hammon` | placeholder |
+| `religion.buddhism` | placeholder |
+| `religion.catharism` | placeholder |
+| `religion.catholic` | placeholder |
+| `religion.celtic_christianity` | placeholder |
+| `religion.dao` | placeholder |
+| `religion.druidism` | placeholder |
 | `religion.flame_covenant` | placeholder |
 | `religion.grove_circle` | placeholder |
+| `religion.hellenism` | placeholder |
+| `religion.hinduism` | placeholder |
+| `religion.islam` | placeholder |
+| `religion.judaism` | placeholder |
+| `religion.kami` | placeholder |
+| `religion.kemetism` | placeholder |
+| `religion.lutheranism` | placeholder |
+| `religion.mohism` | placeholder |
+| `religion.muism` | placeholder |
+| `religion.norse` | placeholder |
+| `religion.orthodox` | placeholder |
 | `religion.path_of_stone` | placeholder |
+| `religion.religio_romana` | placeholder |
 | `religion.river_church` | placeholder |
+| `religion.ru` | placeholder |
+| `religion.scythian` | placeholder |
 | `religion.sea_communion` | placeholder |
+| `religion.shenism` | placeholder |
 | `religion.sky_lodge` | placeholder |
+| `religion.slavic` | placeholder |
 | `religion.solar_way` | placeholder |
 | `religion.starward_faith` | placeholder |
+| `religion.tengri` | placeholder |
+| `religion.zoroastrianism` | placeholder |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
 | `unit.ballista` | real art |
@@ -652,7 +706,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + test-theatre-218bc
 
-162 art ids: 117 with art, 45 on placeholders.
+189 art ids: 117 with art, 72 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -716,14 +770,41 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `leader.xiang_of_wei` | real art |
 | `leader.ying_zheng` | real art |
 | `leader.zhao_of_yan` | real art |
+| `religion.anglicanism` | placeholder |
+| `religion.arianism` | placeholder |
+| `religion.baal_hammon` | placeholder |
+| `religion.buddhism` | placeholder |
+| `religion.catharism` | placeholder |
+| `religion.catholic` | placeholder |
+| `religion.celtic_christianity` | placeholder |
+| `religion.dao` | placeholder |
+| `religion.druidism` | placeholder |
 | `religion.flame_covenant` | placeholder |
 | `religion.grove_circle` | placeholder |
+| `religion.hellenism` | placeholder |
+| `religion.hinduism` | placeholder |
+| `religion.islam` | placeholder |
+| `religion.judaism` | placeholder |
+| `religion.kami` | placeholder |
+| `religion.kemetism` | placeholder |
+| `religion.lutheranism` | placeholder |
+| `religion.mohism` | placeholder |
+| `religion.muism` | placeholder |
+| `religion.norse` | placeholder |
+| `religion.orthodox` | placeholder |
 | `religion.path_of_stone` | placeholder |
+| `religion.religio_romana` | placeholder |
 | `religion.river_church` | placeholder |
+| `religion.ru` | placeholder |
+| `religion.scythian` | placeholder |
 | `religion.sea_communion` | placeholder |
+| `religion.shenism` | placeholder |
 | `religion.sky_lodge` | placeholder |
+| `religion.slavic` | placeholder |
 | `religion.solar_way` | placeholder |
 | `religion.starward_faith` | placeholder |
+| `religion.tengri` | placeholder |
+| `religion.zoroastrianism` | placeholder |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
 | `unit.ballista` | real art |
@@ -859,7 +940,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + theatre-ancient-med
 
-169 art ids: 121 with art, 48 on placeholders.
+196 art ids: 121 with art, 75 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -927,14 +1008,41 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `leader.xiang_of_wei` | real art |
 | `leader.ying_zheng` | real art |
 | `leader.zhao_of_yan` | real art |
+| `religion.anglicanism` | placeholder |
+| `religion.arianism` | placeholder |
+| `religion.baal_hammon` | placeholder |
+| `religion.buddhism` | placeholder |
+| `religion.catharism` | placeholder |
+| `religion.catholic` | placeholder |
+| `religion.celtic_christianity` | placeholder |
+| `religion.dao` | placeholder |
+| `religion.druidism` | placeholder |
 | `religion.flame_covenant` | placeholder |
 | `religion.grove_circle` | placeholder |
+| `religion.hellenism` | placeholder |
+| `religion.hinduism` | placeholder |
+| `religion.islam` | placeholder |
+| `religion.judaism` | placeholder |
+| `religion.kami` | placeholder |
+| `religion.kemetism` | placeholder |
+| `religion.lutheranism` | placeholder |
+| `religion.mohism` | placeholder |
+| `religion.muism` | placeholder |
+| `religion.norse` | placeholder |
+| `religion.orthodox` | placeholder |
 | `religion.path_of_stone` | placeholder |
+| `religion.religio_romana` | placeholder |
 | `religion.river_church` | placeholder |
+| `religion.ru` | placeholder |
+| `religion.scythian` | placeholder |
 | `religion.sea_communion` | placeholder |
+| `religion.shenism` | placeholder |
 | `religion.sky_lodge` | placeholder |
+| `religion.slavic` | placeholder |
 | `religion.solar_way` | placeholder |
 | `religion.starward_faith` | placeholder |
+| `religion.tengri` | placeholder |
+| `religion.zoroastrianism` | placeholder |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
 | `unit.ballista` | real art |

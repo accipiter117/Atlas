@@ -7,7 +7,7 @@ import { ruleset, fixtureGame, play } from './fixtures.js';
 import { districtPoints, nextGreat } from '../../src/sim/index.js';
 import { greatPeopleRound } from '../../src/sim/greatPeople.js';
 import { applyCommand, majorityOf, religionLimit, cityYields, createGame, pantheonFaith, foundFaith, missionaryFaith } from '../../src/sim/index.js';
-import { religionRound, pressureFrom, convert } from '../../src/sim/religion.js';
+import { religionRound, pressureFrom, convert, religionChoices } from '../../src/sim/religion.js';
 import { checkVictory } from '../../src/sim/victories/index.js';
 
 const T = ruleset.tuning.religion;
@@ -163,4 +163,16 @@ test('Great Prophets earned by points wait to found a religion; none once every 
   assert.ok(events.some((e) => e.type === 'prophetReady' && e.faction === 'f0'));
   for (let i = 0; i < religionLimit(s, ruleset); i += 1) s.religion.religions[`r${i}`] = { id: `r${i}`, founder: `x${i}`, beliefs: [] };
   assert.equal(nextGreat(s, ruleset, 'prophet'), null);
+});
+
+test('each civ founds its historical religion first (December 2026)', () => {
+  const s = createGame(ruleset, { seed: 5, players: [{ kind: 'ai' }, { kind: 'ai' }], map: { size: 'small', type: 'continents' } });
+  const f = s.factions.find((x) => !x.minor);
+  const want = ruleset.factions[f.civ].religions;
+  assert.ok(want?.length, `${f.civ} has historical religions`);
+  assert.equal(religionChoices(s, ruleset, f.id)[0], want[0]);
+  s.religion.religions[want[0]] = { id: want[0], founder: 'someone', beliefs: [] };
+  assert.notEqual(religionChoices(s, ruleset, f.id)[0], want[0], 'taken: the next choice');
+  for (const c of Object.values(ruleset.factions)) for (const r of c.religions ?? []) assert.ok(ruleset.religions[r], `${c.id}: ${r}`);
+  assert.ok(Object.values(ruleset.factions).every((c) => c.religions?.length), 'every civ has one');
 });

@@ -350,3 +350,15 @@ export function reconcileProphets(state, ruleset) {
     (state.religion.prophets ??= {})[r.faction] = person;
   }
 }
+
+/**
+ * The religions a faction would found, best first (December 2026): its civ's historical religions
+ * (factions.json "religions") that nobody has founded yet, then any other free religion.
+ */
+export function religionChoices(state, ruleset, factionId) {
+  const civ = state.factions.find((f) => f.id === factionId)?.civ;
+  const own = ruleset.factions?.[civ]?.religions ?? [];
+  const free = (id) => ruleset.religions?.[id] && !state.religion?.religions?.[id];
+  const rest = Object.keys(ruleset.religions ?? {}).filter((id) => !own.includes(id));
+  return [...own, ...rest].filter(free);
+}

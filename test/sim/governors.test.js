@@ -77,13 +77,13 @@ test('districts earn great person points; the first to the cost recruits, deeds 
   assert.ok(events.some((e) => e.type === 'greatPersonRecruited'));
   assert.ok(effectsFor(s, ruleset, 'f0').some((e) => e.source.kind === 'greatPerson' && e.source.city === city.id));
   // This test civ knows every tech, so the world is in its last era and the next scientist is open.
-  assert.equal(nextGreat(s, ruleset, 'scientist').id, 'euclid');
+  assert.equal(nextGreat(s, ruleset, 'scientist').id, 'pythagoras');
 });
 
 test('a great person waits for the world to reach their era', () => {
   const s = fixtureGame(['.....'], [{ type: 'warrior', at: 0 }], { knowAll: false });
   assert.equal(nextGreat(s, ruleset, 'scientist').id, 'thales');
-  s.greatPeople = { points: {}, recruited: { thales: { faction: 'f0', turn: 1, city: null } } };
+  s.greatPeople = { points: {}, recruited: { thales: { faction: 'f0', turn: 1, city: null }, pythagoras: { faction: 'f0', turn: 1, city: null } } };
   assert.equal(nextGreat(s, ruleset, 'scientist'), null);
 });
 

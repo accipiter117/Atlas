@@ -1374,3 +1374,7 @@ Matthew saw no great people from his districts and no religion beyond a pantheon
 - reconcileProphets on load gives a waiting prophet to civs that recruited one before this change.
 - Costs cut by about a third (ancient 40). The AI adds great person points to district and building values (economy.greatPoint, prophet x2) and patronises its prophet with faith.
 - Religious victory gets params.minEra medieval: with religions founded early, a small Quick game fell to a religious win on turn 56.
+
+## December 2026: historical religions per civ
+
+Each civ lists its religions in factions.json ("religions", first choice first). religionChoices gives a faction's free choices: its own, then any other free religion; the AI founds the first, the Religion tab lists them first. The 27 historical religions are tagged base, so the Witcher (remove by tag) drops them; the two theatres now remove all base religions by tag and add their own as before. The 8 invented religions stay as last-resort fallbacks and for old saves. Great people: 29 more for the scientist, merchant, admiral and general lines, kept in era order within each line (Imhotep and Archimedes are already engineers).

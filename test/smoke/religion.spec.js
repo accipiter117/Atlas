@@ -55,6 +55,6 @@ test('religion: pantheon, founding a named religion, the lens and a missionary',
   const after = await page.evaluate(() => window.__atlasGame.state);
   expect(after.factions[0].stocks.faith).toBeLessThan(faith);
   const m = Object.values(after.units).find((u) => u.type === 'missionary');
-  expect(m.religion).toBe('solar_way');
+  expect(m.religion).toBe('religio_romana');
   expect(errors).toEqual([]);
 });
