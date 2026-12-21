@@ -11,6 +11,7 @@
 ## Over the Top: 1815, an AI against AI preview and stronger grain (Dec 2026)
 
 - `over-the-top-1815/preview.html` (or `?demo` on the game's address): both armies commanded by the AI, with no start screen and the full HUD and visuals. Matthew can watch it and point at what to change. The camera moves to wherever the fighting is hottest every 14 seconds, unless you have clicked in the last 30 seconds. A new battle on a new field starts 8 seconds after each one ends. It plays on Normal, and `?size=skirmish` gives a skirmish. The French division commander now runs either side.
+- Soldiers march properly again. A man who caught up with his place in the ranks flicked to standing still and back every other frame, restarting his walk on its first step, so regiments glided. Men now keep stepping while their regiment moves, each starts his stride at his own point so nobody is in lockstep, and every footfall has a small rise and fall (bigger at the run, and once per stride for galloping horses), different for each man.
 - The grain also reads on the soldiers and buildings now: it is nearly as strong in dark and bright tones as in the mid-tones, where it used to fade away on black bonnets, dark coats and white belts. The grain is laid over the whole finished picture; only the HUD, labels and tips stay clean.
 - The film grain is stronger and coarser (default 70, clumps of about one and a half and three screen pixels): at the old size it was smeared away on screens where the picture is drawn at reduced resolution.
 

@@ -53,6 +53,13 @@ function drawSprite(ctx, key, anim, dir, t, vx, vy, z, alpha, shadow) {
   else ctx.drawImage(im, col * A.w, A.y + row * A.h, A.w, A.h, -A.ox, -A.oy, A.w, A.h);
   ctx.globalAlpha = 1;
 }
+// a small rise and fall with each footfall (two per walk cycle, one per gallop stride), different for every man
+const BOB = { march: .9, walk: .7, run: 1.5, trot: 1.6, gallop: 2.2, charge: 2.4 };
+function stepBob(m) {
+  const amp = BOB[m.anim]; if (!amp || !m.alive) return 0;
+  const A = META[m.key].anims[m.anim], ph = (m.t % (A.ms * A.n)) / (A.ms * A.n), k = m.bobA ??= .75 + Math.random() * .5;
+  return Math.abs(Math.sin(ph * Math.PI * (m.anim === 'gallop' || m.anim === 'charge' ? 1 : 2))) * amp * k;
+}
 const dirOf = (dx, dy) => ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8;
 
 // ---------------- terrain ----------------
@@ -555,9 +562,13 @@ function moveFig(m, s, r, dt, speed) {
   const v = m.joining ? 30 : Math.max(speed * 1.35, 12);
   if (d > 1.2 && m.role !== 'gun' || (m.role === 'gun' && d > 2)) {
     const s2 = Math.min(d, v * dt); m.x += dx / d * s2; m.y += dy / d * s2;
-    m.dir = dirOf(dx, dy);
+    m.dir = dirOf(dx, dy); m.walkT = .35;
     if (m.busy <= 0) setAnim(m, moveAnim(m, r, d));
   } else if (m.busy <= 0) {
+    // a man who has caught up with his place keeps stepping while his regiment is still on the move,
+    // instead of flicking to standing still every other frame (which froze the walk on its first step)
+    m.walkT = Math.max(0, (m.walkT || 0) - dt);
+    if ((m.walkT > 0 || r.moving) && !r.melee && !r.garrison) { setAnim(m, moveAnim(m, r, 0)); return; }
     m.dir = dirOf(Math.cos(s.face), Math.sin(s.face));
     if (r.melee && m.role !== 'gun') { const e = r.melee; const near = alive(e).find(o => dist(o, m) < 22); if (near) { m.dir = dirOf(near.x - m.x, near.y - m.y); setAnim(m, m.reg.kind === 'cav' || m.role === 'off' ? 'sword-slash' : 'bayonet', true); return; } }
     setAnim(m, m.role === 'off' ? (r.underFire && T - r.underFire < 3 ? 'command' : 'idle') : 'idle');
@@ -569,9 +580,11 @@ function moveAnim(m, r, d) {
   if (r.charge || r.state === 'rout' || d > 20) return 'run';
   return 'march';
 }
+// walking and riding animations; each man starts them at his own point in the stride so a regiment is never in lockstep
+const LOCO = new Set(['march', 'run', 'walk', 'trot', 'gallop', 'charge']);
 function setAnim(m, a, loopRestart) {
   if (!META[m.key].anims[a]) a = 'idle';
-  if (m.anim !== a) { m.anim = a; m.t = 0; } else if (loopRestart && !META[m.key].anims[a].loop && m.t > animLen(m.key, a)) m.t = 0;
+  if (m.anim !== a) { m.anim = a; m.t = LOCO.has(a) ? (m.ph ??= Math.random()) * animLen(m.key, a) : 0; } else if (loopRestart && !META[m.key].anims[a].loop && m.t > animLen(m.key, a)) m.t = 0;
 }
 function fire(r, dt) {
   const range = r.ty.range || 200;
@@ -964,7 +977,7 @@ function drawScene() {
   for (const r of regs) if (r.off && r.off.alive && !r.hidden && r.kind !== 'cav' && r.kind !== 'art' && inView(r.off.x, r.off.y)) list.push({ y: r.off.y + .1, flag: r });
   list.sort((a, b) => a.y - b.y);
   for (const o of list) {
-    if (o.m) { if (o.m.reg.hidden) continue; const v = w2s(o.m.x, o.m.y); drawSprite(ctx, o.m.key, o.m.anim, o.m.dir, o.m.t, v.x, v.y, z); }
+    if (o.m) { if (o.m.reg.hidden) continue; const v = w2s(o.m.x, o.m.y); drawSprite(ctx, o.m.key, o.m.anim, o.m.dir, o.m.t, v.x, v.y - stepBob(o.m) * z, z); }
     else if (o.flag) drawFlag(ctx, o.flag);
     else { const p = o.p, v = w2s(p.x, p.y);
       if (p.kind === 'house') drawSprite(ctx, 'house', 'idle', p.dir, performance.now(), v.x, v.y, z);
