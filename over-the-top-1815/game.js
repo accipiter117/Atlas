@@ -46,7 +46,7 @@ function drawSprite(ctx, key, anim, dir, t, vx, vy, z, alpha, shadow) {
 const dirOf = (dx, dy) => ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8;
 
 // ---------------- terrain ----------------
-let bg, props = [], cover = [], bloodC, bctx;
+let bg, props = [], cover = [], bloodC, bctx, propShadow;
 const BLOOD = ['#4e0a0a', '#640e0e', '#7a1212', '#8a1714', '#3c0606'];
 // a splat painted into the ground layer: a pool, a spray of drops thrown one way, a few smears
 function splat(x, y, size, ang) {
@@ -141,6 +141,13 @@ function buildTerrain() {
   for (let i = 0; i < 34; i++) props.push({ kind: 'tree', t: tr[3 + (Math.random() * 2 | 0)], x: rnd(1420, 1700), y: rnd(470, 780) });
   cover.push({ x0: 1410, y0: 460, x1: 1710, y1: 790, name: 'the wood' });
   for (let i = 0; i < 10; i++) props.push({ kind: 'tree', t: tr[3], x: rnd(40, 1760), y: Math.random() < .5 ? rnd(20, 150) : rnd(1110, 1230) });
+  // trees and houses never move, so their shadows are painted once at half size
+  propShadow = mk(WW / 2, WH / 2); const ps = propShadow.getContext('2d'); ps.imageSmoothingEnabled = false;
+  for (const p of props) {
+    if (p.kind === 'house') drawSprite(ps, 'house', 'idle', p.dir, 0, p.x / 2, p.y / 2, .5, null, true);
+    else { ps.setTransform(.5, 0, SUN.sx * .5, SUN.sy * .5, p.x / 2, p.y / 2); ps.drawImage(p.t.s, -p.t.ox, -p.t.oy); }
+  }
+  ps.setTransform(1, 0, 0, 1, 0, 0);
 }
 const inCover = p => cover.find(c => p.x > c.x0 && p.x < c.x1 && p.y > c.y0 && p.y < c.y1);
 
@@ -148,15 +155,15 @@ const inCover = p => cover.find(c => p.x > c.x0 && p.x < c.x1 && p.y > c.y0 && p
 // kinds: line (line infantry), skirm (light infantry), cav, art
 const TYPES = {
   gb_line: { kind: 'line', man: 'gb_line', off: 'gb_off', disc: 1.0, range: 200, acc: .10 },
-  gb_high: { kind: 'line', man: 'gb_high', off: 'gb_off', disc: .8, range: 200, acc: .10, melee: 1.3 },
+  gb_high: { kind: 'line', man: 'gb_high', off: 'gb_off', disc: .8, range: 200, acc: .10, melee: 1.2 },
   gb_rifle: { kind: 'skirm', man: 'gb_rifle', off: 'gb_off', disc: .9, range: 290, acc: .17 },
-  gb_cav: { kind: 'cav', man: 'gb_cav', disc: .9, melee: 2.2 },
+  gb_cav: { kind: 'cav', man: 'gb_cav', disc: .9 },
   gb_art: { kind: 'art', gun: 'gb_gun', ram: 'gb_ram', lin: 'gb_lin', disc: 1.0, range: 1050 },
   fr_line: { kind: 'line', man: 'fr_line', off: 'fr_off', disc: .9, range: 195, acc: .115 },
-  fr_gren: { kind: 'line', man: 'fr_gren', off: 'fr_off', disc: .75, range: 195, acc: .12, melee: 1.4 },
-  fr_guard: { kind: 'line', man: 'fr_guard', off: 'fr_off', disc: .5, range: 195, acc: .13, melee: 1.7 },
+  fr_gren: { kind: 'line', man: 'fr_gren', off: 'fr_off', disc: .75, range: 195, acc: .12, melee: 1.2 },
+  fr_guard: { kind: 'line', man: 'fr_guard', off: 'fr_off', disc: .5, range: 195, acc: .13, melee: 1.4 },
   fr_volt: { kind: 'skirm', man: 'fr_volt', off: 'fr_off', disc: 1.0, range: 230, acc: .12 },
-  fr_cav: { kind: 'cav', man: 'fr_cav', disc: .7, melee: 2.6, armour: .65 },
+  fr_cav: { kind: 'cav', man: 'fr_cav', disc: .7, melee: 1.15, armour: .65 },
   fr_art: { kind: 'art', gun: 'fr_gun', ram: 'fr_ram', lin: 'fr_lin', disc: 1.0, range: 1050 },
 };
 // difficulty: shooting, steadiness, reserves and how soon the French commit
@@ -288,9 +295,9 @@ function shootAt(m, e, acc) {
   let tgt = pool[0], bd = 1e9; for (let k = 0; k < 3; k++) { const c = pool[Math.random() * pool.length | 0]; const d = dist(c, m); if (d < bd) { bd = d; tgt = c; } }
   const range = r.ty.range || 200, d = dist(m, tgt);
   let p = acc * (r.side === 'gb' ? D.gbAcc : D.frAcc) * (1 - 0.55 * clamp(d / range, 0, 1));
-  p *= ({ line: 1, column: 1.35, square: 1.5, skirm: .35, cavline: 1.05, cavcol: 1.05, battery: .6 }[e.form] || 1) * (e.ty.armour || 1);
+  p *= (FIRE_AT[formOf(e)] || 1) * (e.ty.armour || 1);
   if (inCover(tgt)) p *= .55; if (r.morale < 35) p *= .7;
-  smokePuff(mz.x, mz.y, 3.5, 2.4, rnd(6, 9), .5); SND.shot(mz.x, mz.y);
+  if (Math.random() < .4) smokePuff(mz.x, mz.y, 5, 3.2, rnd(7, 10), .6); SND.shot(mz.x, mz.y);
   fx.push({ k: 'flash', x: mz.x, y: mz.y, t: 0, life: .06 });
   if (Math.random() < p) { kill(tgt, 'shot', m); }
   e.underFire = T;
@@ -314,7 +321,7 @@ function updateBalls(dt) {
           fx.push({ k: 'dust', x: b.x, y: b.y, t: 0, life: .9, n: 6 }); SND.thud(b.x, b.y);
           for (let i = 0; i < 3; i++) smokePuff(b.x + rnd(-4, 4), b.y + rnd(-2, 2), 3, 6, 1.6, .35);
           if (sp > 160) { b.vh = Math.abs(b.vh) * .42; b.vx *= .72; b.vy *= .72; } else b.rolling = true; } }
-      if (b.h < 24 && b.kills < 5) for (const m of figs) {
+      if (b.h < 24 && b.kills < 7) for (const m of figs) {
         if (!m.alive || b.hit.has(m)) continue; const rr = m.reg.kind === 'cav' ? 10 : m.role === 'gun' ? 0 : m.reg.kind === 'art' ? 3 : 4.5;
         if (Math.abs(m.x - b.x) < rr && Math.abs(m.y - b.y) < rr && (m.reg.side !== 'gb' || Math.random() < D.frAcc)) { b.hit.add(m); b.kills++; kill(m, 'ball', { x: b.x - b.vx, y: b.y - b.vy }); m.reg.underFire = T; hurt(m.reg, 1.5); }
       }
@@ -367,10 +374,13 @@ function updateReg(r, dt) {
   }
   if (r.melee) {
     const e = r.melee;
-    if (e.state === 'rout' || e.state === 'gone' || strength(e) === 0) { r.melee = null; r.charge = null; r.tx = r.x; r.ty2 = r.y; }
-    else { speed = 0; const kRate = 0.11 * (r.ty.melee || 1) * strength(r) / Math.max(1, strength(e)) * (r.kind === 'cav' && e.kind !== 'cav' && e.form !== 'square' ? 2.2 : 1);
-      if (Math.random() < kRate * dt * 6) { const pool = alive(e).filter(m => m.role !== 'gun'); const vic = pool[Math.random() * pool.length | 0]; if (vic) kill(vic, 'melee', r); }
-      hurt(e, (strength(r) > strength(e) ? 7 : 3.5) * dt); if (Math.random() < dt * 4) SND.clash(r.x, r.y); }
+    if (e.state === 'rout' || e.state === 'gone' || strength(e) === 0) { r.melee = null; r.mEff = null; r.mu = null; r.charge = null; r.tx = r.x; r.ty2 = r.y; }
+    else { speed = 0;
+      const eff = r.mEff ?? 1, mom = r.mAttacker && T - (r.mStart || 0) < 4 ? 1.4 : 1;
+      if (Math.random() < .045 * strength(r) * eff * mom * dt) { const pool = alive(e).filter(m => m.role !== 'gun'); const vic = pool[Math.random() * pool.length | 0]; if (vic) kill(vic, 'melee', r); }
+      // morale drains by how the fight is going: their weight of blows against ours
+      const ratio = ((e.melee === r ? e.mEff : 1) ?? 1) * strength(e) / Math.max(.1, eff * strength(r));
+      hurt(r, clamp(4 * ratio, 1, 14) * dt); if (Math.random() < dt * 4) SND.clash(r.x, r.y); }
   }
   if (r.recoil > 0) { r.recoil -= dt; speed = SPEED.cav; }
   const dx = r.tx - r.x, dy = r.ty2 - r.y, d = Math.hypot(dx, dy);
@@ -386,8 +396,8 @@ function updateReg(r, dt) {
   // fire
   if (r.state !== 'rout' && !r.melee && !r.hold && r.kind !== 'cav') fire(r, dt);
   // men follow their slots
-  const sl = slots(r), all = r.kind === 'art' ? r.men : ms;
-  all.forEach((m, i) => { if (!m.alive) return; moveFig(m, sl[i], r, dt, speed); });
+  const sl = slots(r), all = r.kind === 'art' ? r.men : alive(r);
+  all.forEach((m, i) => { if (!m.alive || !sl[i]) return; moveFig(m, sl[i], r, dt, speed); });
   if (r.off && r.off.alive) moveFig(r.off, { ...offSlot(r), face: r.face }, r, dt, speed);
 }
 function moveFig(m, s, r, dt, speed) {
@@ -465,19 +475,56 @@ function updateFig(m, dt) {
   if (m.shot) { m.shot.t -= dt; if (m.shot.t <= 0) { const s = m.shot; m.shot = null; if (s.e.state !== 'gone') shootAt(m, s.e, s.acc); } }
   if (m.busy > 0) { m.busy -= dt; if (m.reloadAt !== null && m.reloadAt !== undefined && m.anim.startsWith('fire') && m.t / 1000 >= m.reloadAt) { m.anim = 'reload'; m.t = 0; m.reloadAt = null; } if (m.busy <= 0) { m.busy = 0; m.anim = 'idle'; } }
 }
+// The Napoleonic rock-paper-scissors, as numbers. How hard an attacker of each kind hits each formation
+// when it charges home, and how well each formation fights back against infantry or against horse.
+const CHARGE = {
+  cav: { square: .25, line: 2.4, column: 1.6, skirm: 3, art: 4, cav: 1.2, rout: 5 },
+  column: { square: 2.4, line: 1.7, column: 1.2, skirm: 2.5, art: 3, cav: .6, rout: 4 },
+  line: { square: 1.6, line: 1.1, column: 1, skirm: 2, art: 2.5, cav: .5, rout: 3.5 },
+  skirm: { square: .8, line: .6, column: .6, skirm: 1, art: 1.8, cav: .3, rout: 2 },
+};
+const HOLD = {
+  inf: { square: .7, line: 1, column: 1.1, skirm: .6, art: .3, cav: 1.3, rout: .1 },
+  cav: { square: 4, line: .6, column: .7, skirm: .4, art: .3, cav: 1, rout: .1 },
+};
+const NAME = { cav: 'cavalry', column: 'a column', line: 'a line', skirm: 'skirmishers', square: 'a square', art: 'guns', rout: 'broken men' };
+const FIRE_AT = { line: 1, column: 1.35, square: 1.5, skirm: .35, cav: 1.05, art: .6, rout: 1.2 };
+const FIRE_FROM = { line: 1, column: .5, square: .25, skirm: .6 };
+function formOf(r) {
+  if (r.state === 'rout') return 'rout'; if (r.kind === 'cav') return 'cav'; if (r.kind === 'art') return 'art';
+  if (r.form === 'square') return r.forming > 0 ? 'line' : 'square'; if (r.form === 'skirm') return 'skirm';
+  return r.form === 'column' ? 'column' : 'line';
+}
+function matchup(a, d) {
+  const af = formOf(a), df = formOf(d), why = [];
+  let att = (CHARGE[af] || CHARGE.line)[df] * (a.ty.melee || 1), def = HOLD[a.kind === 'cav' ? 'cav' : 'inf'][df] * (d.ty.melee || 1);
+  const toA = Math.atan2(a.y - d.y, a.x - d.x); let off = toA - d.face; off = Math.abs(Math.atan2(Math.sin(off), Math.cos(off)));
+  if (df !== 'square' && df !== 'rout' && off > 1.75) { att *= 1.6; why.push('from the flank'); }
+  if (d.form === 'square' && d.forming > 0) { att *= 1.5; why.push('caught forming square'); }
+  if (d.morale < 45 && df !== 'rout') { att *= 1.3; why.push('they are wavering'); }
+  if (inCover(d)) { def *= 1.4; why.push(`they hold ${inCover(d).name}`); }
+  if (a.ty.melee > 1) why.push(`${a.short} fight hard`);
+  return { att, def, adv: att / def, af, df, why };
+}
+const rating = adv => adv > 2.5 ? 'crushing' : adv > 1.6 ? 'strong' : adv > 1.15 ? 'favoured' : adv > .85 ? 'even' : adv > .5 ? 'poor' : 'hopeless';
 function impact(r, e) {
   r.charge = null; for (let i = 0; i < 4; i++) SND.clash(e.x, e.y);
-  if (r.kind === 'cav' && e.kind === 'line' && e.form === 'square' && e.forming <= 0) {
+  if (r.kind === 'cav' && formOf(e) === 'square') {
     // the square holds: the horsemen recoil under fire
     const ms = alive(r); for (let i = 0; i < Math.max(1, ms.length * .25); i++) kill(ms[Math.random() * ms.length | 0], 'melee', e);
     hurt(r, 34); r.recoil = 2.5; const a = Math.atan2(r.y - e.y, r.x - e.x); r.tx = r.x + Math.cos(a) * 190; r.ty2 = r.y + Math.sin(a) * 190;
-    toast(e, `${e.short}'s square holds!`, e.side === 'gb'); return;
+    toast(e, `${e.short}'s square holds: horse cannot break a formed square`, e.side === 'gb'); return;
   }
-  r.melee = e; if (!e.melee) e.melee = r;
-  if (r.kind === 'cav' && e.kind !== 'cav') { hurt(e, e.form === 'skirm' ? 25 : 42); e.forming = 0; }
-  else if (e.morale < 45 || e.kind === 'art' || e.form === 'skirm') { hurt(e, 30); }
-  else hurt(e, 12);
-  e.charge = null;
+  const mu = matchup(r, e);
+  r.melee = e; r.mEff = mu.att; r.mAttacker = true; r.mStart = T; r.mu = mu;
+  if (!e.melee) { e.melee = r; e.mEff = mu.def; e.mAttacker = false; e.mStart = T; }
+  // the shock of contact: the side with the advantage kills and shakes the other at once
+  const adv = mu.adv, de = alive(e).filter(m => m.role !== 'gun'), at = alive(r);
+  for (let i = 0; i < Math.round(de.length * clamp(.06 * adv, 0, .4)); i++) kill(de[Math.random() * de.length | 0], 'melee', r);
+  for (let i = 0; i < Math.round(at.length * clamp(.04 / adv, 0, .3)); i++) kill(at[Math.random() * at.length | 0], 'melee', e);
+  hurt(e, clamp(11 * adv, 4, 50)); hurt(r, clamp(6 / adv, 2, 30));
+  e.forming = 0; e.charge = null;
+  toast(r, `${r.short} (${NAME[mu.af]}) charge ${e.short} (${NAME[mu.df]}): ${rating(adv)}, ×${adv.toFixed(1)}${mu.why.length ? ', ' + mu.why.join(', ') : ''}`, true);
 }
 function rally(r) {
   r.state = 'ok'; r.rallied++; r.tx = r.x; r.ty2 = r.y; r.tface = r.side === 'gb' ? -Math.PI / 2 : Math.PI / 2; r.face = r.tface;
@@ -603,7 +650,7 @@ function resize() {
 }
 function sizeBuffers() {
   SW = Math.round(W * Q); SH = Math.round(H * Q);
-  sceneC = mk(SW, SH); sctx = sceneC.getContext('2d'); shC = mk(SW, SH); shctx = shC.getContext('2d');
+  sceneC = mk(SW, SH); sctx = sceneC.getContext('2d'); shC = mk(Math.ceil(SW / 2), Math.ceil(SH / 2)); shctx = shC.getContext('2d');
   initGL();
 }
 const w2s = (x, y) => ({ x: (x - cam.x) * cam.z * Q + SW / 2, y: (y - cam.y) * cam.z * Q + SH / 2 });
@@ -622,13 +669,11 @@ function drawScene() {
   const inView = (x, y, m = 120) => { const v = w2s(x, y); return v.x > -m && v.x < SW + m && v.y > -m && v.y < SH + m * 1.5; };
   // cast shadows
   if (lens.sun) {
-    shctx.setTransform(1, 0, 0, 1, 0, 0); shctx.clearRect(0, 0, SW, SH); shctx.imageSmoothingEnabled = false;
-    for (const p of props) { if (!inView(p.x, p.y)) continue; const v = w2s(p.x, p.y);
-      if (p.kind === 'house') drawSprite(shctx, 'house', 'idle', p.dir, 0, v.x, v.y, z, null, true);
-      else { shctx.setTransform(z, 0, SUN.sx * z, SUN.sy * z, Math.round(v.x), Math.round(v.y)); shctx.drawImage(p.t.s, -p.t.ox, -p.t.oy); } }
-    for (const m of figs) { if (!m.alive || m.reg.hidden || !inView(m.x, m.y)) continue; const v = w2s(m.x, m.y); drawSprite(shctx, m.key, m.anim, m.dir, m.t, v.x, v.y, z, null, true); }
+    shctx.setTransform(1, 0, 0, 1, 0, 0); shctx.clearRect(0, 0, shC.width, shC.height); shctx.imageSmoothingEnabled = false;
+    shctx.drawImage(propShadow, (cam.x - sw / 2) / 2, (cam.y - sh / 2) / 2, sw / 2, sh / 2, 0, 0, shC.width, shC.height);
+    for (const m of figs) { if (!m.alive || m.reg.hidden || !inView(m.x, m.y)) continue; const v = w2s(m.x, m.y); drawSprite(shctx, m.key, m.anim, m.dir, m.t, v.x / 2, v.y / 2, z / 2, null, true); }
     shctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalAlpha = .4; ctx.drawImage(shC, 0, 0); ctx.globalAlpha = 1;
+    ctx.imageSmoothingEnabled = true; ctx.globalAlpha = .4; ctx.drawImage(shC, 0, 0, SW, SH); ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = false;
   }
   // bodies first (on the ground), then everything standing sorted by depth
   for (const m of bodies) { if (!inView(m.x, m.y)) continue; const v = w2s(m.x, m.y); drawSprite(ctx, m.key, m.anim, m.dir, m.t, v.x, v.y, z, m.deadT > 120 ? .6 : null); }
@@ -762,6 +807,37 @@ function drawOverlay() {
     }
     if (r === sel && (r.moving || r.charge)) { const t = r.charge ? w2v(r.charge.x, r.charge.y) : w2v(r.tx, r.ty2);
       ctx.strokeStyle = r.charge ? 'rgba(255,120,90,.8)' : 'rgba(255,226,140,.7)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(v.x, v.y); ctx.lineTo(t.x, t.y); ctx.stroke(); ctx.setLineDash([]); }
+  }
+  // each melee gets a tug-of-war bar in the two sides' colours, with the reason underneath
+  ctx.font = '600 11px "Libre Franklin",system-ui,sans-serif'; ctx.textAlign = 'center';
+  for (const r of regs) {
+    if (!r.melee || !r.mAttacker || r.state === 'gone' || r.state === 'rout') continue;
+    const e = r.melee, v = w2v((r.x + e.x) / 2, (r.y + e.y) / 2 - 12); v.y -= (r.kind === 'cav' || e.kind === 'cav' ? 110 : 90) * Math.min(1.4, cam.z);
+    const wr = (r.mEff || 1) * strength(r), we = (e.melee === r ? (e.mEff || 1) : 1) * strength(e), share = wr / Math.max(.01, wr + we);
+    const col = s => s === 'gb' ? '#c8352c' : '#3f6fd0', w = 130;
+    ctx.fillStyle = 'rgba(20,16,10,.8)'; ctx.fillRect(v.x - w / 2 - 6, v.y - 16, w + 12, 40);
+    ctx.fillStyle = col(r.side); ctx.fillRect(v.x - w / 2, v.y, w * share, 7);
+    ctx.fillStyle = col(e.side); ctx.fillRect(v.x - w / 2 + w * share, v.y, w * (1 - share), 7);
+    ctx.fillStyle = '#fff'; ctx.fillRect(Math.round(v.x - w / 2 + w * share) - 1, v.y - 2, 2, 11);
+    ctx.fillStyle = '#f1e6c8'; ctx.fillText(`${(share > .5 ? r : e).short} winning`, v.x, v.y - 4);
+    ctx.fillStyle = '#bcae8c'; ctx.fillText(r.mu ? `${NAME[r.mu.af]} into ${NAME[r.mu.df]}, ×${r.mu.adv.toFixed(1)}` : '', v.x, v.y + 19);
+  }
+  ctx.textAlign = 'left';
+  // odds before an attack: hover over an enemy with one of yours selected
+  if (sel && sel.side === 'gb' && sel.state !== 'rout' && hoverReg && hoverReg.side === 'fr' && mouseV && !drag) {
+    const df = formOf(hoverReg), lines = [`${hoverReg.short}: ${NAME[df]}, ${strength(hoverReg)} men`];
+    if (sel.kind !== 'cav') {
+      const fm = sel.kind === 'art' ? (df === 'column' || df === 'square' ? 1.8 : df === 'skirm' ? .5 : df === 'cav' ? 1.2 : 1) : (FIRE_AT[df] || 1) * (FIRE_FROM[formOf(sel)] || 1);
+      lines.push(`Fire: ${fm > 1.3 ? 'strong' : fm > .9 ? 'good' : fm > .55 ? 'weak' : 'poor'} (×${fm.toFixed(1)}), ${sel.kind === 'art' ? 'roundshot' : NAME[formOf(sel)]} against ${NAME[df]}`);
+    }
+    if (sel.kind !== 'art') {
+      if (sel.kind === 'cav' && df === 'square') lines.push('Charge: hopeless, a formed square throws horse back');
+      else { const mu = matchup(sel, hoverReg); lines.push(`Charge: ${rating(mu.adv)} (×${mu.adv.toFixed(1)}), ${NAME[mu.af]} into ${NAME[mu.df]}${mu.why.length ? ', ' + mu.why.join(', ') : ''}`); }
+    }
+    ctx.font = '12px "Libre Franklin",system-ui,sans-serif'; const w = Math.max(...lines.map(s => ctx.measureText(s).width)) + 16;
+    const x = Math.min(mouseV.x + 16, W - w - 8), y = Math.min(mouseV.y + 16, H - lines.length * 16 - 16);
+    ctx.fillStyle = 'rgba(20,16,10,.88)'; ctx.fillRect(x, y, w, lines.length * 16 + 10);
+    lines.forEach((s, i) => { ctx.fillStyle = i ? '#f1e6c8' : '#d8b25a'; ctx.fillText(s, x + 8, y + 18 + i * 16); });
   }
   if (drag && drag.form && sel) {
     const a = w2v(drag.wa.x, drag.wa.y), b = w2v(drag.wb.x, drag.wb.y);
@@ -955,7 +1031,10 @@ function step(dt) {
   const wind = { x: 7, y: -2.5 };
   for (const s of smoke) { s.t += dt; s.r += s.vr * dt; s.vr *= .992; s.x += wind.x * dt; s.y += wind.y * dt; }
   smoke = smoke.filter(s => s.t < s.life);
-  if (bodies.length > 500) bodies.splice(0, bodies.length - 500);
+  if (bodies.some(m => m.deadT > 2.5)) {
+    for (const m of bodies) if (m.deadT > 2.5) { drawSprite(bctx, m.key, m.anim, m.dir, m.t, m.x, m.y, 1); }
+    bctx.setTransform(1, 0, 0, 1, 0, 0); bodies = bodies.filter(m => m.deadT <= 2.5);
+  }
   if (fx.length > 1400) fx.splice(0, fx.length - 1400);
   checkEnd(dt);
 }
@@ -990,5 +1069,6 @@ view.addEventListener('pointerdown', startSound);
 $('bSound').onclick = () => { SND.setOn(!SND.on); $('bSound').textContent = SND.on ? 'Sound on' : 'Sound off'; $('bSound').classList.toggle('on', !SND.on); };
 $('sMusic').oninput = e => SND.setMusic(e.target.value / 100);
 $('sFx').oninput = e => SND.setFx(e.target.value / 100);
+window.__perf = (n = 20) => { const out = {}; for (const [k, f] of [['scene', drawScene], ['lens', composite], ['overlay', drawOverlay]]) { const t0 = performance.now(); for (let i = 0; i < n; i++) f(); out[k] = +((performance.now() - t0) / n).toFixed(2); } out.alive = figs.filter(m => m.alive).length; out.bodies = bodies.length; out.smoke = smoke.length; out.fx = fx.length; return out; };
 window.__dbg = { get regs() { return regs; }, get T() { return T; }, cam, step: (n, dt = .033) => { for (let i = 0; i < n; i++) step(dt); }, setFollow: v => follow = v, select: i => select(regs[i]), command };
 }
