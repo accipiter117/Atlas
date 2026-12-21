@@ -65,7 +65,7 @@ window.SND = (() => {
   const BUF = {};
   function loadSamples() {
     for (const list of Object.values(SAMPLES)) for (const n of list)
-      fetch('voices/' + n + '.m4a').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(d => { BUF[n] = d; }).catch(() => {});
+      fetch('voices/' + n + '.mp3').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(d => { BUF[n] = d; }).catch(() => {});
   }
   function sample(kind, x, y, vol = 1, rate = 1) {
     const list = SAMPLES[kind].filter(n => BUF[n]); if (!list.length) return false;
