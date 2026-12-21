@@ -5,7 +5,8 @@ division (two infantry brigades with Highlanders, the 95th Rifles and the 52nd l
 Royal Dragoons and two regiments of light dragoons, and three batteries) against a French division
 with voltigeurs, grenadiers, cuirassiers, hussars, a grand battery and the Old Guard in reserve.
 
-Every battle is fought on a new field of farms, a chateau, a village, woods, hedgerows, a stream with
+Choose a Skirmish (a brigade each, a small field, 15 minutes) or a Battle (a division each, a big field,
+25 minutes) on the start screen. Every battle is fought on a new field of farms, a chateau, a village, woods, hedgerows, a stream with
 bridges and fords, and a ridge for each army. Hold the farms and the village to score points every
 minute until nightfall (25 minutes), or break the French army first.
 
@@ -16,6 +17,8 @@ Open `over-the-top-1815/` on the Atlas GitHub Pages site. Laptop first.
   make a group, click a brigade's name (or B) for the whole brigade; orders go to the whole group.
 - Click a farm, the chateau or a village building with infantry selected to garrison it.
 - Click the map in the corner to look there.
+- Hover over any regiment or any ground to see what it is doing: cover, concealment, disorder,
+  line of sight to the guns. Woods keep out horse and guns and favour skirmishers.
 - Drag on the ground to form its line there: the length sets the frontage, dragging left to right faces north.
 - Click the ground to march there, click an enemy to engage it (cavalry charge).
 - L line, C column, Q square, K skirmish, X charge, H hold fire, Z halt, R reinforce from the reserve.

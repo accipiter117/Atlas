@@ -78,7 +78,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
   <p><kbd>R</kbd> sends a draft of up to 8 men from the reserve to a regiment that is out of contact. Broken regiments run for the rear; once no enemy is close they rally, and some stragglers come back.</p>
   <h3>The ground</h3>
   <p><b>Farms, the chateau and the village</b> are worth points every minute to whoever holds them (the village 2, the rest 1). The battle ends at nightfall after 25 minutes, or sooner if an army breaks.</p>
-  <p><b>Garrisons</b> fire all round, take about a third of the losses from muskets and roundshot, cannot be charged by horse and are hard to storm: wear them down with fire and guns first. <b>Woods</b> give cover and hide you from guns, but slow you down, forbid squares and stop cavalry charges; skirmishers love them. <b>Hedgerows and walls</b> give cover to men lining them, and anyone pushing through falls into disorder for a moment, which blunts a charge. <b>Behind a ridge</b> you are hidden from the enemy guns; guns on high ground reach further. The <b>stream</b> can be waded only slowly, so armies cross at bridges and fords. <b>Roads</b> speed columns; <b>ploughland</b> slows horses and guns.</p>
+  <p><b>Garrisons</b> fire all round, take about a third of the losses from muskets and roundshot, cannot be charged by horse and are hard to storm: wear them down with fire and guns first. <b>Woods</b> keep out horse and guns altogether and block the guns' view. Skirmishers inside move freely, take a third of the hits, aim a quarter better, stay hidden beyond 160 paces until they fire, and are very hard to shift; formed troops go slowly, shoot worse, cannot form square and storm in badly. Hover over any ground, or any regiment, for what it is doing. <b>Hedgerows and walls</b> give cover to men lining them, and anyone pushing through falls into disorder for a moment, which blunts a charge. <b>Behind a ridge</b> you are hidden from the enemy guns; guns on high ground reach further. The <b>stream</b> can be waded only slowly, so armies cross at bridges and fords. <b>Roads</b> speed columns; <b>ploughland</b> slows horses and guns.</p>
   <p><b>Tips:</b> pause with <kbd>Space</kbd> to give orders. Hold your ridge and let the columns come to you; two regiments firing on one column beats one on one. Form square only when the cuirassiers come, then go back to line. Send the Royals into French infantry that is already wavering or busy with your line, never into a square. Pull a battered regiment back and press <kbd>R</kbd> early.</p>
   <p><b>Who beats whom:</b> squares beat cavalry; cavalry beats lines, skirmishers and guns caught in the open; lines outshoot columns; a charging column smashes squares and shaken lines; guns tear through squares and columns. Hover over an enemy with one of yours selected to see the odds of firing and charging, and every melee shows a bar for who is winning.</p>
   <p class="credits">Voices: "Yes Sir" and "I need to fall back at once!" by theuncertainman, "Oui" by Iceofdoom (Freesound, CC BY 4.0). Cries, shouts, music and battle sounds are made in the browser.</p>
@@ -129,13 +129,17 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
 .cover p{margin:8px 0;color:var(--ink);font-size:16px}.cover .dim{color:var(--dim);font-size:13px}
 .cover button{margin-top:14px;font-size:16px;padding:10px 18px;background:#6b4f24;border-color:var(--gold)}
 .diff{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}.diff span{color:var(--dim);margin-right:4px}.diff button{margin:0;font-size:14px;padding:6px 12px;background:var(--wood2);border-color:var(--line)}.diff button.on{background:#6b4f24;border-color:var(--gold)}
+.size{display:flex;align-items:stretch;gap:6px;margin-top:14px;flex-wrap:wrap}.size span{color:var(--dim);margin-right:4px;align-self:center}
+.size button{flex:1 1 0;margin:0;font-size:14px;padding:6px 12px;background:var(--wood2);border-color:var(--line);display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:44px}.size button.on{background:#6b4f24;border-color:var(--gold)}
+.size small{font-size:11.5px;color:var(--dim);font-weight:400}.size button.on small{color:#e6d6ae}
 #progbar{height:5px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:12px}#prog{height:100%;width:0;background:var(--gold);transition:width .2s}
 </style>
 <div id="intro" class="cover">
   <div class="box">
     <h2>Over the Top: 1815</h2>
-    <p>You command a British division of two infantry brigades, three regiments of horse and three batteries, drawn up behind a ridge. Between you and the French lie farms, a chateau, a village, woods, hedgerows and a stream; the field is new every battle.</p>
+    <p>Your redcoats wait behind a ridge. Between you and the French lie farms, a chateau, a village, woods, hedgerows and a stream, and the field is new every time.</p>
     <p>Hold the farms and the village to score points each minute until nightfall, or break the French army outright. Watch for the cuirassiers, and for the Guard.</p>
+    <div class="size" role="group" aria-label="Size of battle"><span>Size</span><button data-s="skirmish" aria-pressed="false">Skirmish<small>A brigade each, a small field, 15 minutes</small></button><button data-s="battle" class="on" aria-pressed="true">Battle<small>A division each, a big field, 25 minutes</small></button></div>
     <p class="dim">Click a regiment to command it, drag on the ground to form its line, <kbd>Q</kbd> for square, <kbd>X</kbd> to charge, <kbd>U</kbd> to hide the interface. Full controls are under Controls.</p>
     <div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div>
     <div id="progbar"><div id="prog"></div></div>
@@ -143,7 +147,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
   </div>
 </div>
 <div id="end" class="cover" hidden>
-  <div class="box"><h2 id="endT"></h2><p id="endP"></p><div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div><button id="again">Fight again</button></div>
+  <div class="box"><h2 id="endT"></h2><p id="endP"></p><div class="size" role="group" aria-label="Size of battle"><span>Size</span><button data-s="skirmish" aria-pressed="false">Skirmish<small>A brigade each, a small field, 15 minutes</small></button><button data-s="battle" class="on" aria-pressed="true">Battle<small>A division each, a big field, 25 minutes</small></button></div><div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div><button id="again">Fight again</button></div>
 </div>
 
 <script src="meta.js"></script>
