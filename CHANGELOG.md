@@ -8,6 +8,16 @@
 - Every civ uses Rome's soundtrack until it has its own.
 - tools/music-preview.mjs renders a soundtrack offline to check its levels and make previews.
 
+## Over the Top: 1815, contour lines and a truly grim look (Dec 2026)
+
+- Contour lines are drawn on the ground (and faintly on the corner map): a line every 3 units of height and a heavier one every 9, traced through the height grid, so ridges, crests and hills read at a glance. Lines packed close together mean a steep slope.
+- The Grim look is reworked. Matthew found the old one looked like evening rather than grim, because it mostly darkened everything. Now it keeps daylight brightness but bleaches the scene:
+  - Most colour is drained, but reds keep theirs, so redcoats and blood stand out.
+  - Contrast is harder, the light is cold and flat with a muddy cast, and pale powder-smoke mist replaces the darkness away from the focus.
+  - The vignette is lighter, and the fields carry more trampled mud.
+- `?seed=123` in the address fixes the generated field, for testing or sharing a map.
+- Film grain over the whole picture, after the photographed-miniature look of O Empire! Ward Off Thy Rot. It clumps at two sizes, is strongest in the mid-tones, and changes 24 times a second like film (it holds still for players who ask for reduced motion). There is a Film grain slider in Settings. A touch of red and blue colour fringing towards the edges of the frame goes with the Lens setting.
+
 ## Over the Top: 1815, woods that matter and hover tips everywhere (Dec 2026)
 
 - A choice of size on the start and end screens, both on a newly generated field:
