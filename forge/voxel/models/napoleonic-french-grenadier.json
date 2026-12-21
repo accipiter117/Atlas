@@ -1,0 +1,45 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+ "id": "napoleonic-french-grenadier",
+ "name": "French line grenadier",
+ "template": "line-infantry",
+ "pack": "ww1-france",
+ "text": "A grenadier of the French line, 1815: the habit-veste with red epaulettes, the shako with a tall red plume and red cords, white trousers and black gaiters, the knapsack and the Charleville musket.",
+ "parts": {
+  "legs": "trousers-white-gaiters",
+  "body": "habit-veste",
+  "kit": "pack-french",
+  "arms": "sleeves-french-epaulettes-red",
+  "head": "face-french",
+  "headgear": "shako-1812-red",
+  "weapon": "musket"
+ },
+ "colours": {
+  "skin": "#dfb898",
+  "clothA": "#1e2c5a",
+  "clothB": "#e6e2d6",
+  "coat": "#ece8de",
+  "accent": "#b0262a",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#2e2a28",
+   "#8a6a44",
+   "#a88660"
+  ],
+  "metal": "#8f969c",
+  "snow": "#c9a23a",
+  "trim": "#2a5a2e"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large",
+ "hd": true
+}

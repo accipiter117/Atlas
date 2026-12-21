@@ -1,0 +1,68 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+ "id": "napoleonic-french-hussar",
+ "name": "French hussar",
+ "template": "line-cavalry",
+ "pack": "ww1-france",
+ "text": "A French hussar, 1815: the sky blue dolman corded across the chest in white, the fur-trimmed pelisse on the left shoulder, sky blue breeches, the shako with a tall black plume tipped red, the curved sabre.",
+ "parts": {
+  "horse-legs": "bay",
+  "horse-body": "bay",
+  "horse-tail": "bay",
+  "horse-head": "bay",
+  "hand": "pistol-lance",
+  "tack": "shabraque-sheepskin",
+  "legs": "breeches-boots",
+  "body": "dolman-hussar",
+  "arms": "sleeves-hussar",
+  "head": "face-hussar",
+  "headgear": "shako-hussar-french",
+  "sword": "light-sabre"
+ },
+ "colours": {
+  "skin": "#dfb898",
+  "clothA": "#6f9ccc",
+  "clothB": "#6f9ccc",
+  "coat": "#ece8de",
+  "accent": "#ece8de",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#2e2a28",
+   "#8a6a44",
+   "#a88660"
+  ],
+  "metal": "#8f969c",
+  "snow": "#c9a23a",
+  "trim": "#b0262a"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large",
+ "hd": true,
+ "anims": [
+  "idle",
+  "walk",
+  "trot",
+  "gallop",
+  "charge",
+  "attention",
+  "fire",
+  "reload",
+  "draw-sword",
+  "sheathe-sword",
+  "sword-thrust",
+  "sword-slash",
+  "hurt",
+  "death",
+  "death-fall",
+  "death-slump"
+ ]
+}

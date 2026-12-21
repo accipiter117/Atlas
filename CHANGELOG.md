@@ -1,5 +1,11 @@
 # Changelog
 
+## The French army of 1815 in the Sprite Forge (Dec 2026)
+
+- The French now match the British, unit for unit, with their own uniques: line grenadier, light infantry chasseur, Old Guard grenadier (in place of the Highlander), voltigeur (in place of the rifleman), sapeur, cuirassier, chasseur a cheval, hussar, the Gribeauval 8-pounder unlimbered and limbered (with a driver of the artillery train), foot artillery gunners with the linstock and with the sponge and rammer, and a horse artilleryman. With the fusilier and officer already made, 15 French units.
+- `tools/gen/napoleonic-french.py` adds the French parts to the shared Napoleonic libraries, each derived from the nearest existing part: shakos with tall plumes and cords (red, green, yellow), the Guard and sapeur bearskins, red and coloured epaulettes, voltigeur, chasseur and artillery coats, the sapeur's beard, apron and slung axe, the cuirassier's helmet and breastplate, French cavalry shakos, the train shako and the Gribeauval split-trail carriage. Each unit copies its British counterpart's model, so it has the same animations. No existing part changed. Original designs after the uniforms of 1815, MIT.
+- Contact sheet: docs/shots/napoleonic/french-army.png. The Forge unit-list test now also covers the new envoys, generals and archaeologists (envoys checked with the leader models, generals as cavalry), and the workshop smoke test counts 929.
+
 ## Atlas: unit upgrades, corps and armies, Great Generals in the field, great works and tourism, natural wonders, barbarian clans, diplomatic access (Dec 2026)
 
 - Unit upgrades: a unit inside your borders with moves left can pay gold to become the next unit in its line (Spearman to Pikeman, Warrior to Swordsman, Horseman to Knight, Catapult to Trebuchet to Bombard, Trireme to Caravel and so on), keeping its experience and promotions. A civ's unique unit upgrades along its base line, and a line upgrades into your civ's unique version where you have one. Price: the difference in production cost times 2 gold, at least 20. The button is on the unit card, with the reason when it is not possible.

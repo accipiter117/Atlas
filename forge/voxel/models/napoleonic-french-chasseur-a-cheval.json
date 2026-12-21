@@ -1,0 +1,68 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+ "id": "napoleonic-french-chasseur-a-cheval",
+ "name": "French chasseur a cheval",
+ "template": "line-cavalry",
+ "pack": "ww1-france",
+ "text": "A French chasseur a cheval, 1815: the green coat with red facings, green breeches and hussar boots, the shako with a tall green plume tipped red, the light cavalry sabre and a sheepskin over the saddle.",
+ "parts": {
+  "horse-legs": "bay",
+  "horse-body": "bay",
+  "horse-tail": "bay",
+  "horse-head": "bay",
+  "hand": "pistol-lance",
+  "tack": "shabraque-sheepskin",
+  "legs": "breeches-boots",
+  "body": "jacket-light-dragoon",
+  "arms": "sleeves-light-dragoon",
+  "head": "face-dragoon",
+  "headgear": "shako-chasseur-cheval",
+  "sword": "light-sabre"
+ },
+ "colours": {
+  "skin": "#dfb898",
+  "clothA": "#2a4a30",
+  "clothB": "#2a4a30",
+  "coat": "#ece8de",
+  "accent": "#b0262a",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#2e2a28",
+   "#8a6a44",
+   "#a88660"
+  ],
+  "metal": "#8f969c",
+  "snow": "#c9a23a",
+  "trim": "#2a5a2e"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large",
+ "hd": true,
+ "anims": [
+  "idle",
+  "walk",
+  "trot",
+  "gallop",
+  "charge",
+  "attention",
+  "fire",
+  "reload",
+  "draw-sword",
+  "sheathe-sword",
+  "sword-thrust",
+  "sword-slash",
+  "hurt",
+  "death",
+  "death-fall",
+  "death-slump"
+ ]
+}

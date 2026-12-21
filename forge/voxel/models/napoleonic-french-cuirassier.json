@@ -1,0 +1,68 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+ "id": "napoleonic-french-cuirassier",
+ "name": "French cuirassier",
+ "template": "line-cavalry",
+ "pack": "ww1-france",
+ "text": "A French cuirassier, 1815: the steel helmet with a brass comb, black mane and red plume, the steel breastplate over a blue coat with a red collar, white breeches and tall boots, the long straight sword, on a heavy horse.",
+ "parts": {
+  "horse-legs": "bay",
+  "horse-body": "heavy-bay",
+  "horse-tail": "bay",
+  "horse-head": "bay",
+  "hand": "pistol-lance",
+  "tack": "shabraque",
+  "legs": "breeches-boots",
+  "body": "cuirass",
+  "arms": "sleeves-heavy-dragoon",
+  "head": "face-dragoon",
+  "headgear": "cuirassier-helmet",
+  "sword": "heavy-sword"
+ },
+ "colours": {
+  "skin": "#dfb898",
+  "clothA": "#1e2c5a",
+  "clothB": "#e6e2d6",
+  "coat": "#ece8de",
+  "accent": "#b0262a",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#2e2a28",
+   "#8a6a44",
+   "#a88660"
+  ],
+  "metal": "#b8bec4",
+  "snow": "#c9a23a",
+  "trim": "#2a5a2e"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large",
+ "hd": true,
+ "anims": [
+  "idle",
+  "walk",
+  "trot",
+  "gallop",
+  "charge",
+  "attention",
+  "fire",
+  "reload",
+  "draw-sword",
+  "sheathe-sword",
+  "sword-thrust",
+  "sword-slash",
+  "hurt",
+  "death",
+  "death-fall",
+  "death-slump"
+ ]
+}

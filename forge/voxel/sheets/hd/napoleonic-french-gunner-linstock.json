@@ -1,0 +1,290 @@
+{
+  "format": "sprite-forge-voxel-hd/1",
+  "unit": "napoleonic-french-gunner-linstock",
+  "name": "French gunner, linstock",
+  "drawScale": 0.5,
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 180,
+        "h": 240
+      },
+      "origin": {
+        "x": 90,
+        "y": 198
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0,
+        5,
+        6,
+        7,
+        8,
+        7,
+        6,
+        5
+      ],
+      "image": "napoleonic-french-gunner-linstock/idle.png",
+      "size": {
+        "w": 1620,
+        "h": 1920
+      }
+    },
+    "attention": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 180,
+        "h": 240
+      },
+      "origin": {
+        "x": 90,
+        "y": 198
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ],
+      "image": "napoleonic-french-gunner-linstock/attention.png",
+      "size": {
+        "w": 900,
+        "h": 1920
+      }
+    },
+    "walk": {
+      "ms": 120,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 216,
+        "h": 222
+      },
+      "origin": {
+        "x": 108,
+        "y": 180
+      },
+      "image": "napoleonic-french-gunner-linstock/walk.png",
+      "size": {
+        "w": 1728,
+        "h": 1776
+      }
+    },
+    "run": {
+      "ms": 80,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 228,
+        "h": 222
+      },
+      "origin": {
+        "x": 114,
+        "y": 180
+      },
+      "image": "napoleonic-french-gunner-linstock/run.png",
+      "size": {
+        "w": 1824,
+        "h": 1776
+      }
+    },
+    "load": {
+      "ms": 130,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 216,
+        "h": 240
+      },
+      "origin": {
+        "x": 108,
+        "y": 192
+      },
+      "image": "napoleonic-french-gunner-linstock/load.png",
+      "size": {
+        "w": 2160,
+        "h": 1920
+      }
+    },
+    "prime": {
+      "ms": 130,
+      "length": 8,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 216,
+        "h": 240
+      },
+      "origin": {
+        "x": 108,
+        "y": 192
+      },
+      "image": "napoleonic-french-gunner-linstock/prime.png",
+      "size": {
+        "w": 1728,
+        "h": 1920
+      }
+    },
+    "fire-gun": {
+      "ms": 110,
+      "length": 8,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 252,
+        "h": 240
+      },
+      "origin": {
+        "x": 126,
+        "y": 192
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ],
+      "image": "napoleonic-french-gunner-linstock/fire-gun.png",
+      "size": {
+        "w": 1764,
+        "h": 1920
+      }
+    },
+    "push": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 216,
+        "h": 234
+      },
+      "origin": {
+        "x": 108,
+        "y": 186
+      },
+      "image": "napoleonic-french-gunner-linstock/push.png",
+      "size": {
+        "w": 1728,
+        "h": 1872
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 180,
+        "h": 222
+      },
+      "origin": {
+        "x": 90,
+        "y": 180
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "image": "napoleonic-french-gunner-linstock/hurt.png",
+      "size": {
+        "w": 540,
+        "h": 1776
+      }
+    },
+    "death": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 288,
+        "h": 222
+      },
+      "origin": {
+        "x": 144,
+        "y": 180
+      },
+      "image": "napoleonic-french-gunner-linstock/death.png",
+      "size": {
+        "w": 2880,
+        "h": 1776
+      }
+    },
+    "death-back": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 288,
+        "h": 222
+      },
+      "origin": {
+        "x": 144,
+        "y": 180
+      },
+      "image": "napoleonic-french-gunner-linstock/death-back.png",
+      "size": {
+        "w": 2880,
+        "h": 1776
+      }
+    },
+    "death-kneel": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 288,
+        "h": 222
+      },
+      "origin": {
+        "x": 144,
+        "y": 180
+      },
+      "image": "napoleonic-french-gunner-linstock/death-kneel.png",
+      "size": {
+        "w": 2880,
+        "h": 1776
+      }
+    }
+  },
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+ "id": "napoleonic-french-8pdr",
+ "name": "French 8-pounder",
+ "template": "field-gun",
+ "pack": "ww1-france",
+ "text": "A French Gribeauval 8-pounder of 1815, unlimbered: a bronze barrel on an olive green carriage with its split trail of two brackets, black ironwork, between two spoked wheels.",
+ "parts": {
+  "gun": "gribeauval"
+ },
+ "colours": {
+  "skin": "#dfb898",
+  "clothA": "#55623a",
+  "clothB": "#e6e2d6",
+  "coat": "#ece8de",
+  "accent": "#b0262a",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#2e2a28",
+   "#8a6a44",
+   "#a88660"
+  ],
+  "metal": "#8f969c",
+  "snow": "#c9a23a",
+  "trim": "#2a5a2e"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large"
+}

@@ -1,0 +1,44 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after the uniforms of 1815",
+ "id": "napoleonic-french-8pdr-limbered",
+ "name": "French 8-pounder, limbered",
+ "template": "gun-limber",
+ "pack": "ww1-france",
+ "text": "A French 8-pounder on the move: the olive green limber and the gun hooked on behind, drawn by a pair of bays, a driver of the artillery train in an iron grey coat and shako on the near horse.",
+ "parts": {
+  "team": "pair-bay",
+  "carriage": "limber-and-gun",
+  "legs": "overalls-grey",
+  "body": "jacket-light-dragoon",
+  "arms": "sleeves-light-dragoon",
+  "head": "face-dragoon",
+  "headgear": "shako-train"
+ },
+ "colours": {
+  "skin": "#dfb898",
+  "clothA": "#5c6470",
+  "clothB": "#5c6470",
+  "coat": "#ece8de",
+  "accent": "#1e2c5a",
+  "leather": [
+   "#0e0d0d",
+   "#1c1a1b",
+   "#2e2a28",
+   "#8a6a44",
+   "#a88660"
+  ],
+  "metal": "#8f969c",
+  "snow": "#c9a23a",
+  "trim": "#55623a"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large"
+}
