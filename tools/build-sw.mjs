@@ -16,7 +16,8 @@
 //     online), falling back to the cache offline;
 //   - art (assets/): cache first, kept across builds, since it rarely changes;
 //   - a page load offline falls back to the cached index.html;
-//   - Sprite Forge (forge/) and the shooter (fps/) are separate pages, so the
+//   - Sprite Forge (forge/), the shooter (fps/) and Over the Top: 1815
+//     (over-the-top-1815/) are separate pages, so the
 //     worker leaves them alone: they always load fresh and never fall back to
 //     the game's page.
 //
@@ -86,7 +87,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes('/forge/') || url.pathname.includes('/fps/')) return;
+  if (url.pathname.includes('/forge/') || url.pathname.includes('/fps/') || url.pathname.includes('/over-the-top-1815/')) return;
   event.respondWith(url.pathname.includes('/assets/') ? cacheFirst(request) : networkFirst(request));
 });
 `;

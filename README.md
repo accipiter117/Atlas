@@ -6,6 +6,8 @@ Play it: https://accipiter117.github.io/Atlas/
 
 Also here: **Frontier Strike**, a first-person shooter built with the same tools (Iron Legion against the Coalition, ten a side, against bots): https://accipiter117.github.io/Atlas/fps/ (see `fps/README.md`).
 
+And **Over the Top: 1815**, a real-time Napoleonic command battle seen as a tabletop of miniatures (a British brigade against the French, with squares, volleys and cuirassiers): https://accipiter117.github.io/Atlas/over-the-top-1815/ (see `over-the-top-1815/README.md`).
+
 ## Where things stand
 
 Phase 15 of 22: the playable core with civics, governments, policy cards, diplomacy (deals, treaties, alliances and teams), religion, trade and espionage, fast on big maps, with difficulty levels and rivals that move in the background: set up a match, play a whole game against computer rivals to a conquest, science or score victory, and save, load, export and import it. Pick one of eight peoples, research a 40-tech tree, raise buildings and wonders, and fight with odds shown before every attack, on a seeded hex world under fog of war. The rules load from stackable data mods (see the Mods screen). Culture victory, events and the balance pass come next. `npm run sim` plays AI against AI; see `docs/AI_TUNING.md`. See `CHANGELOG.md` for progress and `docs/PLAN.md` for the whole plan.

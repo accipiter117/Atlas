@@ -1,0 +1,152 @@
+// Battle sound and music, made live with Web Audio (no sound files).
+// Effects are placed by where they happen on screen: louder near the camera, panned left or right.
+window.SND = (() => {
+  let ac = null, master, sfx, music, noise, verbIn, on = true, mus = .5, eff = .8, getView = null;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function init(viewFn) {
+    getView = viewFn;
+    if (ac) { ac.resume(); return; }
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value = 1; master.connect(ac.destination);
+    // a short room tail so the field sounds open rather than dry
+    const conv = ac.createConvolver(), len = ac.sampleRate * 1.6, ir = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    conv.buffer = ir; const wet = ac.createGain(); wet.gain.value = .22; conv.connect(wet); wet.connect(master); verbIn = conv;
+    sfx = ac.createGain(); sfx.gain.value = eff; sfx.connect(master); sfx.connect(verbIn);
+    music = ac.createGain(); music.gain.value = mus * .5; music.connect(master);
+    noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    ambience(); startMusic();
+  }
+  // where a sound sits: gain falls off away from the middle of the screen, pan follows x
+  function place(x, y) {
+    if (!getView) return { g: 1, p: 0 };
+    const v = getView(x, y);
+    const dx = (v.x - v.W / 2) / (v.W / 2), dy = (v.y - v.H / 2) / (v.H / 2), d = Math.hypot(dx, dy);
+    const g = Math.max(.06, Math.min(1, 1.25 - d * .55)) * (.55 + .45 * Math.min(1, v.z / 2));
+    return { g, p: Math.max(-.85, Math.min(.85, dx * .7)) };
+  }
+  function out(x, y, gainMul = 1) {
+    const { g, p } = (x === null || x === undefined) ? { g: 1, p: 0 } : place(x, y);
+    const gn = ac.createGain(); gn.gain.value = g * gainMul; const pn = ac.createStereoPanner(); pn.pan.value = p;
+    gn.connect(pn); pn.connect(sfx); return gn;
+  }
+  function burst(dest, t, dur, f, q, vol, type = 'bandpass') {
+    const s = ac.createBufferSource(); s.buffer = noise; s.playbackRate.value = rnd(.8, 1.2);
+    const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+    const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .003); g.gain.exponentialRampToValueAtTime(.0005, t + dur);
+    s.connect(fl); fl.connect(g); g.connect(dest); s.start(t, rnd(0, 1.5)); s.stop(t + dur + .05);
+  }
+  function tone(dest, t, f0, f1, dur, vol, type = 'sine') {
+    const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    const g = ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0005, t + dur);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + .05);
+  }
+  let shotsRecent = [];
+  const ok = () => ac && on && ac.state === 'running';
+  // ---------------- music: an original fife-and-drum march in G, 2/4 ----------------
+  function fife(dest, t, f, d, vol) {
+    const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = f;
+    const o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2;
+    const vib = ac.createOscillator(); vib.frequency.value = 5.5; const vg = ac.createGain(); vg.gain.value = f * .006; vib.connect(vg); vg.connect(o.frequency);
+    const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .025); g.gain.setValueAtTime(vol * .85, t + d * .7); g.gain.linearRampToValueAtTime(0, t + d);
+    const g2 = ac.createGain(); g2.gain.value = .18; o2.connect(g2); g2.connect(g); o.connect(g); g.connect(dest);
+    // a breath of air at the start of each note
+    const s = ac.createBufferSource(); s.buffer = noise; const bf = ac.createBiquadFilter(); bf.type = 'bandpass'; bf.frequency.value = f * 2; bf.Q.value = 2;
+    const sg = ac.createGain(); sg.gain.setValueAtTime(vol * .35, t); sg.gain.exponentialRampToValueAtTime(.0005, t + .08); s.connect(bf); bf.connect(sg); sg.connect(dest);
+    for (const n of [o, o2, vib]) { n.start(t); n.stop(t + d + .05); } s.start(t, Math.random()); s.stop(t + .1);
+  }
+  const N = { D5: 587.3, E5: 659.3, 'F#5': 740, G5: 784, A5: 880, B5: 987.8, C6: 1046.5, D6: 1174.7, E6: 1318.5, R: 0 };
+  const TUNE = [
+    [['D5', .5], ['G5', .75], ['A5', .25], ['B5', .5]], [['G5', .5], ['A5', .25], ['B5', .25], ['C6', .5], ['D6', .5]],
+    [['B5', .5], ['G5', .5], ['A5', .5], ['F#5', .5]], [['G5', 1.5], ['D5', .5]],
+    [['D5', .5], ['G5', .75], ['A5', .25], ['B5', .5]], [['C6', .5], ['B5', .5], ['A5', .5], ['G5', .5]],
+    [['F#5', .5], ['A5', .5], ['D6', .5], ['C6', .5]], [['B5', 1], ['A5', 1]],
+    [['D6', .75], ['C6', .25], ['B5', .5], ['D6', .5]], [['C6', .75], ['B5', .25], ['A5', .5], ['C6', .5]],
+    [['B5', .5], ['G5', .5], ['A5', .5], ['B5', .5]], [['A5', 1], ['D5', 1]],
+    [['D6', .75], ['C6', .25], ['B5', .5], ['D6', .5]], [['E6', .5], ['D6', .5], ['C6', .5], ['B5', .5]],
+    [['A5', .5], ['B5', .25], ['A5', .25], ['G5', .5], ['F#5', .5]], [['G5', 1.5], ['R', .5]],
+  ];
+  function snare(dest, t, v) { const s = ac.createBufferSource(); s.buffer = noise; const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1800;
+    const g = ac.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0005, t + .09); s.connect(f); f.connect(g); g.connect(dest); s.start(t, Math.random()); s.stop(t + .1);
+    tone(dest, t, 220, 160, .05, v * .4, 'triangle'); }
+  function bass(dest, t, v) { tone(dest, t, 90, 48, .3, v); }
+  let barIdx = 0, nextBar = 0, beat = 60 / 108;
+  function startMusic() {
+    nextBar = ac.currentTime + .4;
+    setInterval(() => {
+      if (!ac || ac.state !== 'running') return;
+      while (nextBar < ac.currentTime + .6) {
+        const bar = TUNE[barIdx % TUNE.length], t0 = nextBar, end = barIdx % 4 === 3;
+        let t = t0; const fifeOn = (Math.floor(barIdx / 16) % 2 === 0) || barIdx % 16 >= 8; // the drums sometimes carry a phrase alone
+        if (fifeOn) for (const [n, d] of bar) { if (N[n]) fife(music, t, N[n], d * beat * .96, .085); t += d * beat; }
+        const pat = end ? [1, .5, .5, .5, .6, .6, .7, 1] : [1, 0, .5, .6, .9, 0, .5, 0];
+        pat.forEach((v, i) => { if (v) snare(music, t0 + i * beat / 4, v * .16); });
+        bass(music, t0, .32); bass(music, t0 + beat, .26);
+        nextBar += 2 * beat; barIdx++;
+      }
+    }, 120);
+  }
+  // a quiet bed of wind and far-off guns
+  function ambience() {
+    const s = ac.createBufferSource(); s.buffer = noise; s.loop = true; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 380;
+    const g = ac.createGain(); g.gain.value = .05; const lfo = ac.createOscillator(); lfo.frequency.value = .08; const lg = ac.createGain(); lg.gain.value = .03;
+    lfo.connect(lg); lg.connect(g.gain); s.connect(f); f.connect(g); g.connect(sfx); s.start(); lfo.start();
+    setInterval(() => { if (!ok()) return; if (Math.random() < .35) { const o = out(null, null, .12), t = ac.currentTime; burst(o, t, 2.2, 90, .5, 1, 'lowpass'); } }, 4000);
+  }
+  return {
+    init, get ready() { return !!ac; },
+    setOn(v) { on = v; if (ac) master.gain.setTargetAtTime(v ? 1 : 0, ac.currentTime, .05); },
+    get on() { return on; },
+    setMusic(v) { mus = v; if (music) music.gain.setTargetAtTime(v * .5, ac.currentTime, .1); },
+    setFx(v) { eff = v; if (sfx) sfx.gain.setTargetAtTime(v, ac.currentTime, .1); },
+    // one musket: a sharp crack and a dull thump
+    shot(x, y) {
+      if (!ok()) return; const now = ac.currentTime; shotsRecent = shotsRecent.filter(t => now - t < .12);
+      if (shotsRecent.length > 9) return; shotsRecent.push(now);
+      const o = out(x, y, .5), t = now + rnd(0, .02);
+      burst(o, t, rnd(.12, .22), rnd(1400, 2600), .9, .9); burst(o, t, .28, 260, .7, .7, 'lowpass');
+    },
+    // a cannon: a deep boom with a rolling tail
+    cannon(x, y) {
+      if (!ok()) return; const o = out(x, y, 1), t = ac.currentTime;
+      burst(o, t, 1.6, 180, .5, 1.3, 'lowpass'); burst(o, t, .25, 1800, .6, .55); tone(o, t, 95, 38, .55, 1.1);
+    },
+    // a roundshot striking the ground
+    thud(x, y) { if (!ok()) return; const o = out(x, y, .55), t = ac.currentTime; burst(o, t, .3, 220, .8, .9, 'lowpass'); tone(o, t, 70, 40, .2, .5); },
+    // steel on steel and shouting in a melee
+    clash(x, y) {
+      if (!ok()) return; const o = out(x, y, .35), t = ac.currentTime + rnd(0, .05);
+      tone(o, t, rnd(1800, 2600), rnd(1500, 2200), .12, .25, 'square'); burst(o, t, .08, rnd(3000, 5000), 3, .5);
+    },
+    hoof(x, y) { if (!ok()) return; const o = out(x, y, .4), t = ac.currentTime; burst(o, t, .07, rnd(140, 220), 1.5, 1, 'lowpass'); },
+    // the British cavalry trumpet or infantry bugle: a quick rising call
+    bugle(x, y) {
+      if (!ok()) return; const o = out(x, y, .5), t0 = ac.currentTime + .05;
+      const notes = [392, 523, 659, 784, 784, 659, 784];
+      const dur = [.14, .14, .14, .28, .12, .12, .45];
+      let t = t0; notes.forEach((f, i) => { const os = ac.createOscillator(); os.type = 'sawtooth'; os.frequency.value = f;
+        const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400; const g = ac.createGain();
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .02); g.gain.setValueAtTime(.18, t + dur[i] * .8); g.gain.linearRampToValueAtTime(0, t + dur[i]);
+        os.connect(lp); lp.connect(g); g.connect(o); os.start(t); os.stop(t + dur[i] + .02); t += dur[i]; });
+    },
+    // the French pas de charge: a drum roll and beat
+    drumCharge(x, y) {
+      if (!ok()) return; const o = out(x, y, .6), t0 = ac.currentTime;
+      for (let i = 0; i < 16; i++) burst(o, t0 + i * .07, .06, 2400, .7, i % 4 === 0 ? .9 : .45, 'highpass');
+      for (let i = 0; i < 4; i++) tone(o, t0 + i * .28, 110, 60, .2, .6);
+    },
+    // a crowd's roar when an enemy regiment breaks
+    cheer(x, y) {
+      if (!ok()) return; const o = out(x, y, .5), t = ac.currentTime;
+      for (let k = 0; k < 3; k++) { const s = ac.createBufferSource(); s.buffer = noise; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = [500, 900, 1400][k]; f.Q.value = 4;
+        const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.35, t + .3); g.gain.linearRampToValueAtTime(.25, t + 1.1); g.gain.linearRampToValueAtTime(0, t + 1.9);
+        s.connect(f); f.connect(g); g.connect(o); s.start(t, rnd(0, 1)); s.stop(t + 2); }
+    },
+    drumRoll(x, y) { if (!ok()) return; const o = out(x, y, .5), t0 = ac.currentTime; for (let i = 0; i < 12; i++) burst(o, t0 + i * .045, .05, 2600, .7, .3 + i / 30, 'highpass'); burst(o, t0 + .56, .12, 2600, .7, .9, 'highpass'); },
+    stinger(won) {
+      if (!ac || !on) return; const t0 = ac.currentTime + .1, o = ac.createGain(); o.gain.value = .5; o.connect(music);
+      const seq = won ? [[392, .25], [523, .25], [659, .25], [784, .75], [659, .25], [784, 1.2]] : [[392, .6], [349, .6], [311, .6], [294, 1.6]];
+      let t = t0; for (const [f, d] of seq) { fife(o, t, f, d * .95, .22); t += d; }
+    },
+  };
+})();

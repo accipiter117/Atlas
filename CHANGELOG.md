@@ -1,5 +1,15 @@
 # Changelog
 
+## Over the Top: 1815, a Napoleonic command battle (Dec 2026)
+
+- New standalone page `over-the-top-1815/`: a real-time battle where Matthew commands a British brigade against a French division on open farmland, seen as a tabletop of painted miniatures. Drag to form lines, volley with drifting powder smoke, form square against cuirassiers, charge with the bayonet, roundshot that skips through the ranks, morale with regiments that break, run and rally (up to three times, with stragglers returning), and drafts from a reserve (R). Easy, Normal and Hard.
+- The miniature look from the tilt-shift test: a WebGL2 lens shader (blur growing with distance from the followed regiment, slight fish-eye, vignette, hard sun) over cast shadows made from sprite silhouettes, with a follow camera. The scene lowers its resolution on slow machines (Quality: Auto).
+- Sound made live with Web Audio (no files): muskets, cannon, roundshot, melee, hooves, bugle and pas de charge, drum rolls, cheers, wind, and an original fife-and-drum march. Blood splatter that stays on the field.
+- Art: the Forge's British and French Napoleonic armies (including the new French units), rendered lighter for the battle and packed as lossless WebP (2.2 MB). How to rebuild them: `tools/gen/over-the-top-1815-sprites.md`.
+- A grim look by default (Settings, Look): colour drained, darker, cold shadows and muddy light, churned mud on the field and a smoky haze closing in away from the followed regiment. The bright tabletop look is still there as an option.
+- A slimmer interface: a small status bar top left, the buttons top right, and a compact command strip bottom left, so the battlefield gets nearly the whole screen. U hides the interface altogether.
+- Repo plumbing: lint covers the new folder, the service worker leaves it alone like `forge/` and `fps/`, the dev server knows `.webp`, and a smoke test opens the page and plays a minute of battle.
+
 ## The French army of 1815 in the Sprite Forge (Dec 2026)
 
 - The French now match the British, unit for unit, with their own uniques: line grenadier, light infantry chasseur, Old Guard grenadier (in place of the Highlander), voltigeur (in place of the rifleman), sapeur, cuirassier, chasseur a cheval, hussar, the Gribeauval 8-pounder unlimbered and limbered (with a driver of the artillery train), foot artillery gunners with the linstock and with the sponge and rammer, and a horse artilleryman. With the fusilier and officer already made, 15 French units.

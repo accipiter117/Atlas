@@ -1423,3 +1423,8 @@ Portraits are 64 art pixels drawn at 128. Shown at 128 or 64 with image-renderin
 - Natural wonders: placed from a fork of the seed after the map is made, away from starts and each other; impassable mountains stay impassable but their neighbours gain their effects.
 - Clans: bribing, hiring and inciting cost gold rising with each use (priceStep); a camp's progress grows each turn it is left alone or paid, and at convertAt it becomes a free city if no city is within settleDistance.
 - Access: delegations and embassies are one-way and cost gold; the receiving AI refuses below an opinion of -15. Gossip is kept for 120 turns and only reaches you through a delegation or embassy.
+
+## December 2026: Over the Top: 1815 as a standalone page
+
+Over the Top: 1815 lives in its own folder like Frontier Strike, not inside the Atlas engine. It is a real-time battle with its own simulation, so it does not use applyCommand, the seeded RNG or saves, and it was built and played as a claude.ai artifact first. Its French AI, morale and difficulty numbers sit at the top of game.js rather than in rules/, since nothing else reads them; if it ever becomes a battle module for the strategic game (docs/PLAN.md section 5) the numbers move to rules/ and the simulation to the battle module contract.
+
