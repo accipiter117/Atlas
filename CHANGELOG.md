@@ -11,6 +11,7 @@
 ## Over the Top: 1815, an AI against AI preview and stronger grain (Dec 2026)
 
 - `over-the-top-1815/preview.html` (or `?demo` on the game's address): both armies commanded by the AI, with no start screen and the full HUD and visuals. Matthew can watch it and point at what to change. The camera moves to wherever the fighting is hottest every 14 seconds, unless you have clicked in the last 30 seconds. A new battle on a new field starts 8 seconds after each one ends. It plays on Normal, and `?size=skirmish` gives a skirmish. The French division commander now runs either side.
+- The grain also reads on the soldiers and buildings now: it is nearly as strong in dark and bright tones as in the mid-tones, where it used to fade away on black bonnets, dark coats and white belts. The grain is laid over the whole finished picture; only the HUD, labels and tips stay clean.
 - The film grain is stronger and coarser (default 70, clumps of about one and a half and three screen pixels): at the old size it was smeared away on screens where the picture is drawn at reduced resolution.
 
 ## Over the Top: 1815, contour lines and a truly grim look (Dec 2026)

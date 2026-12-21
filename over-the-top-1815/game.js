@@ -1058,7 +1058,7 @@ void main(){
   // film grain: two sizes of clump, strongest in the mid-tones, new every frame like real film
   if(grain>0.){float l=dot(col.rgb,vec3(.299,.587,.114));
     float n=.55*hash(floor(px*.7)+seed)+.45*hash(floor(px*.35)+seed*1.7)-.5;
-    float amp=grain*.3*(.35+2.6*l*(1.-l));
+    float amp=grain*.3*(.75+1.2*l*(1.-l));
     col.rgb+=n*amp;col.rgb+=(vec3(hash(px+seed*3.1),hash(px+seed*5.3),hash(px+seed*7.7))-.5)*amp*.25;}
   o=vec4(clamp(col.rgb,0.,1.),1.);
 }`));
