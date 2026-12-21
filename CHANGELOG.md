@@ -1,5 +1,15 @@
 # Changelog
 
+## Atlas: wonders, great people, free cities, volcanoes and storms, tribal villages (Dec 2026)
+
+- 12 new wonders with lasting bonuses: the Great Wall and Apadana (classical); Notre-Dame, the Great Mosque of Córdoba, the House of Wisdom, the Tower of London and the Kremlin (medieval); the Venetian Arsenal, St Basil's Cathedral, the Sistine Chapel, the Porcelain Tower and the Torre di Pisa (renaissance).
+- 20 more great people: Great Writers (Hesiod, Confucius, Qu Yuan, Ovid, Chrétien de Troyes, Snorri Sturluson, Rumi, Chaucer, Cervantes, Camões) and Great Engineers (Sostratus, Mo Di, Apollodorus, Ma Jun, Anthemius, Villard de Honnecourt, Su Song, Taccola, Leonardo da Vinci, Vauban).
+- Free cities: a city whose loyalty falls to nothing now declares itself a free city, held by its garrison and a militia. Its loyalty recovers slowly and falls under the pressure of nearby civs; at nothing it joins whoever presses hardest. Anyone can take a free city by force without declaring war. Your cities losing loyalty now appear in the needs-attention list.
+- Volcanoes and storms (with the Disasters option on): some mountains are volcanoes, shown with a glowing crater; an eruption hurts units next to it and may bury improvements, but leaves the land more fertile. Hurricanes at sea, dust storms over desert and blizzards over tundra drift across the map for a few turns, hurting units (ships worst) and tearing up some improvements. Disasters never kill a unit outright.
+- Tribal villages (a new setup option, on by default): huts scattered over open land. The first unit in gets gold, faith, a tech or civic boost, a free scout or warrior, a citizen for your nearest city, or a map of the land around. Computer scouts go for them too.
+- Traders keep to coastal water until you learn Shipbuilding.
+- Saved games: regional resources outside their regions (bamboo in Spain) are tidied away on loading, unless the tile was already improved.
+- The new wonders and great people are real-world, so the Witcher leaves them out.
 ## Leader models and portraits (Dec 2026)
 
 - Every leader now has a portrait of their own, drawn in the Sprite Forge, instead of a face cropped from their civ's unique unit (Trajan and Caesar no longer share a Legionary). 35 leader models (`forge/voxel/models/atlas-leader-<id>.json`) on the ruler template, made by `tools/gen/forge-leaders.py` from period pieces: faces, hair and beards, headgear (laurels, diadems, the Corinthian helmet, the nemes and false beard, a crenellated Persian crown, the Han mianguan, the caps of the Warring States kings, a Scythian hood, a Xiongnu eagle crown, nasal helms, fleur crowns, the Byzantine kamelaukion, a fur-rimmed Rus' cap, a spectacle helm, a Seljuk cap) and upper bodies (toga, cuirass, chiton, broad collar, hanfu with crossed collar, torc and checked cloak, mail, ermine, loros, kaftan). Each carries the owner's colour on a sash, cloak, clasps or collar edge. Original designs after the dress of each period, MIT.

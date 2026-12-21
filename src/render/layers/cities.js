@@ -317,3 +317,59 @@ export function drawCamps(ctx, map, cam, camps) {
     ctx.fillRect(p.x - 1 * z, p.y - 20 * z, 2 * z, 9 * z);
   }
 }
+
+/**
+ * December 2026: marks on the map: tribal villages (a ring of huts), volcanoes (a glowing crater
+ * with smoke) and storms (a grey swirl over the hex and its neighbours). marks: { villages, volcanoes, storms }.
+ */
+export function drawMarks(ctx, map, cam, marks, now = 0) {
+  const z = cam.zoom;
+  for (const tile of marks?.volcanoes ?? []) {
+    const p = screen(map, cam, tile);
+    ctx.fillStyle = '#e8562a';
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y - 14 * z, 7 * z, 3 * z, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffb347';
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y - 14 * z, 3.5 * z, 1.5 * z, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(70, 64, 60, 0.55)';
+    for (let k = 0; k < 3; k += 1) {
+      ctx.beginPath();
+      ctx.arc(p.x + (k - 1) * 3 * z, p.y - (22 + k * 6) * z, (4 + k * 1.5) * z, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  for (const tile of marks?.villages ?? []) {
+    const p = screen(map, cam, tile);
+    const z = cam.zoom * 1.5;
+    for (const [dx, dy] of [[-8, 4], [8, 4], [0, -4]]) {
+      const x = p.x + dx * z;
+      const y = p.y + dy * z;
+      ctx.fillStyle = '#c9a46a';
+      ctx.fillRect(x - 4 * z, y - 3 * z, 8 * z, 6 * z);
+      ctx.fillStyle = '#7a5530';
+      ctx.beginPath();
+      ctx.moveTo(x - 6 * z, y - 3 * z);
+      ctx.lineTo(x, y - 9 * z);
+      ctx.lineTo(x + 6 * z, y - 3 * z);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#3a2a1c';
+      ctx.lineWidth = Math.max(1, z);
+      ctx.stroke();
+    }
+  }
+  for (const s of marks?.storms ?? []) {
+    const p = screen(map, cam, s.tile);
+    const spin = (now / 600) % (Math.PI * 2);
+    ctx.strokeStyle = s.kind === 'dustStorm' ? 'rgba(196, 160, 98, 0.75)' : s.kind === 'blizzard' ? 'rgba(235, 242, 250, 0.85)' : 'rgba(90, 100, 120, 0.75)';
+    ctx.lineWidth = Math.max(2, 3 * z);
+    for (let k = 0; k < 3; k += 1) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, (12 + k * 10) * z, spin + k * 2, spin + k * 2 + Math.PI * 1.2);
+      ctx.stroke();
+    }
+  }
+}

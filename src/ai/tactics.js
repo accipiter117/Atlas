@@ -210,8 +210,10 @@ export function decideUnit(world, view, ruleset, memory, unit, ctx) {
     if (to !== undefined) return move(view, unit, to, 'ai.reason.toSupply', {}, 1.5);
   }
 
-  // Scouts explore.
+  // Scouts explore, and pop the tribal villages they know of nearby (December 2026).
   if (def.class === 'recon' || ctx.exploring(unit)) {
+    const near = (view.villages ?? []).filter((t) => dist(view.map, unit.tile, t) <= 8).sort((a, b) => dist(view.map, unit.tile, a) - dist(view.map, unit.tile, b) || a - b)[0];
+    if (near !== undefined) return move(view, unit, near, 'ai.reason.village', {}, 1.5);
     const frontier = ctx.frontierFor(unit);
     if (frontier !== null) return move(view, unit, frontier, 'ai.reason.explore', {}, 1);
   }

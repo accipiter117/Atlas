@@ -16,7 +16,7 @@ import { fxRandom } from './fxRandom.js';
 import { drawCityArt, cityTier, styleFor } from './art/cityArt.js';
 import { drawDistrictArt, propOf } from './art/districtArt.js';
 import { createEffects } from './layers/effects.js';
-import { drawBorders, drawCities, drawCityWork, drawCamps } from './layers/cities.js';
+import { drawBorders, drawCities, drawCityWork, drawCamps, drawMarks } from './layers/cities.js';
 import { neighbourCache } from '../sim/index.js';
 import { createSpriteSheet, recolourTeam } from './art/spriteSheet.js';
 import { districtSpriteId, resourceSpriteId, resourceSpots } from './art/forgeArt.js';
@@ -172,6 +172,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     cityOverlay: null,
     selectedCity: null,
     camps: [],
+    marks: null,
     target: null,
     hover: null,
     path: null,
@@ -312,6 +313,7 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
     // December 2026: zoomed out, the larger regions (Civ VI's continents) are named; maps without them name their provinces.
     if (strategic && (view.map.areaIds?.length || view.map.regionIds?.length)) drawRegionNames(cam, visible);
     drawCamps(ctx, view.map, cam, view.camps);
+    drawMarks(ctx, view.map, cam, view.marks, t0);
     const cities = (pass) => drawCities(ctx, view.map, cam, view.cities, (f) => colours[f] ?? '#888', view.selectedCity, view.religionLens, strategic,
       { art: cityArt, extras: view.cityExtras, atlas, now: t0, smoke: ambient(), pass });
     // The towns go under the units; their name plates go on top so they always read.
@@ -696,7 +698,8 @@ export function createMapView(host, { map, ruleset, fog = null, units = [], colo
       return h.r * view.map.width + c;
     },
     /** Update what the player knows: map arrays (for newly explored tiles), fog and units. */
-    setWorld({ map: newMap, fog: newFog, units: newUnits, cities: newCities, camps: newCamps, wonderTiles }) {
+    setWorld({ map: newMap, fog: newFog, units: newUnits, cities: newCities, camps: newCamps, wonderTiles, marks }) {
+      if (marks !== undefined) { view.marks = marks; dirty = true; }
       if (wonderTiles !== undefined) view.wonderTiles = wonderTiles;
       if (newMap && view.fog && newFog) {
         // Redraw the chunks where something on the ground changed: newly explored hexes, improvements, roads.

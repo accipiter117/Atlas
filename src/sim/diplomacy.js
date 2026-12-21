@@ -33,6 +33,8 @@ import { tileHex, resourceImproved } from './map.js';
 import { hexDistance } from '../core/hex.js';
 
 export const RAIDERS = 'raiders';
+/** December 2026: cities that broke away by loyalty belong to the free cities, at war with everyone. */
+export const FREE = 'free';
 export const TREATY_LEVELS = Object.freeze(['openBorders', 'defensivePact', 'alliance']);
 
 export const pairKey = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
@@ -41,7 +43,7 @@ const factionOf = (state, id) => state.factions.find((f) => f.id === id);
 
 export function atWar(state, a, b) {
   if (a === b) return false;
-  if (a === RAIDERS || b === RAIDERS) return true;
+  if (a === RAIDERS || b === RAIDERS || a === FREE || b === FREE) return true;
   return (state.wars ?? []).includes(pairKey(a, b));
 }
 

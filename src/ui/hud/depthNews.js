@@ -19,6 +19,8 @@ const NEWS = {
   envoyEarned: (e, c) => (e.faction === c.human ? c.tt('game.envoyEarned', { n: e.tokens }) : null),
   envoyWelcome: (e, c) => (e.faction === c.human ? c.tt('game.envoyWelcome', { minor: c.civName(e.minor) }) : null),
   ageBegan: (e, c) => (e.faction === c.human ? c.tt('game.ageBegan', { age: c.tt(`age.${e.age}`).toLowerCase() }) : c.view.opinions?.[e.faction] && e.age !== 'normal' ? c.tt('game.ageBeganRival', { faction: c.civName(e.faction), age: c.tt(`age.${e.age}`).toLowerCase() }) : null),
+  villagePopped: (e, c) => (e.faction === c.human ? c.tt(`game.village.${e.kind}`, { n: e.amount ?? '', unit: c.ruleset.text[c.ruleset.units?.[e.unitType]?.nameKey] ?? e.unitType ?? '', city: c.state.cities?.[e.city]?.name ?? '' }) : null),
+  cityFreed: (e, c) => (e.from === c.human ? c.tt('game.cityFreedYou', { city: e.name }) : c.view.opinions?.[e.from] ? c.tt('game.cityFreedRival', { city: e.name, faction: c.civName(e.from) }) : null),
   cityRevolted: (e, c) => (e.from === c.human ? c.tt('game.cityRevoltedYou', { city: e.name, faction: c.civName(e.faction) }) : e.faction === c.human ? c.tt('game.cityRevoltedGain', { city: e.name, faction: c.civName(e.from) }) : null),
   emergencyBegan: (e, c) => (e.members.includes(c.human) || e.target === c.human ? c.tt('game.emergencyBegan', { target: c.civName(e.target), city: e.name }) : null),
   emergencyEnded: (e, c) => (e.members.includes(c.human) || e.target === c.human ? c.tt(e.won ? 'game.emergencyWon' : 'game.emergencyLost', { target: c.civName(e.target), city: c.state.cities?.[e.city]?.name ?? '' }) : null),
@@ -27,7 +29,9 @@ const NEWS = {
   disaster: (e, c) => {
     if (!e.factions?.includes(c.human)) return null;
     if (e.kind === 'drought') return c.tt('game.drought', { city: e.name });
-    const near = Object.values(c.state.cities ?? {}).find((x) => x.faction === c.human && c.state.owner?.[e.tile] === x.id);
+    const near = Object.values(c.state.cities ?? {}).find((x) => x.faction === c.human && (e.tiles ?? [e.tile]).some((t) => c.state.owner?.[t] === x.id));
+    if (e.kind === 'volcano') return c.tt('game.volcano', { city: near?.name ?? '', n: e.buried ?? 0 });
+    if (e.kind === 'hurricane' || e.kind === 'dustStorm' || e.kind === 'blizzard') return c.tt(`game.storm.${e.kind}`, { city: near?.name ?? '', n: e.torn ?? 0 });
     return c.tt('game.flood', { city: near?.name ?? '', n: e.washed });
   },
   featureHarvested: (e, c) => (e.faction === c.human ? c.tt('game.harvested', { city: c.state.cities?.[e.city]?.name ?? '', gain: Object.entries(e.yields).map(([y, n]) => `${n} ${c.tt(`yieldShort.${y}`)}`).join(', '), feature: (c.ruleset.text[c.ruleset.features?.[e.feature]?.nameKey] ?? e.feature).toLowerCase() }) : null),

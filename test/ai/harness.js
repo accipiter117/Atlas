@@ -3,8 +3,8 @@
 import { createGame, applyCommand, view, currentFactionId } from '../../src/sim/index.js';
 import { createAi, runAiTurn } from '../../src/ai/index.js';
 
-export function aiGame(ruleset, { seed, players = 4, size = 'small', type = 'continents', turns = 100, raiders = 'on', speed = 'standard', onTurn = null }) {
-  const setup = { seed, players: Array.from({ length: players }, () => ({ kind: 'ai' })), map: { size, type }, raiders, speed, events: 'occasional' };
+export function aiGame(ruleset, { seed, players = 4, size = 'small', type = 'continents', turns = 100, raiders = 'on', speed = 'standard', onTurn = null, extra = {} }) {
+  const setup = { seed, players: Array.from({ length: players }, () => ({ kind: 'ai' })), map: { size, type }, raiders, speed, events: 'occasional', ...extra };
   let state = createGame(ruleset, setup);
   const ais = Object.fromEntries(state.factions.map((f) => [f.id, createAi(ruleset, f.id)]));
   const times = [];

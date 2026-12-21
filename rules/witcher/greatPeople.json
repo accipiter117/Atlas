@@ -1,0 +1,13 @@
+{
+  "contentType": "greatPeople",
+  "entries": [
+    {
+      "op": "remove",
+      "where": {
+        "tags": {
+          "has": "historical"
+        }
+      }
+    }
+  ]
+}

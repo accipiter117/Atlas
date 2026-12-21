@@ -24,7 +24,8 @@ import { currentFactionId } from './queries.js';
 import { eraOf } from './progression.js';
 import { finalEraOf } from './calendar.js';
 import { tileHex } from './map.js';
-import { pairKey } from './diplomacy.js';
+import { pairKey, FREE } from './diplomacy.js';
+import { createUnit } from './units.js';
 import { amenitiesFor } from './amenities.js';
 
 const tun = (ruleset) => ruleset.tuning?.ages ?? null;
@@ -204,10 +205,56 @@ export function loyaltyChange(state, ruleset, city, amen = null) {
   return { total: Math.round(Object.values(parts).reduce((a, b) => a + b, 0) * 10) / 10, parts };
 }
 
+/**
+ * December 2026 (Civ VI): a city that loses all loyalty becomes a free city, with its garrison and a
+ * militia to hold it. A free city takes no turns; its loyalty (to its independence) recovers a little
+ * each round and falls under the pressure of nearby major civs, and at nothing it joins whichever
+ * presses on it hardest. Anyone may take a free city by force without declaring war.
+ */
+function freeCityRound(state, ruleset, city, events) {
+  const t = ruleset.tuning.loyalty.free ?? {};
+  const p = pressureOn(state, ruleset, city);
+  const foreign = Object.values(p).reduce((n, v) => n + v, 0);
+  const change = (t.recovery ?? 2) - Math.min(t.maxPressure ?? 15, foreign * (ruleset.tuning.loyalty.pressureScale ?? 0.5));
+  city.loyalty = Math.max(0, Math.min(100, Math.round(((city.loyalty ?? 50) + change) * 10) / 10));
+  if (city.loyalty > 0) return;
+  const to = Object.entries(p).filter(([fid]) => state.factions.find((x) => x.id === fid)?.alive).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0];
+  if (!to) { city.loyalty = 25; return; }
+  city.faction = to;
+  city.loyalty = ruleset.tuning.loyalty.afterFlip ?? 50;
+  city.queue = [];
+  city.progress = 0;
+  for (const u of Object.values(state.units ?? {})) if (u.faction === FREE && u.tile === city.tile) delete state.units[u.id];
+  events.push({ type: 'cityRevolted', city: city.id, name: city.name, faction: to, from: FREE, global: true });
+}
+
+/** A city breaks free (working copy): its garrison and a militia stay to hold it for the free cities. */
+export function breakFree(state, ruleset, city, events) {
+  const from = city.faction;
+  const t = ruleset.tuning.loyalty.free ?? {};
+  city.faction = FREE;
+  city.capital = false;
+  city.loyalty = t.startLoyalty ?? 50;
+  city.queue = [];
+  city.progress = 0;
+  for (const u of Object.values(state.units ?? {})) {
+    if (u.tile !== city.tile || u.faction !== from) continue;
+    if (ruleset.unitClasses?.[ruleset.units[u.type]?.class]?.civilian) delete state.units[u.id];
+    else { u.faction = FREE; u.activity = 'fortify'; u.goto = null; }
+  }
+  const militia = t.militia ?? 'spearman';
+  if (ruleset.units[militia] && !Object.values(state.units).some((u) => u.tile === city.tile && u.faction === FREE)) {
+    const u = createUnit(state, ruleset, militia, FREE, city.tile);
+    if (u) u.activity = 'fortify';
+  }
+  events.push({ type: 'cityFreed', city: city.id, name: city.name, from, global: true });
+}
+
 function loyaltyRound(state, ruleset, events) {
   if (!ruleset.tuning?.loyalty) return;
   const amen = {};
   for (const city of Object.values(state.cities)) {
+    if (city.faction === FREE) { freeCityRound(state, ruleset, city, events); continue; }
     const f = state.factions.find((x) => x.id === city.faction);
     if (!f || f.minor) continue;
     city.loyalty ??= 100;
@@ -215,6 +262,8 @@ function loyaltyRound(state, ruleset, events) {
     amen[city.faction] ??= amenitiesFor(state, ruleset, city.faction);
     city.loyalty = Math.max(0, Math.min(100, Math.round((city.loyalty + loyaltyChange(state, ruleset, city, amen[city.faction]).total) * 10) / 10));
     if (city.loyalty > 0) continue;
+    // December 2026: with free cities in the rules, it breaks free first (Civ VI).
+    if (ruleset.tuning.loyalty.free) { breakFree(state, ruleset, city, events); continue; }
     // The city breaks away to whoever presses hardest (another major), and settles down.
     const p = pressureOn(state, ruleset, city);
     const to = Object.entries(p).filter(([fid]) => fid !== city.faction && state.factions.find((x) => x.id === fid)?.alive).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0];

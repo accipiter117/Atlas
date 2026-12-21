@@ -27,6 +27,7 @@ import { atWar, hasMet } from './diplomacy.js';
 import { createUnit, canStand } from './units.js';
 import { yieldHook, effectsFor } from './effects/index.js';
 import { addInfluence, isMinor } from './minors.js';
+import { knows } from './progression.js';
 
 const tun = (ruleset) => ruleset?.tuning?.trade ?? {};
 const refuse = (code, message) => ({ code, message });
@@ -67,9 +68,10 @@ export function routePath(state, ruleset, origin, dest) {
   const t = tun(ruleset);
   const land = bfs(state, origin.tile, dest.tile, (j) => isLand(state, ruleset, j), t.landRange ?? 15);
   if (land) return { domain: 'land', path: land };
-  // December 2026: otherwise the trader may take ship (over any water, or only tuning waterTerrains
-  // if set), over land and sea together; such a route counts as a sea route.
-  const waters = t.waterTerrains ?? null;
+  // December 2026: otherwise the trader may take ship, over land and sea together; such a route
+  // counts as a sea route. Only shallow water (tuning waterTerrains) until the owner knows
+  // tuning oceanTech (Shipbuilding), then any water.
+  const waters = t.oceanTech && knows(state, origin.faction, t.oceanTech) ? null : (t.waterTerrains ?? null);
   const shallow = (j) => isWater(state, ruleset, j) && (!waters || waters.includes(state.map.terrainIds[state.map.terrain[j]]));
   const mixed = bfs(state, origin.tile, dest.tile, (j) => isLand(state, ruleset, j) || shallow(j), t.seaRange ?? 30);
   if (mixed && mixed.some((j) => !isLand(state, ruleset, j))) return { domain: 'sea', path: mixed };

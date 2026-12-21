@@ -162,6 +162,8 @@
       "maxRegions": 3,
       "pillageGold": 30,
       "envoysPerMinorRoute": 1,
+      "waterTerrains": ["coast", "lake"],
+      "oceanTech": "shipbuilding",
       "roads": true
     },
     "espionage": {
@@ -836,6 +838,12 @@
       "governor": 8,
       "base": 1,
       "afterFlip": 50,
+      "free": {
+        "startLoyalty": 50,
+        "recovery": 2,
+        "maxPressure": 15,
+        "militia": "spearman"
+      },
       "age": {
         "golden": 5,
         "heroic": 5,
@@ -866,6 +874,22 @@
       "pointsForWinning": 1,
       "dvpTarget": 10
     },
+    "villages": {
+      "landPer": 70,
+      "max": 40,
+      "fromStarts": 4,
+      "apart": 4,
+      "rewards": [
+        {"kind": "gold", "amount": 60, "weight": 3},
+        {"kind": "faith", "amount": 40, "weight": 2},
+        {"kind": "tech", "amount": 1, "weight": 2},
+        {"kind": "civic", "amount": 1, "weight": 2},
+        {"kind": "unit", "unit": "scout", "weight": 1},
+        {"kind": "unit", "unit": "warrior", "weight": 1},
+        {"kind": "pop", "amount": 1, "weight": 1},
+        {"kind": "map", "radius": 6, "weight": 1}
+      ]
+    },
     "disasters": {
       "flood": {
         "chance": 0.04,
@@ -878,6 +902,23 @@
         "chance": 0.03,
         "food": 2,
         "turns": 8
+      },
+      "volcano": {
+        "chance": 0.03,
+        "share": 0.08,
+        "terrains": ["mountain"],
+        "damage": 40,
+        "bury": 0.4,
+        "popLoss": 0.3,
+        "maxFertility": 2
+      },
+      "storm": {
+        "chance": 0.05,
+        "turns": 4,
+        "damage": 15,
+        "seaDamage": 30,
+        "tearUp": 0.15,
+        "kinds": {"hurricane": ["ocean"], "dustStorm": ["desert"], "blizzard": ["tundra", "snow"]}
       }
     }
   }

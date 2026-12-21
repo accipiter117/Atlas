@@ -290,6 +290,10 @@ export function view(state, factionId, ruleset = null, opts = {}) {
   out.pendingCapture = state.pendingCapture?.faction === factionId ? { ...state.pendingCapture } : null;
   out.pendingBattle = state.pendingBattle && (state.pendingBattle.spec.attacker.faction === factionId || state.pendingBattle.spec.defender.faction === factionId) ? JSON.parse(JSON.stringify(state.pendingBattle)) : null;
   out.camps = Object.keys(state.raiders?.camps ?? {}).map(Number).filter((t) => fog[t] !== UNEXPLORED);
+  // December 2026: volcanoes you have found, storms you can see and tribal villages you have found.
+  out.volcanoes = (state.map?.volcanoes ?? []).filter((t) => fog[t] !== UNEXPLORED);
+  out.storms = (state.storms ?? []).filter((s) => fog[s.tile] === VISIBLE).map((s) => ({ ...s }));
+  out.villages = Object.keys(state.villages ?? {}).map(Number).filter((t) => fog[t] !== UNEXPLORED);
   for (const u of Object.values(state.units ?? {})) {
     if (u.faction === factionId) {
       out.units.push({ ...u });

@@ -13,6 +13,7 @@ import { tileHex } from './map.js';
 import { theatreOf, rosterOf, orderStarts, setUpHistory, setUpReligions } from './theatre.js';
 import { minorFactions, emptyMinors, placeMinors } from './minors.js';
 import { placeStartingUnits, createUnit } from './units.js';
+import { placeVillages } from './villages.js';
 import { frontlineOn, buildPresetMap, setUpFrontline, sideOf } from './frontline.js';
 import { foundCity, assignCitizens } from './cities.js';
 import { emptyResearch, grantErasBefore } from './progression.js';
@@ -229,6 +230,8 @@ function buildWorld(state, ruleset, setup, factions, { preset = null, worldMap =
   // H3: the minor powers, already settled. City-states on a generated map (docs/DEPTH.md 5) get
   // spots of their own, well away from the players' starts.
   if (state.minors) placeMinors(state, ruleset, { foundCity, createUnit, assignCitizens }, cityStateSpots(state, ruleset, setup, factions.length));
+  // December 2026: tribal villages, with the setup's option on.
+  if (!preset) placeVillages(state, ruleset);
   // H6: faiths founded before the start date, and who follows them.
   if (theatre) setUpReligions(state, ruleset);
   updateAllVisibility(state, ruleset);

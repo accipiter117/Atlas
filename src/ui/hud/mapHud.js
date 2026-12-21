@@ -160,6 +160,10 @@ export function createMapHud(g) {
     if (resourceId) lines.push({ icon: RESOURCE_ICONS.has(resourceId) ? `res-${resourceId}` : null, text: g.tt('hex.resource', { name: name(g.ruleset.resources[resourceId]?.nameKey, resourceId) }) });
     if (improvementId) lines.push({ text: g.tt('hex.improvement', { name: name(g.ruleset.improvements?.[improvementId]?.nameKey, improvementId) }) });
     if (map.road?.[tile]) lines.push({ text: g.tt('hex.road') });
+    // December 2026: volcanoes, storms and tribal villages.
+    if ((v.volcanoes ?? []).includes(tile)) lines.push({ text: g.tt('tooltip.volcano') });
+    if ((v.villages ?? []).includes(tile)) lines.push({ text: g.tt('tooltip.village') });
+    if ((v.storms ?? []).some((s) => s.tile === tile)) lines.push({ text: g.tt('tooltip.storm') });
     const y = tileYields(knownWorld(v), g.ruleset, tile);
     const shown = YIELDS.filter((k) => (y[k] ?? 0) !== 0);
     for (const k of shown) lines.push({ icon: k, text: g.tt(`tooltip.yield.${k}`), value: fmt(y[k]) });

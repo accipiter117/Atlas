@@ -6,7 +6,7 @@
 // so the screen cannot show what your units and cities cannot see. Every
 // change goes through applyCommand.
 
-import { reconcileImprovements, reconcileProphets, validDistrictTiles, districtAdjacency, builderTargets, improvementProblem, validWonderTiles, plannedWonderTile, placesOnTile, tileYields, placementProblem, wonderPlacementProblem, housingOf } from '../sim/index.js';
+import { reconcileImprovements, reconcileProphets, reconcileResources, validDistrictTiles, districtAdjacency, builderTargets, improvementProblem, validWonderTiles, plannedWonderTile, placesOnTile, tileYields, placementProblem, wonderPlacementProblem, housingOf } from '../sim/index.js';
 import { adjacencyLines, adjacencySummary, adjacencyTotal, problemText } from './hud/districtText.js';
 import { createGame, applyCommand, view, findPath, currentFactionId, VISIBLE, UNEXPLORED, fingerprint, cityYields, itemCost, claimable, tilePrice, upkeepOf, atWar, buildSpec, attackProblem, combatKind, rangeOf, defenderAt, eraOf, cityHasWalls, cityMaxHp, scoreOf, sideOf, tileDistance, orderZones, traderPlace } from '../sim/index.js';
 import { estimateOdds } from './odds.js';
@@ -55,7 +55,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     raiders: 'on',
   };
   // December 2026: a saved game picks up rule changes to improvements (a mine on marble becomes a quarry).
-  if (resume) { reconcileImprovements(resume.state, ruleset); reconcileProphets(resume.state, ruleset); }
+  if (resume) { reconcileImprovements(resume.state, ruleset); reconcileProphets(resume.state, ruleset); reconcileResources(resume.state, ruleset); }
   let state = resume ? resume.state : createGame(ruleset, setup);
   // Every command that changed the game, in order: with the seed, this rebuilds it exactly (saves, replays).
   const log = resume ? resume.log.slice() : [];
@@ -83,6 +83,8 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     return [f.id, c];
   }));
   colours.raiders = ruleset.skin.raiderColour ?? '#3d3d3d';
+  // December 2026: free cities (broke away by loyalty) in a plain grey.
+  colours.free = ruleset.skin.freeCityColour ?? '#8c8578';
   const $ = (sel) => root.querySelector(sel);
   // The computer seats. They play in a Web Worker when the browser allows
   // (phase 10), so the page never freezes; otherwise here, with the same code.
@@ -531,6 +533,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     ?? Object.values(state.worlds ?? {}).find((d) => d?.cities?.[id])?.cities[id].name ?? '';
   const civicName = (id) => ruleset.text[ruleset.civics?.[id]?.nameKey] ?? id;
   const civName = (factionId) => {
+    if (factionId === 'free') return tt('free.name');
     const f = v.factions.find((x) => x.id === factionId);
     // H7: a state that unified the heartland goes by its empire's name.
     if (v.empire?.faction === factionId && v.empire.nameKey && ruleset.text[v.empire.nameKey]) return ruleset.text[v.empire.nameKey];
@@ -680,7 +683,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
 
   function refresh() {
     v = look();
-    mapView.setWorld({ map: v.map, fog: v.fog, units: [...v.units, ...traderUnits()], cities: v.cities, camps: v.camps, wonderTiles: v.wonderTiles ?? {} });
+    mapView.setWorld({ map: v.map, fog: v.fog, units: [...v.units, ...traderUnits()], cities: v.cities, camps: v.camps, wonderTiles: v.wonderTiles ?? {}, marks: { villages: v.villages ?? [], volcanoes: v.volcanoes ?? [], storms: v.storms ?? [] } });
     // Seasons on the map (presentation only, the skin's "seasons"): from the turn number.
     mapView.setSeason(state.turn);
     // K7: a storm on the world on screen (Helghan, one turn in four) darkens and streaks the map.

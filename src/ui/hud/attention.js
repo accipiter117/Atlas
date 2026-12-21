@@ -5,7 +5,7 @@
 // changes or the next turn starts. At most six show, then "and N more".
 // On a phone it is still the drawer behind the "!" button (phase 21).
 
-import { combatKind, promotionsAvailable } from '../../sim/index.js';
+import { combatKind, promotionsAvailable, loyaltyChange } from '../../sim/index.js';
 import { el } from './shared.js';
 import { icon, unitIconName } from './icons.js';
 
@@ -22,6 +22,9 @@ export function createAttention(g) {
       ...g.starving().map((c) => ({ key: `s${c.id}`, icon: 'food', label: g.tt('game.attention.starving', { city: c.name }), go: () => g.openCityDrawer(c.id, { centre: true }), urgent: true })),
       ...g.myUnits().filter((u) => promotionsAvailable(g.ruleset, u) > 0 && combatKind(g.ruleset, u) !== 'none').map((u) => ({ key: `pr${u.id}`, icon: 'xp', label: g.tt('game.attention.promote', { unit: g.unitName(u) }), go: () => g.select(u.id, { centre: true }) })),
       ...(g.v.diplomacy?.deals ?? []).filter((d) => d.to === g.human).map((d) => ({ key: `deal${d.id}`, icon: 'diplomacy', label: g.tt('game.attention.offer', { faction: g.civName(d.from) }), go: () => g.openDiplomacy(d.from), urgent: true })),
+      // December 2026: a city whose loyalty is falling below half, before it breaks free.
+      ...(g.ruleset.tuning?.loyalty ? Object.values(g.state.cities ?? {}).filter((c) => c.faction === g.human && !c.capital && (c.loyalty ?? 100) < 50).map((c) => ({ c, ch: loyaltyChange(g.state, g.ruleset, c).total })).filter(({ ch }) => ch < 0)
+        .map(({ c, ch }) => ({ key: `loy${c.id}`, icon: 'culture', label: g.tt('attention.loyalty', { city: c.name, n: Math.floor(c.loyalty ?? 100), change: String(ch) }), go: () => g.openCityDrawer(c.id, { centre: true }), urgent: true })) : []),
       // K3: units cut off from supply, before they surrender.
       ...g.myUnits().filter((u) => u.cut).map((u) => ({ key: `cut${u.id}`, icon: 'hp', label: g.tt('game.attention.cut', { unit: g.unitName(u), turns: u.cut }), go: () => g.select(u.id, { centre: true }), urgent: true })),
       ...g.idle().map((u) => ({ key: u.id, icon: unitIconName(g.ruleset, u.type), label: g.tt('game.attention.idle', { unit: g.unitName(u) }), go: () => g.select(u.id, { centre: true }), unit: u.id })),

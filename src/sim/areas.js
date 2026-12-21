@@ -139,3 +139,26 @@ export function homesOf(map, ruleset) {
     return r?.class === 'luxury' || (r?.regional && map.areaFixed) ? none : null;
   };
 }
+
+/**
+ * December 2026: when a saved game is loaded, regional resources standing outside their regions
+ * (bamboo in Spain, from before regional bonus resources were kept home) are taken off the map,
+ * unless someone has already improved the tile.
+ */
+export function reconcileResources(state, ruleset) {
+  const map = state.map;
+  if (!map?.areaResources || !map.areaFixed || !map.area) return 0;
+  const homes = homesOf(map, ruleset);
+  let n = 0;
+  map.resource = map.resource.map((r, i) => {
+    if (r < 0) return r;
+    const id = map.resourceIds[r];
+    const home = homes(id);
+    if (!home || home.has(map.area[i])) return r;
+    if (!ruleset.resources?.[id]?.regional) return r;
+    if (map.improvement?.[i] >= 0) return r;
+    n += 1;
+    return -1;
+  });
+  return n;
+}

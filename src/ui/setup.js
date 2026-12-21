@@ -50,6 +50,7 @@ export function defaultSetup(ruleset, { seed, previous = null } = {}) {
     raiders: 'on',
     events: 'occasional',
     disasters: 'off',
+    villages: 'on',
     fog: 'on',
     recordAI: 'on',
     autosave: 'every',
@@ -107,6 +108,7 @@ export function toSetup(ruleset, cfg, { manifests, text }) {
     raiders: cfg.raiders,
     events: cfg.events ?? 'occasional',
     disasters: cfg.disasters ?? 'off',
+    villages: cfg.villages ?? 'on',
     cityStates: cfg.cityStates ?? 'normal',
     fog: cfg.fog,
     recordAI: cfg.recordAI,
@@ -380,6 +382,7 @@ export function renderSetup(doc, host, { ruleset, text, mods, conversions = [], 
     row(tt('setup.raiders'), select('raiders', cfg.raiders, choose('setup.raidersOpt', ['off', 'on', 'raging']), (v) => { cfg.raiders = v; })),
     row(tt('setup.events'), select('events', cfg.events ?? 'occasional', choose('setup.eventsOpt', ['off', 'occasional', 'frequent']), (v) => { cfg.events = v; })),
     row(tt('setup.disasters'), select('disasters', cfg.disasters ?? 'off', choose('setup.raidersOpt', ['off', 'on']), (v) => { cfg.disasters = v; })),
+    row(tt('setup.villages'), select('villages', cfg.villages ?? 'on', choose('setup.raidersOpt', ['off', 'on']), (v) => { cfg.villages = v; })),
     // City-states on a generated map (docs/DEPTH.md 5).
     !theatre && Object.values(ruleset.tuning?.cityStates?.bySize ?? {}).some(Boolean) ? row(tt('setup.cityStates'), select('cityStates', cfg.cityStates ?? 'normal', choose('setup.cityStatesOpt', ['none', 'few', 'normal', 'many']), (v) => { cfg.cityStates = v; })) : null);
   const advanced = group(tt('setup.group.advanced'),

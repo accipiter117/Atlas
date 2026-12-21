@@ -12,6 +12,7 @@ import { assignCitizens } from './cities.js';
 import { setLayer } from './map.js';
 import { eraOf, speedMultiplier, knows } from './progression.js';
 import { clearCampAt } from './raiders.js';
+import { popVillageAt } from './villages.js';
 import { onEnter, afterMove, theatreHealPenalty } from './war.js';
 
 const refuse = (code, message) => ({ code, message });
@@ -81,6 +82,7 @@ function advanceAlong(state, ruleset, unit, tiles, full, walked, events, guessed
     unit.acted = true;
     walked.push(next);
     clearCampAt(state, ruleset, unit, next, events);
+    popVillageAt(state, ruleset, unit, next, events);
     // K3: mines, wire and trenches (src/sim/war.js).
     const hit = state.map.works ? onEnter(state, ruleset, unit, next, events) : null;
     if (hit?.dead) { if (walked.length > 1) events.push({ type: 'unitMoved', unit: unit.id, faction: unit.faction, path: walked }); return 'dead'; }

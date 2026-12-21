@@ -24,7 +24,9 @@
     "mapPresets.json",
     "minors.json",
     "text/en-GB.json",
-    "skin/skin.json"
+    "skin/skin.json",
+    "wonders.json",
+    "greatPeople.json"
   ],
   "credits": "Original Atlas content, MIT licence. Fan work: setting names belong to their owners; no text, art or code is taken from the books or games."
 }

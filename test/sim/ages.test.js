@@ -49,7 +49,7 @@ test('a dedication lasts the age: its effects apply and its moments are worth mo
   assert.equal(s.ages.f0.score - before, ruleset.tuning.ages.moments.greatPersonRecruited + 1);
 });
 
-test('loyalty: a small city beside big foreign ones loses loyalty, then breaks away', () => {
+test('loyalty: a small city beside big foreign ones loses loyalty, breaks free, then joins the presser', () => {
   const s = fixtureGame(['..........', '..........', '..........'], [{ type: 'warrior', at: 0 }, { type: 'warrior', at: 29, faction: 'f1' }]);
   const city = (id, faction, tile, pop, capital = false) => ({ id, name: id, faction, tile, pop, capital, buildings: [], districts: [], queue: [], foundedBy: faction });
   s.cities = { a: city('a', 'f0', 11, 1), b: city('b', 'f1', 14, 12, true), c: city('c', 'f1', 27, 12) };
@@ -59,7 +59,12 @@ test('loyalty: a small city beside big foreign ones loses loyalty, then breaks a
   s.cities.a.loyalty = 5;
   const events = [];
   for (let i = 0; i < 5 && s.cities.a.faction === 'f0'; i += 1) agesRound(s, ruleset, events);
-  assert.equal(s.cities.a.faction, 'f1');
+  // December 2026 (Civ VI): it becomes a free city first, held by a militia.
+  assert.equal(s.cities.a.faction, 'free');
+  assert.ok(events.some((e) => e.type === 'cityFreed'));
+  assert.ok(Object.values(s.units).some((u) => u.faction === 'free' && u.tile === 11));
+  for (let i = 0; i < 40 && s.cities.a.faction === 'free'; i += 1) agesRound(s, ruleset, events);
+  assert.equal(s.cities.a.faction, 'f1', 'the big neighbour wins it over');
   assert.ok(events.some((e) => e.type === 'cityRevolted'));
   // A capital never wavers.
   assert.equal(s.cities.b.loyalty, 100);

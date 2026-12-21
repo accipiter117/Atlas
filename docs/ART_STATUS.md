@@ -5,7 +5,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient
 
-231 art ids: 148 with art, 83 on placeholders.
+243 art ids: 148 with art, 95 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -229,16 +229,28 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.yue_yi_assault` | real art |
 | `unit.zhao_halberdier` | real art |
 | `unit.zhao_horse_archer` | real art |
+| `wonder.apadana` | placeholder |
 | `wonder.atlas_of_the_world` | placeholder |
 | `wonder.colossus` | placeholder |
 | `wonder.great_library` | placeholder |
 | `wonder.great_lighthouse` | placeholder |
 | `wonder.great_observatory` | placeholder |
+| `wonder.great_wall` | placeholder |
 | `wonder.hanging_gardens` | placeholder |
+| `wonder.house_of_wisdom` | placeholder |
+| `wonder.kremlin` | placeholder |
+| `wonder.leaning_tower` | placeholder |
+| `wonder.mezquita` | placeholder |
+| `wonder.notre_dame` | placeholder |
 | `wonder.oracle` | placeholder |
+| `wonder.porcelain_tower` | placeholder |
 | `wonder.pyramids` | placeholder |
+| `wonder.sistine_chapel` | placeholder |
+| `wonder.st_basils` | placeholder |
 | `wonder.stonehenge` | placeholder |
 | `wonder.temple_of_artemis` | placeholder |
+| `wonder.tower_of_london` | placeholder |
+| `wonder.venetian_arsenal` | placeholder |
 | `wonder.voyage_beyond` | placeholder |
 
 ### Unit art by civ
@@ -472,7 +484,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + test-theatre-tsl
 
-189 art ids: 117 with art, 72 on placeholders.
+191 art ids: 117 with art, 74 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -657,9 +669,11 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.yue_yi_assault` | real art |
 | `unit.zhao_halberdier` | real art |
 | `unit.zhao_horse_archer` | real art |
+| `wonder.apadana` | placeholder |
 | `wonder.colossus` | placeholder |
 | `wonder.great_library` | placeholder |
 | `wonder.great_lighthouse` | placeholder |
+| `wonder.great_wall` | placeholder |
 | `wonder.hanging_gardens` | placeholder |
 | `wonder.oracle` | placeholder |
 | `wonder.pyramids` | placeholder |
@@ -706,7 +720,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + test-theatre-218bc
 
-189 art ids: 117 with art, 72 on placeholders.
+191 art ids: 117 with art, 74 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -891,9 +905,11 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.yue_yi_assault` | real art |
 | `unit.zhao_halberdier` | real art |
 | `unit.zhao_horse_archer` | real art |
+| `wonder.apadana` | placeholder |
 | `wonder.colossus` | placeholder |
 | `wonder.great_library` | placeholder |
 | `wonder.great_lighthouse` | placeholder |
+| `wonder.great_wall` | placeholder |
 | `wonder.hanging_gardens` | placeholder |
 | `wonder.oracle` | placeholder |
 | `wonder.pyramids` | placeholder |
@@ -940,7 +956,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + theatre-ancient-med
 
-196 art ids: 121 with art, 75 on placeholders.
+198 art ids: 121 with art, 77 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -1129,10 +1145,12 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.yue_yi_assault` | real art |
 | `unit.zhao_halberdier` | real art |
 | `unit.zhao_horse_archer` | real art |
+| `wonder.apadana` | placeholder |
 | `wonder.colosseum` | placeholder |
 | `wonder.colossus` | placeholder |
 | `wonder.great_library` | placeholder |
 | `wonder.great_lighthouse` | placeholder |
+| `wonder.great_wall` | placeholder |
 | `wonder.hanging_gardens` | placeholder |
 | `wonder.mausoleum` | placeholder |
 | `wonder.oracle` | placeholder |
@@ -1181,7 +1199,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + theatre-medieval-europe
 
-202 art ids: 148 with art, 54 on placeholders.
+214 art ids: 148 with art, 66 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -1374,18 +1392,30 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.zhao_halberdier` | real art |
 | `unit.zhao_horse_archer` | real art |
 | `wonder.alhambra` | placeholder |
+| `wonder.apadana` | placeholder |
 | `wonder.atlas_of_the_world` | placeholder |
 | `wonder.colossus` | placeholder |
 | `wonder.great_library` | placeholder |
 | `wonder.great_lighthouse` | placeholder |
 | `wonder.great_observatory` | placeholder |
+| `wonder.great_wall` | placeholder |
 | `wonder.hagia_sophia` | placeholder |
 | `wonder.hanging_gardens` | placeholder |
+| `wonder.house_of_wisdom` | placeholder |
+| `wonder.kremlin` | placeholder |
+| `wonder.leaning_tower` | placeholder |
+| `wonder.mezquita` | placeholder |
 | `wonder.mont_saint_michel` | placeholder |
+| `wonder.notre_dame` | placeholder |
 | `wonder.oracle` | placeholder |
+| `wonder.porcelain_tower` | placeholder |
 | `wonder.pyramids` | placeholder |
+| `wonder.sistine_chapel` | placeholder |
+| `wonder.st_basils` | placeholder |
 | `wonder.stonehenge` | placeholder |
 | `wonder.temple_of_artemis` | placeholder |
+| `wonder.tower_of_london` | placeholder |
+| `wonder.venetian_arsenal` | placeholder |
 | `wonder.voyage_beyond` | placeholder |
 
 ### Unit art by civ
@@ -1428,7 +1458,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + theatre-east-asia
 
-198 art ids: 145 with art, 53 on placeholders.
+205 art ids: 145 with art, 60 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -1619,17 +1649,24 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.yue_yi_assault` | real art |
 | `unit.zhao_halberdier` | real art |
 | `unit.zhao_horse_archer` | real art |
+| `wonder.apadana` | placeholder |
 | `wonder.colossus` | placeholder |
 | `wonder.forbidden_city` | placeholder |
 | `wonder.great_library` | placeholder |
 | `wonder.great_lighthouse` | placeholder |
+| `wonder.great_wall` | placeholder |
 | `wonder.hanging_gardens` | placeholder |
+| `wonder.house_of_wisdom` | placeholder |
 | `wonder.kotoku_in` | placeholder |
+| `wonder.kremlin` | placeholder |
+| `wonder.mezquita` | placeholder |
+| `wonder.notre_dame` | placeholder |
 | `wonder.oracle` | placeholder |
 | `wonder.pyramids` | placeholder |
 | `wonder.stonehenge` | placeholder |
 | `wonder.temple_of_artemis` | placeholder |
 | `wonder.terracotta_army` | placeholder |
+| `wonder.tower_of_london` | placeholder |
 
 ### Unit art by civ
 
