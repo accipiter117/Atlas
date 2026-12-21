@@ -1435,3 +1435,17 @@ Over the Top: 1815 lives in its own folder like Frontier Strike, not inside the 
 - A soundtrack is a small module of tracks (src/render/audio/tracks/<civ>.js), each a function of the step number, so the same code plays live and renders offline for checks. Music is presentation, like the sprite generators, so it is code rather than rules data; the civ to soundtrack list is in music.js, with Rome as the default.
 - Two moods only, peace and war. War means at war with a major civ; raiders and city-states would keep it in war music almost all game.
 - All of Rome's tracks are in D (Dorian, Mixolydian, Aeolian, Phrygian and Phrygian dominant), so a crossfade never clashes, and each track has a level so the quiet lyre tracks sit with the war drums.
+
+## December 2026: Over the Top: 1815, terrain and objectives on paper
+
+Matthew asked for a bigger battle where positioning, defensive positions, artillery and cavalry matter, on a new map each battle, with a division each side, victory by objectives and breaking, and all four sets of terrain rules. The numbers sit in the TERR table at the top of `over-the-top-1815/game.js` and were set by reasoning first:
+
+- Garrisons: a third of musket and roundshot hits land (walls and windows), and they defend at twice their strength in melee. With the garrison line in the charge tables, a fresh column storming a garrison fights at about half odds, a wavering garrison at about two thirds, and the Guard against a wavering garrison at about even. So a garrison must be worn down by fire and guns before it is stormed, which is the Hougoumont lesson, but it is not impregnable. Horse cannot charge one at all.
+- Woods: four fifths of musket hits are stopped for skirmishers, two fifths for formed troops; formed troops among trees shoot at 60 per cent. No squares and no cavalry charges inside, everyone moves at about half speed, and more than 50 paces of trees blocks sight. Light troops gain most, as they should.
+- Hedgerows 0.7 and stone walls 0.55 of hits for men within 30 paces behind them, and 1.25 in melee. Crossing one costs 3 seconds of disorder (4 for a wall, 2 while wading), which takes shooting to 60 per cent and melee to 65 per cent: enough to blunt a charge that goes through a hedge, not enough to stop one.
+- Ridges: line of sight follows the ground, so a regiment 40 paces behind its crest is hidden from guns on the far ridge while one on the forward slope is not. Guns 40 paces higher than their target reach a quarter further. Each army starts on the reverse slope of its own ridge.
+- Objectives: 6 points a minute are on offer (village 2, three farms or two farms and the chateau at 1 each) for 25 minutes. A side that only sits on its ridge loses on points, so both must come forward, and the places in the middle are where they meet. A place stays with a side that garrisons all its buildings, so a garrison under fire still scores until it is stormed.
+- Divisions: 14 British regiments against 16 French plus the Guard; the French have one more battery and slightly more infantry, the British are steadier and better shots on Easy (as before). Reserves scale with the bigger armies: Easy 110 against 40, Normal 70 each, Hard 50 against 95.
+
+Checked with four simulated battles, all on Easy (docs/AI_TUNING.md).
+

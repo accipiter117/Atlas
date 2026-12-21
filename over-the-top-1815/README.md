@@ -1,21 +1,29 @@
 # Over the Top: 1815
 
 A real-time Napoleonic command battle seen as a tabletop of painted miniatures. You lead a British
-brigade (the 44th and 28th Foot, the 92nd Gordon Highlanders, two companies of the 95th Rifles, the
-1st Royal Dragoons and Sandham's battery of 9-pounders) against a French division with cuirassiers,
-a battery of 8-pounders and the Old Guard in reserve. Break the French army before yours breaks.
+division (two infantry brigades with Highlanders, the 95th Rifles and the 52nd light companies, the
+Royal Dragoons and two regiments of light dragoons, and three batteries) against a French division
+with voltigeurs, grenadiers, cuirassiers, hussars, a grand battery and the Old Guard in reserve.
+
+Every battle is fought on a new field of farms, a chateau, a village, woods, hedgerows, a stream with
+bridges and fords, and a ridge for each army. Hold the farms and the village to score points every
+minute until nightfall (25 minutes), or break the French army first.
 
 Open `over-the-top-1815/` on the Atlas GitHub Pages site. Laptop first.
 
 ## Controls
-- Click a regiment, its card or keys 1 to 6 to command it; the camera follows it.
+- Click a regiment, its card or keys 1 to 9 to command it; the camera follows it. Shift-click to
+  make a group, click a brigade's name (or B) for the whole brigade; orders go to the whole group.
+- Click a farm, the chateau or a village building with infantry selected to garrison it.
+- Click the map in the corner to look there.
 - Drag on the ground to form its line there: the length sets the frontage, dragging left to right faces north.
 - Click the ground to march there, click an enemy to engage it (cavalry charge).
 - L line, C column, Q square, K skirmish, X charge, H hold fire, Z halt, R reinforce from the reserve.
 - Right-drag or WASD to look around, scroll to zoom, F to follow again, Space to pause, M for sound.
 
 ## How it is made
-- Plain scripts, no build: `meta.js` (sprite index), `audio.js` (all sound made live with Web Audio,
+- Plain scripts, no build: `meta.js` (sprite index), `map.js` (the field generator and the questions
+  the battle asks of the ground: what is here, how fast, can I see you, where do I cross), `audio.js` (all sound made live with Web Audio,
   including an original fife-and-drum march), `game.js` (battle, AI, camera, lens and HUD).
 - The miniature look: a WebGL2 lens shader (depth of field that grows with distance from the
   followed regiment, a slight fish-eye bulge, a vignette and a hard-sun grade) over a 2D canvas
