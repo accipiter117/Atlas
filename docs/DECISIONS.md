@@ -1449,3 +1449,9 @@ Matthew asked for a bigger battle where positioning, defensive positions, artill
 
 Checked with four simulated battles, all on Easy (docs/AI_TUNING.md).
 
+## December 2026: Over the Top: 1815, woods keep out horse and favour skirmishers
+
+Matthew found woods did not stop cavalry and skirmishers had no visible edge there. Reasoning:
+- Horse and guns cannot work in woods at all in this period, so woods are closed to them, not just slow. That makes a wood a safe flank and a refuge from cavalry, which is the point of it on a Napoleonic field. They route round woods with an A* search over the ground grid (cost is one over the move speed, wading adds 4), so the closure does not leave them stuck.
+- Skirmishers get several small edges that add up to a clear one: they take 0.35 of the hits (formed troops 0.6), aim at 1.25 (formed 0.6), move at 0.9 (formed 0.55), defend at 1.7 in melee (formed 1.3), and formed troops attacking into the wood fight at 0.75. They are concealed beyond 160 paces until 3 seconds after they fire, which keeps the grand battery off them without making them invisible in a firefight. A 12-man skirmish company in a wood should hold off a 24-man line in a straight firefight (0.35 of the hits taken against 1.25 aim), but still fall to a column that closes with the bayonet: the odds drop from about 4 to 1 in the open to about 1.8 to 1 against a wood's edge.
+

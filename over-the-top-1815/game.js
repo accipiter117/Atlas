@@ -20,9 +20,10 @@ async function loadSprites(onProgress) {
   })));
   // solid silhouettes (opaque pixels only, skipping the baked soft shadow) for cast shadows
   // (multiplying the alpha by itself twice all but removes the soft shadow and keeps the figure solid)
+  // shadows are only ever drawn at half resolution, so their silhouettes are kept at half size (saves a third of the memory)
   for (const k of keys) {
-    const { im } = IMG[k], c = mk(im.width, im.height), x = c.getContext('2d');
-    x.drawImage(im, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(c, 0, 0); x.drawImage(c, 0, 0);
+    const { im } = IMG[k], c = mk(Math.ceil(im.width / 2), Math.ceil(im.height / 2)), x = c.getContext('2d');
+    x.drawImage(im, 0, 0, im.width / 2, im.height / 2); x.globalCompositeOperation = 'destination-in'; x.drawImage(c, 0, 0); x.drawImage(c, 0, 0);
     x.globalCompositeOperation = 'source-in'; x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); IMG[k].sil = c;
     // draw from a canvas copy, not the image: some browsers slow to a crawl shrinking big image sheets below half size
     const cc = mk(im.width, im.height); cc.getContext('2d').drawImage(im, 0, 0); IMG[k].im = cc;
@@ -42,7 +43,8 @@ function drawSprite(ctx, key, anim, dir, t, vx, vy, z, alpha, shadow) {
   if (shadow) ctx.setTransform(z * (flip ? -1 : 1), 0, SUN.sx * z, SUN.sy * z, Math.round(vx), Math.round(vy));
   else ctx.setTransform(z * (flip ? -1 : 1), 0, 0, z, Math.round(vx), Math.round(vy));
   if (alpha !== null && alpha !== undefined) ctx.globalAlpha = alpha;
-  ctx.drawImage(im, col * A.w, A.y + row * A.h, A.w, A.h, -A.ox, -A.oy, A.w, A.h);
+  if (shadow) ctx.drawImage(im, col * A.w / 2, (A.y + row * A.h) / 2, A.w / 2, A.h / 2, -A.ox, -A.oy, A.w, A.h);
+  else ctx.drawImage(im, col * A.w, A.y + row * A.h, A.w, A.h, -A.ox, -A.oy, A.w, A.h);
   ctx.globalAlpha = 1;
 }
 const dirOf = (dx, dy) => ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8;
@@ -166,13 +168,13 @@ let miniBg = null;
 function coverMul(tgt, from) {
   const r = tgt.reg; if (r.garrison) return TERR.garrison.fire;
   const g = MAP.at(tgt.x, tgt.y);
-  const k = g === G.WOOD ? (r.kind === 'skirm' ? TERR.wood.skirm : TERR.wood.fire) : g === G.YARD ? TERR.yard : 1;
+  const k = g === G.WOOD ? (r.form === 'skirm' ? TERR.wood.skirm : TERR.wood.fire) : g === G.YARD ? TERR.yard : 1;
   return k * MAP.hedgeCover(from.x, from.y, tgt.x, tgt.y);
 }
 // how the ground helps a regiment hold off a charge from a
 function holdTerrain(d, a) {
   if (d.garrison) return [TERR.garrison.hold, `they hold ${d.garrison.name}`];
-  if (MAP.isWood(d.x, d.y)) return [TERR.wood.hold, 'they are in the wood'];
+  if (MAP.isWood(d.x, d.y)) return d.form === 'skirm' ? [TERR.wood.skirmHold, 'skirmishers among the trees'] : [TERR.wood.hold, 'they are in the wood'];
   if (MAP.hedgeCover(a.x, a.y, d.x, d.y) < 1) return [TERR.hedgeHold, 'they line a hedge'];
   return [1, null];
 }
@@ -181,9 +183,14 @@ const seen = new Map();
 function canSee(a, b) {
   const k = a.id * 4096 + b.id, c = seen.get(k);
   if (c && T - c.t < 1.2) return c.v;
-  const v = MAP.sight(a.x, a.y, b.x, b.y, a.kind === 'art' ? 4 : 3, b.kind === 'cav' ? 4 : 2);
+  const v = !concealed(b, Math.hypot(b.x - a.x, b.y - a.y)) && MAP.sight(a.x, a.y, b.x, b.y, a.kind === 'art' ? 4 : 3, b.kind === 'cav' ? 4 : 2);
   seen.set(k, { t: T, v }); return v;
 }
+// skirmishers in a wood can't be made out beyond TERR.wood.hide until their own smoke gives them away
+const concealed = (r, d) => r.form === 'skirm' && MAP.isWood(r.x, r.y) && d > TERR.wood.hide && T - (r.lastFired ?? -99) > 3;
+// the waypoints a regiment marches by: round woods for horse and guns, by road, bridge or ford where that is quicker
+const moveKind = r => r.kind === 'art' ? 'art' : r.kind === 'cav' ? 'cav' : r.form === 'column' ? 'col' : r.form === 'skirm' ? 'skirm' : 'inf';
+function routeFor(r, x, y) { const p = MAP.findPath(moveKind(r), r.x, r.y, x, y) || MAP.route(r.x, r.y, x, y); return p.slice(0, -1); }
 const buildingAt = w => MAP.buildings.find(b => Math.abs(w.x - b.x) < b.w / 2 + 6 && Math.abs(w.y - b.y) < b.h / 2 + 6);
 
 // ---------------- units ----------------
@@ -214,7 +221,9 @@ const DIFFS = {
 // crossing an obstacle leaves a regiment in disorder. Reasoning is in docs/DECISIONS.md.
 const TERR = {
   garrison: { fire: .35, ball: .35, hold: 2.0 },   // stone walls and windows: a third of the hits, twice as hard to storm
-  wood: { fire: .6, skirm: .45, hold: 1.3, own: .6 }, // trees stop balls; formed troops lose order and shoot worse
+  // trees stop balls; formed troops lose order, shoot worse and storm in badly; skirmishers in open order
+  // take a third of the hits, aim better from cover, stay hidden until they fire, and are hard to shift
+  wood: { fire: .6, skirm: .35, hold: 1.3, skirmHold: 1.7, own: .6, aim: 1.25, hide: 160, intoWood: .75 },
   hedge: .7, wall: .55, hedgeHold: 1.25, yard: .8,
   dis: { hedge: 3, wall: 4, water: 2 },             // seconds of disorder after crossing
   disFire: .6, disMelee: .65,                       // disordered men shoot and fight worse
@@ -308,12 +317,13 @@ const regRadius = r => r.garrison ? r.garrison.r : r.form === 'line' ? Math.max(
 function order(r, o) {
   if (!r || r.state === 'rout' || r.state === 'gone' || r.side !== 'gb' && o.player) return;
   r.charge = null; r.target = null; if (r.melee) return;
-  if (o.type === 'move' || o.type === 'form' || o.type === 'garrison') { leaveGarrison(r); r.wantG = null; r.path = MAP.route(r.x, r.y, o.x ?? o.b.x, o.y ?? o.b.y).slice(0, -1); }
+  if (o.type === 'move' || o.type === 'form' || o.type === 'garrison') { leaveGarrison(r); r.wantG = null; r.path = routeFor(r, o.x ?? o.b.x, o.y ?? o.b.y); }
   if (o.type === 'garrison') { r.wantG = o.b; r.tx = o.b.x; r.ty2 = o.b.y; if (r.kind === 'line' && r.form === 'square') setForm(r, 'column'); }
   if ((o.type === 'attack' || o.type === 'charge') && r.kind === 'cav' && o.target) {
     const t = o.target, why = t.garrison ? `horse cannot charge a garrison in ${t.garrison.name}` : MAP.isWood(t.x, t.y) ? 'horse cannot charge into a wood' : null;
     if (why) { if (r.side === 'gb') toast(r, `${r.short}: ${why}`, true); return; }
   }
+  if ((o.type === 'move' || o.type === 'form') && (r.kind === 'cav' || r.kind === 'art') && MAP.isWood(o.x, o.y)) { if (o.player) toast(r, `${r.short}: ${r.kind === 'cav' ? 'horse' : 'guns'} cannot go into the wood`, true); r.path = []; return; }
   if (o.type === 'move') { r.tx = o.x; r.ty2 = o.y; if (o.face !== null && o.face !== undefined) r.tface = o.face; else if (Math.hypot(o.x - r.x, o.y - r.y) > 30) r.tface = Math.atan2(o.y - r.y, o.x - r.x); }
   if (o.type === 'form') { r.tx = o.x; r.ty2 = o.y; r.tface = o.face; if (o.files) r.files = o.files; if (r.kind === 'line' && r.form !== 'line') setForm(r, 'line'); }
   if (o.type === 'attack') { r.target = o.target; if (r.kind === 'cav') { r.charge = o.target; } }
@@ -371,7 +381,7 @@ function shootAt(m, e, acc) {
   let p = acc * (r.side === 'gb' ? D.gbAcc : D.frAcc) * (1 - 0.55 * clamp(d / range, 0, 1));
   p *= (FIRE_AT[formOf(e)] || 1) * (e.ty.armour || 1);
   p *= coverMul(tgt, m); if (r.morale < 35) p *= .7; if (r.dis > 0) p *= TERR.disFire;
-  if (r.kind !== 'skirm' && !r.garrison && MAP.isWood(m.x, m.y)) p *= TERR.wood.own;
+  if (MAP.isWood(m.x, m.y) && !r.garrison) p *= r.form === 'skirm' ? TERR.wood.aim : TERR.wood.own;
   if (Math.random() < .7) smokePuff(mz.x + rnd(-3, 3), mz.y + rnd(-2, 2), 6, 3.4, rnd(10, 15), .66); SND.shot(mz.x, mz.y);
   fx.push({ k: 'flash', x: mz.x, y: mz.y, t: 0, life: .06 });
   if (Math.random() < p) { kill(tgt, 'shot', m); }
@@ -431,7 +441,7 @@ function updateReg(r, dt) {
   }
   // centre movement, slowed or quickened by the ground underfoot
   let speed = r.state === 'rout' ? SPEED.rout : r.kind === 'cav' ? SPEED.cav * (r.ty.spd || 1) : r.kind === 'art' ? SPEED.art : SPEED[r.form] || 22;
-  const mk2 = r.kind === 'art' ? 'art' : r.kind === 'cav' ? 'cav' : r.form === 'column' ? 'col' : 'inf';
+  const mk2 = moveKind(r);
   const ground = MAP.at(r.x, r.y), hedge = MAP.hedgeAt(r.x, r.y);
   let tmul = MAP.moveMul(mk2, r.x, r.y); if (hedge) tmul *= r.kind === 'art' ? .4 : r.kind === 'cav' ? .5 : .7;
   // crossing a hedge, a wall or the water throws the ranks into disorder for a few seconds
@@ -476,7 +486,16 @@ function updateReg(r, dt) {
   else if (r.state === 'rout') r.path = [];
   const dx = gx - r.x, dy = gy - r.y, d = Math.hypot(dx, dy);
   r.moving = d > 3;
-  if (r.moving && !(r.forming && r.form === 'square')) { const s = Math.min(d, speed * dt); r.x += dx / d * s; r.y += dy / d * s; }
+  if (r.moving && !(r.forming && r.form === 'square')) { const s = Math.min(d, speed * dt); let ux = dx / d, uy = dy / d;
+    if ((r.kind === 'cav' || r.kind === 'art') && !MAP.isWood(r.x, r.y)) {
+      const ok = (vx, vy) => [s, 6, 12, 18].every(k => !MAP.isWood(r.x + vx * (k + (k === s ? 0 : s)), r.y + vy * (k + (k === s ? 0 : s))));
+      if (!ok(ux, uy)) {
+        let found = false; const sg = r.slide || 1;
+        if (!(MAP.isWood(gx, gy) && d < 90)) for (const a of [.6, 1.1, 1.57].flatMap(v => [v * sg, -v * sg])) { const c = Math.cos(a), sn = Math.sin(a), vx = ux * c - uy * sn, vy = ux * sn + uy * c; if (ok(vx, vy)) { ux = vx; uy = vy; r.slide = Math.sign(a); found = true; break; } }
+        if (!found) { ux = uy = 0; r.tx = r.x; r.ty2 = r.y; r.path = []; r.charge = null; if (r.side === 'gb' && r.state !== 'rout') toast(r, `${r.short}: ${r.kind === 'cav' ? 'horse' : 'guns'} cannot go into the wood`, true); }
+      }
+    }
+    r.x += ux * s; r.y += uy * s; }
   if (r.wantG && !r.garrison && Math.hypot(r.wantG.x - r.x, r.wantG.y - r.y) < r.wantG.r && !r.melee) { if (!enterGarrison(r, r.wantG)) { r.wantG = null; r.tx = r.x; r.ty2 = r.y; } }
   let da = wantFace - r.face; da = Math.atan2(Math.sin(da), Math.cos(da)); r.face += clamp(da, -1.2 * dt, 1.2 * dt);
   r.x = clamp(r.x, 20, WW - 20); if (r.state !== 'rout') r.y = clamp(r.y, 20, WH - 20);
@@ -599,6 +618,7 @@ function matchup(a, d) {
   if (d.form === 'square' && d.forming > 0) { att *= 1.5; why.push('caught forming square'); }
   if (d.morale < 45 && df !== 'rout') { att *= 1.3; why.push('they are wavering'); }
   const [hk, hw] = holdTerrain(d, a); if (hk > 1) { def *= hk; why.push(hw); }
+  if (MAP.isWood(d.x, d.y) && !MAP.isWood(a.x, a.y) && (af === 'line' || af === 'column')) { att *= TERR.wood.intoWood; why.push('the trees break up their ranks'); }
   if (a.dis > 0) { att *= TERR.disMelee; why.push(`${a.short} are disordered`); }
   if (d.dis > 0 && !d.garrison) { def *= TERR.disMelee; why.push('they are disordered'); }
   if (a.ty.melee > 1) why.push(`${a.short} fight hard`);
@@ -1033,35 +1053,29 @@ function drawOverlay() {
     ctx.fillStyle = '#bcae8c'; ctx.fillText(r.mu ? `${NAME[r.mu.af]} into ${NAME[r.mu.df]}, ×${r.mu.adv.toFixed(1)}` : '', v.x, v.y + 19);
   }
   ctx.textAlign = 'left';
-  // odds before an attack: hover over an enemy with one of yours selected
-  if (sel && sel.side === 'gb' && sel.state !== 'rout' && hoverReg && hoverReg.side === 'fr' && mouseV && !drag) {
-    const df = formOf(hoverReg), lines = [`${hoverReg.short}: ${NAME[df]}, ${strength(hoverReg)} men`], hid = !canSee(sel, hoverReg);
-    const cv = hoverReg.garrison ? `behind the walls of ${hoverReg.garrison.name}` : MAP.isWood(hoverReg.x, hoverReg.y) ? 'among the trees' : MAP.hedgeCover(sel.x, sel.y, hoverReg.x, hoverReg.y) < 1 ? 'behind a hedge' : '';
-    if (cv) lines.push(`Cover: ${cv}, fewer of your shots tell`);
-    if (hid) lines.push('Out of sight: a crest or a wood is in the way');
-    if (sel.kind !== 'cav') {
-      const fm = sel.kind === 'art' ? (df === 'column' || df === 'square' ? 1.8 : df === 'skirm' ? .5 : df === 'cav' ? 1.2 : 1) : (FIRE_AT[df] || 1) * (FIRE_FROM[formOf(sel)] || 1);
-      lines.push(`Fire: ${fm > 1.3 ? 'strong' : fm > .9 ? 'good' : fm > .55 ? 'weak' : 'poor'} (×${fm.toFixed(1)}), ${sel.kind === 'art' ? 'roundshot' : NAME[formOf(sel)]} against ${NAME[df]}`);
-    }
-    if (sel.kind !== 'art') {
-      if (sel.kind === 'cav' && df === 'square') lines.push('Charge: hopeless, a formed square throws horse back');
-      else { const mu = matchup(sel, hoverReg); lines.push(`Charge: ${rating(mu.adv)} (×${mu.adv.toFixed(1)}), ${NAME[mu.af]} into ${NAME[mu.df]}${mu.why.length ? ', ' + mu.why.join(', ') : ''}`); }
-    }
-    ctx.font = '12px "Libre Franklin",system-ui,sans-serif'; const w = Math.max(...lines.map(s => ctx.measureText(s).width)) + 16;
-    const x = Math.min(mouseV.x + 16, W - w - 8), y = Math.min(mouseV.y + 16, H - lines.length * 16 - 16);
-    ctx.fillStyle = 'rgba(20,16,10,.88)'; ctx.fillRect(x, y, w, lines.length * 16 + 10);
-    lines.forEach((s, i) => { ctx.fillStyle = i ? '#f1e6c8' : '#d8b25a'; ctx.fillText(s, x + 8, y + 18 + i * 16); });
-  }
-  // what the ground under the pointer does, when you have someone to send there
-  if (!hoverReg && sel && sel.side === 'gb' && mouseV && !drag) {
-    const w = v2w(mouseV.x, mouseV.y), bd = buildingAt(w), g = MAP.at(w.x, w.y), hd = MAP.hedgeAt(w.x, w.y);
-    const tip = bd ? `${bd.name[0].toUpperCase() + bd.name.slice(1)}: ${bd.holder ? (bd.holder.side === 'gb' ? 'held by ' + bd.holder.short : 'held by the French') : 'click with infantry to garrison it'}. Walls: all-round fire, a third of the losses, no cavalry`
-      : hd === 2 ? 'Stone wall: cover for men lining it, disorders anyone climbing over' : hd ? 'Hedgerow: cover for men lining it, slows and disorders anyone pushing through, blunts a charge'
-      : g === G.WOOD ? 'Wood: cover, slow going, no squares, no cavalry charges, blocks the guns\' view; skirmishers thrive'
-      : g === G.WATER ? 'Stream: wading is slow and disorders the ranks; cross at a bridge or ford' : g === G.FORD ? 'Ford: a slow crossing' : g === G.BRIDGE ? 'Bridge' : g === G.ROAD ? 'Road: columns march faster'
-      : g === G.PLOUGH ? 'Ploughland: heavy going for horses and guns' : '';
-    if (tip) { ctx.font = '12px "Libre Franklin",system-ui,sans-serif'; const tw = ctx.measureText(tip).width + 14, x = Math.min(mouseV.x + 16, W - tw - 8), y = Math.min(mouseV.y + 18, H - 30);
-      ctx.fillStyle = 'rgba(20,16,10,.82)'; ctx.fillRect(x, y, tw, 22); ctx.fillStyle = '#e6dabb'; ctx.fillText(tip, x + 7, y + 15); }
+  // hover tips: odds and ground for an enemy, state and ground for your own, what the ground does elsewhere
+  if (hoverReg && mouseV && !drag) {
+    const h = hoverReg, df = formOf(h), lines = [];
+    if (h.side === 'fr') {
+      lines.push(`${h.short}: ${NAME[df]}, ${strength(h)} men`);
+      if (sel && sel.side === 'gb' && sel.state !== 'rout') {
+        if (!canSee(sel, h)) lines.push(concealed(h, Math.hypot(h.x - sel.x, h.y - sel.y)) ? 'Hidden in the wood: your men cannot make them out yet' : 'Out of sight: a crest or a wood is in the way');
+        if (sel.kind !== 'cav') {
+          const fm = sel.kind === 'art' ? (df === 'column' || df === 'square' ? 1.8 : df === 'skirm' ? .5 : df === 'cav' ? 1.2 : 1) : (FIRE_AT[df] || 1) * (FIRE_FROM[formOf(sel)] || 1);
+          const cm = h.garrison ? TERR.garrison.fire : MAP.isWood(h.x, h.y) ? (h.form === 'skirm' ? TERR.wood.skirm : TERR.wood.fire) : MAP.hedgeCover(sel.x, sel.y, h.x, h.y);
+          lines.push(`Fire: ${fm * cm > 1.3 ? 'strong' : fm * cm > .9 ? 'good' : fm * cm > .55 ? 'weak' : 'poor'} (×${(fm * cm).toFixed(1)}), ${sel.kind === 'art' ? 'roundshot' : NAME[formOf(sel)]} against ${NAME[df]}${cm < 1 ? ' in cover' : ''}`);
+        }
+        if (sel.kind !== 'art') {
+          if (sel.kind === 'cav' && df === 'square') lines.push('Charge: hopeless, a formed square throws horse back');
+          else if (sel.kind === 'cav' && (h.garrison || MAP.isWood(h.x, h.y))) lines.push(`Charge: impossible, horse cannot charge ${h.garrison ? 'a garrison' : 'into a wood'}`);
+          else { const mu = matchup(sel, h); lines.push(`Charge: ${rating(mu.adv)} (×${mu.adv.toFixed(1)}), ${NAME[mu.af]} into ${NAME[mu.df]}${mu.why.length ? ', ' + mu.why.join(', ') : ''}`); }
+        }
+      }
+    } else lines.push(`${h.name}`, `${{ line: 'In line', column: 'In column', square: 'In square', skirm: 'In skirmish order', cav: 'Cavalry', art: 'Battery', rout: 'Routing', garrison: 'Garrison' }[df]}, ${strength(h)} of ${h.maxMen} men, morale ${Math.round(h.morale)}`);
+    lines.push(...terrainNotes(h));
+    tipBox(lines);
+  } else if (mouseV && !drag) {
+    const t = groundTip(v2w(mouseV.x, mouseV.y), sel && sel.side === 'gb' ? sel : null); if (t.length) tipBox(t);
   }
   drawMini();
   if (drag && drag.form && sel) {
@@ -1071,6 +1085,51 @@ function drawOverlay() {
     ctx.beginPath(); ctx.moveTo(mid.x, mid.y); ctx.lineTo(mid.x + dy / L * 26, mid.y - dx / L * 26); ctx.stroke();
     ctx.fillStyle = 'rgba(255,226,140,.95)'; ctx.beginPath(); const tx = mid.x + dy / L * 30, ty = mid.y - dx / L * 30; ctx.arc(tx, ty, 3.5, 0, 7); ctx.fill();
   }
+}
+// a tip box by the pointer: the first line is the heading
+function tipBox(lines) {
+  const ctx = vctx; ctx.font = '12px "Libre Franklin",system-ui,sans-serif';
+  const w = Math.max(...lines.map(s => ctx.measureText(s).width)) + 16, hh = lines.length * 16 + 10;
+  const x = Math.min(mouseV.x + 16, W - w - 8), y = Math.min(mouseV.y + 18, H - hh - 8);
+  ctx.fillStyle = 'rgba(20,16,10,.88)'; ctx.fillRect(x, y, w, hh);
+  lines.forEach((s, i) => { ctx.fillStyle = i ? '#f1e6c8' : '#d8b25a'; ctx.fillText(s, x + 8, y + 18 + i * 16); });
+}
+// what the ground a regiment stands on is doing for it (or against it) right now
+function terrainNotes(r) {
+  const out = [], g = MAP.at(r.x, r.y), sk = r.form === 'skirm';
+  if (r.garrison) out.push(`Garrisoned in ${r.garrison.name}: fire all round, a third of the hits, safe from horse`);
+  else if (g === G.WOOD) out.push(...(sk ? ['In the wood: take a third of the hits and aim a quarter better,', `hidden beyond ${TERR.wood.hide} paces until they fire, very hard to shift with the bayonet`]
+    : ['In the wood: some cover and safe from horse,', 'but formed ranks shoot worse and cannot form square']));
+  else if (MAP.nearHedge(r.x, r.y, 30)) out.push('Lining a hedge or wall: cover from fire coming over it, holds better in melee');
+  if (r.dis > 0) out.push('Disordered from crossing an obstacle: shooting and fighting worse for a moment');
+  if (g === G.WATER || g === G.FORD) out.push('Wading: slow going, and the ranks fall into disorder');
+  else if (g === G.ROAD && r.form === 'column') out.push('On the road: the column marches faster');
+  else if (g === G.PLOUGH && (r.kind === 'cav' || r.kind === 'art')) out.push('Ploughland: heavy going for horses and guns');
+  if (r.kind === 'art' && MAP.elevAt(r.x, r.y) > 12) out.push('On high ground: the guns see and reach further');
+  const guns = regs.filter(e => e.side !== r.side && e.kind === 'art' && e.state === 'ok' && !e.hidden && strength(e) && Math.hypot(e.x - r.x, e.y - r.y) < (e.ty.range || 1400) * (1 + TERR.crest));
+  if (guns.length && guns.every(e => !canSee(e, r))) out.push('Out of sight of the enemy guns (behind a crest or the trees)');
+  else if (guns.length) out.push(`In view of ${guns.filter(e => canSee(e, r)).length === 1 ? 'an enemy battery' : guns.filter(e => canSee(e, r)).length + ' enemy batteries'}`);
+  return out;
+}
+// what a piece of ground does, worded for the regiment you have selected
+function groundTip(w, s) {
+  const bd = buildingAt(w), g = MAP.at(w.x, w.y), hd = MAP.hedgeAt(w.x, w.y), horse = s && (s.kind === 'cav' || s.kind === 'art'), what = s && s.kind === 'cav' ? 'horse' : 'guns';
+  if (bd) { const o = MAP.objectives.find(q => q.buildings.includes(bd));
+    return [bd.name[0].toUpperCase() + bd.name.slice(1), bd.holder ? (bd.holder.side === 'gb' ? `Held by ${bd.holder.short}` : 'Held by the French: storm it by clicking their garrison') : s && (s.kind === 'line' || s.kind === 'skirm') ? `Click to garrison it with ${s.short}` : 'Empty: select infantry and click to garrison it',
+      'A garrison fires all round and takes a third of the hits from muskets and roundshot', 'Horse cannot charge it, and storming it fights at about half odds', o ? `${o.name[0].toUpperCase() + o.name.slice(1)} is worth ${o.value} point${o.value > 1 ? 's' : ''} a minute` : ''].filter(Boolean); }
+  if (hd === 2) return ['Stone wall', 'Men lining it take about half the hits and hold better in melee', 'Climbing over leaves a regiment disordered for 4 seconds'];
+  if (hd) return ['Hedgerow', 'Men lining it take seven tenths of the hits and hold better in melee', 'Pushing through leaves a regiment disordered for 3 seconds, which blunts a charge'];
+  if (g === G.WOOD) return ['Wood', ...(horse ? [`Your ${what} cannot go in`] : []), 'Skirmishers move freely, take a third of the hits, aim a quarter better,',
+    `stay hidden beyond ${TERR.wood.hide} paces until they fire, and are very hard to shift with the bayonet`, 'Formed troops go at half speed, shoot worse, cannot form square and storm in badly',
+    'Horse and guns cannot enter, and the trees block the guns\' view'];
+  if (g === G.WATER) return ['Stream', 'Wading is slow and throws the ranks into disorder', 'Marches cross at the nearest bridge or ford by themselves'];
+  if (g === G.FORD) return ['Ford', 'A slow crossing, with a moment of disorder'];
+  if (g === G.BRIDGE) return ['Bridge', 'Crosses the stream at road speed: a chokepoint worth holding'];
+  if (g === G.ROAD) return ['Road', 'Columns march about a third faster'];
+  const ridge = MAP.elevAt(w.x, w.y) > 14 ? ['High ground: guns here see and reach further,', 'and men just behind the crest are hidden from the enemy guns'] : [];
+  if (g === G.PLOUGH) return ['Ploughland', 'Heavy going: horses at seven tenths of their speed, guns at six tenths', ...ridge];
+  if (g === G.CROP) return ['Standing crops', 'Slightly slower going', ...ridge];
+  return ridge.length ? ['Ridge', ...ridge] : [];
 }
 // the map in the corner: the whole field, both armies, the places worth holding and what you are looking at
 function drawMini() {
@@ -1125,7 +1184,7 @@ view.addEventListener('pointerup', e => {
   if (r && r.side === 'gb') { if (e.shiftKey || e.ctrlKey || e.metaKey) toggleGroup(r); else select(r); return; }
   if (r && r.side === 'fr' && sel && sel.side === 'gb') {
     for (const m of mine()) { order(m, { type: 'attack', target: r, player: m === sel });
-      if (m.kind === 'line' || m.kind === 'skirm') { const a = Math.atan2(r.y - m.y, r.x - m.x), want = (m.ty.range || 200) * .8, dd = Math.hypot(r.x - m.x, r.y - m.y); if (dd > want && !m.garrison) { m.tx = r.x - Math.cos(a) * want; m.ty2 = r.y - Math.sin(a) * want; m.path = MAP.route(m.x, m.y, m.tx, m.ty2).slice(0, -1); } m.tface = a; } }
+      if (m.kind === 'line' || m.kind === 'skirm') { const a = Math.atan2(r.y - m.y, r.x - m.x), want = (m.ty.range || 200) * .8, dd = Math.hypot(r.x - m.x, r.y - m.y); if (dd > want && !m.garrison) { m.tx = r.x - Math.cos(a) * want; m.ty2 = r.y - Math.sin(a) * want; m.path = routeFor(m, m.tx, m.ty2); } m.tface = a; } }
     return; }
   const bd = buildingAt(w);
   if (bd && sel && sel.side === 'gb' && (sel.kind === 'line' || sel.kind === 'skirm') && mine().length === 1) {
@@ -1208,7 +1267,7 @@ function buildCards() {
 function updateCards() {
   for (const b of $('cards').querySelectorAll('.card')) {
     const r = regs[+b.dataset.i], n = strength(r);
-    const st = r.state === 'gone' ? 'Gone' : r.state === 'rout' ? 'Routing' : r.garrison ? `Holding ${r.garrison.name.replace(' farm', '')}` : r.dis > 0 ? 'Disordered' : r.wantG ? 'Marching to garrison' : r.men.some(m => m.alive && m.joining) ? 'Draft joining' : r.melee ? 'In melee' : r.charge ? 'Charging' : r.forming && r.form === 'square' ? 'Forming square' : r.form === 'square' ? 'Square' : r.morale < 35 ? 'Wavering' : T - (r.lastFired || -9) < 3 ? 'Firing' : r.moving ? 'Moving' : 'Ready';
+    const st = r.state === 'gone' ? 'Gone' : r.state === 'rout' ? 'Routing' : r.garrison ? `Holding ${r.garrison.name.replace(' farm', '')}` : r.form === 'skirm' && MAP.isWood(r.x, r.y) && !r.moving ? 'Hidden in the wood' : r.dis > 0 ? 'Disordered' : r.wantG ? 'Marching to garrison' : r.men.some(m => m.alive && m.joining) ? 'Draft joining' : r.melee ? 'In melee' : r.charge ? 'Charging' : r.forming && r.form === 'square' ? 'Forming square' : r.form === 'square' ? 'Square' : r.morale < 35 ? 'Wavering' : T - (r.lastFired || -9) < 3 ? 'Firing' : r.moving ? 'Moving' : 'Ready';
     b.querySelector('.st').textContent = `${n}/${r.maxMen} · ${st}`;
     const em = b.querySelector('em'); em.style.width = clamp(r.morale, 0, 100) + '%'; em.style.background = r.morale > 50 ? '#8fc46a' : r.morale > 25 ? '#e0b24a' : '#d9553f';
     b.classList.toggle('dead', r.state === 'gone' || r.state === 'rout');
@@ -1249,7 +1308,7 @@ function checkEnd(dt = 0) {
   }
   if (T >= TERR.limit) {
     if (score.gb > score.fr) finish('The field is yours', 'Night falls with your men holding the ground that matters.', true);
-    else if (score.fr > score.gb) finish('The French hold the field', 'Night falls and the French have the farms and the village.', false);
+    else if (score.fr > score.gb) finish('The French hold the field', 'Night falls with the French holding more of the ground that matters.', false);
     else finish('Neither side gives way', 'Night falls on a drawn field.', false);
   }
 }

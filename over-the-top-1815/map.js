@@ -10,6 +10,7 @@ window.MAPGEN = (() => {
   const MOVE = {
     inf: [1, .95, .9, .55, 1.1, .3, .55, 1.1, .8],
     col: [1, .95, .9, .55, 1.35, .3, .55, 1.35, .8],
+    skirm: [1, .95, .95, .9, 1.1, .3, .6, 1.1, .85],   // light troops in open order slip through the trees
     cav: [1, .9, .7, .4, 1.35, .35, .6, 1.35, .6],
     art: [1, .85, .6, .3, 1.35, .15, .45, 1.35, .6],
   };
@@ -147,6 +148,8 @@ window.MAPGEN = (() => {
     map.hedgeAt = (x, y) => { const [c, r] = cellOf(x, y); return hedgeCell[idx(c, r)]; };
     map.moveMul = (kind, x, y) => MOVE[kind][map.at(x, y)] ?? 1;
     map.isWood = (x, y) => map.at(x, y) === G.WOOD;
+    // is a hedge or wall within d of this point? (for telling a regiment it lines one)
+    map.nearHedge = (x, y, d) => map.hedges.find(h => { const vx = h.x1 - h.x0, vy = h.y1 - h.y0, L2 = vx * vx + vy * vy || 1, t = Math.max(0, Math.min(1, ((x - h.x0) * vx + (y - h.y0) * vy) / L2)); return Math.hypot(h.x0 + vx * t - x, h.y0 + vy * t - y) < d; });
     // can a man at a (eye height ha above the ground) see b? Woods deeper than 50 px and the lie of the land block the view.
     map.sight = (ax, ay, bx, by, ha = 3, hb = 2) => {
       const d = Math.hypot(bx - ax, by - ay), n = Math.max(2, Math.floor(d / 25)), h0 = map.elevAt(ax, ay) + ha, h1 = map.elevAt(bx, by) + hb;
@@ -175,6 +178,39 @@ window.MAPGEN = (() => {
       if (!best || bd > direct * 2.2 + 400) return [{ x: bx, y: by }];
       const dy = sideA ? -1 : 1;
       return [{ x: best.x, y: best.y - dy * 34 }, { x: best.x, y: best.y + dy * 34 }, { x: bx, y: by }];
+    };
+    // the best way across the field for a kind of troops (A* over the ground cells): slow ground costs more,
+    // wading costs a lot, horse and guns never enter woods. Returns waypoints ending at the destination.
+    map.findPath = (kind, ax, ay, bx, by) => {
+      const mv = MOVE[kind] || MOVE.inf, noWood = kind === 'cav' || kind === 'art';
+      const cost = i => { const g = ground[i]; if (noWood && g === G.WOOD) return Infinity; return 1 / mv[g] + (g === G.WATER ? 4 : 0) + (hedgeCell[i] ? .5 : 0); };
+      const [sc, sr] = cellOf(ax, ay), [ec, er] = cellOf(bx, by), N = cols * rows, start = idx(sc, sr), goal = idx(ec, er);
+      if (!isFinite(cost(goal))) return null;
+      const gs = new Float32Array(N).fill(Infinity), from = new Int32Array(N).fill(-1), done = new Uint8Array(N), heap = [];
+      const hmin = 1 / Math.max(...mv.filter(Number.isFinite)), h = i => Math.hypot(i % cols - ec, (i / cols | 0) - er) * hmin;
+      const push = (i, f) => { heap.push([f, i]); let k = heap.length - 1; while (k) { const p = (k - 1) >> 1; if (heap[p][0] <= heap[k][0]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; k = p; } };
+      const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let k = 0; for (;;) { const l = 2 * k + 1, r = l + 1; let m = k; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } } return top[1]; };
+      gs[start] = 0; push(start, h(start)); let n = 0;
+      while (heap.length && n++ < 60000) {
+        const i = pop(); if (i === goal) break; if (done[i]) continue; done[i] = 1;
+        const c = i % cols, r = i / cols | 0;
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+          if (!dc && !dr) continue; const nc = c + dc, nr = r + dr; if (nc < 0 || nr < 0 || nc >= cols || nr >= rows) continue;
+          const j = idx(nc, nr), k = cost(j); if (!isFinite(k)) continue;
+          if (dc && dr && noWood && (!isFinite(cost(idx(c + dc, r))) || !isFinite(cost(idx(c, r + dr))))) continue; // no cutting wood corners
+          const ng = gs[i] + k * (dc && dr ? 1.414 : 1); if (ng < gs[j]) { gs[j] = ng; from[j] = i; push(j, ng + h(j)); }
+        }
+      }
+      if (from[goal] < 0 && goal !== start) return null;
+      const cells = []; for (let i = goal; i !== start && i >= 0; i = from[i]) cells.push(i); cells.reverse();
+      // pull the string: keep only the corners, skipping cells while a straight line stays on ground as easy as its ends
+      const pt = i => ({ x: (i % cols + .5) * CELL, y: ((i / cols | 0) + .5) * CELL });
+      const easy = (p, q) => { const lim = Math.max(cost(idx(...cellOf(p.x, p.y))), cost(idx(...cellOf(q.x, q.y))), 1 / mv[G.GRASS] + .01), n2 = Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 8);
+        for (let k = 1; k < n2; k++) { const x = p.x + (q.x - p.x) * k / n2, y = p.y + (q.y - p.y) * k / n2; if (cost(idx(...cellOf(x, y))) > lim) return false; } return true; };
+      const out = []; let cur = { x: ax, y: ay }, k = 0;
+      while (k < cells.length) { let j = cells.length - 1; while (j > k && !easy(cur, pt(cells[j]))) j--; cur = j === cells.length - 1 ? { x: bx, y: by } : pt(cells[j]); out.push(cur); k = j + 1; }
+      if (!out.length || out[out.length - 1].x !== bx || out[out.length - 1].y !== by) out.push({ x: bx, y: by });
+      return out;
     };
     return map;
   }

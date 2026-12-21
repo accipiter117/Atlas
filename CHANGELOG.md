@@ -8,6 +8,18 @@
 - Every civ uses Rome's soundtrack until it has its own.
 - tools/music-preview.mjs renders a soundtrack offline to check its levels and make previews.
 
+## Over the Top: 1815, woods that matter and hover tips everywhere (Dec 2026)
+
+- Horse and guns can no longer go into woods. They find their own way round (and round the stream by bridge or ford) with a proper route search over the field, and an order into a wood is refused with a note. Routing horsemen are kept out too.
+- Skirmishers now have a clear edge among the trees. They move almost as fast as on open ground and take a third of the hits (was nearly half). They aim a quarter better, and they are hidden from anyone more than 160 paces away until their own smoke gives them away. In melee they defend at 1.7 times strength (other troops 1.3), and formed infantry storming into a wood from outside fight at three quarters. Formed troops in a wood still shoot worse and cannot form square.
+- Hover tips everywhere:
+  - Hovering one of your regiments shows its formation, strength and morale, then what its ground is doing for it: hidden in the wood, lining a hedge, garrisoned, disordered, wading, on the road, in view of or hidden from the enemy guns.
+  - Hovering an enemy adds the same ground notes to the odds, and the fire odds now include their cover.
+  - Hovering the ground explains it, worded for the regiment you have selected (for example "Your horse cannot go in" over a wood), including ridges, crops and what each place is worth.
+- A skirmisher card reads "Hidden in the wood" while they are concealed.
+- Less memory: shadow silhouettes are kept at half size, since shadows are only drawn at half resolution (about 340 MB less once the sprites are unpacked).
+- The defeat message no longer says the French hold the village when they don't.
+
 ## Over the Top: 1815, a bigger battle on a new field each time (Dec 2026)
 
 - A field generated fresh every battle, about three times the old size: fields of crops, stubble and ploughland with hedgerows along many edges, a ridge for each army, a stream across the middle with two bridges and a couple of fords, two roads north to south and one behind each ridge, woods, two or three walled farms, a chateau on one flank and a two-building village on a road. The generator is `over-the-top-1815/map.js`.
