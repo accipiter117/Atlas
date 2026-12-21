@@ -7,6 +7,7 @@
 - Sound made live with Web Audio (no files): muskets, cannon, roundshot, melee, hooves, bugle and pas de charge, drum rolls, cheers, wind, and an original fife-and-drum march. Blood splatter that stays on the field.
 - Art: the Forge's British and French Napoleonic armies (including the new French units), rendered lighter for the battle and packed as lossless WebP (2.2 MB). How to rebuild them: `tools/gen/over-the-top-1815-sprites.md`.
 - A grim look by default (Settings, Look): colour drained, darker, cold shadows and muddy light, churned mud on the field and a smoky haze closing in away from the followed regiment. The bright tabletop look is still there as an option.
+- A slimmer interface: a small status bar top left, the buttons top right, and a compact command strip bottom left, so the battlefield gets nearly the whole screen. U hides the interface altogether.
 - Repo plumbing: lint covers the new folder, the service worker leaves it alone like `forge/` and `fps/`, the dev server knows `.webp`, and a smoke test opens the page and plays a minute of battle.
 
 ## The French army of 1815 in the Sprite Forge (Dec 2026)

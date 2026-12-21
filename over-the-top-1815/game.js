@@ -837,6 +837,7 @@ addEventListener('keydown', e => {
   if (k >= '1' && k <= '9') { const mine = regs.filter(r => r.side === 'gb'); if (mine[+k - 1] && mine[+k - 1].state !== 'gone') select(mine[+k - 1]); }
   if (k === 'f') follow = !follow;
   if (k === 'm') $('bSound').click();
+  if (k === 'u') document.body.classList.toggle('noui');
   const cmd = { l: 'line', c: 'column', q: 'square', k: 'skirm', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce' }[k];
   if (cmd) command(cmd);
 });
