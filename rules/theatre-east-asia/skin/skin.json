@@ -2,35 +2,59 @@
   "contentType": "skin",
   "values": {
     "art": {
+      "minor.qiang": {
+        "sheet": "assets/sprites/portraits/minor.qiang.json"
+      },
+      "minor.yemaek": {
+        "sheet": "assets/sprites/portraits/minor.yemaek.json"
+      },
+      "minor.dian": {
+        "sheet": "assets/sprites/portraits/minor.dian.json"
+      },
+      "minor.yue": {
+        "sheet": "assets/sprites/portraits/minor.yue.json"
+      },
+      "minor.zhou": {
+        "sheet": "assets/sprites/portraits/minor.zhou.json"
+      },
+      "minor.lu": {
+        "sheet": "assets/sprites/portraits/minor.lu.json"
+      },
+      "minor.song": {
+        "sheet": "assets/sprites/portraits/minor.song.json"
+      },
+      "minor.zhongshan": {
+        "sheet": "assets/sprites/portraits/minor.zhongshan.json"
+      },
       "leader.himiko": {
-        "sheet": "assets/sprites/east-asia/leader.himiko.json"
+        "sheet": "assets/sprites/portraits/leader.himiko.json"
       },
       "leader.huai": {
-        "sheet": "assets/sprites/east-asia/leader.huai.json"
+        "sheet": "assets/sprites/portraits/leader.huai.json"
       },
       "leader.jun": {
-        "sheet": "assets/sprites/east-asia/leader.jun.json"
+        "sheet": "assets/sprites/portraits/leader.jun.json"
       },
       "leader.min_of_qi": {
-        "sheet": "assets/sprites/east-asia/leader.min_of_qi.json"
+        "sheet": "assets/sprites/portraits/leader.min_of_qi.json"
       },
       "leader.modu": {
-        "sheet": "assets/sprites/east-asia/leader.modu.json"
+        "sheet": "assets/sprites/portraits/leader.modu.json"
       },
       "leader.wuling": {
-        "sheet": "assets/sprites/east-asia/leader.wuling.json"
+        "sheet": "assets/sprites/portraits/leader.wuling.json"
       },
       "leader.xiang_of_hann": {
-        "sheet": "assets/sprites/east-asia/leader.xiang_of_hann.json"
+        "sheet": "assets/sprites/portraits/leader.xiang_of_hann.json"
       },
       "leader.xiang_of_wei": {
-        "sheet": "assets/sprites/east-asia/leader.xiang_of_wei.json"
+        "sheet": "assets/sprites/portraits/leader.xiang_of_wei.json"
       },
       "leader.ying_zheng": {
-        "sheet": "assets/sprites/east-asia/leader.ying_zheng.json"
+        "sheet": "assets/sprites/portraits/leader.ying_zheng.json"
       },
       "leader.zhao_of_yan": {
-        "sheet": "assets/sprites/east-asia/leader.zhao_of_yan.json"
+        "sheet": "assets/sprites/portraits/leader.zhao_of_yan.json"
       },
       "unit.bronze_dagger_warrior": {
         "sheet": "forge/voxel/sheets/atlas-gojoseon-bronze-dagger-warrior.json"

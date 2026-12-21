@@ -2,23 +2,44 @@
   "contentType": "skin",
   "values": {
     "art": {
+      "minor.celtiberians": {
+        "sheet": "assets/sprites/portraits/minor.celtiberians.json"
+      },
+      "minor.numidia": {
+        "sheet": "assets/sprites/portraits/minor.numidia.json"
+      },
+      "minor.thrace": {
+        "sheet": "assets/sprites/portraits/minor.thrace.json"
+      },
+      "minor.armenia": {
+        "sheet": "assets/sprites/portraits/minor.armenia.json"
+      },
+      "minor.judea": {
+        "sheet": "assets/sprites/portraits/minor.judea.json"
+      },
+      "minor.etruscans": {
+        "sheet": "assets/sprites/portraits/minor.etruscans.json"
+      },
+      "minor.massalia": {
+        "sheet": "assets/sprites/portraits/minor.massalia.json"
+      },
       "leader.alexander": {
-        "sheet": "assets/sprites/ancient-med/leader.alexander.json"
+        "sheet": "assets/sprites/portraits/leader.alexander.json"
       },
       "leader.ateas": {
-        "sheet": "assets/sprites/ancient-med/leader.ateas.json"
+        "sheet": "assets/sprites/portraits/leader.ateas.json"
       },
       "leader.caesar": {
-        "sheet": "assets/sprites/ancient-med/leader.caesar.json"
+        "sheet": "assets/sprites/portraits/leader.caesar.json"
       },
       "leader.cleopatra": {
-        "sheet": "assets/sprites/ancient-med/leader.cleopatra.json"
+        "sheet": "assets/sprites/portraits/leader.cleopatra.json"
       },
       "leader.hannibal": {
-        "sheet": "assets/sprites/ancient-med/leader.hannibal.json"
+        "sheet": "assets/sprites/portraits/leader.hannibal.json"
       },
       "leader.vercingetorix": {
-        "sheet": "assets/sprites/ancient-med/leader.vercingetorix.json"
+        "sheet": "assets/sprites/portraits/leader.vercingetorix.json"
       },
       "unit.athenian_trireme": {
         "sheet": "forge/voxel/sheets/atlas-greece-athenian-trireme.json"

@@ -2,38 +2,71 @@
   "contentType": "skin",
   "values": {
     "art": {
+      "minor.fatimids": {
+        "sheet": "assets/sprites/portraits/minor.fatimids.json"
+      },
+      "minor.welsh": {
+        "sheet": "assets/sprites/portraits/minor.welsh.json"
+      },
+      "minor.irish": {
+        "sheet": "assets/sprites/portraits/minor.irish.json"
+      },
+      "minor.pomeranians": {
+        "sheet": "assets/sprites/portraits/minor.pomeranians.json"
+      },
+      "minor.bohemia": {
+        "sheet": "assets/sprites/portraits/minor.bohemia.json"
+      },
+      "minor.taifas": {
+        "sheet": "assets/sprites/portraits/minor.taifas.json"
+      },
+      "minor.aragon": {
+        "sheet": "assets/sprites/portraits/minor.aragon.json"
+      },
+      "minor.normans": {
+        "sheet": "assets/sprites/portraits/minor.normans.json"
+      },
+      "minor.papal_states": {
+        "sheet": "assets/sprites/portraits/minor.papal_states.json"
+      },
+      "minor.genoa": {
+        "sheet": "assets/sprites/portraits/minor.genoa.json"
+      },
+      "minor.venice": {
+        "sheet": "assets/sprites/portraits/minor.venice.json"
+      },
       "leader.alexios": {
-        "sheet": "assets/sprites/medieval-europe/leader.alexios.json"
+        "sheet": "assets/sprites/portraits/leader.alexios.json"
       },
       "leader.alfonso_vi": {
-        "sheet": "assets/sprites/medieval-europe/leader.alfonso_vi.json"
+        "sheet": "assets/sprites/portraits/leader.alfonso_vi.json"
       },
       "leader.alp_arslan": {
-        "sheet": "assets/sprites/medieval-europe/leader.alp_arslan.json"
+        "sheet": "assets/sprites/portraits/leader.alp_arslan.json"
       },
       "leader.barbarossa": {
-        "sheet": "assets/sprites/medieval-europe/leader.barbarossa.json"
+        "sheet": "assets/sprites/portraits/leader.barbarossa.json"
       },
       "leader.casimir": {
-        "sheet": "assets/sprites/medieval-europe/leader.casimir.json"
+        "sheet": "assets/sprites/portraits/leader.casimir.json"
       },
       "leader.harald": {
-        "sheet": "assets/sprites/medieval-europe/leader.harald.json"
+        "sheet": "assets/sprites/portraits/leader.harald.json"
       },
       "leader.ladislaus": {
-        "sheet": "assets/sprites/medieval-europe/leader.ladislaus.json"
+        "sheet": "assets/sprites/portraits/leader.ladislaus.json"
       },
       "leader.philip_augustus": {
-        "sheet": "assets/sprites/medieval-europe/leader.philip_augustus.json"
+        "sheet": "assets/sprites/portraits/leader.philip_augustus.json"
       },
       "leader.robert_bruce": {
-        "sheet": "assets/sprites/medieval-europe/leader.robert_bruce.json"
+        "sheet": "assets/sprites/portraits/leader.robert_bruce.json"
       },
       "leader.vladimir_monomakh": {
-        "sheet": "assets/sprites/medieval-europe/leader.vladimir_monomakh.json"
+        "sheet": "assets/sprites/portraits/leader.vladimir_monomakh.json"
       },
       "leader.william": {
-        "sheet": "assets/sprites/medieval-europe/leader.william.json"
+        "sheet": "assets/sprites/portraits/leader.william.json"
       },
       "unit.black_army": {
         "sheet": "forge/voxel/sheets/atlas-hungary-black-army.json"

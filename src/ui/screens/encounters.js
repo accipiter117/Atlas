@@ -25,7 +25,8 @@ export function createEncounters(g) {
   const leaderName = (fid) => g.ruleset.text[g.ruleset.leaders?.[leaderOf(g.ruleset, g.v, fid)]?.nameKey] ?? '';
   const say = (fid, moment) => leaderLine(g.ruleset, g.text, leaderOf(g.ruleset, g.v, fid), moment, { civ: g.civName(g.human) });
   const portrait = (fid) => {
-    const src = g.sheets?.[`leader.${leaderOf(g.ruleset, g.v, fid)}`]?.src;
+    const minor = g.v.factions.find((x) => x.id === fid)?.minor;
+    const src = minor ? g.sheets?.[`minor.${minor}`]?.src : g.sheets?.[`leader.${leaderOf(g.ruleset, g.v, fid)}`]?.src;
     return src ? el(g.doc, 'img', { class: 'encounter-face', src, alt: '', width: '80', height: '80' }) : el(g.doc, 'div', { class: 'encounter-face blank' }, icon(g.doc, 'diplomacy', { size: 32 }));
   };
 
@@ -56,7 +57,8 @@ export function createEncounters(g) {
       const at = g.ruleset.tuning?.envoys?.suzerainAt ?? 3;
       parts.push(
         el(g.doc, 'div', { class: 'encounter-head' },
-          el(g.doc, 'div', { class: 'encounter-face cs', style: `--cs:${def?.colour ?? 'var(--muted)'}` }, type?.icon ? icon(g.doc, type.icon, { size: 32 }) : null),
+          g.sheets?.[`minor.${f?.minor}`]?.src ? el(g.doc, 'img', { class: 'encounter-face', src: g.sheets[`minor.${f.minor}`].src, alt: '', width: '80', height: '80' })
+            : el(g.doc, 'div', { class: 'encounter-face cs', style: `--cs:${def?.colour ?? 'var(--muted)'}` }, type?.icon ? icon(g.doc, type.icon, { size: 32 }) : null),
           el(g.doc, 'div', {},
             el(g.doc, 'h3', {}, g.tt('cs.meet.title', { name: g.civName(item.faction) })),
             el(g.doc, 'p', { class: 'small encounter-kind' }, g.tt('cs.meet.type', { type: g.ruleset.text[type?.nameKey] ?? def?.type ?? '' })))),

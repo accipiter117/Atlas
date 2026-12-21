@@ -1,6 +1,7 @@
 {
   "contentType": "skin",
   "values": {
+    "raiderLook": "steppe",
     "id": "ancient",
     "palette": {
       "ink": "#1f2430",
@@ -14,6 +15,102 @@
       "body": "Inter"
     },
     "art": {
+      "minor.syracuse": {
+        "sheet": "assets/sprites/portraits/minor.syracuse.json"
+      },
+      "minor.rhodes": {
+        "sheet": "assets/sprites/portraits/minor.rhodes.json"
+      },
+      "minor.damascus": {
+        "sheet": "assets/sprites/portraits/minor.damascus.json"
+      },
+      "minor.petra": {
+        "sheet": "assets/sprites/portraits/minor.petra.json"
+      },
+      "minor.tyre": {
+        "sheet": "assets/sprites/portraits/minor.tyre.json"
+      },
+      "minor.sparta": {
+        "sheet": "assets/sprites/portraits/minor.sparta.json"
+      },
+      "minor.troy": {
+        "sheet": "assets/sprites/portraits/minor.troy.json"
+      },
+      "minor.delphi": {
+        "sheet": "assets/sprites/portraits/minor.delphi.json"
+      },
+      "minor.jerusalem": {
+        "sheet": "assets/sprites/portraits/minor.jerusalem.json"
+      },
+      "minor.corinth": {
+        "sheet": "assets/sprites/portraits/minor.corinth.json"
+      },
+      "minor.pergamon": {
+        "sheet": "assets/sprites/portraits/minor.pergamon.json"
+      },
+      "minor.babylon": {
+        "sheet": "assets/sprites/portraits/minor.babylon.json"
+      },
+      "minor.ebla": {
+        "sheet": "assets/sprites/portraits/minor.ebla.json"
+      },
+      "minor.dilmun": {
+        "sheet": "assets/sprites/portraits/minor.dilmun.json"
+      },
+      "minor.ugarit": {
+        "sheet": "assets/sprites/portraits/minor.ugarit.json"
+      },
+      "minor.mycenae": {
+        "sheet": "assets/sprites/portraits/minor.mycenae.json"
+      },
+      "minor.kerma": {
+        "sheet": "assets/sprites/portraits/minor.kerma.json"
+      },
+      "minor.nan_madol": {
+        "sheet": "assets/sprites/portraits/minor.nan_madol.json"
+      },
+      "minor.caral": {
+        "sheet": "assets/sprites/portraits/minor.caral.json"
+      },
+      "minor.la_venta": {
+        "sheet": "assets/sprites/portraits/minor.la_venta.json"
+      },
+      "minor.axum": {
+        "sheet": "assets/sprites/portraits/minor.axum.json"
+      },
+      "minor.meroe": {
+        "sheet": "assets/sprites/portraits/minor.meroe.json"
+      },
+      "minor.sidon": {
+        "sheet": "assets/sprites/portraits/minor.sidon.json"
+      },
+      "minor.uruk": {
+        "sheet": "assets/sprites/portraits/minor.uruk.json"
+      },
+      "minor.kish": {
+        "sheet": "assets/sprites/portraits/minor.kish.json"
+      },
+      "minor.nineveh": {
+        "sheet": "assets/sprites/portraits/minor.nineveh.json"
+      },
+      "minor.mohenjo_daro": {
+        "sheet": "assets/sprites/portraits/minor.mohenjo_daro.json"
+      },
+      "minor.hattusa": {
+        "sheet": "assets/sprites/portraits/minor.hattusa.json"
+      },
+      "minor.jericho": {
+        "sheet": "assets/sprites/portraits/minor.jericho.json"
+      },
+      "minor.knossos": {
+        "sheet": "assets/sprites/portraits/minor.knossos.json"
+      },
+      "minor.byblos": {
+        "sheet": "assets/sprites/portraits/minor.byblos.json"
+      },
+      "minor.ur": {
+        "sheet": "assets/sprites/portraits/minor.ur.json"
+      },
       "unit.caravel.east_sea": {
         "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
       },
@@ -636,28 +733,28 @@
         "sheet": "forge/voxel/sheets/atlas-mediterranean-warrior.json"
       },
       "leader.ambiorix": {
-        "sheet": "assets/sprites/base/leader.ambiorix.json"
+        "sheet": "assets/sprites/portraits/leader.ambiorix.json"
       },
       "leader.boudica": {
-        "sheet": "assets/sprites/base/leader.boudica.json"
+        "sheet": "assets/sprites/portraits/leader.boudica.json"
       },
       "leader.cyrus": {
-        "sheet": "assets/sprites/base/leader.cyrus.json"
+        "sheet": "assets/sprites/portraits/leader.cyrus.json"
       },
       "leader.dido": {
-        "sheet": "assets/sprites/base/leader.dido.json"
+        "sheet": "assets/sprites/portraits/leader.dido.json"
       },
       "leader.emperor_wu": {
-        "sheet": "assets/sprites/base/leader.emperor_wu.json"
+        "sheet": "assets/sprites/portraits/leader.emperor_wu.json"
       },
       "leader.hatshepsut": {
-        "sheet": "assets/sprites/base/leader.hatshepsut.json"
+        "sheet": "assets/sprites/portraits/leader.hatshepsut.json"
       },
       "leader.pericles": {
-        "sheet": "assets/sprites/base/leader.pericles.json"
+        "sheet": "assets/sprites/portraits/leader.pericles.json"
       },
       "leader.trajan": {
-        "sheet": "assets/sprites/base/leader.trajan.json"
+        "sheet": "assets/sprites/portraits/leader.trajan.json"
       },
       "unit.archer": {
         "sheet": "assets/sprites/base/archer.json"
@@ -753,22 +850,22 @@
         "sheet": "forge/voxel/sheets/atlas-britons-woad-raider.json"
       },
       "leader.alexander": {
-        "sheet": "assets/sprites/ancient-med/leader.alexander.json"
+        "sheet": "assets/sprites/portraits/leader.alexander.json"
       },
       "leader.ateas": {
-        "sheet": "assets/sprites/ancient-med/leader.ateas.json"
+        "sheet": "assets/sprites/portraits/leader.ateas.json"
       },
       "leader.caesar": {
-        "sheet": "assets/sprites/ancient-med/leader.caesar.json"
+        "sheet": "assets/sprites/portraits/leader.caesar.json"
       },
       "leader.cleopatra": {
-        "sheet": "assets/sprites/ancient-med/leader.cleopatra.json"
+        "sheet": "assets/sprites/portraits/leader.cleopatra.json"
       },
       "leader.hannibal": {
-        "sheet": "assets/sprites/ancient-med/leader.hannibal.json"
+        "sheet": "assets/sprites/portraits/leader.hannibal.json"
       },
       "leader.vercingetorix": {
-        "sheet": "assets/sprites/ancient-med/leader.vercingetorix.json"
+        "sheet": "assets/sprites/portraits/leader.vercingetorix.json"
       },
       "unit.athenian_trireme": {
         "sheet": "forge/voxel/sheets/atlas-greece-athenian-trireme.json"
@@ -828,34 +925,34 @@
         "sheet": "forge/voxel/sheets/atlas-carthage-war-elephant.json"
       },
       "leader.himiko": {
-        "sheet": "assets/sprites/east-asia/leader.himiko.json"
+        "sheet": "assets/sprites/portraits/leader.himiko.json"
       },
       "leader.huai": {
-        "sheet": "assets/sprites/east-asia/leader.huai.json"
+        "sheet": "assets/sprites/portraits/leader.huai.json"
       },
       "leader.jun": {
-        "sheet": "assets/sprites/east-asia/leader.jun.json"
+        "sheet": "assets/sprites/portraits/leader.jun.json"
       },
       "leader.min_of_qi": {
-        "sheet": "assets/sprites/east-asia/leader.min_of_qi.json"
+        "sheet": "assets/sprites/portraits/leader.min_of_qi.json"
       },
       "leader.modu": {
-        "sheet": "assets/sprites/east-asia/leader.modu.json"
+        "sheet": "assets/sprites/portraits/leader.modu.json"
       },
       "leader.wuling": {
-        "sheet": "assets/sprites/east-asia/leader.wuling.json"
+        "sheet": "assets/sprites/portraits/leader.wuling.json"
       },
       "leader.xiang_of_hann": {
-        "sheet": "assets/sprites/east-asia/leader.xiang_of_hann.json"
+        "sheet": "assets/sprites/portraits/leader.xiang_of_hann.json"
       },
       "leader.xiang_of_wei": {
-        "sheet": "assets/sprites/east-asia/leader.xiang_of_wei.json"
+        "sheet": "assets/sprites/portraits/leader.xiang_of_wei.json"
       },
       "leader.ying_zheng": {
-        "sheet": "assets/sprites/east-asia/leader.ying_zheng.json"
+        "sheet": "assets/sprites/portraits/leader.ying_zheng.json"
       },
       "leader.zhao_of_yan": {
-        "sheet": "assets/sprites/east-asia/leader.zhao_of_yan.json"
+        "sheet": "assets/sprites/portraits/leader.zhao_of_yan.json"
       },
       "unit.bronze_dagger_warrior": {
         "sheet": "forge/voxel/sheets/atlas-gojoseon-bronze-dagger-warrior.json"
@@ -945,37 +1042,37 @@
         "sheet": "forge/voxel/sheets/atlas-zhao-zhao-horse-archer.json"
       },
       "leader.alexios": {
-        "sheet": "assets/sprites/medieval-europe/leader.alexios.json"
+        "sheet": "assets/sprites/portraits/leader.alexios.json"
       },
       "leader.alfonso_vi": {
-        "sheet": "assets/sprites/medieval-europe/leader.alfonso_vi.json"
+        "sheet": "assets/sprites/portraits/leader.alfonso_vi.json"
       },
       "leader.alp_arslan": {
-        "sheet": "assets/sprites/medieval-europe/leader.alp_arslan.json"
+        "sheet": "assets/sprites/portraits/leader.alp_arslan.json"
       },
       "leader.barbarossa": {
-        "sheet": "assets/sprites/medieval-europe/leader.barbarossa.json"
+        "sheet": "assets/sprites/portraits/leader.barbarossa.json"
       },
       "leader.casimir": {
-        "sheet": "assets/sprites/medieval-europe/leader.casimir.json"
+        "sheet": "assets/sprites/portraits/leader.casimir.json"
       },
       "leader.harald": {
-        "sheet": "assets/sprites/medieval-europe/leader.harald.json"
+        "sheet": "assets/sprites/portraits/leader.harald.json"
       },
       "leader.ladislaus": {
-        "sheet": "assets/sprites/medieval-europe/leader.ladislaus.json"
+        "sheet": "assets/sprites/portraits/leader.ladislaus.json"
       },
       "leader.philip_augustus": {
-        "sheet": "assets/sprites/medieval-europe/leader.philip_augustus.json"
+        "sheet": "assets/sprites/portraits/leader.philip_augustus.json"
       },
       "leader.robert_bruce": {
-        "sheet": "assets/sprites/medieval-europe/leader.robert_bruce.json"
+        "sheet": "assets/sprites/portraits/leader.robert_bruce.json"
       },
       "leader.vladimir_monomakh": {
-        "sheet": "assets/sprites/medieval-europe/leader.vladimir_monomakh.json"
+        "sheet": "assets/sprites/portraits/leader.vladimir_monomakh.json"
       },
       "leader.william": {
-        "sheet": "assets/sprites/medieval-europe/leader.william.json"
+        "sheet": "assets/sprites/portraits/leader.william.json"
       },
       "unit.black_army": {
         "sheet": "forge/voxel/sheets/atlas-hungary-black-army.json"

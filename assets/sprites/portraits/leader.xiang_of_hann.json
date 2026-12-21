@@ -1,0 +1,14 @@
+{
+  "id": "leader.xiang_of_hann",
+  "src": "assets/sprites/portraits/leader.xiang_of_hann.png",
+  "frame": {
+    "w": 128,
+    "h": 128
+  },
+  "anchor": {
+    "x": 64,
+    "y": 128
+  },
+  "layout": "image",
+  "credits": "Head and shoulders from the Sprite Forge sheet forge/voxel/sheets/atlas-hann-hann-swordsman.json (Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Hann unique unit). Original art by the owner of Atlas, MIT."
+}

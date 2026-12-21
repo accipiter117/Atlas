@@ -165,6 +165,7 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
     // How much influence it takes: the threshold, or the patron's influence plus the margin.
     const need = m.patron === me ? 0 : Math.max(t.patronAt ?? 30, m.patron ? (m.influence[m.patron] ?? 0) + (t.outbidBy ?? 10) : 0) - mine;
     detail = el(doc, 'section', { class: 'dip-detail dip-minor-detail', dataset: { field: 'minor' } },
+      face(selMinor.id, 'dip-face'),
       el(doc, 'h3', {}, name(selMinor.id)),
       el(doc, 'p', { class: 'small muted' }, say(def?.descriptionKey)),
       el(doc, 'p', { class: 'minor-type-line' }, type?.icon ? icon(doc, type.icon, { size: 32 }) : null, el(doc, 'span', {}, el(doc, 'strong', {}, tt('dip.minor.type', { type: say(type?.nameKey) })), ' ', say(type?.descriptionKey))),

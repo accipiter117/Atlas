@@ -40,7 +40,8 @@ export function createOverlays(g) {
       world: knownWorld(g.v), view: g.v, ruleset: g.ruleset, text: g.text, ui: g.dipUi, name: g.civName,
       leaderName: (id) => g.ruleset.text[g.ruleset.leaders?.[g.ruleset.factions?.[civOf(id)]?.leaders?.[0]]?.nameKey] ?? '',
       // Graphics overhaul G4: the leader's portrait, if the skin has one.
-      portrait: (id) => g.sheets[`leader.${g.ruleset.factions?.[civOf(id)]?.leaders?.[0]}`]?.src ?? null,
+      // December 2026: city-states have portraits too (Sprite Forge figures of their region).
+      portrait: (id) => { const f = g.v.factions.find((x) => x.id === id); return (f?.minor ? g.sheets[`minor.${f.minor}`]?.src : g.sheets[`leader.${g.ruleset.factions?.[civOf(id)]?.leaders?.[0]}`]?.src) ?? null; },
       act: {
         select: (id) => { g.dipUi.selected = id; g.dipUi.deal = null; g.dipUi.note = null; g.dipUi.reply = null; openDiplomacy(id); },
         editDeal: (deal) => { g.dipUi.deal = deal; if (!deal) g.dipUi.note = null; openDiplomacy(); },

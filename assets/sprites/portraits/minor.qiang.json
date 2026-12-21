@@ -1,0 +1,14 @@
+{
+  "id": "minor.qiang",
+  "src": "assets/sprites/portraits/minor.qiang.png",
+  "frame": {
+    "w": 128,
+    "h": 128
+  },
+  "anchor": {
+    "x": 64,
+    "y": 128
+  },
+  "layout": "image",
+  "credits": "Head and shoulders from the Sprite Forge sheet forge/voxel/sheets/atlas-steppe-spearman.json (Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Steppe culture look). Original art by the owner of Atlas, MIT."
+}

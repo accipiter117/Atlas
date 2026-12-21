@@ -1391,3 +1391,7 @@ Matthew: declarations of war must be much clearer; any nation needs a solid reas
 - Warmonger points (state.diplomacy.warmonger, public) replace nothing: the surpriseWar modifier stays for unprovoked wars, now worded as such. Live opinion reason warmonger: -1 per point, cap -25.
 - fearOf: strength ratio over tuning fear.from (1.2), times perStrength, boosted up to 2.5x by warmonger points. In evaluateDeal, fear is added to anything a feared leader asks for, and lifts the opinion used for treaty thresholds by fearTreatyShare. Fear never adds to liking.
 - City-states: spawnUnit refuses founder units for minors.
+
+## December 2026: Sprite Forge portraits
+
+Leader and city-state portraits are static 128 by 128 PNGs (assets/sprites/portraits/) cropped by tools/gen/leader-portraits.mjs (selection from the merged rulesets) and tools/gen/leader-portraits.py (rendering, team colour by the same ramp as spriteSheet.js), so the UI's existing image portraits needed no new drawing code. Source order: atlas-leader-<id> forge sheet, the civ's unique unit (foot soldiers first), the look's swordsman; city-states: atlas-envoy-<look>, the look's spearman. Skins of every mod that named a portrait are repointed (the theatres had their own LPC faces). Raiders take the skin's raiderLook (steppe) through the units layer's civ map; previously they had no civ and fell back to the LPC sheets. A brief for proper leader models is in the project (claude/atlas-leader-portraits-brief.md). Fixtures rebuilt for the ruleset hash only; the games and digests are unchanged.

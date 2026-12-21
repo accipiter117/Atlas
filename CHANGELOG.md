@@ -1,5 +1,12 @@
 # Changelog
 
+## Atlas: leader and city-state portraits in the Sprite Forge style (Dec 2026)
+
+- Every leader's portrait (Diplomacy, leader cards, the war alert, the faction picker and the end screen) is now a head-and-shoulders figure from the Sprite Forge sprites, in the civ's colour, instead of the old LPC face. Until the Sprite Forge makes proper leader models, each leader wears their civ's signature unique unit (so Trajan and Caesar share a Legionary face for now). The theatre leaders (Caesar, Cleopatra, Hannibal, Vercingetorix) are included.
+- City-states now have portraits too (their region's spearman), on their meeting card and in Diplomacy, instead of a coloured circle.
+- Barbarian raiders now wear the new Sprite Forge steppe troops instead of the old LPC figures (skin raiderLook).
+- tools/gen/leader-portraits.mjs redraws the portraits; it picks up leader models (atlas-leader-<id>) and city-state envoys (atlas-envoy-<look>) from the Sprite Forge automatically once they exist.
+
 ## Atlas: casus belli, warmongering and fear, and a war alert you cannot miss (Dec 2026)
 
 - When anyone declares war on you, a red war alert opens at the top of the screen: who it is, their leader's words, and their casus belli (or that they had none). It jumps the queue ahead of other cards.
