@@ -8,6 +8,11 @@
 - Every civ uses Rome's soundtrack until it has its own.
 - tools/music-preview.mjs renders a soundtrack offline to check its levels and make previews.
 
+## Over the Top: 1815, an AI against AI preview and stronger grain (Dec 2026)
+
+- `over-the-top-1815/preview.html` (or `?demo` on the game's address): both armies commanded by the AI, with no start screen and the full HUD and visuals. Matthew can watch it and point at what to change. The camera moves to wherever the fighting is hottest every 14 seconds, unless you have clicked in the last 30 seconds. A new battle on a new field starts 8 seconds after each one ends. It plays on Normal, and `?size=skirmish` gives a skirmish. The French division commander now runs either side.
+- The film grain is stronger and coarser (default 70, clumps of about one and a half and three screen pixels): at the old size it was smeared away on screens where the picture is drawn at reduced resolution.
+
 ## Over the Top: 1815, contour lines and a truly grim look (Dec 2026)
 
 - Contour lines are drawn on the ground (and faintly on the corner map): a line every 3 units of height and a heavier one every 9, traced through the height grid, so ridges, crests and hills read at a glance. Lines packed close together mean a steep slope.

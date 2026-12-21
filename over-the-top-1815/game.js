@@ -9,7 +9,7 @@ const SIZES = {
   skirmish: { W: 1900, H: 1400, farms: 1, woods: 1, res: .6, time: .45, limit: 15 * 60 },
   battle: { W: 3200, H: 2400, farms: 3, woods: 3, res: 1, time: 1, limit: 25 * 60 },
 };
-let size = 'battle', SZ = SIZES.battle, WW = SZ.W, WH = SZ.H;   // world size in world pixels
+let size = new URLSearchParams(location.search).get('size') === 'skirmish' ? 'skirmish' : 'battle', SZ = SIZES[size], WW = SZ.W, WH = SZ.H;   // world size in world pixels
 const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -263,7 +263,10 @@ const TERR = {
 };
 const G = window.MAPGEN.G;
 let MAP = null, score = { gb: 0, fr: 0 }, scoreT = 0;
-let diff = 'easy', D = DIFFS.easy;
+// the preview (preview.html, or ?demo in the address): both sides commanded by the AI, no start screen,
+// the camera following the fighting and a new battle on a new field after each one ends
+const DEMO = !!window.OTT_DEMO || new URLSearchParams(location.search).has('demo');
+let diff = DEMO ? 'normal' : 'easy', D = DIFFS[diff], userT = -99, dirT = 0;
 const SPEED = { line: 22, column: 27, square: 6, skirm: 28, cav: 48, art: 13, run: 46, gallop: 95, rout: 44 };
 let pruneT = 0, regs = [], figs = [], bodies = [], fx = [], smoke = [], balls = [], T = 0, over = false;
 let sel = null, follow = true, group = new Set();
@@ -746,26 +749,29 @@ function updateObjectives(dt) {
 // Each French regiment has a job: garrison a building, take a place, or fight the British line. The
 // grand battery shoots from its ridge at whatever it can see; the horse waits for a target caught in the open.
 let aiT = 0;
-function aiPlan() {
-  const inf = regs.filter(r => r.side === 'fr' && !r.hidden && (r.kind === 'line' || r.kind === 'skirm'));
-  const blds = MAP.buildings.slice().sort((a, b) => a.y - b.y);
+function aiPlan(me = 'fr') {
+  const dir = me === 'fr' ? 1 : -1;
+  const inf = regs.filter(r => r.side === me && !r.hidden && (r.kind === 'line' || r.kind === 'skirm'));
+  const blds = MAP.buildings.slice().sort((a, b) => (a.y - b.y) * dir);
   // the nearer half of the buildings get a garrison each, the rest of the foot goes for the places beyond
   const toHold = blds.slice(0, Math.min(blds.length, Math.ceil(inf.length / 2)));
   const free = inf.slice();
   for (const b of toHold) { free.sort((p, q) => Math.hypot(p.x - b.x, p.y - b.y) - Math.hypot(q.x - b.x, q.y - b.y)); const r = free.shift(); if (!r) break;
     r.ai = { ...(r.ai || {}), role: 'garrison', b, obj: MAP.objectives.find(o => o.buildings.includes(b)) }; }
-  const far = MAP.objectives.slice().sort((a, b) => b.y - a.y);
+  const far = MAP.objectives.slice().sort((a, b) => (b.y - a.y) * dir);
   free.forEach((r, i) => { r.ai = { ...(r.ai || {}), role: 'assault', obj: far[Math.floor(i / 2) % far.length] }; });
 }
-function aiTick() {
-  const gb = regs.filter(r => r.side === 'gb' && r.state !== 'gone' && r.state !== 'rout' && !r.hidden);
-  const frSpent = regs.filter(r => r.side === 'fr' && r.kind !== 'art' && (r.state === 'gone' || strength(r) < r.maxMen * .35)).length;
+// one commander for either side: the French always, the British too in the preview
+function aiTick(me = 'fr') {
+  const foe = me === 'fr' ? 'gb' : 'fr', FW = me === 'fr' ? Math.PI / 2 : -Math.PI / 2, rearY = x => me === 'fr' ? MAP.frRidgeY(x) - 60 : MAP.ridgeY(x) + 75;
+  const gb = regs.filter(r => r.side === foe && r.state !== 'gone' && r.state !== 'rout' && !r.hidden);
+  const frSpent = regs.filter(r => r.side === me && r.kind !== 'art' && (r.state === 'gone' || strength(r) < r.maxMen * .35)).length;
   if (!gb.length) return;
   for (const r of regs) {
-    if (r.side !== 'fr' || r.state === 'rout' || r.state === 'gone' || r.melee) continue;
+    if (r.side !== me || r.state === 'rout' || r.state === 'gone' || r.melee) continue;
     const ai = r.ai || (r.ai = {});
     if (r.hidden) {
-      if (T > D.guard * SZ.time || frSpent >= (size === 'skirmish' ? 2 : 3) || score.gb > score.fr + 6) { r.hidden = false; ai.role = 'assault'; ai.obj = MAP.objectives.filter(o => o.holder === 'gb').sort((a, b) => b.value - a.value)[0] || MAP.objectives[0]; toast(r, 'The Imperial Guard advances!', true); }
+      if (T > D.guard * SZ.time || frSpent >= (size === 'skirmish' ? 2 : 3) || score[foe] > score[me] + 6) { r.hidden = false; ai.role = 'assault'; ai.obj = MAP.objectives.filter(o => o.holder === foe).sort((a, b) => b.value - a.value)[0] || MAP.objectives[0]; toast(r, 'The Imperial Guard advances!', true); }
       else continue;
     }
     const near = (pred, from = r) => gb.filter(pred).sort((a, b) => Math.hypot(a.x - from.x, a.y - from.y) - Math.hypot(b.x - from.x, b.y - from.y))[0];
@@ -781,7 +787,7 @@ function aiTick() {
     if (r.kind === 'cav') {
       ai.rest = (ai.rest || 0) - .8;
       ai.home = ai.home || { x: r.x, y: r.y };
-      if (r.charge || r.recoil > 0 || ai.rest > 0 || T < D.cav * SZ.time) { if (!r.charge && r.recoil <= 0 && !r.moving && Math.hypot(r.x - ai.home.x, r.y - ai.home.y) > 30) order(r, { type: 'move', x: ai.home.x, y: ai.home.y, face: Math.PI / 2 }); continue; }
+      if (r.charge || r.recoil > 0 || ai.rest > 0 || T < D.cav * SZ.time) { if (!r.charge && r.recoil <= 0 && !r.moving && Math.hypot(r.x - ai.home.x, r.y - ai.home.y) > 30) order(r, { type: 'move', x: ai.home.x, y: ai.home.y, face: FW }); continue; }
       // look for men caught in the open: not in square, not behind walls or among trees, ideally shaken, busy or disordered
       const t = near(x => (x.kind === 'line' || x.kind === 'skirm' || x.kind === 'art' || x.kind === 'cav') && x.form !== 'square' && !x.garrison && !MAP.isWood(x.x, x.y)
         && (x.kind === 'cav' ? x.charge || x.morale < 60 : x.morale < 80 || x.dis > 0 || T - (x.lastFired || 0) < 6 || x.kind === 'art' || x.melee) && Math.hypot(x.x - r.x, x.y - r.y) < 1000);
@@ -800,10 +806,10 @@ function aiTick() {
     if (ai.role === 'garrison') {
       const b = ai.b;
       if (b && !b.holder) { if (r.wantG !== b || (!r.moving && T - (ai.gT || 0) > 4)) { ai.gT = T; if (r.kind === 'line' && r.form !== 'column') setForm(r, 'column'); order(r, { type: 'garrison', b }); } continue; }
-      ai.role = 'assault'; if (b && b.holder && b.holder.side === 'gb') ai.t = b.holder;
+      ai.role = 'assault'; if (b && b.holder && b.holder.side === foe) ai.t = b.holder;
     }
     // a regiment that is badly cut up and shaken falls back towards its own ridge to take on drafts
-    if (ai.refit) { if (strength(r) >= r.maxMen * .7 && r.morale > 75 || (reserves.fr <= 0 && r.morale > 85)) ai.refit = false; else { if (!r.moving && Math.abs(r.y - MAP.frRidgeY(r.x) + 60) > 60) order(r, { type: 'move', x: r.x, y: MAP.frRidgeY(r.x) - 60, face: Math.PI / 2 }); continue; } }
+    if (ai.refit) { if (strength(r) >= r.maxMen * .7 && r.morale > 75 || (reserves[me] <= 0 && r.morale > 85)) ai.refit = false; else { if (!r.moving && Math.abs(r.y - MAP.frRidgeY(r.x) + 60) > 60) order(r, { type: 'move', x: r.x, y: rearY(r.x), face: FW }); continue; } }
     if (strength(r) < r.maxMen * .45 && r.morale < 60 && !r.charge && r.type !== 'fr_guard') { ai.refit = true; ai.t = null; continue; }
     // assault: fight whoever holds or guards our place; with nobody there, take it
     const o = ai.obj || MAP.objectives[0];
@@ -812,11 +818,11 @@ function aiTick() {
     ai.t = t;
     if (!t) {
       const freeB = o.buildings.find(b => !b.holder);
-      if (o.holder === 'fr' && Math.hypot(o.x - r.x, o.y - r.y) < o.r) {
+      if (o.holder === me && Math.hypot(o.x - r.x, o.y - r.y) < o.r) {
         // ours already: garrison an empty building, or move on to the next place the British hold
         if (freeB) { order(r, { type: 'garrison', b: freeB }); continue; }
-        const next = MAP.objectives.filter(q => q.holder !== 'fr').sort((a, b) => Math.hypot(a.x - r.x, a.y - r.y) - Math.hypot(b.x - r.x, b.y - r.y))[0];
-        if (next) ai.obj = next; else if (!r.moving) order(r, { type: 'move', x: r.x, y: r.y, face: Math.PI / 2 });
+        const next = MAP.objectives.filter(q => q.holder !== me).sort((a, b) => Math.hypot(a.x - r.x, a.y - r.y) - Math.hypot(b.x - r.x, b.y - r.y))[0];
+        if (next) ai.obj = next; else if (!r.moving) order(r, { type: 'move', x: r.x, y: r.y, face: FW });
         continue;
       }
       if (freeB && Math.hypot(o.x - r.x, o.y - r.y) < o.r + 200) { order(r, { type: 'garrison', b: freeB }); continue; }
@@ -825,7 +831,7 @@ function aiTick() {
     }
     const d = Math.hypot(t.x - r.x, t.y - r.y), want = r.kind === 'skirm' ? 210 : 150;
     // attack together: wait just out of musket range until a partner with the same objective has caught up
-    const mates = regs.filter(q => q !== r && q.side === 'fr' && q.ai && q.ai.obj === o && q.ai.role === 'assault' && !q.ai.refit && q.state === 'ok' && !q.hidden && q.kind === 'line');
+    const mates = regs.filter(q => q !== r && q.side === me && q.ai && q.ai.obj === o && q.ai.role === 'assault' && !q.ai.refit && q.state === 'ok' && !q.hidden && q.kind === 'line');
     const lag = mates.length && mates.every(q => Math.hypot(t.x - q.x, t.y - q.y) > d + 180);
     if (r.kind === 'line' && lag && d < 480 && d > 300 && T - (ai.waitT ??= T) < 45) { if (r.moving) order(r, { type: 'move', x: r.x, y: r.y, face: Math.atan2(t.y - r.y, t.x - r.x) }); continue; }
     if (!lag) ai.waitT = null;
@@ -848,6 +854,7 @@ function aiTick() {
 // ---------------- setting up the battle ----------------
 function setup() {
   SZ = SIZES[size]; WW = SZ.W; WH = SZ.H; TERR.limit = SZ.limit;
+  document.querySelectorAll('.size button').forEach(x => { x.classList.toggle('on', x.dataset.s === size); x.setAttribute('aria-pressed', x.dataset.s === size); });
   D = DIFFS[diff]; reserves.gb = Math.round(D.res[0] * SZ.res); reserves.fr = Math.round(D.res[1] * SZ.res); endHold = { gb: 0, fr: 0 };
   regs = []; figs = []; bodies = []; fx = []; smoke = []; balls = []; T = 0; over = false; aiT = 0; props = []; seen.clear();
   score = { gb: 0, fr: 0 }; scoreT = 0; group = new Set();
@@ -906,7 +913,7 @@ function setup() {
   frR('fr_art', 'Horse battery of the cavalry', 2, 1000, -6, 'the horse battery');
   addReg('fr', 'fr_guard', '1er Grenadiers à Pied de la Garde', 24, cx, 80, S, { short: 'the Old Guard', form: 'column', hidden: true });
   }
-  aiPlan();
+  aiPlan('fr'); if (DEMO) aiPlan('gb');
   sel = regs.find(r => r.type === 'gb_high') || regs[0]; group = new Set([sel]); follow = true; cam.x = sel.x; cam.y = sel.y - 120;
   buildCards();
 }
@@ -1003,7 +1010,7 @@ function drawFlag(ctx, r) {
 }
 
 // lens shader (from the tilt-shift test): graded depth of field, fish-eye bulge, vignette, hard sun
-const lens = { band: .10, blur: .40, lens: .45, sun: true, grim: true, grain: .5 };
+const lens = { band: .10, blur: .40, lens: .45, sun: true, grim: true, grain: .7 };
 const stillGrain = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let gl = null, glc = null, glU = {}, glTex;
 function initGL() {
@@ -1050,8 +1057,8 @@ void main(){
     c2+=vec3(.035,.02,-.02)*smoothstep(.3,.7,l);c2=c2/(1.+max(c2-.85,0.)*1.2);col.rgb=mix(col.rgb,c2,sun);}
   // film grain: two sizes of clump, strongest in the mid-tones, new every frame like real film
   if(grain>0.){float l=dot(col.rgb,vec3(.299,.587,.114));
-    float n=.65*hash(floor(px)+seed)+.35*hash(floor(px*.5)+seed*1.7)-.5;
-    float amp=grain*.2*(.35+2.6*l*(1.-l));
+    float n=.55*hash(floor(px*.7)+seed)+.45*hash(floor(px*.35)+seed*1.7)-.5;
+    float amp=grain*.3*(.35+2.6*l*(1.-l));
     col.rgb+=n*amp;col.rgb+=(vec3(hash(px+seed*3.1),hash(px+seed*5.3),hash(px+seed*7.7))-.5)*amp*.25;}
   o=vec4(clamp(col.rgb,0.,1.),1.);
 }`));
@@ -1229,7 +1236,7 @@ function regAt(w) {
 }
 view.addEventListener('contextmenu', e => e.preventDefault());
 view.addEventListener('pointerdown', e => {
-  view.setPointerCapture(e.pointerId);
+  view.setPointerCapture(e.pointerId); userT = performance.now();
   const w = v2w(e.offsetX, e.offsetY);
   drag = { b: e.button, sx: e.offsetX, sy: e.offsetY, wa: w, wb: w, moved: false, cam: { ...cam } };
 });
@@ -1362,7 +1369,7 @@ function checkEnd(dt = 0) {
   if (over) return;
   const lost = side => regs.filter(r => r.side === side).reduce((a, r) => a + r.maxMen - strength(r), 0);
   const mins = () => T < 90 ? 'barely a minute' : Math.round(T / 60) + ' minutes';
-  const finish = (title, text, won) => { over = true; $('endT').textContent = title; $('endP').textContent = `${text} Points ${score.gb} to ${score.fr}. British losses ${lost('gb')} men, French ${lost('fr')}.`; $('end').hidden = false; SND.stinger(won); };
+  const finish = (title, text, won) => { over = true; $('endT').textContent = title; $('endP').textContent = `${text} Points ${score.gb} to ${score.fr}. British losses ${lost('gb')} men, French ${lost('fr')}.`; $('end').hidden = false; SND.stinger(won); if (DEMO) setTimeout(() => { $('end').hidden = true; setup(); }, 8000); };
   for (const s of ['gb', 'fr']) {
     const rs = regs.filter(r => r.side === s && r.kind !== 'art' && !(s === 'fr' && r.type === 'fr_guard' && r.hidden));
     const broken = rs.filter(r => r.state === 'rout' || r.state === 'gone' || strength(r) < r.maxMen * .25).length;
@@ -1401,6 +1408,12 @@ function frame(ts) {
   if (keys.a || keys.arrowleft) { cam.x -= pan; follow = false; } if (keys.d || keys.arrowright) { cam.x += pan; follow = false; }
   if (follow && sel && sel.state !== 'gone') { const k = Math.min(1, rdt * 3); cam.x += (sel.x - cam.x) * k; cam.y += (sel.y - 20 - cam.y) * k; }
   clampCam();
+  // the preview's camera moves to wherever the fighting is hottest every 14 seconds, unless you have just taken over
+  if (DEMO && !paused && !over && performance.now() - userT > 30000 && (dirT += rdt) > 14) { dirT = 0;
+    let best = null, bs = -1; for (const r of regs) { if (r.state === 'gone' || r.hidden || !strength(r)) continue;
+      const sc = (r.melee ? 50 : 0) + (r.charge ? 30 : 0) + (r.state === 'rout' ? 10 : 0) + Math.max(0, 20 - (T - r.lastHit)) + (T - (r.lastFired || -99) < 4 ? 8 : 0) + (r.side === 'gb' ? 2 : 0);
+      if (sc > bs) { bs = sc; best = r; } }
+    if (best) { sel = best; group = new Set(best.side === 'gb' ? [best] : []); follow = true; buildCards(); } }
   // lens focus: the followed regiment, else the mouse, else the middle
   let f, fr = 0;
   if (follow && sel && sel.state !== 'gone') { f = w2v(sel.x, sel.y - 12); fr = regRadius(sel) * cam.z * .55; }
@@ -1412,7 +1425,7 @@ function frame(ts) {
 let uiT = 0;
 function step(dt) {
   T += dt;
-  aiT -= dt; if (aiT <= 0) { aiT = .8; aiTick(); }
+  aiT -= dt; if (aiT <= 0) { aiT = .8; aiTick('fr'); if (DEMO) aiTick('gb'); }
   for (const r of regs) updateReg(r, dt);
   for (const m of figs) if (m.alive) updateFig(m, dt);
   for (const m of bodies) if (m.deadT < 3) updateFig(m, dt);
@@ -1462,6 +1475,7 @@ addEventListener('resize', () => { resize(); clampCam(); });
 resize(); makeSmokeBlob();
 loadSprites(p => { $('prog').style.width = Math.round(p * 100) + '%'; }).then(() => {
   setup(); $('begin').disabled = false; $('begin').textContent = 'Take command';
+  if (DEMO) { $('intro').hidden = true; paused = false; document.querySelector('#top h1').textContent = 'Over the Top: 1815 · preview, AI against AI'; }
   requestAnimationFrame(frame);
 }).catch(e => { $('begin').textContent = 'Sprites failed to load'; console.error(e); });
 paused = true;
