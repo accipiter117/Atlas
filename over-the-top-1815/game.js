@@ -1,0 +1,982 @@
+// Over the Top: 1815. A small Napoleonic command battle with the miniature lens.
+// Sprites are Sprite Forge 3D sheets (British), with French copies recoloured from them.
+{
+const META = window.SPRITE_META;
+const DIRS = ['E','SE','S','SW','W','NW','N','NE'];
+const WW = 1800, WH = 1250;               // world size in world pixels
+const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const $ = id => document.getElementById(id);
+
+// ---------------- sprites ----------------
+const IMG = {};
+async function loadSprites(onProgress) {
+  const keys = Object.keys(META); let done = 0;
+  await Promise.all(keys.map(k => new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => { IMG[k] = { im, sil: null }; done++; onProgress(done / keys.length); res(); };
+    im.onerror = rej; im.src = 'sprites/' + k + '.webp';
+  })));
+  // solid silhouettes (opaque pixels only, skipping the baked soft shadow) for cast shadows
+  // (multiplying the alpha by itself twice all but removes the soft shadow and keeps the figure solid)
+  for (const k of keys) {
+    const { im } = IMG[k], c = mk(im.width, im.height), x = c.getContext('2d');
+    x.drawImage(im, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(c, 0, 0); x.drawImage(c, 0, 0);
+    x.globalCompositeOperation = 'source-in'; x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); IMG[k].sil = c;
+  }
+}
+const SUN = { sx: -0.85, sy: -0.42 };
+function frameOf(key, anim, t) {
+  const A = META[key].anims[anim] || META[key].anims.idle;
+  let f = Math.floor(t / A.ms); f = A.loop ? f % A.n : Math.min(f, A.n - 1);
+  return [A, A.cols ? A.cols[f] : f];
+}
+const animLen = (key, anim) => { const A = META[key].anims[anim]; return A ? A.ms * A.n : 0; };
+function drawSprite(ctx, key, anim, dir, t, vx, vy, z, alpha, shadow) {
+  const S = META[key]; const [A, col] = frameOf(key, anim, t);
+  let rn = DIRS[dir], flip = false; if (S.mirror[rn]) { rn = S.mirror[rn]; flip = true; }
+  const row = S.rows.indexOf(rn); const im = shadow ? IMG[key].sil : IMG[key].im;
+  if (shadow) ctx.setTransform(z * (flip ? -1 : 1), 0, SUN.sx * z, SUN.sy * z, Math.round(vx), Math.round(vy));
+  else ctx.setTransform(z * (flip ? -1 : 1), 0, 0, z, Math.round(vx), Math.round(vy));
+  if (alpha !== null && alpha !== undefined) ctx.globalAlpha = alpha;
+  ctx.drawImage(im, col * A.w, A.y + row * A.h, A.w, A.h, -A.ox, -A.oy, A.w, A.h);
+  ctx.globalAlpha = 1;
+}
+const dirOf = (dx, dy) => ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8;
+
+// ---------------- terrain ----------------
+let bg, props = [], cover = [], bloodC, bctx;
+const BLOOD = ['#4e0a0a', '#640e0e', '#7a1212', '#8a1714', '#3c0606'];
+// a splat painted into the ground layer: a pool, a spray of drops thrown one way, a few smears
+function splat(x, y, size, ang) {
+  if (!bctx) return; const g = bctx, s = size;
+  g.globalAlpha = .9; g.fillStyle = BLOOD[Math.random() * 3 | 0];
+  g.beginPath(); g.ellipse(x, y, 2.2 * s + rnd(0, 1.5), 1.2 * s + rnd(0, 1), rnd(-.3, .3), 0, 7); g.fill();
+  g.fillStyle = BLOOD[4]; g.beginPath(); g.ellipse(x + rnd(-1, 1), y + rnd(-.5, .5), 1.2 * s, .7 * s, 0, 0, 7); g.fill();
+  const n = 6 + s * 5;
+  for (let i = 0; i < n; i++) {
+    const a = ang + rnd(-.9, .9), d = rnd(2, 7 + s * 6), r = rnd(.5, 1.4 + s * .3);
+    g.fillStyle = BLOOD[Math.random() * BLOOD.length | 0]; g.globalAlpha = rnd(.65, .95);
+    g.beginPath(); g.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d * .55, r * 1.4, r, a, 0, 7); g.fill();
+  }
+  if (s > 1.5) for (let i = 0; i < 3; i++) { const a = ang + rnd(-.4, .4), L = rnd(6, 14) * s * .5; g.strokeStyle = BLOOD[1]; g.globalAlpha = .7; g.lineWidth = rnd(1, 2);
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L * .55); g.stroke(); }
+  g.globalAlpha = 1;
+}
+// a spurt of blood in the air: drops thrown up and out that land as more splats, plus a burst at the wound
+function gore(x, y, size, ang) {
+  splat(x, y, size, ang);
+  fx.push({ k: 'burst', x, y: y - 14, t: 0, life: .28, s: size, ang });
+  const n = Math.round(5 + size * 6);
+  for (let i = 0; i < n; i++) { const a = ang + rnd(-1.1, 1.1), v = rnd(20, 55) * (.6 + size * .4);
+    fx.push({ k: 'drop', x, y, z: rnd(10, 20), vx: Math.cos(a) * v, vy: Math.sin(a) * v * .55, vz: rnd(10, 70), t: 0, life: 2, r: rnd(.8, 1.6) }); }
+}
+function tree(sz) {
+  const r = Math.round(sz), c = mk(r * 2 + 6, r * 2 + 14), x = c.getContext('2d'), cx = r + 3, cy = r + 2;
+  x.fillStyle = '#4a3520'; x.fillRect(cx - 1, cy + r - 3, 3, 11);
+  const blob = (ox, oy, rr, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx + ox, cy + oy, rr, 0, 7); x.fill(); };
+  blob(0, 0, r, '#2f4a22'); blob(-r * .3, -r * .25, r * .7, '#3d5d2a'); blob(r * .25, r * .2, r * .6, '#355226'); blob(-r * .35, -r * .45, r * .35, '#577d38');
+  for (let i = 0; i < r * 3; i++) { x.fillStyle = Math.random() < .5 ? '#5a8239' : '#26401c'; x.fillRect(cx + rnd(-r, r) * .8 | 0, cy + rnd(-r, r) * .8 | 0, 1, 1); }
+  const s = mk(c.width, c.height), sx = s.getContext('2d'); sx.drawImage(c, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillRect(0, 0, s.width, s.height);
+  return { c, s, ox: cx, oy: cy + r + 8 };
+}
+function buildTerrain() {
+  bg = mk(WW, WH); const g = bg.getContext('2d');
+  const sw = Math.ceil(WW / 8), sh = Math.ceil(WH / 8), sm = mk(sw, sh), sx = sm.getContext('2d');
+  const grass = [[100, 112, 66], [106, 118, 70], [92, 106, 62], [112, 122, 76]];
+  for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) { const c = grass[Math.random() * 4 | 0]; sx.fillStyle = `rgb(${c})`; sx.fillRect(x, y, 1, 1); }
+  g.imageSmoothingEnabled = true; g.drawImage(sm, 0, 0, WW, WH);
+  // fields: a jittered grid of crops
+  const xs = [0, 330, 640, 940, 1220, 1520, WW].map((v, i, a) => i && i < a.length - 1 ? v + rnd(-40, 40) : v);
+  const ys = [0, 300, 560, 760, 1010, WH].map((v, i, a) => i && i < a.length - 1 ? v + rnd(-30, 30) : v);
+  const crops = [
+    { c: '#a8955e', s: '#94814d', a: .5 }, { c: '#b0a06c', s: '#9a8a58', a: .5 }, { c: '#7a8c52', s: '#6a7c46', a: .4 },
+    { c: '#7e6447', s: '#675038', a: .6 }, { c: '#869659', s: '#76864c', a: .3 }, { c: '#9a9062', s: '#867c50', a: .45 }];
+  for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < ys.length - 1; j++) {
+    if (Math.random() < .2) continue; const k = crops[Math.random() * crops.length | 0];
+    const x0 = xs[i] + 6, y0 = ys[j] + 6, x1 = xs[i + 1] - 6, y1 = ys[j + 1] - 6;
+    g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.clip();
+    g.globalAlpha = .82; g.fillStyle = k.c; g.fillRect(x0, y0, x1 - x0, y1 - y0); g.globalAlpha = 1;
+    g.strokeStyle = k.s; g.globalAlpha = k.a; g.lineWidth = 1.5; const ang = Math.random() < .5 ? 0 : 1;
+    for (let t = -200; t < 1400; t += 5) { g.beginPath(); if (ang) { g.moveTo(x0 + t, y0); g.lineTo(x0 + t - 60, y1); } else { g.moveTo(x0, y0 + t); g.lineTo(x1, y0 + t + 20); } g.stroke(); }
+    g.globalAlpha = 1; g.restore();
+  }
+  // per-pixel grain
+  const id = g.getImageData(0, 0, WW, WH), d = id.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() * 18 - 9) | 0; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(id, 0, 0);
+  // the road
+  const road = (w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(880, WH + 10); g.bezierCurveTo(760, 900, 1060, 520, 960, -10); g.stroke(); };
+  road(18, '#8c7550'); road(13, '#a8906a'); g.setLineDash([3, 5]); road(1, '#7a6444'); g.setLineDash([]);
+  // hedgerows along some field edges, with baked shadows
+  const hedge = (x0, y0, x1, y1) => {
+    const n = Math.hypot(x1 - x0, y1 - y0) / 6;
+    for (const pass of [0, 1]) for (let i = 0; i <= n; i++) {
+      const t = i / n, x = x0 + (x1 - x0) * t + rnd(-1.5, 1.5), y = y0 + (y1 - y0) * t + rnd(-1.5, 1.5), r = rnd(4, 6.5);
+      g.fillStyle = pass ? (Math.random() < .3 ? '#4d6b30' : '#3a5526') : 'rgba(20,24,10,.35)';
+      g.beginPath(); g.arc(x + (pass ? 0 : 5), y + (pass ? 0 : 3), r, 0, 7); g.fill();
+    }
+  };
+  for (let i = 1; i < xs.length - 1; i++) for (let j = 0; j < ys.length - 1; j++) if (Math.random() < .45) hedge(xs[i], ys[j] + 20, xs[i], ys[j + 1] - 20);
+  for (let j = 1; j < ys.length - 1; j++) for (let i = 0; i < xs.length - 1; i++) if (Math.random() < .35 && !(j === 1 || j === 4)) hedge(xs[i] + 20, ys[j], xs[i + 1] - 20, ys[j]);
+  // a gentle ridge in front of the British line
+  const rg = g.createLinearGradient(0, 960, 0, 1010); rg.addColorStop(0, 'rgba(255,240,200,0)'); rg.addColorStop(.5, 'rgba(255,240,200,.10)'); rg.addColorStop(1, 'rgba(40,30,10,.10)');
+  g.fillStyle = rg; g.fillRect(0, 960, WW, 50);
+  // the farm: a walled yard, a house and a barn, an orchard beside it
+  const fx = 470, fy = 600;
+  g.fillStyle = 'rgba(30,24,14,.35)'; g.fillRect(fx - 60 + 5, fy - 50 + 3, 140, 100);
+  g.fillStyle = '#9a8f78'; g.fillRect(fx - 60, fy - 50, 140, 100); g.fillStyle = '#7d6f55'; g.fillRect(fx - 54, fy - 44, 128, 88);
+  g.fillStyle = '#8a7d63'; for (let i = 0; i < 60; i++) g.fillRect(fx - 54 + rnd(0, 128) | 0, fy - 44 + rnd(0, 88) | 0, 2, 2);
+  g.fillStyle = '#7d6f55'; g.fillRect(fx + 76, fy - 6, 6, 18);
+  props.push({ kind: 'house', dir: 1, x: fx - 15, y: fy + 10 }, { kind: 'house', dir: 3, x: fx + 40, y: fy - 18 });
+  cover.push({ x0: fx - 70, y0: fy - 60, x1: fx + 90, y1: fy + 60, name: 'the farm' });
+  const tr = [tree(7), tree(8), tree(9), tree(12), tree(14)];
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) props.push({ kind: 'tree', t: tr[i % 3], x: 640 + i * 32 + rnd(-4, 4), y: 560 + j * 30 + rnd(-4, 4) });
+  cover.push({ x0: 625, y0: 545, x1: 755, y1: 670, name: 'the orchard' });
+  for (let i = 0; i < 34; i++) props.push({ kind: 'tree', t: tr[3 + (Math.random() * 2 | 0)], x: rnd(1420, 1700), y: rnd(470, 780) });
+  cover.push({ x0: 1410, y0: 460, x1: 1710, y1: 790, name: 'the wood' });
+  for (let i = 0; i < 10; i++) props.push({ kind: 'tree', t: tr[3], x: rnd(40, 1760), y: Math.random() < .5 ? rnd(20, 150) : rnd(1110, 1230) });
+}
+const inCover = p => cover.find(c => p.x > c.x0 && p.x < c.x1 && p.y > c.y0 && p.y < c.y1);
+
+// ---------------- units ----------------
+// kinds: line (line infantry), skirm (light infantry), cav, art
+const TYPES = {
+  gb_line: { kind: 'line', man: 'gb_line', off: 'gb_off', disc: 1.0, range: 200, acc: .10 },
+  gb_high: { kind: 'line', man: 'gb_high', off: 'gb_off', disc: .8, range: 200, acc: .10, melee: 1.3 },
+  gb_rifle: { kind: 'skirm', man: 'gb_rifle', off: 'gb_off', disc: .9, range: 290, acc: .17 },
+  gb_cav: { kind: 'cav', man: 'gb_cav', disc: .9, melee: 2.2 },
+  gb_art: { kind: 'art', gun: 'gb_gun', ram: 'gb_ram', lin: 'gb_lin', disc: 1.0, range: 1050 },
+  fr_line: { kind: 'line', man: 'fr_line', off: 'fr_off', disc: .9, range: 195, acc: .115 },
+  fr_gren: { kind: 'line', man: 'fr_gren', off: 'fr_off', disc: .75, range: 195, acc: .12, melee: 1.4 },
+  fr_guard: { kind: 'line', man: 'fr_guard', off: 'fr_off', disc: .5, range: 195, acc: .13, melee: 1.7 },
+  fr_volt: { kind: 'skirm', man: 'fr_volt', off: 'fr_off', disc: 1.0, range: 230, acc: .12 },
+  fr_cav: { kind: 'cav', man: 'fr_cav', disc: .7, melee: 2.6, armour: .65 },
+  fr_art: { kind: 'art', gun: 'fr_gun', ram: 'fr_ram', lin: 'fr_lin', disc: 1.0, range: 1050 },
+};
+// difficulty: shooting, steadiness, reserves and how soon the French commit
+const DIFFS = {
+  easy: { gbAcc: 1.15, frAcc: .7, gbDisc: .75, frDisc: 1.15, res: [72, 28], cav: 95, delay: 1.8, guard: 200 },
+  normal: { gbAcc: 1, frAcc: 1, gbDisc: 1, frDisc: 1, res: [48, 48], cav: 50, delay: 1, guard: 110 },
+  hard: { gbAcc: .95, frAcc: 1.12, gbDisc: 1.1, frDisc: .9, res: [36, 64], cav: 35, delay: .8, guard: 90 },
+};
+let diff = 'easy', D = DIFFS.easy;
+const SPEED = { line: 22, column: 27, square: 6, skirm: 28, cav: 48, art: 13, run: 46, gallop: 95, rout: 44 };
+let pruneT = 0, regs = [], figs = [], bodies = [], fx = [], smoke = [], balls = [], T = 0, over = false;
+let sel = null, follow = true;
+const FWD = a => ({ x: Math.cos(a), y: Math.sin(a) }), LAT = a => ({ x: -Math.sin(a), y: Math.cos(a) });
+
+function addReg(side, type, name, n, x, y, face, opts = {}) {
+  const ty = TYPES[type];
+  const r = { side, type, ty, kind: ty.kind, name, short: opts.short || name, x, y, face, tx: x, ty2: y, tface: face, maxMen: n,
+    form: ty.kind === 'skirm' ? 'skirm' : ty.kind === 'cav' ? 'cavline' : ty.kind === 'art' ? 'battery' : (opts.form || 'line'),
+    files: opts.files || 0, morale: 100, state: 'ok', men: [], off: null, fireT: rnd(1, 3), forming: 0, hold: false,
+    target: null, charge: null, melee: null, lastHit: -99, rallied: 0, ai: opts.ai || null, flag: side, reserve: !!opts.reserve,
+    hidden: !!opts.hidden, id: regs.length, recoil: 0, broken: false, routT: 0 };
+  if (ty.kind === 'art') {
+    for (let g = 0; g < n; g++) {
+      r.men.push(mkFig(r, ty.gun, 'gun', g)); r.men.push(mkFig(r, ty.ram, 'ram', g)); r.men.push(mkFig(r, ty.lin, 'lin', g));
+    }
+    r.maxMen = n * 2;
+  } else {
+    for (let i = 0; i < n; i++) r.men.push(mkFig(r, ty.man, 'man', i));
+    if (ty.off) r.off = mkFig(r, ty.off, 'off', 0);
+  }
+  const sl = slots(r); r.men.forEach((m, i) => { m.x = sl[i].x + rnd(-1, 1); m.y = sl[i].y + rnd(-1, 1); });
+  if (r.off) { const o = offSlot(r); r.off.x = o.x; r.off.y = o.y; }
+  regs.push(r); return r;
+}
+function mkFig(r, key, role, gun) {
+  const f = { reg: r, key, role, gun, x: r.x, y: r.y, anim: 'idle', t: rnd(0, 2000), dir: dirOf(Math.cos(r.face), Math.sin(r.face)),
+    alive: true, pend: -1, kneel: false, jx: rnd(-6, 6), jy: rnd(-6, 6), busy: 0 };
+  figs.push(f); return f;
+}
+const alive = r => r._al || (r._al = r.men.filter(m => m.alive));
+const strength = r => r.kind === 'art' ? alive(r).filter(m => m.role !== 'gun').length : alive(r).length;
+function slots(r) {
+  const ms = r.kind === 'art' ? r.men : alive(r), n = ms.length, f = FWD(r.face), l = LAT(r.face), out = [];
+  const at = (a, b) => ({ x: r.x + l.x * a - f.x * b, y: r.y + l.y * a - f.y * b });
+  if (r.form === 'line') {
+    const files = clamp(r.files || Math.ceil(n / 2), 2, n);
+    for (let i = 0; i < n; i++) { const rank = Math.floor(i / files), file = i % files, inRank = Math.min(files, n - rank * files);
+      out.push({ ...at((file - (inRank - 1) / 2) * 8.5, rank * 10), face: r.face, rank }); }
+  } else if (r.form === 'column') {
+    const files = 6;
+    for (let i = 0; i < n; i++) { const rank = Math.floor(i / files), file = i % files, inRank = Math.min(files, n - rank * files);
+      out.push({ ...at((file - (inRank - 1) / 2) * 8.5, rank * 9), face: r.face, rank }); }
+  } else if (r.form === 'square') {
+    const side = Math.max(2, Math.ceil(n / 4)), half = side * 8.5 / 2 + 4;
+    for (let i = 0; i < n; i++) { const s = i % 4, k = Math.floor(i / 4), off = (k - (side - 1) / 2) * 8.5;
+      const ang = r.face + s * Math.PI / 2, F = FWD(ang), L2 = LAT(ang);
+      out.push({ x: r.x + F.x * half + L2.x * off, y: r.y + F.y * half + L2.y * off, face: ang, rank: 0, kneel: true }); }
+  } else if (r.form === 'skirm') {
+    const sp = r.files ? r.files : 22;
+    for (let i = 0; i < n; i++) { const m = ms[i];
+      out.push({ ...at((i - (n - 1) / 2) * sp + m.jx, (i % 2) * 14 + m.jy), face: r.face, rank: 0 }); }
+  } else if (r.form === 'cavline' || r.form === 'cavcol') {
+    const files = r.form === 'cavcol' ? 2 : clamp(r.files || Math.ceil(n / 2), 1, n);
+    for (let i = 0; i < n; i++) { const rank = Math.floor(i / files), file = i % files, inRank = Math.min(files, n - rank * files);
+      out.push({ ...at((file - (inRank - 1) / 2) * 26, rank * 34), face: r.face, rank }); }
+  } else if (r.form === 'battery') {
+    const guns = n / 3;
+    for (let i = 0; i < n; i++) { const g = Math.floor(i / 3), role = i % 3, gx = (g - (guns - 1) / 2) * 64;
+      out.push(role === 0 ? { ...at(gx, 0), face: r.face } : role === 1 ? { ...at(gx - 14, -6), face: r.face + 0.6 } : { ...at(gx + 15, 14), face: r.face - 0.4 }); }
+  }
+  return out;
+}
+function offSlot(r) {
+  const f = FWD(r.face), l = LAT(r.face), n = alive(r).length;
+  if (r.form === 'square') return { x: r.x, y: r.y };
+  if (r.form === 'line') { const files = clamp(r.files || Math.ceil(n / 2), 2, n); return { x: r.x + l.x * (files * 4.25 + 8), y: r.y + l.y * (files * 4.25 + 8) }; }
+  if (r.form === 'skirm') return { x: r.x - f.x * 22, y: r.y - f.y * 22 };
+  return { x: r.x + l.x * 32 - f.x * 4, y: r.y + l.y * 32 - f.y * 4 };
+}
+const regRadius = r => r.form === 'line' ? Math.max(20, clamp(r.files || alive(r).length / 2, 2, 40) * 4.5) : r.form === 'skirm' ? alive(r).length * 11 : r.kind === 'cav' ? 70 : r.kind === 'art' ? 60 : 30;
+
+// ---------------- orders ----------------
+function order(r, o) {
+  if (!r || r.state === 'rout' || r.state === 'gone' || r.side !== 'gb' && o.player) return;
+  r.charge = null; r.target = null; if (r.melee) return;
+  if (o.type === 'move') { r.tx = o.x; r.ty2 = o.y; if (o.face !== null && o.face !== undefined) r.tface = o.face; else if (Math.hypot(o.x - r.x, o.y - r.y) > 30) r.tface = Math.atan2(o.y - r.y, o.x - r.x); }
+  if (o.type === 'form') { r.tx = o.x; r.ty2 = o.y; r.tface = o.face; if (o.files) r.files = o.files; if (r.kind === 'line' && r.form !== 'line') setForm(r, 'line'); }
+  if (o.type === 'attack') { r.target = o.target; if (r.kind === 'cav') { r.charge = o.target; } }
+  if (o.type === 'charge' || (o.type === 'attack' && r.kind === 'cav')) { r.charge = o.target; if (r.side === 'gb' || r.kind === 'cav') SND.bugle(r.x, r.y); else SND.drumCharge(r.x, r.y); }
+}
+function setForm(r, form) {
+  if (r.form === form || r.state === 'rout') return;
+  if (r.kind === 'cav') { r.form = form === 'column' ? 'cavcol' : 'cavline'; return; }
+  if (r.kind === 'art') return;
+  if (form === 'skirm' && r.kind !== 'skirm') return;
+  r.form = form; r.forming = form === 'square' ? 3.2 : 2.0; if (form === 'square') SND.drumRoll(r.x, r.y);
+  if (form === 'square') { r.tx = r.x; r.ty2 = r.y; }
+}
+
+// ---------------- combat ----------------
+function nearestEnemyReg(r, range, arc) {
+  let best = null, bd = range;
+  for (const e of regs) {
+    if (e.side === r.side || e.state === 'gone' || e.hidden || strength(e) === 0) continue;
+    const d = Math.hypot(e.x - r.x, e.y - r.y) - regRadius(e) * .5;
+    if (d > bd) continue;
+    if (arc && r.form !== 'square' && r.form !== 'skirm') { let da = Math.atan2(e.y - r.y, e.x - r.x) - r.face; da = Math.atan2(Math.sin(da), Math.cos(da)); if (Math.abs(da) > arc) continue; }
+    bd = d; best = e;
+  }
+  return best;
+}
+function nearestTroops(r, range) { let best = null, bd = range; for (const e of regs) { if (e.side === r.side || e.kind === 'art' || e.state === 'gone' || e.state === 'rout' || e.hidden || !strength(e)) continue; const d = Math.hypot(e.x - r.x, e.y - r.y); if (d < bd) { bd = d; best = e; } } return best; }
+const muzzle = m => { const a = m.dir * Math.PI / 4; return { x: m.x + Math.cos(a) * 9, y: m.y - 20 + Math.sin(a) * 4 }; };
+function kill(m, how, from) {
+  if (!m.alive) return; m.alive = false; const r = m.reg; r._al = null;
+  const ang = from ? Math.atan2(m.y - from.y, m.x - from.x) : rnd(0, 6.28);
+  if (m.role !== 'gun') gore(m.x, m.y, how === 'ball' ? 3 : how === 'melee' ? 1.8 : r.kind === 'cav' ? 2.2 : 1.1, ang);
+  m.anim = m.role === 'gun' ? 'death' : (META[m.key].anims['death-fall'] ? 'death-fall' : 'death'); m.t = 0; m.deadT = 0;
+  bodies.push(m);
+  if (m.role === 'off') { r.off = null; hurt(r, 14); toast(r, `${r.short}: the officer is down`); return; }
+  hurt(r, 100 / Math.max(r.maxMen, 10) * 1.7);
+  r.lastHit = T;
+  if (r.kind === 'art' && strength(r) === 0) { for (const g of r.men) if (g.alive && g.role === 'gun') g.silent = true; }
+}
+function hurt(r, amt) { r.morale = Math.max(0, r.morale - amt * r.ty.disc * (r.side === 'gb' ? D.gbDisc : D.frDisc)); }
+function shootAt(m, e, acc) {
+  const r = m.reg, mz = muzzle(m), pool = e.kind === 'art' ? alive(e).filter(x => x.role !== 'gun') : alive(e).concat(e.off && e.off.alive ? [e.off] : []);
+  if (!pool.length) return;
+  let tgt = pool[0], bd = 1e9; for (let k = 0; k < 3; k++) { const c = pool[Math.random() * pool.length | 0]; const d = dist(c, m); if (d < bd) { bd = d; tgt = c; } }
+  const range = r.ty.range || 200, d = dist(m, tgt);
+  let p = acc * (r.side === 'gb' ? D.gbAcc : D.frAcc) * (1 - 0.55 * clamp(d / range, 0, 1));
+  p *= ({ line: 1, column: 1.35, square: 1.5, skirm: .35, cavline: 1.05, cavcol: 1.05, battery: .6 }[e.form] || 1) * (e.ty.armour || 1);
+  if (inCover(tgt)) p *= .55; if (r.morale < 35) p *= .7;
+  smokePuff(mz.x, mz.y, 3.5, 2.4, rnd(6, 9), .5); SND.shot(mz.x, mz.y);
+  fx.push({ k: 'flash', x: mz.x, y: mz.y, t: 0, life: .06 });
+  if (Math.random() < p) { kill(tgt, 'shot', m); }
+  e.underFire = T;
+}
+function smokePuff(x, y, r, vr, life, a) { if (smoke.length > 900) smoke.shift(); smoke.push({ x, y, r, vr, life, a, t: 0 }); }
+function fireRoundshot(g, e) {
+  const f = FWD(Math.atan2(e.y - g.y, e.x - g.x)); const aim = { x: e.x + rnd(-18, 18), y: e.y + rnd(-18, 18) };
+  const d = Math.hypot(aim.x - g.x, aim.y - g.y), ang = Math.atan2(aim.y - g.y, aim.x - g.x) + rnd(-.03, .03);
+  const v = 360, d1 = d * rnd(.72, 1.02), t1 = d1 / v, G = 500, h0 = 10;
+  balls.push({ x: g.x + Math.cos(ang) * 24, y: g.y + Math.sin(ang) * 12, h: h0, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, vh: (0.5 * G * t1 * t1 - h0) / t1, G, kills: 0, hit: new Set(), side: g.reg.side, life: 0 });
+  for (let i = 0; i < 6; i++) smokePuff(g.x + f.x * (24 + i * 7) + rnd(-4, 4), g.y - 8 + f.y * (10 + i * 4), rnd(6, 9), rnd(5, 8), rnd(10, 14), .6);
+  fx.push({ k: 'flash', x: g.x + f.x * 26, y: g.y - 8 + f.y * 10, t: 0, life: .1, big: 1 }); SND.cannon(g.x, g.y);
+}
+function updateBalls(dt) {
+  for (const b of balls) {
+    const steps = 3; for (let s = 0; s < steps; s++) {
+      const h = dt / steps; b.x += b.vx * h; b.y += b.vy * h; b.life += h;
+      if (b.rolling) { const sp = Math.hypot(b.vx, b.vy), ns = Math.max(0, sp - 260 * h); b.vx *= ns / (sp || 1); b.vy *= ns / (sp || 1); if (ns < 5) b.dead = true; }
+      else { b.vh -= b.G * h; b.h += b.vh * h;
+        if (b.h <= 0) { b.h = 0; const sp = Math.hypot(b.vx, b.vy);
+          fx.push({ k: 'dust', x: b.x, y: b.y, t: 0, life: .9, n: 6 }); SND.thud(b.x, b.y);
+          for (let i = 0; i < 3; i++) smokePuff(b.x + rnd(-4, 4), b.y + rnd(-2, 2), 3, 6, 1.6, .35);
+          if (sp > 160) { b.vh = Math.abs(b.vh) * .42; b.vx *= .72; b.vy *= .72; } else b.rolling = true; } }
+      if (b.h < 24 && b.kills < 5) for (const m of figs) {
+        if (!m.alive || b.hit.has(m)) continue; const rr = m.reg.kind === 'cav' ? 10 : m.role === 'gun' ? 0 : m.reg.kind === 'art' ? 3 : 4.5;
+        if (Math.abs(m.x - b.x) < rr && Math.abs(m.y - b.y) < rr && (m.reg.side !== 'gb' || Math.random() < D.frAcc)) { b.hit.add(m); b.kills++; kill(m, 'ball', { x: b.x - b.vx, y: b.y - b.vy }); m.reg.underFire = T; hurt(m.reg, 1.5); }
+      }
+    }
+    if (b.x < -50 || b.x > WW + 50 || b.y < -50 || b.y > WH + 50 || b.life > 8) b.dead = true;
+  }
+  balls = balls.filter(b => !b.dead);
+}
+
+// ---------------- the simulation ----------------
+function updateReg(r, dt) {
+  if (r.state === 'gone') return;
+  const ms = alive(r), n = strength(r);
+  if (n === 0 && r.state !== 'gone') { r.state = 'gone'; return; }
+  if (r.hidden) return;
+  r.forming = Math.max(0, r.forming - dt);
+  // morale
+  if (r.state !== 'rout') {
+    if (T - r.lastHit > 5) r.morale = Math.min(100, r.morale + (r.off && r.off.alive ? 1.4 : .6) * dt);
+    if (n < r.maxMen * .35 && r.kind !== 'art' && !r.joining) r.morale = Math.min(r.morale, 20);
+    if (r.morale <= 28) rout(r);
+  } else {
+    r.routT += dt;
+    const chased = nearestEnemyReg(r, 220);
+    r.morale = Math.min(100, r.morale + (chased ? .8 : 6) * dt);
+    // a regiment that has broken too often leaves the field once it reaches the rear
+    if (r.rallied >= 3 && r.routT > 20 && Math.abs(r.y - (r.side === 'gb' ? WH - 60 : 60)) < 40) { r.state = 'gone'; for (const m of ms) if (m.role !== 'gun') m.alive = false; if (r.off) r.off.alive = false; r._al = null; toast(r, `${r.short} have left the field`, r.side === 'gb'); }
+    const need = r.off && r.off.alive ? 50 : 62;
+    if (r.morale > need && !chased && r.routT > 4 && r.rallied < 3) rally(r);
+  }
+  // centre movement
+  let speed = r.state === 'rout' ? SPEED.rout : r.kind === 'cav' ? SPEED.cav : r.kind === 'art' ? SPEED.art : SPEED[r.form] || 22;
+  if (r.state === 'rout') {
+    // run for the rear, but stay on the field so they can be rallied
+    const dy = r.side === 'gb' ? 1 : -1, rear = r.side === 'gb' ? WH - 60 : 60;
+    r.tx = r.x; r.ty2 = Math.abs(r.y - rear) < 30 ? r.y : rear; r.tface = Math.atan2(dy, 0);
+  }
+  // charges
+  if (r.charge && r.state !== 'rout') {
+    const e = r.charge;
+    if (e.state === 'gone' || strength(e) === 0 || e.hidden) { r.charge = null; }
+    else {
+      r.tx = e.x; r.ty2 = e.y; r.tface = Math.atan2(e.y - r.y, e.x - r.x);
+      speed = r.kind === 'cav' ? SPEED.gallop : SPEED.run;
+      if (r.kind === 'line' && r.form === 'square') setForm(r, 'column');
+      // contact when any man is close to any enemy
+      let contact = false; for (const m of ms) { for (const o of alive(e)) if (Math.abs(o.x - m.x) < 14 && Math.abs(o.y - m.y) < 12) { contact = true; break; } if (contact) break; }
+      if (contact) impact(r, e);
+    }
+  }
+  if (r.melee) {
+    const e = r.melee;
+    if (e.state === 'rout' || e.state === 'gone' || strength(e) === 0) { r.melee = null; r.charge = null; r.tx = r.x; r.ty2 = r.y; }
+    else { speed = 0; const kRate = 0.11 * (r.ty.melee || 1) * strength(r) / Math.max(1, strength(e)) * (r.kind === 'cav' && e.kind !== 'cav' && e.form !== 'square' ? 2.2 : 1);
+      if (Math.random() < kRate * dt * 6) { const pool = alive(e).filter(m => m.role !== 'gun'); const vic = pool[Math.random() * pool.length | 0]; if (vic) kill(vic, 'melee', r); }
+      hurt(e, (strength(r) > strength(e) ? 7 : 3.5) * dt); if (Math.random() < dt * 4) SND.clash(r.x, r.y); }
+  }
+  if (r.recoil > 0) { r.recoil -= dt; speed = SPEED.cav; }
+  const dx = r.tx - r.x, dy = r.ty2 - r.y, d = Math.hypot(dx, dy);
+  r.moving = d > 3;
+  if (r.moving && !(r.forming && r.form === 'square')) { const s = Math.min(d, speed * dt); r.x += dx / d * s; r.y += dy / d * s; }
+  let da = r.tface - r.face; da = Math.atan2(Math.sin(da), Math.cos(da)); r.face += clamp(da, -1.2 * dt, 1.2 * dt);
+  r.x = clamp(r.x, 20, WW - 20); if (r.state !== 'rout') r.y = clamp(r.y, 20, WH - 20);
+  // auto-wheel to face the nearest enemy when standing still
+  if (!r.moving && !r.charge && !r.melee && r.state !== 'rout' && r.kind !== 'cav') {
+    const e = r.target && r.target.state !== 'gone' ? r.target : nearestEnemyReg(r, (r.ty.range || 200) * 1.2);
+    if (e) { const want = Math.atan2(e.y - r.y, e.x - r.x); let dd = want - r.tface; dd = Math.atan2(Math.sin(dd), Math.cos(dd)); if (Math.abs(dd) > .5 && r.form !== 'square') r.tface = want; }
+  }
+  // fire
+  if (r.state !== 'rout' && !r.melee && !r.hold && r.kind !== 'cav') fire(r, dt);
+  // men follow their slots
+  const sl = slots(r), all = r.kind === 'art' ? r.men : ms;
+  all.forEach((m, i) => { if (!m.alive) return; moveFig(m, sl[i], r, dt, speed); });
+  if (r.off && r.off.alive) moveFig(r.off, { ...offSlot(r), face: r.face }, r, dt, speed);
+}
+function moveFig(m, s, r, dt, speed) {
+  let tx = s.x, ty = s.y;
+  if (m.role === 'gun' && r.state === 'rout') { setAnim(m, 'idle'); return; }
+  if (r.state === 'rout') { tx = s.x + m.jx * 4; ty = s.y + m.jy * 3; }
+  if (r.melee && m.role !== 'gun') { const e = r.melee; let best = null, bd = 40; for (const o of alive(e)) { const d = dist(o, m); if (d < bd) { bd = d; best = o; } } if (best) { const a = Math.atan2(best.y - m.y, best.x - m.x); tx = best.x - Math.cos(a) * (r.kind === 'cav' ? 16 : 8); ty = best.y - Math.sin(a) * (r.kind === 'cav' ? 8 : 5); } }
+  const dx = tx - m.x, dy = ty - m.y, d = Math.hypot(dx, dy);
+  if (m.joining && d < 8) m.joining = false;
+  const v = m.joining ? 30 : Math.max(speed * 1.35, 12);
+  if (d > 1.2 && m.role !== 'gun' || (m.role === 'gun' && d > 2)) {
+    const s2 = Math.min(d, v * dt); m.x += dx / d * s2; m.y += dy / d * s2;
+    m.dir = dirOf(dx, dy);
+    if (m.busy <= 0) setAnim(m, moveAnim(m, r, d));
+  } else if (m.busy <= 0) {
+    m.dir = dirOf(Math.cos(s.face), Math.sin(s.face));
+    if (r.melee && m.role !== 'gun') { const e = r.melee; const near = alive(e).find(o => dist(o, m) < 22); if (near) { m.dir = dirOf(near.x - m.x, near.y - m.y); setAnim(m, m.reg.kind === 'cav' || m.role === 'off' ? 'sword-slash' : 'bayonet', true); return; } }
+    setAnim(m, m.role === 'off' ? (r.underFire && T - r.underFire < 3 ? 'command' : 'idle') : 'idle');
+  }
+}
+function moveAnim(m, r, d) {
+  if (m.role === 'gun') return 'walk'; if (m.role === 'ram' || m.role === 'lin') return 'walk';
+  if (r.kind === 'cav') return r.charge || r.recoil > 0 || r.state === 'rout' ? (r.charge ? 'charge' : 'gallop') : 'trot';
+  if (r.charge || r.state === 'rout' || d > 20) return 'run';
+  return 'march';
+}
+function setAnim(m, a, loopRestart) {
+  if (!META[m.key].anims[a]) a = 'idle';
+  if (m.anim !== a) { m.anim = a; m.t = 0; } else if (loopRestart && !META[m.key].anims[a].loop && m.t > animLen(m.key, a)) m.t = 0;
+}
+function fire(r, dt) {
+  const range = r.ty.range || 200;
+  if (r.kind === 'art') {
+    const e = r.target && r.target.state !== 'gone' && !r.target.hidden ? r.target : (nearestTroops(r, range) || nearestEnemyReg(r, range));
+    if (!e || r.moving) return;
+    r.tface = Math.atan2(e.y - r.y, e.x - r.x);
+    for (let g = 0; g < r.men.length / 3; g++) {
+      const gun = r.men[g * 3], ram = r.men[g * 3 + 1], lin = r.men[g * 3 + 2];
+      if (!gun.alive || gun.silent || (!ram.alive && !lin.alive)) continue;
+      gun.cyc = (gun.cyc ?? rnd(0, 4)) - dt;
+      const crew = (ram.alive ? 1 : 0) + (lin.alive ? 1 : 0), cycle = 8.5 * (crew === 2 ? 1 : 1.8);
+      if (gun.cyc <= 3.5 && !gun.rammed) { gun.rammed = true; if (ram.alive) { ram.anim = 'ram'; ram.t = 0; ram.busy = animLen(ram.key, 'ram') / 1000; } }
+      if (gun.cyc <= 1.2 && !gun.lit) { gun.lit = true; const L = lin.alive ? lin : ram; L.anim = L === lin ? 'fire-gun' : 'idle'; L.t = 0; L.busy = animLen(L.key, L.anim) / 1000; }
+      if (gun.cyc <= 0) { gun.cyc = cycle * rnd(.9, 1.1); gun.rammed = gun.lit = false; gun.anim = 'fire'; gun.t = 0; gun.busy = animLen(gun.key, 'fire') / 1000; gun.dir = dirOf(Math.cos(r.face), Math.sin(r.face)); fireRoundshot(gun, e); }
+    }
+    return;
+  }
+  if (r.moving && r.kind !== 'skirm') return;
+  let e = r.target && r.target.state !== 'gone' && !r.target.hidden && Math.hypot(r.target.x - r.x, r.target.y - r.y) < range + regRadius(r.target) * .5 ? r.target : nearestEnemyReg(r, range, 1.1);
+  if (e && e.kind === 'skirm' && r.kind === 'line' && !r.target) { const alt = regs.find(o => o.side !== r.side && o.kind !== 'skirm' && o.state !== 'gone' && !o.hidden && strength(o) && Math.hypot(o.x - r.x, o.y - r.y) < range + 20); if (alt) e = alt; }
+  if (!e || (r.forming && r.form === 'square')) return;
+  const ms = alive(r);
+  if (r.kind === 'skirm') {
+    for (const m of ms) { if (m.joining) continue; m.cd = (m.cd ?? rnd(0, 4)) - dt; if (m.cd <= 0 && m.busy <= 0) { m.cd = rnd(5.5, 8.5); doShot(m, e, r.ty.acc); } }
+    return;
+  }
+  r.fireT -= dt;
+  if (r.fireT <= 0) {
+    r.fireT = rnd(6.8, 8.4);
+    const shooters = ms.filter(m => !m.joining).filter((m, i) => r.form === 'line' ? true : r.form === 'column' ? i < 12 : r.form === 'square' ? ((Math.cos(Math.atan2(e.y - r.y, e.x - r.x)) * (m.x - r.x) + Math.sin(Math.atan2(e.y - r.y, e.x - r.x)) * (m.y - r.y)) > 0) : true);
+    for (const m of shooters) if (m.busy <= 0) { m.pend = rnd(0, .25); m.pendT = e; }
+  }
+  for (const m of ms) if (m.pend >= 0) { m.pend -= dt; if (m.pend < 0) doShot(m, m.pendT, r.ty.acc); }
+}
+function doShot(m, e, acc) {
+  if (!e || e.state === 'gone') return;
+  const kneel = m.reg.form === 'square';
+  m.dir = dirOf(e.x - m.x, e.y - m.y); m.anim = kneel ? 'fire-kneel' : 'fire'; m.t = 0;
+  const fl = animLen(m.key, m.anim), rl = animLen(m.key, 'reload');
+  m.busy = (fl + rl) / 1000; m.reloadAt = fl / 1000; m.shot = { t: fl * .38 / 1000, e, acc };
+}
+function updateFig(m, dt) {
+  m.t += dt * 1000;
+  if (!m.alive) { m.deadT += dt; return; }
+  if (m.shot) { m.shot.t -= dt; if (m.shot.t <= 0) { const s = m.shot; m.shot = null; if (s.e.state !== 'gone') shootAt(m, s.e, s.acc); } }
+  if (m.busy > 0) { m.busy -= dt; if (m.reloadAt !== null && m.reloadAt !== undefined && m.anim.startsWith('fire') && m.t / 1000 >= m.reloadAt) { m.anim = 'reload'; m.t = 0; m.reloadAt = null; } if (m.busy <= 0) { m.busy = 0; m.anim = 'idle'; } }
+}
+function impact(r, e) {
+  r.charge = null; for (let i = 0; i < 4; i++) SND.clash(e.x, e.y);
+  if (r.kind === 'cav' && e.kind === 'line' && e.form === 'square' && e.forming <= 0) {
+    // the square holds: the horsemen recoil under fire
+    const ms = alive(r); for (let i = 0; i < Math.max(1, ms.length * .25); i++) kill(ms[Math.random() * ms.length | 0], 'melee', e);
+    hurt(r, 34); r.recoil = 2.5; const a = Math.atan2(r.y - e.y, r.x - e.x); r.tx = r.x + Math.cos(a) * 190; r.ty2 = r.y + Math.sin(a) * 190;
+    toast(e, `${e.short}'s square holds!`, e.side === 'gb'); return;
+  }
+  r.melee = e; if (!e.melee) e.melee = r;
+  if (r.kind === 'cav' && e.kind !== 'cav') { hurt(e, e.form === 'skirm' ? 25 : 42); e.forming = 0; }
+  else if (e.morale < 45 || e.kind === 'art' || e.form === 'skirm') { hurt(e, 30); }
+  else hurt(e, 12);
+  e.charge = null;
+}
+function rally(r) {
+  r.state = 'ok'; r.rallied++; r.tx = r.x; r.ty2 = r.y; r.tface = r.side === 'gb' ? -Math.PI / 2 : Math.PI / 2; r.face = r.tface;
+  r.form = r.kind === 'skirm' ? 'skirm' : r.kind === 'cav' ? 'cavline' : r.kind === 'art' ? 'battery' : 'line'; r.files = 0;
+  if (r.kind === 'art') for (const m of r.men) if (m.role === 'gun') m.silent = false;
+  if (!r.off && r.ty.off) { r.off = mkFig(r, r.ty.off, 'off', 0); r.off.x = r.x; r.off.y = r.y; }
+  // stragglers who ran find their way back to the colours
+  const lost = r.maxMen - strength(r), back = Math.floor(lost * .3);
+  if (back > 0 && r.kind !== 'art') addMen(r, back, false);
+  r.morale = Math.max(r.morale, 60);
+  toast(r, r.side === 'gb' ? `${r.short} rally to the colours${back ? `, ${back} stragglers return` : ''}` : `${r.short} rally`, r.side === 'gb');
+}
+// new men march up from the rear edge to join a regiment
+function addMen(r, k, fromEdge = true) {
+  r._al = null;
+  const edge = r.side === 'gb' ? WH + 12 : -12;
+  if (r.kind === 'art') {
+    for (let i = 0; i < r.men.length && k > 0; i++) { const m = r.men[i]; if (m.role === 'gun' || m.alive) continue;
+      const nm = mkFig(r, m.key, m.role, m.gun); nm.x = r.x + rnd(-30, 30); nm.y = fromEdge ? edge : r.y + (r.side === 'gb' ? 60 : -60); nm.joining = true; r.men[i] = nm; k--; }
+    for (const m of r.men) if (m.role === 'gun') m.silent = false;
+    return;
+  }
+  for (let i = 0; i < k; i++) { const nm = mkFig(r, r.ty.man, 'man', 0); nm.x = r.x + rnd(-40, 40); nm.y = fromEdge ? edge + rnd(0, 20) * (r.side === 'gb' ? 1 : -1) : r.y + (r.side === 'gb' ? 1 : -1) * rnd(60, 120); nm.joining = true; r.men.push(nm); }
+}
+const reserves = { gb: 48, fr: 48 };
+function canReinforce(r) {
+  return r && r.state !== 'rout' && r.state !== 'gone' && !r.hidden && strength(r) < r.maxMen && reserves[r.side] > 0 && T - (r.reinfT || -99) > 20 && !nearestEnemyReg(r, 260) && !r.melee;
+}
+function reinforce(r) {
+  if (!canReinforce(r)) return false;
+  const k = Math.min(r.kind === 'art' ? 2 : r.kind === 'cav' ? 3 : 8, r.maxMen - strength(r), reserves[r.side]);
+  reserves[r.side] -= k; r.reinfT = T; addMen(r, k, true); r.morale = Math.min(100, r.morale + 8);
+  if (!r.off && r.ty.off) { r.off = mkFig(r, r.ty.off, 'off', 0); r.off.x = r.x; r.off.y = r.side === 'gb' ? WH + 10 : -10; }
+  if (r.side === 'gb') { toast(r, `A draft of ${k} ${r.kind === 'cav' ? 'troopers' : r.kind === 'art' ? 'gunners' : 'men'} marches up to join ${r.short}`); SND.drumRoll(r.x, r.y); }
+  return true;
+}
+function rout(r) {
+  if (r.state === 'rout') return; r.state = 'rout'; r.melee = null; r.charge = null; r.target = null; r.routT = 0;
+  for (const o of regs) if (o.melee === r) { o.melee = null; o.tx = o.x; o.ty2 = o.y; }
+  for (const o of regs) if (o.side === r.side && o !== r && o.state !== 'rout' && Math.hypot(o.x - r.x, o.y - r.y) < 220) hurt(o, 8);
+  toast(r, r.side === 'gb' ? `${r.short} are running!` : `${r.short} break and run!`, r.side === 'gb');
+  if (r.side === 'fr') SND.cheer(r.x, r.y + 120);
+  if (r.kind === 'art') for (const m of r.men) if (m.role === 'gun') m.silent = true;
+}
+
+// ---------------- the French commander ----------------
+let aiT = 0;
+function aiTick() {
+  const gb = regs.filter(r => r.side === 'gb' && r.state !== 'gone' && r.state !== 'rout' && !r.hidden);
+  const frRouted = regs.filter(r => r.side === 'fr' && (r.state === 'rout' || r.state === 'gone')).length;
+  for (const r of regs) {
+    if (r.side !== 'fr' || r.state === 'rout' || r.state === 'gone' || r.melee) continue;
+    const ai = r.ai || (r.ai = {});
+    if (r.hidden) { if (T > D.guard || frRouted >= 2) { r.hidden = false; toast(r, 'The Imperial Guard advances!', true); } else continue; }
+    if (!gb.length) return;
+    const near = (pred) => gb.filter(pred).sort((a, b) => Math.hypot(a.x - r.x, a.y - r.y) - Math.hypot(b.x - r.x, b.y - r.y))[0];
+    const gbCav = gb.find(c => c.kind === 'cav' && Math.hypot(c.x - r.x, c.y - r.y) < 260 && (c.charge === r || c.moving));
+    if (strength(r) < r.maxMen * .65 && canReinforce(r)) reinforce(r);
+    if (r.kind === 'art') { r.target = nearestTroops(r, 1050); continue; }
+    if (r.kind === 'skirm') {
+      if (gbCav) { order(r, { type: 'move', x: r.x, y: Math.max(60, r.y - 180), face: Math.PI / 2 }); continue; }
+      if (T > 6 && !r.moving) { const t = near(x => x.kind !== 'cav'); if (t && Math.hypot(t.x - r.x, t.y - r.y) > 220) order(r, { type: 'move', x: t.x + rnd(-40, 40), y: t.y - 210, face: Math.PI / 2 }); }
+      continue;
+    }
+    if (r.kind === 'cav') {
+      ai.rest = (ai.rest || 0) - .8;
+      if (r.charge || r.recoil > 0 || ai.rest > 0 || T < D.cav) { if (!r.charge && r.recoil <= 0 && !r.moving && ai.home) order(r, { type: 'move', x: ai.home.x, y: ai.home.y, face: Math.PI / 2 }); continue; }
+      ai.home = ai.home || { x: r.x, y: r.y };
+      const t = near(x => (x.kind === 'line' || x.kind === 'skirm' || x.kind === 'art') && x.form !== 'square' && !inCover(x) && (x.morale < 80 || T - (x.lastFired || 0) < 6 || x.kind === 'art') && Math.hypot(x.x - r.x, x.y - r.y) < 900);
+      if (t && r.morale > 55) { order(r, { type: 'charge', target: t }); ai.rest = 24; toast(t, `Cuirassiers charging ${t.short}! Form square (Q)`, true); }
+      else if (!r.moving && Math.hypot(r.x - ai.home.x, r.y - ai.home.y) > 30) order(r, { type: 'move', x: ai.home.x, y: ai.home.y, face: Math.PI / 2 });
+      continue;
+    }
+    // line infantry, grenadiers and the Guard
+    if (T < (ai.delay || 0) * D.delay) continue;
+    if (gbCav && r.form !== 'square') { setForm(r, 'square'); ai.sq = T; continue; }
+    if (r.form === 'square') { if (!gbCav && T - (ai.sq || 0) > 5) setForm(r, 'column'); else continue; }
+    let t = ai.t && ai.t.state !== 'gone' && ai.t.state !== 'rout' ? ai.t : null;
+    if (!t) { const inf = gb.filter(x => x.kind !== 'cav'); inf.sort((a, b) => Math.abs(a.x - r.x) - Math.abs(b.x - r.x)); t = ai.t = inf[0] || gb[0]; }
+    if (!t) continue;
+    const d = Math.hypot(t.x - r.x, t.y - r.y);
+    if (d > 185) { if (r.form !== 'column') setForm(r, 'column'); const a = Math.atan2(t.y - r.y, t.x - r.x); order(r, { type: 'move', x: t.x - Math.cos(a) * 150, y: t.y - Math.sin(a) * 150, face: a }); }
+    else {
+      if (r.form !== 'line' && !r.forming) { setForm(r, 'line'); r.files = Math.ceil(alive(r).length / 2); order(r, { type: 'move', x: r.x, y: r.y, face: Math.atan2(t.y - r.y, t.x - r.x) }); }
+      const guard = r.type === 'fr_guard';
+      if (!r.charge && ((t.morale < 40 && r.morale > 50) || (guard && d < 170) || (r.morale > 70 && strength(t) < t.maxMen * .5))) { order(r, { type: 'charge', target: t }); toast(t, `${r.short} charge ${t.short} with the bayonet!`, true); }
+    }
+  }
+}
+
+// ---------------- setting up the battle ----------------
+function setup() {
+  D = DIFFS[diff]; reserves.gb = D.res[0]; reserves.fr = D.res[1]; endHold = { gb: 0, fr: 0 };
+  regs = []; figs = []; bodies = []; fx = []; smoke = []; balls = []; T = 0; over = false; aiT = 0; props = []; cover = [];
+  buildTerrain(); bloodC = mk(WW, WH); bctx = bloodC.getContext('2d');
+  const N = -Math.PI / 2, S = Math.PI / 2;
+  addReg('gb', 'gb_line', '44th (East Essex) Regiment of Foot', 24, 640, 1000, N, { short: 'the 44th' });
+  addReg('gb', 'gb_high', '92nd (Gordon Highlanders)', 24, 900, 1010, N, { short: 'the 92nd' });
+  addReg('gb', 'gb_line', '28th (North Gloucestershire) Regiment', 24, 1160, 1000, N, { short: 'the 28th' });
+  addReg('gb', 'gb_rifle', '95th Rifles, two companies', 12, 900, 900, N, { short: 'the 95th' });
+  addReg('gb', 'gb_cav', '1st (Royal) Dragoons', 8, 1350, 1110, N, { short: 'the Royals' });
+  addReg('gb', 'gb_art', "Captain Sandham's Battery", 2, 420, 990, N, { short: "Sandham's guns" });
+  addReg('fr', 'fr_volt', '13e Léger, voltigeurs', 14, 900, 330, S, { short: 'the voltigeurs' });
+  addReg('fr', 'fr_line', '45e Régiment de Ligne', 28, 620, 230, S, { short: 'the 45e', form: 'column', ai: { delay: 8 } });
+  addReg('fr', 'fr_line', '105e Régiment de Ligne', 28, 1180, 230, S, { short: 'the 105e', form: 'column', ai: { delay: 12 } });
+  addReg('fr', 'fr_gren', '4e Grenadiers', 24, 900, 170, S, { short: 'the 4e Grenadiers', form: 'column', ai: { delay: 26 } });
+  addReg('fr', 'fr_cav', '4e Cuirassiers', 10, 1450, 230, S, { short: 'the cuirassiers' });
+  addReg('fr', 'fr_art', 'Grande Batterie, 8-pounders', 2, 380, 270, S, { short: 'the French guns' });
+  addReg('fr', 'fr_guard', '1er Grenadiers à Pied de la Garde', 24, 900, 70, S, { short: 'the Old Guard', form: 'column', hidden: true, ai: { delay: 0 } });
+  sel = regs[1]; follow = true; cam.x = sel.x; cam.y = sel.y - 120;
+  buildCards();
+}
+
+// ---------------- camera, lens and drawing ----------------
+const view = $('view'), vctx = view.getContext('2d');
+let W = 0, H = 0, cam = { x: 900, y: 900, z: 1.55 }, sceneC, sctx, shC, shctx;
+let Q = 1, SW = 0, SH = 0, quality = 'auto';
+function resize() {
+  W = innerWidth; H = innerHeight; view.width = W; view.height = H;
+  // big screens start a little lower: the lens blurs most of the picture anyway
+  if (quality === 'auto' && !resize.done) { Q = W * H > 1.6e6 ? .8 : 1; resize.done = true; }
+  sizeBuffers();
+}
+function sizeBuffers() {
+  SW = Math.round(W * Q); SH = Math.round(H * Q);
+  sceneC = mk(SW, SH); sctx = sceneC.getContext('2d'); shC = mk(SW, SH); shctx = shC.getContext('2d');
+  initGL();
+}
+const w2s = (x, y) => ({ x: (x - cam.x) * cam.z * Q + SW / 2, y: (y - cam.y) * cam.z * Q + SH / 2 });
+const w2v = (x, y) => ({ x: (x - cam.x) * cam.z + W / 2, y: (y - cam.y) * cam.z + H / 2 });
+const v2w = (x, y) => ({ x: cam.x + (x - W / 2) / cam.z, y: cam.y + (y - H / 2) / cam.z });
+function clampCam() { const hw = W / (2 * cam.z), hh = H / (2 * cam.z); cam.x = clamp(cam.x, Math.min(hw, WW / 2), Math.max(WW - hw, WW / 2)); cam.y = clamp(cam.y, Math.min(hh, WH / 2), Math.max(WH - hh, WH / 2)); }
+let smokeBlob;
+function makeSmokeBlob() { smokeBlob = mk(64, 64); const g = smokeBlob.getContext('2d'), gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(236,232,222,1)'); gr.addColorStop(.55, 'rgba(226,222,212,.6)'); gr.addColorStop(1, 'rgba(220,216,206,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+
+function drawScene() {
+  const z = cam.z * Q, ctx = sctx;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false;
+  const sw = SW / z, sh = SH / z; ctx.fillStyle = '#5d6a3a'; ctx.fillRect(0, 0, SW, SH);
+  ctx.drawImage(bg, cam.x - sw / 2, cam.y - sh / 2, sw, sh, 0, 0, SW, SH);
+  ctx.drawImage(bloodC, cam.x - sw / 2, cam.y - sh / 2, sw, sh, 0, 0, SW, SH);
+  const inView = (x, y, m = 120) => { const v = w2s(x, y); return v.x > -m && v.x < SW + m && v.y > -m && v.y < SH + m * 1.5; };
+  // cast shadows
+  if (lens.sun) {
+    shctx.setTransform(1, 0, 0, 1, 0, 0); shctx.clearRect(0, 0, SW, SH); shctx.imageSmoothingEnabled = false;
+    for (const p of props) { if (!inView(p.x, p.y)) continue; const v = w2s(p.x, p.y);
+      if (p.kind === 'house') drawSprite(shctx, 'house', 'idle', p.dir, 0, v.x, v.y, z, null, true);
+      else { shctx.setTransform(z, 0, SUN.sx * z, SUN.sy * z, Math.round(v.x), Math.round(v.y)); shctx.drawImage(p.t.s, -p.t.ox, -p.t.oy); } }
+    for (const m of figs) { if (!m.alive || m.reg.hidden || !inView(m.x, m.y)) continue; const v = w2s(m.x, m.y); drawSprite(shctx, m.key, m.anim, m.dir, m.t, v.x, v.y, z, null, true); }
+    shctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = .4; ctx.drawImage(shC, 0, 0); ctx.globalAlpha = 1;
+  }
+  // bodies first (on the ground), then everything standing sorted by depth
+  for (const m of bodies) { if (!inView(m.x, m.y)) continue; const v = w2s(m.x, m.y); drawSprite(ctx, m.key, m.anim, m.dir, m.t, v.x, v.y, z, m.deadT > 120 ? .6 : null); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const list = [];
+  for (const p of props) if (inView(p.x, p.y)) list.push({ y: p.y, p });
+  for (const m of figs) if (m.alive && inView(m.x, m.y)) list.push({ y: m.y, m });
+  for (const r of regs) if (r.off && r.off.alive && !r.hidden && r.kind !== 'cav' && r.kind !== 'art' && inView(r.off.x, r.off.y)) list.push({ y: r.off.y + .1, flag: r });
+  list.sort((a, b) => a.y - b.y);
+  for (const o of list) {
+    if (o.m) { if (o.m.reg.hidden) continue; const v = w2s(o.m.x, o.m.y); drawSprite(ctx, o.m.key, o.m.anim, o.m.dir, o.m.t, v.x, v.y, z); }
+    else if (o.flag) drawFlag(ctx, o.flag);
+    else { const p = o.p, v = w2s(p.x, p.y);
+      if (p.kind === 'house') drawSprite(ctx, 'house', 'idle', p.dir, performance.now(), v.x, v.y, z);
+      else { ctx.setTransform(z, 0, 0, z, Math.round(v.x), Math.round(v.y)); ctx.drawImage(p.t.c, -p.t.ox, -p.t.oy); } }
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // roundshot
+  for (const b of balls) { const v = w2s(b.x, b.y), vh = w2s(b.x, b.y - b.h * .8);
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(v.x, v.y, 2.2 * z, 1 * z, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#1a1a1a'; ctx.beginPath(); ctx.arc(vh.x, vh.y, 1.6 * z, 0, 7); ctx.fill(); }
+  // flashes and dust
+  for (const f of fx) { const v = w2s(f.x, f.y);
+    if (f.k === 'flash') { ctx.fillStyle = `rgba(255,${f.big ? 200 : 235},${f.big ? 90 : 150},${1 - f.t / f.life})`; ctx.beginPath(); ctx.arc(v.x, v.y, (f.big ? 5 : 1.8) * z, 0, 7); ctx.fill(); }
+    if (f.k === 'drop') { const vv = w2s(f.x, f.y - f.z); ctx.fillStyle = BLOOD[2]; const s = Math.max(1, f.r * z); ctx.fillRect(vv.x - s / 2, vv.y - s / 2, s, s); }
+    if (f.k === 'burst') { const p = f.t / f.life; ctx.globalAlpha = 1 - p;
+      for (let i = 0; i < 9; i++) { const a = f.ang + (i - 4) * .3, d = (3 + p * 12 * f.s) * z * (.6 + (i % 3) * .25); ctx.fillStyle = BLOOD[i % 4];
+        const s = (2.2 - p * 1.5) * z * (.6 + f.s * .25); ctx.fillRect(v.x + Math.cos(a) * d - s / 2, v.y + Math.sin(a) * d * .6 - s / 2 - p * 4 * z, s, s); }
+      ctx.globalAlpha = 1; }
+    if (f.k === 'dust') { const p = f.t / f.life; ctx.fillStyle = `rgba(110,86,56,${(1 - p) * .8})`; for (let i = 0; i < f.n; i++) { const a = i / f.n * 6.28; ctx.fillRect(v.x + Math.cos(a) * p * 9 * z, v.y - Math.abs(Math.sin(a)) * p * 14 * z + p * p * 10 * z, 2 * z, 2 * z); } }
+  }
+  // powder smoke
+  for (const s of smoke) { if (!inView(s.x, s.y, 200)) continue; const v = w2s(s.x, s.y), r = s.r * z, a = s.a * (1 - s.t / s.life) * Math.min(1, s.t * 6);
+    ctx.globalAlpha = a; ctx.drawImage(smokeBlob, v.x - r, v.y - r, r * 2, r * 2); }
+  ctx.globalAlpha = 1;
+}
+function drawFlag(ctx, r) {
+  const z = cam.z * Q, o = r.off, l = LAT(r.face), x = o.x + l.x * 7, y = o.y + l.y * 7, v = w2s(x, y), top = 40;
+  ctx.setTransform(z, 0, 0, z, Math.round(v.x), Math.round(v.y));
+  ctx.fillStyle = '#3a2a18'; ctx.fillRect(0, -top, 1, top);
+  const t = performance.now() / 260;
+  for (let i = 0; i < 12; i++) {
+    const wave = Math.round(Math.sin(t - i * .5) * 1.2), X = 1 + i, Y = -top + 1 + wave;
+    for (let j = 0; j < 9; j++) {
+      let c;
+      if (r.side === 'gb') { const cx = Math.abs(i - 5.5) < 1.2, cy = Math.abs(j - 4) < 1, d1 = Math.abs(j - i * 8 / 11) < 1, d2 = Math.abs(j - (11 - i) * 8 / 11) < 1;
+        c = cx || cy ? '#c8202a' : (Math.abs(i - 5.5) < 2.2 || Math.abs(j - 4) < 2) ? '#f2eee4' : d1 || d2 ? '#f2eee4' : '#1d3a7a'; }
+      else c = i < 4 ? '#22408a' : i < 8 ? '#f2eee4' : '#c8202a';
+      ctx.fillStyle = c; ctx.fillRect(X, Y + j, 1, 1);
+    }
+  }
+  if (r.side === 'fr') { ctx.fillStyle = '#d6b04a'; ctx.fillRect(-1, -top - 3, 3, 3); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+// lens shader (from the tilt-shift test): graded depth of field, fish-eye bulge, vignette, hard sun
+const lens = { band: .10, blur: .40, lens: .45, sun: true };
+let gl = null, glc = null, glU = {}, glTex;
+function initGL() {
+  try {
+    if (!glc) {
+      glc = $('lensout'); gl = glc.getContext('webgl2', { antialias: false, premultipliedAlpha: false }); if (!gl) throw 'no webgl2';
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; };
+      const pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, `#version 300 es
+in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}`));
+      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#version 300 es
+precision highp float;in vec2 v;out vec4 o;
+uniform sampler2D img;uniform vec2 res,foc;uniform float r0,span,maxR,lens,squash,vig,sun;
+vec4 sharp(vec2 s){return textureLod(img,(floor(s)+.5)/res,0.);}
+void main(){
+  vec2 px=v*res,c=res*.5;float R=length(c);
+  vec2 q=(px-c)/R;float r2=dot(q,q);float k=lens*.16;
+  vec2 src=c+(px-c)*((1.-k)+k*r2);
+  vec2 d=px-foc;d.x/=squash;float t=clamp((length(d)-r0)/span,0.,1.7);
+  float rad=maxR*pow(t,1.8);
+  vec4 col;
+  if(rad<.3)col=sharp(src);
+  else{float lod=max(0.,log2(rad/3.5));vec4 acc=vec4(0);
+    for(int i=0;i<28;i++){float fi=float(i)+.5;float rr=sqrt(fi/28.)*rad;float a=fi*2.39996;acc+=textureLod(img,(src+vec2(cos(a),sin(a))*rr)/res,lod);}
+    col=acc/28.;if(rad<1.6)col=mix(sharp(src),col,rad/1.6);}
+  // toy-model grade: a little more colour and contrast
+  {float l=dot(col.rgb,vec3(.299,.587,.114));col.rgb=mix(vec3(l),col.rgb,1.12);col.rgb=(col.rgb-.5)*1.05+.5;}
+  float vg=smoothstep(.25,1.25,length(d)/R);
+  col.rgb*=1.-vig*vg;col.rgb+=vec3(.025,.018,.0)*(1.-vg);
+  if(sun>0.){vec3 c2=(col.rgb-.5)*1.14+.52;float l=dot(c2,vec3(.299,.587,.114));c2=mix(vec3(l),c2,1.15);
+    c2+=vec3(.035,.02,-.02)*smoothstep(.3,.7,l);c2=c2/(1.+max(c2-.85,0.)*1.2);col.rgb=mix(col.rgb,c2,sun);}
+  o=vec4(clamp(col.rgb,0.,1.),1.);
+}`));
+      gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw gl.getProgramInfoLog(pr); gl.useProgram(pr);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      for (const n of ['res', 'foc', 'r0', 'span', 'maxR', 'lens', 'squash', 'vig', 'sun']) glU[n] = gl.getUniformLocation(pr, n);
+      glTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, glTex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    }
+    glc.width = SW; glc.height = SH; gl.viewport(0, 0, SW, SH);
+  } catch (e) { console.warn('lens off', e); gl = null; }
+}
+let focus = { x: 0, y: 0, r: 0 }, mouseV = null;
+function composite() {
+  const base = Math.min(SW, SH);
+  if (!gl) return;
+  gl.bindTexture(gl.TEXTURE_2D, glTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sceneC); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.uniform2f(glU.res, SW, SH); gl.uniform2f(glU.foc, focus.x * Q, focus.y * Q);
+  gl.uniform1f(glU.r0, lens.band * base * .5 + focus.r * Q); gl.uniform1f(glU.span, base * .6);
+  gl.uniform1f(glU.maxR, (3 + 34 * lens.blur) * (.75 + cam.z * .25) * Q); gl.uniform1f(glU.lens, lens.lens); gl.uniform1f(glU.squash, 1.5);
+  gl.uniform1f(glU.vig, .42); gl.uniform1f(glU.sun, lens.sun ? 1 : 0);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+// sharp overlay on top of the lens: selection, drag preview, order lines
+function drawOverlay() {
+  const ctx = vctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+  if (!gl) ctx.drawImage(sceneC, 0, 0, W, H);
+  for (const r of regs) {
+    if (r.state === 'gone' || r.hidden) continue;
+    const v = w2v(r.x, r.y), mine = r.side === 'gb';
+    // small morale pip above each regiment
+    if (r === sel || r === hoverReg) {
+      const rr = regRadius(r) * cam.z;
+      ctx.strokeStyle = mine ? 'rgba(255,226,140,.9)' : 'rgba(255,140,120,.9)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.ellipse(v.x, v.y - 4 * cam.z, rr + 10, (rr + 10) * .45, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      label(ctx, r, v.x, v.y - (r.kind === 'cav' ? 80 : 58) * cam.z);
+    }
+    if (r === sel && (r.moving || r.charge)) { const t = r.charge ? w2v(r.charge.x, r.charge.y) : w2v(r.tx, r.ty2);
+      ctx.strokeStyle = r.charge ? 'rgba(255,120,90,.8)' : 'rgba(255,226,140,.7)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(v.x, v.y); ctx.lineTo(t.x, t.y); ctx.stroke(); ctx.setLineDash([]); }
+  }
+  if (drag && drag.form && sel) {
+    const a = w2v(drag.wa.x, drag.wa.y), b = w2v(drag.wb.x, drag.wb.y);
+    ctx.strokeStyle = 'rgba(255,226,140,.95)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
+    ctx.beginPath(); ctx.moveTo(mid.x, mid.y); ctx.lineTo(mid.x + dy / L * 26, mid.y - dx / L * 26); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,226,140,.95)'; ctx.beginPath(); const tx = mid.x + dy / L * 30, ty = mid.y - dx / L * 30; ctx.arc(tx, ty, 3.5, 0, 7); ctx.fill();
+  }
+}
+function label(ctx, r, x, y) {
+  const n = strength(r), mine = r.side === 'gb', w = 132;
+  ctx.font = '600 12px "Libre Franklin",system-ui,sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(24,20,14,.78)'; ctx.fillRect(x - w / 2, y - 26, w, 30);
+  ctx.fillStyle = mine ? '#f3e3b6' : '#f4c2b4'; ctx.fillText(r.short + ' · ' + n, x, y - 12);
+  ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(x - 56, y - 6, 112, 5);
+  ctx.fillStyle = r.morale > 50 ? '#8fc46a' : r.morale > 25 ? '#e0b24a' : '#d9553f'; ctx.fillRect(x - 56, y - 6, 112 * clamp(r.morale, 0, 100) / 100, 5);
+  ctx.textAlign = 'left';
+}
+
+// ---------------- input ----------------
+let drag = null, hoverReg = null, keys = {}, paused = false, speedMul = 1;
+function regAt(w) {
+  let best = null, bd = 1e9;
+  for (const m of figs) { if (!m.alive || m.reg.hidden || m.reg.state === 'gone') continue; const big = m.reg.kind === 'cav' || m.role === 'gun';
+    const dx = Math.abs(w.x - m.x), dy = w.y - (m.y - (big ? 18 : 12)); if (dx < (big ? 20 : 8) && Math.abs(dy) < (big ? 20 : 14)) { const d = dx * dx + dy * dy; if (d < bd) { bd = d; best = m.reg; } } }
+  return best;
+}
+view.addEventListener('contextmenu', e => e.preventDefault());
+view.addEventListener('pointerdown', e => {
+  view.setPointerCapture(e.pointerId);
+  const w = v2w(e.offsetX, e.offsetY);
+  drag = { b: e.button, sx: e.offsetX, sy: e.offsetY, wa: w, wb: w, moved: false, cam: { ...cam } };
+});
+view.addEventListener('pointermove', e => {
+  mouseV = { x: e.offsetX, y: e.offsetY }; const w = v2w(e.offsetX, e.offsetY);
+  if (!drag) { hoverReg = regAt(w); view.style.cursor = hoverReg ? 'pointer' : 'default'; return; }
+  const dx = e.offsetX - drag.sx, dy = e.offsetY - drag.sy;
+  if (!drag.moved && Math.hypot(dx, dy) > 6) { drag.moved = true; if (drag.b === 0 && sel && sel.side === 'gb' && sel.kind !== 'art') drag.form = true; }
+  if (!drag.moved) return;
+  if (drag.b === 2 || drag.b === 1 || (drag.b === 0 && !drag.form)) { follow = false; cam.x = drag.cam.x - dx / cam.z; cam.y = drag.cam.y - dy / cam.z; clampCam(); view.style.cursor = 'grabbing'; }
+  if (drag.form) drag.wb = w;
+});
+view.addEventListener('pointerup', e => {
+  if (!drag) return; const d = drag; drag = null; view.style.cursor = 'default';
+  const w = v2w(e.offsetX, e.offsetY);
+  if (d.form && d.moved) {
+    const ax = d.wa.x, ay = d.wa.y, bx = w.x, by = w.y, L = Math.hypot(bx - ax, by - ay);
+    // the line faces along the drag's right-hand normal, so dragging left to right faces north
+    const nx = (by - ay) / L, ny = -(bx - ax) / L; const fa = Math.atan2(ny, nx);
+    const n = alive(sel).length;
+    const files = sel.kind === 'cav' ? clamp(Math.round(L / 26), 1, n) : sel.kind === 'skirm' ? 0 : clamp(Math.round(L / 8.5), 3, n);
+    if (sel.kind === 'skirm') sel.files = clamp(L / Math.max(1, n - 1), 12, 40);
+    order(sel, { type: 'form', x: (ax + bx) / 2, y: (ay + by) / 2, face: fa, files: sel.kind === 'skirm' ? sel.files : files, player: true });
+    follow = true; return;
+  }
+  if (d.moved) return;
+  if (d.b !== 0) return;
+  const r = regAt(w);
+  if (r && r.side === 'gb') { select(r); return; }
+  if (r && r.side === 'fr' && sel && sel.side === 'gb') { order(sel, { type: 'attack', target: r, player: true });
+    if (sel.kind === 'line' || sel.kind === 'skirm') { const a = Math.atan2(r.y - sel.y, r.x - sel.x), want = (sel.ty.range || 200) * .8, dd = Math.hypot(r.x - sel.x, r.y - sel.y); if (dd > want) { sel.tx = r.x - Math.cos(a) * want; sel.ty2 = r.y - Math.sin(a) * want; } sel.tface = a; }
+    return; }
+  if (sel && sel.side === 'gb') order(sel, { type: 'move', x: w.x, y: w.y, player: true });
+});
+view.addEventListener('wheel', e => { e.preventDefault(); const before = v2w(e.offsetX, e.offsetY); cam.z = clamp(cam.z * Math.exp(-e.deltaY * .0015), Math.max(W / WW, H / WH) * .98, 3.5);
+  if (!follow) { const after = v2w(e.offsetX, e.offsetY); cam.x += before.x - after.x; cam.y += before.y - after.y; } clampCam(); syncLensUI(); }, { passive: false });
+function select(r) { sel = r; follow = true; buildCards(); }
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  keys[e.key.toLowerCase()] = true; const k = e.key.toLowerCase();
+  if (k === ' ') { e.preventDefault(); togglePause(); }
+  if (k === 'tab') { e.preventDefault(); const mine = regs.filter(r => r.side === 'gb' && r.state !== 'gone'); select(mine[(mine.indexOf(sel) + 1) % mine.length]); }
+  if (k >= '1' && k <= '9') { const mine = regs.filter(r => r.side === 'gb'); if (mine[+k - 1] && mine[+k - 1].state !== 'gone') select(mine[+k - 1]); }
+  if (k === 'f') follow = !follow;
+  if (k === 'm') $('bSound').click();
+  const cmd = { l: 'line', c: 'column', q: 'square', k: 'skirm', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce' }[k];
+  if (cmd) command(cmd);
+});
+addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+function command(c) {
+  if (!sel || sel.side !== 'gb' || sel.state === 'rout') return;
+  if (c === 'line' || c === 'column' || c === 'square' || c === 'skirm') { setForm(sel, c); if (c === 'square') { sel.charge = null; } }
+  if (c === 'hold') sel.hold = !sel.hold;
+  if (c === 'halt') { sel.tx = sel.x; sel.ty2 = sel.y; sel.charge = null; }
+  if (c === 'reinforce') { if (!reinforce(sel)) toast(sel, reserves.gb <= 0 ? 'No reserves left' : sel.state === 'rout' ? 'Rally them first' : strength(sel) >= sel.maxMen ? `${sel.short} are at full strength` : T - (sel.reinfT || -99) <= 20 ? 'A draft is already on its way' : 'Pull them back out of contact to take on a draft'); }
+  if (c === 'charge') { const t = sel.target && sel.target.state !== 'gone' ? sel.target : nearestEnemyReg(sel, sel.kind === 'cav' ? 700 : 260, sel.kind === 'cav' ? 3.2 : 1.2); if (t) order(sel, { type: 'charge', target: t, player: true }); else toast(sel, 'No enemy close enough to charge', true); }
+  buildCards();
+}
+
+// ---------------- HUD ----------------
+function buildCards() {
+  const mine = regs.filter(r => r.side === 'gb');
+  $('cards').innerHTML = mine.map((r, i) => `<button class="card${r === sel ? ' on' : ''}" data-i="${r.id}"><b>${i + 1}</b><span class="nm"></span><span class="st"></span><i><em></em></i></button>`).join('');
+  $('cards').querySelectorAll('.card').forEach(b => { const r = regs[+b.dataset.i]; b.querySelector('.nm').textContent = r.short; b.onclick = () => select(r); });
+  const s = sel && sel.side === 'gb' ? sel : null;
+  $('orders').style.visibility = s ? 'visible' : 'hidden';
+  if (s) {
+    $('oname').textContent = s.name;
+    for (const b of $('orders').querySelectorAll('[data-c]')) {
+      const c = b.dataset.c, k = s.kind;
+      b.disabled = (k === 'art' && c !== 'hold' && c !== 'halt' && c !== 'reinforce') || (k === 'cav' && (c === 'square' || c === 'skirm')) || (c === 'skirm' && k !== 'skirm') || (c === 'square' && k !== 'line');
+      b.classList.toggle('on', (c === s.form) || (c === 'hold' && s.hold) || (c === 'column' && s.form === 'cavcol') || (c === 'line' && s.form === 'cavline'));
+    }
+  }
+}
+function updateCards() {
+  for (const b of $('cards').querySelectorAll('.card')) {
+    const r = regs[+b.dataset.i], n = strength(r);
+    const st = r.state === 'gone' ? 'Gone' : r.state === 'rout' ? 'Routing' : r.men.some(m => m.alive && m.joining) ? 'Draft joining' : r.melee ? 'In melee' : r.charge ? 'Charging' : r.forming && r.form === 'square' ? 'Forming square' : r.form === 'square' ? 'Square' : r.morale < 35 ? 'Wavering' : T - (r.lastFired || -9) < 3 ? 'Firing' : r.moving ? 'Moving' : 'Ready';
+    b.querySelector('.st').textContent = `${n}/${r.maxMen} · ${st}`;
+    const em = b.querySelector('em'); em.style.width = clamp(r.morale, 0, 100) + '%'; em.style.background = r.morale > 50 ? '#8fc46a' : r.morale > 25 ? '#e0b24a' : '#d9553f';
+    b.classList.toggle('dead', r.state === 'gone' || r.state === 'rout');
+  }
+  const sum = s => regs.filter(r => r.side === s).reduce((a, r) => a + strength(r), 0), max = s => regs.filter(r => r.side === s).reduce((a, r) => a + r.maxMen, 0);
+  $('gbbar').style.width = (100 * sum('gb') / max('gb')) + '%'; $('frbar').style.width = (100 * sum('fr') / max('fr')) + '%';
+  $('reserves').textContent = `Reserves ${reserves.gb}`;
+  const rb = $('orders').querySelector('[data-c=reinforce]'); if (rb && sel) rb.classList.toggle('ready', canReinforce(sel));
+  const m = Math.floor(T / 60), s2 = Math.floor(T % 60); $('clock').textContent = `${m}:${String(s2).padStart(2, '0')}`;
+}
+let toasts = [];
+function toast(r, text, important) {
+  if (toasts.find(t => t.text === text && T - t.T < 6)) return;
+  const el = document.createElement('div'); el.className = 'toast' + (r && r.side === 'gb' ? ' gb' : ' fr'); el.textContent = text;
+  $('toasts').prepend(el); toasts.push({ text, T, el }); setTimeout(() => el.classList.add('out'), 4200); setTimeout(() => el.remove(), 5000);
+  while ($('toasts').children.length > 4) $('toasts').lastChild.remove();
+}
+function togglePause() { paused = !paused; $('bPause').textContent = paused ? 'Resume' : 'Pause'; $('bPause').classList.toggle('on', paused); }
+function syncLensUI() { $('sZoom').value = Math.round(cam.z * 100); }
+let endHold = { gb: 0, fr: 0 };
+function checkEnd(dt = 0) {
+  if (over) return;
+  for (const s of ['gb', 'fr']) {
+    const rs = regs.filter(r => r.side === s && !(s === 'fr' && r.type === 'fr_guard' && r.hidden));
+    const broken = rs.filter(r => r.state === 'rout' || r.state === 'gone' || strength(r) < r.maxMen * .25).length;
+    const dead = rs.filter(r => r.state === 'gone' || strength(r) < r.maxMen * .25).length;
+    endHold[s] = broken >= Math.ceil(rs.length * .6) ? endHold[s] + dt : 0;
+    if (endHold[s] > 12 || dead >= Math.ceil(rs.length * .6)) {
+      over = true; const won = s === 'fr';
+      const lost = side => regs.filter(r => r.side === side).reduce((a, r) => a + r.maxMen - strength(r), 0);
+      $('endT').textContent = won ? 'The French army breaks' : 'Your brigade is broken';
+      $('endP').textContent = won ? `After ${T < 90 ? 'barely a minute' : Math.round(T / 60) + ' minutes'} of fighting the French fall back in disorder. British losses ${lost('gb')} men, French ${lost('fr')}.`
+        : `The French carry the field after ${T < 90 ? 'barely a minute' : Math.round(T / 60) + ' minutes'}. British losses ${lost('gb')} men, French ${lost('fr')}.`;
+      $('end').hidden = false; SND.stinger(won);
+    }
+  }
+}
+
+// ---------------- the loop ----------------
+let last = 0;
+let ema = 16, qT = 0, errs = 0;
+function guard(fn, what) { try { fn(); } catch (e) { errs++; if (errs < 5) console.error(what, e); } }
+function frame(ts) {
+  requestAnimationFrame(frame);
+  const raw = (ts - last) || 16, rdt = Math.min(.05, raw / 1000); last = ts;
+  ema += (Math.min(raw, 100) - ema) * .05; qT += rdt;
+  if (quality === 'auto' && qT > 2) { qT = 0;
+    if (ema > 24 && Q > .55) { Q = Math.round((Q - .1) * 100) / 100; sizeBuffers(); }
+    else if (ema < 15 && Q < 1) { Q = Math.round((Q + .05) * 100) / 100; sizeBuffers(); } }
+  if (!paused && !over) {
+    let left = rdt * speedMul; while (left > 0) { const dt = Math.min(.033, left); left -= dt; guard(() => step(dt), 'step'); }
+  }
+  // camera
+  const pan = 520 / cam.z * rdt;
+  if (keys.w || keys.arrowup) { cam.y -= pan; follow = false; } if (keys.s || keys.arrowdown) { cam.y += pan; follow = false; }
+  if (keys.a || keys.arrowleft) { cam.x -= pan; follow = false; } if (keys.d || keys.arrowright) { cam.x += pan; follow = false; }
+  if (follow && sel && sel.state !== 'gone') { const k = Math.min(1, rdt * 3); cam.x += (sel.x - cam.x) * k; cam.y += (sel.y - 20 - cam.y) * k; }
+  clampCam();
+  // lens focus: the followed regiment, else the mouse, else the middle
+  let f, fr = 0;
+  if (follow && sel && sel.state !== 'gone') { f = w2v(sel.x, sel.y - 12); fr = regRadius(sel) * cam.z * .55; }
+  else if (mouseV) f = mouseV; else f = { x: W / 2, y: H / 2 };
+  const k = Math.min(1, rdt * 8); focus.x += (f.x - focus.x) * k; focus.y += (f.y - focus.y) * k; focus.r += (fr - focus.r) * k;
+  guard(drawScene, 'draw'); guard(composite, 'lens'); guard(drawOverlay, 'overlay');
+  if ((uiT = (uiT || 0) + rdt) > .25) { uiT = 0; guard(updateCards, 'hud'); }
+}
+let uiT = 0;
+function step(dt) {
+  T += dt;
+  aiT -= dt; if (aiT <= 0) { aiT = .8; aiTick(); }
+  for (const r of regs) updateReg(r, dt);
+  for (const m of figs) if (m.alive) updateFig(m, dt);
+  for (const m of bodies) if (m.deadT < 3) updateFig(m, dt);
+  if ((pruneT = (pruneT || 0) + dt) > 1) { pruneT = 0; figs = figs.filter(m => m.alive); }
+  for (const r of regs) if (alive(r).some(m => m.anim === 'fire' || m.anim === 'fire-kneel' || m.anim === 'fire-gun')) r.lastFired = T;
+  updateBalls(dt);
+  for (const r of regs) if (r.kind === 'cav' && r.moving && r.state !== 'gone') { const fast = r.charge || r.recoil > 0 || r.state === 'rout'; if (Math.random() < dt * (fast ? 14 : 6)) { const m = alive(r)[Math.random() * alive(r).length | 0]; if (m) SND.hoof(m.x, m.y); } }
+  for (const f of fx) { f.t += dt;
+    if (f.k === 'drop') { f.x += f.vx * dt; f.y += f.vy * dt; f.vz -= 220 * dt; f.z += f.vz * dt; if (f.z <= 0) { f.t = f.life; splat(f.x, f.y, .25, rnd(0, 6.28)); } } }
+  fx = fx.filter(f => f.t < f.life);
+  const wind = { x: 7, y: -2.5 };
+  for (const s of smoke) { s.t += dt; s.r += s.vr * dt; s.vr *= .992; s.x += wind.x * dt; s.y += wind.y * dt; }
+  smoke = smoke.filter(s => s.t < s.life);
+  if (bodies.length > 500) bodies.splice(0, bodies.length - 500);
+  if (fx.length > 1400) fx.splice(0, fx.length - 1400);
+  checkEnd(dt);
+}
+
+// ---------------- wiring ----------------
+$('orders').querySelectorAll('[data-c]').forEach(b => b.onclick = () => command(b.dataset.c));
+$('bPause').onclick = togglePause;
+$('bSpeed').onclick = () => { speedMul = speedMul === 1 ? 2 : 1; $('bSpeed').textContent = speedMul + '×'; };
+$('bLens').onclick = () => { $('lensbox').hidden = !$('lensbox').hidden; };
+$('bHelp').onclick = () => { $('help').hidden = !$('help').hidden; };
+$('sZoom').oninput = e => { cam.z = e.target.value / 100; clampCam(); };
+$('sBand').oninput = e => lens.band = e.target.value / 100;
+$('sBlur').oninput = e => lens.blur = e.target.value / 100;
+$('sLens').oninput = e => lens.lens = e.target.value / 100;
+$('cSun').onchange = e => lens.sun = e.target.checked;
+$('sQual').onchange = e => { quality = e.target.value; if (quality !== 'auto') { Q = +quality; } sizeBuffers(); };
+document.querySelectorAll('.diff button').forEach(b => b.onclick = () => {
+  diff = b.dataset.d; document.querySelectorAll('.diff button').forEach(x => x.classList.toggle('on', x.dataset.d === diff));
+  if (!over && T < 1) { D = DIFFS[diff]; reserves.gb = D.res[0]; reserves.fr = D.res[1]; } });
+$('again').onclick = () => { $('end').hidden = true; setup(); };
+addEventListener('resize', () => { resize(); clampCam(); });
+resize(); makeSmokeBlob();
+loadSprites(p => { $('prog').style.width = Math.round(p * 100) + '%'; }).then(() => {
+  setup(); $('begin').disabled = false; $('begin').textContent = 'Take command';
+  requestAnimationFrame(frame);
+}).catch(e => { $('begin').textContent = 'Sprites failed to load'; console.error(e); });
+paused = true;
+const startSound = () => SND.init((x, y) => ({ ...w2v(x, y), W, H, z: cam.z }));
+$('begin').onclick = () => { $('intro').hidden = true; paused = false; startSound(); };
+view.addEventListener('pointerdown', startSound);
+$('bSound').onclick = () => { SND.setOn(!SND.on); $('bSound').textContent = SND.on ? 'Sound on' : 'Sound off'; $('bSound').classList.toggle('on', !SND.on); };
+$('sMusic').oninput = e => SND.setMusic(e.target.value / 100);
+$('sFx').oninput = e => SND.setFx(e.target.value / 100);
+window.__dbg = { get regs() { return regs; }, get T() { return T; }, cam, step: (n, dt = .033) => { for (let i = 0; i < n; i++) step(dt); }, setFollow: v => follow = v, select: i => select(regs[i]), command };
+}
