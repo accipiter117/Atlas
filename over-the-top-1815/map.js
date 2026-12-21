@@ -157,7 +157,7 @@ window.MAPGEN = (() => {
       for (let k = 1; k < n; k++) { const t = k / n, x = ax + (bx - ax) * t, y = ay + (by - ay) * t, g = map.at(x, y);
         if (g === G.WOOD) { wood += d / n; if (wood > 50) return false; }
         const line = h0 + (h1 - h0) * t, ground2 = map.elevAt(x, y) + (g === G.WOOD ? 6 : 0) + (g === G.YARD ? 5 : 0);
-        if (ground2 > line + .5 && t > .06 && t < .94) return false; }
+        if (ground2 > line + .5 && t * d > 20 && (1 - t) * d > 20) return false; } // only the ground right under each end is ignored
       return true;
     };
     // does a shot from a to b cross a hedge or wall in the last stretch before b (cover for b)?

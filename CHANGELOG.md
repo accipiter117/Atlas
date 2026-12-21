@@ -19,6 +19,7 @@
 - A skirmisher card reads "Hidden in the wood" while they are concealed.
 - Less memory: shadow silhouettes are kept at half size, since shadows are only drawn at half resolution (about 340 MB less once the sprites are unpacked).
 - The defeat message no longer says the French hold the village when they don't.
+- Reverse slopes now work as described. The sight check skipped the last 6 per cent of every line, which near a crest meant the crest itself, so regiments 45 paces behind it could still be seen. Only the ground right under each end is now skipped, and the British start 75 paces behind their crest, where they are hidden.
 
 ## Over the Top: 1815, a bigger battle on a new field each time (Dec 2026)
 

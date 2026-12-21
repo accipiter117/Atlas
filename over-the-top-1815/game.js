@@ -821,14 +821,14 @@ function setup() {
   const N = -Math.PI / 2, S = Math.PI / 2, cx = WW / 2, gy = x => MAP.ridgeY(x), fy = x => MAP.frRidgeY(x);
   const gbR = (type, name, n, dx, dy, brig, short, o = {}) => addReg('gb', type, name, n, cx + dx, gy(cx + dx) + dy, N, { short, brig, ...o });
   const frR = (type, name, n, dx, dy, short, o = {}) => addReg('fr', type, name, n, cx + dx, fy(cx + dx) + dy, S, { short, ...o });
-  // the British division waits just behind its ridge, out of sight of the French guns, with riflemen out in front
-  gbR('gb_line', '28th (North Gloucestershire) Regiment', 24, -720, 45, '1st Brigade', 'the 28th');
-  gbR('gb_line', '32nd (Cornwall) Regiment', 24, -500, 45, '1st Brigade', 'the 32nd');
-  gbR('gb_high', '79th (Cameron Highlanders)', 24, -280, 45, '1st Brigade', 'the 79th');
+  // the British division waits 75 paces behind its crest, out of sight of the French guns, with riflemen out in front
+  gbR('gb_line', '28th (North Gloucestershire) Regiment', 24, -720, 75, '1st Brigade', 'the 28th');
+  gbR('gb_line', '32nd (Cornwall) Regiment', 24, -500, 75, '1st Brigade', 'the 32nd');
+  gbR('gb_high', '79th (Cameron Highlanders)', 24, -280, 75, '1st Brigade', 'the 79th');
   gbR('gb_rifle', '95th Rifles, 1st Battalion', 12, -500, -80, '1st Brigade', 'the 95th');
-  gbR('gb_line', '44th (East Essex) Regiment', 24, 280, 45, '2nd Brigade', 'the 44th');
-  gbR('gb_high', '92nd (Gordon Highlanders)', 24, 500, 45, '2nd Brigade', 'the 92nd');
-  gbR('gb_line', '40th (2nd Somersetshire) Regiment', 24, 720, 45, '2nd Brigade', 'the 40th');
+  gbR('gb_line', '44th (East Essex) Regiment', 24, 280, 75, '2nd Brigade', 'the 44th');
+  gbR('gb_high', '92nd (Gordon Highlanders)', 24, 500, 75, '2nd Brigade', 'the 92nd');
+  gbR('gb_line', '40th (2nd Somersetshire) Regiment', 24, 720, 75, '2nd Brigade', 'the 40th');
   gbR('gb_light', '52nd Light Infantry, light companies', 12, 500, -80, '2nd Brigade', 'the 52nd');
   gbR('gb_cav', '1st (Royal) Dragoons', 8, 0, 230, 'Cavalry', 'the Royals');
   gbR('gb_lcav', '12th Light Dragoons', 8, -1000, 190, 'Cavalry', 'the 12th LD');
