@@ -1,5 +1,13 @@
 # Changelog
 
+## Atlas: music, starting with Rome (Dec 2026)
+
+- Background music, all synthesised live in the browser (nothing to download), on the Music volume slider in Settings. It starts on your first click, as browsers require.
+- Rome's soundtrack: three peace tracks (Forum, the Imperium map music; Via Appia, a walking procession with lyre, frame drums and aulos; Palatine Evening, slow water organ and lyre) and three war tracks (Legio, which builds from drums to cornu calls, a men's choir and the army's shout; Carthago, a galloping 12/8 with tuba and frantic aulos; Bellum, a slow, heavy dirge march).
+- The music turns to the war tracks with a crossfade while you are at war with another civ (not raiders or city-states), and back to peace when the wars end. Tracks rotate at random within a mood, never the same one twice in a row, with a short pause between.
+- Every civ uses Rome's soundtrack until it has its own.
+- tools/music-preview.mjs renders a soundtrack offline to check its levels and make previews.
+
 ## Over the Top: 1815, a Napoleonic command battle (Dec 2026)
 
 - New standalone page `over-the-top-1815/`: a real-time battle where Matthew commands a British brigade against a French division on open farmland, seen as a tabletop of painted miniatures. Drag to form lines, volley with drifting powder smoke, form square against cuirassiers, charge with the bayonet, roundshot that skips through the ranks, morale with regiments that break, run and rally (up to three times, with stragglers returning), and drafts from a reserve (R). Easy, Normal and Hard.

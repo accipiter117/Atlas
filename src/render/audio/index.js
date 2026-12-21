@@ -6,7 +6,7 @@
 // here with WebAudio, so the game always has its sounds and none need
 // recording. Nothing plays until the player first clicks or presses a key
 // (browsers require it, and it is polite). Volumes come from Settings:
-// master x effects for sounds, master x music for music (an empty slot for now).
+// master x effects for sounds, master x music for music (music.js, December 2026).
 //
 // Cosmetic only: sounds never touch the game, and their small random wobble
 // uses this file's own little generator, never the game's dice.
@@ -32,6 +32,9 @@ export function createAudio(win) {
   let unlocked = false;
   let volumes = { master: 0.7, effects: 0.7, music: 0.7 };
   let overrides = {};
+  let music = null;
+  let musicWanted = null;
+  let loadingMusic = null;
   let seed = 12345;
   const wobble = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 
@@ -39,6 +42,7 @@ export function createAudio(win) {
     if (unlocked || !AC) return;
     unlocked = true;
     try { ctx = new AC(); } catch { ctx = null; }
+    if (musicWanted) api.music(musicWanted);
   };
   if (win?.addEventListener) {
     win.addEventListener('pointerdown', unlock, { capture: true });
@@ -76,7 +80,7 @@ export function createAudio(win) {
     src.start(start + n.at);
   }
 
-  return {
+  const api = {
     get unlocked() { return unlocked; },
     /** Play a sound by id. Returns true if something was played. */
     play(id) {
@@ -97,7 +101,26 @@ export function createAudio(win) {
       if (recipe.noise) noise(recipe.noise, start, level);
       return true;
     },
-    setVolumes(v) { volumes = { ...volumes, ...v }; },
+    setVolumes(v) { volumes = { ...volumes, ...v }; music?.setLevel(volumes.master * volumes.music); },
+    /**
+     * December 2026: background music. context is { civ, war } for the human's civ and whether
+     * it is at war, or null to stop. The player (music.js) loads on first use.
+     */
+    music(context) {
+      musicWanted = context;
+      if (!unlocked || !ctx) return;
+      if (!music) {
+        if (!context || loadingMusic) return;
+        loadingMusic = import('./music.js').then((m) => {
+          music = m.createMusicPlayer(ctx, win);
+          music.setLevel(volumes.master * volumes.music);
+          music.setContext(musicWanted);
+        }).catch(() => {});
+        return;
+      }
+      music.setContext(context);
+    },
     setOverrides(sounds) { overrides = sounds ?? {}; },
   };
+  return api;
 }

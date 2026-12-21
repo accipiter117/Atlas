@@ -46,7 +46,7 @@ import { t, formatText } from '../data/text.js';
  * when a save is loaded. `hooks` connect it to the app: saveSlot, exportCode,
  * autosave, quit and newGame.
  */
-export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast, sound = null, setup: given = null, resume = null, players = 4, mapSize = 'small', mapType = 'continents', faction = null, debug = false, hooks = {} }) {
+export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast, sound = null, music = null, setup: given = null, resume = null, players = 4, mapSize = 'small', mapType = 'continents', faction = null, debug = false, hooks = {} }) {
   const tt = (key, args) => t(text, key, args);
   const setup = resume ? resume.state.setup : given ?? {
     seed,
@@ -704,7 +704,10 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     if (openCity) mapView.setCityOverlay(openCity, cityOverlay());
     // Borders of factions you are at war with are dashed (graphics overhaul G3).
     const world = knownWorld(v);
-    mapView.setWar(v.factions.filter((f) => f.id !== human && atWar(world, human, f.id)).map((f) => f.id));
+    const enemies = v.factions.filter((f) => f.id !== human && atWar(world, human, f.id)).map((f) => f.id);
+    mapView.setWar(enemies);
+    // December 2026: the soundtrack follows your civ, and turns to war music while you fight another civ.
+    music?.({ civ: v.factions.find((f) => f.id === human)?.civ ?? null, war: enemies.some((id) => !v.factions.find((f) => f.id === id)?.minor) });
     mapView.setCityExtras(cityExtras(world));
     refreshLens();
     refreshMinimap();

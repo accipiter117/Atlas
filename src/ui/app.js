@@ -193,8 +193,8 @@ export function startApp(doc, { loadModSources, loadSheets } = {}) {
       exportCode(snap, label) {
         return exportCode(createSave({ state: snap.state, log: snap.log, label, now: new Date().toISOString(), meta: snap.meta }));
       },
-      quit() { game?.destroy(); game = null; refreshTitle(); show(doc, 'title'); },
-      newGame() { game?.destroy(); game = null; refreshTitle(); actions.new(); },
+      quit() { audio.music(null); game?.destroy(); game = null; refreshTitle(); show(doc, 'title'); },
+      newGame() { audio.music(null); game?.destroy(); game = null; refreshTitle(); actions.new(); },
       // From the in-game menu (graphics overhaul G7): Settings and Load, coming back to the game.
       openSettings() { returnTo = 'game'; applySettings(); show(doc, 'settings', { keepSkin: true }); },
       async openLoad() { returnTo = 'game'; await sources(); renderLoad(); show(doc, 'load', { keepSkin: true }); },
@@ -214,7 +214,7 @@ export function startApp(doc, { loadModSources, loadSheets } = {}) {
     }
     audio.setOverrides(loaded.ruleset.skin?.sounds);
     game = createGameScreen(doc, gameScreen, {
-      ruleset: loaded.ruleset, text: loaded.text, sheets, toast: say, sound: (id) => audio.play(id), setup, resume, debug: params.has('debug'), hooks: makeHooks(), ...(quick ?? {}),
+      ruleset: loaded.ruleset, text: loaded.text, sheets, toast: say, sound: (id) => audio.play(id), music: (c) => audio.music(c), setup, resume, debug: params.has('debug'), hooks: makeHooks(), ...(quick ?? {}),
     });
     gameScreen.querySelector('#game-map').focus({ preventScroll: true });
   }

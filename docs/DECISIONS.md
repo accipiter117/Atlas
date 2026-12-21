@@ -1428,3 +1428,10 @@ Portraits are 64 art pixels drawn at 128. Shown at 128 or 64 with image-renderin
 
 Over the Top: 1815 lives in its own folder like Frontier Strike, not inside the Atlas engine. It is a real-time battle with its own simulation, so it does not use applyCommand, the seeded RNG or saves, and it was built and played as a claude.ai artifact first. Its French AI, morale and difficulty numbers sit at the top of game.js rather than in rules/, since nothing else reads them; if it ever becomes a battle module for the strategic game (docs/PLAN.md section 5) the numbers move to rules/ and the simulation to the battle module contract.
 
+
+## December 2026: music
+
+- Music is synthesised with WebAudio (src/render/audio/music.js), like Imperium, rather than recorded, so it costs nothing to download and needs no licences. It loads only once a game starts, so the first page load does not grow.
+- A soundtrack is a small module of tracks (src/render/audio/tracks/<civ>.js), each a function of the step number, so the same code plays live and renders offline for checks. Music is presentation, like the sprite generators, so it is code rather than rules data; the civ to soundtrack list is in music.js, with Rome as the default.
+- Two moods only, peace and war. War means at war with a major civ; raiders and city-states would keep it in war music almost all game.
+- All of Rome's tracks are in D (Dorian, Mixolydian, Aeolian, Phrygian and Phrygian dominant), so a crossfade never clashes, and each track has a level so the quiet lyre tracks sit with the war drums.
