@@ -129,13 +129,17 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
 .cover p{margin:8px 0;color:var(--ink);font-size:16px}.cover .dim{color:var(--dim);font-size:13px}
 .cover button{margin-top:14px;font-size:16px;padding:10px 18px;background:#6b4f24;border-color:var(--gold)}
 .diff{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}.diff span{color:var(--dim);margin-right:4px}.diff button{margin:0;font-size:14px;padding:6px 12px;background:var(--wood2);border-color:var(--line)}.diff button.on{background:#6b4f24;border-color:var(--gold)}
+.size{display:flex;align-items:stretch;gap:6px;margin-top:14px;flex-wrap:wrap}.size span{color:var(--dim);margin-right:4px;align-self:center}
+.size button{margin:0;font-size:14px;padding:6px 12px;background:var(--wood2);border-color:var(--line);display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:44px}.size button.on{background:#6b4f24;border-color:var(--gold)}
+.size small{font-size:11.5px;color:var(--dim);font-weight:400}.size button.on small{color:#e6d6ae}
 #progbar{height:5px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:12px}#prog{height:100%;width:0;background:var(--gold);transition:width .2s}
 </style>
 <div id="intro" class="cover">
   <div class="box">
     <h2>Over the Top: 1815</h2>
-    <p>You command a British division of two infantry brigades, three regiments of horse and three batteries, drawn up behind a ridge. Between you and the French lie farms, a chateau, a village, woods, hedgerows and a stream; the field is new every battle.</p>
+    <p>Your redcoats wait behind a ridge. Between you and the French lie farms, a chateau, a village, woods, hedgerows and a stream, and the field is new every time.</p>
     <p>Hold the farms and the village to score points each minute until nightfall, or break the French army outright. Watch for the cuirassiers, and for the Guard.</p>
+    <div class="size" role="group" aria-label="Size of battle"><span>Size</span><button data-s="skirmish" aria-pressed="false">Skirmish<small>A brigade each, a small field, 15 minutes</small></button><button data-s="battle" class="on" aria-pressed="true">Battle<small>A division each, a big field, 25 minutes</small></button></div>
     <p class="dim">Click a regiment to command it, drag on the ground to form its line, <kbd>Q</kbd> for square, <kbd>X</kbd> to charge, <kbd>U</kbd> to hide the interface. Full controls are under Controls.</p>
     <div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div>
     <div id="progbar"><div id="prog"></div></div>
@@ -143,7 +147,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
   </div>
 </div>
 <div id="end" class="cover" hidden>
-  <div class="box"><h2 id="endT"></h2><p id="endP"></p><div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div><button id="again">Fight again</button></div>
+  <div class="box"><h2 id="endT"></h2><p id="endP"></p><div class="size" role="group" aria-label="Size of battle"><span>Size</span><button data-s="skirmish" aria-pressed="false">Skirmish<small>A brigade each, a small field, 15 minutes</small></button><button data-s="battle" class="on" aria-pressed="true">Battle<small>A division each, a big field, 25 minutes</small></button></div><div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div><button id="again">Fight again</button></div>
 </div>
 
 <script src="meta.js"></script>

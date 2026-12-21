@@ -10,6 +10,12 @@
 
 ## Over the Top: 1815, woods that matter and hover tips everywhere (Dec 2026)
 
+- A choice of size on the start and end screens, both on a newly generated field:
+  - Skirmish: a brigade each on a field about a third the size, with the village, the chateau and one farm. Smaller reserves, quicker French cavalry and Guard, and 15 minutes to nightfall.
+  - Battle: a division each on the big field, 25 minutes.
+- The field generator scales its spacing to the field's size, and the chateau is left out if a small field has no clear spot for it.
+- The French storm a garrison after about 40 seconds of trading fire with it, instead of waiting for it to weaken. A regiment sent to garrison a building picks the order up again if it stalls, for example after routing and rallying.
+
 - Horse and guns can no longer go into woods. They find their own way round (and round the stream by bridge or ford) with a proper route search over the field, and an order into a wood is refused with a note. Routing horsemen are kept out too.
 - Skirmishers now have a clear edge among the trees. They move almost as fast as on open ground and take a third of the hits (was nearly half). They aim a quarter better, and they are hidden from anyone more than 160 paces away until their own smoke gives them away. In melee they defend at 1.7 times strength (other troops 1.3), and formed infantry storming into a wood from outside fight at three quarters. Formed troops in a wood still shoot worse and cannot form square.
 - Hover tips everywhere:

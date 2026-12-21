@@ -11,8 +11,13 @@ test('a battle loads and plays without errors', async ({ page }, info) => {
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('over-the-top-1815/');
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
-  await page.locator('#begin').click();
+  // the size choice on the start screen: a skirmish is a brigade each, a battle a division each
+  await page.locator('#intro [data-s=skirmish]').click();
+  await expect(page.locator('#cards .card')).toHaveCount(6);
+  expect(await page.evaluate(() => window.__dbg.map.W)).toBe(1900);
+  await page.locator('#intro [data-s=battle]').click();
   await expect(page.locator('#cards .card')).toHaveCount(14);
+  await page.locator('#begin').click();
   // the field has places worth holding, each with at least one building
   const objs = await page.evaluate(() => window.__dbg.map.objectives.map((o) => o.buildings.length));
   expect(objs.length).toBeGreaterThanOrEqual(4);

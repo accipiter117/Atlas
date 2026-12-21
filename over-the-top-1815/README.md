@@ -5,7 +5,8 @@ division (two infantry brigades with Highlanders, the 95th Rifles and the 52nd l
 Royal Dragoons and two regiments of light dragoons, and three batteries) against a French division
 with voltigeurs, grenadiers, cuirassiers, hussars, a grand battery and the Old Guard in reserve.
 
-Every battle is fought on a new field of farms, a chateau, a village, woods, hedgerows, a stream with
+Choose a Skirmish (a brigade each, a small field, 15 minutes) or a Battle (a division each, a big field,
+25 minutes) on the start screen. Every battle is fought on a new field of farms, a chateau, a village, woods, hedgerows, a stream with
 bridges and fords, and a ridge for each army. Hold the farms and the village to score points every
 minute until nightfall (25 minutes), or break the French army first.
 

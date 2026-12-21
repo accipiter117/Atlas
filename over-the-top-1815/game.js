@@ -3,7 +3,13 @@
 {
 const META = window.SPRITE_META;
 const DIRS = ['E','SE','S','SW','W','NW','N','NE'];
-const WW = 3200, WH = 2400;               // world size in world pixels (a new map is generated each battle in map.js)
+// The two sizes of battle on the start screen. Both get a newly generated field; the skirmish is a brigade
+// each on a field about a third the area, with fewer places to hold, smaller reserves and quicker French moves.
+const SIZES = {
+  skirmish: { W: 1900, H: 1400, farms: 1, woods: 1, res: .6, time: .45, limit: 15 * 60 },
+  battle: { W: 3200, H: 2400, farms: 3, woods: 3, res: 1, time: 1, limit: 25 * 60 },
+};
+let size = 'battle', SZ = SIZES.battle, WW = SZ.W, WH = SZ.H;   // world size in world pixels
 const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -85,8 +91,8 @@ function tree(sz) {
   const s = mk(c.width, c.height), sx = s.getContext('2d'); sx.drawImage(c, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillRect(0, 0, s.width, s.height);
   return { c, s, ox: cx, oy: cy + r + 8 };
 }
-function buildTerrain(seed) {
-  MAP = window.MAPGEN.generate(WW, WH, seed);
+function buildTerrain(seed, opts) {
+  MAP = window.MAPGEN.generate(WW, WH, seed, opts);
   bg = mk(WW, WH); const g = bg.getContext('2d'), C = MAP.CELL;
   const sw = Math.ceil(WW / 8), sh = Math.ceil(WH / 8), sm = mk(sw, sh), sx = sm.getContext('2d');
   const grass = [[84, 92, 58], [90, 98, 62], [76, 84, 54], [96, 102, 66]];
@@ -734,7 +740,7 @@ function aiTick() {
     if (r.side !== 'fr' || r.state === 'rout' || r.state === 'gone' || r.melee) continue;
     const ai = r.ai || (r.ai = {});
     if (r.hidden) {
-      if (T > D.guard || frSpent >= 3 || score.gb > score.fr + 6) { r.hidden = false; ai.role = 'assault'; ai.obj = MAP.objectives.filter(o => o.holder === 'gb').sort((a, b) => b.value - a.value)[0] || MAP.objectives[0]; toast(r, 'The Imperial Guard advances!', true); }
+      if (T > D.guard * SZ.time || frSpent >= (size === 'skirmish' ? 2 : 3) || score.gb > score.fr + 6) { r.hidden = false; ai.role = 'assault'; ai.obj = MAP.objectives.filter(o => o.holder === 'gb').sort((a, b) => b.value - a.value)[0] || MAP.objectives[0]; toast(r, 'The Imperial Guard advances!', true); }
       else continue;
     }
     const near = (pred, from = r) => gb.filter(pred).sort((a, b) => Math.hypot(a.x - from.x, a.y - from.y) - Math.hypot(b.x - from.x, b.y - from.y))[0];
@@ -750,7 +756,7 @@ function aiTick() {
     if (r.kind === 'cav') {
       ai.rest = (ai.rest || 0) - .8;
       ai.home = ai.home || { x: r.x, y: r.y };
-      if (r.charge || r.recoil > 0 || ai.rest > 0 || T < D.cav) { if (!r.charge && r.recoil <= 0 && !r.moving && Math.hypot(r.x - ai.home.x, r.y - ai.home.y) > 30) order(r, { type: 'move', x: ai.home.x, y: ai.home.y, face: Math.PI / 2 }); continue; }
+      if (r.charge || r.recoil > 0 || ai.rest > 0 || T < D.cav * SZ.time) { if (!r.charge && r.recoil <= 0 && !r.moving && Math.hypot(r.x - ai.home.x, r.y - ai.home.y) > 30) order(r, { type: 'move', x: ai.home.x, y: ai.home.y, face: Math.PI / 2 }); continue; }
       // look for men caught in the open: not in square, not behind walls or among trees, ideally shaken, busy or disordered
       const t = near(x => (x.kind === 'line' || x.kind === 'skirm' || x.kind === 'art' || x.kind === 'cav') && x.form !== 'square' && !x.garrison && !MAP.isWood(x.x, x.y)
         && (x.kind === 'cav' ? x.charge || x.morale < 60 : x.morale < 80 || x.dis > 0 || T - (x.lastFired || 0) < 6 || x.kind === 'art' || x.melee) && Math.hypot(x.x - r.x, x.y - r.y) < 1000);
@@ -768,7 +774,7 @@ function aiTick() {
     }
     if (ai.role === 'garrison') {
       const b = ai.b;
-      if (b && !b.holder) { if (r.wantG !== b) { if (r.kind === 'line' && r.form !== 'column') setForm(r, 'column'); order(r, { type: 'garrison', b }); } continue; }
+      if (b && !b.holder) { if (r.wantG !== b || (!r.moving && T - (ai.gT || 0) > 4)) { ai.gT = T; if (r.kind === 'line' && r.form !== 'column') setForm(r, 'column'); order(r, { type: 'garrison', b }); } continue; }
       ai.role = 'assault'; if (b && b.holder && b.holder.side === 'gb') ai.t = b.holder;
     }
     // a regiment that is badly cut up and shaken falls back towards its own ridge to take on drafts
@@ -805,7 +811,9 @@ function aiTick() {
     } else if (r.kind === 'line') {
       if (r.form !== 'line' && !r.forming && !inWood) { setForm(r, 'line'); r.files = Math.ceil(alive(r).length / 2); order(r, { type: 'move', x: r.x, y: r.y, face: Math.atan2(t.y - r.y, t.x - r.x) }); }
       const guard = r.type === 'fr_guard', walls = !!t.garrison;
-      const go = walls ? (t.morale < 45 || strength(t) < t.maxMen * .45) && r.morale > 55
+      // shooting at walls does little, so after about 40 seconds a steady regiment goes in with the bayonet anyway
+      if (ai.ffWith !== t) { ai.ffWith = t; ai.ffT = T; }
+      const go = walls ? ((t.morale < 45 || strength(t) < t.maxMen * .45) && r.morale > 55) || (T - ai.ffT > 40 && r.morale > 60)
         : (t.morale < 40 && r.morale > 50) || (guard && d < 170) || (r.morale > 70 && strength(t) < t.maxMen * .5);
       if (!r.charge && go) { order(r, { type: 'charge', target: t }); toast(t, `${r.short} storm ${walls ? t.garrison.name : t.short} with the bayonet!`, true); }
     }
@@ -814,13 +822,30 @@ function aiTick() {
 
 // ---------------- setting up the battle ----------------
 function setup() {
-  D = DIFFS[diff]; reserves.gb = D.res[0]; reserves.fr = D.res[1]; endHold = { gb: 0, fr: 0 };
+  SZ = SIZES[size]; WW = SZ.W; WH = SZ.H; TERR.limit = SZ.limit;
+  D = DIFFS[diff]; reserves.gb = Math.round(D.res[0] * SZ.res); reserves.fr = Math.round(D.res[1] * SZ.res); endHold = { gb: 0, fr: 0 };
   regs = []; figs = []; bodies = []; fx = []; smoke = []; balls = []; T = 0; over = false; aiT = 0; props = []; seen.clear();
   score = { gb: 0, fr: 0 }; scoreT = 0; group = new Set();
-  buildTerrain(Math.random() * 2 ** 31 | 0); bloodC = mk(WW, WH); bctx = bloodC.getContext('2d');
+  buildTerrain(Math.random() * 2 ** 31 | 0, { farms: SZ.farms, woods: SZ.woods }); bloodC = mk(WW, WH); bctx = bloodC.getContext('2d');
   const N = -Math.PI / 2, S = Math.PI / 2, cx = WW / 2, gy = x => MAP.ridgeY(x), fy = x => MAP.frRidgeY(x);
   const gbR = (type, name, n, dx, dy, brig, short, o = {}) => addReg('gb', type, name, n, cx + dx, gy(cx + dx) + dy, N, { short, brig, ...o });
   const frR = (type, name, n, dx, dy, short, o = {}) => addReg('fr', type, name, n, cx + dx, fy(cx + dx) + dy, S, { short, ...o });
+  if (size === 'skirmish') {
+  // the skirmish: a British brigade behind its crest against a French brigade with the Guard in reserve
+  gbR('gb_line', '44th (East Essex) Regiment of Foot', 24, -260, 75, '1st Brigade', 'the 44th');
+  gbR('gb_high', '92nd (Gordon Highlanders)', 24, 0, 75, '1st Brigade', 'the 92nd');
+  gbR('gb_line', '28th (North Gloucestershire) Regiment', 24, 260, 75, '1st Brigade', 'the 28th');
+  gbR('gb_rifle', '95th Rifles, two companies', 12, 0, -80, '1st Brigade', 'the 95th');
+  gbR('gb_cav', '1st (Royal) Dragoons', 8, 470, 220, 'Cavalry', 'the Royals');
+  gbR('gb_art', "Captain Sandham's Battery", 2, -450, -8, 'Artillery', "Sandham's guns");
+  frR('fr_volt', '13e Léger, voltigeurs', 12, 0, 90, 'the voltigeurs');
+  frR('fr_line', '45e Régiment de Ligne', 24, -280, -40, 'the 45e', { form: 'column', ai: { delay: 8 } });
+  frR('fr_line', '105e Régiment de Ligne', 24, 280, -40, 'the 105e', { form: 'column', ai: { delay: 12 } });
+  frR('fr_gren', '4e Grenadiers', 24, 0, -90, 'the 4e Grenadiers', { form: 'column', ai: { delay: 26 } });
+  frR('fr_cav', '4e Cuirassiers', 10, 560, -30, 'the cuirassiers');
+  frR('fr_art', 'Grande Batterie, 8-pounders', 2, -420, -6, 'the French guns');
+  addReg('fr', 'fr_guard', '1er Grenadiers à Pied de la Garde', 24, cx, 60, S, { short: 'the Old Guard', form: 'column', hidden: true });
+  } else {
   // the British division waits 75 paces behind its crest, out of sight of the French guns, with riflemen out in front
   gbR('gb_line', '28th (North Gloucestershire) Regiment', 24, -720, 75, '1st Brigade', 'the 28th');
   gbR('gb_line', '32nd (Cornwall) Regiment', 24, -500, 75, '1st Brigade', 'the 32nd');
@@ -853,8 +878,9 @@ function setup() {
   frR('fr_art', 'Grande Batterie, reserve 12-pounders', 2, 220, -6, 'the grand battery');
   frR('fr_art', 'Horse battery of the cavalry', 2, 1000, -6, 'the horse battery');
   addReg('fr', 'fr_guard', '1er Grenadiers à Pied de la Garde', 24, cx, 80, S, { short: 'the Old Guard', form: 'column', hidden: true });
+  }
   aiPlan();
-  sel = regs[5]; group = new Set([sel]); follow = true; cam.x = sel.x; cam.y = sel.y - 120;
+  sel = regs.find(r => r.type === 'gb_high') || regs[0]; group = new Set([sel]); follow = true; cam.x = sel.x; cam.y = sel.y - 120;
   buildCards();
 }
 
@@ -1384,7 +1410,10 @@ $('sMood').onchange = e => { lens.grim = e.target.value === 'grim'; };
 $('sQual').onchange = e => { quality = e.target.value; if (quality !== 'auto') { Q = +quality; } sizeBuffers(); };
 document.querySelectorAll('.diff button').forEach(b => b.onclick = () => {
   diff = b.dataset.d; document.querySelectorAll('.diff button').forEach(x => x.classList.toggle('on', x.dataset.d === diff));
-  if (!over && T < 1) { D = DIFFS[diff]; reserves.gb = D.res[0]; reserves.fr = D.res[1]; } });
+  if (!over && T < 1) { D = DIFFS[diff]; reserves.gb = Math.round(D.res[0] * SZ.res); reserves.fr = Math.round(D.res[1] * SZ.res); } });
+document.querySelectorAll('.size button').forEach(b => b.onclick = () => {
+  size = b.dataset.s; document.querySelectorAll('.size button').forEach(x => { x.classList.toggle('on', x.dataset.s === size); x.setAttribute('aria-pressed', x.dataset.s === size); });
+  if (!over && T < 1) { setup(); clampCam(); } });
 $('again').onclick = () => { $('end').hidden = true; setup(); };
 addEventListener('resize', () => { resize(); clampCam(); });
 resize(); makeSmokeBlob();

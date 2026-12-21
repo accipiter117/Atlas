@@ -17,7 +17,9 @@ window.MAPGEN = (() => {
 
   function mulberry(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-  function generate(W, H, seed) {
+  // opts: farms (how many walled farms to try for) and woods (how many extra woods); distances scale with the field's width
+  function generate(W, H, seed, opts = {}) {
+    const SC = W / 3200, nFarms = opts.farms ?? 3;
     const rnd = mulberry(seed), R = (a, b) => a + rnd() * (b - a), pick = arr => arr[Math.floor(rnd() * arr.length)];
     const cols = Math.ceil(W / CELL), rows = Math.ceil(H / CELL);
     const ground = new Uint8Array(cols * rows), elev = new Float32Array(cols * rows), hedgeCell = new Uint8Array(cols * rows);
@@ -90,13 +92,13 @@ window.MAPGEN = (() => {
     for (const ly of [map.ridgeY(W / 2) + 150, H * .22 - 140]) { const pts = [], ph = R(0, 6); for (let x = -20; x <= W + 20; x += 40) pts.push({ x, y: ly + Math.sin(x / 600 + ph) * 40 }); roadLine(pts); }
     // fords, well away from the bridges
     for (let tries = 0, made = 0; tries < 40 && made < 2; tries++) {
-      const fx = R(W * .08, W * .92); if (map.crossings.some(c => Math.abs(c.x - fx) < 450)) continue;
+      const fx = R(W * .08, W * .92); if (map.crossings.some(c => Math.abs(c.x - fx) < 450 * SC)) continue;
       const fy = streamY(fx); map.crossings.push({ x: fx, y: fy, kind: 'ford' }); made++;
       for (let c = Math.floor((fx - 34) / CELL); c <= Math.floor((fx + 34) / CELL); c++) for (let r = Math.floor((fy - 16) / CELL); r <= Math.floor((fy + 16) / CELL); r++) if (c >= 0 && c < cols && r >= 0 && r < rows && ground[idx(c, r)] === G.WATER) ground[idx(c, r)] = G.FORD;
     }
 
     // ---- places worth holding: a village on a road, two or three farms, a chateau on a flank ----
-    const clear = (x, y, d) => Math.abs(y - streamY(x)) > d && !map.buildings.some(b => Math.hypot(b.x - x, b.y - y) < 380);
+    const clear = (x, y, d) => Math.abs(y - streamY(x)) > d && !map.buildings.some(b => Math.hypot(b.x - x, b.y - y) < Math.max(280, 380 * SC));
     const addBuilding = (x, y, w, h, name, houses, walled) => {
       const b = { x, y, w, h, name, houses, walled, holder: null, r: Math.max(w, h) / 2 + 18 };
       map.buildings.push(b);
@@ -111,22 +113,24 @@ window.MAPGEN = (() => {
     const villageX = roadAt(vy);
     const village = [addBuilding(villageX - 70, vy - 40, 110, 90, 'the village (west)', 2, false), addBuilding(villageX + 70, vy + 30, 110, 90, 'the village (east)', 2, false)];
     map.objectives.push({ x: villageX, y: vy, name: 'the village', value: 2, r: 170, buildings: village, holder: null });
-    let chx = 0, chy = 0;
-    for (let k = 0; k < 30; k++) { chx = rnd() < .5 ? R(W * .07, W * .2) : R(W * .8, W * .93); chy = R(H * .42, H * .62); if (clear(chx, chy, 150)) break; }
-    const chateau = addBuilding(chx, chy, 180, 140, 'the chateau', 3, true);
-    map.objectives.push({ x: chx, y: chy, name: 'the chateau', value: 1, r: 160, buildings: [chateau], holder: null });
+    let chx = 0, chy = 0, placed = false;
+    for (let k = 0; k < 80 && !placed; k++) { const wide = k > 40 ? .1 : 0; chx = rnd() < .5 ? R(W * .07, W * (.2 + wide)) : R(W * (.8 - wide), W * .93); chy = R(H * .42, H * .62); placed = clear(chx, chy, 150); }
+    if (placed) { // on a crowded small field there may be no room for it
+      const chateau = addBuilding(chx, chy, 180, 140, 'the chateau', 3, true);
+      map.objectives.push({ x: chx, y: chy, name: 'the chateau', value: 1, r: 160, buildings: [chateau], holder: null });
+    } else { chx = W * .15; chy = H * .5; }
     const farmNames = ['Mont-Plaisir farm', 'La Haie farm', 'Papelotte farm', 'Frischermont farm', 'Le Caillou farm', 'Plancenoit farm'];
     let farms = 0;
-    for (let tries = 0; tries < 80 && farms < 3; tries++) {
+    for (let tries = 0; tries < 80 && farms < nFarms; tries++) {
       const x = R(W * .12, W * .88), y = R(H * .32, H * .68);
-      if (!clear(x, y, 150) || Math.abs(x - villageX) < 400) continue;
+      if (!clear(x, y, 150) || Math.abs(x - villageX) < 400 * SC) continue;
       const name = farmNames.splice(Math.floor(rnd() * farmNames.length), 1)[0];
       const b = addBuilding(x, y, 130, 110, name, 2, true); map.objectives.push({ x, y, name, value: 1, r: 140, buildings: [b], holder: null }); farms++;
     }
 
     // ---- woods: a wood by the chateau and a few more, kept off roads, water, yards and deployment ----
-    const blobs = [{ x: chx + (chx < W / 2 ? 1 : -1) * 60, y: chy - 210, r: R(160, 220) }];
-    for (let i = 0; i < 3 + Math.floor(rnd() * 2); i++) blobs.push({ x: R(W * .05, W * .95), y: R(H * .3, H * .7), r: R(110, 230) });
+    const blobs = [{ x: chx + (chx < W / 2 ? 1 : -1) * 60, y: chy - 210 * Math.max(.7, SC), r: R(160, 220) * Math.max(.7, SC) }];
+    for (let i = 0; i < (opts.woods ?? 3) + Math.floor(rnd() * 2); i++) blobs.push({ x: R(W * .05, W * .95), y: R(H * .3, H * .7), r: R(110, 230) * Math.max(.7, SC) });
     for (const bl of blobs) {
       const ph = R(0, 6);
       for (let r = Math.floor((bl.y - bl.r * 1.3) / CELL); r <= Math.floor((bl.y + bl.r * 1.3) / CELL); r++) for (let c = Math.floor((bl.x - bl.r * 1.3) / CELL); c <= Math.floor((bl.x + bl.r * 1.3) / CELL); c++) {
