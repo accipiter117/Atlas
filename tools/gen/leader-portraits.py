@@ -2,13 +2,15 @@
 # tools/gen/leader-portraits.mjs with a task list: [{ id, sheet, colour }]. For each, the
 # south-facing idle frame is painted in the owner's colour where the sheet's team mask says,
 # cropped to head and shoulders, scaled up with hard pixels and centred in a 128 by 128 PNG,
-# with a descriptor beside it: assets/sprites/portraits/<id>.png and <id>.json.
+# with a descriptor beside it: assets/sprites/portraits/<id>.png and <id>.json. Leader models
+# (atlas-leader-*, atlas-envoy-*, tools/gen/forge-leaders.py) are cropped to a fixed window at the shoulders.
 import json, os, sys
 from PIL import Image
 
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 OUT = os.path.join(REPO, 'assets', 'sprites', 'portraits')
 SIZE = 128
+LEADER_SHOULDER = 64  # art pixels from a leader model's feet up to where its portrait ends
 
 def rgb(hexs):
     h = hexs.lstrip('#')
@@ -44,10 +46,20 @@ def portrait(task):
     if not bb:
         return False
     x0, y0, x1, y1 = bb
-    top = fr.crop((x0, y0, x1, y0 + max(8, round((y1 - y0) * 0.48))))
-    # Centre on the head: the columns used by the top few rows of the figure.
-    cols = [x for x in range(top.width) if any(top.getpixel((x, y))[3] for y in range(min(top.height, 10)))]
-    cx = (cols[0] + cols[-1]) / 2 if cols else top.width / 2
+    if os.path.basename(task['sheet']).startswith(('atlas-leader-', 'atlas-envoy-')):
+        # Leader models (drawn large, on one skeleton): a window half the portrait tall, ending at the
+        # shoulders and centred where the figure stands, so every leader doubles cleanly; a tall hat
+        # loses its tip, as in a painted portrait.
+        bottom = y1 - LEADER_SHOULDER
+        win = SIZE // 2
+        ox = a['origin']['x']
+        top = fr.crop((round(ox - win / 2), bottom - win, round(ox + win / 2), bottom))
+        cx = win / 2
+    else:
+        top = fr.crop((x0, y0, x1, y0 + max(8, round((y1 - y0) * 0.48))))
+        # Centre on the head: the columns used by the top few rows of the figure.
+        cols = [x for x in range(top.width) if any(top.getpixel((x, y))[3] for y in range(min(top.height, 10)))]
+        cx = (cols[0] + cols[-1]) / 2 if cols else top.width / 2
     side = max(top.height, 14)
     sq = Image.new('RGBA', (side, side), (0, 0, 0, 0))
     sq.paste(top, (round(side / 2 - cx), side - top.height), top)

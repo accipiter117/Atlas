@@ -1,5 +1,13 @@
 # Changelog
 
+## Leader models and portraits (Dec 2026)
+
+- Every leader now has a portrait of their own, drawn in the Sprite Forge, instead of a face cropped from their civ's unique unit (Trajan and Caesar no longer share a Legionary). 35 leader models (`forge/voxel/models/atlas-leader-<id>.json`) on the ruler template, made by `tools/gen/forge-leaders.py` from period pieces: faces, hair and beards, headgear (laurels, diadems, the Corinthian helmet, the nemes and false beard, a crenellated Persian crown, the Han mianguan, the caps of the Warring States kings, a Scythian hood, a Xiongnu eagle crown, nasal helms, fleur crowns, the Byzantine kamelaukion, a fur-rimmed Rus' cap, a spectacle helm, a Seljuk cap) and upper bodies (toga, cuirass, chiton, broad collar, hanfu with crossed collar, torc and checked cloak, mail, ermine, loros, kaftan). Each carries the owner's colour on a sash, cloak, clasps or collar edge. Original designs after the dress of each period, MIT.
+- Drawn three times as big as a unit with the idle animation only, since they exist for portraits; heads are drawn a little larger than life, as portraits want.
+- `tools/gen/leader-portraits.mjs` redrew the 35 portraits in `assets/sprites/portraits/`; for leader models `leader-portraits.py` crops a fixed window ending at the shoulders, so every portrait is drawn at exactly twice size and tall headgear loses only its tip. City-state faces are unchanged until envoy models are made.
+- Two Sprite Forge tests brought up to date: the unit list now checks the leader models separately, and the world map scenery list leaves out Atlas's own map art (checked in test/render/forgeArt.test.js). The Forge workshop smoke test counts 892 models.
+- Contact sheet: docs/shots/leaders/leader-portraits.png.
+
 ## Atlas: leader and city-state portraits in the Sprite Forge style (Dec 2026)
 
 - Every leader's portrait (Diplomacy, leader cards, the war alert, the faction picker and the end screen) is now a head-and-shoulders figure from the Sprite Forge sprites, in the civ's colour, instead of the old LPC face. Until the Sprite Forge makes proper leader models, each leader wears their civ's signature unique unit (so Trajan and Caesar share a Legionary face for now). The theatre leaders (Caesar, Cleopatra, Hannibal, Vercingetorix) are included.

@@ -1599,6 +1599,356 @@
       "directions": 8
     },
     {
+      "id": "atlas-leader-alexander",
+      "name": "Alexander the Great (Macedon)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-alexios",
+      "name": "Alexios I Komnenos (Byzantium)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-alfonso-vi",
+      "name": "Alfonso VI (Castile and León)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-alp-arslan",
+      "name": "Alp Arslan (Seljuk Turks)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-ambiorix",
+      "name": "Ambiorix (Gaul)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-ateas",
+      "name": "Ateas (Scythians)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-barbarossa",
+      "name": "Frederick Barbarossa (Holy Roman Empire)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-boudica",
+      "name": "Boudica (Britons)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-caesar",
+      "name": "Julius Caesar (Rome)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-casimir",
+      "name": "Casimir the Great (Poland)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-cleopatra",
+      "name": "Cleopatra (Egypt)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-cyrus",
+      "name": "Cyrus (Persia)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-dido",
+      "name": "Dido (Carthage)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-emperor-wu",
+      "name": "Emperor Wu (Han)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-hannibal",
+      "name": "Hannibal Barca (Carthage)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-harald",
+      "name": "Harald Hardrada (Norway)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-hatshepsut",
+      "name": "Hatshepsut (Egypt)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-himiko",
+      "name": "Himiko (Wa)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-huai",
+      "name": "King Huai (Chu)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-jun",
+      "name": "King Jun (Gojoseon)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-ladislaus",
+      "name": "Ladislaus I (Hungary)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-min-of-qi",
+      "name": "King Min (Qi)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-modu",
+      "name": "Modu Chanyu (Xiongnu)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-pericles",
+      "name": "Pericles (Greece)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-philip-augustus",
+      "name": "Philip Augustus (France)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-robert-bruce",
+      "name": "Robert the Bruce (Scotland)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-trajan",
+      "name": "Trajan (Rome)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-vercingetorix",
+      "name": "Vercingetorix (Gaul)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-vladimir-monomakh",
+      "name": "Vladimir Monomakh (Kievan Rus')",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-william",
+      "name": "William the Conqueror (England)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-wuling",
+      "name": "King Wuling (Zhao)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-xiang-of-hann",
+      "name": "King Xiang of Hann (Hann)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-xiang-of-wei",
+      "name": "King Xiang of Wei (Wei)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-ying-zheng",
+      "name": "Ying Zheng (Qin)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-leader-zhao-of-yan",
+      "name": "King Zhao of Yan (Yan)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-macedon-companion-cavalry",
       "name": "Companion cavalry (Macedon)",
       "template": "cavalry",

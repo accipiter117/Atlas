@@ -1,0 +1,61 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "atlas-leader-dido",
+  "name": "Dido (Carthage)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 216,
+        "h": 240
+      },
+      "origin": {
+        "x": 108,
+        "y": 192
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0,
+        5,
+        6,
+        7,
+        8,
+        7,
+        6,
+        5
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design after the dress of the period, not a likeness of any artwork",
+  "team": {
+    "role": "accent",
+    "letters": "efghi",
+    "image": "atlas-leader-dido-team.png"
+  },
+  "size": {
+    "w": 1944,
+    "h": 1920
+  },
+  "image": "atlas-leader-dido.png"
+}
