@@ -84,15 +84,15 @@ function tree(sz) {
 function buildTerrain() {
   bg = mk(WW, WH); const g = bg.getContext('2d');
   const sw = Math.ceil(WW / 8), sh = Math.ceil(WH / 8), sm = mk(sw, sh), sx = sm.getContext('2d');
-  const grass = [[100, 112, 66], [106, 118, 70], [92, 106, 62], [112, 122, 76]];
+  const grass = [[84, 92, 58], [90, 98, 62], [76, 84, 54], [96, 102, 66]];
   for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) { const c = grass[Math.random() * 4 | 0]; sx.fillStyle = `rgb(${c})`; sx.fillRect(x, y, 1, 1); }
   g.imageSmoothingEnabled = true; g.drawImage(sm, 0, 0, WW, WH);
   // fields: a jittered grid of crops
   const xs = [0, 330, 640, 940, 1220, 1520, WW].map((v, i, a) => i && i < a.length - 1 ? v + rnd(-40, 40) : v);
   const ys = [0, 300, 560, 760, 1010, WH].map((v, i, a) => i && i < a.length - 1 ? v + rnd(-30, 30) : v);
   const crops = [
-    { c: '#a8955e', s: '#94814d', a: .5 }, { c: '#b0a06c', s: '#9a8a58', a: .5 }, { c: '#7a8c52', s: '#6a7c46', a: .4 },
-    { c: '#7e6447', s: '#675038', a: .6 }, { c: '#869659', s: '#76864c', a: .3 }, { c: '#9a9062', s: '#867c50', a: .45 }];
+    { c: '#8f7f52', s: '#7a6b43', a: .5 }, { c: '#968860', s: '#80734e', a: .5 }, { c: '#66744a', s: '#58653f', a: .4 },
+    { c: '#6b5440', s: '#574332', a: .6 }, { c: '#6f7c4c', s: '#606c42', a: .3 }, { c: '#6b5440', s: '#574332', a: .6 }];
   for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < ys.length - 1; j++) {
     if (Math.random() < .2) continue; const k = crops[Math.random() * crops.length | 0];
     const x0 = xs[i] + 6, y0 = ys[j] + 6, x1 = xs[i + 1] - 6, y1 = ys[j + 1] - 6;
@@ -102,6 +102,10 @@ function buildTerrain() {
     for (let t = -200; t < 1400; t += 5) { g.beginPath(); if (ang) { g.moveTo(x0 + t, y0); g.lineTo(x0 + t - 60, y1); } else { g.moveTo(x0, y0 + t); g.lineTo(x1, y0 + t + 20); } g.stroke(); }
     g.globalAlpha = 1; g.restore();
   }
+  // churned mud: trampled ground in no man's land and along both lines
+  for (let i = 0; i < 90; i++) { const x = rnd(0, WW), y = Math.random() < .5 ? rnd(300, 960) : (Math.random() < .5 ? rnd(150, 320) : rnd(940, 1080));
+    const r = rnd(20, 70); const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(70,52,34,.55)'); gr.addColorStop(1, 'rgba(70,52,34,0)');
+    g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r, r * .6, rnd(0, 3), 0, 7); g.fill(); }
   // per-pixel grain
   const id = g.getImageData(0, 0, WW, WH), d = id.data;
   for (let i = 0; i < d.length; i += 4) { const n = (Math.random() * 18 - 9) | 0; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
@@ -114,7 +118,7 @@ function buildTerrain() {
     const n = Math.hypot(x1 - x0, y1 - y0) / 6;
     for (const pass of [0, 1]) for (let i = 0; i <= n; i++) {
       const t = i / n, x = x0 + (x1 - x0) * t + rnd(-1.5, 1.5), y = y0 + (y1 - y0) * t + rnd(-1.5, 1.5), r = rnd(4, 6.5);
-      g.fillStyle = pass ? (Math.random() < .3 ? '#4d6b30' : '#3a5526') : 'rgba(20,24,10,.35)';
+      g.fillStyle = pass ? (Math.random() < .3 ? '#3f5729' : '#2f4520') : 'rgba(16,18,8,.4)';
       g.beginPath(); g.arc(x + (pass ? 0 : 5), y + (pass ? 0 : 3), r, 0, 7); g.fill();
     }
   };
@@ -607,7 +611,7 @@ const w2v = (x, y) => ({ x: (x - cam.x) * cam.z + W / 2, y: (y - cam.y) * cam.z 
 const v2w = (x, y) => ({ x: cam.x + (x - W / 2) / cam.z, y: cam.y + (y - H / 2) / cam.z });
 function clampCam() { const hw = W / (2 * cam.z), hh = H / (2 * cam.z); cam.x = clamp(cam.x, Math.min(hw, WW / 2), Math.max(WW - hw, WW / 2)); cam.y = clamp(cam.y, Math.min(hh, WH / 2), Math.max(WH - hh, WH / 2)); }
 let smokeBlob;
-function makeSmokeBlob() { smokeBlob = mk(64, 64); const g = smokeBlob.getContext('2d'), gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(236,232,222,1)'); gr.addColorStop(.55, 'rgba(226,222,212,.6)'); gr.addColorStop(1, 'rgba(220,216,206,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+function makeSmokeBlob() { smokeBlob = mk(64, 64); const g = smokeBlob.getContext('2d'), gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(206,202,194,1)'); gr.addColorStop(.55, 'rgba(190,186,178,.62)'); gr.addColorStop(1, 'rgba(180,176,168,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
 
 function drawScene() {
   const z = cam.z * Q, ctx = sctx;
@@ -681,7 +685,7 @@ function drawFlag(ctx, r) {
 }
 
 // lens shader (from the tilt-shift test): graded depth of field, fish-eye bulge, vignette, hard sun
-const lens = { band: .10, blur: .40, lens: .45, sun: true };
+const lens = { band: .10, blur: .40, lens: .45, sun: true, grim: true };
 let gl = null, glc = null, glU = {}, glTex;
 function initGL() {
   try {
@@ -693,7 +697,7 @@ function initGL() {
 in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}`));
       gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#version 300 es
 precision highp float;in vec2 v;out vec4 o;
-uniform sampler2D img;uniform vec2 res,foc;uniform float r0,span,maxR,lens,squash,vig,sun;
+uniform sampler2D img;uniform vec2 res,foc;uniform float r0,span,maxR,lens,squash,vig,sun,grim;
 vec4 sharp(vec2 s){return textureLod(img,(floor(s)+.5)/res,0.);}
 void main(){
   vec2 px=v*res,c=res*.5;float R=length(c);
@@ -708,8 +712,14 @@ void main(){
     col=acc/28.;if(rad<1.6)col=mix(sharp(src),col,rad/1.6);}
   // toy-model grade: a little more colour and contrast
   {float l=dot(col.rgb,vec3(.299,.587,.114));col.rgb=mix(vec3(l),col.rgb,1.12);col.rgb=(col.rgb-.5)*1.05+.5;}
+  // the grim look: colour drained, darker, cold shadows and muddy light, a smoky haze away from the focus
+  if(grim>0.){float l=dot(col.rgb,vec3(.299,.587,.114));
+    vec3 g=mix(vec3(l),col.rgb,.58);g=pow(g,vec3(1.2))*.8;
+    g*=mix(vec3(.84,.92,1.03),vec3(1.05,.97,.82),smoothstep(.12,.6,l));
+    float hz=smoothstep(.3,1.3,length(d)/R);g=mix(g,vec3(.19,.2,.18),hz*.38);
+    col.rgb=mix(col.rgb,g,grim);}
   float vg=smoothstep(.25,1.25,length(d)/R);
-  col.rgb*=1.-vig*vg;col.rgb+=vec3(.025,.018,.0)*(1.-vg);
+  col.rgb*=1.-vig*vg;col.rgb+=vec3(.025,.018,.0)*(1.-vg)*(1.-grim);
   if(sun>0.){vec3 c2=(col.rgb-.5)*1.14+.52;float l=dot(c2,vec3(.299,.587,.114));c2=mix(vec3(l),c2,1.15);
     c2+=vec3(.035,.02,-.02)*smoothstep(.3,.7,l);c2=c2/(1.+max(c2-.85,0.)*1.2);col.rgb=mix(col.rgb,c2,sun);}
   o=vec4(clamp(col.rgb,0.,1.),1.);
@@ -717,7 +727,7 @@ void main(){
       gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw gl.getProgramInfoLog(pr); gl.useProgram(pr);
       const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      for (const n of ['res', 'foc', 'r0', 'span', 'maxR', 'lens', 'squash', 'vig', 'sun']) glU[n] = gl.getUniformLocation(pr, n);
+      for (const n of ['res', 'foc', 'r0', 'span', 'maxR', 'lens', 'squash', 'vig', 'sun', 'grim']) glU[n] = gl.getUniformLocation(pr, n);
       glTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, glTex);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -733,7 +743,7 @@ function composite() {
   gl.uniform2f(glU.res, SW, SH); gl.uniform2f(glU.foc, focus.x * Q, focus.y * Q);
   gl.uniform1f(glU.r0, lens.band * base * .5 + focus.r * Q); gl.uniform1f(glU.span, base * .6);
   gl.uniform1f(glU.maxR, (3 + 34 * lens.blur) * (.75 + cam.z * .25) * Q); gl.uniform1f(glU.lens, lens.lens); gl.uniform1f(glU.squash, 1.5);
-  gl.uniform1f(glU.vig, .42); gl.uniform1f(glU.sun, lens.sun ? 1 : 0);
+  gl.uniform1f(glU.vig, lens.grim ? .58 : .42); gl.uniform1f(glU.sun, lens.sun && !lens.grim ? 1 : 0); gl.uniform1f(glU.grim, lens.grim ? 1 : 0);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
 // sharp overlay on top of the lens: selection, drag preview, order lines
@@ -960,6 +970,7 @@ $('sBand').oninput = e => lens.band = e.target.value / 100;
 $('sBlur').oninput = e => lens.blur = e.target.value / 100;
 $('sLens').oninput = e => lens.lens = e.target.value / 100;
 $('cSun').onchange = e => lens.sun = e.target.checked;
+$('sMood').onchange = e => { lens.grim = e.target.value === 'grim'; };
 $('sQual').onchange = e => { quality = e.target.value; if (quality !== 'auto') { Q = +quality; } sizeBuffers(); };
 document.querySelectorAll('.diff button').forEach(b => b.onclick = () => {
   diff = b.dataset.d; document.querySelectorAll('.diff button').forEach(x => x.classList.toggle('on', x.dataset.d === diff));
