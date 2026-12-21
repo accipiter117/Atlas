@@ -42,6 +42,7 @@ export function describeItem(world, ruleset, city, item, tt, turns) {
     const slots = Object.values(def.specialistSlots ?? {}).reduce((a, b) => a + b, 0);
     if (slots) lines.push({ icon: 'population', text: tt('info.specialists', { n: slots }) });
     if (def.influence) lines.push({ icon: 'influence', text: tt('info.influence', { n: plus(def.influence) }) });
+    if (def.greatWorkSlots) lines.push({ text: tt('info.workSlots', { slots: Object.entries(def.greatWorkSlots).map(([k, n]) => `${n} ${tt(`greatWork.kind.${k}`)}`).join(', ') }) });
   };
   let title = '';
   let blurb = '';

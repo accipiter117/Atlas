@@ -8,7 +8,7 @@
 
 import { reconcileImprovements, reconcileProphets, reconcileResources, validDistrictTiles, districtAdjacency, builderTargets, improvementProblem, validWonderTiles, plannedWonderTile, placesOnTile, tileYields, placementProblem, wonderPlacementProblem, housingOf } from '../sim/index.js';
 import { adjacencyLines, adjacencySummary, adjacencyTotal, problemText } from './hud/districtText.js';
-import { createGame, applyCommand, view, findPath, currentFactionId, VISIBLE, UNEXPLORED, fingerprint, cityYields, itemCost, claimable, tilePrice, upkeepOf, atWar, buildSpec, attackProblem, combatKind, rangeOf, defenderAt, eraOf, cityHasWalls, cityMaxHp, scoreOf, sideOf, tileDistance, orderZones, traderPlace } from '../sim/index.js';
+import { createGame, applyCommand, view, findPath, currentFactionId, VISIBLE, UNEXPLORED, fingerprint, cityYields, itemCost, claimable, tilePrice, upkeepOf, atWar, buildSpec, attackProblem, combatKind, rangeOf, defenderAt, eraOf, cityHasWalls, cityMaxHp, scoreOf, sideOf, tileDistance, orderZones, traderPlace, clanPrices } from '../sim/index.js';
 import { estimateOdds } from './odds.js';
 
 import { el, knownWorld } from './hud/shared.js';
@@ -509,7 +509,13 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     };
   }
 
-  const unitName = (u) => ruleset.text[ruleset.units[u.type]?.nameKey] ?? u.type;
+  // December 2026: a corps or army says so (a fleet or armada at sea).
+  const unitName = (u) => {
+    const base = ruleset.text[ruleset.units[u.type]?.nameKey] ?? u.type;
+    if (!u.formation) return base;
+    const sea = (ruleset.units[u.type]?.domain ?? ruleset.unitClasses?.[ruleset.units[u.type]?.class]?.domain) === 'sea';
+    return tt(`formation.${sea ? 'sea' : 'land'}.${u.formation}`, { unit: base });
+  };
   const itemName = (item) => (item.kind === 'unit' ? ruleset.text[ruleset.units[item.id]?.nameKey]
     : item.kind === 'district' ? ruleset.text[ruleset.districts?.[item.id]?.nameKey]
       : item.kind === 'repair' ? tt('district.repair', { district: ruleset.text[ruleset.districts?.[item.id]?.nameKey] ?? item.id })
@@ -683,7 +689,7 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
 
   function refresh() {
     v = look();
-    mapView.setWorld({ map: v.map, fog: v.fog, units: [...v.units, ...traderUnits()], cities: v.cities, camps: v.camps, wonderTiles: v.wonderTiles ?? {}, marks: { villages: v.villages ?? [], volcanoes: v.volcanoes ?? [], storms: v.storms ?? [] } });
+    mapView.setWorld({ map: v.map, fog: v.fog, units: [...v.units, ...traderUnits()], cities: v.cities, camps: v.camps, wonderTiles: v.wonderTiles ?? {}, marks: { antiquity: v.antiquity ?? [], villages: v.villages ?? [], volcanoes: v.volcanoes ?? [], storms: v.storms ?? [], naturalWonders: (v.naturalWonders ?? []).map((w) => ({ ...w, name: ruleset.text[ruleset.naturalWonders?.[w.id]?.nameKey] ?? w.id })) } });
     // Seasons on the map (presentation only, the skin's "seasons"): from the turn number.
     mapView.setSeason(state.turn);
     // K7: a storm on the world on screen (Helghan, one turn in four) darkens and streaks the map.
@@ -1346,6 +1352,9 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
     const f = theirs?.faction ?? null;
     const hostile = f === 'raiders' || (f && atWar(world, human, f));
     if (u && combatKind(ruleset, u) !== 'none' && enemyAt(tile) && hostile) { aimPinned = false; attackAt(tile); return; }
+    // December 2026: a clan's camp you have found: bribe, hire or incite.
+    const clan = (v.clans ?? []).find((c) => c.tile === tile);
+    if (clan && ruleset.tuning?.raiders?.clans && v.setup?.raiders !== 'off') { openClanMenu(sx, sy, clan); return; }
     if (f && f !== 'raiders') { openMapMenu(sx, sy, tile, f); return; }
     if (u) { moveTo(tile); return; }
     const mine = myCities().find((c) => c.tile === tile);
@@ -1355,6 +1364,28 @@ export function createGameScreen(doc, root, { ruleset, text, sheets, seed, toast
   // The right-click menu for a rival: one small walnut card at the pointer.
   let mapMenu = null;
   function closeMapMenu() { mapMenu?.remove(); mapMenu = null; }
+  function openClanMenu(sx, sy, clan) {
+    const prices = clanPrices(knownWorld(v), ruleset);
+    const gold = v.stocks?.gold ?? 0;
+    const names = ruleset.tuning.raiders.clans.names ?? [];
+    const name = names.length ? names[clan.name % names.length] : tt('clan.name');
+    const item = (action, label, fn, cls = '', disabled = false) => el(doc, 'button', { type: 'button', class: `map-menu-item${cls}`, dataset: { mapAction: action }, disabled, onclick: () => { closeMapMenu(); fn(); } }, label);
+    const rivals = v.factions.filter((f) => f.id !== human && f.alive && !f.minor && v.opinions?.[f.id]);
+    const act = (cmd, msg) => { if (run({ ...cmd, faction: human, tile: clan.tile })) toast(msg); };
+    mapMenu = el(doc, 'div', { class: 'map-menu hud-panel', role: 'menu', dataset: { field: 'clan-menu' } },
+      el(doc, 'p', { class: 'map-menu-title' }, tt('clan.title', { name })),
+      el(doc, 'p', { class: 'small muted' }, clan.bribedUntil && clan.bribedUntil > v.turn ? tt('clan.bribed', { n: clan.bribedUntil - v.turn }) : tt('clan.how')),
+      item('bribe', tt('clan.bribe', { gold: prices.bribe }), () => act({ type: 'bribeClan' }, tt('clan.bribedToast', { name })), '', gold < prices.bribe),
+      item('hire', tt('clan.hire', { gold: prices.hire }), () => act({ type: 'hireFromClan' }, tt('clan.hiredToast', { name })), '', gold < prices.hire),
+      ...rivals.map((f) => item(`incite-${f.id}`, tt('clan.incite', { faction: civName(f.id), gold: prices.incite }), () => act({ type: 'inciteClan', target: f.id }, tt('clan.incitedToast', { name, faction: civName(f.id) })), ' danger', gold < prices.incite)),
+      item('cancel', tt('mapMenu.cancel'), () => {}));
+    root.append(mapMenu);
+    const host = $('#game-map').getBoundingClientRect();
+    mapMenu.style.left = `${Math.round(Math.min(host.left + sx + 6, host.right - mapMenu.offsetWidth - 8))}px`;
+    mapMenu.style.top = `${Math.round(Math.min(host.top + sy + 6, host.bottom - mapMenu.offsetHeight - 8))}px`;
+    mapMenu.querySelector('button')?.focus({ preventScroll: true });
+  }
+
   function openMapMenu(sx, sy, tile, f) {
     const world = knownWorld(v);
     const met = (v.factions ?? []).some((x) => x.id === f) && Boolean(v.opinions?.[f]);

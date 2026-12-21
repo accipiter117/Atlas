@@ -61,6 +61,7 @@ import { greatPeopleEffects } from '../greatPeople.js';
 import { ageEffects } from '../ages.js';
 import { congressEffects } from '../congress.js';
 import { allianceEffects } from '../diplomacy.js';
+import { naturalEffects } from '../naturalWonders.js';
 
 export const HANDLERS = Object.freeze(Object.fromEntries(
   [yieldBonus, yieldPercent, cityYieldPercent, tileYield, costPercent, upkeepPercent, growthPercent,
@@ -144,6 +145,8 @@ export function effectsFor(state, ruleset, factionId) {
   if (state.congress?.active?.length) out.push(...congressEffects(state, ruleset, factionId));
   // December 2026: alliances, each at its level.
   if (state.diplomacy?.treaties) out.push(...allianceEffects(state, ruleset, factionId));
+  // December 2026: natural wonders in its lands.
+  if (state.map?.natural) out.push(...naturalEffects(state, ruleset, factionId));
   return out;
 }
 

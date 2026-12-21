@@ -6,7 +6,7 @@
 
 import { wantedTraders } from './trade.js';
 import { wantsSpy } from './espionage.js';
-import { buildOptions, itemCost, cityYields, adjacencyBonus, buildingDef, districtAdjacency, housingOf, housingGain, placementProblem, mayRecruit, prophetFounding, prophetKind } from '../../sim/index.js';
+import { buildOptions, itemCost, cityYields, adjacencyBonus, buildingDef, districtAdjacency, housingOf, housingGain, placementProblem, mayRecruit, prophetFounding, prophetKind, roomFor } from '../../sim/index.js';
 import { planCity } from '../cityPlan.js';
 import { categoryWeight, weightsOf, dist } from '../evaluate.js';
 
@@ -69,6 +69,11 @@ export function rankProduction(world, view, ruleset, memory, city, ctx) {
         if (routes + traders >= wantedTraders(ruleset, view, memory)) continue;
         value = (weightsOf(ruleset, 'trade').value ?? 9) * categoryWeight(ruleset, view, memory, 'gold');
         reasonKey = 'ai.reason.trader';
+      } else if ((def.tags ?? []).includes('archaeologist')) {
+        // December 2026: one archaeologist while there are sites to dig and artifact slots free.
+        if (mine.some((u) => isTag(u, 'archaeologist')) || !(view.antiquity?.length) || !roomFor(world, ruleset, view.me, 'artifact')) continue;
+        value = 6 * categoryWeight(ruleset, view, memory, 'culture');
+        reasonKey = 'ai.reason.archaeologist';
       } else if (def.class === 'recon') {
         // One scout while most of the map is unknown.
         const known = view.fog.filter((f) => f !== 0).length / view.fog.length;

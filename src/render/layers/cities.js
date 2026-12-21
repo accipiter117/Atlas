@@ -361,6 +361,49 @@ export function drawMarks(ctx, map, cam, marks, now = 0) {
       ctx.stroke();
     }
   }
+  // December 2026: antiquity sites, a broken column on a small mound.
+  for (const tile of marks?.antiquity ?? []) {
+    const p = screen(map, cam, tile);
+    const z = cam.zoom * 1.5;
+    ctx.fillStyle = '#8a6a44';
+    ctx.beginPath();
+    ctx.ellipse(p.x + 6 * z, p.y + 2 * z, 9 * z, 3.5 * z, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#e6dcc4';
+    ctx.fillRect(p.x + 2 * z, p.y - 10 * z, 5 * z, 11 * z);
+    ctx.fillRect(p.x + 1 * z, p.y - 11 * z, 7 * z, 2 * z);
+    ctx.fillRect(p.x + 9 * z, p.y - 2 * z, 6 * z, 3 * z);
+    ctx.strokeStyle = '#4a3a28';
+    ctx.lineWidth = Math.max(1, z * 0.7);
+    ctx.strokeRect(p.x + 2 * z, p.y - 10 * z, 5 * z, 11 * z);
+    ctx.strokeRect(p.x + 9 * z, p.y - 2 * z, 6 * z, 3 * z);
+  }
+  for (const w of marks?.naturalWonders ?? []) {
+    const p = screen(map, cam, w.tile);
+    // A gold star on a dark disc, with the wonder's name under it once zoomed in.
+    ctx.fillStyle = 'rgba(30, 24, 16, 0.75)';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y - 18 * z, 8 * z, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#e8c55a';
+    ctx.beginPath();
+    for (let k = 0; k < 10; k += 1) {
+      const r = (k % 2 ? 3 : 7) * z;
+      const a = -Math.PI / 2 + (k * Math.PI) / 5;
+      ctx.lineTo(p.x + Math.cos(a) * r, p.y - 18 * z + Math.sin(a) * r);
+    }
+    ctx.closePath();
+    ctx.fill();
+    if (w.name && z >= 0.8) {
+      ctx.font = `600 ${Math.round(11 * z)}px system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(20, 16, 10, 0.8)';
+      ctx.strokeText(w.name, p.x, p.y + 22 * z);
+      ctx.fillStyle = '#f5e6b8';
+      ctx.fillText(w.name, p.x, p.y + 22 * z);
+    }
+  }
   for (const s of marks?.storms ?? []) {
     const p = screen(map, cam, s.tile);
     const spin = (now / 600) % (Math.PI * 2);

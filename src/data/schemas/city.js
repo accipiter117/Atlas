@@ -40,6 +40,8 @@ const buildingFields = {
   yields: yields(),
   adjacency,
   specialistSlots: map(oneOf(YIELDS), int(0, 5)),
+  // December 2026: slots for great works by kind ('any' takes every kind).
+  greatWorkSlots: map(oneOf(['writing', 'art', 'music', 'relic', 'artifact', 'any']), int(1, 6)),
   housing: num(0, 20),
   amenities: int(0, 20),
   defence: int(0, 200),

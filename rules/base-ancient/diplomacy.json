@@ -18,6 +18,8 @@
     {"id": "defensivePact", "amount": 5, "reasonKey": "opinion.defensivePact", "decays": false, "trigger": "live"},
     {"id": "openBorders", "amount": 2, "reasonKey": "opinion.openBorders", "decays": false, "trigger": "live"},
     {"id": "warmonger", "amount": -1, "cap": -25, "reasonKey": "opinion.warmonger", "decays": false, "trigger": "live"},
+    {"id": "delegation", "amount": 2, "reasonKey": "opinion.delegation", "decays": false, "trigger": "live"},
+    {"id": "embassy", "amount": 2, "reasonKey": "opinion.embassy", "decays": false, "trigger": "live"},
     {"id": "tradeRoutes", "amount": 3, "reasonKey": "opinion.tradeRoutes", "decays": false, "trigger": "live"},
     {"id": "sharedEnemy", "amount": 4, "reasonKey": "opinion.sharedEnemy", "decays": false, "trigger": "live"},
     {"id": "closeBorders", "amount": -4, "reasonKey": "opinion.closeBorders", "decays": false, "trigger": "live"},

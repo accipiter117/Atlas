@@ -191,6 +191,44 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
         war ? el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'propose-peace' }, onclick: () => act.propose(selMinor.id, [{ type: 'peace' }], []) }, tt('dip.proposePeace')) : null,
         !war ? el(doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'dip-declare-war' }, title: cbLine(selMinor.id), onclick: () => act.declareWar(selMinor.id) }, warLabel(selMinor.id)) : null));
   }
+  // December 2026: diplomatic access: your delegation and embassy, what you know, and gossip.
+  const accessInfo = (id) => {
+    if (!ruleset.tuning?.access) return null;
+    const A = ruleset.tuning.access;
+    const intel = view.intel?.[id] ?? { level: 0 };
+    const mine = view.diplomacy?.access?.[`${me}>${id}`] ?? {};
+    const war = atWar(world, me, id);
+    const gold = view.stocks?.gold ?? 0;
+    const facts = [];
+    if (intel.capital) facts.push(tt('access.capital', { city: intel.capital, n: intel.cities }));
+    if (intel.government) facts.push(tt('access.government', { name: say(ruleset.governments?.[intel.government]?.nameKey) || intel.government }));
+    if (intel.researching !== undefined) facts.push(tt('access.research', { tech: intel.researching ? say(ruleset.techs?.[intel.researching]?.nameKey) || intel.researching : tt('access.nothing'), n: intel.techs }));
+    if (intel.population !== undefined) facts.push(tt('access.population', { n: intel.population }));
+    if (intel.wars) facts.push(intel.wars.length ? tt('access.wars', { list: intel.wars.map((w) => name(w)).join(', ') }) : tt('access.noWars'));
+    const news = (view.diplomacy?.gossip ?? []).filter((x) => x.faction === id).slice(0, 5).map((x) => el(doc, 'li', { class: 'small' }, gossipText(x)));
+    return el(doc, 'section', { class: 'dip-access small', dataset: { field: 'access' } },
+      el(doc, 'p', {}, el(doc, 'strong', {}, tt(`access.level.${intel.level}`)), ' ', tt(`access.levelText.${intel.level}`)),
+      facts.length ? el(doc, 'ul', { class: 'dip-facts' }, ...facts.map((f) => el(doc, 'li', {}, f))) : null,
+      news.length ? el(doc, 'p', { class: 'muted' }, tt('access.gossip')) : null,
+      news.length ? el(doc, 'ul', { class: 'dip-gossip' }, ...news) : null,
+      !war ? el(doc, 'div', { class: 'end-actions' },
+        mine.delegation === undefined ? el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'send-delegation' }, disabled: gold < (A.delegationGold ?? 25), onclick: () => act.delegation(id) }, tt('access.sendDelegation', { gold: A.delegationGold ?? 25 })) : null,
+        mine.delegation !== undefined && mine.embassy === undefined ? el(doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'open-embassy' }, disabled: gold < (A.embassyGold ?? 50) || (A.embassyTech && !(view.research?.known ?? []).includes(A.embassyTech)), title: A.embassyTech ? tt('access.embassyNeeds', { tech: say(ruleset.techs?.[A.embassyTech]?.nameKey) || A.embassyTech }) : '', onclick: () => act.embassy(id) }, tt('access.openEmbassy', { gold: A.embassyGold ?? 50 })) : null) : null);
+  };
+  const gossipText = (x) => {
+    const p = x.params ?? {};
+    const cityName = (cid) => world.cities?.[cid]?.name ?? p.name ?? '';
+    const args = {
+      faction: name(x.faction), turn: x.turn, city: cityName(p.city), target: p.target ? name(p.target) : '', other: p.other ? name(p.other) : '',
+      wonder: say(ruleset.wonders?.[p.wonder ?? p.building]?.nameKey) || p.wonder || p.building || '',
+      person: say(ruleset.greatPeople?.[p.person]?.nameKey) || p.person || '',
+      religion: say(ruleset.religions?.[p.religion]?.nameKey) || p.name || p.religion || '',
+      government: say(ruleset.governments?.[p.government]?.nameKey) || p.government || '',
+      district: say(ruleset.districts?.[p.district]?.nameKey) || p.district || '',
+      item: say((ruleset.techs?.[p.item] ?? ruleset.civics?.[p.item])?.nameKey) || p.item || '',
+    };
+    return tt(`gossip.${x.type}`, args);
+  };
   /** An alliance's kind and level, and when it reaches the next. */
   const allianceInfo = (id) => {
     const tr = view.diplomacy?.treaties?.[pairKey(me, id)];
@@ -282,6 +320,7 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
       el(doc, 'p', { class: 'dip-status' }, statusText(sel.id)),
       allianceInfo(sel.id),
       warStanding(sel.id),
+      accessInfo(sel.id),
       el(doc, 'p', {}, tt('dip.opinion', { n: signed(theirs.total) })),
       // The opinion meter (graphics overhaul G8): hostile on the left, friendly on the right.
       (() => {

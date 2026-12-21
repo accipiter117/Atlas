@@ -513,6 +513,18 @@
       }
     },
     "raiders": {
+      "clans": {
+        "bribeGold": 60,
+        "hireGold": 90,
+        "inciteGold": 80,
+        "priceStep": 0.25,
+        "bribeTurns": 15,
+        "inciteTurns": 15,
+        "paidProgress": 5,
+        "convertAt": 60,
+        "settleDistance": 4,
+        "names": ["Ravenhold", "Ashford Clan", "Stonejaw", "Redmane", "Wolfden", "Blackwater", "Iron Hill", "Saltmarsh", "Crowfell", "Thornwick", "Greyhaven", "Duskmoor"]
+      },
       "campEvery": 10,
       "firstCampTurn": 6,
       "campsPerLand": 250,
@@ -874,6 +886,39 @@
       "pointsForWinning": 1,
       "dvpTarget": 10
     },
+    "greatWorks": {
+      "fromPeople": {"writer": "writing", "artist": "art", "musician": "music", "prophet": "relic"},
+      "tourism": {"writing": 2, "art": 3, "music": 4, "relic": 4, "artifact": 3},
+      "tourismBonus": {"embassy": 0.25, "tradeRoute": 0.25},
+      "antiquity": {"landPer": 90, "max": 20, "apart": 3, "fromStarts": 3, "revealCivic": "humanism"}
+    },
+    "formations": {
+      "corpsCivic": "mercenaries",
+      "armyCivic": "mercantilism",
+      "corpsStrength": 10,
+      "armyStrength": 17,
+      "greatGeneralBonus": 5,
+      "greatGeneralRange": 2,
+      "commanders": {"general": "great_general", "admiral": "great_admiral"}
+    },
+    "naturalWonders": {
+      "landPer": 300,
+      "min": 2,
+      "max": 8,
+      "apart": 6,
+      "fromStarts": 4
+    },
+    "access": {
+      "delegationGold": 25,
+      "embassyGold": 50,
+      "embassyTech": "writing",
+      "refuseBelow": -15,
+      "gossipKept": 120
+    },
+    "upgrades": {
+      "goldPerProduction": 2,
+      "minGold": 20
+    },
     "villages": {
       "landPer": 70,
       "max": 40,
@@ -887,7 +932,8 @@
         {"kind": "unit", "unit": "scout", "weight": 1},
         {"kind": "unit", "unit": "warrior", "weight": 1},
         {"kind": "pop", "amount": 1, "weight": 1},
-        {"kind": "map", "radius": 6, "weight": 1}
+        {"kind": "map", "radius": 6, "weight": 1},
+        {"kind": "relic", "weight": 1}
       ]
     },
     "disasters": {

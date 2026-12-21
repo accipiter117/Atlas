@@ -5,7 +5,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 
 ## base-ancient
 
-243 art ids: 148 with art, 95 on placeholders.
+246 art ids: 151 with art, 95 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -112,6 +112,7 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `religion.starward_faith` | placeholder |
 | `religion.tengri` | placeholder |
 | `religion.zoroastrianism` | placeholder |
+| `unit.archaeologist` | real art |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
 | `unit.ballista` | real art |
@@ -141,6 +142,8 @@ code placeholder until a skin gives it real art, so the game is always playable.
 | `unit.gallic_horseman` | real art |
 | `unit.galloglass` | real art |
 | `unit.ghulam` | real art |
+| `unit.great_admiral` | real art |
+| `unit.great_general` | real art |
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
 | `unit.hanseatic_cog` | real art |
@@ -259,41 +262,41 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| britons | celtic, then latin | 22 | 3 | 14 | 5 | 0 | 0 |
-| byzantium | orthodox | 22 | 3 | 9 | 10 | 0 | 0 |
-| carthage | mediterranean, then islamic | 22 | 4 | 15 | 3 | 0 | 0 |
-| castile | latin | 22 | 3 | 8 | 11 | 0 | 0 |
-| chu | chinese | 22 | 3 | 15 | 4 | 0 | 0 |
-| egypt | nile_persia, then islamic | 22 | 4 | 9 | 9 | 0 | 0 |
-| england | latin | 22 | 3 | 8 | 11 | 0 | 0 |
-| france | latin | 22 | 3 | 9 | 10 | 0 | 0 |
-| gaul | celtic, then latin | 22 | 3 | 14 | 5 | 0 | 0 |
-| gojoseon | east_sea | 22 | 3 | 8 | 11 | 0 | 0 |
-| greece | mediterranean, then orthodox | 22 | 3 | 16 | 3 | 0 | 0 |
-| han | chinese | 22 | 3 | 15 | 4 | 0 | 0 |
-| hann | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
-| hre | latin | 22 | 3 | 9 | 10 | 0 | 0 |
-| hungary | latin | 22 | 3 | 8 | 11 | 0 | 0 |
-| macedon | mediterranean, then orthodox | 22 | 3 | 16 | 3 | 0 | 0 |
-| norway | norse | 22 | 3 | 9 | 10 | 0 | 0 |
-| persia | nile_persia, then islamic | 22 | 3 | 9 | 10 | 0 | 0 |
-| poland | latin | 22 | 3 | 8 | 11 | 0 | 0 |
-| qi | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
-| qin | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
-| rome | mediterranean, then orthodox | 22 | 3 | 16 | 3 | 0 | 0 |
-| rus | orthodox | 22 | 3 | 9 | 10 | 0 | 0 |
-| scotland | latin | 22 | 3 | 8 | 11 | 0 | 0 |
-| scythia | steppe | 22 | 3 | 13 | 6 | 0 | 0 |
-| seljuks | islamic | 22 | 3 | 9 | 10 | 0 | 0 |
-| wa | east_sea | 22 | 3 | 9 | 10 | 0 | 0 |
-| wei | chinese | 22 | 3 | 15 | 4 | 0 | 0 |
-| xiongnu | steppe | 22 | 3 | 13 | 6 | 0 | 0 |
-| yan | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
-| zhao | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
+| britons | celtic, then latin | 25 | 4 | 15 | 6 | 0 | 0 |
+| byzantium | orthodox | 25 | 4 | 10 | 11 | 0 | 0 |
+| carthage | mediterranean, then islamic | 25 | 5 | 16 | 4 | 0 | 0 |
+| castile | latin | 25 | 4 | 9 | 12 | 0 | 0 |
+| chu | chinese | 25 | 4 | 17 | 4 | 0 | 0 |
+| egypt | nile_persia, then islamic | 25 | 5 | 10 | 10 | 0 | 0 |
+| england | latin | 25 | 4 | 9 | 12 | 0 | 0 |
+| france | latin | 25 | 4 | 10 | 11 | 0 | 0 |
+| gaul | celtic, then latin | 25 | 4 | 15 | 6 | 0 | 0 |
+| gojoseon | east_sea | 25 | 4 | 9 | 12 | 0 | 0 |
+| greece | mediterranean, then orthodox | 25 | 4 | 17 | 4 | 0 | 0 |
+| han | chinese | 25 | 4 | 17 | 4 | 0 | 0 |
+| hann | chinese | 25 | 4 | 16 | 5 | 0 | 0 |
+| hre | latin | 25 | 4 | 10 | 11 | 0 | 0 |
+| hungary | latin | 25 | 4 | 9 | 12 | 0 | 0 |
+| macedon | mediterranean, then orthodox | 25 | 4 | 17 | 4 | 0 | 0 |
+| norway | norse | 25 | 4 | 10 | 11 | 0 | 0 |
+| persia | nile_persia, then islamic | 25 | 4 | 10 | 11 | 0 | 0 |
+| poland | latin | 25 | 4 | 9 | 12 | 0 | 0 |
+| qi | chinese | 25 | 4 | 16 | 5 | 0 | 0 |
+| qin | chinese | 25 | 4 | 16 | 5 | 0 | 0 |
+| rome | mediterranean, then orthodox | 25 | 4 | 17 | 4 | 0 | 0 |
+| rus | orthodox | 25 | 4 | 10 | 11 | 0 | 0 |
+| scotland | latin | 25 | 4 | 9 | 12 | 0 | 0 |
+| scythia | steppe | 25 | 4 | 15 | 6 | 0 | 0 |
+| seljuks | islamic | 25 | 4 | 10 | 11 | 0 | 0 |
+| wa | east_sea | 25 | 4 | 10 | 11 | 0 | 0 |
+| wei | chinese | 25 | 4 | 17 | 4 | 0 | 0 |
+| xiongnu | steppe | 25 | 4 | 15 | 6 | 0 | 0 |
+| yan | chinese | 25 | 4 | 16 | 5 | 0 | 0 |
+| zhao | chinese | 25 | 4 | 16 | 5 | 0 | 0 |
 
 ## base-ancient + witcher
 
-101 art ids: 41 with art, 60 on placeholders.
+104 art ids: 44 with art, 60 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -353,6 +356,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `religion.melitele` | placeholder |
 | `religion.old_ways` | placeholder |
 | `unit.aedirnian_militia` | real art |
+| `unit.archaeologist` | real art |
 | `unit.archer` | real art |
 | `unit.blue_stripes` | real art |
 | `unit.bombard` | real art |
@@ -363,6 +367,8 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.drakkar` | real art |
 | `unit.drowner` | real art |
 | `unit.ghoul` | real art |
+| `unit.great_admiral` | real art |
+| `unit.great_general` | real art |
 | `unit.horseman` | real art |
 | `unit.impera_guard` | real art |
 | `unit.kaedweni_halberdier` | real art |
@@ -405,14 +411,14 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| aedirn | latin | 27 | 6 | 10 | 11 | 0 | 0 |
-| kaedwen | latin | 27 | 6 | 10 | 11 | 0 | 0 |
-| kovir | latin | 27 | 6 | 10 | 11 | 0 | 0 |
-| nilfgaard | orthodox | 27 | 10 | 6 | 11 | 0 | 0 |
-| redania | latin | 27 | 10 | 6 | 11 | 0 | 0 |
-| scoiatael | celtic, then latin | 27 | 8 | 14 | 5 | 0 | 0 |
-| skellige | norse | 27 | 9 | 8 | 10 | 0 | 0 |
-| temeria | latin | 27 | 6 | 10 | 11 | 0 | 0 |
+| aedirn | latin | 30 | 7 | 11 | 12 | 0 | 0 |
+| kaedwen | latin | 30 | 7 | 11 | 12 | 0 | 0 |
+| kovir | latin | 30 | 7 | 11 | 12 | 0 | 0 |
+| nilfgaard | orthodox | 30 | 11 | 7 | 12 | 0 | 0 |
+| redania | latin | 30 | 11 | 7 | 12 | 0 | 0 |
+| scoiatael | celtic, then latin | 30 | 9 | 15 | 6 | 0 | 0 |
+| skellige | norse | 30 | 10 | 9 | 11 | 0 | 0 |
+| temeria | latin | 30 | 7 | 11 | 12 | 0 | 0 |
 
 ## base-ancient + killzone-war
 
@@ -484,7 +490,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 ## base-ancient + earth-maps + test-theatre-tsl
 
-191 art ids: 117 with art, 74 on placeholders.
+193 art ids: 119 with art, 74 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -603,6 +609,8 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
 | `unit.gallic_horseman` | real art |
+| `unit.great_admiral` | real art |
+| `unit.great_general` | real art |
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
 | `unit.heavenly_horse` | real art |
@@ -686,41 +694,41 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| britons | celtic, then latin | 15 | 3 | 10 | 2 | 0 | 0 |
-| byzantium | orthodox | 15 | 1 | 7 | 7 | 0 | 0 |
-| carthage | mediterranean, then islamic | 15 | 4 | 11 | 0 | 0 | 0 |
-| castile | latin | 15 | 1 | 6 | 8 | 0 | 0 |
-| chu | chinese | 15 | 3 | 11 | 1 | 0 | 0 |
-| egypt | nile_persia, then islamic | 15 | 4 | 5 | 6 | 0 | 0 |
-| england | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| france | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| gaul | celtic, then latin | 15 | 3 | 10 | 2 | 0 | 0 |
-| gojoseon | east_sea | 15 | 3 | 4 | 8 | 0 | 0 |
-| greece | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
-| han | chinese | 15 | 3 | 11 | 1 | 0 | 0 |
-| hann | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| hre | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| hungary | latin | 15 | 1 | 6 | 8 | 0 | 0 |
-| macedon | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
-| norway | norse | 15 | 3 | 5 | 7 | 0 | 0 |
-| persia | nile_persia, then islamic | 15 | 3 | 5 | 7 | 0 | 0 |
-| poland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| qi | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| qin | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| rome | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
-| rus | orthodox | 15 | 2 | 6 | 7 | 0 | 0 |
-| scotland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| scythia | steppe | 15 | 3 | 9 | 3 | 0 | 0 |
-| seljuks | islamic | 15 | 1 | 6 | 8 | 0 | 0 |
-| wa | east_sea | 15 | 3 | 5 | 7 | 0 | 0 |
-| wei | chinese | 15 | 3 | 11 | 1 | 0 | 0 |
-| xiongnu | steppe | 15 | 3 | 9 | 3 | 0 | 0 |
-| yan | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| zhao | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
+| britons | celtic, then latin | 17 | 4 | 11 | 2 | 0 | 0 |
+| byzantium | orthodox | 17 | 2 | 8 | 7 | 0 | 0 |
+| carthage | mediterranean, then islamic | 17 | 5 | 12 | 0 | 0 | 0 |
+| castile | latin | 17 | 2 | 7 | 8 | 0 | 0 |
+| chu | chinese | 17 | 4 | 12 | 1 | 0 | 0 |
+| egypt | nile_persia, then islamic | 17 | 5 | 6 | 6 | 0 | 0 |
+| england | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| france | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| gaul | celtic, then latin | 17 | 4 | 11 | 2 | 0 | 0 |
+| gojoseon | east_sea | 17 | 4 | 5 | 8 | 0 | 0 |
+| greece | mediterranean, then orthodox | 17 | 4 | 13 | 0 | 0 | 0 |
+| han | chinese | 17 | 4 | 12 | 1 | 0 | 0 |
+| hann | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
+| hre | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| hungary | latin | 17 | 2 | 7 | 8 | 0 | 0 |
+| macedon | mediterranean, then orthodox | 17 | 4 | 13 | 0 | 0 | 0 |
+| norway | norse | 17 | 4 | 6 | 7 | 0 | 0 |
+| persia | nile_persia, then islamic | 17 | 4 | 6 | 7 | 0 | 0 |
+| poland | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| qi | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
+| qin | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
+| rome | mediterranean, then orthodox | 17 | 4 | 13 | 0 | 0 | 0 |
+| rus | orthodox | 17 | 3 | 7 | 7 | 0 | 0 |
+| scotland | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| scythia | steppe | 17 | 4 | 10 | 3 | 0 | 0 |
+| seljuks | islamic | 17 | 2 | 7 | 8 | 0 | 0 |
+| wa | east_sea | 17 | 4 | 6 | 7 | 0 | 0 |
+| wei | chinese | 17 | 4 | 12 | 1 | 0 | 0 |
+| xiongnu | steppe | 17 | 4 | 10 | 3 | 0 | 0 |
+| yan | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
+| zhao | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
 
 ## base-ancient + earth-maps + test-theatre-218bc
 
-191 art ids: 117 with art, 74 on placeholders.
+193 art ids: 119 with art, 74 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -839,6 +847,8 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
 | `unit.gallic_horseman` | real art |
+| `unit.great_admiral` | real art |
+| `unit.great_general` | real art |
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
 | `unit.heavenly_horse` | real art |
@@ -922,41 +932,41 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| britons | celtic, then latin | 15 | 3 | 10 | 2 | 0 | 0 |
-| byzantium | orthodox | 15 | 1 | 7 | 7 | 0 | 0 |
-| carthage | mediterranean, then islamic | 15 | 4 | 11 | 0 | 0 | 0 |
-| castile | latin | 15 | 1 | 6 | 8 | 0 | 0 |
-| chu | chinese | 15 | 3 | 11 | 1 | 0 | 0 |
-| egypt | nile_persia, then islamic | 15 | 4 | 5 | 6 | 0 | 0 |
-| england | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| france | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| gaul | celtic, then latin | 15 | 3 | 10 | 2 | 0 | 0 |
-| gojoseon | east_sea | 15 | 3 | 4 | 8 | 0 | 0 |
-| greece | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
-| han | chinese | 15 | 3 | 11 | 1 | 0 | 0 |
-| hann | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| hre | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| hungary | latin | 15 | 1 | 6 | 8 | 0 | 0 |
-| macedon | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
-| norway | norse | 15 | 3 | 5 | 7 | 0 | 0 |
-| persia | nile_persia, then islamic | 15 | 3 | 5 | 7 | 0 | 0 |
-| poland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| qi | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| qin | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| rome | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
-| rus | orthodox | 15 | 2 | 6 | 7 | 0 | 0 |
-| scotland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| scythia | steppe | 15 | 3 | 9 | 3 | 0 | 0 |
-| seljuks | islamic | 15 | 1 | 6 | 8 | 0 | 0 |
-| wa | east_sea | 15 | 3 | 5 | 7 | 0 | 0 |
-| wei | chinese | 15 | 3 | 11 | 1 | 0 | 0 |
-| xiongnu | steppe | 15 | 3 | 9 | 3 | 0 | 0 |
-| yan | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| zhao | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
+| britons | celtic, then latin | 17 | 4 | 11 | 2 | 0 | 0 |
+| byzantium | orthodox | 17 | 2 | 8 | 7 | 0 | 0 |
+| carthage | mediterranean, then islamic | 17 | 5 | 12 | 0 | 0 | 0 |
+| castile | latin | 17 | 2 | 7 | 8 | 0 | 0 |
+| chu | chinese | 17 | 4 | 12 | 1 | 0 | 0 |
+| egypt | nile_persia, then islamic | 17 | 5 | 6 | 6 | 0 | 0 |
+| england | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| france | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| gaul | celtic, then latin | 17 | 4 | 11 | 2 | 0 | 0 |
+| gojoseon | east_sea | 17 | 4 | 5 | 8 | 0 | 0 |
+| greece | mediterranean, then orthodox | 17 | 4 | 13 | 0 | 0 | 0 |
+| han | chinese | 17 | 4 | 12 | 1 | 0 | 0 |
+| hann | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
+| hre | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| hungary | latin | 17 | 2 | 7 | 8 | 0 | 0 |
+| macedon | mediterranean, then orthodox | 17 | 4 | 13 | 0 | 0 | 0 |
+| norway | norse | 17 | 4 | 6 | 7 | 0 | 0 |
+| persia | nile_persia, then islamic | 17 | 4 | 6 | 7 | 0 | 0 |
+| poland | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| qi | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
+| qin | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
+| rome | mediterranean, then orthodox | 17 | 4 | 13 | 0 | 0 | 0 |
+| rus | orthodox | 17 | 3 | 7 | 7 | 0 | 0 |
+| scotland | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| scythia | steppe | 17 | 4 | 10 | 3 | 0 | 0 |
+| seljuks | islamic | 17 | 2 | 7 | 8 | 0 | 0 |
+| wa | east_sea | 17 | 4 | 6 | 7 | 0 | 0 |
+| wei | chinese | 17 | 4 | 12 | 1 | 0 | 0 |
+| xiongnu | steppe | 17 | 4 | 10 | 3 | 0 | 0 |
+| yan | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
+| zhao | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
 
 ## base-ancient + earth-maps + theatre-ancient-med
 
-198 art ids: 121 with art, 77 on placeholders.
+200 art ids: 123 with art, 77 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -1079,6 +1089,8 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.fire_ox` | real art |
 | `unit.gaesatae` | real art |
 | `unit.gallic_horseman` | real art |
+| `unit.great_admiral` | real art |
+| `unit.great_general` | real art |
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
 | `unit.heavenly_horse` | real art |
@@ -1165,41 +1177,41 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| britons | celtic, then latin | 15 | 3 | 10 | 2 | 0 | 0 |
-| byzantium | orthodox | 15 | 1 | 7 | 7 | 0 | 0 |
-| carthage | mediterranean, then islamic | 15 | 4 | 11 | 0 | 0 | 0 |
-| castile | latin | 15 | 1 | 6 | 8 | 0 | 0 |
-| chu | chinese | 15 | 3 | 11 | 1 | 0 | 0 |
-| egypt | nile_persia, then islamic | 15 | 4 | 5 | 6 | 0 | 0 |
-| england | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| france | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| gaul | celtic, then latin | 15 | 3 | 10 | 2 | 0 | 0 |
-| gojoseon | east_sea | 15 | 3 | 4 | 8 | 0 | 0 |
-| greece | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
-| han | chinese | 15 | 3 | 11 | 1 | 0 | 0 |
-| hann | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| hre | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| hungary | latin | 15 | 1 | 6 | 8 | 0 | 0 |
-| macedon | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
-| norway | norse | 15 | 3 | 5 | 7 | 0 | 0 |
-| persia | nile_persia, then islamic | 15 | 3 | 5 | 7 | 0 | 0 |
-| poland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| qi | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| qin | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| rome | mediterranean, then orthodox | 15 | 3 | 12 | 0 | 0 | 0 |
-| rus | orthodox | 15 | 2 | 6 | 7 | 0 | 0 |
-| scotland | latin | 15 | 0 | 7 | 8 | 0 | 0 |
-| scythia | steppe | 15 | 3 | 9 | 3 | 0 | 0 |
-| seljuks | islamic | 15 | 1 | 6 | 8 | 0 | 0 |
-| wa | east_sea | 15 | 3 | 5 | 7 | 0 | 0 |
-| wei | chinese | 15 | 3 | 11 | 1 | 0 | 0 |
-| xiongnu | steppe | 15 | 3 | 9 | 3 | 0 | 0 |
-| yan | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
-| zhao | chinese | 15 | 3 | 10 | 2 | 0 | 0 |
+| britons | celtic, then latin | 17 | 4 | 11 | 2 | 0 | 0 |
+| byzantium | orthodox | 17 | 2 | 8 | 7 | 0 | 0 |
+| carthage | mediterranean, then islamic | 17 | 5 | 12 | 0 | 0 | 0 |
+| castile | latin | 17 | 2 | 7 | 8 | 0 | 0 |
+| chu | chinese | 17 | 4 | 12 | 1 | 0 | 0 |
+| egypt | nile_persia, then islamic | 17 | 5 | 6 | 6 | 0 | 0 |
+| england | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| france | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| gaul | celtic, then latin | 17 | 4 | 11 | 2 | 0 | 0 |
+| gojoseon | east_sea | 17 | 4 | 5 | 8 | 0 | 0 |
+| greece | mediterranean, then orthodox | 17 | 4 | 13 | 0 | 0 | 0 |
+| han | chinese | 17 | 4 | 12 | 1 | 0 | 0 |
+| hann | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
+| hre | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| hungary | latin | 17 | 2 | 7 | 8 | 0 | 0 |
+| macedon | mediterranean, then orthodox | 17 | 4 | 13 | 0 | 0 | 0 |
+| norway | norse | 17 | 4 | 6 | 7 | 0 | 0 |
+| persia | nile_persia, then islamic | 17 | 4 | 6 | 7 | 0 | 0 |
+| poland | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| qi | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
+| qin | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
+| rome | mediterranean, then orthodox | 17 | 4 | 13 | 0 | 0 | 0 |
+| rus | orthodox | 17 | 3 | 7 | 7 | 0 | 0 |
+| scotland | latin | 17 | 1 | 8 | 8 | 0 | 0 |
+| scythia | steppe | 17 | 4 | 10 | 3 | 0 | 0 |
+| seljuks | islamic | 17 | 2 | 7 | 8 | 0 | 0 |
+| wa | east_sea | 17 | 4 | 6 | 7 | 0 | 0 |
+| wei | chinese | 17 | 4 | 12 | 1 | 0 | 0 |
+| xiongnu | steppe | 17 | 4 | 10 | 3 | 0 | 0 |
+| yan | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
+| zhao | chinese | 17 | 4 | 11 | 2 | 0 | 0 |
 
 ## base-ancient + earth-maps + theatre-medieval-europe
 
-214 art ids: 148 with art, 66 on placeholders.
+217 art ids: 151 with art, 66 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -1274,6 +1286,7 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `religion.catholic` | placeholder |
 | `religion.islam` | placeholder |
 | `religion.orthodox` | placeholder |
+| `unit.archaeologist` | real art |
 | `unit.archer` | real art |
 | `unit.athenian_trireme` | real art |
 | `unit.ballista` | real art |
@@ -1303,6 +1316,8 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.gallic_horseman` | real art |
 | `unit.galloglass` | real art |
 | `unit.ghulam` | real art |
+| `unit.great_admiral` | real art |
+| `unit.great_general` | real art |
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
 | `unit.hanseatic_cog` | real art |
@@ -1424,41 +1439,41 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| britons | celtic, then latin | 22 | 3 | 14 | 5 | 0 | 0 |
-| byzantium | orthodox | 22 | 3 | 9 | 10 | 0 | 0 |
-| carthage | mediterranean, then islamic | 22 | 4 | 15 | 3 | 0 | 0 |
-| castile | latin | 22 | 3 | 8 | 11 | 0 | 0 |
-| chu | chinese | 22 | 3 | 15 | 4 | 0 | 0 |
-| egypt | nile_persia, then islamic | 22 | 4 | 9 | 9 | 0 | 0 |
-| england | latin | 22 | 3 | 8 | 11 | 0 | 0 |
-| france | latin | 22 | 3 | 9 | 10 | 0 | 0 |
-| gaul | celtic, then latin | 22 | 3 | 14 | 5 | 0 | 0 |
-| gojoseon | east_sea | 22 | 3 | 8 | 11 | 0 | 0 |
-| greece | mediterranean, then orthodox | 22 | 3 | 16 | 3 | 0 | 0 |
-| han | chinese | 22 | 3 | 15 | 4 | 0 | 0 |
-| hann | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
-| hre | latin | 22 | 3 | 9 | 10 | 0 | 0 |
-| hungary | latin | 22 | 3 | 8 | 11 | 0 | 0 |
-| macedon | mediterranean, then orthodox | 22 | 3 | 16 | 3 | 0 | 0 |
-| norway | norse | 22 | 3 | 9 | 10 | 0 | 0 |
-| persia | nile_persia, then islamic | 22 | 3 | 9 | 10 | 0 | 0 |
-| poland | latin | 22 | 3 | 8 | 11 | 0 | 0 |
-| qi | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
-| qin | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
-| rome | mediterranean, then orthodox | 22 | 3 | 16 | 3 | 0 | 0 |
-| rus | orthodox | 22 | 3 | 9 | 10 | 0 | 0 |
-| scotland | latin | 22 | 3 | 8 | 11 | 0 | 0 |
-| scythia | steppe | 22 | 3 | 13 | 6 | 0 | 0 |
-| seljuks | islamic | 22 | 3 | 9 | 10 | 0 | 0 |
-| wa | east_sea | 22 | 3 | 9 | 10 | 0 | 0 |
-| wei | chinese | 22 | 3 | 15 | 4 | 0 | 0 |
-| xiongnu | steppe | 22 | 3 | 13 | 6 | 0 | 0 |
-| yan | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
-| zhao | chinese | 22 | 3 | 14 | 5 | 0 | 0 |
+| britons | celtic, then latin | 25 | 4 | 15 | 6 | 0 | 0 |
+| byzantium | orthodox | 25 | 4 | 10 | 11 | 0 | 0 |
+| carthage | mediterranean, then islamic | 25 | 5 | 16 | 4 | 0 | 0 |
+| castile | latin | 25 | 4 | 9 | 12 | 0 | 0 |
+| chu | chinese | 25 | 4 | 17 | 4 | 0 | 0 |
+| egypt | nile_persia, then islamic | 25 | 5 | 10 | 10 | 0 | 0 |
+| england | latin | 25 | 4 | 9 | 12 | 0 | 0 |
+| france | latin | 25 | 4 | 10 | 11 | 0 | 0 |
+| gaul | celtic, then latin | 25 | 4 | 15 | 6 | 0 | 0 |
+| gojoseon | east_sea | 25 | 4 | 9 | 12 | 0 | 0 |
+| greece | mediterranean, then orthodox | 25 | 4 | 17 | 4 | 0 | 0 |
+| han | chinese | 25 | 4 | 17 | 4 | 0 | 0 |
+| hann | chinese | 25 | 4 | 16 | 5 | 0 | 0 |
+| hre | latin | 25 | 4 | 10 | 11 | 0 | 0 |
+| hungary | latin | 25 | 4 | 9 | 12 | 0 | 0 |
+| macedon | mediterranean, then orthodox | 25 | 4 | 17 | 4 | 0 | 0 |
+| norway | norse | 25 | 4 | 10 | 11 | 0 | 0 |
+| persia | nile_persia, then islamic | 25 | 4 | 10 | 11 | 0 | 0 |
+| poland | latin | 25 | 4 | 9 | 12 | 0 | 0 |
+| qi | chinese | 25 | 4 | 16 | 5 | 0 | 0 |
+| qin | chinese | 25 | 4 | 16 | 5 | 0 | 0 |
+| rome | mediterranean, then orthodox | 25 | 4 | 17 | 4 | 0 | 0 |
+| rus | orthodox | 25 | 4 | 10 | 11 | 0 | 0 |
+| scotland | latin | 25 | 4 | 9 | 12 | 0 | 0 |
+| scythia | steppe | 25 | 4 | 15 | 6 | 0 | 0 |
+| seljuks | islamic | 25 | 4 | 10 | 11 | 0 | 0 |
+| wa | east_sea | 25 | 4 | 10 | 11 | 0 | 0 |
+| wei | chinese | 25 | 4 | 17 | 4 | 0 | 0 |
+| xiongnu | steppe | 25 | 4 | 15 | 6 | 0 | 0 |
+| yan | chinese | 25 | 4 | 16 | 5 | 0 | 0 |
+| zhao | chinese | 25 | 4 | 16 | 5 | 0 | 0 |
 
 ## base-ancient + earth-maps + theatre-east-asia
 
-205 art ids: 145 with art, 60 on placeholders.
+207 art ids: 147 with art, 60 on placeholders.
 
 | Art id | Status |
 | --- | --- |
@@ -1562,6 +1577,8 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 | `unit.gallic_horseman` | real art |
 | `unit.galloglass` | real art |
 | `unit.ghulam` | real art |
+| `unit.great_admiral` | real art |
+| `unit.great_general` | real art |
 | `unit.hann_crossbowman` | real art |
 | `unit.hann_swordsman` | real art |
 | `unit.hanseatic_cog` | real art |
@@ -1674,34 +1691,34 @@ Sprite Forge art: own (a unique, or a sheet drawn for the civ), look (its cultur
 
 | Civ | Look | Units | Own | Look | Shared | Older | Placeholder |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| britons | celtic, then latin | 19 | 3 | 13 | 3 | 0 | 0 |
-| byzantium | orthodox | 19 | 3 | 8 | 8 | 0 | 0 |
-| carthage | mediterranean, then islamic | 19 | 4 | 14 | 1 | 0 | 0 |
-| castile | latin | 19 | 3 | 7 | 9 | 0 | 0 |
-| chu | chinese | 19 | 3 | 14 | 2 | 0 | 0 |
-| egypt | nile_persia, then islamic | 19 | 4 | 8 | 7 | 0 | 0 |
-| england | latin | 19 | 3 | 7 | 9 | 0 | 0 |
-| france | latin | 19 | 3 | 8 | 8 | 0 | 0 |
-| gaul | celtic, then latin | 19 | 3 | 13 | 3 | 0 | 0 |
-| gojoseon | east_sea | 19 | 3 | 7 | 9 | 0 | 0 |
-| greece | mediterranean, then orthodox | 19 | 3 | 15 | 1 | 0 | 0 |
-| han | chinese | 19 | 3 | 14 | 2 | 0 | 0 |
-| hann | chinese | 19 | 3 | 13 | 3 | 0 | 0 |
-| hre | latin | 19 | 3 | 8 | 8 | 0 | 0 |
-| hungary | latin | 19 | 3 | 7 | 9 | 0 | 0 |
-| macedon | mediterranean, then orthodox | 19 | 3 | 15 | 1 | 0 | 0 |
-| norway | norse | 19 | 3 | 8 | 8 | 0 | 0 |
-| persia | nile_persia, then islamic | 19 | 3 | 8 | 8 | 0 | 0 |
-| poland | latin | 19 | 3 | 7 | 9 | 0 | 0 |
-| qi | chinese | 19 | 3 | 13 | 3 | 0 | 0 |
-| qin | chinese | 19 | 3 | 13 | 3 | 0 | 0 |
-| rome | mediterranean, then orthodox | 19 | 3 | 15 | 1 | 0 | 0 |
-| rus | orthodox | 19 | 3 | 8 | 8 | 0 | 0 |
-| scotland | latin | 19 | 3 | 7 | 9 | 0 | 0 |
-| scythia | steppe | 19 | 3 | 12 | 4 | 0 | 0 |
-| seljuks | islamic | 19 | 3 | 8 | 8 | 0 | 0 |
-| wa | east_sea | 19 | 3 | 8 | 8 | 0 | 0 |
-| wei | chinese | 19 | 3 | 14 | 2 | 0 | 0 |
-| xiongnu | steppe | 19 | 3 | 12 | 4 | 0 | 0 |
-| yan | chinese | 19 | 3 | 13 | 3 | 0 | 0 |
-| zhao | chinese | 19 | 3 | 13 | 3 | 0 | 0 |
+| britons | celtic, then latin | 21 | 4 | 14 | 3 | 0 | 0 |
+| byzantium | orthodox | 21 | 4 | 9 | 8 | 0 | 0 |
+| carthage | mediterranean, then islamic | 21 | 5 | 15 | 1 | 0 | 0 |
+| castile | latin | 21 | 4 | 8 | 9 | 0 | 0 |
+| chu | chinese | 21 | 4 | 15 | 2 | 0 | 0 |
+| egypt | nile_persia, then islamic | 21 | 5 | 9 | 7 | 0 | 0 |
+| england | latin | 21 | 4 | 8 | 9 | 0 | 0 |
+| france | latin | 21 | 4 | 9 | 8 | 0 | 0 |
+| gaul | celtic, then latin | 21 | 4 | 14 | 3 | 0 | 0 |
+| gojoseon | east_sea | 21 | 4 | 8 | 9 | 0 | 0 |
+| greece | mediterranean, then orthodox | 21 | 4 | 16 | 1 | 0 | 0 |
+| han | chinese | 21 | 4 | 15 | 2 | 0 | 0 |
+| hann | chinese | 21 | 4 | 14 | 3 | 0 | 0 |
+| hre | latin | 21 | 4 | 9 | 8 | 0 | 0 |
+| hungary | latin | 21 | 4 | 8 | 9 | 0 | 0 |
+| macedon | mediterranean, then orthodox | 21 | 4 | 16 | 1 | 0 | 0 |
+| norway | norse | 21 | 4 | 9 | 8 | 0 | 0 |
+| persia | nile_persia, then islamic | 21 | 4 | 9 | 8 | 0 | 0 |
+| poland | latin | 21 | 4 | 8 | 9 | 0 | 0 |
+| qi | chinese | 21 | 4 | 14 | 3 | 0 | 0 |
+| qin | chinese | 21 | 4 | 14 | 3 | 0 | 0 |
+| rome | mediterranean, then orthodox | 21 | 4 | 16 | 1 | 0 | 0 |
+| rus | orthodox | 21 | 4 | 9 | 8 | 0 | 0 |
+| scotland | latin | 21 | 4 | 8 | 9 | 0 | 0 |
+| scythia | steppe | 21 | 4 | 13 | 4 | 0 | 0 |
+| seljuks | islamic | 21 | 4 | 9 | 8 | 0 | 0 |
+| wa | east_sea | 21 | 4 | 9 | 8 | 0 | 0 |
+| wei | chinese | 21 | 4 | 15 | 2 | 0 | 0 |
+| xiongnu | steppe | 21 | 4 | 13 | 4 | 0 | 0 |
+| yan | chinese | 21 | 4 | 14 | 3 | 0 | 0 |
+| zhao | chinese | 21 | 4 | 14 | 3 | 0 | 0 |

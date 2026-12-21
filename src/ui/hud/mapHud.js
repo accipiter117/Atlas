@@ -161,8 +161,12 @@ export function createMapHud(g) {
     if (improvementId) lines.push({ text: g.tt('hex.improvement', { name: name(g.ruleset.improvements?.[improvementId]?.nameKey, improvementId) }) });
     if (map.road?.[tile]) lines.push({ text: g.tt('hex.road') });
     // December 2026: volcanoes, storms and tribal villages.
+    const nw = v.map.natural?.[tile] ? g.ruleset.naturalWonders?.[v.map.natural[tile]] : null;
+    if (nw) lines.splice(0, 0, { text: g.tt('tooltip.naturalWonder', { name: g.ruleset.text[nw.nameKey] ?? nw.id, text: g.ruleset.text[nw.descriptionKey] ?? '' }) });
     if ((v.volcanoes ?? []).includes(tile)) lines.push({ text: g.tt('tooltip.volcano') });
     if ((v.villages ?? []).includes(tile)) lines.push({ text: g.tt('tooltip.village') });
+    if ((v.antiquity ?? []).includes(tile)) lines.push({ text: g.tt('tooltip.antiquity') });
+    if ((v.clans ?? []).some((c) => c.tile === tile) && g.ruleset.tuning?.raiders?.clans) lines.push({ text: g.tt('tooltip.clan') });
     if ((v.storms ?? []).some((s) => s.tile === tile)) lines.push({ text: g.tt('tooltip.storm') });
     const y = tileYields(knownWorld(v), g.ruleset, tile);
     const shown = YIELDS.filter((k) => (y[k] ?? 0) !== 0);

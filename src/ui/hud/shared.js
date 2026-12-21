@@ -85,3 +85,11 @@ export function rankOptions(v, ruleset, city, tt) {
     return { item, turns, reason, score: score - turns * 0.05 };
   }).sort((a, b) => b.score - a.score || a.turns - b.turns || a.item.id.localeCompare(b.item.id));
 }
+
+/** A great work's title (December 2026): the person's own work, else a relic or artifact by number. */
+export function workTitle(tt, ruleset, w) {
+  const n = String(w.id ?? '').replace(/^gw_/, '');
+  const person = ruleset.greatPeople?.[w.by];
+  if (person) return ruleset.text[`gw.${w.by}`] ?? tt('greatWork.by', { person: ruleset.text[person.nameKey] ?? w.by });
+  return tt(`greatWork.${w.kind}`, { n });
+}

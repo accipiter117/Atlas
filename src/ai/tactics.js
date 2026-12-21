@@ -13,7 +13,7 @@
 
 import { missionaryMove } from './planners/religion.js';
 import { traderMove } from './planners/trade.js';
-import { harvestProblem, pillageableRoute, attackProblem, combatKind, rangeOf, improvementProblem, builderTargets, foundingProblem, findPath, atWar, tileYields, housingOf, UNEXPLORED, VISIBLE } from '../sim/index.js';
+import { harvestProblem, pillageableRoute, attackProblem, combatKind, rangeOf, improvementProblem, builderTargets, foundingProblem, findPath, atWar, tileYields, housingOf, UNEXPLORED, VISIBLE, excavateProblem } from '../sim/index.js';
 import { neighbourCache } from '../sim/index.js';
 import { weightsOf, odds, dist } from './evaluate.js';
 import { surroundingsKnown } from './planners/expansion.js';
@@ -97,6 +97,29 @@ export function decideUnit(world, view, ruleset, memory, unit, ctx) {
 
   if (def.faithOnly && unit.religion) return missionaryMove(world, view, ruleset, unit, move, approach);
   if (tags.includes('trader')) return traderMove(world, view, ruleset, memory, unit, move);
+  // December 2026: an archaeologist digs where it stands, else walks to the nearest known site it may dig.
+  if (tags.includes('archaeologist')) {
+    if (unit.moves <= 0) return null;
+    if (!excavateProblem(world, ruleset, unit)) return { cmd: { type: 'excavate', faction: me, unit: unit.id }, reasonKey: 'ai.reason.excavate', params: {}, score: 5 };
+    const sites = (view.antiquity ?? []).filter((t) => { const c = view.map.owner?.[t]; const o = c !== null && c !== undefined ? view.cities.find((x) => x.id === c)?.faction : null; return !o || o === me || (view.diplomacy?.accessLevels?.[o] ?? 0) >= 2; })
+      .sort((a, b) => dist(view.map, unit.tile, a) - dist(view.map, unit.tile, b) || a - b);
+    for (const t of sites.slice(0, 4)) {
+      const p = pathTo(world, view, ruleset, unit, t);
+      if (p) return move(view, unit, t, 'ai.reason.excavate', {});
+    }
+    return null;
+  }
+  // December 2026: a Great General or Admiral rides with the strongest of its own troops.
+  if (tags.includes('greatGeneral') || tags.includes('greatAdmiral')) {
+    const sea = tags.includes('greatAdmiral');
+    const troops = view.units.filter((x) => x.faction === me && x.id !== unit.id && (ruleset.units[x.type]?.strength ?? 0) > 0
+      && ((ruleset.units[x.type].domain ?? ruleset.unitClasses?.[ruleset.units[x.type].class]?.domain) === 'sea') === sea)
+      .sort((a, b) => (b.formation ?? 0) - (a.formation ?? 0) || (ruleset.units[b.type].strength - ruleset.units[a.type].strength) || dist(view.map, unit.tile, a.tile) - dist(view.map, unit.tile, b.tile) || (a.id < b.id ? -1 : 1));
+    const lead = troops[0];
+    if (!lead || dist(view.map, unit.tile, lead.tile) <= 1 || unit.moves <= 0) return null;
+    const to = approach(world, view, ruleset, unit, lead.tile, 1);
+    return to === null ? null : move(view, unit, to, 'ai.reason.commander', {});
+  }
   // Spy units are posted by the espionage planner; until then they wait.
   if (tags.includes('spy')) return { cmd: { type: 'skip', faction: me, unit: unit.id }, score: 0, reasonKey: 'ai.reason.hold', params: {} };
 

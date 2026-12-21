@@ -15,6 +15,75 @@
       "body": "Inter"
     },
     "art": {
+      "unit.archaeologist.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-archaeologist.json"
+      },
+      "unit.archaeologist.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-archaeologist.json"
+      },
+      "unit.archaeologist.norse": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-archaeologist.json"
+      },
+      "unit.archaeologist.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-archaeologist.json"
+      },
+      "unit.archaeologist.latin": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-archaeologist.json"
+      },
+      "unit.archaeologist.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-archaeologist.json"
+      },
+      "unit.archaeologist.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-archaeologist.json"
+      },
+      "unit.archaeologist.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-archaeologist.json"
+      },
+      "unit.archaeologist.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-archaeologist.json"
+      },
+      "unit.archaeologist.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-archaeologist.json"
+      },
+      "unit.archaeologist": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-archaeologist.json"
+      },
+      "unit.great_general.mediterranean": {
+        "sheet": "forge/voxel/sheets/atlas-mediterranean-general.json"
+      },
+      "unit.great_general.nile_persia": {
+        "sheet": "forge/voxel/sheets/atlas-nile-persia-general.json"
+      },
+      "unit.great_general.celtic": {
+        "sheet": "forge/voxel/sheets/atlas-celtic-general.json"
+      },
+      "unit.great_general.chinese": {
+        "sheet": "forge/voxel/sheets/atlas-chinese-general.json"
+      },
+      "unit.great_general.east_sea": {
+        "sheet": "forge/voxel/sheets/atlas-east-sea-general.json"
+      },
+      "unit.great_general.steppe": {
+        "sheet": "forge/voxel/sheets/atlas-steppe-general.json"
+      },
+      "unit.great_general.latin": {
+        "sheet": "forge/voxel/sheets/atlas-latin-general.json"
+      },
+      "unit.great_general.orthodox": {
+        "sheet": "forge/voxel/sheets/atlas-orthodox-general.json"
+      },
+      "unit.great_general.norse": {
+        "sheet": "forge/voxel/sheets/atlas-norse-general.json"
+      },
+      "unit.great_general.islamic": {
+        "sheet": "forge/voxel/sheets/atlas-islamic-general.json"
+      },
+      "unit.great_admiral": {
+        "sheet": "forge/voxel/sheets/atlas-medieval-caravel.json"
+      },
+      "unit.great_general": {
+        "sheet": "forge/voxel/sheets/atlas-latin-general.json"
+      },
       "minor.syracuse": {
         "sheet": "assets/sprites/portraits/minor.syracuse.json"
       },

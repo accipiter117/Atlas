@@ -2,7 +2,7 @@
 // systems after it. One function per event type keeps src/ui/game.js from growing; each returns
 // the toast text for the human player, or null when the event does not concern them.
 
-import { yearText } from './shared.js';
+import { yearText, workTitle } from './shared.js';
 
 /** ctx: { tt, ruleset, human, civName, techName, civicName }. */
 const NEWS = {
@@ -20,6 +20,13 @@ const NEWS = {
   envoyWelcome: (e, c) => (e.faction === c.human ? c.tt('game.envoyWelcome', { minor: c.civName(e.minor) }) : null),
   ageBegan: (e, c) => (e.faction === c.human ? c.tt('game.ageBegan', { age: c.tt(`age.${e.age}`).toLowerCase() }) : c.view.opinions?.[e.faction] && e.age !== 'normal' ? c.tt('game.ageBeganRival', { faction: c.civName(e.faction), age: c.tt(`age.${e.age}`).toLowerCase() }) : null),
   villagePopped: (e, c) => (e.faction === c.human ? c.tt(`game.village.${e.kind}`, { n: e.amount ?? '', unit: c.ruleset.text[c.ruleset.units?.[e.unitType]?.nameKey] ?? e.unitType ?? '', city: c.state.cities?.[e.city]?.name ?? '' }) : null),
+  greatWorkCreated: (e, c) => {
+    if (e.faction !== c.human) return null;
+    const title = workTitle(c.tt, c.ruleset, { id: e.work, kind: e.kind, by: e.by });
+    const city = c.state.cities?.[e.city]?.name;
+    return city ? c.tt('game.greatWork', { title, city }) : c.tt('game.greatWorkStored', { title });
+  },
+  campSettled: (e, c) => (c.view.fog?.[e.tile] !== 0 ? c.tt('game.campSettled', { name: e.name }) : null),
   cityFreed: (e, c) => (e.from === c.human ? c.tt('game.cityFreedYou', { city: e.name }) : c.view.opinions?.[e.from] ? c.tt('game.cityFreedRival', { city: e.name, faction: c.civName(e.from) }) : null),
   cityRevolted: (e, c) => (e.from === c.human ? c.tt('game.cityRevoltedYou', { city: e.name, faction: c.civName(e.faction) }) : e.faction === c.human ? c.tt('game.cityRevoltedGain', { city: e.name, faction: c.civName(e.from) }) : null),
   emergencyBegan: (e, c) => (e.members.includes(c.human) || e.target === c.human ? c.tt('game.emergencyBegan', { target: c.civName(e.target), city: e.name }) : null),

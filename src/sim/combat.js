@@ -197,6 +197,27 @@ export function attackProblem(state, ruleset, unit, target, seen = null) {
 }
 
 /**
+ * December 2026: a unit's formation and leadership: +tuning formations.corpsStrength for a corps
+ * (or fleet), +armyStrength for an army (or armada), and +greatGeneralBonus when a Great General
+ * (land) or Great Admiral (sea) of its own stands within greatGeneralRange hexes.
+ */
+export function leadershipModifiers(state, ruleset, unit) {
+  const t = ruleset.tuning?.formations ?? {};
+  const out = [];
+  if (unit?.formation === 1) out.push({ source: 'corps', amount: t.corpsStrength ?? 10 });
+  if (unit?.formation === 2) out.push({ source: 'army', amount: t.armyStrength ?? 17 });
+  const def = ruleset.units?.[unit?.type];
+  if (!def || ruleset.unitClasses?.[def.class]?.civilian) return out;
+  const sea = (def.domain ?? ruleset.unitClasses?.[def.class]?.domain) === 'sea';
+  const tag = sea ? 'greatAdmiral' : 'greatGeneral';
+  const reach = t.greatGeneralRange ?? 2;
+  const near = Object.values(state.units ?? {}).some((u) => u.faction === unit.faction && (ruleset.units[u.type]?.tags ?? []).includes(tag) && hexes(state, u.tile, unit.tile) <= reach);
+  if (near) out.push({ source: tag, amount: t.greatGeneralBonus ?? 5 });
+  return out;
+}
+const hexes = (state, a, b) => distance(state.map, a, b);
+
+/**
  * Build the BattleSpec for an attack, without touching the game's dice (the
  * seed is filled in by the caller). Works on a full state or a view-built one.
  */
@@ -209,7 +230,7 @@ export function buildSpec(state, ruleset, unit, target) {
   const ranged = kind0 === 'ranged';
   const kind = ranged ? 'ranged' : 'field';
   const attackerEntry = unitEntry(ruleset, unit);
-  const aMods = [...wounded(unit, t), ...supplyModifiers(ruleset, unit, state)];
+  const aMods = [...wounded(unit, t), ...supplyModifiers(ruleset, unit, state), ...leadershipModifiers(state, ruleset, unit)];
   const dMods = [];
   let defenderSide;
   const opponentInfo = (u) => ({ class: unitDef(ruleset, u).class, tags: unitDef(ruleset, u).tags ?? [], ranged: combatKind(ruleset, u) === 'ranged' });
@@ -229,7 +250,7 @@ export function buildSpec(state, ruleset, unit, target) {
     defenderSide = { faction: defender.faction, civ: state.factions.find((f) => f.id === defender.faction)?.civ ?? null, human: state.factions.find((f) => f.id === defender.faction)?.kind === 'human', units: [defenderEntry(state, ruleset, defender)], city: null };
     dMods.push(...terrainModifiers(state, ruleset, target));
     if (defender.activity === 'fortify' && defender.fortifiedTurns >= (t.fortifyTurns ?? 2)) dMods.push({ source: 'fortified', amount: t.fortifyBonus ?? 4 });
-    dMods.push(...wounded(defender, t), ...supplyModifiers(ruleset, defender, state));
+    dMods.push(...wounded(defender, t), ...supplyModifiers(ruleset, defender, state), ...leadershipModifiers(state, ruleset, defender));
     dMods.push(...combatBonuses(ruleset, defender, { role: 'defender', opponent: opponentInfo(unit) }));
     aMods.push(...combatBonuses(ruleset, unit, { role: 'attacker', opponent: opponentInfo(defender) }));
   }
@@ -265,7 +286,7 @@ export function buildSpec(state, ruleset, unit, target) {
 export function buildCitySpec(state, ruleset, city, target, from = null) {
   const t = combatTuning(ruleset);
   const defender = defenderAt(state, ruleset, city.faction, target);
-  const dMods = [...terrainModifiers(state, ruleset, target), ...wounded(defender, t), ...supplyModifiers(ruleset, defender, state)];
+  const dMods = [...terrainModifiers(state, ruleset, target), ...wounded(defender, t), ...supplyModifiers(ruleset, defender, state), ...leadershipModifiers(state, ruleset, defender)];
   if (defender.activity === 'fortify' && defender.fortifiedTurns >= (t.fortifyTurns ?? 2)) dMods.push({ source: 'fortified', amount: t.fortifyBonus ?? 4 });
   const strength = cityStrength(state, ruleset, city);
   const battle = ruleset.tuning?.battle?.auto ?? { baseDamage: 30, strengthScale: 25, spread: 0.2 };

@@ -1,0 +1,53 @@
+{
+  "contentType": "naturalWonders",
+  "entries": [
+    {
+      "op": "remove",
+      "id": "mount_olympus"
+    },
+    {
+      "op": "remove",
+      "id": "matterhorn"
+    },
+    {
+      "op": "remove",
+      "id": "mount_everest"
+    },
+    {
+      "op": "remove",
+      "id": "vesuvius"
+    },
+    {
+      "op": "remove",
+      "id": "kilimanjaro"
+    },
+    {
+      "op": "remove",
+      "id": "dead_sea"
+    },
+    {
+      "op": "remove",
+      "id": "lake_baikal"
+    },
+    {
+      "op": "remove",
+      "id": "giants_causeway"
+    },
+    {
+      "op": "remove",
+      "id": "cliffs_of_dover"
+    },
+    {
+      "op": "remove",
+      "id": "ha_long_bay"
+    },
+    {
+      "op": "remove",
+      "id": "pamukkale"
+    },
+    {
+      "op": "remove",
+      "id": "zhangjiajie"
+    }
+  ]
+}

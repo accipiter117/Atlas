@@ -1,5 +1,19 @@
 # Changelog
 
+## Atlas: unit upgrades, corps and armies, Great Generals in the field, great works and tourism, natural wonders, barbarian clans, diplomatic access (Dec 2026)
+
+- Unit upgrades: a unit inside your borders with moves left can pay gold to become the next unit in its line (Spearman to Pikeman, Warrior to Swordsman, Horseman to Knight, Catapult to Trebuchet to Bombard, Trireme to Caravel and so on), keeping its experience and promotions. A civ's unique unit upgrades along its base line, and a line upgrades into your civ's unique version where you have one. Price: the difference in production cost times 2 gold, at least 20. The button is on the unit card, with the reason when it is not possible.
+- Corps and armies: two units of the same kind next to each other join into a corps (+10 strength) once you know Mercenaries, and two corps into an army (+17) with Mercantilism (fleets and armadas at sea). The joined unit keeps the better health, experience and promotions of the two.
+- Great Generals and Great Admirals now take the field when recruited, as well as their old bonus: your land units (or ships) within 2 hexes of one fight at +5 strength. The odds panel shows it.
+- Great works and tourism: Great Writers, and the new Great Artists (16, from Thutmose to Bosch) and Great Musicians (14, from Mesomedes to Monteverdi), each create a named great work (The Iliad, David, Spem in alium and so on). Great Prophets and some tribal villages bring relics. Works need slots: the Palace (any 1), Amphitheatre (writing 2), Temple (relic 1), the new Museum (art 2, artifact 2) and Conservatory (music 2), and seven wonders. A work with no slot waits in storage.
+- Antiquity sites are scattered on the map, shown once you know Humanism. An Archaeologist (Humanism) digs one up for an artifact (three digs each; a site in another civ's land needs an embassy there).
+- The culture victory now runs on tourism: placed works (writing 2, art 3, music 4, relics 4, artifacts 3 a turn), natural wonders in your land, and the old wonder, building and policy influence, against each rival's lifetime culture. An embassy with a rival, or a trade route into their land, makes your tourism a quarter stronger against them. The city panel's buildings tab lists its slots and works.
+- Natural wonders: 12 special tiles (Mount Olympus, the Matterhorn, Everest, Vesuvius, Kilimanjaro, the Dead Sea, Lake Baikal, the Giant's Causeway, the Cliffs of Dover, Ha Long Bay, Pamukkale, Zhangjiajie), 2 to 8 a map, with big yields, appeal, tourism and some unique effects; Vesuvius is a volcano. Marked with a gold star and their name.
+- Barbarian clans: right-click a camp you know to bribe it (it leaves you alone for 15 turns), hire a unit from it, or pay it to raid a rival. Camps that are paid or left alone long enough settle into free cities.
+- Diplomatic access: send a delegation (25 gold) and later open an embassy (50 gold, Writing) with each civ you have met. Each level shows more about them in Diplomacy (capital and cities, then research and population, then wars and faith), lifts their opinion of you, and lets you hear gossip about what they do. War closes both. A civ that dislikes you turns your delegation away.
+- New Sprite Forge figures: an Archaeologist in a wide hat with a pick (four regional looks) and a Great General on a caparisoned horse (ten looks).
+- The Witcher and Killzone leave out the real-world natural wonders, artists and musicians.
+
 ## Atlas: envoy faces for city-states, and crisper leader portraits (Dec 2026)
 
 - City-states now show a regional envoy (one of ten new Sprite Forge figures: Mediterranean, Nile and Persian, Celtic, Chinese, East Sea, steppe, Latin, Orthodox, Norse and Islamic) instead of a cropped spearman.

@@ -127,10 +127,14 @@ test('a new game builds its map from a fork of the seed, leaving the main dice u
   const setup = { seed: 777, players: [{ kind: 'human' }, { kind: 'ai' }], map: { size: 'small', type: 'pangaea' } };
   const state = createGame(ruleset, setup);
   assert.equal(state.rng, 777);
-  const { road, improvement, improvementIds, ...generated } = state.map;
+  const { road, improvement, improvementIds, natural, ...generated } = state.map;
   assert.ok(improvement.every((x) => x === -1) && improvementIds.length >= 0, 'no improvements yet');
   assert.ok(road.every((r) => r === 0), 'no roads yet');
-  assert.equal(hashValue(generated), hashValue(generateMap(ruleset, { seed: 777, size: 'small', type: 'pangaea', factions: 2 })));
+  // December 2026: natural wonders are set on the generated map afterwards (a few may change their tile's terrain).
+  const fresh = generateMap(ruleset, { seed: 777, size: 'small', type: 'pangaea', factions: 2 });
+  const marked = new Set(Object.keys(natural ?? {}).map(Number));
+  const keep = (m) => ({ ...m, terrain: Array.from(m.terrain).map((t, i) => (marked.has(i) ? -1 : t)), terrainIds: undefined });
+  assert.equal(hashValue(keep(generated)), hashValue(keep(fresh)));
   assert.equal(state.map.starts.length, 2);
 });
 

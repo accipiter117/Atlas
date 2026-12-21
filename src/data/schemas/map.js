@@ -1,6 +1,6 @@
 // Map content: terrain, features, resources, map sizes and map types (section 3.1).
 
-import { entryType, req, str, key, int, num, bool, yields, refs, ref, oneOf, obj, list } from './fields.js';
+import { entryType, req, str, key, int, num, bool, yields, refs, ref, oneOf, obj, list, effects } from './fields.js';
 
 export const terrain = entryType('terrain', {
   yields: req(yields()),
@@ -104,3 +104,17 @@ export const mapTypes = entryType('mapTypes', {
   default: bool(),
 });
 
+
+// December 2026: natural wonders (Civ VI): one-of-a-kind tiles placed at the start on the terrain
+// they need (terrain), worked for their yields where the tile can be worked, with effects for the
+// city whose land they are in (scope thisCity unless given), tourism for their owner and appeal
+// for their neighbours. setTerrain turns the tile into that terrain (a lake for the Dead Sea).
+export const naturalWonders = entryType('naturalWonders', {
+  descriptionKey: key(),
+  terrain: req(refs('terrain')),
+  setTerrain: ref('terrain'),
+  yields: yields(),
+  effects: effects(),
+  tourism: int(0, 20),
+  volcano: bool(),
+});

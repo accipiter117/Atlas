@@ -8,7 +8,7 @@
 // of the world) before it is sent, and every one is written to the journal
 // with its reason and the next two options it weighed.
 
-import { worldFromView, COMMANDS, buyPrice, promotionOptions, amenitiesFor, combatKind, findPath, UNEXPLORED, VISIBLE, neighbourCache, raidTarget } from '../sim/index.js';
+import { worldFromView, COMMANDS, formationPartners, upgradeProblem, upgradePrice, clanPrices, buyPrice, promotionOptions, amenitiesFor, combatKind, findPath, UNEXPLORED, VISIBLE, neighbourCache, raidTarget } from '../sim/index.js';
 import { record } from './recorder.js';
 import { updateStrategy } from './strategy.js';
 import { rankTechs } from './planners/science.js';
@@ -232,6 +232,60 @@ export function createAi(baseRuleset, factionId, memory = {}) {
       memory.done.patron = true;
       const p = nextPatronage(world, view, ruleset);
       if (p && valid(world, p.cmd)) return issue(view, world, p);
+    }
+
+    // December 2026: upgrade old units at home while gold is well above the reserve.
+    if (full && !minor && (memory.done.upgrades ?? 0) < 3) {
+      memory.done.upgrades = (memory.done.upgrades ?? 0) + 1;
+      const reserve = (weightsOf(ruleset, 'economy').goldReserve ?? 60) * 2;
+      const gold = view.stocks?.gold ?? 0;
+      const u = view.units.filter((x) => x.faction === me && !upgradeProblem(world, ruleset, x) && gold - upgradePrice(world, ruleset, x) >= reserve)
+        .sort((a, b) => (ruleset.units[b.type].strength ?? 0) - (ruleset.units[a.type].strength ?? 0) || (a.id < b.id ? -1 : 1))[0];
+      if (u) {
+        const cmd = { type: 'upgradeUnit', faction: me, unit: u.id };
+        if (valid(world, cmd)) return issue(view, world, { cmd, reasonKey: 'ai.reason.upgrade', params: {} });
+      }
+      memory.done.upgrades = 99;
+    }
+
+    // December 2026: join pairs of the same unit into corps and armies once the civics allow.
+    if (full && !minor && ruleset.tuning?.formations && (memory.done.corps ?? 0) < 2) {
+      memory.done.corps = (memory.done.corps ?? 0) + 1;
+      const mine = view.units.filter((x) => x.faction === me && (ruleset.units[x.type]?.strength ?? 0) > 0 && (x.formation ?? 0) < 2).sort((a, b) => (a.id < b.id ? -1 : 1));
+      for (const u of mine) {
+        const partner = formationPartners(world, ruleset, world.units[u.id] ?? u)[0];
+        if (!partner) continue;
+        const cmd = { type: 'formCorps', faction: me, unit: u.id, with: partner.id };
+        if (valid(world, cmd)) return issue(view, world, { cmd, reasonKey: 'ai.reason.formCorps', params: {} });
+      }
+      memory.done.corps = 99;
+    }
+
+    // December 2026: delegations and embassies to the leaders it has met, while gold allows.
+    if (full && !minor && ruleset.tuning?.access && !memory.done.access) {
+      memory.done.access = true;
+      const A = ruleset.tuning.access;
+      const spare = (view.stocks?.gold ?? 0) - (weightsOf(ruleset, 'economy').goldReserve ?? 60);
+      for (const f of view.factions.filter((x) => x.id !== me && x.alive && !x.minor && view.intel?.[x.id]).sort((a, b) => (a.id < b.id ? -1 : 1))) {
+        const mine = view.diplomacy?.access?.[`${me}>${f.id}`] ?? {};
+        // They turn us away below tuning.access.refuseBelow, and the AI can read how they feel about it.
+        if ((view.opinions?.[f.id]?.theirs?.total ?? 0) < (A.refuseBelow ?? -15)) continue;
+        const cmd = mine.delegation === undefined ? (spare >= (A.delegationGold ?? 25) ? { type: 'sendDelegation', faction: me, target: f.id } : null)
+          : mine.embassy === undefined && spare >= (A.embassyGold ?? 50) * 2 ? { type: 'openEmbassy', faction: me, target: f.id } : null;
+        if (cmd && valid(world, cmd)) return issue(view, world, { cmd, reasonKey: 'ai.reason.access', params: { target: f.id } });
+      }
+    }
+
+    // December 2026: pay off a clan camp close to home when gold allows.
+    if (full && !minor && ruleset.tuning?.raiders?.clans && !memory.done.clans && (view.clans ?? []).length) {
+      memory.done.clans = true;
+      const price = clanPrices(world, ruleset).bribe;
+      const mine = view.cities.filter((c) => c.faction === me);
+      const near = view.clans.filter((c) => !(c.bribedUntil > view.turn) && mine.some((x) => dist(view.map, x.tile, c.tile) <= 6)).sort((a, b) => a.tile - b.tile)[0];
+      if (near && (view.stocks?.gold ?? 0) - price >= (weightsOf(ruleset, 'economy').goldReserve ?? 60) * 2) {
+        const cmd = { type: 'bribeClan', faction: me, tile: near.tile };
+        if (valid(world, cmd)) return issue(view, world, { cmd, reasonKey: 'ai.reason.bribeClan', params: {} });
+      }
     }
 
     // 2c. Diplomacy: answer offers, seek peace when losing, make friends, denounce (phase 12).

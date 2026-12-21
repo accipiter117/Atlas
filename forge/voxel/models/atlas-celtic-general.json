@@ -1,0 +1,620 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "id": "atlas-celtic-general",
+ "name": "Great General (Celtic)",
+ "template": "cavalry",
+ "pack": "medieval",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design for the Atlas Celtic culture look",
+ "text": "A great general on a caparisoned horse, sword raised and a cloak in the owner's colour, riding at the head of the army.",
+ "parts": {
+  "legs": "trousers",
+  "boots": "none",
+  "body": "tunic",
+  "head": "face-moustache",
+  "headgear": "iron-cap",
+  "arms": "short-sleeves",
+  "weapon": "arming-sword",
+  "horse-legs": "socks",
+  "horse-body": "caparison",
+  "horse-head": "plain",
+  "horse-tail": "plain",
+  "tack": "saddle",
+  "kit": "cloak"
+ },
+ "ownParts": {
+  "legs": {
+   "trousers": {
+    "name": "Trousers and boots",
+    "text": "Trousers with a woven check, tucked into soft boots.",
+    "pieces": [
+     {
+      "bone": "thighL",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         2.5,
+         31,
+         -1.2,
+         4.2,
+         23
+        ],
+        "r": 1.25,
+        "c": "%"
+       },
+       {
+        "rod": [
+         -1.5,
+         2.5,
+         27,
+         -1.2,
+         4.2,
+         27
+        ],
+        "r": 1.32,
+        "c": "$"
+       }
+      ]
+     },
+     {
+      "bone": "thighR",
+      "shapes": [
+       {
+        "rod": [
+         -1.5,
+         -1.5,
+         31,
+         -1.2,
+         -3.2,
+         23
+        ],
+        "r": 1.25,
+        "c": "%"
+       },
+       {
+        "rod": [
+         -1.5,
+         -1.5,
+         27,
+         -1.2,
+         -3.2,
+         27
+        ],
+        "r": 1.32,
+        "c": "$"
+       }
+      ]
+     },
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "rod": [
+         -1.2,
+         4.2,
+         23,
+         -1.2,
+         5.4,
+         15.5
+        ],
+        "r": 1.2,
+        "c": "%"
+       },
+       {
+        "rod": [
+         -1.2,
+         4.9,
+         19,
+         -1.2,
+         5.4,
+         15.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -3,
+         5,
+         14,
+         1,
+         6,
+         15
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "rod": [
+         -1.2,
+         -3.2,
+         23,
+         -1.2,
+         -4.4,
+         15.5
+        ],
+        "r": 1.2,
+        "c": "%"
+       },
+       {
+        "rod": [
+         -1.2,
+         -3.9,
+         19,
+         -1.2,
+         -4.4,
+         15.5
+        ],
+        "r": 1.3,
+        "c": "b"
+       },
+       {
+        "box": [
+         -3,
+         -5,
+         14,
+         1,
+         -4,
+         15
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "boots": {
+   "none": {
+    "name": "No extra boots",
+    "text": "Boots are part of the trousers.",
+    "pieces": [
+     {
+      "bone": "shinL",
+      "shapes": [
+       {
+        "at": [
+         -2,
+         5,
+         14
+        ],
+        "c": "a"
+       }
+      ]
+     },
+     {
+      "bone": "shinR",
+      "shapes": [
+       {
+        "at": [
+         -2,
+         -5,
+         14
+        ],
+        "c": "a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "body": {
+   "tunic": {
+    "name": "Tunic and torc",
+    "text": "A tunic in the owner's colour, belted, with a gold torc at the neck.",
+    "pieces": [
+     {
+      "bone": "chest",
+      "shapes": [
+       {
+        "ell": [
+         -2,
+         0.5,
+         38.5,
+         4.7,
+         6.3,
+         7.4
+        ],
+        "c": "7"
+       },
+       {
+        "rod": [
+         2.7,
+         -2,
+         45,
+         2.9000000000000004,
+         2.8,
+         33.5
+        ],
+        "r": 0.45,
+        "c": "6"
+       },
+       {
+        "ell": [
+         -2,
+         0.5,
+         33.8,
+         4.9,
+         6.5,
+         1.0
+        ],
+        "c": "b"
+       },
+       {
+        "ell": [
+         -1.4,
+         0.5,
+         45.8,
+         2.8,
+         3.4,
+         0.6
+        ],
+        "c": "g"
+       }
+      ]
+     },
+     {
+      "bone": "pelvis",
+      "shapes": [
+       {
+        "frustum": [
+         -2,
+         0.5,
+         32,
+         27,
+         4.7,
+         5.9,
+         5.5,
+         6.8
+        ],
+        "c": "7"
+       },
+       {
+        "frustum": [
+         -2,
+         0.5,
+         28,
+         27,
+         5.35,
+         6.65,
+         5.5,
+         6.8
+        ],
+        "c": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "headgear": {
+   "iron-cap": {
+    "name": "Iron helmet",
+    "text": "A round iron helmet with a knob and cheek pieces.",
+    "pieces": [
+     {
+      "bone": "head",
+      "shapes": [
+       {
+        "ell": [
+         -1.4,
+         0.5,
+         53.8,
+         3.5,
+         3.4,
+         3.2
+        ],
+        "c": "?",
+        "clip": {
+         "z": [
+          52.5,
+          60
+         ]
+        }
+       },
+       {
+        "ell": [
+         -1.8,
+         0.5,
+         52.9,
+         4.0,
+         3.8,
+         0.7
+        ],
+        "c": "=",
+        "clip": {
+         "z": [
+          52.5,
+          53
+         ]
+        },
+        "half": [
+         0.5,
+         0,
+         14,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "rod": [
+         -1.4,
+         0.5,
+         56.6,
+         -1.4,
+         0.5,
+         57.8
+        ],
+        "r": 0.6,
+        "c": "g"
+       },
+       {
+        "box": [
+         -1,
+         -3,
+         48.5,
+         1,
+         -3,
+         52
+        ],
+        "c": "="
+       },
+       {
+        "box": [
+         -1,
+         4,
+         48.5,
+         1,
+         4,
+         52
+        ],
+        "c": "="
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "arms": {
+   "short-sleeves": {
+    "name": "Short sleeves",
+    "text": "Bare arms with short tunic sleeves.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -2,
+         -5,
+         44,
+         -0.5,
+         -8.5,
+         39
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         -2,
+         -5,
+         44,
+         -1.4,
+         -6.6,
+         42
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -0.5,
+         -8.5,
+         39,
+         3,
+         -8.5,
+         38
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         3.5,
+         -8.5,
+         38,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     },
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "rod": [
+         -2,
+         6,
+         44,
+         -1,
+         8.5,
+         39.5
+        ],
+        "r": 0.95,
+        "c": "2"
+       },
+       {
+        "rod": [
+         -2,
+         6,
+         44,
+         -1.5,
+         7.4,
+         42.3
+        ],
+        "r": 1.15,
+        "c": "7"
+       },
+       {
+        "rod": [
+         -1,
+         8.5,
+         39.5,
+         2,
+         8,
+         39.5
+        ],
+        "r": 0.85,
+        "c": "2"
+       },
+       {
+        "ell": [
+         2.5,
+         8,
+         39.5,
+         1.1,
+         1.1,
+         1.1
+        ],
+        "c": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "spear": {
+    "name": "Cavalry spear",
+    "text": "A light spear for thrusting or throwing from the saddle.",
+    "pieces": [
+     {
+      "bone": "armR",
+      "shapes": [
+       {
+        "rod": [
+         -5,
+         -8.8,
+         35,
+         13,
+         -8.2,
+         43
+        ],
+        "r": 0.4,
+        "c": "c"
+       },
+       {
+        "rod": [
+         13,
+         -8.2,
+         43,
+         15.600000000000001,
+         -8.1,
+         44.2
+        ],
+        "r": 0.5,
+        "c": "^"
+       }
+      ]
+     }
+    ],
+    "anchors": {
+     "tip": {
+      "bone": "armR",
+      "at": [
+       15.600000000000001,
+       -8.1,
+       44.2
+      ]
+     }
+    }
+   }
+  },
+  "shield": {
+   "small-round": {
+    "name": "Small round shield",
+    "text": "A small round shield, its face in the owner's colour.",
+    "pieces": [
+     {
+      "bone": "armL",
+      "shapes": [
+       {
+        "ell": [
+         4,
+         9,
+         39.5,
+         0.6,
+         4.0,
+         4.0
+        ],
+        "c": "=",
+        "clip": {
+         "x": [
+          3,
+          4
+         ]
+        }
+       },
+       {
+        "ell": [
+         4.4,
+         9,
+         39.5,
+         0.6,
+         3.4,
+         3.4
+        ],
+        "c": "7",
+        "clip": {
+         "x": [
+          4,
+          4
+         ]
+        }
+       },
+       {
+        "ell": [
+         5,
+         9,
+         39.5,
+         0.8,
+         1.1,
+         1.1
+        ],
+        "c": "?",
+        "clip": {
+         "x": [
+          5,
+          6
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "colours": {
+  "skin": "#e0b08a",
+  "clothA": "#3e5f98",
+  "clothB": "#c8a060",
+  "metal": "#8a8e94",
+  "leather": "#6b4a2e",
+  "accent": "#d0a020",
+  "trim": "#4a7a3a",
+  "coat": "#9a7a4a"
+ },
+ "team": "clothA",
+ "style": "rendered"
+}

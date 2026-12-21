@@ -26,6 +26,7 @@ export function appealAt(state, ruleset, tile) {
     if (map.improvement && map.improvement[j] >= 0) n += a.improvement?.[map.improvementIds[map.improvement[j]]] ?? 0;
     if (districts.has(j)) n += a.district?.[districts.get(j)] ?? 0;
     if (state.wonderTiles?.[j]?.built) n += a.wonder ?? 0;
+    if (map.natural?.[j]) n += a.naturalWonder ?? 2;
   }
   return n;
 }

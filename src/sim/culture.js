@@ -7,9 +7,12 @@
 // Influence a turn: tuning.culture.influencePerWonder for each wonder, plus
 // the influence of each building (buildings.json) and of each active policy
 // card (policies.json). A culture victory is won when a faction's influence
-// exceeds the lifetime culture of every living rival.
+// exceeds the lifetime culture of every living rival. December 2026: influence is shown as
+// tourism, and great works (greatWorks.js) and natural wonders add to it.
 
 import { governmentOf } from './government.js';
+import { worksTourism } from './greatWorks.js';
+import { naturalTourism } from './naturalWonders.js';
 
 export function influencePerTurn(state, ruleset, factionId) {
   const t = ruleset.tuning?.culture ?? {};
@@ -20,6 +23,8 @@ export function influencePerTurn(state, ruleset, factionId) {
   }
   n += Object.values(state.wondersBuilt ?? {}).filter((cityId) => state.cities?.[cityId]?.faction === factionId).length * (t.influencePerWonder ?? 3);
   for (const list of Object.values(governmentOf(state, factionId).policies ?? {})) for (const id of list ?? []) n += ruleset.policies?.[id]?.influence ?? 0;
+  // December 2026: tourism from great works and from natural wonders inside your borders.
+  n += worksTourism(state, ruleset, factionId) + naturalTourism(state, ruleset, factionId);
   return n;
 }
 

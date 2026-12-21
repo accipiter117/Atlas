@@ -19,6 +19,11 @@ import { setGovernment, setPolicy } from './government.js';
 import { choosePantheon, foundReligion, buyWithFaith as faithBuy, spreadReligion } from './religion.js';
 import { canBuild, completeItem } from './cities.js';
 import { startTradeRoute, pillageTradeRoute } from './trade.js';
+import { upgradeUnit } from './upgrades.js';
+import { formCorps } from './formations.js';
+import { excavate } from './greatWorks.js';
+import { sendDelegation, openEmbassy } from './access.js';
+import { bribeClan, hireFromClan, inciteClan } from './raiders.js';
 import { assignSpy, startMission } from './espionage.js';
 import { chooseEvent } from './events.js';
 import { multiWorld, activeWorld, switchTo } from './worlds.js';
@@ -63,6 +68,14 @@ export const COMMANDS = Object.freeze({
   cityAttack,
   pillageDistrict,
   pillageTradeRoute,
+  upgradeUnit,
+  formCorps,
+  excavate,
+  sendDelegation,
+  openEmbassy,
+  bribeClan,
+  hireFromClan,
+  inciteClan,
   resolveBattle,
   autoResolveBattle,
   captureChoice,

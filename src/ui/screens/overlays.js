@@ -67,6 +67,8 @@ export function createOverlays(g) {
         },
         answer: (deal, accept) => { g.run({ type: 'answerDeal', faction: g.human, deal, accept }); openDiplomacy(); },
         denounce: (target) => { g.run({ type: 'denounce', faction: g.human, target }); openDiplomacy(); },
+        delegation: (target) => { g.run({ type: 'sendDelegation', faction: g.human, target }); openDiplomacy(); },
+        embassy: (target) => { g.run({ type: 'openEmbassy', faction: g.human, target }); openDiplomacy(); },
         declareWar: (target) => { g.run({ type: 'declareWar', faction: g.human, target }); openDiplomacy(); },
         // H3: a gift of gold to a minor power.
         gift: (minor, gold) => { if (g.run({ type: 'giftMinor', faction: g.human, minor, gold })) g.toast(g.tt('dip.minor.gifted', { gold, minor: g.civName(minor) })); openDiplomacy(); },

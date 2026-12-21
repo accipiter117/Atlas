@@ -76,3 +76,10 @@ export { housingOf, growthFactor, housingGain, hasFreshWater, housingRules } fro
 export { appealAt, appealBand } from './appeal.js';
 // D3: wonders on tiles.
 export { placesOnTile, plannedWonderTile, validWonderTiles, wonderPlacementProblem } from './wonderTiles.js';
+export { upgradeTarget, upgradePrice, upgradeProblem } from './upgrades.js';
+export { accessLevel, accessOf, gossipFor, accessOn } from './access.js';
+export { naturalAt, naturalTourism } from './naturalWonders.js';
+export { clansOn, clanPrices } from './raiders.js';
+export { formationProblem, formationPartners } from './formations.js';
+export { leadershipModifiers } from './combat.js';
+export { workSlotsOf, worksIn, freeSlot, worksTourism, excavateProblem, greatWorksOn, roomFor } from './greatWorks.js';

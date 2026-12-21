@@ -2,10 +2,10 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { housingOf, knows, foodToGrow, districtAdjacency, districtProblem, bestDistrictTile, districtLimit, specialtyCount, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax, loyaltyChange, governorIn, districtPoints } from '../../sim/index.js';
+import { housingOf, knows, foodToGrow, districtAdjacency, districtProblem, bestDistrictTile, districtLimit, specialtyCount, buildOptions, itemCost, borderCost, buyPrice, adjacencyBonus, buildingDef, faithPrice, cityStrength, cityHasWalls, cityHpMax, loyaltyChange, governorIn, districtPoints, workSlotsOf, worksIn } from '../../sim/index.js';
 import { describeItem, itemIcon } from '../hud/itemInfo.js';
 import { attachTooltip } from '../hud/tooltip.js';
-import { el, fill, knownWorld, rankOptions, fmt, signed } from '../hud/shared.js';
+import { el, fill, knownWorld, rankOptions, fmt, signed, workTitle } from '../hud/shared.js';
 import { icon } from '../hud/icons.js';
 import { adjacencyLines, adjacencyTotal } from '../hud/districtText.js';
 
@@ -13,6 +13,30 @@ import { adjacencyLines, adjacencyTotal } from '../hud/districtText.js';
 let cityTab = 'production';
 
 export function createCityDrawer(g) {
+  /** December 2026: the city's great work slots, filled and empty, and the tourism they earn. */
+  function greatWorksList(world, c) {
+    if (!g.ruleset.tuning?.greatWorks) return null;
+    const slots = workSlotsOf(world, g.ruleset, c);
+    const total = Object.values(slots).reduce((n, k) => n + k, 0);
+    if (!total) return null;
+    const held = worksIn(world, c.id);
+    const rows = [];
+    for (const [kind, n] of Object.entries(slots)) {
+      const here = held.filter((w) => w.slot === kind);
+      for (let i = 0; i < n; i += 1) {
+        const w = here[i];
+        rows.push(el(g.doc, 'li', { class: w ? '' : 'muted' }, w ? `${workTitle(g.tt, g.ruleset, w)} (${g.tt(`greatWork.kind.${w.kind}`)})` : g.tt('greatWork.empty', { kind: g.tt(`greatWork.kind.${kind}`) })));
+      }
+    }
+    const tour = held.reduce((n, w) => n + (g.ruleset.tuning.greatWorks.tourism?.[w.kind] ?? 0), 0);
+    const stored = c.capital ? Object.values(world.greatWorks?.works ?? {}).filter((w) => w.faction === c.faction && !w.city) : [];
+    return el(g.doc, 'div', { class: 'great-works', dataset: { field: 'great-works' } },
+      el(g.doc, 'h3', {}, g.tt('greatWork.section')),
+      el(g.doc, 'ul', {}, ...rows),
+      el(g.doc, 'p', { class: 'muted small' }, g.tt('greatWork.tourism', { n: tour })),
+      stored.length ? el(g.doc, 'p', { class: 'muted small' }, g.tt('greatWork.stored', { list: stored.map((w) => workTitle(g.tt, g.ruleset, w)).join(', ') })) : null);
+  }
+
   /** Buttons to buy things with faith in this city (missionaries, faithPurchase buildings). */
   function faithBuys(c, world) {
     const items = [{ kind: 'unit', id: 'missionary' }, ...Object.keys(g.ruleset.buildings ?? {}).map((id) => ({ kind: 'building', id }))];
@@ -192,6 +216,7 @@ export function createCityDrawer(g) {
     const buildingsTab = [
       el(g.doc, 'h3', {}, g.tt('city.buildings')),
       buildingList(c),
+      greatWorksList(world, c),
       el(g.doc, 'h3', {}, g.tt('city.available')),
       canAlsoBuild.length ? el(g.doc, 'ul', { class: 'can-build' }, ...canAlsoBuild.map((o) => el(g.doc, 'li', {}, el(g.doc, 'strong', {}, g.itemName(o.item)), ` ${o.reason}`)))
         : el(g.doc, 'p', { class: 'muted small' }, g.tt('city.noneAvailable')),

@@ -29,6 +29,7 @@
 // Raiders are always at war with everyone and take no part in diplomacy.
 
 import { currentFactionId } from './queries.js';
+import { closeAccess, accessOf, noteGossip } from './access.js';
 import { tileHex, resourceImproved } from './map.js';
 import { hexDistance } from '../core/hex.js';
 
@@ -309,6 +310,10 @@ export function opinionOf(state, ruleset, holder, about) {
     if (routes) add('tradeRoutes', Math.min(3, routes) * (D.tradeRoutes?.amount ?? 3), { count: routes });
   }
   if (state.map && closest(state, holder, about) <= (tun(ruleset).closeBordersDistance ?? 5)) add('closeBorders', D.closeBorders?.amount ?? -4);
+  // December 2026: a delegation or embassy from them pleases the host while it stands.
+  const sent = accessOf(state, about, holder);
+  if (sent?.delegation !== undefined) add('delegation', D.delegation?.amount ?? 2);
+  if (sent?.embassy !== undefined) add('embassy', D.embassy?.amount ?? 2);
   // December 2026: everyone distrusts a warmonger (by its fading warmonger points).
   const monger = warmongerOf(state, about);
   if (monger >= 1 && hasMet(state, holder, about)) add('warmonger', Math.max(D.warmonger?.cap ?? -25, Math.round(monger * (D.warmonger?.amount ?? -1))), { points: Math.floor(monger) });
@@ -413,6 +418,7 @@ export function diplomacyRound(state, ruleset, events) {
 
 /** Count deeds from a command's events: weariness, counters and remembered grievances. */
 export function noteDiplomacyEvents(state, ruleset, events) {
+  noteGossip(state, ruleset, events);
   if (!ruleset?.diplomacy) return;
   const d = dip(state);
   const w = tun(ruleset).weariness ?? {};
@@ -457,6 +463,7 @@ function startWar(state, ruleset, faction, target, events, { joint = false } = {
   const k = pairKey(faction, target);
   state.wars = [...(state.wars ?? []), k].sort();
   (d.warSince ??= {})[k] = state.turn;
+  closeAccess(state, faction, target);
   if (d.treaties[k] && !d.treaties[k].team) delete d.treaties[k];
   if (!d.met.includes(k)) { d.met.push(k); d.met.sort(); }
   const warnWindow = tun(ruleset).surpriseWarWindow ?? 20;

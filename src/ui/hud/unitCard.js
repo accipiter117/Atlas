@@ -4,7 +4,7 @@
 // Split out of src/ui/game.js (graphics overhaul G1) with no change in behaviour:
 // everything the game screen shares comes in through `g` (see game.js).
 
-import { foundingProblem, improvementProblem, builderTargets, preachTarget, combatKind, promotionOptions, raidTarget, neighbourCache, atWar, harvestProblem, harvestYields, pillageableRoute } from '../../sim/index.js';
+import { foundingProblem, improvementProblem, builderTargets, preachTarget, combatKind, promotionOptions, raidTarget, neighbourCache, atWar, harvestProblem, harvestYields, pillageableRoute, upgradeTarget, upgradePrice, upgradeProblem, formationPartners, formationProblem, excavateProblem } from '../../sim/index.js';
 import { renderTraderList } from '../tradeTab.js';
 import { el, fill, knownWorld } from './shared.js';
 import { icon, unitIconName } from './icons.js';
@@ -148,6 +148,35 @@ export function createUnitCard(g) {
           improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small danger', dataset: { action: 'pillage' }, onclick: () => { if (g.run({ type: 'pillageDistrict', faction: g.human, unit: u.id })) g.afterOrders(); } },
             g.tt('district.pillage', { district: g.ruleset.text[g.ruleset.districts?.[d.id]?.nameKey] ?? d.id })));
         }
+      }
+    }
+    // December 2026: upgrade an old unit (in your own territory, for gold).
+    {
+      const world = knownWorld(g.v);
+      const to = upgradeTarget(world, g.ruleset, u);
+      if (to) {
+        const why = upgradeProblem(world, g.ruleset, u);
+        const toName = g.ruleset.text[g.ruleset.units[to]?.nameKey] ?? to;
+        improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'upgrade' }, disabled: Boolean(why), title: why ? g.tt(`unit.upgradeWhy.${why}`, { unit: toName }) : g.tt('unit.upgradeTip', { unit: toName }),
+          onclick: () => { if (g.run({ type: 'upgradeUnit', faction: g.human, unit: u.id })) g.afterOrders(); } }, g.tt('unit.upgrade', { unit: toName, gold: upgradePrice(world, g.ruleset, u) })));
+      }
+    }
+    // December 2026: an archaeologist digs an artifact out of an antiquity site.
+    if ((def.tags ?? []).includes('archaeologist')) {
+      const why = excavateProblem(knownWorld(g.v), g.ruleset, u);
+      improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'excavate' }, disabled: Boolean(why), title: why ? g.tt(`unit.excavateWhy.${why}`) : g.tt('unit.excavateTip'),
+        onclick: () => { if (!why && g.run({ type: 'excavate', faction: g.human, unit: u.id })) g.afterOrders(); } }, g.tt('unit.excavate')));
+    }
+    // December 2026: join a same-type unit beside this one into a corps, then an army.
+    if (g.ruleset.tuning?.formations && !worker && !g.ruleset.unitClasses?.[g.ruleset.units[u.type]?.class]?.civilian && (u.formation ?? 0) < 2) {
+      const world = knownWorld(g.v);
+      const partner = formationPartners(world, g.ruleset, u)[0];
+      const why = partner ? null : (() => { const same = Object.values(world.units ?? {}).find((o) => o.id !== u.id && o.faction === u.faction && o.type === u.type); return same ? formationProblem(world, g.ruleset, u, same) : 'noPartner'; })();
+      const sea = (g.ruleset.units[u.type]?.domain ?? g.ruleset.unitClasses?.[g.ruleset.units[u.type]?.class]?.domain) === 'sea';
+      const label = g.tt(`formation.form.${sea ? 'sea' : 'land'}.${(u.formation ?? 0) + 1}`);
+      if (partner || (why && why !== 'noPartner' && why !== 'differentTypes')) {
+        improve.push(el(g.doc, 'button', { type: 'button', class: 'btn small', dataset: { action: 'form-corps' }, disabled: !partner, title: partner ? g.tt('formation.tip') : g.tt(`formation.why.${why}`),
+          onclick: () => { if (partner && g.run({ type: 'formCorps', faction: g.human, unit: u.id, with: partner.id })) g.afterOrders(); } }, label));
       }
     }
     // December 2026: pillage an enemy trade route this unit stands on.

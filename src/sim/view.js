@@ -7,6 +7,7 @@
 
 import { VISIBLE, UNEXPLORED } from './visibility.js';
 import { opinionOf, keptCopies, receivedResources, ownsResource, casusBelli, fearOf } from './diplomacy.js';
+import { accessLevel, gossipFor } from './access.js';
 import { envoyRate, envoyCost } from './minors.js';
 import { sumHook } from './effects/index.js';
 import { multiWorld, lookAt, activeWorld } from './worlds.js';
@@ -129,6 +130,8 @@ export function view(state, factionId, ruleset = null, opts = {}) {
     ...(map.region ? { region: mask(map.region), regionIds: map.regionIds.slice() } : {}),
     // December 2026: the larger regions that stand in for continents (public geography too).
     ...(map.area ? { area: mask(map.area), areaIds: map.areaIds.slice() } : {}),
+    // December 2026: natural wonders you have found.
+    ...(map.natural ? { natural: Object.fromEntries(Object.entries(map.natural).filter(([t]) => fog[t] !== UNEXPLORED)) } : {}),
   };
   // Cities: your own in full; others where you have explored, outside details only.
   out.cities = [];
@@ -163,6 +166,11 @@ export function view(state, factionId, ruleset = null, opts = {}) {
       goldPerTurn: d.goldPerTurn.filter(mine).map((g) => ({ ...g })),
       modifiers: {},
       nextDeal: d.nextDeal,
+      // December 2026: diplomatic access (your own delegations and embassies, and theirs with you),
+      // your access level with each leader, and the gossip you hear.
+      access: Object.fromEntries(Object.entries(d.access ?? {}).filter(([k]) => k.split('>').includes(factionId)).map(([k, x]) => [k, { ...x }])),
+      accessLevels: Object.fromEntries(state.factions.filter((f) => f.id !== factionId && !f.minor).map((f) => [f.id, accessLevel(state, factionId, f.id)])),
+      gossip: gossipFor(state, factionId),
       // December 2026: warmonger points are public (the world judges them).
       warmonger: { ...(d.warmonger ?? {}) },
       warBy: { ...(d.warBy ?? {}) },
@@ -186,6 +194,28 @@ export function view(state, factionId, ruleset = null, opts = {}) {
           }
         }
         return opinions;
+      },
+    });
+    // December 2026: what you know of each leader, by your access level with them.
+    let known = null;
+    Object.defineProperty(out, 'intel', {
+      enumerable: true,
+      get() {
+        if (!known) {
+          known = {};
+          for (const f of state.factions) {
+            if (f.id === factionId || f.minor || !f.alive || !d.met.includes(factionId < f.id ? `${factionId}|${f.id}` : `${f.id}|${factionId}`)) continue;
+            const level = accessLevel(state, factionId, f.id);
+            const cities = Object.values(state.cities ?? {}).filter((c) => c.faction === f.id);
+            const capital = cities.find((c) => c.capital);
+            const i = { level };
+            if (level >= 1) Object.assign(i, { capital: capital?.name ?? null, government: f.government?.id ?? null, cities: cities.length });
+            if (level >= 2) Object.assign(i, { researching: f.research?.current ?? null, civic: f.civicResearch?.current ?? null, techs: f.research?.known?.length ?? 0, population: cities.reduce((n, c) => n + c.pop, 0) });
+            if (level >= 3) Object.assign(i, { wars: (state.wars ?? []).filter((w) => w.split('|').includes(f.id)).map((w) => w.split('|').find((x) => x !== f.id)), faith: Math.floor(f.stocks?.faith ?? 0) });
+            known[f.id] = i;
+          }
+        }
+        return known;
       },
     });
     // December 2026: your reasons for war with each leader you have met, and fear each way.
@@ -290,15 +320,22 @@ export function view(state, factionId, ruleset = null, opts = {}) {
   out.pendingCapture = state.pendingCapture?.faction === factionId ? { ...state.pendingCapture } : null;
   out.pendingBattle = state.pendingBattle && (state.pendingBattle.spec.attacker.faction === factionId || state.pendingBattle.spec.defender.faction === factionId) ? JSON.parse(JSON.stringify(state.pendingBattle)) : null;
   out.camps = Object.keys(state.raiders?.camps ?? {}).map(Number).filter((t) => fog[t] !== UNEXPLORED);
+  // December 2026: the clans you have found: their name, how long your bribe lasts, how near they are to settling.
+  out.clans = out.camps.map((t) => { const c = state.raiders.camps[t]; return { tile: t, name: c.name ?? 0, bribedUntil: c.bribed?.[factionId] ?? null, incitedByYou: c.incited?.by === factionId && c.incited.until > state.turn ? c.incited.target : null, progress: c.progress ?? 0 }; });
   // December 2026: volcanoes you have found, storms you can see and tribal villages you have found.
   out.volcanoes = (state.map?.volcanoes ?? []).filter((t) => fog[t] !== UNEXPLORED);
   out.storms = (state.storms ?? []).filter((s) => fog[s.tile] === VISIBLE).map((s) => ({ ...s }));
   out.villages = Object.keys(state.villages ?? {}).map(Number).filter((t) => fog[t] !== UNEXPLORED);
+  // December 2026: antiquity sites (once you know the civic that reveals them) and your great works.
+  const reveal = ruleset?.tuning?.greatWorks?.antiquity?.revealCivic;
+  if (state.antiquity && (!reveal || (state.factions.find((f) => f.id === factionId)?.civicResearch?.known ?? []).includes(reveal))) out.antiquity = Object.keys(state.antiquity).map(Number).filter((t) => fog[t] !== UNEXPLORED);
+  if (state.greatWorks) out.greatWorks = Object.values(state.greatWorks.works).filter((w) => w.faction === factionId || (w.city && fog[state.cities?.[w.city]?.tile] === VISIBLE)).map((w) => ({ ...w }));
+  out.naturalWonders = Object.entries(state.map?.natural ?? {}).map(([t, id]) => ({ tile: Number(t), id })).filter((w) => fog[w.tile] !== UNEXPLORED);
   for (const u of Object.values(state.units ?? {})) {
     if (u.faction === factionId) {
       out.units.push({ ...u });
     } else if (fog[u.tile] === VISIBLE) {
-      out.units.push({ id: u.id, type: u.type, faction: u.faction, tile: u.tile, hp: u.hp, activity: u.activity === 'fortify' ? 'fortify' : 'none', fortifiedTurns: u.activity === 'fortify' ? u.fortifiedTurns : 0, promotions: (u.promotions ?? []).slice() });
+      out.units.push({ id: u.id, type: u.type, faction: u.faction, tile: u.tile, hp: u.hp, ...(u.formation ? { formation: u.formation } : {}), activity: u.activity === 'fortify' ? 'fortify' : 'none', fortifiedTurns: u.activity === 'fortify' ? u.fortifiedTurns : 0, promotions: (u.promotions ?? []).slice() });
     }
   }
   return out;
@@ -343,6 +380,8 @@ export function worldFromView(v) {
     setup: v.setup ?? {},
     pendingCapture: v.pendingCapture ?? null,
     raiders: { camps: Object.fromEntries((v.camps ?? []).map((t) => [t, {}])) },
+    ...(v.antiquity ? { antiquity: Object.fromEntries(v.antiquity.map((t) => [t, true])) } : {}),
+    ...(v.greatWorks ? { greatWorks: { works: Object.fromEntries(v.greatWorks.map((w) => [w.id, w])), next: 0 } } : {}),
     // K5: which world this is and that the star map exists, so the rules can say what is buildable here.
     // A war across worlds: this world only, the others out of sight (so world-aware rules know which world it is).
     ...(v.world ? { world: v.world, worlds: { [v.world]: null }, worldOrder: [v.world] } : {}),

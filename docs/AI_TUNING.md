@@ -786,3 +786,8 @@ Map change, not tuning. One Conquest game on each map (10 a side, Veteran, seed 
 ## December 2026: wars need a casus belli
 
 The military planner skips targets with no real casus belli. Sound on paper (Matthew's rule: no war without a reason). Checked with the existing AI test suite (full Small Quick AI games to a victory, no refused commands): all pass.
+
+## December 2026: upgrades, formations, access, clans, archaeologists
+
+- New AI steps, each sound on paper: upgrade the strongest old unit at home while gold stays twice the reserve; join pairs of the same unit into corps and armies when the civics allow (always a gain, the merged unit is stronger and costs one upkeep); send delegations and embassies to civs that would receive them (read from their opinion of us, so no refused commands); bribe a clan camp near home when gold allows; Great Generals and Admirals ride to the strongest of their own troops; one archaeologist while there are known sites and artifact slots, digging the nearest site it may.
+- Check: the AI test suite (full Small Quick AI games to a victory, Witcher 150-turn games, the large-map timing test): 37 passed, 0 refused commands, 0 NaN. The first run showed delegations refused by civs that disliked the sender; the AI now checks their opinion first.

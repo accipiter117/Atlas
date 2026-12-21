@@ -29,6 +29,8 @@ export function volcanoesOf(state, ruleset) {
     const mountains = [];
     for (let i = 0; i < state.map.terrain.length; i += 1) if ((t.terrains ?? ['mountain']).includes(terrainOf(state, ruleset, i))) mountains.push(i);
     state.map.volcanoes = mountains.filter(() => rng.next() < (t.share ?? 0.08));
+    // December 2026: volcanic natural wonders (Vesuvius) are volcanoes too.
+    for (const [tile, id] of Object.entries(state.map.natural ?? {})) if (ruleset.naturalWonders?.[id]?.volcano && !state.map.volcanoes.includes(Number(tile))) state.map.volcanoes.push(Number(tile));
   }
   return state.map.volcanoes;
 }

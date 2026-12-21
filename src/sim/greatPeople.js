@@ -17,6 +17,7 @@ import { worldEra } from './calendar.js';
 import { available, costOf, researchOf, speedMultiplier } from './progression.js';
 import { districtDef } from './districts.js';
 import { spawnUnit } from './buildings.js';
+import { createWork } from './greatWorks.js';
 import { effectsFor, yieldHook } from './effects/index.js';
 import { prophetFounding, prophetKind, religionsFull, foundedBy, prophetWaiting } from './religion.js';
 
@@ -149,6 +150,12 @@ export function recruit(state, ruleset, factionId, person, events) {
     if (deed.envoys) { state.envoys ??= {}; const e = (state.envoys[factionId] ??= { tokens: 0, points: 0, sent: {} }); e.tokens += deed.envoys; }
   }
   events.push({ type: 'greatPersonRecruited', faction: factionId, person: person.id, kind: person.kind, city: city?.id ?? null, global: true });
+  // December 2026: Great Writers, Artists and Musicians create a great work; a Great Prophet brings a relic.
+  const workKind = ruleset.tuning?.greatWorks?.fromPeople?.[person.kind];
+  if (workKind) createWork(state, ruleset, factionId, workKind, person.id, city?.id ?? null, events);
+  // December 2026: Great Generals and Admirals also take the field, leading the units around them.
+  const commander = ruleset.tuning?.formations?.commanders?.[person.kind];
+  if (commander && city && ruleset.units?.[commander]) { const e = spawnUnit(state, ruleset, city, commander); if (e) events.push({ ...e, person: person.id }); }
   // December 2026: a Great Prophet waits to found your religion.
   if (prophetFounding(ruleset) && person.kind === prophetKind(ruleset) && !foundedBy(state, factionId) && !religionsFull(state, ruleset)) {
     state.religion ??= { pantheons: {}, religions: {} };

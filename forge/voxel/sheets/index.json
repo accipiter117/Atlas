@@ -198,6 +198,20 @@
       "directions": 8
     },
     {
+      "id": "atlas-celtic-archaeologist",
+      "name": "Archaeologist (Celtic)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-celtic-archer",
       "name": "Archer (Celtic)",
       "template": "man-at-arms",
@@ -229,6 +243,20 @@
       "id": "atlas-celtic-chariot",
       "name": "Heavy chariot (Celtic)",
       "template": "beast4",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-celtic-general",
+      "name": "Great General (Celtic)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",
@@ -380,6 +408,20 @@
       "directions": 8
     },
     {
+      "id": "atlas-chinese-archaeologist",
+      "name": "Archaeologist (Chinese)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-chinese-archer",
       "name": "Archer (Chinese)",
       "template": "man-at-arms",
@@ -411,6 +453,20 @@
       "id": "atlas-chinese-chariot",
       "name": "Heavy chariot (Chinese)",
       "template": "beast4",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-chinese-general",
+      "name": "Great General (Chinese)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",
@@ -663,6 +719,20 @@
       "id": "atlas-east-sea-archer",
       "name": "Archer (East Sea)",
       "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-east-sea-general",
+      "name": "Great General (East Sea)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",
@@ -1377,6 +1447,20 @@
       "directions": 8
     },
     {
+      "id": "atlas-islamic-general",
+      "name": "Great General (Islamic)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-islamic-horseman",
       "name": "Horseman (Islamic)",
       "template": "cavalry",
@@ -1548,6 +1632,20 @@
       "id": "atlas-latin-archer",
       "name": "Archer (Latin)",
       "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-latin-general",
+      "name": "Great General (Latin)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",
@@ -2135,6 +2233,20 @@
       "directions": 8
     },
     {
+      "id": "atlas-mediterranean-archaeologist",
+      "name": "Archaeologist (Mediterranean)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-mediterranean-archer",
       "name": "Archer (Mediterranean)",
       "template": "man-at-arms",
@@ -2181,6 +2293,20 @@
       "id": "atlas-mediterranean-chariot",
       "name": "Heavy chariot (Mediterranean)",
       "template": "beast4",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-mediterranean-general",
+      "name": "Great General (Mediterranean)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",
@@ -2360,6 +2486,20 @@
       "directions": 8
     },
     {
+      "id": "atlas-nile-persia-general",
+      "name": "Great General (Nile Persia)",
+      "template": "cavalry",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-nile-persia-horseman",
       "name": "Horseman (Nile and Persia)",
       "template": "cavalry",
@@ -2447,6 +2587,20 @@
       "id": "atlas-norse-archer",
       "name": "Archer (Norse)",
       "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-norse-general",
+      "name": "Great General (Norse)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",
@@ -2657,6 +2811,20 @@
       "id": "atlas-orthodox-archer",
       "name": "Archer (Orthodox)",
       "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-orthodox-general",
+      "name": "Great General (Orthodox)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",
@@ -3187,6 +3355,20 @@
       "directions": 8
     },
     {
+      "id": "atlas-steppe-archaeologist",
+      "name": "Archaeologist (Steppe)",
+      "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-steppe-archer",
       "name": "Archer (Steppe)",
       "template": "man-at-arms",
@@ -3204,6 +3386,20 @@
       "id": "atlas-steppe-builder",
       "name": "Builder (Steppe)",
       "template": "man-at-arms",
+      "pack": "medieval",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-steppe-general",
+      "name": "Great General (Steppe)",
+      "template": "cavalry",
       "pack": "medieval",
       "anims": [
         "idle",

@@ -1,0 +1,17 @@
+{
+  "contentType": "naturalWonders",
+  "entries": [
+    {"id": "mount_olympus", "nameKey": "naturalWonder.mount_olympus.name", "descriptionKey": "naturalWonder.mount_olympus.text", "terrain": ["mountain"], "yields": {}, "effects": [{"effect": "yieldBonus", "yield": "faith", "amount": 2}, {"effect": "yieldBonus", "yield": "culture", "amount": 2}, {"effect": "religiousPressure", "amount": 25}], "tourism": 3},
+    {"id": "matterhorn", "nameKey": "naturalWonder.matterhorn.name", "descriptionKey": "naturalWonder.matterhorn.text", "terrain": ["mountain"], "yields": {}, "effects": [{"effect": "yieldBonus", "yield": "culture", "amount": 3}, {"effect": "cityDefence", "amount": 10}], "tourism": 3},
+    {"id": "mount_everest", "nameKey": "naturalWonder.mount_everest.name", "descriptionKey": "naturalWonder.mount_everest.text", "terrain": ["mountain"], "yields": {}, "effects": [{"effect": "yieldBonus", "yield": "faith", "amount": 3}, {"effect": "healBonus", "amount": 10, "scope": "everyCity"}], "tourism": 3},
+    {"id": "vesuvius", "nameKey": "naturalWonder.vesuvius.name", "descriptionKey": "naturalWonder.vesuvius.text", "terrain": ["mountain"], "yields": {}, "effects": [{"effect": "yieldBonus", "yield": "culture", "amount": 2}, {"effect": "yieldBonus", "yield": "food", "amount": 2}], "tourism": 2, "volcano": true},
+    {"id": "kilimanjaro", "nameKey": "naturalWonder.kilimanjaro.name", "descriptionKey": "naturalWonder.kilimanjaro.text", "terrain": ["mountain"], "yields": {}, "effects": [{"effect": "yieldBonus", "yield": "food", "amount": 3}], "tourism": 2},
+    {"id": "dead_sea", "nameKey": "naturalWonder.dead_sea.name", "descriptionKey": "naturalWonder.dead_sea.text", "terrain": ["desert", "plains"], "setTerrain": "lake", "yields": {"faith": 2, "culture": 2, "food": 1}, "effects": [{"effect": "healBonus", "amount": 15, "scope": "everyCity"}], "tourism": 3},
+    {"id": "lake_baikal", "nameKey": "naturalWonder.lake_baikal.name", "descriptionKey": "naturalWonder.lake_baikal.text", "terrain": ["tundra", "plains", "grassland"], "setTerrain": "lake", "yields": {"food": 3, "science": 2}, "effects": [], "tourism": 2},
+    {"id": "giants_causeway", "nameKey": "naturalWonder.giants_causeway.name", "descriptionKey": "naturalWonder.giants_causeway.text", "terrain": ["coast"], "yields": {"culture": 3, "production": 2}, "effects": [{"effect": "amenityBonus", "amount": 1}], "tourism": 3},
+    {"id": "cliffs_of_dover", "nameKey": "naturalWonder.cliffs_of_dover.name", "descriptionKey": "naturalWonder.cliffs_of_dover.text", "terrain": ["coast"], "yields": {"gold": 3, "culture": 2, "food": 1}, "effects": [], "tourism": 3},
+    {"id": "ha_long_bay", "nameKey": "naturalWonder.ha_long_bay.name", "descriptionKey": "naturalWonder.ha_long_bay.text", "terrain": ["coast"], "yields": {"food": 2, "gold": 2, "culture": 2}, "effects": [], "tourism": 3},
+    {"id": "pamukkale", "nameKey": "naturalWonder.pamukkale.name", "descriptionKey": "naturalWonder.pamukkale.text", "terrain": ["plains", "grassland"], "yields": {"food": 2, "culture": 2}, "effects": [{"effect": "amenityBonus", "amount": 2}, {"effect": "growthPercent", "amount": 10}], "tourism": 3},
+    {"id": "zhangjiajie", "nameKey": "naturalWonder.zhangjiajie.name", "descriptionKey": "naturalWonder.zhangjiajie.text", "terrain": ["grassland", "plains"], "yields": {"production": 2, "culture": 2}, "effects": [{"effect": "borderGrowthPercent", "amount": 25}], "tourism": 2}
+  ]
+}

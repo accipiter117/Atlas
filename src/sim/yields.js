@@ -57,6 +57,9 @@ export function tileYields(state, ruleset, tile, effects = [], factionId = null)
       add(out, imp.bonusPerSeaResource, n);
     }
   }
+  // December 2026: a natural wonder's own yields.
+  const nw = map.natural?.[tile] ? ruleset.naturalWonders?.[map.natural[tile]] : null;
+  if (nw) add(out, nw.yields);
   if (effects.length) add(out, yieldHook('tileYield', state, ruleset, factionId, { tile, terrainId, featureId, resourceId, improvementId }, effects));
   // Silt left by a flood (docs/DEPTH.md 7).
   if (map.fertility?.[tile]) out.food += map.fertility[tile];

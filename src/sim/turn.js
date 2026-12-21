@@ -13,6 +13,7 @@ import { currentFactionId, getFaction } from './queries.js';
 import { startUnitsTurn } from './unitCommands.js';
 import { startCitiesTurn } from './cityCommands.js';
 import { runRaiders } from './raiders.js';
+import { foundCity } from './cities.js';
 import { frontlineRound } from './frontline.js';
 import { runBattle } from './combatCommands.js';
 import { updateAllVisibility } from './visibility.js';
@@ -23,6 +24,7 @@ import { religionRound } from './religion.js';
 import { startTradeTurn } from './trade.js';
 import { startEspionageTurn } from './espionage.js';
 import { startCultureTurn } from './culture.js';
+import { startGreatWorksTurn } from './greatWorks.js';
 import { startEventsTurn } from './events.js';
 import { addModifier } from './diplomacy.js';
 import { eliminate } from './elimination.js';
@@ -66,6 +68,7 @@ function startFactionTurn(state, factionId, events, ruleset) {
   if (ruleset?.diplomacy) startDiplomacyTurn(state, ruleset, factionId, events);
   if (ruleset?.trade) startTradeTurn(state, ruleset, factionId, events);
   if (ruleset?.espionage) startEspionageTurn(state, ruleset, factionId, events, addModifier);
+  if (ruleset?.tuning?.greatWorks && state.greatWorks) startGreatWorksTurn(state, ruleset, factionId);
   if (ruleset?.victories?.culture) startCultureTurn(state, ruleset, factionId);
   if (ruleset?.events && state.cities) startEventsTurn(state, ruleset, factionId, events);
   // Section 3.14: cities first (yields, growth, production, borders), then units.
@@ -89,7 +92,7 @@ function startRound(state, events, ruleset) {
     // K2: fleets on long jumps come closer, and arrive.
     if (state.space) spaceRound(state, ruleset, events);
     forEachWorld(state, () => {
-      runRaiders(state, ruleset, events, runBattle);
+      runRaiders(state, ruleset, events, runBattle, foundCity);
       updateAllVisibility(state, ruleset);
     }, events);
     diplomacyRound(state, ruleset, events);
