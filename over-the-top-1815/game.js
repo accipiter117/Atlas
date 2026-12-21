@@ -111,7 +111,7 @@ function buildTerrain(seed, opts) {
   // the woods' floor: dark leaf litter under the trees
   for (let r = 0; r < MAP.rows; r++) for (let c = 0; c < MAP.cols; c++) if (MAP.ground[r * MAP.cols + c] === G.WOOD) { g.fillStyle = `rgba(${34 + Math.random() * 10 | 0},${40 + Math.random() * 10 | 0},${22},.75)`; g.beginPath(); g.arc((c + .5) * C, (r + .5) * C, C * .9, 0, 7); g.fill(); }
   // churned mud along both ridges and in the middle ground
-  for (let i = 0; i < 260; i++) { const x = rnd(0, WW), y = rnd(WH * .15, WH * .85), r = rnd(20, 70), gr = g.createRadialGradient(x, y, 0, x, y, r);
+  for (let i = 0; i < Math.round(420 * WW * WH / 7.68e6); i++) { const x = rnd(0, WW), y = rnd(WH * .1, WH * .9), r = rnd(20, 80), gr = g.createRadialGradient(x, y, 0, x, y, r);
     gr.addColorStop(0, 'rgba(70,52,34,.45)'); gr.addColorStop(1, 'rgba(70,52,34,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r, r * .6, rnd(0, 3), 0, 7); g.fill(); }
   // light and shade on the slopes, lit from the top left like everything else
   const hs = mk(MAP.cols, MAP.rows), hx = hs.getContext('2d'), id0 = hx.createImageData(MAP.cols, MAP.rows);
@@ -122,6 +122,7 @@ function buildTerrain(seed, opts) {
     else { id0.data[i] = 255; id0.data[i + 1] = 240; id0.data[i + 2] = 200; id0.data[i + 3] = Math.min(70, -sl * 28); }
   }
   hx.putImageData(id0, 0, 0); g.drawImage(hs, 0, 0, WW, WH);
+  drawContours(g, 1);
   // per-pixel grain
   const id = g.getImageData(0, 0, WW, WH), d = id.data;
   for (let i = 0; i < d.length; i += 4) { const n = (Math.random() * 18 - 9) | 0; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
@@ -166,10 +167,34 @@ function buildTerrain(seed, opts) {
   ps.setTransform(1, 0, 0, 1, 0, 0);
   // a small picture of the whole field for the map in the corner
   miniBg = mk(240, 180); const mg = miniBg.getContext('2d'); mg.imageSmoothingEnabled = true; mg.drawImage(bg, 0, 0, 240, 180);
+  mg.save(); mg.scale(240 / WW, 180 / WH); drawContours(mg, 1); mg.restore();
   mg.fillStyle = 'rgba(30,40,20,.55)'; for (const t of MAP.trees) mg.fillRect(t.x * 240 / WW - .8, t.y * 180 / WH - .8, 1.6, 1.6);
   mg.fillStyle = '#c9bda0'; for (const b of MAP.buildings) mg.fillRect((b.x - b.w / 2) * 240 / WW, (b.y - b.h / 2) * 180 / WH, b.w * 240 / WW, b.h * 180 / WH);
 }
 let miniBg = null;
+// contour lines like a survey map: a thin line every 3 units of height, a heavier one every 9, traced through
+// the height grid (marching squares) so the ridges and hills read at a glance
+const CONTOUR = { step: 3, index: 3 };
+function drawContours(g, k) {
+  const C = MAP.CELL, cols = MAP.cols, rows = MAP.rows, E = (c, r) => MAP.elev[r * cols + c];
+  let top = 0; for (const v of MAP.elev) top = Math.max(top, v);
+  g.lineCap = 'round';
+  for (let lv = CONTOUR.step, n = 1; lv < top; lv += CONTOUR.step, n++) {
+    const major = n % CONTOUR.index === 0;
+    g.strokeStyle = major ? 'rgba(28,20,8,.8)' : 'rgba(28,20,8,.5)'; g.lineWidth = (major ? 2.6 : 1.5) * k;
+    g.beginPath();
+    for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+      const a = E(c, r), b = E(c + 1, r), d = E(c, r + 1), e = E(c + 1, r + 1);
+      const pts = [], at = (x0, y0, v0, x1, y1, v1) => { const t = (lv - v0) / (v1 - v0); pts.push([(x0 + (x1 - x0) * t + .5) * C * k, (y0 + (y1 - y0) * t + .5) * C * k]); };
+      if ((a < lv) !== (b < lv)) at(c, r, a, c + 1, r, b);
+      if ((b < lv) !== (e < lv)) at(c + 1, r, b, c + 1, r + 1, e);
+      if ((d < lv) !== (e < lv)) at(c, r + 1, d, c + 1, r + 1, e);
+      if ((a < lv) !== (d < lv)) at(c, r, a, c, r + 1, d);
+      for (let i = 0; i + 1 < pts.length; i += 2) { g.moveTo(pts[i][0], pts[i][1]); g.lineTo(pts[i + 1][0], pts[i + 1][1]); }
+    }
+    g.stroke();
+  }
+}
 // how much of a musket's chance still lands on this man, given where he stands and where the shot comes from
 function coverMul(tgt, from) {
   const r = tgt.reg; if (r.garrison) return TERR.garrison.fire;
@@ -826,7 +851,9 @@ function setup() {
   D = DIFFS[diff]; reserves.gb = Math.round(D.res[0] * SZ.res); reserves.fr = Math.round(D.res[1] * SZ.res); endHold = { gb: 0, fr: 0 };
   regs = []; figs = []; bodies = []; fx = []; smoke = []; balls = []; T = 0; over = false; aiT = 0; props = []; seen.clear();
   score = { gb: 0, fr: 0 }; scoreT = 0; group = new Set();
-  buildTerrain(Math.random() * 2 ** 31 | 0, { farms: SZ.farms, woods: SZ.woods }); bloodC = mk(WW, WH); bctx = bloodC.getContext('2d');
+  // a fixed field for testing or sharing: add ?seed=123 to the address
+  const seedQ = +new URLSearchParams(location.search).get('seed');
+  buildTerrain(seedQ || (Math.random() * 2 ** 31 | 0), { farms: SZ.farms, woods: SZ.woods }); bloodC = mk(WW, WH); bctx = bloodC.getContext('2d');
   const N = -Math.PI / 2, S = Math.PI / 2, cx = WW / 2, gy = x => MAP.ridgeY(x), fy = x => MAP.frRidgeY(x);
   const gbR = (type, name, n, dx, dy, brig, short, o = {}) => addReg('gb', type, name, n, cx + dx, gy(cx + dx) + dy, N, { short, brig, ...o });
   const frR = (type, name, n, dx, dy, short, o = {}) => addReg('fr', type, name, n, cx + dx, fy(cx + dx) + dy, S, { short, ...o });
@@ -1003,11 +1030,15 @@ void main(){
     col=acc/28.;if(rad<1.6)col=mix(sharp(src),col,rad/1.6);}
   // toy-model grade: a little more colour and contrast
   {float l=dot(col.rgb,vec3(.299,.587,.114));col.rgb=mix(vec3(l),col.rgb,1.12);col.rgb=(col.rgb-.5)*1.05+.5;}
-  // the grim look: colour drained, darker, cold shadows and muddy light, a smoky haze away from the focus
+  // the grim look: bleached and overcast, not dark. Most colour drained but reds kept (coats and blood),
+  // harder contrast, cold flat light with a muddy cast, and pale powder-smoke mist away from the focus
   if(grim>0.){float l=dot(col.rgb,vec3(.299,.587,.114));
-    vec3 g=mix(vec3(l),col.rgb,.58);g=pow(g,vec3(1.2))*.8;
-    g*=mix(vec3(.84,.92,1.03),vec3(1.05,.97,.82),smoothstep(.12,.6,l));
-    float hz=smoothstep(.3,1.3,length(d)/R);g=mix(g,vec3(.19,.2,.18),hz*.38);
+    float red=clamp((col.r-max(col.g,col.b))*3.,0.,1.);
+    vec3 g=mix(vec3(l),col.rgb,.28+.47*red);
+    g=mix(g,vec3(.56,.53,.46)*(l*1.75),.16);
+    g=(g-.48)*1.22+.5;
+    g*=vec3(.96,.985,1.0);
+    float hz=smoothstep(.35,1.35,length(d)/R);g=mix(g,vec3(.58,.59,.57),hz*.42);
     col.rgb=mix(col.rgb,g,grim);}
   float vg=smoothstep(.25,1.25,length(d)/R);
   col.rgb*=1.-vig*vg;col.rgb+=vec3(.025,.018,.0)*(1.-vg)*(1.-grim);
@@ -1034,7 +1065,7 @@ function composite() {
   gl.uniform2f(glU.res, SW, SH); gl.uniform2f(glU.foc, focus.x * Q, focus.y * Q);
   gl.uniform1f(glU.r0, lens.band * base * .5 + focus.r * Q); gl.uniform1f(glU.span, base * .6);
   gl.uniform1f(glU.maxR, (3 + 34 * lens.blur) * (.75 + cam.z * .25) * Q); gl.uniform1f(glU.lens, lens.lens); gl.uniform1f(glU.squash, 1.5);
-  gl.uniform1f(glU.vig, lens.grim ? .58 : .42); gl.uniform1f(glU.sun, lens.sun && !lens.grim ? 1 : 0); gl.uniform1f(glU.grim, lens.grim ? 1 : 0);
+  gl.uniform1f(glU.vig, lens.grim ? .28 : .42); gl.uniform1f(glU.sun, lens.sun && !lens.grim ? 1 : 0); gl.uniform1f(glU.grim, lens.grim ? 1 : 0);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
 // sharp overlay on top of the lens: selection, drag preview, order lines
