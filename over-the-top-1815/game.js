@@ -1003,7 +1003,8 @@ function drawFlag(ctx, r) {
 }
 
 // lens shader (from the tilt-shift test): graded depth of field, fish-eye bulge, vignette, hard sun
-const lens = { band: .10, blur: .40, lens: .45, sun: true, grim: true };
+const lens = { band: .10, blur: .40, lens: .45, sun: true, grim: true, grain: .5 };
+const stillGrain = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let gl = null, glc = null, glU = {}, glTex;
 function initGL() {
   try {
@@ -1015,7 +1016,8 @@ function initGL() {
 in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}`));
       gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#version 300 es
 precision highp float;in vec2 v;out vec4 o;
-uniform sampler2D img;uniform vec2 res,foc;uniform float r0,span,maxR,lens,squash,vig,sun,grim;
+uniform sampler2D img;uniform vec2 res,foc;uniform float r0,span,maxR,lens,squash,vig,sun,grim,grain,seed;
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec4 sharp(vec2 s){return textureLod(img,(floor(s)+.5)/res,0.);}
 void main(){
   vec2 px=v*res,c=res*.5;float R=length(c);
@@ -1024,7 +1026,9 @@ void main(){
   vec2 d=px-foc;d.x/=squash;float t=clamp((length(d)-r0)/span,0.,1.7);
   float rad=maxR*pow(t,1.8);
   vec4 col;
-  if(rad<.3)col=sharp(src);
+  // a real lens fringes colour towards the edges of the frame: red and blue slightly apart
+  vec2 ca=(src-c)/R*(.6+1.8*r2)*lens;
+  if(rad<.3){col=sharp(src);col.r=sharp(src+ca).r;col.b=sharp(src-ca).b;}
   else{float lod=max(0.,log2(rad/3.5));vec4 acc=vec4(0);
     for(int i=0;i<28;i++){float fi=float(i)+.5;float rr=sqrt(fi/28.)*rad;float a=fi*2.39996;acc+=textureLod(img,(src+vec2(cos(a),sin(a))*rr)/res,lod);}
     col=acc/28.;if(rad<1.6)col=mix(sharp(src),col,rad/1.6);}
@@ -1044,12 +1048,17 @@ void main(){
   col.rgb*=1.-vig*vg;col.rgb+=vec3(.025,.018,.0)*(1.-vg)*(1.-grim);
   if(sun>0.){vec3 c2=(col.rgb-.5)*1.14+.52;float l=dot(c2,vec3(.299,.587,.114));c2=mix(vec3(l),c2,1.15);
     c2+=vec3(.035,.02,-.02)*smoothstep(.3,.7,l);c2=c2/(1.+max(c2-.85,0.)*1.2);col.rgb=mix(col.rgb,c2,sun);}
+  // film grain: two sizes of clump, strongest in the mid-tones, new every frame like real film
+  if(grain>0.){float l=dot(col.rgb,vec3(.299,.587,.114));
+    float n=.65*hash(floor(px)+seed)+.35*hash(floor(px*.5)+seed*1.7)-.5;
+    float amp=grain*.2*(.35+2.6*l*(1.-l));
+    col.rgb+=n*amp;col.rgb+=(vec3(hash(px+seed*3.1),hash(px+seed*5.3),hash(px+seed*7.7))-.5)*amp*.25;}
   o=vec4(clamp(col.rgb,0.,1.),1.);
 }`));
       gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw gl.getProgramInfoLog(pr); gl.useProgram(pr);
       const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      for (const n of ['res', 'foc', 'r0', 'span', 'maxR', 'lens', 'squash', 'vig', 'sun', 'grim']) glU[n] = gl.getUniformLocation(pr, n);
+      for (const n of ['res', 'foc', 'r0', 'span', 'maxR', 'lens', 'squash', 'vig', 'sun', 'grim', 'grain', 'seed']) glU[n] = gl.getUniformLocation(pr, n);
       glTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, glTex);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -1066,6 +1075,8 @@ function composite() {
   gl.uniform1f(glU.r0, lens.band * base * .5 + focus.r * Q); gl.uniform1f(glU.span, base * .6);
   gl.uniform1f(glU.maxR, (3 + 34 * lens.blur) * (.75 + cam.z * .25) * Q); gl.uniform1f(glU.lens, lens.lens); gl.uniform1f(glU.squash, 1.5);
   gl.uniform1f(glU.vig, lens.grim ? .28 : .42); gl.uniform1f(glU.sun, lens.sun && !lens.grim ? 1 : 0); gl.uniform1f(glU.grim, lens.grim ? 1 : 0);
+  // the grain changes 24 times a second, like film, unless the player asks for less motion
+  gl.uniform1f(glU.grain, lens.grain); gl.uniform1f(glU.seed, stillGrain ? 7 : Math.floor(performance.now() / 41.7) % 997 * 1.37);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
 // sharp overlay on top of the lens: selection, drag preview, order lines
@@ -1436,6 +1447,7 @@ $('sZoom').oninput = e => { cam.z = e.target.value / 100; clampCam(); };
 $('sBand').oninput = e => lens.band = e.target.value / 100;
 $('sBlur').oninput = e => lens.blur = e.target.value / 100;
 $('sLens').oninput = e => lens.lens = e.target.value / 100;
+$('sGrain').oninput = e => lens.grain = e.target.value / 100;
 $('cSun').onchange = e => lens.sun = e.target.checked;
 $('sMood').onchange = e => { lens.grim = e.target.value === 'grim'; };
 $('sQual').onchange = e => { quality = e.target.value; if (quality !== 'auto') { Q = +quality; } sizeBuffers(); };

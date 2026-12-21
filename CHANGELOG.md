@@ -16,6 +16,7 @@
   - Contrast is harder, the light is cold and flat with a muddy cast, and pale powder-smoke mist replaces the darkness away from the focus.
   - The vignette is lighter, and the fields carry more trampled mud.
 - `?seed=123` in the address fixes the generated field, for testing or sharing a map.
+- Film grain over the whole picture, after the photographed-miniature look of O Empire! Ward Off Thy Rot. It clumps at two sizes, is strongest in the mid-tones, and changes 24 times a second like film (it holds still for players who ask for reduced motion). There is a Film grain slider in Settings. A touch of red and blue colour fringing towards the edges of the frame goes with the Lens setting.
 
 ## Over the Top: 1815, woods that matter and hover tips everywhere (Dec 2026)
 
