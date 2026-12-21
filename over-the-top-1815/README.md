@@ -29,5 +29,11 @@ Open `over-the-top-1815/` on the Atlas GitHub Pages site. Laptop first.
   (`forge/voxel/models/napoleonic-*`, original designs after the uniforms of 1815, MIT),
   rendered at standard size with only the animations the battle uses, at 16 frames for loops,
   and packed as lossless WebP in `sprites/`. Rebuild with `tools/gen/over-the-top-1815-sprites.md`.
+- Voices in `voices/` (CC BY 4.0, from Freesound, re-encoded to MP3; credited in the game's Controls panel):
+  "Yes Sir - British Male" (freesound.org/s/402020) and "I need to fall back at once!" (freesound.org/s/397302)
+  by theuncertainman, and "Oui (yes) - French Male" (freesound.org/s/575724) by Iceofdoom. The 2 to 4 takes are
+  pitch and pace variants of the same recordings. Taken from Matthew's TravelBattle: Field Command repo, whose
+  other sound files have no recorded source or licence and so are not used here.
+- Cries of pain, fleeing yells, charge roars and melee shouts are synthesised voices (Web Audio formant filters).
 - Terrain, trees, blood, smoke, flags and the HUD are drawn in code. Fonts: IM Fell English SC and
   Libre Franklin from Google Fonts (SIL Open Font Licence).

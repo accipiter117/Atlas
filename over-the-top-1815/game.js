@@ -52,9 +52,9 @@ const BLOOD = ['#4e0a0a', '#640e0e', '#7a1212', '#8a1714', '#3c0606'];
 function splat(x, y, size, ang) {
   if (!bctx) return; const g = bctx, s = size;
   g.globalAlpha = .9; g.fillStyle = BLOOD[Math.random() * 3 | 0];
-  g.beginPath(); g.ellipse(x, y, 2.2 * s + rnd(0, 1.5), 1.2 * s + rnd(0, 1), rnd(-.3, .3), 0, 7); g.fill();
+  g.beginPath(); g.ellipse(x, y, 2.8 * s + rnd(0, 2), 1.5 * s + rnd(0, 1.2), rnd(-.3, .3), 0, 7); g.fill();
   g.fillStyle = BLOOD[4]; g.beginPath(); g.ellipse(x + rnd(-1, 1), y + rnd(-.5, .5), 1.2 * s, .7 * s, 0, 0, 7); g.fill();
-  const n = 6 + s * 5;
+  const n = 8 + s * 8;
   for (let i = 0; i < n; i++) {
     const a = ang + rnd(-.9, .9), d = rnd(2, 7 + s * 6), r = rnd(.5, 1.4 + s * .3);
     g.fillStyle = BLOOD[Math.random() * BLOOD.length | 0]; g.globalAlpha = rnd(.65, .95);
@@ -68,7 +68,7 @@ function splat(x, y, size, ang) {
 function gore(x, y, size, ang) {
   splat(x, y, size, ang);
   fx.push({ k: 'burst', x, y: y - 14, t: 0, life: .28, s: size, ang });
-  const n = Math.round(5 + size * 6);
+  const n = Math.round(8 + size * 9);
   for (let i = 0; i < n; i++) { const a = ang + rnd(-1.1, 1.1), v = rnd(20, 55) * (.6 + size * .4);
     fx.push({ k: 'drop', x, y, z: rnd(10, 20), vx: Math.cos(a) * v, vy: Math.sin(a) * v * .55, vz: rnd(10, 70), t: 0, life: 2, r: rnd(.8, 1.6) }); }
 }
@@ -252,7 +252,8 @@ function order(r, o) {
   if (o.type === 'move') { r.tx = o.x; r.ty2 = o.y; if (o.face !== null && o.face !== undefined) r.tface = o.face; else if (Math.hypot(o.x - r.x, o.y - r.y) > 30) r.tface = Math.atan2(o.y - r.y, o.x - r.x); }
   if (o.type === 'form') { r.tx = o.x; r.ty2 = o.y; r.tface = o.face; if (o.files) r.files = o.files; if (r.kind === 'line' && r.form !== 'line') setForm(r, 'line'); }
   if (o.type === 'attack') { r.target = o.target; if (r.kind === 'cav') { r.charge = o.target; } }
-  if (o.type === 'charge' || (o.type === 'attack' && r.kind === 'cav')) { r.charge = o.target; if (r.side === 'gb' || r.kind === 'cav') SND.bugle(r.x, r.y); else SND.drumCharge(r.x, r.y); }
+  if (o.type === 'charge' || (o.type === 'attack' && r.kind === 'cav')) { r.charge = o.target; if (r.side === 'gb' || r.kind === 'cav') SND.bugle(r.x, r.y); else SND.drumCharge(r.x, r.y); SND.charge(r.x, r.y, r.kind === 'cav' ? 4 : 7); }
+  if (o.player) SND.ack(r.side === 'gb', r.x, r.y);
 }
 function setForm(r, form) {
   if (r.form === form || r.state === 'rout') return;
@@ -280,7 +281,7 @@ const muzzle = m => { const a = m.dir * Math.PI / 4; return { x: m.x + Math.cos(
 function kill(m, how, from) {
   if (!m.alive) return; m.alive = false; const r = m.reg; r._al = null;
   const ang = from ? Math.atan2(m.y - from.y, m.x - from.x) : rnd(0, 6.28);
-  if (m.role !== 'gun') gore(m.x, m.y, how === 'ball' ? 3 : how === 'melee' ? 1.8 : r.kind === 'cav' ? 2.2 : 1.1, ang);
+  if (m.role !== 'gun') { gore(m.x, m.y, how === 'ball' ? 4 : how === 'melee' ? 2.5 : r.kind === 'cav' ? 3 : 1.7, ang); if (Math.random() < .45) SND.cry(m.x, m.y); }
   m.anim = m.role === 'gun' ? 'death' : (META[m.key].anims['death-fall'] ? 'death-fall' : 'death'); m.t = 0; m.deadT = 0;
   bodies.push(m);
   if (m.role === 'off') { r.off = null; hurt(r, 14); toast(r, `${r.short}: the officer is down`); return; }
@@ -297,18 +298,18 @@ function shootAt(m, e, acc) {
   let p = acc * (r.side === 'gb' ? D.gbAcc : D.frAcc) * (1 - 0.55 * clamp(d / range, 0, 1));
   p *= (FIRE_AT[formOf(e)] || 1) * (e.ty.armour || 1);
   if (inCover(tgt)) p *= .55; if (r.morale < 35) p *= .7;
-  if (Math.random() < .4) smokePuff(mz.x, mz.y, 5, 3.2, rnd(7, 10), .6); SND.shot(mz.x, mz.y);
+  if (Math.random() < .7) smokePuff(mz.x + rnd(-3, 3), mz.y + rnd(-2, 2), 6, 3.4, rnd(10, 15), .66); SND.shot(mz.x, mz.y);
   fx.push({ k: 'flash', x: mz.x, y: mz.y, t: 0, life: .06 });
   if (Math.random() < p) { kill(tgt, 'shot', m); }
   e.underFire = T;
 }
-function smokePuff(x, y, r, vr, life, a) { if (smoke.length > 900) smoke.shift(); smoke.push({ x, y, r, vr, life, a, t: 0 }); }
+function smokePuff(x, y, r, vr, life, a) { if (smoke.length > 1100) smoke.shift(); smoke.push({ x, y, r, vr, life, a, t: 0 }); }
 function fireRoundshot(g, e) {
   const f = FWD(Math.atan2(e.y - g.y, e.x - g.x)); const aim = { x: e.x + rnd(-18, 18), y: e.y + rnd(-18, 18) };
   const d = Math.hypot(aim.x - g.x, aim.y - g.y), ang = Math.atan2(aim.y - g.y, aim.x - g.x) + rnd(-.03, .03);
   const v = 360, d1 = d * rnd(.72, 1.02), t1 = d1 / v, G = 500, h0 = 10;
   balls.push({ x: g.x + Math.cos(ang) * 24, y: g.y + Math.sin(ang) * 12, h: h0, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, vh: (0.5 * G * t1 * t1 - h0) / t1, G, kills: 0, hit: new Set(), side: g.reg.side, life: 0 });
-  for (let i = 0; i < 6; i++) smokePuff(g.x + f.x * (24 + i * 7) + rnd(-4, 4), g.y - 8 + f.y * (10 + i * 4), rnd(6, 9), rnd(5, 8), rnd(10, 14), .6);
+  for (let i = 0; i < 9; i++) smokePuff(g.x + f.x * (24 + i * 7) + rnd(-6, 6), g.y - 8 + f.y * (10 + i * 4), rnd(8, 12), rnd(6, 9), rnd(15, 20), .66);
   fx.push({ k: 'flash', x: g.x + f.x * 26, y: g.y - 8 + f.y * 10, t: 0, life: .1, big: 1 }); SND.cannon(g.x, g.y);
 }
 function updateBalls(dt) {
@@ -347,6 +348,7 @@ function updateReg(r, dt) {
     r.routT += dt;
     const chased = nearestEnemyReg(r, 220);
     r.morale = Math.min(100, r.morale + (chased ? .8 : 6) * dt);
+    if (r.routT < 8 && Math.random() < dt * 1.6) { const m = alive(r)[Math.random() * alive(r).length | 0]; if (m) SND.flee(m.x, m.y, r.side === 'gb'); }
     // a regiment that has broken too often leaves the field once it reaches the rear
     if (r.rallied >= 3 && r.routT > 20 && Math.abs(r.y - (r.side === 'gb' ? WH - 60 : 60)) < 40) { r.state = 'gone'; for (const m of ms) if (m.role !== 'gun') m.alive = false; if (r.off) r.off.alive = false; r._al = null; toast(r, `${r.short} have left the field`, r.side === 'gb'); }
     const need = r.off && r.off.alive ? 50 : 62;
@@ -380,7 +382,7 @@ function updateReg(r, dt) {
       if (Math.random() < .045 * strength(r) * eff * mom * dt) { const pool = alive(e).filter(m => m.role !== 'gun'); const vic = pool[Math.random() * pool.length | 0]; if (vic) kill(vic, 'melee', r); }
       // morale drains by how the fight is going: their weight of blows against ours
       const ratio = ((e.melee === r ? e.mEff : 1) ?? 1) * strength(e) / Math.max(.1, eff * strength(r));
-      hurt(r, clamp(4 * ratio, 1, 14) * dt); if (Math.random() < dt * 4) SND.clash(r.x, r.y); }
+      hurt(r, clamp(4 * ratio, 1, 14) * dt); if (Math.random() < dt * 4) SND.clash(r.x, r.y); if (Math.random() < dt * 2.5) SND.melee(r.x, r.y); }
   }
   if (r.recoil > 0) { r.recoil -= dt; speed = SPEED.cav; }
   const dx = r.tx - r.x, dy = r.ty2 - r.y, d = Math.hypot(dx, dy);
@@ -920,6 +922,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
 function command(c) {
   if (!sel || sel.side !== 'gb' || sel.state === 'rout') return;
+  if (c !== 'hold') SND.ack(true, sel.x, sel.y);
   if (c === 'line' || c === 'column' || c === 'square' || c === 'skirm') { setForm(sel, c); if (c === 'square') { sel.charge = null; } }
   if (c === 'hold') sel.hold = !sel.hold;
   if (c === 'halt') { sel.tx = sel.x; sel.ty2 = sel.y; sel.charge = null; }

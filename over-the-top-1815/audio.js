@@ -15,7 +15,7 @@ window.SND = (() => {
     sfx = ac.createGain(); sfx.gain.value = eff; sfx.connect(master); sfx.connect(verbIn);
     music = ac.createGain(); music.gain.value = mus * .5; music.connect(master);
     noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-    ambience(); startMusic();
+    ambience(); startMusic(); loadSamples();
   }
   // where a sound sits: gain falls off away from the middle of the screen, pan follows x
   function place(x, y) {
@@ -43,6 +43,36 @@ window.SND = (() => {
   }
   let shotsRecent = [];
   const ok = () => ac && on && ac.state === 'running';
+  // ---------------- voices: synthesised cries and shouts, plus a few recorded lines ----------------
+  // A man's voice: a buzzing source at a pitch that glides, shaped by three vowel filters (formants).
+  const VOWELS = { a: [730, 1090, 2440], o: [570, 840, 2410], e: [530, 1840, 2480], u: [440, 1020, 2240], r: [490, 1350, 1690] };
+  function voice(dest, t, { f0 = 140, f1 = 110, dur = .45, vowel = 'a', vowel2 = null, vol = .5, rough = .25 } = {}) {
+    const src = ac.createOscillator(); src.type = 'sawtooth';
+    src.frequency.setValueAtTime(f0, t); src.frequency.linearRampToValueAtTime(f0 * 1.08, t + dur * .2); src.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    const jit = ac.createOscillator(); jit.frequency.value = rnd(18, 30); const jg = ac.createGain(); jg.gain.value = f0 * rough * .12; jit.connect(jg); jg.connect(src.frequency);
+    const breath = ac.createBufferSource(); breath.buffer = noise; const bg = ac.createGain(); bg.gain.value = .25 + rough * .4;
+    const mix = ac.createGain(); mix.gain.value = 1; src.connect(mix); breath.connect(bg); bg.connect(mix);
+    const env = ac.createGain(); env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(vol, t + .04); env.gain.setValueAtTime(vol * .8, t + dur * .6); env.gain.linearRampToValueAtTime(0, t + dur);
+    const fs = VOWELS[vowel], fe = VOWELS[vowel2 || vowel];
+    fs.forEach((f, i) => { const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = [6, 8, 10][i];
+      bp.frequency.setValueAtTime(f, t); bp.frequency.linearRampToValueAtTime(fe[i], t + dur);
+      const g = ac.createGain(); g.gain.value = [1, .55, .25][i]; mix.connect(bp); bp.connect(g); g.connect(env); });
+    env.connect(dest);
+    src.start(t); jit.start(t); breath.start(t, Math.random()); for (const n of [src, jit, breath]) n.stop(t + dur + .05);
+  }
+  // recorded lines (CC BY 4.0, credited in the game's Controls panel and README)
+  const SAMPLES = { yes: ['yes-sir-1', 'yes-sir-2', 'yes-sir-3', 'yes-sir-4'], oui: ['oui-1', 'oui-2', 'oui-3', 'oui-4'], fallback: ['fall-back'] };
+  const BUF = {};
+  function loadSamples() {
+    for (const list of Object.values(SAMPLES)) for (const n of list)
+      fetch('voices/' + n + '.mp3').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(d => { BUF[n] = d; }).catch(() => {});
+  }
+  function sample(kind, x, y, vol = 1, rate = 1) {
+    const list = SAMPLES[kind].filter(n => BUF[n]); if (!list.length) return false;
+    const s = ac.createBufferSource(); s.buffer = BUF[list[Math.random() * list.length | 0]]; s.playbackRate.value = rate;
+    s.connect(out(x, y, vol)); s.start(); return true;
+  }
+  let lastCry = 0, lastLine = 0;
   // ---------------- music: an original fife-and-drum march in G, 2/4 ----------------
   function fife(dest, t, f, d, vol) {
     const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = f;
@@ -143,6 +173,31 @@ window.SND = (() => {
         s.connect(f); f.connect(g); g.connect(o); s.start(t, rnd(0, 1)); s.stop(t + 2); }
     },
     drumRoll(x, y) { if (!ok()) return; const o = out(x, y, .5), t0 = ac.currentTime; for (let i = 0; i < 12; i++) burst(o, t0 + i * .045, .05, 2600, .7, .3 + i / 30, 'highpass'); burst(o, t0 + .56, .12, 2600, .7, .9, 'highpass'); },
+    // a man hit: a short cry of pain, cut off
+    cry(x, y) {
+      if (!ok()) return; const now = ac.currentTime; if (now - lastCry < .12) return; lastCry = now;
+      const o = out(x, y, .55), f = rnd(150, 260);
+      voice(o, now + rnd(0, .05), { f0: f, f1: f * rnd(.55, .75), dur: rnd(.22, .5), vowel: Math.random() < .5 ? 'a' : 'u', vowel2: 'r', vol: .5, rough: .5 });
+    },
+    // men running: ragged yells, now and then an officer's "fall back"
+    flee(x, y, british) {
+      if (!ok()) return; const now = ac.currentTime;
+      if (british && now - lastLine > 7 && Math.random() < .35 && sample('fallback', x, y, .9, rnd(.95, 1.05))) { lastLine = now; return; }
+      const o = out(x, y, .45), f = rnd(170, 300);
+      voice(o, now, { f0: f, f1: f * rnd(1.05, 1.25), dur: rnd(.4, .8), vowel: 'a', vowel2: Math.random() < .5 ? 'o' : 'e', vol: .42, rough: .35 });
+    },
+    // a charge going in: a ragged roar of many voices (the British "huzzah", the French yell)
+    charge(x, y, n = 6) {
+      if (!ok()) return; const o = out(x, y, .5), t0 = ac.currentTime + .05;
+      for (let i = 0; i < n; i++) { const t = t0 + rnd(0, .35), f = rnd(120, 200);
+        voice(o, t, { f0: f * .9, f1: f * 1.15, dur: .25, vowel: 'u', vol: .3, rough: .3 });
+        voice(o, t + .22, { f0: f * 1.2, f1: f * .85, dur: rnd(.45, .7), vowel: 'a', vowel2: 'r', vol: .34, rough: .3 }); }
+    },
+    // shouting and grunting in a melee
+    melee(x, y) { if (!ok()) return; const o = out(x, y, .35), f = rnd(110, 200);
+      voice(o, ac.currentTime, { f0: f, f1: f * rnd(.7, 1.2), dur: rnd(.15, .35), vowel: ['a', 'e', 'u'][Math.random() * 3 | 0], vol: .4, rough: .6 }); },
+    // an officer answers an order
+    ack(british, x, y) { if (!ok()) return; const now = ac.currentTime; if (now - lastLine < 1.2) return; lastLine = now; sample(british ? 'yes' : 'oui', x, y, .8); },
     stinger(won) {
       if (!ac || !on) return; const t0 = ac.currentTime + .1, o = ac.createGain(); o.gain.value = .5; o.connect(music);
       const seq = won ? [[392, .25], [523, .25], [659, .25], [784, .75], [659, .25], [784, 1.2]] : [[392, .6], [349, .6], [311, .6], [294, 1.6]];
