@@ -1,5 +1,11 @@
 # Changelog
 
+## Atlas: envoy faces for city-states, and crisper leader portraits (Dec 2026)
+
+- City-states now show a regional envoy (one of ten new Sprite Forge figures: Mediterranean, Nile and Persian, Celtic, Chinese, East Sea, steppe, Latin, Orthodox, Norse and Islamic) instead of a cropped spearman.
+- Leader portraits are shown at exact multiples of their pixels (128 in Diplomacy, 64 on the leader cards, faction picker, setup summary and theatre roster) so no row of pixels is dropped, and smoothed at the small list sizes.
+- In a theatre the faction picker and roster show the theatre's own leaders (Caesar, Cleopatra) rather than the base game's, which a cache could keep before.
+
 ## Atlas: wonders, great people, free cities, volcanoes and storms, tribal villages (Dec 2026)
 
 - 12 new wonders with lasting bonuses: the Great Wall and Apadana (classical); Notre-Dame, the Great Mosque of Córdoba, the House of Wisdom, the Tower of London and the Kremlin (medieval); the Venetian Arsenal, St Basil's Cathedral, the Sistine Chapel, the Porcelain Tower and the Torre di Pisa (renaissance).

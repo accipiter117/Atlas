@@ -121,7 +121,7 @@ export function renderDiplomacy(doc, host, { world, view, ruleset, text, name, l
         el(doc, 'button', { type: 'button', class: 'btn small', dataset: { decline: deal.id }, onclick: () => act.answer(deal.id, false) }, tt('dip.decline')))))) : null;
 
   /** A leader's portrait in a brass frame, or nothing while the skin has none. */
-  const face = (id, cls) => { const src = portrait(id); return src ? el(doc, 'img', { class: cls, src, alt: '', width: '96', height: '96' }) : null; };
+  const face = (id, cls) => { const src = portrait(id); return src ? el(doc, 'img', { class: cls, src, alt: '', width: '128', height: '128' }) : null; };
 
   // The leaders list.
   const list = el(doc, 'ul', { class: 'dip-leaders' }, ...met.map((f) => {

@@ -678,9 +678,41 @@ leader('alp_arslan', 'Alp Arslan', 'Seljuk Turks', 'The Seljuk sultan: his famou
        hair='crop', beard='wide', headgear='sharbush', body='seljuk', cloth='#2a5a4a', cloth2='#8a2a22', metal='#d4a838', coat='#6a4a32', stern=True)
 
 
+# Envoys (December 2026): one figure per region for city-state faces, plainer than the rulers (no
+# crowns), named atlas-envoy-<look>; tools/gen/leader-portraits.mjs uses them for every city-state of that look.
+ENVOY = set()
+
+
+def envoy(look, name, text, skin, hairc, **kw):
+    leader(look, name, 'City-state envoy', text, skin, hairc, **kw)
+    ENVOY.add(look)
+
+
+envoy('mediterranean', 'Mediterranean envoy', 'A city magistrate: short curled hair and beard, a white chiton with a blue cloak pinned at the shoulders.', 'med', 'dark',
+      hair='curly', beard='short', body='chiton', cloth='#e8e2d4', cloth2='#3a5a8a', metal='#b98a3a')
+envoy('nile_persia', 'Nile and Persian envoy', 'A court scribe: a dark curled beard, a plain cap band, a long robe with a gold neck and a cloak.', 'persia', 'black',
+      hair='curly', beard='square', headgear='brow_band', body='kandys', cloth='#6a4a2a', cloth2='#c9a23a', metal='#c9a23a')
+envoy('celtic', 'Celtic envoy', 'A tribal elder: long hair and moustaches, a bronze torc and a checked cloak.', 'celt', 'ginger',
+      hair='long', beard='gaul', body='celtic', cloth='#5a6a3a', cloth2='#8a3a2a', metal='#b98a3a')
+envoy('chinese', 'Chinese envoy', 'A scholar official: a small black cap, a thin moustache and tuft, a blue robe with a black crossed collar.', 'chinese', 'black',
+      hair='topknot', beard='goatee', headgear='guan_round', body='hanfu', cloth='#2a4a6a', cloth2='#1e1e22', metal='#c9a23a', arms='church', skirt='church')
+envoy('east_sea', 'East Sea envoy', 'A village elder: hair in a topknot, a short beard, a white robe and a bronze mirror on his chest.', 'east', 'black',
+      hair='topknot', beard='short', body='korea', cloth='#e4ddcc', cloth2='#5a4a3a', metal='#b98a3a')
+envoy('steppe', 'Steppe envoy', 'A horseman of the steppe: long moustaches, lamellar armour and a fur collar.', 'steppe', 'black',
+      hair='long', beard='wide', body='steppe', cloth='#6a4a2a', cloth2='#3a3a3a', metal='#9a9aa0', coat='#6a4a32')
+envoy('latin', 'Latin envoy', 'A merchant burgher: a short beard, a red robe with a dark cloak.', 'latin', 'brown',
+      hair='crop', beard='short', body='robe_cape', cloth='#8a3a2a', cloth2='#3a3a4a', metal='#a8a8a8')
+envoy('orthodox', 'Orthodox envoy', 'A city notable: a long dark beard, a kaftan edged in gold with a fur collar.', 'byz', 'dark',
+      hair='long', beard='long', body='rus', cloth='#3a4a6a', cloth2='#c9a23a', metal='#c9a23a', coat='#6a4a32')
+envoy('norse', 'Norse envoy', 'A jarl\'s man: long fair hair and beard, mail under a fur collar and a cloak.', 'norse', 'blond',
+      hair='long', beard='full', body='norse', cloth='#5a4a3a', cloth2='#3a5a6a', metal='#9a9aa0', coat='#7a6248')
+envoy('islamic', 'Islamic envoy', 'A city qadi: a full dark beard, a kaftan edged in gold over a green robe.', 'islamic', 'black',
+      hair='crop', beard='full', body='seljuk', cloth='#2a5a3a', cloth2='#c9a23a', metal='#c9a23a', coat='#e8e2d4')
+
+
 def model(d):
     lid = d['lid']
-    mid = 'atlas-leader-' + lid.replace('_', '-')
+    mid = ('atlas-envoy-' if lid in ENVOY else 'atlas-leader-') + lid.replace('_', '-')
     fs = face(dict(d, **d.get('face_extra', {})))
     head = {'name': 'Face', 'text': d['text'], 'pieces': [{'bone': 'head', 'shapes': fs[:1] + scaled(fs[1:])}]}
     hg = {'name': 'Headgear', 'text': d['headgear'], 'pieces': [{'bone': 'head', 'shapes': scaled(HEADGEAR[d['headgear']]())}]}

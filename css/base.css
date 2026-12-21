@@ -681,8 +681,11 @@ kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1px soli
 .actions .btn.primary .key, .actions .btn.danger .key { color: inherit; border-color: currentColor; opacity: 0.8; }
 .portrait .portrait-art { width: 60px; height: 60px; image-rendering: pixelated; }
 /* Leader portraits (graphics overhaul G4): head and shoulders in a brass frame. */
-.dip-face { float: right; width: 96px; height: 96px; image-rendering: pixelated; border: 2px solid var(--brass); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--brass-inner); background: var(--parchment); margin: 0 0 8px 12px; }
-.dip-face.small-face { float: none; width: 40px; height: 40px; margin: 0 8px 0 0; vertical-align: middle; }
+/* Leader portraits are 64 art pixels drawn at 128 (December 2026): shown at 128 or 64 with hard pixels,
+   and smoothed when smaller, so no row of pixels is dropped. */
+img.dip-face, img.summary-face, img.card-face, img.encounter-face { box-sizing: content-box; }
+.dip-face { float: right; width: 128px; height: 128px; image-rendering: pixelated; border: 2px solid var(--brass); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--brass-inner); background: var(--parchment); margin: 0 0 8px 12px; }
+.dip-face.small-face { float: none; width: 40px; height: 40px; image-rendering: auto; margin: 0 8px 0 0; vertical-align: middle; }
 
 /* Graphics overhaul G6: the turn ribbon, the progress glow and the turn summary. */
 .turn-ribbon {
@@ -720,7 +723,7 @@ kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1px soli
 .btn.continue:disabled .continue-info { display: none; }
 .continue-info:empty { display: none; }
 .continue-info, .save-card { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; }
-.save-face { width: 40px; height: 40px; image-rendering: pixelated; border: 2px solid var(--brass); border-radius: 6px; background: var(--parchment); }
+.save-face { width: 40px; height: 40px; image-rendering: auto; border: 2px solid var(--brass); border-radius: 6px; background: var(--parchment); }
 .save-what { display: grid; text-align: left; line-height: 1.2; }
 .save-thumb { width: 84px; height: auto; image-rendering: pixelated; border: 1px solid var(--line); border-radius: 4px; }
 .save-list { display: grid; gap: 8px; }
@@ -768,11 +771,11 @@ kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1px soli
 .summary-head { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: center; }
 .summary-head h3 { margin: 0; font: 600 20px/1.2 var(--font-heading); }
 .summary-head p { margin: 2px 0 0; }
-.summary-face { width: 72px; height: 72px; image-rendering: pixelated; border: 2px solid var(--brass); border-radius: 6px; background: var(--parchment); display: grid; place-items: center; font: 700 30px/1 var(--font-heading); color: var(--ink-soft); }
+.summary-face { width: 64px; height: 64px; image-rendering: pixelated; border: 2px solid var(--brass); border-radius: 6px; background: var(--parchment); display: grid; place-items: center; font: 700 30px/1 var(--font-heading); color: var(--ink-soft); }
 .summary-lines { margin: 0; padding: 0 0 0 18px; display: grid; gap: 2px; font-size: 14px; }
 .setup-rivals { border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 10px; }
 .setup-rivals > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
-.card-face { grid-row: span 2; width: 56px; height: 56px; image-rendering: pixelated; border: 2px solid var(--faction, var(--brass)); border-radius: 6px; background: var(--parchment); }
+.card-face { grid-row: span 2; width: 64px; height: 64px; image-rendering: pixelated; border: 2px solid var(--faction, var(--brass)); border-radius: 6px; background: var(--parchment); }
 @media (max-width: 899px) {
   .card.setup { height: auto; }
   .setup-body { grid-template-columns: 1fr; }
@@ -1055,7 +1058,7 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .roster-card:hover, .roster-card:focus-visible { border-color: var(--brass); outline: none; }
 .roster-card.on { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
 .roster-goals { margin: 2px 0 0; padding-left: 16px; display: grid; gap: 1px; }
-.roster-face { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; image-rendering: pixelated; background: var(--paper-deep); }
+.roster-face { width: 64px; height: 64px; border-radius: 6px; object-fit: cover; image-rendering: pixelated; background: var(--paper-deep); }
 
 /* H4: period goals in the Victory panel. */
 .victory-goals { margin: 0 0 14px; }
@@ -1114,7 +1117,7 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
 .encounter h3 { margin: 0 0 4px; font-family: var(--font-heading); font-size: 17px; }
 .encounter p { margin: 0; }
 .encounter-head { display: flex; gap: 12px; align-items: flex-start; }
-.encounter-face { width: 80px; height: 80px; flex: none; border: 2px solid var(--brass-inner); border-radius: var(--radius); object-fit: cover; image-rendering: pixelated; background: var(--paper-deep); }
+.encounter-face { width: 64px; height: 64px; flex: none; border: 2px solid var(--brass-inner); border-radius: var(--radius); object-fit: cover; image-rendering: pixelated; background: var(--paper-deep); }
 .encounter-face.blank, .encounter-face.cs { display: grid; place-items: center; }
 .encounter-face.cs { border-radius: 50%; width: 64px; height: 64px; background: var(--cs); border-color: var(--ink); }
 .encounter-kind { text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }

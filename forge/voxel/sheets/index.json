@@ -926,6 +926,106 @@
       "directions": 8
     },
     {
+      "id": "atlas-envoy-celtic",
+      "name": "Celtic envoy (City-state envoy)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-envoy-chinese",
+      "name": "Chinese envoy (City-state envoy)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-envoy-east-sea",
+      "name": "East Sea envoy (City-state envoy)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-envoy-islamic",
+      "name": "Islamic envoy (City-state envoy)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-envoy-latin",
+      "name": "Latin envoy (City-state envoy)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-envoy-mediterranean",
+      "name": "Mediterranean envoy (City-state envoy)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-envoy-nile-persia",
+      "name": "Nile and Persian envoy (City-state envoy)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-envoy-norse",
+      "name": "Norse envoy (City-state envoy)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-envoy-orthodox",
+      "name": "Orthodox envoy (City-state envoy)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "atlas-envoy-steppe",
+      "name": "Steppe envoy (City-state envoy)",
+      "template": "ruler",
+      "pack": "medieval",
+      "anims": [
+        "idle"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-france-chevalier",
       "name": "Chevalier (France)",
       "template": "cavalry",

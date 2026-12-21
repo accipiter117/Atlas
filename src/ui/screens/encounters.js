@@ -27,7 +27,7 @@ export function createEncounters(g) {
   const portrait = (fid) => {
     const minor = g.v.factions.find((x) => x.id === fid)?.minor;
     const src = minor ? g.sheets?.[`minor.${minor}`]?.src : g.sheets?.[`leader.${leaderOf(g.ruleset, g.v, fid)}`]?.src;
-    return src ? el(g.doc, 'img', { class: 'encounter-face', src, alt: '', width: '80', height: '80' }) : el(g.doc, 'div', { class: 'encounter-face blank' }, icon(g.doc, 'diplomacy', { size: 32 }));
+    return src ? el(g.doc, 'img', { class: 'encounter-face', src, alt: '', width: '64', height: '64' }) : el(g.doc, 'div', { class: 'encounter-face blank' }, icon(g.doc, 'diplomacy', { size: 32 }));
   };
 
   function close() {
@@ -57,7 +57,7 @@ export function createEncounters(g) {
       const at = g.ruleset.tuning?.envoys?.suzerainAt ?? 3;
       parts.push(
         el(g.doc, 'div', { class: 'encounter-head' },
-          g.sheets?.[`minor.${f?.minor}`]?.src ? el(g.doc, 'img', { class: 'encounter-face', src: g.sheets[`minor.${f.minor}`].src, alt: '', width: '80', height: '80' })
+          g.sheets?.[`minor.${f?.minor}`]?.src ? el(g.doc, 'img', { class: 'encounter-face', src: g.sheets[`minor.${f.minor}`].src, alt: '', width: '64', height: '64' })
             : el(g.doc, 'div', { class: 'encounter-face cs', style: `--cs:${def?.colour ?? 'var(--muted)'}` }, type?.icon ? icon(g.doc, type.icon, { size: 32 }) : null),
           el(g.doc, 'div', {},
             el(g.doc, 'h3', {}, g.tt('cs.meet.title', { name: g.civName(item.faction) })),

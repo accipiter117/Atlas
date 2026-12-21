@@ -1406,3 +1406,7 @@ Leader and city-state portraits are static 128 by 128 PNGs (assets/sprites/portr
 ## Leader models (Dec 2026)
 
 Leader portraits come from leader models of their own on the ruler template, drawn at the Forge's hd size (three times a unit) with only the idle animation: at unit size a head is about six pixels wide, too small to read at 128 pixels, and leaders are never drawn on the map, so walking and other animations would only cost render time and file size. Heads are drawn 1.3 times life size, scaled about the chin, the usual portrait proportion. The portrait crop for leader models is a fixed 64-pixel window ending at the shoulders and centred on the figure's foot, so every portrait doubles exactly with hard pixels; a very tall hat loses its tip as in a painted portrait. Team colour sits above the chest (sash, cloak, clasps, collar edge, collar band, beads) because the crop ends there.
+
+## December 2026: portrait display sizes and envoys
+
+Portraits are 64 art pixels drawn at 128. Shown at 128 or 64 with image-rendering pixelated and content-box sizing (so the 2px frame does not shrink the image to 124 or 60); at 40px in lists and save cards they are smoothed instead, since nearest-neighbour at a third drops rows. Envoy models (atlas-envoy-<look>) come from tools/gen/forge-leaders.py's envoy() list; leader-portraits.mjs already preferred them for city-states. The app's leader portrait cache is keyed by the skin's leader entries, not the civ list, because theatres keep the civs but change leaders.

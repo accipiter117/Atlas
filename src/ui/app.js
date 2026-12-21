@@ -342,7 +342,8 @@ export function startApp(doc, { loadModSources, loadSheets } = {}) {
     // Leader portraits for the summary card and the faction picker (graphics overhaul G7).
     const portraitSets = new Map();
     async function portraitsFor(ruleset) {
-      const key = Object.keys(ruleset.factions).join(',');
+      // Keyed by the portraits themselves: a theatre keeps the civs but changes leaders (Rome's Caesar).
+      const key = JSON.stringify(Object.entries(ruleset.skin.art ?? {}).filter(([k]) => k.startsWith('leader.')));
       if (!portraitSets.has(key)) portraitSets.set(key, await loadSheets(Object.fromEntries(Object.entries(ruleset.skin.art ?? {}).filter(([k]) => k.startsWith('leader.')))));
       const sheets = portraitSets.get(key);
       return (civ) => sheets[`leader.${ruleset.factions[civ]?.leaders?.[0]}`]?.src ?? null;
