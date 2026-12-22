@@ -244,7 +244,7 @@ const TYPES = {
   fr_line: { kind: 'line', man: 'fr_line', off: 'fr_off', disc: .9, range: 195, acc: .115 },
   fr_gren: { kind: 'line', man: 'fr_gren', off: 'fr_off', disc: .75, range: 195, acc: .12, melee: 1.2 },
   fr_guard: { kind: 'line', man: 'fr_guard', off: 'fr_off', disc: .5, range: 195, acc: .13, melee: 1.4 },
-  fr_volt: { kind: 'skirm', man: 'fr_volt', off: 'fr_off', disc: 1.0, range: 230, acc: .12 },
+  fr_volt: { kind: 'skirm', man: 'fr_volt', off: 'fr_off', disc: 1.0, range: 240, acc: .14 },
   fr_cav: { kind: 'cav', man: 'fr_cav', disc: .7, melee: 1.15, armour: .65 },
   fr_hus: { kind: 'cav', man: 'fr_hus', disc: .85, melee: .9, spd: 1.15 },
   fr_art: { kind: 'art', gun: 'fr_gun', ram: 'fr_ram', lin: 'fr_lin', disc: 1.0, range: 1400 },
@@ -277,6 +277,12 @@ let diff = DEMO ? 'normal' : 'easy', D = DIFFS[diff], userT = -99, dirT = 0;
 const SPEED = { line: 22, column: 27, square: 6, skirm: 28, cav: 48, art: 13, run: 46, gallop: 95, rout: 44 };
 let pruneT = 0, regs = [], figs = [], bodies = [], fx = [], smoke = [], balls = [], T = 0, over = false;
 let sel = null, follow = true, group = new Set();
+// room each man takes: between files (side by side) and between ranks (front to back)
+const FILE = 11, RANK = 12, HFILE = 30, HRANK = 38;
+// what makes light infantry worth having: they pick their targets (SKIRM.pick of shots at officers), and each type's
+// range and acc in TYPES is above the line's (rifles 290 paces and 1.7 times as accurate, light companies and
+// voltigeurs about 1.2 to 1.3 times at 240)
+const SKIRM = { pick: .2 };
 const FWD = a => ({ x: Math.cos(a), y: Math.sin(a) }), LAT = a => ({ x: -Math.sin(a), y: Math.cos(a) });
 
 function addReg(side, type, name, n, x, y, face, opts = {}) {
@@ -320,24 +326,24 @@ function slots(r) {
   if (r.form === 'line') {
     const files = clamp(r.files || Math.ceil(n / 2), 2, n);
     for (let i = 0; i < n; i++) { const rank = Math.floor(i / files), file = i % files, inRank = Math.min(files, n - rank * files);
-      out.push({ ...at((file - (inRank - 1) / 2) * 8.5, rank * 10), face: r.face, rank }); }
+      out.push({ ...at((file - (inRank - 1) / 2) * FILE, rank * RANK), face: r.face, rank }); }
   } else if (r.form === 'column') {
     const files = 6;
     for (let i = 0; i < n; i++) { const rank = Math.floor(i / files), file = i % files, inRank = Math.min(files, n - rank * files);
-      out.push({ ...at((file - (inRank - 1) / 2) * 8.5, rank * 9), face: r.face, rank }); }
+      out.push({ ...at((file - (inRank - 1) / 2) * FILE, rank * (RANK - 1)), face: r.face, rank }); }
   } else if (r.form === 'square') {
-    const side = Math.max(2, Math.ceil(n / 4)), half = side * 8.5 / 2 + 4;
-    for (let i = 0; i < n; i++) { const s = i % 4, k = Math.floor(i / 4), off = (k - (side - 1) / 2) * 8.5;
+    const side = Math.max(2, Math.ceil(n / 4)), half = side * FILE / 2 + 4;
+    for (let i = 0; i < n; i++) { const s = i % 4, k = Math.floor(i / 4), off = (k - (side - 1) / 2) * FILE;
       const ang = r.face + s * Math.PI / 2, F = FWD(ang), L2 = LAT(ang);
       out.push({ x: r.x + F.x * half + L2.x * off, y: r.y + F.y * half + L2.y * off, face: ang, rank: 0, kneel: true }); }
   } else if (r.form === 'skirm') {
-    const sp = r.files ? r.files : 22;
+    const sp = r.files ? r.files : 26;
     for (let i = 0; i < n; i++) { const m = ms[i];
       out.push({ ...at((i - (n - 1) / 2) * sp + m.jx, (i % 2) * 14 + m.jy), face: r.face, rank: 0 }); }
   } else if (r.form === 'cavline' || r.form === 'cavcol') {
     const files = r.form === 'cavcol' ? 2 : clamp(r.files || Math.ceil(n / 2), 1, n);
     for (let i = 0; i < n; i++) { const rank = Math.floor(i / files), file = i % files, inRank = Math.min(files, n - rank * files);
-      out.push({ ...at((file - (inRank - 1) / 2) * 26, rank * 34), face: r.face, rank }); }
+      out.push({ ...at((file - (inRank - 1) / 2) * HFILE, rank * HRANK), face: r.face, rank }); }
   } else if (r.form === 'battery') {
     const guns = n / 3;
     for (let i = 0; i < n; i++) { const g = Math.floor(i / 3), role = i % 3, gx = (g - (guns - 1) / 2) * 64;
@@ -348,11 +354,11 @@ function slots(r) {
 function offSlot(r) {
   const f = FWD(r.face), l = LAT(r.face), n = alive(r).length;
   if (r.form === 'square' || r.garrison) return { x: r.x, y: r.y };
-  if (r.form === 'line') { const files = clamp(r.files || Math.ceil(n / 2), 2, n); return { x: r.x + l.x * (files * 4.25 + 8), y: r.y + l.y * (files * 4.25 + 8) }; }
+  if (r.form === 'line') { const files = clamp(r.files || Math.ceil(n / 2), 2, n); return { x: r.x + l.x * (files * FILE / 2 + 8), y: r.y + l.y * (files * FILE / 2 + 8) }; }
   if (r.form === 'skirm') return { x: r.x - f.x * 22, y: r.y - f.y * 22 };
   return { x: r.x + l.x * 32 - f.x * 4, y: r.y + l.y * 32 - f.y * 4 };
 }
-const regRadius = r => r.garrison ? r.garrison.r : r.form === 'line' ? Math.max(20, clamp(r.files || alive(r).length / 2, 2, 40) * 4.5) : r.form === 'skirm' ? alive(r).length * 11 : r.kind === 'cav' ? 70 : r.kind === 'art' ? 60 : 30;
+const regRadius = r => r.garrison ? r.garrison.r : r.form === 'line' ? Math.max(20, clamp(r.files || alive(r).length / 2, 2, 40) * FILE / 2) : r.form === 'skirm' ? alive(r).length * 11 : r.kind === 'cav' ? 70 : r.kind === 'art' ? 60 : 30;
 
 // ---------------- orders ----------------
 function order(r, o) {
@@ -418,6 +424,8 @@ function shootAt(m, e, acc) {
   const r = m.reg, mz = muzzle(m), pool = e.kind === 'art' ? alive(e).filter(x => x.role !== 'gun') : alive(e).concat(e.off && e.off.alive ? [e.off] : []);
   if (!pool.length) return;
   let tgt = pool[0], bd = 1e9; for (let k = 0; k < 3; k++) { const c = pool[Math.random() * pool.length | 0]; const d = dist(c, m); if (d < bd) { bd = d; tgt = c; } }
+  // skirmishers choose their mark: a fifth of their shots go at the officer (or, against guns, a gunner)
+  if (r.form === 'skirm' && Math.random() < SKIRM.pick) { if (e.off && e.off.alive && e.kind !== 'art') tgt = e.off; }
   const range = r.ty.range || 200, d = dist(m, tgt);
   let p = acc * (r.side === 'gb' ? D.gbAcc : D.frAcc) * (1 - 0.55 * clamp(d / range, 0, 1));
   p *= (FIRE_AT[formOf(e)] || 1) * (e.ty.armour || 1);
@@ -651,7 +659,6 @@ const HOLD = {
 };
 const NAME = { cav: 'cavalry', column: 'a column', line: 'a line', skirm: 'skirmishers', square: 'a square', art: 'guns', rout: 'broken men', garrison: 'a garrison' };
 const FIRE_AT = { line: 1, column: 1.35, square: 1.5, skirm: .35, cav: 1.05, art: .6, rout: 1.2, garrison: 1 };
-const FIRE_FROM = { line: 1, column: .5, square: .25, skirm: .6 };
 function formOf(r) {
   if (r.state === 'rout') return 'rout'; if (r.kind === 'cav') return 'cav'; if (r.kind === 'art') return 'art'; if (r.garrison) return 'garrison';
   if (r.form === 'square') return r.forming > 0 ? 'line' : 'square'; if (r.form === 'skirm') return 'skirm';
@@ -1149,9 +1156,10 @@ function drawOverlay() {
       if (sel && sel.side === 'gb' && sel.state !== 'rout') {
         if (!canSee(sel, h)) lines.push(concealed(h, Math.hypot(h.x - sel.x, h.y - sel.y)) ? 'Hidden in the wood: your men cannot make them out yet' : 'Out of sight: a crest or a wood is in the way');
         if (sel.kind !== 'cav') {
-          const fm = sel.kind === 'art' ? (df === 'column' || df === 'square' ? 1.8 : df === 'skirm' ? .5 : df === 'cav' ? 1.2 : 1) : (FIRE_AT[df] || 1) * (FIRE_FROM[formOf(sel)] || 1);
+          const fm = sel.kind === 'art' ? (df === 'column' || df === 'square' ? 1.8 : df === 'skirm' ? .5 : df === 'cav' ? 1.2 : 1) : (FIRE_AT[df] || 1) * (sel.ty.acc / .1) * (formOf(sel) === 'column' ? .5 : formOf(sel) === 'square' ? .5 : 1) * (sel.form === 'skirm' && MAP.isWood(sel.x, sel.y) ? TERR.wood.aim : 1);
           const cm = h.garrison ? TERR.garrison.fire : MAP.isWood(h.x, h.y) ? (h.form === 'skirm' ? TERR.wood.skirm : TERR.wood.fire) : MAP.hedgeCover(sel.x, sel.y, h.x, h.y);
-          lines.push(`Fire: ${fm * cm > 1.3 ? 'strong' : fm * cm > .9 ? 'good' : fm * cm > .55 ? 'weak' : 'poor'} (×${(fm * cm).toFixed(1)}), ${sel.kind === 'art' ? 'roundshot' : NAME[formOf(sel)]} against ${NAME[df]}${cm < 1 ? ' in cover' : ''}`);
+          lines.push(`Fire, each shot: ${fm * cm > 1.3 ? 'strong' : fm * cm > .9 ? 'good' : fm * cm > .55 ? 'weak' : 'poor'} (×${(fm * cm).toFixed(1)}), ${sel.kind === 'art' ? 'roundshot' : NAME[formOf(sel)]} against ${NAME[df]}${cm < 1 ? ' in cover' : ''}`);
+          { const dd = Math.hypot(h.x - sel.x, h.y - sel.y), rg = sel.ty.range || 200; lines.push(dd > rg + regRadius(h) * .5 ? `Out of range: ${Math.round(dd)} paces, ${sel.short} reach ${rg}` : `In range: ${Math.round(dd)} paces of ${rg}`); }
         }
         if (sel.kind !== 'art') {
           if (sel.kind === 'cav' && df === 'square') lines.push('Charge: hopeless, a formed square throws horse back');
@@ -1160,6 +1168,9 @@ function drawOverlay() {
         }
       }
     } else lines.push(`${h.name}`, `${{ line: 'In line', column: 'In column', square: 'In square', skirm: 'In skirmish order', cav: 'Cavalry', art: 'Battery', rout: 'Routing', garrison: 'Garrison' }[df]}, ${strength(h)} of ${h.maxMen} men, morale ${Math.round(h.morale)}`);
+    if (h.side === 'gb' && h.kind !== 'art' && h.kind !== 'cav') lines.push(h.form === 'skirm' || h.kind === 'skirm'
+      ? `Light troops: reach ${h.ty.range} paces (line ${TYPES.gb_line.range}), aim ${(h.ty.acc / TYPES.gb_line.acc).toFixed(1)} times a line soldier's, pick off officers`
+      : `Line infantry: reach ${h.ty.range} paces, best in line two ranks deep, volley together`);
     lines.push(...terrainNotes(h));
     tipBox(lines);
   } else if (mouseV && !drag) {
@@ -1172,6 +1183,15 @@ function drawOverlay() {
     const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
     ctx.beginPath(); ctx.moveTo(mid.x, mid.y); ctx.lineTo(mid.x + dy / L * 26, mid.y - dx / L * 26); ctx.stroke();
     ctx.fillStyle = 'rgba(255,226,140,.95)'; ctx.beginPath(); const tx = mid.x + dy / L * 30, ty = mid.y - dx / L * 30; ctx.arc(tx, ty, 3.5, 0, 7); ctx.fill();
+    // how deep the line will stand, so a longer drag visibly thins it out
+    const ms = mine().filter(m => m.kind !== 'art'), wl = Math.hypot(drag.wb.x - drag.wa.x, drag.wb.y - drag.wa.y);
+    let txt = '';
+    if (ms.length === 1 && ms[0].kind === 'line') { const n = alive(ms[0]).length, f = clamp(Math.round(wl / FILE) + 1, 3, n), rk = Math.ceil(n / f); txt = `${f} men wide, ${rk} rank${rk > 1 ? 's' : ''} deep`; }
+    else if (ms.length === 1 && ms[0].kind === 'cav') { const n = alive(ms[0]).length, f = clamp(Math.round(wl / HFILE) + 1, 1, n), rk = Math.ceil(n / f); txt = `${f} troopers wide, ${rk} rank${rk > 1 ? 's' : ''} deep`; }
+    else if (ms.length === 1 && ms[0].kind === 'skirm') txt = `skirmish line, about ${Math.round(clamp(wl / Math.max(1, alive(ms[0]).length - 1), 12, 40))} paces apart`;
+    else if (ms.length > 1) txt = `${ms.length} regiments side by side`;
+    if (txt) { ctx.font = '600 12px "Libre Franklin",system-ui,sans-serif'; const w = ctx.measureText(txt).width + 14, lx = mid.x - dy / L * 26 - w / 2, ly = mid.y + dx / L * 26 - 10;
+      ctx.fillStyle = 'rgba(20,16,10,.85)'; ctx.fillRect(lx, ly, w, 20); ctx.fillStyle = '#ffe28c'; ctx.fillText(txt, lx + 7, ly + 14); }
   }
 }
 // a tip box by the pointer: the first line is the heading
@@ -1294,11 +1314,12 @@ function formGroup(pa, pb) {
   const ax = pa.x, ay = pa.y, bx = pb.x, by = pb.y, L = Math.max(1, Math.hypot(bx - ax, by - ay)), ux = (bx - ax) / L, uy = (by - ay) / L;
   const fa = Math.atan2(-ux, uy);
   const ms = mine(), liners = ms.filter(m => m.kind !== 'art').sort((p, q) => (p.x * ux + p.y * uy) - (q.x * ux + q.y * uy));
-  const need = m => m.kind === 'cav' ? alive(m).length * 26 : m.kind === 'skirm' ? alive(m).length * 18 : alive(m).length / 2 * 8.5;
-  const tot = liners.reduce((t, m) => t + need(m) + 20, 0) || 1; let t0 = 0;
+  const need = m => m.kind === 'cav' ? alive(m).length * HFILE : m.kind === 'skirm' ? alive(m).length * 20 : alive(m).length / 2 * FILE;
+  const gap = liners.length > 1 ? 20 : 0;   // room between regiments sharing one line, none for a single one
+  const tot = liners.reduce((t, m) => t + need(m) + gap, 0) || 1; let t0 = 0;
   for (const m of liners) {
-    const segL = L * (need(m) + 20) / tot, mid = t0 + segL / 2, use = Math.max(8, segL - 20 * L / tot), n = alive(m).length; t0 += segL;
-    const files = m.kind === 'cav' ? clamp(Math.round(use / 26), 1, n) : m.kind === 'skirm' ? 0 : clamp(Math.round(use / 8.5), 3, n);
+    const segL = L * (need(m) + gap) / tot, mid = t0 + segL / 2, use = Math.max(8, segL - gap * L / tot), n = alive(m).length; t0 += segL;
+    const files = m.kind === 'cav' ? clamp(Math.round(use / HFILE) + 1, 1, n) : m.kind === 'skirm' ? 0 : clamp(Math.round(use / FILE) + 1, 3, n);
     if (m.kind === 'skirm') m.files = clamp(use / Math.max(1, n - 1), 12, 40);
     order(m, { type: 'form', x: ax + ux * mid, y: ay + uy * mid, face: fa, files: m.kind === 'skirm' ? m.files : files, player: m === sel });
   }
@@ -1419,7 +1440,7 @@ function frame(ts) {
   const pan = 520 / cam.z * rdt;
   if (keys.w || keys.arrowup) { cam.y -= pan; follow = false; } if (keys.s || keys.arrowdown) { cam.y += pan; follow = false; }
   if (keys.a || keys.arrowleft) { cam.x -= pan; follow = false; } if (keys.d || keys.arrowright) { cam.x += pan; follow = false; }
-  if (follow && sel && sel.state !== 'gone') { const k = Math.min(1, rdt * 3); cam.x += (sel.x - cam.x) * k; cam.y += (sel.y - 20 - cam.y) * k; }
+  if (follow && sel && sel.state !== 'gone' && !(drag && drag.form)) { const k = Math.min(1, rdt * 3); cam.x += (sel.x - cam.x) * k; cam.y += (sel.y - 20 - cam.y) * k; }
   clampCam();
   // the preview's camera moves to wherever the fighting is hottest every 14 seconds, unless you have just taken over
   if (DEMO && !paused && !over && performance.now() - userT > 30000 && (dirT += rdt) > 14) { dirT = 0;
