@@ -1,5 +1,16 @@
 # Changelog
 
+## A Not So Fragile Antiquity: first look (22 Dec 2026)
+An early build for Matthew to steer, not the finished game. Rome against the Gauls in 225 BC, on the Over the Top: 1815 engine, in its own folder (`not-so-fragile-antiquity/`). The 1815 game is unchanged.
+- Eight new Forge soldiers on a new ancient body (`ancient-infantry`): hastatus, princeps, velite and centurion; two Gallic warriors, a gaesatus and a chieftain. Romans have a pilum set and a sword set, the throw, the stab, the shield wall and the testudo. A Gallic round house stands whole, burns, falls in and ends as charred posts.
+- One skirmish: three maniples of hastati, two of principes and the velites against four warbands and two bands of gaesatae, on open country or hamlets.
+- Pila are thrown by themselves at about 30 paces, two volleys a maniple. They kill a few, drag down shields and disorder the target.
+- Men tire. Gauls hit much harder in their first rush and tire nearly twice as fast.
+- Relieve the line (E): the nearest fresh unit behind takes over and the tired one falls back to rest.
+- Testudo (T) and orbis (Q) replace the square. Hedges are now partly wattle fences, stone walls are banks with a palisade, and bridges are timber.
+- Parchment panels with Cinzel and EB Garamond, after Imperium. Horns, carnyx, shields and pila are made live in the browser.
+- `preview.html` plays the computer against itself. Still to come: triarii, horse, chariots, slingers, archers, engines, the marching camp, the oppidum and the tutorial.
+
 ## Over the Top: 1815, horse and guns in the streets, easier pointing (22 Dec 2026)
 - Town streets are open to horse and guns again: blocks no longer swallow the street cells next to them, and streets are wider.
 - Horse and guns among houses go in file and follow each other's tracks round corners; marching columns narrow to three files. They open out again once clear.

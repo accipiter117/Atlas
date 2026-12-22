@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Not So Fragile Antiquity</title>
+<meta name="claude:search" content="A real-time ancient battle seen as a tabletop of painted miniatures. You lead Roman maniples of hastati and principes, with velites in front, against Gallic warbands in 225 BC: throw pila, hold the shield line, relieve tired men with fresh ones, form testudo and orbis, on a new field of farmsteads, hamlets, woods and streams each time. A tilt-shift lens makes the field look like a model diorama.">
+<style>
+@font-face{font-family:Cinzel;font-weight:700;src:url(fonts/cinzel-latin-700-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'EB Garamond';font-weight:400;src:url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'EB Garamond';font-weight:600;src:url(fonts/eb-garamond-latin-600-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'EB Garamond';font-weight:700;src:url(fonts/eb-garamond-latin-700-normal.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light;--ink:#2b1d12;--dim:#65533b;--paper:#efe2c0;--wood:#e4d3a8;--wood2:#f6ecd2;--line:#a88d5c;--gold:#8a6210;--red:#8e1d16;--blue:#2f6a50}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#15110c;color:var(--ink);font:16px/1.35 "EB Garamond",Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+canvas{position:fixed;inset:0;display:block}
+#lensout{image-rendering:auto;width:100vw;height:100vh}
+#lensbox select{font:inherit;background:var(--wood2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px}
+#view{z-index:1;touch-action:none}
+button{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;min-height:28px}
+.panel button{font-size:12.5px}
+body.noui .panel,body.noui #toasts{opacity:0;pointer-events:none}.panel{transition:opacity .25s}
+button:hover:not(:disabled){border-color:var(--gold)}button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+button.on{background:var(--red);border-color:#5e120d;color:#f8ebc8}button:disabled{opacity:.35;cursor:default}
+.panel{position:fixed;z-index:3;background:rgba(239,226,192,.95);border:1.5px solid var(--line);box-shadow:0 3px 10px rgba(0,0,0,.35);border-radius:6px}
+</style>
+</head>
+<body>
+<canvas id="lensout"></canvas>
+<canvas id="view"></canvas>
+
+<style>
+#top{left:10px;top:8px;display:flex;align-items:center;gap:10px;padding:5px 12px;font-size:13px;background:linear-gradient(#4a1510,#320d0a);color:#f3e3b5;border-color:#b8861b}#top #armies,#top .pts,#top #reserves{color:#e6d3a0}#top #clock,#top .pts b{color:#f0c040}#top .bar{background:rgba(255,255,255,.18)}
+#top h1{margin:0;font:700 14px/1 Cinzel,Georgia,serif;letter-spacing:.01em}
+#topbtns{right:10px;top:8px;display:flex;gap:4px;padding:4px}
+#armies{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px}
+.bar{width:64px;height:5px;background:rgba(60,40,15,.22);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:100%}
+#robar{background:#d0452f}#gabar{background:#2f6a50}
+#clock{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700;width:44px}
+#top .sp{flex:1}.pts{margin-left:8px;color:var(--dim)}.pts b{color:var(--gold)}
+#minibox{right:10px;bottom:8px;padding:4px;line-height:0}#mini{position:static;width:240px;height:180px;border-radius:6px;cursor:crosshair;touch-action:none}
+#lensbox{right:10px;top:46px;padding:12px 14px;display:grid;grid-template-columns:auto 140px;gap:8px 12px;align-items:center;font-size:13px}
+#lensbox[hidden]{display:none}
+#lensbox input[type=range]{width:140px;accent-color:var(--gold)}
+#help{right:10px;top:46px;padding:14px 16px;width:min(360px,calc(100vw - 24px));font-size:13px}
+#help[hidden]{display:none}#help h3{margin:0 0 6px;font:700 16px Cinzel,serif}#help p{margin:4px 0}
+kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid var(--line);border-radius:4px;padding:2px 5px}
+</style>
+<div id="top" class="panel">
+  <h1>A Not So Fragile Antiquity</h1>
+  <div id="armies"><span>Rome</span><span class="bar"><i id="robar"></i></span><span id="clock" title="Time until nightfall">15:00</span><span class="bar"><i id="gabar"></i></span><span>Gauls</span><span id="reserves" title="Men waiting in reserve for drafts">Reserves 48</span><span class="pts" title="Points from the places you hold, scored every minute: Romans to Gauls">Points <b id="score">0 : 0</b></span></div>
+</div>
+<div id="topbtns" class="panel">
+  <button id="bSpeed" title="Game speed">1×</button>
+  <button id="bPause" title="Pause (Space)">Pause</button>
+  <button id="bSound" title="Sound (M)">Sound on</button>
+  <button id="bLens">Settings</button>
+  <button id="bHelp">Controls</button>
+</div>
+<div id="lensbox" class="panel" hidden>
+  <label for="sZoom">Zoom</label><input id="sZoom" type="range" min="60" max="350" value="155">
+  <label for="sBand">Focus size</label><input id="sBand" type="range" min="2" max="80" value="10">
+  <label for="sBlur">Blur</label><input id="sBlur" type="range" min="0" max="100" value="40">
+  <label for="sLens">Lens</label><input id="sLens" type="range" min="0" max="100" value="45">
+  <label for="sGrain">Film grain</label><input id="sGrain" type="range" min="0" max="100" value="50">
+  <label for="sMood">Look</label><select id="sMood"><option value="grim">Grim</option><option value="bright">Bright tabletop</option></select>
+  <label for="cSun">Hard sun</label><input id="cSun" type="checkbox" checked>
+  <label for="sQual">Quality</label><select id="sQual"><option value="auto">Auto</option><option value="1">High</option><option value=".75">Medium</option><option value=".55">Low</option></select>
+  <label for="sMusic">Music</label><input id="sMusic" type="range" min="0" max="100" value="50">
+  <label for="sFx">Effects</label><input id="sFx" type="range" min="0" max="100" value="80">
+</div>
+<div id="help" class="panel" hidden>
+  <h3>Orders</h3>
+  <p><b>Click</b> a unit (or its card, or <kbd>1</kbd> to <kbd>9</kbd>) to command it. The camera follows it. <b>Shift-click</b> makes a group; click a line's name (or <kbd>B</kbd>) to take all its units at once.</p>
+  <p><b>Drag</b> on the ground to draw where a unit should stand: the length sets how wide and how deep. <b>Click the ground</b> to march, <b>Shift-click</b> to queue stops, <b>click an enemy</b> to move up to them.</p>
+  <p><kbd>X</kbd> charge &middot; <kbd>E</kbd> relieve the line &middot; <kbd>L</kbd> line &middot; <kbd>C</kbd> column &middot; <kbd>T</kbd> testudo &middot; <kbd>Q</kbd> orbis &middot; <kbd>H</kbd> hold pila &middot; <kbd>Z</kbd> halt &middot; <kbd>R</kbd> reinforce</p>
+  <p><b>Right-drag</b> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to look around, <b>scroll</b> to zoom, <kbd>F</kbd> to follow again, <kbd>Space</kbd> to pause, <kbd>M</kbd> for sound, <kbd>U</kbd> to hide the interface.</p>
+  <h3>How to fight</h3>
+  <p><b>Pila.</b> Each maniple carries two volleys (the arrows on its card) and throws by itself at about 30 paces. A volley kills a few, drags down their shields and breaks up their rush.</p>
+  <p><b>Tiredness.</b> The blue bar on each card. Fighting wears men out, and spent men hit half as hard. Gauls hit much harder in their first rush but tire nearly twice as fast: ride out the first ten seconds.</p>
+  <p><b>Relieve the line.</b> When a maniple tires, press <kbd>E</kbd>. The nearest fresh unit behind steps up, pila first, and the tired one falls back to rest. Keep the principes close behind.</p>
+  <p><b>Testudo</b> is almost proof against missiles but slow and poor in a fight. <b>Orbis</b> faces every way. Charging downhill into men who are tired, disordered or caught from the flank goes best: hover over an enemy to see the odds and why.</p>
+  <p><b>The ground.</b> Farmsteads, the hamlet and the chieftain's hall score points every minute. Woods hide light troops and break up formed ranks. Fences and banks give cover, and disorder whoever climbs them.</p>
+  <p class="credits">Sprites from the Atlas Sprite Forge. All sound and music is made in the browser.</p>
+</div>
+
+<style>
+#toasts{position:fixed;z-index:3;top:46px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.toast{background:rgba(239,226,192,.95);border:1px solid var(--line);border-left:3px solid var(--gold);padding:4px 10px;border-radius:5px;font-weight:600;font-size:12.5px;transition:opacity .6s}
+.toast.ga{border-left-color:#2f6a50}.toast.ro{border-left-color:var(--red)}.toast.out{opacity:0}
+#bottom{left:10px;bottom:8px;padding:5px;display:flex;flex-direction:column;gap:5px;max-width:calc(100vw - 280px)}
+#orders{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+#oname{font:700 13px Cinzel,serif;margin:0 6px 0 3px;color:var(--gold);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#orders button small{opacity:.6;margin-left:3px;font-size:10.5px}
+#orders button.ready{border-color:#3d7a2a;box-shadow:0 0 0 1.5px #3d7a2a}#reserves{margin-left:10px;color:var(--ink)}
+#cards{display:flex;flex-wrap:wrap;gap:4px}
+.brig{display:flex;gap:3px;align-items:stretch;padding-right:4px;border-right:1px solid var(--line)}.brig:last-child{border-right:0}
+.bh{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10.5px;padding:3px 1px;min-height:0;color:var(--gold);background:transparent}
+.card.on .st,.card.on b{color:#f0dcae}.card .wind{height:2px;margin-top:1px}.card u{display:block;height:100%;background:#6f93b8}
+.card{display:grid;grid-template-columns:auto 1fr;gap:0 5px;text-align:left;padding:3px 6px;width:126px;font-size:13px;line-height:1.22}.card.lead{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.card b{grid-row:1/3;align-self:center;color:var(--gold)}.card .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .st{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card i{grid-column:1/3;height:3px;background:rgba(60,40,15,.22);border-radius:2px;overflow:hidden;margin-top:2px}.card em{display:block;height:100%}
+.card.dead{opacity:.45}
+
+</style>
+<div id="toasts"></div>
+<div id="tut" class="tut" hidden><div class="tutbox" id="tutBox"><p id="tutText"></p><div class="tutb"><button id="tutSkip">Skip tutorial</button><button id="tutNext" class="go" hidden>Next</button></div></div></div>
+<div id="minibox" class="panel"><canvas id="mini" width="240" height="180" aria-label="Map of the whole field: click to look there"></canvas></div>
+<div id="bottom" class="panel">
+  <div id="orders">
+    <span id="oname"></span>
+    <button data-c="line">Line<small>L</small></button>
+    <button data-c="column">Column<small>C</small></button>
+    <button data-c="testudo" title="Shields to the front and overhead: slow, nearly proof against missiles, poor in a fight">Testudo<small>T</small></button>
+    <button data-c="square" title="A ring of shields facing every way: the answer to horse">Orbis<small>Q</small></button>
+    <button data-c="charge">Charge<small>X</small></button>
+    <button data-c="relieve" title="The nearest fresh unit behind takes over, and this one falls back to rest">Relieve the line<small>E</small></button>
+    <button data-c="hold" title="Keep the pila in hand">Hold pila<small>H</small></button>
+    <button data-c="halt">Halt<small>Z</small></button>
+    <button data-c="reinforce">Reinforce<small>R</small></button>
+  </div>
+  <div id="cards"></div>
+</div>
+
+<style>
+.cover{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(20,15,9,.55),rgba(10,8,5,.88))}
+.cover[hidden]{display:none}
+.cover .box{width:min(560px,calc(100vw - 32px));padding:26px 28px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.cover h2{margin:0 0 6px;font:700 32px/1.12 Cinzel,Georgia,serif;color:var(--red)}
+.cover p{margin:8px 0;color:var(--ink);font-size:16px}.cover .dim{color:var(--dim);font-size:13px}
+.cover button{margin-top:14px;font-size:17px;padding:10px 18px;background:var(--red);border-color:#5e120d;color:#f8ebc8}
+.diff{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}.diff span{color:var(--dim);margin-right:4px}.diff button{margin:0;font-size:14px;padding:6px 12px;background:var(--wood2);border-color:var(--line);color:var(--ink)}.diff button.on{background:var(--red);border-color:#5e120d;color:#f8ebc8}
+.size{display:flex;align-items:stretch;gap:6px;margin-top:14px;flex-wrap:wrap}.size span{color:var(--dim);margin-right:4px;align-self:center}
+.size button{flex:1 1 0;margin:0;font-size:14px;padding:6px 12px;background:var(--wood2);border-color:var(--line);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:44px}.size button.on{background:var(--red);border-color:#5e120d;color:#f8ebc8}
+.size small{font-size:11.5px;color:var(--dim);font-weight:400}.size button.on small{color:#ecd6a4}
+.startrow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}.startrow button{margin-top:14px}
+.cover .tutbtn{background:var(--wood2);border-color:var(--line);display:flex;flex-direction:column;align-items:flex-start}.cover .tutbtn small{font-size:11.5px;color:var(--dim)}
+.cover .tutbtn.first{border-color:#ff7a1a;box-shadow:0 0 0 2px rgba(255,122,26,.35)}
+.tut{position:fixed;inset:0;pointer-events:none;z-index:4}.tut[hidden]{display:none}
+.tutbox{position:absolute;left:50%;transform:translateX(-50%);width:min(92vw,480px);background:rgba(12,9,6,.95);border:3px solid #ff7a1a;border-radius:12px;color:#fff;padding:14px 16px 10px;pointer-events:auto;font-size:16px;line-height:1.45}
+.tutbox[hidden]{display:none}.tut.top .tutbox{top:56px}.tut.bottom .tutbox{bottom:230px}
+.tutbox p{margin:0 0 10px}.tutb{display:flex;justify-content:space-between;gap:8px}
+.tutb button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#ddd;font-size:13px}
+.tutb button.go{background:#ff7a1a;border-color:#ff7a1a;color:#140c05;font-weight:700;font-size:15px}.tutb button[hidden]{display:none}
+#progbar{height:5px;background:rgba(60,40,15,.22);border-radius:3px;overflow:hidden;margin-top:12px}#prog{height:100%;width:0;background:var(--gold);transition:width .2s}
+</style>
+<div id="intro" class="cover">
+  <div class="box">
+    <h2>A Not So Fragile Antiquity</h2>
+    <p>225 BC. The Gauls have crossed the Alps, and only your maniples stand on the road to Rome.</p>
+    <p>Hold the hastati together through the first rush, pila first, then bring up the principes. Take the farmsteads for points until nightfall, or break the warbands outright.</p>
+    <div class="size ground" role="group" aria-label="Ground"><span>Ground</span><button data-g="random" class="on" aria-pressed="true">Random<small>Either one</small></button><button data-g="country" aria-pressed="false">Open country<small>Farmsteads and a grove</small></button><button data-g="villages" aria-pressed="false">Hamlets<small>Round houses on the roads</small></button></div>
+    <p class="dim">Click a unit to command it, drag on the ground to draw its line, <kbd>X</kbd> to charge, <kbd>E</kbd> to relieve a tired line. The rest is under Controls.</p>
+    <div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div>
+    <div id="progbar"><div id="prog"></div></div>
+    <div class="startrow"><button id="begin" disabled>Mustering the armies…</button></div>
+  </div>
+</div>
+<div id="end" class="cover" hidden>
+  <div class="box"><h2 id="endT"></h2><p id="endP"></p><div class="size ground" role="group" aria-label="Ground"><span>Ground</span><button data-g="random" class="on" aria-pressed="true">Random<small>Either one</small></button><button data-g="country" aria-pressed="false">Open country<small>Farmsteads and a grove</small></button><button data-g="villages" aria-pressed="false">Hamlets<small>Round houses on the roads</small></button></div><div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div><button id="again">Fight again</button></div>
+</div>
+
+<script src="meta.js"></script>
+<script src="map.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

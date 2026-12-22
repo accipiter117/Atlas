@@ -2,6 +2,165 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "antiquity-gaul-chieftain",
+      "name": "Chieftain",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "march",
+        "run",
+        "stab",
+        "hurt",
+        "death",
+        "command"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-gaul-gaesatus",
+      "name": "Gaesatus",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "march",
+        "run",
+        "stab",
+        "brace",
+        "brace-march",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-gaul-warrior-blue",
+      "name": "Gallic warrior, blue check",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "march",
+        "run",
+        "stab",
+        "brace",
+        "brace-march",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-gaul-warrior-green",
+      "name": "Gallic warrior, green check",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "march",
+        "run",
+        "stab",
+        "brace",
+        "brace-march",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-roman-centurion",
+      "name": "Centurion",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "march",
+        "run",
+        "stab",
+        "hurt",
+        "death",
+        "command"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-roman-hastatus",
+      "name": "Hastatus",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "idle-s",
+        "march",
+        "march-s",
+        "run",
+        "run-p",
+        "throw",
+        "stab",
+        "brace",
+        "brace-march",
+        "roof",
+        "roof-march",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-roman-princeps",
+      "name": "Princeps",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "idle-s",
+        "march",
+        "march-s",
+        "run",
+        "run-p",
+        "throw",
+        "stab",
+        "brace",
+        "brace-march",
+        "roof",
+        "roof-march",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-roman-velite",
+      "name": "Velite",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "march",
+        "run",
+        "throw",
+        "stab",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-round-house",
+      "name": "Gallic round house",
+      "template": "building",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-aedirn-aedirnian-militia",
       "name": "Aedirnian militia (Aedirn)",
       "template": "man-at-arms",
