@@ -70,6 +70,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
 </div>
 <div id="help" class="panel" hidden>
   <h3>Orders</h3>
+  <p>New to the game? The <b>Tutorial</b> on the start screen walks you through every order in about five minutes.</p>
   <p><b>Click</b> a regiment (or its card, or <kbd>1</kbd> to <kbd>9</kbd>) to command it. The camera follows it. <b>Shift-click</b> adds regiments to a group; click a brigade's name (or <kbd>B</kbd>) to take the whole brigade. Orders go to the whole group, and dragging a line shares it out between them.</p>
   <p><b>Click a farm or the village</b> with an infantry regiment selected to garrison it. The map in the corner shows the whole field: click it to look there.</p>
   <p><b>Drag</b> on the ground to form its line there: the length sets the frontage, and it faces away from you if you drag left to right.</p>
@@ -106,6 +107,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
 
 </style>
 <div id="toasts"></div>
+<div id="tut" class="tut" hidden><div class="tutbox" id="tutBox"><p id="tutText"></p><div class="tutb"><button id="tutSkip">Skip tutorial</button><button id="tutNext" class="go" hidden>Next</button></div></div></div>
 <div id="minibox" class="panel"><canvas id="mini" width="240" height="180" aria-label="Map of the whole field: click to look there"></canvas></div>
 <div id="bottom" class="panel">
   <div id="orders">
@@ -133,6 +135,15 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
 .size{display:flex;align-items:stretch;gap:6px;margin-top:14px;flex-wrap:wrap}.size span{color:var(--dim);margin-right:4px;align-self:center}
 .size button{flex:1 1 0;margin:0;font-size:14px;padding:6px 12px;background:var(--wood2);border-color:var(--line);display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:44px}.size button.on{background:#6b4f24;border-color:var(--gold)}
 .size small{font-size:11.5px;color:var(--dim);font-weight:400}.size button.on small{color:#e6d6ae}
+.startrow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}.startrow button{margin-top:14px}
+.cover .tutbtn{background:var(--wood2);border-color:var(--line);display:flex;flex-direction:column;align-items:flex-start}.cover .tutbtn small{font-size:11.5px;color:var(--dim)}
+.cover .tutbtn.first{border-color:#ff7a1a;box-shadow:0 0 0 2px rgba(255,122,26,.35)}
+.tut{position:fixed;inset:0;pointer-events:none;z-index:4}.tut[hidden]{display:none}
+.tutbox{position:absolute;left:50%;transform:translateX(-50%);width:min(92vw,480px);background:rgba(12,9,6,.95);border:3px solid #ff7a1a;border-radius:12px;color:#fff;padding:14px 16px 10px;pointer-events:auto;font-size:16px;line-height:1.45}
+.tutbox[hidden]{display:none}.tut.top .tutbox{top:56px}.tut.bottom .tutbox{bottom:230px}
+.tutbox p{margin:0 0 10px}.tutb{display:flex;justify-content:space-between;gap:8px}
+.tutb button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#ddd;font-size:13px}
+.tutb button.go{background:#ff7a1a;border-color:#ff7a1a;color:#140c05;font-weight:700;font-size:15px}.tutb button[hidden]{display:none}
 #progbar{height:5px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:12px}#prog{height:100%;width:0;background:var(--gold);transition:width .2s}
 </style>
 <div id="intro" class="cover">
@@ -144,7 +155,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
     <p class="dim">Click a regiment to command it, drag on the ground to form its line, <kbd>Q</kbd> for square, <kbd>X</kbd> to charge, <kbd>U</kbd> to hide the interface. Full controls are under Controls.</p>
     <div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div>
     <div id="progbar"><div id="prog"></div></div>
-    <button id="begin" disabled>Mustering the armies…</button>
+    <div class="startrow"><button id="begin" disabled>Mustering the armies…</button><button id="bTut" class="tutbtn" disabled>Tutorial<small>about 5 minutes</small></button></div>
   </div>
 </div>
 <div id="end" class="cover" hidden>

@@ -38,3 +38,21 @@ test('a battle loads and plays without errors', async ({ page }, info) => {
   await page.screenshot({ path: `test-results/over-the-top-1815-${info.project.name}.png` });
   expect(errors).toEqual([]);
 });
+
+test('the tutorial starts, waits for the taught action and can be skipped', async ({ page }, info) => {
+  test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
+  test.setTimeout(120000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('over-the-top-1815/');
+  await expect(page.locator('#bTut')).toBeEnabled({ timeout: 60000 });
+  await page.locator('#bTut').click();
+  await expect(page.locator('#tutText')).toContainText('92nd');
+  // a skirmish on the tutorial's fixed field, with the battle held until the step is done
+  expect(await page.evaluate(() => [window.__dbg.map.W, window.__tut.TUT.frozen])).toEqual([1900, true]);
+  await page.locator('#cards .card').nth(1).click();
+  await expect(page.locator('#tutText')).toContainText('march', { timeout: 20000 });
+  await page.locator('#tutSkip').click();
+  expect(await page.evaluate(() => window.__tut.TUT.active)).toBe(false);
+  expect(errors).toEqual([]);
+});
