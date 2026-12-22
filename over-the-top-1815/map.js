@@ -106,7 +106,11 @@ window.MAPGEN = (() => {
     const addBuilding = (x, y, w, h, name, houses, walled, o = {}) => {
       const b = { x, y, w, h, name, houses, walled, holder: null, r: Math.max(w, h) / 2 + 18, tough: o.tough || 1, built: !!o.built, spots: o.spots || null };
       const bi = map.buildings.length; map.buildings.push(b);
-      for (let r = Math.floor((y - h / 2) / CELL); r <= Math.floor((y + h / 2) / CELL); r++) for (let c = Math.floor((x - w / 2) / CELL); c <= Math.floor((x + w / 2) / CELL); c++) if (c >= 0 && c < cols && r >= 0 && r < rows && ground[idx(c, r)] !== G.WATER) { ground[idx(c, r)] = o.built ? G.BUILT : G.YARD; bIdx[idx(c, r)] = bi; }
+      // a built block takes only the cells whose middle lies inside it, and never a street, so the streets stay open
+      for (let r = Math.floor((y - h / 2) / CELL); r <= Math.floor((y + h / 2) / CELL); r++) for (let c = Math.floor((x - w / 2) / CELL); c <= Math.floor((x + w / 2) / CELL); c++) {
+        if (c < 0 || c >= cols || r < 0 || r >= rows) continue; const g = ground[idx(c, r)]; if (g === G.WATER) continue;
+        if (o.built && (g === G.ROAD || g === G.BRIDGE || Math.abs((c + .5) * CELL - x) > w / 2 || Math.abs((r + .5) * CELL - y) > h / 2)) continue;
+        ground[idx(c, r)] = o.built ? G.BUILT : G.YARD; bIdx[idx(c, r)] = bi; }
       if (walled) { const x0 = x - w / 2, x1 = x + w / 2, y0 = y - h / 2, y1 = y + h / 2;
         addHedge(x0, y0, x1, y0, true); addHedge(x0, y1, x0 + w * .42, y1, true); addHedge(x0 + w * .62, y1, x1, y1, true); addHedge(x0, y0, x0, y1, true); addHedge(x1, y0, x1, y1, true); }
       return b;
@@ -152,7 +156,7 @@ window.MAPGEN = (() => {
       // gardens, a market square by the church. Streets are the only quick way through and blocks hide movement.
       const ri = Math.abs(roadXs[0] - W / 2) < Math.abs(roadXs[1] - W / 2) ? 0 : 1;
       const cy0 = clampY(streamY(roadXs[ri]), H * .4, H * .6), cx = roadXAt(ri, cy0);
-      const BW = R(170, 200) * S, BH = R(120, 145) * S, nx = SC > .8 ? 3 : 2, ny = 2, ST = 13 * S;
+      const BW = R(170, 200) * S, BH = R(120, 145) * S, nx = SC > .8 ? 3 : 2, ny = 2, ST = 22 * S;
       const tx0 = cx - nx * BW, tx1 = cx + nx * BW, ty0 = Math.max(H * .3, cy0 - ny * BH), ty1 = Math.min(H * .7, cy0 + ny * BH);
       map.towns.push({ x0: tx0, y0: ty0, x1: tx1, y1: ty1, name: 'Saint-Aubert' });
       clearArea(tx0 - 30, ty0 - 30, tx1 + 30, ty1 + 30);
@@ -262,6 +266,15 @@ window.MAPGEN = (() => {
     map.moveMul = (kind, x, y) => MOVE[kind][map.at(x, y)] ?? 1;
     map.isWood = (x, y) => map.at(x, y) === G.WOOD;
     map.isBuilt = (x, y) => map.at(x, y) === G.BUILT;
+    // nearest point horse and guns can stand on (not wood, not houses), searching outwards cell by cell
+    map.nearestOpen = (x, y) => { const [c0, r0] = cellOf(x, y);
+      for (let k = 0; k < 12; k++) { let best = null, bd = 1e9;
+        for (let dr = -k; dr <= k; dr++) for (let dc = -k; dc <= k; dc++) { if (Math.max(Math.abs(dr), Math.abs(dc)) !== k) continue; const c = c0 + dc, r = r0 + dr; if (c < 0 || r < 0 || c >= cols || r >= rows) continue;
+          const g = ground[idx(c, r)]; if (g === G.WOOD || g === G.BUILT || g === G.WATER) continue; const px = (c + .5) * CELL, py = (r + .5) * CELL, d = Math.hypot(px - x, py - y); if (d < bd) { bd = d; best = { x: px, y: py }; } }
+        if (best) return best; }
+      return null; };
+    // can horse or guns go straight from a to b, with no wood or houses in the way?
+    map.clearRun = (ax, ay, bx, by) => { const n = Math.ceil(Math.hypot(bx - ax, by - ay) / 10); for (let k = 1; k < n; k++) { const g = map.at(ax + (bx - ax) * k / n, ay + (by - ay) * k / n); if (g === G.WOOD || g === G.BUILT) return false; } return true; };
     // is a hedge or wall within d of this point? (for telling a regiment it lines one)
     map.nearHedge = (x, y, d) => map.hedges.find(h => { const vx = h.x1 - h.x0, vy = h.y1 - h.y0, L2 = vx * vx + vy * vy || 1, t = Math.max(0, Math.min(1, ((x - h.x0) * vx + (y - h.y0) * vy) / L2)); return Math.hypot(h.x0 + vx * t - x, h.y0 + vy * t - y) < d; });
     // can a man at a (eye height ha above the ground) see b? Woods deeper than 50 px and the lie of the land block the view.

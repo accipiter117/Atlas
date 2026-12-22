@@ -488,8 +488,21 @@ function mkFig(r, key, role, gun) {
 }
 const alive = r => r._al || (r._al = r.men.filter(m => m.alive));
 const strength = r => r.kind === 'art' ? alive(r).filter(m => m.role !== 'gun').length : alive(r).length;
+// a point d paces back along the way the regiment has come (its trail), for single file in the streets
+function trailAt(r, d) {
+  let px = r.x, py = r.y;
+  for (let i = (r.trail || []).length - 1; i >= 0; i--) { const q = r.trail[i], L = Math.hypot(px - q.x, py - q.y); if (L >= d) return { x: px + (q.x - px) * d / L, y: py + (q.y - py) * d / L, face: Math.atan2(py - q.y, px - q.x) }; d -= L; px = q.x; py = q.y; }
+  const b = FWD(r.face); return { x: px - b.x * d, y: py - b.y * d, face: r.face };
+}
 function slots(r) {
   const ms = r.kind === 'art' ? r.men : alive(r), n = ms.length, f = FWD(r.face), l = LAT(r.face), out = [];
+  // horse and guns among houses follow in each other's tracks, so the file bends round corners with the street
+  if (r.narrow && !r.garrison && (r.kind === 'cav' || r.kind === 'art')) {
+    if (r.kind === 'cav') { for (let i = 0; i < n; i++) { const t = trailAt(r, i * 26); out.push({ x: t.x, y: t.y, face: t.face, rank: i }); } return out; }
+    for (let i = 0; i < n; i++) { const g = Math.floor(i / 3), role = i % 3, t = trailAt(r, g * 72 + (role === 0 ? 0 : role === 1 ? -6 : 16)), L = LAT(t.face);
+      const side = role === 0 ? 0 : role === 1 ? -12 : 12; out.push({ x: t.x + L.x * side, y: t.y + L.y * side, face: t.face + (role === 1 ? .6 : role === 2 ? -.4 : 0), rank: 0 }); }
+    return out;
+  }
   const at = (a, b) => ({ x: r.x + l.x * a - f.x * b, y: r.y + l.y * a - f.y * b });
   if (r.garrison) {
     const b = r.garrison, hw = b.w / 2 - 8, hh = b.h / 2 - 8, per = 4 * (hw + hh);
@@ -504,7 +517,7 @@ function slots(r) {
     for (let i = 0; i < n; i++) { const rank = Math.floor(i / files), file = i % files, inRank = Math.min(files, n - rank * files);
       out.push({ ...at((file - (inRank - 1) / 2) * FILE, rank * RANK), face: r.face, rank }); }
   } else if (r.form === 'column') {
-    const files = 6;
+    const files = r.narrow ? 3 : 6;
     for (let i = 0; i < n; i++) { const rank = Math.floor(i / files), file = i % files, inRank = Math.min(files, n - rank * files);
       out.push({ ...at((file - (inRank - 1) / 2) * FILE, rank * (RANK - 1)), face: r.face, rank }); }
   } else if (r.form === 'square') {
@@ -517,13 +530,13 @@ function slots(r) {
     for (let i = 0; i < n; i++) { const m = ms[i];
       out.push({ ...at((i - (n - 1) / 2) * sp + m.jx, (i % 2) * 14 + m.jy), face: r.face, rank: 0 }); }
   } else if (r.form === 'cavline' || r.form === 'cavcol') {
-    const files = r.form === 'cavcol' ? 2 : clamp(r.files || Math.ceil(n / 2), 1, n);
+    const files = r.narrow ? 1 : r.form === 'cavcol' ? 2 : clamp(r.files || Math.ceil(n / 2), 1, n);
     for (let i = 0; i < n; i++) { const rank = Math.floor(i / files), file = i % files, inRank = Math.min(files, n - rank * files);
       out.push({ ...at((file - (inRank - 1) / 2) * HFILE, rank * HRANK), face: r.face, rank }); }
   } else if (r.form === 'battery') {
     const guns = n / 3;
-    for (let i = 0; i < n; i++) { const g = Math.floor(i / 3), role = i % 3, gx = (g - (guns - 1) / 2) * 64;
-      out.push(role === 0 ? { ...at(gx, 0), face: r.face } : role === 1 ? { ...at(gx - 14, -6), face: r.face + 0.6 } : { ...at(gx + 15, 14), face: r.face - 0.4 }); }
+    for (let i = 0; i < n; i++) { const g = Math.floor(i / 3), role = i % 3, gx = r.narrow ? 0 : (g - (guns - 1) / 2) * 64, gz = r.narrow ? g * 72 : 0; // in a street the guns go one behind another
+      out.push(role === 0 ? { ...at(gx, gz), face: r.face } : role === 1 ? { ...at(gx - 14, gz - 6), face: r.face + 0.6 } : { ...at(gx + 15, gz + 14), face: r.face - 0.4 }); }
   }
   return out;
 }
@@ -540,13 +553,15 @@ const regRadius = r => r.garrison ? r.garrison.r : r.form === 'line' ? Math.max(
 function order(r, o) {
   if (!r || r.state === 'rout' || r.state === 'gone' || r.side !== 'gb' && o.player) return;
   r.charge = null; r.target = null; if (!o.keep) r.queue = []; if (r.melee) return;
+  // horse and guns sent onto houses stop in the nearest street or open ground instead
+  if ((o.type === 'move' || o.type === 'form') && (r.kind === 'cav' || r.kind === 'art') && MAP.isBuilt(o.x, o.y)) { const q = MAP.nearestOpen(o.x, o.y); if (q) { o = { ...o, x: q.x, y: q.y }; if (o.player) toast(r, `${r.short}: ${r.kind === 'cav' ? 'horse' : 'guns'} keep to the streets`); } }
   if (o.type === 'move' || o.type === 'form' || o.type === 'garrison') { leaveGarrison(r); r.wantG = null; r.path = routeFor(r, o.x ?? o.b.x, o.y ?? o.b.y); }
   if (o.type === 'garrison') { r.wantG = o.b; r.tx = o.b.x; r.ty2 = o.b.y; if (r.kind === 'line' && r.form === 'square') setForm(r, 'column'); }
   if ((o.type === 'attack' || o.type === 'charge') && r.kind === 'cav' && o.target) {
-    const t = o.target, why = t.garrison ? `horse cannot charge a garrison in ${t.garrison.name}` : MAP.isWood(t.x, t.y) ? 'horse cannot charge into a wood' : null;
+    const t = o.target, why = t.garrison ? `horse cannot charge a garrison in ${t.garrison.name}` : MAP.isWood(t.x, t.y) ? 'horse cannot charge into a wood' : MAP.isBuilt(t.x, t.y) ? 'horse cannot charge in among the houses' : null;
     if (why) { if (r.side === 'gb') toast(r, `${r.short}: ${why}`, true); return; }
   }
-  if ((o.type === 'move' || o.type === 'form') && (r.kind === 'cav' || r.kind === 'art') && (MAP.isWood(o.x, o.y) || MAP.isBuilt(o.x, o.y))) { if (o.player) toast(r, `${r.short}: ${r.kind === 'cav' ? 'horse' : 'guns'} cannot go into the ${MAP.isWood(o.x, o.y) ? 'wood' : 'houses: keep to the streets'}`, true); r.path = []; return; }
+  if ((o.type === 'move' || o.type === 'form') && (r.kind === 'cav' || r.kind === 'art') && MAP.isWood(o.x, o.y)) { if (o.player) toast(r, `${r.short}: ${r.kind === 'cav' ? 'horse' : 'guns'} cannot go into the wood`, true); r.path = []; return; }
   if (o.type === 'move') { r.tx = o.x; r.ty2 = o.y; if (o.face !== null && o.face !== undefined) r.tface = o.face; else if (Math.hypot(o.x - r.x, o.y - r.y) > 30) r.tface = Math.atan2(o.y - r.y, o.x - r.x); }
   if (o.type === 'form') { r.tx = o.x; r.ty2 = o.y; r.tface = o.face; if (o.files) r.files = o.files; if (r.kind === 'line' && r.form !== 'line') setForm(r, 'line'); }
   if (o.type === 'attack') { r.target = o.target; if (r.kind === 'cav') { r.charge = o.target; } }
@@ -687,9 +702,12 @@ function updateReg(r, dt) {
   if (r.charge && r.state !== 'rout') {
     const e = r.charge;
     if (e.state === 'gone' || strength(e) === 0 || e.hidden) { r.charge = null; }
-    else if (r.kind === 'cav' && (e.garrison || (MAP.isWood(e.x, e.y) && Math.hypot(e.x - r.x, e.y - r.y) < 120))) { r.charge = null; r.tx = r.x; r.ty2 = r.y; if (r.side === 'gb') toast(r, `${r.short} pull up: horse cannot charge ${e.garrison ? 'a garrison' : 'into a wood'}`, true); }
+    else if (r.kind === 'cav' && (e.garrison || ((MAP.isWood(e.x, e.y) || MAP.isBuilt(e.x, e.y)) && Math.hypot(e.x - r.x, e.y - r.y) < 120))) { r.charge = null; r.tx = r.x; r.ty2 = r.y; r.path = []; if (r.side === 'gb') toast(r, `${r.short} pull up: horse cannot charge ${e.garrison ? 'a garrison' : MAP.isWood(e.x, e.y) ? 'into a wood' : 'in among the houses'}`, true); }
     else {
-      r.tx = e.x; r.ty2 = e.y; r.tface = Math.atan2(e.y - r.y, e.x - r.x); r.path = [];
+      r.tx = e.x; r.ty2 = e.y; r.tface = Math.atan2(e.y - r.y, e.x - r.x);
+      // horse can't gallop through houses or trees: if they stand in the way, ride round by the streets (path renewed as the target moves)
+      if (r.kind === 'cav' && !MAP.clearRun(r.x, r.y, e.x, e.y)) { if (!r.path.length || T - (r.chaseT || -9) > 1.5) { r.chaseT = T; r.path = (MAP.findPath('cav', r.x, r.y, e.x, e.y) || []).slice(0, -1); } }
+      else r.path = [];
       speed = r.kind === 'cav' ? SPEED.gallop * (r.ty.spd || 1) : SPEED.run;
       if (r.kind === 'line' && r.form === 'square') setForm(r, 'column');
       // contact when any man is close to any enemy
@@ -712,20 +730,27 @@ function updateReg(r, dt) {
   if (r.garrison) speed = 0;
   // march by way of a bridge or ford when the stream is in the way
   let gx = r.tx, gy = r.ty2, wantFace = r.tface;
-  if (r.path.length && !r.charge && !r.melee && r.state !== 'rout') { const w = r.path[0]; if (Math.hypot(w.x - r.x, w.y - r.y) < 16) r.path.shift(); else { gx = w.x; gy = w.y; wantFace = Math.atan2(gy - r.y, gx - r.x); } }
+  if (r.path.length && (!r.charge || r.kind === 'cav') && !r.melee && r.state !== 'rout') { const w = r.path[0]; if (Math.hypot(w.x - r.x, w.y - r.y) < 16) r.path.shift(); else { gx = w.x; gy = w.y; wantFace = Math.atan2(gy - r.y, gx - r.x); } }
   else if (r.state === 'rout') r.path = [];
   const dx = gx - r.x, dy = gy - r.y, d = Math.hypot(dx, dy);
   r.moving = d > 3;
   if (r.moving && !(r.forming && r.form === 'square')) { const s = Math.min(d, speed * dt); let ux = dx / d, uy = dy / d;
-    if ((r.kind === 'cav' || r.kind === 'art') && !MAP.isWood(r.x, r.y)) {
-      const ok = (vx, vy) => [s, 6, 12, 18].every(k => !MAP.isWood(r.x + vx * (k + (k === s ? 0 : s)), r.y + vy * (k + (k === s ? 0 : s))));
+    const noGo = (x, y) => MAP.isWood(x, y) || MAP.isBuilt(x, y);
+    if ((r.kind === 'cav' || r.kind === 'art') && !noGo(r.x, r.y)) {
+      const ok = (vx, vy) => [s, 6, 12, 18].every(k => !noGo(r.x + vx * (k + (k === s ? 0 : s)), r.y + vy * (k + (k === s ? 0 : s))));
       if (!ok(ux, uy)) {
         let found = false; const sg = r.slide || 1;
-        if (!(MAP.isWood(gx, gy) && d < 90)) for (const a of [.6, 1.1, 1.57].flatMap(v => [v * sg, -v * sg])) { const c = Math.cos(a), sn = Math.sin(a), vx = ux * c - uy * sn, vy = ux * sn + uy * c; if (ok(vx, vy)) { ux = vx; uy = vy; r.slide = Math.sign(a); found = true; break; } }
-        if (!found) { ux = uy = 0; r.tx = r.x; r.ty2 = r.y; r.path = []; r.charge = null; if (r.side === 'gb' && r.state !== 'rout') toast(r, `${r.short}: ${r.kind === 'cav' ? 'horse' : 'guns'} cannot go into the wood`, true); }
+        if (!(noGo(gx, gy) && d < 90)) for (const a of [.6, 1.1, 1.57].flatMap(v => [v * sg, -v * sg])) { const c = Math.cos(a), sn = Math.sin(a), vx = ux * c - uy * sn, vy = ux * sn + uy * c; if (ok(vx, vy)) { ux = vx; uy = vy; r.slide = Math.sign(a); found = true; break; } }
+        if (!found) { const what = MAP.isBuilt(r.x + ux * 18, r.y + uy * 18) ? 'the houses' : 'the wood'; ux = uy = 0; r.tx = r.x; r.ty2 = r.y; r.path = []; r.charge = null; if (r.side === 'gb' && r.state !== 'rout') toast(r, `${r.short}: ${r.kind === 'cav' ? 'horse' : 'guns'} cannot get through ${what}`, true); }
       }
     }
     r.x += ux * s; r.y += uy * s; }
+  // in among houses a regiment narrows its front to fit the street (horse in single file, guns one behind another,
+  // a marching column three files wide), and opens out again a second and a half after it is clear of them
+  if (((r.kind === 'cav' || r.kind === 'art') && !r.charge) || (r.moving && r.form === 'column')) { const L2 = LAT(r.face), F2 = FWD(r.face);
+    if ([[40, 0], [-40, 0], [0, 40], [24, 28], [-24, 28]].some(([a, b]) => MAP.isBuilt(r.x + L2.x * a + F2.x * b, r.y + L2.y * a + F2.y * b))) r.narrowT = T; }
+  r.narrow = T - (r.narrowT ?? -9) < 1.5;
+  if (r.kind === 'cav' || r.kind === 'art') { const tr = r.trail || (r.trail = []), lq = tr[tr.length - 1]; if (!lq || Math.hypot(r.x - lq.x, r.y - lq.y) > 8) { tr.push({ x: r.x, y: r.y }); if (tr.length > 90) tr.shift(); } }
   // a march queued with Shift: on to the next stop once this one is reached
   if (!r.moving && r.queue.length && !r.charge && !r.melee && r.state !== 'rout' && !r.garrison && !(r.forming && r.form === 'square')) { const q = r.queue.shift(); order(r, { type: 'move', x: q.x, y: q.y, keep: true }); }
   if (r.wantG && !r.garrison && Math.hypot(r.wantG.x - r.x, r.wantG.y - r.y) < r.wantG.r && !r.melee) { if (!enterGarrison(r, r.wantG)) { r.wantG = null; r.tx = r.x; r.ty2 = r.y; } }
@@ -1016,7 +1041,7 @@ function aiTick(me = 'fr') {
       ai.home = ai.home || { x: r.x, y: r.y };
       if (r.charge || r.recoil > 0 || ai.rest > 0 || T < D.cav * SZ.time) { if (!r.charge && r.recoil <= 0 && !r.moving && Math.hypot(r.x - ai.home.x, r.y - ai.home.y) > 30) order(r, { type: 'move', x: ai.home.x, y: ai.home.y, face: FW }); continue; }
       // look for men caught in the open: not in square, not behind walls or among trees, ideally shaken, busy or disordered
-      const t = near(x => (x.kind === 'line' || x.kind === 'skirm' || x.kind === 'art' || x.kind === 'cav') && x.form !== 'square' && !x.garrison && !MAP.isWood(x.x, x.y)
+      const t = near(x => (x.kind === 'line' || x.kind === 'skirm' || x.kind === 'art' || x.kind === 'cav') && x.form !== 'square' && !x.garrison && !MAP.isWood(x.x, x.y) && !MAP.isBuilt(x.x, x.y)
         && (x.kind === 'cav' ? x.charge || x.morale < 60 : x.morale < 80 || x.dis > 0 || T - (x.lastFired || 0) < 6 || x.kind === 'art' || x.melee) && Math.hypot(x.x - r.x, x.y - r.y) < 1000);
       if (t && r.morale > 55) { order(r, { type: 'charge', target: t }); ai.rest = 24; toast(t, `${r.short} charging ${t.short}!${t.kind === 'line' ? ' Form square (Q)' : ''}`, true); }
       continue;
@@ -1510,10 +1535,24 @@ function label(ctx, r, x, y) {
 
 // ---------------- input ----------------
 let drag = null, hoverReg = null, keys = {}, paused = false, speedMul = 1;
+// The regiment under the pointer. First a man's own figure (made generous), then the whole block the regiment
+// covers: the box round its men along its facing, widened by about 16 screen pixels so even a thin line or a
+// zoomed-out regiment is easy to point at. Where blocks overlap, the one whose middle is nearer wins.
 function regAt(w) {
   let best = null, bd = 1e9;
   for (const m of figs) { if (!m.alive || m.reg.hidden || m.reg.state === 'gone') continue; const big = m.reg.kind === 'cav' || m.role === 'gun';
-    const dx = Math.abs(w.x - m.x), dy = w.y - (m.y - (big ? 18 : 12) * US); if (dx < (big ? 20 : 8) * US + 1 && Math.abs(dy) < (big ? 20 : 14) * US + 1) { const d = dx * dx + dy * dy; if (d < bd) { bd = d; best = m.reg; } } }
+    const dx = Math.abs(w.x - m.x), dy = w.y - (m.y - (big ? 18 : 12) * US); if (dx < (big ? 22 : 10) * US + 2 && Math.abs(dy) < (big ? 22 : 16) * US + 2) { const d = dx * dx + dy * dy; if (d < bd) { bd = d; best = m.reg; } } }
+  if (best) return best;
+  const pad = Math.max(10, 16 / cam.z);
+  for (const r of regs) {
+    if (r.hidden || r.state === 'gone') continue; const ms = alive(r); if (!ms.length) continue;
+    const f = FWD(r.face), l = LAT(r.face); let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9;
+    for (const m of ms) { const px = m.x - r.x, py = m.y - r.y, a = px * l.x + py * l.y, b = px * f.x + py * f.y; if (a < a0) a0 = a; if (a > a1) a1 = a; if (b < b0) b0 = b; if (b > b1) b1 = b; }
+    // figures stand up from their feet, so the box reaches a little further up the screen
+    const px = w.x - r.x, py = w.y + 10 - r.y, a = px * l.x + py * l.y, b = px * f.x + py * f.y;
+    if (a < a0 - pad || a > a1 + pad || b < b0 - pad - 8 || b > b1 + pad + 8) continue;
+    const d = Math.hypot(w.x - r.x, w.y - r.y); if (d < bd) { bd = d; best = r; }
+  }
   return best;
 }
 view.addEventListener('contextmenu', e => e.preventDefault());
