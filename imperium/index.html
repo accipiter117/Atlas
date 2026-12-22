@@ -2465,6 +2465,7 @@ function strike(a,d,kind,factor){
   return {dmg,notes};
 }
 async function attack(a,d,kind){
+  a.fought=d.fought=B.turn;
   if(a.gone||d.gone||B.over)return;
   if(d.c!==a.c){a.dir=d.c>a.c?'E':'W';}
   if(!B.instant){camPair(a,d,1.9);await camWait(300);}
@@ -2557,7 +2558,8 @@ async function sideTurn(side){
   B.side=side;B.claims={};
   for(const u of B.units)if(u.side===side&&!u.gone&&!u.routed){u.moved=false;u.acted=false;u.charge=0;u.spent=0;u.noMove=false;
     tickStatus(u);
-    if(!enemiesAdj(u).length)u.morale=Math.min(u.U.m+u.xp*5,u.morale+5+(genNear(u)?3:0));}
+    if(!enemiesAdj(u).length)u.morale=Math.min(u.U.m+u.xp*5,u.morale+5+(genNear(u)?3:0));
+    battleHeal(u);}
   if(side===1||B.auto)await runUnits(aiOrder(side));
 }
 async function endPlayerTurn(){
@@ -2697,6 +2699,21 @@ function engOff(u,f,now){const e=u.eng,k=engF(u,now);if(k<=0)return [0,0];
   const sh=k>0.95?Math.sin(now/240+(f.wob||0)*3)*2.2:0;
   return [e.vx*reach*k+sh,e.vy*reach*k+sh*0.4];}
 
+// ---------- tending the wounded between rounds
+// Men who have stayed out of the fighting for a full round bind wounds and drift back to the standard.
+// Your bodyguard (you and your own household men) has your physician and the pick of the reserves, so it recovers far faster.
+const HEAL_REST=3,HEAL_GUARD_REST=12,HEAL_GUARD_FIGHT=5;
+function battleHeal(u){
+  if(u.mx===undefined)u.mx=u.men;
+  if(u.dead||u.gone||u.routed||u.U.custom||has(u,'structure'))return;
+  const rested=!enemiesAdj(u).length&&!(u.fought>=B.turn-1);
+  const guard=u.t==='general';
+  const gain=guard?(rested?HEAL_GUARD_REST:HEAL_GUARD_FIGHT):(rested?HEAL_REST:0);
+  const cap=Math.max(u.mx,guard?100:u.mx);
+  const add=Math.min(gain,cap-u.men);
+  if(add>0){u.men+=add;floatText(u,'+'+add,'#4f8a2a');if(guard&&u.side===0&&!B.instant&&add>=5&&typeof addBLog==='function')addBLog('Your physician and household men tend the bodyguard: +'+add+' men.');}
+}
+
 // ===== Battle camera: zooms to whoever is acting, follows them as they move, and pans between them =====
 const CAM={on:true,fast:false};
 try{const s=JSON.parse(localStorage.getItem('imperium-cam')||'{}');if(s.on===false)CAM.on=false;if(s.fast)CAM.fast=true;}catch(e){}
@@ -2792,6 +2809,7 @@ function genBattlefield(prov,biome){
     B.roads.push(path);
     if(Math.random()<0.7){const s=path[Math.floor(path.length*rnd(0.3,0.7))];B.signs.push(s);}
   }
+  fixCrossings(T,R,C);
   // farms, villas and villages
   const free=(c,r)=>inMid(c)&&r>0&&r<R-1&&['plain','field','hill'].includes(T[r][c]);
   const cluster=(n)=>{let c=mid+Math.round(rnd(-2,2)),r=Math.round(rnd(1,R-2));const out=[];let guard=0;
@@ -2890,6 +2908,37 @@ function drawField(x,W,H){
 function terrainTip(c,r){const t=TERRAIN[T_OF(c,r)];const o=objectiveTip(c,r);return (o?o+'\n':'')+(t?t.tip:'');}
 
 const SWAY_MS=1400; // one sway frame every 1.4 s
+
+// ---------- make sure every bridge and ford really joins two banks, and that the banks are joined at all
+// A crossing placed where the river bends can lead from one bank straight back into the water. Those are
+// put back as river, and a crossing is then laid wherever the two banks face each other across one hex of water.
+function fixCrossings(T,R,C){
+  const isX=t=>t==='bridge'||t==='ford';
+  const comps=(passX)=>{const id=T.map(r=>r.map(()=>-1));let n=0;const size=[];
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){const t=T[r][c];if(id[r][c]>=0||t==='river'||(!passX&&isX(t)))continue;
+      const st=[[c,r]];id[r][c]=n;let k=0;while(st.length){const [a,b]=st.pop();k++;for(const [x,y] of nbrs(a,b)){if(y<0||y>=R||x<0||x>=C||id[y][x]>=0)continue;const t2=T[y][x];if(t2==='river'||(!passX&&isX(t2)))continue;id[y][x]=n;st.push([x,y]);}}
+      size.push(k);n++;}
+    return {id,size};};
+  const near=(id,c,r)=>new Set(nbrs(c,r).filter(([x,y])=>y>=0&&y<R&&x>=0&&x<C&&id[y][x]>=0).map(([x,y])=>id[y][x]));
+  // 1. crossings that do not touch two different banks go back to being river
+  let L=comps(false);
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(isX(T[r][c])&&near(L.id,c,r).size<2)T[r][c]='river';
+  // 2. join any banks still cut off from each other, preferring straight stretches near the middle rows
+  for(let guard=0;guard<6;guard++){
+    const P=comps(true);const big=P.size.map((s,i)=>s>=4?i:-1).filter(i=>i>=0);if(big.length<2)break;
+    L=comps(false);let best=null,bs=-1e9;
+    for(let r=1;r<R-1;r++)for(let c=1;c<C-1;c++){if(T[r][c]!=='river')continue;
+      const pc=new Set(nbrs(c,r).filter(([x,y])=>y>=0&&y<R&&x>=0&&x<C&&P.id[y][x]>=0).map(([x,y])=>P.id[y][x]));if(pc.size<2)continue;
+      const wet=nbrs(c,r).filter(([x,y])=>T[y]&&T[y][x]==='river').length;
+      const sc=-Math.abs(r-R/2)*0.6-(wet>2?3:0)+Math.random();if(sc>bs){bs=sc;best=[c,r];}}
+    if(!best)break;T[best[1]][best[0]]=B.paved&&Math.random()<0.5?'bridge':'ford';
+  }
+  // 3. a river with only one way over gets a second, in the other half of the field
+  const xs=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(isX(T[r][c]))xs.push([c,r]);
+  if(B.rivers.length&&xs.length===1){L=comps(false);const top=xs[0][1]<R/2;let best=null,bs=-1e9;
+    for(let r=1;r<R-1;r++){if((r<R/2)===top)continue;for(let c=1;c<C-1;c++){if(T[r][c]!=='river'||near(L.id,c,r).size<2)continue;const wet=nbrs(c,r).filter(([x,y])=>T[y]&&T[y][x]==='river').length;const sc=-(wet>2?3:0)+Math.random();if(sc>bs){bs=sc;best=[c,r];}}}
+    if(best)T[best[1]][best[0]]='ford';}
+}
 
 // ===== Ink map: hand-drawn pines, inked rivers, mountains and deserts on the world map, and the parchment battlefield =====
 // Built by build/make_mapink.py from the map mock-up (build/mock_*.js). Everything lives in one closure so names cannot clash with the game.
@@ -5156,6 +5205,11 @@ function syncFigs(u,cx,cy){
       if(!B.instant)(B.fallen=B.fallen||[]).push({x:f.x,y:f.y,key:u.U.sp,dir:f.dir,colour:u.colour,t:performance.now()+f.ph,pila:f.pila,arr:f.arr,big:BIGSP.includes(u.U.sp)});
     }
     // the rest close up into the new formation
+    const sl=slotsFor(u,u.figs.length);u.figs.forEach((f,i)=>f.slot=sl[i]);
+  }else if(n>u.figs.length){
+    // healed men rejoin from the rear and the ranks open out for them
+    const back=u.dir==='E'?-34:34;
+    while(u.figs.length<n){const i=u.figs.length;const f=newFig(u,i,[0,0],cx+back,cy+(Math.random()-0.5)*16);u.figs.push(f);}
     const sl=slotsFor(u,u.figs.length);u.figs.forEach((f,i)=>f.slot=sl[i]);
   }
 }

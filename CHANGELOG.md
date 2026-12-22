@@ -1,5 +1,9 @@
 # Changelog
 
+## Imperium, battle healing and river crossings (22 Dec 2026)
+- Units that stay out of the fighting for a full round get 3 men back each turn; your bodyguard gets 12 back out of combat and 5 even while fighting. Healed men walk back into the ranks.
+- Every bridge and ford now has dry land on both banks, and the two banks are always joined (a second crossing is added where a river had only one).
+
 ## Imperium published as a standalone page (22 Dec 2026)
 - New folder imperium/: the Roman Republic game built as a claude.ai artifact, now playable at https://accipiter117.github.io/Atlas/imperium/ (one self-contained index.html with its map, sprites, portraits and fonts).
 - Saves on this page go to the browser's local storage; the export and import save file in the menu moves a game between this page and the claude.ai version.
