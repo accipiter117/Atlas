@@ -1,5 +1,8 @@
 # Changelog
 
+## Over the Top: 1815, lighter default grain (22 Dec 2026)
+- Film grain now starts at 50 instead of 60 (the preview slider showed 70 but ran at 60; both now start at 50). The slider in the lens panel still goes from 0 to 100.
+
 ## Over the Top: 1815, battle damage (22 Dec 2026)
 Visual only, no gameplay impact.
 - Marching troops wear the ground down in six stages (trampled grass, worn patches, bare earth, mud, deep mud, churned wet mud), painted pixel by pixel into the terrain itself in its own grainy style. A first pass is faint; ground crossed again and again turns to mud. Each patch of ground has its own thresholds, so tracks come out ragged rather than even. Guns cut two narrow wheel ruts, horses pock the ground over a broad band, infantry leave light boot marks. Hedges, water and bridges are never painted over.
