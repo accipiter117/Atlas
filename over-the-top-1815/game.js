@@ -178,7 +178,7 @@ function buildTerrain(seed, opts) {
   mg.fillStyle = 'rgba(30,40,20,.55)'; for (const t of MAP.trees) mg.fillRect(t.x * 240 / WW - .8, t.y * 180 / WH - .8, 1.6, 1.6);
   mg.fillStyle = '#c9bda0'; for (const b of MAP.buildings) mg.fillRect((b.x - b.w / 2) * 240 / WW, (b.y - b.h / 2) * 180 / WH, b.w * 240 / WW, b.h * 180 / WH);
 }
-let miniBg = null;
+let miniBg = null, forcedSeed = 0;
 // contour lines like a survey map: a thin line every 3 units of height, a heavier one every 9, traced through
 // the height grid (marching squares) so the ridges and hills read at a glance
 const CONTOUR = { step: 3, index: 3 };
@@ -879,7 +879,7 @@ function setup() {
   regs = []; figs = []; bodies = []; fx = []; smoke = []; balls = []; T = 0; over = false; aiT = 0; props = []; seen.clear();
   score = { gb: 0, fr: 0 }; scoreT = 0; group = new Set();
   // a fixed field for testing or sharing: add ?seed=123 to the address
-  const seedQ = +new URLSearchParams(location.search).get('seed');
+  const seedQ = forcedSeed || +new URLSearchParams(location.search).get('seed');
   buildTerrain(seedQ || (Math.random() * 2 ** 31 | 0), { farms: SZ.farms, woods: SZ.woods }); bloodC = mk(WW, WH); bctx = bloodC.getContext('2d');
   const N = -Math.PI / 2, S = Math.PI / 2, cx = WW / 2, gy = x => MAP.ridgeY(x), fy = x => MAP.frRidgeY(x);
   const gbR = (type, name, n, dx, dy, brig, short, o = {}) => addReg('gb', type, name, n, cx + dx, gy(cx + dx) + dy, N, { short, brig, ...o });
@@ -1109,6 +1109,8 @@ function composite() {
 // sharp overlay on top of the lens: selection, drag preview, order lines
 function drawOverlay() {
   const ctx = vctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+  // what is under a still pointer changes as the camera moves, so look again every frame
+  if (mouseV && !drag) hoverReg = regAt(v2w(mouseV.x, mouseV.y));
   if (!gl) ctx.drawImage(sceneC, 0, 0, W, H);
   for (const r of regs) {
     if (r.state === 'gone' || r.hidden) continue;
@@ -1152,6 +1154,7 @@ function drawOverlay() {
   if (hoverReg && mouseV && !drag) {
     const h = hoverReg, df = formOf(h), lines = [];
     if (h.side === 'fr') {
+      if (sel && sel.side === 'gb') tutOn('hoverEnemy');
       lines.push(`${h.short}: ${NAME[df]}, ${strength(h)} men`);
       if (sel && sel.side === 'gb' && sel.state !== 'rout') {
         if (!canSee(sel, h)) lines.push(concealed(h, Math.hypot(h.x - sel.x, h.y - sel.y)) ? 'Hidden in the wood: your men cannot make them out yet' : 'Out of sight: a crest or a wood is in the way');
@@ -1177,6 +1180,7 @@ function drawOverlay() {
     const t = groundTip(v2w(mouseV.x, mouseV.y), sel && sel.side === 'gb' ? sel : null); if (t.length) tipBox(t);
   }
   drawMini();
+  drawTut(ctx);
   if (drag && drag.form && sel) {
     const a = w2v(drag.wa.x, drag.wa.y), b = w2v(drag.wb.x, drag.wb.y);
     ctx.strokeStyle = 'rgba(255,226,140,.95)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
@@ -1291,26 +1295,29 @@ view.addEventListener('pointerup', e => {
   const r = regAt(w);
   if (r && r.side === 'gb') { if (e.shiftKey || e.ctrlKey || e.metaKey) toggleGroup(r); else select(r); return; }
   if (r && r.side === 'fr' && sel && sel.side === 'gb') {
+    if (!tutGate('attack')) return; tutOn('attack');
     for (const m of mine()) { order(m, { type: 'attack', target: r, player: m === sel });
       if (m.kind === 'line' || m.kind === 'skirm') { const a = Math.atan2(r.y - m.y, r.x - m.x), want = (m.ty.range || 200) * .8, dd = Math.hypot(r.x - m.x, r.y - m.y); if (dd > want && !m.garrison) { m.tx = r.x - Math.cos(a) * want; m.ty2 = r.y - Math.sin(a) * want; m.path = routeFor(m, m.tx, m.ty2); } m.tface = a; } }
     return; }
   const bd = buildingAt(w);
   if (bd && sel && sel.side === 'gb' && (sel.kind === 'line' || sel.kind === 'skirm') && mine().length === 1) {
     if (bd.holder && bd.holder.side === 'fr') { toast(sel, `The French hold ${bd.name}: storm it by clicking their garrison`, true); return; }
-    order(sel, { type: 'garrison', b: bd, player: true }); return; }
+    if (!tutGate('garrison')) return; order(sel, { type: 'garrison', b: bd, player: true }); tutOn('garrison'); return; }
   if (sel && sel.side === 'gb') moveGroup(w);
 });
 // the regiments the next order goes to: the selected group, or just the selected regiment
 function mine() { const g = [...group].filter(r => r.side === 'gb' && r.state !== 'gone' && r.state !== 'rout'); return g.length ? g : sel && sel.side === 'gb' ? [sel] : []; }
 function toggleGroup(r) { if (group.has(r) && group.size > 1) { group.delete(r); if (sel === r) sel = [...group][0]; } else { group.add(r); sel = r; } follow = true; buildCards(); }
-function selectBrigade(name) { const rs = regs.filter(r => r.side === 'gb' && r.brig === name && r.state !== 'gone'); if (!rs.length) return; group = new Set(rs); sel = rs.find(r => r.state !== 'rout') || rs[0]; follow = true; buildCards(); }
+function selectBrigade(name) { if (!tutGate('brigade')) return; tutOn('brigade'); const rs = regs.filter(r => r.side === 'gb' && r.brig === name && r.state !== 'gone'); if (!rs.length) return; group = new Set(rs); sel = rs.find(r => r.state !== 'rout') || rs[0]; follow = true; buildCards(); }
 // a group keeps its shape: each regiment marches to the spot the same distance from the click as it is now from the leader
 function moveGroup(w) {
+  if (!tutGate('move')) return; tutOn('move');
   const ms = mine(), a = Math.atan2(w.y - sel.y, w.x - sel.x), far = Math.hypot(w.x - sel.x, w.y - sel.y) > 30;
   for (const m of ms) order(m, { type: 'move', x: clamp(w.x + m.x - sel.x, 30, WW - 30), y: clamp(w.y + m.y - sel.y, 30, WH - 30), face: ms.length > 1 && far ? a : null, player: m === sel });
 }
 // dragging a line with a group selected shares the frontage out between them, in their order from left to right
 function formGroup(pa, pb) {
+  if (!tutGate('form')) return; tutOn('form');
   const ax = pa.x, ay = pa.y, bx = pb.x, by = pb.y, L = Math.max(1, Math.hypot(bx - ax, by - ay)), ux = (bx - ax) / L, uy = (by - ay) / L;
   const fa = Math.atan2(-ux, uy);
   const ms = mine(), liners = ms.filter(m => m.kind !== 'art').sort((p, q) => (p.x * ux + p.y * uy) - (q.x * ux + q.y * uy));
@@ -1327,7 +1334,7 @@ function formGroup(pa, pb) {
 }
 view.addEventListener('wheel', e => { e.preventDefault(); const before = v2w(e.offsetX, e.offsetY); cam.z = clamp(cam.z * Math.exp(-e.deltaY * .0015), Math.max(W / WW, H / WH) * .98, 3.5);
   if (!follow) { const after = v2w(e.offsetX, e.offsetY); cam.x += before.x - after.x; cam.y += before.y - after.y; } clampCam(); syncLensUI(); }, { passive: false });
-function select(r) { sel = r; group = new Set([r]); follow = true; buildCards(); }
+function select(r) { sel = r; group = new Set([r]); follow = !TUT.frozen; buildCards(); tutOn('select', r); }
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   keys[e.key.toLowerCase()] = true; const k = e.key.toLowerCase();
@@ -1344,6 +1351,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
 function command(c) {
   const ms = mine(); if (!ms.length) return;
+  if (!tutGate(c)) return; tutOn(c);
   SND.ack(true, sel.x, sel.y);
   for (const r of ms) commandOne(r, c, ms.length === 1);
   buildCards();
@@ -1433,7 +1441,8 @@ function frame(ts) {
   if (quality === 'auto' && qT > 2) { qT = 0;
     if (ema > 24 && Q > .55) { Q = Math.round((Q - .1) * 100) / 100; sizeBuffers(); }
     else if (ema < 15 && Q < 1) { Q = Math.round((Q + .05) * 100) / 100; sizeBuffers(); } }
-  if (!paused && !over) {
+  tutTick(rdt);
+  if (!paused && !over && !(TUT.active && TUT.frozen)) {
     let left = rdt * speedMul; while (left > 0) { const dt = Math.min(.033, left); left -= dt; guard(() => step(dt), 'step'); }
   }
   // camera
@@ -1459,7 +1468,7 @@ function frame(ts) {
 let uiT = 0;
 function step(dt) {
   T += dt;
-  aiT -= dt; if (aiT <= 0) { aiT = .8; aiTick('fr'); if (DEMO) aiTick('gb'); }
+  aiT -= dt; if (aiT <= 0) { aiT = .8; if (!TUT.active) aiTick('fr'); if (DEMO) aiTick('gb'); }
   for (const r of regs) updateReg(r, dt);
   for (const m of figs) if (m.alive) updateFig(m, dt);
   for (const m of bodies) if (m.deadT < 3) updateFig(m, dt);
@@ -1481,6 +1490,84 @@ function step(dt) {
   if (fx.length > 1400) fx.splice(0, fx.length - 1400);
   checkEnd(dt);
 }
+
+// ---------------- the tutorial ----------------
+// Like the 1917 game's: each step freezes the battle and shows an orange box, dims the field except the spot
+// to use (a turning dashed circle with a line to it) and lets only that action through. Doing it lets the
+// battle run for a few seconds so you see the result, then the next step freezes it again. The French wait
+// until the tutorial is over. It is fought on a small fixed field (a skirmish).
+const TUT = { active: false, i: 0, frozen: false, play: 0, glide: 0, goal: null };
+const TUT_SEED = 1815;
+const tutReg = type => regs.find(r => r.side === 'gb' && r.type === type && r.state !== 'gone');
+const tutFarm = () => { const gb = tutReg('gb_line'); return MAP.buildings.filter(b => !b.holder).sort((a, b) => Math.hypot(a.x - gb.x, a.y - gb.y) - Math.hypot(b.x - gb.x, b.y - gb.y))[0]; };
+const tutFront = (d = 140) => { const r = tutReg('gb_high'); return { x: r.x, y: r.y - d }; };
+const TSTEPS = [
+  { expect: 'select', who: () => tutReg('gb_high'), text: () => 'Click the 92nd Highlanders (or their card at the bottom) to take command. The camera follows whichever regiment you command.', at: () => { const r = tutReg('gb_high'); return { x: r.x, y: r.y - 14 }; } },
+  { expect: 'move', text: () => 'Click the ground in front of them to march there. Regiments find their own way round woods and over the stream by a bridge or ford.', at: () => tutFront(150), play: 4 },
+  { expect: 'form', text: () => 'Now drag along the ground, left to right, to draw where their line should stand. The longer the line, the fewer ranks deep: the readout by the line tells you how deep.', at: () => tutFront(80), play: 4 },
+  { expect: 'next', text: () => 'Hover over any ground or regiment to see what it does for you. The dark lines on the ground are contours: where they bunch up the slope is steep, and men just behind a crest are hidden from the French guns.', button: 'Next' },
+  { expect: 'hoverEnemy', text: () => 'Hover over a French regiment with the 92nd selected. The box tells you how well your shots and a bayonet charge would go, and why.', at: () => { const f = regs.filter(r => r.side === 'fr' && r.kind === 'line' && !r.hidden).sort((a, b) => Math.hypot(a.x - tutFront().x, a.y - tutFront().y) - Math.hypot(b.x - tutFront().x, b.y - tutFront().y))[0]; return { x: f.x, y: f.y - 14 }; } },
+  { expect: 'square', text: () => 'Cuirassiers! Click Square (or press Q). Horse cannot break a formed square: watch them bounce off.', el: '#orders [data-c=square]', play: 10,
+    after: () => { const c = regs.find(r => r.side === 'fr' && r.kind === 'cav'), t = tutReg('gb_high'); if (!c || !t) return; c.x = c.tx = t.x + 120; c.y = c.ty2 = t.y - 460; for (const m of c.men) { m.x = c.x; m.y = c.y; } order(c, { type: 'charge', target: t }); select(t); } },
+  { expect: 'line', text: () => 'Back into line: click Line (or press L). A square only fires from one face and is easy meat for guns.', el: '#orders [data-c=line]', play: 2 },
+  { expect: 'garrison', text: () => { const r = tutReg('gb_line'); return `Click ${r.short} (card 1), then click this farm to garrison it. Men behind walls fire all round, take a third of the losses and cannot be charged by horse.`; }, at: () => { const b = tutFarm(); return { x: b.x, y: b.y }; }, play: 5 },
+  { expect: 'brigade', text: () => 'Click a brigade\'s name to take the whole brigade at once (or press B). Every order then goes to all of them, and a dragged line is shared out between them.', el: '#cards .bh', play: 0 },
+  { expect: 'done', text: () => 'That\'s it. Hold the farms, the chateau and the village to score points every minute until nightfall, or break the French army. Press Space to pause and give orders at any time. The French advance as soon as you start.', button: 'Start the battle' },
+];
+function tutStart() {
+  size = 'skirmish'; forcedSeed = TUT_SEED; setup(); forcedSeed = 0;
+  // the rifles start out on the right flank so the ground in front of the 92nd is clear to click
+  { const rf = tutReg('gb_rifle'), hi = tutReg('gb_high'); if (rf && hi) { rf.x = rf.tx = hi.x + 330; rf.y = rf.ty2 = hi.y - 40; for (const m of rf.men.concat(rf.off ? [rf.off] : [])) { m.x = rf.x; m.y = rf.y; } } }
+  TUT.active = true; TUT.i = 0; $('tut').hidden = false; $('intro').hidden = true; paused = false; tutStep();
+}
+function tutStep() {
+  const st = TSTEPS[TUT.i]; TUT.frozen = true; TUT.glide = 1.4;
+  $('tutText').textContent = st.text(); $('tutNext').hidden = !st.button; if (st.button) $('tutNext').textContent = st.button; $('tutSkip').hidden = st.expect === 'done';
+  $('tutBox').hidden = false;
+  const g = st.at ? st.at() : null; TUT.goal = g; if (g) follow = false;
+}
+function tutOn(kind, who) {
+  if (!TUT.active || !TUT.frozen) return; const st = TSTEPS[TUT.i]; if (kind !== st.expect) return;
+  if (st.who && who !== st.who()) return;
+  TUT.frozen = false; TUT.play = st.play || 0; $('tutBox').hidden = true; if (st.after) st.after(); if (!TUT.play) tutNext();
+}
+function tutNext() { TUT.i++; if (TUT.i >= TSTEPS.length) tutEnd(); else tutStep(); }
+function tutEnd() {
+  TUT.active = false; TUT.frozen = false; $('tut').hidden = true; follow = true;
+  try { localStorage.setItem('ott1815.tutorial', 'done'); } catch (_) { /* private mode: it will simply be offered again */ }
+}
+function tutTick(dt) {
+  if (!TUT.active) return;
+  if (!TUT.frozen && TUT.play > 0) { TUT.play -= dt; if (TUT.play <= 0) tutNext(); }
+  if (TUT.frozen && TUT.goal && TUT.glide > 0) { TUT.glide -= dt; const k = Math.min(1, dt * 5); cam.x += (TUT.goal.x - cam.x) * k; cam.y += (TUT.goal.y - cam.y) * k; clampCam(); }
+}
+// only the action being taught goes through while a step waits; nothing goes through while the battle plays on
+function tutGate(kind) {
+  if (!TUT.active) return true;
+  if (TUT.frozen && TSTEPS[TUT.i].expect === kind) return true;
+  toast({ side: 'gb' }, TUT.frozen ? 'Follow the orange marker, or skip the tutorial' : 'Watch for a moment');
+  return false;
+}
+// dim everything but the spot to use, ring it with a turning dashed circle and draw a line to it from the box
+function drawTut(ctx) {
+  if (!TUT.active || !TUT.frozen) return;
+  const st = TSTEPS[TUT.i]; let tx, ty;
+  if (st.el) { const el = document.querySelector(st.el); if (!el) return; const rc = el.getBoundingClientRect(); tx = rc.left + rc.width / 2; ty = rc.top + rc.height / 2; }
+  else if (st.at) { const p = st.at(); if (!p) return; const v = w2v(p.x, p.y); tx = v.x; ty = v.y; }
+  const box = $('tut'); box.classList.toggle('top', tx === undefined || ty > H * .48); box.classList.toggle('bottom', tx !== undefined && ty <= H * .48);
+  if (tx === undefined) return;
+  const now = performance.now() / 1000, R = (st.el ? 26 : 34) + Math.sin(now * 4) * 3;
+  ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.38)'; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.moveTo(tx + R + 14, ty); ctx.arc(tx, ty, R + 14, 0, Math.PI * 2, true); ctx.fill('evenodd');
+  const br = $('tutBox').getBoundingClientRect(), ax = clamp(tx, br.left + 24, br.right - 24), ay = ty > br.bottom ? br.bottom : br.top;
+  const d = Math.hypot(tx - ax, ty - ay) || 1, ex = tx - (tx - ax) / d * (R + 4), ey = ty - (ty - ay) / d * (R + 4);
+  ctx.lineCap = 'round'; ctx.strokeStyle = '#ff7a1a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ex, ey); ctx.stroke();
+  ctx.setLineDash([10, 8]); ctx.lineDashOffset = -now * 30; ctx.beginPath(); ctx.arc(tx, ty, R, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+}
+window.__tut = { TUT, TSTEPS, w2v: (x, y) => w2v(x, y), select: r => select(r), tutReg };   // for the tests
+$('tutSkip').onclick = () => tutEnd();
+$('tutNext').onclick = () => { if (TSTEPS[TUT.i].expect === 'done') tutEnd(); else tutOn('next'); };
+$('bTut').onclick = () => { startSound(); tutStart(); };
+try { if (localStorage.getItem('ott1815.tutorial') !== 'done') $('bTut').classList.add('first'); } catch (_) { /* no storage: no highlight */ }
 
 // ---------------- wiring ----------------
 $('orders').querySelectorAll('[data-c]').forEach(b => b.onclick = () => command(b.dataset.c));
@@ -1508,7 +1595,7 @@ $('again').onclick = () => { $('end').hidden = true; setup(); };
 addEventListener('resize', () => { resize(); clampCam(); });
 resize(); makeSmokeBlob();
 loadSprites(p => { $('prog').style.width = Math.round(p * 100) + '%'; }).then(() => {
-  setup(); $('begin').disabled = false; $('begin').textContent = 'Take command';
+  setup(); $('begin').disabled = false; $('bTut').disabled = false; $('begin').textContent = 'Take command';
   if (DEMO) { $('intro').hidden = true; paused = false; document.querySelector('#top h1').textContent = 'Over the Top: 1815 · preview, AI against AI'; }
   requestAnimationFrame(frame);
 }).catch(e => { $('begin').textContent = 'Sprites failed to load'; console.error(e); });

@@ -8,6 +8,25 @@
 - Every civ uses Rome's soundtrack until it has its own.
 - tools/music-preview.mjs renders a soundtrack offline to check its levels and make previews.
 
+## Over the Top: 1815, a tutorial like the 1917 game's (Dec 2026)
+
+- A Tutorial button on the start screen (ringed in orange until you have done it once) plays about five minutes of guided battle on a small fixed field. It follows the pattern of the 1917 Over the Top tutorial:
+  - Each step freezes the battle and shows an orange box, dims the field except the thing to use, and rings it with a turning dashed circle and a line from the box. Only the action being taught goes through.
+  - Doing it lets the battle run for a few seconds so you see what happened, then the next step freezes it again.
+  - The French wait until the tutorial is over. Skip tutorial is always there.
+- The steps:
+  1. Take command of the 92nd.
+  2. March.
+  3. Drag a line (the readout shows how deep it will stand).
+  4. Read the ground and the contour lines.
+  5. Hover a French regiment for the odds.
+  6. Form square, then watch cuirassiers charge it and be thrown back.
+  7. Back to line.
+  8. Garrison a farm with the 44th.
+  9. Take a whole brigade.
+  10. The aim of the battle, then Start the battle.
+- Hover tips now follow the camera: what is under a still pointer is worked out every frame, so a tip no longer hangs on after the view moves.
+
 ## Over the Top: 1815, an AI against AI preview and stronger grain (Dec 2026)
 
 - `over-the-top-1815/preview.html` (or `?demo` on the game's address): both armies commanded by the AI, with no start screen and the full HUD and visuals. Matthew can watch it and point at what to change. The camera moves to wherever the fighting is hottest every 14 seconds, unless you have clicked in the last 30 seconds. A new battle on a new field starts 8 seconds after each one ends. It plays on Normal, and `?size=skirmish` gives a skirmish. The French division commander now runs either side.
