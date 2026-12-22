@@ -1,5 +1,12 @@
 # Changelog
 
+## Over the Top: 1815, towns, villages, guns against buildings (22 Dec 2026)
+- New ground choice on the start screen: Random, Countryside, Villages or Town. Towns have a street grid, walled blocks of terraced houses with kitchen gardens, a market square with a church and tower, and four quarters to hold. Villages are walled hamlets either side of a lane on the main roads.
+- Built-up blocks slow foot, keep out horse and guns (they use the streets) and block the view, so streets become fire lanes.
+- Buildings now fall through the full collapse sequence frame by frame as they take damage, and the garrison's cover falls with the walls.
+- Guns that keep firing at a target that stays put find the range: tighter aim, fewer short balls. A toast tells you when your battery has the range.
+- Drafts for foot fall out of the nearest building your side holds instead of marching from the field edge, when that is nearer and safe.
+
 ## Over the Top: 1815, lighter default grain (22 Dec 2026)
 - Film grain now starts at 50 instead of 60 (the preview slider showed 70 but ran at 60; both now start at 50). The slider in the lens panel still goes from 0 to 100.
 

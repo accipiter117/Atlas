@@ -1469,3 +1469,21 @@ Each shot is now shown against a line soldier's, and two small edges were added:
 
 Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men in a volley against 12 skirmishers firing one by one.
 
+
+## December 2026: Over the Top: 1815, villages and towns, guns against buildings, drafts from buildings
+- Three kinds of ground, chosen on the start screen (Random by default, ?ground= for tests): Countryside (as before),
+  Villages (two or three walled hamlets on the roads, worth 2 each) and Town (a market town where a road crosses the
+  stream: a street grid, walled blocks of houses, gardens, a market square with the church, worth 2, and four quarters
+  worth 1 each). Totals stay close to the countryside's 6 points (town 6 to 8, villages 6 to 8).
+- Built-up blocks are a new ground kind: foot cross at four tenths of their pace, horse and guns cannot enter (they
+  keep to the streets, by path-finding), and houses block the view unless you stand in that block. So streets are fire
+  lanes and blocks hide movement: manoeuvre matters.
+- A building's health (0 to 100, divided by toughness: farm 1.2, chateau 1.6, church 1.8) picks its frame in the
+  collapse sheet and sets the garrison's cover, sliding from the whole-wall values (a third of musket hits and roundshot,
+  hold 2.0) to the rubble values (seven tenths, all roundshot, hold 1.3).
+- Guns find the range of a target that stays put: over 8 shots their aim tightens by 60% and fewer balls fall short.
+  Moving 30 paces, or the target moving, spoils it. A ball wrecks 5 to 9 points of wall, a missed musket ball 0.12.
+  On paper a two-gun battery (about 14 balls a minute) brings a farm down in about three minutes once ranged.
+- Foot drafts come out of the nearest building their side holds, if that is nearer than their edge and no enemy is
+  within 220 paces of it. Draft size, reserves and the 20 second wait are unchanged: holding buildings only shortens
+  the march.
