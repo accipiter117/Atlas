@@ -1455,3 +1455,17 @@ Matthew found woods did not stop cavalry and skirmishers had no visible edge the
 - Horse and guns cannot work in woods at all in this period, so woods are closed to them, not just slow. That makes a wood a safe flank and a refuge from cavalry, which is the point of it on a Napoleonic field. They route round woods with an A* search over the ground grid (cost is one over the move speed, wading adds 4), so the closure does not leave them stuck.
 - Skirmishers get several small edges that add up to a clear one: they take 0.35 of the hits (formed troops 0.6), aim at 1.25 (formed 0.6), move at 0.9 (formed 0.55), defend at 1.7 in melee (formed 1.3), and formed troops attacking into the wood fight at 0.75. They are concealed beyond 160 paces until 3 seconds after they fire, which keeps the grand battery off them without making them invisible in a firefight. A 12-man skirmish company in a wood should hold off a 24-man line in a straight firefight (0.35 of the hits taken against 1.25 aim), but still fall to a column that closes with the bayonet: the odds drop from about 4 to 1 in the open to about 1.8 to 1 against a wood's edge.
 
+## December 2026: Over the Top: 1815, skirmishers pick their targets
+
+Matthew expected skirmishers to out-range and out-shoot line infantry. They already did on paper:
+- The rifles reach 290 paces against 200 and hit about 1.7 times as often per shot.
+- The 52nd's light companies reach 240 and hit about 1.3 times as often.
+
+But it was invisible, and the odds panel rated skirmish fire at 0.6 of a line's. That figure was meant for a whole regiment's weight of fire, not the chance of each shot.
+
+Each shot is now shown against a line soldier's, and two small edges were added:
+- Skirmishers aim a fifth of their shots at the enemy officer. Losing the officer costs 14 morale and slows rallying, so a screen of rifles in front of a column softens it before it arrives. That was their real job.
+- The voltigeurs rise to 240 paces and 0.14 accuracy (1.2 times the French line), level with the 52nd.
+
+Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men in a volley against 12 skirmishers firing one by one.
+

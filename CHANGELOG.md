@@ -8,6 +8,23 @@
 - Every civ uses Rome's soundtrack until it has its own.
 - tools/music-preview.mjs renders a soundtrack offline to check its levels and make previews.
 
+## Over the Top: 1815, an AI against AI preview and stronger grain (Dec 2026)
+
+- `over-the-top-1815/preview.html` (or `?demo` on the game's address): both armies commanded by the AI, with no start screen and the full HUD and visuals. Matthew can watch it and point at what to change. The camera moves to wherever the fighting is hottest every 14 seconds, unless you have clicked in the last 30 seconds. A new battle on a new field starts 8 seconds after each one ends. It plays on Normal, and `?size=skirmish` gives a skirmish. The French division commander now runs either side.
+- More room between soldiers: 11 paces between files (was 8.5) and 12 between ranks (was 10), with the same increase in columns and squares, and more room between troopers and skirmishers.
+- Dragging a line now gives the frontage you draw:
+  - The camera holds still while you drag, so the ground under the pointer doesn't move and shrink the line.
+  - A single regiment gets the whole length; the gap between regiments only applies to a group.
+  - A readout by the drag line says how the line will stand, for example "19 men wide, 1 rank deep".
+- Skirmishers show their edge:
+  - A fifth of their shots go at the enemy officer.
+  - The voltigeurs are a little better: 240 paces and 1.2 times a line soldier's aim, up from 230 and about 1.05.
+  - Hovering your own regiment gives its reach and aim against a line soldier's.
+  - The attack odds now compare each shot's chance with a line soldier's, include the wood bonus, and say whether the target is in range. The old odds wrongly rated skirmish fire below a line's.
+- Soldiers march properly again. A man who caught up with his place in the ranks flicked to standing still and back every other frame, restarting his walk on its first step, so regiments glided. Men now keep stepping while their regiment moves, each starts his stride at his own point so nobody is in lockstep, and every footfall has a small rise and fall (bigger at the run, and once per stride for galloping horses), different for each man.
+- The grain also reads on the soldiers and buildings now: it is nearly as strong in dark and bright tones as in the mid-tones, where it used to fade away on black bonnets, dark coats and white belts. The grain is laid over the whole finished picture; only the HUD, labels and tips stay clean.
+- The film grain is stronger and coarser (default 70, clumps of about one and a half and three screen pixels): at the old size it was smeared away on screens where the picture is drawn at reduced resolution.
+
 ## Over the Top: 1815, contour lines and a truly grim look (Dec 2026)
 
 - Contour lines are drawn on the ground (and faintly on the corner map): a line every 3 units of height and a heavier one every 9, traced through the height grid, so ridges, crests and hills read at a glance. Lines packed close together mean a steep slope.
