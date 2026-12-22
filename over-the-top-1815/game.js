@@ -68,19 +68,29 @@ const dirOf = (dx, dy) => ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) 
 let bg, props = [], bloodC, bctx, propShadow;
 const BLOOD = ['#4e0a0a', '#640e0e', '#7a1212', '#8a1714', '#3c0606'];
 // a splat painted into the ground layer: a pool, a spray of drops thrown one way, a few smears
+// a pool of wet blood: dark at the rim, deeper red inside, and a glint of light from the top left like everything else
+function pool(g, x, y, rx, ry, rot, a) {
+  // a wet puddle: dark rim, deep red body lit from the top left, a sharp white glint and a soft second sheen
+  g.globalAlpha = a * .8; g.fillStyle = '#1c0202'; g.beginPath(); g.ellipse(x + .4, y + .5, rx + .7, ry + .6, rot, 0, 7); g.fill();
+  const gr = g.createRadialGradient(x - rx * .35, y - ry * .4, 0, x, y, Math.max(rx, ry));
+  gr.addColorStop(0, '#a01616'); gr.addColorStop(.45, '#6a0c0c'); gr.addColorStop(1, '#300404');
+  g.globalAlpha = a; g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, 7); g.fill();
+  if (rx > 1.4) { g.globalAlpha = a * .55; g.fillStyle = '#e8a090'; g.beginPath(); g.ellipse(x - rx * .32, y - ry * .38, rx * .4, ry * .22, rot - .4, 0, 7); g.fill();
+    g.globalAlpha = a; g.fillStyle = '#fff4ee'; g.beginPath(); g.ellipse(x - rx * .4, y - ry * .45, Math.max(.6, rx * .16), Math.max(.4, ry * .1), rot - .4, 0, 7); g.fill(); }
+}
+// a splat painted into the ground layer: one spreading puddle made of lobes, a few wet drops thrown one way, runs for big hits
 function splat(x, y, size, ang) {
   if (!bctx) return; const g = bctx, s = size;
-  g.globalAlpha = .9; g.fillStyle = BLOOD[Math.random() * 3 | 0];
-  g.beginPath(); g.ellipse(x, y, 2.8 * s + rnd(0, 2), 1.5 * s + rnd(0, 1.2), rnd(-.3, .3), 0, 7); g.fill();
-  g.fillStyle = BLOOD[4]; g.beginPath(); g.ellipse(x + rnd(-1, 1), y + rnd(-.5, .5), 1.2 * s, .7 * s, 0, 0, 7); g.fill();
-  const n = 8 + s * 8;
+  const lobes = 2 + Math.round(s);
+  for (let i = 0; i < lobes; i++) { const a = ang + rnd(-1.2, 1.2), d = i ? rnd(1, 3 + s * 1.5) : 0;
+    pool(g, x + Math.cos(a) * d, y + Math.sin(a) * d * .55, (2.6 + s * 1.6) * rnd(.7, 1.1), (1.5 + s * .9) * rnd(.7, 1.1), rnd(-.3, .3), .95); }
+  const n = 4 + s * 4;
   for (let i = 0; i < n; i++) {
-    const a = ang + rnd(-.9, .9), d = rnd(2, 7 + s * 6), r = rnd(.5, 1.4 + s * .3);
-    g.fillStyle = BLOOD[Math.random() * BLOOD.length | 0]; g.globalAlpha = rnd(.65, .95);
-    g.beginPath(); g.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d * .55, r * 1.4, r, a, 0, 7); g.fill();
+    const a = ang + rnd(-.8, .8), d = rnd(4, 8 + s * 6), r = rnd(.6, 1.2 + s * .3);
+    pool(g, x + Math.cos(a) * d, y + Math.sin(a) * d * .55, r * 1.3, r * .85, a, rnd(.8, .95));
   }
-  if (s > 1.5) for (let i = 0; i < 3; i++) { const a = ang + rnd(-.4, .4), L = rnd(6, 14) * s * .5; g.strokeStyle = BLOOD[1]; g.globalAlpha = .7; g.lineWidth = rnd(1, 2);
-    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L * .55); g.stroke(); }
+  if (s > 1.5) for (let i = 0; i < 3; i++) { const a = ang + rnd(-.4, .4), L = rnd(6, 14) * s * .5, ex = x + Math.cos(a) * L, ey = y + Math.sin(a) * L * .55;
+    g.strokeStyle = '#4a0808'; g.globalAlpha = .85; g.lineWidth = rnd(1.4, 2.4); g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke(); pool(g, ex, ey, 2, 1.3, a, .95); }
   g.globalAlpha = 1;
 }
 // a spurt of blood in the air: drops thrown up and out that land as more splats, plus a burst at the wound
@@ -91,15 +101,34 @@ function gore(x, y, size, ang) {
   for (let i = 0; i < n; i++) { const a = ang + rnd(-1.1, 1.1), v = rnd(20, 55) * (.6 + size * .4);
     fx.push({ k: 'drop', x, y, z: rnd(10, 20), vx: Math.cos(a) * v, vy: Math.sin(a) * v * .55, vz: rnd(10, 70), t: 0, life: 2, r: rnd(.8, 1.6) }); }
 }
-function tree(sz) {
-  const r = Math.round(sz), c = mk(r * 2 + 6, r * 2 + 14), x = c.getContext('2d'), cx = r + 3, cy = r + 2;
-  x.fillStyle = '#4a3520'; x.fillRect(cx - 1, cy + r - 3, 3, 11);
+function tree(sz, kind = 'ok') {
+  const r = Math.round(sz), c = mk(r * 2 + 10, r * 2 + 14), x = c.getContext('2d'), cx = r + 3, cy = r + 2;
   const blob = (ox, oy, rr, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx + ox, cy + oy, rr, 0, 7); x.fill(); };
-  blob(0, 0, r, '#2f4a22'); blob(-r * .3, -r * .25, r * .7, '#3d5d2a'); blob(r * .25, r * .2, r * .6, '#355226'); blob(-r * .35, -r * .45, r * .35, '#577d38');
-  for (let i = 0; i < r * 3; i++) { x.fillStyle = Math.random() < .5 ? '#5a8239' : '#26401c'; x.fillRect(cx + rnd(-r, r) * .8 | 0, cy + rnd(-r, r) * .8 | 0, 1, 1); }
+  if (kind === 'broken') { // snapped near the ground: a jagged stump and the crown lying beside it
+    x.fillStyle = '#4a3520'; x.fillRect(cx - 1, cy + r - 1, 3, 9); x.fillStyle = '#c9b48a'; x.fillRect(cx - 1, cy + r - 2, 1, 2); x.fillRect(cx + 1, cy + r - 3, 1, 2);
+    x.save(); x.translate(cx + r * .5, cy + r * .9); x.scale(1, .45); x.fillStyle = '#2b4320'; x.beginPath(); x.arc(0, 0, r * .75, 0, 7); x.fill(); x.fillStyle = '#3a5628'; x.beginPath(); x.arc(-r * .2, -r * .2, r * .45, 0, 7); x.fill(); x.restore();
+    x.strokeStyle = '#3d2b18'; x.lineWidth = 2; x.beginPath(); x.moveTo(cx + 1, cy + r); x.lineTo(cx + r * .4, cy + r * .9); x.stroke();
+  } else if (kind === 'burnt') { // charred trunk and bare black limbs
+    x.fillStyle = '#1b1612'; x.fillRect(cx - 1, cy - r * .3, 3, r * 1.3 + 9);
+    x.strokeStyle = '#211a14'; x.lineWidth = 1.2; for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + rnd(-1.1, 1.1), L = rnd(r * .4, r * .9); x.beginPath(); x.moveTo(cx, cy + rnd(-r * .2, r * .4)); x.lineTo(cx + Math.cos(a) * L, cy + Math.sin(a) * L); x.stroke(); }
+    blob(rnd(-2, 2), -r * .2, r * .35, 'rgba(40,36,30,.8)');
+  } else {
+    x.fillStyle = '#4a3520'; x.fillRect(cx - 1, cy + r - 3, 3, 11);
+    blob(0, 0, r, '#2f4a22'); blob(-r * .3, -r * .25, r * .7, '#3d5d2a'); blob(r * .25, r * .2, r * .6, '#355226'); blob(-r * .35, -r * .45, r * .35, '#577d38');
+    for (let i = 0; i < r * 3; i++) { x.fillStyle = Math.random() < .5 ? '#5a8239' : '#26401c'; x.fillRect(cx + rnd(-r, r) * .8 | 0, cy + rnd(-r, r) * .8 | 0, 1, 1); }
+    if (kind === 'splint') { // shot-through crown: bites out of the leaves, pale splinters and a hanging broken limb
+      x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(110,90,40,.45)'; x.fillRect(0, 0, c.width, c.height);
+      x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(cx + rnd(-r, r) * .8, cy + rnd(-r, r) * .7, rnd(r * .28, r * .45), 0, 7); x.fill(); } x.globalCompositeOperation = 'source-over';
+      x.fillStyle = '#4a3520'; x.fillRect(cx - 1, cy - r * .2, 3, r * .8);
+      x.strokeStyle = '#cdb88e'; x.lineWidth = 1; for (let i = 0; i < 4; i++) { const yy = cy + rnd(-r * .2, r * .6); x.beginPath(); x.moveTo(cx + rnd(-1, 2), yy); x.lineTo(cx + rnd(-4, 5), yy - rnd(1, 4)); x.stroke(); }
+      x.strokeStyle = '#3d2b18'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(cx + 1, cy); x.lineTo(cx + r * .7, cy + r * .5); x.stroke();
+    }
+  }
   const s = mk(c.width, c.height), sx = s.getContext('2d'); sx.drawImage(c, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillRect(0, 0, s.width, s.height);
   return { c, s, ox: cx, oy: cy + r + 8 };
 }
+// each size of tree in its four states
+const treeSet = sz => ({ ok: tree(sz), splint: tree(sz, 'splint'), broken: tree(sz, 'broken'), burnt: tree(sz, 'burnt') });
 function buildTerrain(seed, opts) {
   MAP = window.MAPGEN.generate(WW, WH, seed, opts);
   bg = mk(WW, WH); const g = bg.getContext('2d'), C = MAP.CELL;
@@ -162,17 +191,19 @@ function buildTerrain(seed, opts) {
   }
   // houses on each yard, trees in each wood, a few lone trees on the ridges
   for (const b of MAP.buildings) for (let i = 0; i < b.houses; i++) {
-    const ang = i / b.houses * 6.28 + .6; props.push({ kind: 'house', dir: (i * 3 + 1) % 8, x: b.x + Math.cos(ang) * b.w * .2, y: b.y + Math.sin(ang) * b.h * .18 });
+    const ang = i / b.houses * 6.28 + .6; b.dmg = 0;
+    props.push({ kind: 'house', dir: (i * 3 + 1) % 8, x: b.x + Math.cos(ang) * b.w * .2, y: b.y + Math.sin(ang) * b.h * .18, b, k: rnd(.8, 1.2),
+      holes: Array.from({ length: 7 }, () => ({ x: rnd(-11, 9), y: rnd(-27, -7), r: rnd(1, 2.2) })) });
   }
-  const tr = [tree(7), tree(9), tree(11), tree(12), tree(14)];
-  for (const t of MAP.trees) props.push({ kind: 'tree', t: tr[t.big ? 3 + (Math.random() * 2 | 0) : Math.random() * 3 | 0], x: t.x, y: t.y });
-  for (let i = 0; i < 40; i++) { const x = rnd(40, WW - 40), y = Math.random() < .5 ? rnd(20, WH * .12) : rnd(WH * .9, WH - 20); props.push({ kind: 'tree', t: tr[3], x, y }); }
+  const tr = [treeSet(7), treeSet(9), treeSet(11), treeSet(12), treeSet(14)];
+  const addTree = (set, x, y) => props.push({ kind: 'tree', set, t: set.ok, x, y, dmg: 0, fire: 0 });
+  for (const t of MAP.trees) addTree(tr[t.big ? 3 + (Math.random() * 2 | 0) : Math.random() * 3 | 0], t.x, t.y);
+  for (let i = 0; i < 40; i++) addTree(tr[3], rnd(40, WW - 40), Math.random() < .5 ? rnd(20, WH * .12) : rnd(WH * .9, WH - 20));
+  // trees by 64-pace square, so a shot can find the ones it passes
+  treeGrid = new Map(); for (const p of props) if (p.kind === 'tree') { const k = (p.x >> 6) * 4096 + (p.y >> 6); if (!treeGrid.has(k)) treeGrid.set(k, []); treeGrid.get(k).push(p); }
   // trees and houses never move, so their shadows are painted once at half size
   propShadow = mk(WW / 2, WH / 2); const ps = propShadow.getContext('2d'); ps.imageSmoothingEnabled = false;
-  for (const p of props) {
-    if (p.kind === 'house') drawSprite(ps, 'house', 'idle', p.dir, 0, p.x / 2, p.y / 2, .5, null, true);
-    else { ps.setTransform(.5, 0, SUN.sx * .5, SUN.sy * .5, p.x / 2, p.y / 2); ps.drawImage(p.t.s, -p.t.ox, -p.t.oy); }
-  }
+  for (const p of props) bakeShadow(ps, p);
   ps.setTransform(1, 0, 0, 1, 0, 0);
   // a small picture of the whole field for the map in the corner
   miniBg = mk(240, 180); const mg = miniBg.getContext('2d'); mg.imageSmoothingEnabled = true; mg.drawImage(bg, 0, 0, 240, 180);
@@ -180,7 +211,86 @@ function buildTerrain(seed, opts) {
   mg.fillStyle = 'rgba(30,40,20,.55)'; for (const t of MAP.trees) mg.fillRect(t.x * 240 / WW - .8, t.y * 180 / WH - .8, 1.6, 1.6);
   mg.fillStyle = '#c9bda0'; for (const b of MAP.buildings) mg.fillRect((b.x - b.w / 2) * 240 / WW, (b.y - b.h / 2) * 180 / WH, b.w * 240 / WW, b.h * 180 / WH);
 }
-let miniBg = null, forcedSeed = 0;
+let miniBg = null, forcedSeed = 0, treeGrid = new Map();
+// ---------------- damage to the field (looks only: nothing here changes the battle) ----------------
+// a house's look by its building's damage: whole, holed, burning, a roofless shell, rubble
+function houseLook(p) {
+  const d = p.b.dmg * p.k, ms = META.house.anims;
+  if (d >= 100) return { anim: 'death', t: (ms.death.n - .5) * ms.death.ms };
+  if (d >= 82) return { anim: 'walk', t: 5.5 * ms.walk.ms };
+  return { anim: 'idle', t: 0 };
+}
+function bakeShadow(ps, p) {
+  if (p.kind === 'house') { const L = houseLook(p); drawSprite(ps, 'house', L.anim, p.dir, L.t, p.x / 2, p.y / 2, .5, null, true); }
+  else { ps.setTransform(.5, 0, SUN.sx * .5, SUN.sy * .5, p.x / 2, p.y / 2); ps.drawImage(p.t.s, -p.t.ox, -p.t.oy); }
+}
+// a prop changed shape: clear its patch of the shadow layer and paint the shadows there again
+function rebake(x, y) {
+  const ps = propShadow.getContext('2d'); ps.setTransform(1, 0, 0, 1, 0, 0); ps.clearRect((x - 70) / 2, (y - 70) / 2, 70, 80);
+  ps.save(); ps.beginPath(); ps.rect((x - 70) / 2, (y - 70) / 2, 70, 80); ps.clip();
+  for (const q of props) if (Math.abs(q.x - x) < 110 && Math.abs(q.y - y) < 110) bakeShadow(ps, q);
+  ps.restore(); ps.setTransform(1, 0, 0, 1, 0, 0);
+}
+// flames across a width w at local (x, y): a warm glow, then flickering tongues with hot cores
+function drawFire(ctx, x, y, w, h) {
+  const tt = performance.now() / 70;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gl = ctx.createRadialGradient(x, y - h * .3, 0, x, y - h * .3, w * .9 + h * .4);
+  gl.addColorStop(0, 'rgba(255,140,40,.45)'); gl.addColorStop(1, 'rgba(255,90,20,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y - h * .3, w * .9 + h * .4, 0, 7); ctx.fill(); ctx.restore();
+  const n = Math.max(3, Math.round(w / 3));
+  for (let i = 0; i < n; i++) {
+    const fx0 = x - w / 2 + (i + .5) * w / n, fh = h * (.6 + .4 * Math.sin(tt * (1 + i * .13) + i * 2.3)) + Math.random() * h * .25, fw = w / n * .9, sway = Math.sin(tt * .7 + i) * 1.2;
+    for (const [k, col] of [[1, 'rgba(200,40,10,.85)'], [.7, 'rgba(255,130,20,.9)'], [.4, 'rgba(255,230,120,.95)']]) {
+      ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(fx0 - fw * k, y); ctx.quadraticCurveTo(fx0 - fw * k * .8, y - fh * k * .55, fx0 + sway, y - fh * k); ctx.quadraticCurveTo(fx0 + fw * k * .8, y - fh * k * .55, fx0 + fw * k, y); ctx.fill(); }
+  }
+}
+function damageTree(p, amt, fireChance) {
+  if (p.t === p.set.burnt) return;
+  const was = p.t; p.dmg += amt;
+  if (!p.fire && Math.random() < fireChance) p.fire = rnd(20, 40);
+  if (!p.fire) p.t = p.dmg >= 75 ? p.set.broken : p.dmg >= 30 ? p.set.splint : p.set.ok;
+  else if (p.dmg >= 30 && p.t === p.set.ok) p.t = p.set.splint;
+  if (p.t !== was) { rebake(p.x, p.y); for (let i = 0; i < 4; i++) fx.push({ k: 'chip', x: p.x + rnd(-4, 4), y: p.y - rnd(8, 20), vx: rnd(-30, 30), vy: rnd(-10, 10), z: 0, vz: rnd(20, 50), t: 0, life: 1 }); }
+}
+function treesNear(x, y, r) { const out = []; for (let gx = (x - r) >> 6; gx <= (x + r) >> 6; gx++) for (let gy = (y - r) >> 6; gy <= (y + r) >> 6; gy++) for (const p of treeGrid.get(gx * 4096 + gy) || []) if (Math.abs(p.x - x) < r && Math.abs(p.y - y) < r) out.push(p); return out; }
+function damageBuilding(b, amt) {
+  const was = b.dmg; b.dmg = Math.min(100 / .8, b.dmg + amt);
+  if (b.dmg >= 60 && was < 60) b.fireT = rnd(70, 110);
+  for (const p of props) if (p.b === b) { const a = was * p.k, n = b.dmg * p.k; if ((a < 82) !== (n < 82) || (a < 100) !== (n < 100)) rebake(p.x, p.y); }
+}
+// feet, hooves and wheels wear the ground: every pass stamps a little more mud into the ground layer
+function wear(m) {
+  const g = bctx, dx = m.x - m.wx, dy = m.y - m.wy, d = Math.hypot(dx, dy); if (d < 3) return;
+  const ux = dx / d, uy = dy / d, px = -uy, py = ux, r = m.reg;
+  if (m.role === 'gun') { // two wheel ruts
+    g.fillStyle = 'rgba(46,34,20,.07)'; g.beginPath(); g.ellipse(m.x, m.y, 8, 5, Math.atan2(uy, ux), 0, 7); g.fill();
+    g.strokeStyle = 'rgba(26,18,10,.5)'; g.lineWidth = 2.2; g.lineCap = 'round';
+    for (const s2 of [-6, 6]) { g.beginPath(); g.moveTo(m.wx + px * s2, m.wy + py * s2 * .6); g.lineTo(m.x + px * s2, m.y + py * s2 * .6); g.stroke(); }
+  } else if (r.kind === 'cav') { // trodden earth and hoofprints
+    g.fillStyle = 'rgba(52,37,20,.14)'; g.beginPath(); g.ellipse(m.x, m.y, 8, 4.5, Math.atan2(uy, ux), 0, 7); g.fill();
+    g.strokeStyle = 'rgba(22,15,8,.6)'; g.lineWidth = 1.1;
+    for (let i = 0; i < 2; i++) { const o = rnd(-4, 4), hx = m.x - ux * rnd(0, d) + px * o, hy = m.y - uy * rnd(0, d) + py * o * .6; g.beginPath(); g.arc(hx, hy, 1.2, Math.atan2(uy, ux) + 1.2, Math.atan2(uy, ux) + 5.1); g.stroke(); }
+  } else { // boots: two little dabs either side of the line of march
+    g.fillStyle = 'rgba(52,37,20,.11)'; g.beginPath(); g.ellipse(m.x, m.y, 5.5, 3.4, Math.atan2(uy, ux), 0, 7); g.fill();
+    g.fillStyle = 'rgba(30,21,12,.32)';
+    for (const s2 of [-1.6, 1.6]) { g.beginPath(); g.ellipse(m.x + px * s2 - ux * rnd(0, 2), m.y + py * s2 * .6 - uy * rnd(0, 2), 1.7, 1.1, Math.atan2(uy, ux), 0, 7); g.fill(); }
+  }
+  m.wx = m.x; m.wy = m.y;
+}
+let wearT = 0, burnT = 0;
+function updateDamage(dt) {
+  if ((wearT += dt) > .2) { wearT = 0; for (const m of figs) { if (!m.alive || m.reg.hidden) continue; if (m.wx === undefined) { m.wx = m.x; m.wy = m.y; } else wear(m); } }
+  // fires: trees burn out to charred stumps; buildings burn, then smoulder
+  if ((burnT += dt) > .25) { const k = burnT; burnT = 0;
+    for (const p of props) {
+      if (p.kind === 'tree' && p.fire > 0) { p.fire -= k; if (Math.random() < .7) smokePuff(p.x + rnd(-4, 4), p.y - rnd(14, 24), rnd(5, 8), rnd(5, 8), rnd(6, 10), .5);
+        if (p.fire <= 0) { p.fire = 0; p.t = p.set.burnt; rebake(p.x, p.y); } }
+      else if (p.kind === 'house' && p.b.dmg * p.k >= 40) { const burning = p.b.fireT > 0 && p.b.dmg * p.k >= 60;
+        if (Math.random() < (burning ? .8 : .3)) smokePuff(p.x + rnd(-6, 6), p.y - rnd(26, 34), rnd(6, 10), rnd(6, 10), rnd(8, 14), burning ? .6 : .35); }
+    }
+    for (const b of MAP.buildings) if (b.fireT > 0) b.fireT -= k;
+  }
+}
+
 // contour lines like a survey map: a thin line every 3 units of height, a heavier one every 9, traced through
 // the height grid (marching squares) so the ridges and hills read at a glance
 const CONTOUR = { step: 3, index: 3 };
@@ -436,6 +546,8 @@ function shootAt(m, e, acc) {
   if (Math.random() < .7) smokePuff(mz.x + rnd(-3, 3), mz.y + rnd(-2, 2), 6, 3.4, rnd(10, 15), .66); SND.shot(mz.x, mz.y);
   fx.push({ k: 'flash', x: mz.x, y: mz.y, t: 0, life: .06 });
   if (Math.random() < p) { kill(tgt, 'shot', m); }
+  else if (e.garrison) damageBuilding(e.garrison, .35);
+  else if (Math.random() < .3 && MAP.isWood(tgt.x, tgt.y)) { const ts = treesNear(tgt.x, tgt.y, 26); if (ts.length) damageTree(ts[Math.random() * ts.length | 0], 6, .01); }
   e.underFire = T;
 }
 function smokePuff(x, y, r, vr, life, a) { if (smoke.length > 1100) smoke.shift(); smoke.push({ x, y, r, vr, life, a, t: 0 }); }
@@ -457,6 +569,8 @@ function updateBalls(dt) {
           fx.push({ k: 'dust', x: b.x, y: b.y, t: 0, life: .9, n: 6 }); SND.thud(b.x, b.y);
           for (let i = 0; i < 3; i++) smokePuff(b.x + rnd(-4, 4), b.y + rnd(-2, 2), 3, 6, 1.6, .35);
           if (sp > 160) { b.vh = Math.abs(b.vh) * .42; b.vx *= .72; b.vy *= .72; } else b.rolling = true; } }
+      if (b.h < 30) { for (const t of treesNear(b.x, b.y, 7)) if (!b.hitT || !b.hitT.has(t)) { (b.hitT ??= new Set()).add(t); damageTree(t, 55, .2); } }
+      if (b.h < 26) { const bd = buildingAt(b), k = bd ? 'b' + MAP.buildings.indexOf(bd) : null; if (bd && !(b.hitB ??= new Set()).has(k)) { b.hitB.add(k); damageBuilding(bd, rnd(14, 24)); fx.push({ k: 'dust', x: b.x, y: b.y, t: 0, life: .9, n: 8 }); if (Math.random() < .5) { b.dead = true; break; } } }
       if (b.h < 24 && MAP.isWood(b.x, b.y) && Math.random() < .08) { b.dead = true; fx.push({ k: 'dust', x: b.x, y: b.y, t: 0, life: .9, n: 6 }); break; }
       if (b.h < 24 && b.kills < 7) for (const m of figs) {
         if (!m.alive || b.hit.has(m)) continue; const rr = m.reg.kind === 'cav' ? 10 : m.role === 'gun' ? 0 : m.reg.kind === 'art' ? 3 : 4.5;
@@ -991,8 +1105,18 @@ function drawScene() {
     if (o.m) { if (o.m.reg.hidden) continue; const v = w2s(o.m.x, o.m.y); drawSprite(ctx, o.m.key, o.m.anim, o.m.dir, o.m.t, v.x, v.y - stepBob(o.m) * z, z); }
     else if (o.flag) drawFlag(ctx, o.flag);
     else { const p = o.p, v = w2s(p.x, p.y);
-      if (p.kind === 'house') drawSprite(ctx, 'house', 'idle', p.dir, performance.now(), v.x, v.y, z);
-      else { ctx.setTransform(z, 0, 0, z, Math.round(v.x), Math.round(v.y)); ctx.drawImage(p.t.c, -p.t.ox, -p.t.oy); } }
+      if (p.kind === 'house') { const L = houseLook(p), d = p.b.dmg * p.k; drawSprite(ctx, 'house', L.anim, p.dir, L.t, v.x, v.y, z);
+        // shot holes and blown-in windows, then flames licking out while it burns
+        if (d >= 18 && d < 82) { ctx.setTransform(z, 0, 0, z, Math.round(v.x), Math.round(v.y));
+          // shot holes with splintered rims, and scorch where fire has caught
+          for (let i = 0; i < Math.min(7, Math.floor(d / 11)); i++) { const h = p.holes[i]; ctx.fillStyle = '#d9cfb6'; ctx.beginPath(); ctx.ellipse(h.x + .4, h.y + .4, h.r * 1.5, h.r * 1.2, 0, 0, 7); ctx.fill();
+            ctx.fillStyle = '#120b06'; ctx.beginPath(); ctx.ellipse(h.x, h.y, h.r * 1.2, h.r, 0, 0, 7); ctx.fill(); }
+          if (d >= 45) { ctx.fillStyle = 'rgba(20,14,8,.45)'; ctx.beginPath(); ctx.ellipse(-2, -26, 10, 6, 0, 0, 7); ctx.fill(); } }
+        if (p.b.fireT > 0 && d >= 60 && d < 100) { ctx.setTransform(z, 0, 0, z, Math.round(v.x), Math.round(v.y)); drawFire(ctx, -1, d >= 82 ? -12 : -22, 22, d >= 82 ? 12 : 14); }
+        ctx.setTransform(1, 0, 0, 1, 0, 0); }
+      else { ctx.setTransform(z, 0, 0, z, Math.round(v.x), Math.round(v.y)); ctx.drawImage(p.t.c, -p.t.ox, -p.t.oy);
+        if (p.fire > 0) drawFire(ctx, -p.t.ox + p.t.c.width / 2 - 2, -p.t.oy + p.t.c.height * .62, p.t.c.width * .7, p.t.c.height * .55);
+        ctx.setTransform(1, 0, 0, 1, 0, 0); } }
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   // roundshot
@@ -1002,6 +1126,7 @@ function drawScene() {
   // flashes and dust
   for (const f of fx) { const v = w2s(f.x, f.y);
     if (f.k === 'flash') { ctx.fillStyle = `rgba(255,${f.big ? 200 : 235},${f.big ? 90 : 150},${1 - f.t / f.life})`; ctx.beginPath(); ctx.arc(v.x, v.y, (f.big ? 5 : 1.8) * z, 0, 7); ctx.fill(); }
+    if (f.k === 'chip') { const vv = w2s(f.x, f.y - f.z); ctx.fillStyle = '#b89c6a'; const s = Math.max(1, 1.2 * z); ctx.fillRect(vv.x - s / 2, vv.y - s / 2, s, s); }
     if (f.k === 'drop') { const vv = w2s(f.x, f.y - f.z); ctx.fillStyle = BLOOD[2]; const s = Math.max(1, f.r * z); ctx.fillRect(vv.x - s / 2, vv.y - s / 2, s, s); }
     if (f.k === 'burst') { const p = f.t / f.life; ctx.globalAlpha = 1 - p;
       for (let i = 0; i < 9; i++) { const a = f.ang + (i - 4) * .3, d = (3 + p * 12 * f.s) * z * (.6 + (i % 3) * .25); ctx.fillStyle = BLOOD[i % 4];
@@ -1511,8 +1636,10 @@ function step(dt) {
   for (const r of regs) if (alive(r).some(m => m.anim === 'fire' || m.anim === 'fire-kneel' || m.anim === 'fire-gun')) r.lastFired = T;
   updateBalls(dt);
   updateObjectives(dt);
+  updateDamage(dt);
   for (const r of regs) if (r.kind === 'cav' && r.moving && r.state !== 'gone') { const fast = r.charge || r.recoil > 0 || r.state === 'rout'; if (Math.random() < dt * (fast ? 14 : 6)) { const m = alive(r)[Math.random() * alive(r).length | 0]; if (m) SND.hoof(m.x, m.y); } }
   for (const f of fx) { f.t += dt;
+    if (f.k === 'chip') { f.x += f.vx * dt; f.y += f.vy * dt; f.vz -= 160 * dt; f.z = Math.max(0, f.z + f.vz * dt); }
     if (f.k === 'drop') { f.x += f.vx * dt; f.y += f.vy * dt; f.vz -= 220 * dt; f.z += f.vz * dt; if (f.z <= 0) { f.t = f.life; splat(f.x, f.y, .25, rnd(0, 6.28)); } } }
   fx = fx.filter(f => f.t < f.life);
   const wind = { x: 7, y: -2.5 };
@@ -1598,6 +1725,7 @@ function drawTut(ctx) {
   ctx.lineCap = 'round'; ctx.strokeStyle = '#ff7a1a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ex, ey); ctx.stroke();
   ctx.setLineDash([10, 8]); ctx.lineDashOffset = -now * 30; ctx.beginPath(); ctx.arc(tx, ty, R, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
 }
+window.__dmg = { damageTree: (p, a, f) => damageTree(p, a, f), damageBuilding: (b, a) => damageBuilding(b, a), treesNear: (x, y, r) => treesNear(x, y, r) };   // for the tests
 window.__tut = { TUT, TSTEPS, w2v: (x, y) => w2v(x, y), select: r => select(r), tutReg };   // for the tests
 $('tutSkip').onclick = () => tutEnd();
 $('tutNext').onclick = () => { if (TSTEPS[TUT.i].expect === 'done') tutEnd(); else tutOn('next'); };

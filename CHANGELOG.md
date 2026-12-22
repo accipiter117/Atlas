@@ -1,5 +1,12 @@
 # Changelog
 
+## Over the Top: 1815, battle damage (22 Dec 2026)
+Visual only, no gameplay impact.
+- Marching troops tread muddy trails into the ground that darken each time the same ground is crossed. Guns leave two wheel ruts, horses leave trodden earth and hoofprints, infantry leave boot marks.
+- Trees hit by roundshot or musketry splinter, then snap, and can catch fire, burn with smoke and end as charred trunks.
+- Buildings under fire show shot holes and scorch marks, smoke, then burn, and finally fall to a roofless shell and then rubble (frames from the Forge farmhouse sheet).
+- Blood now lands as glossy puddles with a dark rim, lit body and a sharp highlight, instead of flat spots.
+
 ## Atlas: music, starting with Rome (Dec 2026)
 
 - Background music, all synthesised live in the browser (nothing to download), on the Music volume slider in Settings. It starts on your first click, as browsers require.
