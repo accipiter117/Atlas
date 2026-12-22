@@ -36,6 +36,8 @@ async function loadSprites(onProgress) {
   }
 }
 const SUN = { sx: -0.85, sy: -0.42 };
+// soldiers, horses and guns are drawn at four fifths of their sheet size; houses keep theirs
+const US = .8;
 function frameOf(key, anim, t) {
   const A = META[key].anims[anim] || META[key].anims.idle;
   let f = Math.floor(t / A.ms); f = A.loop ? f % A.n : Math.min(f, A.n - 1);
@@ -45,7 +47,7 @@ const animLen = (key, anim) => { const A = META[key].anims[anim]; return A ? A.m
 function drawSprite(ctx, key, anim, dir, t, vx, vy, z, alpha, shadow) {
   const S = META[key]; const [A, col] = frameOf(key, anim, t);
   let rn = DIRS[dir], flip = false; if (S.mirror[rn]) { rn = S.mirror[rn]; flip = true; }
-  const row = S.rows.indexOf(rn); const im = shadow ? IMG[key].sil : IMG[key].im;
+  const row = S.rows.indexOf(rn); const im = shadow ? IMG[key].sil : IMG[key].im; if (key !== 'house') z *= US;
   if (shadow) ctx.setTransform(z * (flip ? -1 : 1), 0, SUN.sx * z, SUN.sy * z, Math.round(vx), Math.round(vy));
   else ctx.setTransform(z * (flip ? -1 : 1), 0, 0, z, Math.round(vx), Math.round(vy));
   if (alpha !== null && alpha !== undefined) ctx.globalAlpha = alpha;
@@ -407,7 +409,7 @@ function nearestEnemyReg(r, range, arc) {
   }
   return best;
 }
-const muzzle = m => { const a = m.dir * Math.PI / 4; return { x: m.x + Math.cos(a) * 9, y: m.y - 20 + Math.sin(a) * 4 }; };
+const muzzle = m => { const a = m.dir * Math.PI / 4; return { x: m.x + Math.cos(a) * 9 * US, y: m.y - 20 * US + Math.sin(a) * 4 * US }; };
 function kill(m, how, from) {
   if (!m.alive) return; m.alive = false; const r = m.reg; r._al = null;
   const ang = from ? Math.atan2(m.y - from.y, m.x - from.x) : rnd(0, 6.28);
@@ -1011,7 +1013,7 @@ function drawScene() {
   ctx.globalAlpha = 1;
 }
 function drawFlag(ctx, r) {
-  const z = cam.z * Q, o = r.off, l = LAT(r.face), x = o.x + l.x * 7, y = o.y + l.y * 7, v = w2s(x, y), top = 40;
+  const z = cam.z * Q * US, o = r.off, l = LAT(r.face), x = o.x + l.x * 7 * US, y = o.y + l.y * 7 * US, v = w2s(x, y), top = 40;
   ctx.setTransform(z, 0, 0, z, Math.round(v.x), Math.round(v.y));
   ctx.fillStyle = '#3a2a18'; ctx.fillRect(0, -top, 1, top);
   const t = performance.now() / 260;
@@ -1054,22 +1056,30 @@ void main(){
   float rad=maxR*pow(t,1.8);
   vec4 col;
   // a real lens fringes colour towards the edges of the frame: red and blue slightly apart
-  vec2 ca=(src-c)/R*(.6+1.8*r2)*lens;
+  vec2 ca=(src-c)/R*(.25+.9*r2)*lens;
   if(rad<.3){col=sharp(src);col.r=sharp(src+ca).r;col.b=sharp(src-ca).b;}
   else{float lod=max(0.,log2(rad/3.5));vec4 acc=vec4(0);
     for(int i=0;i<28;i++){float fi=float(i)+.5;float rr=sqrt(fi/28.)*rad;float a=fi*2.39996;acc+=textureLod(img,(src+vec2(cos(a),sin(a))*rr)/res,lod);}
     col=acc/28.;if(rad<1.6)col=mix(sharp(src),col,rad/1.6);}
   // toy-model grade: a little more colour and contrast
   {float l=dot(col.rgb,vec3(.299,.587,.114));col.rgb=mix(vec3(l),col.rgb,1.12);col.rgb=(col.rgb-.5)*1.05+.5;}
-  // the grim look: bleached and overcast, not dark. Most colour drained but reds kept (coats and blood),
-  // harder contrast, cold flat light with a muddy cast, and pale powder-smoke mist away from the focus
-  if(grim>0.){float l=dot(col.rgb,vec3(.299,.587,.114));
-    float red=clamp((col.r-max(col.g,col.b))*3.,0.,1.);
-    vec3 g=mix(vec3(l),col.rgb,.28+.47*red);
-    g=mix(g,vec3(.56,.53,.46)*(l*1.75),.16);
-    g=(g-.48)*1.22+.5;
-    g*=vec3(.96,.985,1.0);
-    float hz=smoothstep(.35,1.35,length(d)/R);g=mix(g,vec3(.58,.59,.57),hz*.42);
+  // the grim look: dark tones and full colour. Reds go to a deep crimson close to the blood, the French blue to
+  // near navy, greens to deep woodland green, everything else (earth, stone, skin) darker and richer; a little
+  // dark smoke-haze away from the focus
+  if(grim>0.){
+    vec3 c=col.rgb;float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),dl=mx-mn,s=mx>0.?dl/mx:0.,h=0.;
+    if(dl>1e-4){if(mx==c.r)h=mod((c.g-c.b)/dl,6.);else if(mx==c.g)h=(c.b-c.r)/dl+2.;else h=(c.r-c.g)/dl+4.;h*=60.;}
+    float v=mx,wr=smoothstep(.25,.45,s)*(1.-smoothstep(18.,34.,h))+smoothstep(.25,.45,s)*smoothstep(325.,345.,h);
+    float wb=smoothstep(.1,.25,s)*smoothstep(185.,205.,h)*(1.-smoothstep(260.,280.,h));
+    float wg=smoothstep(.15,.3,s)*smoothstep(55.,80.,h)*(1.-smoothstep(165.,185.,h));
+    // crimson: hue towards 352, value down; navy: hue towards 226, value well down; greens towards 120, darker
+    h=mix(h,h<180.?h-12.:348.,wr);h=mix(h,226.,wb*.7);h=mix(h,mix(h,118.,.5),wg);
+    v*=mix(1.,.5,wr);v*=mix(1.,.42,wb);v*=mix(1.,.52,wg);v*=mix(.66,1.,max(wr,max(wb,wg)));
+    s=min(1.,s*mix(1.18,1.3,max(wr,wg))+wb*.35);
+    h=mod(h+360.,360.);float hh=h/60.,f=fract(hh),p=v*(1.-s),q=v*(1.-s*f),t2=v*(1.-s*(1.-f));int i=int(floor(hh));
+    vec3 g=i==0?vec3(v,t2,p):i==1?vec3(q,v,p):i==2?vec3(p,v,t2):i==3?vec3(p,q,v):i==4?vec3(t2,p,v):vec3(v,p,q);
+    g=pow(g,vec3(1.08));
+    float hz=smoothstep(.35,1.35,length(d)/R);g=mix(g,vec3(.16,.16,.14),hz*.32);
     col.rgb=mix(col.rgb,g,grim);}
   float vg=smoothstep(.25,1.25,length(d)/R);
   col.rgb*=1.-vig*vg;col.rgb+=vec3(.025,.018,.0)*(1.-vg)*(1.-grim);
@@ -1079,7 +1089,7 @@ void main(){
   if(grain>0.){float l=dot(col.rgb,vec3(.299,.587,.114));
     float n=.55*hash(floor(px*.7)+seed)+.45*hash(floor(px*.35)+seed*1.7)-.5;
     float amp=grain*.3*(.75+1.2*l*(1.-l));
-    col.rgb+=n*amp;col.rgb+=(vec3(hash(px+seed*3.1),hash(px+seed*5.3),hash(px+seed*7.7))-.5)*amp*.25;}
+    col.rgb+=n*amp;col.rgb+=(vec3(hash(px+seed*3.1),hash(px+seed*5.3),hash(px+seed*7.7))-.5)*amp*.1;}
   o=vec4(clamp(col.rgb,0.,1.),1.);
 }`));
       gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw gl.getProgramInfoLog(pr); gl.useProgram(pr);
@@ -1101,7 +1111,7 @@ function composite() {
   gl.uniform2f(glU.res, SW, SH); gl.uniform2f(glU.foc, focus.x * Q, focus.y * Q);
   gl.uniform1f(glU.r0, lens.band * base * .5 + focus.r * Q); gl.uniform1f(glU.span, base * .6);
   gl.uniform1f(glU.maxR, (3 + 34 * lens.blur) * (.75 + cam.z * .25) * Q); gl.uniform1f(glU.lens, lens.lens); gl.uniform1f(glU.squash, 1.5);
-  gl.uniform1f(glU.vig, lens.grim ? .28 : .42); gl.uniform1f(glU.sun, lens.sun && !lens.grim ? 1 : 0); gl.uniform1f(glU.grim, lens.grim ? 1 : 0);
+  gl.uniform1f(glU.vig, lens.grim ? .45 : .42); gl.uniform1f(glU.sun, lens.sun && !lens.grim ? 1 : 0); gl.uniform1f(glU.grim, lens.grim ? 1 : 0);
   // the grain changes 24 times a second, like film, unless the player asks for less motion
   gl.uniform1f(glU.grain, lens.grain); gl.uniform1f(glU.seed, stillGrain ? 7 : Math.floor(performance.now() / 41.7) % 997 * 1.37);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -1268,7 +1278,7 @@ let drag = null, hoverReg = null, keys = {}, paused = false, speedMul = 1;
 function regAt(w) {
   let best = null, bd = 1e9;
   for (const m of figs) { if (!m.alive || m.reg.hidden || m.reg.state === 'gone') continue; const big = m.reg.kind === 'cav' || m.role === 'gun';
-    const dx = Math.abs(w.x - m.x), dy = w.y - (m.y - (big ? 18 : 12)); if (dx < (big ? 20 : 8) && Math.abs(dy) < (big ? 20 : 14)) { const d = dx * dx + dy * dy; if (d < bd) { bd = d; best = m.reg; } } }
+    const dx = Math.abs(w.x - m.x), dy = w.y - (m.y - (big ? 18 : 12) * US); if (dx < (big ? 20 : 8) * US + 1 && Math.abs(dy) < (big ? 20 : 14) * US + 1) { const d = dx * dx + dy * dy; if (d < bd) { bd = d; best = m.reg; } } }
   return best;
 }
 view.addEventListener('contextmenu', e => e.preventDefault());

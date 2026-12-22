@@ -8,6 +8,17 @@
 - Every civ uses Rome's soundtrack until it has its own.
 - tools/music-preview.mjs renders a soundtrack offline to check its levels and make previews.
 
+## Over the Top: 1815, dark full colour and smaller soldiers (Dec 2026)
+
+- The Grim look is reworked again, now that the grain carries the photographic feel. Colour is back at high saturation but in dark tones:
+  - The red coats go to a deep crimson close to the blood.
+  - The French blue goes to near navy.
+  - Grass, crops and woods go to deep greens.
+  - Earth, stone and skin are darker and richer.
+  - A light dark haze closes in away from the focus.
+- The grain's colour speckle and the lens colour fringing are toned down so they don't sparkle on the small sprites.
+- Soldiers, horses and guns are drawn 20 per cent smaller; houses and trees keep their size. Clicking, muzzle flashes and colours follow.
+
 ## Over the Top: 1815, a tutorial like the 1917 game's (Dec 2026)
 
 - A Tutorial button on the start screen (ringed in orange until you have done it once) plays about five minutes of guided battle on a small fixed field. It follows the pattern of the 1917 Over the Top tutorial:
