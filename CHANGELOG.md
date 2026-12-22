@@ -1,5 +1,13 @@
 # Changelog
 
+## Over the Top: 1815, battle damage (22 Dec 2026)
+Visual only, no gameplay impact.
+- Marching troops wear the ground down in six stages (trampled grass, worn patches, bare earth, mud, deep mud, churned wet mud), painted pixel by pixel into the terrain itself in its own grainy style. A first pass is faint; ground crossed again and again turns to mud. Each patch of ground has its own thresholds, so tracks come out ragged rather than even. Guns cut two narrow wheel ruts, horses pock the ground over a broad band, infantry leave light boot marks. Hedges, water and bridges are never painted over.
+- Trees hit by roundshot or musketry splinter, then snap, and can catch fire, burn with smoke and end as charred trunks.
+- Buildings under fire show shot holes and scorch marks, smoke, then burn, and finally fall to a roofless shell and then rubble (frames from the Forge farmhouse sheet).
+- Blood stays as flat pixel spatter, with smaller drops and more of them.
+- The stream no longer has an even dashed line down its middle (it read as road markings); broken ripples at odd angles instead.
+
 ## Atlas: music, starting with Rome (Dec 2026)
 
 - Background music, all synthesised live in the browser (nothing to download), on the Music volume slider in Settings. It starts on your first click, as browsers require.
