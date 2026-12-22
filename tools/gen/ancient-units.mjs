@@ -108,10 +108,10 @@ const ROOF = { root: [0, 0, -1.4], chest: [0, 6, 0], head: [0, 10, 0], legs: [-2
 const falling = (W) => anim('Death: struck, the knees go, thrown on his back with his shield over him', 10, false, [
   [0, { legs: STANCE, S: FRONT, W }],
   [2, { root: [-1, 0, -0.6], chest: [0, -16, 12], head: [0, -20, 0], legs: [-18, 24, 6, 14], S: { p: [6.5, 7.5, 23], r: [0, -10, 30] }, W: { p: [2, -10, 27], r: [0, -40, -30] } }],
-  [5, { root: [-3, 0, -6.5], pelvis: [0, -38, 0], chest: [0, -12, 6], head: [0, -14, 0], legs: [-42, 74, -20, 60], S: { p: [5.4, 7, 23], r: [0, -10, 24] }, W: { p: [0, -11.5, 28], r: [0, -20, -60] } }],
-  [8, { root: [-3, 0, -13.6], pelvis: [0, -88, 0], chest: [0, 0, 0], head: [0, 0, 14], legs: [-14, 22, -2, 6], S: { p: [5, 4.5, 22.5], r: [0, 4, 16] }, W: { p: [-1.8, -12.5, 30], r: [0, 0, -84] } }],
-  [9, { root: [-3, 0, -14], pelvis: [0, -90, 0], chest: [0, 0, 0], head: [0, 0, 18], legs: [-10, 16, 0, 2], S: { p: [4.6, 4.5, 22.5], r: [0, 5, 18] }, W: { p: [-2.6, -12.5, 30], r: [0, 0, -88] } }]]);
-const hurtOf = (W) => anim('Hurt: a flinch behind the shield', 4, false, [[0, { legs: STANCE, S: FRONT, W }], [1, { root: [-1, 0, -0.8], chest: [0, -9, 10], head: [0, -10, -8], legs: [-20, 26, 8, 16], S: { p: [6, 4, 24], r: [0, -12, 4] }, W }], [3, { legs: STANCE, S: FRONT, W }]]);
+  [5, { root: [-3, 0, -6.5], pelvis: [0, -38, 0], chest: [0, -12, 6], head: [0, -14, 0], legs: [-42, 74, -20, 60], S: { p: [5.4, 7, 23], r: [0, -10, 24] }, W: { p: [0, -11, 30], r: [6, -56, -20] } }],
+  [8, { root: [-3, 0, -12.9], pelvis: [0, -88, 0], chest: [0, 0, 0], head: [0, 0, 14], legs: [-14, 22, -2, 6], S: { p: [5, 4.5, 22.5], r: [0, 4, 16] }, W: { p: [-1.8, -9.6, 36], r: [16, -84, 0] } }],
+  [9, { root: [-3, 0, -13.2], pelvis: [0, -90, 0], chest: [0, 0, 0], head: [0, 0, 18], legs: [-10, 16, 0, 2], S: { p: [4.6, 4.5, 22.5], r: [0, 5, 18] }, W: { p: [-2.4, -9.6, 36], r: [18, -88, 0] } }]]);
+const hurtOf = (W) => ({ ...anim('Hurt: a flinch behind the shield', 4, false, [[0, { legs: STANCE, S: FRONT, W }], [1, { root: [-1, 0, -0.8], chest: [0, -9, 10], head: [0, -10, -8], legs: [-20, 26, 8, 16], S: { p: [6, 4, 24], r: [0, -12, 4] }, W }], [3, { legs: STANCE, S: FRONT, W }]]), fx: { 1: ['hit'] } });
 
 // ---- the Roman drill: pilum first, then the sword
 const LOWW = { p: [3.2, -8.8, 21.5], r: [0, -6, 6] };
