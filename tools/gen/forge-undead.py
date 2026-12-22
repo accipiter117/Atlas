@@ -269,10 +269,50 @@ def undead_timelines(template):
               'chest': [10, 24 * back, 0, 0, 0, 0, 1, 1, 0.86], 'head': [22, 26, 14, 0, 0, -0.6], 'armL': [26, -16, 0], 'armR': [-26, -16, 0]}, [0, 0, -6.2], (0, 22, 14, 1.4, 0.6, -2.2)),
             ({'thighL': [34, -40, 0, 0, 0, 0, 1, 1, 0.8], 'thighR': [-34, -42, 0, 0, 0, 0, 1, 1, 0.8], 'shinL': [0, 70, 0], 'shinR': [0, 72, 0], 'pelvis': [0, 18 * back, 0],
               'chest': [16, 44 * back, 0, 0, 0, 0, 1, 1, 0.7], 'head': [34, 30, 18, 0.8, 0, -1.8], 'armL': [52, -30, 0, 0, 1.0, -1.0], 'armR': [-52, -30, 0, 0, -1.0, -1.0]}, [-0.8 * back, 0, -10.0], (0, 55, 30, 3.4, 1.6, -6.4)),
-            ({'thighL': [70, -20, 0, 0, 0.8, 0, 1, 1, 0.78], 'thighR': [-70, -22, 0, 0, -0.8, 0, 1, 1, 0.78], 'shinL': [0, 40, 0], 'shinR': [0, 44, 0], 'pelvis': [0, 30 * back, 0],
-              'chest': [20, 66 * back, 0, 0, 0, 0, 1, 1, 0.6], 'head': [50, 24, 30, 1.8, 0.6, -3.0], 'armL': [80, -40, 0, 0, 2.0, -1.4], 'armR': [-80, -40, 0, 0, -2.0, -1.4]}, [-1.6 * back, 0, -12.6], (0, 100, 50, 6.0, 3.0, -11.6)),
+            ({'thighL': [40, -30, 0, 0, 0.6, 0, 1, 1, 0.82], 'thighR': [-40, -32, 0, 0, -0.6, 0, 1, 1, 0.82], 'shinL': [0, 58, 0], 'shinR': [0, 62, 0], 'pelvis': [0, 40 * back, 0],
+              'chest': [18, 50 * back, 0, 0, 0, 0, 1, 1, 0.66], 'head': [44, 26, 26, 1.4, 0.4, -2.6], 'armL': [70, -70, 0, 0, 1.6, -1.2], 'armR': [-70, -70, 0, 0, -1.6, -1.2]}, [-1.2 * back, 0, -11.4], (0, 80, 40, 4.8, 2.4, -9.0)),
         ]
-        heap += [(heap[-1][0], [-1.6 * back, 0, -12.9], sh) for sh in ((0, 170, 80, 7.8, 4.4, -12.8), (0, 245, 95, 9.0, 5.6, -13.0), (0, 270, 100, 9.6, 6.1, -13.1), (0, 270, 100, 9.6, 6.1, -13.1))]
+        # Then what is left topples forward onto the pile and the bones spill along the ground.
+        flat = {'thighL': [24, -6, 0, 0, 0.9, 0, 1, 1, 0.85], 'thighR': [-24, 4, 0, 0, -0.9, 0, 1, 1, 0.85], 'shinL': [0, 22, 0], 'shinR': [0, 34, 0], 'pelvis': [0, 84 * back, 0],
+                'chest': [14, 12 * back, 0, 0, 0, 0, 1, 1, 0.7], 'head': [60, -10 * back, 40, 2.2, 0.8, -1.0], 'armL': [40, -150 * back, -10, 0, 1.6, 0], 'armR': [-40, -140 * back, 20, 0, -1.6, 0]}
+        heap += [(flat, [-3.6 * back, 0, -11.8], sh) for sh in ((0, 170, 80, 7.8, 3.6, -12.2), (0, 245, 95, 9.0, 4.2, -12.3), (0, 270, 100, 9.6, 4.4, -12.3), (0, 270, 100, 9.6, 4.4, -12.3))]
+        for k, key in enumerate(t['keys']):
+            b = key.setdefault('bones', {})
+            add(b, 'head', [10, -3, 5])             # the head lolls to one side, chin up so the skull shows
+            add(b, 'shako', [6, -3, 0])             # and the sagging shako sits askew
+            if name in LOOPS:
+                ph = 2 * math.pi * k / max(1, n)
+                add(b, 'chest', [r3(4.5 * math.sin(ph)), 3, 0])     # a lurch from side to side, a stoop
+                key['root'] = [r3(v) for v in (key.get('root', [0, 0, 0])[0], key.get('root', [0, 0, 0])[1] + 0.3 * math.sin(ph), key.get('root', [0, 0, 0])[2])]
+                for leg in ('shinL', 'shinR'):
+                    scale(b, leg, 1, 0.75)             # stiff knees
+            if name in HANGING:
+                scale(b, 'armR', 1, 0.3)               # the right arm hardly swings
+                add(b, 'armR', [-6, 4, 0])             # and hangs a little out and forward
+                if 'foreR' in b:
+                    b['foreR'] = [r3(v * 0.2) if i < 3 else v for i, v in enumerate(b['foreR'])]
+    # The deaths: he folds at the knees and collapses into a heap of bones and rags; the shako rolls away.
+    base = template['timelines']['death']
+    for name in DEATHS:
+        t = copy.deepcopy(base)
+        t['name'] = 'Death (undead): the knees fold, he collapses into a heap of bones and rags and the shako rolls away'
+        back = -1 if name == 'death-back' else 1
+        heap = [
+            ({}, [0, 0, 0], (0, 0, 0, 0, 0, 0)),
+            ({'chest': [0, -6, 0], 'head': [10, -8, 8]}, [0, 0, 0], (0, 0, 0, 0, 0, 0)),
+            ({'thighL': [0, -24, 0], 'thighR': [0, -26, 0], 'shinL': [0, 46, 0], 'shinR': [0, 44, 0], 'chest': [6, 12 * back, 0], 'head': [16, 16, 10],
+              'armL': [12, -10, 0], 'armR': [-12, -10, 0]}, [0, 0, -2.6], (0, 4, 10, 0.4, 0, -0.4)),
+            ({'thighL': [8, -44, 0, 0, 0, 0, 1, 1, 0.92], 'thighR': [-8, -46, 0, 0, 0, 0, 1, 1, 0.92], 'shinL': [0, 88, 0], 'shinR': [0, 86, 0], 'pelvis': [0, 8 * back, 0],
+              'chest': [10, 24 * back, 0, 0, 0, 0, 1, 1, 0.86], 'head': [22, 26, 14, 0, 0, -0.6], 'armL': [26, -16, 0], 'armR': [-26, -16, 0]}, [0, 0, -6.2], (0, 22, 14, 1.4, 0.6, -2.2)),
+            ({'thighL': [34, -40, 0, 0, 0, 0, 1, 1, 0.8], 'thighR': [-34, -42, 0, 0, 0, 0, 1, 1, 0.8], 'shinL': [0, 70, 0], 'shinR': [0, 72, 0], 'pelvis': [0, 18 * back, 0],
+              'chest': [16, 44 * back, 0, 0, 0, 0, 1, 1, 0.7], 'head': [34, 30, 18, 0.8, 0, -1.8], 'armL': [52, -30, 0, 0, 1.0, -1.0], 'armR': [-52, -30, 0, 0, -1.0, -1.0]}, [-0.8 * back, 0, -10.0], (0, 55, 30, 3.4, 1.6, -6.4)),
+            ({'thighL': [40, -30, 0, 0, 0.6, 0, 1, 1, 0.82], 'thighR': [-40, -32, 0, 0, -0.6, 0, 1, 1, 0.82], 'shinL': [0, 58, 0], 'shinR': [0, 62, 0], 'pelvis': [0, 40 * back, 0],
+              'chest': [18, 50 * back, 0, 0, 0, 0, 1, 1, 0.66], 'head': [44, 26, 26, 1.4, 0.4, -2.6], 'armL': [70, -70, 0, 0, 1.6, -1.2], 'armR': [-70, -70, 0, 0, -1.6, -1.2]}, [-1.2 * back, 0, -11.4], (0, 80, 40, 4.8, 2.4, -9.0)),
+        ]
+        # Then what is left topples forward onto the pile and the bones spill along the ground.
+        flat = {'thighL': [24, -6, 0, 0, 0.9, 0, 1, 1, 0.85], 'thighR': [-24, 4, 0, 0, -0.9, 0, 1, 1, 0.85], 'shinL': [0, 22, 0], 'shinR': [0, 34, 0], 'pelvis': [0, 84 * back, 0],
+                'chest': [14, 12 * back, 0, 0, 0, 0, 1, 1, 0.7], 'head': [60, -10 * back, 40, 2.2, 0.8, -1.0], 'armL': [40, -150 * back, -10, 0, 1.6, 0], 'armR': [-40, -140 * back, 20, 0, -1.6, 0]}
+        heap += [(flat, [-3.6 * back, 0, -11.8], sh) for sh in ((0, 170, 80, 7.8, 3.6, -12.2), (0, 245, 95, 9.0, 4.2, -12.3), (0, 270, 100, 9.6, 4.4, -12.3), (0, 270, 100, 9.6, 4.4, -12.3))]
         for k, key in enumerate(t['keys']):
             poses, root, sh = heap[k]
             b = key['bones']
