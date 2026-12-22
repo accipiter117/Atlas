@@ -1727,9 +1727,11 @@ function drawTut(ctx) {
 }
 window.__dmg = { damageTree: (p, a, f) => damageTree(p, a, f), damageBuilding: (b, a) => damageBuilding(b, a), treesNear: (x, y, r) => treesNear(x, y, r) };   // for the tests
 window.__tut = { TUT, TSTEPS, w2v: (x, y) => w2v(x, y), select: r => select(r), tutReg };   // for the tests
-$('tutSkip').onclick = () => tutEnd();
-$('tutNext').onclick = () => { if (TSTEPS[TUT.i].expect === 'done') tutEnd(); else tutOn('next'); };
-$('bTut').onclick = () => { startSound(); tutStart(); };
+// the preview page has no tutorial, so these buttons may be absent
+const onClick = (id, f) => { const e = $(id); if (e) e.onclick = f; };
+onClick('tutSkip', () => tutEnd());
+onClick('tutNext', () => { if (TSTEPS[TUT.i].expect === 'done') tutEnd(); else tutOn('next'); });
+onClick('bTut', () => { startSound(); tutStart(); });
 try { if (localStorage.getItem('ott1815.tutorial') !== 'done') $('bTut').classList.add('first'); } catch (_) { /* no storage: no highlight */ }
 
 // ---------------- wiring ----------------
@@ -1758,7 +1760,7 @@ $('again').onclick = () => { $('end').hidden = true; setup(); };
 addEventListener('resize', () => { resize(); clampCam(); });
 resize(); makeSmokeBlob();
 loadSprites(p => { $('prog').style.width = Math.round(p * 100) + '%'; }).then(() => {
-  setup(); $('begin').disabled = false; $('bTut').disabled = false; $('begin').textContent = 'Take command';
+  setup(); $('begin').disabled = false; if ($('bTut')) $('bTut').disabled = false; $('begin').textContent = 'Take command';
   if (DEMO) { $('intro').hidden = true; paused = false; document.querySelector('#top h1').textContent = 'Over the Top: 1815 · preview, AI against AI'; }
   requestAnimationFrame(frame);
 }).catch(e => { $('begin').textContent = 'Sprites failed to load'; console.error(e); });
