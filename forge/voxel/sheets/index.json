@@ -5055,6 +5055,34 @@
       "directions": 8
     },
     {
+      "id": "napoleonic-french-line-undead",
+      "name": "French line fusilier (undead)",
+      "template": "line-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "attention",
+        "march",
+        "march-port",
+        "walk",
+        "run",
+        "fire",
+        "fire-kneel",
+        "reload",
+        "fix-bayonet",
+        "bayonet",
+        "grenade",
+        "prone",
+        "prone-fire",
+        "crawl",
+        "hurt",
+        "death",
+        "death-back",
+        "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
       "id": "napoleonic-french-officer",
       "name": "French line officer",
       "template": "line-infantry",

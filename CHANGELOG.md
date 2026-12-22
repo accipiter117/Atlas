@@ -1,5 +1,12 @@
 # Changelog
 
+## Sprite Forge: undead French line fusilier (22 Dec 2026, on a branch for approval)
+- New model `napoleonic-french-line-undead`: the French line fusilier as a half-rotted skeleton in his tattered uniform, for Over the Top: 1815. Same body, size, camera, eight facings and all 19 animations, with the same frame counts and lengths as the living fusilier, so his sheet can stand in for `fr_line`.
+- The look: a skull under a dented, sagging shako with its eagle plate gone green, bony hands, the right forearm and right shin down to the bone, ribs through rents in a faded blue habit-veste, yellowed torn lapels, darkened red, rags at the hem and cuffs, old blood, grave mud, a split knapsack and a rusty musket. Bone is dirty ivory, the blue a faded navy.
+- The movement: his head lolls to one side, he lurches as he marches, his knees stay stiff, and his right arm hangs instead of swinging. All three deaths are new: the knees fold, he collapses into a heap of bones and rags, and the shako (on a bone of its own) rolls away.
+- Reusable undead parts in the line-infantry library, so undead British, gunners and riders can follow from the same pieces: `skull`, `skull-bare`, `skull-jawless`, `skull-fresh`, and rotted copies of the living French parts (`sleeves-french-undead` and `-left`, `habit-veste-undead`, `trousers-white-gaiters-undead`, `pack-french-undead`, `shako-1812-undead`). `tools/gen/forge-undead.py` makes them from any living part with the same bones, and writes the model and its undead animations.
+- Not wired into the game yet.
+
 ## Over the Top: 1815, horse and guns in the streets, easier pointing (22 Dec 2026)
 - Town streets are open to horse and guns again: blocks no longer swallow the street cells next to them, and streets are wider.
 - Horse and guns among houses go in file and follow each other's tracks round corners; marching columns narrow to three files. They open out again once clear.
