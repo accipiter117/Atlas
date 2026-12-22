@@ -69,28 +69,20 @@ let bg, props = [], bloodC, bctx, propShadow;
 const BLOOD = ['#4e0a0a', '#640e0e', '#7a1212', '#8a1714', '#3c0606'];
 // a splat painted into the ground layer: a pool, a spray of drops thrown one way, a few smears
 // a pool of wet blood: dark at the rim, deeper red inside, and a glint of light from the top left like everything else
-function pool(g, x, y, rx, ry, rot, a) {
-  // a wet puddle: dark rim, deep red body lit from the top left, a sharp white glint and a soft second sheen
-  g.globalAlpha = a * .8; g.fillStyle = '#1c0202'; g.beginPath(); g.ellipse(x + .4, y + .5, rx + .7, ry + .6, rot, 0, 7); g.fill();
-  const gr = g.createRadialGradient(x - rx * .35, y - ry * .4, 0, x, y, Math.max(rx, ry));
-  gr.addColorStop(0, '#a01616'); gr.addColorStop(.45, '#6a0c0c'); gr.addColorStop(1, '#300404');
-  g.globalAlpha = a; g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, 7); g.fill();
-  if (rx > 1.4) { g.globalAlpha = a * .55; g.fillStyle = '#e8a090'; g.beginPath(); g.ellipse(x - rx * .32, y - ry * .38, rx * .4, ry * .22, rot - .4, 0, 7); g.fill();
-    g.globalAlpha = a; g.fillStyle = '#fff4ee'; g.beginPath(); g.ellipse(x - rx * .4, y - ry * .45, Math.max(.6, rx * .16), Math.max(.4, ry * .1), rot - .4, 0, 7); g.fill(); }
-}
-// a splat painted into the ground layer: one spreading puddle made of lobes, a few wet drops thrown one way, runs for big hits
+// a splat painted into the ground layer: a small dark patch and a spray of many small drops thrown one way
 function splat(x, y, size, ang) {
   if (!bctx) return; const g = bctx, s = size;
-  const lobes = 2 + Math.round(s);
-  for (let i = 0; i < lobes; i++) { const a = ang + rnd(-1.2, 1.2), d = i ? rnd(1, 3 + s * 1.5) : 0;
-    pool(g, x + Math.cos(a) * d, y + Math.sin(a) * d * .55, (2.6 + s * 1.6) * rnd(.7, 1.1), (1.5 + s * .9) * rnd(.7, 1.1), rnd(-.3, .3), .95); }
-  const n = 4 + s * 4;
+  g.globalAlpha = .9; g.fillStyle = BLOOD[Math.random() * 3 | 0];
+  g.beginPath(); g.ellipse(x, y, 2 * s + rnd(0, 1.4), 1.1 * s + rnd(0, .8), rnd(-.3, .3), 0, 7); g.fill();
+  g.fillStyle = BLOOD[4]; g.beginPath(); g.ellipse(x + rnd(-1, 1), y + rnd(-.5, .5), .9 * s, .5 * s, 0, 0, 7); g.fill();
+  const n = 16 + s * 14;
   for (let i = 0; i < n; i++) {
-    const a = ang + rnd(-.8, .8), d = rnd(4, 8 + s * 6), r = rnd(.6, 1.2 + s * .3);
-    pool(g, x + Math.cos(a) * d, y + Math.sin(a) * d * .55, r * 1.3, r * .85, a, rnd(.8, .95));
+    const a = ang + rnd(-1, 1), d = rnd(1.5, 6 + s * 6), r = rnd(.35, .75 + s * .2);
+    g.fillStyle = BLOOD[Math.random() * BLOOD.length | 0]; g.globalAlpha = rnd(.65, .95);
+    g.beginPath(); g.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d * .55, r * 1.4, r, a, 0, 7); g.fill();
   }
-  if (s > 1.5) for (let i = 0; i < 3; i++) { const a = ang + rnd(-.4, .4), L = rnd(6, 14) * s * .5, ex = x + Math.cos(a) * L, ey = y + Math.sin(a) * L * .55;
-    g.strokeStyle = '#4a0808'; g.globalAlpha = .85; g.lineWidth = rnd(1.4, 2.4); g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke(); pool(g, ex, ey, 2, 1.3, a, .95); }
+  if (s > 1.5) for (let i = 0; i < 3; i++) { const a = ang + rnd(-.4, .4), L = rnd(6, 14) * s * .5; g.strokeStyle = BLOOD[1]; g.globalAlpha = .7; g.lineWidth = rnd(.8, 1.5);
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L * .55); g.stroke(); }
   g.globalAlpha = 1;
 }
 // a spurt of blood in the air: drops thrown up and out that land as more splats, plus a burst at the wound
@@ -167,7 +159,11 @@ function buildTerrain(seed, opts) {
   g.putImageData(id, 0, 0);
   // the stream: muddy banks, dark water, reeds; then fords and bridges
   const sline = (w, col, dash) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); MAP.stream.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.stroke(); g.setLineDash([]); };
-  sline(40, 'rgba(70,56,36,.8)'); sline(26, '#2d3a36'); sline(18, '#34463f'); sline(1.5, 'rgba(190,200,180,.35)', [6, 14]);
+  sline(40, 'rgba(70,56,36,.8)'); sline(26, '#263a34'); sline(18, '#2e4a40'); sline(8, 'rgba(58,84,70,.5)');
+  // ripples: short broken glints at odd angles across the water, never one even line
+  for (let i = 1; i < MAP.stream.length; i++) { const p0 = MAP.stream[i - 1], p1 = MAP.stream[i], L = Math.hypot(p1.x - p0.x, p1.y - p0.y), ang = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+    for (let k = 0; k < L / 9; k++) { if (Math.random() < .45) continue; const t = Math.random(), x = p0.x + (p1.x - p0.x) * t, y = p0.y + (p1.y - p0.y) * t + rnd(-8, 8), l = rnd(1.5, 5), a = ang + rnd(-.5, .5);
+      g.strokeStyle = `rgba(${rnd(150, 190) | 0},${rnd(170, 200) | 0},${rnd(160, 180) | 0},${rnd(.1, .3)})`; g.lineWidth = rnd(.8, 1.4); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } }
   for (const p of MAP.stream) for (let k = 0; k < 3; k++) { g.strokeStyle = Math.random() < .5 ? '#4c5c2c' : '#5e6b34'; g.lineWidth = 1.2; const x = p.x + rnd(-10, 10), y = p.y + (Math.random() < .5 ? -15 : 13) + rnd(-2, 2); g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd(-2, 2), y - rnd(5, 9)); g.stroke(); }
   // roads
   for (const rd of MAP.roads) for (const [w, col] of [[20, '#6e5a3c'], [15, '#8c7550'], [10, '#9c8460']]) { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); rd.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.stroke(); }
@@ -258,21 +254,52 @@ function damageBuilding(b, amt) {
   for (const p of props) if (p.b === b) { const a = was * p.k, n = b.dmg * p.k; if ((a < 82) !== (n < 82) || (a < 100) !== (n < 100)) rebake(p.x, p.y); }
 }
 // feet, hooves and wheels wear the ground: every pass stamps a little more mud into the ground layer
+// Each 4 pace square of ground keeps a count of how much it has been trodden. When the count passes the
+// next stage the square is repainted pixel by pixel into the terrain picture itself (not a layer on top),
+// in the same grainy pixel style as the fields: first flattened, paler grass, then worn patches, bare earth,
+// mud, and at last churned, wet mud. Each square has its own thresholds, so tracks come out ragged.
+const WEAR_CELL = 4, WEAR_STAGE = [3, 8, 16, 30, 52, 85];
+const WEAR_LOOK = [ // per stage: share of pixels repainted, colour range [r, g, b] low to high, alpha
+  { p: .45, lo: [86, 84, 50], hi: [104, 98, 60], a: .4 }, // trampled: flattened, paler grass
+  { p: .5, lo: [84, 70, 44], hi: [104, 86, 56], a: .5 }, // worn: earth showing through in patches
+  { p: .6, lo: [76, 60, 38], hi: [96, 76, 48], a: .6 }, // bare: mostly earth
+  { p: .75, lo: [60, 45, 29], hi: [78, 59, 37], a: .68 }, // mud
+  { p: .85, lo: [45, 33, 21], hi: [61, 45, 29], a: .75 }, // deep mud
+  { p: .9, lo: [33, 24, 15], hi: [50, 37, 23], a: .8 } // churned and wet
+];
+let wearN = null, wearS = null, wearJ = null, wearCols = 0, bgx = null;
+function wearReset() {
+  wearCols = Math.ceil(WW / WEAR_CELL); const n = wearCols * Math.ceil(WH / WEAR_CELL);
+  wearN = new Float32Array(n); wearS = new Uint8Array(n); wearJ = new Float32Array(n); for (let i = 0; i < n; i++) wearJ[i] = rnd(.65, 1.5);
+  bgx = bg.getContext('2d');
+}
+function paintWear(mx, my, st, sp) {
+  // pixels scattered round the spot trodden (spilling into neighbouring squares), so no square edges show
+  const L = WEAR_LOOK[st - 1], n = Math.round(L.p * 18);
+  for (let i = 0; i < n; i++) {
+    const t = Math.random(), x = mx + (Math.random() + Math.random() + Math.random() - 1.5) * sp, y = my + (Math.random() + Math.random() + Math.random() - 1.5) * sp;
+    if (MAP.hedgeAt(x, y)) continue;
+    bgx.fillStyle = `rgba(${L.lo[0] + (L.hi[0] - L.lo[0]) * t | 0},${L.lo[1] + (L.hi[1] - L.lo[1]) * t | 0},${L.lo[2] + (L.hi[2] - L.lo[2]) * t | 0},${L.a})`;
+    bgx.fillRect(x | 0, y | 0, Math.random() < .3 ? 2 : 1, 1);
+  }
+  // wet mud catches the light here and there
+  if (st >= 5 && Math.random() < .3) { bgx.fillStyle = 'rgba(150,140,118,.28)'; bgx.fillRect(mx + rnd(-2, 1) | 0, my + rnd(-2, 1) | 0, 2, 1); }
+}
+function tread(x, y, amt, sp = 3.4) {
+  if (x < 0 || y < 0 || x >= WW || y >= WH) return; const g = MAP.at(x, y); if (g === G.WATER || g === G.BRIDGE || MAP.hedgeAt(x, y)) return;
+  const cx = x / WEAR_CELL | 0, cy = y / WEAR_CELL | 0, i = cy * wearCols + cx;
+  wearN[i] += amt;
+  while (wearS[i] < WEAR_STAGE.length && wearN[i] >= WEAR_STAGE[wearS[i]] * wearJ[i]) { wearS[i]++; paintWear(x, y, wearS[i], sp); }
+}
 function wear(m) {
-  const g = bctx, dx = m.x - m.wx, dy = m.y - m.wy, d = Math.hypot(dx, dy); if (d < 3) return;
+  const dx = m.x - m.wx, dy = m.y - m.wy, d = Math.hypot(dx, dy); if (d < 3) return;
   const ux = dx / d, uy = dy / d, px = -uy, py = ux, r = m.reg;
-  if (m.role === 'gun') { // two wheel ruts
-    g.fillStyle = 'rgba(46,34,20,.07)'; g.beginPath(); g.ellipse(m.x, m.y, 8, 5, Math.atan2(uy, ux), 0, 7); g.fill();
-    g.strokeStyle = 'rgba(26,18,10,.5)'; g.lineWidth = 2.2; g.lineCap = 'round';
-    for (const s2 of [-6, 6]) { g.beginPath(); g.moveTo(m.wx + px * s2, m.wy + py * s2 * .6); g.lineTo(m.x + px * s2, m.y + py * s2 * .6); g.stroke(); }
-  } else if (r.kind === 'cav') { // trodden earth and hoofprints
-    g.fillStyle = 'rgba(52,37,20,.14)'; g.beginPath(); g.ellipse(m.x, m.y, 8, 4.5, Math.atan2(uy, ux), 0, 7); g.fill();
-    g.strokeStyle = 'rgba(22,15,8,.6)'; g.lineWidth = 1.1;
-    for (let i = 0; i < 2; i++) { const o = rnd(-4, 4), hx = m.x - ux * rnd(0, d) + px * o, hy = m.y - uy * rnd(0, d) + py * o * .6; g.beginPath(); g.arc(hx, hy, 1.2, Math.atan2(uy, ux) + 1.2, Math.atan2(uy, ux) + 5.1); g.stroke(); }
-  } else { // boots: two little dabs either side of the line of march
-    g.fillStyle = 'rgba(52,37,20,.11)'; g.beginPath(); g.ellipse(m.x, m.y, 5.5, 3.4, Math.atan2(uy, ux), 0, 7); g.fill();
-    g.fillStyle = 'rgba(30,21,12,.32)';
-    for (const s2 of [-1.6, 1.6]) { g.beginPath(); g.ellipse(m.x + px * s2 - ux * rnd(0, 2), m.y + py * s2 * .6 - uy * rnd(0, 2), 1.7, 1.1, Math.atan2(uy, ux), 0, 7); g.fill(); }
+  if (m.role === 'gun') { // the two wheels bite hard and always in the same two lines
+    for (let k = 0; k < d; k += 2) for (const s2 of [-6, 6]) tread(m.wx + ux * k + px * s2, m.wy + uy * k + py * s2 * .6, 3.5, 1.1);
+  } else if (r.kind === 'cav') { // hooves: scattered, deep pocks over a broad band
+    for (let i = 0; i < 4; i++) { const o = rnd(-5, 5); tread(m.x - ux * rnd(0, d) + px * o, m.y - uy * rnd(0, d) + py * o * .6, rnd(2, 4)); }
+  } else { // boots: a couple of light treads near the line of march
+    for (let i = 0; i < 2; i++) { const o = rnd(-3, 3); tread(m.x - ux * rnd(0, d) + px * o, m.y - uy * rnd(0, d) + py * o * .6, rnd(1.2, 2.2)); }
   }
   m.wx = m.x; m.wy = m.y;
 }
@@ -998,7 +1025,7 @@ function setup() {
   score = { gb: 0, fr: 0 }; scoreT = 0; group = new Set();
   // a fixed field for testing or sharing: add ?seed=123 to the address
   const seedQ = forcedSeed || +new URLSearchParams(location.search).get('seed');
-  buildTerrain(seedQ || (Math.random() * 2 ** 31 | 0), { farms: SZ.farms, woods: SZ.woods }); bloodC = mk(WW, WH); bctx = bloodC.getContext('2d');
+  buildTerrain(seedQ || (Math.random() * 2 ** 31 | 0), { farms: SZ.farms, woods: SZ.woods }); bloodC = mk(WW, WH); bctx = bloodC.getContext('2d'); wearReset();
   const N = -Math.PI / 2, S = Math.PI / 2, cx = WW / 2, gy = x => MAP.ridgeY(x), fy = x => MAP.frRidgeY(x);
   const gbR = (type, name, n, dx, dy, brig, short, o = {}) => addReg('gb', type, name, n, cx + dx, gy(cx + dx) + dy, N, { short, brig, ...o });
   const frR = (type, name, n, dx, dy, short, o = {}) => addReg('fr', type, name, n, cx + dx, fy(cx + dx) + dy, S, { short, ...o });
@@ -1725,7 +1752,7 @@ function drawTut(ctx) {
   ctx.lineCap = 'round'; ctx.strokeStyle = '#ff7a1a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ex, ey); ctx.stroke();
   ctx.setLineDash([10, 8]); ctx.lineDashOffset = -now * 30; ctx.beginPath(); ctx.arc(tx, ty, R, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
 }
-window.__dmg = { damageTree: (p, a, f) => damageTree(p, a, f), damageBuilding: (b, a) => damageBuilding(b, a), treesNear: (x, y, r) => treesNear(x, y, r) };   // for the tests
+window.__dmg = { damageTree: (p, a, f) => damageTree(p, a, f), damageBuilding: (b, a) => damageBuilding(b, a), treesNear: (x, y, r) => treesNear(x, y, r), wear: () => { let n = 0, h = [0, 0, 0, 0, 0, 0, 0]; for (let i = 0; i < wearS.length; i++) { if (wearN[i] > 0) n++; h[wearS[i]]++; } return { n, h }; } };   // for the tests
 window.__tut = { TUT, TSTEPS, w2v: (x, y) => w2v(x, y), select: r => select(r), tutReg };   // for the tests
 // the preview page has no tutorial, so these buttons may be absent
 const onClick = (id, f) => { const e = $(id); if (e) e.onclick = f; };
