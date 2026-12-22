@@ -1436,11 +1436,12 @@ function drawOverlay() {
   }
   ctx.textAlign = 'left';
   // hover tips: odds and ground for an enemy, state and ground for your own, what the ground does elsewhere
-  if (hoverReg && mouseV && !drag) {
+  if (tipEl) { /* the pointer is on the panels, which have their own tips */ }
+  else if (hoverReg && mouseV && !drag) {
     const h = hoverReg, df = formOf(h), lines = [];
     if (h.side === 'ga') {
       if (sel && sel.side === 'ro') tutOn('hoverEnemy');
-      lines.push(`${h.short}: ${NAME[df]}, ${strength(h)} men`);
+      lines.push(`${h.short}: ${NAME[df]}, ${strength(h)} men, ${heartWord(h.morale)}, ${tiredWord(h.fat)}`, ...(ABOUT[h.type] || []));
       if (sel && sel.side === 'ro' && sel.state !== 'rout') {
         if (!canSee(sel, h)) lines.push(concealed(h, Math.hypot(h.x - sel.x, h.y - sel.y)) ? 'Hidden in the wood: your men cannot make them out yet' : 'Out of sight: a crest or a wood is in the way');
         if (sel.kind !== 'cav') {
@@ -1455,10 +1456,10 @@ function drawOverlay() {
           else { const mu = matchup(sel, h); lines.push(`Charge: ${rating(mu.adv)} (×${mu.adv.toFixed(1)}), ${NAME[mu.af]} into ${NAME[mu.df]}${mu.why.length ? ', ' + mu.why.join(', ') : ''}`); }
         }
       }
-    } else lines.push(`${h.name}`, `${{ line: 'In line', column: 'In column', square: 'In orbis', testudo: 'In testudo', skirm: 'In open order', cav: 'Horse', art: 'Engines', rout: 'Routing', garrison: 'Garrison' }[df]}, ${strength(h)} of ${h.maxMen} men, morale ${Math.round(h.morale)}, ${h.fat < 20 ? 'fresh' : h.fat < 45 ? 'warmed up' : h.fat < 70 ? 'tired' : 'exhausted'}`);
+    } else lines.push(`${h.name}`, `${{ line: 'In line', column: 'In column', square: 'In orbis', testudo: 'In testudo', skirm: 'In open order', cav: 'Horse', art: 'Engines', rout: 'Routing', garrison: 'Garrison' }[df]}, ${strength(h)} of ${h.maxMen} men, ${heartWord(h.morale)}, ${tiredWord(h.fat)}`, ...(ABOUT[h.type] || []));
     if (h.side === 'ro' && h.ty.pila) { lines.push(h.pila ? `${h.pila} volley${h.pila > 1 ? 's' : ''} of pila left, thrown at ${paces(PILA.far)} paces` : 'Pila all thrown: fighting with the sword');
       const b = relieverFor(h); if (h.melee || h.fat > 30) lines.push(b ? `${b.short} can relieve them (E)` : 'Nobody fresh is close enough behind to relieve them'); }
-    if (h.kind === 'skirm') lines.push(`Light troops: javelins reach ${paces(h.ty.range)} paces and pick off officers, but they cannot stand in a melee`);
+    if (h.kind === 'skirm') lines.push(`Javelins reach ${paces(h.ty.range)} paces`);
     lines.push(...terrainNotes(h));
     tipBox(lines);
   } else if (mouseV && !drag) {
@@ -1692,7 +1693,7 @@ function commandOne(r, c, solo) {
 // ---------------- HUD ----------------
 function buildCards() {
   const ros = regs.filter(r => r.side === 'ro'), brigs = [...new Set(ros.map(r => r.brig))];
-  $('cards').innerHTML = brigs.map(bn => `<div class="brig"><button class="bh" data-b="${bn}" title="Select the whole brigade (B)"></button>${ros.filter(r => r.brig === bn).map(r => `<button class="card${group.has(r) ? ' on' : ''}${r === sel ? ' lead' : ''}" data-i="${r.id}"><b>${ros.indexOf(r) + 1}</b><span class="nm"></span><span class="st"></span><i><em></em></i><i class="wind"><u></u></i></button>`).join('')}</div>`).join('');
+  $('cards').innerHTML = brigs.map(bn => `<div class="brig"><button class="bh" data-b="${bn}"></button>${ros.filter(r => r.brig === bn).map(r => `<button class="card${group.has(r) ? ' on' : ''}${r === sel ? ' lead' : ''}" data-i="${r.id}"><b>${ros.indexOf(r) + 1}</b><span class="nm"></span><span class="st"></span><i><em></em></i><i class="wind"><u></u></i></button>`).join('')}</div>`).join('');
   $('cards').querySelectorAll('.bh').forEach(b => { b.textContent = b.dataset.b; b.onclick = () => selectBrigade(b.dataset.b); });
   $('cards').querySelectorAll('.card').forEach(b => { const r = regs[+b.dataset.i]; b.querySelector('.nm').textContent = r.short; b.onclick = e => e.shiftKey || e.ctrlKey || e.metaKey ? toggleGroup(r) : select(r); });
   const s = sel && sel.side === 'ro' ? sel : null;
@@ -1701,7 +1702,8 @@ function buildCards() {
     const n = mine().length; $('oname').textContent = n > 1 ? `${n} units` : s.name;
     for (const b of $('orders').querySelectorAll('[data-c]')) {
       const c = b.dataset.c, k = s.kind;
-      b.disabled = (k === 'art' && c !== 'hold' && c !== 'halt' && c !== 'reinforce') || (k === 'cav' && (c === 'square' || c === 'skirm')) || (c === 'skirm' && k !== 'skirm') || ((c === 'square' || c === 'testudo' || c === 'relieve') && k !== 'line');
+      const off = (k === 'art' && c !== 'hold' && c !== 'halt' && c !== 'reinforce') || (k === 'cav' && (c === 'square' || c === 'skirm')) || (c === 'skirm' && k !== 'skirm') || ((c === 'square' || c === 'testudo' || c === 'relieve') && k !== 'line');
+      b.classList.toggle('off', off); b.setAttribute('aria-disabled', off);
       b.classList.toggle('on', (c === s.form) || (c === 'hold' && s.hold) || (c === 'column' && s.form === 'cavcol') || (c === 'line' && s.form === 'cavline'));
     }
   }
@@ -1720,6 +1722,7 @@ function updateCards() {
   $('reserves').textContent = `Reserves ${reserves.ro}`;
   const lb = $('orders').querySelector('[data-c=relieve]'); if (lb && sel) lb.classList.toggle('ready', sel.side === 'ro' && sel.kind === 'line' && (sel.melee || sel.fat > 30) && !!relieverFor(sel));
   const rb = $('orders').querySelector('[data-c=reinforce]'); if (rb && sel) rb.classList.toggle('ready', canReinforce(sel));
+  refreshTip();
   const left = Math.max(0, TERR.limit - T), m = Math.floor(left / 60), s2 = Math.floor(left % 60); $('clock').textContent = `${m}:${String(s2).padStart(2, '0')}`;
   $('score').textContent = `${score.ro} : ${score.ga}`;
 }
@@ -1732,6 +1735,119 @@ function toast(r, text, important) {
   $('toasts').prepend(el); toasts.push({ text, T, el }); setTimeout(() => el.classList.add('out'), 4200); setTimeout(() => el.remove(), 5000);
   while ($('toasts').children.length > 4) $('toasts').lastChild.remove();
 }
+// ---------------- hover tips for the panels ----------------
+// What each kind of unit is for, in a line or two (used by its card and by pointing at it on the field)
+const ABOUT = {
+  ro_hast: ['Your first line: steady men with a big shield and two volleys of pila.', 'Let them take the rush, then swap them out before they tire.'],
+  ro_prin: ['Your best fighters: mail shirts, so fewer blows get through, and they hit harder.', 'Keep them fresh just behind the hastati, ready to relieve them.'],
+  ro_vel: ['Light troops who throw javelins without being told.', 'Good in woods, and they pick off chieftains. Pull them back before a charge lands.'],
+  ga_band: ['A warband: many men and a fierce first rush, but they tire nearly twice as fast as Romans.', 'Meet them with pila, hold for ten seconds, then wear them down.'],
+  ga_gaes: ['Gaesatae: bare-chested, the hardest first rush of all and slow to lose heart.', 'They wear no armour, so pila and javelins hurt them most.'],
+};
+// each order: its key, what it does, and when to use it. The numbers come from the rules, so they cannot drift apart
+const ORDERS = {
+  line: ['Line', 'L', ['The normal way to fight: a wide front, three ranks deep.', 'Drag on the ground to choose the width yourself. Wider brings more men into the fight, deeper keeps men back to fill the gaps.'], 'Use it for nearly everything, above all when a fight is coming.'],
+  column: ['Column', 'C', [`Narrow and quick: marches about ${Math.round((SPEED.column / SPEED.line - 1) * 100)}% faster than a line, and faster still on a road.`, 'Bad place to be attacked: men in column defend about a quarter worse.'], 'Use it to get somewhere, then go back to line before you meet anyone.'],
+  testudo: ['Testudo', 'T', ['Shields locked in front and overhead.', `Only about ${Math.round(FIRE_AT.testudo * 100)}% of the missiles that would have hit get through.`, 'Moves at half speed, cannot throw pila and fights poorly hand to hand.'], 'Use it to cross ground under missiles. This early build has no Gallic slingers or archers yet, so you will rarely need it.'],
+  square: ['Orbis', 'Q', ['A ring of shields facing every way, so nobody can hit you from the flank or behind.', 'Takes about three seconds to form and can only shuffle along.'], 'Use it when surrounded. It is also the answer to horse, which are not in this early build yet.'],
+  charge: ['Charge', 'X', ['Run at the nearest enemy in front, or the one you last clicked, and fight hand to hand.', 'Your men throw their pila on the way in if they have any.', 'Running tires them, so do not start from too far off.'], 'Best against men who are tired, disordered or facing the other way. Point at an enemy first to see the odds.'],
+  relieve: ['Relieve the line', 'E', ['The nearest fresh unit behind comes up and takes over the fight, throwing its pila first.', 'The tired unit takes the fresh one\'s place behind the line and rests.', `The enemy is caught off balance and cannot charge for ${RELIEF.stun} seconds.`], 'Your best trick. Press it when the blue bar is about half gone. The button glows green when it would help.'],
+  hold: ['Hold pila', 'H', ['Your men keep their pila or javelins in hand until you press this again.', `Otherwise a line throws by itself at about ${paces(PILA.far)} paces, and velites whenever someone is in reach.`], 'Use it to save a volley for a better target.'],
+  halt: ['Halt', 'Z', ['Stop here and forget every order: the march, the charge and any queued stops.', 'It does not pull men out of a fight that has already started.'], 'Use it to call off a charge, or to let men catch their breath.'],
+  reinforce: ['Reinforce', 'R', ['Up to 8 men from your reserve march up to join this unit.', 'They bring a full load of pila for everyone and lift morale a little.', 'Men you spend here are gone from the reserve.'], 'Pull a battered unit back out of contact first, then press it.'],
+};
+// what an order would do for this unit at this moment: { ok, text }
+function orderNow(c, r) {
+  const yes = text => ({ ok: true, text }), no = text => ({ ok: false, text }), who = r.short;
+  if (r.state === 'gone') return no(`${who} have left the field`);
+  if (r.state === 'rout') return no(`${who} are running and will not listen until they rally`);
+  const light = r.kind === 'skirm';
+  if (light && (c === 'testudo' || c === 'square' || c === 'relieve')) return no(c === 'relieve' ? 'Velites cannot do this: only hastati and principes relieve each other' : 'Velites cannot do this: their shields are too small and they fight spread out');
+  if (['line', 'column', 'testudo', 'square'].includes(c)) {
+    if (r.form === c) return yes('They are in this formation now');
+    if (r.garrison) return no(`${who} are holding ${r.garrison.name}: march them out first`);
+    if (c === 'square' && MAP.isWood(r.x, r.y)) return no('No room to form it among the trees');
+    return r.melee ? yes('They are already fighting, so it will not help until this fight is over') : yes(`${who} will change formation now`);
+  }
+  if (c === 'charge') {
+    if (r.melee) return no(`Already fighting ${r.melee.short}`);
+    if (r.garrison) return no(`${who} are holding ${r.garrison.name}: march them out first`);
+    const t = r.target && r.target.state !== 'gone' ? r.target : nearestEnemyReg(r, 260, 1.2); if (!t) return no(`Nobody to charge: no enemy within about ${paces(260)} paces in front`);
+    const mu = matchup(r, t); return yes(`Would charge ${t.short}: ${rating(mu.adv)}, ×${mu.adv.toFixed(1)}${mu.why.length ? ' (' + mu.why.slice(0, 2).join(', ') + ')' : ''}`);
+  }
+  if (c === 'relieve') {
+    if (r.garrison) return no(`${who} are behind walls: nobody can step in for them there`);
+    const b = relieverFor(r); return b ? yes(`${b.short} would take over from ${who}`) : no(`Nobody can step in: it needs a fresh, steady unit of hastati or principes within about ${paces(RELIEF.reach)} paces that is not fighting`);
+  }
+  if (c === 'hold') return r.hold ? yes('Holding now: press again to let them throw') : r.ty.pila && !r.pila ? no('Nothing to hold: their pila are all thrown. Reinforce brings more') : yes(r.ty.pila ? `${r.pila} volley${r.pila > 1 ? 's' : ''} left, thrown when the enemy is close` : 'They are throwing freely');
+  if (c === 'halt') return r.melee ? no('They are in a fight and cannot simply stop') : r.moving || r.charge || r.queue.length ? yes('They would stop where they are') : yes('They are standing still already');
+  if (c === 'reinforce') {
+    if (strength(r) >= r.maxMen) return no(`${who} are at full strength`); if (reserves.ro <= 0) return no('Your reserve is empty');
+    if (r.melee || nearestEnemyReg(r, 260)) return no(`The enemy is too close: pull them back about ${paces(260)} paces first`);
+    const w = Math.ceil(20 - (T - (r.reinfT || -99))); if (w > 0) return no(`A draft has just gone: ready again in ${w} seconds`);
+    return yes(`${Math.min(8, r.maxMen - strength(r), reserves.ro)} men would join, leaving ${reserves.ro - Math.min(8, r.maxMen - strength(r), reserves.ro)} in reserve`);
+  }
+  return yes('');
+}
+const tiredWord = f => f < 20 ? 'fresh' : f < 45 ? 'warmed up' : f < 70 ? 'tired' : 'exhausted';
+const heartWord = m => m > 75 ? 'steady' : m > 50 ? 'holding' : m > 35 ? 'shaken' : 'about to run';
+// what the card's one-word state means, when it needs saying
+function stateNote(r) {
+  if (r.state === 'gone') return 'They have left the field.';
+  if (r.state === 'rout') return r.rallied >= 3 ? 'Routing: they have broken too often and will not come back.' : 'Routing: they run for the rear, and rally by themselves once nobody is near them.';
+  if (r.dis > 0) return 'Disordered: ranks broken up by a fence, a stream or pila. They fight and throw worse for a few seconds.';
+  if (T < r.pin) return 'Shields dragged down by pila: they fight a fifth worse for a moment.';
+  if (r.morale < 35) return 'Wavering: they are close to running. Relieve them or pull them back.';
+  if (r.fat > 45) return 'Tired: they hit noticeably weaker. Relieve them, or let them stand still to recover.';
+  return null;
+}
+const PANEL = {
+  strength: ['Strength of the armies', ['How many of each side are still standing. Rome in red, the Gauls in green.', 'An army is beaten when three fifths of its units stay broken for about half a minute.']],
+  clock: ['Time until nightfall', ['When it runs out, the side with more points wins.']],
+  reserves: ['Reserve', ['Men waiting behind the lines. Select a battered unit and press Reinforce (R) to send up to 8 of them.']],
+  points: ['Points, Rome first', ['Scored every minute for each place you hold.', 'March a unit into a farmstead, hamlet or hall, or click its houses to put men inside.']],
+  bSpeed: ['Game speed', ['Switch between normal and double speed.']], bPause: ['Pause', ['Space does the same. You can still give orders while paused.']],
+  bSound: ['Sound', ['Turn all sound on or off (M). Music and effects have their own sliders in Settings.']], bLens: ['Settings', ['Zoom, the lens and film grain, the look, picture quality and volume.']], bHelp: ['Controls', ['Every order and key, and how to fight, on one page.']],
+  mini: ['The field', ['Click to look there. Red squares are yours (gold when selected), green are Gauls, rings are places worth points.']],
+};
+// { title, key, lines, now, use } for whatever part of the panels is under the pointer
+function panelTip(el) {
+  if (el.dataset.c) { const o = ORDERS[el.dataset.c]; if (!o) return null; const n = sel && sel.side === 'ro' ? mine().length : 0;
+    return { title: o[0], key: o[1], lines: o[2], use: o[3], now: n > 1 ? { ok: true, text: `Goes to all ${n} units you have selected` } : n || sel ? orderNow(el.dataset.c, sel) : null }; }
+  if (el.classList.contains('card')) { const r = regs[+el.dataset.i]; if (!r) return null; const b = r.kind === 'line' && r.state === 'ok' ? relieverFor(r) : null;
+    const lines = [...(ABOUT[r.type] || []), `${strength(r)} of ${r.maxMen} men standing${r.off && r.off.alive ? '' : '. Their centurion is dead, so they recover heart slowly'}`];
+    if (r.ty.pila) lines.push(r.pila ? `Arrows: ${r.pila} volley${r.pila > 1 ? 's' : ''} of pila left` : 'No arrows: pila all thrown, fighting with the sword');
+    return { title: r.name, key: String(regs.filter(q => q.side === 'ro').indexOf(r) + 1), lines, bars: [['heart', `Morale ${Math.round(r.morale)}: ${heartWord(r.morale)}. Below about 28 they run`, r.morale], ['wind', `Energy ${Math.round(100 - r.fat)}: ${tiredWord(r.fat)}. Spent men hit half as hard; standing still brings it back`, 100 - r.fat]],
+      state: stateNote(r), use: r.state !== 'ok' ? null : b && (r.melee || r.fat > 30) ? `${b.short} can relieve them: press E` : 'Click to command them. Shift-click to add them to a group' }; }
+  if (el.classList.contains('bh')) return { title: el.dataset.b, key: 'B', lines: [`Selects every unit of your ${el.dataset.b.toLowerCase()} at once.`, 'Orders then go to all of them, and a line you drag is shared out between them.'] };
+  const p = PANEL[el.dataset.tip]; return p ? { title: p[0], lines: p[1] } : null;
+}
+let tipEl = null, tipFor = '';
+const TIPPED = '[data-c],.card,.bh,[data-tip]';
+function showTip(el) {
+  const box = $('tip'), t = el && panelTip(el); tipEl = t ? el : null;
+  if (!t) { box.hidden = true; tipFor = ''; return; }
+  const add = (cls, text, tag = 'p') => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; };
+  const kids = [add('', t.title, 'h4')]; if (t.key) kids[0].append(add('', t.key, 'kbd'));
+  for (const l of t.lines) kids.push(add('', l));
+  for (const [cls, text, v] of t.bars || []) { const d = add('tb ' + cls, text), i = document.createElement('i'), u = document.createElement('u'); u.style.width = clamp(v, 0, 100) + '%'; if (cls === 'heart') u.style.background = v > 50 ? '#5f9a3c' : v > 25 ? '#c08a1e' : '#c03a26'; i.append(u); d.prepend(i); kids.push(d); }
+  if (t.state) kids.push(add('no', t.state)); if (t.use) kids.push(add('use', t.use)); if (t.now && t.now.text) kids.push(add(t.now.ok ? 'yes' : 'no', `Now: ${t.now.text}`));
+  // only touch the page when the words change, so a tip left open does not flicker
+  const sig = kids.map(k => k.textContent).join('|'); if (sig !== tipFor) { box.replaceChildren(...kids); tipFor = sig; }
+  box.hidden = false; const rc = el.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+  const top = el.closest('#bottom') ? $('bottom').getBoundingClientRect().top : rc.top; // clear of the order buttons
+  box.style.left = clamp(rc.left + rc.width / 2 - w / 2, 8, W - w - 8) + 'px'; box.style.top = (top - h - 8 > 6 ? top - h - 8 : Math.min(H - h - 8, rc.bottom + 10)) + 'px';
+}
+// the cards are rebuilt whenever the selection changes, so an open tip finds its card or button again by what it stands for
+function refreshTip() {
+  if (!tipEl) return; let el = tipEl;
+  if (!el.isConnected) el = el.classList.contains('card') ? document.querySelector(`.card[data-i="${el.dataset.i}"]`) : [...document.querySelectorAll('.bh')].find(b => b.dataset.b === el.dataset.b);
+  showTip(el);
+}
+document.addEventListener('pointerover', e => showTip(e.target.closest ? e.target.closest(TIPPED) : null));
+document.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) showTip(e.target.closest(TIPPED)); });
+document.documentElement.addEventListener('pointerleave', () => showTip(null));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') showTip(null); });
 function togglePause() { paused = !paused; $('bPause').textContent = paused ? 'Resume' : 'Pause'; $('bPause').classList.toggle('on', paused); }
 function syncLensUI() { $('sZoom').value = Math.round(cam.z * 100); }
 let endHold = { ro: 0, ga: 0 };
@@ -1880,7 +1996,7 @@ onClick('bTut', () => { startSound(); tutStart(); });
 try { if (localStorage.getItem('antiquity.tutorial') !== 'done') $('bTut').classList.add('first'); } catch (_) { /* no storage: no highlight */ }
 
 // ---------------- wiring ----------------
-$('orders').querySelectorAll('[data-c]').forEach(b => b.onclick = () => command(b.dataset.c));
+$('orders').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { if (b.classList.contains('off')) { if (sel) toast(sel, orderNow(b.dataset.c, sel).text); return; } command(b.dataset.c); });
 { const mc = $('mini'); let down = false; const go = e => { const rc = mc.getBoundingClientRect(); follow = false; cam.x = (e.clientX - rc.left) / rc.width * WW; cam.y = (e.clientY - rc.top) / rc.height * WH; clampCam(); };
   mc.addEventListener('pointerdown', e => { down = true; mc.setPointerCapture(e.pointerId); go(e); }); mc.addEventListener('pointermove', e => { if (down) go(e); }); mc.addEventListener('pointerup', () => { down = false; }); }
 $('bPause').onclick = togglePause;

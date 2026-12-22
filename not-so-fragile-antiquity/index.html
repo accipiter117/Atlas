@@ -49,14 +49,14 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
 </style>
 <div id="top" class="panel">
   <h1>A Not So Fragile Antiquity</h1>
-  <div id="armies"><span>Rome</span><span class="bar"><i id="robar"></i></span><span id="clock" title="Time until nightfall">15:00</span><span class="bar"><i id="gabar"></i></span><span>Gauls</span><span id="reserves" title="Men waiting in reserve for drafts">Reserves 48</span><span class="pts" title="Points from the places you hold, scored every minute: Romans to Gauls">Points <b id="score">0 : 0</b></span></div>
+  <div id="armies" data-tip="strength"><span>Rome</span><span class="bar"><i id="robar"></i></span><span id="clock" data-tip="clock">15:00</span><span class="bar"><i id="gabar"></i></span><span>Gauls</span><span id="reserves" data-tip="reserves">Reserves 48</span><span class="pts" data-tip="points">Points <b id="score">0 : 0</b></span></div>
 </div>
 <div id="topbtns" class="panel">
-  <button id="bSpeed" title="Game speed">1×</button>
-  <button id="bPause" title="Pause (Space)">Pause</button>
-  <button id="bSound" title="Sound (M)">Sound on</button>
-  <button id="bLens">Settings</button>
-  <button id="bHelp">Controls</button>
+  <button id="bSpeed" data-tip="bSpeed">1×</button>
+  <button id="bPause" data-tip="bPause">Pause</button>
+  <button id="bSound" data-tip="bSound">Sound on</button>
+  <button id="bLens" data-tip="bLens">Settings</button>
+  <button id="bHelp" data-tip="bHelp">Controls</button>
 </div>
 <div id="lensbox" class="panel" hidden>
   <label for="sZoom">Zoom</label><input id="sZoom" type="range" min="60" max="350" value="155">
@@ -72,6 +72,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
 </div>
 <div id="help" class="panel" hidden>
   <h3>Orders</h3>
+  <p>Point at any order, unit card or number on the panels for what it does and what it would do right now.</p>
   <p><b>Click</b> a unit (or its card, or <kbd>1</kbd> to <kbd>9</kbd>) to command it. The camera follows it. <b>Shift-click</b> makes a group; click a line's name (or <kbd>B</kbd>) to take all its units at once.</p>
   <p><b>Drag</b> on the ground to draw where a unit should stand: the length sets how wide and how deep. <b>Click the ground</b> to march, <b>Shift-click</b> to queue stops, <b>click an enemy</b> to move up to them.</p>
   <p><kbd>X</kbd> charge &middot; <kbd>E</kbd> relieve the line &middot; <kbd>L</kbd> line &middot; <kbd>C</kbd> column &middot; <kbd>T</kbd> testudo &middot; <kbd>Q</kbd> orbis &middot; <kbd>H</kbd> hold pila &middot; <kbd>Z</kbd> halt &middot; <kbd>R</kbd> reinforce</p>
@@ -105,19 +106,28 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
 .card.dead{opacity:.45}
 
 </style>
+<style>
+#tip{position:fixed;z-index:6;width:max-content;max-width:min(340px,calc(100vw - 16px));padding:9px 13px 10px;background:#f8efd6;color:var(--ink);border:1.5px solid var(--red);border-radius:6px;box-shadow:0 5px 18px rgba(0,0,0,.5);pointer-events:none;font-size:15px;line-height:1.3}
+#tip[hidden]{display:none}#tip h4{margin:0 0 4px;font:700 14px/1.3 Cinzel,Georgia,serif;color:var(--red);display:flex;justify-content:space-between;gap:14px;align-items:center}
+#tip p{margin:4px 0 0}#tip .use{color:#5c4212;font-style:italic}#tip .yes,#tip .no{margin-top:7px;padding-top:6px;border-top:1px solid var(--line);font-weight:600}#tip .yes{color:#2f661f}#tip .no{color:#9a2416}
+#tip .tb i{display:block;height:5px;margin:6px 0 2px;background:rgba(60,40,15,.2);border-radius:3px;overflow:hidden}#tip .tb u{display:block;height:100%;background:#5c83ab}
+#orders button.off{opacity:.42;cursor:help}
+body.noui #tip{display:none}
+</style>
 <div id="toasts"></div>
+<div id="tip" role="tooltip" hidden></div>
 <div id="tut" class="tut" hidden><div class="tutbox" id="tutBox"><p id="tutText"></p><div class="tutb"><button id="tutSkip">Skip tutorial</button><button id="tutNext" class="go" hidden>Next</button></div></div></div>
-<div id="minibox" class="panel"><canvas id="mini" width="240" height="180" aria-label="Map of the whole field: click to look there"></canvas></div>
+<div id="minibox" class="panel"><canvas id="mini" data-tip="mini" width="240" height="180" aria-label="Map of the whole field: click to look there"></canvas></div>
 <div id="bottom" class="panel">
   <div id="orders">
     <span id="oname"></span>
     <button data-c="line">Line<small>L</small></button>
     <button data-c="column">Column<small>C</small></button>
-    <button data-c="testudo" title="Shields to the front and overhead: slow, nearly proof against missiles, poor in a fight">Testudo<small>T</small></button>
-    <button data-c="square" title="A ring of shields facing every way: the answer to horse">Orbis<small>Q</small></button>
+    <button data-c="testudo">Testudo<small>T</small></button>
+    <button data-c="square">Orbis<small>Q</small></button>
     <button data-c="charge">Charge<small>X</small></button>
-    <button data-c="relieve" title="The nearest fresh unit behind takes over, and this one falls back to rest">Relieve the line<small>E</small></button>
-    <button data-c="hold" title="Keep the pila in hand">Hold pila<small>H</small></button>
+    <button data-c="relieve">Relieve the line<small>E</small></button>
+    <button data-c="hold">Hold pila<small>H</small></button>
     <button data-c="halt">Halt<small>Z</small></button>
     <button data-c="reinforce">Reinforce<small>R</small></button>
   </div>

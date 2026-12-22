@@ -20,6 +20,12 @@ test('an ancient battle loads and plays without errors', async ({ page }, info) 
   await page.keyboard.press('t');
   expect(await page.evaluate(() => window.__dbg.regs[1].form)).toBe('testudo');
   await page.keyboard.press('l');
+  // every order explains itself, a greyed one says why, and so do the cards
+  for (const b of await page.locator('#orders [data-c]').all()) { await b.hover(); await expect(page.locator('#tip h4')).toContainText((await b.textContent()).slice(0, -1)); }
+  await page.locator('#cards .card').nth(5).click();
+  await expect(page.locator('#tip')).toContainText('javelins');
+  await page.locator('#orders [data-c=testudo]').hover();
+  await expect(page.locator('#tip .no')).toContainText('Velites cannot do this');
   // bring a warband up against the hastati, so there is a rush to meet with pila
   await page.evaluate(() => { const { regs, order, step } = window.__dbg; const h = regs[1]; const g = regs.find((r) => r.side === 'ga'); const dy = h.y - 260 - g.y; const dx = h.x - g.x;
     for (const m of g.men.concat(g.off ? [g.off] : [])) { m.x += dx; m.y += dy; } g.x += dx; g.y += dy; g.tx = g.x; g.ty2 = g.y; order(g, { type: 'charge', target: h }); step(300); });

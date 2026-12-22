@@ -1,5 +1,11 @@
 # Changelog
 
+## A Not So Fragile Antiquity: hover tips for everything you command (22 Dec 2026)
+- Point at any order for what it does, when to use it, its key, and what it would do for the selected unit right now (who would relieve whom, the odds of a charge, how many men a draft brings).
+- Greyed orders say why they cannot be used, on hover and on click.
+- Unit cards explain what the unit is for, its pila, its morale and energy bars, and any trouble it is in (disordered, wavering, tired).
+- The strength bars, clock, reserve, points, map and top buttons have tips too. Pointing at a unit on the field now says what it is for and how it is holding up in words.
+
 ## A Not So Fragile Antiquity: first look (22 Dec 2026)
 An early build for Matthew to steer, not the finished game. Rome against the Gauls in 225 BC, on the Over the Top: 1815 engine, in its own folder (`not-so-fragile-antiquity/`). The 1815 game is unchanged.
 - Eight new Forge soldiers on a new ancient body (`ancient-infantry`): hastatus, princeps, velite and centurion; two Gallic warriors, a gaesatus and a chieftain. Romans have a pilum set and a sword set, the throw, the stab, the shield wall and the testudo. A Gallic round house stands whole, burns, falls in and ends as charred posts.
