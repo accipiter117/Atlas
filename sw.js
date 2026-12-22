@@ -513,6 +513,6 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes('/forge/') || url.pathname.includes('/fps/') || url.pathname.includes('/over-the-top-1815/')) return;
+  if (url.pathname.includes('/forge/') || url.pathname.includes('/fps/') || url.pathname.includes('/over-the-top-1815/') || url.pathname.includes('/imperium/')) return;
   event.respondWith(url.pathname.includes('/assets/') ? cacheFirst(request) : networkFirst(request));
 });

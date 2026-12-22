@@ -1,5 +1,11 @@
 # Changelog
 
+## Imperium published as a standalone page (22 Dec 2026)
+- New folder imperium/: the Roman Republic game built as a claude.ai artifact, now playable at https://accipiter117.github.io/Atlas/imperium/ (one self-contained index.html with its map, sprites, portraits and fonts).
+- Saves on this page go to the browser's local storage; the export and import save file in the menu moves a game between this page and the claude.ai version.
+- The offline worker (sw.js) leaves imperium/ alone, like the other standalone pages, so it always loads fresh and never falls back to the strategy game's page.
+- README links to it.
+
 ## Over the Top: 1815, horse and guns in the streets, easier pointing (22 Dec 2026)
 - Town streets are open to horse and guns again: blocks no longer swallow the street cells next to them, and streets are wider.
 - Horse and guns among houses go in file and follow each other's tracks round corners; marching columns narrow to three files. They open out again once clear.
