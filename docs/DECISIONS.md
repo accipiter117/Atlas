@@ -1487,3 +1487,11 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
 - Foot drafts come out of the nearest building their side holds, if that is nearer than their edge and no enemy is
   within 220 paces of it. Draft size, reserves and the 20 second wait are unchanged: holding buildings only shortens
   the march.
+
+## December 2026: Over the Top: 1815, horse and guns in towns
+- Horse and guns may use any street but never a built block. Among houses they go in single file (guns one behind
+  another), each following the trail of the one in front, and a charge whose straight line is blocked is steered by
+  path-finding round the houses (renewed every 1.5 seconds as the target moves). Horse will not charge men standing
+  among the houses. Orders onto houses for horse or guns stop in the nearest open cell.
+- Pointing at a regiment uses the box its men cover along its facing, padded by about 16 screen pixels (never less
+  than 10 paces), after a direct hit on a figure.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Over the Top: 1815, horse and guns in the streets, easier pointing (22 Dec 2026)
+- Town streets are open to horse and guns again: blocks no longer swallow the street cells next to them, and streets are wider.
+- Horse and guns among houses go in file and follow each other's tracks round corners; marching columns narrow to three files. They open out again once clear.
+- Horse ride round houses and woods instead of into them, on the march and on a charge (the charge finds a way by the streets). Orders that land on houses stop them in the nearest street.
+- Hovering and clicking a regiment now works anywhere over the block it covers, with a margin that grows as you zoom out, not just on a soldier's figure.
+
 ## Over the Top: 1815, towns, villages, guns against buildings (22 Dec 2026)
 - New ground choice on the start screen: Random, Countryside, Villages or Town. Towns have a street grid, walled blocks of terraced houses with kitchen gardens, a market square with a church and tower, and four quarters to hold. Villages are walled hamlets either side of a lane on the main roads.
 - Built-up blocks slow foot, keep out horse and guns (they use the streets) and block the view, so streets become fire lanes.
