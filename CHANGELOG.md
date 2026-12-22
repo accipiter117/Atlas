@@ -8,6 +8,12 @@
 - Every civ uses Rome's soundtrack until it has its own.
 - tools/music-preview.mjs renders a soundtrack offline to check its levels and make previews.
 
+## Over the Top: 1815, queued marches and route lines (Dec 2026)
+
+- **Queued marches:** Shift-click the ground to queue stops, and the regiment (or group, keeping its shape) marches to each in turn. Any other order, or Halt, clears the queue.
+- **Route lines:** a regiment you have selected or are hovering over shows its route as a dashed line. The line runs by way of any bridge or ford to where it is marching, then through each queued stop, numbered. A charge shows as a red line to its target.
+- **Grain:** a touch lighter by default (60, was 70).
+
 ## Over the Top: 1815, dark full colour and smaller soldiers (Dec 2026)
 
 - The Grim look is reworked again, now that the grain carries the photographic feel. Colour is back at high saturation but in dark tones:

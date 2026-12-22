@@ -293,7 +293,7 @@ function addReg(side, type, name, n, x, y, face, opts = {}) {
     form: ty.kind === 'skirm' ? 'skirm' : ty.kind === 'cav' ? 'cavline' : ty.kind === 'art' ? 'battery' : (opts.form || 'line'),
     files: opts.files || 0, morale: 100, state: 'ok', men: [], off: null, fireT: rnd(1, 3), forming: 0, hold: false,
     target: null, charge: null, melee: null, lastHit: -99, rallied: 0, ai: opts.ai || null, flag: side, reserve: !!opts.reserve,
-    hidden: !!opts.hidden, id: regs.length, recoil: 0, broken: false, routT: 0, brig: opts.brig || '', garrison: null, wantG: null, dis: 0, path: [] };
+    hidden: !!opts.hidden, id: regs.length, recoil: 0, broken: false, routT: 0, brig: opts.brig || '', garrison: null, wantG: null, dis: 0, path: [], queue: [] };
   if (ty.kind === 'art') {
     for (let g = 0; g < n; g++) {
       r.men.push(mkFig(r, ty.gun, 'gun', g)); r.men.push(mkFig(r, ty.ram, 'ram', g)); r.men.push(mkFig(r, ty.lin, 'lin', g));
@@ -365,7 +365,7 @@ const regRadius = r => r.garrison ? r.garrison.r : r.form === 'line' ? Math.max(
 // ---------------- orders ----------------
 function order(r, o) {
   if (!r || r.state === 'rout' || r.state === 'gone' || r.side !== 'gb' && o.player) return;
-  r.charge = null; r.target = null; if (r.melee) return;
+  r.charge = null; r.target = null; if (!o.keep) r.queue = []; if (r.melee) return;
   if (o.type === 'move' || o.type === 'form' || o.type === 'garrison') { leaveGarrison(r); r.wantG = null; r.path = routeFor(r, o.x ?? o.b.x, o.y ?? o.b.y); }
   if (o.type === 'garrison') { r.wantG = o.b; r.tx = o.b.x; r.ty2 = o.b.y; if (r.kind === 'line' && r.form === 'square') setForm(r, 'column'); }
   if ((o.type === 'attack' || o.type === 'charge') && r.kind === 'cav' && o.target) {
@@ -547,6 +547,8 @@ function updateReg(r, dt) {
       }
     }
     r.x += ux * s; r.y += uy * s; }
+  // a march queued with Shift: on to the next stop once this one is reached
+  if (!r.moving && r.queue.length && !r.charge && !r.melee && r.state !== 'rout' && !r.garrison && !(r.forming && r.form === 'square')) { const q = r.queue.shift(); order(r, { type: 'move', x: q.x, y: q.y, keep: true }); }
   if (r.wantG && !r.garrison && Math.hypot(r.wantG.x - r.x, r.wantG.y - r.y) < r.wantG.r && !r.melee) { if (!enterGarrison(r, r.wantG)) { r.wantG = null; r.tx = r.x; r.ty2 = r.y; } }
   let da = wantFace - r.face; da = Math.atan2(Math.sin(da), Math.cos(da)); r.face += clamp(da, -1.2 * dt, 1.2 * dt);
   r.x = clamp(r.x, 20, WW - 20); if (r.state !== 'rout') r.y = clamp(r.y, 20, WH - 20);
@@ -1032,7 +1034,7 @@ function drawFlag(ctx, r) {
 }
 
 // lens shader (from the tilt-shift test): graded depth of field, fish-eye bulge, vignette, hard sun
-const lens = { band: .10, blur: .40, lens: .45, sun: true, grim: true, grain: .7 };
+const lens = { band: .10, blur: .40, lens: .45, sun: true, grim: true, grain: .6 };
 const stillGrain = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let gl = null, glc = null, glU = {}, glTex;
 function initGL() {
@@ -1132,8 +1134,7 @@ function drawOverlay() {
       ctx.beginPath(); ctx.ellipse(v.x, v.y - 4 * cam.z, rr + 10, (rr + 10) * .45, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
       if (r === sel || r === hoverReg) label(ctx, r, v.x, v.y - (r.kind === 'cav' ? 80 : 58) * cam.z);
     }
-    if (group.has(r) && (r.moving || r.charge)) { const t = r.charge ? w2v(r.charge.x, r.charge.y) : w2v(r.tx, r.ty2);
-      ctx.strokeStyle = r.charge ? 'rgba(255,120,90,.8)' : 'rgba(255,226,140,.7)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(v.x, v.y); ctx.lineTo(t.x, t.y); ctx.stroke(); ctx.setLineDash([]); }
+    if (mine && (group.has(r) || r === hoverReg) && (r.moving || r.charge || r.queue.length)) drawRoute(ctx, r, v);
   }
   // the places worth holding: a marker in the holder's colours, with what it is worth
   ctx.font = '600 11px "Libre Franklin",system-ui,sans-serif'; ctx.textAlign = 'center';
@@ -1207,6 +1208,22 @@ function drawOverlay() {
     if (txt) { ctx.font = '600 12px "Libre Franklin",system-ui,sans-serif'; const w = ctx.measureText(txt).width + 14, lx = mid.x - dy / L * 26 - w / 2, ly = mid.y + dx / L * 26 - 10;
       ctx.fillStyle = 'rgba(20,16,10,.85)'; ctx.fillRect(lx, ly, w, 20); ctx.fillStyle = '#ffe28c'; ctx.fillText(txt, lx + 7, ly + 14); }
   }
+}
+// a regiment's route as a dashed line: by way of any bridge or ford, to where it is marching, then on through
+// each stop queued with Shift (numbered); a charge is drawn in red straight at its target
+function drawRoute(ctx, r, v) {
+  ctx.save(); ctx.lineWidth = 1.6; ctx.setLineDash([6, 5]); ctx.lineDashOffset = -performance.now() / 60;
+  if (r.charge) { const t = w2v(r.charge.x, r.charge.y); ctx.strokeStyle = 'rgba(255,120,90,.85)'; ctx.beginPath(); ctx.moveTo(v.x, v.y); ctx.lineTo(t.x, t.y); ctx.stroke(); ctx.restore(); return; }
+  const pts = (r.moving ? r.path.concat([{ x: r.tx, y: r.ty2 }]) : []).concat(r.queue);
+  ctx.strokeStyle = 'rgba(255,226,140,.8)'; ctx.beginPath(); ctx.moveTo(v.x, v.y);
+  for (const p of pts) { const q = w2v(p.x, p.y); ctx.lineTo(q.x, q.y); }
+  ctx.stroke(); ctx.setLineDash([]);
+  // a marker at the end of each leg, numbered when there is more than one
+  const stops = (r.moving ? [{ x: r.tx, y: r.ty2 }] : []).concat(r.queue);
+  ctx.font = '700 10px "Libre Franklin",system-ui,sans-serif'; ctx.textAlign = 'center';
+  stops.forEach((p, i) => { const q = w2v(p.x, p.y); ctx.fillStyle = 'rgba(20,16,10,.85)'; ctx.beginPath(); ctx.arc(q.x, q.y, stops.length > 1 ? 8 : 4, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,226,140,.9)'; ctx.lineWidth = 1.5; ctx.stroke(); if (stops.length > 1) { ctx.fillStyle = '#ffe28c'; ctx.fillText(String(i + 1), q.x, q.y + 3.5); } });
+  ctx.restore();
 }
 // a tip box by the pointer: the first line is the heading
 function tipBox(lines) {
@@ -1313,16 +1330,24 @@ view.addEventListener('pointerup', e => {
   if (bd && sel && sel.side === 'gb' && (sel.kind === 'line' || sel.kind === 'skirm') && mine().length === 1) {
     if (bd.holder && bd.holder.side === 'fr') { toast(sel, `The French hold ${bd.name}: storm it by clicking their garrison`, true); return; }
     if (!tutGate('garrison')) return; order(sel, { type: 'garrison', b: bd, player: true }); tutOn('garrison'); return; }
-  if (sel && sel.side === 'gb') moveGroup(w);
+  if (sel && sel.side === 'gb') moveGroup(w, e.shiftKey);
 });
 // the regiments the next order goes to: the selected group, or just the selected regiment
 function mine() { const g = [...group].filter(r => r.side === 'gb' && r.state !== 'gone' && r.state !== 'rout'); return g.length ? g : sel && sel.side === 'gb' ? [sel] : []; }
 function toggleGroup(r) { if (group.has(r) && group.size > 1) { group.delete(r); if (sel === r) sel = [...group][0]; } else { group.add(r); sel = r; } follow = true; buildCards(); }
 function selectBrigade(name) { if (!tutGate('brigade')) return; tutOn('brigade'); const rs = regs.filter(r => r.side === 'gb' && r.brig === name && r.state !== 'gone'); if (!rs.length) return; group = new Set(rs); sel = rs.find(r => r.state !== 'rout') || rs[0]; follow = true; buildCards(); }
 // a group keeps its shape: each regiment marches to the spot the same distance from the click as it is now from the leader
-function moveGroup(w) {
+// where a regiment will be once its present orders are done: the last queued stop, else where it is marching to
+const destOf = r => r.queue.length ? r.queue[r.queue.length - 1] : r.moving ? { x: r.tx, y: r.ty2 } : { x: r.x, y: r.y };
+function moveGroup(w, queued) {
   if (!tutGate('move')) return; tutOn('move');
-  const ms = mine(), a = Math.atan2(w.y - sel.y, w.x - sel.x), far = Math.hypot(w.x - sel.x, w.y - sel.y) > 30;
+  const ms = mine();
+  if (queued) { // Shift: add a stop after the ones already given, keeping the group's shape
+    const d0 = destOf(sel);
+    for (const m of ms) { const dm = destOf(m); m.queue.push({ x: clamp(w.x + dm.x - d0.x, 30, WW - 30), y: clamp(w.y + dm.y - d0.y, 30, WH - 30) }); m.charge = null; m.target = null; }
+    SND.ack(true, sel.x, sel.y); return;
+  }
+  const a = Math.atan2(w.y - sel.y, w.x - sel.x), far = Math.hypot(w.x - sel.x, w.y - sel.y) > 30;
   for (const m of ms) order(m, { type: 'move', x: clamp(w.x + m.x - sel.x, 30, WW - 30), y: clamp(w.y + m.y - sel.y, 30, WH - 30), face: ms.length > 1 && far ? a : null, player: m === sel });
 }
 // dragging a line with a group selected shares the frontage out between them, in their order from left to right
@@ -1369,7 +1394,7 @@ function command(c) {
 function commandOne(r, c, solo) {
   if (c === 'line' || c === 'column' || c === 'square' || c === 'skirm') { setForm(r, c); if (c === 'square') r.charge = null; }
   if (c === 'hold') r.hold = !r.hold;
-  if (c === 'halt') { r.tx = r.x; r.ty2 = r.y; r.charge = null; r.path = []; r.wantG = null; }
+  if (c === 'halt') { r.tx = r.x; r.ty2 = r.y; r.charge = null; r.path = []; r.wantG = null; r.queue = []; }
   if (c === 'reinforce') { if (!reinforce(r) && solo) toast(r, reserves.gb <= 0 ? 'No reserves left' : strength(r) >= r.maxMen ? `${r.short} are at full strength` : T - (r.reinfT || -99) <= 20 ? 'A draft is already on its way' : 'Pull them back out of contact to take on a draft'); }
   if (c === 'charge' && r.kind !== 'art') { const t = r.target && r.target.state !== 'gone' ? r.target : nearestEnemyReg(r, r.kind === 'cav' ? 700 : 260, r.kind === 'cav' ? 3.2 : 1.2); if (t) order(r, { type: 'charge', target: t, player: solo }); else if (solo) toast(r, 'No enemy close enough to charge', true); }
 }
