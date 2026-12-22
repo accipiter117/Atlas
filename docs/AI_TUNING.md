@@ -802,3 +802,15 @@ The French AI now plans by objectives (garrison the nearer buildings, take the p
 
 The skirmish (a brigade each) reuses the division commander unchanged. Two faults showed up in a 15-minute scripted skirmish on Easy: the French traded fire with a British garrison indefinitely (walls cut hits to a third, so it never weakened enough to trigger a charge), and a regiment that had routed and rallied lost its garrison order and stood still. Fixes, sound on paper: after about 40 seconds of firing at a garrison a regiment with morale above 60 storms it, and a stalled garrison order is re-issued. Rerun (one 15-minute skirmish on Easy, another new field): no errors; the French grenadiers stormed and took back the chateau, and the French won on points 15 to 5 against a script that never contested the farm they held.
 
+
+## December 2026: Over the Top: 1815, towns, ranging guns and drafts from buildings
+
+No AI code changed. The commanders were checked on the new grounds because towns change their choices: batteries now
+rate a garrison at 0.7 of a target in the open (was 0.4) and stick with a target they have the range of, and foot
+drafts come out of held buildings. Three AI-against-AI games in the preview (Normal), one run:
+- town, seed 4242: the British division broke after 6 minutes in close street fighting (points 19 to 12 for the British).
+- countryside, seed 4242: full 25 minutes, British win on points 100 to 50; 12 batteries ranged in; no errors.
+- town, seed 99: French division broke after 20 minutes; five town blocks knocked to rubble, others holed and burning;
+  10 drafts fell out of buildings and 14 marched from the field edge; 15 batteries ranged in.
+No page errors. Town battles are bloodier and more often end in a break than on points, which suits close ground;
+worth watching, not a fault.
