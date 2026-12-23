@@ -233,6 +233,20 @@
       "directions": 8
     },
     {
+      "id": "antiquity-watchtower",
+      "name": "Watchtower",
+      "template": "building",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "atlas-aedirn-aedirnian-militia",
       "name": "Aedirnian militia (Aedirn)",
       "template": "man-at-arms",
@@ -4676,6 +4690,20 @@
       "directions": 8
     },
     {
+      "id": "napoleonic-barn",
+      "name": "Brabant barn",
+      "template": "building",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "napoleonic-british-9pdr",
       "name": "British 9-pounder",
       "template": "field-gun",
@@ -5892,6 +5920,20 @@
         "death",
         "death-back",
         "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "napoleonic-windmill",
+      "name": "Tower windmill",
+      "template": "building",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
       ],
       "directions": 8
     },

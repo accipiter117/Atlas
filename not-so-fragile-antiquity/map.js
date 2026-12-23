@@ -19,6 +19,8 @@ window.MAPGEN = (() => {
 
   function mulberry(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
+  // what this game calls the places that help whoever holds them, and which sprite stands for the lookout
+  const THEME = { lookout: 'the watchtower', tower: 'watchtower', spring: 'the spring', lookout2: 'the old watchtower', camp: 'the allied camp', shrine: 'the shrine', grove: 'the sacred grove' };
   // The kinds of ground. farms and woods are for the small field; the big one has about three times as many.
   // hw: half the width of the main water. deep: it can only be crossed at a bridge or a ford.
   const KINDS = {
@@ -40,7 +42,7 @@ window.MAPGEN = (() => {
     const idx = (c, r) => r * cols + c, cellOf = (x, y) => [Math.max(0, Math.min(cols - 1, Math.floor(x / CELL))), Math.max(0, Math.min(rows - 1, Math.floor(y / CELL)))];
     const inside = (c, r) => c >= 0 && r >= 0 && c < cols && r < rows;
     const kind = KINDS[opts.ground] ? opts.ground : 'country', K = KINDS[kind], urban = kind === 'gaultown' || kind === 'colony', forest = kind === 'forest';
-    const map = { W, H, CELL, cols, rows, ground, elev, hedgeCell, G, seed, hedges: [], buildings: [], objectives: [], crossings: [], roads: [], trails: [], stream: [], brooks: [], trees: [], fields: [], squares: [], paved: [], groves: [], towns: [], cleared: [], kind, deep: !!K.deep, riverW: K.hw };
+    const map = { W, H, CELL, cols, rows, ground, elev, hedgeCell, G, seed, hedges: [], buildings: [], objectives: [], crossings: [], roads: [], trails: [], stream: [], brooks: [], trees: [], fields: [], squares: [], paved: [], groves: [], towns: [], cleared: [], scenery: [], kind, deep: !!K.deep, riverW: K.hw };
 
     // ---- the main water, west to east. Beside a town it runs along one side; the wide river wanders more ----
     const sy = H * (urban ? .37 : R(.45, .55)), sAmp = urban ? R(14, 24) : K.deep ? R(60, 100) : R(50, 120), sPh = R(0, 6), tilt = K.deep ? R(-90, 90) : 0;
@@ -147,7 +149,7 @@ window.MAPGEN = (() => {
         addHedge(x0, y0, x1, y0, wl); addHedge(x0, y1, x0 + w * .38, y1, wl); addHedge(x0 + w * .62, y1, x1, y1, wl); addHedge(x0, y0, x0, y1, wl); addHedge(x1, y0, x1, y1, wl); }
       return b;
     };
-    const place = (x, y, name, value, r, buildings) => map.objectives.push({ x, y, name, value, r, buildings, holder: null });
+    const place = (x, y, name, value, r, buildings, gives = null) => map.objectives.push({ x, y, name, value, r, buildings, gives, holder: null });
     // what share of a rectangle's cells are road or water or already built on
     const blocked = (x, y, w, h) => { let n = 0, k = 0;
       for (let r = Math.floor((y - h / 2) / CELL); r <= Math.floor((y + h / 2) / CELL); r++) for (let c = Math.floor((x - w / 2) / CELL); c <= Math.floor((x + w / 2) / CELL); c++) {
@@ -243,7 +245,7 @@ window.MAPGEN = (() => {
       // ---- clearings in the forest, each worth holding: the sacred grove in the middle, a woodcutters' yard to one side and
       // the charcoal burners' to the other
       const spot = (x0, x1, y0, y1, d) => { let b = null; for (let k = 0; k < 60; k++) { const q = { x: W * R(x0, x1), y: H * R(y0, y1) }; if (!wetNear(q.x, q.y, d) && !map.groves.concat(map.buildings).some(o => Math.hypot(o.x - q.x, o.y - q.y) < 260) && Math.abs(q.x - roadXAt(0, q.y)) > 90) { b = q; break; } } return b; };
-      const g = spot(.36, .64, .42, .6, 105); if (g) { map.groves.push({ ...g, r: 96, sacred: true }); place(g.x, g.y, 'the sacred grove', 2, 110, []); }
+      const g = spot(.36, .64, .42, .6, 105); if (g) { map.groves.push({ ...g, r: 96, sacred: true }); place(g.x, g.y, THEME.grove, 2, 110, []); }
       const yards = [['the woodcutters\' yard', .1, .28], ['the charcoal burners\' yard', .72, .9], ...(big ? [['the hunters\' lodge', .3, .42], ['the swineherds\' yard', .6, .7]] : [])];
       for (const [name, a, b] of yards) { const q = spot(a, b, .36, .64, 90); if (!q) continue; map.groves.push({ ...q, r: 92 }); clearArea(q.x - 80, q.y - 70, q.x + 80, q.y + 70);
         const bd = addBuilding(q.x, q.y, 112, 88, name, homestead(q.x, q.y, 112, 88, false), 'wattle'); place(q.x, q.y, name, 1, 115, [bd]); }
@@ -265,10 +267,54 @@ window.MAPGEN = (() => {
       const name = take(farmNames); clearArea(x - 72, y - 60, x + 72, y + 60, false); place(x, y, name, 1, 135, [addBuilding(x, y, 126, 102, name, homestead(x, y, 126, 102, false), 'bank', { tough: 1.2 })]); farms++;
     }
 
+    // ---- places that do something for whoever holds them, besides the points ----
+    // lookout: sees into woods; spring: men there get their breath and their nerve back; camp: more men for the reserve;
+    // shrine: the whole army recovers its nerve faster. game.js holds the numbers (GIVES).
+    // a free spot of ground, dry and open, clear of roads, houses and other places. score picks the best of a few dozen
+    const freeSpot = (half, gap, score = () => rnd(), y0 = .33, y1 = .67) => { let best = null, bs = -1e9;
+      for (let k = 0; k < 90; k++) { const x = W * R(.07, .93), y = H * R(y0, y1);
+        if (wetNear(x, y, half + 14) || [-1, 0, 1].some(i => [-1, 0, 1].some(j => ground[idx(...cellOf(x + i * half, y + j * half))] === G.BROOK)) || inTown(x, y, 90) || blocked(x, y, half * 2 + 20, half * 2 + 20) > 0 || map.objectives.some(o => Math.hypot(o.x - x, o.y - y) < gap + o.r * .5) || map.scenery.some(q => q.big && Math.hypot(q.x - x, q.y - y) < gap * .6)) continue;
+        const v = score(x, y); if (v > bs) { bs = v; best = { x, y }; } }
+      return best; };
+    const scn = (k, x, y, o = {}) => map.scenery.push({ k, x, y, ...o });
+    const give = { lookout: (name = THEME.lookout) => { const q = freeSpot(34, 250 * S, (x, y) => height(x, y) + rnd() * 6); if (!q) return false;
+        clearArea(q.x - 45, q.y - 45, q.x + 45, q.y + 45, false); map.groves.push({ ...q, r: 74, plain: true });
+        place(q.x, q.y, name, 1, 115, [addBuilding(q.x, q.y, 48, 44, name, [{ spr: THEME.tower, x: q.x, y: q.y + 12, dir: pick([1, 2, 3]) }], null, { tough: .8 })], 'lookout'); return true; },
+      spring: () => { const q = freeSpot(40, 250 * S, (x, y) => rnd() * 5 - Math.abs(y / H - .5) * 20); if (!q) return false;
+        clearArea(q.x - 50, q.y - 45, q.x + 50, q.y + 45, false); map.groves.push({ ...q, r: 78, plain: true }); scn('spring', q.x, q.y, { big: true }); place(q.x, q.y, THEME.spring, 1, 110, [], 'spring'); return true; },
+      camp: () => { const q = freeSpot(56, 260 * S, (x, y) => rnd() * 5 - Math.abs(y / H - .5) * 30); if (!q) return false;
+        clearArea(q.x - 70, q.y - 60, q.x + 70, q.y + 60); map.groves.push({ ...q, r: 96, plain: true });
+        for (const [a, b] of [[-46, -26], [-6, -38], [38, -24], [-44, 24], [42, 26]]) scn('tent', q.x + a + R(-5, 5), q.y + b + R(-4, 4), { v: rnd() }); scn('campfire', q.x, q.y + 4, { big: true }); scn('cart', q.x + 4, q.y + 40, { v: rnd() }); scn('barrels', q.x - 18, q.y + 22);
+        place(q.x, q.y, THEME.camp, 1, 125, [], 'camp'); return true; },
+      shrine: () => { const q = freeSpot(34, 250 * S, (x, y) => rnd() * 5 - Math.abs(y / H - .5) * 14); if (!q) return false;
+        clearArea(q.x - 45, q.y - 40, q.x + 45, q.y + 40, false); map.groves.push({ ...q, r: 74, plain: true }); scn('shrine', q.x, q.y, { big: true }); place(q.x, q.y, THEME.shrine, 1, 105, [], 'shrine'); return true; } };
+    // the camp is always there; two of the others on a small field, all three (and a second lookout) on a big one
+    give.camp(); { const rest = ['lookout', 'spring', 'shrine']; if (!big) take(rest); for (const k of rest) if (!(k === 'shrine' && forest && map.groves.some(g => g.sacred))) give[k](); if (big) give.lookout(THEME.lookout2); }
+    for (const o of map.objectives) if (o.name === THEME.grove) o.gives = 'shrine';
+
+    // ---- old works and wreckage worth standing behind: a banked enclosure open to one side, broken walls, fallen trees ----
+    for (let k = 0; k < (big ? 3 : 1); k++) { const q = freeSpot(60, 200 * S); if (!q) continue; const f = rnd() < .5 ? 1 : -1, w = R(62, 80), h = R(34, 44);
+      clearArea(q.x - w - 10, q.y - h - 10, q.x + w + 10, q.y + h + 10); map.groves.push({ ...q, r: 88, plain: true });
+      addHedge(q.x - w, q.y - f * h, q.x + w, q.y - f * h, 'bank'); addHedge(q.x - w, q.y - f * h, q.x - w * 1.15, q.y + f * h * .5, 'bank'); addHedge(q.x + w, q.y - f * h, q.x + w * 1.15, q.y + f * h * .5, 'bank'); scn('works', q.x, q.y, { big: true, bare: true }); }
+    for (let k = 0; k < (big ? 5 : 2); k++) { const q = freeSpot(36, 150 * S); if (!q) continue; const a = R(-.35, .35), L = R(40, 58), x = Math.cos(a) * L, y = Math.sin(a) * L;
+      putHedge({ x0: q.x - x, y0: q.y - y, x1: q.x + x * .2, y1: q.y + y * .2, wall: 'ruin' }); putHedge({ x0: q.x + x * .5, y0: q.y + y * .5, x1: q.x + x, y1: q.y + y, wall: 'ruin' }); if (rnd() < .6) putHedge({ x0: q.x - x, y0: q.y - y, x1: q.x - x + 6, y1: q.y - y + 34, wall: 'ruin' }); scn('rubble', q.x + 6, q.y + 12, { big: true, bare: true }); }
+    for (let k = 0; k < (big ? 6 : 3); k++) { const q = freeSpot(30, 130 * S); if (!q) continue; const a = R(-.5, .5), L = R(26, 36); putHedge({ x0: q.x - Math.cos(a) * L, y0: q.y - Math.sin(a) * L, x1: q.x + Math.cos(a) * L, y1: q.y + Math.sin(a) * L, wall: false, log: true }); }
+
+    // ---- scenery that only dresses the field: orchards by the farms, ricks, carts, boulders, stones by the road ----
+    const plain = (x, y, d = 16) => x > 30 && x < W - 30 && y > 30 && y < H - 30 && !wetNear(x, y, d) && !inTown(x, y, 30) && [G.GRASS, G.CROP, G.PLOUGH].includes(ground[idx(...cellOf(x, y))]) && !hedgeCell[idx(...cellOf(x, y))] && !map.objectives.some(o => o.gives && Math.hypot(o.x - x, o.y - y) < 80);
+    const fruit = [];
+    for (const b of map.buildings) { if (b.built || b.w < 100 || rnd() < .3) continue; const s2 = rnd() < .5 ? -1 : 1, ox = b.x + s2 * (b.w / 2 + 62), oy = b.y - 34;
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const x = ox + (i - 1.5) * 25, y = oy + j * 23; if (plain(x, y)) fruit.push({ x: x + R(-2, 2), y: y + R(-2, 2), big: false, fruit: true }); } }
+    for (const f of map.fields) { if (f.kind === G.GRASS && rnd() < .35 || f.kind === G.CROP && f.stooks) { const x = R(f.x0 + 30, f.x1 - 30), y = R(f.y0 + 30, f.y1 - 30), n = 1 + Math.floor(rnd() * 3); for (let k = 0; k < n; k++) if (plain(x + k * 27, y + (k % 2) * 9)) scn('rick', x + k * 27, y + (k % 2) * 9, { v: rnd() }); } }
+    for (let k = 0; k < (big ? 26 : 11); k++) { const x = R(40, W - 40), y = R(H * .16, H * .84); if (plain(x, y)) scn('boulder', x, y, { v: rnd() }); }
+    for (const rd of map.roads) for (let k = 6; k < rd.length - 4; k += 18) { const p = rd[k], x = p.x + (rnd() < .5 ? -20 : 20), y = p.y + 14; if (plain(x, y, 40) && rnd() < .5) scn(pick(['milestone', 'milestone', 'cart', 'woodpile']), x, y, { v: rnd() }); }
+    for (const b of map.buildings) if (!b.tiled && b.w > 88 && rnd() < .7) { const x = b.x + R(-.2, .2) * b.w, y = b.y + b.h * .3; if (!b.spots.some(q => Math.hypot(q.x - x, q.y - y) < 26)) scn(pick(['well', 'barrels', 'woodpile', 'cart']), x, y, { v: rnd() }); }
+    if (K.deep) for (let k = 0; k < (big ? 5 : 3); k++) { const x = R(W * .08, W * .92); if (map.crossings.some(c => Math.abs(c.x - x) < 130)) continue; scn('jetty', x, streamY(x) + K.hw - 4, { v: rnd() }); }
+
     // ---- woods, kept off roads, water, yards and deployment ----
     const noTree = new Set([G.WATER, G.FORD, G.BRIDGE, G.ROAD, G.YARD, G.BUILT, G.BROOK]);
     const y0w = H * (forest ? .27 : .25), y1w = H * (forest ? .71 : .74);
-    const plant = (c, r) => { if (!inside(c, r)) return; const x = (c + .5) * CELL, y = (r + .5) * CELL; if (y < y0w || y > y1w || noTree.has(ground[idx(c, r)]) || inTown(x, y, 60) || map.groves.some(g => Math.hypot(g.x - x, g.y - y) < g.r)) return; ground[idx(c, r)] = G.WOOD; };
+    const plant = (c, r) => { if (!inside(c, r)) return; const x = (c + .5) * CELL, y = (r + .5) * CELL; if (y < y0w || y > y1w || y > map.ridgeY(x) - 95 || y < map.gaRidgeY(x) + 95 || noTree.has(ground[idx(c, r)]) || inTown(x, y, 60) || map.groves.some(g => Math.hypot(g.x - x, g.y - y) < g.r)) return; ground[idx(c, r)] = G.WOOD; };
     const blobs = [];
     if (forest) { // nearly all of it is trees, with glades where the noise runs low
       const gs = 150, nw = Math.ceil(W / gs) + 2, lat = Array.from({ length: nw * (Math.ceil(H / gs) + 2) }, () => rnd());
@@ -292,17 +338,21 @@ window.MAPGEN = (() => {
       nearLine(p2, 31, (i, x) => { const g = ground[i]; if (g === G.WOOD) ground[i] = G.PATH; else if (g === G.WATER && !map.deep) { ground[i] = G.FORD; wet ??= x; } });
       if (wet !== null && !map.crossings.some(c => Math.abs(c.x - wet) < 50)) map.crossings.push({ x: wet, y: streamY(wet), kind: 'ford', w: 30 }); };
     if (forest) {
-      const gs = map.groves.slice().sort((a, b) => a.x - b.x), top = y0w - 50, bot = y1w + 50;
+      const gs = map.groves.filter(g => !g.plain).sort((a, b) => a.x - b.x), top = y0w - 50, bot = y1w + 50;
       // one path north to south through every clearing, one more on each open flank, and one from clearing to clearing
       for (const g of gs) trail([{ x: clampV(g.x + R(-130, 130), 60, W - 60), y: top }, { x: g.x + R(-20, 20), y: g.y }, { x: clampV(g.x + R(-130, 130), 60, W - 60), y: bot }]);
       const taken = gs.map(g => g.x).concat(roadXAt(0, H / 2)); for (let k = 0, made = 0; k < 40 && made < (big ? 4 : 2); k++) { const x = R(W * .06, W * .94); if (taken.some(t => Math.abs(t - x) < 190)) continue; taken.push(x); made++; trail([{ x: x + R(-60, 60), y: top }, { x, y: H / 2 }, { x: x + R(-60, 60), y: bot }], 40); }
       if (gs.length > 1) trail([{ x: 20, y: gs[0].y + R(-60, 60) }, ...gs, { x: W - 20, y: gs[gs.length - 1].y + R(-60, 60) }], 34);
+      // the lesser clearings each have a path to the nearest of those
+      for (const g of map.groves) { if (!g.plain) continue; let b = null, bd = 1e9; for (const tr of map.trails.concat(map.roads)) for (const p of tr) { const d = Math.hypot(p.x - g.x, p.y - g.y); if (d < bd && p.y > top && p.y < bot) { bd = d; b = p; } } if (b && bd > 40) trail([{ x: g.x, y: g.y }, { x: b.x, y: b.y }], 14); }
     } else for (const bl of blobs) if (bl.r > 110) { const a = Math.PI / 2 + R(-.6, .6), L = bl.r * 1.25; trail([{ x: bl.x - Math.cos(a) * L, y: bl.y - Math.sin(a) * L }, { x: bl.x + R(-20, 20), y: bl.y }, { x: bl.x + Math.cos(a) * L, y: bl.y + Math.sin(a) * L }], 18); }
     // where trees crowd a crossing, a path leads down to it from each side
     for (const c of map.crossings.slice()) for (const s2 of [-1, 1]) { const near = [90, 150, 210].some(d => [-40, 0, 40].some(e => { const [q, r] = cellOf(c.x + e, c.y + s2 * (K.hw + d)); return ground[idx(q, r)] === G.WOOD; })); if (near && !forest) trail([{ x: c.x, y: c.y + s2 * (K.hw + 16) }, { x: c.x + R(-30, 30), y: c.y + s2 * (K.hw + 330 * S) }], 10); }
     // every ford has firm banks: no trees within a few steps of a crossing
     for (const c of map.crossings) for (let r = 0; r < rows; r++) { const y = (r + .5) * CELL; if (Math.abs(y - c.y) > K.hw + 60) continue; for (let q = Math.floor((c.x - 44) / CELL); q <= Math.floor((c.x + 44) / CELL); q++) if (inside(q, r) && ground[idx(q, r)] === G.WOOD) ground[idx(q, r)] = G.PATH; }
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (ground[idx(c, r)] === G.WOOD && rnd() < .5) map.trees.push({ x: (c + R(.1, .9)) * CELL, y: (r + R(.1, .9)) * CELL, big: rnd() < (forest ? .72 : .6) });
+    for (const t of fruit) if (plain(t.x, t.y)) map.trees.push(t);
+    map.scenery = map.scenery.filter(q => q.big || q.k === 'jetty' || q.k === 'tent' || ![G.WOOD, G.PATH].includes(ground[idx(...cellOf(q.x, q.y))]));
     // hedges inside woods vanish into them, and none stands across a road or a path
     keepHedges(h => { if (h.wall) return true; const n = Math.ceil(Math.hypot(h.x1 - h.x0, h.y1 - h.y0) / 12); for (let k = 0; k <= n; k++) { const [c, r] = cellOf(h.x0 + (h.x1 - h.x0) * k / n, h.y0 + (h.y1 - h.y0) * k / n), g = ground[idx(c, r)]; if (g === G.WOOD || g === G.PATH || (g === G.ROAD && !map.buildings.some(b => Math.abs(b.x - h.x0) < b.w && Math.abs(b.y - h.y0) < b.h)) || g === G.WATER || g === G.FORD) return false; } return true; });
 
@@ -401,7 +451,7 @@ window.MAPGEN = (() => {
     // nowhere worth holding is shut in by trees: if horse cannot ride there from the south, cut a path to the nearest road
     let cut = 0; for (const o of map.objectives) { const q = map.nearestOpen(o.x, o.y); if (q && map.findPath('cav', W / 2, map.ridgeY(W / 2), q.x, q.y) && map.findPath('cav', W / 2, map.gaRidgeY(W / 2), q.x, q.y)) continue;
       let b = null, bd = 1e9; for (const rd of map.roads) for (const p of rd) { const d = Math.hypot(p.x - o.x, p.y - o.y) + (map.deep && (p.y < streamY(p.x)) !== (o.y < streamY(o.x)) ? 1e6 : 0); if (d < bd) { bd = d; b = p; } } if (b) { trail([{ x: o.x, y: o.y }, { x: b.x, y: b.y }], 12); cut++; } }
-    if (cut) map.trees = map.trees.filter(t => map.at(t.x, t.y) === G.WOOD);
+    if (cut) map.trees = map.trees.filter(t => t.fruit ? map.at(t.x, t.y) !== G.PATH : map.at(t.x, t.y) === G.WOOD);
     return map;
   }
   // where along a (0 to 1) segment a crosses segment b, or null

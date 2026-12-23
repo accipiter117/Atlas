@@ -106,6 +106,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
   <label for="sLens">Lens</label><input id="sLens" type="range" min="0" max="100" value="45">
   <label for="sGrain">Film grain</label><input id="sGrain" type="range" min="0" max="100" value="50">
   <label for="sMood">Look</label><select id="sMood"><option value="grim">Grim</option><option value="bright">Bright tabletop</option></select>
+  <label for="sTorch">Torches</label><select id="sTorch"><option value="night">In the Grim look</option><option value="always">Always</option><option value="off">Off</option></select>
   <label for="cSun">Hard sun</label><input id="cSun" type="checkbox" checked>
   <label for="sQual">Quality</label><select id="sQual"><option value="auto">Auto</option><option value="1">High</option><option value=".75">Medium</option><option value=".55">Low</option></select>
   <label for="sMusic">Music</label><input id="sMusic" type="range" min="0" max="100" value="50">
@@ -124,7 +125,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
   <p><b>Tiredness.</b> The blue bar on each card. Fighting wears men out, and spent men hit half as hard. Gauls hit much harder in their first rush but tire nearly twice as fast: ride out the first ten seconds.</p>
   <p><b>Relieve the line.</b> When a maniple tires, press <kbd>E</kbd>. The nearest fresh unit behind steps up, pila first, and the tired one falls back to rest. Keep the principes close behind.</p>
   <p><b>Testudo</b> is almost proof against missiles but slow and poor in a fight. <b>Orbis</b> faces every way. Charging downhill into men who are tired, disordered or caught from the flank goes best: hover over an enemy to see the odds and why.</p>
-  <p><b>The ground.</b> Farmsteads, hamlets, town quarters, clearings, bridges and fords score points every minute. Woods hide light troops, and formed ranks can only crawl through them: send hastati, principes and horse along the paths, with velites in the trees on either side, because javelins thrown from cover hit men on a path a third more often. A wide river can only be crossed at a bridge or a ford. Fences and banks give cover, and disorder whoever climbs them; go into a town by its gates.</p>
+  <p><b>The ground.</b> Farmsteads, hamlets, town quarters, clearings, bridges and fords score points every minute. Every place with buildings also sends men to your reserve. Some places help in other ways: the watchtower sees light troops hiding in woods, a spring rests the men on it, the allied camp gives men to the first side there, and a shrine steadies your whole army. Woods hide light troops, and formed ranks can only crawl through them: send hastati, principes and horse along the paths, with velites in the trees on either side, because javelins thrown from cover hit men on a path a third more often. A wide river can only be crossed at a bridge or a ford. Fences and banks give cover, and disorder whoever climbs them; go into a town by its gates.</p>
   <p class="credits">Sprites from the Atlas Sprite Forge. All sound and music is made in the browser.</p>
 </div>
 
@@ -218,6 +219,7 @@ body.noui #tip{display:none}
 
 <script>window.ANTIQUITY_DEMO = true;</script>
 <script src="meta.js"></script>
+<script src="scenery.js"></script>
 <script src="map.js"></script>
 <script src="audio.js"></script>
 <script src="game.js"></script>

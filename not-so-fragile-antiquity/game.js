@@ -41,7 +41,7 @@ async function loadSprites(onProgress) {
 }
 const SUN = { sx: -0.85, sy: -0.42 };
 // soldiers, horses and guns are drawn at four fifths of their sheet size; houses keep theirs
-const US = .8, HOUSES = new Set(['house', 'hall', 'granary', 'domus', 'temple']);
+const US = .8, HOUSES = new Set(['house', 'hall', 'granary', 'domus', 'temple', 'watchtower', 'windmill', 'barn']);
 function frameOf(key, anim, t) {
   const A = META[key].anims[anim] || META[key].anims.idle;
   let f = Math.max(0, Math.floor(t / A.ms)); f = A.loop ? f % A.n : Math.min(f, A.n - 1);
@@ -218,6 +218,15 @@ function buildTerrain(seed, opts) {
   for (const h of MAP.hedges) {
     const L = Math.hypot(h.x1 - h.x0, h.y1 - h.y0), n = L / (h.wall ? 3 : 6), at = t => [h.x0 + (h.x1 - h.x0) * t, h.y0 + (h.y1 - h.y0) * t];
     const line = (w, col, dx = 0, dy = 0) => { g.lineCap = 'round'; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(h.x0 + dx, h.y0 + dy); g.lineTo(h.x1 + dx, h.y1 + dy); g.stroke(); };
+    if (h.wall === 'ruin') { // what is left of a wall: broken courses of uneven height, stones fallen beside it
+      line(9, 'rgba(16,12,6,.45)', 4, 3);
+      for (let i = 0; i <= L / 4; i++) { const [x, y] = at(i * 4 / L), hh = 4 + Math.abs(Math.sin(i * .9 + h.x0) + Math.sin(i * .37)) * 4; g.fillStyle = '#625c4c'; g.fillRect(x - 2.5, y - hh, 5, hh + 2); g.fillStyle = i % 3 ? '#8e8674' : '#a39b86'; g.fillRect(x - 2.5, y - hh, 5, 3); g.fillStyle = '#77705f'; g.fillRect(x - 2.5, y - hh + 3 + (i % 2) * 2, 3, 2); if (i % 4 === 1) { g.fillStyle = '#847c69'; g.fillRect(x + rnd(-9, 9), y + rnd(3, 9), 4, 3); } }
+      continue; }
+    if (h.log) { // a fallen tree: the trunk, its torn roots at one end and bare limbs at the other
+      line(9, 'rgba(16,12,6,.45)', 4, 4); line(8, '#3d2b18'); line(5, '#6a4e2e', -.5, -1.5); line(1.5, '#8d6c42', -1, -3);
+      const ux = (h.x1 - h.x0) / L, uy = (h.y1 - h.y0) / L; for (let i = 0; i < 7; i++) { const s = i % 2 ? 1 : -1, k = .55 + i * .06, x = h.x0 + (h.x1 - h.x0) * k, y = h.y0 + (h.y1 - h.y0) * k, q = rnd(10, 18); g.strokeStyle = i % 3 ? '#4a3520' : '#6a4e2e'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y - 2); g.lineTo(x + ux * q - uy * s * q * .8, y + uy * q + ux * s * q * .6 - 3); g.stroke(); }
+      for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28; g.strokeStyle = '#33230f'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(h.x0, h.y0 - 1); g.lineTo(h.x0 + Math.cos(a) * 9 - ux * 4, h.y0 + Math.sin(a) * 8 - 1); g.stroke(); }
+      continue; }
     if (h.wall === 'stone') { // a town wall of squared stone: the walk on top catches the light, the outer face is in shade
       const flat = Math.abs(h.y1 - h.y0) < 1, x0 = Math.min(h.x0, h.x1), y0 = Math.min(h.y0, h.y1), T2 = 12, F2 = 13;
       g.fillStyle = 'rgba(16,12,6,.45)'; g.fillRect(x0 - 2, y0 - 2, (flat ? L : T2) + 10, (flat ? T2 : L) + 12);
@@ -255,6 +264,10 @@ function buildTerrain(seed, opts) {
   const addTree = (set, x, y) => props.push({ kind: 'tree', set, t: set.ok, x, y, dmg: 0, fire: 0 });
   for (const t of MAP.trees) addTree(tr[t.big ? 3 + (Math.random() * 2 | 0) : Math.random() * 3 | 0], t.x, t.y);
   for (let i = 0; i < 40; i++) addTree(tr[3], rnd(40, WW - 40), Math.random() < .5 ? rnd(20, WH * .12) : rnd(WH * .9, WH - 20));
+  // the small things: what lies flat is painted into the ground, what stands is a prop like a tree, with its shadow
+  const ancient = window.ERA_ANCIENT !== false;
+  for (const q of MAP.scenery) { if (!window.SCENERY.has(q.k)) continue; const t = window.SCENERY.make(q.k, q.v, ancient); if (window.SCENERY.flat.has(q.k)) g.drawImage(t.c, q.x - t.ox, q.y - t.oy); else props.push({ kind: 'scn', x: q.x, y: q.y, t }); }
+  placeLamps();
   // trees by 64-pace square, so a shot can find the ones it passes
   treeGrid = new Map(); for (const p of props) if (p.kind === 'tree') { const k = (p.x >> 6) * 4096 + (p.y >> 6); if (!treeGrid.has(k)) treeGrid.set(k, []); treeGrid.get(k).push(p); }
   // trees and houses never move, so their shadows are painted once at half size
@@ -434,7 +447,8 @@ function canSee(a, b) {
   seen.set(k, { t: T, v }); return v;
 }
 // skirmishers in a wood can't be made out beyond TERR.wood.hide until their own smoke gives them away
-const concealed = (r, d) => r.form === 'skirm' && MAP.isWood(r.x, r.y) && d > TERR.wood.hide && T - (r.lastFired ?? -99) > 3;
+const watched = r => MAP.objectives.some(o => o.gives === 'lookout' && SIDES.includes(o.holder) && o.holder !== r.side && Math.hypot(o.x - r.x, o.y - r.y) < GIVE.see);
+const concealed = (r, d) => r.form === 'skirm' && MAP.isWood(r.x, r.y) && d > TERR.wood.hide && T - (r.lastFired ?? -99) > 3 && !watched(r);
 // the waypoints a regiment marches by: round woods for horse and guns, by road, bridge or ford where that is quicker
 const moveKind = r => r.kind === 'art' ? 'art' : r.kind === 'cav' ? 'cav' : r.form === 'column' ? 'col' : r.form === 'skirm' ? 'skirm' : 'inf';
 function routeFor(r, x, y) { const p = MAP.findPath(moveKind(r), r.x, r.y, x, y) || MAP.route(r.x, r.y, x, y); return p.slice(0, -1); }
@@ -765,13 +779,15 @@ function updateReg(r, dt) {
   if (n === 0 && r.state !== 'gone') { r.state = 'gone'; leaveGarrison(r); return; }
   if (r.hidden) return;
   r.forming = Math.max(0, r.forming - dt);
+  // at a spring their own side holds, men who are standing easy recover much faster
+  const atRest = !r.melee && !r.moving && MAP.objectives.some(o => o.gives === 'spring' && o.holder === r.side && Math.hypot(o.x - r.x, o.y - r.y) < o.r) ? GIVE.rest : 1;
   // tiredness: fighting and running wear men out, standing still brings them back
   const tr0 = r.ty.tire || 1;
-  r.fat = clamp(r.fat + dt * (r.melee ? TIRE.melee * tr0 : r.charge || r.state === 'rout' ? TIRE.charge * tr0 : r.moving ? -TIRE.walk : -TIRE.rest), 0, 100);
+  r.fat = clamp(r.fat + dt * (r.melee ? TIRE.melee * tr0 : r.charge || r.state === 'rout' ? TIRE.charge * tr0 : r.moving ? -TIRE.walk : -TIRE.rest * atRest), 0, 100);
   pilaCheck(r, dt);
   // morale
   if (r.state !== 'rout') {
-    if (T - r.lastHit > 5) r.morale = Math.min(100, r.morale + (r.off && r.off.alive ? 1.4 : .6) * dt);
+    if (T - r.lastHit > 5) r.morale = Math.min(100, r.morale + (r.off && r.off.alive ? 1.4 : .6) * Math.max(atRest, holds(r.side, 'shrine') ? GIVE.heart : 1) * dt);
     if (n < r.maxMen * .35 && r.kind !== 'art' && !r.joining) r.morale = Math.min(r.morale, 20);
     if (r.morale <= 28) rout(r);
   } else {
@@ -1045,6 +1061,28 @@ function addMen(r, k, fromEdge = true, src = null) {
   }
   for (let i = 0; i < k; i++) { const nm = mkFig(r, r.ty.man, 'man', 0); nm.x = r.x + rnd(-40, 40); nm.y = fromEdge ? edge + rnd(0, 20) * (r.side === 'ro' ? 1 : -1) : r.y + (r.side === 'ro' ? 1 : -1) * rnd(60, 120); nm.joining = true; r.men.push(nm); }
 }
+// Men come back to the reserve all through the battle: a trickle from the rear, and more from every place you hold that
+// still has a wall standing, by its worth in points. grow is men a minute; cap is how far past its starting size the
+// reserve can fill. A camp gives its men at once to whoever takes it first, and then a place's worth a minute.
+const GROW = { start: 1.25, base: 2, point: 3, camp: 12, cap: 1.5 };
+// what the places that help you do: how far a lookout sees (world pixels), how much faster men recover at a spring, and
+// how much faster the whole army's nerve comes back while it holds a shrine
+const GIVE = { see: 700, rest: 3, heart: 1.5 };
+const GIVES = {
+  lookout: ['sees into woods', () => `Whoever holds it can see and shoot at light troops hiding in woods within ${paces(GIVE.see)} paces of it`],
+  spring: ['rest', () => `Units resting here recover their breath and their nerve ${GIVE.rest} times as fast, while you hold it`],
+  camp: ['more men', () => `The first side to take it gets ${campMen()} men for its reserve at once, then ${Math.round(GROW.point * bigK())} a minute for whoever holds it`],
+  shrine: ['courage', () => 'While you hold it, every unit in your army recovers its nerve half as fast again'],
+};
+const bigK = () => Math.max(1, SZ.res), campMen = () => Math.round(GROW.camp * bigK());
+const holds = (side, what) => MAP.objectives.some(o => o.gives === what && o.holder === side);
+let pool = {}, capR = {};
+function startReserves() { SIDES.forEach((s, i) => { reserves[s] = Math.round(D.res[i] * SZ.res * GROW.start); capR[s] = Math.round(reserves[s] * GROW.cap); pool[s] = 0; }); }
+// men a minute coming in for one side
+const feeds = o => o.gives === 'camp' || o.buildings.some(b => wallsUp(b) > 0);
+const growth = side => (GROW.base + MAP.objectives.reduce((a, o) => a + (o.holder === side && feeds(o) ? GROW.point * o.value : 0), 0)) * bigK();
+function growReserves(dt) { for (const s of SIDES) { if (reserves[s] >= capR[s]) { pool[s] = 0; continue; } pool[s] += growth(s) * dt / 60; while (pool[s] >= 1) { pool[s]--; reserves[s]++; } } }
+const SIDES = ['ro', 'ga'];
 const reserves = { ro: 48, ga: 48 }, STATS = { draftB: 0, draftE: 0, ranged: 0, volleys: 0, reliefs: 0 };   // STATS: counts for the test runs only
 function canReinforce(r) {
   return r && r.state !== 'rout' && r.state !== 'gone' && !r.hidden && strength(r) < r.maxMen && reserves[r.side] > 0 && T - (r.reinfT || -99) > 20 && !nearestEnemyReg(r, 260) && !r.melee;
@@ -1096,6 +1134,7 @@ function updateObjectives(dt) {
     const walls = !gs.length ? null : gs.every(x => x === 'ro') ? 'ro' : gs.every(x => x === 'ga') ? 'ga' : null;
     const now = walls || (ro && !ga ? 'ro' : ga && !ro ? 'ga' : ro && ga ? 'contested' : was === 'contested' ? null : was);
     if (now !== was) { o.holder = now;
+      if (o.gives === 'camp' && !o.used && SIDES.includes(now)) { o.used = true; reserves[now] += campMen(); capR[now] = Math.max(capR[now], reserves[now]); if (now === SIDES[0]) toast({ side: now }, `${campMen()} men at ${o.name} join your reserve`, true); }
       if (now === 'ro' || now === 'ga') { toast({ side: now }, now === 'ro' ? `Your men take ${o.name}` : `The Gauls take ${o.name}`, true); if (now === 'ro') SND.cheer(o.x, o.y); }
     }
   }
@@ -1487,7 +1526,7 @@ function aiTick(me = 'ga') {
 function setup() {
   SZ = SIZES[size]; WW = SZ.W; WH = SZ.H; TERR.limit = SZ.limit;
   document.querySelectorAll('.size button[data-s]').forEach(x => { x.classList.toggle('on', x.dataset.s === size); x.setAttribute('aria-pressed', x.dataset.s === size); });
-  D = DIFFS[diff]; reserves.ro = Math.round(D.res[0] * SZ.res); reserves.ga = Math.round(D.res[1] * SZ.res); endHold = { ro: 0, ga: 0 };
+  D = DIFFS[diff]; startReserves(); endHold = { ro: 0, ga: 0 };
   regs = []; figs = []; bodies = []; fx = []; smoke = []; balls = []; darts = []; T = 0; over = false; aiT = 0; props = []; seen.clear();
   score = { ro: 0, ga: 0 }; scoreT = 0; group = new Set();
   // a fixed field for testing or sharing: add ?seed=123 to the address
@@ -1551,6 +1590,7 @@ function resize() {
 function sizeBuffers() {
   SW = Math.round(W * Q); SH = Math.round(H * Q);
   sceneC = mk(SW, SH); sctx = sceneC.getContext('2d'); shC = mk(Math.ceil(SW / 2), Math.ceil(SH / 2)); shctx = shC.getContext('2d');
+  lightC = mk(Math.max(2, Math.ceil(SW / 8)), Math.max(2, Math.ceil(SH / 8))); lctx = lightC.getContext('2d'); if (!glowBlob) makeGlow();
   initGL();
 }
 const w2s = (x, y) => ({ x: (x - cam.x) * cam.z * Q + SW / 2, y: (y - cam.y) * cam.z * Q + SH / 2 });
@@ -1582,10 +1622,15 @@ function drawScene() {
   for (const p of props) if (inView(p.x, p.y)) list.push({ y: p.y, p });
   for (const m of figs) if (m.alive && inView(m.x, m.y)) list.push({ y: m.y, m });
   for (const r of regs) if (r.off && r.off.alive && !r.hidden && r.kind !== 'cav' && r.kind !== 'art' && inView(r.off.x, r.off.y)) list.push({ y: r.off.y + .1, flag: r });
+  if (torchesOn()) { for (const r of regs) if (!r.hidden && r.state !== 'gone') for (const t of torchesOf(r)) if (inView(t.x, t.y)) list.push({ y: t.y, torch: t });
+    for (const l of lamps) if (SIDES.includes(l.o.holder) && inView(l.x, l.y)) list.push({ y: l.y, torch: l }); }
+  for (const f of fires) if (inView(f.x, f.y)) list.push({ y: f.y + 2, fire: f });
   list.sort((a, b) => a.y - b.y);
   for (const o of list) {
     if (o.m) { if (o.m.reg.hidden) continue; const v = w2s(o.m.x, o.m.y); drawSprite(ctx, o.m.key, o.m.anim, o.m.dir, o.m.t, v.x, v.y - stepBob(o.m) * z, z); }
     else if (o.flag) drawFlag(ctx, o.flag);
+    else if (o.torch) drawTorch(ctx, o.torch, z);
+    else if (o.fire) { const v = w2s(o.fire.x, o.fire.y); ctx.setTransform(z, 0, 0, z, Math.round(v.x), Math.round(v.y)); drawFire(ctx, 0, 0, 13 * o.fire.s, 17 * o.fire.s); ctx.setTransform(1, 0, 0, 1, 0, 0); }
     else { const p = o.p, v = w2s(p.x, p.y);
       if (p.kind === 'house') { const L = houseLook(p), d = p.b.dmg * p.k; drawSprite(ctx, p.spr, L.anim, p.dir, L.t, v.x, v.y, z);
         // shot holes and blown-in windows, then flames licking out while it burns
@@ -1622,6 +1667,53 @@ function drawScene() {
     ctx.globalAlpha = a; ctx.drawImage(smokeBlob, v.x - r, v.y - r, r * 2, r * 2); }
   ctx.globalAlpha = 1;
 }
+// ---------------- torches and firelight ----------------
+// One or two torches go with every unit, held up from somewhere inside the ranks: each keeps near one man, and when
+// he falls it passes to another. Places that are held have a pair standing at them. The light itself is a small
+// picture of glows (lightC), an eighth of the screen's size, which the lens uses to lift the night where it falls.
+// Looks only: nobody sees or shoots any better by them.
+const TORCH = { when: 'night', reach: 125, held: 120, fire: 165, blaze: 190, flash: 70 };
+const torchesOn = () => TORCH.when === 'always' || (TORCH.when === 'night' && lens.grim);
+let glowBlob = null, warmBlob = null, lightC = null, lctx = null;
+function makeGlow() {
+  const blob = stops => { const c = mk(128, 128), g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); stops.forEach(([k, col]) => r.addColorStop(k, col)); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return c; };
+  glowBlob = blob([[0, 'rgba(255,255,255,.95)'], [.18, 'rgba(255,255,255,.72)'], [.45, 'rgba(255,255,255,.3)'], [.75, 'rgba(255,255,255,.08)'], [1, 'rgba(255,255,255,0)']]);
+  warmBlob = blob([[0, 'rgba(255,196,96,.75)'], [.25, 'rgba(255,138,40,.34)'], [1, 'rgba(255,90,20,0)']]);
+}
+const flick = k => stillGrain ? 1 : .88 + .08 * Math.sin(performance.now() / 91 + k * 2.1) + .06 * Math.sin(performance.now() / 47 + k * 5.3);
+let lamps = [], fires = [];
+// the standing torches of each place, and the fires that always burn: camps, a grove's pit, the assembly ground's hearth
+function placeLamps() {
+  lamps = []; fires = MAP.scenery.filter(q => q.k === 'campfire').map(q => ({ x: q.x, y: q.y, s: 1 }));
+  for (const q of MAP.groves) if (q.sacred) fires.push({ x: q.x + 12, y: q.y + 6, s: .7 });
+  for (const q of MAP.squares) if (q.earth) fires.push({ x: q.x, y: q.y + 4, s: .7 });
+  for (const o of MAP.objectives) { const b = o.buildings[0], spots = b ? [[b.x - b.w * .3, b.y + b.h / 2 + 7], [b.x + b.w * .3, b.y + b.h / 2 + 7]] : [[o.x - 46, o.y + 14], [o.x + 46, o.y + 14]];
+    for (const [x, y] of spots) if (MAP.at(x, y) !== G.WATER) lamps.push({ o, x, y, k: x }); }
+}
+// where a unit's torches are now, moving smoothly from hand to hand
+function torchesOf(r) {
+  const ms = alive(r).filter(m => m.role !== 'gun'); if (!ms.length) return [];
+  const want = ms.length >= 14 ? 2 : 1; r.torch ??= []; if (r.torch.length > want) r.torch.length = want;
+  for (let i = 0; i < want; i++) { let t = r.torch[i];
+    if (!t) t = r.torch[i] = { m: null, k: r.id * 3 + i * 7 };
+    if (!t.m || !t.m.alive) { const l = LAT(r.face), side = m => m.x * l.x + m.y * l.y, by = ms.slice().sort((p, q) => side(p) - side(q)); t.m = by[Math.floor(by.length * (want === 1 ? .5 : i ? .78 : .22))]; }   // a man well in from each end of the line
+    const x = t.m.x + 4, y = t.m.y - 2; if (t.x === undefined || Math.hypot(x - t.x, y - t.y) > 160) { t.x = x; t.y = y; } else { t.x += (x - t.x) * .16; t.y += (y - t.y) * .16; } }
+  return r.torch;
+}
+function drawTorch(ctx, t, z) {
+  const v = w2s(t.x, t.y); drawSprite(ctx, 'torch', 'idle', 0, stillGrain ? 0 : performance.now() + t.k * 137, v.x, v.y, z);
+  const r = 26 * z * flick(t.k), y = v.y - 44 * US * z; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(warmBlob, v.x - r, y - r, r * 2, r * 2); ctx.restore();
+}
+function drawLight() {
+  if (!lightC || !lctx) return; const K = 8, z = cam.z * Q / K; lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.globalCompositeOperation = 'source-over'; lctx.fillStyle = '#000'; lctx.fillRect(0, 0, lightC.width, lightC.height);
+  lctx.globalCompositeOperation = 'lighter';
+  const put = (x, y, r, a) => { const v = w2s(x, y), rr = r * z; if (v.x < -r * z * K || v.x > SW + r * z * K || v.y < -r * z * K || v.y > SH + r * z * K) return; lctx.globalAlpha = clamp(a, 0, 1); lctx.drawImage(glowBlob, v.x / K - rr, v.y / K - rr * .8, rr * 2, rr * 1.6); };
+  if (torchesOn()) { for (const r of regs) if (r.torch && r.state !== 'gone' && !r.hidden) for (const t of r.torch) put(t.x, t.y - 14, TORCH.reach, .72 * flick(t.k)); for (const l of lamps) if (SIDES.includes(l.o.holder)) put(l.x, l.y - 14, TORCH.held, .72 * flick(l.k)); }
+  for (const f of fires) put(f.x, f.y - 6, TORCH.fire * f.s, .95 * flick(f.x));
+  for (const b of MAP.buildings) if (b.fireT > 0) put(b.x, b.y, TORCH.blaze, .95 * flick(b.x));
+  for (const f of fx) if (f.k === 'flash') put(f.x, f.y, TORCH.flash * (f.big ? 3 : 1), (1 - f.t / f.life) * .6);
+  lctx.globalAlpha = 1;
+}
 // Each unit's standard: a Roman signum (a gilt hand over silver discs, with a small red banner) or a Gallic
 // boar on a pole with streamers in the band's own colour.
 const BAND = ['#2f6a50', '#2c4c82', '#8a2a3a', '#a4672e', '#4a3a78', '#5c7a2e'];
@@ -1646,7 +1738,7 @@ function drawFlag(ctx, r) {
 // lens shader (from the tilt-shift test): graded depth of field, fish-eye bulge, vignette, hard sun
 const lens = { band: .10, blur: .40, lens: .45, sun: true, grim: true, grain: .5 };
 const stillGrain = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let gl = null, glc = null, glU = {}, glTex;
+let gl = null, glc = null, glU = {}, glTex, glLight;
 function initGL() {
   try {
     if (!glc) {
@@ -1657,7 +1749,7 @@ function initGL() {
 in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}`));
       gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#version 300 es
 precision highp float;in vec2 v;out vec4 o;
-uniform sampler2D img;uniform vec2 res,foc;uniform float r0,span,maxR,lens,squash,vig,sun,grim,grain,seed;
+uniform sampler2D img,lm;uniform vec2 res,foc;uniform float r0,span,maxR,lens,squash,vig,sun,grim,grain,seed;
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec4 sharp(vec2 s){return textureLod(img,(floor(s)+.5)/res,0.);}
 void main(){
@@ -1692,7 +1784,9 @@ void main(){
     vec3 g=i==0?vec3(v,t2,p):i==1?vec3(q,v,p):i==2?vec3(p,v,t2):i==3?vec3(p,q,v):i==4?vec3(t2,p,v):vec3(v,p,q);
     g=pow(g,vec3(1.08));
     float hz=smoothstep(.35,1.35,length(d)/R);g=mix(g,vec3(.16,.16,.14),hz*.32);
-    col.rgb=mix(col.rgb,g,grim);}
+    // firelight: where it falls the night lifts, and what it shows is warm
+    float L=clamp(texture(lm,src/res).r,0.,1.);g*=1.-.14*(1.-L);
+    col.rgb=mix(g,col.rgb*vec3(1.12,.98,.78),.74*L*grim);col.rgb+=vec3(.12,.052,.008)*L*L;}
   float vg=smoothstep(.25,1.25,length(d)/R);
   col.rgb*=1.-vig*vg;col.rgb+=vec3(.025,.018,.0)*(1.-vg)*(1.-grim);
   if(sun>0.){vec3 c2=(col.rgb-.5)*1.14+.52;float l=dot(c2,vec3(.299,.587,.114));c2=mix(vec3(l),c2,1.15);
@@ -1707,7 +1801,8 @@ void main(){
       gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw gl.getProgramInfoLog(pr); gl.useProgram(pr);
       const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      for (const n of ['res', 'foc', 'r0', 'span', 'maxR', 'lens', 'squash', 'vig', 'sun', 'grim', 'grain', 'seed']) glU[n] = gl.getUniformLocation(pr, n);
+      for (const n of ['res', 'foc', 'r0', 'span', 'maxR', 'lens', 'squash', 'vig', 'sun', 'grim', 'grain', 'seed', 'img', 'lm']) glU[n] = gl.getUniformLocation(pr, n);
+      glLight = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, glLight); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
       glTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, glTex);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -1719,6 +1814,7 @@ let focus = { x: 0, y: 0, r: 0 }, mouseV = null;
 function composite() {
   const base = Math.min(SW, SH);
   if (!gl) return;
+  drawLight(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, glLight); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, lightC); gl.uniform1i(glU.lm, 1); gl.uniform1i(glU.img, 0); gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, glTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sceneC); gl.generateMipmap(gl.TEXTURE_2D);
   gl.uniform2f(glU.res, SW, SH); gl.uniform2f(glU.foc, focus.x * Q, focus.y * Q);
   gl.uniform1f(glU.r0, lens.band * base * .5 + focus.r * Q); gl.uniform1f(glU.span, base * .6);
@@ -1751,7 +1847,7 @@ function drawOverlay() {
   ctx.font = '600 11px "EB Garamond",Georgia,serif'; ctx.textAlign = 'center';
   for (const o of MAP.objectives) {
     const v = w2v(o.x, o.y - o.r * .55); if (v.x < -100 || v.x > W + 100 || v.y < -40 || v.y > H + 40) continue;
-    const txt = `${o.name[0].toUpperCase() + o.name.slice(1)} · ${o.value}`, w = ctx.measureText(txt).width + 22;
+    const txt = `${o.name[0].toUpperCase() + o.name.slice(1)} · ${o.value}${o.gives ? ` · ${GIVES[o.gives][0]}` : ''}`, w = ctx.measureText(txt).width + 22;
     ctx.fillStyle = 'rgba(20,16,10,.72)'; ctx.fillRect(v.x - w / 2, v.y - 11, w, 18);
     ctx.fillStyle = o.holder === 'ro' ? '#c8352c' : o.holder === 'ga' ? '#3f8a62' : o.holder === 'contested' ? '#d8b25a' : '#77705f';
     ctx.fillRect(v.x - w / 2, v.y - 11, 5, 18); ctx.fillStyle = '#f1e6c8'; ctx.fillText(txt, v.x + 3, v.y + 2);
@@ -1870,7 +1966,9 @@ function groundTip(w, s) {
   if (bd) { const o = MAP.objectives.find(q => q.buildings.includes(bd));
     return [bd.name[0].toUpperCase() + bd.name.slice(1), bd.holder ? (bd.holder.side === 'ro' ? `Held by ${bd.holder.short}` : 'Held by the Gauls: storm it by clicking their garrison') : s && (s.kind === 'line' || s.kind === 'skirm') ? `Click to garrison it with ${s.short}` : 'Empty: select infantry and click to garrison it',
       `Walls ${Math.round(wallsUp(bd) * 100)}% standing: a garrison takes ${Math.round(garr(bd, 'fire') * 100)}% of the missiles`,
-      'Horse cannot charge it, and storming it is hard while the walls stand', o ? `${o.name[0].toUpperCase() + o.name.slice(1)} is worth ${o.value} point${o.value > 1 ? 's' : ''} a minute` : ''].filter(Boolean); }
+      'Horse cannot charge it, and storming it is hard while the walls stand', o ? `${o.name[0].toUpperCase() + o.name.slice(1)} is worth ${o.value} point${o.value > 1 ? 's' : ''} and ${Math.round(GROW.point * o.value * bigK())} men for your reserve a minute` : '', o && o.gives ? GIVES[o.gives][1]() : ''].filter(Boolean); }
+  { const o = MAP.objectives.find(q => q.gives && !q.buildings.length && Math.hypot(q.x - w.x, q.y - w.y) < 62); if (o) return [o.name[0].toUpperCase() + o.name.slice(1), `Worth ${o.value} point${o.value > 1 ? 's' : ''} a minute: march a unit onto it to take it`, GIVES[o.gives][1]()]; }
+  { const h = hd && MAP.nearHedge(w.x, w.y, 14); if (h && h.wall === 'ruin') return ['Broken wall', 'Men lining it take about half the hits and hold better in melee']; if (h && h.log) return ['Fallen tree', 'Men behind it take seven tenths of the hits and hold better in melee']; }
   if (hd === 3) return [MAP.kind === 'colony' ? 'Town wall' : 'Town bank', 'Men behind it take about half the hits and hold better in melee', 'Climbing it is very slow and leaves a unit disordered for 7 seconds: use the gates'];
   if (hd === 2) return ['Bank and palisade', 'Men lining it take about half the hits and hold better in melee', 'Climbing over leaves a unit disordered for 4 seconds'];
   if (hd) return ['Hedge or wattle fence', 'Men lining it take seven tenths of the hits and hold better in melee', 'Pushing through leaves a unit disordered for 3 seconds, which blunts a charge'];
@@ -2063,7 +2161,7 @@ function updateCards() {
   updateHcard();
   const sum = s => regs.filter(r => r.side === s).reduce((a, r) => a + strength(r), 0), max = s => regs.filter(r => r.side === s).reduce((a, r) => a + r.maxMen, 0);
   $('robar').style.width = (100 * sum('ro') / max('ro')) + '%'; $('gabar').style.width = (100 * sum('ga') / max('ga')) + '%';
-  $('reserves').textContent = `Reserves ${reserves.ro}`;
+  $('reserves').textContent = `Reserves ${reserves.ro}${reserves.ro < capR.ro ? ` +${Math.round(growth('ro'))}/min` : ' (full)'}`;
   const lb = $('orders').querySelector('[data-c=relieve]'); if (lb && sel) lb.classList.toggle('ready', sel.side === 'ro' && sel.kind === 'line' && (sel.melee || sel.fat > 30) && !!relieverFor(sel));
   const rb = $('orders').querySelector('[data-c=reinforce]'); if (rb && sel) rb.classList.toggle('ready', canReinforce(sel));
   const kb = $('orders').querySelector('[data-c=breakoff]'); if (kb && sel) kb.classList.toggle('ready', sel.side === 'ro' && !!sel.melee && !breakWhy(sel));
@@ -2102,7 +2200,7 @@ const ORDERS = {
   relieve: ['Relieve the line', 'E', ['The nearest fresh unit behind comes up and takes over the fight, throwing its pila first.', 'The tired unit takes the fresh one\'s place behind the line and rests.', `The enemy is caught off balance and cannot charge for ${RELIEF.stun} seconds.`], 'Your best trick. Press it when the blue bar is about half gone. The button glows green when it would help.'],
   hold: ['Hold pila', 'H', ['Your men keep their pila or javelins in hand until you press this again.', `Otherwise a line throws by itself at about ${paces(PILA.far)} paces, and velites whenever someone is in reach.`], 'Use it to save a volley for a better target.'],
   halt: ['Halt', 'Z', ['Stop here and forget every order: the march, the charge and any queued stops.', 'It does not pull men out of a fight that has already started.'], 'Use it to call off a charge, or to let men catch their breath.'],
-  reinforce: ['Reinforce', 'R', ['Up to 8 men from your reserve march up to join this unit.', 'They bring a full load of pila for everyone and lift morale a little.', 'Men you spend here are gone from the reserve.'], 'Pull a battered unit back out of contact first, then press it.'],
+  reinforce: ['Reinforce', 'R', ['Up to 8 men from your reserve march up to join this unit.', 'They bring a full load of pila for everyone and lift morale a little.', 'The reserve fills up again over time, faster for every farm, hamlet and town quarter you hold.'], 'Pull a battered unit back out of contact first, then press it.'],
 };
 // what an order would do for this unit at this moment: { ok, text }
 function orderNow(c, r) {
@@ -2160,7 +2258,7 @@ const PANEL = {
   newteam: ['New group', ['Makes an empty group. Drag cards onto it, or drop a card here to start a group with it.']],
   strength: ['Strength of the armies', ['How many of each side are still standing. Rome in red, the Gauls in green.', 'An army is beaten when three fifths of its units stay broken for about half a minute.']],
   clock: ['Time until nightfall', ['When it runs out, the side with more points wins.']],
-  reserves: ['Reserve', ['Men waiting behind the lines. Select a battered unit and press Reinforce (R) to send up to 8 of them.']],
+  reserves: ['Reserve', ['Men waiting behind the lines. Select a battered unit and press Reinforce (R) to send up to 8 of them.', `It fills up again by itself: ${GROW.base} men a minute from the rear, and ${GROW.point} more for each point of every place with buildings that you hold (more in a grand battle).`, 'Take the camp early: the first side there gets a dozen men or more at once.']],
   points: ['Points, Rome first', ['Scored every minute for each place you hold.', 'March a unit into a farmstead, hamlet or hall, or click its houses to put men inside.']],
   bSpeed: ['Game speed', ['Switch between normal and double speed.']], bPause: ['Pause', ['Space does the same. You can still give orders while paused.']],
   bSound: ['Sound', ['Turn all sound on or off (M). Music and effects have their own sliders in Settings.']], bLens: ['Settings', ['Zoom, the lens and film grain, the look, picture quality and volume.']], bHelp: ['Controls', ['Every order and key, and how to fight, on one page.']],
@@ -2275,7 +2373,7 @@ function step(dt) {
   if ((pruneT = (pruneT || 0) + dt) > 1) { pruneT = 0; figs = figs.filter(m => m.alive); }
   for (const r of regs) if (alive(r).some(m => m.anim === 'fire' || m.anim === 'fire-kneel' || m.anim === 'fire-gun')) r.lastFired = T;
   updateBalls(dt); updateDarts(dt);
-  updateObjectives(dt);
+  updateObjectives(dt); growReserves(dt);
   updateDamage(dt);
   checkContacts(dt);
   for (const r of regs) if (r.kind === 'cav' && r.moving && r.state !== 'gone') { const fast = r.charge || r.recoil > 0 || r.state === 'rout'; if (Math.random() < dt * (fast ? 14 : 6)) { const m = alive(r)[Math.random() * alive(r).length | 0]; if (m) SND.hoof(m.x, m.y); } }
@@ -2366,10 +2464,11 @@ $('sLens').oninput = e => lens.lens = e.target.value / 100;
 $('sGrain').oninput = e => lens.grain = e.target.value / 100;
 $('cSun').onchange = e => lens.sun = e.target.checked;
 $('sMood').onchange = e => { lens.grim = e.target.value === 'grim'; };
+$('sTorch').onchange = e => { TORCH.when = e.target.value; };
 $('sQual').onchange = e => { quality = e.target.value; if (quality !== 'auto') { Q = +quality; } sizeBuffers(); };
 document.querySelectorAll('.diff button').forEach(b => b.onclick = () => {
   diff = b.dataset.d; document.querySelectorAll('.diff button').forEach(x => x.classList.toggle('on', x.dataset.d === diff));
-  if (!over && T < 1) { D = DIFFS[diff]; reserves.ro = Math.round(D.res[0] * SZ.res); reserves.ga = Math.round(D.res[1] * SZ.res); } });
+  if (!over && T < 1) { D = DIFFS[diff]; startReserves(); } });
 document.querySelectorAll('.ground button').forEach(b => b.onclick = () => {
   groundPick = b.dataset.g; document.querySelectorAll('.ground button').forEach(x => { x.classList.toggle('on', x.dataset.g === groundPick); x.setAttribute('aria-pressed', x.dataset.g === groundPick); });
   if (!over && T < 1) { setup(); clampCam(); } });
@@ -2396,5 +2495,5 @@ $('bSound').onclick = () => { SND.setOn(!SND.on); $('bSound').textContent = SND.
 $('sMusic').oninput = e => SND.setMusic(e.target.value / 100);
 $('sFx').oninput = e => SND.setFx(e.target.value / 100);
 window.__perf = (n = 20) => { const out = {}; for (const [k, f] of [['scene', drawScene], ['lens', composite], ['overlay', drawOverlay]]) { const t0 = performance.now(); for (let i = 0; i < n; i++) f(); out[k] = +((performance.now() - t0) / n).toFixed(2); } out.alive = figs.filter(m => m.alive).length; out.bodies = bodies.length; out.smoke = smoke.length; out.fx = fx.length; return out; };
-window.__dbg = { relieve: r => relieve(r), get darts() { return darts; },  get regs() { return regs; }, get T() { return T; }, get map() { return MAP; }, get score() { return score; }, get teams() { return teams; }, get strip() { return strip; }, setCommand, setAuto, get stats() { return STATS; }, cam, step: (n, dt = .033) => { for (let i = 0; i < n; i++) step(dt); }, setFollow: v => follow = v, order, enterGarrison, select: i => select(regs[i]), command };
+window.__dbg = { relieve: r => relieve(r), get darts() { return darts; },  get regs() { return regs; }, get T() { return T; }, get map() { return MAP; }, get score() { return score; }, get teams() { return teams; }, get strip() { return strip; }, setCommand, setAuto, get stats() { return STATS; }, get reserves() { return { ...reserves }; }, growth: s => growth(s), concealed: (r, d) => concealed(r, d), cam, step: (n, dt = .033) => { for (let i = 0; i < n; i++) step(dt); }, setFollow: v => follow = v, order, enterGarrison, select: i => select(regs[i]), command };
 }

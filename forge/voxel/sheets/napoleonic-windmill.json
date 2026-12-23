@@ -1,0 +1,120 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "napoleonic-windmill",
+  "name": "Tower windmill",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 180,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 112,
+        "h": 124
+      },
+      "origin": {
+        "x": 56,
+        "y": 92
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1,
+        3,
+        1,
+        2,
+        1
+      ]
+    },
+    "walk": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 620,
+      "frame": {
+        "w": 112,
+        "h": 124
+      },
+      "origin": {
+        "x": 56,
+        "y": 92
+      }
+    },
+    "attack": {
+      "ms": 100,
+      "length": 8,
+      "loop": true,
+      "y": 1240,
+      "frame": {
+        "w": 112,
+        "h": 124
+      },
+      "origin": {
+        "x": 56,
+        "y": 92
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 1860,
+      "frame": {
+        "w": 112,
+        "h": 124
+      },
+      "origin": {
+        "x": 56,
+        "y": 92
+      }
+    },
+    "death": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 2480,
+      "frame": {
+        "w": 112,
+        "h": 124
+      },
+      "origin": {
+        "x": 56,
+        "y": 92
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after excavated plans",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
+  "animNames": {
+    "walk": "Build",
+    "attack": "Burning"
+  },
+  "size": {
+    "w": 1120,
+    "h": 3100
+  },
+  "image": "napoleonic-windmill.png"
+}

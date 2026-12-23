@@ -1,0 +1,120 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "napoleonic-barn",
+  "name": "Brabant barn",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 180,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 112,
+        "h": 100
+      },
+      "origin": {
+        "x": 56,
+        "y": 68
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1,
+        3,
+        1,
+        2,
+        1
+      ]
+    },
+    "walk": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 500,
+      "frame": {
+        "w": 112,
+        "h": 100
+      },
+      "origin": {
+        "x": 56,
+        "y": 68
+      }
+    },
+    "attack": {
+      "ms": 100,
+      "length": 8,
+      "loop": true,
+      "y": 1000,
+      "frame": {
+        "w": 112,
+        "h": 100
+      },
+      "origin": {
+        "x": 56,
+        "y": 68
+      }
+    },
+    "hurt": {
+      "ms": 100,
+      "length": 4,
+      "loop": false,
+      "y": 1500,
+      "frame": {
+        "w": 112,
+        "h": 100
+      },
+      "origin": {
+        "x": 56,
+        "y": 68
+      }
+    },
+    "death": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 2000,
+      "frame": {
+        "w": 112,
+        "h": 100
+      },
+      "origin": {
+        "x": 56,
+        "y": 68
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after excavated plans",
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "N",
+    "NE"
+  ],
+  "mirror": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
+  "animNames": {
+    "walk": "Build",
+    "attack": "Burning"
+  },
+  "size": {
+    "w": 1120,
+    "h": 2500
+  },
+  "image": "napoleonic-barn.png"
+}

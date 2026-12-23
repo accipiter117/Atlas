@@ -1,5 +1,13 @@
 # Changelog
 
+## Both battle games: torches, reserves that refill, places that help you, and new 1815 maps (23 Dec 2026)
+- Torches. One or two burn in the ranks of every unit in the Grim look, held up from somewhere among the men, and light the ground and the men round them. Places that are held have a pair standing at them; camp fires, burning houses and gun flashes throw light too. Settings has a Torches choice (In the Grim look, Always, Off).
+- Reserves start a quarter bigger and fill up again: 2 men a minute from the rear, and 3 more for each point of every place with buildings you hold (more in a grand battle), up to half as big again as they began. The count at the top shows the rate.
+- Four kinds of place that help whoever holds them: a watchtower (1815: a windmill, with turning sails) sees light troops hiding in woods, a spring rests the men on it, a camp gives a dozen men or more to the first side there, and a shrine (1815: a chapel) steadies the whole army.
+- Scenery: old earthworks, broken walls and fallen trees to fight behind; orchards, ricks, carts, wells, woodpiles, boulders, milestones, tents, jetties and boats.
+- Over the Top: 1815 has the new grounds: Fields and river, Farmland, Deep forest with paths, Villages, Market town, with the same forest and river rules as the Roman game. In a forest both sides swap most of their horse for light infantry. Farms have barns.
+- Three new Forge models (watchtower, windmill, Brabant barn) and a torch sprite both games share.
+
 ## A Not So Fragile Antiquity: new battlefields (23 Dec 2026)
 - Six kinds of ground on the start screen: Fields and river, Farmland, Deep forest, Hamlets, Gallic town, Italian colony. Random deals the first three two times in three.
 - A wide river that can only be crossed at a bridge or a ford. Marches and charges find the crossing by themselves, and the bridge and the ford are worth 2 points each.

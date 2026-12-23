@@ -1584,3 +1584,22 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
   order. Gates are always open. Siege rules would come with engines.
 - Checked with one run of five AI battles, one each on river, forest, farmland, Gallic town and colony: no errors, Rome won two and the
   Gauls three, four to eight minutes each. The Lingones were cut after that run, on paper.
+
+## December 2026: torches, reserves and places that help (both battle games)
+- Matthew asked for torches without remaking the sprites, one or two per unit, tucked in so nobody can tell who holds
+  them. Each follows one man in from the end of the line and passes on when he falls. The light is a small picture of
+  glows, an eighth of the screen's size, handed to the lens shader, which lifts the Grim look where it falls. Looks only:
+  no rule reads it. With reduced motion the flames hold still.
+- Reserves, on paper. A skirmish army of about 130 loses 10 to 20 men a minute at the height of the fighting. Holding
+  about half the places (3 points) brings 11 a minute, so the reserve slows the bleeding but does not stop it; the 20
+  second wait between drafts, the need to pull back first and routs still decide the battle. The cap (one and a half
+  times the start) stops a side sitting on a pile. Both sides follow the same rule, so holding more ground is the edge.
+- Places without walls do not feed the reserve, except the camp, and a place whose houses are all rubble stops doing so.
+- The helping places are worth 1 point each, so the villages and crossings stay the main prize. The camp favours whoever
+  moves first, the spring whoever rotates tired units, the lookout whoever has to go into the woods.
+- Trees keep 95 paces off both ridges, so horse and guns are never planted in a wood at the start.
+- 1815 took the Roman game's rules by a three-way merge from their common start; map.js is now the same generator in both,
+  with its own towns, farms and names (THEME and KINDS at the top). scenery.js is identical in both.
+- Checked with one run of five AI skirmishes in each game: no errors. The Gauls won 1 and Rome 4; the French won 4 and the
+  British 1 (the British side of that test does not use its crest as a player would). Reserves were spent and refilled, never
+  sat full for long, and no battle ran to nightfall.
