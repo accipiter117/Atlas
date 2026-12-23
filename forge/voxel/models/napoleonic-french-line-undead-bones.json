@@ -9,7 +9,7 @@
  "text": "An undead French line fusilier of 1815, more skeleton than corpse, in his faded, torn uniform with a rusty musket. Nearly all bone: both sleeves gone at the shoulder, the coat open on the ribcage, both thigh bones and both shins bare, a bare skull under a crushed shako; one last scrap of rotten flesh on the hip. He moves like the living with a lurch, a hanging head and a limp right arm, and collapses into a heap of bones and rags.",
  "parts": {
   "weapon": "musket",
-  "kit": "pack-french-skeleton",
+  "kit": "pack-french-skeleton-noroll",
   "headgear": "shako-1812-skeleton",
   "legs": "trousers-white-gaiters-bones",
   "body": "habit-veste-skeleton",
@@ -30,7 +30,7 @@
    "#644a33"
   ],
   "metal": "#6e4630",
-  "snow": "#4a7660",
+  "snow": "#3a5646",
   "trim": "#5c5e34"
  },
  "style": {

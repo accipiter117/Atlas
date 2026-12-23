@@ -4834,6 +4834,35 @@
       "directions": 8
     },
     {
+      "id": "napoleonic-french-8pdr-limbered-undead",
+      "name": "French 8-pounder, limbered (undead)",
+      "template": "gun-limber",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "trot",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "napoleonic-french-8pdr-undead",
+      "name": "French 8-pounder (undead)",
+      "template": "field-gun",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "fire",
+        "run-up",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "napoleonic-french-chasseur",
       "name": "French light infantry chasseur",
       "template": "line-infantry",
@@ -4887,8 +4916,86 @@
       "directions": 8
     },
     {
+      "id": "napoleonic-french-chasseur-a-cheval-undead",
+      "name": "French chasseur a cheval (undead)",
+      "template": "line-cavalry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "trot",
+        "gallop",
+        "charge",
+        "attention",
+        "fire",
+        "reload",
+        "draw-sword",
+        "sheathe-sword",
+        "sword-thrust",
+        "sword-slash",
+        "hurt",
+        "death",
+        "death-fall",
+        "death-slump"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "napoleonic-french-chasseur-undead",
+      "name": "French light infantry chasseur (undead)",
+      "template": "line-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "attention",
+        "march",
+        "march-port",
+        "walk",
+        "run",
+        "fire",
+        "fire-kneel",
+        "reload",
+        "fix-bayonet",
+        "bayonet",
+        "grenade",
+        "prone",
+        "prone-fire",
+        "crawl",
+        "hurt",
+        "death",
+        "death-back",
+        "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
       "id": "napoleonic-french-cuirassier",
       "name": "French cuirassier",
+      "template": "line-cavalry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "trot",
+        "gallop",
+        "charge",
+        "attention",
+        "fire",
+        "reload",
+        "draw-sword",
+        "sheathe-sword",
+        "sword-thrust",
+        "sword-slash",
+        "hurt",
+        "death",
+        "death-fall",
+        "death-slump"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "napoleonic-french-cuirassier-undead",
+      "name": "French cuirassier (undead)",
       "template": "line-cavalry",
       "pack": "ww1-france",
       "anims": [
@@ -4940,8 +5047,57 @@
       "directions": 8
     },
     {
+      "id": "napoleonic-french-grenadier-undead",
+      "name": "French line grenadier (undead)",
+      "template": "line-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "attention",
+        "march",
+        "march-port",
+        "walk",
+        "run",
+        "fire",
+        "fire-kneel",
+        "reload",
+        "fix-bayonet",
+        "bayonet",
+        "grenade",
+        "prone",
+        "prone-fire",
+        "crawl",
+        "hurt",
+        "death",
+        "death-back",
+        "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
       "id": "napoleonic-french-gunner-linstock",
       "name": "French gunner, linstock",
+      "template": "line-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "attention",
+        "walk",
+        "run",
+        "load",
+        "prime",
+        "fire-gun",
+        "push",
+        "hurt",
+        "death",
+        "death-back",
+        "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "napoleonic-french-gunner-linstock-undead",
+      "name": "French gunner, linstock (undead)",
       "template": "line-infantry",
       "pack": "ww1-france",
       "anims": [
@@ -4981,6 +5137,26 @@
       "directions": 8
     },
     {
+      "id": "napoleonic-french-gunner-rammer-undead",
+      "name": "French gunner, sponge and rammer (undead)",
+      "template": "line-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "attention",
+        "walk",
+        "run",
+        "sponge",
+        "ram",
+        "push",
+        "hurt",
+        "death",
+        "death-back",
+        "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
       "id": "napoleonic-french-horse-gunner",
       "name": "French horse artilleryman",
       "template": "line-infantry",
@@ -5002,8 +5178,54 @@
       "directions": 8
     },
     {
+      "id": "napoleonic-french-horse-gunner-undead",
+      "name": "French horse artilleryman (undead)",
+      "template": "line-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "attention",
+        "walk",
+        "run",
+        "load",
+        "prime",
+        "fire-gun",
+        "push",
+        "hurt",
+        "death",
+        "death-back",
+        "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
       "id": "napoleonic-french-hussar",
       "name": "French hussar",
+      "template": "line-cavalry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "trot",
+        "gallop",
+        "charge",
+        "attention",
+        "fire",
+        "reload",
+        "draw-sword",
+        "sheathe-sword",
+        "sword-thrust",
+        "sword-slash",
+        "hurt",
+        "death",
+        "death-fall",
+        "death-slump"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "napoleonic-french-hussar-undead",
+      "name": "French hussar (undead)",
       "template": "line-cavalry",
       "pack": "ww1-france",
       "anims": [
@@ -5139,8 +5361,64 @@
       "directions": 8
     },
     {
+      "id": "napoleonic-french-line-undead-cap",
+      "name": "French line fusilier (undead, forage cap)",
+      "template": "line-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "attention",
+        "march",
+        "march-port",
+        "walk",
+        "run",
+        "fire",
+        "fire-kneel",
+        "reload",
+        "fix-bayonet",
+        "bayonet",
+        "grenade",
+        "prone",
+        "prone-fire",
+        "crawl",
+        "hurt",
+        "death",
+        "death-back",
+        "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
       "id": "napoleonic-french-line-undead-flank",
       "name": "French line fusilier (undead, torn flank)",
+      "template": "line-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "attention",
+        "march",
+        "march-port",
+        "walk",
+        "run",
+        "fire",
+        "fire-kneel",
+        "reload",
+        "fix-bayonet",
+        "bayonet",
+        "grenade",
+        "prone",
+        "prone-fire",
+        "crawl",
+        "hurt",
+        "death",
+        "death-back",
+        "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "napoleonic-french-line-undead-fresh",
+      "name": "French line fusilier (undead, fresh)",
       "template": "line-infantry",
       "pack": "ww1-france",
       "anims": [
@@ -5193,8 +5471,62 @@
       "directions": 8
     },
     {
+      "id": "napoleonic-french-officer-undead",
+      "name": "French line officer (undead)",
+      "template": "line-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "attention",
+        "march",
+        "walk",
+        "run",
+        "fire",
+        "draw-sword",
+        "sheathe-sword",
+        "sword-thrust",
+        "sword-slash",
+        "command",
+        "hurt",
+        "death",
+        "death-back",
+        "death-kneel",
+        "prone",
+        "crawl"
+      ],
+      "directions": 8
+    },
+    {
       "id": "napoleonic-french-old-guard",
       "name": "Old Guard grenadier",
+      "template": "line-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "attention",
+        "march",
+        "march-port",
+        "walk",
+        "run",
+        "fire",
+        "fire-kneel",
+        "reload",
+        "fix-bayonet",
+        "bayonet",
+        "grenade",
+        "prone",
+        "prone-fire",
+        "crawl",
+        "hurt",
+        "death",
+        "death-back",
+        "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "napoleonic-french-old-guard-undead",
+      "name": "Old Guard grenadier (undead)",
       "template": "line-infantry",
       "pack": "ww1-france",
       "anims": [
@@ -5249,8 +5581,64 @@
       "directions": 8
     },
     {
+      "id": "napoleonic-french-sapeur-undead",
+      "name": "French sapeur (undead)",
+      "template": "line-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "attention",
+        "march",
+        "march-port",
+        "walk",
+        "run",
+        "fire",
+        "fire-kneel",
+        "reload",
+        "fix-bayonet",
+        "bayonet",
+        "grenade",
+        "prone",
+        "prone-fire",
+        "crawl",
+        "hurt",
+        "death",
+        "death-back",
+        "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
       "id": "napoleonic-french-voltigeur",
       "name": "French voltigeur",
+      "template": "line-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "attention",
+        "march",
+        "march-port",
+        "walk",
+        "run",
+        "fire",
+        "fire-kneel",
+        "reload",
+        "fix-bayonet",
+        "bayonet",
+        "grenade",
+        "prone",
+        "prone-fire",
+        "crawl",
+        "hurt",
+        "death",
+        "death-back",
+        "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "napoleonic-french-voltigeur-undead",
+      "name": "French voltigeur (undead)",
       "template": "line-infantry",
       "pack": "ww1-france",
       "anims": [

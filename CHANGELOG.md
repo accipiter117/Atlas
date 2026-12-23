@@ -1,5 +1,13 @@
 # Changelog
 
+## Sprite Forge and Over the Top: 1815, the undead French army (23 Dec 2026, on a branch for approval)
+- Every French unit now has an undead twin, built from its own living parts so it keeps its uniform, kit and weapon: grenadier, Old Guard, voltigeur, chasseur, sapeur (a skull with a ragged beard), officer, both foot gunners, the horse gunner, the cuirassier, chasseur a cheval and hussar on dead horses, the 8-pounder and the limbered 8-pounder with its dead team and skeleton driver. Model ids are the living id plus `-undead`.
+- Dead horses: ribs through the hide, a skull for a head with dark sockets, a faint glint and teeth, lower legs bare bone, a thin mane and a ragged tail. Riders and the limber driver use the foot soldier's undead parts moved onto the horse, so every rotting piece works on foot, mounted or driving.
+- Guns: rusted, faded and mud-caked, with spokes gone from the wheels. Brass and bronze are a dull dark green on every undead unit.
+- Two more line variants: `-fresh` (rotten flesh still on his face and hands, the coat closed) and `-cap` (a bloodied forage cap, his greatcoat roll lost and his bayonet snapped). The torn-flank man also carries a broken bayonet and the bare-bones man has lost his roll. Six line variants in all.
+- Foot units keep the undead movement (a lurch, a lolling head, the collapse into a heap); a right arm hangs on the march only where he carries a musket, so gunners and officers keep hold of what they carry. Riders and guns move as the living.
+- Game sheets: `tools/gen/over-the-top-1815-undead-sheets.py` makes the battle's sheets for 15 undead units (all six line variants, grenadiers, Old Guard, voltigeurs, officer, cuirassiers, hussars, the gun and both gunners), each the same size and layout as the living sheet it stands in for, in `over-the-top-1815/sprites/undead/` with their layout in `over-the-top-1815/undead-meta.js`. The game does not load them yet.
+
 ## Sprite Forge: undead fusilier, white bones and three more variants (23 Dec 2026, on a branch for approval)
 - Bones are white now so they read clearly at game size, and rotten flesh is a putrid olive, in patches here and there (more skeleton than zombie).
 - The skeleton shako has lost its eagle plate, chinscales and cockade, so nothing bright sits on its front.
