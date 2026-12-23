@@ -118,7 +118,7 @@ def rot_sleeves(src, bare='R'):
         side = b[-1]
         if b.startswith('hand'):
             pc['shapes'] = bony_hand(side)
-        elif b.startswith('fore') and side == bare:
+        elif b.startswith('fore') and side in bare:
             y0, y1 = side_y(-5.6, side), side_y(-5.852, side)
             pc['shapes'] = [R(0.3, y0, 24.2, 0.3, y0, 22.7, 1.0, '7'),     # the sleeve's torn end
                             R(0.4, y0 + 0.25, 23.6, 0.64, y1 + 0.25, 19.3, 0.32, BONE), R(0.25, y0 - 0.25, 23.6, 0.55, y1 - 0.25, 19.3, 0.24, BONE),
@@ -132,7 +132,7 @@ def rot_sleeves(src, bare='R'):
             y = side_y(-5.3, side)
             pc['shapes'] += [CUT(E(1.15, y, 27.0, 0.55, 0.6, 0.9)), E(0.75, y, 27.0, 0.4, 0.45, 0.7, BONE_D)]  # a hole worn through at the elbow
     p['name'] = src['name'] + ' (undead)'
-    p['text'] = 'Rotted: bony hands, the ' + ('right' if bare == 'R' else 'left') + ' forearm worn to its two bones with the sleeve torn off at the elbow, rags at the other cuff, old blood. Made from "' + src['name'] + '" by tools/gen/forge-undead.py.'
+    p['text'] = 'Rotted: bony hands, the ' + {'R': 'right', 'L': 'left'}.get(bare, 'both') + ' forearm worn to its two bones with the sleeve torn off at the elbow, rags at the other cuff, old blood. Made from "' + src['name'] + '" by tools/gen/forge-undead.py.'
     return p
 
 
@@ -168,7 +168,7 @@ def rot_legs(src, bare='R'):
             continue
         side = b[-1]
         y = side_y(-1.7, side)
-        if side == bare:
+        if side in bare:
             keep = [x for x in pc['shapes'] if ('rbox' in x and x['rbox'][2] <= 0.05) or ('ell' in x and x['ell'][2] < 1.0) or ('rod' in x and x['rod'][2] < 1.5 and x['rod'][5] < 1.5)]
             pc['shapes'] = keep + [
                 R(0.8, y, 9.4, 0.75, y, 7.6, 1.05, 'a'),                    # what is left of the gaiter top
@@ -181,7 +181,7 @@ def rot_legs(src, bare='R'):
             side = pc['bone'][-1]
             pc['shapes'] += [E(1.3, side_y(-1.55, side), 11.0, 0.5, 0.7, 1.2, MUD, {'x': [1.1, 9]})]
     p['name'] = src['name'] + ' (undead)'
-    p['text'] = 'Rotted: the ' + ('right' if bare == 'R' else 'left') + ' gaiter gone below the knee and the shin bare bone, grave mud on the feet and knees. Made from "' + src['name'] + '" by tools/gen/forge-undead.py.'
+    p['text'] = 'Rotted: the ' + {'R': 'right', 'L': 'left'}.get(bare, 'both') + ' gaiter gone below the knee and the shin bare bone, grave mud on the feet and knees. Made from "' + src['name'] + '" by tools/gen/forge-undead.py.'
     return p
 
 
@@ -242,7 +242,7 @@ def undead_timelines(template):
         for k, key in enumerate(t['keys']):
             b = key.setdefault('bones', {})
             add(b, 'head', [10, -3, 5])             # the head lolls to one side, chin up so the skull shows
-            add(b, 'shako', [6, -3, 0])             # and the sagging shako sits askew
+            add(b, 'shako', [6, -14, 0, -0.3, 0, 0.4])             # and the sagging shako sits askew
             if name in LOOPS:
                 ph = 2 * math.pi * k / max(1, n)
                 add(b, 'chest', [r3(4.5 * math.sin(ph)), 3, 0])     # a lurch from side to side, a stoop
@@ -279,7 +279,7 @@ def undead_timelines(template):
         for k, key in enumerate(t['keys']):
             b = key.setdefault('bones', {})
             add(b, 'head', [10, -3, 5])             # the head lolls to one side, chin up so the skull shows
-            add(b, 'shako', [6, -3, 0])             # and the sagging shako sits askew
+            add(b, 'shako', [6, -14, 0, -0.3, 0, 0.4])             # and the sagging shako sits askew
             if name in LOOPS:
                 ph = 2 * math.pi * k / max(1, n)
                 add(b, 'chest', [r3(4.5 * math.sin(ph)), 3, 0])     # a lurch from side to side, a stoop
@@ -343,6 +343,60 @@ UNDEAD_COLOURS = {
 }
 
 
+def skeleton_coat(src):
+    """The coat hanging open on a bare ribcage: sternum, five pairs of ribs and the spine behind them, plus the rents, rags and stains of rot_coat."""
+    p = rot_coat(src)
+    for pc in p['pieces']:
+        if pc['bone'] != 'chest':
+            continue
+        s = pc['shapes']
+        s += [CUT(E(3.9, 0.5, 25.6, 2.5, 3.0, 4.9)), E(1.3, 0.5, 25.6, 0.9, 2.9, 4.7, CAVITY)]          # the front of the coat torn away
+        s += [R(0.9, 0.5, 19.8, 0.9, 0.5, 30.6, 0.55, BONE_D)]                                              # the spine behind
+        s += [R(2.95, 0.5, 23.2, 3.1, 0.5, 29.2, 0.26, BONE_D)]                                             # sternum
+        s += [E(1.9, 0.5, 25.6, 1.0, 2.8, 4.6, CAVITY)]                                                     # dark right behind the ribs
+        for k, z in enumerate((29.0, 26.8, 24.6, 22.6)):
+            w = 2.8 - 0.15 * k
+            for d in (-1, 1):
+                y1, y2 = 0.5 + d * w * 0.55, 0.5 + d * w
+                s += [R(3.15, 0.5, z, 3.0, y1, z - 0.25, 0.3, BONE_L), R(3.0, y1, z - 0.25, 2.5, y2, z - 0.55, 0.3, BONE)]
+        s += [E(2.5, 0.5, 20.6, 0.5, 1.6, 0.6, BONE_D)]                                                     # floating ribs and gut gone, a shadow of the pelvis rim
+    p['name'] = src['name'] + ' (skeleton)'
+    p['text'] = 'The coat torn open on a bare ribcage: sternum, ribs and spine, with rags, old blood and grave dirt. Made from "' + src['name'] + '" by tools/gen/forge-undead.py.'
+    return p
+
+
+def femur(src, side='L'):
+    """Trousers torn open on one thigh, the thigh bone showing (adds to a rotted legs part)."""
+    p = copy.deepcopy(src)
+    for pc in p['pieces']:
+        if pc['bone'] == 'thigh' + side:
+            y = side_y(-1.45, side)
+            pc['shapes'] += [CUT(E(1.6, y, 13.2, 1.0, 1.0, 2.6)), E(0.6, y, 13.2, 0.4, 0.7, 2.3, CAVITY),
+                             R(0.95, y, 16.2, 1.05, y, 10.2, 0.42, BONE), E(1.05, y, 10.3, 0.55, 0.6, 0.5, BONE_L)]
+            pc['shapes'] += [R(1.5 + dx, y + dy, 11.0, 1.6 + dx, y + dy, 9.6 - k * 0.5, 0.22, '#') for k, (dx, dy) in enumerate(((0.2, 0.7), (-0.4, -0.6), (0.3, 0.1)))]
+    p['name'] = src['name'].replace('(undead)', '(skeleton)')
+    p['text'] = 'Both shins bare bone and the ' + ('left' if side == 'L' else 'right') + ' trouser leg torn open on the thigh bone. Made by tools/gen/forge-undead.py.'
+    return p
+
+
+def skeleton_pack(src):
+    """The rotted knapsack with its crossbelts rotted through over the chest, so an open ribcage shows."""
+    p = rot_pack(src)
+    for pc in p['pieces']:
+        if pc['bone'] == 'chest':
+            # A cut here would take the ribs too (they share the chest bone), so the belts are trimmed instead.
+            for sh in pc['shapes']:
+                if sh.get('c') == 'k' and ('rod' in sh or 'ell' in sh):
+                    clip = dict(sh.get('clip') or {})
+                    x0, x1 = clip.get('x', [-9, 9])
+                    clip['x'] = [x0, min(x1, 2.0)]
+                    sh['clip'] = clip
+            pc['shapes'] += [E(2.4, -1.9, 29.6, 0.3, 0.35, 0.5, 'a'), E(2.4, 2.9, 21.8, 0.3, 0.35, 0.5, 'a')]
+    p['name'] = src['name'] + ' (skeleton)'
+    p['text'] = 'Split knapsack, the crossbelts rotted through over the chest so a bare ribcage shows, frayed ends left. Made from "' + src['name'] + '" by tools/gen/forge-undead.py.'
+    return p
+
+
 def main():
     text = open(PARTS, encoding='utf8').read()
     lib = json.loads(text)
@@ -354,6 +408,10 @@ def main():
     P['arms']['sleeves-french-undead'] = rot_sleeves(P['arms']['sleeves-french'], 'R')
     P['arms']['sleeves-french-undead-left'] = rot_sleeves(P['arms']['sleeves-french'], 'L')
     P['body']['habit-veste-undead'] = rot_coat(P['body']['habit-veste'])
+    P['kit']['pack-french-skeleton'] = skeleton_pack(P['kit']['pack-french'])
+    P['body']['habit-veste-skeleton'] = skeleton_coat(P['body']['habit-veste'])
+    P['arms']['sleeves-french-skeleton'] = rot_sleeves(P['arms']['sleeves-french'], 'RL')
+    P['legs']['trousers-white-gaiters-skeleton'] = femur(rot_legs(P['legs']['trousers-white-gaiters'], 'RL'), 'L')
     P['legs']['trousers-white-gaiters-undead'] = rot_legs(P['legs']['trousers-white-gaiters'], 'R')
     P['kit']['pack-french-undead'] = rot_pack(P['kit']['pack-french'])
     P['headgear']['shako-1812-undead'] = rot_shako(P['headgear']['shako-1812'])
@@ -369,8 +427,8 @@ def main():
         'name': 'French line fusilier (undead)',
         'credits': 'Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, an undead fusilier after the uniforms of 1815',
         'text': 'An undead French line fusilier of 1815, half rotted: a skull under a dented, sagging shako with its eagle plate gone green, bony hands, the right forearm and shin down to the bone, ribs through rents in the faded blue habit-veste, yellowed and torn lapels, darkened cuffs, rags at the hem, old blood and grave mud, a split knapsack and a rusty musket. He moves like the living with a lurch, a hanging head and a limp right arm, and collapses into a heap of bones and rags.',
-        'parts': {'legs': 'trousers-white-gaiters-undead', 'body': 'habit-veste-undead', 'kit': 'pack-french-undead', 'arms': 'sleeves-french-undead',
-                  'head': 'skull', 'headgear': 'shako-1812-undead', 'weapon': 'musket'},
+        'parts': {'legs': 'trousers-white-gaiters-skeleton', 'body': 'habit-veste-skeleton', 'kit': 'pack-french-skeleton', 'arms': 'sleeves-french-skeleton',
+                  'head': 'skull-bare', 'headgear': 'shako-1812-undead', 'weapon': 'musket'},
         'colours': UNDEAD_COLOURS,
         'bones': [{'id': 'shako', 'parent': 'head', 'joint': [0.9, 0.5, 39]}],
         'timelines': undead_timelines(template),
