@@ -20,14 +20,69 @@ const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; 
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const $ = id => document.getElementById(id);
 
+// ---------------- Fight the undead ----------------
+// The enemy can be the French as they were, or the French dead. This is data only: which sheet stands in for which,
+// where the sheets live, and what the dead are called. Another army of the dead (Romans or Gauls in the antiquity
+// game) would need only its sheets, a layout file and a list like this one. The rules do not change.
+const UNDEAD = {
+  side: 'fr', meta: 'undead-meta.js', dir: 'sprites/undead/',
+  swap: {
+    fr_line: ['fr_line_ud', 'fr_line_ud_fresh', 'fr_line_ud_flank', 'fr_line_ud_bandage', 'fr_line_ud_cap', 'fr_line_ud_bones'],
+    fr_gren: ['fr_gren_ud'], fr_guard: ['fr_guard_ud'], fr_volt: ['fr_volt_ud'], fr_off: ['fr_off_ud'], fr_cav: ['fr_cav_ud'],
+    fr_hus: ['fr_hus_ud'], fr_gun: ['fr_gun_ud'], fr_ram: ['fr_ram_ud'], fr_lin: ['fr_lin_ud'],
+  },
+  // phones and small tablets keep three of the six line variants, to stay inside their memory
+  phoneVariants: ['fr_line_ud', 'fr_line_ud_flank', 'fr_line_ud_bones'],
+  words: { the: 'the dead', The: 'The dead', army: 'army of the dead', adj: 'Dead', guard: 'The dead Guard rises from the ground and comes on!' },
+  epithets: ['drowned', 'risen', 'hollow', 'unburied', 'grave-cold', 'bone-white', 'forsaken', 'rotting'],
+  // what each kind of regiment becomes: a few words after its old name
+  tags: { fr_line: 'risen from the field', fr_volt: 'dug up and loading', fr_gren: 'still in their bearskins', fr_guard: 'who never surrendered', fr_cav: 'bones in steel', fr_hus: 'riding again', fr_art: 'served by the dead' },
+};
+const LIVING = { the: 'the French', The: 'The French', army: 'French army', adj: 'French' };
+let undeadPick = new URLSearchParams(location.search).get('enemy') === 'undead', undeadNow = false, battleSeed = 1, FOE = LIVING;
+const phone = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4;
+const deadKeys = () => [...new Set(Object.values(UNDEAD.swap).flat())].filter(k => !phone || !UNDEAD.swap.fr_line.includes(k) || UNDEAD.phoneVariants.includes(k));
+// a regiment of the dead's name and short name, from its living ones
+function deadNames(type, name, short, i) {
+  const ep = UNDEAD.epithets[(i * 5 + battleSeed) % UNDEAD.epithets.length], bare = String(short || name).replace(/^the /, '');
+  return [`${name}, ${UNDEAD.tags[type] || 'risen'}`, type === 'fr_guard' ? `the ${bare}, risen` : `the ${ep} ${bare}`];
+}
+// the sheet a man of the dead is drawn from: each line infantryman gets one of the variants, picked from the battle's
+// seed, his regiment and his place in it, so a replay of the same field looks the same
+function deadKey(r, key) {
+  const list = UNDEAD.swap[key]; if (!list) return key;
+  const ok = list.filter(k => IMG[k]); if (!ok.length) return key;
+  r._mk = (r._mk || 0) + 1; let h = (battleSeed ^ (r.id * 2654435761) ^ (r._mk * 40503)) >>> 0; h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
+  return ok[h % ok.length];
+}
+const loadScript = src => new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el); });
+
 // ---------------- sprites ----------------
 const IMG = {};
 async function loadSprites(onProgress) {
-  const keys = Object.keys(META); let done = 0;
+  const living = Object.keys(UNDEAD.swap);
+  await loadKeys(Object.keys(META).filter(k => !(undeadPick && living.includes(k))), 'sprites/', onProgress);
+  if (undeadPick) await useEnemy(true);
+}
+// only one French army's sheets are kept at a time: the dead are fetched (with their layout) only when chosen
+async function useEnemy(dead) {
+  const living = Object.keys(UNDEAD.swap);
+  if (dead) {
+    for (const k of living) delete IMG[k];
+    if (!window.UNDEAD_META) await loadScript(UNDEAD.meta);
+    const ks = deadKeys(); for (const k of ks) META[k] = window.UNDEAD_META[k];
+    await loadKeys(ks.filter(k => !IMG[k]), UNDEAD.dir);
+  } else {
+    for (const k of Object.keys(IMG)) if (!living.includes(k) && UNDEAD.swap && Object.values(UNDEAD.swap).flat().includes(k)) delete IMG[k];
+    await loadKeys(living.filter(k => !IMG[k]), 'sprites/');
+  }
+}
+async function loadKeys(keys, dir, onProgress = () => {}) {
+  let done = 0;
   await Promise.all(keys.map(k => new Promise((res, rej) => {
     const im = new Image();
     im.onload = () => { IMG[k] = { im, sil: null }; done++; onProgress(done / keys.length); res(); };
-    im.onerror = rej; im.src = 'sprites/' + k + '.webp';
+    im.onerror = rej; im.src = dir + k + '.webp';
   })));
   // solid silhouettes (opaque pixels only, skipping the baked soft shadow) for cast shadows
   // (multiplying the alpha by itself twice all but removes the soft shadow and keeps the figure solid)
@@ -464,6 +519,7 @@ const SKIRM = { pick: .2 };
 const FWD = a => ({ x: Math.cos(a), y: Math.sin(a) }), LAT = a => ({ x: -Math.sin(a), y: Math.cos(a) });
 
 function addReg(side, type, name, n, x, y, face, opts = {}) {
+  if (undeadNow && side === UNDEAD.side) [name, opts.short] = deadNames(type, name, opts.short, regs.length);
   const ty = TYPES[type];
   const r = { side, type, ty, kind: ty.kind, name, short: opts.short || name, x, y, face, tx: x, ty2: y, tface: face, maxMen: n,
     form: ty.kind === 'skirm' ? 'skirm' : ty.kind === 'cav' ? 'cavline' : ty.kind === 'art' ? 'battery' : (opts.form || 'line'),
@@ -484,6 +540,7 @@ function addReg(side, type, name, n, x, y, face, opts = {}) {
   regs.push(r); return r;
 }
 function mkFig(r, key, role, gun) {
+  if (undeadNow && r.side === UNDEAD.side) key = deadKey(r, key);
   const f = { reg: r, key, role, gun, x: r.x, y: r.y, anim: 'idle', t: rnd(0, 2000), dir: dirOf(Math.cos(r.face), Math.sin(r.face)),
     alive: true, pend: -1, kneel: false, jx: rnd(-6, 6), jy: rnd(-6, 6), busy: 0 };
   figs.push(f); return f;
@@ -575,7 +632,7 @@ function leaveGarrison(r) { if (r.garrison) { r.garrison.holder = null; r.garris
 function enterGarrison(r, b) {
   if (b.holder && b.holder !== r) return false;
   b.holder = r; r.garrison = b; r.wantG = null; r.x = r.tx = b.x; r.y = r.ty2 = b.y; r.form = r.kind === 'skirm' ? 'skirm' : 'line'; r.forming = 0; r.path = [];
-  toast(r, r.side === 'gb' ? `${r.short} garrison ${b.name}` : `The French occupy ${b.name}`, true); return true;
+  toast(r, r.side === 'gb' ? `${r.short} garrison ${b.name}` : `${FOE.The} occupy ${b.name}`, true); return true;
 }
 function setForm(r, form) {
   if (r.form === form || r.state === 'rout') return;
@@ -995,7 +1052,7 @@ function updateObjectives(dt) {
     const walls = gs.every(x => x === 'gb') ? 'gb' : gs.every(x => x === 'fr') ? 'fr' : null;
     const now = walls || (gb && !fr ? 'gb' : fr && !gb ? 'fr' : gb && fr ? 'contested' : was === 'contested' ? null : was);
     if (now !== was) { o.holder = now;
-      if (now === 'gb' || now === 'fr') { toast({ side: now }, now === 'gb' ? `Your men take ${o.name}` : `The French take ${o.name}`, true); if (now === 'gb') SND.cheer(o.x, o.y); }
+      if (now === 'gb' || now === 'fr') { toast({ side: now }, now === 'gb' ? `Your men take ${o.name}` : `${FOE.The} take ${o.name}`, true); if (now === 'gb') SND.cheer(o.x, o.y); }
     }
   }
   scoreT += dt;
@@ -1275,7 +1332,7 @@ function aiTick(me = 'fr') {
     const own = r.side === 'gb' && !DEMO;   // one of yours, left to act alone or under an AI commander
     if (own) { if (!r.auto || TUT.active) continue; applyCommand(r, ai); }
     if (r.hidden) {
-      if (T > D.guard * SZ.time || frSpent >= (size === 'skirmish' ? 2 : 3) || score[foe] > score[me] + 6) { r.hidden = false; ai.role = 'assault'; ai.obj = MAP.objectives.filter(o => o.holder === foe).sort((a, b) => b.value - a.value)[0] || MAP.objectives[0]; toast(r, 'The Imperial Guard advances!', true); }
+      if (T > D.guard * SZ.time || frSpent >= (size === 'skirmish' ? 2 : 3) || score[foe] > score[me] + 6) { r.hidden = false; ai.role = 'assault'; ai.obj = MAP.objectives.filter(o => o.holder === foe).sort((a, b) => b.value - a.value)[0] || MAP.objectives[0]; toast(r, undeadNow ? UNDEAD.words.guard : 'The Imperial Guard advances!', true); }
       else continue;
     }
     const near = (pred, from = r) => gb.filter(pred).sort((a, b) => Math.hypot(a.x - from.x, a.y - from.y) - Math.hypot(b.x - from.x, b.y - from.y))[0];
@@ -1385,6 +1442,11 @@ function setup() {
   // a fixed field for testing or sharing: add ?seed=123 to the address
   const seedQ = forcedSeed || +new URLSearchParams(location.search).get('seed');
   const seedN = seedQ || (Math.random() * 2 ** 31 | 0);
+  // the dead only when their sheets are in (and never in the tutorial, which is fought against the living)
+  undeadNow = undeadPick && !forcedSeed && !!window.UNDEAD_META; FOE = undeadNow ? UNDEAD.words : LIVING; battleSeed = seedN;
+  if ($('foeName')) $('foeName').textContent = undeadNow ? 'The dead' : 'French';
+  document.querySelectorAll('.enemy button').forEach(x => { const on = (x.dataset.enemy === 'undead') === undeadPick; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('.udintro').forEach(p => { p.hidden = !undeadPick; });
   groundNow = forcedSeed ? 'country' : groundPick === 'random' ? GROUNDS[seedN % 3] : groundPick;
   document.querySelectorAll('.ground button').forEach(x => { x.classList.toggle('on', x.dataset.g === groundPick); x.setAttribute('aria-pressed', x.dataset.g === groundPick); });
   buildTerrain(seedN, { farms: SZ.farms, woods: SZ.woods, ground: groundNow }); bloodC = mk(WW, WH); bctx = bloodC.getContext('2d'); wearReset();
@@ -1793,7 +1855,7 @@ function terrainNotes(r) {
 function groundTip(w, s) {
   const bd = buildingAt(w), g = MAP.at(w.x, w.y), hd = MAP.hedgeAt(w.x, w.y), horse = s && (s.kind === 'cav' || s.kind === 'art'), what = s && s.kind === 'cav' ? 'horse' : 'guns';
   if (bd) { const o = MAP.objectives.find(q => q.buildings.includes(bd));
-    return [bd.name[0].toUpperCase() + bd.name.slice(1), bd.holder ? (bd.holder.side === 'gb' ? `Held by ${bd.holder.short}` : 'Held by the French: storm it by clicking their garrison') : s && (s.kind === 'line' || s.kind === 'skirm') ? `Click to garrison it with ${s.short}` : 'Empty: select infantry and click to garrison it',
+    return [bd.name[0].toUpperCase() + bd.name.slice(1), bd.holder ? (bd.holder.side === 'gb' ? `Held by ${bd.holder.short}` : `Held by ${FOE.the}: storm it by clicking their garrison`) : s && (s.kind === 'line' || s.kind === 'skirm') ? `Click to garrison it with ${s.short}` : 'Empty: select infantry and click to garrison it',
       `Walls ${Math.round(wallsUp(bd) * 100)}% standing: a garrison takes ${Math.round(garr(bd, 'fire') * 100)}% of the musket hits and ${Math.round(garr(bd, 'ball') * 100)}% of the roundshot`,
       'Guns that keep firing at it find the range, then knock it down', 'Horse cannot charge it, and storming it is hard while the walls stand', o ? `${o.name[0].toUpperCase() + o.name.slice(1)} is worth ${o.value} point${o.value > 1 ? 's' : ''} a minute` : ''].filter(Boolean); }
   if (hd === 2) return ['Stone wall', 'Men lining it take about half the hits and hold better in melee', 'Climbing over leaves a regiment disordered for 4 seconds'];
@@ -1883,7 +1945,7 @@ view.addEventListener('pointerup', e => {
     return; }
   const bd = buildingAt(w);
   if (bd && sel && sel.side === 'gb' && (sel.kind === 'line' || sel.kind === 'skirm') && mine().length === 1) {
-    if (bd.holder && bd.holder.side === 'fr') { toast(sel, `The French hold ${bd.name}: storm it by clicking their garrison`, true); return; }
+    if (bd.holder && bd.holder.side === 'fr') { toast(sel, `${FOE.The} hold ${bd.name}: storm it by clicking their garrison`, true); return; }
     if (!tutGate('garrison')) return; order(sel, { type: 'garrison', b: bd, player: true }); tutOn('garrison'); return; }
   if (sel && sel.side === 'gb') moveGroup(w, e.shiftKey);
 });
@@ -2003,21 +2065,21 @@ function checkEnd(dt = 0) {
   if (over) return;
   const lost = side => regs.filter(r => r.side === side).reduce((a, r) => a + r.maxMen - strength(r), 0);
   const mins = () => T < 90 ? 'barely a minute' : Math.round(T / 60) + ' minutes';
-  const finish = (title, text, won) => { over = true; $('endT').textContent = title; $('endP').textContent = `${text} Points ${score.gb} to ${score.fr}. British losses ${lost('gb')} men, French ${lost('fr')}.`; $('end').hidden = false; SND.stinger(won); if (DEMO) setTimeout(() => { $('end').hidden = true; setup(); }, 8000); };
+  const finish = (title, text, won) => { over = true; $('endT').textContent = title; $('endP').textContent = `${text} Points ${score.gb} to ${score.fr}. British losses ${lost('gb')} men, ${undeadNow ? 'the dead' : 'French'} ${lost('fr')}.`; $('end').hidden = false; SND.stinger(won); if (DEMO) setTimeout(() => { $('end').hidden = true; setup(); }, 8000); };
   for (const s of ['gb', 'fr']) {
     const rs = regs.filter(r => r.side === s && r.kind !== 'art' && !(s === 'fr' && r.type === 'fr_guard' && r.hidden));
     const broken = rs.filter(r => r.state === 'rout' || r.state === 'gone' || strength(r) < r.maxMen * .25).length;
     const dead = rs.filter(r => r.state === 'gone' || strength(r) < r.maxMen * .25).length;
     endHold[s] = broken >= Math.ceil(rs.length * .6) ? endHold[s] + dt : 0;
     if (endHold[s] > 12 || dead >= Math.ceil(rs.length * .6)) {
-      if (s === 'fr') finish('The French army breaks', `After ${mins()} of fighting the French fall back in disorder.`, true);
-      else finish('Your division is broken', `The French carry the field after ${mins()}.`, false);
+      if (s === 'fr') finish(undeadNow ? 'The dead are broken' : 'The French army breaks', undeadNow ? `After ${mins()} of fighting the dead fall back into the ground they came from.` : `After ${mins()} of fighting the French fall back in disorder.`, true);
+      else finish('Your division is broken', undeadNow ? `The dead carry the field after ${mins()}, and your fallen will rise with them.` : `The French carry the field after ${mins()}.`, false);
       return;
     }
   }
   if (T >= TERR.limit) {
     if (score.gb > score.fr) finish('The field is yours', 'Night falls with your men holding the ground that matters.', true);
-    else if (score.fr > score.gb) finish('The French hold the field', 'Night falls with the French holding more of the ground that matters.', false);
+    else if (score.fr > score.gb) finish(undeadNow ? 'The dead hold the field' : 'The French hold the field', undeadNow ? 'Night falls, and it belongs to the dead: they hold more of the ground that matters.' : 'Night falls with the French holding more of the ground that matters.', false);
     else finish('Neither side gives way', 'Night falls on a drawn field.', false);
   }
 }
@@ -2164,7 +2226,7 @@ window.__tut = { TUT, TSTEPS, w2v: (x, y) => w2v(x, y), select: r => select(r), 
 const onClick = (id, f) => { const e = $(id); if (e) e.onclick = f; };
 onClick('tutSkip', () => tutEnd());
 onClick('tutNext', () => { if (TSTEPS[TUT.i].expect === 'done') tutEnd(); else tutOn('next'); });
-onClick('bTut', () => { startSound(); tutStart(); });
+onClick('bTut', async () => { startSound(); if (undeadPick) { undeadPick = false; await useEnemy(false); } tutStart(); });   // the tutorial is fought against the living
 try { if (localStorage.getItem('ott1815.tutorial') !== 'done') $('bTut').classList.add('first'); } catch (_) { /* no storage: no highlight */ }
 
 // ---------------- wiring ----------------
@@ -2186,6 +2248,14 @@ $('sQual').onchange = e => { quality = e.target.value; if (quality !== 'auto') {
 document.querySelectorAll('.diff button').forEach(b => b.onclick = () => {
   diff = b.dataset.d; document.querySelectorAll('.diff button').forEach(x => x.classList.toggle('on', x.dataset.d === diff));
   if (!over && T < 1) { D = DIFFS[diff]; reserves.gb = Math.round(D.res[0] * SZ.res); reserves.fr = Math.round(D.res[1] * SZ.res); } });
+document.querySelectorAll('.enemy button').forEach(b => b.onclick = async () => {
+  undeadPick = b.dataset.enemy === 'undead';
+  document.querySelectorAll('.enemy button').forEach(x => { x.classList.toggle('on', x.dataset.enemy === b.dataset.enemy); x.setAttribute('aria-pressed', x.dataset.enemy === b.dataset.enemy); });
+  document.querySelectorAll('.udintro').forEach(p => { p.hidden = !undeadPick; });
+  const go = $('begin'), was = go.textContent; go.disabled = true; go.textContent = undeadPick ? 'Raising the dead…' : 'Mustering the French…';
+  try { await useEnemy(undeadPick); } catch (err) { toast(null, 'The sheets failed to load'); console.error(err); }
+  go.disabled = false; go.textContent = was;
+  if (!over && T < 1) { setup(); clampCam(); } });
 document.querySelectorAll('.ground button').forEach(b => b.onclick = () => {
   groundPick = b.dataset.g; document.querySelectorAll('.ground button').forEach(x => { x.classList.toggle('on', x.dataset.g === groundPick); x.setAttribute('aria-pressed', x.dataset.g === groundPick); });
   if (!over && T < 1) { setup(); clampCam(); } });

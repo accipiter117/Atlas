@@ -1,5 +1,11 @@
 # Changelog
 
+## Over the Top: 1815: Fight the undead (23 Dec 2026)
+- New Enemy choice on the start screen: The French, or Fight the undead. You are always the British. The undead army is the French order of battle drawn from the undead Sprite Forge sheets (merged from pull request 16), with each line infantryman given one of the six line variants, picked from the battle's seed so a replay looks the same.
+- The undead sheets and their layout load only when the mode is chosen, and the living French sheets are dropped while it is on, so only one French army is ever held in memory. Phones and small tablets use three of the six line variants to stay within their memory.
+- The dead are renamed everywhere you read them: regiment names ("the drowned 45e", "45e Régiment de Ligne, risen from the field"), toasts, the strength bar, and the end screens. The tutorial is always fought against the living.
+- Rules are unchanged: same stats, same AI, same morale.
+
 ## Both battle games: a strip of unit tabs with break markers (23 Dec 2026)
 - Each unit is now a small tab: its officer, a letter for its type and its own number (L44 is the 44th, line infantry; H1 the 1st hastati). Hovering a tab pops up its full card straight away, with Select, Own orders and Reinforce.
 - Groups are made with break markers: the units between two breaks are one group. Drag the + between two tabs to add a break (or click it to put one before the selected unit), drag tabs and breaks to rearrange, and drag a break off the strip (or use its menu) to remove it.
