@@ -823,3 +823,7 @@ One run of four games (no AI tuning numbers changed; the commanders reuse the en
   Gallic 413.
 - Preview, 1815 grand, seed 99: the French army broke after 6 minutes. Preview, 225 BC grand, seed 99: the Gauls broke
   after 6 minutes. Both quicker than the smaller sizes: worth watching, not a fault.
+
+## December 2026: contact means melee
+No AI numbers changed. Two preview games as a check: 1815 battle, seed 4242, French broke after 6 minutes (British
+losses 102, French 169); 225 BC skirmish, seed 4242, Gauls broke after 7 minutes. No errors.

@@ -793,6 +793,8 @@ function updateReg(r, dt) {
       hurt(r, clamp(MELEE.drain * ratio, .2, 2) * dt); if (Math.random() < dt * 4) SND.clash(r.x, r.y); if (Math.random() < dt * 2.5) SND.melee(r.x, r.y); }
   }
   if (r.recoil > 0) { r.recoil -= dt; speed = SPEED.cav; }
+  // passing through a friendly unit: its ranks open to let them by, but it slows them down
+  if (r.moving && !r.charge && r.state !== 'rout' && regs.some(o => o !== r && o.side === r.side && o.state !== 'gone' && !o.hidden && !o.garrison && Math.hypot(o.x - r.x, o.y - r.y) < (regRadius(o) + regRadius(r)) * .45)) speed *= CONTACT.friend;
   speed *= tmul;
   if (r.garrison || r.halt > 0) speed = 0;
   // march by way of a bridge or ford when the stream is in the way
@@ -1237,6 +1239,34 @@ function breakOff(r) {
   const a = Math.atan2(r.y - e.y, r.x - e.x); r.tx = r.x + Math.cos(a) * BREAK.back; r.ty2 = r.y + Math.sin(a) * BREAK.back; r.tface = a + Math.PI; r.path = routeFor(r, r.tx, r.ty2); r.queue = []; r.recoil = 2;
   toast(r, `${r.short} break off from ${e.short}${n ? `, losing ${n} as they turn` : ''}`, r.side === 'ro');
   return true;
+}
+// Units that touch fight. Whenever men of two enemy units come within arm's reach, the one walking into the other
+// strikes (the same shock as a charge), so nobody can march through the enemy just because neither had picked the
+// other as a target. Friends pass through each other's ranks, but slowly (CONTACT.friend of their pace).
+const CONTACT = { dx: 14, dy: 12, friend: .7, every: .1 };
+let contactT = 0;
+const heading = (r, o) => r.moving && ((r.tx - r.x) * (o.x - r.x) + (r.ty2 - r.y) * (o.y - r.y)) > 0;
+function touching(a, b) {
+  if (Math.hypot(a.x - b.x, a.y - b.y) > regRadius(a) + regRadius(b) + 40) return false;
+  const bs = alive(b);
+  for (const m of alive(a)) for (const o of bs) if (Math.abs(o.x - m.x) < CONTACT.dx && Math.abs(o.y - m.y) < CONTACT.dy) return true;
+  return false;
+}
+function checkContacts(dt) {
+  if ((contactT += dt) < CONTACT.every) return; contactT = 0;
+  const ok = r => r.state === 'ok' && !r.hidden && !(r.recoil > 0) && T >= (r.falling || 0);
+  for (const a of regs) { if (!ok(a)) continue;
+    for (const b of regs) {
+      if (b.side === a.side || b.id < a.id || !ok(b) || a.melee === b || b.melee === a || (a.garrison && b.garrison) || !touching(a, b)) continue;
+      // who strikes: the one walking into the other; failing that the one on the move; failing that the bolder
+      const go = r => (r.moving || r.charge) && !r.garrison && r.kind !== 'art';
+      let s = heading(a, b) && !heading(b, a) ? a : heading(b, a) && !heading(a, b) ? b : go(a) && !go(b) ? a : go(b) && !go(a) ? b : a.morale >= b.morale ? a : b;
+      const free = r => !r.melee && !r.garrison && r.kind !== 'art';
+      if (!free(s)) s = s === a ? b : a;
+      if (!free(s)) continue;
+      impact(s, s === a ? b : a);
+    }
+  }
 }
 let aiT = 0;
 function aiPlan(me = 'ga') {
@@ -2149,6 +2179,7 @@ function step(dt) {
   updateBalls(dt); updateDarts(dt);
   updateObjectives(dt);
   updateDamage(dt);
+  checkContacts(dt);
   for (const r of regs) if (r.kind === 'cav' && r.moving && r.state !== 'gone') { const fast = r.charge || r.recoil > 0 || r.state === 'rout'; if (Math.random() < dt * (fast ? 14 : 6)) { const m = alive(r)[Math.random() * alive(r).length | 0]; if (m) SND.hoof(m.x, m.y); } }
   for (const f of fx) { f.t += dt;
     if (f.k === 'chip') { f.x += f.vx * dt; f.y += f.vy * dt; f.vz -= 160 * dt; f.z = Math.max(0, f.z + f.vz * dt); }

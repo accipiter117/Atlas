@@ -1,5 +1,9 @@
 # Changelog
 
+## Both battle games: no marching through the enemy (23 Dec 2026)
+- Whenever men of two enemy units touch, there is a melee: the unit walking into the other strikes with the same shock as a charge, whether or not either had picked the other as a target. Guns and garrisons never start it, but can be struck.
+- Friendly units can march through each other, at seven tenths of their pace while inside the other's ranks.
+
 ## Over the Top: 1815 and A Not So Fragile Antiquity: groups, AI commanders, grand battles, breaking off (23 Dec 2026)
 Both games:
 - Your own groups replace the brigade headers. Drag a card onto another group (or onto New group), or use the small menu on each card. Double-click a group's name to rename it; fold a group away with its arrow. Click a name (or B) to select the whole group.

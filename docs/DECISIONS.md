@@ -1536,3 +1536,11 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
 - Breaking off costs 8% of the unit times the melee odds against it (2% to 25%), and morale 10 times the odds (4 to 24),
   halved for horse leaving foot; not allowed for guns, garrisons, or foot against horse. The AI breaks off when the odds
   are worse than 2.2 to 1 and morale is between 25 and 45, which trades a few men now for not routing.
+
+## December 2026: contact means melee (both battle games)
+- Every tenth of a second, enemy units whose men are within arm's reach (14 by 12 paces of screen space, the same test a
+  charge uses) start a melee through impact(). The striker is the one heading into the other, else the one moving, else
+  the bolder; guns, garrisons and units already fighting never strike. Routed units, units recoiling from a square or
+  breaking off, and the hidden reserve are left out.
+- Friends pass through each other at 0.7 of their pace while their centres are close, so lines can be passed through
+  (as the Roman relief does) but not instantly.
