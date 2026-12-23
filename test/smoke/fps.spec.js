@@ -658,3 +658,32 @@ test('Decay look: Settings offers it, ?look=decay draws it with moving film grai
   await page.screenshot({ path: 'test-results/fps-decay.png' });
   expect(errors).toEqual([]);
 });
+
+test('Decay on Halvard Valley: right after the long load the camera is at eye height, the floor shows and the gun is drawn', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(150000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  // A live match (not frozen): Halvard Valley's Decay load is long (corner light is baked once),
+  // which once gave the first frame a negative time step and put the camera metres underground.
+  await page.goto('fps/?autostart&seed=7&map=halvard&look=decay');
+  await page.waitForFunction(() => window.__fps?.state);
+  await page.waitForTimeout(1500);
+  const seen = await page.evaluate(() => {
+    const f = window.__fps, me = f.state.soldiers.find((q) => q.id === f.match().playerId);
+    let floor = null;
+    f.world().root.traverse((o) => { if (o.userData.floor) floor = o; });
+    return {
+      alive: me.alive,
+      eye: f.camera().position.y - me.y,
+      floor: !!floor && floor.visible && !!floor.material.userData.decayBaked,
+      gunAgo: performance.now() - (f.viewModel().drawnAt ?? -1e9),
+    };
+  });
+  expect(seen.alive).toBe(true);
+  expect(seen.eye).toBeGreaterThan(1.2);
+  expect(seen.eye).toBeLessThan(1.8);
+  expect(seen.floor).toBe(true);
+  expect(seen.gunAgo).toBeLessThan(1000);
+  expect(errors).toEqual([]);
+});

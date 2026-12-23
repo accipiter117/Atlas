@@ -1699,3 +1699,6 @@ Matthew: "needs more texture work to bring it in line. Right now it's just a dar
 
 Cost, with 20 soldiers in view at 1280 by 720 (software drawing, so only for comparing): Colony 292 draw calls and 639,000 triangles standard against 344 and 616,000 Decay; Halvard Valley 329 and 1.96 million against 322 and 1.92 million. Loading Halvard Valley in Decay adds about 1.8 s here (baking about two million corners once); Colony loads no slower.
 
+## Frontier Strike: frame time never below zero (Dec 2026)
+- The main loop starts a match with `last = performance.now()` after the map is built. When that build is a long task (Halvard Valley in Decay bakes about two million corners, about 3.7 s here; the standard build about 1.9 s), the next animation frame's timestamp can be earlier, so `now - last` was negative. That one step grew the landing dip by seconds' worth (the camera started up to 3.3 m underground, easing up at the dip's fixed rate, so it showed for several seconds) and drained the simulation's time budget, stalling ticks. `frame()` now clamps the step to 0 to 100 ms. Found from the Decay art pass's own Halvard screenshots. A browser test runs a live (unfrozen) Halvard Decay match and checks eye height, the floor and that the gun was drawn; it fails without the clamp (eye height -2.4 m).
+

@@ -1,5 +1,9 @@
 # Changelog
 
+## Frontier Strike: the view no longer starts underground after a long load (Dec 2026)
+
+- **Fixed:** on Halvard Valley in the Decay look (and a little in the standard look) your view could start several metres underground for a few seconds after the match began: no floor, no gun, just the sky colour. A long map load left the first frame with a negative time step, which grew the landing dip instead of easing it and also held the match back while its clock caught up. Frame times can no longer go below zero.
+
 ## Frontier Strike: the Decay look gets its own art (Dec 2026)
 
 Decay no longer wears the standard look's textures under a filter. What you can try (Settings, Look, Decay):

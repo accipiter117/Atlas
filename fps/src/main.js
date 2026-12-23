@@ -554,7 +554,7 @@ async function startMatch() {
   deathClass = settings.classId; deathSpawn = 'base';
   acc = 0; last = performance.now();
   input.lock();
-  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => { decay?.begin(); draw(16, performance.now()); decay?.present(); }, look, renderer, lineClear, groundAt, hud: () => hud, match: () => match, fx: () => fx, world: () => world, freeze: (on) => { frozen = on; }, soldiers: () => soldierView };
+  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => { decay?.begin(); draw(16, performance.now()); decay?.present(); }, look, renderer, lineClear, groundAt, hud: () => hud, match: () => match, fx: () => fx, world: () => world, freeze: (on) => { frozen = on; }, soldiers: () => soldierView, camera: () => camera, scene: () => scene, viewModel: () => viewModel };
 }
 $('deploy').addEventListener('click', startMatch);
 
@@ -1097,7 +1097,11 @@ function frame(now) {
     fpsAvg += (1000 / raw - fpsAvg) * 0.05;
     if (now - fpsShownAt > 250) { $('fps-counter').textContent = `${Math.round(fpsAvg)} fps`; fpsShownAt = now; }
   }
-  const dtMs = Math.min(100, now - last);
+  // Never below zero: after a long load (a big map, the Decay look's baking) the first frame's
+  // time can be earlier than when the match started, and a negative step once pushed the camera
+  // metres underground (the landing dip grew instead of easing) and stalled the match while the
+  // simulation's clock caught up.
+  const dtMs = Math.max(0, Math.min(100, now - last));
   last = now;
   if (match && !paused && !frozen && !match.state.over) {
     acc += dtMs;

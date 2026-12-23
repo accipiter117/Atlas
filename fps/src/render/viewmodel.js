@@ -949,5 +949,6 @@ export class ViewModel {
     this.gun.group.updateMatrixWorld(true);
     gunSpace.value.copy(this.gun.group.matrixWorld).invert();
     renderer.render(this.scene, this.camera);
+    this.drawnAt = performance.now(); // for tests: the gun was drawn this frame
   }
 }
