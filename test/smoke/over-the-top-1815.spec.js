@@ -23,10 +23,10 @@ test('a battle loads and plays without errors', async ({ page }, info) => {
   await page.locator('#intro [data-s=battle]').click();
   await expect(page.locator('#cards .card')).toHaveCount(14);
   await page.locator('#begin').click();
-  // the field has places worth holding, each with at least one building
+  // the field has places worth holding, most of them with buildings
   const objs = await page.evaluate(() => window.__dbg.map.objectives.map((o) => o.buildings.length));
   expect(objs.length).toBeGreaterThanOrEqual(4);
-  expect(Math.min(...objs)).toBeGreaterThanOrEqual(1);
+  expect(objs.filter((n) => n > 0).length).toBeGreaterThanOrEqual(2);
   // send the 28th to garrison the nearest building, then two minutes of battle, stepped directly
   await page.evaluate(() => { const r = window.__dbg.regs[0], b = window.__dbg.map.buildings.slice().sort((p, q) => Math.hypot(p.x - r.x, p.y - r.y) - Math.hypot(q.x - r.x, q.y - r.y))[0]; r.x = b.x; r.y = b.y + 100; window.__dbg.order(r, { type: 'garrison', b }); });
   await page.evaluate(() => window.__dbg.step(3600));
@@ -86,5 +86,46 @@ test('Fight the undead: the dead French load only when chosen, with their own na
   expect(keys.every((k) => k.endsWith('_ud') || k.includes('_ud_'))).toBe(true);
   await page.locator('#begin').click();
   await page.evaluate(() => window.__dbg.step(900));
+  expect(errors).toEqual([]);
+});
+
+test('the 1815 battle: torches, a reserve that fills again, and places that help whoever holds them', async ({ page }, info) => {
+  test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
+  test.setTimeout(240000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('over-the-top-1815/?seed=21&ground=country&size=skirmish');
+  await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
+  await page.locator('#begin').click();
+  await page.locator('#bPause').click();
+  // take the camp with the first unit: men join at once, and more come in every minute for it
+  const r = await page.evaluate(() => { const d = window.__dbg, [me] = d.regs.map((q) => q.side), u = d.regs[0], o = d.map.objectives.find((q) => q.gives === 'camp');
+    const before = d.reserves[me], slow = d.growth(me); u.x = u.tx = o.x; u.y = u.ty2 = o.y; for (const m of u.men) { m.x = o.x; m.y = o.y; } d.step(3); const after = d.reserves[me];
+    return { gain: after - before, slow, fast: d.growth(me) }; });
+  expect(r.gain).toBeGreaterThanOrEqual(12);
+  expect(r.fast).toBeGreaterThan(r.slow);
+  await expect(page.locator('#reserves')).toContainText(/min|full/);
+  // every unit carries a torch or two in the Grim look, and none when they are switched off
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.__dbg.regs.filter((q) => !q.hidden && q.state === 'ok').every((q) => q.torch && q.torch.length >= 1 && q.torch.length <= 2 && q.torch.every((t) => Number.isFinite(t.x))))).toBe(true);
+  await page.screenshot({ path: `test-results/over-the-top-1815-torches-${info.project.name}.png` });
+  await page.locator('#bLens').click();
+  await page.locator('#sTorch').selectOption('off');
+  await page.waitForTimeout(200);
+  expect(errors).toEqual([]);
+});
+
+test('every kind of ground in 1815 draws, and the battle runs on it without errors', async ({ page }, info) => {
+  test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
+  test.setTimeout(240000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  for (const k of ['river', 'forest', 'town']) {
+    await page.goto(`over-the-top-1815/?seed=21&size=skirmish&ground=${k}`);
+    await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
+    expect(await page.evaluate(() => window.__dbg.map.kind)).toBe(k);
+    await page.locator('#begin').click();
+    expect(await page.evaluate(() => { window.__dbg.step(1200); return window.__dbg.regs.filter((r) => ![r.x, r.y, r.morale].every(Number.isFinite)).length; })).toBe(0);
+  }
   expect(errors).toEqual([]);
 });

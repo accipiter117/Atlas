@@ -22,6 +22,48 @@ body.noui .panel,body.noui #toasts{opacity:0;pointer-events:none}.panel{transiti
 button:hover:not(:disabled){border-color:var(--gold)}button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 button.on{background:#6b4f24;border-color:var(--gold);color:#fff5dc}button:disabled{opacity:.35;cursor:default}
 .panel{position:fixed;z-index:3;background:rgba(28,22,14,.88);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(3px)}
+
+/* your groups: a header (name, commander) over the group's cards; drag cards between groups */
+.team{display:flex;flex-direction:column;gap:3px;padding:3px 5px 4px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.12)}
+.team.ai{border-color:var(--gold)}.team.drop{outline:2px dashed var(--gold);outline-offset:1px}
+.team .th{display:flex;gap:4px;align-items:center}
+.team .tn{font-weight:700;font-size:11.5px;padding:1px 7px;min-height:24px;background:transparent;color:var(--gold);border-color:transparent;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .tc{font-size:10.5px;padding:1px 6px;min-height:22px}.team .tdel{font-size:12px;padding:0 6px;min-height:22px}
+.team .tcards{display:flex;flex-wrap:wrap;gap:3px}
+.tren{font:inherit;font-size:12px;width:130px;padding:2px 4px}
+.team.tnew{justify-content:center;background:transparent;border-style:dashed}.tadd{font-size:11.5px;background:transparent}
+.cw{position:relative}.cw .cm{position:absolute;right:1px;top:1px;min-height:0;height:17px;width:17px;padding:0;font-size:10px;line-height:1;border-radius:4px;background:rgba(0,0,0,.25);border-color:transparent;opacity:.75}
+.cw .cm:hover{opacity:1}
+.card.auto .nm::before{content:'AI ';color:var(--gold);font-weight:800}
+.card.ghost{position:fixed;z-index:60;pointer-events:none;opacity:.85;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#pop{position:fixed;z-index:55;display:flex;flex-direction:column;gap:3px;padding:8px;width:240px;max-height:70vh;overflow:auto}
+#pop[hidden]{display:none}#pop .ph1{font-size:13px;margin-bottom:2px}#pop .ph{font-size:11px;color:var(--dim);margin-top:5px}
+#pop button{text-align:left;font-size:12px;min-height:28px}#pop button small{display:block;font-size:10.5px;color:var(--dim);font-weight:400}#pop button.on small{color:inherit;opacity:.8}
+.team .tf{min-height:22px;padding:0 5px;font-size:10px;background:transparent;border-color:transparent}.team .tsum{font-size:10.5px;color:var(--dim)}
+.team.fold .tcards{display:none}
+#cards{max-height:40vh;overflow-y:auto}
+#cards.compact .card{width:94px;font-size:11px}#cards.compact .card .st{display:none}#cards.compact .team .tcards{gap:2px}
+
+/* the strip of unit tabs, split into groups by break markers */
+#cards .strip{display:flex;flex-wrap:wrap;gap:3px;align-items:stretch}
+#cards .tab{position:relative;width:40px;height:50px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;min-height:0}
+#cards .tab img{position:absolute;left:0;top:-2px;width:40px;height:40px;image-rendering:pixelated;pointer-events:none}
+#cards .tab b{position:relative;font-size:10.5px;line-height:1;margin-bottom:4px;padding:1px 3px;border-radius:3px;background:rgba(0,0,0,.55);color:#f3e3b5;letter-spacing:.3px}
+#cards .tab em{position:absolute;left:2px;right:2px;bottom:1px;height:2px;border-radius:1px}
+#cards .tab.auto::after{content:'AI';position:absolute;right:1px;top:1px;font-size:8px;font-weight:800;color:#1a1208;background:var(--gold);border-radius:2px;padding:0 2px;line-height:10px}
+#cards .tab.fight{box-shadow:inset 0 0 0 1.5px #d9553f}#cards .tab.dead{opacity:.4}
+#cards .brk{width:12px;min-height:0;height:50px;padding:0;border-radius:3px;background:rgba(240,200,90,.22);border:1px solid var(--gold);font-size:9px;font-weight:800;color:var(--gold);cursor:grab;writing-mode:vertical-rl}
+#cards .brk.first{cursor:pointer;background:rgba(240,200,90,.12)}#cards .brk.ai{background:var(--gold);color:#1a1208}
+#cards .brk:not(.first){margin-left:6px}
+#cards .addbrk{width:22px;min-height:0;height:50px;padding:0;border-style:dashed;background:transparent;cursor:grab}
+#cards .ins{box-shadow:-3px 0 0 var(--gold)}#cards .ins.insr{box-shadow:3px 0 0 var(--gold)}
+.tab.ghost,.brk.ghost,.addbrk.ghost{position:fixed;z-index:60;pointer-events:none;opacity:.85}
+#hcard{position:fixed;z-index:56;width:260px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;font-size:12px}
+#hcard[hidden]{display:none}#hcard .hn{font-size:13px}#hcard .hs{color:var(--dim)}#hcard .hl{font-size:11.5px;opacity:.85}
+#hcard .hb{display:block;height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}#hcard .hb em,#hcard .hb u{display:block;height:100%}#hcard .hb u{background:#7fb2d9}
+#hcard .hbtn{display:flex;gap:4px;flex-wrap:wrap}#hcard .hbtn button{font-size:11.5px;min-height:26px;padding:2px 8px}#hcard small{color:var(--dim);font-size:10.5px}
+#cards.compact .card{width:40px}
+.udintro{margin:8px 0 0;color:#d8c9a4;font-style:italic}
 </style>
 </head>
 <body>
@@ -47,7 +89,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
 </style>
 <div id="top" class="panel">
   <h1>Over the Top: 1815</h1>
-  <div id="armies"><span>British</span><span class="bar"><i id="gbbar"></i></span><span id="clock" title="Time until nightfall">25:00</span><span class="bar"><i id="frbar"></i></span><span>French</span><span id="reserves" title="Men waiting in reserve for drafts">Reserves 48</span><span class="pts" title="Points from the places you hold, scored every minute: British to French">Points <b id="score">0 : 0</b></span></div>
+  <div id="armies"><span>British</span><span class="bar"><i id="gbbar"></i></span><span id="clock" title="Time until nightfall">25:00</span><span class="bar"><i id="frbar"></i></span><span id="foeName">French</span><span id="reserves" title="Men waiting in reserve for drafts. More come in every minute, faster for each place with buildings that you hold. The first side to reach the bivouac gets a dozen or more at once.">Reserves 48</span><span class="pts" title="Points from the places you hold, scored every minute: British to French">Points <b id="score">0 : 0</b></span></div>
 </div>
 <div id="topbtns" class="panel">
   <button id="bSpeed" title="Game speed">1×</button>
@@ -63,6 +105,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
   <label for="sLens">Lens</label><input id="sLens" type="range" min="0" max="100" value="45">
   <label for="sGrain">Film grain</label><input id="sGrain" type="range" min="0" max="100" value="50">
   <label for="sMood">Look</label><select id="sMood"><option value="grim">Grim</option><option value="bright">Bright tabletop</option></select>
+  <label for="sTorch">Torches</label><select id="sTorch"><option value="night">In the Grim look</option><option value="always">Always</option><option value="off">Off</option></select>
   <label for="cSun">Hard sun</label><input id="cSun" type="checkbox" checked>
   <label for="sQual">Quality</label><select id="sQual"><option value="auto">Auto</option><option value="1">High</option><option value=".75">Medium</option><option value=".55">Low</option></select>
   <label for="sMusic">Music</label><input id="sMusic" type="range" min="0" max="100" value="50">
@@ -70,16 +113,18 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
 </div>
 <div id="help" class="panel" hidden>
   <h3>Orders</h3>
-  <p><b>Click</b> a regiment (or its card, or <kbd>1</kbd> to <kbd>9</kbd>) to command it. The camera follows it. <b>Shift-click</b> adds regiments to a group; click a brigade's name (or <kbd>B</kbd>) to take the whole brigade. Orders go to the whole group, and dragging a line shares it out between them.</p>
+  <p>New to the game? The <b>Tutorial</b> on the start screen walks you through every order in about five minutes.</p>
+  <p><b>Click</b> a regiment (or its card, or <kbd>1</kbd> to <kbd>9</kbd>) to command it. The camera follows it. <b>Shift-click</b> adds regiments to your selection; click a break and Select the group (or <kbd>B</kbd>) to take the whole group.</p>
+  <p><b>Unit tabs</b> show each unit's officer, a letter for its type and its number; hover one for its full card. <b>Break markers</b> make groups: the units between two breaks are one group. Drag the <b>+</b> between two tabs to add a break, drag tabs and breaks to rearrange, and drag a break off the strip to remove it. Click a break for its group's menu: select the group, or hand it to an AI commander (Attack, Hold, Defend a place, Support another group, or his own judgement), then click the map to show him where. <b>Own orders</b> (<kbd>O</kbd>) leaves one unit to fight on its own. Any order you give takes a unit back. <b>Break off</b> (<kbd>G</kbd>) pulls a unit out of a melee: it falls back about 70 paces but loses some men as it turns; foot cannot get away from horse. Orders go to everything you have selected, and dragging a line shares it out between them.</p>
   <p><b>Click a farm or the village</b> with an infantry regiment selected to garrison it. The map in the corner shows the whole field: click it to look there.</p>
   <p><b>Drag</b> on the ground to form its line there: the length sets the frontage, and it faces away from you if you drag left to right.</p>
-  <p><b>Click the ground</b> to march there; <b>click an enemy</b> to engage it (cavalry charge).</p>
+  <p><b>Click the ground</b> to march there; <b>click an enemy</b> to engage it (cavalry charge). <b>Shift-click the ground</b> to queue stops: the regiment marches to each in turn. Selected regiments (and any you hover over) show their route as a dashed line, with queued stops numbered.</p>
   <p><kbd>L</kbd> line · <kbd>C</kbd> column · <kbd>Q</kbd> square · <kbd>K</kbd> skirmish · <kbd>X</kbd> charge · <kbd>H</kbd> hold fire · <kbd>Z</kbd> halt</p>
   <p><b>Right-drag</b> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to look around, <b>scroll</b> to zoom, <kbd>F</kbd> to follow again, <kbd>Space</kbd> to pause, <kbd>M</kbd> for sound, <kbd>U</kbd> to hide the interface.</p>
-  <p><kbd>R</kbd> sends a draft of up to 8 men from the reserve to a regiment that is out of contact. Broken regiments run for the rear; once no enemy is close they rally, and some stragglers come back.</p>
+  <p><kbd>R</kbd> sends a draft of up to 8 men from the reserve to a regiment that is out of contact. The reserve fills up again by itself, a trickle from the rear and more for every farm, village and town quarter you hold: point at the count at the top to see how fast. Broken regiments run for the rear; once no enemy is close they rally, and some stragglers come back.</p>
   <h3>The ground</h3>
-  <p><b>Farms, the chateau and the village</b> are worth points every minute to whoever holds them (the village 2, the rest 1). The battle ends at nightfall after 25 minutes, or sooner if an army breaks.</p>
-  <p><b>Garrisons</b> fire all round, take about a third of the losses from muskets and roundshot, cannot be charged by horse and are hard to storm: wear them down with fire and guns first. <b>Woods</b> keep out horse and guns altogether and block the guns' view. Skirmishers inside move freely, take a third of the hits, aim a quarter better, stay hidden beyond 160 paces until they fire, and are very hard to shift; formed troops go slowly, shoot worse, cannot form square and storm in badly. Hover over any ground, or any regiment, for what it is doing. <b>Hedgerows and walls</b> give cover to men lining them, and anyone pushing through falls into disorder for a moment, which blunts a charge. <b>Contour lines</b> on the ground show the lie of the land: each line is a step of height, heavier every third step, and lines packed close together mean a steep slope. <b>Behind a ridge</b> you are hidden from the enemy guns; guns on high ground reach further. The <b>stream</b> can be waded only slowly, so armies cross at bridges and fords. <b>Roads</b> speed columns; <b>ploughland</b> slows horses and guns.</p>
+  <p><b>Farms, villages, crossings and the rest</b> are worth points every minute to whoever holds them, as their labels say. Some also help you: the <b>windmill</b> sees light troops hiding in woods, a <b>spring</b> rests the men on it, the <b>bivouac</b> gives men to the first side there, and a <b>chapel</b> steadies your whole army. The battle ends at nightfall after 25 minutes, or sooner if an army breaks.</p>
+  <p><b>Garrisons</b> fire all round, take about a third of the losses from muskets and roundshot, cannot be charged by horse and are hard to storm: wear them down with fire and guns first. <b>Woods</b> keep out horse and guns, except along the paths, and block the guns' view. Skirmishers inside move freely, take a third of the hits, aim a quarter better, stay hidden beyond 160 paces until they fire, and are very hard to shift; formed troops crawl, lose their order, shoot worse, cannot form square and storm in badly: send them by the paths, three abreast, but light troops firing from the trees hit men on a path a third more often. Hover over any ground, or any regiment, for what it is doing. <b>Hedgerows and walls</b> give cover to men lining them, and anyone pushing through falls into disorder for a moment, which blunts a charge. <b>Contour lines</b> on the ground show the lie of the land: each line is a step of height, heavier every third step, and lines packed close together mean a steep slope. <b>Behind a ridge</b> you are hidden from the enemy guns; guns on high ground reach further. The <b>stream</b> can be waded only slowly, so armies cross at bridges and fords; a wide river cannot be waded at all. <b>Roads</b> speed columns; <b>ploughland</b> slows horses and guns.</p>
   <p><b>Tips:</b> pause with <kbd>Space</kbd> to give orders. Hold your ridge and let the columns come to you; two regiments firing on one column beats one on one. Form square only when the cuirassiers come, then go back to line. Send the Royals into French infantry that is already wavering or busy with your line, never into a square. Pull a battered regiment back and press <kbd>R</kbd> early.</p>
   <p><b>Who beats whom:</b> squares beat cavalry; cavalry beats lines, skirmishers and guns caught in the open; lines outshoot columns; a charging column smashes squares and shaken lines; guns tear through squares and columns. Hover over an enemy with one of yours selected to see the odds of firing and charging, and every melee shows a bar for who is winning.</p>
   <p class="credits">Voices: "Yes Sir" and "I need to fall back at once!" by theuncertainman, "Oui" by Iceofdoom (Freesound, CC BY 4.0). Cries, shouts, music and battle sounds are made in the browser.</p>
@@ -106,6 +151,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
 
 </style>
 <div id="toasts"></div>
+<div id="tut" class="tut" hidden><div class="tutbox" id="tutBox"><p id="tutText"></p><div class="tutb"><button id="tutSkip">Skip tutorial</button><button id="tutNext" class="go" hidden>Next</button></div></div></div>
 <div id="minibox" class="panel"><canvas id="mini" width="240" height="180" aria-label="Map of the whole field: click to look there"></canvas></div>
 <div id="bottom" class="panel">
   <div id="orders">
@@ -117,13 +163,15 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
     <button data-c="charge">Charge<small>X</small></button>
     <button data-c="hold">Hold fire<small>H</small></button>
     <button data-c="halt">Halt<small>Z</small></button>
+    <button data-c="breakoff">Break off<small>G</small></button>
+    <button data-c="auto">Own orders<small>O</small></button>
     <button data-c="reinforce">Reinforce<small>R</small></button>
   </div>
   <div id="cards"></div>
 </div>
 
 <style>
-.cover{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(20,15,9,.55),rgba(10,8,5,.88))}
+.cover{position:fixed;inset:0;z-index:5;display:grid;place-items:safe center;overflow:auto;padding:8px 0;background:radial-gradient(ellipse at center,rgba(20,15,9,.55),rgba(10,8,5,.88))}
 .cover[hidden]{display:none}
 .cover .box{width:min(560px,calc(100vw - 32px));padding:26px 28px;background:rgba(30,23,14,.95);border:1px solid var(--line);border-radius:12px}
 .cover h2{margin:0 0 6px;font:400 40px/1.05 "IM Fell English SC",Georgia,serif;color:var(--gold)}
@@ -132,27 +180,37 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
 .diff{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}.diff span{color:var(--dim);margin-right:4px}.diff button{margin:0;font-size:14px;padding:6px 12px;background:var(--wood2);border-color:var(--line)}.diff button.on{background:#6b4f24;border-color:var(--gold)}
 .size{display:flex;align-items:stretch;gap:6px;margin-top:14px;flex-wrap:wrap}.size span{color:var(--dim);margin-right:4px;align-self:center}
 .size button{flex:1 1 0;margin:0;font-size:14px;padding:6px 12px;background:var(--wood2);border-color:var(--line);display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:44px}.size button.on{background:#6b4f24;border-color:var(--gold)}
-.size small{font-size:11.5px;color:var(--dim);font-weight:400}.size button.on small{color:#e6d6ae}
+.size[hidden]{display:none}.size.ground{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr))}.size.ground span{grid-row:1/3}.size small{font-size:11.5px;color:var(--dim);font-weight:400}.size button.on small{color:#e6d6ae}
+.startrow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}.startrow button{margin-top:14px}
+.cover .tutbtn{background:var(--wood2);border-color:var(--line);display:flex;flex-direction:column;align-items:flex-start}.cover .tutbtn small{font-size:11.5px;color:var(--dim)}
+.cover .tutbtn.first{border-color:#ff7a1a;box-shadow:0 0 0 2px rgba(255,122,26,.35)}
+.tut{position:fixed;inset:0;pointer-events:none;z-index:4}.tut[hidden]{display:none}
+.tutbox{position:absolute;left:50%;transform:translateX(-50%);width:min(92vw,480px);background:rgba(12,9,6,.95);border:3px solid #ff7a1a;border-radius:12px;color:#fff;padding:14px 16px 10px;pointer-events:auto;font-size:16px;line-height:1.45}
+.tutbox[hidden]{display:none}.tut.top .tutbox{top:56px}.tut.bottom .tutbox{bottom:230px}
+.tutbox p{margin:0 0 10px}.tutb{display:flex;justify-content:space-between;gap:8px}
+.tutb button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#ddd;font-size:13px}
+.tutb button.go{background:#ff7a1a;border-color:#ff7a1a;color:#140c05;font-weight:700;font-size:15px}.tutb button[hidden]{display:none}
 #progbar{height:5px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:12px}#prog{height:100%;width:0;background:var(--gold);transition:width .2s}
 </style>
 <div id="intro" class="cover">
   <div class="box">
     <h2>Over the Top: 1815</h2>
-    <p>Your redcoats wait behind a ridge. Between you and the French lie farms, a chateau, a village, woods, hedgerows and a stream, and the field is new every time.</p>
-    <p>Hold the farms and the village to score points each minute until nightfall, or break the French army outright. Watch for the cuirassiers, and for the Guard.</p>
-    <div class="size" role="group" aria-label="Size of battle"><span>Size</span><button data-s="skirmish" aria-pressed="false">Skirmish<small>A brigade each, a small field, 15 minutes</small></button><button data-s="battle" class="on" aria-pressed="true">Battle<small>A division each, a big field, 25 minutes</small></button></div>
+    <p>Your redcoats wait behind a ridge. Between you and the French lie farms, villages or a whole town, forests, hedgerows and a river, and the field is new every time.</p>
+    <p>Hold the farms, villages and town quarters to score points each minute until nightfall, or break the French army outright. Watch for the cuirassiers, and for the Guard.</p>
+    <div class="size era" role="group" aria-label="Era" hidden><span>Era</span><button data-era="over-the-top-1815" class="on" aria-pressed="true">1815<small>Redcoats against the French</small></button><button data-era="not-so-fragile-antiquity" aria-pressed="false">225 BC<small>Rome against the Gauls (early build)</small></button></div><div class="size" role="group" aria-label="Size of battle"><span>Size</span><button data-s="skirmish" aria-pressed="false">Skirmish<small>A brigade each, a small field, 15 minutes</small></button><button data-s="battle" class="on" aria-pressed="true">Battle<small>A division each, a big field, 25 minutes</small></button><button data-s="grand" aria-pressed="false">Grand battle<small>A corps each, about 26 units, 35 minutes. Use commanders</small></button></div><div class="size enemy" role="group" aria-label="Enemy"><span>Enemy</span><button data-enemy="french" class="on" aria-pressed="true">The French<small>The Emperor's army, as it was</small></button><button data-enemy="undead" aria-pressed="false">Fight the undead<small>The French who fell, risen again</small></button></div><p class="udintro" hidden>The French who fell here have not stayed down. Bone and rag in blue coats, they form their columns again and come up the slope at you. Hold until nightfall.</p><div class="size ground" role="group" aria-label="Ground"><span>Ground</span><button data-g="random" class="on" aria-pressed="true">Random<small>Mostly fields, rivers and forest</small></button><button data-g="river" aria-pressed="false">Fields and river<small>A wide river, few crossings</small></button><button data-g="country" aria-pressed="false">Farmland<small>Farms, woods, a brook</small></button><button data-g="forest" aria-pressed="false">Deep forest<small>Paths and ambushes, little use for horse</small></button><button data-g="villages" aria-pressed="false">Villages<small>Walled blocks on the roads</small></button><button data-g="town" aria-pressed="false">Market town<small>Streets, a square, a church</small></button></div>
     <p class="dim">Click a regiment to command it, drag on the ground to form its line, <kbd>Q</kbd> for square, <kbd>X</kbd> to charge, <kbd>U</kbd> to hide the interface. Full controls are under Controls.</p>
     <div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div>
     <div id="progbar"><div id="prog"></div></div>
-    <button id="begin" disabled>Mustering the armies…</button>
+    <div class="startrow"><button id="begin" disabled>Mustering the armies…</button><button id="bTut" class="tutbtn" disabled>Tutorial<small>about 5 minutes</small></button></div>
   </div>
 </div>
 <div id="end" class="cover" hidden>
-  <div class="box"><h2 id="endT"></h2><p id="endP"></p><div class="size" role="group" aria-label="Size of battle"><span>Size</span><button data-s="skirmish" aria-pressed="false">Skirmish<small>A brigade each, a small field, 15 minutes</small></button><button data-s="battle" class="on" aria-pressed="true">Battle<small>A division each, a big field, 25 minutes</small></button></div><div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div><button id="again">Fight again</button></div>
+  <div class="box"><h2 id="endT"></h2><p id="endP"></p><div class="size era" role="group" aria-label="Era" hidden><span>Era</span><button data-era="over-the-top-1815" class="on" aria-pressed="true">1815<small>Redcoats against the French</small></button><button data-era="not-so-fragile-antiquity" aria-pressed="false">225 BC<small>Rome against the Gauls (early build)</small></button></div><div class="size" role="group" aria-label="Size of battle"><span>Size</span><button data-s="skirmish" aria-pressed="false">Skirmish<small>A brigade each, a small field, 15 minutes</small></button><button data-s="battle" class="on" aria-pressed="true">Battle<small>A division each, a big field, 25 minutes</small></button><button data-s="grand" aria-pressed="false">Grand battle<small>A corps each, about 26 units, 35 minutes. Use commanders</small></button></div><div class="size enemy" role="group" aria-label="Enemy"><span>Enemy</span><button data-enemy="french" class="on" aria-pressed="true">The French<small>The Emperor's army, as it was</small></button><button data-enemy="undead" aria-pressed="false">Fight the undead<small>The French who fell, risen again</small></button></div><p class="udintro" hidden>The French who fell here have not stayed down. Bone and rag in blue coats, they form their columns again and come up the slope at you. Hold until nightfall.</p><div class="size ground" role="group" aria-label="Ground"><span>Ground</span><button data-g="random" class="on" aria-pressed="true">Random<small>Mostly fields, rivers and forest</small></button><button data-g="river" aria-pressed="false">Fields and river<small>A wide river, few crossings</small></button><button data-g="country" aria-pressed="false">Farmland<small>Farms, woods, a brook</small></button><button data-g="forest" aria-pressed="false">Deep forest<small>Paths and ambushes, little use for horse</small></button><button data-g="villages" aria-pressed="false">Villages<small>Walled blocks on the roads</small></button><button data-g="town" aria-pressed="false">Market town<small>Streets, a square, a church</small></button></div><div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div><button id="again">Fight again</button></div>
 </div>
 
 <script>window.OTT_DEMO = true;</script>
 <script src="meta.js"></script>
+<script src="scenery.js"></script>
 <script src="map.js"></script>
 <script src="audio.js"></script>
 <script src="game.js"></script>

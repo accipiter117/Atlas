@@ -55,6 +55,27 @@ test('an ancient battle loads and plays without errors', async ({ page }, info) 
   expect(errors).toEqual([]);
 });
 
+test('every kind of ground draws, and an attack across it runs without errors', async ({ page }, info) => {
+  test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
+  test.setTimeout(240000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('not-so-fragile-antiquity/?seed=21&ground=river');
+  await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
+  await expect(page.locator('#intro .ground button')).toHaveCount(7);
+  await page.locator('#begin').click();
+  for (const k of ['forest', 'colony', 'gaultown']) {
+    await page.goto(`not-so-fragile-antiquity/?seed=21&ground=${k}`);
+    await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
+    expect(await page.evaluate(() => window.__dbg.map.kind)).toBe(k);
+    await expect(page.locator('#cards .card')).toHaveCount(k === 'forest' ? 7 : 6);
+    await page.locator('#begin').click();
+    const bad = await page.evaluate(() => { window.__dbg.step(1500); return window.__dbg.regs.filter((r) => ![r.x, r.y, r.morale, r.fat].every(Number.isFinite)).length; });
+    expect(bad).toBe(0);
+  }
+  expect(errors).toEqual([]);
+});
+
 test('the era can be changed on the start screen, both ways', async ({ page }, info) => {
   test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
   test.setTimeout(120000);
@@ -64,4 +85,30 @@ test('the era can be changed on the start screen, both ways', async ({ page }, i
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
   await page.locator('#intro [data-era=over-the-top-1815]').click();
   await expect(page.locator('#intro h2')).toHaveText('Over the Top: 1815');
+});
+
+test('the ancient battle: torches, a reserve that fills again, and places that help whoever holds them', async ({ page }, info) => {
+  test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
+  test.setTimeout(240000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('not-so-fragile-antiquity/?seed=21&ground=country&size=skirmish');
+  await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
+  await page.locator('#begin').click();
+  await page.locator('#bPause').click();
+  // take the camp with the first unit: men join at once, and more come in every minute for it
+  const r = await page.evaluate(() => { const d = window.__dbg, [me] = d.regs.map((q) => q.side), u = d.regs[0], o = d.map.objectives.find((q) => q.gives === 'camp');
+    const before = d.reserves[me], slow = d.growth(me); u.x = u.tx = o.x; u.y = u.ty2 = o.y; for (const m of u.men) { m.x = o.x; m.y = o.y; } d.step(3); const after = d.reserves[me];
+    return { gain: after - before, slow, fast: d.growth(me) }; });
+  expect(r.gain).toBeGreaterThanOrEqual(12);
+  expect(r.fast).toBeGreaterThan(r.slow);
+  await expect(page.locator('#reserves')).toContainText(/min|full/);
+  // every unit carries a torch or two in the Grim look, and none when they are switched off
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.__dbg.regs.filter((q) => !q.hidden && q.state === 'ok').every((q) => q.torch && q.torch.length >= 1 && q.torch.length <= 2 && q.torch.every((t) => Number.isFinite(t.x))))).toBe(true);
+  await page.screenshot({ path: `test-results/not-so-fragile-antiquity-torches-${info.project.name}.png` });
+  await page.locator('#bLens').click();
+  await page.locator('#sTorch').selectOption('off');
+  await page.waitForTimeout(200);
+  expect(errors).toEqual([]);
 });

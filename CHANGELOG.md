@@ -1,5 +1,21 @@
 # Changelog
 
+## Both battle games: torches, reserves that refill, places that help you, and new 1815 maps (23 Dec 2026)
+- Torches. One or two burn in the ranks of every unit in the Grim look, held up from somewhere among the men, and light the ground and the men round them. Places that are held have a pair standing at them; camp fires, burning houses and gun flashes throw light too. Settings has a Torches choice (In the Grim look, Always, Off).
+- Reserves start a quarter bigger and fill up again: 2 men a minute from the rear, and 3 more for each point of every place with buildings you hold (more in a grand battle), up to half as big again as they began. The count at the top shows the rate.
+- Four kinds of place that help whoever holds them: a watchtower (1815: a windmill, with turning sails) sees light troops hiding in woods, a spring rests the men on it, a camp gives a dozen men or more to the first side there, and a shrine (1815: a chapel) steadies the whole army.
+- Scenery: old earthworks, broken walls and fallen trees to fight behind; orchards, ricks, carts, wells, woodpiles, boulders, milestones, tents, jetties and boats.
+- Over the Top: 1815 has the new grounds: Fields and river, Farmland, Deep forest with paths, Villages, Market town, with the same forest and river rules as the Roman game. In a forest both sides swap most of their horse for light infantry. Farms have barns.
+- Three new Forge models (watchtower, windmill, Brabant barn) and a torch sprite both games share.
+
+## A Not So Fragile Antiquity: new battlefields (23 Dec 2026)
+- Six kinds of ground on the start screen: Fields and river, Farmland, Deep forest, Hamlets, Gallic town, Italian colony. Random deals the first three two times in three.
+- A wide river that can only be crossed at a bridge or a ford. Marches and charges find the crossing by themselves, and the bridge and the ford are worth 2 points each.
+- Many more woods, with paths cut through them. Formed men crawl among trees and never keep their ranks there, so they and horse go by the paths, strung out three abreast. Light troops move freely, and hit men on a path a third more often from the trees beside it.
+- Towns of the time. The Gallic town has a timbered bank, round houses, long halls and granaries in fenced yards, and an open assembly ground. The Italian colony has stone walls and gates, straight paved streets, tiled houses and a forum with a temple. The church, tower and market square are gone.
+- Gallic javelin men join the enemy, and both sides bring more light troops to a forest. Small period fields, stooks of corn, brooks, a sacred grove.
+- Five new Forge models: Gallic javelin man, long hall, granary, tiled house, temple. Hover tips cover all the new ground.
+
 ## Over the Top: 1815: Fight the undead (23 Dec 2026)
 - New Enemy choice on the start screen: The French, or Fight the undead. You are always the British. The undead army is the French order of battle drawn from the undead Sprite Forge sheets (merged from pull request 16), with each line infantryman given one of the six line variants, picked from the battle's seed so a replay looks the same.
 - The undead sheets and their layout load only when the mode is chosen, and the living French sheets are dropped while it is on, so only one French army is ever held in memory. Phones and small tablets use three of the six line variants to stay within their memory.

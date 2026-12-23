@@ -1564,3 +1564,42 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
   so the look is the same on a replay and the rules' random numbers are untouched.
 - Left for Matthew to decide: the dead still waver, break, run and rally, lose their officers, take drafts from the
   rear, shout French cries and leave blood. See the report for the list.
+
+## December 2026: new battlefields (A Not So Fragile Antiquity)
+- Matthew asked for new maps in both battle games, Rome first: towns true to the time, many more field and river battles,
+  lots of forest with paths through it for formed foot and horse, and more advantage to light troops.
+- Six grounds, drawn by map.js from the seed. Random goes through a fixed list of twelve: river 3, forest 3, farmland 2,
+  hamlets 2, one of each town.
+- Balance, on paper. Formed foot move at .35 of their pace among trees (it was about half) and stay disordered; on a path they
+  keep full pace but only three files wide. Velites and javelin men keep .95 of their pace in trees. Throwing from trees
+  at a formed unit on a path is worth 1.35, on top of the cover trees already gave. A unit of light troops is still 14 men with .65
+  of a warrior's strength hand to hand, so it can bleed a column but never stop one that turns on it or gets through.
+- The advantage is the same for both sides, so both are given the troops to use it. In a forest skirmish Rome swaps a
+  maniple of principes for two of velites, and the Gauls swap a warband and the king's gaesatae for three javelin bands.
+  Elsewhere the Gauls gain 12 javelin men, paid for by eight fewer Lingones (12 at .65 is about eight warriors).
+- The deep river has a bridge and two to four fords. Crossing costs either side its ranks for a moment, and both start the
+  same distance from the water, so whoever waits for the other has the better of it; the bridge and ford score 2 each
+  so that waiting has a price.
+- Town walls stand for the town, not for a siege: they can be climbed, at a fifth of the pace and seven seconds out of
+  order. Gates are always open. Siege rules would come with engines.
+- Checked with one run of five AI battles, one each on river, forest, farmland, Gallic town and colony: no errors, Rome won two and the
+  Gauls three, four to eight minutes each. The Lingones were cut after that run, on paper.
+
+## December 2026: torches, reserves and places that help (both battle games)
+- Matthew asked for torches without remaking the sprites, one or two per unit, tucked in so nobody can tell who holds
+  them. Each follows one man in from the end of the line and passes on when he falls. The light is a small picture of
+  glows, an eighth of the screen's size, handed to the lens shader, which lifts the Grim look where it falls. Looks only:
+  no rule reads it. With reduced motion the flames hold still.
+- Reserves, on paper. A skirmish army of about 130 loses 10 to 20 men a minute at the height of the fighting. Holding
+  about half the places (3 points) brings 11 a minute, so the reserve slows the bleeding but does not stop it; the 20
+  second wait between drafts, the need to pull back first and routs still decide the battle. The cap (one and a half
+  times the start) stops a side sitting on a pile. Both sides follow the same rule, so holding more ground is the edge.
+- Places without walls do not feed the reserve, except the camp, and a place whose houses are all rubble stops doing so.
+- The helping places are worth 1 point each, so the villages and crossings stay the main prize. The camp favours whoever
+  moves first, the spring whoever rotates tired units, the lookout whoever has to go into the woods.
+- Trees keep 95 paces off both ridges, so horse and guns are never planted in a wood at the start.
+- 1815 took the Roman game's rules by a three-way merge from their common start; map.js is now the same generator in both,
+  with its own towns, farms and names (THEME and KINDS at the top). scenery.js is identical in both.
+- Checked with one run of five AI skirmishes in each game: no errors. The Gauls won 1 and Rome 4; the French won 4 and the
+  British 1 (the British side of that test does not use its crest as a player would). Reserves were spent and refilled, never
+  sat full for long, and no battle ran to nightfall.

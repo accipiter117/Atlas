@@ -2,6 +2,20 @@
   "format": "sprite-forge-voxel-list/1",
   "units": [
     {
+      "id": "antiquity-domus",
+      "name": "Italian town house",
+      "template": "building",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "antiquity-gaul-chieftain",
       "name": "Chieftain",
       "template": "ancient-infantry",
@@ -29,6 +43,22 @@
         "stab",
         "brace",
         "brace-march",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-gaul-javelin",
+      "name": "Gallic javelin man",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "march",
+        "run",
+        "throw",
+        "stab",
         "hurt",
         "death"
       ],
@@ -63,6 +93,34 @@
         "stab",
         "brace",
         "brace-march",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-granary",
+      "name": "Raised granary",
+      "template": "building",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-long-hall",
+      "name": "Gallic long hall",
+      "template": "building",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
         "hurt",
         "death"
       ],
@@ -149,6 +207,34 @@
     {
       "id": "antiquity-round-house",
       "name": "Gallic round house",
+      "template": "building",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-temple",
+      "name": "Italian temple",
+      "template": "building",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-watchtower",
+      "name": "Watchtower",
       "template": "building",
       "pack": "ww1-france",
       "anims": [
@@ -4604,6 +4690,20 @@
       "directions": 8
     },
     {
+      "id": "napoleonic-barn",
+      "name": "Brabant barn",
+      "template": "building",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "napoleonic-british-9pdr",
       "name": "British 9-pounder",
       "template": "field-gun",
@@ -5820,6 +5920,20 @@
         "death",
         "death-back",
         "death-kneel"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "napoleonic-windmill",
+      "name": "Tower windmill",
+      "template": "building",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "death"
       ],
       "directions": 8
     },
