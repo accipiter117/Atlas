@@ -1495,3 +1495,30 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
   among the houses. Orders onto houses for horse or guns stop in the nearest open cell.
 - Pointing at a regiment uses the box its men cover along its facing, padded by about 16 screen pixels (never less
   than 10 paces), after a direct hit on a figure.
+
+## December 2026: A Not So Fragile Antiquity, first look
+- **Name and date.** Matthew chose the name (it is not an Over the Top game to the player). The brief said Caesar's
+  Gallic War but asked for hastati, principes, triarii and velites, who were gone by then. The game is set in 225 BC, when
+  those lines fought Gauls, gaesatae and chariots, so the whole roster belongs together. One skirmish size first, Rome
+  played by the person and the Gauls by the computer.
+- **Its own copy of the engine.** The rules differ too much to share one file with 1815 (no volley fire, new
+  formations, tiredness), and the 1815 game must stay as it is. Sides are `ro` and `ga` in the code.
+- **Paces.** Distances shown to the player are world pixels divided by 2.5, so a maniple's front reads as about 35 paces.
+- **Pila on paper.** 24 men at .17 a throw, less distance and armour, is about 3 men of a band of 30. The point is the
+  disorder: 3 seconds at .65 in melee cancels the Gauls' first rush (x1.45), and shields are dragged down (x.8) for 14 seconds.
+  A band that gets in without facing pila has the better of it at first (about 1.4 x 30 against 24).
+- **Tiredness on paper.** 1.3 a second in melee, times 1.8 for a warband and 2 for gaesatae; a spent man hits half as
+  hard. After 30 seconds a maniple is at about 40 (x.8) and a warband at 70 (x.65), so 30 Gauls and 24 hastati are level
+  at about half a minute and Rome is ahead after it, provided the line is still there. That is what relief is for.
+- **Relief.** It needs a unit within 330 pixels that is less than 45 tired and steadier than 50. The enemy cannot
+  charge for 2.5 seconds, just long enough for the fresh maniple to throw and close. Ten seconds between reliefs.
+- **An army is beaten after 35 seconds broken, not 12.** Warbands rush together, so they waver together; at 12 seconds
+  two of three test battles ended in two minutes. Three battles run after the change took 6 to 8 minutes, two won by Rome.
+- **Sprites.** What a man carries hangs on bones of its own, and the generator bends his arms to reach it
+  (`tools/gen/ancient-units.mjs`). Sheets are trimmed and packed side by side (`tools/gen/antiquity-pack.py`): 1.3 MB for all
+  nine, and about half the memory of untrimmed ones. No Forge sheet of 1815 or Atlas was changed.
+
+## December 2026: one set-up, two eras
+- Matthew asked for the antiquity game on the same page as 1815, as an option in set-up. The Era choice on each start screen
+  opens the other game's folder. The rules and sprites differ too much to run as one script, and this way each era only
+  loads its own art. The row is hidden when a game is copied somewhere without its neighbour.

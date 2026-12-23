@@ -8,8 +8,9 @@ Also here: **Frontier Strike**, a first-person shooter built with the same tools
 
 And **Over the Top: 1815**, a real-time Napoleonic command battle seen as a tabletop of miniatures (a British brigade against the French, with squares, volleys and cuirassiers): https://accipiter117.github.io/Atlas/over-the-top-1815/ (see `over-the-top-1815/README.md`).
 
-And **Imperium**, a game of politics and war in the late Roman Republic (hold two of the three pillars, the Plebs, the Senate and the Legions, climb the Roman orders across generations, and fight turn-based hex battles): https://accipiter117.github.io/Atlas/imperium/ (see `imperium/README.md`).
+And its sister game (an early build), **A Not So Fragile Antiquity**, the same tabletop battle set in 225 BC, a Roman army against the Gauls: https://accipiter117.github.io/Atlas/not-so-fragile-antiquity/, or choose the era on the start screen of 1815 (see `not-so-fragile-antiquity/README.md`).
 
+And **Imperium**, a game of politics and war in the late Roman Republic (hold two of the three pillars, the Plebs, the Senate and the Legions, climb the Roman orders across generations, and fight turn-based hex battles): https://accipiter117.github.io/Atlas/imperium/ (see `imperium/README.md`).
 
 ## Where things stand
 

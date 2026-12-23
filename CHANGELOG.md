@@ -1,5 +1,25 @@
 # Changelog
 
+## Choose your era on the start screen (23 Dec 2026)
+- The start and end screens of Over the Top: 1815 and A Not So Fragile Antiquity have an Era choice, 1815 or 225 BC, that switches between the two games. A Not So Fragile Antiquity goes live as an early build.
+
+## A Not So Fragile Antiquity: hover tips for everything you command (22 Dec 2026)
+- Point at any order for what it does, when to use it, its key, and what it would do for the selected unit right now (who would relieve whom, the odds of a charge, how many men a draft brings).
+- Greyed orders say why they cannot be used, on hover and on click.
+- Unit cards explain what the unit is for, its pila, its morale and energy bars, and any trouble it is in (disordered, wavering, tired).
+- The strength bars, clock, reserve, points, map and top buttons have tips too. Pointing at a unit on the field now says what it is for and how it is holding up in words.
+
+## A Not So Fragile Antiquity: first look (22 Dec 2026)
+An early build for Matthew to steer, not the finished game. Rome against the Gauls in 225 BC, on the Over the Top: 1815 engine, in its own folder (`not-so-fragile-antiquity/`). The 1815 game is unchanged.
+- Eight new Forge soldiers on a new ancient body (`ancient-infantry`): hastatus, princeps, velite and centurion; two Gallic warriors, a gaesatus and a chieftain. Romans have a pilum set and a sword set, the throw, the stab, the shield wall and the testudo. A Gallic round house stands whole, burns, falls in and ends as charred posts.
+- One skirmish: three maniples of hastati, two of principes and the velites against four warbands and two bands of gaesatae, on open country or hamlets.
+- Pila are thrown by themselves at about 30 paces, two volleys a maniple. They kill a few, drag down shields and disorder the target.
+- Men tire. Gauls hit much harder in their first rush and tire nearly twice as fast.
+- Relieve the line (E): the nearest fresh unit behind takes over and the tired one falls back to rest.
+- Testudo (T) and orbis (Q) replace the square. Hedges are now partly wattle fences, stone walls are banks with a palisade, and bridges are timber.
+- Parchment panels with Cinzel and EB Garamond, after Imperium. Horns, carnyx, shields and pila are made live in the browser.
+- `preview.html` plays the computer against itself. Still to come: triarii, horse, chariots, slingers, archers, engines, the marching camp, the oppidum and the tutorial.
+
 ## Imperium, battle healing and river crossings (22 Dec 2026)
 - Units that stay out of the fighting for a full round get 3 men back each turn; your bodyguard gets 12 back out of combat and 5 even while fighting. Healed men walk back into the ranks.
 - Every bridge and ford now has dry land on both banks, and the two banks are always joined (a second crossing is added where a river had only one).
