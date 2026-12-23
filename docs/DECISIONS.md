@@ -1564,3 +1564,23 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
   so the look is the same on a replay and the rules' random numbers are untouched.
 - Left for Matthew to decide: the dead still waver, break, run and rally, lose their officers, take drafts from the
   rear, shout French cries and leave blood. See the report for the list.
+
+## December 2026: new battlefields (A Not So Fragile Antiquity)
+- Matthew asked for new maps in both battle games, Rome first: towns true to the time, many more field and river battles,
+  lots of forest with paths through it for formed foot and horse, and more advantage to light troops.
+- Six grounds, drawn by map.js from the seed. Random goes through a fixed list of twelve: river 3, forest 3, farmland 2,
+  hamlets 2, one of each town.
+- Balance, on paper. Formed foot move at .35 of their pace among trees (it was about half) and stay disordered; on a path they
+  keep full pace but only three files wide. Velites and javelin men keep .95 of their pace in trees. Throwing from trees
+  at a formed unit on a path is worth 1.35, on top of the cover trees already gave. A unit of light troops is still 14 men with .65
+  of a warrior's strength hand to hand, so it can bleed a column but never stop one that turns on it or gets through.
+- The advantage is the same for both sides, so both are given the troops to use it. In a forest skirmish Rome swaps a
+  maniple of principes for two of velites, and the Gauls swap a warband and the king's gaesatae for three javelin bands.
+  Elsewhere the Gauls gain 12 javelin men, paid for by eight fewer Lingones (12 at .65 is about eight warriors).
+- The deep river has a bridge and two to four fords. Crossing costs either side its ranks for a moment, and both start the
+  same distance from the water, so whoever waits for the other has the better of it; the bridge and ford score 2 each
+  so that waiting has a price.
+- Town walls stand for the town, not for a siege: they can be climbed, at a fifth of the pace and seven seconds out of
+  order. Gates are always open. Siege rules would come with engines.
+- Checked with one run of five AI battles, one each on river, forest, farmland, Gallic town and colony: no errors, Rome won two and the
+  Gauls three, four to eight minutes each. The Lingones were cut after that run, on paper.

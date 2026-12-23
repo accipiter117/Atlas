@@ -5,14 +5,14 @@ const META = window.SPRITE_META;
 const DIRS = ['E','SE','S','SW','W','NW','N','NE'];
 // One size of battle for now: a skirmish. PACE is how many world pixels make one pace in anything the player reads.
 const SIZES = {
-  skirmish: { W: 1900, H: 1400, farms: 1, woods: 1, res: .6, time: .45, limit: 15 * 60 },
+  skirmish: { W: 1900, H: 1400, res: .6, time: .45, limit: 15 * 60 },
   // a consular legion against a Gallic host: 20 Roman units against 19, on a field a little under twice as wide
-  grand: { W: 3400, H: 2500, farms: 3, woods: 3, res: 1.6, time: 1.1, limit: 30 * 60 },
+  grand: { W: 3400, H: 2500, res: 1.6, time: 1.1, limit: 30 * 60 },
 };
 const PACE = 2.5, paces = px => Math.round(px / PACE);
 let size = SIZES[new URLSearchParams(location.search).get('size')] ? new URLSearchParams(location.search).get('size') : 'skirmish', SZ = SIZES[size], WW = SZ.W, WH = SZ.H;   // world size in world pixels
-// the kind of ground: open country with one village, or several hamlets (random picks one each battle)
-const GROUNDS = ['country', 'villages'];
+// The kinds of ground (map.js draws them up). Random leans towards fields, rivers and forest, two battles in three.
+const GROUNDS = ['river', 'country', 'forest', 'villages', 'gaultown', 'colony'], DEAL = ['river', 'forest', 'country', 'river', 'villages', 'forest', 'gaultown', 'river', 'country', 'forest', 'colony', 'villages'];
 let groundPick = GROUNDS.includes(new URLSearchParams(location.search).get('ground')) ? new URLSearchParams(location.search).get('ground') : 'random', groundNow = 'country';
 const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -41,7 +41,7 @@ async function loadSprites(onProgress) {
 }
 const SUN = { sx: -0.85, sy: -0.42 };
 // soldiers, horses and guns are drawn at four fifths of their sheet size; houses keep theirs
-const US = .8;
+const US = .8, HOUSES = new Set(['house', 'hall', 'granary', 'domus', 'temple']);
 function frameOf(key, anim, t) {
   const A = META[key].anims[anim] || META[key].anims.idle;
   let f = Math.max(0, Math.floor(t / A.ms)); f = A.loop ? f % A.n : Math.min(f, A.n - 1);
@@ -51,7 +51,7 @@ const animLen = (key, anim) => { const A = META[key].anims[anim]; return A ? A.m
 function drawSprite(ctx, key, anim, dir, t, vx, vy, z, alpha, shadow) {
   const S = META[key]; const [A, col] = frameOf(key, anim, t);
   let rn = DIRS[dir], flip = false; if (S.mirror[rn]) { rn = S.mirror[rn]; flip = true; }
-  const row = S.rows.indexOf(rn); const im = shadow ? IMG[key].sil : IMG[key].im; if (key !== 'house') z *= US;
+  const row = S.rows.indexOf(rn); const im = shadow ? IMG[key].sil : IMG[key].im; if (!HOUSES.has(key)) z *= US;
   if (shadow) ctx.setTransform(z * (flip ? -1 : 1), 0, SUN.sx * z, SUN.sy * z, Math.round(vx), Math.round(vy));
   else ctx.setTransform(z * (flip ? -1 : 1), 0, 0, z, Math.round(vx), Math.round(vy));
   if (alpha !== null && alpha !== undefined) ctx.globalAlpha = alpha;
@@ -141,10 +141,14 @@ function buildTerrain(seed, opts) {
     g.globalAlpha = f.kind === G.GRASS ? .5 : .82; g.fillStyle = k.c; g.fillRect(x0, y0, x1 - x0, y1 - y0); g.globalAlpha = k.a;
     g.strokeStyle = k.s; g.lineWidth = f.kind === G.PLOUGH ? 2.2 : 1.5; const step = f.kind === G.PLOUGH ? 6 : 5, L = Math.max(x1 - x0, y1 - y0) + 200;
     for (let t = -200; t < L; t += step) { g.beginPath(); if (f.slant) { g.moveTo(x0 + t, y0); g.lineTo(x0 + t - 60, y1); } else { g.moveTo(x0, y0 + t); g.lineTo(x1, y0 + t + 20); } g.stroke(); }
-    g.globalAlpha = 1; g.restore();
+    g.globalAlpha = 1;
+    // a reaped field: sheaves stood up in stooks to dry, in rows
+    if (f.stooks) for (let y = y0 + 16; y < y1 - 8; y += 26) for (let x = x0 + 14 + rnd(0, 6); x < x1 - 8; x += 24) { if (Math.random() < .2) continue; const px = x + rnd(-3, 3) | 0, py = y + rnd(-3, 3) | 0;
+      g.fillStyle = 'rgba(22,16,6,.4)'; g.beginPath(); g.ellipse(px + 4, py + 1, 6, 2.4, 0, 0, 7); g.fill(); g.fillStyle = '#8a6f34'; g.beginPath(); g.moveTo(px - 4, py + 1); g.lineTo(px, py - 9); g.lineTo(px + 4, py + 1); g.fill(); g.fillStyle = '#c0a052'; g.beginPath(); g.moveTo(px - 4, py + 1); g.lineTo(px - 1, py - 9); g.lineTo(px, py + 1); g.fill(); g.fillRect(px - 3, py - 10, 5, 2); }
+    g.restore();
   }
   // the woods' floor: dark leaf litter under the trees
-  for (let r = 0; r < MAP.rows; r++) for (let c = 0; c < MAP.cols; c++) if (MAP.ground[r * MAP.cols + c] === G.WOOD) { g.fillStyle = `rgba(${34 + Math.random() * 10 | 0},${40 + Math.random() * 10 | 0},${22},.75)`; g.beginPath(); g.arc((c + .5) * C, (r + .5) * C, C * .9, 0, 7); g.fill(); }
+  for (let r = 0; r < MAP.rows; r++) for (let c = 0; c < MAP.cols; c++) if (MAP.ground[r * MAP.cols + c] === G.WOOD || MAP.ground[r * MAP.cols + c] === G.PATH) { g.fillStyle = `rgba(${34 + Math.random() * 10 | 0},${40 + Math.random() * 10 | 0},${22},.75)`; g.beginPath(); g.arc((c + .5) * C, (r + .5) * C, C * .9, 0, 7); g.fill(); }
   // churned mud along both ridges and in the middle ground
   for (let i = 0; i < Math.round(420 * WW * WH / 7.68e6); i++) { const x = rnd(0, WW), y = rnd(WH * .1, WH * .9), r = rnd(20, 80), gr = g.createRadialGradient(x, y, 0, x, y, r);
     gr.addColorStop(0, 'rgba(70,52,34,.45)'); gr.addColorStop(1, 'rgba(70,52,34,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r, r * .6, rnd(0, 3), 0, 7); g.fill(); }
@@ -164,33 +168,69 @@ function buildTerrain(seed, opts) {
   g.putImageData(id, 0, 0);
   // the stream: muddy banks, dark water, reeds; then fords and bridges
   const sline = (w, col, dash) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); MAP.stream.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.stroke(); g.setLineDash([]); };
-  sline(40, 'rgba(70,56,36,.8)'); sline(26, '#263a34'); sline(18, '#2e4a40'); sline(8, 'rgba(58,84,70,.5)');
+  // brooks first, so the main water runs over their mouths
+  for (const bk of MAP.brooks) for (const [w, col] of [[20, 'rgba(70,56,36,.7)'], [11, '#263a34'], [6, '#34544a']]) { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); bk.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.stroke(); }
+  const RW = MAP.riverW, wide = RW > 20; // a wide river darkens towards the middle, with a sandy lip at each edge
+  sline(RW * 2 + 18, 'rgba(70,56,36,.8)'); if (wide) sline(RW * 2 + 8, '#6f6142'); sline(RW * 2 + 2, '#263a34'); sline(RW * 1.5, wide ? '#22382f' : '#2e4a40'); sline(RW * (wide ? .9 : .7), wide ? '#1b2f2b' : 'rgba(58,84,70,.5)');
   // ripples: short broken glints at odd angles across the water, never one even line
   for (let i = 1; i < MAP.stream.length; i++) { const p0 = MAP.stream[i - 1], p1 = MAP.stream[i], L = Math.hypot(p1.x - p0.x, p1.y - p0.y), ang = Math.atan2(p1.y - p0.y, p1.x - p0.x);
-    for (let k = 0; k < L / 9; k++) { if (Math.random() < .45) continue; const t = Math.random(), x = p0.x + (p1.x - p0.x) * t, y = p0.y + (p1.y - p0.y) * t + rnd(-8, 8), l = rnd(1.5, 5), a = ang + rnd(-.5, .5);
+    for (let k = 0; k < L / 9 * RW / 12; k++) { if (Math.random() < .45) continue; const t = Math.random(), x = p0.x + (p1.x - p0.x) * t, y = p0.y + (p1.y - p0.y) * t + rnd(-RW * .75, RW * .75), l = rnd(1.5, 5), a = ang + rnd(-.5, .5);
       g.strokeStyle = `rgba(${rnd(150, 190) | 0},${rnd(170, 200) | 0},${rnd(160, 180) | 0},${rnd(.1, .3)})`; g.lineWidth = rnd(.8, 1.4); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } }
-  for (const p of MAP.stream) for (let k = 0; k < 3; k++) { g.strokeStyle = Math.random() < .5 ? '#4c5c2c' : '#5e6b34'; g.lineWidth = 1.2; const x = p.x + rnd(-10, 10), y = p.y + (Math.random() < .5 ? -15 : 13) + rnd(-2, 2); g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd(-2, 2), y - rnd(5, 9)); g.stroke(); }
+  for (const p of MAP.stream) for (let k = 0; k < 3; k++) { g.strokeStyle = Math.random() < .5 ? '#4c5c2c' : '#5e6b34'; g.lineWidth = 1.2; const x = p.x + rnd(-10, 10), y = p.y + (Math.random() < .5 ? -RW - 3 : RW + 2) + rnd(-2, 2); g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd(-2, 2), y - rnd(5, 9)); g.stroke(); }
   // roads
   for (const rd of MAP.roads) for (const [w, col] of [[20, '#6e5a3c'], [15, '#8c7550'], [10, '#9c8460']]) { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); rd.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.stroke(); }
+  // paths through the trees: a trodden strip of bare earth, two ruts and a scatter of leaves
+  for (const tr of MAP.trails) { const st = (w, col, dx = 0) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); tr.forEach((p, i) => { if (MAP.at(p.x, p.y) === G.WATER || MAP.at(p.x, p.y) === G.FORD) return; const q = tr[i - 1]; q && MAP.at(q.x, q.y) !== G.WATER && MAP.at(q.x, q.y) !== G.FORD ? g.lineTo(p.x + dx, p.y) : g.moveTo(p.x + dx, p.y); }); g.stroke(); };
+    st(38, 'rgba(66,56,34,.5)'); st(26, 'rgba(98,80,52,.75)'); st(15, 'rgba(122,101,68,.7)'); st(2, 'rgba(60,46,28,.5)', -6); st(2, 'rgba(60,46,28,.5)', 6);
+    for (const p of tr) for (let k = 0; k < 5; k++) { g.fillStyle = ['#7a5a2a', '#5c4a24', '#8a6a34', '#49502a'][Math.random() * 4 | 0]; g.fillRect(p.x + rnd(-20, 20) | 0, p.y + rnd(-16, 16) | 0, 2, 1); } }
   for (const c of MAP.crossings) {
-    if (c.kind === 'ford') { for (let i = 0; i < 26; i++) { g.fillStyle = Math.random() < .5 ? '#8a8470' : '#6f6a58'; g.beginPath(); g.ellipse(c.x + rnd(-30, 30), c.y + rnd(-10, 10), rnd(2, 4), rnd(1.5, 3), 0, 0, 7); g.fill(); } }
+    if (c.kind === 'ford') { // shallows: a pale gravel bar with the water breaking over it, and stones to step by
+      const w = c.w || 34; for (let k = 0; k < w * RW / 9; k++) { const x = c.x + rnd(-w, w), y = MAP.streamY(clamp(x, 0, WW)) + rnd(-RW, RW); g.fillStyle = `rgba(${rnd(118, 150) | 0},${rnd(112, 134) | 0},${rnd(86, 104) | 0},${rnd(.25, .6)})`; g.beginPath(); g.ellipse(x, y, rnd(3, 9), rnd(1.5, 4), 0, 0, 7); g.fill(); }
+      for (let i = 0; i < 26 * RW / 12; i++) { const x = c.x + rnd(-w, w); g.fillStyle = Math.random() < .5 ? '#8a8470' : '#6f6a58'; g.beginPath(); g.ellipse(x, MAP.streamY(clamp(x, 0, WW)) + rnd(-RW, RW) * .9, rnd(2, 4), rnd(1.5, 3), 0, 0, 7); g.fill(); } }
     else { // a timber bridge: planks across two beams, with a rail each side
-      g.fillStyle = 'rgba(16,14,8,.45)'; g.fillRect(c.x - 10, c.y - 27, 30, 60); g.fillStyle = '#4a3823'; g.fillRect(c.x - 15, c.y - 30, 30, 60);
-      for (let y = -30; y < 30; y += 4) { g.fillStyle = ['#7d6240', '#86694a', '#735938'][Math.random() * 3 | 0]; g.fillRect(c.x - 14 + rnd(-1, 1), c.y + y, 28, 3.2); }
-      g.fillStyle = '#a08050'; g.fillRect(c.x - 15, c.y - 30, 2, 60); g.fillRect(c.x + 13, c.y - 30, 2, 60); for (let y = -30; y <= 26; y += 14) { g.fillStyle = '#5d472c'; g.fillRect(c.x - 16, c.y + y - 5, 3, 8); g.fillRect(c.x + 13, c.y + y - 5, 3, 8); } }
+      const hl = RW + 18, x0 = c.x; g.fillStyle = 'rgba(16,14,8,.45)'; g.fillRect(x0 - 10, c.y - hl + 3, 34, hl * 2); g.fillStyle = '#4a3823'; g.fillRect(x0 - 17, c.y - hl, 34, hl * 2);
+      for (let y = -hl; y < hl; y += 4) { g.fillStyle = ['#7d6240', '#86694a', '#735938'][Math.random() * 3 | 0]; g.fillRect(x0 - 16 + rnd(-1, 1), c.y + y, 32, 3.2); }
+      g.fillStyle = '#a08050'; g.fillRect(x0 - 17, c.y - hl, 2, hl * 2); g.fillRect(x0 + 15, c.y - hl, 2, hl * 2); for (let y = -hl; y <= hl - 4; y += 14) { g.fillStyle = '#5d472c'; g.fillRect(x0 - 18, c.y + y - 5, 3, 8); g.fillRect(x0 + 15, c.y + y - 5, 3, 8); } }
   }
+  // inside a town: trodden earth in a Gallic one, paving laid in slabs in an Italian one
+  for (const t of MAP.towns) { const cx = (t.x0 + t.x1) / 2, cy = (t.y0 + t.y1) / 2, rx = (t.x1 - t.x0) / 2, ry = (t.y1 - t.y0) / 2; if (t.round) { for (let k = 0; k < rx * ry / 60; k++) { const a = rnd(0, 7), q = Math.sqrt(Math.random()) * .97; g.fillStyle = `rgba(${rnd(96, 122) | 0},${rnd(80, 98) | 0},${rnd(52, 66) | 0},.35)`; g.beginPath(); g.ellipse(cx + Math.cos(a) * rx * q, cy + Math.sin(a) * ry * q, rnd(8, 22), rnd(5, 12), 0, 0, 7); g.fill(); } } }
+  const slabs = (x0, y0, x1, y1) => { g.fillStyle = '#6f6857'; g.fillRect(x0, y0, x1 - x0, y1 - y0); for (let y = y0; y < y1 - 2; y += 6) for (let x = x0 + (Math.round((y - y0) / 6) % 2 ? -4 : 0); x < x1; x += 9) { const a = Math.max(x, x0), b = Math.min(x + 8, x1); if (b - a < 2) continue; const v = rnd(-9, 9); g.fillStyle = `rgb(${146 + v | 0},${137 + v | 0},${116 + v | 0})`; g.fillRect(a, y, b - a, 5); } };
+  for (const p of MAP.paved) slabs(p.x0, p.y0, p.x1, p.y1);
   // farm and village yards, then hedgerows and stone walls with baked shadows
-  for (const sq of MAP.squares) { g.fillStyle = '#857a64'; g.fillRect(sq.x - sq.w / 2, sq.y - sq.h / 2, sq.w, sq.h);
-    for (let i = 0; i < sq.w * sq.h / 14; i++) { g.fillStyle = Math.random() < .5 ? '#958a72' : '#6f6553'; g.fillRect(sq.x - sq.w / 2 + rnd(0, sq.w) | 0, sq.y - sq.h / 2 + rnd(0, sq.h) | 0, 3, 2); }
-    g.fillStyle = '#5d5444'; g.beginPath(); g.arc(sq.x, sq.y, 6, 0, 7); g.fill(); g.fillStyle = '#3c4a48'; g.beginPath(); g.arc(sq.x, sq.y, 3.5, 0, 7); g.fill(); } // the well
-  for (const b of MAP.buildings) { g.fillStyle = 'rgba(30,24,14,.35)'; g.fillRect(b.x - b.w / 2 + 5, b.y - b.h / 2 + 3, b.w, b.h); g.fillStyle = b.built ? '#6e6250' : '#7d6f55'; g.fillRect(b.x - b.w / 2, b.y - b.h / 2, b.w, b.h);
+  for (const sq of MAP.squares) { const x0 = sq.x - sq.w / 2, y0 = sq.y - sq.h / 2;
+    if (sq.earth) { // the assembly ground: bare earth worn smooth, a hearth, and carved posts round it
+      g.fillStyle = 'rgba(128,106,72,.75)'; g.beginPath(); g.ellipse(sq.x, sq.y, sq.w / 2, sq.h / 2, 0, 0, 7); g.fill(); g.fillStyle = '#2a211a'; g.beginPath(); g.ellipse(sq.x, sq.y + 4, 8, 5, 0, 0, 7); g.fill(); g.fillStyle = '#8d8574'; for (let k = 0; k < 10; k++) { const a = k * .63; g.fillRect(sq.x + Math.cos(a) * 9 - 1.5 | 0, sq.y + 4 + Math.sin(a) * 6 - 1 | 0, 3, 2); }
+      for (let k = 0; k < 9; k++) carvedPost(g, sq.x + Math.cos(k * .7) * sq.w * .42, sq.y + Math.sin(k * .7) * sq.h * .4, 14); }
+    else { slabs(x0, y0, x0 + sq.w, y0 + sq.h); // the forum: an altar, a well head and a bronze on a base
+      const box = (x, y, w, h, z, top, side) => { g.fillStyle = 'rgba(16,12,6,.4)'; g.fillRect(x + 3, y - 2, w + 3, h); g.fillStyle = side; g.fillRect(x, y - z, w, h + z); g.fillStyle = top; g.fillRect(x, y - z, w, h); };
+      box(sq.x + sq.w * .2, sq.y + 4, 14, 8, 7, '#d8ceb6', '#a59a80'); box(sq.x - sq.w * .3, sq.y - 16, 8, 6, 10, '#d8ceb6', '#a59a80'); g.fillStyle = '#6d6a3a'; g.fillRect(sq.x - sq.w * .3 + 2, sq.y - 38, 4, 13); g.fillStyle = '#9a9550'; g.fillRect(sq.x - sq.w * .3 + 2, sq.y - 38, 1.5, 13);
+      g.fillStyle = '#8d8574'; g.beginPath(); g.ellipse(sq.x - sq.w * .28, sq.y + sq.h * .28, 8, 5.5, 0, 0, 7); g.fill(); g.fillStyle = '#1d2a28'; g.beginPath(); g.ellipse(sq.x - sq.w * .28, sq.y + sq.h * .28 - 1, 5, 3.2, 0, 0, 7); g.fill(); } }
+  // the sacred grove: a ring of carved posts round a pit and a standing stone
+  for (const q of MAP.groves) { if (!q.sacred) continue; g.fillStyle = 'rgba(92,84,54,.6)'; g.beginPath(); g.ellipse(q.x, q.y, 70, 52, 0, 0, 7); g.fill(); g.fillStyle = '#1c1610'; g.beginPath(); g.ellipse(q.x + 12, q.y + 6, 9, 5, 0, 0, 7); g.fill();
+    g.fillStyle = 'rgba(16,12,6,.45)'; g.beginPath(); g.ellipse(q.x - 2, q.y, 12, 4, 0, 0, 7); g.fill(); g.fillStyle = '#6f6b60'; g.beginPath(); g.moveTo(q.x - 14, q.y); g.lineTo(q.x - 12, q.y - 24); g.lineTo(q.x - 6, q.y - 29); g.lineTo(q.x - 1, q.y - 22); g.lineTo(q.x + 1, q.y); g.fill(); g.fillStyle = '#928d7e'; g.beginPath(); g.moveTo(q.x - 14, q.y); g.lineTo(q.x - 12, q.y - 24); g.lineTo(q.x - 8, q.y - 28); g.lineTo(q.x - 8, q.y); g.fill();
+    for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283; carvedPost(g, q.x + Math.cos(a) * 58, q.y + Math.sin(a) * 42, 17); } }
+  for (const b of MAP.buildings) { g.fillStyle = 'rgba(30,24,14,.35)'; g.fillRect(b.x - b.w / 2 + 5, b.y - b.h / 2 + 3, b.w, b.h); if (b.tiled) { slabs(b.x - b.w / 2, b.y - b.h / 2, b.x + b.w / 2, b.y + b.h / 2); } else { g.fillStyle = b.built ? '#6e5f45' : '#7d6f55'; g.fillRect(b.x - b.w / 2, b.y - b.h / 2, b.w, b.h); }
+    if (b.tiled && b.w < 80) continue; // the temple's precinct is all paving
     g.fillStyle = b.built ? '#7b6e58' : '#8a7d63'; for (let i = 0; i < b.w * b.h / 200; i++) g.fillRect(b.x - b.w / 2 + rnd(0, b.w) | 0, b.y - b.h / 2 + rnd(0, b.h) | 0, 2, 2);
     // behind the houses of a town block: kitchen gardens in rows
-    if (b.built && b.w > 70) { const gw = b.w * .5, gh = b.h * .34, gx = b.x - gw / 2 + rnd(-6, 6), gy = b.y - gh / 2 + rnd(-4, 4);
+    if (b.built && b.w > 90) { const gw = b.w * .5, gh = b.h * .34, gx = b.x - gw / 2 + rnd(-6, 6), gy = b.y - gh / 2 + rnd(-4, 4);
       g.fillStyle = '#4f5a34'; g.fillRect(gx, gy, gw, gh); g.strokeStyle = '#3e4828'; g.lineWidth = 1.4; for (let yy = gy + 3; yy < gy + gh; yy += 4) { g.beginPath(); g.moveTo(gx + 2, yy); g.lineTo(gx + gw - 2, yy); g.stroke(); } } }
   for (const h of MAP.hedges) {
     const L = Math.hypot(h.x1 - h.x0, h.y1 - h.y0), n = L / (h.wall ? 3 : 6), at = t => [h.x0 + (h.x1 - h.x0) * t, h.y0 + (h.y1 - h.y0) * t];
     const line = (w, col, dx = 0, dy = 0) => { g.lineCap = 'round'; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(h.x0 + dx, h.y0 + dy); g.lineTo(h.x1 + dx, h.y1 + dy); g.stroke(); };
+    if (h.wall === 'stone') { // a town wall of squared stone: the walk on top catches the light, the outer face is in shade
+      const flat = Math.abs(h.y1 - h.y0) < 1, x0 = Math.min(h.x0, h.x1), y0 = Math.min(h.y0, h.y1), T2 = 12, F2 = 13;
+      g.fillStyle = 'rgba(16,12,6,.45)'; g.fillRect(x0 - 2, y0 - 2, (flat ? L : T2) + 10, (flat ? T2 : L) + 12);
+      const wx = flat ? x0 : x0 - T2 / 2, wy = (flat ? y0 - T2 / 2 : y0) - F2, ww = flat ? L : T2, wh = flat ? T2 : L;
+      g.fillStyle = '#6a6252'; g.fillRect(wx, wy + (flat ? T2 : 0), ww, flat ? F2 : L + F2); if (flat) for (let y = 0; y < F2; y += 5) for (let x = (y % 2) * 5; x < L; x += 11) { const v = rnd(-8, 8); g.fillStyle = `rgb(${122 + v | 0},${113 + v | 0},${93 + v | 0})`; g.fillRect(wx + x, wy + T2 + y, Math.min(10, L - x), 4); }
+      g.fillStyle = '#a89d84'; g.fillRect(wx, wy, ww, wh); g.fillStyle = '#c8bda2'; if (flat) for (let x = 0; x < L; x += 9) { g.fillRect(wx + x, wy - 4, 6, 6); g.fillRect(wx + x, wy + T2 - 5, 6, 5); } else for (let y = 0; y < L; y += 9) { g.fillRect(wx, wy + y - 2, 3, 6); g.fillRect(wx + T2 - 3, wy + y - 2, 3, 6); }
+      for (const [ex, ey] of [[h.x0, h.y0], [h.x1, h.y1]]) { g.fillStyle = 'rgba(16,12,6,.45)'; g.fillRect(ex - 6, ey - 5, 24, 16); g.fillStyle = '#7b7260'; g.fillRect(ex - 10, ey - 22, 20, 32); g.fillStyle = '#b5aa90'; g.fillRect(ex - 10, ey - 30, 20, 17); g.fillStyle = '#d2c7ac'; for (let x = 0; x < 20; x += 7) { g.fillRect(ex - 10 + x, ey - 33, 5, 5); g.fillRect(ex - 10 + x, ey - 16, 5, 4); } } // a tower at every gate and corner
+      continue; }
+    if (h.wall === 'rampart') { // a town bank: earth laced with timber, a plank breastwork along the top
+      line(26, 'rgba(24,18,10,.45)', 5, 6); line(24, '#4f4029'); line(16, '#65532f', -1, -4); line(9, '#77633c', -1, -7);
+      for (let i = 0; i <= L / 7; i++) { const [x, y] = at(i * 7 / L); g.fillStyle = '#3c2d1b'; g.fillRect(x - 1.5, y + 2, 3, 6); g.fillStyle = '#8a6d44'; g.fillRect(x - 1.5, y + 2, 3, 2); } // beam ends in the face of the bank
+      for (let i = 0; i <= L / 3.6; i++) { const [x, y] = at(i * 3.6 / L), hh = 13 + rnd(-1, 1.5); g.fillStyle = i % 2 ? '#7a5f3c' : '#6b5233'; g.fillRect(x - 1.8, y - 8 - hh, 3.6, hh); g.fillStyle = '#a58a5c'; g.fillRect(x - 1.8, y - 8 - hh, 1, hh); }
+      continue; }
     if (h.wall) { // an earth bank with a row of sharpened stakes along the top
       line(17, 'rgba(30,22,12,.4)', 4, 4); line(16, '#5b4a30'); line(9, '#6d5a3a', -1, -2);
       for (let i = 0; i <= L / 4.2; i++) { const [x, y] = at(i * 4.2 / L), hh = rnd(9, 12); g.fillStyle = 'rgba(16,12,6,.45)'; g.fillRect(x + 1, y - 1, 5, 2); g.fillStyle = i % 2 ? '#7a5f3c' : '#6b5233'; g.fillRect(x - 1.5, y - hh, 3, hh); g.fillStyle = '#a58a5c'; g.fillRect(x - 1.5, y - hh, 1, hh); g.fillRect(x - .5, y - hh - 2, 1, 2); }
@@ -207,11 +247,10 @@ function buildTerrain(seed, opts) {
     }
   }
   // houses on each yard, trees in each wood, a few lone trees on the ridges
-  for (const b of MAP.buildings) for (let i = 0; i < b.houses; i++) {
-    const ang = i / b.houses * 6.28 + .6, sp = b.spots && b.spots[i]; b.dmg = 0; b.fireT = 0;
-    props.push({ kind: 'house', tower: !!(sp && sp.tower), dir: sp ? sp.dir : (i * 3 + 1) % 8, x: sp ? sp.x : b.x + Math.cos(ang) * b.w * .2, y: sp ? sp.y : b.y + Math.sin(ang) * b.h * .18, b, k: rnd(.85, 1.15),
+  for (const b of MAP.buildings) { b.dmg = 0; b.fireT = 0; for (const sp of b.spots) {
+    props.push({ kind: 'house', spr: sp.spr, dir: sp.dir, x: sp.x, y: sp.y, b, k: rnd(.85, 1.15),
       holes: Array.from({ length: 7 }, () => ({ x: rnd(-11, 9), y: rnd(-27, -7), r: rnd(1, 2.2) })) });
-  }
+  } }
   const tr = [treeSet(7), treeSet(9), treeSet(11), treeSet(12), treeSet(14)];
   const addTree = (set, x, y) => props.push({ kind: 'tree', set, t: set.ok, x, y, dmg: 0, fire: 0 });
   for (const t of MAP.trees) addTree(tr[t.big ? 3 + (Math.random() * 2 | 0) : Math.random() * 3 | 0], t.x, t.y);
@@ -228,6 +267,8 @@ function buildTerrain(seed, opts) {
   mg.fillStyle = 'rgba(30,40,20,.55)'; for (const t of MAP.trees) mg.fillRect(t.x * 240 / WW - .8, t.y * 180 / WH - .8, 1.6, 1.6);
   mg.fillStyle = '#c9bda0'; for (const b of MAP.buildings) mg.fillRect((b.x - b.w / 2) * 240 / WW, (b.y - b.h / 2) * 180 / WH, b.w * 240 / WW, b.h * 180 / WH);
 }
+// a post carved with a face, painted red at the brow
+function carvedPost(g, x, y, h) { x |= 0; y |= 0; g.fillStyle = 'rgba(16,12,6,.45)'; g.fillRect(x + 1, y - 1, 8, 2); g.fillStyle = '#4e3a24'; g.fillRect(x - 2, y - h, 5, h); g.fillStyle = '#856539'; g.fillRect(x - 2, y - h, 2, h); g.fillStyle = '#7e2a20'; g.fillRect(x - 2, y - h, 5, 2); g.fillStyle = '#1c140c'; g.fillRect(x - 1, y - h + 4, 1, 1); g.fillRect(x + 1, y - h + 4, 1, 1); }
 let miniBg = null, forcedSeed = 0, treeGrid = new Map();
 // ---------------- damage to the field (looks only: nothing here changes the battle) ----------------
 // a house's look by its building's damage: whole, holed, burning, a roofless shell, rubble
@@ -236,11 +277,11 @@ let miniBg = null, forcedSeed = 0, treeGrid = new Map();
 // sets how much cover the garrison still has (wallsUp below), so what you see is what the men inside get.
 function houseFrame(p) { const d = p.b.dmg * p.k; return d < 10 ? 0 : Math.min(9, 1 + Math.floor((d - 10) / 90 * 9)); }
 function houseLook(p) {
-  const f = houseFrame(p), ms = META.house.anims;
+  const f = houseFrame(p), ms = META[p.spr].anims;
   return f ? { anim: 'death', t: (f + .5) * ms.death.ms, f } : { anim: 'idle', t: 0, f: 0 };
 }
 function bakeShadow(ps, p) {
-  if (p.kind === 'house') { const L = houseLook(p); drawSprite(ps, 'house', L.anim, p.dir, L.t, p.x / 2, p.y / 2, .5, null, true); }
+  if (p.kind === 'house') { const L = houseLook(p); drawSprite(ps, p.spr, L.anim, p.dir, L.t, p.x / 2, p.y / 2, .5, null, true); }
   else { ps.setTransform(.5, 0, SUN.sx * .5, SUN.sy * .5, p.x / 2, p.y / 2); ps.drawImage(p.t.s, -p.t.ox, -p.t.oy); }
 }
 // a prop changed shape: clear its patch of the shadow layer and paint the shadows there again
@@ -261,20 +302,6 @@ function drawFire(ctx, x, y, w, h) {
     for (const [k, col] of [[1, 'rgba(200,40,10,.85)'], [.7, 'rgba(255,130,20,.9)'], [.4, 'rgba(255,230,120,.95)']]) {
       ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(fx0 - fw * k, y); ctx.quadraticCurveTo(fx0 - fw * k * .8, y - fh * k * .55, fx0 + sway, y - fh * k); ctx.quadraticCurveTo(fx0 + fw * k * .8, y - fh * k * .55, fx0 + fw * k, y); ctx.fill(); }
   }
-}
-// the church tower, drawn in code: whitewashed stone, a slate spire and a cross, lit from the top left; it loses its
-// spire, then half its height, then stands as a stump as the church is knocked down (f: the collapse frame)
-function drawTower(ctx, v, z, f) {
-  ctx.setTransform(z, 0, 0, z, Math.round(v.x), Math.round(v.y)); const bx = -16, by = -14, hgt = f >= 8 ? 10 : f >= 5 ? 26 : 46;
-  ctx.fillStyle = 'rgba(16,12,6,.35)'; ctx.beginPath(); ctx.ellipse(bx + 12, by + 3, 11, 4, 0, 0, 7); ctx.fill();
-  ctx.fillStyle = '#d8ccb0'; ctx.fillRect(bx - 7, by - hgt, 14, hgt); ctx.fillStyle = '#b7aa8c'; ctx.fillRect(bx + 2, by - hgt, 5, hgt);
-  ctx.fillStyle = '#efe6cf'; ctx.fillRect(bx - 7, by - hgt, 2, hgt);
-  if (f < 5) { ctx.fillStyle = '#2a2a30'; ctx.fillRect(bx - 2, by - hgt + 8, 3, 5); // the belfry
-    ctx.fillStyle = '#3f4552'; ctx.beginPath(); ctx.moveTo(bx - 8, by - hgt); ctx.lineTo(bx, by - hgt - 18); ctx.lineTo(bx + 8, by - hgt); ctx.fill();
-    ctx.fillStyle = '#5a6272'; ctx.beginPath(); ctx.moveTo(bx - 8, by - hgt); ctx.lineTo(bx, by - hgt - 18); ctx.lineTo(bx - 1, by - hgt); ctx.fill();
-    ctx.fillStyle = '#2b2b2b'; ctx.fillRect(bx - .5, by - hgt - 24, 1.2, 6); ctx.fillRect(bx - 2, by - hgt - 22, 5, 1.2); }
-  else { ctx.fillStyle = '#7d715a'; for (let i = 0; i < 4; i++) ctx.fillRect(bx - 6 + i * 3, by - hgt - (i % 2 ? 3 : 1), 3, 3); } // broken top
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
 }
 function damageTree(p, amt, fireChance) {
   if (p.t === p.set.burnt) return;
@@ -389,6 +416,8 @@ function coverMul(tgt, from) {
   const k = g === G.WOOD ? (r.form === 'skirm' ? TERR.wood.skirm : TERR.wood.fire) : g === G.YARD || g === G.BUILT ? TERR.yard : 1;
   return k * MAP.hedgeCover(from.x, from.y, tgt.x, tgt.y);
 }
+// formed men on a forest path, with light troops throwing at them from among the trees
+const ambushed = (r, e, x = r.x, y = r.y) => r.form === 'skirm' && e.form !== 'skirm' && !e.garrison && MAP.isWood(x, y) && MAP.onPath(e.x, e.y);
 // how the ground helps a regiment hold off a charge from a
 function holdTerrain(d, a) {
   if (d.garrison) return [garr(d.garrison, 'hold'), wallsUp(d.garrison) < .5 ? `they hold the ruins of ${d.garrison.name}` : `they hold ${d.garrison.name}`];
@@ -420,6 +449,7 @@ const TYPES = {
   ro_prin: { kind: 'line', man: 'ro_prin', off: 'ro_cent', disc: .85, melee: 1.15, armour: .68, tire: 1, pila: 2 },
   ro_vel: { kind: 'skirm', man: 'ro_vel', off: 'ro_cent', disc: 1.1, melee: .6, armour: 1, tire: 1, range: 160, acc: .2 },
   ga_band: { kind: 'line', man: ['ga_green', 'ga_blue', 'ga_green', 'ga_blue', 'ga_gaes'], off: 'ga_chief', disc: 1, melee: .92, armour: .95, tire: 1.8, fury: 1.45 },
+  ga_jav: { kind: 'skirm', man: 'ga_jav', off: 'ga_chief', disc: 1.1, melee: .65, armour: 1.05, tire: 1.3, range: 160, acc: .19 },
   ga_gaes: { kind: 'line', man: 'ga_gaes', off: 'ga_chief', disc: .75, melee: 1.1, armour: 1.2, tire: 2, fury: 1.6 },
 };
 // The pilum volley, the tiredness and the relief, all in one place. Reasoning is in docs/DECISIONS.md.
@@ -446,9 +476,12 @@ const TERR = {
   wreck: { ball: [5, 9], musket: .12 },
   // trees stop balls; formed troops lose order, shoot worse and storm in badly; skirmishers in open order
   // take a third of the hits, aim better from cover, stay hidden until they fire, and are hard to shift
-  wood: { fire: .6, skirm: .35, hold: 1.3, skirmHold: 1.7, own: .6, aim: 1.25, hide: 160, intoWood: .75 },
+  wood: { fire: .6, skirm: .35, hold: 1.3, skirmHold: 1.7, own: .6, aim: 1.25, hide: 160, intoWood: .75, dis: 1.5 },
+  // on a path between trees a formed unit is strung out three abreast with no room to turn: light troops throwing from
+  // the trees at the side hit it a third more often
+  path: { ambush: 1.35, files: 3 },
   hedge: .7, wall: .55, hedgeHold: 1.25, yard: .8,
-  dis: { hedge: 3, wall: 4, water: 2 },             // seconds of disorder after crossing
+  dis: { hedge: 3, wall: 4, town: 7, water: 2 },             // seconds of disorder after crossing
   disFire: .6, disMelee: .65,                       // disordered men shoot and fight worse
   crest: .25,                                       // guns on higher ground reach up to a quarter further
   points: 60, limit: 25 * 60,                       // objectives score every minute; the battle ends at 25 minutes
@@ -525,7 +558,8 @@ function slots(r) {
     return out;
   }
   if (r.form === 'line') {
-    const files = clamp(r.files || Math.ceil(n / DEEP(r)), 2, n);
+    // strung out along a path, over a bridge or through a ford: three abreast until they are clear of it
+    const files = r.narrow && !r.melee ? TERR.path.files : clamp(r.files || Math.ceil(n / DEEP(r)), 2, n);
     for (let i = 0; i < n; i++) { const rank = Math.floor(i / files), file = i % files, inRank = Math.min(files, n - rank * files);
       out.push({ ...at((file - (inRank - 1) / 2) * FILE, rank * RANK), face: r.face, rank }); }
   } else if (r.form === 'testudo') { // shoulder to shoulder, shields to the front and overhead
@@ -639,6 +673,7 @@ function castAt(m, e, acc, kind) {
   let p = acc * (r.side === 'ro' ? D.roAcc : D.gaAcc) * (1 - .55 * clamp(d / range, 0, 1));
   p *= (FIRE_AT[formOf(e)] || 1) * (e.ty.armour || 1) * coverMul(tgt, m); if (r.morale < 35) p *= .7; if (r.dis > 0) p *= TERR.disFire;
   if (MAP.isWood(m.x, m.y) && !r.garrison) p *= r.form === 'skirm' ? TERR.wood.aim : TERR.wood.own;
+  if (ambushed(r, e, m.x, m.y)) p *= TERR.path.ambush;
   const hit = Math.random() < p, off = hit ? 0 : 9, x1 = tgt.x + rnd(-off, off), y1 = tgt.y + rnd(-off, off);
   darts.push({ x0: m.x, y0: m.y, x1, y1, h0: 30 * US, t: 0, dur: Math.max(.22, d / 260), arc: 6 + d * .12, kind, tgt, e, from: { x: m.x, y: m.y }, hit });
   SND.whirr(m.x, m.y); r.lastFired = T;
@@ -753,10 +788,12 @@ function updateReg(r, dt) {
   let speed = r.state === 'rout' ? SPEED.rout : r.kind === 'cav' ? SPEED.cav * (r.ty.spd || 1) : r.kind === 'art' ? SPEED.art : SPEED[r.form] || 22;
   const mk2 = moveKind(r);
   const ground = MAP.at(r.x, r.y), hedge = MAP.hedgeAt(r.x, r.y);
-  let tmul = MAP.moveMul(mk2, r.x, r.y); if (hedge) tmul *= r.kind === 'art' ? .4 : r.kind === 'cav' ? .5 : .7;
+  let tmul = MAP.moveMul(mk2, r.x, r.y); if (hedge) tmul *= hedge === 3 ? .2 : r.kind === 'art' ? .4 : r.kind === 'cav' ? .5 : .7;
   // crossing a hedge, a wall or the water throws the ranks into disorder for a few seconds
-  if (hedge && !r.onHedge && r.moving) r.dis = Math.max(r.dis, hedge === 2 ? TERR.dis.wall : TERR.dis.hedge);
-  if ((ground === G.WATER || ground === G.FORD) && r.moving) r.dis = Math.max(r.dis, TERR.dis.water);
+  if (hedge && !r.onHedge && r.moving) r.dis = Math.max(r.dis, hedge === 3 ? TERR.dis.town : hedge === 2 ? TERR.dis.wall : TERR.dis.hedge);
+  if ((ground === G.WATER || ground === G.FORD || ground === G.BROOK) && r.moving) r.dis = Math.max(r.dis, TERR.dis.water);
+  // formed ranks cannot be kept among trees: while they push through they are never in order
+  if (ground === G.WOOD && r.moving && r.kind === 'line') r.dis = Math.max(r.dis, TERR.wood.dis);
   r.onHedge = hedge; r.dis = Math.max(0, r.dis - dt);
   if (r.state === 'rout') {
     // run for the rear, but stay on the field so they can be rallied
@@ -773,7 +810,9 @@ function updateReg(r, dt) {
       // a second unit joining the same fight goes for the open flank rather than piling in behind its friends
       if (r.kind === 'line' && regs.some(o => o !== r && o.side === r.side && o.melee === e)) { const l = LAT(e.face), sd = Math.sign((r.x - e.x) * l.x + (r.y - e.y) * l.y) || 1, w = regRadius(e) + 26; r.tx += l.x * sd * w; r.ty2 += l.y * sd * w; if (Math.hypot(r.tx - r.x, r.ty2 - r.y) < 34) { r.tx = e.x; r.ty2 = e.y; } }
       // horse can't gallop through houses or trees: if they stand in the way, ride round by the streets (path renewed as the target moves)
-      if (r.kind === 'cav' && !MAP.clearRun(r.x, r.y, e.x, e.y)) { if (!r.path.length || T - (r.chaseT || -9) > 1.5) { r.chaseT = T; r.path = (MAP.findPath('cav', r.x, r.y, e.x, e.y) || []).slice(0, -1); } }
+      // foot do the same for deep water and thick trees, unless the enemy is in the trees himself
+      r.round = r.kind === 'cav' ? !MAP.clearRun(r.x, r.y, e.x, e.y) : MAP.wet(r.x, r.y, e.x, e.y) || (r.form !== 'skirm' && !MAP.isWood(e.x, e.y) && MAP.woodRun(r.x, r.y, e.x, e.y) > 50);
+      if (r.round) { if (!r.path.length || T - (r.chaseT || -9) > 1.5) { r.chaseT = T; r.path = (MAP.findPath(moveKind(r), r.x, r.y, e.x, e.y) || []).slice(0, -1); } }
       else r.path = [];
       speed = r.kind === 'cav' ? SPEED.gallop * (r.ty.spd || 1) : SPEED.run;
       if (r.kind === 'line' && r.form === 'square') setForm(r, 'column');
@@ -799,7 +838,7 @@ function updateReg(r, dt) {
   if (r.garrison || r.halt > 0) speed = 0;
   // march by way of a bridge or ford when the stream is in the way
   let gx = r.tx, gy = r.ty2, wantFace = r.tface;
-  if (r.path.length && (!r.charge || r.kind === 'cav') && !r.melee && r.state !== 'rout') { const w = r.path[0]; if (Math.hypot(w.x - r.x, w.y - r.y) < 16) r.path.shift(); else { gx = w.x; gy = w.y; wantFace = Math.atan2(gy - r.y, gx - r.x); } }
+  if (r.path.length && (!r.charge || r.round) && !r.melee && r.state !== 'rout') { const w = r.path[0]; if (Math.hypot(w.x - r.x, w.y - r.y) < 16) r.path.shift(); else { gx = w.x; gy = w.y; wantFace = Math.atan2(gy - r.y, gx - r.x); } }
   else if (r.state === 'rout') r.path = [];
   const dx = gx - r.x, dy = gy - r.y, d = Math.hypot(dx, dy);
   r.moving = d > 3;
@@ -816,8 +855,8 @@ function updateReg(r, dt) {
     r.x += ux * s; r.y += uy * s; }
   // in among houses a regiment narrows its front to fit the street (horse in single file, guns one behind another,
   // a marching column three files wide), and opens out again a second and a half after it is clear of them
-  if (((r.kind === 'cav' || r.kind === 'art') && !r.charge) || (r.moving && r.form === 'column')) { const L2 = LAT(r.face), F2 = FWD(r.face);
-    if ([[40, 0], [-40, 0], [0, 40], [24, 28], [-24, 28]].some(([a, b]) => MAP.isBuilt(r.x + L2.x * a + F2.x * b, r.y + L2.y * a + F2.y * b))) r.narrowT = T; }
+  if (((r.kind === 'cav' || r.kind === 'art') && !r.charge) || (r.moving && r.form === 'column') || (r.kind === 'line' && r.moving && r.form !== 'square')) { const L2 = LAT(r.face), F2 = FWD(r.face);
+    if ([[40, 0], [-40, 0], [0, 40], [24, 28], [-24, 28]].some(([a, b]) => { const x = r.x + L2.x * a + F2.x * b, y = r.y + L2.y * a + F2.y * b; return (r.kind !== 'line' || r.form === 'column') && MAP.isBuilt(x, y); }) || MAP.onPath(r.x, r.y) || (MAP.deep && [G.BRIDGE, G.FORD].includes(ground))) r.narrowT = T; }
   r.narrow = T - (r.narrowT ?? -9) < 1.5;
   if (r.kind === 'cav' || r.kind === 'art') { const tr = r.trail || (r.trail = []), lq = tr[tr.length - 1]; if (!lq || Math.hypot(r.x - lq.x, r.y - lq.y) > 8) { tr.push({ x: r.x, y: r.y }); if (tr.length > 90) tr.shift(); } }
   // a march queued with Shift: on to the next stop once this one is reached
@@ -1054,7 +1093,7 @@ function updateObjectives(dt) {
     }
     const was = o.holder || null, gs = o.buildings.map(b => b.holder ? b.holder.side : null);
     // a place whose every building is garrisoned by one side stays theirs until the walls are stormed
-    const walls = gs.every(x => x === 'ro') ? 'ro' : gs.every(x => x === 'ga') ? 'ga' : null;
+    const walls = !gs.length ? null : gs.every(x => x === 'ro') ? 'ro' : gs.every(x => x === 'ga') ? 'ga' : null;
     const now = walls || (ro && !ga ? 'ro' : ga && !ro ? 'ga' : ro && ga ? 'contested' : was === 'contested' ? null : was);
     if (now !== was) { o.holder = now;
       if (now === 'ro' || now === 'ga') { toast({ side: now }, now === 'ro' ? `Your men take ${o.name}` : `The Gauls take ${o.name}`, true); if (now === 'ro') SND.cheer(o.x, o.y); }
@@ -1403,6 +1442,10 @@ function aiTick(me = 'ga') {
     let t = ai.t && ai.t.state !== 'gone' && ai.t.state !== 'rout' && Math.hypot(ai.t.x - r.x, ai.t.y - r.y) < 900 ? ai.t : null;
     if (!t) t = near(x => x.kind !== 'cav' && !x.garrison && Math.hypot(x.x - r.x, x.y - r.y) < 420) || near(x => x.kind !== 'cav' && Math.hypot(x.x - o.x, x.y - o.y) < o.r + 320, o) || near(x => x.kind !== 'cav' && Math.hypot(x.x - r.x, x.y - r.y) < 420);
     ai.t = t;
+    // deep water between us: march for him, which means by the nearest crossing, and think again on the far bank
+    if (t && MAP.wet(r.x, r.y, t.x, t.y) && Math.hypot(t.x - r.x, t.y - r.y) > (r.kind === 'skirm' ? 150 : 40)) {
+      if (!r.charge && (!r.moving || T - (ai.xT ?? -99) > 10)) { ai.xT = T; if (r.kind === 'line' && r.form !== 'column') setForm(r, 'column'); order(r, { type: 'move', x: t.x, y: t.y }); }
+      continue; }
     if (!t) {
       if (o.spot && Math.hypot(o.x - r.x, o.y - r.y) < 90) { ai.role = 'hold'; ai.anchor = { x: r.x, y: r.y }; continue; }   // the place you showed: there, so hold it
       const freeB = o.buildings.find(b => !b.holder);
@@ -1425,17 +1468,17 @@ function aiTick(me = 'ga') {
     if (!lag) ai.waitT = null;
     if (d > want + 35) {
       if (r.kind === 'line' && r.form !== 'column') setForm(r, 'column');
-      const a = Math.atan2(t.y - r.y, t.x - r.x), gx = t.x - Math.cos(a) * want, gy = t.y - Math.sin(a) * want;
+      const a = Math.atan2(t.y - r.y, t.x - r.x), gx0 = t.x - Math.cos(a) * want, gy0 = t.y - Math.sin(a) * want, hide = r.kind === 'skirm' && MAP.nearestWood(gx0, gy0, 100), gx = hide ? hide.x : gx0, gy = hide ? hide.y : gy0; // light troops throw from cover where there is any
       if (!r.moving || Math.hypot(r.tx - gx, r.ty2 - gy) > 60) order(r, { type: 'move', x: gx, y: gy, face: a });
     } else if (r.kind === 'line') {
-      if (r.form !== 'line' && !r.forming && !inWood) { setForm(r, 'line'); r.files = 0; order(r, { type: 'move', x: r.x, y: r.y, face: Math.atan2(t.y - r.y, t.x - r.x) }); }
+      if (r.form !== 'line' && !r.forming && !inWood && !MAP.onPath(r.x, r.y)) { setForm(r, 'line'); r.files = 0; order(r, { type: 'move', x: r.x, y: r.y, face: Math.atan2(t.y - r.y, t.x - r.x) }); }
       const walls = !!t.garrison;
       if (ai.ffWith !== t) { ai.ffWith = t; ai.ffT = T; }
       // catch their breath, shout at the enemy for a few seconds, then in (walls want more nerve)
       const go = r.fat < 30 && r.morale > (walls ? 60 : 45) && T - ai.ffT > (walls ? 10 : me === 'ga' ? 3 : 1);
       if (!r.charge && go && T >= r.noCharge) { order(r, { type: 'charge', target: t }); toast(t, me === 'ga' ? `${r.short} rush ${walls ? t.garrison.name : t.short}!` : `${r.short} advance on ${walls ? t.garrison.name : t.short}`, true); }
     } else if (r.kind === 'skirm' && d < 95 && t.kind !== 'skirm' && !r.moving) { // light troops give ground rather than be caught
-      const a = Math.atan2(r.y - t.y, r.x - t.x); order(r, { type: 'move', x: r.x + Math.cos(a) * 90, y: r.y + Math.sin(a) * 90, face: a + Math.PI });
+      const a = Math.atan2(r.y - t.y, r.x - t.x); const bx = r.x + Math.cos(a) * 110, by = r.y + Math.sin(a) * 110, hide = MAP.nearestWood(bx, by, 80); order(r, { type: 'move', x: hide ? hide.x : bx, y: hide ? hide.y : by, face: a + Math.PI });
     }
   }
 }
@@ -1450,9 +1493,9 @@ function setup() {
   // a fixed field for testing or sharing: add ?seed=123 to the address
   const seedQ = forcedSeed || +new URLSearchParams(location.search).get('seed');
   const seedN = seedQ || (Math.random() * 2 ** 31 | 0);
-  groundNow = forcedSeed ? 'country' : groundPick === 'random' ? GROUNDS[seedN % 2] : groundPick;
+  groundNow = forcedSeed ? 'country' : groundPick === 'random' ? DEAL[seedN % DEAL.length] : groundPick;
   document.querySelectorAll('.ground button').forEach(x => { x.classList.toggle('on', x.dataset.g === groundPick); x.setAttribute('aria-pressed', x.dataset.g === groundPick); });
-  buildTerrain(seedN, { farms: SZ.farms, woods: SZ.woods, ground: groundNow }); bloodC = mk(WW, WH); bctx = bloodC.getContext('2d'); wearReset();
+  buildTerrain(seedN, { ground: groundNow }); bloodC = mk(WW, WH); bctx = bloodC.getContext('2d'); wearReset();
   const N = -Math.PI / 2, S = Math.PI / 2, cx = WW / 2, gy = x => MAP.ridgeY(x), fy = x => MAP.gaRidgeY(x);
   const roR = (type, name, n, dx, dy, brig, short, o = {}) => addReg('ro', type, name, n, cx + dx, gy(cx + dx) + dy, N, { short, brig, ...o });
   const gaR = (type, name, n, dx, dy, short, o = {}) => addReg('ga', type, name, n, cx + dx, fy(cx + dx) + dy, S, { short, ...o });
@@ -1467,6 +1510,9 @@ function setup() {
   const TR = ['Insubres', 'Boii', 'Taurisci', 'Lingones', 'Cenomani', 'Senones', 'Anares', 'Libicii', 'Salluvii', 'Laevi', 'Vertamacori', 'Orobii', 'Lepontii', 'Euganei'];
   TR.forEach((n, i) => gaR('ga_band', `Warband of the ${n}`, 30, -1660 + i * 255, -20, `the ${n}`, { ai: { delay: 2 + (i * 7) % 11 } }));
   [-700, 0, 700, -1350].forEach((x, i) => gaR('ga_gaes', i < 3 ? `The gaesatae, ${['left', 'centre', 'right'][i]}` : 'The gaesatae of Concolitanus', 24, x, i < 3 ? 100 : 60, i < 3 ? `the ${['left', 'centre', 'right'][i]} gaesatae` : 'Concolitanus\'s gaesatae', { ai: { delay: i < 3 ? 0 : 16 } }));
+  // light troops: a few with any army, twice as many on both sides where there are trees to fight from
+  [-1250, -300, 520, 1300].slice(0, groundNow === 'forest' ? 4 : 2).forEach((x, i) => gaR('ga_jav', `Javelin men of the ${['Boii', 'Insubres', 'Senones', 'Lepontii'][i]}`, 14, x, 170, `the ${['Boian', 'Insubrian', 'Senonian', 'Lepontian'][i]} javelins`, { ai: { delay: 0 } }));
+  if (groundNow === 'forest') ['5th', '6th'].forEach((o, i) => roR('ro_vel', `${o} company of velites`, 14, -600 + i * 1200, -130, 'Velites', `${o} velites`));
   gaR('ga_gaes', 'The gaesatae of Aneroestes', 24, 0, -140, 'the king\'s gaesatae', { ai: { delay: 30 } });
   } else {
   // three maniples of hastati with three of principes behind the gaps, and a screen of velites
@@ -1474,14 +1520,16 @@ function setup() {
   roR('ro_hast', '2nd maniple of hastati', 24, 0, 20, 'Hastati', '2nd hastati');
   roR('ro_hast', '3rd maniple of hastati', 24, 210, 20, 'Hastati', '3rd hastati');
   roR('ro_prin', '1st maniple of principes', 24, -105, 135, 'Principes', '1st principes');
-  roR('ro_prin', '2nd maniple of principes', 24, 105, 135, 'Principes', '2nd principes');
-  roR('ro_vel', 'Velites', 14, 0, -110, 'Velites', 'the velites');
+  if (groundNow === 'forest') { // among trees both sides trade a unit of heavy foot for more light troops
+    roR('ro_vel', '1st company of velites', 14, -230, -110, 'Velites', '1st velites'); roR('ro_vel', '2nd company of velites', 14, 0, -120, 'Velites', '2nd velites'); roR('ro_vel', '3rd company of velites', 14, 230, -110, 'Velites', '3rd velites');
+  } else { roR('ro_prin', '2nd maniple of principes', 24, 105, 135, 'Principes', '2nd principes'); roR('ro_vel', 'Velites', 14, 0, -110, 'Velites', 'the velites'); }
   gaR('ga_band', 'Warband of the Insubres', 30, -420, -20, 'the Insubres', { ai: { delay: 6 } });
   gaR('ga_band', 'Warband of the Boii', 30, -140, -20, 'the Boii', { ai: { delay: 3 } });
   gaR('ga_band', 'Warband of the Taurisci', 30, 140, -20, 'the Taurisci', { ai: { delay: 3 } });
-  gaR('ga_band', 'Warband of the Lingones', 30, 420, -20, 'the Lingones', { ai: { delay: 8 } });
+  if (groundNow === 'forest') ['Boii', 'Insubres', 'Senones'].forEach((n, i) => gaR('ga_jav', `Javelin men of the ${n}`, 14, -300 + i * 300, 130, `the ${['Boian', 'Insubrian', 'Senonian'][i]} javelins`, { ai: { delay: 0 } }));
+  else { gaR('ga_band', 'Warband of the Lingones', 18, 420, -20, 'the Lingones', { ai: { delay: 8 } }); gaR('ga_jav', 'Javelin men of the Boii', 12, -300, 120, 'the Boian javelins', { ai: { delay: 0 } }); }
   gaR('ga_gaes', 'The gaesatae', 24, 0, 100, 'the gaesatae', { ai: { delay: 0 } });
-  gaR('ga_gaes', 'The gaesatae of Aneroestes', 24, 0, -120, 'the king\'s gaesatae', { ai: { delay: 24 } });
+  if (groundNow !== 'forest') gaR('ga_gaes', 'The gaesatae of Aneroestes', 24, 0, -120, 'the king\'s gaesatae', { ai: { delay: 24 } });
   }
   if (DEMO) for (const r of regs) if (r.side === 'ro' && r.kind === 'line') r.ai = { delay: r.type === 'ro_prin' ? 22 : 12 };
   aiPlan('ga'); if (DEMO) aiPlan('ro');
@@ -1539,7 +1587,7 @@ function drawScene() {
     if (o.m) { if (o.m.reg.hidden) continue; const v = w2s(o.m.x, o.m.y); drawSprite(ctx, o.m.key, o.m.anim, o.m.dir, o.m.t, v.x, v.y - stepBob(o.m) * z, z); }
     else if (o.flag) drawFlag(ctx, o.flag);
     else { const p = o.p, v = w2s(p.x, p.y);
-      if (p.kind === 'house') { const L = houseLook(p), d = p.b.dmg * p.k; if (p.tower) drawTower(ctx, v, z, L.f); drawSprite(ctx, 'house', L.anim, p.dir, L.t, v.x, v.y, z);
+      if (p.kind === 'house') { const L = houseLook(p), d = p.b.dmg * p.k; drawSprite(ctx, p.spr, L.anim, p.dir, L.t, v.x, v.y, z);
         // shot holes and blown-in windows, then flames licking out while it burns
         if (d >= 18 && L.f < 3) { ctx.setTransform(z, 0, 0, z, Math.round(v.x), Math.round(v.y));
           // shot holes with splintered rims, and scorch where fire has caught
@@ -1803,10 +1851,11 @@ function terrainNotes(r) {
   const out = [], g = MAP.at(r.x, r.y), sk = r.form === 'skirm';
   if (r.garrison) out.push(`Garrisoned in ${r.garrison.name}: a third of the hits, safe from horse, hard to storm`);
   else if (g === G.WOOD) out.push(...(sk ? ['In the wood: take a third of the hits and aim a quarter better,', `hidden beyond ${paces(TERR.wood.hide)} paces until they throw, very hard to shift`]
-    : ['In the wood: some cover and safe from horse,', 'but formed ranks throw badly and cannot form an orbis']));
+    : ['In the wood: some cover and safe from horse, but formed ranks', 'crawl, stay disordered, throw badly and cannot form an orbis. Use the paths']));
+  else if (g === G.PATH && !sk) out.push('On a forest path: strung out three abreast, and light troops', 'throwing from the trees hit you a third more often');
   else if (MAP.nearHedge(r.x, r.y, 30)) out.push('Lining a fence or bank: cover from missiles coming over it, holds better in melee');
   if (r.dis > 0) out.push('Disordered from crossing an obstacle: throwing and fighting worse for a moment');
-  if (g === G.WATER || g === G.FORD) out.push('Wading: slow going, and the ranks fall into disorder');
+  if (g === G.WATER || g === G.FORD || g === G.BROOK) out.push('Wading: slow going, and the ranks fall into disorder');
   else if (g === G.ROAD && r.form === 'column') out.push('On the road: the column marches faster');
   else if (g === G.PLOUGH && (r.kind === 'cav' || r.kind === 'art')) out.push('Ploughland: heavy going for horses and guns');
   if (r.kind === 'art' && MAP.elevAt(r.x, r.y) > 12) out.push('On high ground: the guns see and reach further');
@@ -1822,15 +1871,19 @@ function groundTip(w, s) {
     return [bd.name[0].toUpperCase() + bd.name.slice(1), bd.holder ? (bd.holder.side === 'ro' ? `Held by ${bd.holder.short}` : 'Held by the Gauls: storm it by clicking their garrison') : s && (s.kind === 'line' || s.kind === 'skirm') ? `Click to garrison it with ${s.short}` : 'Empty: select infantry and click to garrison it',
       `Walls ${Math.round(wallsUp(bd) * 100)}% standing: a garrison takes ${Math.round(garr(bd, 'fire') * 100)}% of the missiles`,
       'Horse cannot charge it, and storming it is hard while the walls stand', o ? `${o.name[0].toUpperCase() + o.name.slice(1)} is worth ${o.value} point${o.value > 1 ? 's' : ''} a minute` : ''].filter(Boolean); }
+  if (hd === 3) return [MAP.kind === 'colony' ? 'Town wall' : 'Town bank', 'Men behind it take about half the hits and hold better in melee', 'Climbing it is very slow and leaves a unit disordered for 7 seconds: use the gates'];
   if (hd === 2) return ['Bank and palisade', 'Men lining it take about half the hits and hold better in melee', 'Climbing over leaves a unit disordered for 4 seconds'];
   if (hd) return ['Hedge or wattle fence', 'Men lining it take seven tenths of the hits and hold better in melee', 'Pushing through leaves a unit disordered for 3 seconds, which blunts a charge'];
   if (g === G.WOOD) return ['Wood', ...(horse ? [`Your ${what} cannot go in`] : []), 'Skirmishers move freely, take a third of the hits, aim a quarter better,',
-    `stay hidden beyond ${paces(TERR.wood.hide)} paces until they throw, and are very hard to shift`, 'Formed troops go at half speed, throw badly, cannot form an orbis and charge in badly',
-    'Horse cannot enter'];
+    `stay hidden beyond ${paces(TERR.wood.hide)} paces until they throw, and are very hard to shift`, 'Formed troops crawl at a third of their speed and stay disordered: send them by the paths',
+    'Horse can only go by the paths'];
+  if (g === G.PATH) return ['Forest path', 'The way through for formed troops and horse, three abreast', 'Light troops in the trees beside it hit them a third more often'];
+  if (g === G.BROOK) return ['Brook', 'Easily waded, but it slows men and breaks their ranks for a moment'];
+  if (g === G.WATER && MAP.deep) return ['Deep river', 'Too deep to wade: marches go round by the nearest bridge or ford', 'Javelins carry across it'];
   if (g === G.WATER) return ['Stream', 'Wading is slow and throws the ranks into disorder', 'Marches cross at the nearest bridge or ford by themselves'];
-  if (g === G.FORD) return ['Ford', 'A slow crossing, with a moment of disorder'];
+  if (g === G.FORD) return ['Ford', 'A slow crossing, with a moment of disorder', ...(MAP.deep ? ['One of the few ways over: a good place to catch the enemy half across'] : [])];
   if (g === G.BRIDGE) return ['Bridge', 'Crosses the stream at road speed: a chokepoint worth holding'];
-  if (g === G.ROAD) return MAP.squares.some(q => Math.abs(w.x - q.x) < q.w / 2 && Math.abs(w.y - q.y) < q.h / 2) ? ['Market square', 'Open cobbles: room to form, nowhere to hide'] : ['Road or street', 'Columns march about a third faster'];
+  if (g === G.ROAD) return MAP.squares.some(q => Math.abs(w.x - q.x) < q.w / 2 && Math.abs(w.y - q.y) < q.h / 2) ? [MAP.kind === 'colony' ? 'Forum' : 'Assembly ground', 'Open ground: room to form, nowhere to hide'] : ['Road or street', 'Columns march about a third faster'];
   const ridge = MAP.elevAt(w.x, w.y) > 14 ? ['High ground: men just behind the crest are hidden from the enemy'] : [];
   if (g === G.PLOUGH) return ['Ploughland', 'Heavy going for horses', ...ridge];
   if (g === G.CROP) return ['Standing crops', 'Slightly slower going', ...ridge];
@@ -2032,7 +2085,8 @@ function toast(r, text, important) {
 const ABOUT = {
   ro_hast: ['Your first line: steady men with a big shield and two volleys of pila.', 'Let them take the rush, then swap them out before they tire.'],
   ro_prin: ['Your best fighters: mail shirts, so fewer blows get through, and they hit harder.', 'Keep them fresh just behind the hastati, ready to relieve them.'],
-  ro_vel: ['Light troops who throw javelins without being told.', 'Good in woods, and they pick off chieftains. Pull them back before a charge lands.'],
+  ro_vel: ['Light troops who throw javelins without being told.', 'At their best among trees: hidden, hard to hit, and deadly to anyone strung out on a path. In the open, pull them back before a charge lands.'],
+  ga_jav: ['Gallic light troops: they throw javelins from cover and give ground when you come close.', 'Do not chase them into the trees with hastati. Send velites in after them, or keep to open ground.'],
   ga_band: ['A warband: many men and a fierce first rush, but they tire nearly twice as fast as Romans.', 'Meet them with pila, hold for ten seconds, then wear them down.'],
   ga_gaes: ['Gaesatae: bare-chested, the hardest first rush of all and slow to lose heart.', 'They wear no armour, so pila and javelins hurt them most.'],
 };

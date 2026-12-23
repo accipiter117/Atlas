@@ -24,6 +24,47 @@ body.noui .panel,body.noui #toasts{opacity:0;pointer-events:none}.panel{transiti
 button:hover:not(:disabled){border-color:var(--gold)}button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 button.on{background:var(--red);border-color:#5e120d;color:#f8ebc8}button:disabled{opacity:.35;cursor:default}
 .panel{position:fixed;z-index:3;background:rgba(239,226,192,.95);border:1.5px solid var(--line);box-shadow:0 3px 10px rgba(0,0,0,.35);border-radius:6px}
+
+/* your groups: a header (name, commander) over the group's cards; drag cards between groups */
+.team{display:flex;flex-direction:column;gap:3px;padding:3px 5px 4px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.12)}
+.team.ai{border-color:var(--gold)}.team.drop{outline:2px dashed var(--gold);outline-offset:1px}
+.team .th{display:flex;gap:4px;align-items:center}
+.team .tn{font-weight:700;font-size:11.5px;padding:1px 7px;min-height:24px;background:transparent;color:var(--gold);border-color:transparent;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .tc{font-size:10.5px;padding:1px 6px;min-height:22px}.team .tdel{font-size:12px;padding:0 6px;min-height:22px}
+.team .tcards{display:flex;flex-wrap:wrap;gap:3px}
+.tren{font:inherit;font-size:12px;width:130px;padding:2px 4px}
+.team.tnew{justify-content:center;background:transparent;border-style:dashed}.tadd{font-size:11.5px;background:transparent}
+.cw{position:relative}.cw .cm{position:absolute;right:1px;top:1px;min-height:0;height:17px;width:17px;padding:0;font-size:10px;line-height:1;border-radius:4px;background:rgba(0,0,0,.25);border-color:transparent;opacity:.75}
+.cw .cm:hover{opacity:1}
+.card.auto .nm::before{content:'AI ';color:var(--gold);font-weight:800}
+.card.ghost{position:fixed;z-index:60;pointer-events:none;opacity:.85;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#pop{position:fixed;z-index:55;display:flex;flex-direction:column;gap:3px;padding:8px;width:240px;max-height:70vh;overflow:auto}
+#pop[hidden]{display:none}#pop .ph1{font-size:13px;margin-bottom:2px}#pop .ph{font-size:11px;color:var(--dim);margin-top:5px}
+#pop button{text-align:left;font-size:12px;min-height:28px}#pop button small{display:block;font-size:10.5px;color:var(--dim);font-weight:400}#pop button.on small{color:inherit;opacity:.8}
+.team .tf{min-height:22px;padding:0 5px;font-size:10px;background:transparent;border-color:transparent}.team .tsum{font-size:10.5px;color:var(--dim)}
+.team.fold .tcards{display:none}
+#cards{max-height:40vh;overflow-y:auto}
+#cards.compact .card{width:94px;font-size:11px}#cards.compact .card .st{display:none}#cards.compact .team .tcards{gap:2px}
+
+/* the strip of unit tabs, split into groups by break markers */
+#cards .strip{display:flex;flex-wrap:wrap;gap:3px;align-items:stretch}
+#cards .tab{position:relative;width:40px;height:50px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;min-height:0}
+#cards .tab img{position:absolute;left:0;top:-2px;width:40px;height:40px;image-rendering:pixelated;pointer-events:none}
+#cards .tab b{position:relative;font-size:10.5px;line-height:1;margin-bottom:4px;padding:1px 3px;border-radius:3px;background:rgba(0,0,0,.55);color:#f3e3b5;letter-spacing:.3px}
+#cards .tab em{position:absolute;left:2px;right:2px;bottom:1px;height:2px;border-radius:1px}
+#cards .tab.auto::after{content:'AI';position:absolute;right:1px;top:1px;font-size:8px;font-weight:800;color:#1a1208;background:var(--gold);border-radius:2px;padding:0 2px;line-height:10px}
+#cards .tab.fight{box-shadow:inset 0 0 0 1.5px #d9553f}#cards .tab.dead{opacity:.4}
+#cards .brk{width:12px;min-height:0;height:50px;padding:0;border-radius:3px;background:rgba(240,200,90,.22);border:1px solid var(--gold);font-size:9px;font-weight:800;color:var(--gold);cursor:grab;writing-mode:vertical-rl}
+#cards .brk.first{cursor:pointer;background:rgba(240,200,90,.12)}#cards .brk.ai{background:var(--gold);color:#1a1208}
+#cards .brk:not(.first){margin-left:6px}
+#cards .addbrk{width:22px;min-height:0;height:50px;padding:0;border-style:dashed;background:transparent;cursor:grab}
+#cards .ins{box-shadow:-3px 0 0 var(--gold)}#cards .ins.insr{box-shadow:3px 0 0 var(--gold)}
+.tab.ghost,.brk.ghost,.addbrk.ghost{position:fixed;z-index:60;pointer-events:none;opacity:.85}
+#hcard{position:fixed;z-index:56;width:260px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;font-size:12px}
+#hcard[hidden]{display:none}#hcard .hn{font-size:13px}#hcard .hs{color:var(--dim)}#hcard .hl{font-size:11.5px;opacity:.85}
+#hcard .hb{display:block;height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}#hcard .hb em,#hcard .hb u{display:block;height:100%}#hcard .hb u{background:#7fb2d9}
+#hcard .hbtn{display:flex;gap:4px;flex-wrap:wrap}#hcard .hbtn button{font-size:11.5px;min-height:26px;padding:2px 8px}#hcard small{color:var(--dim);font-size:10.5px}
+#cards.compact .card{width:40px}
 </style>
 </head>
 <body>
@@ -73,7 +114,8 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
 <div id="help" class="panel" hidden>
   <h3>Orders</h3>
   <p>Point at any order, unit card or number on the panels for what it does and what it would do right now.</p>
-  <p><b>Click</b> a unit (or its card, or <kbd>1</kbd> to <kbd>9</kbd>) to command it. The camera follows it. <b>Shift-click</b> makes a group; click a line's name (or <kbd>B</kbd>) to take all its units at once.</p>
+  <p><b>Click</b> a unit (or its card, or <kbd>1</kbd> to <kbd>9</kbd>) to command it. The camera follows it. <b>Shift-click</b> adds units to your selection; click a break and Select the group (or <kbd>B</kbd>) to take all its units at once.</p>
+  <p><b>Unit tabs</b> show each unit's officer, a letter for its type and its number; hover one for its full card. <b>Break markers</b> make groups: the units between two breaks are one group. Drag the <b>+</b> between two tabs to add a break, drag tabs and breaks to rearrange, and drag a break off the strip to remove it. Click a break for its group's menu: select the group, or hand it to an AI commander (Attack, Hold, Defend a place, Support another group, or his own judgement), then click the map to show him where. <b>Own orders</b> (<kbd>O</kbd>) leaves one unit to fight on its own. Any order you give takes a unit back. <b>Break off</b> (<kbd>G</kbd>) pulls a unit out of a melee: it falls back about 70 paces but loses some men as it turns; foot cannot get away from horse.</p>
   <p><b>Drag</b> on the ground to draw where a unit should stand: the length sets how wide and how deep. <b>Click the ground</b> to march, <b>Shift-click</b> to queue stops, <b>click an enemy</b> to move up to them.</p>
   <p><kbd>X</kbd> charge &middot; <kbd>E</kbd> relieve the line &middot; <kbd>L</kbd> line &middot; <kbd>C</kbd> column &middot; <kbd>T</kbd> testudo &middot; <kbd>Q</kbd> orbis &middot; <kbd>H</kbd> hold pila &middot; <kbd>Z</kbd> halt &middot; <kbd>R</kbd> reinforce</p>
   <p><b>Right-drag</b> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to look around, <b>scroll</b> to zoom, <kbd>F</kbd> to follow again, <kbd>Space</kbd> to pause, <kbd>M</kbd> for sound, <kbd>U</kbd> to hide the interface.</p>
@@ -82,7 +124,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
   <p><b>Tiredness.</b> The blue bar on each card. Fighting wears men out, and spent men hit half as hard. Gauls hit much harder in their first rush but tire nearly twice as fast: ride out the first ten seconds.</p>
   <p><b>Relieve the line.</b> When a maniple tires, press <kbd>E</kbd>. The nearest fresh unit behind steps up, pila first, and the tired one falls back to rest. Keep the principes close behind.</p>
   <p><b>Testudo</b> is almost proof against missiles but slow and poor in a fight. <b>Orbis</b> faces every way. Charging downhill into men who are tired, disordered or caught from the flank goes best: hover over an enemy to see the odds and why.</p>
-  <p><b>The ground.</b> Farmsteads, the hamlet and the chieftain's hall score points every minute. Woods hide light troops and break up formed ranks. Fences and banks give cover, and disorder whoever climbs them.</p>
+  <p><b>The ground.</b> Farmsteads, hamlets, town quarters, clearings, bridges and fords score points every minute. Woods hide light troops, and formed ranks can only crawl through them: send hastati, principes and horse along the paths, with velites in the trees on either side, because javelins thrown from cover hit men on a path a third more often. A wide river can only be crossed at a bridge or a ford. Fences and banks give cover, and disorder whoever climbs them; go into a town by its gates.</p>
   <p class="credits">Sprites from the Atlas Sprite Forge. All sound and music is made in the browser.</p>
 </div>
 
@@ -129,6 +171,8 @@ body.noui #tip{display:none}
     <button data-c="relieve">Relieve the line<small>E</small></button>
     <button data-c="hold">Hold pila<small>H</small></button>
     <button data-c="halt">Halt<small>Z</small></button>
+    <button data-c="breakoff">Break off<small>G</small></button>
+    <button data-c="auto">Own orders<small>O</small></button>
     <button data-c="reinforce">Reinforce<small>R</small></button>
   </div>
   <div id="cards"></div>
@@ -144,7 +188,7 @@ body.noui #tip{display:none}
 .diff{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}.diff span{color:var(--dim);margin-right:4px}.diff button{margin:0;font-size:14px;padding:6px 12px;background:var(--wood2);border-color:var(--line);color:var(--ink)}.diff button.on{background:var(--red);border-color:#5e120d;color:#f8ebc8}
 .size{display:flex;align-items:stretch;gap:6px;margin-top:14px;flex-wrap:wrap}.size span{color:var(--dim);margin-right:4px;align-self:center}
 .size button{flex:1 1 0;margin:0;font-size:14px;padding:6px 12px;background:var(--wood2);border-color:var(--line);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:44px}.size button.on{background:var(--red);border-color:#5e120d;color:#f8ebc8}
-.size[hidden]{display:none}.size small{font-size:11.5px;color:var(--dim);font-weight:400}.size button.on small{color:#ecd6a4}
+.size[hidden]{display:none}.size.ground{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr))}.size.ground span{grid-row:1/3}.size small{font-size:11.5px;color:var(--dim);font-weight:400}.size button.on small{color:#ecd6a4}
 .startrow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}.startrow button{margin-top:14px}
 .cover .tutbtn{background:var(--wood2);border-color:var(--line);display:flex;flex-direction:column;align-items:flex-start}.cover .tutbtn small{font-size:11.5px;color:var(--dim)}
 .cover .tutbtn.first{border-color:#ff7a1a;box-shadow:0 0 0 2px rgba(255,122,26,.35)}
@@ -160,8 +204,8 @@ body.noui #tip{display:none}
   <div class="box">
     <h2>A Not So Fragile Antiquity</h2>
     <p>225 BC. The Gauls have crossed the Alps, and only your maniples stand on the road to Rome.</p>
-    <p>Hold the hastati together through the first rush, pila first, then bring up the principes. Take the farmsteads for points until nightfall, or break the warbands outright.</p>
-    <div class="size era" role="group" aria-label="Era" hidden><span>Era</span><button data-era="over-the-top-1815" aria-pressed="false">1815<small>Redcoats against the French</small></button><button data-era="not-so-fragile-antiquity" class="on" aria-pressed="true">225 BC<small>Rome against the Gauls (early build)</small></button></div><div class="size ground" role="group" aria-label="Ground"><span>Ground</span><button data-g="random" class="on" aria-pressed="true">Random<small>Either one</small></button><button data-g="country" aria-pressed="false">Open country<small>Farmsteads and a grove</small></button><button data-g="villages" aria-pressed="false">Hamlets<small>Round houses on the roads</small></button></div>
+    <p>Hold the hastati together through the first rush, pila first, then bring up the principes. Take the farms, crossings and clearings for points until nightfall, or break the warbands outright.</p>
+    <div class="size era" role="group" aria-label="Era" hidden><span>Era</span><button data-era="over-the-top-1815" aria-pressed="false">1815<small>Redcoats against the French</small></button><button data-era="not-so-fragile-antiquity" class="on" aria-pressed="true">225 BC<small>Rome against the Gauls (early build)</small></button></div><div class="size" role="group" aria-label="Size of battle"><span>Size</span><button data-s="skirmish" class="on" aria-pressed="true">Skirmish<small>Six units each, a small field, 15 minutes</small></button><button data-s="grand" aria-pressed="false">Grand battle<small>A whole legion, about 20 units each, 30 minutes. Use commanders</small></button></div><div class="size ground" role="group" aria-label="Ground"><span>Ground</span><button data-g="random" class="on" aria-pressed="true">Random<small>Mostly fields, rivers and forest</small></button><button data-g="river" aria-pressed="false">Fields and river<small>A wide river, few crossings</small></button><button data-g="country" aria-pressed="false">Farmland<small>Small fields, woods, a brook</small></button><button data-g="forest" aria-pressed="false">Deep forest<small>Paths, ambushes, a sacred grove</small></button><button data-g="villages" aria-pressed="false">Hamlets<small>Fenced yards on the roads</small></button><button data-g="gaultown" aria-pressed="false">Gallic town<small>A timber bank, halls and yards</small></button><button data-g="colony" aria-pressed="false">Italian colony<small>Stone walls, straight streets, a forum</small></button></div>
     <p class="dim">Click a unit to command it, drag on the ground to draw its line, <kbd>X</kbd> to charge, <kbd>E</kbd> to relieve a tired line. The rest is under Controls.</p>
     <div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div>
     <div id="progbar"><div id="prog"></div></div>
@@ -169,7 +213,7 @@ body.noui #tip{display:none}
   </div>
 </div>
 <div id="end" class="cover" hidden>
-  <div class="box"><h2 id="endT"></h2><p id="endP"></p><div class="size era" role="group" aria-label="Era" hidden><span>Era</span><button data-era="over-the-top-1815" aria-pressed="false">1815<small>Redcoats against the French</small></button><button data-era="not-so-fragile-antiquity" class="on" aria-pressed="true">225 BC<small>Rome against the Gauls (early build)</small></button></div><div class="size ground" role="group" aria-label="Ground"><span>Ground</span><button data-g="random" class="on" aria-pressed="true">Random<small>Either one</small></button><button data-g="country" aria-pressed="false">Open country<small>Farmsteads and a grove</small></button><button data-g="villages" aria-pressed="false">Hamlets<small>Round houses on the roads</small></button></div><div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div><button id="again">Fight again</button></div>
+  <div class="box"><h2 id="endT"></h2><p id="endP"></p><div class="size era" role="group" aria-label="Era" hidden><span>Era</span><button data-era="over-the-top-1815" aria-pressed="false">1815<small>Redcoats against the French</small></button><button data-era="not-so-fragile-antiquity" class="on" aria-pressed="true">225 BC<small>Rome against the Gauls (early build)</small></button></div><div class="size" role="group" aria-label="Size of battle"><span>Size</span><button data-s="skirmish" class="on" aria-pressed="true">Skirmish<small>Six units each, a small field, 15 minutes</small></button><button data-s="grand" aria-pressed="false">Grand battle<small>A whole legion, about 20 units each, 30 minutes. Use commanders</small></button></div><div class="size ground" role="group" aria-label="Ground"><span>Ground</span><button data-g="random" class="on" aria-pressed="true">Random<small>Mostly fields, rivers and forest</small></button><button data-g="river" aria-pressed="false">Fields and river<small>A wide river, few crossings</small></button><button data-g="country" aria-pressed="false">Farmland<small>Small fields, woods, a brook</small></button><button data-g="forest" aria-pressed="false">Deep forest<small>Paths, ambushes, a sacred grove</small></button><button data-g="villages" aria-pressed="false">Hamlets<small>Fenced yards on the roads</small></button><button data-g="gaultown" aria-pressed="false">Gallic town<small>A timber bank, halls and yards</small></button><button data-g="colony" aria-pressed="false">Italian colony<small>Stone walls, straight streets, a forum</small></button></div><div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div><button id="again">Fight again</button></div>
 </div>
 
 <script>window.ANTIQUITY_DEMO = true;</script>

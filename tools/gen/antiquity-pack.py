@@ -10,7 +10,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 SHEETS = os.path.join(ROOT, 'forge', 'voxel', 'sheets')
 OUT = os.path.join(ROOT, 'not-so-fragile-antiquity')
 KEYS = {'ro_hast': 'roman-hastatus', 'ro_prin': 'roman-princeps', 'ro_vel': 'roman-velite', 'ro_cent': 'roman-centurion',
-        'ga_green': 'gaul-warrior-green', 'ga_blue': 'gaul-warrior-blue', 'ga_gaes': 'gaul-gaesatus', 'ga_chief': 'gaul-chieftain', 'house': 'round-house'}
+        'ga_green': 'gaul-warrior-green', 'ga_blue': 'gaul-warrior-blue', 'ga_gaes': 'gaul-gaesatus', 'ga_chief': 'gaul-chieftain', 'ga_jav': 'gaul-javelin',
+        'house': 'round-house', 'hall': 'long-hall', 'granary': 'granary', 'domus': 'domus', 'temple': 'temple'}
 SKIP = {'hurt', 'attack', 'walk'}  # drawn in the Forge, not used in the battle
 MAXW = 2048
 

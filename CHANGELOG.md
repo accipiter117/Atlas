@@ -1,5 +1,13 @@
 # Changelog
 
+## A Not So Fragile Antiquity: new battlefields (23 Dec 2026)
+- Six kinds of ground on the start screen: Fields and river, Farmland, Deep forest, Hamlets, Gallic town, Italian colony. Random deals the first three two times in three.
+- A wide river that can only be crossed at a bridge or a ford. Marches and charges find the crossing by themselves, and the bridge and the ford are worth 2 points each.
+- Many more woods, with paths cut through them. Formed men crawl among trees and never keep their ranks there, so they and horse go by the paths, strung out three abreast. Light troops move freely, and hit men on a path a third more often from the trees beside it.
+- Towns of the time. The Gallic town has a timbered bank, round houses, long halls and granaries in fenced yards, and an open assembly ground. The Italian colony has stone walls and gates, straight paved streets, tiled houses and a forum with a temple. The church, tower and market square are gone.
+- Gallic javelin men join the enemy, and both sides bring more light troops to a forest. Small period fields, stooks of corn, brooks, a sacred grove.
+- Five new Forge models: Gallic javelin man, long hall, granary, tiled house, temple. Hover tips cover all the new ground.
+
 ## Over the Top: 1815: Fight the undead (23 Dec 2026)
 - New Enemy choice on the start screen: The French, or Fight the undead. You are always the British. The undead army is the French order of battle drawn from the undead Sprite Forge sheets (merged from pull request 16), with each line infantryman given one of the six line variants, picked from the battle's seed so a replay looks the same.
 - The undead sheets and their layout load only when the mode is chosen, and the living French sheets are dropped while it is on, so only one French army is ever held in memory. Phones and small tablets use three of the six line variants to stay within their memory.
