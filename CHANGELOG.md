@@ -1,5 +1,8 @@
 # Changelog
 
+## Sprite Forge workshop: work is kept again (23 Dec 2026)
+- The workshop saved a copy of every built-in model along with yours. With more than 950 of them that no longer fitted in the browser's store, so nothing was kept after a reload. It now saves only the units you have added or changed.
+
 ## A Not So Fragile Antiquity: triarii, horse, scorpios and the chief's guard join the battle (23 Dec 2026)
 - Rome gains the triarii (a half-size third line of veterans who kneel with spears planted), a squadron of equites on each wing and a scorpio with its two crew. A grand battle has four maniples of triarii, four squadrons and two pairs of scorpios.
 - The Gauls gain the soldurii (mailed nobles who stand in a ring round their chief), a band of spearmen and a squadron of noble horse; three bands and three squadrons in a grand battle. In a forest both sides leave their horse and engines behind and bring light troops.

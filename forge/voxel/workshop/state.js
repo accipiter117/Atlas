@@ -58,7 +58,9 @@ let saveTimer = null;
 export function save() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    try { localStorage.setItem(KEY, JSON.stringify({ units: W.units, unitId: W.unitId, tab: W.tab })); W.savedAt = new Date(); emit('saved'); } catch { emit('save-failed'); }
+    // only what differs from the built-in models: a browser keeps about 5 MB, and all of them together no longer fit
+    const units = Object.fromEntries(Object.entries(W.units).filter(([id, u]) => !W.builtIn[id] || JSON.stringify(u) !== JSON.stringify(W.builtIn[id])));
+    try { localStorage.setItem(KEY, JSON.stringify({ units, unitId: W.unitId, tab: W.tab })); W.savedAt = new Date(); emit('saved'); } catch { emit('save-failed'); }
   }, 300);
 }
 
