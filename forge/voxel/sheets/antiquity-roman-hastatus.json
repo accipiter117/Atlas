@@ -1,0 +1,299 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "antiquity-roman-hastatus",
+  "name": "Hastatus",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 64,
+        "h": 92
+      },
+      "origin": {
+        "x": 32,
+        "y": 78
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0,
+        5,
+        6,
+        7,
+        8,
+        7,
+        6,
+        5
+      ]
+    },
+    "idle-s": {
+      "ms": 140,
+      "length": 16,
+      "loop": true,
+      "y": 736,
+      "frame": {
+        "w": 76,
+        "h": 80
+      },
+      "origin": {
+        "x": 38,
+        "y": 62
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "march": {
+      "ms": 55,
+      "length": 16,
+      "loop": true,
+      "y": 1376,
+      "frame": {
+        "w": 96,
+        "h": 92
+      },
+      "origin": {
+        "x": 48,
+        "y": 70
+      }
+    },
+    "march-s": {
+      "ms": 55,
+      "length": 16,
+      "loop": true,
+      "y": 2112,
+      "frame": {
+        "w": 76,
+        "h": 80
+      },
+      "origin": {
+        "x": 38,
+        "y": 62
+      }
+    },
+    "run": {
+      "ms": 38,
+      "length": 16,
+      "loop": true,
+      "y": 2752,
+      "frame": {
+        "w": 96,
+        "h": 84
+      },
+      "origin": {
+        "x": 48,
+        "y": 66
+      }
+    },
+    "run-p": {
+      "ms": 38,
+      "length": 16,
+      "loop": true,
+      "y": 3424,
+      "frame": {
+        "w": 104,
+        "h": 88
+      },
+      "origin": {
+        "x": 52,
+        "y": 70
+      }
+    },
+    "throw": {
+      "ms": 60,
+      "length": 16,
+      "loop": false,
+      "y": 4128,
+      "frame": {
+        "w": 132,
+        "h": 104
+      },
+      "origin": {
+        "x": 66,
+        "y": 80
+      }
+    },
+    "stab": {
+      "ms": 48,
+      "length": 15,
+      "loop": false,
+      "y": 4960,
+      "frame": {
+        "w": 104,
+        "h": 84
+      },
+      "origin": {
+        "x": 52,
+        "y": 64
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        0
+      ]
+    },
+    "brace": {
+      "ms": 180,
+      "length": 8,
+      "loop": true,
+      "y": 5632,
+      "frame": {
+        "w": 76,
+        "h": 80
+      },
+      "origin": {
+        "x": 38,
+        "y": 62
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "brace-march": {
+      "ms": 70,
+      "length": 16,
+      "loop": true,
+      "y": 6272,
+      "frame": {
+        "w": 76,
+        "h": 80
+      },
+      "origin": {
+        "x": 38,
+        "y": 62
+      }
+    },
+    "roof": {
+      "ms": 180,
+      "length": 8,
+      "loop": true,
+      "y": 6912,
+      "frame": {
+        "w": 72,
+        "h": 80
+      },
+      "origin": {
+        "x": 36,
+        "y": 64
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "roof-march": {
+      "ms": 70,
+      "length": 16,
+      "loop": true,
+      "y": 7552,
+      "frame": {
+        "w": 72,
+        "h": 80
+      },
+      "origin": {
+        "x": 36,
+        "y": 64
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 8192,
+      "frame": {
+        "w": 76,
+        "h": 80
+      },
+      "origin": {
+        "x": 38,
+        "y": 62
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 8832,
+      "frame": {
+        "w": 104,
+        "h": 92
+      },
+      "origin": {
+        "x": 52,
+        "y": 66
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after finds and ancient descriptions",
+  "size": {
+    "w": 2112,
+    "h": 9568
+  },
+  "image": "antiquity-roman-hastatus.png"
+}

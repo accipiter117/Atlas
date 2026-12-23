@@ -1,0 +1,145 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "antiquity-roman-velite",
+  "name": "Velite",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 64,
+        "h": 92
+      },
+      "origin": {
+        "x": 32,
+        "y": 78
+      }
+    },
+    "march": {
+      "ms": 55,
+      "length": 16,
+      "loop": true,
+      "y": 736,
+      "frame": {
+        "w": 96,
+        "h": 92
+      },
+      "origin": {
+        "x": 48,
+        "y": 70
+      }
+    },
+    "run": {
+      "ms": 38,
+      "length": 16,
+      "loop": true,
+      "y": 1472,
+      "frame": {
+        "w": 96,
+        "h": 84
+      },
+      "origin": {
+        "x": 48,
+        "y": 66
+      }
+    },
+    "throw": {
+      "ms": 60,
+      "length": 16,
+      "loop": false,
+      "y": 2144,
+      "frame": {
+        "w": 132,
+        "h": 104
+      },
+      "origin": {
+        "x": 66,
+        "y": 80
+      }
+    },
+    "stab": {
+      "ms": 48,
+      "length": 15,
+      "loop": false,
+      "y": 2976,
+      "frame": {
+        "w": 104,
+        "h": 84
+      },
+      "origin": {
+        "x": 52,
+        "y": 64
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 3648,
+      "frame": {
+        "w": 76,
+        "h": 80
+      },
+      "origin": {
+        "x": 38,
+        "y": 62
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 4288,
+      "frame": {
+        "w": 104,
+        "h": 92
+      },
+      "origin": {
+        "x": 52,
+        "y": 66
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after finds and ancient descriptions",
+  "size": {
+    "w": 2112,
+    "h": 5024
+  },
+  "image": "antiquity-roman-velite.png"
+}

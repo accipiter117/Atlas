@@ -35,7 +35,7 @@ export default [
   {
     // Over the Top: 1815 (over-the-top-1815/): a standalone Napoleonic battle page. Plain scripts sharing
     // three globals: the sprite index (meta.js), the sound engine (audio.js) and the game (game.js).
-    files: ['over-the-top-1815/**/*.js'],
+    files: ['over-the-top-1815/**/*.js', 'not-so-fragile-antiquity/**/*.js'],
     languageOptions: { ecmaVersion: 2024, sourceType: 'script', globals: { ...globals.browser, SND: 'readonly' } },
     rules: shared,
   },

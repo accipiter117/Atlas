@@ -1,5 +1,52 @@
 # Changelog
 
+## Both battle games: a strip of unit tabs with break markers (23 Dec 2026)
+- Each unit is now a small tab: its officer, a letter for its type and its own number (L44 is the 44th, line infantry; H1 the 1st hastati). Hovering a tab pops up its full card straight away, with Select, Own orders and Reinforce.
+- Groups are made with break markers: the units between two breaks are one group. Drag the + between two tabs to add a break (or click it to put one before the selected unit), drag tabs and breaks to rearrange, and drag a break off the strip (or use its menu) to remove it.
+- Click a break for its group's menu: select the group, or hand it to an AI commander. A break under a commander turns gold and shows the stance's letter.
+- No starting groupings: every battle starts as one group. Keys 1 to 9 follow the order of the tabs.
+
+## Both battle games: no marching through the enemy (23 Dec 2026)
+- Whenever men of two enemy units touch, there is a melee: the unit walking into the other strikes with the same shock as a charge, whether or not either had picked the other as a target. Guns and garrisons never start it, but can be struck.
+- Friendly units can march through each other, at seven tenths of their pace while inside the other's ranks.
+
+## Over the Top: 1815 and A Not So Fragile Antiquity: groups, AI commanders, grand battles, breaking off (23 Dec 2026)
+Both games:
+- Your own groups replace the brigade headers. Drag a card onto another group (or onto New group), or use the small menu on each card. Double-click a group's name to rename it; fold a group away with its arrow. Click a name (or B) to select the whole group.
+- Commander: hand a whole group to an AI commander with a stance (Attack, Hold, Defend a place, Support another group, or his own judgement), then click the map to show him where. A flag marks the place. Units keep their place in the group's shape.
+- Own orders (O): any single unit can be left to fight on its own. Any order you give takes a unit back.
+- Grand battle size: a corps each in 1815 (26 British and 30 French units, 35 minutes) and a whole legion against a Gallic host in 225 BC (20 Roman and 19 Gallic units, 30 minutes). Cards turn compact when there are many.
+- Break off (G): pull a unit out of a melee. It falls back about 70 paces at a run, but the enemy gets a last round of blows as it turns and it comes out shaken and disordered. Horse get away from foot at half the cost; foot cannot outrun horse. The AI uses it too when a fight is hopeless.
+
+## Choose your era on the start screen (23 Dec 2026)
+- The start and end screens of Over the Top: 1815 and A Not So Fragile Antiquity have an Era choice, 1815 or 225 BC, that switches between the two games. A Not So Fragile Antiquity goes live as an early build.
+
+## A Not So Fragile Antiquity: hover tips for everything you command (22 Dec 2026)
+- Point at any order for what it does, when to use it, its key, and what it would do for the selected unit right now (who would relieve whom, the odds of a charge, how many men a draft brings).
+- Greyed orders say why they cannot be used, on hover and on click.
+- Unit cards explain what the unit is for, its pila, its morale and energy bars, and any trouble it is in (disordered, wavering, tired).
+- The strength bars, clock, reserve, points, map and top buttons have tips too. Pointing at a unit on the field now says what it is for and how it is holding up in words.
+
+## A Not So Fragile Antiquity: first look (22 Dec 2026)
+An early build for Matthew to steer, not the finished game. Rome against the Gauls in 225 BC, on the Over the Top: 1815 engine, in its own folder (`not-so-fragile-antiquity/`). The 1815 game is unchanged.
+- Eight new Forge soldiers on a new ancient body (`ancient-infantry`): hastatus, princeps, velite and centurion; two Gallic warriors, a gaesatus and a chieftain. Romans have a pilum set and a sword set, the throw, the stab, the shield wall and the testudo. A Gallic round house stands whole, burns, falls in and ends as charred posts.
+- One skirmish: three maniples of hastati, two of principes and the velites against four warbands and two bands of gaesatae, on open country or hamlets.
+- Pila are thrown by themselves at about 30 paces, two volleys a maniple. They kill a few, drag down shields and disorder the target.
+- Men tire. Gauls hit much harder in their first rush and tire nearly twice as fast.
+- Relieve the line (E): the nearest fresh unit behind takes over and the tired one falls back to rest.
+- Testudo (T) and orbis (Q) replace the square. Hedges are now partly wattle fences, stone walls are banks with a palisade, and bridges are timber.
+- Parchment panels with Cinzel and EB Garamond, after Imperium. Horns, carnyx, shields and pila are made live in the browser.
+- `preview.html` plays the computer against itself. Still to come: triarii, horse, chariots, slingers, archers, engines, the marching camp, the oppidum and the tutorial.
+
+## Imperium, battle healing and river crossings (22 Dec 2026)
+- Units that stay out of the fighting for a full round get 3 men back each turn; your bodyguard gets 12 back out of combat and 5 even while fighting. Healed men walk back into the ranks.
+- Every bridge and ford now has dry land on both banks, and the two banks are always joined (a second crossing is added where a river had only one).
+
+## Imperium published as a standalone page (22 Dec 2026)
+- New folder imperium/: the Roman Republic game built as a claude.ai artifact, now playable at https://accipiter117.github.io/Atlas/imperium/ (one self-contained index.html with its map, sprites, portraits and fonts).
+- Saves on this page go to the browser's local storage; the export and import save file in the menu moves a game between this page and the claude.ai version.
+- The offline worker (sw.js) leaves imperium/ alone, like the other standalone pages, so it always loads fresh and never falls back to the strategy game's page.
+- README links to it.
 ## Sprite Forge and Over the Top: 1815, the undead French army (23 Dec 2026, on a branch for approval)
 - Every French unit now has an undead twin, built from its own living parts so it keeps its uniform, kit and weapon: grenadier, Old Guard, voltigeur, chasseur, sapeur (a skull with a ragged beard), officer, both foot gunners, the horse gunner, the cuirassier, chasseur a cheval and hussar on dead horses, the 8-pounder and the limbered 8-pounder with its dead team and skeleton driver. Model ids are the living id plus `-undead`.
 - Dead horses: ribs through the hide, a skull for a head with dark sockets, a faint glint and teeth, lower legs bare bone, a thin mane and a ragged tail. Riders and the limber driver use the foot soldier's undead parts moved onto the horse, so every rotting piece works on foot, mounted or driving.
