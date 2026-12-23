@@ -1544,3 +1544,10 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
   breaking off, and the hidden reserve are left out.
 - Friends pass through each other at 0.7 of their pace while their centres are close, so lines can be passed through
   (as the Roman relief does) but not instantly.
+
+## December 2026: unit tabs and break markers replace cards and named groups (both battle games)
+- Matthew found the cards too big and the default groupings unhelpful. Units are tabs in one strip; break markers split
+  it into groups (the strip always starts with a fixed break for the first group). Groups are named Group 1, 2 and so
+  on by their place in the strip; an AI commander belongs to the break that starts his group, so he moves with it.
+- A tab moved into a group under a commander is handed to him; moved out, it keeps acting on its own until given an order.
+- The full card opens on hover above the order panel, so it never covers the order buttons.

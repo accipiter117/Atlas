@@ -1,5 +1,11 @@
 # Changelog
 
+## Both battle games: a strip of unit tabs with break markers (23 Dec 2026)
+- Each unit is now a small tab: its officer, a letter for its type and its own number (L44 is the 44th, line infantry; H1 the 1st hastati). Hovering a tab pops up its full card straight away, with Select, Own orders and Reinforce.
+- Groups are made with break markers: the units between two breaks are one group. Drag the + between two tabs to add a break (or click it to put one before the selected unit), drag tabs and breaks to rearrange, and drag a break off the strip (or use its menu) to remove it.
+- Click a break for its group's menu: select the group, or hand it to an AI commander. A break under a commander turns gold and shows the stance's letter.
+- No starting groupings: every battle starts as one group. Keys 1 to 9 follow the order of the tabs.
+
 ## Both battle games: no marching through the enemy (23 Dec 2026)
 - Whenever men of two enemy units touch, there is a melee: the unit walking into the other strikes with the same shock as a charge, whether or not either had picked the other as a target. Guns and garrisons never start it, but can be struck.
 - Friendly units can march through each other, at seven tenths of their pace while inside the other's ranks.
