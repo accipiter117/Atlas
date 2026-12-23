@@ -6,6 +6,8 @@ import { createMatch, step, spawnOptions, squadOf, weaponOf, weaponIdOf, eyeOf, 
 import { seedFrom } from './sim/rng.js';
 import { buildMap, raycast, heightAt, groundAt, lineClear } from './sim/map.js';
 import { createBots, botCommands } from './ai/bots.js';
+import { setPainter } from './render/textures.js';
+import { setWeatherEnabled } from './render/weathering.js';
 import { buildWorld, buildPoints } from './render/world.js';
 import { SoldierView, loadSheet } from './render/soldiers.js';
 import { ViewModel, buildGun, gunEnvironment } from './render/viewmodel.js';
@@ -77,6 +79,13 @@ renderer.autoClear = false;
 // shader pieces, so it has to happen here, before anything is drawn.
 const look = lookOf(params, settings.look);
 const decay = look === 'decay' ? (patchShaders(rules.looks.decay), new DecayView(renderer, rules.looks.decay)) : null;
+// Decay's own art (textures, baked corner lighting, signs and dressing, a painted sky) loads
+// only when Decay is chosen, and takes over the painting of every texture before the world is built.
+if (decay) {
+  decay.art = await import('./render/decayArt.js');
+  setPainter((name, opts) => decay.art.paint(name, opts, rules.looks.decay));
+  setWeatherEnabled(false);
+}
 document.documentElement.dataset.look = look;
 decay?.setCrt(settings.crt);
 decay?.setStill(reduceMotion);
@@ -135,12 +144,13 @@ function showMap(id, condId = settings.conditions) {
   const theme = themeFor(id, cond);
   const gfx = rules.game.graphics[settings.quality] ?? rules.game.graphics.high;
   const look = { ...rules.game.look, clutter: { ...rules.game.look.clutter, scale: gfx.clutter ?? 1 } };
-  world = buildWorld(scene, buildMap(rules.maps[id], rules.terrain), colours, theme, look);
+  const built = buildMap(rules.maps[id], rules.terrain);
+  world = buildWorld(scene, built, colours, theme, look);
   // A big map needs the camera to see further (its sky and mountains sit further out).
   const m = rules.maps[id], half = Math.hypot((m.grid[0].length * m.tile) / 2, (m.grid.length * m.tile) / 2);
   camera.far = Math.max(1500, 900 + half * 2.2);
   camera.updateProjectionMatrix();
-  decay?.afterWorld(world.root, scene, camera);
+  decay?.afterWorld(world.root, scene, camera, built, theme, `${id}:${cond}`);
   viewModel.setLight(theme);
   weather.scale = rules.game.graphics[settings.quality]?.particles ?? 1;
   weather.set(rules.conditions.conditions[cond], world.lights, sound, reduceMotion);
@@ -525,7 +535,7 @@ async function startMatch() {
   lastCallout = -1e9; calledFor.clear();
   $('end-summary').innerHTML = '';
   world.refresh(map);
-  decay?.afterWorld(world.root, scene, camera);
+  decay?.afterWorld(world.root, scene, camera, map);
   for (const pv of pointViews) scene.remove(pv.group);
   pointViews = buildPoints(scene, state.points, '#bdb7ab');
   decay?.afterPoints(pointViews.map((pv) => pv.group));
@@ -841,7 +851,7 @@ function handleEvents(state, me) {
     if (e.type === 'resupply') fx.ring(e.x, e.z, e.r, '#e0a13a');
     if (e.type === 'end') endMatch();
   }
-  if (coverChanged) { world.refresh(match.map); decay?.afterWorld(world.root, scene, camera); hud.miniBg = hud.paintMinimap(); }
+  if (coverChanged) { world.refresh(match.map); decay?.afterWorld(world.root, scene, camera, match.map); hud.miniBg = hud.paintMinimap(); }
 }
 
 function endMatch() {

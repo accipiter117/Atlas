@@ -92,8 +92,13 @@ function valuesFor(look, preset) {
  * Adds weathering to a Lambert or Phong material (once). The preset's numbers can change
  * between maps: they live on the material and are refreshed by setWeathering.
  */
+// Another look can switch weathering off (the Decay look bakes its own wear into textures and corners).
+let enabled = true;
+/** Weathering on or off for every material made from now on. Presentation only. */
+export function setWeatherEnabled(on) { enabled = !!on; }
+
 export function weather(material, preset, look) {
-  if (!material || material.userData.weather) return material;
+  if (!enabled || !material || material.userData.weather) return material;
   const u = valuesFor(look, preset);
   material.userData.weather = { preset, u };
   material.onBeforeCompile = (shader) => patch(shader, material.userData.weather.u);

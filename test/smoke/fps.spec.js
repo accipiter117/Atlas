@@ -636,6 +636,25 @@ test('Decay look: Settings offers it, ?look=decay draws it with moving film grai
   await page.waitForTimeout(250);
   const b = await page.evaluate(() => { window.__fps.drawNow(); return window.__fps.renderer.domElement.toDataURL('image/png'); });
   expect(a).not.toEqual(b);
+  // Decay's own art is there: dressing, a painted sky, baked corner light, ground detail, and
+  // the standard sky and mountains hidden.
+  const art = await page.evaluate(() => {
+    const root = window.__fps.world().root;
+    let dress = 0, sky = 0, baked = 0, floor = 0, backdropShown = 0;
+    root.traverse((o) => {
+      if (o.userData.decayDress) dress++;
+      if (o.userData.decaySky) sky++;
+      if (o.isMesh && o.material?.userData?.decayBaked && o.geometry.attributes.decayBake) baked++;
+      if (o.userData.floor && o.material?.userData?.decayBaked) floor++;
+      if (o.userData.backdrop && o.visible) backdropShown++;
+    });
+    return { dress, sky, baked, floor, backdropShown };
+  });
+  expect(art.dress).toBe(1);
+  expect(art.sky).toBe(1);
+  expect(art.baked).toBeGreaterThan(10);
+  expect(art.floor).toBe(1);
+  expect(art.backdropShown).toBe(0);
   await page.screenshot({ path: 'test-results/fps-decay.png' });
   expect(errors).toEqual([]);
 });

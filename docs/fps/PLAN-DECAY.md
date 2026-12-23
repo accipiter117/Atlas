@@ -62,3 +62,8 @@ See the table in docs/DECISIONS.md under "Frontier Strike: the Decay look". This
 | Scope views and the drone camera draw in their own passes | They call the same renderer, which in Decay draws into the low resolution picture, so they get the look for free |
 | Ordered dither shimmering when the camera moves | The dither is fixed to the low resolution pixel grid, as on the real hardware; reviewed in the screenshots and on Matthew's laptop |
 | Forked rules by accident | Nothing under `fps/src/sim`, `fps/src/ai` or `fps/rules/` changes except the new looks file and the words; the replay test in Stage 6 proves both looks give identical matches |
+
+## Stage 1b: the art pass (Dec 2026)
+
+After the grain pass Matthew asked for real texture work. Done before Stage 2: Decay's own textures, ground detail, light baked into corners, neon dressing and a painted sky per map, in `src/render/decayArt.js` and `art` in `decay.json`. Details and numbers in docs/DECISIONS.md ("the Decay look's own art"). Stage 2 (soldiers and guns) waits for his go.
+

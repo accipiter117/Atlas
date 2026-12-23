@@ -1673,3 +1673,29 @@ Matthew's answer to stage 1: put it live as a look in Settings, keep pushing it 
 
   All pass. The grain lowers the peaks a little (Range by day 2.52 to 2.36) but every map stays above standard or level with it. Halvard Valley is not in the tool yet.
 
+## Frontier Strike: the Decay look's own art (Dec 2026)
+
+Matthew: "needs more texture work to bring it in line. Right now it's just a darker filter to the base game and some film grain chucked on." So Decay now has art of its own, all in `fps/src/render/decayArt.js` (loaded only when Decay is chosen) and the `art` section of `fps/rules/looks/decay.json`.
+
+- **Two small hooks in shared render code, inert in the standard look.** `textures.js` takes an optional painter (`setPainter`): Decay repaints every named texture at build time, so the world code builds the same shapes with Decay art and never forks. `weathering.js` can be switched off (`setWeatherEnabled`): its smooth modern noise is the wrong era, and Decay bakes its own wear. `world.js` marks its sky, stars, mountains, floor and plain in `userData` so Decay can find them. Nothing in the sim, the AI or the rules changes.
+- **A limited-palette pixel painter.** Each texture is painted from a few colour ramps (dark steps lean cool, light steps warm, as hand-made palettes of the era did) and shading steps along a pixel's own ramp, so a texture never gains colours it did not start with. Textures are mostly 64 by 64 (32 texels a metre on a 2 m wall), small props 32.
+- **Variants per building, not per material.** Panels and hall walls are painted three times side by side; each face's texture coordinates are moved to the variant picked by the building's tile, once per geometry. No extra materials or draw calls.
+- **Light baked per corner, on copies of the materials.** Each world mesh gets a `decayBake` corner attribute (spill colour and shade), read by a copy of its material, so nothing outside the world (effects, soldiers) can draw with a patched material that lacks the attribute. Spill adds light (it shows at night, as neon should); shade multiplies. Shared geometry is skipped so a corner's light is never baked for two places at once.
+- **Dressing placed from the map grid**, on the walls of tall buildings (prefab, hall, hab, bunker) that face open tiles, chosen by hash so a map always looks the same: flush signs (one sign sheet, one draw call), strip lights per colour, overhead cables (never below 3.4 m), air conditioners above head height, pipes, posters, rooftop billboards, and puddles near lights. Merged per material (about ten draw calls). None of it is cover.
+- **Painted sky on a ball round the camera** (512 by 256, unsmoothed), drawn first without depth so the world covers it. Below the horizon it is the fog colour, so the ground meets it without a seam.
+- **Two spotting-rule lessons, both now in the settings.** A dark skyline painted on the horizon sits exactly behind a distant soldier, so the skylines stay within 10 to 20% of the fog colour and low (under about 10 degrees), and a brighter haze band runs along the horizon (`horizonLift`). And a dark fog colour sinks a dark soldier: Broken Ridge and Refinery get lighter haze by day, and Refinery more daylight. Halvard Valley is in the check now.
+- **Rocks and plain materials get textures** (a cracked rock texture on what was flat-shaded, a faint grit on anything else untextured), as nearly nothing was untextured in that era.
+
+40 m spotting check after this pass (contrast ratio; pass mark 1.25 and at least 90% of the standard look in the same spot; Refinery with the narrow search):
+
+| Map | Day: standard | Day: Decay | Night: standard | Night: Decay |
+|---|---|---|---|---|
+| Colony | 1.62 | 1.58 | 1.51 | 1.74 |
+| Refinery | 1.49 | 1.36 | 1.55 | 2.05 |
+| Outpost | 1.36 | 2.07 | 1.53 | 1.69 |
+| Broken Ridge | 1.12 | 1.44 | 1.43 | 1.67 |
+| Range | 1.41 | 1.93 | 1.47 | 1.73 |
+| Halvard Valley | 1.50 | 2.16 | 1.50 | 1.79 |
+
+Cost, with 20 soldiers in view at 1280 by 720 (software drawing, so only for comparing): Colony 292 draw calls and 639,000 triangles standard against 344 and 616,000 Decay; Halvard Valley 329 and 1.96 million against 322 and 1.92 million. Loading Halvard Valley in Decay adds about 1.8 s here (baking about two million corners once); Colony loads no slower.
+

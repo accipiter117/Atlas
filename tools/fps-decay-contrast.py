@@ -12,7 +12,7 @@ import asyncio, sys, json, math, os
 import numpy as np, cv2
 from playwright.async_api import async_playwright
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
-MAPS = os.environ.get('MAPS', 'colony refinery outpost ridge range').split()
+MAPS = os.environ.get('MAPS', 'colony refinery outpost ridge range halvard').split()
 CONDS = os.environ.get('CONDS', 'day night').split()
 STAGE = '''(async ([x, z, yaw, show]) => {
   const f = window.__fps, st = f.state, me = st.soldiers.find(q => q.id === f.match().playerId);

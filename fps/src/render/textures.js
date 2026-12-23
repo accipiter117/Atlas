@@ -4,6 +4,11 @@
 import { fxRandom } from './fxRandom.js';
 
 const cache = new Map();
+// Another look can paint its own version of any texture (the Decay look does): it is given
+// the texture's name and options and returns a canvas, or null to keep the standard one.
+let painter = null;
+/** Set (or clear) a painter for every texture made from now on. Presentation only. */
+export function setPainter(fn) { painter = fn; cache.clear(); }
 
 function speckle(g, s, r, alpha, n, light = false) {
   for (let i = 0; i < n; i++) {
@@ -230,12 +235,15 @@ export function hexA(hex, a) {
 export function texture(name, opts = {}, size = 256) {
   const key = `${name}:${JSON.stringify(opts)}:${size}`;
   if (cache.has(key)) return cache.get(key);
-  const c = document.createElement('canvas');
-  c.width = c.height = size;
-  const g = c.getContext('2d');
-  let seed = 17;
-  for (const ch of key) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619);
-  PAINT[name](g, size, fxRandom(seed >>> 0), opts);
+  let c = painter?.(name, opts) ?? null;
+  if (!c) {
+    c = document.createElement('canvas');
+    c.width = c.height = size;
+    const g = c.getContext('2d');
+    let seed = 17;
+    for (const ch of key) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619);
+    PAINT[name](g, size, fxRandom(seed >>> 0), opts);
+  }
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.anisotropy = 4;

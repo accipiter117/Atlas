@@ -208,7 +208,11 @@ export class DecayView {
   setStill(on) { this.still = !!on; }
 
   /** Start of a frame: everything drawn goes into the small picture. */
-  begin() { this.toScreen(this.low); }
+  begin() {
+    // The painted sky stays centred on the camera (it is "infinitely" far away).
+    if (this.sky && this.camera) this.sky.position.copy(this.camera.position);
+    this.toScreen(this.low);
+  }
 
   /** End of a frame: the neon bloom, then the small picture onto the screen, graded and dithered. */
   present() {
@@ -233,17 +237,26 @@ export class DecayView {
    * their smoothing, glowing materials shine through the fog, and the camera stops at the
    * fog's far edge. Materials are shared between maps, so each is changed once.
    */
-  afterWorld(root, scene, camera) {
+  afterWorld(root, scene, camera, map = null, theme = null, mapId = '') {
     const swaps = new Map();
-    root.traverse((o) => {
+    const convert = () => root.traverse((o) => {
       if (!o.material) return;
       const list = [].concat(o.material).map((m) => this.material(m, swaps));
       o.material = Array.isArray(o.material) ? list : list[0];
     });
+    convert();
     if (scene.fog) {
       camera.far = Math.max(camera.near * 10, scene.fog.far * (this.cfg.fogDraw ?? 1.1));
       camera.updateProjectionMatrix();
       scene.background = scene.fog.color.clone();
+    }
+    // Decay's own art (decayArt.js): dressing, the painted sky, ground detail and baked corner light.
+    if (this.art && map) {
+      if (theme) { this.theme = theme; this.mapId = mapId.split(':')[0]; }
+      const sky = this.art.decorate(root, map, this.theme ?? theme, this.cfg, this.mapId ?? mapId, camera);
+      if (sky) this.sky = sky;
+      this.camera = camera;
+      convert(); // the dressing's glowing signs shine through the fog too
     }
   }
 
@@ -263,6 +276,7 @@ export class DecayView {
           opacity: m.opacity, emissive: m.emissive, emissiveMap: m.emissiveMap, alphaTest: m.alphaTest, fog: m.fog,
         });
         l.userData = m.userData;
+        l.userData.flat = !!m.flatShading; // rocks: Decay's art gives them a rock texture
         if (m.userData.weather || m.userData.wear) l.onBeforeCompile = m.onBeforeCompile;
         m.userData.decayLambert = l;
       }
@@ -301,7 +315,8 @@ export class DecayView {
     tex.userData = { ...tex.userData, decay: true };
     const t = this.cfg.textures ?? {};
     const img = tex.image;
-    if (img && img.width && img.getContext && (t.scale ?? 1) < 1) {
+    // Decay's own painted textures are already small; only the standard ones are shrunk.
+    if (img && img.width && img.getContext && !img.decayArt && (t.scale ?? 1) < 1) {
       const w = Math.max(t.minSize ?? 16, Math.round(img.width * t.scale)), h = Math.max(t.minSize ?? 16, Math.round(img.height * t.scale));
       if (w < img.width) {
         const c = document.createElement('canvas');

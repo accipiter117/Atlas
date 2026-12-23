@@ -1,5 +1,19 @@
 # Changelog
 
+## Frontier Strike: the Decay look gets its own art (Dec 2026)
+
+Decay no longer wears the standard look's textures under a filter. What you can try (Settings, Look, Decay):
+- **Its own textures.** Every wall, roof, tank, container, crate, barrier and sandbag is repainted at the size games of the late 1990s used (mostly 64 by 64 pixels, about 32 to a metre), from a few colour steps each: stained concrete panels with seams and rivets, corrugated metal with rust runs, cinder blocks, cracked rubble with rebar. The busiest walls come in three versions, so a street of prefabs doesn't repeat. Signs and stencils use an invented script.
+- **Ground you can read.** Gravel, cracked tarmac, steel plates, floor tiles and rubble, tiled per kind of ground over the map's own colours.
+- **Light baked into the corners**, as those games did it: darker at the foot of walls and in corners, lighter on top edges, and coloured light from lamps, lit windows and neon signs spilled onto nearby walls and the ground. The standard look's smooth weathering is off in Decay.
+- **A dressed, neon-lit world.** Neon signs and strip lights on buildings, cables strung overhead between them, wall-mounted air conditioners, pipes, rooftop billboards with made-up adverts, torn posters, and puddles that hold the neon's colour. All flush, overhead or flat: none of it is cover, and the rules never see it.
+- **A painted sky per map** instead of a flat colour: stars, cloud bands, a bright haze along the horizon, neon city glow, and a distant skyline (mesas on Colony and Broken Ridge, refinery stacks, masts on the Outpost, a city with lit windows beyond Halvard Valley). It replaces the smooth mountains.
+- **Grain** a little lighter (0.11 to 0.085), now that there is real texture under it.
+
+Look out for:
+- Halvard Valley takes about 2 seconds longer to load in Decay on a slow machine (the corner lighting is worked out once per map).
+- Enemies at 40 m still stand out on every map by day and night (checked, including Halvard Valley now); Refinery by day is the closest, at 91% of the standard look.
+
 ## Frontier Strike: the Decay look, stage 1, now live (Dec 2026)
 
 What you can try:

@@ -466,9 +466,11 @@ export function buildWorld(scene, map, colours, theme, lookRules = {}) {
   plain.rotation.x = -Math.PI / 2;
   plain.position.y = -0.03;
   plain.receiveShadow = true;
+  plain.userData.plain = true;
   root.add(plain);
   const floor = new THREE.Mesh(groundGeometry(map), weather(new THREE.MeshLambertMaterial({ map: floorTexture(map, colours, theme) }), 'ground', look));
   floor.receiveShadow = true;
+  floor.userData.floor = true; // another look may lay its own ground detail on it
   root.add(floor);
   const water = waterGeometry(map);
   if (water) {
@@ -1221,6 +1223,7 @@ function buildSky(root, theme, sunDir, centre, radius = 900) {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 16), m);
   sky.position.copy(centre);
   sky.renderOrder = -10;
+  sky.userData.backdrop = true; // another look may paint its own sky
   root.add(sky);
   if (theme.stars) {
     // A scatter of stars over the upper sky (fixed pattern, presentation only).
@@ -1234,6 +1237,7 @@ function buildSky(root, theme, sunDir, centre, radius = 900) {
     const stars = new THREE.Points(g, new THREE.PointsMaterial({ color: '#dfe6ff', size: 1.6, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.85, depthWrite: false }));
     stars.position.copy(centre);
     stars.renderOrder = -9;
+    stars.userData.backdrop = true;
     root.add(stars);
   }
 }
@@ -1296,8 +1300,11 @@ function buildMountains(root, theme, cx, cz, extra = 0) {
   };
   const near = new THREE.Mesh(ring(85 + extra, 270 + extra, 320, 40, 60, 0, 3), weather(new THREE.MeshPhongMaterial({ vertexColors: true, flatShading: true, shininess: 0 }), 'rock', look));
   near.receiveShadow = true;
+  near.userData.backdrop = true;
   root.add(near);
-  root.add(new THREE.Mesh(ring(320 + extra, 760 + extra * 0.6, 100, 12, 170, 0.55, 17), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })));
+  const far = new THREE.Mesh(ring(320 + extra, 760 + extra * 0.6, 100, 12, 170, 0.55, 17), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false }));
+  far.userData.backdrop = true;
+  root.add(far);
 }
 
 /** Capture point markers: a ring on the ground, a pole with a flag and a letter. */

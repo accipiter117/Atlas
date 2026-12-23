@@ -44,3 +44,23 @@ test('film grain settings are in range', () => {
   assert.ok(g.colour >= 0 && g.colour <= 1);
   assert.ok(g.fps >= 1 && g.fps <= 60);
 });
+
+test("Decay's own art: the settings name real patterns and shapes, and every number is in range", () => {
+  const A = cfg.art;
+  const hex = /^#[0-9a-f]{6}$/i;
+  assert.ok(A.neon.length >= 2 && A.neon.every((c) => hex.test(c)), 'neon colours');
+  for (const [kind, pat] of Object.entries(A.floor)) assert.ok(A.floorPatterns.includes(pat), `floor ${kind} uses a known pattern`);
+  for (const [id, s] of Object.entries(A.sky)) {
+    if (s.silhouette) assert.ok(['hills', 'mesas', 'city', 'stacks', 'masts'].includes(s.silhouette), `sky ${id} silhouette`);
+    for (const c of s.glows ?? []) assert.ok(hex.test(c), `sky ${id} glow colour`);
+    if (s.height !== undefined) assert.ok(s.height > 0 && s.height <= 30, `sky ${id} skyline stays low on the horizon`);
+    if (s.shade) assert.ok(s.shade.every((v) => v >= 0.75 && v <= 1), `sky ${id} skyline stays close to the fog colour (spotting rule)`);
+  }
+  for (const id of Object.keys(A.sky)) if (id !== '*') assert.ok(rules.maps[id], `sky ${id} is a map`);
+  const B = A.bake;
+  for (const k of ['foot', 'under', 'contact']) assert.ok(B[k] > 0.2 && B[k] <= 1, `bake ${k} darkens, never blacks out`);
+  assert.ok(B.top >= 1 && B.top < 1.5);
+  const D = A.dress;
+  for (const k of ['signs', 'strips', 'ac', 'pipes', 'posters', 'cables', 'boards', 'puddles']) assert.ok(D[k] >= 0 && D[k] <= 0.5, `dress ${k} share`);
+  assert.ok(D.cableMinHeight >= 3, 'cables are strung above head height');
+});

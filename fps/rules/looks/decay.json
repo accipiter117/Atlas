@@ -1,5 +1,5 @@
 {
-  "_note": "The Decay look: Frontier Strike as if it came off a 1997 console disc. Presentation only; the rules, bots and maps are the standard ones. resolution: the height the world is drawn at in pixels (the width follows the screen's shape), enlarged with hard pixel edges. snap: vertices jump to a grid this many low-resolution pixels wide, so models wobble as they move. affine: 0 draws textures in true perspective, 1 lets them warp across each triangle as old consoles did. textures: canvas textures are shrunk by scale (never below minSize pixels) and drawn without smoothing. gouraud: smooth-lit materials are lit at their corners instead of per pixel. palette: each colour channel keeps this many steps, mixed with a 4 by 4 ordered dither of the given strength (in steps). grade: contrast, saturation and a tint for shadows and highlights before the palette. glow: bright pixels (above threshold) spill a soft neon bloom of this strength; glowing signs and lamps lose only fogKeep of their fog so they shine through it. fogDraw: the camera sees only to the fog's far edge times this. crt: optional scanlines and screen curve, off by default (Settings). themes: map theme overrides, '*' for every map, then per map; conditions: colour overrides per time of day or weather, applied last; where the weather's own fog is shorter than the Decay fog (sandstorm, fog, rain), the weather's wins, so the Decay look never hides more than the standard one in bad weather. contrast40: the gameplay check that an enemy 40 m away still stands out: the contrast ratio between his pixels and what is behind them must reach minRatio and at least minShareOfStandard of the standard look's ratio in the same spot (tools/fps-decay-contrast.py; results in docs/DECISIONS.md). grain: animated film grain added before the palette (so it is dithered too): strength is the speckle's reach in brightness (0 to 1), size the clump in low-resolution pixels, colour how much each channel varies on its own (0 grey grain, 1 full colour), fps how often the pattern changes (it holds still with reduced motion). glow.haloOpacity dims lamp halos (the bloom spreads their light already). themes.<map>.conditions.<condition> overrides one map's colours for one time of day or weather, after everything else.",
+  "_note": "The Decay look: Frontier Strike as if it came off a 1997 console disc. Presentation only; the rules, bots and maps are the standard ones. resolution: the height the world is drawn at in pixels (the width follows the screen's shape), enlarged with hard pixel edges. snap: vertices jump to a grid this many low-resolution pixels wide, so models wobble as they move. affine: 0 draws textures in true perspective, 1 lets them warp across each triangle as old consoles did. textures: canvas textures are shrunk by scale (never below minSize pixels) and drawn without smoothing. gouraud: smooth-lit materials are lit at their corners instead of per pixel. palette: each colour channel keeps this many steps, mixed with a 4 by 4 ordered dither of the given strength (in steps). grade: contrast, saturation and a tint for shadows and highlights before the palette. glow: bright pixels (above threshold) spill a soft neon bloom of this strength; glowing signs and lamps lose only fogKeep of their fog so they shine through it. fogDraw: the camera sees only to the fog's far edge times this. crt: optional scanlines and screen curve, off by default (Settings). themes: map theme overrides, '*' for every map, then per map; conditions: colour overrides per time of day or weather, applied last; where the weather's own fog is shorter than the Decay fog (sandstorm, fog, rain), the weather's wins, so the Decay look never hides more than the standard one in bad weather. contrast40: the gameplay check that an enemy 40 m away still stands out: the contrast ratio between his pixels and what is behind them must reach minRatio and at least minShareOfStandard of the standard look's ratio in the same spot (tools/fps-decay-contrast.py; results in docs/DECISIONS.md). grain: animated film grain added before the palette (so it is dithered too): strength is the speckle's reach in brightness (0 to 1), size the clump in low-resolution pixels, colour how much each channel varies on its own (0 grey grain, 1 full colour), fps how often the pattern changes (it holds still with reduced motion). glow.haloOpacity dims lamp halos (the bloom spreads their light already). themes.<map>.conditions.<condition> overrides one map's colours for one time of day or weather, after everything else. art: Decay's own art (src/render/decayArt.js). neon: the sign and glow colours. variants: how many versions of a texture to paint (each building picks one). bake: light baked into the corners: foot (shade at the foot of a wall) rising to full over footHeight metres, top (upward faces), under (downward faces), contact (open ground beside a block, within contactReach metres), jitter (random shade per corner), lampRadius and lampStrength (coloured spill from lamps and lit rooms), spill (overall spill strength). dress: the share of wall faces (of tall buildings in wallKinds, at least minWall metres) that get signs, strips (neon strip lights), ac (air conditioners), pipes, posters, cables (strung overhead to the next tall building within cableReach tiles, never lower than cableMinHeight metres) and boards (rooftop billboards), with caps; puddles: the share of open tiles of puddleKinds within puddleReach metres of a light that hold a puddle; signRadius, signStrength, stripRadius, stripStrength: their light spill. floor: which detail pattern each kind of ground gets ('*' for the rest), from floorPatterns. sky: the painted sky per map ('*' for all): silhouette (hills, mesas, city, stacks or masts), height in sky pixels, glows (horizon colours), glowCount, glowStrength, clouds, stars, bands (colour steps), horizonLift and horizonRows (a brighter band of haze along the horizon, this much brighter than the fog over this many sky pixels), shade (each silhouette layer's brightness against the fog colour: kept close to 1, as a dark skyline behind a distant soldier would hide him). None of the art is cover or changes play.",
   "resolution": {
     "height": 240
   },
@@ -37,7 +37,8 @@
   },
   "themes": {
     "*": {
-      "lamps": true
+      "lamps": true,
+      "water": "#1d3a46"
     },
     "colony": {
       "haze": "#4a2f3c",
@@ -55,7 +56,19 @@
       "fog": [
         30,
         105
-      ]
+      ],
+      "conditions": {
+        "day": {
+          "sun": {
+            "intensity": 0.72
+          },
+          "hemi": {
+            "intensity": 0.8
+          },
+          "haze": "#8a5a68",
+          "sky": "#4a2c40"
+        }
+      }
     },
     "outpost": {
       "haze": "#2c3a3a",
@@ -80,7 +93,13 @@
       "fog": [
         30,
         110
-      ]
+      ],
+      "conditions": {
+        "day": {
+          "haze": "#7a5458",
+          "sky": "#3a2634"
+        }
+      }
     },
     "range": {
       "haze": "#2f3340",
@@ -149,9 +168,160 @@
     "minShareOfStandard": 0.9
   },
   "grain": {
-    "strength": 0.11,
+    "strength": 0.085,
     "size": 1,
     "colour": 0.35,
     "fps": 24
+  },
+  "art": {
+    "neon": [
+      "#ff2e88",
+      "#28e0ff",
+      "#9dff3a",
+      "#ffb020",
+      "#b45cff"
+    ],
+    "variants": {
+      "panel": 3,
+      "hallWall": 3,
+      "hallWallLit": 3
+    },
+    "bake": {
+      "foot": 0.5,
+      "footHeight": 1.6,
+      "top": 1.15,
+      "under": 0.55,
+      "contact": 0.55,
+      "contactReach": 0.8,
+      "jitter": 0.07,
+      "lampRadius": 8,
+      "lampStrength": 0.55,
+      "spill": 1.0
+    },
+    "dress": {
+      "wallKinds": [
+        "prefab",
+        "hall",
+        "hab",
+        "bunker"
+      ],
+      "minWall": 2.4,
+      "signs": 0.12,
+      "strips": 0.1,
+      "ac": 0.14,
+      "pipes": 0.1,
+      "posters": 0.14,
+      "cables": 0.22,
+      "boards": 0.05,
+      "cableReach": 6,
+      "cableMinHeight": 3.4,
+      "caps": {
+        "signs": 60,
+        "cables": 40,
+        "boards": 12
+      },
+      "puddles": 0.12,
+      "puddleKinds": [
+        "road",
+        "ground",
+        "pad"
+      ],
+      "puddleReach": 9,
+      "puddleOpacity": 0.55,
+      "signRadius": 6,
+      "signStrength": 0.9,
+      "stripRadius": 5,
+      "stripStrength": 0.6
+    },
+    "floorPatterns": [
+      "gravel",
+      "tarmac",
+      "plate",
+      "tiles",
+      "rubble",
+      "flat"
+    ],
+    "floor": {
+      "ground": "gravel",
+      "road": "tarmac",
+      "pad": "plate",
+      "spawn": "plate",
+      "floor": "tiles",
+      "ruin": "rubble",
+      "rubble": "rubble",
+      "bunker": "rubble",
+      "water": "flat",
+      "ford": "gravel",
+      "*": "gravel"
+    },
+    "sky": {
+      "*": {
+        "silhouette": "hills",
+        "height": 9,
+        "glows": [
+          "#ff2e88",
+          "#28e0ff"
+        ],
+        "glowCount": 4,
+        "glowStrength": 0.55,
+        "clouds": 10,
+        "stars": 140,
+        "bands": 10,
+        "shade": [
+          0.9,
+          0.8
+        ],
+        "horizonLift": 1.45,
+        "horizonRows": 14
+      },
+      "colony": {
+        "silhouette": "mesas",
+        "height": 10,
+        "glows": [
+          "#ff2e88",
+          "#ffb020"
+        ]
+      },
+      "refinery": {
+        "silhouette": "stacks",
+        "height": 14,
+        "glows": [
+          "#ffb020",
+          "#ff2e88"
+        ]
+      },
+      "outpost": {
+        "silhouette": "masts",
+        "height": 7,
+        "glows": [
+          "#28e0ff",
+          "#9dff3a"
+        ]
+      },
+      "ridge": {
+        "silhouette": "mesas",
+        "height": 9,
+        "glows": [
+          "#ff2e88",
+          "#b45cff"
+        ]
+      },
+      "range": {
+        "silhouette": "hills",
+        "height": 8,
+        "glows": [
+          "#28e0ff",
+          "#b45cff"
+        ]
+      },
+      "halvard": {
+        "silhouette": "city",
+        "height": 14,
+        "glows": [
+          "#28e0ff",
+          "#ff2e88"
+        ]
+      }
+    }
   }
 }
