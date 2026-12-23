@@ -1522,3 +1522,17 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
 - Matthew asked for the antiquity game on the same page as 1815, as an option in set-up. The Era choice on each start screen
   opens the other game's folder. The rules and sprites differ too much to run as one script, and this way each era only
   loads its own art. The row is hidden when a game is copied somewhere without its neighbour.
+
+## December 2026: groups, AI commanders, grand battles and breaking off (both battle games)
+- Matthew's rule from now on: every gameplay or UI change is checked for both Over the Top: 1815 and A Not So Fragile
+  Antiquity, and made in both where it applies.
+- Groups belong to the player. Defaults: in 1815 the foot by wing (left, centre, right when more than six) then horse
+  and guns; in 225 BC one group per line (hastati, principes, velites). Brigades no longer show.
+- AI commanders and units on their own orders run the same AI code as the enemy, on the same rules, with no difficulty
+  bonuses or time gates. A stance becomes a job per unit (assault, garrison, hold at a spot, or keep behind a supported
+  group), worked out again when the stance or place changes. Hold keeps within 280 paces of its spot (support 380).
+- Grand sizes keep the men per unit and the ratio of numbers of the smaller battles (Gauls about a quarter more men
+  than Rome), so they play the same, only wider, with reserves and time scaled up.
+- Breaking off costs 8% of the unit times the melee odds against it (2% to 25%), and morale 10 times the odds (4 to 24),
+  halved for horse leaving foot; not allowed for guns, garrisons, or foot against horse. The AI breaks off when the odds
+  are worse than 2.2 to 1 and morale is between 25 and 45, which trades a few men now for not routing.

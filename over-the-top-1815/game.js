@@ -8,8 +8,10 @@ const DIRS = ['E','SE','S','SW','W','NW','N','NE'];
 const SIZES = {
   skirmish: { W: 1900, H: 1400, farms: 1, woods: 1, res: .6, time: .45, limit: 15 * 60 },
   battle: { W: 3200, H: 2400, farms: 3, woods: 3, res: 1, time: 1, limit: 25 * 60 },
+  // a corps each: about 26 British and 30 French units on a field a little over half as big again as a battle's
+  grand: { W: 4200, H: 2800, farms: 5, woods: 5, res: 1.7, time: 1.25, limit: 35 * 60 },
 };
-let size = new URLSearchParams(location.search).get('size') === 'skirmish' ? 'skirmish' : 'battle', SZ = SIZES[size], WW = SZ.W, WH = SZ.H;   // world size in world pixels
+let size = SIZES[new URLSearchParams(location.search).get('size')] ? new URLSearchParams(location.search).get('size') : 'battle', SZ = SIZES[size], WW = SZ.W, WH = SZ.H;   // world size in world pixels
 // the kind of ground: open country with one village, several villages, or a market town (random picks one each battle)
 const GROUNDS = ['country', 'villages', 'town'];
 let groundPick = GROUNDS.includes(new URLSearchParams(location.search).get('ground')) ? new URLSearchParams(location.search).get('ground') : 'random', groundNow = 'country';
@@ -552,6 +554,7 @@ const regRadius = r => r.garrison ? r.garrison.r : r.form === 'line' ? Math.max(
 // ---------------- orders ----------------
 function order(r, o) {
   if (!r || r.state === 'rout' || r.state === 'gone' || r.side !== 'gb' && o.player) return;
+  if ('player' in o && r.auto) setAuto(r, false, true);   // an order of yours takes the unit back from the AI
   r.charge = null; r.target = null; if (!o.keep) r.queue = []; if (r.melee) return;
   // horse and guns sent onto houses stop in the nearest street or open ground instead
   if ((o.type === 'move' || o.type === 'form') && (r.kind === 'cav' || r.kind === 'art') && MAP.isBuilt(o.x, o.y)) { const q = MAP.nearestOpen(o.x, o.y); if (q) { o = { ...o, x: q.x, y: q.y }; if (o.player) toast(r, `${r.short}: ${r.kind === 'cav' ? 'horse' : 'guns'} keep to the streets`); } }
@@ -1000,6 +1003,185 @@ function updateObjectives(dt) {
 // ---------------- the French commander ----------------
 // Each French regiment has a job: garrison a building, take a place, or fight the British line. The
 // grand battery shoots from its ridge at whatever it can see; the horse waits for a target caught in the open.
+// ---------------- your groups, and the AI commanders you can hand them to ----------------
+// Groups are yours to arrange: drag a card onto another group, or use the menu on the card. Any unit can be left
+// to act on its own orders, and a whole group can be handed to an AI commander with a stance and a place on the
+// map. The commander uses the same orders and rules as you, and the same judgement as the enemy, with no bonuses.
+let teams = [], teamN = 0, pickFor = null, dragCard = null, dragJust = false;
+const STANCES = {
+  attack: ['Attack', 'Takes the place you show him (or the nearest the enemy holds) and fights whoever stands there'],
+  hold: ['Hold', 'Stands where you show him (or where they are), faces the enemy, fights back, but never chases far'],
+  defend: ['Defend a place', 'Garrisons the buildings of the place you show him and lines up round it'],
+  support: ['Support', 'Follows another group a little behind it and joins in when it is attacked'],
+  free: ['His own judgement', 'Acts as the enemy commander would: garrisons what is near, then goes for the places'],
+};
+function newTeam(name) { const t = { id: ++teamN, name: name || `Group ${teamN}`, cmd: null }; teams.push(t); return t; }
+const teamOf = r => teams.find(t => t.id === r.team);
+const teamRegs = t => regs.filter(r => r.side === 'gb' && r.team === t.id);
+const live = r => r.state !== 'gone' && r.state !== 'rout';
+const foot = r => r.kind === 'line' || r.kind === 'skirm';
+function centreOf(rs) { const n = rs.length || 1; return { x: rs.reduce((a, r) => a + r.x, 0) / n, y: rs.reduce((a, r) => a + r.y, 0) / n }; }
+// hand a unit to the AI, or take it back. quiet: no message (the card shows it)
+function setAuto(r, on, quiet) {
+  if (!!r.auto === on || r.side !== 'gb') return; r.auto = on; r.ai = {};
+  if (on) { r.queue = []; r.hold = false; } else if (!r.garrison) { r.tx = r.x; r.ty2 = r.y; r.path = []; r.charge = null; r.wantG = null; }
+  if (!quiet) toast(r, on ? `${r.short} act on ${teamOf(r) && teamOf(r).cmd ? 'their commander\'s' : 'their own'} orders` : `You take command of ${r.short}`);
+}
+// a stance for a group's commander, or none to take the whole group back
+function setCommand(t, stance, sup) {
+  t.cmd = stance ? { stance, x: null, y: null, sup: sup || null } : null;
+  for (const r of teamRegs(t)) if (live(r)) setAuto(r, !!stance, true);
+  toast({ side: 'gb' }, stance ? `${t.name}: ${STANCES[stance][0].toLowerCase()}${sup ? ' ' + (teams.find(q => q.id === sup) || {}).name : ''}` : `${t.name} back under your command`);
+}
+function moveToTeam(rs, t) {
+  for (const r of rs) { r.team = t.id; if (t.cmd && live(r)) setAuto(r, true, true); }
+  if (t.cmd && rs.length) toast(rs[0], `${rs.length > 1 ? rs.length + ' units join' : rs[0].short + ' join'} ${t.name} under its commander`);
+}
+const nearestPlace = p => MAP.objectives.slice().sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+const enemyPlace = r => MAP.objectives.filter(o => o.holder !== 'gb').sort((a, b) => (b.holder === 'fr') - (a.holder === 'fr') || Math.hypot(a.x - r.x, a.y - r.y) - Math.hypot(b.x - r.x, b.y - r.y))[0] || nearestPlace(r);
+const claimedBy = (b, r) => (b.holder && b.holder !== r) || regs.some(q => q !== r && q.side === 'gb' && q.auto && q.ai && q.ai.role === 'garrison' && q.ai.b === b && live(q));
+// left to his own judgement: garrison an empty building close by, else go for the nearest place the enemy holds
+function freePlan(r, ai) {
+  const b = foot(r) && MAP.buildings.filter(b => !claimedBy(b, r) && Math.hypot(b.x - r.x, b.y - r.y) < 500).sort((a, c) => Math.hypot(a.x - r.x, a.y - r.y) - Math.hypot(c.x - r.x, c.y - r.y))[0];
+  if (b) { ai.role = 'garrison'; ai.b = b; ai.obj = MAP.objectives.find(o => o.buildings.includes(b)); } else { ai.role = 'assault'; ai.obj = enemyPlace(r); }
+}
+// the commander turns his stance into a job for each unit, again whenever the stance or place changes. Each unit
+// keeps its place in the group's shape, so a group sent to hold a spot lines up rather than piling onto it.
+function applyCommand(r, ai) {
+  const t = teamOf(r), c = (t && t.cmd) || { stance: 'free' }, key = `${t && t.cmd ? t.id : 0}|${c.stance}|${c.x}|${c.y}|${c.sup}`;
+  if (ai.cmdKey !== key) {
+    ai.cmdKey = key; ai.t = null; ai.refit = false; ai.home = null; ai.anchor = null; ai.b = null; ai.obj = null; ai.role = null;
+    const mates = t && t.cmd ? teamRegs(t).filter(q => q.auto && live(q)) : [r], c0 = centreOf(mates);
+    const off = { x: clamp(r.x - c0.x, -420, 420), y: clamp(r.y - c0.y, -160, 160) }; ai.off = off;
+    const at = typeof c.x === 'number' ? { x: c.x, y: c.y } : null, place = at && MAP.objectives.find(o => Math.hypot(o.x - at.x, o.y - at.y) < Math.max(200, o.r));
+    if (c.stance === 'attack') { ai.role = 'assault'; ai.obj = place || (at ? { x: at.x + off.x * .5, y: at.y + off.y * .5, r: 120, name: 'the place you showed', buildings: [], holder: null, spot: true } : enemyPlace(r)); }
+    else if (c.stance === 'hold') { ai.role = 'hold'; ai.anchor = at ? { x: at.x + off.x, y: at.y + off.y } : { x: r.x, y: r.y }; }
+    else if (c.stance === 'defend') { const o = place || nearestPlace(at || c0); ai.obj = o; const b = foot(r) && o && o.buildings.find(b => !claimedBy(b, r));
+      if (b) { ai.role = 'garrison'; ai.b = b; } else { ai.role = 'hold'; ai.anchor = o ? { x: o.x + clamp(off.x, -o.r, o.r), y: o.y + clamp(off.y, -60, 60) - 30 } : { x: r.x, y: r.y }; } }
+    else if (c.stance === 'support') ai.role = 'support';
+    else freePlan(r, ai);
+  }
+  if (ai.role === 'support') { const st = teams.find(q => q.id === c.sup), rs = st ? teamRegs(st).filter(live) : [];
+    if (rs.length) { const m = centreOf(rs); ai.anchor = { x: m.x + ai.off.x, y: m.y + ai.off.y + 170 }; } else if (!ai.anchor) ai.anchor = { x: r.x, y: r.y }; }
+}
+// what an AI-led unit is doing, for its card
+function aiNote(r) { const t = teamOf(r), c = t && t.cmd; const job = r.ai && r.ai.role === 'garrison' ? 'garrisoning' : r.ai && r.ai.refit ? 'refitting' : c ? STANCES[c.stance][0].toLowerCase() : 'own orders'; return `AI, ${job}`; }
+// the groups you start with: the foot by wing (left, centre, right) when there are many, then the horse and the guns.
+// Rearrange them as you like.
+function defaultTeams() {
+  teams = []; teamN = 0; pickFor = null;
+  const ps = regs.filter(r => r.side === 'gb'), fo = ps.filter(foot).sort((a, b) => a.x - b.x);
+  const wings = fo.length > 6 ? ['Left wing', 'Centre', 'Right wing'].map(n => newTeam(n)) : [newTeam('Foot')];
+  fo.forEach((r, i) => { r.team = wings[Math.min(wings.length - 1, Math.floor(i * wings.length / fo.length))].id; });
+  const hs = ps.filter(r => r.kind === 'cav'), gs = ps.filter(r => r.kind === 'art');
+  if (hs.length) { const t = newTeam('Horse'); hs.forEach(r => { r.team = t.id; }); }
+  if (gs.length) { const t = newTeam('Guns'); gs.forEach(r => { r.team = t.id; }); }
+}
+function selectTeam(t) {
+  if (!tutGate('brigade')) return; tutOn('brigade');
+  const rs = teamRegs(t).filter(r => r.state !== 'gone'); if (!rs.length) return;
+  group = new Set(rs); sel = rs.find(r => r.state !== 'rout') || rs[0]; follow = true; buildCards();
+}
+// where each AI commander has been told to go, with his group's name and stance
+function drawTeamMarks(ctx) {
+  ctx.save(); ctx.font = '600 11px "Libre Franklin",system-ui,sans-serif'; ctx.textAlign = 'center';
+  for (const t of teams) { const c = t.cmd; if (!c || typeof c.x !== 'number' || !teamRegs(t).some(live)) continue; const v = w2v(c.x, c.y);
+    ctx.strokeStyle = 'rgba(240,200,90,.85)'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.ellipse(v.x, v.y, 26 * cam.z + 8, (26 * cam.z + 8) * .45, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(v.x, v.y); ctx.lineTo(v.x, v.y - 26); ctx.stroke(); ctx.fillStyle = 'rgba(240,200,90,.9)'; ctx.beginPath(); ctx.moveTo(v.x, v.y - 26); ctx.lineTo(v.x + 12, v.y - 22); ctx.lineTo(v.x, v.y - 18); ctx.fill();
+    const txt = `${t.name}: ${STANCES[c.stance][0]}`, w = ctx.measureText(txt).width + 10; ctx.fillStyle = 'rgba(20,15,9,.78)'; ctx.fillRect(v.x - w / 2, v.y - 46, w, 16); ctx.fillStyle = '#f3e3b5'; ctx.fillText(txt, v.x, v.y - 34); }
+  ctx.restore();
+}
+// ---- the cards: one block per group, a name to take the whole group, its commander, and its units' cards ----
+function renderTeams(cardInner) {
+  const ps = regs.filter(r => r.side === 'gb');
+  for (const r of ps) if (!teamOf(r)) r.team = (teams[0] || newTeam()).id;
+  $('cards').innerHTML = teams.map(t => { const rs = teamRegs(t), c = t.cmd;
+    return `<div class="team${c ? ' ai' : ''}${t.fold ? ' fold' : ''}" data-t="${t.id}"><div class="th"><button class="tf" data-t="${t.id}" aria-label="${t.fold ? 'Show' : 'Hide'} this group's cards" aria-expanded="${!t.fold}">${t.fold ? '▸' : '▾'}</button><button class="tn" data-t="${t.id}" data-tip="team"></button>${t.fold ? `<span class="tsum">${rs.filter(live).length} units, ${rs.reduce((a, r) => a + strength(r), 0)} men</span>` : ''}<button class="tc${c ? ' on' : ''}" data-t="${t.id}" data-tip="teamcmd">${c ? 'AI: ' + STANCES[c.stance][0] : 'Commander'}</button>${rs.length ? '' : `<button class="tdel" data-t="${t.id}" aria-label="Remove this empty group">×</button>`}</div><div class="tcards">${t.fold ? '' : rs.map(r => `<div class="cw"><button class="card${group.has(r) ? ' on' : ''}${r === sel ? ' lead' : ''}${r.auto ? ' auto' : ''}" data-i="${r.id}">${cardInner(r, ps.indexOf(r) + 1)}</button><button class="cm" data-i="${r.id}" data-tip="cardmenu" aria-label="Group and orders for this unit">▾</button></div>`).join('')}</div></div>`; }).join('')
+    + '<div class="team tnew"><button class="tadd" data-tip="newteam">+ New group</button></div>';
+  $('cards').classList.toggle('compact', ps.length > 14);   // a grand battle: smaller cards, no status line
+  const T2 = el => teams.find(t => t.id === +el.dataset.t);
+  $('cards').querySelectorAll('.tf').forEach(b => { b.onclick = () => { const t = T2(b); t.fold = !t.fold; buildCards(); }; });
+  $('cards').querySelectorAll('.tn').forEach(b => { const t = T2(b); b.textContent = t.name; b.onclick = () => selectTeam(t); b.ondblclick = () => renameTeam(t, b); });
+  $('cards').querySelectorAll('.tc').forEach(b => { b.onclick = () => openCmdMenu(T2(b), b); });
+  $('cards').querySelectorAll('.tdel').forEach(b => { b.onclick = () => { teams = teams.filter(t => t !== T2(b)); buildCards(); }; });
+  $('cards').querySelector('.tadd').onclick = () => { newTeam(); buildCards(); };
+  $('cards').querySelectorAll('.cm').forEach(b => { b.onclick = () => openCardMenu(regs[+b.dataset.i], b); });
+  $('cards').querySelectorAll('.card').forEach(b => { const r = regs[+b.dataset.i]; b.querySelector('.nm').textContent = r.short;
+    b.onclick = e => { if (dragJust) return; if (e.shiftKey || e.ctrlKey || e.metaKey) toggleGroup(r); else select(r); };
+    b.onpointerdown = e => { if (e.button === 0) dragCard = { r, el: b, x: e.clientX, y: e.clientY, on: false }; }; });
+}
+// drag a card (or every selected card) onto another group, or onto New group
+addEventListener('pointermove', e => {
+  const d = dragCard; if (!d) return;
+  if (!d.on && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) { d.on = true; d.ghost = d.el.cloneNode(true); d.ghost.classList.add('ghost'); document.body.appendChild(d.ghost); }
+  if (!d.on) return; d.ghost.style.left = e.clientX - 50 + 'px'; d.ghost.style.top = e.clientY - 16 + 'px';
+  const over = document.elementFromPoint(e.clientX, e.clientY), tm = over && over.closest('.team');
+  document.querySelectorAll('.team.drop').forEach(x => x.classList.remove('drop')); if (tm) tm.classList.add('drop');
+});
+addEventListener('pointerup', e => {
+  const d = dragCard; dragCard = null; if (!d || !d.on) return;
+  d.ghost.remove(); document.querySelectorAll('.team.drop').forEach(x => x.classList.remove('drop'));
+  const over = document.elementFromPoint(e.clientX, e.clientY), tm = over && over.closest('.team');
+  dragJust = true; setTimeout(() => { dragJust = false; }, 0);
+  if (!tm) return; const rs = group.has(d.r) && group.size > 1 ? [...group] : [d.r];
+  const t = tm.classList.contains('tnew') ? newTeam() : teams.find(q => q.id === +tm.dataset.t); if (!t) return;
+  moveToTeam(rs, t); buildCards();
+});
+function renameTeam(t, b) {
+  const inp = document.createElement('input'); inp.value = t.name; inp.className = 'tren'; inp.maxLength = 24; b.replaceWith(inp); inp.focus(); inp.select();
+  const done = () => { const v = inp.value.trim(); if (v) t.name = v; buildCards(); };
+  inp.onkeydown = e => { if (e.key === 'Enter') done(); if (e.key === 'Escape') buildCards(); }; inp.onblur = done;
+}
+// one small menu at a time, opened above whatever it belongs to
+function openPop(anchor, html, wire) {
+  let p = $('pop'); if (!p) { p = document.createElement('div'); p.id = 'pop'; p.className = 'panel'; document.body.appendChild(p); }
+  p.innerHTML = html; p.hidden = false; const rc = anchor.getBoundingClientRect();
+  p.style.left = Math.min(rc.left, innerWidth - 250) + 'px'; p.style.bottom = (innerHeight - rc.top + 6) + 'px'; wire(p);
+}
+const closePop = () => { const p = $('pop'); if (p) p.hidden = true; };
+addEventListener('pointerdown', e => { const p = $('pop'); if (p && !p.hidden && !p.contains(e.target) && !e.target.closest('.cm,.tc')) closePop(); });
+function openCardMenu(r, anchor) {
+  const t = teamOf(r);
+  openPop(anchor, `<b class="ph1"></b><button data-a="auto" class="${r.auto ? 'on' : ''}">${r.auto ? 'Take command of them again' : 'Let them act on their own orders'}</button><div class="ph">Move to group</div>${teams.map(q => `<button data-a="to" data-t="${q.id}" class="${q === t ? 'on' : ''}"></button>`).join('')}<button data-a="tonew">New group</button>`, p => {
+    p.querySelector('.ph1').textContent = r.name; p.querySelectorAll('[data-a=to]').forEach(b => { b.textContent = teams.find(q => q.id === +b.dataset.t).name; });
+    p.querySelector('[data-a=auto]').onclick = () => { setAuto(r, !r.auto); closePop(); buildCards(); };
+    p.querySelectorAll('[data-a=to]').forEach(b => { b.onclick = () => { moveToTeam([r], teams.find(q => q.id === +b.dataset.t)); closePop(); buildCards(); }; });
+    p.querySelector('[data-a=tonew]').onclick = () => { moveToTeam([r], newTeam()); closePop(); buildCards(); };
+  });
+}
+function openCmdMenu(t, anchor) {
+  const c = t.cmd, others = teams.filter(q => q !== t && teamRegs(q).length);
+  openPop(anchor, `<b class="ph1"></b><div class="ph">Hand the group to an AI commander</div><button data-s="" class="${c ? '' : 'on'}">Under my own command</button>${['attack', 'hold', 'defend', 'free'].map(k => `<button data-s="${k}" class="${c && c.stance === k ? 'on' : ''}" title="${STANCES[k][1]}">${STANCES[k][0]}<small>${STANCES[k][1]}</small></button>`).join('')}${others.length ? `<div class="ph">Support another group</div>${others.map(q => `<button data-sup="${q.id}" class="${c && c.sup === q.id ? 'on' : ''}"></button>`).join('')}` : ''}${c && c.stance !== 'free' && c.stance !== 'support' ? '<button data-a="pick">Show him the place on the map</button>' : ''}`, p => {
+    p.querySelector('.ph1').textContent = t.name; p.querySelectorAll('[data-sup]').forEach(b => { b.textContent = teams.find(q => q.id === +b.dataset.sup).name; });
+    const pick = () => { pickFor = t; closePop(); toast({ side: 'gb' }, `Click the map to show ${t.name} where. Esc to let him choose`); };
+    p.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => { const k = b.dataset.s || null; setCommand(t, k); closePop(); buildCards(); if (k === 'attack' || k === 'hold' || k === 'defend') pick(); }; });
+    p.querySelectorAll('[data-sup]').forEach(b => { b.onclick = () => { setCommand(t, 'support', +b.dataset.sup); closePop(); buildCards(); }; });
+    const pk = p.querySelector('[data-a=pick]'); if (pk) pk.onclick = pick;
+  });
+}
+// Breaking off a melee: the unit turns and pulls back about 70 paces at a run. Turning your back costs blood: the
+// enemy gets a last round of blows (more the better they were doing), the unit is shaken and comes out disordered.
+// Horse get away from foot at half the cost; foot cannot outrun horse, so against horse they fight on (or form square).
+// On paper: in an even fight it costs about one man in twelve and a tenth of morale, against a fight that would
+// otherwise bleed a similar amount every few seconds and end in a rout; in a fight you are winning it is never worth it.
+const BREAK = { back: 175, kill: .08, killMax: .25, shake: 10, dis: 5, cavCost: .5, wait: 4 };
+const meleeOdds = r => { const e = r.melee; return e ? Math.max(.3, ((e.melee === r ? e.mEff : 1) ?? 1) * strength(e) / Math.max(.1, (r.mEff ?? 1) * strength(r))) : 0; };
+function breakWhy(r) {
+  const e = r.melee; if (!e) return 'They are not in a fight'; if (r.kind === 'art') return 'Gunners cannot get their guns away from a melee';
+  if (r.garrison) return 'A garrison fights for its walls: there is nowhere to pull back to'; if (e.kind === 'cav' && r.kind !== 'cav') return 'Foot cannot outrun horse: fight on, or form square';
+  return null;
+}
+function breakOff(r) {
+  if (!live(r) || breakWhy(r)) return false; const e = r.melee, adv = meleeOdds(r), cost = r.kind === 'cav' && e.kind !== 'cav' ? BREAK.cavCost : 1;
+  const ms = alive(r).filter(m => m.role !== 'gun'), n = Math.round(ms.length * clamp(BREAK.kill * adv, .02, BREAK.killMax) * cost);
+  for (let i = 0; i < n; i++) kill(ms[Math.random() * ms.length | 0], 'melee', e);
+  hurt(r, clamp(BREAK.shake * adv, 4, 24) * cost);
+  for (const o of regs) if (o.melee === r) { o.melee = null; o.mEff = null; o.mu = null; o.charge = null; o.tx = o.x; o.ty2 = o.y; }
+  r.melee = null; r.mEff = null; r.mu = null; r.charge = null; r.dis = Math.max(r.dis || 0, BREAK.dis);
+  const a = Math.atan2(r.y - e.y, r.x - e.x); r.tx = r.x + Math.cos(a) * BREAK.back; r.ty2 = r.y + Math.sin(a) * BREAK.back; r.tface = a + Math.PI; r.path = routeFor(r, r.tx, r.ty2); r.queue = []; r.recoil = 2;
+  toast(r, `${r.short} break off from ${e.short}${n ? `, losing ${n} as they turn` : ''}`, r.side === 'gb');
+  return true;
+}
 let aiT = 0;
 function aiPlan(me = 'fr') {
   const dir = me === 'fr' ? 1 : -1;
@@ -1020,8 +1202,11 @@ function aiTick(me = 'fr') {
   const frSpent = regs.filter(r => r.side === me && r.kind !== 'art' && (r.state === 'gone' || strength(r) < r.maxMen * .35)).length;
   if (!gb.length) return;
   for (const r of regs) {
+    if (r.side === me && r.melee && r.state === 'ok' && (r.side !== 'gb' || DEMO || r.auto) && T - (r.mStart || 0) > BREAK.wait && r.morale < 45 && r.morale > 25 && meleeOdds(r) > 2.2) breakOff(r);
     if (r.side !== me || r.state === 'rout' || r.state === 'gone' || r.melee) continue;
     const ai = r.ai || (r.ai = {});
+    const own = r.side === 'gb' && !DEMO;   // one of yours, left to act alone or under an AI commander
+    if (own) { if (!r.auto || TUT.active) continue; applyCommand(r, ai); }
     if (r.hidden) {
       if (T > D.guard * SZ.time || frSpent >= (size === 'skirmish' ? 2 : 3) || score[foe] > score[me] + 6) { r.hidden = false; ai.role = 'assault'; ai.obj = MAP.objectives.filter(o => o.holder === foe).sort((a, b) => b.value - a.value)[0] || MAP.objectives[0]; toast(r, 'The Imperial Guard advances!', true); }
       else continue;
@@ -1033,16 +1218,17 @@ function aiTick(me = 'fr') {
       // a battery with nothing in sight for a while limbers up and moves closer
       const sees = gb.some(t => canSee(r, t) && Math.hypot(t.x - r.x, t.y - r.y) < (r.ty.range || 1400) * (1 + TERR.crest));
       ai.idle = sees ? 0 : (ai.idle || 0) + .8;
-      if (ai.idle > 20 && !r.moving && T > 60) { const t = near(() => true); if (t) { const a = Math.atan2(t.y - r.y, t.x - r.x); order(r, { type: 'move', x: r.x + Math.cos(a) * 260, y: r.y + Math.sin(a) * 260, face: a }); ai.idle = 0; } }
+      if (own && ai.anchor && !r.moving && Math.hypot(r.x - ai.anchor.x, r.y - ai.anchor.y) > 60) order(r, { type: 'move', x: ai.anchor.x, y: ai.anchor.y, face: FW });
+      if (ai.idle > 20 && !r.moving && T > 60 && !(own && ai.anchor)) { const t = near(() => true); if (t) { const a = Math.atan2(t.y - r.y, t.x - r.x); order(r, { type: 'move', x: r.x + Math.cos(a) * 260, y: r.y + Math.sin(a) * 260, face: a }); ai.idle = 0; } }
       continue;
     }
     if (r.kind === 'cav') {
       ai.rest = (ai.rest || 0) - .8;
-      ai.home = ai.home || { x: r.x, y: r.y };
-      if (r.charge || r.recoil > 0 || ai.rest > 0 || T < D.cav * SZ.time) { if (!r.charge && r.recoil <= 0 && !r.moving && Math.hypot(r.x - ai.home.x, r.y - ai.home.y) > 30) order(r, { type: 'move', x: ai.home.x, y: ai.home.y, face: FW }); continue; }
+      ai.home = (own && ai.anchor) || ai.home || { x: r.x, y: r.y };
+      if (r.charge || r.recoil > 0 || ai.rest > 0 || (!own && T < D.cav * SZ.time)) { if (!r.charge && r.recoil <= 0 && !r.moving && Math.hypot(r.x - ai.home.x, r.y - ai.home.y) > 30) order(r, { type: 'move', x: ai.home.x, y: ai.home.y, face: FW }); continue; }
       // look for men caught in the open: not in square, not behind walls or among trees, ideally shaken, busy or disordered
       const t = near(x => (x.kind === 'line' || x.kind === 'skirm' || x.kind === 'art' || x.kind === 'cav') && x.form !== 'square' && !x.garrison && !MAP.isWood(x.x, x.y) && !MAP.isBuilt(x.x, x.y)
-        && (x.kind === 'cav' ? x.charge || x.morale < 60 : x.morale < 80 || x.dis > 0 || T - (x.lastFired || 0) < 6 || x.kind === 'art' || x.melee) && Math.hypot(x.x - r.x, x.y - r.y) < 1000);
+        && (x.kind === 'cav' ? x.charge || x.morale < 60 : x.morale < 80 || x.dis > 0 || T - (x.lastFired || 0) < 6 || x.kind === 'art' || x.melee) && Math.hypot(x.x - r.x, x.y - r.y) < 1000 && (!own || !ai.anchor || Math.hypot(x.x - ai.anchor.x, x.y - ai.anchor.y) < 500));
       if (t && r.morale > 55) { order(r, { type: 'charge', target: t }); ai.rest = 24; toast(t, `${r.short} charging ${t.short}!${t.kind === 'line' ? ' Form square (Q)' : ''}`, true); }
       continue;
     }
@@ -1061,14 +1247,33 @@ function aiTick(me = 'fr') {
       ai.role = 'assault'; if (b && b.holder && b.holder.side === foe) ai.t = b.holder;
     }
     // a regiment that is badly cut up and shaken falls back towards its own ridge to take on drafts
-    if (ai.refit) { if (strength(r) >= r.maxMen * .7 && r.morale > 75 || (reserves[me] <= 0 && r.morale > 85)) ai.refit = false; else { if (!r.moving && Math.abs(r.y - MAP.frRidgeY(r.x) + 60) > 60) order(r, { type: 'move', x: r.x, y: rearY(r.x), face: FW }); continue; } }
+    if (ai.refit) { if (strength(r) >= r.maxMen * .7 && r.morale > 75 || (reserves[me] <= 0 && r.morale > 85)) ai.refit = false; else { if (!r.moving && Math.abs(r.y - rearY(r.x)) > 60) order(r, { type: 'move', x: r.x, y: rearY(r.x), face: FW }); continue; } }
     if (strength(r) < r.maxMen * .45 && r.morale < 60 && !r.charge && r.type !== 'fr_guard') { ai.refit = true; ai.t = null; continue; }
+    // told to hold (or to keep with the group it supports): keep to the spot, face the enemy, fight back, and go
+    // back to the spot rather than chase
+    if (own && (ai.role === 'hold' || ai.role === 'support')) {
+      const A = ai.anchor || (ai.anchor = { x: r.x, y: r.y }), reach = ai.role === 'support' ? 380 : 280, away = Math.hypot(r.x - A.x, r.y - A.y);
+      const t = near(x => Math.hypot(x.x - A.x, x.y - A.y) < reach + 120 && Math.hypot(x.x - r.x, x.y - r.y) < reach);
+      if (away > reach) { if (!r.moving || Math.hypot(r.tx - A.x, r.ty2 - A.y) > 40) { if (r.kind === 'line' && r.form !== 'column') setForm(r, 'column'); order(r, { type: 'move', x: A.x, y: A.y, face: FW }); } continue; }
+      if (t) {
+        const a = Math.atan2(t.y - r.y, t.x - r.x), d = Math.hypot(t.x - r.x, t.y - r.y), turn = Math.abs(Math.atan2(Math.sin(r.face - a), Math.cos(r.face - a)));
+        if (r.kind === 'line' && r.form === 'column' && !r.forming && !inWood) { setForm(r, 'line'); order(r, { type: 'move', x: r.x, y: r.y, face: a }); }
+        else if (!r.moving && !r.charge && turn > .6) order(r, { type: 'move', x: r.x, y: r.y, face: a });
+        if (r.kind === 'line' && !r.charge && d < 110 && r.morale > 55 && (r.fat || 0) < 40 && T >= (r.noCharge || 0) && t.kind !== 'cav' && !t.garrison) order(r, { type: 'charge', target: t });
+        if (r.kind === 'skirm' && d < 110 && !r.moving) { const b2 = a + Math.PI; order(r, { type: 'move', x: r.x + Math.cos(b2) * 90, y: r.y + Math.sin(b2) * 90, face: a }); }
+        continue;
+      }
+      if (away > 45) { if (!r.moving || Math.hypot(r.tx - A.x, r.ty2 - A.y) > 40) order(r, { type: 'move', x: A.x, y: A.y, face: FW }); }
+      else if (r.kind === 'line' && r.form === 'column' && !r.moving && !r.forming) { setForm(r, 'line'); order(r, { type: 'move', x: r.x, y: r.y, face: FW }); }
+      continue;
+    }
     // assault: fight whoever holds or guards our place; with nobody there, take it
     const o = ai.obj || MAP.objectives[0];
     let t = ai.t && ai.t.state !== 'gone' && ai.t.state !== 'rout' && Math.hypot(ai.t.x - r.x, ai.t.y - r.y) < 900 ? ai.t : null;
     if (!t) t = near(x => x.kind !== 'cav' && Math.hypot(x.x - o.x, x.y - o.y) < o.r + 320, o) || near(x => x.kind !== 'cav' && Math.hypot(x.x - r.x, x.y - r.y) < 420);
     ai.t = t;
     if (!t) {
+      if (o.spot && Math.hypot(o.x - r.x, o.y - r.y) < 90) { ai.role = 'hold'; ai.anchor = { x: r.x, y: r.y }; continue; }   // the place you showed: there, so hold it
       const freeB = o.buildings.find(b => !b.holder);
       if (o.holder === me && Math.hypot(o.x - r.x, o.y - r.y) < o.r) {
         // ours already: garrison an empty building, or move on to the next place the British hold
@@ -1134,6 +1339,29 @@ function setup() {
   frR('fr_cav', '4e Cuirassiers', 10, 560, -30, 'the cuirassiers');
   frR('fr_art', 'Grande Batterie, 8-pounders', 2, -420, -6, 'the French guns');
   addReg('fr', 'fr_guard', '1er Grenadiers à Pied de la Garde', 24, cx, 60, S, { short: 'the Old Guard', form: 'column', hidden: true });
+  } else if (size === 'grand') {
+  // the grand battle: a British corps of four brigades (three line battalions and a light or rifle company each),
+  // a cavalry division and five batteries, against a French corps of four brigades, a cavalry division, six batteries
+  // and two battalions of the Guard in reserve. Same men per unit as a battle, so it plays the same, only wider.
+  const GBB = [[-1500, '1st Brigade', [['gb_line', '27th (Inniskilling) Regiment', 'the 27th'], ['gb_high', '42nd (Royal Highland, Black Watch)', 'the 42nd'], ['gb_line', '30th (Cambridgeshire) Regiment', 'the 30th'], ['gb_rifle', '95th Rifles, 2nd Battalion', 'the 2/95th', 12]]],
+    [-500, '2nd Brigade', [['gb_line', '28th (North Gloucestershire) Regiment', 'the 28th'], ['gb_line', '32nd (Cornwall) Regiment', 'the 32nd'], ['gb_high', '79th (Cameron Highlanders)', 'the 79th'], ['gb_rifle', '95th Rifles, 1st Battalion', 'the 95th', 12]]],
+    [500, '3rd Brigade', [['gb_line', '44th (East Essex) Regiment', 'the 44th'], ['gb_high', '92nd (Gordon Highlanders)', 'the 92nd'], ['gb_line', '40th (2nd Somersetshire) Regiment', 'the 40th'], ['gb_light', '52nd Light Infantry, light companies', 'the 52nd', 12]]],
+    [1500, '4th Brigade', [['gb_line', '1st Foot Guards, 2nd Battalion', 'the 2/1st Guards'], ['gb_line', 'Coldstream Guards, 2nd Battalion', 'the Coldstreams'], ['gb_line', '73rd (Highland) Regiment', 'the 73rd'], ['gb_light', '71st Highland Light Infantry, light companies', 'the 71st', 12]]]];
+  for (const [bx, bn, us] of GBB) us.forEach(([ty, nm, sh, n], i) => gbR(ty, nm, n || 24, i < 3 ? bx + (i - 1) * 220 : bx, i < 3 ? 75 : -80, bn, sh));
+  [['gb_cav', '1st (Royal) Dragoons', 'the Royals', -400], ['gb_cav', '2nd (Royal North British) Dragoons', 'the Scots Greys', 0], ['gb_cav', '6th (Inniskilling) Dragoons', 'the Inniskillings', 400], ['gb_lcav', '12th Light Dragoons', 'the 12th LD', -1950], ['gb_lcav', '16th Light Dragoons', 'the 16th LD', 1950]]
+    .forEach(([ty, nm, sh, x]) => gbR(ty, nm, 8, x, Math.abs(x) > 1000 ? 190 : 230, 'Cavalry', sh));
+  [["Captain Sandham's Battery", "Sandham's guns", -1000], ["Major Rogers's Battery", "Rogers's guns", -300], ["Captain Bolton's Battery", "Bolton's guns", 300], ["Major Lloyd's Battery", "Lloyd's guns", 1000], ["Captain Bull's Troop, Horse Artillery", "Bull's troop", -1900]]
+    .forEach(([nm, sh, x]) => gbR('gb_art', nm, 2, x, -8, 'Artillery', sh));
+  [-1500, -500, 500, 1500].forEach((x, i) => frR('fr_volt', `${[13, 2, 4, 12][i]}e Léger, voltigeurs`, 12, x, 90, `the ${[13, 2, 4, 12][i]}e voltigeurs`));
+  [[-1500, [28, 105, 55]], [-500, [25, 45, 46]], [500, [54, 21, 61]], [1500, [93, 100, 85]]].forEach(([bx, ns], k) => ns.forEach((n, i) =>
+    frR('fr_line', `${n}e Régiment de Ligne`, 24, bx + (i - 1) * 200, i === 1 ? -90 : -40, `the ${n}e`, { form: 'column', ai: { delay: 6 + k * 4 + i * 5 + (i === 1 ? 18 : 0) } })));
+  frR('fr_gren', '4e Grenadiers', 24, -1000, -150, 'the 4e Grenadiers', { form: 'column', ai: { delay: 40 } });
+  frR('fr_gren', '3e Grenadiers', 24, 1000, -150, 'the 3e Grenadiers', { form: 'column', ai: { delay: 46 } });
+  frR('fr_cav', '4e Cuirassiers', 10, -1950, -30, 'the 4e cuirassiers'); frR('fr_cav', '12e Cuirassiers', 10, 1950, -30, 'the 12e cuirassiers');
+  frR('fr_hus', '7e Hussards', 8, -800, -220, 'the 7e Hussards'); frR('fr_hus', '3e Hussards', 8, 800, -220, 'the 3e Hussards');
+  [-1300, -700, -220, 220, 700, 1300].forEach((x, i) => frR('fr_art', `Grande Batterie, ${['1st', '2nd', '3rd', '4th', 'reserve', 'horse'][i]} guns`, 2, x, -6, 'the grand battery'));
+  addReg('fr', 'fr_guard', '1er Grenadiers à Pied de la Garde', 24, cx - 160, 80, S, { short: 'the Old Guard', form: 'column', hidden: true });
+  addReg('fr', 'fr_guard', '3e Chasseurs à Pied de la Garde', 24, cx + 160, 80, S, { short: 'the Middle Guard', form: 'column', hidden: true });
   } else {
   // the British division waits 75 paces behind its crest, out of sight of the French guns, with riflemen out in front
   gbR('gb_line', '28th (North Gloucestershire) Regiment', 24, -720, 75, '1st Brigade', 'the 28th');
@@ -1169,6 +1397,7 @@ function setup() {
   addReg('fr', 'fr_guard', '1er Grenadiers à Pied de la Garde', 24, cx, 80, S, { short: 'the Old Guard', form: 'column', hidden: true });
   }
   aiPlan('fr'); if (DEMO) aiPlan('gb');
+  defaultTeams();
   sel = regs.find(r => r.type === 'gb_high') || regs[0]; group = new Set([sel]); follow = true; cam.x = sel.x; cam.y = sel.y - 120;
   buildCards();
 }
@@ -1378,6 +1607,7 @@ function drawOverlay() {
     }
     if (mine && (group.has(r) || r === hoverReg) && (r.moving || r.charge || r.queue.length)) drawRoute(ctx, r, v);
   }
+  drawTeamMarks(ctx);
   // the places worth holding: a marker in the holder's colours, with what it is worth
   ctx.font = '600 11px "Libre Franklin",system-ui,sans-serif'; ctx.textAlign = 'center';
   for (const o of MAP.objectives) {
@@ -1563,7 +1793,7 @@ view.addEventListener('pointerdown', e => {
 });
 view.addEventListener('pointermove', e => {
   mouseV = { x: e.offsetX, y: e.offsetY }; const w = v2w(e.offsetX, e.offsetY);
-  if (!drag) { hoverReg = regAt(w); view.style.cursor = hoverReg ? 'pointer' : 'default'; return; }
+  if (!drag) { hoverReg = regAt(w); view.style.cursor = pickFor ? 'crosshair' : hoverReg ? 'pointer' : 'default'; return; }
   const dx = e.offsetX - drag.sx, dy = e.offsetY - drag.sy;
   if (!drag.moved && Math.hypot(dx, dy) > 6) { drag.moved = true; if (drag.b === 0 && sel && sel.side === 'gb' && sel.kind !== 'art') drag.form = true; }
   if (!drag.moved) return;
@@ -1576,6 +1806,7 @@ view.addEventListener('pointerup', e => {
   if (d.form && d.moved) { formGroup(d.wa, w); follow = true; return; }
   if (d.moved) return;
   if (d.b !== 0) return;
+  if (pickFor) { const t = pickFor; pickFor = null; if (t.cmd) { t.cmd = { ...t.cmd, x: w.x, y: w.y }; toast({ side: 'gb' }, `${t.name} will ${STANCES[t.cmd.stance][0].toLowerCase()} there`); } buildCards(); return; }
   const r = regAt(w);
   if (r && r.side === 'gb') { if (e.shiftKey || e.ctrlKey || e.metaKey) toggleGroup(r); else select(r); return; }
   if (r && r.side === 'fr' && sel && sel.side === 'gb') {
@@ -1592,12 +1823,12 @@ view.addEventListener('pointerup', e => {
 // the regiments the next order goes to: the selected group, or just the selected regiment
 function mine() { const g = [...group].filter(r => r.side === 'gb' && r.state !== 'gone' && r.state !== 'rout'); return g.length ? g : sel && sel.side === 'gb' ? [sel] : []; }
 function toggleGroup(r) { if (group.has(r) && group.size > 1) { group.delete(r); if (sel === r) sel = [...group][0]; } else { group.add(r); sel = r; } follow = true; buildCards(); }
-function selectBrigade(name) { if (!tutGate('brigade')) return; tutOn('brigade'); const rs = regs.filter(r => r.side === 'gb' && r.brig === name && r.state !== 'gone'); if (!rs.length) return; group = new Set(rs); sel = rs.find(r => r.state !== 'rout') || rs[0]; follow = true; buildCards(); }
 // a group keeps its shape: each regiment marches to the spot the same distance from the click as it is now from the leader
 // where a regiment will be once its present orders are done: the last queued stop, else where it is marching to
 const destOf = r => r.queue.length ? r.queue[r.queue.length - 1] : r.moving ? { x: r.tx, y: r.ty2 } : { x: r.x, y: r.y };
 function moveGroup(w, queued) {
   if (!tutGate('move')) return; tutOn('move');
+  for (const m of mine()) if (m.auto) setAuto(m, false, true);
   const ms = mine();
   if (queued) { // Shift: add a stop after the ones already given, keeping the group's shape
     const d0 = destOf(sel);
@@ -1610,6 +1841,7 @@ function moveGroup(w, queued) {
 // dragging a line with a group selected shares the frontage out between them, in their order from left to right
 function formGroup(pa, pb) {
   if (!tutGate('form')) return; tutOn('form');
+  for (const m of mine()) if (m.auto) setAuto(m, false, true);
   const ax = pa.x, ay = pa.y, bx = pb.x, by = pb.y, L = Math.max(1, Math.hypot(bx - ax, by - ay)), ux = (bx - ax) / L, uy = (by - ay) / L;
   const fa = Math.atan2(-ux, uy);
   const ms = mine(), liners = ms.filter(m => m.kind !== 'art').sort((p, q) => (p.x * ux + p.y * uy) - (q.x * ux + q.y * uy));
@@ -1633,11 +1865,12 @@ addEventListener('keydown', e => {
   if (k === ' ') { e.preventDefault(); togglePause(); }
   if (k === 'tab') { e.preventDefault(); const gbs = regs.filter(r => r.side === 'gb' && r.state !== 'gone'); select(gbs[(gbs.indexOf(sel) + 1) % gbs.length]); }
   if (k >= '1' && k <= '9') { const gbs = regs.filter(r => r.side === 'gb'), r = gbs[+k - 1]; if (r && r.state !== 'gone') { if (e.shiftKey) toggleGroup(r); else select(r); } }
-  if (k === 'b' && sel) selectBrigade(sel.brig);
+  if (k === 'b' && sel && teamOf(sel)) selectTeam(teamOf(sel));
+  if (k === 'escape') { if (pickFor) toast({ side: 'gb' }, `${pickFor.name} will choose for himself`); pickFor = null; closePop(); }
   if (k === 'f') follow = !follow;
   if (k === 'm') $('bSound').click();
   if (k === 'u') document.body.classList.toggle('noui');
-  const cmd = { l: 'line', c: 'column', q: 'square', k: 'skirm', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce' }[k];
+  const cmd = { l: 'line', c: 'column', q: 'square', k: 'skirm', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff' }[k];
   if (cmd) command(cmd);
 });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
@@ -1645,10 +1878,12 @@ function command(c) {
   const ms = mine(); if (!ms.length) return;
   if (!tutGate(c)) return; tutOn(c);
   SND.ack(true, sel.x, sel.y);
-  for (const r of ms) commandOne(r, c, ms.length === 1);
+  if (c === 'auto') { const on = !ms.every(r => r.auto); for (const r of ms) setAuto(r, on, ms.length > 1); if (ms.length > 1) toast(sel, on ? `${ms.length} units act on their own orders` : `${ms.length} units back under your command`); buildCards(); return; }
+  for (const r of ms) { if (r.auto) setAuto(r, false, true); commandOne(r, c, ms.length === 1); }
   buildCards();
 }
 function commandOne(r, c, solo) {
+  if (c === 'breakoff') { if (!breakOff(r) && solo) toast(r, breakWhy(r) || 'They cannot break off now', true); return; }
   if (c === 'line' || c === 'column' || c === 'square' || c === 'skirm') { setForm(r, c); if (c === 'square') r.charge = null; }
   if (c === 'hold') r.hold = !r.hold;
   if (c === 'halt') { r.tx = r.x; r.ty2 = r.y; r.charge = null; r.path = []; r.wantG = null; r.queue = []; }
@@ -1658,10 +1893,7 @@ function commandOne(r, c, solo) {
 
 // ---------------- HUD ----------------
 function buildCards() {
-  const gbs = regs.filter(r => r.side === 'gb'), brigs = [...new Set(gbs.map(r => r.brig))];
-  $('cards').innerHTML = brigs.map(bn => `<div class="brig"><button class="bh" data-b="${bn}" title="Select the whole brigade (B)"></button>${gbs.filter(r => r.brig === bn).map(r => `<button class="card${group.has(r) ? ' on' : ''}${r === sel ? ' lead' : ''}" data-i="${r.id}"><b>${gbs.indexOf(r) + 1}</b><span class="nm"></span><span class="st"></span><i><em></em></i></button>`).join('')}</div>`).join('');
-  $('cards').querySelectorAll('.bh').forEach(b => { b.textContent = b.dataset.b.replace(' Brigade', ' Bde').replace('Cavalry', 'Horse').replace('Artillery', 'Guns'); b.onclick = () => selectBrigade(b.dataset.b); });
-  $('cards').querySelectorAll('.card').forEach(b => { const r = regs[+b.dataset.i]; b.querySelector('.nm').textContent = r.short; b.onclick = e => e.shiftKey || e.ctrlKey || e.metaKey ? toggleGroup(r) : select(r); });
+  renderTeams((r, n) => `<b>${n}</b><span class="nm"></span><span class="st"></span><i><em></em></i>`);
   const s = sel && sel.side === 'gb' ? sel : null;
   $('orders').style.visibility = s ? 'visible' : 'hidden';
   if (s) {
@@ -1669,7 +1901,7 @@ function buildCards() {
     for (const b of $('orders').querySelectorAll('[data-c]')) {
       const c = b.dataset.c, k = s.kind;
       b.disabled = (k === 'art' && c !== 'hold' && c !== 'halt' && c !== 'reinforce') || (k === 'cav' && (c === 'square' || c === 'skirm')) || (c === 'skirm' && k !== 'skirm') || (c === 'square' && k !== 'line');
-      b.classList.toggle('on', (c === s.form) || (c === 'hold' && s.hold) || (c === 'column' && s.form === 'cavcol') || (c === 'line' && s.form === 'cavline'));
+      b.classList.toggle('on', (c === s.form) || (c === 'hold' && s.hold) || (c === 'auto' && s.auto) || (c === 'column' && s.form === 'cavcol') || (c === 'line' && s.form === 'cavline'));
     }
   }
 }
@@ -1677,7 +1909,7 @@ function updateCards() {
   for (const b of $('cards').querySelectorAll('.card')) {
     const r = regs[+b.dataset.i], n = strength(r);
     const st = r.state === 'gone' ? 'Gone' : r.state === 'rout' ? 'Routing' : r.garrison ? `Holding ${r.garrison.name.replace(' farm', '')}` : r.form === 'skirm' && MAP.isWood(r.x, r.y) && !r.moving ? 'Hidden in the wood' : r.dis > 0 ? 'Disordered' : r.wantG ? 'Marching to garrison' : r.men.some(m => m.alive && m.joining) ? 'Draft joining' : r.melee ? 'In melee' : r.charge ? 'Charging' : r.forming && r.form === 'square' ? 'Forming square' : r.form === 'square' ? 'Square' : r.morale < 35 ? 'Wavering' : T - (r.lastFired || -9) < 3 ? 'Firing' : r.moving ? 'Moving' : 'Ready';
-    b.querySelector('.st').textContent = `${n}/${r.maxMen} · ${st}`;
+    b.querySelector('.st').textContent = `${n}/${r.maxMen} · ${r.auto && live(r) ? aiNote(r) : st}`;
     const em = b.querySelector('em'); em.style.width = clamp(r.morale, 0, 100) + '%'; em.style.background = r.morale > 50 ? '#8fc46a' : r.morale > 25 ? '#e0b24a' : '#d9553f';
     b.classList.toggle('dead', r.state === 'gone' || r.state === 'rout');
   }
@@ -1685,6 +1917,7 @@ function updateCards() {
   $('gbbar').style.width = (100 * sum('gb') / max('gb')) + '%'; $('frbar').style.width = (100 * sum('fr') / max('fr')) + '%';
   $('reserves').textContent = `Reserves ${reserves.gb}`;
   const rb = $('orders').querySelector('[data-c=reinforce]'); if (rb && sel) rb.classList.toggle('ready', canReinforce(sel));
+  const kb = $('orders').querySelector('[data-c=breakoff]'); if (kb && sel) kb.classList.toggle('ready', sel.side === 'gb' && !!sel.melee && !breakWhy(sel));
   const left = Math.max(0, TERR.limit - T), m = Math.floor(left / 60), s2 = Math.floor(left % 60); $('clock').textContent = `${m}:${String(s2).padStart(2, '0')}`;
   $('score').textContent = `${score.gb} : ${score.fr}`;
 }
@@ -1760,7 +1993,7 @@ function frame(ts) {
 let uiT = 0;
 function step(dt) {
   T += dt;
-  aiT -= dt; if (aiT <= 0) { aiT = .8; if (!TUT.active) aiTick('fr'); if (DEMO) aiTick('gb'); }
+  aiT -= dt; if (aiT <= 0) { aiT = .8; if (!TUT.active) { aiTick('fr'); aiTick('gb'); } }
   for (const r of regs) updateReg(r, dt);
   for (const m of figs) if (m.alive) updateFig(m, dt);
   for (const m of bodies) if (m.deadT < 3) updateFig(m, dt);
@@ -1805,7 +2038,7 @@ const TSTEPS = [
     after: () => { const c = regs.find(r => r.side === 'fr' && r.kind === 'cav'), t = tutReg('gb_high'); if (!c || !t) return; c.x = c.tx = t.x + 120; c.y = c.ty2 = t.y - 460; for (const m of c.men) { m.x = c.x; m.y = c.y; } order(c, { type: 'charge', target: t }); select(t); } },
   { expect: 'line', text: () => 'Back into line: click Line (or press L). A square only fires from one face and is easy meat for guns.', el: '#orders [data-c=line]', play: 2 },
   { expect: 'garrison', text: () => { const r = tutReg('gb_line'); return `Click ${r.short} (card 1), then click this farm to garrison it. Men behind walls fire all round, take a third of the losses and cannot be charged by horse.`; }, at: () => { const b = tutFarm(); return { x: b.x, y: b.y }; }, play: 5 },
-  { expect: 'brigade', text: () => 'Click a brigade\'s name to take the whole brigade at once (or press B). Every order then goes to all of them, and a dragged line is shared out between them.', el: '#cards .bh', play: 0 },
+  { expect: 'brigade', text: () => 'Click a group\'s name to take the whole group at once (or press B). Every order then goes to all of them, and a dragged line is shared out between them. Groups are yours to rearrange: drag a card onto another group.', el: '#cards .tn', play: 0 },
   { expect: 'done', text: () => 'That\'s it. Hold the farms, the chateau and the village to score points every minute until nightfall, or break the French army. Press Space to pause and give orders at any time. The French advance as soon as you start.', button: 'Start the battle' },
 ];
 function tutStart() {
@@ -1911,5 +2144,5 @@ $('bSound').onclick = () => { SND.setOn(!SND.on); $('bSound').textContent = SND.
 $('sMusic').oninput = e => SND.setMusic(e.target.value / 100);
 $('sFx').oninput = e => SND.setFx(e.target.value / 100);
 window.__perf = (n = 20) => { const out = {}; for (const [k, f] of [['scene', drawScene], ['lens', composite], ['overlay', drawOverlay]]) { const t0 = performance.now(); for (let i = 0; i < n; i++) f(); out[k] = +((performance.now() - t0) / n).toFixed(2); } out.alive = figs.filter(m => m.alive).length; out.bodies = bodies.length; out.smoke = smoke.length; out.fx = fx.length; return out; };
-window.__dbg = { get regs() { return regs; }, get T() { return T; }, get map() { return MAP; }, get score() { return score; }, get stats() { return STATS; }, cam, step: (n, dt = .033) => { for (let i = 0; i < n; i++) step(dt); }, setFollow: v => follow = v, order, enterGarrison, select: i => select(regs[i]), command };
+window.__dbg = { get regs() { return regs; }, get T() { return T; }, get map() { return MAP; }, get score() { return score; }, get teams() { return teams; }, setCommand, setAuto, get stats() { return STATS; }, cam, step: (n, dt = .033) => { for (let i = 0; i < n; i++) step(dt); }, setFollow: v => follow = v, order, enterGarrison, select: i => select(regs[i]), command };
 }

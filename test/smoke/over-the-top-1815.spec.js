@@ -17,6 +17,11 @@ test('a battle loads and plays without errors', async ({ page }, info) => {
   expect(await page.evaluate(() => window.__dbg.map.W)).toBe(1900);
   await page.locator('#intro [data-s=battle]').click();
   await expect(page.locator('#cards .card')).toHaveCount(14);
+  // the grand battle: a corps each
+  await page.locator('#intro [data-s=grand]').click();
+  await expect(page.locator('#cards .card')).toHaveCount(26);
+  await page.locator('#intro [data-s=battle]').click();
+  await expect(page.locator('#cards .card')).toHaveCount(14);
   await page.locator('#begin').click();
   // the field has places worth holding, each with at least one building
   const objs = await page.evaluate(() => window.__dbg.map.objectives.map((o) => o.buildings.length));
@@ -33,8 +38,16 @@ test('a battle loads and plays without errors', async ({ page }, info) => {
   expect(st.nan).toBe(false);
   await page.keyboard.press('2');
   await expect(page.locator('#oname')).toContainText('32nd');
-  await page.locator('.bh').first().click();
+  await page.locator('.tn').first().click();
   await expect(page.locator('#oname')).toContainText('regiments');
+  // hand the first group to an AI commander told to hold, then take one regiment back with an order
+  await page.locator('#cards .tc').first().click();
+  await page.locator('#pop [data-s=hold]').click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#cards .card.auto')).not.toHaveCount(0);
+  await page.evaluate(() => window.__dbg.step(600));
+  await page.keyboard.press('1'); await page.keyboard.press('z');
+  expect(await page.evaluate(() => window.__dbg.regs[0].auto)).toBe(false);
   await page.screenshot({ path: `test-results/over-the-top-1815-${info.project.name}.png` });
   expect(errors).toEqual([]);
 });

@@ -814,3 +814,12 @@ drafts come out of held buildings. Three AI-against-AI games in the preview (Nor
   10 drafts fell out of buildings and 14 marched from the field edge; 15 batteries ranged in.
 No page errors. Town battles are bloodier and more often end in a break than on points, which suits close ground;
 worth watching, not a fault.
+
+## December 2026: AI commanders for the player, grand battles (both battle games)
+One run of four games (no AI tuning numbers changed; the commanders reuse the enemy AI):
+- 1815 grand, seed 777, every British group under an AI commander (attack, hold, defend, two supporting), 15 minutes:
+  no errors, British held their places and lost 3 of 26 units, points 54 to 65 at 15 minutes.
+- 225 BC grand, seed 777, all three groups under commanders: the Gauls broke after 10 minutes, Roman losses 129 men,
+  Gallic 413.
+- Preview, 1815 grand, seed 99: the French army broke after 6 minutes. Preview, 225 BC grand, seed 99: the Gauls broke
+  after 6 minutes. Both quicker than the smaller sizes: worth watching, not a fault.

@@ -1,5 +1,13 @@
 # Changelog
 
+## Over the Top: 1815 and A Not So Fragile Antiquity: groups, AI commanders, grand battles, breaking off (23 Dec 2026)
+Both games:
+- Your own groups replace the brigade headers. Drag a card onto another group (or onto New group), or use the small menu on each card. Double-click a group's name to rename it; fold a group away with its arrow. Click a name (or B) to select the whole group.
+- Commander: hand a whole group to an AI commander with a stance (Attack, Hold, Defend a place, Support another group, or his own judgement), then click the map to show him where. A flag marks the place. Units keep their place in the group's shape.
+- Own orders (O): any single unit can be left to fight on its own. Any order you give takes a unit back.
+- Grand battle size: a corps each in 1815 (26 British and 30 French units, 35 minutes) and a whole legion against a Gallic host in 225 BC (20 Roman and 19 Gallic units, 30 minutes). Cards turn compact when there are many.
+- Break off (G): pull a unit out of a melee. It falls back about 70 paces at a run, but the enemy gets a last round of blows as it turns and it comes out shaken and disordered. Horse get away from foot at half the cost; foot cannot outrun horse. The AI uses it too when a fight is hopeless.
+
 ## Choose your era on the start screen (23 Dec 2026)
 - The start and end screens of Over the Top: 1815 and A Not So Fragile Antiquity have an Era choice, 1815 or 225 BC, that switches between the two games. A Not So Fragile Antiquity goes live as an early build.
 
