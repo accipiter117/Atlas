@@ -35,6 +35,58 @@
       "directions": 8
     },
     {
+      "id": "antiquity-gaul-noble-horse",
+      "name": "Gallic noble horseman",
+      "template": "line-cavalry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "trot",
+        "gallop",
+        "charge",
+        "sword-slash",
+        "spear-thrust",
+        "hurt",
+        "death",
+        "death-fall"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-gaul-soldurius",
+      "name": "Soldurius",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "march",
+        "run",
+        "stab",
+        "brace",
+        "brace-march",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-gaul-spearman",
+      "name": "Gallic spearman",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "march",
+        "run",
+        "stab",
+        "brace",
+        "brace-march",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
       "id": "antiquity-gaul-warrior-blue",
       "name": "Gallic warrior, blue check",
       "template": "ancient-infantry",
@@ -85,6 +137,24 @@
       "directions": 8
     },
     {
+      "id": "antiquity-roman-eques",
+      "name": "Eques",
+      "template": "line-cavalry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "trot",
+        "gallop",
+        "charge",
+        "sword-slash",
+        "spear-thrust",
+        "hurt",
+        "death",
+        "death-fall"
+      ],
+      "directions": 8
+    },
+    {
       "id": "antiquity-roman-hastatus",
       "name": "Hastatus",
       "template": "ancient-infantry",
@@ -110,6 +180,73 @@
     {
       "id": "antiquity-roman-princeps",
       "name": "Princeps",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "idle-s",
+        "march",
+        "march-s",
+        "run",
+        "run-p",
+        "throw",
+        "stab",
+        "brace",
+        "brace-march",
+        "roof",
+        "roof-march",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-roman-scorpio",
+      "name": "Scorpio",
+      "template": "field-gun",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "loose",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-roman-scorpio-loader",
+      "name": "Scorpio crewman, loader",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "load",
+        "loose",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-roman-scorpio-windlass",
+      "name": "Scorpio crewman, windlass",
+      "template": "ancient-infantry",
+      "pack": "ww1-france",
+      "anims": [
+        "idle",
+        "walk",
+        "load",
+        "loose",
+        "hurt",
+        "death"
+      ],
+      "directions": 8
+    },
+    {
+      "id": "antiquity-roman-triarius",
+      "name": "Triarius",
       "template": "ancient-infantry",
       "pack": "ww1-france",
       "anims": [

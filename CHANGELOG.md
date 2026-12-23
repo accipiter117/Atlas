@@ -1,5 +1,15 @@
 # Changelog
 
+## A Not So Fragile Antiquity: round 1 of new sprites (23 Dec 2026, on a branch for approval)
+Eight new Sprite Forge units for Rome and the Gauls in 225 BC, made by `tools/gen/ancient-units.mjs` like the first eight. Not in the game yet.
+- Triarius (`antiquity-roman-triarius`): mail, greaves, a bronze helmet with a tall black horsehair crest, a grey-bearded veteran's face, a big dark red scutum and a long thrusting spear. Every Roman foot animation; the shield wall is the triarii kneeling behind their shields with the spear butt grounded and the point up, and the throw is an overhand thrust (they carried no pila).
+- Soldurius (`antiquity-gaul-soldurius`): fine mail, a dark red check, an iron helmet with a plume, a gold torc, an oval shield with an iron boss and the long sword. The Gallic foot animations.
+- Gallic spearman (`antiquity-gaul-spearman`): a green check, a red-brown cloak, a plain oval shield and a long spear, with spear drill of his own for every Gallic foot animation.
+- Eques (`antiquity-roman-eques`) and Gallic noble horseman (`antiquity-gaul-noble-horse`): on the Napoleonic cavalry body with their own rider parts (the foot gear moved onto the horse) on a dark bay and a good grey. Idle, trot, gallop, charge with the spear levelled, sword-slash, spear-thrust and death-fall; the spear is carried upright on the move.
+- Scorpio (`antiquity-roman-scorpio`) on the Forge's gun body: a tripod, a stock with a windlass, two sinew springs in a plated frame and two bow arms on bones of their own; idle (loaded), walk, loose (the arms snap forward and the bolt goes) and death (the stand smashed, the machine on its side). Two crew: the windlass man (`-windlass`) and the loader (`-loader`), each with idle, walk, load, loose and death.
+- New gear in the ancient library: the triarius' scutum, long spear and crested helmet, a veteran's face, cropped hair, two Gallic shields, the Gallic spear and the scorpio bolt.
+- `tools/gen/antiquity-pack.py --next` packs units waiting for approval into the game's sprites folder but lists them in `not-so-fragile-antiquity/meta-next.js`, which the game does not load, so they cost nothing until they are wired in.
+
 ## Over the Top: 1815: Fight the undead (23 Dec 2026)
 - New Enemy choice on the start screen: The French, or Fight the undead. You are always the British. The undead army is the French order of battle drawn from the undead Sprite Forge sheets (merged from pull request 16), with each line infantryman given one of the six line variants, picked from the battle's seed so a replay looks the same.
 - The undead sheets and their layout load only when the mode is chosen, and the living French sheets are dropped while it is on, so only one French army is ever held in memory. Phones and small tablets use three of the six line variants to stay within their memory.

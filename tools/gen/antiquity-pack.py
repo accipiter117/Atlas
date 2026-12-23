@@ -13,6 +13,17 @@ KEYS = {'ro_hast': 'roman-hastatus', 'ro_prin': 'roman-princeps', 'ro_vel': 'rom
         'ga_green': 'gaul-warrior-green', 'ga_blue': 'gaul-warrior-blue', 'ga_gaes': 'gaul-gaesatus', 'ga_chief': 'gaul-chieftain', 'house': 'round-house'}
 SKIP = {'hurt', 'attack', 'walk'}  # drawn in the Forge, not used in the battle
 MAXW = 2048
+# New units waiting for Matthew's approval: packed the same way into sprites/, but listed in meta-next.js
+# (window.SPRITE_META_NEXT), which the game does not load, so they cost nothing until they are wired in.
+# Run with --next to pack only these. Engines and their crews keep their walk.
+NEXT = {'ro_tri': 'roman-triarius', 'ro_eq': 'roman-eques', 'ro_scorp': 'roman-scorpio', 'ro_scorp_wind': 'roman-scorpio-windlass', 'ro_scorp_load': 'roman-scorpio-loader',
+        'ga_sold': 'gaul-soldurius', 'ga_spear': 'gaul-spearman', 'ga_horse': 'gaul-noble-horse'}
+KEEP_WALK = {'ro_scorp', 'ro_scorp_wind', 'ro_scorp_load'}
+SKIP_NEXT = {'ro_eq': {'death'}, 'ga_horse': {'death'}}  # the horse's plain death is only for the Forge's checks; the battle uses death-fall
+import sys
+NEXT_ONLY = '--next' in sys.argv
+if NEXT_ONLY:
+    KEYS = NEXT
 
 meta = {}
 total = 0
@@ -22,7 +33,7 @@ for key, unit in KEYS.items():
     rows = idx.get('rows') or idx['directions']
     bands = []
     for name, a in idx['anims'].items():
-        if name in SKIP:
+        if (name in SKIP and not (name == 'walk' and key in KEEP_WALK)) or name in SKIP_NEXT.get(key, ()):
             continue
         w, h, ox, oy = a['frame']['w'], a['frame']['h'], a['origin']['x'], a['origin']['y']
         cols = a.get('cols') or list(range(a['length']))
@@ -52,6 +63,11 @@ for key, unit in KEYS.items():
     size = os.path.getsize(os.path.join(OUT, 'sprites', f'{key}.webp')); total += size
     meta[key] = {'rows': rows, 'mirror': idx.get('mirror') or {}, 'anims': {n: m for n, _, m in bands}, 'size': list(sheet.size)}
     print(f'{key}: {sheet.width} x {sheet.height}, {size // 1024} KB')
-with open(os.path.join(OUT, 'meta.js'), 'w') as f:
-    f.write('window.SPRITE_META=' + json.dumps(meta) + ';\n')
+if NEXT_ONLY:
+    with open(os.path.join(OUT, 'meta-next.js'), 'w') as f:
+        f.write('// New units not yet in the game (made by tools/gen/antiquity-pack.py --next). The game does not load this file.\n')
+        f.write('window.SPRITE_META_NEXT=' + json.dumps(meta) + ';\n')
+else:
+    with open(os.path.join(OUT, 'meta.js'), 'w') as f:
+        f.write('window.SPRITE_META=' + json.dumps(meta) + ';\n')
 print(f'{total // 1024} KB in all')

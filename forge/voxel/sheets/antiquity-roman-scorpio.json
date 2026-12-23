@@ -1,0 +1,130 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "antiquity-roman-scorpio",
+  "name": "Scorpio",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 200,
+      "length": 4,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 96,
+        "h": 76
+      },
+      "origin": {
+        "x": 48,
+        "y": 54
+      },
+      "cols": [
+        0,
+        1,
+        0,
+        2
+      ]
+    },
+    "walk": {
+      "ms": 100,
+      "length": 8,
+      "loop": true,
+      "y": 608,
+      "frame": {
+        "w": 96,
+        "h": 76
+      },
+      "origin": {
+        "x": 48,
+        "y": 54
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1,
+        0,
+        3,
+        4,
+        3
+      ]
+    },
+    "loose": {
+      "ms": 90,
+      "length": 12,
+      "loop": false,
+      "y": 1216,
+      "frame": {
+        "w": 128,
+        "h": 80
+      },
+      "origin": {
+        "x": 60,
+        "y": 56
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 1856,
+      "frame": {
+        "w": 96,
+        "h": 76
+      },
+      "origin": {
+        "x": 48,
+        "y": 54
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 2464,
+      "frame": {
+        "w": 120,
+        "h": 80
+      },
+      "origin": {
+        "x": 60,
+        "y": 56
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after finds and ancient descriptions",
+  "size": {
+    "w": 1200,
+    "h": 3104
+  },
+  "image": "antiquity-roman-scorpio.png"
+}
