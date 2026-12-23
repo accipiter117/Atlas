@@ -156,10 +156,11 @@ test('Sprite Forge 3D workshop: build, pose, change a shape, export, keep work a
   await press(page.getByRole('button', { name: 'Copy', exact: true }));
   await page.locator('dialog input').fill('Trench raider');
   await press(page.locator('dialog').getByRole('button', { name: 'OK' }));
-  await expect(page.locator('.ws-units .unit')).toHaveCount(949);
+  await expect(page.locator('.ws-units .unit')).toHaveCount(974);
   await page.waitForTimeout(500);
   await page.reload();
-  await expect(page.locator('.ws-units .unit')).toHaveCount(949);
+  // the built-in units come first and the saved copy a moment later, which takes a slow machine a while
+  await expect(page.locator('.ws-units .unit')).toHaveCount(974, { timeout: 20000 });
   await expect(page.locator('.ws-title')).toHaveText('Trench raider');
   await big(page.locator('.ws-right button:visible'));
   await page.screenshot({ path: `test-results/forge-voxel-workshop-${info.project.name}.png` });

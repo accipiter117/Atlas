@@ -128,6 +128,8 @@ window.SND = (() => {
     // the carnyx: a tall Gallic war horn with a boar's head, braying above the crowd
     carnyx(x, y) { if (!ok()) return; const o = out(x, y, .6), t = ac.currentTime + .03; horn(o, t, 155, .5, .3, { bright: 2600, growl: .5, slide: 1.3 }); horn(o, t + .5, 233, 1.1, .32, { bright: 3200, growl: .6, slide: .8 }); },
     // a pilum or javelin leaving the hand, and striking wood, hide or turf
+    // a scorpio: the arms slam home against the frame, the cord hums, and the bolt is gone
+    scorpio(x, y) { if (!ok()) return; const o = out(x, y, .9), t = ac.currentTime; burst(o, t, .05, 420, 2, 1.1, 'lowpass'); burst(o, t + .01, .12, 1500, 5, .5); burst(o, t + .03, .3, rnd(170, 210), 9, .7); },
     whirr(x, y) { if (!ok()) return; const now = ac.currentTime; shotsRecent = shotsRecent.filter(t => now - t < .12); if (shotsRecent.length > 6) return; shotsRecent.push(now); burst(out(x, y, .3), now, .22, rnd(700, 1300), 3, .5); },
     stick(x, y) { if (!ok()) return; const now = ac.currentTime; sticksRecent = sticksRecent.filter(t => now - t < .12); if (sticksRecent.length > 7) return; sticksRecent.push(now); const o = out(x, y, .5); burst(o, now, .09, rnd(380, 620), 2.2, 1); tone(o, now, rnd(150, 210), 80, .1, .5, 'triangle'); },
     // a crowd's roar when an enemy regiment breaks

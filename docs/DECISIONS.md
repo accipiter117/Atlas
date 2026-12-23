@@ -1603,3 +1603,24 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
 - Checked with one run of five AI skirmishes in each game: no errors. The Gauls won 1 and Rome 4; the French won 4 and the
   British 1 (the British side of that test does not use its crest as a player would). Reserves were spent and refilled, never
   sat full for long, and no battle ran to nightfall.
+
+## December 2026: round 1 units in A Not So Fragile Antiquity
+- The cavalry and gun rules came with the engine from Over the Top: 1815 and are used as they are: charges, riding round
+  woods and houses, single file in streets, routing and rallying, crews, finding the range, engines overrun and manned again
+  by a draft. The drill of a crew moved into crews.js, the same file in both games. A seeded 1815 battle came out the same to the
+  last figure before and after that move.
+- Changed for 225 BC. (1) Horse rode without stirrups and carried light spears, so a charge on the front of ready foot is about
+  even (1.1 against 1) instead of 1815's 2.4 against .6; flanks, light troops, engines and running men are still fatal. (2) Gauls do not
+  form an orbis against horse; they stand, and only their spearmen are safe. Roman units led by the computer form one only when
+  horse charge straight at them. (3) No roundshot: a bolt is aimed at one man, passes through mail and may kill a second. It
+  does no harm to buildings.
+- Balance, on paper: men x melee / armour, horse counted one and a half times for speed. Skirmish: triarii 14 (27), equites 12
+  (23), scorpio about 10 kills in a battle (10), 60 in all; soldurii 14 (25), spearmen 22 (20), noble horse 8 (18), 63 in all. Grand:
+  Rome 209, Gauls 199. Forest: triarii and a fourth company of velites (39) against soldurii and 16 spearmen (39).
+- The triarii are half the size of the other maniples, as they were. They are the last choice for relieving, so E brings up the
+  principes first.
+- The soldurii ring one chief, Aneroestes. The bands of gaesatae that carried a king's name before are now plain gaesatae.
+- One run of five AI battles: Rome won three (farmland, hamlets, a grand battle on farmland), the Gauls two (river, forest), five
+  to ten minutes each, no errors. Nothing was tuned afterwards.
+- Squadrons ride 30 apart, so two that charged each other with their files staggered never came within the 14 that counted as
+  contact. Horse against horse now meet at 22, in both games. This is the only change to how 1815 plays.

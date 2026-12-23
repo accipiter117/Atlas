@@ -1,5 +1,18 @@
 # Changelog
 
+## Sprite Forge workshop: work is kept again (23 Dec 2026)
+- The workshop saved a copy of every built-in model along with yours. With more than 950 of them that no longer fitted in the browser's store, so nothing was kept after a reload. It now saves only the units you have added or changed.
+
+## A Not So Fragile Antiquity: triarii, horse, scorpios and the chief's guard join the battle (23 Dec 2026)
+- Rome gains the triarii (a half-size third line of veterans who kneel with spears planted), a squadron of equites on each wing and a scorpio with its two crew. A grand battle has four maniples of triarii, four squadrons and two pairs of scorpios.
+- The Gauls gain the soldurii (mailed nobles who stand in a ring round their chief), a band of spearmen and a squadron of noble horse; three bands and three squadrons in a grand battle. In a forest both sides leave their horse and engines behind and bring light troops.
+- Spears: triarii and Gallic spearmen who stand still with an enemy coming at them plant their spears. Triarii are nearly twice as hard for horse to break from the front, and horse that ride onto planted spears lose a fifth of their riders at once.
+- The computer keeps the triarii back until half the hastati and principes have given way, and the soldurii by their chief until the host is in trouble. When you relieve a tired unit, triarii step in only if nobody else can.
+- Horse thrust with the spear first and draw swords if the fight drags on. The scorpio looses a bolt every 11 seconds, which mail does not stop and which can go on into the man behind.
+- Hover tips, odds, orders, help text and tab letters (T, E and S) cover all of them.
+- Both games now share one file for how a crew serves its piece (`crews.js`).
+- Fixed in both games: two squadrons charging each other could ride between each other's files and never meet.
+
 ## Both battle games: torches, reserves that refill, places that help you, and new 1815 maps (23 Dec 2026)
 - Torches. One or two burn in the ranks of every unit in the Grim look, held up from somewhere among the men, and light the ground and the men round them. Places that are held have a pair standing at them; camp fires, burning houses and gun flashes throw light too. Settings has a Torches choice (In the Grim look, Always, Off).
 - Reserves start a quarter bigger and fill up again: 2 men a minute from the rear, and 3 more for each point of every place with buildings you hold (more in a grand battle), up to half as big again as they began. The count at the top shows the rate.
@@ -15,6 +28,16 @@
 - Towns of the time. The Gallic town has a timbered bank, round houses, long halls and granaries in fenced yards, and an open assembly ground. The Italian colony has stone walls and gates, straight paved streets, tiled houses and a forum with a temple. The church, tower and market square are gone.
 - Gallic javelin men join the enemy, and both sides bring more light troops to a forest. Small period fields, stooks of corn, brooks, a sacred grove.
 - Five new Forge models: Gallic javelin man, long hall, granary, tiled house, temple. Hover tips cover all the new ground.
+
+## A Not So Fragile Antiquity: round 1 of new sprites (23 Dec 2026, on a branch for approval)
+Eight new Sprite Forge units for Rome and the Gauls in 225 BC, made by `tools/gen/ancient-units.mjs` like the first eight. Not in the game yet.
+- Triarius (`antiquity-roman-triarius`): mail, greaves, a bronze helmet with a tall black horsehair crest, a grey-bearded veteran's face, a big dark red scutum and a long thrusting spear. Every Roman foot animation; the shield wall is the triarii kneeling behind their shields with the spear butt grounded and the point up, and the throw is an overhand thrust (they carried no pila).
+- Soldurius (`antiquity-gaul-soldurius`): fine mail, a dark red check, an iron helmet with a plume, a gold torc, an oval shield with an iron boss and the long sword. The Gallic foot animations.
+- Gallic spearman (`antiquity-gaul-spearman`): a green check, a red-brown cloak, a plain oval shield and a long spear, with spear drill of his own for every Gallic foot animation.
+- Eques (`antiquity-roman-eques`) and Gallic noble horseman (`antiquity-gaul-noble-horse`): on the Napoleonic cavalry body with their own rider parts (the foot gear moved onto the horse) on a dark bay and a good grey. Idle, trot, gallop, charge with the spear levelled, sword-slash, spear-thrust and death-fall; the spear is carried upright on the move.
+- Scorpio (`antiquity-roman-scorpio`) on the Forge's gun body: a tripod, a stock with a windlass, two sinew springs in a plated frame and two bow arms on bones of their own; idle (loaded), walk, loose (the arms snap forward and the bolt goes) and death (the stand smashed, the machine on its side). Two crew: the windlass man (`-windlass`) and the loader (`-loader`), each with idle, walk, load, loose and death.
+- New gear in the ancient library: the triarius' scutum, long spear and crested helmet, a veteran's face, cropped hair, two Gallic shields, the Gallic spear and the scorpio bolt.
+- `tools/gen/antiquity-pack.py --next` packs units waiting for approval into the game's sprites folder but lists them in `not-so-fragile-antiquity/meta-next.js`, which the game does not load, so they cost nothing until they are wired in.
 
 ## Over the Top: 1815: Fight the undead (23 Dec 2026)
 - New Enemy choice on the start screen: The French, or Fight the undead. You are always the British. The undead army is the French order of battle drawn from the undead Sprite Forge sheets (merged from pull request 16), with each line infantryman given one of the six line variants, picked from the battle's seed so a replay looks the same.

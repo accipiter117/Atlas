@@ -9,7 +9,7 @@
 // shield is there, the sword points that way", and reach() bends each arm so the hand is on the grip, so
 // nobody ever holds a sword by thin air. Original designs after finds and Polybius' description, MIT.
 
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -294,6 +294,121 @@ const LIB = {
     'gallic-crest': part('Iron helmet, plume', 'An iron helmet with a bronze band and a plume.', { head: gallicHelmet([R(0.5, 0.5, 41, 0.5, 0.5, 43, 0.45, 'g'), E(-0.6, 0.5, 44.4, 2.4, 0.8, 1.6, 'r'), R(-2.4, 0.5, 44, -4.4, 0.5, 39.6, 0.7, 'p')]) }),
     'gallic-horns': part('Iron helmet, bronze horns', 'A chieftain\'s iron helmet with bronze horns and a crest between them.', { head: gallicHelmet([...both((s) => [R(0.5, Y(s, 2.6), 40.4, 0.6, Y(s, 4.6), 42.2, 0.7, 'g'), R(0.6, Y(s, 4.6), 42.2, 0.9, Y(s, 4.9), 45.4, 0.5, 'h')]), E(0.2, 0.5, 42.6, 2.8, 0.7, 2, 'r')]) }) },
 };
+// ---------------------------------------------------------------- round 1 (December 2026): triarii, soldurii, Gallic spearmen, scorpio crew
+// New gear in the library: the triarius' long spear, scutum and crested helmet, a veteran's grey beard, two Gallic shields,
+// the Gallic thrusting spear and a scorpio bolt to carry.
+LIB.shield['scutum-triarius'] = named(shield(6.9, 13, 0.045, longOval, (y, z, h) => (edge(y, z, h, 6.9) ? 'g' : Math.abs(Math.abs(z) - 8.2) < 0.45 || (Math.abs(y) < 0.5 && Math.abs(z) > 3) ? 'h' : '6'), spine(13, 'g')), 'Scutum, triarius', 'The veteran\'s big scutum, dark red with bronze bands and a bronze rim.');
+LIB.shield['gaul-boss'] = thureos('oval', '%', (y, z) => Math.abs(Math.hypot(y, z * 0.5) - 3.3) < 0.42 || Math.abs(Math.abs(z) - 10.4) < 0.4);
+LIB.shield['gaul-boss'] = named(LIB.shield['gaul-boss'], 'Noble\'s shield', 'A long oval shield with a ring painted round an iron boss, as the sworn men carried.');
+LIB.shield['gaul-plain'] = named(thureos('oval', '6', (y, z) => Math.abs(y + z * 0.32) < 0.7 || Math.abs(y - z * 0.32) < 0.7), 'Spearman\'s shield', 'A plain oval shield with two crossed bands of paint.');
+const hastaLong = [rodAt(J, -20, 21, 0.4, 'd'), rodAt(J, 21, 25.6, 0.66, '?'), rodAt(J, 25.4, 27, 0.32, '^'), rodAt(J, -21, -19.8, 0.46, '=')];
+const gaulSpear = [rodAt(J, -20, 19, 0.38, 'c'), rodAt(J, 19, 24.8, 0.72, '='), rodAt(J, 24.6, 26.2, 0.32, '?'), rodAt(J, -20.6, -19.8, 0.44, '=')];
+LIB.javelin['hasta-long'] = part('Long spear', 'The triarius\' hasta: a long thrusting spear with a leaf blade and a bronze butt spike.', { javelin: hastaLong });
+LIB.javelin['gaul-spear'] = part('Gallic spear', 'A long thrusting spear with a broad iron blade.', { javelin: gaulSpear });
+const bolt = [rodAt(W, -7.4, 12, 0.28, 'd'), rodAt(W, 12, 14.2, 0.38, '?'), rodAt(W, 14, 15, 0.2, '^'), B(...W([-7.4, -0.75, -0.1]), ...W([-5.4, 0.75, 0.1]), 'k', 0.05), B(...W([-7.4, -0.1, -0.75]), ...W([-5.4, 0.1, 0.75]), 'k', 0.05)];
+LIB.weapon['scorpio-bolt'] = part('Scorpio bolt', 'A heavy bolt for the scorpio: an ash shaft, a square iron head and wooden flights.', { weapon: bolt });
+const crestAlong = Array.from({ length: 11 }, (_, i) => { const a = Math.PI * (0.12 + 0.76 * i / 10); const c = Math.cos(a); const s = Math.sin(a); return R(0.5 + c * 3.2, 0.5, 38.8 + s * 3.8, 0.5 + c * 5.2, 0.5, 38.8 + s * 6.6, 0.66, i % 3 === 1 ? 't' : 'r'); });
+LIB.headgear['montefortino-crest'] = part('Bronze helmet, horsehair crest', 'A Montefortino helmet with a tall horsehair crest from brow to nape, as the veterans wore.', { head: montefortino('g', crestAlong) });
+LIB.head.cropped = part('Cropped hair', 'A clean-shaven face and short dark hair.', { head: [...face(null), E(0.9, 0.5, 37.4, 3.05, 2.9, 2.9, 'b', { z: [38.4, 45], x: [-9, 3] })] });
+LIB.head.veteran = part('Veteran\'s face', 'A lined face with a short grey beard and grey hair.', { head: face([E(2.5, 0.5, 34.4, 1.5, 2.4, 1.3, 'l', { x: [1.8, 9] }), E(2.2, 0.5, 35.6, 1.4, 2.5, 0.6, 'l', { x: [2.4, 9], z: [35.2, 36] })]) });
+
+// ---- the triarius: the long spear, kneeling behind the shield in the line of last resort
+const GROUND = { p: [3.6, -8.6, 21], r: [0, -90, 0] };
+const LEVEL = { p: [3.6, -8.2, 20.8], r: [0, -4, 4] };
+const UP = { p: [3.4, -8.4, 23.4], r: [0, -102, 0] };
+const OVER = { p: [1.6, -7.8, 33.6], r: [0, 12, 4] };
+const fallingWith = (k, X) => anim('Death: struck, the knees go, thrown on his back with his shield over him', 10, false, [
+  [0, { legs: STANCE, S: FRONT, [k]: X }],
+  [2, { root: [-1, 0, -0.6], chest: [0, -16, 12], head: [0, -20, 0], legs: [-18, 24, 6, 14], S: { p: [6.5, 7.5, 23], r: [0, -10, 30] }, [k]: { p: [2, -10, 27], r: [0, -40, -30] } }],
+  [5, { root: [-3, 0, -6.5], pelvis: [0, -38, 0], chest: [0, -12, 6], head: [0, -14, 0], legs: [-42, 74, -20, 60], S: { p: [5.4, 7, 23], r: [0, -10, 24] }, [k]: { p: [0, -11, 30], r: [6, -56, -20] } }],
+  [8, { root: [-3, 0, -12.9], pelvis: [0, -88, 0], chest: [0, 0, 0], head: [0, 0, 14], legs: [-14, 22, -2, 6], S: { p: [5, 4.5, 22.5], r: [0, 4, 16] }, [k]: { p: [-1.8, -9.6, 36], r: [16, -84, 0] } }],
+  [9, { root: [-3, 0, -13.2], pelvis: [0, -90, 0], chest: [0, 0, 0], head: [0, 0, 18], legs: [-10, 16, 0, 2], S: { p: [4.6, 4.5, 22.5], r: [0, 5, 18] }, [k]: { p: [-2.4, -9.6, 36], r: [18, -88, 0] } }]]);
+const hurtWith = (k, X) => ({ ...anim('Hurt: a flinch behind the shield', 4, false, [[0, { legs: STANCE, S: FRONT, [k]: X }], [1, { root: [-1, 0, -0.8], chest: [0, -9, 10], head: [0, -10, -8], legs: [-20, 26, 8, 16], S: { p: [6, 4, 24], r: [0, -12, 4] }, [k]: X }], [3, { legs: STANCE, S: FRONT, [k]: X }]]), fx: { 1: ['hit'] } });
+const KNEEL = { root: [0, 0, -7.6], chest: [0, 8, 0], head: [0, -8, 0], legs: [-84, 84, 2, 92], S: { p: [7.6, 2.4, 21.2], r: [0, 4, -2] }, J: { p: [5.4, -7.2, 20.4], r: [0, -34, 0] } };
+const thrustOver = anim('Thrust: the spear raised overhand and driven down past the shield', 16, false, [
+  [0, { legs: STANCE, S: FRONT, J: LEVEL }],
+  [4, { root: [-1.2, 0, -0.4], chest: [0, -6, -22], head: [0, 2, 18], legs: [-22, 14, 16, 22], S: { p: [8, 6.4, 23], r: [0, 0, 24] }, J: { p: [-1.8, -8.4, 34.4], r: [0, 10, 8] } }],
+  [7, { root: [2.6, 0, -1.4], chest: [0, 14, 20], head: [0, -8, -12], legs: [-30, 30, 22, 8], S: { p: [5, 8.4, 21.5], r: [0, 0, 22] }, J: { p: [8.6, -5.6, 30], r: [0, 16, -10] } }],
+  [10, { root: [2.4, 0, -1.3], chest: [0, 14, 18], head: [0, -8, -10], legs: [-30, 30, 22, 8], S: { p: [5.4, 8, 21.5], r: [0, 0, 20] }, J: { p: [8.2, -5.8, 30.2], r: [0, 14, -8] } }],
+  [15, { legs: STANCE, S: FRONT, J: LEVEL }]]);
+const triarius = {
+  idle: anim('At ease: the spear grounded, leaning on the big shield', 16, true, [
+    [0, { S: SIDE, J: GROUND, legs: [-4, 7, 0, 0] }], [4, { chest: [0, 2, 2], head: [0, 4, 16], S: SIDE, J: GROUND, legs: [-4, 7, 0, 0] }],
+    [8, { S: SIDE, J: GROUND, legs: [-4, 7, 0, 0] }], [12, { chest: [0, 2, -2], head: [0, 2, -14], S: SIDE, J: GROUND, legs: [-4, 7, 0, 0] }]]),
+  'idle-s': anim('On guard: the spear levelled past the shield', 16, true, [
+    [0, { legs: STANCE, S: FRONT, J: LEVEL }], [8, { root: [0, 0, -0.5], chest: [0, 3, 2], head: [0, -2, 4], legs: [-18, 18, 13, 9], S: { p: [7.4, 4.4, 21], r: [0, 0, 6] }, J: { p: [3.8, -8.2, 20.6], r: [0, -2, 6] } }]]),
+  march: stride('March: the spear carried upright', 16, 21, 26, 0.9, 2, (s) => ({ S: { p: [2.6 + s * 0.8, 9.6, 20], r: [0, s * 3, 42] }, J: UP })),
+  'march-s': stride('Advance: the spear levelled behind the shield', 16, 19, 24, 0.9, 5, (s) => ({ S: { p: [7, 5.4, 21], r: [0, 0, 12] }, J: { p: [3.6 - s * 0.6, -8.2, 20.8], r: [0, -4, 4] } })),
+  run: stride('Charge: at the run, the spear levelled', 16, 36, 60, 1.6, 13, (s) => ({ root: [0, 0, 1.2], head: [0, -10, 0], S: { p: [7.2, 5, 21.5], r: [0, 0, 10] }, J: { p: [3.4 - s * 1.2, -8.4, 21.6], r: [0, -2, 4] } })),
+  'run-p': stride('At the run, the spear raised overhand', 16, 36, 60, 1.6, 12, (s) => ({ root: [0, 0, 1.2], head: [0, -10, 0], S: { p: [6, 6.6, 21.5], r: [0, 0, 18] }, J: { p: OVER.p.map((v, i) => (i === 0 ? v - s : v)), r: OVER.r } })),
+  throw: thrustOver,
+  stab: anim('Stab: the spear driven forward underhand past the shield, and back', 15, false, [
+    [0, { legs: STANCE, S: FRONT, J: LEVEL }],
+    [4, { root: [-0.8, 0, -0.6], chest: [0, 2, -18], head: [0, 0, 14], legs: [-18, 20, 14, 14], S: { p: [8.2, 5.6, 22], r: [0, 0, 22] }, J: { p: [-0.4, -9, 20.6], r: [0, -6, 10] } }],
+    [7, { root: [2.8, 0, -1.4], chest: [0, 11, 20], head: [0, -8, -12], legs: [-32, 30, 22, 8], S: { p: [5, 8.4, 21.5], r: [0, 0, 22] }, J: { p: [9.2, -5.6, 23.2], r: [0, -2, -6] } }],
+    [9, { root: [2.6, 0, -1.3], chest: [0, 11, 18], head: [0, -8, -10], legs: [-32, 30, 22, 8], S: { p: [5.4, 8, 21.5], r: [0, 0, 20] }, J: { p: [8.8, -5.8, 23], r: [0, -2, -4] } }],
+    [14, { legs: STANCE, S: FRONT, J: LEVEL }]]),
+  brace: anim('The triarii kneel: down on one knee behind the shield, the spear butt grounded and the point up at the enemy', 8, true, [[0, KNEEL], [4, { ...KNEEL, chest: [0, 10, 0], head: [0, -10, 2] }]]),
+  'brace-march': stride('Shield wall, moving, the spear levelled over the shield', 16, 12, 22, 0.6, 8, () => ({ root: [0, 0, -1.2], head: [0, -6, 0], S: BRACE.S, J: { p: [5.2, -6.8, 25.4], r: [0, 2, -4] } })),
+  roof: anim('Testudo: the shield held flat overhead, the spear upright', 8, true, [[0, { ...ROOF, J: GROUND }], [4, { ...ROOF, root: [0, 0, -1.8], J: GROUND }]]),
+  'roof-march': stride('Testudo, moving', 16, 12, 22, 0.6, 6, () => ({ root: [0, 0, -1], head: [0, 10, 0], S: ROOF.S, J: UP })),
+  hurt: hurtWith('J', LEVEL), death: fallingWith('J', LEVEL),
+};
+
+// ---- the Gallic spearman
+const gspear = {
+  idle: anim('Waiting: leaning on the spear, shield at his side', 16, true, [
+    [0, { pelvis: [2, 0, 0], legs: [-8, 12, 2, 0], S: SIDE, J: GROUND }], [5, { pelvis: [-2, 0, 4], chest: [0, 0, 5], head: [0, -4, 18], legs: [-2, 2, -8, 12], S: { p: [4.4, 8.6, 20.5], r: [0, 0, 22] }, J: { p: [3.8, -8.4, 21.4], r: [0, -92, 0] } }],
+    [11, { chest: [0, -4, -4], head: [0, -8, -14], legs: [-6, 8, 0, 0], S: { p: [4.8, 8.4, 21], r: [0, 0, 20] }, J: GROUND }]]),
+  march: stride('March: the spear sloped on the shoulder', 16, 25, 30, 1.1, 4, (s) => ({ S: { p: [3.4 + s, 9.2, 20.2], r: [0, 0, 34] }, J: { p: [4, -7.8, 24.2], r: [0, -118, 4] } })),
+  run: stride('Charge: flat out, the spear levelled, shouting', 16, 42, 68, 1.9, 13, (s) => ({ root: [0, 0, 1.4], head: [0, -14, 0], S: { p: [6.4 + s, 7, 22.5], r: [0, 0, 20] }, J: { p: [3.2 - s * 1.4, -8.4, 22], r: [0, -4, 4] } })),
+  stab: anim('Thrust: the spear lunged forward and pulled back', 15, false, [
+    [0, { legs: STANCE, S: FRONT, J: LEVEL }],
+    [4, { root: [-1, 0, -0.4], chest: [0, -4, -24], head: [0, 2, 18], legs: [-14, 12, 14, 16], S: { p: [8, 6.6, 23], r: [0, 0, 26] }, J: { p: [-1.4, -9, 22], r: [0, -8, 12] } }],
+    [7, { root: [3, 0, -1.6], chest: [0, 14, 24], head: [0, -10, -14], legs: [-34, 34, 24, 8], S: { p: [4.6, 8.6, 20.5], r: [0, 0, 28] }, J: { p: [9.8, -4.8, 24], r: [0, -4, -10] } }],
+    [9, { root: [2.6, 0, -1.4], chest: [0, 14, 22], head: [0, -10, -14], legs: [-32, 32, 22, 8], S: { p: [4.8, 8.4, 20.5], r: [0, 0, 26] }, J: { p: [9.2, -5, 23.8], r: [0, -4, -8] } }],
+    [14, { legs: STANCE, S: FRONT, J: LEVEL }]]),
+  brace: anim('Shield wall: shields edge to edge, spears levelled between them', 8, true, [[0, { ...BRACE, J: { p: [5.6, -6.6, 25], r: [0, 4, -4] } }], [4, { ...BRACE, root: [0, 0, -2.1], J: { p: [5.8, -6.6, 24.6], r: [0, 4, -4] } }]]),
+  'brace-march': stride('Shield wall, moving', 16, 12, 22, 0.6, 8, () => ({ root: [0, 0, -1.2], head: [0, -6, 0], S: BRACE.S, J: { p: [5.6, -6.6, 25], r: [0, 4, -4] } })),
+  hurt: hurtWith('J', LEVEL), death: fallingWith('J', LEVEL),
+};
+
+// ---- the scorpio's crew: one winds the windlass, one lays the bolt and looses
+const HANG_L = [1.4, 8.4, 19.4]; const HANG_R = [1.4, -7.4, 19.4];
+const crank = (i, n) => { const a = i / n * Math.PI * 2; return [6.6 + Math.cos(a) * 1.7, 21.4 + Math.sin(a) * 1.7]; };
+const crewWalk = (body) => stride('Walk', 16, 20, 26, 0.9, 3, body);
+const windlass = {
+  idle: anim('Waiting by the engine, hands on his hips', 16, true, [[0, { legs: [-4, 7, 0, 0], hl: [-0.6, 8.6, 21.6], hr: [-0.6, -7.6, 21.6] }], [8, { chest: [0, 2, 4], head: [0, 2, 20], legs: [-4, 7, 0, 0], hl: [-0.6, 8.6, 21.4], hr: [-0.6, -7.6, 21.4] }]]),
+  walk: crewWalk((s) => ({ hl: [1.4 + s * 1.6, 8.4, 19.8], hr: [1.4 - s * 1.6, -7.4, 19.8] })),
+  load: anim('Load: bent over the windlass, winding the bow back', 10, true, Array.from({ length: 10 }, (_, i) => { const [x, z] = crank(i, 10); const [x2, z2] = crank(i + 5, 10);
+    return [i, { root: [0, 0, -1.6], chest: [0, 22, 0], head: [0, -18, 0], legs: [-26, 34, 14, 22], hl: [x, 3.6, z], hr: [x2, -2.6, z2] }]; })),
+  loose: anim('Loose: he stands clear and watches the bolt go', 12, false, [
+    [0, { root: [0, 0, -1.6], chest: [0, 22, 0], head: [0, -18, 0], legs: [-26, 34, 14, 22], hl: [6.6, 3.6, 23], hr: [6.6, -2.6, 19.8] }],
+    [3, { root: [-1.2, 0, -0.6], chest: [0, -6, 0], head: [0, -6, 0], legs: [-10, 14, 16, 18], hl: [3.4, 7.6, 25], hr: [3.4, -6.6, 25] }],
+    [7, { chest: [0, 2, 0], head: [0, -2, 0], legs: [-6, 8, 4, 4], hl: HANG_L, hr: [7.4, -4.6, 31.6] }],
+    [11, { legs: [-4, 7, 0, 0], hl: [-0.6, 8.6, 21.6], hr: [-0.6, -7.6, 21.6] }]]),
+  hurt: { ...anim('Hurt', 4, false, [[0, { legs: STANCE }], [1, { root: [-1, 0, -0.8], chest: [0, -9, 10], head: [0, -10, -8], legs: [-20, 26, 8, 16] }], [3, { legs: STANCE }]]), fx: { 1: ['hit'] } },
+  death: falling(null),
+};
+const BOLT_SIDE = { p: [3.2, -8.2, 19.8], r: [0, -78, 0] };
+const loader = {
+  idle: anim('Waiting with the next bolt in his hand', 16, true, [[0, { legs: [-4, 7, 0, 0], W: BOLT_SIDE }], [8, { chest: [0, 2, -4], head: [0, 2, -18], legs: [-4, 7, 0, 0], W: BOLT_SIDE }]]),
+  walk: crewWalk((s) => ({ hl: [1.4 + s * 1.6, 8.4, 19.8], W: { p: [3.4 - s, -8, 21], r: [0, -40, 4] } })),
+  load: anim('Load: he lays the bolt in the channel and pushes it home', 10, false, [
+    [0, { legs: [-4, 7, 0, 0], W: BOLT_SIDE }],
+    [3, { chest: [0, 10, -10], head: [0, -6, 0], legs: [-14, 16, 8, 10], W: { p: [5.4, -3.6, 26.6], r: [0, -10, 30] }, hl: [5, 2.6, 26] }],
+    [6, { root: [0.8, 0, -0.8], chest: [0, 22, 0], head: [0, -16, 0], legs: [-24, 30, 14, 20], W: { p: [8.4, 0.2, 24.4], r: [0, 0, 0] }, hl: [9.4, 1.6, 24.4] }],
+    [8, { root: [0.8, 0, -0.8], chest: [0, 22, 0], head: [0, -16, 0], legs: [-24, 30, 14, 20], W: null, hr: [10, -0.6, 24.2], hl: [9.4, 1.6, 24.4] }],
+    [9, { legs: [-4, 7, 0, 0], W: null, hr: HANG_R, hl: HANG_L }]]),
+  loose: anim('Loose: he sights along the bolt and pulls the trigger', 12, false, [
+    [0, { root: [0, 0, -1.2], chest: [0, 20, 0], head: [0, -20, 0], legs: [-22, 28, 12, 18], hl: [7.8, 2.4, 24.4], hr: [8, -1.6, 25.6] }],
+    [3, { root: [0, 0, -1.2], chest: [0, 20, 0], head: [0, -20, 0], legs: [-22, 28, 12, 18], hl: [7.8, 2.4, 24.4], hr: [6, -1.6, 27] }],
+    [5, { root: [-1, 0, -0.6], chest: [0, 4, 0], head: [0, -10, 0], legs: [-12, 16, 14, 14], hl: [5, 6, 25], hr: [4.4, -5, 26] }],
+    [11, { legs: [-4, 7, 0, 0], W: BOLT_SIDE }]]),
+  hurt: { ...anim('Hurt', 4, false, [[0, { legs: STANCE, W: BOLT_SIDE }], [1, { root: [-1, 0, -0.8], chest: [0, -9, 10], head: [0, -10, -8], legs: [-20, 26, 8, 16], W: BOLT_SIDE }], [3, { legs: STANCE, W: BOLT_SIDE }]]), fx: { 1: ['hit'] } },
+  death: falling(BOLT_SIDE),
+};
+
 // ---------------------------------------------------------------- the template
 const FRAMES = { idle: [64, 92, 32, 78], march: [96, 92, 48, 70], run: [96, 84, 48, 66], 'run-p': [104, 88, 52, 70], throw: [132, 104, 66, 80], stab: [104, 84, 52, 64], command: [80, 100, 40, 82], roof: [72, 80, 36, 64], 'roof-march': [72, 80, 36, 64], death: [104, 92, 52, 66] };
 const template = { format: 'sprite-forge-voxel-template/1', id: 'ancient-infantry', title: 'Ancient infantry', text: 'A foot soldier of the ancient world: elbows and hands, with a shield, a weapon and a throwing weapon on bones of their own. The generator (tools/gen/ancient-units.mjs) places what he carries and reaches his hands to it. Animations: at ease and on guard, march, advance, run, throw, stab or slash, the shield wall, the testudo, hurt and death; officers have command.',
@@ -316,6 +431,11 @@ const units = [
   ['gaul-gaesatus', 'Gaesatus', gaul, { ...GAUL, clothA: '#33405c', clothB: '#6f7d4c', coat: '#dcc68c', trim: '#b8412c' }, 'One of the gaesatae, spearmen for hire from beyond the Alps, who fought stripped to the waist: limed hair, a gold torc and a tall shield.', { shield: 'gaul-beasts', weapon: 'longsword', legs: 'trousers-check', body: 'bare', arms: 'bare', head: 'limed' }],
   ['gaul-javelin', 'Gallic javelin man', velite, { ...GAUL, clothA: '#4a5a2c', clothB: '#8d7b54', coat: '#7a4a24', trim: '#d6c9a4' }, 'A young warrior who fights in open order: a moss green checked tunic, dull trousers, a small round shield and a handful of javelins. Hunters\' sons, at home among trees.', { shield: 'parma', javelin: 'javelin', legs: 'trousers-check', body: 'gaul-tunic', arms: 'check-sleeves', head: 'gaul' }],
   ['gaul-chieftain', 'Chieftain', chief, { ...GAUL, clothA: '#3a2c5e', trim: '#2f6a50', coat: '#a5682e' }, 'A chieftain: a horned iron helmet, fine mail, a gold torc and a green checked cloak.', { shield: 'gaul-spiral', weapon: 'longsword', legs: 'trousers-check', body: 'gaul-mail', cloak: 'check', arms: 'check-sleeves', head: 'gaul', headgear: 'gallic-horns' }],
+  ['roman-triarius', 'Triarius', triarius, { ...ROME, trim: '#1c1819' }, 'The third line, the veterans: a mail shirt, bronze greaves, a bronze helmet with a tall black horsehair crest, a big dark red scutum and the long thrusting spear. They wait kneeling behind their shields until the battle comes to them.', { shield: 'scutum-triarius', javelin: 'hasta-long', legs: 'greaves', body: 'mail', arms: 'mail-sleeves', head: 'veteran', headgear: 'montefortino-crest' }],
+  ['roman-scorpio-windlass', 'Scorpio crewman, windlass', windlass, { ...ROME, clothB: '#9a8a6c' }, 'One of the scorpio\'s two crew: a plain tunic and sandals; he winds the windlass that draws the bow back.', { legs: 'bare-sandals', body: 'light-tunic', arms: 'pale-sleeves', head: 'cropped' }],
+  ['roman-scorpio-loader', 'Scorpio crewman, loader', loader, { ...ROME, clothB: '#9a8a6c', trim: '#2a2426' }, 'The scorpio\'s second crewman, its layer: a bronze helmet, a plain tunic, the next bolt in his hand; he lays the bolt, aims and pulls the trigger.', { weapon: 'scorpio-bolt', legs: 'bare-sandals', body: 'light-tunic', arms: 'pale-sleeves', head: 'veteran', headgear: 'montefortino-tail' }],
+  ['gaul-soldurius', 'Soldurius', gaul, { ...GAUL, clothA: '#5c2a26', clothB: '#c0a860', coat: '#8a6a3a', trim: '#e0d6b8' }, 'One of a chieftain\'s soldurii, sworn to live and die with him: fine mail over a dark red checked tunic, an iron helmet with a plume, a gold torc, a long oval shield with an iron boss and the long sword.', { shield: 'gaul-boss', weapon: 'longsword', legs: 'trousers-dark', body: 'gaul-mail', arms: 'check-sleeves', head: 'gaul', headgear: 'gallic-crest' }],
+  ['gaul-spearman', 'Gallic spearman', gspear, { ...GAUL, clothA: '#4e5a2e', clothB: '#8a5a34', coat: '#6c4a2c', trim: '#7c3a2a' }, 'A Gallic spearman: a green checked tunic, checked trousers, a red-brown cloak, long hair, a plain oval shield and a long thrusting spear.', { shield: 'gaul-plain', javelin: 'gaul-spear', legs: 'trousers-check', body: 'gaul-tunic', cloak: 'check', arms: 'check-sleeves', head: 'gaul' }],
 ];
 // ---------------------------------------------------------------- the Gallic round house (the Forge's building body)
 const ring = (r, z0, z1, c, n, w) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 + 0.2; return R(Math.cos(a) * r, Math.sin(a) * r, z0, Math.cos(a) * r, Math.sin(a) * r, z1, w, c); });
@@ -337,5 +457,97 @@ await json('forge/voxel/parts/ancient-infantry.json', { format: 'sprite-forge-vo
 for (const [id, name, drill, colours, text, parts] of units) {
   await json(`forge/voxel/models/antiquity-${id}.json`, { format: 'sprite-forge-voxel/2', licence: LICENCE, credits: CREDITS, id: `antiquity-${id}`, name, template: 'ancient-infantry', pack: 'ww1-france', text, parts, colours, ...(drill === roman ? {} : { timelines: drill }), anims: Object.keys(drill), style: STYLE });
 }
+// ---------------------------------------------------------------- round 1: horse and the scorpio
+// The horsemen ride the Napoleonic cavalry body (tools/gen/forge-voxel, template line-cavalry): its rider is this foot
+// soldier moved up onto the horse, so his gear is the foot gear above, shifted. Each model carries its own rider parts
+// (ownParts), so the Napoleonic library is left alone. The spear rides the lance bone: upright at the walk, levelled
+// for the charge (the lance couch) and thrust (the lance thrust); the sword is the Napoleonic straight sword.
+const CAV = [-2.4, 0, 20.2];
+const shiftShape = (s, [dx, dy, dz]) => {
+  const o = { ...s };
+  if (s.cut) o.cut = shiftShape(s.cut, [dx, dy, dz]);
+  if (s.and) o.and = s.and.map((x) => shiftShape(x, [dx, dy, dz]));
+  for (const k of ['ell', 'at']) if (s[k]) o[k] = s[k].map((v, i) => (i < 3 ? r3(v + [dx, dy, dz][i]) : v));
+  for (const k of ['rod', 'rbox', 'box']) if (s[k]) o[k] = s[k].map((v, i) => r3(v + [dx, dy, dz][i % 3]));
+  if (s.frustum) o.frustum = s.frustum.map((v, i) => (i === 0 ? r3(v + dx) : i === 1 ? r3(v + dy) : i < 4 ? r3(v + dz) : v));
+  if (s.clip) o.clip = Object.fromEntries(Object.entries(s.clip).map(([a, [lo, hi]]) => { const d = { x: dx, y: dy, z: dz }[a]; return [a, [r3(lo + d), r3(hi + d)]]; }));
+  return o; };
+const shifted = (p, d = CAV) => ({ ...p, pieces: p.pieces.map((pc) => ({ ...pc, shapes: pc.shapes.map((s) => shiftShape(s, d)) })) });
+const sheathless = (p) => ({ ...p, pieces: p.pieces.map((pc) => ({ ...pc, shapes: pc.shapes.filter((s) => !scabbard.includes(s) && !longScabbard.includes(s)) })) });
+// the horseman's spear on the lance bone: like the lance, its point down at rest (the poses turn it)
+const cavSpear = (blade) => part('Cavalry spear', 'A horseman\'s thrusting spear with a butt spike.', { lanceH: [R(-1.5, -5.9, 50, -1.5, -5.9, 17, 0.36, 'd'), R(-1.5, -5.9, 17, -1.5, -5.9, 12.8, blade, '?'), R(-1.5, -5.9, 13, -1.5, -5.9, 11.6, 0.26, '^'), R(-1.5, -5.9, 50.6, -1.5, -5.9, 49.6, 0.42, '=')] });
+// a shield strapped on the left forearm, facing out
+const armShield = (ry, rz, field, mark, rim, boss) => { const out = []; const step = 0.34;
+  for (let z = -rz; z <= rz + 1e-6; z += step) { const w = rz > ry ? ry * Math.sqrt(Math.max(0, 1 - (z / rz) ** 2)) : Math.sqrt(Math.max(0, ry * ry - z * z)); if (w < 0.3) continue;
+    for (let x = -w; x <= w + 1e-6; x += step) { const e = Math.hypot(x / ry, z / rz); const c = e > 0.88 ? rim : mark(x, z) ? 'r' : field; out.push({ at: [r3(-1.9 + x), 8.6, r3(41.2 + z)], c }); } }
+  return [...out.map((s) => ({ ell: [s.at[0], s.at[1], s.at[2], 0.24, 0.42, 0.24], c: s.c })), E(-1.9, 9.1, 41.2, 1.1, 0.6, 1.1, boss), E(-1.9, 7.9, 41.2, ry * 0.9, 0.35, rz * 0.9, 'c')]; };
+const cavTl = JSON.parse(await readFile(join(repo, 'forge/voxel/templates/line-cavalry.json'), 'utf8'));
+const UPRIGHT = [180, 0, 0, 0, 0, 0, 1, 1, 1];
+const withSpear = (t, pose) => ({ ...t, keys: t.keys.map((k) => ({ ...k, bones: { ...(k.bones || {}), lanceH: pose } })) });
+// the gallop draws the sword; a spearman keeps his spear upright, his right arm as at the trot and the sword in its sheath
+const spearArm = (t) => { const k0 = cavTl.timelines.trot.keys[0].bones; return { ...t, keys: t.keys.map((k) => { const b = { ...(k.bones || {}), lanceH: UPRIGHT, blade: [0, 0, 0, 0, 0, 0, 0, 0, 0] }; for (const n of ['armR', 'foreR', 'handR']) { if (k0[n]) b[n] = k0[n]; else delete b[n]; } return { ...k, bones: b }; }) }; };
+const horseTl = {
+  idle: withSpear(cavTl.timelines.idle, UPRIGHT), trot: withSpear(cavTl.timelines.trot, UPRIGHT), gallop: spearArm(cavTl.timelines.gallop),
+  charge: { ...cavTl.timelines['lance-couch'], name: 'Charge: the spear levelled under the arm' },
+  'sword-slash': cavTl.timelines['sword-slash'], 'spear-thrust': { ...cavTl.timelines['lance-thrust'], name: 'Spear thrust' },
+  hurt: withSpear(cavTl.timelines.hurt, UPRIGHT), death: cavTl.timelines.death, 'death-fall': cavTl.timelines['death-fall'] };
+const horseFrames = { charge: cavTl.frames['lance-couch'], 'spear-thrust': cavTl.frames['lance-thrust'], idle: { w: 150, h: 148, ox: 75, oy: 116 }, trot: { w: 150, h: 148, ox: 75, oy: 116 }, gallop: { w: 150, h: 148, ox: 75, oy: 116 }, hurt: { w: 150, h: 148, ox: 75, oy: 116 }, death: { w: 164, h: 148, ox: 82, oy: 116 }, 'death-fall': { w: 164, h: 148, ox: 82, oy: 116 } };
+const horseSpeeds = { charge: cavTl.speeds['lance-couch'], 'spear-thrust': cavTl.speeds['lance-thrust'] };
+const rider = (slot, p) => [slot, shifted(p)];
+const horsemen = [
+  ['roman-eques', 'Eques', { ...ROME, leather: ['#0e0b09', '#1a1410', '#2e2218', '#4e3220', '#664430'] }, 'A Roman horseman of the equites: a bronze helmet with a horsehair tail, a red tunic under a bronze heart-guard, a round shield on his arm, a thrusting spear and a sword, on a dark bay.',
+    { 'horse-legs': 'bay', 'horse-body': 'bay', 'horse-tail': 'bay', 'horse-head': 'bay', tack: 'shabraque', sword: 'heavy-sword' },
+    Object.fromEntries([rider('legs', LIB.legs['bare-sandals']), rider('body', sheathless(LIB.body.pectoral)), rider('arms', LIB.arms['red-sleeves']), rider('head', LIB.head.roman), rider('headgear', LIB.headgear['montefortino-tail'])]),
+    part('Round shield', 'The horseman\'s round shield of hide on a wooden frame.', { foreL: armShield(4.3, 4.3, '7', (x, z) => Math.abs(Math.hypot(x, z) - 2.6) < 0.4, 'g', 'g') }), cavSpear(0.6)],
+  ['gaul-noble-horse', 'Gallic noble horseman', { ...GAUL, clothA: '#5c2a26', clothB: '#c0a860', coat: '#8a6a3a', trim: '#e0d6b8', leather: ['#0e0d0d', '#1c1a1b', '#2e2a28', '#8e897e', '#aaa597'] }, 'A Gallic noble on a good grey horse: an iron helmet with a plume, fine mail over a checked tunic, a gold torc, an oval shield, a spear and a long sword, on a sheepskin.',
+    { 'horse-legs': 'bay', 'horse-body': 'heavy-bay', 'horse-tail': 'bay', 'horse-head': 'bay', tack: 'shabraque-sheepskin', sword: 'heavy-sword' },
+    Object.fromEntries([rider('legs', LIB.legs['trousers-dark']), rider('body', sheathless(LIB.body['gaul-mail'])), rider('arms', LIB.arms['check-sleeves']), rider('head', { ...LIB.head.gaul }), rider('headgear', LIB.headgear['gallic-crest'])]),
+    part('Oval shield', 'A long oval Gallic shield, flat, with a painted ring.', { foreL: armShield(3.6, 6.6, '%', (x, z) => Math.abs(Math.hypot(x, z * 0.55) - 2.2) < 0.38, 'b', '=') }), cavSpear(0.78)],
+];
+for (const [id, name, colours, text, lib, rparts, shieldPart, spear] of horsemen) {
+  const own = { ...Object.fromEntries(Object.entries(rparts).map(([slot, p]) => [slot, { [`${id}-${slot}`]: p }])), kit: { [`${id}-shield`]: shieldPart }, hand: { [`${id}-spear`]: spear } };
+  const parts = { ...lib, ...Object.fromEntries(Object.keys(rparts).map((slot) => [slot, `${id}-${slot}`])), kit: `${id}-shield`, hand: `${id}-spear` };
+  await json(`forge/voxel/models/antiquity-${id}.json`, { format: 'sprite-forge-voxel/2', licence: LICENCE, credits: CREDITS, id: `antiquity-${id}`, name, template: 'line-cavalry', pack: 'ww1-france', text,
+    parts, ownParts: own, colours, timelines: horseTl, frames: horseFrames, speeds: horseSpeeds, anims: Object.keys(horseTl), style: STYLE });
+}
+
+// ---- the scorpio: a bolt-thrower on a tripod (the Forge's field-gun body). The stand is the trail, the machine the barrel,
+// and the model adds bones for the two bow arms, the claw that holds the string and the bolt.
+const scorpioParts = part('Scorpio', 'A bolt-thrower on a tripod: a long wooden stock with a windlass at the back, two twisted sinew springs in an iron-plated frame, a small front shield, two bow arms and a heavy bolt.', {
+  trail: [R(0, 0, 25.6, -10, -7.4, 0, 0.6, 'c'), R(0, 0, 25.6, -10, 7.4, 0, 0.6, 'c'), R(0, 0, 25.6, 11, 0, 0, 0.6, 'c'), ...[[-10, -7.4], [-10, 7.4], [11, 0]].map(([x, y]) => E(x, y, 0.5, 0.8, 0.8, 0.6, '=')),
+    R(0, 0, 13, 0, 0, 26.6, 0.8, 'b'), E(0, 0, 26.4, 1.5, 1.5, 0.8, '='), R(-6, -4.4, 8, 6.6, 0, 8, 0.3, 'b'), R(-6, 4.4, 8, 6.6, 0, 8, 0.3, 'b')],
+  barrel: [B(-15.5, -1.3, 27.6, 17, 1.3, 29.2, 'c', 0.3), B(-14.5, -0.45, 29.1, 16, 0.45, 29.6, 'a', 0.1),
+    B(6.4, -6.4, 33.6, 10.6, 6.4, 35.2, 'b', 0.3), B(6.4, -6.4, 23.6, 10.6, 6.4, 25.2, 'b', 0.3),
+    ...both((s) => [B(6.8, Y(s, 5.4) - 0.5, 24.6, 10.2, Y(s, 5.4) + 0.5, 34.2, 'b', 0.25), B(6.8, Y(s, 1.3) - 0.5, 24.6, 10.2, Y(s, 1.3) + 0.5, 34.2, 'b', 0.25),
+      R(8.5, Y(s, 3.9), 24.2, 8.5, Y(s, 3.9), 34.8, 1.2, '%'), ...[26.4, 28.8, 31.2, 33.6].map((z) => R(8.5, Y(s, 3.9), z, 8.5, Y(s, 3.9), z + 0.4, 1.32, '$')),
+      E(8.5, Y(s, 3.9), 35.6, 1.5, 1.5, 0.5, '='), E(8.5, Y(s, 3.9), 23.2, 1.5, 1.5, 0.5, '='), B(10.4, Y(s, 6.4) - 0.3, 23.6, 10.8, Y(s, 6.4) + 0.3, 35.2, '=', 0.1)]),
+    B(10.9, -3.6, 26.4, 11.4, 4.6, 33.2, 'c', 0.2), B(11.1, -3.8, 32.6, 11.6, 4.8, 33.4, '=', 0.1), B(11.1, -3.8, 26.2, 11.6, 4.8, 27, '=', 0.1), { cut: E(11.2, 0.5, 30.4, 1, 0.9, 0.9) },
+    R(-14.6, -3.6, 28.4, -14.6, 4.6, 28.4, 0.62, 'b'), ...both((s) => [R(-14.6, Y(s, 4.2), 28.4, -14.6, Y(s, 4.2), 25.4, 0.32, 'b'), R(-14.6, Y(s, 4.2), 25.4, -14.6, Y(s, 5.2), 25.4, 0.3, 'c')]),
+    R(-9.4, 0.5, 29.8, -10.8, 0.5, 31.8, 0.24, '='), E(-14.6, 0.5, 28.4, 1.2, 1.2, 1.2, '=')],
+  armL2: [R(8.5, 5.8, 30, 4.2, 13.2, 30, 0.58, 'c'), R(8.5, 5.8, 30, 8.5, 5.8, 30, 0.8, '='), E(4.2, 13.2, 30, 0.5, 0.5, 0.5, '=')],
+  armR2: [R(8.5, -4.8, 30, 4.2, -12.2, 30, 0.58, 'c'), R(8.5, -4.8, 30, 8.5, -4.8, 30, 0.8, '='), E(4.2, -12.2, 30, 0.5, 0.5, 0.5, '=')],
+  claw: [B(-9.2, -0.4, 29.4, -7.2, 1.4, 30.8, '=', 0.2), R(-8, 0.5, 30.2, 4.2, 13, 30, 0.14, 'k'), R(-8, 0.5, 30.2, 4.2, -12, 30, 0.14, 'k')],
+  bolt: [R(-7.4, 0.5, 30.6, 13, 0.5, 30.6, 0.3, 'd'), R(13, 0.5, 30.6, 15.4, 0.5, 30.6, 0.4, '?'), R(15.2, 0.5, 30.6, 16.4, 0.5, 30.6, 0.22, '^'), B(-7.4, -0.3, 30.4, -5.4, 1.3, 30.8, 'k', 0.05), B(-7.4, 0.3, 29.8, -5.4, 0.7, 31.4, 'k', 0.05)],
+});
+const SCB = [{ id: 'armL2', parent: 'barrel', joint: [8.5, 5.8, 30] }, { id: 'armR2', parent: 'barrel', joint: [8.5, -4.8, 30] }, { id: 'claw', parent: 'barrel', joint: [-8, 0.5, 30.2] }, { id: 'bolt', parent: 'barrel', joint: [-8, 0.5, 30.6] }];
+const SC0 = { trail: [0, 0, 0, 0, 0, 0], barrel: [0, 0, 0, 0, 0, 0], armL2: [0, 0, 0, 0, 0, 0], armR2: [0, 0, 0, 0, 0, 0], claw: [0, 0, 0, 0, 0, 0], bolt: [0, 0, 0, 0, 0, 0, 1, 1, 1] };
+const sk = (b = {}, root) => ({ ...(root ? { root } : {}), bones: { ...SC0, ...b } });
+const LOOSED = { armL2: [0, 0, -52, 0, 0, 0], armR2: [0, 0, 52, 0, 0, 0], claw: [0, 0, 0, 12, 0, 0], bolt: [0, 0, 0, 0, 0, 0, 0, 0, 0] };
+const scorpioTl = {
+  idle: { name: 'Loaded and laid, the bolt in the channel', frames: 4, loop: true, keys: [sk(), sk({ barrel: [0, 0, 1.2, 0, 0, 0] }), sk(), sk({ barrel: [0, 0, -1.2, 0, 0, 0] })] },
+  walk: { name: 'Moved: dragged along on its tripod, rocking', frames: 8, loop: true, keys: [sk(), sk({ trail: [3, 0, 0, 0, 0, 0] }, [0, 0, 0.6]), sk(), sk({ trail: [-3, 0, 0, 0, 0, 0] }, [0, 0, 0.6])] },
+  loose: { name: 'Loose: the trigger, the arms snap forward, the bolt is gone and the frame jumps', frames: 12, loop: false, at: [0, 1, 2, 3, 5, 8, 11], eased: false,
+    keys: [sk(), sk({ claw: [0, 0, 0, -0.4, 0, 0] }), sk({ ...LOOSED, bolt: [0, 0, 0, 14, 0, 0, 1, 1, 1] }), sk({ ...LOOSED, barrel: [0, -3, 0, -0.6, 0, 0], trail: [0, -1.4, 0, 0, 0, 0] }), sk({ ...LOOSED, barrel: [0, 1, 0, 0, 0, 0] }), sk(LOOSED), sk(LOOSED)] },
+  hurt: { name: 'Hurt: struck, it shudders', frames: 4, loop: false, keys: [sk(), sk({ trail: [3, 2, 0, 0, 0, 0] }), sk()], fx: { 1: ['hit'] } },
+  death: { name: 'Death: the stand is smashed, the machine falls on its side', frames: 10, loop: false, at: [0, 1, 3, 5, 7, 9],
+    keys: [sk(), sk({ trail: [4, 2, 0, 0, 0, 0] }), sk({ trail: [18, 4, 0, 0, 0, 0], barrel: [8, 6, 0, 0, 0, 0] }, [0, 0, -2]), sk({ ...LOOSED, trail: [48, 6, 0, 0, 0, 0], barrel: [20, 10, 0, 0, 0, 0] }, [0, 1.4, -6]),
+      sk({ ...LOOSED, trail: [78, 4, 0, 0, 0, 0], barrel: [10, 12, 0, 0, 0, 0] }, [0, 3, -10.6]), sk({ ...LOOSED, trail: [84, 4, 0, 0, 0, 0], barrel: [6, 12, 0, 0, 0, 0] }, [0, 3.4, -11.6])], fx: { 1: ['hit'] } },
+};
+await json('forge/voxel/models/antiquity-roman-scorpio.json', { format: 'sprite-forge-voxel/2', licence: LICENCE, credits: CREDITS, id: 'antiquity-roman-scorpio', name: 'Scorpio',
+  template: 'field-gun', pack: 'ww1-france', text: 'The legion\'s bolt-thrower: a scorpio on a tripod, its two sinew springs wound tight, a heavy bolt laid in the channel. Idle, moved, loose and smashed.',
+  parts: { gun: 'scorpio' }, ownParts: { gun: { scorpio: scorpioParts } }, joints: { barrel: [0, 0.5, 29] }, bones: SCB, timelines: scorpioTl, anims: Object.keys(scorpioTl),
+  frames: { idle: { w: 96, h: 76, ox: 48, oy: 54 }, walk: { w: 96, h: 76, ox: 48, oy: 54 }, loose: { w: 128, h: 80, ox: 60, oy: 56 }, hurt: { w: 96, h: 76, ox: 48, oy: 54 }, death: { w: 120, h: 80, ox: 60, oy: 56 } },
+  speeds: { idle: 200, walk: 100, loose: 90, hurt: 90, death: 110 }, colours: { ...ROME, leather: '#7a5a38' }, style: STYLE });
+
 await json('forge/voxel/models/antiquity-round-house.json', roundHouse);
 console.log(`${units.length} units written`);

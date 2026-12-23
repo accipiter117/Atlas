@@ -825,8 +825,10 @@ function updateReg(r, dt) {
       else r.path = [];
       speed = r.kind === 'cav' ? SPEED.gallop * (r.ty.spd || 1) : SPEED.run;
       if (r.kind === 'line' && r.form === 'square') setForm(r, 'column');
-      // contact when any man is close to any enemy
-      let contact = false; for (const m of ms) { for (const o of alive(e)) if (Math.abs(o.x - m.x) < 14 && Math.abs(o.y - m.y) < 12) { contact = true; break; } if (contact) break; }
+      // contact when any man is close to any enemy (horse ride so far apart that two squadrons could pass between each
+      // other's files, so they meet from a little further off)
+      const reachX = r.kind === 'cav' && e.kind === 'cav' ? 22 : 14, reachY = r.kind === 'cav' && e.kind === 'cav' ? 20 : 12;
+      let contact = false; for (const m of ms) { for (const o of alive(e)) if (Math.abs(o.x - m.x) < reachX && Math.abs(o.y - m.y) < reachY) { contact = true; break; } if (contact) break; }
       if (contact) impact(r, e);
     }
   }
@@ -919,6 +921,8 @@ function setAnim(m, a, loopRestart) {
   if (!META[m.key].anims[a]) a = 'idle';
   if (m.anim !== a) { m.anim = a; m.t = LOCO.has(a) ? (m.ph ??= Math.random()) * animLen(m.key, a) : 0; } else if (loopRestart && !META[m.key].anims[a].loop && m.t > animLen(m.key, a)) m.t = 0;
 }
+// a gun's drill (crews.js): a shot every eight and a half seconds, rammed, then touched off with the linstock
+const CREW = { cycle: 8.5, short: 1.8, load: ['ram', 3.5], lay: ['fire-gun', 1.2], fire: 'fire' };
 function fire(r, dt) {
   const range = r.ty.range || 200;
   if (r.kind === 'art') {
@@ -931,17 +935,13 @@ function fire(r, dt) {
     // finding the range: shots at the same target, standing still, walk the fall of shot onto it
     const rg = r.rng;
     if (!rg || rg.e !== e || Math.hypot(e.x - rg.x, e.y - rg.y) > TERR.range.moved || Math.hypot(r.x - rg.gx, r.y - rg.gy) > TERR.range.moved) r.rng = { e, x: e.x, y: e.y, gx: r.x, gy: r.y, n: 0, told: false };
-    for (let g = 0; g < r.men.length / 3; g++) {
-      const gun = r.men[g * 3], ram = r.men[g * 3 + 1], lin = r.men[g * 3 + 2];
-      if (!gun.alive || gun.silent || (!ram.alive && !lin.alive)) continue;
-      gun.cyc = (gun.cyc ?? rnd(0, 4)) - dt;
-      const crew = (ram.alive ? 1 : 0) + (lin.alive ? 1 : 0), cycle = 8.5 * (crew === 2 ? 1 : 1.8);
-      if (gun.cyc <= 3.5 && !gun.rammed) { gun.rammed = true; if (ram.alive) { ram.anim = 'ram'; ram.t = 0; ram.busy = animLen(ram.key, 'ram') / 1000; } }
-      if (gun.cyc <= 1.2 && !gun.lit) { gun.lit = true; const L = lin.alive ? lin : ram; L.anim = L === lin ? 'fire-gun' : 'idle'; L.t = 0; L.busy = animLen(L.key, L.anim) / 1000; }
-      if (gun.cyc <= 0) { gun.cyc = cycle * rnd(.9, 1.1); gun.rammed = gun.lit = false; gun.anim = 'fire'; gun.t = 0; gun.busy = animLen(gun.key, 'fire') / 1000; gun.dir = dirOf(Math.cos(r.face), Math.sin(r.face)); fireRoundshot(gun, e, clamp(r.rng.n / TERR.range.shots, 0, 1)); r.rng.n++;
+    window.CREWS.serve(r, e, dt, { crew: CREW, rnd,
+      play: (m, a) => { m.anim = a; m.t = 0; m.busy = animLen(m.key, a) / 1000; }, face: gun => { gun.dir = dirOf(Math.cos(r.face), Math.sin(r.face)); },
+      shoot: gun => {
+        const k = clamp(r.rng.n / TERR.range.shots, 0, 1); fireRoundshot(gun, e, k); r.rng.n++;
         if (r.rng.n === TERR.range.shots) STATS.ranged++;
-        if (r.side === 'gb' && !r.rng.told && r.rng.n >= TERR.range.shots) { r.rng.told = true; toast(r, `${r.short} have the range of ${e.garrison ? e.garrison.name : e.short}`); } }
-    }
+        if (r.side === 'gb' && !r.rng.told && r.rng.n >= TERR.range.shots) { r.rng.told = true; toast(r, `${r.short} have the range of ${e.garrison ? e.garrison.name : e.short}`); }
+      } });
     return;
   }
   if (r.moving && r.kind !== 'skirm') return;

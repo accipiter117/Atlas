@@ -13,7 +13,8 @@ Add `?seed=21` to the address for a fixed field, and `&ground=country` or `&grou
 - Right-drag or WASD to look around, scroll to zoom, F follow, Space pause, M sound, U hide the interface.
 
 ## How it is made
-- `game.js` (battle, commander, camera, lens, HUD), `map.js` (the field), `audio.js` (all sound, made live), `meta.js` (sprite index).
+- `game.js` (battle, commander, camera, lens, HUD), `map.js` (the field), `scenery.js` and `crews.js` (scenery and engine crews, the same
+  files as in Over the Top: 1815), `audio.js` (all sound, made live), `meta.js` (sprite index).
 - Rebuild the sprites: `node tools/gen/ancient-units.mjs`, then `node tools/gen/forge-voxel.mjs --only antiquity-<unit>` for each,
   then `python3 tools/gen/antiquity-pack.py`.
 - `preview.html` is `index.html` with `window.ANTIQUITY_DEMO = true` and its own title. Change both together.
