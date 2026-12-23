@@ -1,0 +1,100 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "napoleonic-french-8pdr-limbered-undead",
+  "name": "French 8-pounder, limbered (undead)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 450,
+        "h": 225
+      },
+      "origin": {
+        "x": 225,
+        "y": 156
+      }
+    },
+    "walk": {
+      "ms": 120,
+      "length": 8,
+      "loop": true,
+      "y": 1800,
+      "frame": {
+        "w": 450,
+        "h": 225
+      },
+      "origin": {
+        "x": 225,
+        "y": 156
+      }
+    },
+    "trot": {
+      "ms": 90,
+      "length": 8,
+      "loop": true,
+      "y": 3600,
+      "frame": {
+        "w": 450,
+        "h": 225
+      },
+      "origin": {
+        "x": 225,
+        "y": 156
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 5400,
+      "frame": {
+        "w": 450,
+        "h": 225
+      },
+      "origin": {
+        "x": 225,
+        "y": 156
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 7200,
+      "frame": {
+        "w": 450,
+        "h": 225
+      },
+      "origin": {
+        "x": 225,
+        "y": 156
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, undead after the guns of 1815",
+  "size": {
+    "w": 7200,
+    "h": 9000
+  },
+  "image": "napoleonic-french-8pdr-limbered-undead.png"
+}

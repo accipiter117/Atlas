@@ -47,6 +47,26 @@ An early build for Matthew to steer, not the finished game. Rome against the Gau
 - Saves on this page go to the browser's local storage; the export and import save file in the menu moves a game between this page and the claude.ai version.
 - The offline worker (sw.js) leaves imperium/ alone, like the other standalone pages, so it always loads fresh and never falls back to the strategy game's page.
 - README links to it.
+## Sprite Forge and Over the Top: 1815, the undead French army (23 Dec 2026, on a branch for approval)
+- Every French unit now has an undead twin, built from its own living parts so it keeps its uniform, kit and weapon: grenadier, Old Guard, voltigeur, chasseur, sapeur (a skull with a ragged beard), officer, both foot gunners, the horse gunner, the cuirassier, chasseur a cheval and hussar on dead horses, the 8-pounder and the limbered 8-pounder with its dead team and skeleton driver. Model ids are the living id plus `-undead`.
+- Dead horses: ribs through the hide, a skull for a head with dark sockets, a faint glint and teeth, lower legs bare bone, a thin mane and a ragged tail. Riders and the limber driver use the foot soldier's undead parts moved onto the horse, so every rotting piece works on foot, mounted or driving.
+- Guns: rusted, faded and mud-caked, with spokes gone from the wheels. Brass and bronze are a dull dark green on every undead unit.
+- Two more line variants: `-fresh` (rotten flesh still on his face and hands, the coat closed) and `-cap` (a bloodied forage cap, his greatcoat roll lost and his bayonet snapped). The torn-flank man also carries a broken bayonet and the bare-bones man has lost his roll. Six line variants in all.
+- Foot units keep the undead movement (a lurch, a lolling head, the collapse into a heap); a right arm hangs on the march only where he carries a musket, so gunners and officers keep hold of what they carry. Riders and guns move as the living.
+- Game sheets: `tools/gen/over-the-top-1815-undead-sheets.py` makes the battle's sheets for 15 undead units (all six line variants, grenadiers, Old Guard, voltigeurs, officer, cuirassiers, hussars, the gun and both gunners), each the same size and layout as the living sheet it stands in for, in `over-the-top-1815/sprites/undead/` with their layout in `over-the-top-1815/undead-meta.js`. The game does not load them yet.
+
+## Sprite Forge: undead fusilier, white bones and three more variants (23 Dec 2026, on a branch for approval)
+- Bones are white now so they read clearly at game size, and rotten flesh is a putrid olive, in patches here and there (more skeleton than zombie).
+- The skeleton shako has lost its eagle plate, chinscales and cockade, so nothing bright sits on its front.
+- Four undead fusiliers, all with the same animations: the open ribcage (`napoleonic-french-line-undead`), the torn flank with a bare left arm and no jaw (`-flank`), the bandaged head with thigh bones through his trousers (`-bandage`) and bare bones with his legs and arms all bone (`-bones`).
+- New reusable parts: `shako-1812-skeleton`, `bandage-undead`, `skull-jawless-rot`, `habit-veste-flank-R`, `sleeves-french-bare-left` and `-bare-both`, `trousers-white-gaiters-femurs`, `-bones` and `-undead-left`. Rotten flesh is added per model as small extra pieces, made by `rot()` in tools/gen/forge-undead.py.
+
+## Sprite Forge: undead French line fusilier (22 Dec 2026, on a branch for approval)
+- New model `napoleonic-french-line-undead`: the French line fusilier as a half-rotted skeleton in his tattered uniform, for Over the Top: 1815. Same body, size, camera, eight facings and all 19 animations, with the same frame counts and lengths as the living fusilier, so his sheet can stand in for `fr_line`.
+- The look: a skull under a dented, sagging shako with its eagle plate gone green, bony hands, the right forearm and right shin down to the bone, ribs through rents in a faded blue habit-veste, yellowed torn lapels, darkened red, rags at the hem and cuffs, old blood, grave mud, a split knapsack and a rusty musket. Bone is dirty ivory, the blue a faded navy.
+- The movement: his head lolls to one side, he lurches as he marches, his knees stay stiff, and his right arm hangs instead of swinging. All three deaths are new: the knees fold, he collapses into a heap of bones and rags, and the shako (on a bone of its own) rolls away.
+- Reusable undead parts in the line-infantry library, so undead British, gunners and riders can follow from the same pieces: `skull`, `skull-bare`, `skull-jawless`, `skull-fresh`, and rotted copies of the living French parts (`sleeves-french-undead` and `-left`, `habit-veste-undead`, `trousers-white-gaiters-undead`, `pack-french-undead`, `shako-1812-undead`). `tools/gen/forge-undead.py` makes them from any living part with the same bones, and writes the model and its undead animations.
+- Not wired into the game yet.
 
 ## Over the Top: 1815, horse and guns in the streets, easier pointing (22 Dec 2026)
 - Town streets are open to horse and guns again: blocks no longer swallow the street cells next to them, and streets are wider.

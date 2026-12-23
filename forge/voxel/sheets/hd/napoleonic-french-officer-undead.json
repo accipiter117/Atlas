@@ -1,0 +1,423 @@
+{
+  "format": "sprite-forge-voxel-hd/1",
+  "unit": "napoleonic-french-officer-undead",
+  "name": "French line officer (undead)",
+  "drawScale": 0.5,
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 180,
+        "h": 240
+      },
+      "origin": {
+        "x": 90,
+        "y": 198
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0,
+        5,
+        6,
+        7,
+        8,
+        7,
+        6,
+        5
+      ],
+      "image": "napoleonic-french-officer-undead/idle.png",
+      "size": {
+        "w": 1620,
+        "h": 1920
+      }
+    },
+    "attention": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 180,
+        "h": 240
+      },
+      "origin": {
+        "x": 90,
+        "y": 198
+      },
+      "image": "napoleonic-french-officer-undead/attention.png",
+      "size": {
+        "w": 1440,
+        "h": 1920
+      }
+    },
+    "march": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 180,
+        "h": 240
+      },
+      "origin": {
+        "x": 90,
+        "y": 198
+      },
+      "image": "napoleonic-french-officer-undead/march.png",
+      "size": {
+        "w": 1440,
+        "h": 1920
+      }
+    },
+    "walk": {
+      "ms": 120,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 216,
+        "h": 222
+      },
+      "origin": {
+        "x": 108,
+        "y": 180
+      },
+      "image": "napoleonic-french-officer-undead/walk.png",
+      "size": {
+        "w": 1728,
+        "h": 1776
+      }
+    },
+    "run": {
+      "ms": 80,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 228,
+        "h": 222
+      },
+      "origin": {
+        "x": 114,
+        "y": 180
+      },
+      "image": "napoleonic-french-officer-undead/run.png",
+      "size": {
+        "w": 1824,
+        "h": 1776
+      }
+    },
+    "fire": {
+      "ms": 110,
+      "length": 14,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 372,
+        "h": 282
+      },
+      "origin": {
+        "x": 186,
+        "y": 222
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "image": "napoleonic-french-officer-undead/fire.png",
+      "size": {
+        "w": 4836,
+        "h": 2256
+      }
+    },
+    "draw-sword": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 216,
+        "h": 228
+      },
+      "origin": {
+        "x": 108,
+        "y": 186
+      },
+      "image": "napoleonic-french-officer-undead/draw-sword.png",
+      "size": {
+        "w": 1728,
+        "h": 1824
+      }
+    },
+    "sheathe-sword": {
+      "ms": 100,
+      "length": 8,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 216,
+        "h": 228
+      },
+      "origin": {
+        "x": 108,
+        "y": 186
+      },
+      "image": "napoleonic-french-officer-undead/sheathe-sword.png",
+      "size": {
+        "w": 1728,
+        "h": 1824
+      }
+    },
+    "sword-thrust": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 288,
+        "h": 228
+      },
+      "origin": {
+        "x": 144,
+        "y": 186
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ],
+      "image": "napoleonic-french-officer-undead/sword-thrust.png",
+      "size": {
+        "w": 2016,
+        "h": 1824
+      }
+    },
+    "sword-slash": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 276,
+        "h": 240
+      },
+      "origin": {
+        "x": 138,
+        "y": 198
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ],
+      "image": "napoleonic-french-officer-undead/sword-slash.png",
+      "size": {
+        "w": 1932,
+        "h": 1920
+      }
+    },
+    "command": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 252,
+        "h": 246
+      },
+      "origin": {
+        "x": 126,
+        "y": 204
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "image": "napoleonic-french-officer-undead/command.png",
+      "size": {
+        "w": 1512,
+        "h": 1968
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 180,
+        "h": 222
+      },
+      "origin": {
+        "x": 90,
+        "y": 180
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "image": "napoleonic-french-officer-undead/hurt.png",
+      "size": {
+        "w": 540,
+        "h": 1776
+      }
+    },
+    "death": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 288,
+        "h": 222
+      },
+      "origin": {
+        "x": 144,
+        "y": 180
+      },
+      "image": "napoleonic-french-officer-undead/death.png",
+      "size": {
+        "w": 2880,
+        "h": 1776
+      }
+    },
+    "death-back": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 288,
+        "h": 222
+      },
+      "origin": {
+        "x": 144,
+        "y": 180
+      },
+      "image": "napoleonic-french-officer-undead/death-back.png",
+      "size": {
+        "w": 2880,
+        "h": 1776
+      }
+    },
+    "death-kneel": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 288,
+        "h": 222
+      },
+      "origin": {
+        "x": 144,
+        "y": 180
+      },
+      "image": "napoleonic-french-officer-undead/death-kneel.png",
+      "size": {
+        "w": 2880,
+        "h": 1776
+      }
+    },
+    "prone": {
+      "ms": 110,
+      "length": 8,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 312,
+        "h": 288
+      },
+      "origin": {
+        "x": 156,
+        "y": 198
+      },
+      "image": "napoleonic-french-officer-undead/prone.png",
+      "size": {
+        "w": 2496,
+        "h": 2304
+      }
+    },
+    "crawl": {
+      "ms": 120,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 330,
+        "h": 294
+      },
+      "origin": {
+        "x": 165,
+        "y": 192
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1,
+        0,
+        3,
+        4,
+        3
+      ],
+      "image": "napoleonic-french-officer-undead/crawl.png",
+      "size": {
+        "w": 1650,
+        "h": 2352
+      }
+    }
+  },
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ]
+}

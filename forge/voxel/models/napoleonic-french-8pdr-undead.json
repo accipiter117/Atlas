@@ -1,0 +1,38 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, undead after the guns of 1815",
+ "id": "napoleonic-french-8pdr-undead",
+ "name": "French 8-pounder (undead)",
+ "template": "field-gun",
+ "pack": "ww1-france",
+ "text": "Undead: French 8-pounder, rusted and mud-caked, its paint faded, spokes gone from its wheels.",
+ "parts": {
+  "gun": "gribeauval-undead"
+ },
+ "colours": {
+  "skin": "#e8e2d0",
+  "clothA": "#414735",
+  "clothB": "#a6a49f",
+  "coat": "#a09d98",
+  "accent": "#61282a",
+  "leather": [
+   "#0c0b0b",
+   "#181717",
+   "#272524",
+   "#75624c",
+   "#8f7b64"
+  ],
+  "metal": "#6e4630",
+  "snow": "#3a5646",
+  "trim": "#5c5e34"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large"
+}

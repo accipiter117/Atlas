@@ -16,3 +16,11 @@ doubled, `speeds` scaled so each animation lasts as long as before).
    gunner-linstock.
 3. Pack: crop each sheet to the animations listed in `over-the-top-1815/meta.js`, save as lossless
    WebP to `over-the-top-1815/sprites/<key>.webp` and rewrite `meta.js` with the new offsets.
+
+## The undead French
+
+`python3 tools/gen/over-the-top-1815-undead-sheets.py [key ...]` does all three steps for the undead
+French (after `python3 tools/gen/forge-undead.py` has written their models). It checks each
+animation's frames and speed against the living sheet it stands in for, writes the sheets to
+`over-the-top-1815/sprites/undead/<key>.webp` and their layout to `over-the-top-1815/undead-meta.js`
+(`window.UNDEAD_META`, keys such as `fr_line_ud`, `fr_line_ud_bones`, `fr_cav_ud`).

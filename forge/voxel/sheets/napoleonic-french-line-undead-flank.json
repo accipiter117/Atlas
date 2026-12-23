@@ -1,0 +1,388 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "napoleonic-french-line-undead-flank",
+  "name": "French line fusilier (undead, torn flank)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 90,
+        "h": 120
+      },
+      "origin": {
+        "x": 45,
+        "y": 99
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0,
+        5,
+        6,
+        7,
+        8,
+        7,
+        6,
+        5
+      ]
+    },
+    "attention": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 960,
+      "frame": {
+        "w": 90,
+        "h": 120
+      },
+      "origin": {
+        "x": 45,
+        "y": 99
+      }
+    },
+    "march": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 1920,
+      "frame": {
+        "w": 90,
+        "h": 120
+      },
+      "origin": {
+        "x": 45,
+        "y": 99
+      }
+    },
+    "march-port": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 2880,
+      "frame": {
+        "w": 96,
+        "h": 120
+      },
+      "origin": {
+        "x": 48,
+        "y": 99
+      }
+    },
+    "walk": {
+      "ms": 120,
+      "length": 8,
+      "loop": true,
+      "y": 3840,
+      "frame": {
+        "w": 108,
+        "h": 111
+      },
+      "origin": {
+        "x": 54,
+        "y": 90
+      }
+    },
+    "run": {
+      "ms": 80,
+      "length": 8,
+      "loop": true,
+      "y": 4728,
+      "frame": {
+        "w": 114,
+        "h": 111
+      },
+      "origin": {
+        "x": 57,
+        "y": 90
+      }
+    },
+    "fire": {
+      "ms": 110,
+      "length": 12,
+      "loop": false,
+      "y": 5616,
+      "frame": {
+        "w": 186,
+        "h": 141
+      },
+      "origin": {
+        "x": 93,
+        "y": 111
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "fire-kneel": {
+      "ms": 100,
+      "length": 12,
+      "loop": false,
+      "y": 6744,
+      "frame": {
+        "w": 186,
+        "h": 141
+      },
+      "origin": {
+        "x": 93,
+        "y": 111
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "reload": {
+      "ms": 150,
+      "length": 24,
+      "loop": false,
+      "y": 7872,
+      "frame": {
+        "w": 96,
+        "h": 129
+      },
+      "origin": {
+        "x": 48,
+        "y": 108
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        17,
+        15,
+        19,
+        20,
+        0
+      ]
+    },
+    "fix-bayonet": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 8904,
+      "frame": {
+        "w": 96,
+        "h": 123
+      },
+      "origin": {
+        "x": 48,
+        "y": 102
+      }
+    },
+    "bayonet": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 9888,
+      "frame": {
+        "w": 156,
+        "h": 111
+      },
+      "origin": {
+        "x": 78,
+        "y": 90
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    "grenade": {
+      "ms": 140,
+      "length": 20,
+      "loop": false,
+      "y": 10776,
+      "frame": {
+        "w": 144,
+        "h": 126
+      },
+      "origin": {
+        "x": 72,
+        "y": 105
+      }
+    },
+    "prone": {
+      "ms": 110,
+      "length": 8,
+      "loop": false,
+      "y": 11784,
+      "frame": {
+        "w": 156,
+        "h": 144
+      },
+      "origin": {
+        "x": 78,
+        "y": 99
+      }
+    },
+    "prone-fire": {
+      "ms": 100,
+      "length": 12,
+      "loop": false,
+      "y": 12936,
+      "frame": {
+        "w": 186,
+        "h": 141
+      },
+      "origin": {
+        "x": 93,
+        "y": 111
+      }
+    },
+    "crawl": {
+      "ms": 120,
+      "length": 8,
+      "loop": true,
+      "y": 14064,
+      "frame": {
+        "w": 165,
+        "h": 147
+      },
+      "origin": {
+        "x": 83,
+        "y": 96
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1,
+        0,
+        3,
+        4,
+        3
+      ]
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 15240,
+      "frame": {
+        "w": 90,
+        "h": 111
+      },
+      "origin": {
+        "x": 45,
+        "y": 90
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 16128,
+      "frame": {
+        "w": 144,
+        "h": 111
+      },
+      "origin": {
+        "x": 72,
+        "y": 90
+      }
+    },
+    "death-back": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 17016,
+      "frame": {
+        "w": 144,
+        "h": 111
+      },
+      "origin": {
+        "x": 72,
+        "y": 90
+      }
+    },
+    "death-kneel": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 17904,
+      "frame": {
+        "w": 144,
+        "h": 111
+      },
+      "origin": {
+        "x": 72,
+        "y": 90
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, an undead fusilier after the uniforms of 1815",
+  "size": {
+    "w": 2880,
+    "h": 18792
+  },
+  "image": "napoleonic-french-line-undead-flank.png"
+}
