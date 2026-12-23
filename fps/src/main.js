@@ -22,6 +22,7 @@ import { Sound } from './render/audio.js';
 import { fxRandom } from './render/fxRandom.js';
 import { Input } from './ui/input.js';
 import { Hud, escapeHtml } from './ui/hud.js';
+import { lookOf, patchShaders, decayTheme, DecayView } from './render/decay.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -40,8 +41,9 @@ async function loadRules() {
     json('rules/factions.json'), json('rules/maps/index.json'), json('rules/text/en-GB.json'), json('rules/loadouts.json'),
     json('rules/terrain.json'), json('rules/conditions.json'),
   ]);
+  const looks = { decay: await json('rules/looks/decay.json') };
   const maps = Object.fromEntries(await Promise.all(mapIndex.order.map(async (id) => [id, await json(`rules/maps/${id}.json`)])));
-  return { game, classes, modes, bots, factions, maps, mapOrder: mapIndex.order, text, loadouts, terrain, conditions };
+  return { game, classes, modes, bots, factions, maps, mapOrder: mapIndex.order, text, loadouts, terrain, conditions, looks };
 }
 
 const rules = await loadRules();
@@ -53,7 +55,7 @@ const t = (key, vars) => {
 const colours = rules.factions.order.map((side) => rules.factions.sides[side].colour);
 
 // Settings kept between visits.
-const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', conditions: 'day', nightVision: false, fov: 75, volume: 0.5, headBob: 'normal', aimMode: 'hold', adsSens: 1, smoothing: false, aimSlow: false, quality: 'high', soldierLook: 'models', showFps: false, bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
+const settings = Object.assign({ side: 0, mode: 'conquest', map: 'colony', conditions: 'day', nightVision: false, fov: 75, volume: 0.5, headBob: 'normal', aimMode: 'hold', adsSens: 1, smoothing: false, aimSlow: false, quality: 'high', soldierLook: 'models', look: 'standard', crt: false, showFps: false, bots: 'veteran', classId: 'rifleman', sens: 1, teamSize: 10, loadouts: {} }, (() => {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) ?? {}; } catch { return {}; }
 })());
 const saveSettings = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* private mode */ } };
@@ -71,6 +73,12 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.autoClear = false;
+// The look (Standard or Decay, a presentation choice only). Decay changes three.js's shared
+// shader pieces, so it has to happen here, before anything is drawn.
+const look = lookOf(params, settings.look);
+const decay = look === 'decay' ? (patchShaders(rules.looks.decay), new DecayView(renderer, rules.looks.decay)) : null;
+document.documentElement.dataset.look = look;
+decay?.setCrt(settings.crt);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, 1, 0.05, 1500);
 camera.rotation.order = 'YXZ';
@@ -115,8 +123,8 @@ const lightEnv = { shade: 1, cond: null, torch: null, myTorch: false };
 function themeFor(id, condId) {
   const base = rules.maps[id].theme;
   const cond = rules.conditions.conditions[condId];
-  if (!cond?.theme) return base;
-  return { ...base, ...cond.theme, dark: !!cond.dark, sun: { ...base.sun, ...cond.theme.sun }, hemi: { ...base.hemi, ...cond.theme.hemi } };
+  const theme = !cond?.theme ? base : { ...base, ...cond.theme, dark: !!cond.dark, sun: { ...base.sun, ...cond.theme.sun }, hemi: { ...base.hemi, ...cond.theme.hemi } };
+  return decay ? decayTheme(theme, id, condId, rules.looks.decay) : theme;
 }
 function showMap(id, condId = settings.conditions) {
   const cond = rules.conditions.conditions[condId] ? condId : 'day';
@@ -131,6 +139,7 @@ function showMap(id, condId = settings.conditions) {
   const m = rules.maps[id], half = Math.hypot((m.grid[0].length * m.tile) / 2, (m.grid.length * m.tile) / 2);
   camera.far = Math.max(1500, 900 + half * 2.2);
   camera.updateProjectionMatrix();
+  decay?.afterWorld(world.root, scene, camera);
   viewModel.setLight(theme);
   weather.scale = rules.game.graphics[settings.quality]?.particles ?? 1;
   weather.set(rules.conditions.conditions[cond], world.lights, sound, reduceMotion);
@@ -172,6 +181,7 @@ function applyGraphics() {
 function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false);
+  decay?.resize(w, h);
   opticView.resize(w, h, Math.min(devicePixelRatio, 2));
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
@@ -260,6 +270,13 @@ function classCards(el, team, current, onPick) {
 function drawMenu() {
   choices($('pick-side'), rules.factions.order.map((s, i) => ({ value: i, label: t(rules.factions.sides[s].nameKey) })), settings.side, (v) => { settings.side = v; saveSettings(); drawMenu(); });
   if (rules.maps[settings.map]?.practice) settings.map = rules.mapOrder[0];
+  // The look: Standard or Decay. Switching reloads the page (Decay changes how everything is drawn).
+  choices($('pick-look'), ['standard', 'decay'].map((v) => ({ value: v, label: t(`look.${v}`) })), look, (v) => {
+    if (v === look) return;
+    settings.look = v; saveSettings();
+    const q = new URLSearchParams(location.search); q.delete('look');
+    location.href = `${location.pathname.replace(/decay\.html$/, '')}${q.toString() ? `?${q}` : ''}`;
+  });
   choices($('pick-map'), rules.mapOrder.filter((m) => !rules.maps[m].practice).map((m) => ({ value: m, label: t(rules.maps[m].nameKey) })), settings.map, (v) => { settings.map = v; saveSettings(); showMap(v); drawMenu(); });
   if (!['random', ...rules.conditions.order].includes(settings.conditions)) settings.conditions = 'day';
   choices($('pick-cond'), ['random', ...rules.conditions.order].map((c) => ({ value: c, label: t(c === 'random' ? 'cond.random' : rules.conditions.conditions[c].nameKey) })), settings.conditions, (v) => { settings.conditions = v; saveSettings(); showMap(settings.map); drawMenu(); });
@@ -428,6 +445,8 @@ function drawSettings() {
   $('set-fov').value = settings.fov; $('set-fov-out').textContent = `${settings.fov}`;
   $('set-volume').value = settings.volume;
   $('set-fps').checked = !!settings.showFps;
+  $('set-crt').checked = !!settings.crt;
+  $('set-crt-row').hidden = !decay;
   const g = rules.game.graphics;
   choices($('set-aim-mode'), ['hold', 'toggle'].map((v) => ({ value: v, label: t(`settings.aimMode.${v}`) })), settings.aimMode, (v) => { settings.aimMode = v; saveSettings(); applyControls(); drawSettings(); });
   const as = rules.game.controls.adsSens;
@@ -444,6 +463,7 @@ $('set-smooth').addEventListener('change', (e) => { settings.smoothing = e.targe
 $('set-aim-slow').addEventListener('change', (e) => { settings.aimSlow = e.target.checked; saveSettings(); });
 $('set-fov').addEventListener('input', (e) => { settings.fov = Number(e.target.value); $('set-fov-out').textContent = `${settings.fov}`; saveSettings(); });
 $('set-volume').addEventListener('input', (e) => { settings.volume = Number(e.target.value); sound.setVolume(settings.volume); saveSettings(); });
+$('set-crt').addEventListener('change', (e) => { settings.crt = e.target.checked; saveSettings(); decay?.setCrt(settings.crt); });
 $('set-fps').addEventListener('change', (e) => { settings.showFps = e.target.checked; saveSettings(); $('fps-counter').hidden = !settings.showFps; });
 $('open-settings').addEventListener('click', () => openSettings('menu'));
 $('pause-settings').addEventListener('click', () => openSettings('pause'));
@@ -500,6 +520,7 @@ async function startMatch() {
   lastCallout = -1e9; calledFor.clear();
   $('end-summary').innerHTML = '';
   world.refresh(map);
+  decay?.afterWorld(world.root, scene, camera);
   for (const pv of pointViews) scene.remove(pv.group);
   pointViews = buildPoints(scene, state.points, '#bdb7ab');
   match = { state, map, bots, playerId: state.playerId };
@@ -517,7 +538,7 @@ async function startMatch() {
   deathClass = settings.classId; deathSpawn = 'base';
   acc = 0; last = performance.now();
   input.lock();
-  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => draw(16, performance.now()), hud: () => hud, match: () => match, fx: () => fx, world: () => world, freeze: (on) => { frozen = on; }, soldiers: () => soldierView };
+  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => { decay?.begin(); draw(16, performance.now()); decay?.present(); }, look, renderer, lineClear, groundAt, hud: () => hud, match: () => match, fx: () => fx, world: () => world, freeze: (on) => { frozen = on; }, soldiers: () => soldierView };
 }
 $('deploy').addEventListener('click', startMatch);
 
@@ -814,7 +835,7 @@ function handleEvents(state, me) {
     if (e.type === 'resupply') fx.ring(e.x, e.z, e.r, '#e0a13a');
     if (e.type === 'end') endMatch();
   }
-  if (coverChanged) { world.refresh(match.map); hud.miniBg = hud.paintMinimap(); }
+  if (coverChanged) { world.refresh(match.map); decay?.afterWorld(world.root, scene, camera); hud.miniBg = hud.paintMinimap(); }
 }
 
 function endMatch() {
@@ -1068,7 +1089,9 @@ function frame(now) {
     while (acc >= match.state.dt && n < 6) { tick(); acc -= match.state.dt; n++; }
     if (n === 6) acc = 0;
   }
+  decay?.begin();
   draw(dtMs, now);
+  decay?.present();
 }
 
 /**

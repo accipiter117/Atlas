@@ -1,0 +1,131 @@
+{
+  "_note": "The Decay look: Frontier Strike as if it came off a 1997 console disc. Presentation only; the rules, bots and maps are the standard ones. resolution: the height the world is drawn at in pixels (the width follows the screen's shape), enlarged with hard pixel edges. snap: vertices jump to a grid this many low-resolution pixels wide, so models wobble as they move. affine: 0 draws textures in true perspective, 1 lets them warp across each triangle as old consoles did. textures: canvas textures are shrunk by scale (never below minSize pixels) and drawn without smoothing. gouraud: smooth-lit materials are lit at their corners instead of per pixel. palette: each colour channel keeps this many steps, mixed with a 4 by 4 ordered dither of the given strength (in steps). grade: contrast, saturation and a tint for shadows and highlights before the palette. glow: bright pixels (above threshold) spill a soft neon bloom of this strength; glowing signs and lamps lose only fogKeep of their fog so they shine through it. fogDraw: the camera sees only to the fog's far edge times this. crt: optional scanlines and screen curve, off by default (Settings). themes: map theme overrides, '*' for every map, then per map; conditions: colour overrides per time of day or weather, applied last; where the weather's own fog is shorter than the Decay fog (sandstorm, fog, rain), the weather's wins, so the Decay look never hides more than the standard one in bad weather. contrast40: the gameplay check that an enemy 40 m away still stands out: the contrast ratio between his pixels and what is behind them must reach minRatio and at least minShareOfStandard of the standard look's ratio in the same spot (tools/fps-decay-contrast.py; results in docs/DECISIONS.md).",
+  "resolution": {
+    "height": 240
+  },
+  "snap": 1,
+  "affine": 1,
+  "textures": {
+    "scale": 0.5,
+    "minSize": 16
+  },
+  "gouraud": true,
+  "palette": {
+    "levels": 14,
+    "dither": 1
+  },
+  "grade": {
+    "contrast": 1.1,
+    "saturation": 1.2,
+    "shadowTint": "#1a0f2e",
+    "shadowAmount": 0.16,
+    "highlightTint": "#ffd6a8",
+    "highlightAmount": 0.08,
+    "gamma": 1.0
+  },
+  "glow": {
+    "threshold": 0.9,
+    "strength": 1.1,
+    "fogKeep": 0.35
+  },
+  "fogDraw": 1.08,
+  "crt": {
+    "scanlines": 0.28,
+    "curve": 0.06,
+    "vignette": 0.35
+  },
+  "themes": {
+    "*": {
+      "lamps": true
+    },
+    "colony": {
+      "haze": "#4a2f3c",
+      "sky": "#2a1a2e",
+      "skyTop": "#0d0a18",
+      "fog": [
+        30,
+        110
+      ]
+    },
+    "refinery": {
+      "haze": "#3a2433",
+      "sky": "#24162a",
+      "skyTop": "#0a0814",
+      "fog": [
+        30,
+        105
+      ]
+    },
+    "outpost": {
+      "haze": "#2c3a3a",
+      "sky": "#1c2a2c",
+      "skyTop": "#080e12",
+      "fog": [
+        30,
+        105
+      ]
+    },
+    "ridge": {
+      "haze": "#47323a",
+      "sky": "#2a1c26",
+      "skyTop": "#0c0912",
+      "fog": [
+        30,
+        110
+      ]
+    },
+    "range": {
+      "haze": "#2f3340",
+      "sky": "#1e2230",
+      "skyTop": "#0a0b14",
+      "fog": [
+        30,
+        115
+      ]
+    },
+    "halvard": {
+      "haze": "#33303c",
+      "sky": "#201c2a",
+      "skyTop": "#0a0912",
+      "fog": [
+        30,
+        135
+      ]
+    }
+  },
+  "conditions": {
+    "day": {
+      "sun": {
+        "intensity": 0.5
+      },
+      "hemi": {
+        "intensity": 0.5
+      }
+    },
+    "dusk": {
+      "haze": "#5a2a3a",
+      "sky": "#3a1a30"
+    },
+    "night": {
+      "haze": "#120c22",
+      "sky": "#0a0816",
+      "skyTop": "#020108"
+    },
+    "sandstorm": {
+      "haze": "#6a4030",
+      "sky": "#4a2a22"
+    },
+    "rain": {
+      "haze": "#1c2632",
+      "sky": "#141c26"
+    },
+    "fog": {
+      "haze": "#3a3a48",
+      "sky": "#2a2a36"
+    }
+  },
+  "contrast40": {
+    "minRatio": 1.25,
+    "minShareOfStandard": 0.9
+  }
+}

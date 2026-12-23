@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Frontier Strike: Decay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Frontier Strike in the Decay look (a 1997 console look). Same game: this page opens the
+     standard page with the Decay look switched on, keeping any other settings in the address. -->
+<script>
+  const q = new URLSearchParams(location.search);
+  q.set('look', 'decay');
+  location.replace(`./?${q}`);
+</script>
+</head>
+<body><p><a href="./?look=decay">Frontier Strike: Decay</a></p></body>
+</html>

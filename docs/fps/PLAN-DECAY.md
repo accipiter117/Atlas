@@ -1,0 +1,64 @@
+# Frontier Strike: the Decay look (plan)
+
+Matthew's brief (Dec 2026): an alternate version of Frontier Strike that looks like a 1990s console game, in the spirit of the indie RPG Beta Decay (a dark, neon-lit, low-poly world that seems to come off a 1997 disc). Beta Decay is a reference for feel only: nothing of its art, models, textures, logos, names or designs is used. Brief kept in the project as `claude/frontier-strike-decay-look-prompt.md`.
+
+## The rule
+
+The same game with a different look. The rules (`fps/src/sim`), the bots (`fps/src/ai`) and every file in `fps/rules/` except the new `fps/rules/looks/decay.json` are shared, so every gameplay fix lands in both looks. A match replays identically from its seed in either look.
+
+## How the look is chosen
+
+- The main menu has a **Look** switch (Standard, Decay). Switching reloads the page, because the Decay look changes how three.js builds every shader, which can only happen before the first frame.
+- `?look=decay` (or `?look=standard`) in the address overrides the saved choice.
+- `fps/decay.html` opens the game with the Decay look on, keeping anything else in the address. It is a two line redirect rather than a copy of `index.html`, so the two pages can never drift apart as other work changes the menus.
+
+## What changes, and where
+
+| Part | Where | What |
+|---|---|---|
+| Look data | `fps/rules/looks/decay.json` | Every Decay number: resolution, snap, warp, texture size, palette, grade, glow, fog, the optional television effect, theme overrides per map and per weather, the 40 m spotting threshold |
+| Look code | `fps/src/render/decay.js` | Shader patches (snapping, warped textures), the low resolution picture and its final pass (bloom, grade, palette, dither, scanlines), material changes after a map is built |
+| Hooks | `fps/src/main.js` | Loads `decay.json`; picks the look; seven one-line hooks (theme, after the world is built or refreshed, resize, start and end of a frame, menu switch, Settings) |
+| Page | `fps/decay.html`, `fps/index.html` | Redirect page; the Look switch on the menu; an "Old television" tick in Settings (Decay only) |
+| Words | `fps/rules/text/en-GB.json` | Look, Standard, Decay, Old television |
+
+Stage by stage (each reported to Matthew):
+
+1. **The look** (this stage): render pass only, every map, before and after shots, then stop for Matthew's go.
+2. **Soldiers and guns:** thinned Forge soldiers (about 400 to 800 triangles), flat colours or small textures, same skeleton, animations, heights and hit zones; low poly first-person guns with the same wobble and a muzzle flash that lights the fog; faction marks readable at 10 to 40 m (the Legion's crimson armband with the white disc above all).
+3. **A new map:** a neon colony district at night from `tools/fps-make-maps.py` (tower blocks, walkways, stairwells, market stalls, signs, rain), west half turned round for the east as every map is; Decay themes for the existing maps. Then stop for Matthew's go.
+4. **HUD and menus** in a matching style, our own fonts and design, with every piece of information the current HUD shows.
+5. **Speed and phone:** measured on a laptop and an emulated phone; shorter fog or fewer effects on weak devices.
+6. **Tests and ship:** `npm run check`, the shooter's tests, a match replayed from its seed in both looks with identical results, shots of every map in `docs/shots/decay/`, CHANGELOG and DECISIONS, merged to main and live.
+
+## Stage 1 design
+
+- **Low resolution:** the world, your gun and the scope view are all drawn into a hidden picture 240 pixels tall (as wide as the screen's shape needs, about 426 on a laptop), then enlarged with hard pixel edges. The HUD stays sharp (it is the page, not the picture).
+- **Wobble:** every corner of every model jumps to the nearest point on a grid one low resolution pixel wide, in the shader, so models shiver as they or you move. Only for the game's own perspective cameras; shadows and full-screen passes are left alone.
+- **Warped textures:** texture coordinates are interpolated across each triangle without perspective correction (the corner trick: carry the coordinate times depth and divide in the pixel). The amount is a dial in `decay.json` (1 is full warp).
+- **Small, unsmoothed textures:** code-drawn textures are halved and drawn without smoothing or mip maps.
+- **Corner lighting:** smooth-lit (Phong) materials become Lambert materials, which three.js r128 lights at the corners. The weathering (dirt and dust) carries across.
+- **Palette and dither:** after a colour grade (contrast, saturation, a purple tint in the shadows, a warm tint in the highlights, a gamma lift so dark scenes keep their detail), each colour channel is cut to 14 steps with a 4 by 4 ordered dither.
+- **Fog and draw distance:** each map gets a Decay theme with a short coloured fog (about 18 to 95 m); the camera stops at the fog's far edge, and the sky behind is the fog colour. Where a weather's own fog is shorter (sandstorm, fog, rain), the weather's wins: Decay never hides more than the standard look does in bad weather. Lamps are on in every Decay theme.
+- **Neon glow:** unlit glowing materials (lamps, signs, lit windows, beacons) and additive glows keep 65% of their light through the fog, and the brightest pixels spill a soft bloom (worked at half the low resolution, so it is cheap).
+- **Old television:** scanlines, a curved screen and a vignette, off by default, an option in Settings when the Decay look is on.
+
+## The 40 m spotting rule
+
+A gameplay rule, not a style choice: an enemy standing 40 m away must still stand out. Checked per map, in day and at night, by drawing the same view with and without an enemy 40 m ahead in both looks and measuring how much the soldier's pixels differ from what is behind him (the mean brightness difference over his pixels). Decay must stand out at least as well as the standard look does in the same spot (`contrast40` in `decay.json` holds the share of the standard result it must reach). Results go in docs/DECISIONS.md.
+
+## Baseline (Stage 0)
+
+See the table in docs/DECISIONS.md under "Frontier Strike: the Decay look". This cloud machine has no graphics card (it draws in software), so its frame times are only useful for comparing the two looks with each other; the real laptop frame rate comes from Matthew reading the in-game frame counter (Settings, Show frames per second).
+
+## Risks
+
+| Risk | How it is handled |
+|---|---|
+| Changing three.js's shared shader pieces affects every material | Done only in the Decay look, once at page load before anything compiles; the standard look never runs it. Sprites, which skip the snapping step, keep normal texturing |
+| Enemies harder to see in a dark, dithered, foggy picture | The 40 m rule, measured per map and condition; gamma lift and limited shadow tint; Decay fog never shorter than the weather's |
+| Low resolution makes distant soldiers a few pixels tall | 240 pixels tall keeps a standing soldier at 40 m about 7 low resolution pixels high; 180 would make it 5, so 240 is the floor |
+| Other chats change `main.js` and the menus often | The Decay code lives in its own file; `main.js` gets small one-line hooks; the branch is rebased on main often |
+| Scope views and the drone camera draw in their own passes | They call the same renderer, which in Decay draws into the low resolution picture, so they get the look for free |
+| Ordered dither shimmering when the camera moves | The dither is fixed to the low resolution pixel grid, as on the real hardware; reviewed in the screenshots and on Matthew's laptop |
+| Forked rules by accident | Nothing under `fps/src/sim`, `fps/src/ai` or `fps/rules/` changes except the new looks file and the words; the replay test in Stage 6 proves both looks give identical matches |
