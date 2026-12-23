@@ -70,3 +70,21 @@ test('the tutorial starts, waits for the taught action and can be skipped', asyn
   expect(await page.evaluate(() => window.__tut.TUT.active)).toBe(false);
   expect(errors).toEqual([]);
 });
+
+test('Fight the undead: the dead French load only when chosen, with their own names', async ({ page }, info) => {
+  test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
+  test.setTimeout(120000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('over-the-top-1815/?seed=4242&size=skirmish');
+  await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
+  expect(await page.evaluate(() => !!window.UNDEAD_META)).toBe(false);
+  await page.locator('#intro [data-enemy=undead]').click();
+  await expect(page.locator('#begin')).toHaveText('Take command', { timeout: 60000 });
+  await expect(page.locator('#foeName')).toHaveText('The dead');
+  const keys = await page.evaluate(() => [...new Set(window.__dbg.regs.filter((r) => r.side === 'fr').flatMap((r) => r.men.map((m) => m.key)))]);
+  expect(keys.every((k) => k.endsWith('_ud') || k.includes('_ud_'))).toBe(true);
+  await page.locator('#begin').click();
+  await page.evaluate(() => window.__dbg.step(900));
+  expect(errors).toEqual([]);
+});

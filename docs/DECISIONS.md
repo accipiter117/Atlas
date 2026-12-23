@@ -1551,3 +1551,16 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
   on by their place in the strip; an AI commander belongs to the break that starts his group, so he moves with it.
 - A tab moved into a group under a commander is handed to him; moved out, it keeps acting on its own until given an order.
 - The full card opens on hover above the order panel, so it never covers the order buttons.
+
+## December 2026: Fight the undead (Over the Top: 1815)
+- A mode, not new rules: the undead side is the French order of battle with every sprite key swapped through the
+  UNDEAD.swap table and every name passed through deadNames(). Another undead army (for A Not So Fragile Antiquity)
+  needs only its sheets, a layout file and a table in the same shape; the swap happens in mkFig and addReg, which both
+  games share.
+- Memory: the game already holds about 860 MB of decoded sheets; the undead set adds about 620 MB. So only one French
+  army is kept at a time (the other is dropped and fetched again if you switch back), and phones keep three of the six
+  line variants.
+- Line variants are picked from a hash of the battle seed, the regiment and the man's place, not from the game's RNG,
+  so the look is the same on a replay and the rules' random numbers are untouched.
+- Left for Matthew to decide: the dead still waver, break, run and rally, lose their officers, take drafts from the
+  rear, shout French cries and leave blood. See the report for the list.
