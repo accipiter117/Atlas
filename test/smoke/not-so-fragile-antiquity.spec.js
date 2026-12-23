@@ -11,20 +11,20 @@ test('an ancient battle loads and plays without errors', async ({ page }, info) 
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('not-so-fragile-antiquity/?seed=21&ground=villages');
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
-  await expect(page.locator('#cards .card')).toHaveCount(6);
+  await expect(page.locator('#cards .card')).toHaveCount(10);
   // the grand battle: a whole legion
   await page.locator('#intro [data-s=grand]').click();
-  await expect(page.locator('#cards .card')).toHaveCount(20);
+  await expect(page.locator('#cards .card')).toHaveCount(30);
   await page.locator('#intro [data-s=skirmish]').click();
-  await expect(page.locator('#cards .card')).toHaveCount(6);
+  await expect(page.locator('#cards .card')).toHaveCount(10);
   await page.locator('#begin').click();
-  // a break before the velites makes them a group of their own; hand that group to an AI commander
+  // a break before the velites makes a second group of them and all behind (triarii, horse, scorpio); hand that group to an AI commander
   await page.locator('#cards .card').nth(5).click();
   await page.locator('#cards .addbrk').click();
   await expect(page.locator('#cards .brk')).toHaveCount(2);
   await page.locator('#cards .brk').last().click();
   await page.locator('#pop [data-s=free]').click();
-  await expect(page.locator('#cards .card.auto')).toHaveCount(1);
+  await expect(page.locator('#cards .card.auto')).toHaveCount(5);
   await page.locator('#cards .brk').last().click();
   await page.locator('#pop [data-a=del]').click();
   await expect(page.locator('#cards .brk')).toHaveCount(1);
@@ -68,7 +68,7 @@ test('every kind of ground draws, and an attack across it runs without errors', 
     await page.goto(`not-so-fragile-antiquity/?seed=21&ground=${k}`);
     await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
     expect(await page.evaluate(() => window.__dbg.map.kind)).toBe(k);
-    await expect(page.locator('#cards .card')).toHaveCount(k === 'forest' ? 7 : 6);
+    await expect(page.locator('#cards .card')).toHaveCount(k === 'forest' ? 9 : 10);
     await page.locator('#begin').click();
     const bad = await page.evaluate(() => { window.__dbg.step(1500); return window.__dbg.regs.filter((r) => ![r.x, r.y, r.morale, r.fat].every(Number.isFinite)).length; });
     expect(bad).toBe(0);
@@ -110,5 +110,41 @@ test('the ancient battle: torches, a reserve that fills again, and places that h
   await page.locator('#bLens').click();
   await page.locator('#sTorch').selectOption('off');
   await page.waitForTimeout(200);
+  expect(errors).toEqual([]);
+});
+
+test('triarii, horse, scorpio and the chief\'s guard: each stands, fights and is explained as it should', async ({ page }, info) => {
+  test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
+  test.setTimeout(240000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('not-so-fragile-antiquity/?seed=7&ground=country');
+  await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
+  await page.locator('#begin').click();
+  await page.locator('#bPause').click();
+  // the horse's orders leave out what only foot can do, and the engine's leave out charging
+  const pick = (type) => page.evaluate((t) => { const d = window.__dbg; d.select(d.regs.findIndex((r) => r.type === t)); }, type);
+  await pick('ro_eq');
+  await expect(page.locator('#orders [data-c=testudo]')).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator('#orders [data-c=charge]')).toHaveAttribute('aria-disabled', 'false');
+  await pick('ro_scorp');
+  await expect(page.locator('#orders [data-c=charge]')).toHaveAttribute('aria-disabled', 'true');
+  // alone on the field: noble horse ride at the triarii, who kneel; the scorpio works its engine; the guard rings its chief
+  const r = await page.evaluate(() => {
+    const d = window.__dbg, one = (t) => d.regs.find((q) => q.type === t), [T, H, S, B, C] = ['ro_tri', 'ga_horse', 'ro_scorp', 'ga_band', 'ga_sold'].map(one);
+    d.step(30); // before the others leave, so his host is not yet in trouble
+    const ring = C.men.every((m) => { const k = Math.hypot(m.x - C.x, m.y - C.y); return k > 10 && k < 48; }) && Math.hypot(C.off.x - C.x, C.off.y - C.y) < 6;
+    for (const q of d.regs) if (![T, H, S, B, C].includes(q)) { q.state = 'gone'; for (const m of q.men) m.alive = false; if (q.off) q.off.alive = false; q._al = null; }
+    const put = (q, x, y, f) => { q.x = q.tx = x; q.y = q.ty2 = y; q.face = q.tface = f; for (const m of q.men.concat(q.off || [])) { m.x = x; m.y = y; } };
+    put(T, 950, 1330, -1.57); put(H, 950, 1070, 1.57); put(S, 400, 1080, -1.57); put(B, 400, 700, 1.57); B.halt = 1e9;
+    d.order(H, { type: 'charge', target: T }); let knelt = false, loosed = false, low = 8, odds = 0;
+    for (let i = 0; i < 30; i++) { d.step(10); knelt ||= T.men.some((m) => m.anim === 'brace'); loosed ||= S.men[0].anim === 'loose'; low = Math.min(low, H.men.filter((m) => m.alive).length); if (H.mu) odds = H.mu.adv; }
+    return { ring, knelt, loosed, low, odds };
+  });
+  expect(r.ring).toBe(true);
+  expect(r.knelt).toBe(true);
+  expect(r.loosed).toBe(true);
+  expect(r.odds).toBeLessThan(1);
+  expect(r.low).toBeLessThanOrEqual(7);
   expect(errors).toEqual([]);
 });

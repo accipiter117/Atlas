@@ -1,5 +1,15 @@
 # Changelog
 
+## A Not So Fragile Antiquity: triarii, horse, scorpios and the chief's guard join the battle (23 Dec 2026)
+- Rome gains the triarii (a half-size third line of veterans who kneel with spears planted), a squadron of equites on each wing and a scorpio with its two crew. A grand battle has four maniples of triarii, four squadrons and two pairs of scorpios.
+- The Gauls gain the soldurii (mailed nobles who stand in a ring round their chief), a band of spearmen and a squadron of noble horse; three bands and three squadrons in a grand battle. In a forest both sides leave their horse and engines behind and bring light troops.
+- Spears: triarii and Gallic spearmen who stand still with an enemy coming at them plant their spears. Triarii are nearly twice as hard for horse to break from the front, and horse that ride onto planted spears lose a fifth of their riders at once.
+- The computer keeps the triarii back until half the hastati and principes have given way, and the soldurii by their chief until the host is in trouble. When you relieve a tired unit, triarii step in only if nobody else can.
+- Horse thrust with the spear first and draw swords if the fight drags on. The scorpio looses a bolt every 11 seconds, which mail does not stop and which can go on into the man behind.
+- Hover tips, odds, orders, help text and tab letters (T, E and S) cover all of them.
+- Both games now share one file for how a crew serves its piece (`crews.js`).
+- Fixed in both games: two squadrons charging each other could ride between each other's files and never meet.
+
 ## Both battle games: torches, reserves that refill, places that help you, and new 1815 maps (23 Dec 2026)
 - Torches. One or two burn in the ranks of every unit in the Grim look, held up from somewhere among the men, and light the ground and the men round them. Places that are held have a pair standing at them; camp fires, burning houses and gun flashes throw light too. Settings has a Torches choice (In the Grim look, Always, Off).
 - Reserves start a quarter bigger and fill up again: 2 men a minute from the rear, and 3 more for each point of every place with buildings you hold (more in a grand battle), up to half as big again as they began. The count at the top shows the rate.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A Not So Fragile Antiquity</title>
-<meta name="claude:search" content="A real-time ancient battle seen as a tabletop of painted miniatures. You lead Roman maniples of hastati and principes, with velites in front, against Gallic warbands in 225 BC: throw pila, hold the shield line, relieve tired men with fresh ones, form testudo and orbis, on a new field of farmsteads, hamlets, woods and streams each time. A tilt-shift lens makes the field look like a model diorama.">
+<meta name="claude:search" content="A real-time ancient battle seen as a tabletop of painted miniatures. You lead Roman maniples of hastati, principes and triarii, with velites in front, equites on the wings and a scorpio, against Gallic warbands and noble horse in 225 BC: throw pila, hold the shield line, relieve tired men with fresh ones, form testudo and orbis, on a new field of farmsteads, hamlets, woods and streams each time. A tilt-shift lens makes the field look like a model diorama.">
 <style>
 @font-face{font-family:Cinzel;font-weight:700;src:url(fonts/cinzel-latin-700-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'EB Garamond';font-weight:400;src:url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2');font-display:swap}
@@ -125,6 +125,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
   <p><b>Tiredness.</b> The blue bar on each card. Fighting wears men out, and spent men hit half as hard. Gauls hit much harder in their first rush but tire nearly twice as fast: ride out the first ten seconds.</p>
   <p><b>Relieve the line.</b> When a maniple tires, press <kbd>E</kbd>. The nearest fresh unit behind steps up, pila first, and the tired one falls back to rest. Keep the principes close behind.</p>
   <p><b>Testudo</b> is almost proof against missiles but slow and poor in a fight. <b>Orbis</b> faces every way. Charging downhill into men who are tired, disordered or caught from the flank goes best: hover over an enemy to see the odds and why.</p>
+  <p><b>Triarii</b> kneel behind the line with spears planted: keep them back until the hastati and principes give way, or to stop horse. <b>Equites</b> (<kbd>X</kbd> to charge) are for flanks, javelin men, tired men and anyone running, not for the front of a ready line. The <b>scorpio</b> shoots by itself at whatever it can see: click to move it, and keep the enemy off its crew. On the other side, watch for the Gauls' <b>noble horse</b> on the wing and the <b>soldurii</b> round their chief, who come in last.</p>
   <p><b>The ground.</b> Farmsteads, hamlets, town quarters, clearings, bridges and fords score points every minute. Every place with buildings also sends men to your reserve. Some places help in other ways: the watchtower sees light troops hiding in woods, a spring rests the men on it, the allied camp gives men to the first side there, and a shrine steadies your whole army. Woods hide light troops, and formed ranks can only crawl through them: send hastati, principes and horse along the paths, with velites in the trees on either side, because javelins thrown from cover hit men on a path a third more often. A wide river can only be crossed at a bridge or a ford. Fences and banks give cover, and disorder whoever climbs them; go into a town by its gates.</p>
   <p class="credits">Sprites from the Atlas Sprite Forge. All sound and music is made in the browser.</p>
 </div>
@@ -205,7 +206,7 @@ body.noui #tip{display:none}
   <div class="box">
     <h2>A Not So Fragile Antiquity</h2>
     <p>225 BC. The Gauls have crossed the Alps, and only your maniples stand on the road to Rome.</p>
-    <p>Hold the hastati together through the first rush, pila first, then bring up the principes. Take the farms, crossings and clearings for points until nightfall, or break the warbands outright.</p>
+    <p>Hold the hastati together through the first rush, pila first, then bring up the principes. Keep the triarii back, and your horse on the wings. Take the farms, crossings and clearings for points until nightfall, or break the warbands outright.</p>
     <div class="size era" role="group" aria-label="Era" hidden><span>Era</span><button data-era="over-the-top-1815" aria-pressed="false">1815<small>Redcoats against the French</small></button><button data-era="not-so-fragile-antiquity" class="on" aria-pressed="true">225 BC<small>Rome against the Gauls (early build)</small></button></div><div class="size" role="group" aria-label="Size of battle"><span>Size</span><button data-s="skirmish" class="on" aria-pressed="true">Skirmish<small>Six units each, a small field, 15 minutes</small></button><button data-s="grand" aria-pressed="false">Grand battle<small>A whole legion, about 20 units each, 30 minutes. Use commanders</small></button></div><div class="size ground" role="group" aria-label="Ground"><span>Ground</span><button data-g="random" class="on" aria-pressed="true">Random<small>Mostly fields, rivers and forest</small></button><button data-g="river" aria-pressed="false">Fields and river<small>A wide river, few crossings</small></button><button data-g="country" aria-pressed="false">Farmland<small>Small fields, woods, a brook</small></button><button data-g="forest" aria-pressed="false">Deep forest<small>Paths, ambushes, a sacred grove</small></button><button data-g="villages" aria-pressed="false">Hamlets<small>Fenced yards on the roads</small></button><button data-g="gaultown" aria-pressed="false">Gallic town<small>A timber bank, halls and yards</small></button><button data-g="colony" aria-pressed="false">Italian colony<small>Stone walls, straight streets, a forum</small></button></div>
     <p class="dim">Click a unit to command it, drag on the ground to draw its line, <kbd>X</kbd> to charge, <kbd>E</kbd> to relieve a tired line. The rest is under Controls.</p>
     <div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div>
@@ -219,6 +220,7 @@ body.noui #tip{display:none}
 
 <script src="meta.js"></script>
 <script src="scenery.js"></script>
+<script src="crews.js"></script>
 <script src="map.js"></script>
 <script src="audio.js"></script>
 <script src="game.js"></script>
