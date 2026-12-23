@@ -1,0 +1,176 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "antiquity-gaul-noble-horse",
+  "name": "Gallic noble horseman",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 150,
+        "h": 148
+      },
+      "origin": {
+        "x": 75,
+        "y": 116
+      }
+    },
+    "trot": {
+      "ms": 90,
+      "length": 8,
+      "loop": true,
+      "y": 1184,
+      "frame": {
+        "w": 150,
+        "h": 148
+      },
+      "origin": {
+        "x": 75,
+        "y": 116
+      }
+    },
+    "gallop": {
+      "ms": 70,
+      "length": 8,
+      "loop": true,
+      "y": 2368,
+      "frame": {
+        "w": 150,
+        "h": 148
+      },
+      "origin": {
+        "x": 75,
+        "y": 116
+      }
+    },
+    "charge": {
+      "ms": 70,
+      "length": 8,
+      "loop": true,
+      "y": 3552,
+      "frame": {
+        "w": 186,
+        "h": 132
+      },
+      "origin": {
+        "x": 93,
+        "y": 100
+      }
+    },
+    "sword-slash": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 4608,
+      "frame": {
+        "w": 150,
+        "h": 132
+      },
+      "origin": {
+        "x": 75,
+        "y": 100
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    "spear-thrust": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 5664,
+      "frame": {
+        "w": 186,
+        "h": 144
+      },
+      "origin": {
+        "x": 93,
+        "y": 112
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 6816,
+      "frame": {
+        "w": 150,
+        "h": 148
+      },
+      "origin": {
+        "x": 75,
+        "y": 116
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 8000,
+      "frame": {
+        "w": 164,
+        "h": 148
+      },
+      "origin": {
+        "x": 82,
+        "y": 116
+      }
+    },
+    "death-fall": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 9184,
+      "frame": {
+        "w": 164,
+        "h": 148
+      },
+      "origin": {
+        "x": 82,
+        "y": 116
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original designs after finds and ancient descriptions",
+  "size": {
+    "w": 2400,
+    "h": 10368
+  },
+  "image": "antiquity-gaul-noble-horse.png"
+}

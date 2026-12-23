@@ -11,6 +11,8 @@ SHEETS = os.path.join(ROOT, 'forge', 'voxel', 'sheets')
 OUT = os.path.join(ROOT, 'not-so-fragile-antiquity')
 KEYS = {'ro_hast': 'roman-hastatus', 'ro_prin': 'roman-princeps', 'ro_vel': 'roman-velite', 'ro_cent': 'roman-centurion',
         'ga_green': 'gaul-warrior-green', 'ga_blue': 'gaul-warrior-blue', 'ga_gaes': 'gaul-gaesatus', 'ga_chief': 'gaul-chieftain', 'ga_jav': 'gaul-javelin',
+        'ro_tri': 'roman-triarius', 'ro_eq': 'roman-eques', 'ro_scorp': 'roman-scorpio', 'ro_scorp_wind': 'roman-scorpio-windlass', 'ro_scorp_load': 'roman-scorpio-loader',
+        'ga_sold': 'gaul-soldurius', 'ga_spear': 'gaul-spearman', 'ga_horse': 'gaul-noble-horse',
         'house': 'round-house', 'hall': 'long-hall', 'granary': 'granary', 'domus': 'domus', 'temple': 'temple', 'watchtower': 'watchtower'}
 # the two buildings made for Over the Top: 1815, which go into that game's sprites and meta.js
 KEYS_1815 = {'windmill': 'napoleonic-windmill', 'barn': 'napoleonic-barn'}
@@ -19,6 +21,9 @@ OUT_1815 = os.path.join(ROOT, 'over-the-top-1815')
 TORCH = {'rows': ['E'], 'mirror': {}, 'anims': {'idle': {'ms': 75, 'n': 12, 'loop': True, 'x': 0, 'y': 0, 'w': 22, 'h': 62, 'ox': 11, 'oy': 60, 'cols': None}}, 'size': [264, 62]}
 SKIP = {'hurt', 'attack', 'walk'}  # drawn in the Forge, not used in the battle
 MAXW = 2048
+# engines and their crews keep their walk; a horse's plain death is only for the Forge's checks (the battle uses death-fall)
+KEEP_WALK = {'ro_scorp', 'ro_scorp_wind', 'ro_scorp_load'}
+SKIP_FOR = {'ro_eq': {'death'}, 'ga_horse': {'death'}}
 
 meta = {}
 total = 0
@@ -30,7 +35,7 @@ for key, unit in list(KEYS.items()) + list(KEYS_1815.items()):
     rows = idx.get('rows') or idx['directions']
     bands = []
     for name, a in idx['anims'].items():
-        if name in SKIP:
+        if (name in SKIP and not (name == 'walk' and key in KEEP_WALK)) or name in SKIP_FOR.get(key, ()):
             continue
         w, h, ox, oy = a['frame']['w'], a['frame']['h'], a['origin']['x'], a['origin']['y']
         cols = a.get('cols') or list(range(a['length']))
