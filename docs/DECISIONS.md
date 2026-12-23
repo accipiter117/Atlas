@@ -1517,3 +1517,8 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
 - **Sprites.** What a man carries hangs on bones of its own, and the generator bends his arms to reach it
   (`tools/gen/ancient-units.mjs`). Sheets are trimmed and packed side by side (`tools/gen/antiquity-pack.py`): 1.3 MB for all
   nine, and about half the memory of untrimmed ones. No Forge sheet of 1815 or Atlas was changed.
+
+## December 2026: one set-up, two eras
+- Matthew asked for the antiquity game on the same page as 1815, as an option in set-up. The Era choice on each start screen
+  opens the other game's folder. The rules and sprites differ too much to run as one script, and this way each era only
+  loads its own art. The row is hidden when a game is copied somewhere without its neighbour.

@@ -39,3 +39,14 @@ test('an ancient battle loads and plays without errors', async ({ page }, info) 
   await page.screenshot({ path: `test-results/not-so-fragile-antiquity-${info.project.name}.png` });
   expect(errors).toEqual([]);
 });
+
+test('the era can be changed on the start screen, both ways', async ({ page }, info) => {
+  test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
+  test.setTimeout(120000);
+  await page.goto('over-the-top-1815/');
+  await page.locator('#intro [data-era=not-so-fragile-antiquity]').click();
+  await expect(page.locator('#intro h2')).toHaveText('A Not So Fragile Antiquity');
+  await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
+  await page.locator('#intro [data-era=over-the-top-1815]').click();
+  await expect(page.locator('#intro h2')).toHaveText('Over the Top: 1815');
+});

@@ -1,5 +1,8 @@
 # Changelog
 
+## Choose your era on the start screen (23 Dec 2026)
+- The start and end screens of Over the Top: 1815 and A Not So Fragile Antiquity have an Era choice, 1815 or 225 BC, that switches between the two games. A Not So Fragile Antiquity goes live as an early build.
+
 ## A Not So Fragile Antiquity: hover tips for everything you command (22 Dec 2026)
 - Point at any order for what it does, when to use it, its key, and what it would do for the selected unit right now (who would relieve whom, the odds of a charge, how many men a draft brings).
 - Greyed orders say why they cannot be used, on hover and on click.
@@ -16,6 +19,16 @@ An early build for Matthew to steer, not the finished game. Rome against the Gau
 - Testudo (T) and orbis (Q) replace the square. Hedges are now partly wattle fences, stone walls are banks with a palisade, and bridges are timber.
 - Parchment panels with Cinzel and EB Garamond, after Imperium. Horns, carnyx, shields and pila are made live in the browser.
 - `preview.html` plays the computer against itself. Still to come: triarii, horse, chariots, slingers, archers, engines, the marching camp, the oppidum and the tutorial.
+
+## Imperium, battle healing and river crossings (22 Dec 2026)
+- Units that stay out of the fighting for a full round get 3 men back each turn; your bodyguard gets 12 back out of combat and 5 even while fighting. Healed men walk back into the ranks.
+- Every bridge and ford now has dry land on both banks, and the two banks are always joined (a second crossing is added where a river had only one).
+
+## Imperium published as a standalone page (22 Dec 2026)
+- New folder imperium/: the Roman Republic game built as a claude.ai artifact, now playable at https://accipiter117.github.io/Atlas/imperium/ (one self-contained index.html with its map, sprites, portraits and fonts).
+- Saves on this page go to the browser's local storage; the export and import save file in the menu moves a game between this page and the claude.ai version.
+- The offline worker (sw.js) leaves imperium/ alone, like the other standalone pages, so it always loads fresh and never falls back to the strategy game's page.
+- README links to it.
 
 ## Over the Top: 1815, horse and guns in the streets, easier pointing (22 Dec 2026)
 - Town streets are open to horse and guns again: blocks no longer swallow the street cells next to them, and streets are wider.

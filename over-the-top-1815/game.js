@@ -1891,6 +1891,10 @@ document.querySelectorAll('.ground button').forEach(b => b.onclick = () => {
 document.querySelectorAll('.size button[data-s]').forEach(b => b.onclick = () => {
   size = b.dataset.s; document.querySelectorAll('.size button[data-s]').forEach(x => { x.classList.toggle('on', x.dataset.s === size); x.setAttribute('aria-pressed', x.dataset.s === size); });
   if (!over && T < 1) { setup(); clampCam(); } });
+// the era on the start screen: the two games are neighbours on the site, each a page of its own. The row stays
+// hidden where the other one is not next door (a copy of this game on its own somewhere else).
+if (location.pathname.includes('/over-the-top-1815/')) document.querySelectorAll('.era').forEach(row => { row.hidden = false;
+  row.querySelectorAll('button').forEach(b => { b.onclick = () => { if (b.dataset.era !== 'over-the-top-1815') location.href = `../${b.dataset.era}/`; }; }); });
 $('again').onclick = () => { $('end').hidden = true; setup(); };
 addEventListener('resize', () => { resize(); clampCam(); });
 resize(); makeSmokeBlob();
