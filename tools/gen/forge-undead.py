@@ -29,7 +29,8 @@ TEMPLATE = os.path.join(REPO, 'forge', 'voxel', 'templates', 'line-infantry.json
 MODELS = os.path.join(REPO, 'forge', 'voxel', 'models')
 
 BONE, BONE_D, BONE_L = '2', '1', '3'   # the skin role, coloured as old bone
-FLESH, FLESH_L = 'c', 'd'              # dried skin: the leather role's browns
+FLESH, FLESH_L = 't', 'p'              # rotten flesh: the trim role, a putrid olive (also the grave mud)
+FLESH_WET = 'v'
 HAIR = 'a'
 CAVITY = 'K'
 GLINT = '*'                            # clothB's palest step: a faint cold glint
@@ -242,7 +243,7 @@ def undead_timelines(template):
         for k, key in enumerate(t['keys']):
             b = key.setdefault('bones', {})
             add(b, 'head', [10, -3, 5])             # the head lolls to one side, chin up so the skull shows
-            add(b, 'shako', [6, -14, 0, -0.3, 0, 0.4])             # and the sagging shako sits askew
+            add(b, 'shako', [6, -24, 0, -0.9, 0, 0.7])             # and the sagging shako sits askew
             if name in LOOPS:
                 ph = 2 * math.pi * k / max(1, n)
                 add(b, 'chest', [r3(4.5 * math.sin(ph)), 3, 0])     # a lurch from side to side, a stoop
@@ -279,7 +280,7 @@ def undead_timelines(template):
         for k, key in enumerate(t['keys']):
             b = key.setdefault('bones', {})
             add(b, 'head', [10, -3, 5])             # the head lolls to one side, chin up so the skull shows
-            add(b, 'shako', [6, -14, 0, -0.3, 0, 0.4])             # and the sagging shako sits askew
+            add(b, 'shako', [6, -24, 0, -0.9, 0, 0.7])             # and the sagging shako sits askew
             if name in LOOPS:
                 ph = 2 * math.pi * k / max(1, n)
                 add(b, 'chest', [r3(4.5 * math.sin(ph)), 3, 0])     # a lurch from side to side, a stoop
@@ -331,7 +332,7 @@ def undead_timelines(template):
 # ------------------------------------------------------------------ write
 
 UNDEAD_COLOURS = {
-    'skin': '#b8a37c',         # old bone, dirty ivory going brown
+    'skin': '#e8e2d0',         # bone, white so it reads clearly at game size
     'clothA': '#252d45',       # faded navy
     'clothB': '#76705e',       # trousers gone grey with grime
     'coat': '#9e9170',         # white lapels and belts yellowed
@@ -339,7 +340,7 @@ UNDEAD_COLOURS = {
     'leather': ['#0b0a09', '#161412', '#24201b', '#4e3826', '#644a33'],  # cracked black leather; dried skin browns
     'metal': '#6e4630',        # rust
     'snow': '#4a7660',         # the brass eagle plate gone green
-    'trim': '#3a3024',         # grave mud
+    'trim': '#5c5e34',         # rotten flesh, a putrid olive (and the grave mud)
 }
 
 
@@ -397,6 +398,80 @@ def skeleton_pack(src):
     return p
 
 
+# ------------------------------------------------------------------ more skeleton: variants
+
+def skeleton_shako(src):
+    """The rotted shako with the eagle plate, chinscales and cockade gone, so nothing bright sits over the skull."""
+    p = rot_shako(src)
+    for pc in p['pieces']:
+        pc['shapes'] = [x for x in pc['shapes'] if x.get('c') not in ('R', 'T', 'P') and not (x.get('c') in ('7', 'k', 'g', 'e') and 'ell' in x and x['ell'][2] > 42)]
+        pc['shapes'] += [CUT(E(3.6, 0.5, 40.6, 0.5, 1.1, 1.2)), E(3.2, 0.5, 40.6, 0.3, 0.9, 1.0, 'a')]   # where the plate was torn off
+    p['name'] = src['name'] + ' (skeleton)'
+    p['text'] = 'Dented and sagging, the eagle plate, chinscales and cockade all gone. Drawn on the `shako` bone so it rolls away when he falls. Made from "' + src['name'] + '" by tools/gen/forge-undead.py.'
+    return p
+
+
+def bandage():
+    """A filthy bandage wound round a bare skull, one end hanging, an old bloodstain (on the head bone, so it stays on in death)."""
+    s = [R(0.9, 0.5, 38.6, 0.9, 0.5, 39.6, 2.95, '$'), CUT(R(0.9, 0.5, 38.4, 0.9, 0.5, 39.8, 2.4)),
+         R(0.9, -2.0, 39.7, 1.0, 2.9, 40.5, 0.5, '$'), E(3.4, 1.2, 39.1, 0.35, 0.8, 0.5, BLOOD),
+         R(-1.8, -0.4, 38.8, -2.6, -0.9, 36.4, 0.32, '$'), R(-1.8, 0.2, 38.8, -2.4, 0.4, 35.6, 0.28, '#')]
+    return [{'bone': 'head', 'shapes': s}]
+
+
+def bare_upper_arms(src, sides):
+    """The sleeve torn off at the shoulder on `sides`: a ragged stub and the upper arm bone (use with rot_sleeves for the forearm)."""
+    p = copy.deepcopy(src)
+    for pc in p['pieces']:
+        b = pc['bone']
+        if b.startswith('arm') and b[-1] in sides:
+            side = b[-1]
+            y0, y1 = side_y(-5.0, side), side_y(-5.6, side)
+            pc['shapes'] = [E(0.0, y0, 30.2, 1.2, 1.1, 0.9, '7', {'z': [29.6, 99]}),
+                            R(0.1, y0 + (0.35 if side == 'L' else -0.35), 29.4, 0.3, y1 + (0.35 if side == 'L' else -0.35), 24.8, 0.55, BONE), E(0.32, y1, 24.4, 0.65, 0.6, 0.55, BONE_L)]
+            pc['shapes'] += [R(dx, y0 + dy, 29.3, dx * 1.1, y0 + dy * 1.1, 27.8 - k * 0.4, 0.22, RAG) for k, (dx, dy) in enumerate(((0.9, 0.2), (-0.8, -0.3), (0.2, 0.9) if side == 'L' else (0.2, -0.9)))]
+    p['name'] = p['name'] + ' and upper arm'
+    p['text'] = p['text'] + ' The ' + {'R': 'right', 'L': 'left'}.get(sides, 'both') + ' sleeve torn off at the shoulder, the upper arm bone bare.'
+    return p
+
+
+def flank_coat(src, side='R'):
+    """The coat closed but torn open down one flank, ribs seen from the side."""
+    p = rot_coat(src)
+    for pc in p['pieces']:
+        if pc['bone'] != 'chest':
+            continue
+        y = side_y(-4.3, side)
+        yy = side_y(-3.9, side)
+        pc['shapes'] += [CUT(E(0.8, y, 24.6, 2.4, 1.5, 4.0)), E(0.6, side_y(-2.6, side), 24.6, 2.0, 0.9, 3.7, CAVITY)]
+        pc['shapes'] += [R(2.2, yy, z, -1.6, yy, z - 0.7, 0.3, BONE_L) for z in (27.6, 25.6, 23.6)]
+        pc['shapes'] += [R(x, side_y(-4.2, side), 21.0, x, side_y(-4.4, side), 19.4 - k * 0.5, 0.24, RAG) for k, x in enumerate((1.8, 0.4, -1.0))]
+    p['name'] = src['name'] + ' (flank torn)'
+    p['text'] = 'The coat torn open down the ' + ('right' if side == 'R' else 'left') + ' flank, ribs seen from the side, rags, old blood and grave dirt. Made from "' + src['name'] + '" by tools/gen/forge-undead.py.'
+    return p
+
+
+def rot(bone, x, y, z, rx, ry, rz):
+    rx, ry, rz = rx * 1.4, ry * 1.4, rz * 1.4
+    """A patch of rotten flesh clinging to a bone: putrid olive with a darker core and a wet glint (a model extra)."""
+    return {'bone': bone, 'shapes': [E(x, y, z, rx, ry, rz, FLESH), E(x + 0.1, y, z - rz * 0.2, rx * 0.6, ry * 0.55, rz * 0.5, FLESH_L), E(x + 0.2, y + ry * 0.3, z + rz * 0.35, rx * 0.3, ry * 0.25, rz * 0.2, FLESH_WET)]}
+
+
+def legs_bare(src):
+    """Trousers rotted off the thighs (a rag or two left at the hips) and both shins bare: the legs all bone."""
+    p = rot_legs(src, 'RL')
+    for pc in p['pieces']:
+        if pc['bone'].startswith('thigh'):
+            side = pc['bone'][-1]
+            y = side_y(-1.45, side)
+            pc['shapes'] = [E(0.5, y, 16.6, 1.6, 1.5, 0.9, '%', {'z': [16.0, 99]}),
+                            R(0.8, y, 16.4, 0.95, y, 10.4, 0.55, BONE), E(0.95, y, 10.2, 0.7, 0.75, 0.6, BONE_L)]
+            pc['shapes'] += [R(0.6 + dx, y + dy, 16.0, 0.65 + dx, y + dy, 14.6 - k * 0.6, 0.24, '%') for k, (dx, dy) in enumerate(((1.0, 0.4), (-0.9, -0.5), (0.2, -0.9 if side == 'R' else 0.9)))]
+    p['name'] = src['name'] + ' (bare bones)'
+    p['text'] = 'The trousers rotted off the thighs, rags at the hips, both legs bare bone. Made from "' + src['name'] + '" by tools/gen/forge-undead.py.'
+    return p
+
+
 def main():
     text = open(PARTS, encoding='utf8').read()
     lib = json.loads(text)
@@ -415,28 +490,57 @@ def main():
     P['legs']['trousers-white-gaiters-undead'] = rot_legs(P['legs']['trousers-white-gaiters'], 'R')
     P['kit']['pack-french-undead'] = rot_pack(P['kit']['pack-french'])
     P['headgear']['shako-1812-undead'] = rot_shako(P['headgear']['shako-1812'])
+    P['head']['skull-jawless-rot'] = {'name': 'Skull, jaw gone, rotting', 'text': 'A skull whose lower jaw has fallen away, a few patches of putrid flesh left. Made by tools/gen/forge-undead.py.', 'pieces': skull(jaw=False, flesh=1, hair=False)}
+    P['headgear']['shako-1812-skeleton'] = skeleton_shako(P['headgear']['shako-1812'])
+    P['headgear']['bandage-undead'] = {'name': 'Bandage (undead)', 'text': 'A filthy bandage round a bare skull, one end hanging, an old bloodstain. Made by tools/gen/forge-undead.py.', 'pieces': bandage()}
+    P['body']['habit-veste-flank-R'] = flank_coat(P['body']['habit-veste'], 'R')
+    P['arms']['sleeves-french-bare-left'] = bare_upper_arms(rot_sleeves(P['arms']['sleeves-french'], 'L'), 'L')
+    P['arms']['sleeves-french-bare-both'] = bare_upper_arms(rot_sleeves(P['arms']['sleeves-french'], 'RL'), 'RL')
+    P['legs']['trousers-white-gaiters-femurs'] = femur(femur(rot_legs(P['legs']['trousers-white-gaiters'], ''), 'L'), 'R')
+    P['legs']['trousers-white-gaiters-bones'] = legs_bare(P['legs']['trousers-white-gaiters'])
+    P['legs']['trousers-white-gaiters-undead-left'] = rot_legs(P['legs']['trousers-white-gaiters'], 'L')
     ascii_ = json.dumps(json.loads(text), indent=1, ensure_ascii=False) + '\n' != text
     with open(PARTS, 'w', encoding='utf8') as f:
         f.write(json.dumps(lib, indent=1, ensure_ascii=ascii_) + '\n')
 
     living = json.load(open(os.path.join(MODELS, 'napoleonic-french-line.json'), encoding='utf8'))
     template = json.load(open(TEMPLATE, encoding='utf8'))
-    m = copy.deepcopy(living)
-    m.update({
-        'id': 'napoleonic-french-line-undead',
-        'name': 'French line fusilier (undead)',
-        'credits': 'Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, an undead fusilier after the uniforms of 1815',
-        'text': 'An undead French line fusilier of 1815, half rotted: a skull under a dented, sagging shako with its eagle plate gone green, bony hands, the right forearm and shin down to the bone, ribs through rents in the faded blue habit-veste, yellowed and torn lapels, darkened cuffs, rags at the hem, old blood and grave mud, a split knapsack and a rusty musket. He moves like the living with a lurch, a hanging head and a limp right arm, and collapses into a heap of bones and rags.',
-        'parts': {'legs': 'trousers-white-gaiters-skeleton', 'body': 'habit-veste-skeleton', 'kit': 'pack-french-skeleton', 'arms': 'sleeves-french-skeleton',
-                  'head': 'skull-bare', 'headgear': 'shako-1812-undead', 'weapon': 'musket'},
-        'colours': UNDEAD_COLOURS,
-        'bones': [{'id': 'shako', 'parent': 'head', 'joint': [0.9, 0.5, 39]}],
-        'timelines': undead_timelines(template),
-    })
-    with open(os.path.join(MODELS, m['id'] + '.json'), 'w', encoding='utf8') as f:
-        f.write(json.dumps(m, indent=1, ensure_ascii=False) + '\n')
-    print(m['id'])
-
+    timelines = undead_timelines(template)
+    base = {'weapon': 'musket', 'kit': 'pack-french-skeleton', 'headgear': 'shako-1812-skeleton'}
+    # Each variant swaps parts, colours and patches of rotten flesh (extra pieces); the animation is shared.
+    variants = [
+        ('napoleonic-french-line-undead', 'French line fusilier (undead)',
+         'The coat hangs open on a bare ribcage and spine; both forearms and both shins are bone, the left thigh bone shows through torn trousers; a bare skull under a dented shako stripped of its plate; rotten flesh on the right thigh and left shoulder.',
+         {'legs': 'trousers-white-gaiters-skeleton', 'body': 'habit-veste-skeleton', 'arms': 'sleeves-french-skeleton', 'head': 'skull-bare'},
+         [rot('thighR', 1.75, -1.6, 13.4, 0.45, 0.8, 1.2), rot('armL', 0.5, 7.0, 28.6, 0.55, 0.45, 0.9), rot('chest', 2.7, -2.2, 23.0, 0.45, 0.6, 0.8), rot('head', 2.2, -1.6, 35.4, 0.4, 0.4, 0.6)]),
+        ('napoleonic-french-line-undead-flank', 'French line fusilier (undead, torn flank)',
+         'The coat still buttoned but torn open down his right flank, ribs seen from the side; the left sleeve gone at the shoulder, the whole arm bone; the jaw fallen away; rotten flesh at the neck and on the left shin; a bare left shin bone.',
+         {'legs': 'trousers-white-gaiters-undead-left', 'body': 'habit-veste-flank-R', 'arms': 'sleeves-french-bare-left', 'head': 'skull-jawless-rot', 'kit': 'pack-french-undead'},
+         [rot('head', 0.9, -0.9, 33.4, 0.7, 0.55, 0.8), rot('chest', 2.8, -2.6, 22.4, 0.45, 0.6, 0.7), rot('armL', 0.4, 5.6, 26.6, 0.4, 0.45, 0.9)]),
+        ('napoleonic-french-line-undead-bandage', 'French line fusilier (undead, bandaged)',
+         'Bareheaded, a filthy bandage round his skull; the coat open on the ribcage; the right forearm bone; both trouser legs torn open on the thigh bones above his gaiters; rotten flesh hanging on the ribs and the right hand.',
+         {'legs': 'trousers-white-gaiters-femurs', 'body': 'habit-veste-skeleton', 'arms': 'sleeves-french-undead', 'head': 'skull-bare', 'headgear': 'bandage-undead'},
+         [rot('chest', 3.15, 1.6, 25.2, 0.4, 0.75, 1.0), rot('foreR', 0.85, -5.8, 21.4, 0.5, 0.5, 0.8)]),
+        ('napoleonic-french-line-undead-bones', 'French line fusilier (undead, bare bones)',
+         'Nearly all bone: both sleeves gone at the shoulder, the coat open on the ribcage, both thigh bones and both shins bare, a bare skull under a crushed shako; one last scrap of rotten flesh on the hip.',
+         {'legs': 'trousers-white-gaiters-bones', 'body': 'habit-veste-skeleton', 'arms': 'sleeves-french-bare-both', 'head': 'skull-bare'},
+         [rot('pelvis', 1.9, 2.9, 15.8, 0.45, 0.6, 0.8), rot('thighR', 1.3, -1.45, 12.0, 0.35, 0.5, 0.8)]),
+    ]
+    for vid, name, look, parts, extra in variants:
+        m = copy.deepcopy(living)
+        m.update({
+            'id': vid, 'name': name,
+            'credits': 'Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, an undead fusilier after the uniforms of 1815',
+            'text': 'An undead French line fusilier of 1815, more skeleton than corpse, in his faded, torn uniform with a rusty musket. ' + look + ' He moves like the living with a lurch, a hanging head and a limp right arm, and collapses into a heap of bones and rags.',
+            'parts': {**base, **parts},
+            'colours': UNDEAD_COLOURS,
+            'bones': [{'id': 'shako', 'parent': 'head', 'joint': [0.9, 0.5, 39]}],
+            'extra': extra,
+            'timelines': timelines,
+        })
+        with open(os.path.join(MODELS, vid + '.json'), 'w', encoding='utf8') as f:
+            f.write(json.dumps(m, indent=1, ensure_ascii=False) + '\n')
+        print(vid)
 
 if __name__ == '__main__':
     main()

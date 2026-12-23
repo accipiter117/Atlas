@@ -1,5 +1,11 @@
 # Changelog
 
+## Sprite Forge: undead fusilier, white bones and three more variants (23 Dec 2026, on a branch for approval)
+- Bones are white now so they read clearly at game size, and rotten flesh is a putrid olive, in patches here and there (more skeleton than zombie).
+- The skeleton shako has lost its eagle plate, chinscales and cockade, so nothing bright sits on its front.
+- Four undead fusiliers, all with the same animations: the open ribcage (`napoleonic-french-line-undead`), the torn flank with a bare left arm and no jaw (`-flank`), the bandaged head with thigh bones through his trousers (`-bandage`) and bare bones with his legs and arms all bone (`-bones`).
+- New reusable parts: `shako-1812-skeleton`, `bandage-undead`, `skull-jawless-rot`, `habit-veste-flank-R`, `sleeves-french-bare-left` and `-bare-both`, `trousers-white-gaiters-femurs`, `-bones` and `-undead-left`. Rotten flesh is added per model as small extra pieces, made by `rot()` in tools/gen/forge-undead.py.
+
 ## Sprite Forge: undead French line fusilier (22 Dec 2026, on a branch for approval)
 - New model `napoleonic-french-line-undead`: the French line fusilier as a half-rotted skeleton in his tattered uniform, for Over the Top: 1815. Same body, size, camera, eight facings and all 19 animations, with the same frame counts and lengths as the living fusilier, so his sheet can stand in for `fr_line`.
 - The look: a skull under a dented, sagging shako with its eagle plate gone green, bony hands, the right forearm and right shin down to the bone, ribs through rents in a faded blue habit-veste, yellowed torn lapels, darkened red, rags at the hem and cuffs, old blood, grave mud, a split knapsack and a rusty musket. Bone is dirty ivory, the blue a faded navy.
