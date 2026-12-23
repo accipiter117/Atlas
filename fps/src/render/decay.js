@@ -12,6 +12,7 @@
 //   colour grade;
 // - a short, coloured fog hides a short draw distance, and lamps and signs
 //   glow through it with a soft neon bloom;
+// - animated film grain, in clumps of low-resolution pixels, dithered with the rest;
 // - optional scanlines and a curved screen (off by default).
 // The standard look never loads any of this: the shader changes are made once at
 // page load, before anything is drawn, and only when the Decay look is chosen.
@@ -65,7 +66,9 @@ function mergeTheme(a, b) {
  * Decay fog, the weather's wins, so Decay never hides more than the standard look does.
  */
 export function decayTheme(theme, mapId, condId, cfg) {
-  const themed = mergeTheme(mergeTheme(mergeTheme(theme, cfg.themes?.['*']), cfg.themes?.[mapId]), cfg.conditions?.[condId]);
+  const perMap = cfg.themes?.[mapId] ?? {};
+  const { conditions: mapConds, ...mapTheme } = perMap;
+  const themed = mergeTheme(mergeTheme(mergeTheme(mergeTheme(theme, cfg.themes?.['*']), mapTheme), cfg.conditions?.[condId]), mapConds?.[condId]);
   const own = theme.fog, mine = themed.fog;
   if (own && mine && own[1] < mine[1]) themed.fog = own;
   // The sky is the fog colour beyond the draw distance, as on the old consoles.
@@ -97,7 +100,9 @@ uniform sampler2D tScene; uniform sampler2D tBloom; uniform vec2 lowSize;
 uniform float levels; uniform float dither; uniform float contrast; uniform float saturation; uniform float gamma;
 uniform vec3 shadowTint; uniform float shadowAmount; uniform vec3 highlightTint; uniform float highlightAmount;
 uniform float glowStrength; uniform float scan; uniform float curve; uniform float vignette;
+uniform float grain; uniform float grainSize; uniform float grainColour; uniform float grainSeed;
 varying vec2 vUv;
+float grainHash( vec2 p ) { p = fract( p * vec2( 0.1031, 0.1030 ) ); p += dot( p, p.yx + 33.33 ); return fract( ( p.x + p.y ) * p.x ); }
 float bayer( vec2 p ) {
   int x = int( mod( p.x, 4.0 ) ), y = int( mod( p.y, 4.0 ) ), i = x + y * 4;
   float m[ 16 ];
@@ -124,6 +129,15 @@ void main() {
   col = mix( col, shadowTint, shadowAmount * ( 1.0 - smoothstep( 0.0, 0.4, l ) ) );
   col += highlightTint * highlightAmount * smoothstep( 0.55, 1.0, l );
   col = pow( clamp( col, 0.0, 1.0 ), vec3( gamma ) );
+  // Film grain: a new speckle pattern several times a second, in clumps of low-resolution
+  // pixels, strongest in the mid tones (as on film), before the palette so it is dithered too.
+  if ( grain > 0.0 ) {
+    vec2 g = floor( px / grainSize ) + grainSeed * vec2( 37.0, 91.0 );
+    float n = grainHash( g ) + grainHash( g + 19.7 ) - 1.0;
+    vec3 c3 = vec3( grainHash( g + 3.1 ), grainHash( g + 7.3 ), grainHash( g + 11.9 ) ) - 0.5;
+    float w = 0.45 + 0.55 * ( 1.0 - abs( l - 0.45 ) * 1.6 );
+    col = clamp( col + ( n + c3 * grainColour ) * grain * max( w, 0.25 ), 0.0, 1.0 );
+  }
   float d = ( bayer( px ) - 0.5 ) * dither;
   col = clamp( floor( col * ( levels - 1.0 ) + 0.5 + d ) / ( levels - 1.0 ), 0.0, 1.0 );
   if ( scan > 0.0 ) col *= 1.0 - scan * step( 0.5, fract( uv.y * lowSize.y ) );
@@ -158,7 +172,10 @@ export class DecayView {
       shadowTint: { value: new THREE.Color(g.shadowTint ?? '#000000') }, shadowAmount: { value: g.shadowAmount ?? 0 },
       highlightTint: { value: new THREE.Color(g.highlightTint ?? '#ffffff') }, highlightAmount: { value: g.highlightAmount ?? 0 },
       glowStrength: { value: glow.strength ?? 0 }, scan: { value: 0 }, curve: { value: 0 }, vignette: { value: 0 },
+      grain: { value: cfg.grain?.strength ?? 0 }, grainSize: { value: Math.max(1, cfg.grain?.size ?? 1) },
+      grainColour: { value: cfg.grain?.colour ?? 0 }, grainSeed: { value: 0 },
     });
+    this.still = false;
     // From here on, "draw to the screen" means "draw to the small picture"; present() puts
     // the small picture on the real screen at the end of each frame.
     this.toScreen = renderer.setRenderTarget.bind(renderer);
@@ -187,12 +204,17 @@ export class DecayView {
     this.final.uniforms.vignette.value = on ? c.vignette ?? 0.3 : 0;
   }
 
+  /** Reduced motion: the grain holds still instead of flickering. */
+  setStill(on) { this.still = !!on; }
+
   /** Start of a frame: everything drawn goes into the small picture. */
   begin() { this.toScreen(this.low); }
 
   /** End of a frame: the neon bloom, then the small picture onto the screen, graded and dithered. */
   present() {
     const r = this.r, auto = r.autoClear;
+    // The grain changes grain.fps times a second (film ran at 24 frames), not every frame drawn.
+    if (!this.still) this.final.uniforms.grainSeed.value = Math.floor((performance.now() / 1000) * (this.cfg.grain?.fps ?? 24)) % 997;
     r.autoClear = false;
     const pass = (mat, target) => { this.quad.material = mat; this.toScreen(target); r.clear(); r.render(this.quadScene, this.cam); };
     if ((this.cfg.glow?.strength ?? 0) > 0) {
@@ -225,6 +247,14 @@ export class DecayView {
     }
   }
 
+  /**
+   * The capture point markers: their letters stay clear of the fog (like a HUD marker), so
+   * A, B and C read from anywhere on the map as they do in the standard look.
+   */
+  afterPoints(groups) {
+    for (const g of groups) g.traverse((o) => { if (o.isSprite) { o.material.fog = false; o.material.needsUpdate = true; } });
+  }
+
   material(m, swaps) {
     if (this.cfg.gouraud && m.isMeshPhongMaterial) {
       if (!m.userData.decayLambert) {
@@ -244,6 +274,9 @@ export class DecayView {
     for (const key of ['map', 'emissiveMap']) if (m[key]) this.texture(m[key]);
     // Glowing things (unlit materials and additive glows) keep most of their light through the fog.
     const glowing = (m.isMeshBasicMaterial && m.userData.noShadow) || (m.isSpriteMaterial && m.blending === THREE.AdditiveBlending);
+    // Lamp halos are dimmed (glow.haloOpacity): the bloom already spreads their light, and a
+    // lamp beside the camera otherwise filled a corner of the screen.
+    if (m.isSpriteMaterial && m.blending === THREE.AdditiveBlending) m.opacity *= this.cfg.glow?.haloOpacity ?? 1;
     if (glowing && !m.onBeforeCompile.toString().includes('decayFog')) {
       const keep = num(this.cfg.glow?.fogKeep ?? 0.4);
       m.onBeforeCompile = (shader) => {

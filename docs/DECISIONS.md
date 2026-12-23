@@ -1625,7 +1625,7 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
 - Squadrons ride 30 apart, so two that charged each other with their files staggered never came within the 14 that counted as
   contact. Horse against horse now meet at 22, in both games. This is the only change to how 1815 plays.
 
-## Frontier Strike: the Decay look, stages 0 and 1 (Dec 2026, branch decay)
+## Frontier Strike: the Decay look, stages 0 and 1 (Dec 2026, live on main since Matthew's go on stage 1)
 Plan: docs/fps/PLAN-DECAY.md. A 1997 console look as an alternate way of drawing the same game (feel inspired by Beta Decay; nothing of its art or designs used).
 - **The look is presentation only.** It lives in fps/src/render/decay.js and fps/rules/looks/decay.json; main.js has one-line hooks. Nothing in fps/src/sim, fps/src/ai or the shared rules changes.
 - **Chosen at page load, switching reloads.** Decay rewrites three.js's shared shader pieces (corner snapping, texture warp), which must happen before anything compiles, so the menu's Look switch reloads the page. ?look= overrides the saved choice. fps/decay.html is a redirect to ?look=decay rather than a second copy of the page, so it can never fall out of step with index.html.
@@ -1654,4 +1654,22 @@ Plan: docs/fps/PLAN-DECAY.md. A 1997 console look as an alternate way of drawing
 | Halvard, Decay | 352 | 1,859,000 | 2.0 ms, 4.6 ms | 102,240 |
 
   Decay draws nine times fewer pixels; it adds four full-screen passes (bloom and the final picture) and the lamps it switches on. Triangles hardly change: the short draw distance hides far scenery but the map is built as a few large merged meshes, so they are still sent (stage 5 can cut them by chunk).
+
+## Frontier Strike: the Decay look goes live, with film grain (Dec 2026)
+Matthew's answer to stage 1: put it live as a look in Settings, keep pushing it towards the style, and more film grain.
+- **Live on main, Standard the default.** Look (Standard or Decay) is on the main menu and in Settings; both reload the page through one switchLook function. ?look= and decay.html still work.
+- **Day stays dusk.** In the Decay look, the day condition is a neon dusk (dim sun and fill light, dark skies, lamps and windows lit), not a daylight scene: the style is dark and neon-lit, and night, dusk and weather keep their own colours. Spotting at 40 m by day still passes on every map (table below), so it costs nothing in play.
+- **Film grain** in the final pass, before the palette and dither so it reads as part of the 1997 picture: two hashes per clump of low resolution pixels (a soft, film-like spread), a little colour variation, strongest in the mid tones, a new pattern 24 times a second (holds still under reduced motion). Settings in decay.json grain (strength 0.11, size 1, colour 0.35, fps 24).
+- **Fixes from the stage 1 report**: point letters ignore the fog (as a HUD marker would); additive lamp halos drawn at glow.haloOpacity 0.55 (a lamp beside the camera filled a corner of the screen); per-map, per-condition overrides in decay.json (themes.<map>.conditions) give Halvard Valley more light by day and Outpost at night a dark teal in place of purple.
+- **40 m spotting with grain** (same tool and pass marks; the Refinery uses its narrow search, NARROW=1, as its streets are enclosed):
+
+| Map | Day: standard | Day: Decay | Night: standard | Night: Decay |
+|---|---|---|---|---|
+| Colony | 1.61 | 1.87 | 1.51 | 1.76 |
+| Refinery | 1.49 | 1.49 | 1.55 | 1.85 |
+| Outpost | 1.37 | 1.69 | 1.53 | 1.71 |
+| Broken Ridge | 1.12 | 1.32 | 1.43 | 1.66 |
+| Range | 1.41 | 2.36 | 1.47 | 1.65 |
+
+  All pass. The grain lowers the peaks a little (Range by day 2.52 to 2.36) but every map stays above standard or level with it. Halvard Valley is not in the tool yet.
 

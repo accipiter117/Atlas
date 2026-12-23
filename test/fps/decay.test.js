@@ -1,0 +1,46 @@
+// The Decay look's data: every map and condition gets a theme, weather fog is never
+// lengthened, per-map overrides apply, and the grain settings are sane. Presentation only.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { loadRules } from './helpers.js';
+import { decayTheme } from '../../fps/src/render/decay.js';
+
+const rules = loadRules();
+const cfg = JSON.parse(readFileSync(new URL('../../fps/rules/looks/decay.json', import.meta.url)));
+
+function themeFor(id, condId) {
+  const base = rules.maps[id].theme;
+  const cond = rules.conditions.conditions[condId];
+  const theme = !cond?.theme ? base : { ...base, ...cond.theme, sun: { ...base.sun, ...cond.theme.sun }, hemi: { ...base.hemi, ...cond.theme.hemi } };
+  return { theme, decay: decayTheme(theme, id, condId, cfg) };
+}
+
+test('every map and condition gets a Decay theme with a sky, a haze and a fog no longer than the weather allows', () => {
+  for (const id of Object.keys(rules.maps)) {
+    for (const c of rules.conditions.order) {
+      const { theme, decay } = themeFor(id, c);
+      assert.ok(decay.sky && decay.haze, `${id} ${c} has colours`);
+      if (theme.fog && decay.fog) assert.ok(decay.fog[1] <= Math.max(theme.fog[1], cfg.themes?.[id]?.fog?.[1] ?? Infinity), `${id} ${c} fog`);
+      for (const k of ['sun', 'hemi']) if (decay[k]?.intensity !== undefined) assert.ok(Number.isFinite(decay[k].intensity) && decay[k].intensity >= 0, `${id} ${c} ${k}`);
+    }
+  }
+});
+
+test('per map, per condition overrides win over the shared condition colours', () => {
+  const { decay: outpostNight } = themeFor('outpost', 'night');
+  assert.equal(outpostNight.haze, cfg.themes.outpost.conditions.night.haze);
+  const { decay: colonyNight } = themeFor('colony', 'night');
+  assert.equal(colonyNight.haze, cfg.conditions.night.haze);
+  const { decay: halvardDay } = themeFor('halvard', 'day');
+  assert.equal(halvardDay.hemi.intensity, cfg.themes.halvard.conditions.day.hemi.intensity);
+  assert.ok(!('conditions' in halvardDay), 'the override table itself is not left in the theme');
+});
+
+test('film grain settings are in range', () => {
+  const g = cfg.grain;
+  assert.ok(g.strength > 0 && g.strength <= 0.3);
+  assert.ok(g.size >= 1 && g.size <= 4);
+  assert.ok(g.colour >= 0 && g.colour <= 1);
+  assert.ok(g.fps >= 1 && g.fps <= 60);
+});

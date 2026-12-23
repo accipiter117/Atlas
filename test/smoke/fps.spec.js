@@ -616,3 +616,26 @@ test('3D soldiers: the preview models load, close soldiers get the fine version 
   expect(kinds).toEqual(['sprite']);
   expect(errors).toEqual([]);
 });
+
+test('Decay look: Settings offers it, ?look=decay draws it with moving film grain and no errors, Standard stays the default', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(120000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/');
+  await page.waitForFunction(() => document.querySelectorAll('#pick-look button').length === 2);
+  expect(await page.evaluate(() => document.documentElement.dataset.look)).toBe('standard');
+  await page.locator('#open-settings').click();
+  await expect(page.locator('#set-render-look button')).toHaveCount(2);
+  await page.goto('fps/?look=decay&autostart&test&seed=7&map=colony');
+  await page.waitForFunction(() => window.__fps?.state);
+  expect(await page.evaluate(() => window.__fps.look)).toBe('decay');
+  await page.evaluate(() => { window.__fps.freeze(true); document.getElementById('hud').hidden = true; });
+  // The sim is frozen, so any change between two frames a moment apart is the grain.
+  const a = await page.evaluate(() => { window.__fps.drawNow(); return window.__fps.renderer.domElement.toDataURL('image/png'); });
+  await page.waitForTimeout(250);
+  const b = await page.evaluate(() => { window.__fps.drawNow(); return window.__fps.renderer.domElement.toDataURL('image/png'); });
+  expect(a).not.toEqual(b);
+  await page.screenshot({ path: 'test-results/fps-decay.png' });
+  expect(errors).toEqual([]);
+});

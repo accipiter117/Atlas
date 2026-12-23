@@ -79,6 +79,7 @@ const look = lookOf(params, settings.look);
 const decay = look === 'decay' ? (patchShaders(rules.looks.decay), new DecayView(renderer, rules.looks.decay)) : null;
 document.documentElement.dataset.look = look;
 decay?.setCrt(settings.crt);
+decay?.setStill(reduceMotion);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, 1, 0.05, 1500);
 camera.rotation.order = 'YXZ';
@@ -267,16 +268,19 @@ function classCards(el, team, current, onPick) {
   }
 }
 
+/** Standard or Decay (main menu and Settings). The page reloads, as Decay changes how everything is drawn. */
+function switchLook(v) {
+  if (v === look) return;
+  settings.look = v; saveSettings();
+  const q = new URLSearchParams(location.search); q.delete('look');
+  location.href = `${location.pathname.replace(/decay\.html$/, '')}${q.toString() ? `?${q}` : ''}`;
+}
+
 function drawMenu() {
   choices($('pick-side'), rules.factions.order.map((s, i) => ({ value: i, label: t(rules.factions.sides[s].nameKey) })), settings.side, (v) => { settings.side = v; saveSettings(); drawMenu(); });
   if (rules.maps[settings.map]?.practice) settings.map = rules.mapOrder[0];
   // The look: Standard or Decay. Switching reloads the page (Decay changes how everything is drawn).
-  choices($('pick-look'), ['standard', 'decay'].map((v) => ({ value: v, label: t(`look.${v}`) })), look, (v) => {
-    if (v === look) return;
-    settings.look = v; saveSettings();
-    const q = new URLSearchParams(location.search); q.delete('look');
-    location.href = `${location.pathname.replace(/decay\.html$/, '')}${q.toString() ? `?${q}` : ''}`;
-  });
+  choices($('pick-look'), ['standard', 'decay'].map((v) => ({ value: v, label: t(`look.${v}`) })), look, switchLook);
   choices($('pick-map'), rules.mapOrder.filter((m) => !rules.maps[m].practice).map((m) => ({ value: m, label: t(rules.maps[m].nameKey) })), settings.map, (v) => { settings.map = v; saveSettings(); showMap(v); drawMenu(); });
   if (!['random', ...rules.conditions.order].includes(settings.conditions)) settings.conditions = 'day';
   choices($('pick-cond'), ['random', ...rules.conditions.order].map((c) => ({ value: c, label: t(c === 'random' ? 'cond.random' : rules.conditions.conditions[c].nameKey) })), settings.conditions, (v) => { settings.conditions = v; saveSettings(); showMap(settings.map); drawMenu(); });
@@ -445,6 +449,7 @@ function drawSettings() {
   $('set-fov').value = settings.fov; $('set-fov-out').textContent = `${settings.fov}`;
   $('set-volume').value = settings.volume;
   $('set-fps').checked = !!settings.showFps;
+  choices($('set-render-look'), ['standard', 'decay'].map((v) => ({ value: v, label: t(`look.${v}`) })), look, switchLook);
   $('set-crt').checked = !!settings.crt;
   $('set-crt-row').hidden = !decay;
   const g = rules.game.graphics;
@@ -523,6 +528,7 @@ async function startMatch() {
   decay?.afterWorld(world.root, scene, camera);
   for (const pv of pointViews) scene.remove(pv.group);
   pointViews = buildPoints(scene, state.points, '#bdb7ab');
+  decay?.afterPoints(pointViews.map((pv) => pv.group));
   match = { state, map, bots, playerId: state.playerId };
   const me = player();
   input.reset(me.yaw);

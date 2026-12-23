@@ -1,5 +1,5 @@
 {
-  "_note": "The Decay look: Frontier Strike as if it came off a 1997 console disc. Presentation only; the rules, bots and maps are the standard ones. resolution: the height the world is drawn at in pixels (the width follows the screen's shape), enlarged with hard pixel edges. snap: vertices jump to a grid this many low-resolution pixels wide, so models wobble as they move. affine: 0 draws textures in true perspective, 1 lets them warp across each triangle as old consoles did. textures: canvas textures are shrunk by scale (never below minSize pixels) and drawn without smoothing. gouraud: smooth-lit materials are lit at their corners instead of per pixel. palette: each colour channel keeps this many steps, mixed with a 4 by 4 ordered dither of the given strength (in steps). grade: contrast, saturation and a tint for shadows and highlights before the palette. glow: bright pixels (above threshold) spill a soft neon bloom of this strength; glowing signs and lamps lose only fogKeep of their fog so they shine through it. fogDraw: the camera sees only to the fog's far edge times this. crt: optional scanlines and screen curve, off by default (Settings). themes: map theme overrides, '*' for every map, then per map; conditions: colour overrides per time of day or weather, applied last; where the weather's own fog is shorter than the Decay fog (sandstorm, fog, rain), the weather's wins, so the Decay look never hides more than the standard one in bad weather. contrast40: the gameplay check that an enemy 40 m away still stands out: the contrast ratio between his pixels and what is behind them must reach minRatio and at least minShareOfStandard of the standard look's ratio in the same spot (tools/fps-decay-contrast.py; results in docs/DECISIONS.md).",
+  "_note": "The Decay look: Frontier Strike as if it came off a 1997 console disc. Presentation only; the rules, bots and maps are the standard ones. resolution: the height the world is drawn at in pixels (the width follows the screen's shape), enlarged with hard pixel edges. snap: vertices jump to a grid this many low-resolution pixels wide, so models wobble as they move. affine: 0 draws textures in true perspective, 1 lets them warp across each triangle as old consoles did. textures: canvas textures are shrunk by scale (never below minSize pixels) and drawn without smoothing. gouraud: smooth-lit materials are lit at their corners instead of per pixel. palette: each colour channel keeps this many steps, mixed with a 4 by 4 ordered dither of the given strength (in steps). grade: contrast, saturation and a tint for shadows and highlights before the palette. glow: bright pixels (above threshold) spill a soft neon bloom of this strength; glowing signs and lamps lose only fogKeep of their fog so they shine through it. fogDraw: the camera sees only to the fog's far edge times this. crt: optional scanlines and screen curve, off by default (Settings). themes: map theme overrides, '*' for every map, then per map; conditions: colour overrides per time of day or weather, applied last; where the weather's own fog is shorter than the Decay fog (sandstorm, fog, rain), the weather's wins, so the Decay look never hides more than the standard one in bad weather. contrast40: the gameplay check that an enemy 40 m away still stands out: the contrast ratio between his pixels and what is behind them must reach minRatio and at least minShareOfStandard of the standard look's ratio in the same spot (tools/fps-decay-contrast.py; results in docs/DECISIONS.md). grain: animated film grain added before the palette (so it is dithered too): strength is the speckle's reach in brightness (0 to 1), size the clump in low-resolution pixels, colour how much each channel varies on its own (0 grey grain, 1 full colour), fps how often the pattern changes (it holds still with reduced motion). glow.haloOpacity dims lamp halos (the bloom spreads their light already). themes.<map>.conditions.<condition> overrides one map's colours for one time of day or weather, after everything else.",
   "resolution": {
     "height": 240
   },
@@ -26,7 +26,8 @@
   "glow": {
     "threshold": 0.9,
     "strength": 1.1,
-    "fogKeep": 0.35
+    "fogKeep": 0.35,
+    "haloOpacity": 0.55
   },
   "fogDraw": 1.08,
   "crt": {
@@ -63,7 +64,14 @@
       "fog": [
         30,
         105
-      ]
+      ],
+      "conditions": {
+        "night": {
+          "haze": "#0c1a1e",
+          "sky": "#08141a",
+          "skyTop": "#02070a"
+        }
+      }
     },
     "ridge": {
       "haze": "#47323a",
@@ -90,7 +98,19 @@
       "fog": [
         30,
         135
-      ]
+      ],
+      "conditions": {
+        "day": {
+          "sun": {
+            "intensity": 0.68
+          },
+          "hemi": {
+            "intensity": 0.72
+          },
+          "sky": "#2a2a3a",
+          "haze": "#3d3a4a"
+        }
+      }
     }
   },
   "conditions": {
@@ -127,5 +147,11 @@
   "contrast40": {
     "minRatio": 1.25,
     "minShareOfStandard": 0.9
+  },
+  "grain": {
+    "strength": 0.11,
+    "size": 1,
+    "colour": 0.35,
+    "fps": 24
   }
 }

@@ -110,6 +110,7 @@
   "settings.fov": "Field of view",
   "settings.volume": "Volume",
   "settings.quality": "Graphics",
+  "settings.lookBlurb": "Decay draws the same game as a 1997 console disc: low resolution, wobbling models, fog, neon and film grain. Switching restarts the game.",
   "settings.crt": "Old television (scanlines and a curved screen)",
   "settings.fps": "Show frames per second",
   "settings.look": "Soldiers",
