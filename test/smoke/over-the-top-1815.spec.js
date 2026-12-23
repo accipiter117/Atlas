@@ -38,10 +38,11 @@ test('a battle loads and plays without errors', async ({ page }, info) => {
   expect(st.nan).toBe(false);
   await page.keyboard.press('2');
   await expect(page.locator('#oname')).toContainText('32nd');
-  await page.locator('.tn').first().click();
+  await page.locator('#cards .brk').first().click();
+  await page.locator('#pop [data-a=sel]').click();
   await expect(page.locator('#oname')).toContainText('regiments');
   // hand the first group to an AI commander told to hold, then take one regiment back with an order
-  await page.locator('#cards .tc').first().click();
+  await page.locator('#cards .brk').first().click();
   await page.locator('#pop [data-s=hold]').click();
   await page.keyboard.press('Escape');
   await expect(page.locator('#cards .card.auto')).not.toHaveCount(0);

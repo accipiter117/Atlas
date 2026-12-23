@@ -18,10 +18,16 @@ test('an ancient battle loads and plays without errors', async ({ page }, info) 
   await page.locator('#intro [data-s=skirmish]').click();
   await expect(page.locator('#cards .card')).toHaveCount(6);
   await page.locator('#begin').click();
-  // the velites under an AI commander, on their own judgement
-  await page.locator('#cards .tc').last().click();
+  // a break before the velites makes them a group of their own; hand that group to an AI commander
+  await page.locator('#cards .card').nth(5).click();
+  await page.locator('#cards .addbrk').click();
+  await expect(page.locator('#cards .brk')).toHaveCount(2);
+  await page.locator('#cards .brk').last().click();
   await page.locator('#pop [data-s=free]').click();
   await expect(page.locator('#cards .card.auto')).toHaveCount(1);
+  await page.locator('#cards .brk').last().click();
+  await page.locator('#pop [data-a=del]').click();
+  await expect(page.locator('#cards .brk')).toHaveCount(1);
   // the first maniple of hastati is tired: the nearest fresh maniple behind takes its place
   const relieved = await page.evaluate(() => { const r = window.__dbg.regs[0]; r.fat = 80; return window.__dbg.relieve(r); });
   expect(relieved).toBe(true);
@@ -32,7 +38,7 @@ test('an ancient battle loads and plays without errors', async ({ page }, info) 
   // every order explains itself, a greyed one says why, and so do the cards
   for (const b of await page.locator('#orders [data-c]').all()) { await b.hover(); await expect(page.locator('#tip h4')).toContainText((await b.textContent()).slice(0, -1)); }
   await page.locator('#cards .card').nth(5).click();
-  await expect(page.locator('#tip')).toContainText('javelins');
+  await expect(page.locator('#hcard')).toContainText('javelins');
   await page.locator('#orders [data-c=testudo]').hover();
   await expect(page.locator('#tip .no')).toContainText('Velites cannot do this');
   // bring a warband up against the hastati, so there is a rush to meet with pila
