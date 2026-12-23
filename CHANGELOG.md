@@ -1,5 +1,15 @@
 # Changelog
 
+## Frontier Strike: the Decay look, stage 1 (Dec 2026, branch decay, not live yet)
+
+What you can try (on the branch, once merged):
+- **Look: Decay** on the main menu (or ?look=decay, or decay.html): the same game as if it came off a 1997 console disc. Drawn small and enlarged with hard pixels, models wobble as they move, textures warp and lose their smoothing, colours are cut to a small dithered palette, a short coloured fog closes the view, and lamps, lit windows and beacons glow through it.
+- **Settings, Old television** (Decay only): scanlines, a curved screen and a darker edge. Off by default.
+
+Look out for:
+- Spotting enemies at range: checked to be at least as easy as in the standard look on every map at 40 m, but say if any spot feels harder.
+- Soldiers and your gun are still the standard models (stage 2 thins them).
+
 ## Sprite Forge workshop: work is kept again (23 Dec 2026)
 - The workshop saved a copy of every built-in model along with yours. With more than 950 of them that no longer fitted in the browser's store, so nothing was kept after a reload. It now saves only the units you have added or changed.
 

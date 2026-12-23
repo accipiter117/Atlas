@@ -1624,3 +1624,34 @@ Rifles stay the best shots, and line infantry keeps the weight of fire: 24 men i
   to ten minutes each, no errors. Nothing was tuned afterwards.
 - Squadrons ride 30 apart, so two that charged each other with their files staggered never came within the 14 that counted as
   contact. Horse against horse now meet at 22, in both games. This is the only change to how 1815 plays.
+
+## Frontier Strike: the Decay look, stages 0 and 1 (Dec 2026, branch decay)
+Plan: docs/fps/PLAN-DECAY.md. A 1997 console look as an alternate way of drawing the same game (feel inspired by Beta Decay; nothing of its art or designs used).
+- **The look is presentation only.** It lives in fps/src/render/decay.js and fps/rules/looks/decay.json; main.js has one-line hooks. Nothing in fps/src/sim, fps/src/ai or the shared rules changes.
+- **Chosen at page load, switching reloads.** Decay rewrites three.js's shared shader pieces (corner snapping, texture warp), which must happen before anything compiles, so the menu's Look switch reloads the page. ?look= overrides the saved choice. fps/decay.html is a redirect to ?look=decay rather than a second copy of the page, so it can never fall out of step with index.html.
+- **Drawn into a picture 240 pixels tall**, not 180: a standing soldier at 40 m is about 7 low resolution pixels tall at 240 and 5 at 180. The renderer's "draw to the screen" is pointed at the small picture, so the scope, the drone camera and the gun get the look without changes of their own.
+- **Snapping only in perspective views** (a projection matrix test inside the shader), so shadows and full-screen passes are untouched. Sprites never reach the snapping step, so they keep normal texturing (they lost their texture before that fix).
+- **Fog never shorter than the weather's.** Each map's Decay fog starts at 30 m (first tried at 16 to 18 m, which washed out a soldier at 40 m by day); where the weather's own fog is shorter (sandstorm, fog, rain), it wins.
+- **Grade without a dark lift.** A gamma lift kept night scenes readable but greyed the Legion's near black kit against sand (colony by day: contrast ratio 1.45); with no lift and only a light purple tint in the shadows it is 1.67. Night is no darker than the standard look's.
+- **The 40 m spotting rule** (tools/fps-decay-contrast.py): an enemy 40 m away on open ground, drawn with and without him at a frozen clock; the contrast ratio between his pixels and what is behind them. Decay must reach 1.25 and 90% of the standard look's ratio in the same spot.
+
+| Map | Day: standard | Day: Decay | Night: standard | Night: Decay |
+|---|---|---|---|---|
+| Colony | 1.59 | 1.67 | 1.51 | 1.82 |
+| Refinery (built up, diagonal line) | 1.50 | 1.37 | 1.55 | 1.97 |
+| Outpost | 1.35 | 1.94 | 1.53 | 2.01 |
+| Broken Ridge | 1.12 | 1.29 | 1.43 | 1.69 |
+| Range | 1.40 | 2.52 | 1.47 | 1.74 |
+
+  All pass. The Refinery by day is the closest (91% of standard): the soldier models of stage 2 should lift it.
+- **Baseline** (this cloud machine draws in software, so frame times here only compare the two looks; the laptop frame rate needs Matthew's in-game counter). Fixed view, 20 soldiers in sight, 1280 x 720:
+
+| | Draw calls | Triangles | Main thread per frame (median, 90th) | Pixels shaded for the world |
+|---|---|---|---|---|
+| Colony, standard | 293 | 543,000 | 2.2 ms, 5.9 ms | 921,600 |
+| Colony, Decay | 338 | 547,000 | 2.0 ms, 5.4 ms | 102,240 (426 x 240) |
+| Halvard, standard | 312 | 1,861,000 | 3.3 ms, 6.6 ms | 921,600 |
+| Halvard, Decay | 352 | 1,859,000 | 2.0 ms, 4.6 ms | 102,240 |
+
+  Decay draws nine times fewer pixels; it adds four full-screen passes (bloom and the final picture) and the lamps it switches on. Triangles hardly change: the short draw distance hides far scenery but the map is built as a few large merged meshes, so they are still sent (stage 5 can cut them by chunk).
+
