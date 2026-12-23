@@ -12,7 +12,16 @@ test('an ancient battle loads and plays without errors', async ({ page }, info) 
   await page.goto('not-so-fragile-antiquity/?seed=21&ground=villages');
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
   await expect(page.locator('#cards .card')).toHaveCount(6);
+  // the grand battle: a whole legion
+  await page.locator('#intro [data-s=grand]').click();
+  await expect(page.locator('#cards .card')).toHaveCount(20);
+  await page.locator('#intro [data-s=skirmish]').click();
+  await expect(page.locator('#cards .card')).toHaveCount(6);
   await page.locator('#begin').click();
+  // the velites under an AI commander, on their own judgement
+  await page.locator('#cards .tc').last().click();
+  await page.locator('#pop [data-s=free]').click();
+  await expect(page.locator('#cards .card.auto')).toHaveCount(1);
   // the first maniple of hastati is tired: the nearest fresh maniple behind takes its place
   const relieved = await page.evaluate(() => { const r = window.__dbg.regs[0]; r.fat = 80; return window.__dbg.relieve(r); });
   expect(relieved).toBe(true);
