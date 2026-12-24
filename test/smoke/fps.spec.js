@@ -687,3 +687,47 @@ test('Decay on Halvard Valley: right after the long load the camera is at eye he
   expect(seen.gunAgo).toBeLessThan(1000);
   expect(errors).toEqual([]);
 });
+
+test('Decay soldiers and guns: low-poly soldiers with glowing faction marks, a low-poly gun, and your shot lights the fog', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(150000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('fps/?autostart&test&seed=7&map=colony&look=decay');
+  await page.waitForFunction(() => window.__fps?.state);
+  // Every soldier in view is one of Decay's own models (one version each).
+  await page.waitForFunction(() => {
+    const sv = window.__fps.soldiers();
+    window.__fps.drawNow();
+    return sv.views.size > 0 && [...sv.views.values()].every((v) => v.kind === 'model' && v.model);
+  }, null, { timeout: 60000 });
+  const seen = await page.evaluate(() => {
+    const f = window.__fps, sv = f.soldiers();
+    const views = [...sv.views.values()];
+    let gunTris = 0;
+    f.viewModel().gun.group.traverse((o) => { if (o.isMesh) { const g = o.geometry; gunTris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
+    const marks = views.filter((v) => (v.model.mesh.geometry.attributes.decayMark?.array ?? []).some((x) => x > 0)).length;
+    return { maxTris: Math.max(...views.map((v) => v.model.triangles)), marks, views: views.length, gunTris };
+  });
+  expect(seen.maxTris).toBeLessThanOrEqual(1000);
+  expect(seen.marks).toBe(seen.views);
+  expect(seen.gunTris).toBeLessThan(2500);
+  // Fire: within the flash the fog is warmer than it was; after it, back exactly.
+  const fogs = await page.evaluate(async () => {
+    const f = window.__fps, fog = f.scene().fog, before = fog.color.getHex();
+    let during = null;
+    const orig = f.scene().onBeforeRender;
+    f.scene().onBeforeRender = () => { during ??= fog.color.getHex(); };
+    // The same call the game makes on your own shot.
+    f.decay.muzzleFlash(1);
+    f.drawNow();
+    f.scene().onBeforeRender = orig;
+    await new Promise((r) => setTimeout(r, 200));
+    f.drawNow();
+    return { before, during, after: fog.color.getHex() };
+  });
+  expect(fogs.during).not.toBeNull();
+  expect(fogs.during).not.toBe(fogs.before);
+  expect(fogs.after).toBe(fogs.before);
+  expect(errors).toEqual([]);
+});

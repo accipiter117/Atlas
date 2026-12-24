@@ -207,8 +207,23 @@ export class DecayView {
   /** Reduced motion: the grain holds still instead of flickering. */
   setStill(on) { this.still = !!on; }
 
+  /** Your own shot: the fog round you flashes warm for a moment (decay.json muzzleFog). */
+  muzzleFlash(strength = 1) { this.flashAt = performance.now(); this.flashK = Math.min(1.5, strength); }
+
   /** Start of a frame: everything drawn goes into the small picture. */
   begin() {
+    // A muzzle flash lights the fog: its colour leans warm for a moment, undone in present().
+    const mf = this.cfg.muzzleFog, fog = this.scene?.fog;
+    this.fogWas = null;
+    if (mf && fog && this.flashAt) {
+      const t = (performance.now() - this.flashAt) / (mf.ms ?? 90);
+      if (t < 1) {
+        this.fogWas = fog.color.clone();
+        this.flashColour ??= new THREE.Color(mf.colour ?? '#ffb060');
+        fog.color.lerp(this.flashColour, (mf.amount ?? 0.3) * this.flashK * (1 - t));
+        if (this.scene.background?.isColor) { this.bgWas = this.scene.background.clone(); this.scene.background.copy(fog.color); }
+      }
+    }
     // The painted sky stays centred on the camera (it is "infinitely" far away).
     if (this.sky && this.camera) this.sky.position.copy(this.camera.position);
     this.toScreen(this.low);
@@ -230,6 +245,7 @@ export class DecayView {
     }
     pass(this.final, null);
     r.autoClear = auto;
+    if (this.fogWas && this.scene?.fog) { this.scene.fog.color.copy(this.fogWas); if (this.bgWas) this.scene.background.copy(this.bgWas); this.fogWas = this.bgWas = null; }
   }
 
   /**
@@ -238,6 +254,7 @@ export class DecayView {
    * fog's far edge. Materials are shared between maps, so each is changed once.
    */
   afterWorld(root, scene, camera, map = null, theme = null, mapId = '') {
+    this.scene = scene;
     const swaps = new Map();
     const convert = () => root.traverse((o) => {
       if (!o.material) return;

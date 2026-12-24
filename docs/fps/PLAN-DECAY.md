@@ -67,3 +67,5 @@ See the table in docs/DECISIONS.md under "Frontier Strike: the Decay look". This
 
 After the grain pass Matthew asked for real texture work. Done before Stage 2: Decay's own textures, ground detail, light baked into corners, neon dressing and a painted sky per map, in `src/render/decayArt.js` and `art` in `decay.json`. Details and numbers in docs/DECISIONS.md ("the Decay look's own art"). Stage 2 (soldiers and guns) waits for his go.
 
+Then Matthew asked for bolder textures (they vanished at play distance) and Stage 2. Done: textures merged into 2 by 2 chunks with bolder structure and a contrast stretch, a calmer dither and grain, stronger baked light; Decay's own low-poly soldiers (tools/fps-decay-soldiers.mjs, 590 to 940 triangles, glowing faction marks) and low-poly guns with a muzzle flash that warms the fog. Numbers in docs/DECISIONS.md. Stage 3 (the neon night map) waits for his go.
+

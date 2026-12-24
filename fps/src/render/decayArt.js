@@ -438,7 +438,7 @@ function floorAtlas(patterns, k = 1, contrast = 1) {
     // to the 2 by 2 merge), so open ground reads as ground at 20 m and not as a smooth wash.
     if (name === 'gravel') {
       p.fill(m, 2.6, 1.4, 16);
-      for (let k = 0; k < 26; k++) { const x = Math.floor(p.r() * S / 2) * 2, y = Math.floor(p.r() * S / 2) * 2, w = 2 + 2 * Math.floor(p.r() * 2); p.rect(x, y, w, 2, m[5]); p.rect(x, y + 2, w, 2, m[0]); }
+      for (let k = 0; k < 18; k++) { const x = Math.floor(p.r() * S / 2) * 2, y = Math.floor(p.r() * S / 2) * 2, w = 2 + 2 * Math.floor(p.r() * 2); p.rect(x, y, w, 2, m[4]); p.rect(x, y + 2, w, 2, m[1]); }
       for (let k = 0; k < 3; k++) p.blob(p.r() * S, p.r() * S, 8 + p.r() * 8, -1, 0.3);
     }
     else if (name === 'tarmac') { p.fill(m, 2.2, 0.8, 4); p.cracks(3, 20); for (let k = 0; k < 2; k++) p.blob(p.r() * S, p.r() * S, 6 + p.r() * 6, -1, 0.2); }

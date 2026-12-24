@@ -45,9 +45,15 @@ function woodGrain() {
 // Shared shapes, made once: a box with chamfered edges, and a side profile cut out and given thickness.
 const geoCache = new Map();
 
+// How finely the gun is built. 'low' (the Decay look) makes plain boxes, six-sided barrels and
+// unbevelled profiles, the polygon budget of a 1997 console. Set before any gun is built.
+let LOW = false;
+export function setGunDetail(level) { LOW = level === 'low'; }
+const segs = (n) => (LOW ? Math.max(5, Math.min(n, 6)) : n);
+
 /** A box w x h x d centred on the origin, its edges chamfered by r so they catch the light. */
 function chamferBox(w, h, d, r) {
-  r = Math.min(r, w * 0.3, h * 0.3, d * 0.3);
+  r = LOW ? 0 : Math.min(r, w * 0.3, h * 0.3, d * 0.3);
   if (r < 0.0008) return cached(`b${w},${h},${d}`, () => new THREE.BoxGeometry(w, h, d));
   return cached(`c${w},${h},${d},${r}`, () => {
     const s = new THREE.Shape();
@@ -76,6 +82,7 @@ function kit(group) {
     },
     /** A cylinder lying along the barrel (z), upright ('y') or across ('x'). */
     cyl(m, r, len, x, y, z, axis = 'z', seg = 16, r2 = r) {
+      seg = segs(seg);
       const mesh = new THREE.Mesh(cached(`y${r},${r2},${len},${seg}`, () => new THREE.CylinderGeometry(r2, r, len, seg)), m);
       mesh.position.set(x, y, z);
       if (axis === 'z') mesh.rotation.x = Math.PI / 2;
@@ -84,18 +91,18 @@ function kit(group) {
     },
     /** A ring facing along the gun (an aperture, a sight housing). */
     ring(m, r, tube, x, y, z) {
-      const mesh = new THREE.Mesh(cached(`r${r},${tube}`, () => new THREE.TorusGeometry(r, tube, 8, 28)), m);
+      const mesh = new THREE.Mesh(cached(`r${r},${tube},${LOW}`, () => new THREE.TorusGeometry(r, tube, LOW ? 4 : 8, LOW ? 8 : 28)), m);
       mesh.position.set(x, y, z);
       group.add(mesh); return mesh;
     },
     /** A flat round pane facing along the gun (a lens). */
     disc(m, r, x, y, z) {
-      const mesh = new THREE.Mesh(cached(`d${r}`, () => new THREE.CircleGeometry(r, 28)), m);
+      const mesh = new THREE.Mesh(cached(`d${r},${LOW}`, () => new THREE.CircleGeometry(r, LOW ? 6 : 28)), m);
       mesh.position.set(x, y, z);
       group.add(mesh); return mesh;
     },
     ball(m, r, x, y, z) {
-      const mesh = new THREE.Mesh(cached(`s${r}`, () => new THREE.SphereGeometry(r, 12, 10)), m);
+      const mesh = new THREE.Mesh(cached(`s${r},${LOW}`, () => new THREE.SphereGeometry(r, LOW ? 6 : 12, LOW ? 4 : 10)), m);
       mesh.position.set(x, y, z);
       group.add(mesh); return mesh;
     },
@@ -104,6 +111,7 @@ function kit(group) {
      * negative towards the muzzle), given width w across the gun, with rounded edges.
      */
     profile(m, pts, w, x = 0, bevel = 0.003) {
+      if (LOW) bevel = 0;
       const key = `p${w},${bevel},${pts.flat().map((v) => v.toFixed(4)).join(',')}`;
       const geo = cached(key, () => {
         const s = new THREE.Shape();
@@ -111,7 +119,7 @@ function kit(group) {
         for (let i = 1; i < pts.length; i++) s.lineTo(-pts[i][0], pts[i][1]);
         s.closePath();
         const b = Math.min(bevel, w * 0.3);
-        const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(0.001, w - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b * 0.6, bevelSegments: 2, curveSegments: 4 });
+        const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(0.001, w - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b * 0.6, bevelSegments: 2, curveSegments: LOW ? 1 : 4 });
         g.translate(0, 0, -(w - 2 * b) / 2);
         g.rotateY(Math.PI / 2);
         g.computeVertexNormals();
@@ -160,7 +168,7 @@ function stipple(k, M, y, z, n, step, rake) {
 /** A rounded limb from a to b (a sleeve, a forearm), as a tapered cylinder. */
 function limb(group, m, a, b, r0, r1) {
   const d = b.clone().sub(a);
-  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, d.length(), 16), m);
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, d.length(), segs(16)), m);
   mesh.position.copy(a).add(b).multiplyScalar(0.5);
   mesh.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
   group.add(mesh);

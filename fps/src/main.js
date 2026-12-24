@@ -10,7 +10,7 @@ import { setPainter } from './render/textures.js';
 import { setWeatherEnabled } from './render/weathering.js';
 import { buildWorld, buildPoints } from './render/world.js';
 import { SoldierView, loadSheet } from './render/soldiers.js';
-import { ViewModel, buildGun, gunEnvironment } from './render/viewmodel.js';
+import { ViewModel, buildGun, gunEnvironment, setGunDetail } from './render/viewmodel.js';
 import { gunSpace } from './render/gunWear.js';
 import { Effects } from './render/fx.js';
 import { Placed } from './render/placed.js';
@@ -79,6 +79,8 @@ renderer.autoClear = false;
 // shader pieces, so it has to happen here, before anything is drawn.
 const look = lookOf(params, settings.look);
 const decay = look === 'decay' ? (patchShaders(rules.looks.decay), new DecayView(renderer, rules.looks.decay)) : null;
+// Decay's guns are built at a 1997 polygon budget (before any gun is made).
+if (decay && rules.looks.decay.guns?.detail) setGunDetail(rules.looks.decay.guns.detail);
 // Decay's own art (textures, baked corner lighting, signs and dressing, a painted sky) loads
 // only when Decay is chosen, and takes over the painting of every texture before the world is built.
 if (decay) {
@@ -216,9 +218,12 @@ showLoading();
 // distance versions: every soldier's far version first (smallest, so the whole roster shows
 // quickly), then the middle ones, then the close-up ones. A unit with no model, or whose files
 // fail to load, is drawn from its sprite sheet, as is everyone when Settings asks.
-const MODELS = 'assets/models/preview';
+// The Decay look swaps in its own low-poly soldiers (one version, made by
+// tools/fps-decay-soldiers.mjs) from the folder named in decay.json.
+const decaySoldiers = decay ? rules.looks.decay.soldiers : null;
+const MODELS = decaySoldiers?.models ?? 'assets/models/preview';
 const models = new Map();
-const LOD_FILES = [['far', '.far.json'], ['mid', '.mid.json'], ['near', '.json']];
+const LOD_FILES = decaySoldiers ? [['near', '.json']] : [['far', '.far.json'], ['mid', '.mid.json'], ['near', '.json']];
 fetch(`${MODELS}/index.json`).then((r) => r.json()).then(async (ix) => {
   const have = new Set((ix.units ?? []).map((u) => (typeof u === 'string' ? u : u.id)));
   const wanted = units.filter((u) => have.has(u));
@@ -235,6 +240,7 @@ const soldierView = new SoldierView(scene, sheets, colours, {
   use3d: () => settings.soldierLook !== 'sprites',
   lod: () => (rules.game.graphics[settings.quality] ?? rules.game.graphics.high).soldierLod ?? rules.game.look.soldierLod,
   baseFov: () => settings.fov,
+  markGlow: decaySoldiers?.markGlow ?? 0,
 });
 const droneView = new DroneView(scene, soldierView.teamColours);
 const blightView = new BlightView(scene);
@@ -554,7 +560,7 @@ async function startMatch() {
   deathClass = settings.classId; deathSpawn = 'base';
   acc = 0; last = performance.now();
   input.lock();
-  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => { decay?.begin(); draw(16, performance.now()); decay?.present(); }, look, renderer, lineClear, groundAt, hud: () => hud, match: () => match, fx: () => fx, world: () => world, freeze: (on) => { frozen = on; }, soldiers: () => soldierView, camera: () => camera, scene: () => scene, viewModel: () => viewModel };
+  window.__fps = { get state() { return match?.state; }, rules, input, forceStep: (n) => { for (let i = 0; i < n; i++) tick(); }, drawNow: () => { decay?.begin(); draw(16, performance.now()); decay?.present(); }, look, renderer, lineClear, groundAt, hud: () => hud, match: () => match, fx: () => fx, world: () => world, freeze: (on) => { frozen = on; }, soldiers: () => soldierView, camera: () => camera, scene: () => scene, viewModel: () => viewModel, decay };
 }
 $('deploy').addEventListener('click', startMatch);
 
@@ -732,6 +738,7 @@ function handleEvents(state, me) {
       if (e.pellet === 0) {
         if (s.id === me.id) {
           viewModel.fired(w.kick, e.flash ?? 1);
+          decay?.muzzleFlash(e.flash ?? 1);
           // Your own flash lights the world round you (the flash itself is drawn on your gun).
           const ahead = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
           fx.muzzle(camera.position.x + ahead.x * 0.9, camera.position.y - 0.15, camera.position.z + ahead.z * 0.9, e.flash ?? 1, false);

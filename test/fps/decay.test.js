@@ -64,3 +64,34 @@ test("Decay's own art: the settings name real patterns and shapes, and every num
   for (const k of ['signs', 'strips', 'ac', 'pipes', 'posters', 'cables', 'boards', 'puddles']) assert.ok(D[k] >= 0 && D[k] <= 0.5, `dress ${k} share`);
   assert.ok(D.cableMinHeight >= 3, 'cables are strung above head height');
 });
+
+test("Decay's soldiers: every roster unit has a low-poly model with the same skeleton, animations, anchors, team colours and scale as its source", () => {
+  const roster = [...new Set(Object.values(rules.factions.sides).flatMap((s) => Object.values(s.classes).flat()))];
+  const dir = new URL(`../../fps/${cfg.soldiers.models}/`, import.meta.url);
+  const index = JSON.parse(readFileSync(new URL('index.json', dir)));
+  assert.deepEqual(index.units.map((u) => u.id).sort(), [...roster].sort());
+  for (const id of roster) {
+    const m = JSON.parse(readFileSync(new URL(`${id}.json`, dir)));
+    const src = JSON.parse(readFileSync(new URL(`../../fps/assets/models/${id}.json`, import.meta.url)));
+    assert.ok(m.triangles >= 400 && m.triangles <= 1000, `${id}: ${m.triangles} triangles`);
+    assert.ok(m.triangles < src.quads.length * 2, `${id} is lighter than its source`);
+    assert.equal(m.triangles, m.quads.length * 2);
+    assert.deepEqual(m.skeleton, src.skeleton);
+    assert.deepEqual(Object.keys(m.anims), Object.keys(src.anims));
+    assert.deepEqual(m.anchors, src.anchors);
+    assert.deepEqual(m.team, src.team);
+    assert.equal(m.voxel, src.voxel);
+    assert.deepEqual(m.stretch, src.stretch);
+    // Faction colours are left for the game to set; every quad names a real bone and colour.
+    for (const i of src.team?.colours ?? []) assert.equal(m.palette[i], src.palette[i]);
+    for (const q of m.quads) { assert.ok(q[0] < m.skeleton.length); assert.ok(q[7] < m.palette.length); assert.ok(q[1] >= 0 && q[1] < 6); }
+  }
+});
+
+test('Decay guns and muzzle fog settings are sane', () => {
+  assert.ok(['low', 'standard'].includes(cfg.guns.detail));
+  assert.match(cfg.muzzleFog.colour, /^#[0-9a-f]{6}$/i);
+  assert.ok(cfg.muzzleFog.amount > 0 && cfg.muzzleFog.amount <= 1);
+  assert.ok(cfg.muzzleFog.ms > 0 && cfg.muzzleFog.ms <= 400);
+  assert.ok(cfg.soldiers.markGlow >= 0 && cfg.soldiers.markGlow <= 4);
+});

@@ -1,0 +1,104 @@
+{
+  "format": "fps-decay-soldiers/1",
+  "factor": 3,
+  "fine": {
+    "head": 2
+  },
+  "units": [
+    {
+      "id": "ironlegion-infantry",
+      "triangles": 768,
+      "sourceTriangles": 3420
+    },
+    {
+      "id": "ironlegion-heavy",
+      "triangles": 936,
+      "sourceTriangles": 4816
+    },
+    {
+      "id": "ironlegion-sniper",
+      "triangles": 778,
+      "sourceTriangles": 3114
+    },
+    {
+      "id": "ironlegion-medic",
+      "triangles": 772,
+      "sourceTriangles": 3392
+    },
+    {
+      "id": "ironlegion-engineer",
+      "triangles": 800,
+      "sourceTriangles": 3538
+    },
+    {
+      "id": "ironlegion-officer",
+      "triangles": 762,
+      "sourceTriangles": 3032
+    },
+    {
+      "id": "commonwealth-infantry",
+      "triangles": 738,
+      "sourceTriangles": 2730
+    },
+    {
+      "id": "directorate-infantry",
+      "triangles": 664,
+      "sourceTriangles": 2790
+    },
+    {
+      "id": "pacific-line",
+      "triangles": 664,
+      "sourceTriangles": 2556
+    },
+    {
+      "id": "directorate-mg",
+      "triangles": 708,
+      "sourceTriangles": 3224
+    },
+    {
+      "id": "commonwealth-heavy",
+      "triangles": 830,
+      "sourceTriangles": 2938
+    },
+    {
+      "id": "pacific-sniper",
+      "triangles": 748,
+      "sourceTriangles": 3830
+    },
+    {
+      "id": "commonwealth-recon",
+      "triangles": 714,
+      "sourceTriangles": 2738
+    },
+    {
+      "id": "commonwealth-medic",
+      "triangles": 760,
+      "sourceTriangles": 2688
+    },
+    {
+      "id": "pacific-medic",
+      "triangles": 744,
+      "sourceTriangles": 2686
+    },
+    {
+      "id": "directorate-engineer",
+      "triangles": 796,
+      "sourceTriangles": 3208
+    },
+    {
+      "id": "pacific-engineer",
+      "triangles": 780,
+      "sourceTriangles": 3186
+    },
+    {
+      "id": "commonwealth-officer",
+      "triangles": 620,
+      "sourceTriangles": 2222
+    },
+    {
+      "id": "directorate-officer",
+      "triangles": 614,
+      "sourceTriangles": 2568
+    }
+  ]
+}

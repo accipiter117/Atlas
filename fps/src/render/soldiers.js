@@ -94,6 +94,38 @@ const GLINT_SIZE = 0.08;
 /** The dot's size on screen (a fixed size however far away the soldier is). */
 const DOT_SIZE = 0.014;
 
+/**
+ * Faction marks that light themselves a little (the Decay look): the corners painted in the
+ * model's team colours (armbands, markings) glow with their own colour, so the look's bloom
+ * carries them through dusk and fog (the Legion's white disc sits on the glowing band). Found by colour before the
+ * team colour is applied (the loader paints each corner from the palette, times brighten).
+ */
+function glowMarks(m, file, k0, k) {
+  // Team colours only: white also paints the medics' helmets, which would blow out.
+  const team = new Set(file.team?.colours ?? []);
+  if (!team.size) return;
+  const hex = (h) => { const n = parseInt(h.slice(1, 7), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((x) => Math.min(1, (x / 255) * k0)); };
+  const marks = [...team].map((i) => hex(file.palette[i]));
+  const col = m.mesh.geometry.attributes.color, mask = new Float32Array(col.count);
+  for (let i = 0; i < col.count; i++) {
+    const r = col.getX(i), g = col.getY(i), b = col.getZ(i);
+    if (marks.some((c) => Math.abs(c[0] - r) < 1e-3 && Math.abs(c[1] - g) < 1e-3 && Math.abs(c[2] - b) < 1e-3)) mask[i] = 1;
+  }
+  m.mesh.geometry.setAttribute('decayMark', new THREE.BufferAttribute(mask, 1));
+  const mat = m.mesh.material;
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.decayMarkGlow = { value: k };
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float decayMark;\nvarying float vDecayMark;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvDecayMark = decayMark;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vDecayMark;\nuniform float decayMarkGlow;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vDecayMark * decayMarkGlow;');
+  };
+  mat.customProgramCacheKey = () => 'decayMark';
+  mat.needsUpdate = true;
+}
+
 /** Distance versions of a 3D soldier, finest first. */
 const LEVELS = ['near', 'mid', 'far'];
 /** Where each version takes over, in metres (rules/game.json graphics presets override). */
@@ -109,8 +141,9 @@ export class SoldierView {
    * use3d: asked each frame, so the setting can change mid match; squadColour: your own
    * squad's map dots.
    */
-  constructor(scene, sheets, teamColours, { models = new Map(), brighten = [], use3d = () => true, squadColour = null, lod = () => LOD_DEFAULT, baseFov = () => 75 } = {}) {
+  constructor(scene, sheets, teamColours, { models = new Map(), brighten = [], use3d = () => true, squadColour = null, lod = () => LOD_DEFAULT, baseFov = () => 75, markGlow = 0 } = {}) {
     this.squadColour = squadColour;
+    this.markGlow = markGlow;
     this.lod = lod;
     this.baseFov = baseFov;
     this.buildsLeft = 0;
@@ -185,8 +218,10 @@ export class SoldierView {
     if (v.built[level]) return true;
     if (!force && this.buildsLeft <= 0) return false;
     this.buildsLeft--;
-    const m = buildModel(THREE, this.models.get(v.unit)[level], { teamColour: this.teamColours[v.team], brighten: this.brighten[v.team] || 1 });
+    const file = this.models.get(v.unit)[level], k0 = this.brighten[v.team] || 1;
+    const m = buildModel(THREE, file, { teamColour: this.markGlow > 0 ? undefined : this.teamColours[v.team], brighten: k0 });
     m.mesh.material.emissive = m.mesh.material.emissive || new THREE.Color(0, 0, 0);
+    if (this.markGlow > 0) { glowMarks(m, file, k0, this.markGlow); m.setTeamColour(this.teamColours[v.team]); }
     v.built[level] = m;
     return true;
   }

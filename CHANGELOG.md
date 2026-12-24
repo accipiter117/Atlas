@@ -1,5 +1,17 @@
 # Changelog
 
+## Frontier Strike, Decay look: low-poly soldiers and guns (Dec 2026)
+
+What you can try (Settings, Look, Decay):
+- **Soldiers of the era.** Every soldier in Decay is rebuilt chunky and low-poly (about 600 to 950 triangles, against about 11,000 for the detailed ones), with flat colours, the same animations, and the same heights and hit zones. Dark kit is lifted so they don't vanish at dusk.
+- **Faction marks that glow.** Legion armbands and Coalition markings light themselves a little, so the screen's neon bloom carries them through fog and night: crimson for the Legion, blue for the Coalition, from 10 m out to 40 m.
+- **Low-poly guns**: plain boxes and six-sided barrels and scopes, wobbling with the rest of the world.
+- **Your muzzle flash lights the fog**: each shot warms the haze round you for a moment.
+
+Look out for:
+- The Coalition's blue marks are small on some soldiers (they are small in the soldiers' own designs).
+- Anything that looks wrong on a particular soldier: say which, and it can be fixed in the Sprite Forge chat or the Decay soldier tool.
+
 ## Frontier Strike, Decay look: bolder textures that read at play distance (Dec 2026)
 
 What you can try (Settings, Look, Decay):
