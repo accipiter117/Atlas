@@ -12,7 +12,7 @@ test('menu shows sides, modes, bots and six classes with portraits', async ({ pa
   await page.goto('fps/?test');
   await expect(page.locator('#title')).toHaveText('Frontier Strike');
   await expect(page.locator('#pick-side button')).toHaveCount(2);
-  await expect(page.locator('#pick-map button')).toHaveCount(5);
+  await expect(page.locator('#pick-map button')).toHaveCount(6); // colony, refinery, outpost, ridge, Halvard Valley, Lantern Row
   await expect(page.locator('#pick-size button')).toHaveCount(3);
   await expect(page.locator('#pick-cond button')).toHaveCount(7);
   await expect(page.locator('#pick-mode button')).toHaveCount(7);
