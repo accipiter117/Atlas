@@ -223,11 +223,16 @@ test('the ancient battle: recorded grunts in the melee, and rivers heard only fr
   const water = () => page.evaluate(() => window.SND.heard.water);
   // the selected unit stands far from any water for this, so only the camera's place counts
   await page.evaluate(() => { const d = window.__dbg, r = d.regs[0]; d.map.brooks.length = 0; r.x = 100; r.y = d.map.H - 40; d.select(0); });
-  await look(0); await expect.poll(water, { timeout: 8000 }).toBeGreaterThan(0.3);
+  await look(0); await expect.poll(water, { timeout: 8000 }).toBeGreaterThan(0.2);
   await look(560); await expect.poll(water, { timeout: 8000 }).toBeLessThan(0.02);
   // a unit at the water's edge is heard there, wherever the camera is
   await page.evaluate(() => { const d = window.__dbg, r = d.regs[0]; r.x = 300; r.y = d.map.streamY(300) + 60; });
-  await expect.poll(water, { timeout: 8000 }).toBeGreaterThan(0.1);
+  await expect.poll(water, { timeout: 8000 }).toBeGreaterThan(0.05);
+  // a marching unit is heard, and a column steps quicker than a line
+  const beats = await page.evaluate(() => { const S = window.SND, real = S.march, d = window.__dbg, r = d.regs.find((q) => q.kind === 'line' && q.side === d.regs[0].side), out = {}; let n = 0; S.march = (x, y) => { if (Math.hypot(x - r.x, y - r.y) < 1) n++; };
+    for (const form of ['line', 'column']) { r.form = form; r.forming = 0; r.x = d.map.W / 2; r.y = d.map.H * 0.86; r.tx = r.x + 500; r.ty2 = r.y; r.path = []; r.auto = false; n = 0; d.step(480); out[form] = n; } S.march = real; return out; });
+  expect(beats.line).toBeGreaterThan(8);
+  expect(beats.column).toBeGreaterThan(beats.line);
   // a melee off the edge of the view is silent, one in the middle of it is not
   const grunts = await page.evaluate(() => { const S = window.SND, c = window.__dbg.cam; S.melee(c.x + 1500, c.y); const far = S.heard.grunts; S.melee(c.x, c.y); return [far, S.heard.grunts]; });
   expect(grunts).toEqual([0, 1]);

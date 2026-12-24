@@ -605,6 +605,7 @@ let MAP = null, score = { gb: 0, fr: 0 }, scoreT = 0;
 const DEMO = !!window.OTT_DEMO || new URLSearchParams(location.search).has('demo');
 let diff = DEMO ? 'normal' : 'easy', D = DIFFS[diff], userT = -99, dirT = 0;
 const SPEED = { line: 22, column: 27, square: 6, skirm: 28, cav: 48, art: 13, run: 46, gallop: 95, rout: 44 };
+const MARCH = { beat: .58, bend: .85, quick: .3, slow: .95 };   // seconds between footfalls for a line in the open, how strongly pace changes that, and the limits
 let pruneT = 0, regs = [], figs = [], bodies = [], fx = [], smoke = [], balls = [], T = 0, over = false;
 let sel = null, follow = true, group = new Set();
 // room each man takes: between files (side by side) and between ranks (front to back)
@@ -839,7 +840,7 @@ function shootAt(m, e, acc) {
   p *= coverMul(tgt, m); if (r.morale < 35) p *= .7; if (r.dis > 0) p *= TERR.disFire;
   if (MAP.isWood(m.x, m.y) && !r.garrison) p *= r.form === 'skirm' ? TERR.wood.aim : TERR.wood.own;
   if (ambushed(r, e, m.x, m.y)) p *= TERR.path.ambush;
-  if (Math.random() < .7) smokePuff(mz.x + rnd(-3, 3), mz.y + rnd(-2, 2), 6, 3.4, rnd(10, 15), .66); SND.shot(mz.x, mz.y);
+  if (Math.random() < .7) smokePuff(mz.x + rnd(-3, 3), mz.y + rnd(-2, 2), 6, 3.4, rnd(10, 15), .66); SND.shot(mz.x, mz.y, r.type === 'gb_rifle');
   fx.push({ k: 'flash', x: mz.x, y: mz.y, t: 0, life: .06 });
   if (Math.random() < p) { kill(tgt, 'shot', m); }
   else if (e.garrison) damageBuilding(e.garrison, TERR.wreck.musket);
@@ -953,7 +954,7 @@ function updateReg(r, dt) {
       if (Math.random() < .045 * strength(r) * eff * mom * bonesK * dt) { const pool = alive(e).filter(m => m.role !== 'gun'); const vic = pool[Math.random() * pool.length | 0]; if (vic) kill(vic, 'melee', r); }
       // morale drains by how the fight is going: their weight of blows against ours
       const ratio = ((e.melee === r ? e.mEff : 1) ?? 1) * strength(e) / Math.max(.1, eff * strength(r));
-      hurt(r, clamp(4 * ratio, 1, 14) * dt); if (Math.random() < dt * 4) SND.clash(r.x, r.y); if (Math.random() < dt * 2.5) SND.melee(r.x, r.y); }
+      hurt(r, clamp(4 * ratio, 1, 14) * dt); if (Math.random() < dt * 4) SND.clash(r.x, r.y); if (!r.dead && Math.random() < dt * 2.5) SND.melee(r.x, r.y); }
   }
   if (r.recoil > 0) { r.recoil -= dt; speed = SPEED.cav; }
   // passing through a friendly unit: its ranks open to let them by, but it slows them down
@@ -961,6 +962,7 @@ function updateReg(r, dt) {
   speed *= tmul;
   if (necro(r)) { speed *= DEAD.speed; if (r.inFire) speed *= DEAD.fire.slow; }
   if (r.garrison) speed = 0;
+  r.spd = speed;
   // march by way of a bridge or ford when the stream is in the way
   let gx = r.tx, gy = r.ty2, wantFace = r.tface;
   if (r.path.length && (!r.charge || r.round) && !r.melee && r.state !== 'rout') { const w = r.path[0]; if (Math.hypot(w.x - r.x, w.y - r.y) < 16) r.path.shift(); else { gx = w.x; gy = w.y; wantFace = Math.atan2(gy - r.y, gx - r.x); } }
@@ -1126,7 +1128,7 @@ function matchup(a, d) {
 }
 const rating = adv => adv > 2.5 ? 'crushing' : adv > 1.6 ? 'strong' : adv > 1.15 ? 'favoured' : adv > .85 ? 'even' : adv > .5 ? 'poor' : 'hopeless';
 function impact(r, e) {
-  r.charge = null; for (let i = 0; i < 4; i++) SND.clash(e.x, e.y); SND.melee(r.x, r.y); SND.melee(e.x, e.y);
+  r.charge = null; for (let i = 0; i < 4; i++) SND.clash(e.x, e.y); if (!r.dead) SND.melee(r.x, r.y); if (!e.dead) SND.melee(e.x, e.y);
   if (r.kind === 'cav' && formOf(e) === 'square') {
     // the square holds: the horsemen recoil under fire
     const ms = alive(r); for (let i = 0; i < Math.max(1, ms.length * .25); i++) kill(ms[Math.random() * ms.length | 0], 'melee', e);
@@ -2631,6 +2633,10 @@ function step(dt) {
   updateDamage(dt);
   checkContacts(dt);
   for (const r of regs) if (r.kind === 'cav' && r.moving && r.state !== 'gone') { const fast = r.charge || r.recoil > 0 || r.state === 'rout'; if (Math.random() < dt * (fast ? 14 : 6)) { const m = alive(r)[Math.random() * alive(r).length | 0]; if (m) SND.hoof(m.x, m.y); } }
+  // men on foot: each unit beats its own time, set by how fast it is really going (line, column, testudo, wading, running)
+  for (const r of regs) { if (r.kind === 'cav' || r.kind === 'art' || !r.moving || r.state === 'gone' || r.hidden || !(r.spd > 1)) { r.stepT = 0; continue; }
+    r.stepT = (r.stepT || 0) - dt; if (r.stepT > 0) continue; const loose = r.kind === 'skirm' || r.state === 'rout' || r.charge || r.dis > 0;
+    SND.march(r.x, r.y, strength(r) / r.maxMen, !!loose); r.stepT = clamp(MARCH.beat * Math.pow(SPEED.line / r.spd, MARCH.bend), MARCH.quick, MARCH.slow) * (loose ? rnd(.75, 1.25) : rnd(.98, 1.02)); }
   for (const f of fx) { f.t += dt;
     if (f.k === 'chip') { f.x += f.vx * dt; f.y += f.vy * dt; f.vz -= 160 * dt; f.z = Math.max(0, f.z + f.vz * dt); }
     if (f.k === 'drop') { f.x += f.vx * dt; f.y += f.vy * dt; f.vz -= 220 * dt; f.z += f.vz * dt; if (f.z <= 0) { f.t = f.life; splat(f.x, f.y, .25, rnd(0, 6.28)); } } }

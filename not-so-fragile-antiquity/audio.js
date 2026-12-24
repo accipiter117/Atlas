@@ -13,10 +13,12 @@ window.SND = (() => {
     const conv = ac.createConvolver(), len = ac.sampleRate * 1.6, ir = ac.createBuffer(2, len, ac.sampleRate);
     for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
     conv.buffer = ir; const wet = ac.createGain(); wet.gain.value = .22; conv.connect(wet); wet.connect(master); verbIn = conv;
-    sfx = ac.createGain(); sfx.gain.value = eff; sfx.connect(master); sfx.connect(verbIn);
+    sfx = ac.createGain(); sfx.gain.value = eff; // loud moments (a volley, a big melee) are held back rather than crackling
+    const lim = ac.createDynamicsCompressor(); lim.threshold.value = -14; lim.knee.value = 10; lim.ratio.value = 7; lim.attack.value = .004; lim.release.value = .18;
+    sfx.connect(lim); lim.connect(master); lim.connect(verbIn);
     music = ac.createGain(); music.gain.value = mus * .5; music.connect(master);
     noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-    ambience(); startMusic(); loadSamples(); startWater();
+    ambience(); startMusic(); loadSamples();
   }
   // where a sound sits: gain falls off away from the middle of the screen, pan follows x. own: beside the selected unit
   function place(x, y, far) {
@@ -62,11 +64,11 @@ window.SND = (() => {
     src.start(t); jit.start(t); breath.start(t, Math.random()); for (const n of [src, jit, breath]) n.stop(t + dur + .05);
   }
   // recorded voices (credited in the game's Controls panel and the README)
-  const SAMPLES = { grunt: ['grunt-1', 'grunt-2', 'grunt-3', 'grunt-4'] };
+  const SAMPLES = { grunt: ['grunt-1', 'grunt-2', 'grunt-3', 'grunt-4'], march: ['march'], river: ['river'] };
   const BUF = {}, lastTake = {};
   function loadSamples() {
     for (const list of Object.values(SAMPLES)) for (const n of list)
-      fetch('voices/' + n + '.mp3').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(d => { BUF[n] = d; }).catch(() => {});
+      fetch('voices/' + n + '.mp3').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(d => { BUF[n] = d; if (n === 'river') startWater(); }).catch(() => {});
   }
   function sample(kind, x, y, vol = 1, rate = 1) {
     const all = SAMPLES[kind].filter(n => BUF[n]); if (!all.length) return false;
@@ -109,16 +111,15 @@ window.SND = (() => {
       }
     }, 120);
   }
-  // running water, made once as a loop: a soft rush with hundreds of small bubbles over it, each a short note that rises as it bursts
+  // running water: a recording cut into a seamless 20 second loop. The loop points sit inside the file, clear of the padding MP3 adds
   let waterG = null, waterP = null, grunts = [];
   function startWater() {
-    const R = ac.sampleRate, len = R * 7, b = ac.createBuffer(1, len, R), d = b.getChannelData(0); let lo = 0, hi = 0;
-    for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; lo += (w - lo) * .09; hi += (lo - hi) * .012; d[i] = (lo - hi) * (.34 + .08 * Math.sin(i / len * Math.PI * 6)); }
-    for (let i = 0, fade = R * .25; i < fade; i++) d[i] *= i / fade; for (let i = 0, fade = R * .25; i < fade; i++) d[len - 1 - i] *= i / fade;
-    for (let k = 0; k < 420; k++) { const at = Math.random() * len | 0, f = 420 * Math.pow(4.2, Math.random()), dur = R * rnd(.018, .07), v = rnd(.02, .15); let ph = 0;
-      for (let i = 0; i < dur * 3; i++) { ph += 2 * Math.PI * f * (1 + .35 * i / dur) / R; d[(at + i) % len] += Math.sin(ph) * v * Math.min(1, i / 40) * Math.exp(-i / dur * 1.7); } }
-    const s = ac.createBufferSource(); s.buffer = b; s.loop = true; waterG = ac.createGain(); waterG.gain.value = 0; waterP = ac.createStereoPanner(); s.connect(waterG); waterG.connect(waterP); waterP.connect(sfx); s.start();
+    const src = ac.createBufferSource(); src.buffer = BUF.river; src.loop = true; src.loopStart = .2; src.loopEnd = 20.2;
+    waterG = ac.createGain(); waterG.gain.value = 0; waterP = ac.createStereoPanner(); src.connect(waterG); waterG.connect(waterP); waterP.connect(sfx); src.start(0, .2);
   }
+  // marching: where each footfall lands in march.mp3 (seconds), so a unit's own pace sets the beat rather than the recording's
+  const FOOTFALLS = [0.28, 0.76, 1.2, 1.64, 2.12, 2.6, 3.03, 3.5, 3.95, 4.44, 4.87, 5.33, 5.78, 6.25, 6.7, 7.14, 7.63, 8.09, 8.53, 9.0, 9.47, 9.95, 10.38];
+  let steps = [], lastStep = -1;
   // a quiet bed of wind
   function ambience() {
     const s = ac.createBufferSource(); s.buffer = noise; s.loop = true; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 380;
@@ -126,12 +127,21 @@ window.SND = (() => {
     lfo.connect(lg); lg.connect(g.gain); s.connect(f); f.connect(g); g.connect(sfx); s.start(); lfo.start();
   }
   return {
-    init, get heard() { return { grunts: grunts.length, takes: Object.keys(BUF).filter(n => n.startsWith('grunt')).length, water: waterG ? waterG.gain.value : 0 }; },
+    init, get heard() { return { grunts: grunts.length, takes: Object.keys(BUF).filter(n => n.startsWith('grunt')).length, water: waterG ? waterG.gain.value : 0, steps: steps.length }; },
     gainAt: (x, y) => place(x, y).g,
+    // one footfall of a marching unit. size 0 to 1 is how many men, loose for men out of step. Slowed a little, so it is deeper too
+    march(x, y, size, loose) {
+      if (!ok() || !BUF.march) return; const now = ac.currentTime, { g } = place(x, y); if (g < .04) return;
+      steps = steps.filter(t => now - t < .3); if (steps.length > 5) return; steps.push(now);
+      let k = Math.random() * FOOTFALLS.length | 0; if (k === lastStep) k = (k + 1) % FOOTFALLS.length; lastStep = k;
+      const s = ac.createBufferSource(), e = ac.createGain(), t = now + (loose ? rnd(0, .08) : 0), v = (loose ? .3 : .5) * (.45 + .55 * size) * rnd(.8, 1.1); s.buffer = BUF.march; s.playbackRate.value = rnd(.84, .96);
+      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v, t + .05); e.gain.setValueAtTime(v, t + .26); e.gain.linearRampToValueAtTime(0, t + .46);
+      s.connect(e); e.connect(out(x, y, 1)); s.start(t, Math.max(0, FOOTFALLS[k] - .15), .45);
+    },
     // the nearest running water, a few times a second: strength 1 for a river, less for a brook, 0 for none
     water(x, y, strength) {
       if (!ac || !waterG) return; const { g, p } = strength ? place(x, y) : { g: 0, p: 0 };
-      waterG.gain.setTargetAtTime(g * g * strength * .5, ac.currentTime, .35); waterP.pan.setTargetAtTime(p, ac.currentTime, .35);
+      waterG.gain.setTargetAtTime(g * g * strength * .32, ac.currentTime, .35); waterP.pan.setTargetAtTime(p, ac.currentTime, .35);
     },
     get ready() { return !!ac; },
     setOn(v) { on = v; if (ac) master.gain.setTargetAtTime(v ? 1 : 0, ac.currentTime, .05); },

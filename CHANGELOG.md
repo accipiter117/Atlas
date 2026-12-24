@@ -1,9 +1,11 @@
 # Changelog
 
-## A Not So Fragile Antiquity and Over the Top: 1815: grunts, running water and sound by distance (Dec 2026)
+## A Not So Fragile Antiquity and Over the Top: 1815: marching, muskets, grunts, rivers and sound by distance (Dec 2026)
 
 - **Four recorded grunts in the melee**, never the same one twice running, each at a slightly different pitch. They replace the made-up melee shouts.
-- **Rivers and brooks can be heard**, louder the nearer you are. The water is made in the browser.
+- **Rivers and brooks can be heard**, louder the nearer you are, from a recording of a real stream (a Roman bath in Spain).
+- **Marching feet.** Each unit on foot beats its own time from how fast it is really going: a line steps slowly, a column quicker, a testudo or men wading slowest, a charge at a run. Skirmishers and men in disorder are out of step.
+- **Muskets (1815).** A recorded shot, layered man by man into a rolling volley, each one different in pitch, loudness and length. Rifles crack higher, and far-off fire is duller.
 - **Sound depends on where you are.** Everything fades to nothing well off screen. Whatever the selected unit is doing or standing beside is always heard, even if the camera is elsewhere. Horns, bugles, drums, guns and cheering still carry faintly across the field.
 
 ## A Not So Fragile Antiquity and Over the Top: 1815: U hides the whole interface (Dec 2026)

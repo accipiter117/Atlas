@@ -46,7 +46,9 @@ Open `over-the-top-1815/` on the Atlas GitHub Pages site. Laptop first.
   pitch and pace variants of the same recordings. Taken from Matthew's TravelBattle: Field Command repo, whose
   other sound files have no recorded source or licence and so are not used here.
 - Grunts in `voices/grunt-1.mp3` to `grunt-4.mp3`: phatphrogstudio, Pixabay numbers 544355, 582547, 520933 and 520841 (Pixabay
-  Content Licence), supplied by Matthew, trimmed and levelled. The water is made in the browser.
+  Content Licence), supplied by Matthew, trimmed and levelled.
+- `voices/march.mp3`: kave_msri, Pixabay 377667. `voices/river.mp3`: freesound_community, Pixabay 16868 (a stream from a Roman
+  bath in Spain), cut to a 20 second loop. `voices/musket.mp3`: tuomas_data, Pixabay 176892. All Pixabay Content Licence, supplied by Matthew.
 - Cries of pain, fleeing yells and charge roars are synthesised voices (Web Audio formant filters).
 - Terrain, trees, blood, smoke, flags and the HUD are drawn in code. Fonts: IM Fell English SC and
   Libre Franklin from Google Fonts (SIL Open Font Licence).

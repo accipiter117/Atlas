@@ -518,6 +518,7 @@ let MAP = null, score = { ro: 0, ga: 0 }, scoreT = 0;
 const DEMO = !!window.ANTIQUITY_DEMO || new URLSearchParams(location.search).has('demo');
 let diff = DEMO ? 'normal' : 'easy', D = DIFFS[diff], userT = -99, dirT = 0;
 const SPEED = { line: 24, column: 30, square: 6, testudo: 11, skirm: 28, cav: 48, art: 13, run: 46, gallop: 95, rout: 44 };
+const MARCH = { beat: .58, bend: .85, quick: .3, slow: .95 };   // seconds between footfalls for a line in the open, how strongly pace changes that, and the limits
 let pruneT = 0, regs = [], figs = [], bodies = [], fx = [], smoke = [], T = 0, over = false;
 let sel = null, follow = true, group = new Set();
 // room each man takes: between files (side by side) and between ranks (front to back)
@@ -911,6 +912,7 @@ function updateReg(r, dt) {
   if (r.moving && !r.charge && r.state !== 'rout' && regs.some(o => o !== r && o.side === r.side && o.state !== 'gone' && !o.hidden && !o.garrison && Math.hypot(o.x - r.x, o.y - r.y) < (regRadius(o) + regRadius(r)) * .45)) speed *= CONTACT.friend;
   speed *= tmul;
   if (r.garrison || r.halt > 0) speed = 0;
+  r.spd = speed;
   // march by way of a bridge or ford when the stream is in the way
   let gx = r.tx, gy = r.ty2, wantFace = r.tface;
   if (r.path.length && (!r.charge || r.round) && !r.melee && r.state !== 'rout') { const w = r.path[0]; if (Math.hypot(w.x - r.x, w.y - r.y) < 16) r.path.shift(); else { gx = w.x; gy = w.y; wantFace = Math.atan2(gy - r.y, gx - r.x); } }
@@ -2511,6 +2513,10 @@ function step(dt) {
   updateDamage(dt);
   checkContacts(dt);
   for (const r of regs) if (r.kind === 'cav' && r.moving && r.state !== 'gone') { const fast = r.charge || r.recoil > 0 || r.state === 'rout'; if (Math.random() < dt * (fast ? 14 : 6)) { const m = alive(r)[Math.random() * alive(r).length | 0]; if (m) SND.hoof(m.x, m.y); } }
+  // men on foot: each unit beats its own time, set by how fast it is really going (line, column, testudo, wading, running)
+  for (const r of regs) { if (r.kind === 'cav' || r.kind === 'art' || !r.moving || r.state === 'gone' || r.hidden || !(r.spd > 1)) { r.stepT = 0; continue; }
+    r.stepT = (r.stepT || 0) - dt; if (r.stepT > 0) continue; const loose = r.kind === 'skirm' || r.state === 'rout' || r.charge || r.dis > 0;
+    SND.march(r.x, r.y, strength(r) / r.maxMen, !!loose); r.stepT = clamp(MARCH.beat * Math.pow(SPEED.line / r.spd, MARCH.bend), MARCH.quick, MARCH.slow) * (loose ? rnd(.75, 1.25) : rnd(.98, 1.02)); }
   for (const f of fx) { f.t += dt;
     if (f.k === 'chip') { f.x += f.vx * dt; f.y += f.vy * dt; f.vz -= 160 * dt; f.z = Math.max(0, f.z + f.vz * dt); }
     if (f.k === 'drop') { f.x += f.vx * dt; f.y += f.vy * dt; f.vz -= 220 * dt; f.z += f.vz * dt; if (f.z <= 0) { f.t = f.life; splat(f.x, f.y, .25, rnd(0, 6.28)); } } }
