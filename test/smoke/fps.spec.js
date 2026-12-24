@@ -781,3 +781,26 @@ test('scopes: a soldier at 60 m stands out clearly through the marksman scope, i
   }
   expect(errors).toEqual([]);
 });
+
+test('Decay HUD and menus: their own skin and pixel font in Decay, Standard untouched, every HUD part still there', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(120000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const hudParts = ['#score', '#points', '#minimap', '#hp-num', '.ammo .mag', '.feed'];
+  for (const look of ['standard', 'decay']) {
+    await page.goto(`fps/?autostart&test&seed=7&map=colony&look=${look}`);
+    await page.waitForFunction(() => window.__fps?.state, null, { timeout: 90000 });
+    const r = await page.evaluate(async (parts) => {
+      await document.fonts.ready;
+      const font = getComputedStyle(document.querySelector('#hud')).fontFamily;
+      const css = [...document.styleSheets].some((s) => (s.href ?? '').endsWith('/decay.css'));
+      const pixel = [...document.fonts].some((f) => f.family.replace(/"/g, '') === 'Decay Pixel' && f.status === 'loaded');
+      return { font, css, pixel, parts: parts.map((q) => !!document.querySelector(q)) };
+    }, hudParts);
+    expect(r.parts.every(Boolean)).toBe(true);
+    if (look === 'decay') { expect(r.css).toBe(true); expect(r.font).toContain('Decay Pixel'); expect(r.pixel).toBe(true); }
+    else { expect(r.css).toBe(false); expect(r.font).not.toContain('Decay Pixel'); }
+  }
+  expect(errors).toEqual([]);
+});

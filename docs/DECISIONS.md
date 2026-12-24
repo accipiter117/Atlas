@@ -1751,3 +1751,8 @@ Cost, with 20 soldiers in view at 1280 by 720 (software drawing, so only for com
 - **Per-map neon** (dress.maps.<map>.neon) gives each map its own sign, strip and billboard colours: the restyle of the existing maps' Decay themes the brief asked for, on top of the per-map skies, skylines and fog from earlier passes.
 - **Lantern Row haze darkened** (#2a1838 to #1c0f26): in rainy night the 40 m check read 1.14 to 1.17 by brightness (the soldier differed from the fog mostly in colour); now 1.42 and 1.56 against Standard's 1.2 to 1.6 there. Rain makes single readings noisy, so take two or three.
 
+## Frontier Strike, Decay stage 4: HUD and menus (Dec 2026)
+- **A stylesheet, not new markup**: fps/decay.css restyles the existing HUD and menus under html[data-look="decay"], loaded by main.js only in Decay, so no information can go missing and Standard is untouched. Colours go through the same CSS variables (team colours unchanged, they carry gameplay meaning).
+- **Decay Pixel** is our own font: 103 glyphs drawn on a 5 by 9 grid in tools/fps-decay-font.py, built with fontTools as a 2 KB woff2 in fps/assets/fonts/. Original work, so it sits outside the bundled-font credits that tools/copy-fonts.mjs generates. Big numbers use sizes where a font pixel is a whole number of screen pixels (20, 30 and 40 px); small text is 13 to 15 px and slightly soft, which reads as part of the look.
+- The wider pixel letters needed the advice line wrapped to the middle of the screen and a smaller Full screen button.
+

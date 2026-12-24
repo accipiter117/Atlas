@@ -1,5 +1,12 @@
 # Changelog
 
+## Frontier Strike, Decay look stage 4: its own HUD and menus (Dec 2026)
+
+What you can try (Settings, Look, Decay):
+- **A matching HUD and menus.** Square bevelled panels and keys that press in, segmented block meters for health, scores, capture and breath, square capture tiles that blink when contested, hard pixel shadows and neon magenta and cyan accents.
+- **Our own pixel font**, Decay Pixel, drawn for the game (capitals, lower case, numbers and symbols), used across the Decay HUD and menus.
+- Everything the HUD showed before is still there and in the same place. The Standard look's HUD is unchanged.
+
 ## Frontier Strike, Decay look: fixes after Lantern Row (Dec 2026)
 
 What you can try:

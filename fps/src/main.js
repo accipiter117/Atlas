@@ -89,6 +89,8 @@ if (decay) {
   setWeatherEnabled(false);
 }
 document.documentElement.dataset.look = look;
+// Decay's own HUD and menu skin (fps/decay.css, with its pixel font), fetched only in Decay.
+if (decay) { const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'decay.css'; document.head.append(css); }
 decay?.setCrt(settings.crt);
 decay?.setStill(reduceMotion);
 const scene = new THREE.Scene();

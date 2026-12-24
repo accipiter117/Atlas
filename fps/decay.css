@@ -1,0 +1,120 @@
+/* Frontier Strike, the Decay look's HUD and menus (loaded only when the look is Decay).
+   Our own design: the Decay Pixel font (tools/fps-decay-font.py), square bevelled panels like a
+   console menu of the late 1990s, segmented bars, hard pixel shadows and neon accents. Only the
+   look changes: every element and every piece of information is the Standard HUD's own. */
+
+@font-face { font-family: "Decay Pixel"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/decay-pixel.woff2") format("woff2"); }
+
+html[data-look="decay"] {
+  --ink: #ece6ff;
+  --ink-soft: #a39bc4;
+  --panel: rgba(9, 6, 18, 0.88);
+  --panel-solid: #07050e;
+  --line: #4b3d6e;
+  --accent: #ff2e88;
+  --accent-ink: #0b0412;
+  --neon2: #28e0ff;
+  --good: #9dff3a;
+  --warn: #ffb020;
+  --bad: #ff3b3b;
+  --bevel-lo: #120c22;
+  --bevel-hi: #7c6aa8;
+  --font-head: "Decay Pixel", ui-monospace, monospace;
+  --font-text: "Decay Pixel", ui-monospace, monospace;
+  --shadow: none;
+}
+
+/* Square corners everywhere, crisp pixel text, hard shadows. */
+html[data-look="decay"] body, html[data-look="decay"] button, html[data-look="decay"] table { font-family: var(--font-text); }
+html[data-look="decay"] body * { border-radius: 0 !important; }
+html[data-look="decay"] body { -webkit-font-smoothing: none; font-smooth: never; text-rendering: optimizeSpeed; letter-spacing: 0.02em; }
+
+/* Bevelled panels: light top and left, dark bottom and right, faint scan lines inside. */
+html[data-look="decay"] :is(.score, .advice, .feed li, #minimap, .vitals, .ammo, .ability, .click-to-play, .downed, .squad-panel,
+  .zoom-read, .drone-info, .breath, .blight-hud, .fps-counter, .fullscreen, .end-you div, .award, .board table, .banner, .tc-pause) {
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px), var(--panel);
+  border: 2px solid; border-color: var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Buttons: bevelled keys that press in; the chosen one lit in neon. */
+html[data-look="decay"] button {
+  background: #1a1330; border: 2px solid; border-color: var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi);
+  text-transform: uppercase; letter-spacing: 0.02em; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
+}
+html[data-look="decay"] button:hover, html[data-look="decay"] button:focus-visible { border-color: var(--neon2) var(--bevel-lo) var(--bevel-lo) var(--neon2); color: #fff; }
+html[data-look="decay"] button:active { border-color: var(--bevel-lo) var(--bevel-hi) var(--bevel-hi) var(--bevel-lo); transform: translate(1px, 1px); box-shadow: none; }
+html[data-look="decay"] button.on, html[data-look="decay"] button.primary {
+  background: var(--accent); color: var(--accent-ink); border-color: #ff9ac6 #7a0a3a #7a0a3a #ff9ac6;
+  box-shadow: 0 0 0 2px rgba(255, 46, 136, 0.35), 3px 3px 0 rgba(0, 0, 0, 0.6);
+}
+html[data-look="decay"] .classes button img { filter: contrast(1.1) saturate(1.1); }
+
+/* Menus and overlays: a dithered dark backdrop instead of a modern blur. */
+html[data-look="decay"] .overlay {
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  background: repeating-conic-gradient(rgba(0, 0, 0, 0.32) 0 25%, transparent 0 50%) 0 0 / 4px 4px, rgba(8, 4, 18, 0.76);
+}
+html[data-look="decay"] .menu { background: repeating-conic-gradient(rgba(0, 0, 0, 0.28) 0 25%, transparent 0 50%) 0 0 / 4px 4px, linear-gradient(180deg, rgba(20, 6, 34, 0.55), rgba(6, 3, 14, 0.94)); }
+html[data-look="decay"] .overlay.loadout { background: repeating-conic-gradient(rgba(0, 0, 0, 0.3) 0 25%, transparent 0 50%) 0 0 / 4px 4px, rgba(8, 4, 18, 0.95); }
+html[data-look="decay"] .overlay h1 {
+  font-size: 40px; letter-spacing: 0.08em; text-transform: uppercase; color: #fff;
+  text-shadow: 4px 0 0 var(--accent), -4px 0 0 var(--neon2), 0 4px 0 rgba(0, 0, 0, 0.7);
+}
+html[data-look="decay"] .overlay h2 { font-size: 20px; color: var(--neon2); text-transform: uppercase; letter-spacing: 0.1em; text-shadow: 2px 2px 0 #000; }
+html[data-look="decay"] .overlay h3 { color: var(--warn); text-transform: uppercase; letter-spacing: 0.08em; font-size: 15px; }
+html[data-look="decay"] .board th, html[data-look="decay"] .board caption { color: var(--neon2); text-transform: uppercase; }
+html[data-look="decay"] .board th { border-bottom: 2px solid var(--line); }
+html[data-look="decay"] .loading { color: var(--accent); text-transform: uppercase; }
+
+/* HUD: hard black pixel shadows instead of a soft blur. */
+html[data-look="decay"] #hud { text-shadow: 2px 2px 0 #000; }
+html[data-look="decay"] .score { font-size: 20px; gap: 12px; }
+html[data-look="decay"] .score .clock { font-size: 20px; color: var(--warn); }
+/* Segmented bars, like a block meter. */
+html[data-look="decay"] :is(.score .bar, .hp, .capture b, .breath-meter, .drone-meter, .stats b) {
+  background: #160f28; border: 2px solid; border-color: var(--bevel-lo) var(--bevel-hi) var(--bevel-hi) var(--bevel-lo);
+}
+html[data-look="decay"] :is(.score .bar i, .hp i, .capture b i, .breath-meter b, .drone-meter b) {
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
+}
+html[data-look="decay"] .hp { height: 14px; }
+html[data-look="decay"] .score .bar { height: 12px; }
+html[data-look="decay"] .capture b { height: 12px; }
+html[data-look="decay"] #hp-num { font-size: 30px; }
+html[data-look="decay"] .ammo .mag { font-size: 40px; color: #fff; text-shadow: 3px 3px 0 #000, 0 0 8px rgba(40, 224, 255, 0.35); }
+html[data-look="decay"] .ammo .reserve { font-size: 20px; color: var(--ink-soft); }
+html[data-look="decay"] .ability.ready { color: var(--good); }
+html[data-look="decay"] :is(.ability .key, .breath .key, .zoom-read .key, .drone-info .key, .blight-hud .key) {
+  border: 2px solid; border-color: var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi); background: #1a1330; padding: 0 5px;
+}
+/* Capture points as square tiles with a bevel; a contested one blinks (no scaling, an older trick). */
+html[data-look="decay"] .points span {
+  width: 34px; height: 34px; font-size: 20px; border: 2px solid; border-color: var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi);
+  background: #1a1330; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
+}
+html[data-look="decay"] .points span.o0 { background: var(--legion); border-color: #ff9a86 #5a1208 #5a1208 #ff9a86; }
+html[data-look="decay"] .points span.o1 { background: var(--coalition); border-color: #a8d4ff #12304e #12304e #a8d4ff; }
+html[data-look="decay"] .points span.contested { animation: decay-blink 0.5s steps(1) infinite; border-color: var(--warn); }
+@keyframes decay-blink { 50% { border-color: transparent; box-shadow: 0 0 0 2px var(--warn); } }
+/* Kill feed: team names in their colours, the line itself a flat tag. */
+html[data-look="decay"] .feed li { font-size: 15px; }
+/* Crosshair: square pixels, a little thicker so it survives the low resolution look. */
+html[data-look="decay"] .crosshair i { box-shadow: 2px 2px 0 #000; }
+html[data-look="decay"] .crosshair i:nth-child(1), html[data-look="decay"] .crosshair i:nth-child(2) { width: 3px; left: -1px; }
+html[data-look="decay"] .crosshair i:nth-child(3), html[data-look="decay"] .crosshair i:nth-child(4) { height: 3px; top: -1px; }
+html[data-look="decay"] .advice { font-size: 15px; color: var(--warn); max-width: min(44vw, 560px); text-align: center; white-space: normal; }
+/* The pixel font is wider than the Standard one: keep the corner button small and the feed narrow. */
+html[data-look="decay"] .fullscreen { font-size: 13px; min-height: 32px; padding: 4px 10px; text-transform: none; }
+html[data-look="decay"] .feed { max-width: 30vw; }
+html[data-look="decay"] .downed h2 { color: var(--bad); text-transform: uppercase; }
+html[data-look="decay"] .banner { text-transform: uppercase; letter-spacing: 0.1em; color: #fff; text-shadow: 3px 3px 0 var(--accent); }
+html[data-look="decay"] .squad-panel b { color: var(--good); text-transform: uppercase; }
+html[data-look="decay"] #minimap, html[data-look="decay"] .deploy-map { image-rendering: pixelated; }
+html[data-look="decay"] .fps-counter { font: 15px/1 var(--font-text); }
+html[data-look="decay"] .rmark { text-shadow: 2px 2px 0 #000; }
+html[data-look="decay"] .rmark i { box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7); }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-look="decay"] .points span.contested { animation: none; box-shadow: 0 0 0 2px var(--warn); }
+}
