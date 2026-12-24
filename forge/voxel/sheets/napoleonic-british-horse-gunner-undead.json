@@ -1,0 +1,226 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "napoleonic-british-horse-gunner-undead",
+  "name": "British horse artilleryman (undead)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 90,
+        "h": 120
+      },
+      "origin": {
+        "x": 45,
+        "y": 99
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0,
+        5,
+        6,
+        7,
+        8,
+        7,
+        6,
+        5
+      ]
+    },
+    "attention": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 960,
+      "frame": {
+        "w": 90,
+        "h": 120
+      },
+      "origin": {
+        "x": 45,
+        "y": 99
+      }
+    },
+    "walk": {
+      "ms": 120,
+      "length": 8,
+      "loop": true,
+      "y": 1920,
+      "frame": {
+        "w": 108,
+        "h": 111
+      },
+      "origin": {
+        "x": 54,
+        "y": 90
+      }
+    },
+    "run": {
+      "ms": 80,
+      "length": 8,
+      "loop": true,
+      "y": 2808,
+      "frame": {
+        "w": 114,
+        "h": 111
+      },
+      "origin": {
+        "x": 57,
+        "y": 90
+      }
+    },
+    "load": {
+      "ms": 130,
+      "length": 10,
+      "loop": false,
+      "y": 3696,
+      "frame": {
+        "w": 108,
+        "h": 120
+      },
+      "origin": {
+        "x": 54,
+        "y": 96
+      }
+    },
+    "prime": {
+      "ms": 130,
+      "length": 8,
+      "loop": false,
+      "y": 4656,
+      "frame": {
+        "w": 108,
+        "h": 120
+      },
+      "origin": {
+        "x": 54,
+        "y": 96
+      }
+    },
+    "fire-gun": {
+      "ms": 110,
+      "length": 8,
+      "loop": false,
+      "y": 5616,
+      "frame": {
+        "w": 126,
+        "h": 120
+      },
+      "origin": {
+        "x": 63,
+        "y": 96
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    "push": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 6576,
+      "frame": {
+        "w": 108,
+        "h": 117
+      },
+      "origin": {
+        "x": 54,
+        "y": 93
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 7512,
+      "frame": {
+        "w": 90,
+        "h": 111
+      },
+      "origin": {
+        "x": 45,
+        "y": 90
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 8400,
+      "frame": {
+        "w": 144,
+        "h": 111
+      },
+      "origin": {
+        "x": 72,
+        "y": 90
+      }
+    },
+    "death-back": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 9288,
+      "frame": {
+        "w": 144,
+        "h": 111
+      },
+      "origin": {
+        "x": 72,
+        "y": 90
+      }
+    },
+    "death-kneel": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 10176,
+      "frame": {
+        "w": 144,
+        "h": 111
+      },
+      "origin": {
+        "x": 72,
+        "y": 90
+      }
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, undead after the uniforms of 1815",
+  "size": {
+    "w": 1440,
+    "h": 11064
+  },
+  "image": "napoleonic-british-horse-gunner-undead.png"
+}

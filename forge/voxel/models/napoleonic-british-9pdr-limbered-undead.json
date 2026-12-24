@@ -1,0 +1,44 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, undead after the guns of 1815",
+ "id": "napoleonic-british-9pdr-limbered-undead",
+ "name": "British 9-pounder, limbered (undead)",
+ "template": "gun-limber",
+ "pack": "ww1-britain",
+ "text": "Undead: British 9-pounder, limbered, a rusted gun and limber drawn by two dead horses, ribs through their hides and skulls for heads, with a skeleton driver.",
+ "parts": {
+  "legs": "overalls-grey-undead-british-9pdr-limbered",
+  "body": "jacket-light-dragoon-undead-british-9pdr-limbered",
+  "arms": "sleeves-light-dragoon-undead-british-9pdr-limbered",
+  "head": "face-dragoon-undead-british-9pdr-limbered",
+  "headgear": "tarleton-undead-british-9pdr-limbered",
+  "team": "pair-bay-undead",
+  "carriage": "limber-and-gun-undead"
+ },
+ "colours": {
+  "clothA": "#212631",
+  "leather": [
+   "#0b0a09",
+   "#171412",
+   "#272220",
+   "#4d463b",
+   "#625849"
+  ],
+  "snow": "#3a5646",
+  "skin": "#e8e2d0",
+  "clothB": "#5b5c5c",
+  "coat": "#9e9a94",
+  "accent": "#5b2628",
+  "metal": "#6e4630",
+  "trim": "#5c5e34"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large"
+}

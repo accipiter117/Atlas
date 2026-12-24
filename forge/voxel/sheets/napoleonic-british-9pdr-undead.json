@@ -1,0 +1,132 @@
+{
+  "format": "sprite-forge-voxel-sheet/3",
+  "unit": "napoleonic-british-9pdr-undead",
+  "name": "British 9-pounder (undead)",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "anims": {
+    "idle": {
+      "ms": 200,
+      "length": 4,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 204,
+        "h": 114
+      },
+      "origin": {
+        "x": 96,
+        "y": 75
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    "walk": {
+      "ms": 100,
+      "length": 8,
+      "loop": true,
+      "y": 912,
+      "frame": {
+        "w": 204,
+        "h": 114
+      },
+      "origin": {
+        "x": 96,
+        "y": 75
+      }
+    },
+    "fire": {
+      "ms": 90,
+      "length": 12,
+      "loop": false,
+      "y": 1824,
+      "frame": {
+        "w": 330,
+        "h": 225
+      },
+      "origin": {
+        "x": 165,
+        "y": 168
+      }
+    },
+    "run-up": {
+      "ms": 110,
+      "length": 8,
+      "loop": false,
+      "y": 3624,
+      "frame": {
+        "w": 240,
+        "h": 144
+      },
+      "origin": {
+        "x": 114,
+        "y": 96
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 4776,
+      "frame": {
+        "w": 204,
+        "h": 114
+      },
+      "origin": {
+        "x": 96,
+        "y": 75
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "death": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 5688,
+      "frame": {
+        "w": 330,
+        "h": 225
+      },
+      "origin": {
+        "x": 165,
+        "y": 168
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        7,
+        8
+      ]
+    }
+  },
+  "licence": "Original art by the owner of Atlas, MIT",
+  "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, undead after the guns of 1815",
+  "size": {
+    "w": 3960,
+    "h": 7488
+  },
+  "image": "napoleonic-british-9pdr-undead.png"
+}

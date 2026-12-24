@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Game sheets for the undead French in Over the Top: 1815 (December 2026).
+# Game sheets for the undead French and British in Over the Top: 1815 (December 2026).
 #
 #   python3 tools/gen/over-the-top-1815-undead-sheets.py
 #
@@ -36,6 +36,21 @@ SHEETS = {
     'fr_gun_ud': ('napoleonic-french-8pdr-undead', 'fr_gun'),
     'fr_ram_ud': ('napoleonic-french-gunner-rammer-undead', 'fr_ram'),
     'fr_lin_ud': ('napoleonic-french-gunner-linstock-undead', 'fr_lin'),
+    'gb_line_ud': ('napoleonic-british-line-undead', 'gb_line'),
+    'gb_line_ud_flank': ('napoleonic-british-line-undead-flank', 'gb_line'),
+    'gb_line_ud_bandage': ('napoleonic-british-line-undead-bandage', 'gb_line'),
+    'gb_line_ud_fresh': ('napoleonic-british-line-undead-fresh', 'gb_line'),
+    'gb_line_ud_cap': ('napoleonic-british-line-undead-cap', 'gb_line'),
+    'gb_line_ud_bones': ('napoleonic-british-line-undead-bones', 'gb_line'),
+    'gb_high_ud': ('napoleonic-british-highlander-undead', 'gb_high'),
+    'gb_rifle_ud': ('napoleonic-british-rifleman-undead', 'gb_rifle'),
+    'gb_light_ud': ('napoleonic-british-light-undead', 'gb_light'),
+    'gb_off_ud': ('napoleonic-british-officer-undead', 'gb_off'),
+    'gb_cav_ud': ('napoleonic-british-heavy-dragoon-undead', 'gb_cav'),
+    'gb_lcav_ud': ('napoleonic-british-light-dragoon-undead', 'gb_lcav'),
+    'gb_gun_ud': ('napoleonic-british-9pdr-undead', 'gb_gun'),
+    'gb_ram_ud': ('napoleonic-british-gunner-rammer-undead', 'gb_ram'),
+    'gb_lin_ud': ('napoleonic-british-gunner-linstock-undead', 'gb_lin'),
 }
 
 

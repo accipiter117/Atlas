@@ -1,5 +1,11 @@
 # Changelog
 
+## Sprite Forge and Over the Top: 1815, the undead British army (24 Dec 2026)
+- Every British unit now has an undead twin, made the same way as the undead French from its own living parts: six line variants (ribcage, fresh, torn flank, bandaged, forage cap, bare bones), grenadier, light infantryman, highlander, rifleman, sapper, officer, both foot gunners, the horse gunner, the heavy and light dragoons and hussar on dead horses, the 9-pounder and the limbered 9-pounder with its dead team and skeleton driver. Model ids are the living id plus `-undead`.
+- The faded redcoats, white bones, putrid flesh, stripped shakos, undead movement and the collapse into a heap of bones and rags all match the French.
+- The British soldier's light blue canteen is drawn in a fixed colour that no colour role fades, so it stayed bright on the dead; the undead now carry it a dull grey. The gunners' kit has the same canteen, so the undead French gunners were redrawn with it too.
+- `tools/gen/forge-undead.py` builds either nation (`line_variants()`, `army()` and `cavalry_and_guns()` take the nation); the French models came out unchanged.
+- Game sheets for 15 British units (all six line variants, highlanders, riflemen, light infantry, officer, heavy and light dragoons, the gun and both gunners) in `over-the-top-1815/sprites/undead/`, keys such as `gb_line_ud` and `gb_cav_ud` in `undead-meta.js`, each the same size and timing as the living sheet it stands in for. The Fight the undead mode does not use them yet.
 ## A Not So Fragile Antiquity and Over the Top: 1815: marching, muskets, grunts, rivers and sound by distance (Dec 2026)
 
 - **Four recorded grunts in the melee**, never the same one twice running, each at a slightly different pitch. They replace the made-up melee shouts.

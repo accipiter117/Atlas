@@ -1,0 +1,477 @@
+{
+  "format": "sprite-forge-voxel-hd/1",
+  "unit": "napoleonic-british-light-undead",
+  "name": "British light infantryman (undead)",
+  "drawScale": 0.5,
+  "anims": {
+    "idle": {
+      "ms": 150,
+      "length": 16,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 180,
+        "h": 240
+      },
+      "origin": {
+        "x": 90,
+        "y": 198
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0,
+        5,
+        6,
+        7,
+        8,
+        7,
+        6,
+        5
+      ],
+      "image": "napoleonic-british-light-undead/idle.png",
+      "size": {
+        "w": 1620,
+        "h": 1920
+      }
+    },
+    "attention": {
+      "ms": 150,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 180,
+        "h": 240
+      },
+      "origin": {
+        "x": 90,
+        "y": 198
+      },
+      "image": "napoleonic-british-light-undead/attention.png",
+      "size": {
+        "w": 1440,
+        "h": 1920
+      }
+    },
+    "march": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 180,
+        "h": 240
+      },
+      "origin": {
+        "x": 90,
+        "y": 198
+      },
+      "image": "napoleonic-british-light-undead/march.png",
+      "size": {
+        "w": 1440,
+        "h": 1920
+      }
+    },
+    "march-port": {
+      "ms": 110,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 192,
+        "h": 240
+      },
+      "origin": {
+        "x": 96,
+        "y": 198
+      },
+      "image": "napoleonic-british-light-undead/march-port.png",
+      "size": {
+        "w": 1536,
+        "h": 1920
+      }
+    },
+    "walk": {
+      "ms": 120,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 216,
+        "h": 222
+      },
+      "origin": {
+        "x": 108,
+        "y": 180
+      },
+      "image": "napoleonic-british-light-undead/walk.png",
+      "size": {
+        "w": 1728,
+        "h": 1776
+      }
+    },
+    "run": {
+      "ms": 80,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 228,
+        "h": 222
+      },
+      "origin": {
+        "x": 114,
+        "y": 180
+      },
+      "image": "napoleonic-british-light-undead/run.png",
+      "size": {
+        "w": 1824,
+        "h": 1776
+      }
+    },
+    "fire": {
+      "ms": 110,
+      "length": 12,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 372,
+        "h": 282
+      },
+      "origin": {
+        "x": 186,
+        "y": 222
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "image": "napoleonic-british-light-undead/fire.png",
+      "size": {
+        "w": 4092,
+        "h": 2256
+      }
+    },
+    "fire-kneel": {
+      "ms": 100,
+      "length": 12,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 372,
+        "h": 282
+      },
+      "origin": {
+        "x": 186,
+        "y": 222
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "image": "napoleonic-british-light-undead/fire-kneel.png",
+      "size": {
+        "w": 4092,
+        "h": 2256
+      }
+    },
+    "reload": {
+      "ms": 150,
+      "length": 24,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 192,
+        "h": 258
+      },
+      "origin": {
+        "x": 96,
+        "y": 216
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        17,
+        15,
+        19,
+        20,
+        0
+      ],
+      "image": "napoleonic-british-light-undead/reload.png",
+      "size": {
+        "w": 4032,
+        "h": 2064
+      }
+    },
+    "fix-bayonet": {
+      "ms": 120,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 192,
+        "h": 246
+      },
+      "origin": {
+        "x": 96,
+        "y": 204
+      },
+      "image": "napoleonic-british-light-undead/fix-bayonet.png",
+      "size": {
+        "w": 1920,
+        "h": 1968
+      }
+    },
+    "bayonet": {
+      "ms": 90,
+      "length": 8,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 312,
+        "h": 222
+      },
+      "origin": {
+        "x": 156,
+        "y": 180
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ],
+      "image": "napoleonic-british-light-undead/bayonet.png",
+      "size": {
+        "w": 2184,
+        "h": 1776
+      }
+    },
+    "grenade": {
+      "ms": 140,
+      "length": 20,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 288,
+        "h": 252
+      },
+      "origin": {
+        "x": 144,
+        "y": 210
+      },
+      "image": "napoleonic-british-light-undead/grenade.png",
+      "size": {
+        "w": 5760,
+        "h": 2016
+      }
+    },
+    "prone": {
+      "ms": 110,
+      "length": 8,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 312,
+        "h": 288
+      },
+      "origin": {
+        "x": 156,
+        "y": 198
+      },
+      "image": "napoleonic-british-light-undead/prone.png",
+      "size": {
+        "w": 2496,
+        "h": 2304
+      }
+    },
+    "prone-fire": {
+      "ms": 100,
+      "length": 12,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 372,
+        "h": 282
+      },
+      "origin": {
+        "x": 186,
+        "y": 222
+      },
+      "image": "napoleonic-british-light-undead/prone-fire.png",
+      "size": {
+        "w": 4464,
+        "h": 2256
+      }
+    },
+    "crawl": {
+      "ms": 120,
+      "length": 8,
+      "loop": true,
+      "y": 0,
+      "frame": {
+        "w": 330,
+        "h": 294
+      },
+      "origin": {
+        "x": 165,
+        "y": 192
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        1,
+        0,
+        3,
+        4,
+        3
+      ],
+      "image": "napoleonic-british-light-undead/crawl.png",
+      "size": {
+        "w": 1650,
+        "h": 2352
+      }
+    },
+    "hurt": {
+      "ms": 90,
+      "length": 4,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 180,
+        "h": 222
+      },
+      "origin": {
+        "x": 90,
+        "y": 180
+      },
+      "cols": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "image": "napoleonic-british-light-undead/hurt.png",
+      "size": {
+        "w": 540,
+        "h": 1776
+      }
+    },
+    "death": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 288,
+        "h": 222
+      },
+      "origin": {
+        "x": 144,
+        "y": 180
+      },
+      "image": "napoleonic-british-light-undead/death.png",
+      "size": {
+        "w": 2880,
+        "h": 1776
+      }
+    },
+    "death-back": {
+      "ms": 100,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 288,
+        "h": 222
+      },
+      "origin": {
+        "x": 144,
+        "y": 180
+      },
+      "image": "napoleonic-british-light-undead/death-back.png",
+      "size": {
+        "w": 2880,
+        "h": 1776
+      }
+    },
+    "death-kneel": {
+      "ms": 110,
+      "length": 10,
+      "loop": false,
+      "y": 0,
+      "frame": {
+        "w": 288,
+        "h": 222
+      },
+      "origin": {
+        "x": 144,
+        "y": 180
+      },
+      "image": "napoleonic-british-light-undead/death-kneel.png",
+      "size": {
+        "w": 2880,
+        "h": 1776
+      }
+    }
+  },
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ]
+}
