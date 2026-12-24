@@ -1,5 +1,30 @@
 # Changelog
 
+## Over the Top: 1815: Hold until dawn, and Napoleon's necromancy (Dec 2026)
+- New battle on the start screen, Hold until dawn: a day battle against the living French (8 minutes in a battle,
+  5 in a skirmish, 10 in a grand battle). At dusk the light fades over 75 seconds and the French draw off into the dark.
+  At nightfall Napoleon raises their dead in five waves over 9 minutes, the first from the French who fell by day,
+  where they fell, the rest climbing out of the ground between the ridges. At dawn the dead fall where they stand.
+  Survive unbroken to win. The clock shows the time to dusk, nightfall and dawn.
+- Every regiment of the dead now follows a living eagle-bearer with the eagle on its pole. Bring him down and the whole
+  regiment collapses into bones within about a second. Light troops pick him out more often.
+- Napoleon's necromancy (the new setting "The dead", on by default, and always on in Hold until dawn): the dead shoot
+  under half as well, fall half as easily again to muskets and blows, are a little easier to smash with roundshot, walk
+  slower, and never waver, rout or break off. They feel nothing, so morale does not apply.
+- Fire is their bane: braziers, the lamps of places you hold, camp fires and burning buildings burn the dead standing in
+  their light and slow them to half pace. In Hold until dawn each battle gives four braziers: select a foot regiment and
+  press E (or the Brazier button) to set one down in front of it. Laid by day, they light at dusk. Each burns about two
+  minutes, less for every man it burns. British troops fighting the dead by torchlight hit harder.
+- In Fight the undead under necromancy, the fallen dead rise again every 45 seconds, as many as have fallen, until the
+  dead have raised about 2.3 more men for each of your foot. They are not broken while they can still rise.
+- The dead no longer bleed: they burst into bone with a clatter of hollow clacks (a xylophone falling downstairs), a
+  regiment going at once ends on a sad trombone, and the risen groan as they get up, playing their fall backwards.
+- Night is real night in this battle: cold moonlight, dark enough that every fire matters, light enough to see the dead.
+- Memory: the night's sheets (risen line and the dead Guard) load at dusk only after the French horse and guns have gone
+  and their sheets are dropped; the living infantry sheets go once the night begins. The living officer sheet stays as
+  the eagle-bearer.
+- Tests: a new smoke test plays Hold until dawn through dusk, the rising, an eagle-bearer falling and the sunrise.
+
 ## Frontier Strike, Decay look stage 4: its own HUD and menus (Dec 2026)
 
 What you can try (Settings, Look, Decay):

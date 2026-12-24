@@ -1756,3 +1756,31 @@ Cost, with 20 soldiers in view at 1280 by 720 (software drawing, so only for com
 - **Decay Pixel** is our own font: 103 glyphs drawn on a 5 by 9 grid in tools/fps-decay-font.py, built with fontTools as a 2 KB woff2 in fps/assets/fonts/. Original work, so it sits outside the bundled-font credits that tools/copy-fonts.mjs generates. Big numbers use sizes where a font pixel is a whole number of screen pixels (20, 30 and 40 px); small text is 13 to 15 px and slightly soft, which reads as part of the look.
 - The wider pixel letters needed the advice line wrapped to the middle of the screen and a smaller Full screen button.
 
+
+## Over the Top: 1815, Hold until dawn and Napoleon's necromancy (Dec 2026)
+Matthew asked for undead with mechanics of their own, set as settings or whole modes, and for a scenario with uneven
+sides: a day battle that turns into the dead rising at night. Numbers are in the DEAD and DAWN tables in game.js.
+- Worth of a dead man, on paper: accuracy 0.45 and 1.5 times as easy to kill by musket, so about 0.3 of a living man
+  in a firefight (0.45 x 1/1.5); in melee 0.8 of the blows and 1.5 times as easy to kill, 1.4 again against torches,
+  so about 0.38. He never routs, where a living regiment breaks at about a third down, which buys back some of that.
+- The night's numbers: 2.2 dead for each British foot soldier standing at dusk (0.8 on easy, 1.25 on hard), in five
+  waves (the fallen first, then 15, 20, 25 and 40 per cent, the last with the dead Guard). At about a third each that
+  is roughly three quarters of your strength, spread out, so the danger is wear over nine minutes, not one blow.
+- The eagle-bearer: the dead are held together by a living officer. He is the counterplay that rewards aimed fire
+  (light troops pick him out three times in ten, the line one in twenty). His regiment falls within 0.4 to 1.8 seconds.
+- Fire: a brazier burns a man in its light 18 times in a hundred a second, so one crossing it loses about half its men,
+  but it holds only about 30 men's worth of fuel, and there are four. Placed well they hold a flank; they do not win the
+  night alone. Lamps of held places and camp fires burn more weakly (10), burning buildings harder (25).
+- Roundshot: dry bones scatter, so a ball's path is 15 per cent wider and it stops after 9 men instead of 7. A first
+  try at 1.35 and 12 made the guns kill most of the dead (about 40 per cent) before they reached the line; cut back.
+- Fight the undead under necromancy starts with the same army as the living French, which would fold in minutes at a
+  third of the strength. The dead rise again every 45 seconds, as many as have fallen, up to 2.3 more men per British
+  foot soldier, about three times the living army in all, so the fight weighs about the same as against the living.
+- "As the living" in the settings keeps the old undead mode, rules unchanged, for anyone who wants it.
+- The dead march on the nearest living enemy (a little keener on garrisons) and charge from 120 paces. No refits, no
+  squares, no breaking off. Simple on purpose: they are a tide, and the player's craft is in where to stand.
+- The night is moonlit rather than black: fire must matter, but the dead must stay visible enough to fight.
+- Antiquity: nothing here applies until it has undead sheets of its own. The DEAD table, braziers and night work for
+  any side, so an army of dead Gauls or Romans would need only sheets, a swap table and the scenario's names.
+- The British undead sheets now being made will let this run the other way round (the British dead rising) later;
+  UNDEAD.side and the swap table are where that would go.
