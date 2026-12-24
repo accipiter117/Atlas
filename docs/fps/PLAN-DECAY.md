@@ -76,3 +76,36 @@ Matthew: "All 3 but also fix the weapons scopes. You can barely see through them
 - Scopes: in Decay the eyepiece fell outside the small picture (the scope drew to "the screen", which Decay redirects, sized by the full buffer). The scope now finishes into a full-size picture of Decay's own, graded more finely and lighter, with the fog pushed back to the standard look's, never further. The standard look was not affected.
 - Night: Decay soldiers carry a soft team-coloured rim and a little self-light in the dark, depth tested, bodies no brighter than Standard's. The spotting check measures whole bodies against their surroundings too.
 - Stage 3: Lantern Row, the neon district at night (tools/fps-make-maps.py), shared by both looks; a map can list the weather it allows; Decay dresses it far more densely. Stage 4 (HUD and menus) waits for his go.
+
+## Stage 4: HUD and menus (Dec 2026)
+- fps/decay.css restyles the existing HUD and menus under html[data-look="decay"], loaded only in Decay; Standard is untouched and nothing can drop out of the HUD.
+- Decay Pixel, our own font (tools/fps-decay-font.py, 103 glyphs, 2 KB woff2).
+- On phones the touch controls stay see-through, and short screens get smaller pixel text.
+
+## Stage 5: performance and phone (Dec 2026)
+Measured with tools in /home/claude/scripts (perf5.py): 20 soldiers in view, the software renderer made to finish every frame (so the times count the drawing, not just the setup). This machine has no graphics card, so absolute times are far slower than any laptop; the ratios are the useful part, because a weak graphics chip is limited the same way, by how many pixels it fills.
+
+| Device | Map | Look | ms a frame | Draw calls | Triangles |
+|---|---|---|---|---|---|
+| Laptop 1366 x 768 | Colony | Standard | 1,512 | 292 | 569,000 |
+| | | Decay | 310 | 333 | 224,000 |
+| | | Decay light | 304 | 326 | 223,000 |
+| | Lantern Row | Standard | 2,156 | 299 | 533,000 |
+| | | Decay | 350 | 331 | 204,000 |
+| | | Decay light | 430 | 328 | 199,000 |
+| | Halvard Valley | Standard | 1,698 | 321 | 1,739,000 |
+| | | Decay | 401 | 367 | 1,542,000 |
+| | | Decay light | 407 | 354 | 1,539,000 |
+| Phone 915 x 412 at 2.6x (emulated) | Colony | Standard | 1,144 | 293 | 569,000 |
+| | | Decay | 280 | 332 | 224,000 |
+| | | Decay light | 279 | 339 | 224,000 |
+| | Lantern Row | Standard | 1,867 | 315 | 533,000 |
+| | | Decay | 317 | 331 | 204,000 |
+| | | Decay light | 329 | 328 | 199,000 |
+| | Halvard Valley | Standard | 1,992 | 320 | 1,738,000 |
+| | | Decay | 451 | 369 | 1,542,000 |
+| | | Decay light | 523 | 356 | 1,539,000 |
+
+- **Decay is four to six times quicker than Standard** on every map and both devices, because it fills about a ninth of the pixels and its soldiers are a fifteenth of the triangles. It draws about 40 more batches (dressing, the post passes), which costs far less than the pixels it saves.
+- **Decay light** (decay.json weak: fog 0.8 of the distance, no bloom, half the dressing) is picked for Low graphics, or a touch screen reporting 4 GB of memory or less, or ?weak. Here it changes little (single runs vary by about 20 percent): the bloom is cheap at 240 rows and the merged map meshes are drawn whole whatever the fog. It is kept for weak graphics chips, where the extra passes and the glowing signs cost more than in software.
+- The real laptop frame rate needs Matthew's in-game counter (Settings, Show frames per second).

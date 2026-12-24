@@ -1784,3 +1784,13 @@ sides: a day battle that turns into the dead rising at night. Numbers are in the
   any side, so an army of dead Gauls or Romans would need only sheets, a swap table and the scenario's names.
 - The British undead sheets now being made will let this run the other way round (the British dead rising) later;
   UNDEAD.side and the swap table are where that would go.
+## Frontier Strike, Decay stage 5: performance and phone (Dec 2026)
+- **Measured in software with every frame finished** (readPixels after each draw): absolute times mean nothing here, the ratios do. Decay is four to six times quicker than Standard on Colony, Lantern Row and Halvard Valley, laptop and emulated phone; numbers in docs/fps/PLAN-DECAY.md.
+- **Decay light for weak devices** (decay.json weak): graphics Low, or a coarse pointer with navigator.deviceMemory of 4 GB or less, or ?weak. Fog at 0.8 of its distance (and the draw distance with it), bloom off, dressing halved. Chosen at page load, like the look itself. It measures about the same as full Decay in software; kept because a weak graphics chip pays more for extra passes and glowing signs.
+- **Phone layout**: the Decay skin keeps the touch controls see-through (its solid keys had covered the feed and score) and shrinks pixel text below 520 px tall. The phone layout itself stays as Standard's until the phone pass.
+
+## Frontier Strike, Decay stage 6: tests and ship (Dec 2026)
+- **Same game in both looks, tested**: the browser test plays a bot match on Lantern Row from one seed inside each look's page (after the look has set itself up, with that page's rules objects) and replays the Standard command log in Decay; the tick, weather, tickets, kills and every soldier's position, health and life match.
+- **Final screenshots** of all seven maps (three views each, five spots on Lantern Row) and the HUD and menus on laptop and phone in docs/shots/decay/final/ (Decay frames, 960 px JPEG).
+- The leftover decay-stage3 branch on GitHub could not be deleted from here (pushes that delete and the GitHub API are both refused through this session's connection); it is fully merged into main. The decay branch is kept level with main.
+

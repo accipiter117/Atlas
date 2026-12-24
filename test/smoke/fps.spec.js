@@ -804,3 +804,35 @@ test('Decay HUD and menus: their own skin and pixel font in Decay, Standard unto
   }
   expect(errors).toEqual([]);
 });
+
+test('a match replayed from its seed gives identical results in both looks', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(180000);
+  // In each look's page, after that look has set itself up, play a bot match from one seed with
+  // the page's own rules objects, keeping the command log; then replay the Standard log in Decay.
+  const play = async (look, log) => {
+    await page.goto(`fps/?autostart&test&seed=7&map=colony&look=${look}`);
+    await page.waitForFunction(() => window.__fps?.rules, null, { timeout: 90000 });
+    await page.evaluate(() => window.__fps.freeze(true));
+    return page.evaluate(async (logIn) => {
+      const { createMatch, step } = await import('./src/sim/match.js');
+      const { createBots, botCommands } = await import('./src/ai/bots.js');
+      const rules = window.__fps.rules;
+      const run = (cmdsFor) => {
+        const { state, map } = createMatch(rules, { seed: 'replay', mode: 'conquest', map: 'lantern', conditions: 'random', playerTeam: -1, playerClass: 'rifleman', playerName: 'You' });
+        const bots = createBots(state, rules, map, 'veteran');
+        const out = [];
+        for (let i = 0; i < 2400 && !state.over; i++) { const cmds = cmdsFor(i, bots, state); out.push([...cmds]); step(state, rules, map, cmds); }
+        const digest = JSON.stringify([state.tick, state.conditionId, state.teams.map((t) => [t.tickets, t.kills]), state.soldiers.map((s) => [s.id, Math.round(s.x * 1000), Math.round(s.z * 1000), s.hp, s.alive])]);
+        return { digest, log: out };
+      };
+      const live = run((i, bots, state) => botCommands(bots, state, new Map()));
+      const replay = logIn ? run((i) => new Map(logIn[i] ?? [])) : null;
+      return { digest: live.digest, log: live.log, replay: replay?.digest ?? null };
+    }, log);
+  };
+  const std = await play('standard', null);
+  const dec = await play('decay', std.log);
+  expect(dec.digest).toBe(std.digest);
+  expect(dec.replay).toBe(std.digest);
+});
