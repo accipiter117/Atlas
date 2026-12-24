@@ -1761,3 +1761,8 @@ Cost, with 20 soldiers in view at 1280 by 720 (software drawing, so only for com
 - **Decay light for weak devices** (decay.json weak): graphics Low, or a coarse pointer with navigator.deviceMemory of 4 GB or less, or ?weak. Fog at 0.8 of its distance (and the draw distance with it), bloom off, dressing halved. Chosen at page load, like the look itself. It measures about the same as full Decay in software; kept because a weak graphics chip pays more for extra passes and glowing signs.
 - **Phone layout**: the Decay skin keeps the touch controls see-through (its solid keys had covered the feed and score) and shrinks pixel text below 520 px tall. The phone layout itself stays as Standard's until the phone pass.
 
+## Frontier Strike, Decay stage 6: tests and ship (Dec 2026)
+- **Same game in both looks, tested**: the browser test plays a bot match on Lantern Row from one seed inside each look's page (after the look has set itself up, with that page's rules objects) and replays the Standard command log in Decay; the tick, weather, tickets, kills and every soldier's position, health and life match.
+- **Final screenshots** of all seven maps (three views each, five spots on Lantern Row) and the HUD and menus on laptop and phone in docs/shots/decay/final/ (Decay frames, 960 px JPEG).
+- The leftover decay-stage3 branch on GitHub could not be deleted from here (pushes that delete and the GitHub API are both refused through this session's connection); it is fully merged into main. The decay branch is kept level with main.
+

@@ -1,5 +1,17 @@
 # Changelog
 
+## Frontier Strike, Decay look stage 6: shipped (Dec 2026)
+
+The Decay look is finished and live (Settings, Look, Decay; or the Look switch on the main menu, ?look=decay, or fps/decay.html):
+- A 1997-disc render: low resolution with hard pixels, wobbling corners, warped textures, a small palette with a dither, film grain, short coloured fog and neon glowing through it.
+- Its own pixel-art textures, baked corner light, neon signs, cables and puddles, painted skies, and a neon palette for each map.
+- Low-poly soldiers with glowing team marks (and a team-coloured rim at night), low-poly guns, a muzzle flash that lights the fog, and scopes with their own clear picture.
+- Lantern Row, a neon district in the rain at night, playable in both looks.
+- Its own HUD and menus in our own pixel font.
+- Faster than Standard, with a lighter version for weak devices.
+
+Proven the same game in both looks: a match replayed from its seed gives identical results in Standard and Decay (a browser test). Final screenshots of every map in docs/shots/decay/final/.
+
 ## Frontier Strike, Decay look stage 5: speed and phones (Dec 2026)
 
 What you can try:
