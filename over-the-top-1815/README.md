@@ -45,6 +45,8 @@ Open `over-the-top-1815/` on the Atlas GitHub Pages site. Laptop first.
   by theuncertainman, and "Oui (yes) - French Male" (freesound.org/s/575724) by Iceofdoom. The 2 to 4 takes are
   pitch and pace variants of the same recordings. Taken from Matthew's TravelBattle: Field Command repo, whose
   other sound files have no recorded source or licence and so are not used here.
-- Cries of pain, fleeing yells, charge roars and melee shouts are synthesised voices (Web Audio formant filters).
+- Grunts in `voices/grunt-1.mp3` to `grunt-4.mp3`: phatphrogstudio, Pixabay numbers 544355, 582547, 520933 and 520841 (Pixabay
+  Content Licence), supplied by Matthew, trimmed and levelled. The water is made in the browser.
+- Cries of pain, fleeing yells and charge roars are synthesised voices (Web Audio formant filters).
 - Terrain, trees, blood, smoke, flags and the HUD are drawn in code. Fonts: IM Fell English SC and
   Libre Franklin from Google Fonts (SIL Open Font Licence).

@@ -20,7 +20,7 @@ canvas{position:fixed;inset:0;display:block}
 #view{z-index:1;touch-action:none}
 button{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;min-height:28px}
 .panel button{font-size:12.5px}
-body.noui .panel,body.noui #toasts{opacity:0;pointer-events:none}.panel{transition:opacity .25s}
+body.noui .panel,body.noui #toasts,body.noui #hcard{opacity:0;pointer-events:none}#bShow{position:fixed;top:12px;right:12px;z-index:5;min-height:44px;min-width:44px;opacity:.3;transition:opacity .2s}#bShow:hover,#bShow:focus-visible{opacity:1}#bShow[hidden]{display:none}.panel{transition:opacity .25s}
 button:hover:not(:disabled){border-color:var(--gold)}button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 button.on{background:var(--red);border-color:#5e120d;color:#f8ebc8}button:disabled{opacity:.35;cursor:default}
 .panel{position:fixed;z-index:3;background:rgba(239,226,192,.95);border:1.5px solid var(--line);box-shadow:0 3px 10px rgba(0,0,0,.35);border-radius:6px}
@@ -102,7 +102,9 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
   <button id="bSound" data-tip="bSound">Sound on</button>
   <button id="bLens" data-tip="bLens">Settings</button>
   <button id="bHelp" data-tip="bHelp">Controls</button>
+  <button id="bHide" data-tip="bHide">Hide</button>
 </div>
+<button id="bShow" title="Show the interface (U)" hidden>Show <small>U</small></button>
 <div id="lensbox" class="panel" hidden>
   <label for="sZoom">Zoom</label><input id="sZoom" type="range" min="60" max="350" value="155">
   <label for="sBand">Focus size</label><input id="sBand" type="range" min="2" max="80" value="10">
@@ -123,7 +125,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
   <p><b>Unit tabs</b> show each unit's officer, a letter for its type and its number; hover one for its full card. <b>Break markers</b> make groups: the units between two breaks are one group. Drag the <b>+</b> between two tabs to add a break, drag tabs and breaks to rearrange, and drag a break off the strip to remove it. Click a break for its group's menu: select the group, or hand it to an AI commander (Attack, Hold, Defend a place, Support another group, or his own judgement), then click the map to show him where. <b>Own orders</b> (<kbd>O</kbd>) leaves one unit to fight on its own. Any order you give takes a unit back. <b>Break off</b> (<kbd>G</kbd>) pulls a unit out of a melee: it falls back about 70 paces but loses some men as it turns; foot cannot get away from horse.</p>
   <p><b>Drag</b> on the ground to draw where a unit should stand: the length sets how wide and how deep. <b>Click the ground</b> to march, <b>Shift-click</b> to queue stops, <b>click an enemy</b> to move up to them.</p>
   <p><kbd>V</kbd> throw throw at &middot; <kbd>Nmiddot; <kbd>N</kbd> attack (press, then click the enemy; press twice for the nearest) &middot; <kbd>X</kbd> charge &middot; <kbd>E</kbd> relieve the line &middot; <kbd>L</kbd> line &middot; <kbd>C</kbd> column &middot; <kbd>T</kbd> testudo &middot; <kbd>Q</kbd> orbis &middot; <kbd>H</kbd> hold pila &middot; <kbd>Z</kbd> halt &middot; <kbd>R</kbd> reinforce</p>
-  <p><b>Right-drag</b> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to look around, <b>scroll</b> to zoom, <kbd>F</kbd> to follow again, <kbd>Space</kbd> to pause, <kbd>M</kbd> for sound, <kbd>U</kbd> to hide the interface.</p>
+  <p><b>Right-drag</b> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to look around, <b>scroll</b> to zoom, <kbd>F</kbd> to follow again, <kbd>Space</kbd> to pause, <kbd>M</kbd> for sound, <kbd>U</kbd> to hide or show the interface.</p>
   <h3>How to fight</h3>
   <p><b>Pila.</b> Each maniple carries two volleys (the arrows on its card) and throws by itself at about 30 paces. A volley kills a few, drags down their shields and breaks up their rush.</p>
   <p><b>Tiredness.</b> The blue bar on each card. Fighting wears men out, and spent men hit half as hard. Gauls hit much harder in their first rush but tire nearly twice as fast: ride out the first ten seconds.</p>
@@ -131,7 +133,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
   <p><b>Testudo</b> is almost proof against missiles but slow and poor in a fight. <b>Orbis</b> faces every way. Charging downhill into men who are tired, disordered or caught from the flank goes best: hover over an enemy to see the odds and why.</p>
   <p><b>Triarii</b> kneel behind the line with spears planted: keep them back until the hastati and principes give way, or to stop horse. <b>Equites</b> (<kbd>X</kbd> to charge) are for flanks, javelin men, tired men and anyone running, not for the front of a ready line. The <b>scorpio</b> shoots by itself at whatever it can see: click to move it, and keep the enemy off its crew. On the other side, watch for the Gauls' <b>noble horse</b> on the wing and the <b>soldurii</b> round their chief, who come in last.</p>
   <p><b>The ground.</b> Farmsteads, hamlets, town quarters, clearings, bridges and fords score points every minute. Every place with buildings also sends men to your reserve. Some places help in other ways: the watchtower sees light troops hiding in woods, a spring rests the men on it, the allied camp gives men to the first side there, and a shrine steadies your whole army. Woods hide light troops, and formed ranks can only crawl through them: send hastati, principes and horse along the paths, with velites in the trees on either side, because javelins thrown from cover hit men on a path a third more often. A wide river can only be crossed at a bridge or a ford. Fences and banks give cover, and disorder whoever climbs them; go into a town by its gates.</p>
-  <p class="credits">Sprites from the Atlas Sprite Forge. All sound and music is made in the browser.</p>
+  <p class="credits">Sprites from the Atlas Sprite Forge. Grunts in the melee by phatphrogstudio (Pixabay). All other sound and music is made in the browser.</p>
 </div>
 
 <style>
@@ -214,7 +216,7 @@ body.noui #tip{display:none}
     <p>225 BC. The Gauls have crossed the Alps, and only your maniples stand on the road to Rome.</p>
     <p>Hold the hastati together through the first rush, pila first, then bring up the principes. Keep the triarii back, and your horse on the wings. Take the farms, crossings and clearings for points until nightfall, or break the warbands outright.</p>
     <div class="size era" role="group" aria-label="Era" hidden><span>Era</span><button data-era="over-the-top-1815" aria-pressed="false">1815<small>Redcoats against the French</small></button><button data-era="not-so-fragile-antiquity" class="on" aria-pressed="true">225 BC<small>Rome against the Gauls (early build)</small></button></div><div class="size" role="group" aria-label="Size of battle"><span>Size</span><button data-s="skirmish" class="on" aria-pressed="true">Skirmish<small>About ten units each, a small field, 15 minutes</small></button><button data-s="grand" aria-pressed="false">Grand battle<small>A whole legion, about 30 units each, 30 minutes. Use commanders</small></button></div><div class="size ground" role="group" aria-label="Ground"><span>Ground</span><button data-g="random" class="on" aria-pressed="true">Random<small>Mostly fields, rivers and forest</small></button><button data-g="river" aria-pressed="false">Fields and river<small>A wide river, few crossings</small></button><button data-g="country" aria-pressed="false">Farmland<small>Small fields, woods, a brook</small></button><button data-g="forest" aria-pressed="false">Deep forest<small>Paths, ambushes, a sacred grove</small></button><button data-g="villages" aria-pressed="false">Hamlets<small>Fenced yards on the roads</small></button><button data-g="gaultown" aria-pressed="false">Gallic town<small>A timber bank, halls and yards</small></button><button data-g="colony" aria-pressed="false">Italian colony<small>Stone walls, straight streets, a forum</small></button></div>
-    <p class="dim">Click a unit to command it, drag on the ground to draw its line, <kbd>X</kbd> to charge, <kbd>E</kbd> to relieve a tired line. The rest is under Controls.</p>
+    <p class="dim">Click a unit to command it, drag on the ground to draw its line, <kbd>X</kbd> to charge, <kbd>E</kbd> to relieve a tired line, <kbd>U</kbd> to hide or show the interface. The rest is under Controls.</p>
     <div class="diff" role="group" aria-label="Difficulty"><span>Difficulty</span><button data-d="easy" class="on">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></div>
     <div id="progbar"><div id="prog"></div></div>
     <div class="startrow"><button id="begin" disabled>Mustering the armies…</button></div>

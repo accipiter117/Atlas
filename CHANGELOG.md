@@ -1,5 +1,17 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: grunts, running water and sound by distance (Dec 2026)
+
+- **Four recorded grunts in the melee**, never the same one twice running, each at a slightly different pitch. They replace the made-up melee shouts.
+- **Rivers and brooks can be heard**, louder the nearer you are. The water is made in the browser.
+- **Sound depends on where you are.** Everything fades to nothing well off screen. Whatever the selected unit is doing or standing beside is always heard, even if the camera is elsewhere. Horns, bugles, drums, guns and cheering still carry faintly across the field.
+
+## A Not So Fragile Antiquity and Over the Top: 1815: U hides the whole interface (Dec 2026)
+
+- **U** now clears everything off the screen: panels, unit names, morale bars, fight odds, place names and ground tips. Before, it only hid the panels. Press it again to bring it all back.
+- The same is on a **Hide** button at the top right, and a faint **Show** button stays there while the interface is hidden.
+- Orders and keys still work while it is hidden, and drawing a line or picking a target shows its marks for that moment.
+
 ## Frontier Strike, Decay look stage 6: shipped (Dec 2026)
 
 The Decay look is finished and live (Settings, Look, Decay; or the Look switch on the main menu, ?look=decay, or fps/decay.html):

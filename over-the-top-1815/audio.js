@@ -1,5 +1,6 @@
-// Battle sound and music, made live with Web Audio (no sound files).
-// Effects are placed by where they happen on screen: louder near the camera, panned left or right.
+// Battle sound and music, made live with Web Audio, with a few recorded voices from voices/.
+// Effects are placed by where they happen: loud near the middle of the view, fading to nothing well off screen, panned left or
+// right. Whatever the selected unit is doing can always be heard. Horns, guns and cheering carry faintly across the whole field.
 window.SND = (() => {
   let ac = null, master, sfx, music, noise, verbIn, on = true, mus = .5, eff = .8, getView = null;
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -15,18 +16,18 @@ window.SND = (() => {
     sfx = ac.createGain(); sfx.gain.value = eff; sfx.connect(master); sfx.connect(verbIn);
     music = ac.createGain(); music.gain.value = mus * .5; music.connect(master);
     noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-    ambience(); startMusic(); loadSamples();
+    ambience(); startMusic(); loadSamples(); startWater();
   }
-  // where a sound sits: gain falls off away from the middle of the screen, pan follows x
-  function place(x, y) {
+  // where a sound sits: gain falls off away from the middle of the screen, pan follows x. own: beside the selected unit
+  function place(x, y, far) {
     if (!getView) return { g: 1, p: 0 };
     const v = getView(x, y);
     const dx = (v.x - v.W / 2) / (v.W / 2), dy = (v.y - v.H / 2) / (v.H / 2), d = Math.hypot(dx, dy);
-    const g = Math.max(.06, Math.min(1, 1.25 - d * .55)) * (.55 + .45 * Math.min(1, v.z / 2));
+    const g = Math.max(far ? .07 : 0, v.own ? .65 : 0, Math.min(1, 1.25 - d * .62)) * (.55 + .45 * Math.min(1, v.z / 2));
     return { g, p: Math.max(-.85, Math.min(.85, dx * .7)) };
   }
-  function out(x, y, gainMul = 1) {
-    const { g, p } = (x === null || x === undefined) ? { g: 1, p: 0 } : place(x, y);
+  function out(x, y, gainMul = 1, far = false) {
+    const { g, p } = (x === null || x === undefined) ? { g: 1, p: 0 } : place(x, y, far);
     const gn = ac.createGain(); gn.gain.value = g * gainMul; const pn = ac.createStereoPanner(); pn.pan.value = p;
     gn.connect(pn); pn.connect(sfx); return gn;
   }
@@ -60,16 +61,17 @@ window.SND = (() => {
     env.connect(dest);
     src.start(t); jit.start(t); breath.start(t, Math.random()); for (const n of [src, jit, breath]) n.stop(t + dur + .05);
   }
-  // recorded lines (CC BY 4.0, credited in the game's Controls panel and README)
-  const SAMPLES = { yes: ['yes-sir-1', 'yes-sir-2', 'yes-sir-3', 'yes-sir-4'], oui: ['oui-1', 'oui-2', 'oui-3', 'oui-4'], fallback: ['fall-back'] };
-  const BUF = {};
+  // recorded voices (the spoken lines are CC BY 4.0; all are credited in the game's Controls panel and the README)
+  const SAMPLES = { yes: ['yes-sir-1', 'yes-sir-2', 'yes-sir-3', 'yes-sir-4'], oui: ['oui-1', 'oui-2', 'oui-3', 'oui-4'], fallback: ['fall-back'], grunt: ['grunt-1', 'grunt-2', 'grunt-3', 'grunt-4'] };
+  const BUF = {}, lastTake = {};
   function loadSamples() {
     for (const list of Object.values(SAMPLES)) for (const n of list)
       fetch('voices/' + n + '.mp3').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(d => { BUF[n] = d; }).catch(() => {});
   }
   function sample(kind, x, y, vol = 1, rate = 1) {
-    const list = SAMPLES[kind].filter(n => BUF[n]); if (!list.length) return false;
-    const s = ac.createBufferSource(); s.buffer = BUF[list[Math.random() * list.length | 0]]; s.playbackRate.value = rate;
+    const all = SAMPLES[kind].filter(n => BUF[n]); if (!all.length) return false;
+    const list = all.length > 1 ? all.filter(n => n !== lastTake[kind]) : all, take = list[Math.random() * list.length | 0]; lastTake[kind] = take;   // never the same take twice running
+    const s = ac.createBufferSource(); s.buffer = BUF[take]; s.playbackRate.value = rate;
     s.connect(out(x, y, vol)); s.start(); return true;
   }
   let lastCry = 0, lastLine = 0;
@@ -116,6 +118,16 @@ window.SND = (() => {
       }
     }, 120);
   }
+  // running water, made once as a loop: a soft rush with hundreds of small bubbles over it, each a short note that rises as it bursts
+  let waterG = null, waterP = null, grunts = [];
+  function startWater() {
+    const R = ac.sampleRate, len = R * 7, b = ac.createBuffer(1, len, R), d = b.getChannelData(0); let lo = 0, hi = 0;
+    for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; lo += (w - lo) * .09; hi += (lo - hi) * .012; d[i] = (lo - hi) * (.34 + .08 * Math.sin(i / len * Math.PI * 6)); }
+    for (let i = 0, fade = R * .25; i < fade; i++) d[i] *= i / fade; for (let i = 0, fade = R * .25; i < fade; i++) d[len - 1 - i] *= i / fade;
+    for (let k = 0; k < 420; k++) { const at = Math.random() * len | 0, f = 420 * Math.pow(4.2, Math.random()), dur = R * rnd(.018, .07), v = rnd(.02, .15); let ph = 0;
+      for (let i = 0; i < dur * 3; i++) { ph += 2 * Math.PI * f * (1 + .35 * i / dur) / R; d[(at + i) % len] += Math.sin(ph) * v * Math.min(1, i / 40) * Math.exp(-i / dur * 1.7); } }
+    const s = ac.createBufferSource(); s.buffer = b; s.loop = true; waterG = ac.createGain(); waterG.gain.value = 0; waterP = ac.createStereoPanner(); s.connect(waterG); waterG.connect(waterP); waterP.connect(sfx); s.start();
+  }
   // a quiet bed of wind and far-off guns
   function ambience() {
     const s = ac.createBufferSource(); s.buffer = noise; s.loop = true; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 380;
@@ -124,7 +136,14 @@ window.SND = (() => {
     setInterval(() => { if (!ok()) return; if (Math.random() < .35) { const o = out(null, null, .12), t = ac.currentTime; burst(o, t, 2.2, 90, .5, 1, 'lowpass'); } }, 4000);
   }
   return {
-    init, get ready() { return !!ac; },
+    init, get heard() { return { grunts: grunts.length, takes: Object.keys(BUF).filter(n => n.startsWith('grunt')).length, water: waterG ? waterG.gain.value : 0 }; },
+    gainAt: (x, y) => place(x, y).g,
+    // the nearest running water, a few times a second: strength 1 for a river, less for a brook, 0 for none
+    water(x, y, strength) {
+      if (!ac || !waterG) return; const { g, p } = strength ? place(x, y) : { g: 0, p: 0 };
+      waterG.gain.setTargetAtTime(g * g * strength * .5, ac.currentTime, .35); waterP.pan.setTargetAtTime(p, ac.currentTime, .35);
+    },
+    get ready() { return !!ac; },
     setOn(v) { on = v; if (ac) master.gain.setTargetAtTime(v ? 1 : 0, ac.currentTime, .05); },
     get on() { return on; },
     setMusic(v) { mus = v; if (music) music.gain.setTargetAtTime(v * .5, ac.currentTime, .1); },
@@ -138,7 +157,7 @@ window.SND = (() => {
     },
     // a cannon: a deep boom with a rolling tail
     cannon(x, y) {
-      if (!ok()) return; const o = out(x, y, 1), t = ac.currentTime;
+      if (!ok()) return; const o = out(x, y, 1, true), t = ac.currentTime;
       burst(o, t, 1.6, 180, .5, 1.3, 'lowpass'); burst(o, t, .25, 1800, .6, .55); tone(o, t, 95, 38, .55, 1.1);
     },
     // a roundshot striking the ground
@@ -151,7 +170,7 @@ window.SND = (() => {
     hoof(x, y) { if (!ok()) return; const o = out(x, y, .4), t = ac.currentTime; burst(o, t, .07, rnd(140, 220), 1.5, 1, 'lowpass'); },
     // the British cavalry trumpet or infantry bugle: a quick rising call
     bugle(x, y) {
-      if (!ok()) return; const o = out(x, y, .5), t0 = ac.currentTime + .05;
+      if (!ok()) return; const o = out(x, y, .5, true), t0 = ac.currentTime + .05;
       const notes = [392, 523, 659, 784, 784, 659, 784];
       const dur = [.14, .14, .14, .28, .12, .12, .45];
       let t = t0; notes.forEach((f, i) => { const os = ac.createOscillator(); os.type = 'sawtooth'; os.frequency.value = f;
@@ -161,18 +180,18 @@ window.SND = (() => {
     },
     // the French pas de charge: a drum roll and beat
     drumCharge(x, y) {
-      if (!ok()) return; const o = out(x, y, .6), t0 = ac.currentTime;
+      if (!ok()) return; const o = out(x, y, .6, true), t0 = ac.currentTime;
       for (let i = 0; i < 16; i++) burst(o, t0 + i * .07, .06, 2400, .7, i % 4 === 0 ? .9 : .45, 'highpass');
       for (let i = 0; i < 4; i++) tone(o, t0 + i * .28, 110, 60, .2, .6);
     },
     // a crowd's roar when an enemy regiment breaks
     cheer(x, y) {
-      if (!ok()) return; const o = out(x, y, .5), t = ac.currentTime;
+      if (!ok()) return; const o = out(x, y, .5, true), t = ac.currentTime;
       for (let k = 0; k < 3; k++) { const s = ac.createBufferSource(); s.buffer = noise; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = [500, 900, 1400][k]; f.Q.value = 4;
         const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.35, t + .3); g.gain.linearRampToValueAtTime(.25, t + 1.1); g.gain.linearRampToValueAtTime(0, t + 1.9);
         s.connect(f); f.connect(g); g.connect(o); s.start(t, rnd(0, 1)); s.stop(t + 2); }
     },
-    drumRoll(x, y) { if (!ok()) return; const o = out(x, y, .5), t0 = ac.currentTime; for (let i = 0; i < 12; i++) burst(o, t0 + i * .045, .05, 2600, .7, .3 + i / 30, 'highpass'); burst(o, t0 + .56, .12, 2600, .7, .9, 'highpass'); },
+    drumRoll(x, y) { if (!ok()) return; const o = out(x, y, .5, true), t0 = ac.currentTime; for (let i = 0; i < 12; i++) burst(o, t0 + i * .045, .05, 2600, .7, .3 + i / 30, 'highpass'); burst(o, t0 + .56, .12, 2600, .7, .9, 'highpass'); },
     // a man hit: a short cry of pain, cut off
     cry(x, y) {
       if (!ok()) return; const now = ac.currentTime; if (now - lastCry < .12) return; lastCry = now;
@@ -194,7 +213,11 @@ window.SND = (() => {
         voice(o, t + .22, { f0: f * 1.2, f1: f * .85, dur: rnd(.45, .7), vowel: 'a', vowel2: 'r', vol: .34, rough: .3 }); }
     },
     // shouting and grunting in a melee
-    melee(x, y) { if (!ok()) return; const o = out(x, y, .35), f = rnd(110, 200);
+    melee(x, y) {
+      if (!ok()) return; const now = ac.currentTime, { g } = place(x, y); if (g < .03) return;   // too far off to hear: leave the voices for a nearer fight
+      grunts = grunts.filter(t => now - t < .5); if (grunts.length > 3) return; grunts.push(now);
+      if (sample('grunt', x, y, rnd(.3, .48), rnd(.88, 1.1))) return;
+      const o = out(x, y, .35), f = rnd(110, 200);   // until the recordings have loaded
       voice(o, ac.currentTime, { f0: f, f1: f * rnd(.7, 1.2), dur: rnd(.15, .35), vowel: ['a', 'e', 'u'][Math.random() * 3 | 0], vol: .4, rough: .6 }); },
     // an officer answers an order
     ack(british, x, y) { if (!ok()) return; const now = ac.currentTime; if (now - lastLine < 1.2) return; lastLine = now; sample(british ? 'yes' : 'oui', x, y, .8); },

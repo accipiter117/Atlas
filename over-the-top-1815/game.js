@@ -1059,7 +1059,7 @@ function matchup(a, d) {
 }
 const rating = adv => adv > 2.5 ? 'crushing' : adv > 1.6 ? 'strong' : adv > 1.15 ? 'favoured' : adv > .85 ? 'even' : adv > .5 ? 'poor' : 'hopeless';
 function impact(r, e) {
-  r.charge = null; for (let i = 0; i < 4; i++) SND.clash(e.x, e.y);
+  r.charge = null; for (let i = 0; i < 4; i++) SND.clash(e.x, e.y); SND.melee(r.x, r.y); SND.melee(e.x, e.y);
   if (r.kind === 'cav' && formOf(e) === 'square') {
     // the square holds: the horsemen recoil under fire
     const ms = alive(r); for (let i = 0; i < Math.max(1, ms.length * .25); i++) kill(ms[Math.random() * ms.length | 0], 'melee', e);
@@ -1925,11 +1925,15 @@ function composite() {
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
 // sharp overlay on top of the lens: selection, drag preview, order lines
+// U, or the Hide button: a clean view of the battle with nothing over it. Drawing a line or picking a target still shows its marks.
+let clean = false;
+function toggleUi() { clean = !clean; document.body.classList.toggle('noui', clean); $('bShow').hidden = !clean; if (clean) closePop(); }
 function drawOverlay() {
   const ctx = vctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
   // what is under a still pointer changes as the camera moves, so look again every frame
   if (mouseV && !drag) hoverReg = regAt(v2w(mouseV.x, mouseV.y));
   if (!gl) ctx.drawImage(sceneC, 0, 0, W, H);
+  if (clean && !aim && !(drag && drag.b === 0 && drag.moved)) return;
   for (const r of regs) {
     if (r.state === 'gone' || r.hidden) continue;
     const v = w2v(r.x, r.y), mine = r.side === 'gb';
@@ -2211,7 +2215,7 @@ addEventListener('keydown', e => {
   if (k === 'escape') { if (pickFor) toast({ side: 'gb' }, `${pickFor.name} will choose for himself`); pickFor = null; if (aim) { aim = null; buildCards(); } closePop(); }
   if (k === 'f') follow = !follow;
   if (k === 'm') $('bSound').click();
-  if (k === 'u') document.body.classList.toggle('noui');
+  if (k === 'u' && !e.repeat) toggleUi();
   const cmd = { v: 'fire', n: 'attack', l: 'line', c: 'column', q: 'square', k: 'skirm', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff' }[k];
   if (cmd) command(cmd);
 });
@@ -2453,6 +2457,7 @@ $('orders').querySelectorAll('[data-c]').forEach(b => b.onclick = () => command(
 $('bPause').onclick = togglePause;
 $('bSpeed').onclick = () => { speedMul = speedMul === 1 ? 2 : 1; $('bSpeed').textContent = speedMul + '×'; };
 $('bLens').onclick = () => { $('lensbox').hidden = !$('lensbox').hidden; };
+for (const id of ['bHide', 'bShow']) $(id).onclick = e => { e.currentTarget.blur(); toggleUi(); };
 $('bHelp').onclick = () => { $('help').hidden = !$('help').hidden; };
 $('sZoom').oninput = e => { cam.z = e.target.value / 100; clampCam(); };
 $('sBand').oninput = e => lens.band = e.target.value / 100;
@@ -2493,7 +2498,20 @@ loadSprites(p => { $('prog').style.width = Math.round(p * 100) + '%'; }).then(()
   requestAnimationFrame(frame);
 }).catch(e => { $('begin').textContent = 'Sprites failed to load'; console.error(e); });
 paused = true;
-const startSound = () => SND.init((x, y) => ({ ...w2v(x, y), W, H, z: cam.z }));
+const EAR = 130;   // px round the selected unit within which everything can be heard, wherever the camera is
+const startSound = () => SND.init((x, y) => ({ ...w2v(x, y), W, H, z: cam.z, own: !!sel && sel.state !== 'gone' && Math.hypot(x - sel.x, y - sel.y) < EAR }));
+// the river and the brooks are heard from the nearest point of their banks, to the camera or to the selected unit, whichever is louder
+function hearWater() {
+  if (!SND.ready) return; let best = null, bg = 0;
+  const ears = [cam]; if (sel && sel.state !== 'gone') ears.push(sel);
+  for (const [line, k] of [[MAP.stream, 1], ...MAP.brooks.map(b => [b, .6])]) for (const e of ears) {
+    let q = null, bd = 1e12;
+    for (let i = 1; i < line.length; i++) { const a = line[i - 1], b = line[i], dx = b.x - a.x, dy = b.y - a.y, t = clamp(((e.x - a.x) * dx + (e.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1), x = a.x + dx * t, y = a.y + dy * t, d = (x - e.x) ** 2 + (y - e.y) ** 2; if (d < bd) { bd = d; q = { x, y }; } }
+    if (q) { const g = SND.gainAt(q.x, q.y) * k; if (g > bg) { bg = g; best = { ...q, k }; } }
+  }
+  if (best) SND.water(best.x, best.y, best.k); else SND.water(0, 0, 0);
+}
+setInterval(hearWater, 250);
 $('begin').onclick = () => { $('intro').hidden = true; paused = false; startSound(); };
 view.addEventListener('pointerdown', startSound);
 $('bSound').onclick = () => { SND.setOn(!SND.on); $('bSound').textContent = SND.on ? 'Sound on' : 'Sound off'; $('bSound').classList.toggle('on', !SND.on); };
