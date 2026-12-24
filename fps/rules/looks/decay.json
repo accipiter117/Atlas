@@ -1,5 +1,5 @@
 {
-  "_note": "The Decay look: Frontier Strike as if it came off a 1997 console disc. Presentation only; the rules, bots and maps are the standard ones. resolution: the height the world is drawn at in pixels (the width follows the screen's shape), enlarged with hard pixel edges. snap: vertices jump to a grid this many low-resolution pixels wide, so models wobble as they move. affine: 0 draws textures in true perspective, 1 lets them warp across each triangle as old consoles did. textures: canvas textures are shrunk by scale (never below minSize pixels) and drawn without smoothing. gouraud: smooth-lit materials are lit at their corners instead of per pixel. palette: each colour channel keeps this many steps, mixed with a 4 by 4 ordered dither of the given strength (in steps). grade: contrast, saturation and a tint for shadows and highlights before the palette. glow: bright pixels (above threshold) spill a soft neon bloom of this strength; glowing signs and lamps lose only fogKeep of their fog so they shine through it. fogDraw: the camera sees only to the fog's far edge times this. crt: optional scanlines and screen curve, off by default (Settings). themes: map theme overrides, '*' for every map, then per map; conditions: colour overrides per time of day or weather, applied last; where the weather's own fog is shorter than the Decay fog (sandstorm, fog, rain), the weather's wins, so the Decay look never hides more than the standard one in bad weather. contrast40: the gameplay check that an enemy 40 m away still stands out: the contrast ratio between his pixels and what is behind them must reach minRatio and at least minShareOfStandard of the standard look's ratio in the same spot (tools/fps-decay-contrast.py; results in docs/DECISIONS.md). grain: animated film grain added before the palette (so it is dithered too): strength is the speckle's reach in brightness (0 to 1), size the clump in low-resolution pixels, colour how much each channel varies on its own (0 grey grain, 1 full colour), fps how often the pattern changes (it holds still with reduced motion). glow.haloOpacity dims lamp halos (the bloom spreads their light already). themes.<map>.conditions.<condition> overrides one map's colours for one time of day or weather, after everything else. art: Decay's own art (src/render/decayArt.js). neon: the sign and glow colours. variants: how many versions of a texture to paint (each building picks one). bake: light baked into the corners: foot (shade at the foot of a wall) rising to full over footHeight metres, top (upward faces), under (downward faces), contact (open ground beside a block, within contactReach metres), jitter (random shade per corner), lampRadius and lampStrength (coloured spill from lamps and lit rooms), spill (overall spill strength). dress: the share of wall faces (of tall buildings in wallKinds, at least minWall metres) that get signs, strips (neon strip lights), ac (air conditioners), pipes, posters, cables (strung overhead to the next tall building within cableReach tiles, never lower than cableMinHeight metres) and boards (rooftop billboards), with caps; puddles: the share of open tiles of puddleKinds within puddleReach metres of a light that hold a puddle; signRadius, signStrength, stripRadius, stripStrength: their light spill. floor: which detail pattern each kind of ground gets ('*' for the rest), from floorPatterns. sky: the painted sky per map ('*' for all): silhouette (hills, mesas, city, stacks or masts), height in sky pixels, glows (horizon colours), glowCount, glowStrength, clouds, stars, bands (colour steps), horizonLift and horizonRows (a brighter band of haze along the horizon, this much brighter than the fog over this many sky pixels), shade (each silhouette layer's brightness against the fog colour: kept close to 1, as a dark skyline behind a distant soldier would hide him). None of the art is cover or changes play.",
+  "_note": "The Decay look: Frontier Strike as if it came off a 1997 console disc. Presentation only; the rules, bots and maps are the standard ones. resolution: the height the world is drawn at in pixels (the width follows the screen's shape), enlarged with hard pixel edges. snap: vertices jump to a grid this many low-resolution pixels wide, so models wobble as they move. affine: 0 draws textures in true perspective, 1 lets them warp across each triangle as old consoles did. textures: canvas textures are shrunk by scale (never below minSize pixels) and drawn without smoothing. gouraud: smooth-lit materials are lit at their corners instead of per pixel. palette: each colour channel keeps this many steps, mixed with a 4 by 4 ordered dither of the given strength (in steps). grade: contrast, saturation and a tint for shadows and highlights before the palette. glow: bright pixels (above threshold) spill a soft neon bloom of this strength; glowing signs and lamps lose only fogKeep of their fog so they shine through it. fogDraw: the camera sees only to the fog's far edge times this. crt: optional scanlines and screen curve, off by default (Settings). themes: map theme overrides, '*' for every map, then per map; conditions: colour overrides per time of day or weather, applied last; where the weather's own fog is shorter than the Decay fog (sandstorm, fog, rain), the weather's wins, so the Decay look never hides more than the standard one in bad weather. contrast40: the gameplay check that an enemy 40 m away still stands out: the contrast ratio between his pixels and what is behind them must reach minRatio and at least minShareOfStandard of the standard look's ratio in the same spot (tools/fps-decay-contrast.py; results in docs/DECISIONS.md). grain: animated film grain added before the palette (so it is dithered too): strength is the speckle's reach in brightness (0 to 1), size the clump in low-resolution pixels, colour how much each channel varies on its own (0 grey grain, 1 full colour), fps how often the pattern changes (it holds still with reduced motion). glow.haloOpacity dims lamp halos (the bloom spreads their light already). themes.<map>.conditions.<condition> overrides one map's colours for one time of day or weather, after everything else. art: Decay's own art (src/render/decayArt.js). neon: the sign and glow colours. variants: how many versions of a texture to paint (each building picks one). bake: light baked into the corners: foot (shade at the foot of a wall) rising to full over footHeight metres, top (upward faces), under (downward faces), contact (open ground beside a block, within contactReach metres), jitter (random shade per corner), lampRadius and lampStrength (coloured spill from lamps and lit rooms), spill (overall spill strength). dress: the share of wall faces (of tall buildings in wallKinds, at least minWall metres) that get signs, strips (neon strip lights), ac (air conditioners), pipes, posters, cables (strung overhead to the next tall building within cableReach tiles, never lower than cableMinHeight metres) and boards (rooftop billboards), with caps; puddles: the share of open tiles of puddleKinds within puddleReach metres of a light that hold a puddle; signRadius, signStrength, stripRadius, stripStrength: their light spill. floor: which detail pattern each kind of ground gets ('*' for the rest), from floorPatterns. sky: the painted sky per map ('*' for all): silhouette (hills, mesas, city, stacks or masts), height in sky pixels, glows (horizon colours), glowCount, glowStrength, clouds, stars, bands (colour steps), horizonLift and horizonRows (a brighter band of haze along the horizon, this much brighter than the fog over this many sky pixels), shade (each silhouette layer's brightness against the fog colour: kept close to 1, as a dark skyline behind a distant soldier would hide him). None of the art is cover or changes play. art.chunk: every repainted texture is merged into blocks this many pixels square after painting (most common colour wins), so fine speckle drops out and big walls read at about 16 texels a metre; art.floorChunk does the same for the ground's detail; art.chunkKeep lists textures to leave fine. art.textureContrast pushes each repainted texture's light and dark apart around its own average (1 leaves it), so its shapes survive fog and dusk light. art.floorContrast does the same for the ground's detail.",
   "resolution": {
     "height": 240
   },
@@ -12,7 +12,7 @@
   "gouraud": true,
   "palette": {
     "levels": 14,
-    "dither": 1
+    "dither": 0.5
   },
   "grade": {
     "contrast": 1.1,
@@ -65,7 +65,7 @@
           "hemi": {
             "intensity": 0.8
           },
-          "haze": "#8a5a68",
+          "haze": "#a46c7c",
           "sky": "#4a2c40"
         }
       }
@@ -168,7 +168,7 @@
     "minShareOfStandard": 0.9
   },
   "grain": {
-    "strength": 0.085,
+    "strength": 0.06,
     "size": 1,
     "colour": 0.35,
     "fps": 24
@@ -187,16 +187,16 @@
       "hallWallLit": 3
     },
     "bake": {
-      "foot": 0.5,
-      "footHeight": 1.6,
-      "top": 1.15,
-      "under": 0.55,
-      "contact": 0.55,
-      "contactReach": 0.8,
-      "jitter": 0.07,
-      "lampRadius": 8,
-      "lampStrength": 0.55,
-      "spill": 1.0
+      "foot": 0.32,
+      "footHeight": 1.8,
+      "top": 1.3,
+      "under": 0.45,
+      "contact": 0.4,
+      "contactReach": 1.0,
+      "jitter": 0.05,
+      "lampRadius": 10,
+      "lampStrength": 0.9,
+      "spill": 1.5
     },
     "dress": {
       "wallKinds": [
@@ -322,6 +322,11 @@
           "#ff2e88"
         ]
       }
-    }
+    },
+    "chunk": 2,
+    "floorChunk": 2,
+    "chunkKeep": [],
+    "textureContrast": 1.35,
+    "floorContrast": 1.4
   }
 }

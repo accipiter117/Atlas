@@ -1,5 +1,16 @@
 # Changelog
 
+## Frontier Strike, Decay look: bolder textures that read at play distance (Dec 2026)
+
+What you can try (Settings, Look, Decay):
+- **Walls and ground you can read from across the map.** Every repainted texture is now merged into chunky blocks (about 16 texels a metre on big walls), so fine speckle drops out and bold shapes stay: pale caps, recessed seams with a lit edge, dark kick plates, wide stripes, big stains and rust runs, chunky ribs on the hall walls, mortar lines on concrete.
+- **Stronger light painted into the corners.** Walls go properly dark at their feet and in corners, top edges catch the light, and lamps and neon throw bigger pools of colour.
+- **Open ground has real texture**: broad light and dark patches with chunky stones on gravel, grass and sand, instead of a smooth wash.
+- **A calmer screen**: the ordered dither and the grain are both lighter, so they no longer bury the texture.
+
+Look out for:
+- Any wall that looks too blotchy or too dark, and how the Refinery reads by day (its haze is a touch lighter to keep enemies easy to spot).
+
 ## Frontier Strike: the view no longer starts underground after a long load (Dec 2026)
 
 - **Fixed:** on Halvard Valley in the Decay look (and a little in the standard look) your view could start several metres underground for a few seconds after the match began: no floor, no gun, just the sky colour. A long map load left the first frame with a negative time step, which grew the landing dip instead of easing it and also held the match back while its clock caught up. Frame times can no longer go below zero.

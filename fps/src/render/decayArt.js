@@ -92,8 +92,10 @@ class Pix {
   fill(ramp, mid, amount = 1, cell = 8, x0 = 0, y0 = 0, w = this.w, h = this.h) {
     for (let y = y0; y < y0 + h; y++) {
       for (let x = x0; x < x0 + w; x++) {
-        const n = this.noise(x, y, cell) * 0.7 + this.noise(x, y, Math.max(2, cell / 4), 1) * 0.3;
-        const v = mid + (n - 0.5) * 2 * amount + BAYER[(y & 3) * 4 + (x & 3)] * 0.9;
+        // Mostly broad patches with a little finer variation and a soft dither between steps:
+        // the shapes have to survive being a few screen pixels each at play distance.
+        const n = this.noise(x, y, cell) * 0.85 + this.noise(x, y, Math.max(2, cell / 4), 1) * 0.15;
+        const v = mid + (n - 0.5) * 2 * amount + BAYER[(y & 3) * 4 + (x & 3)] * 0.45;
         this.set(x, y, ramp[Math.max(0, Math.min(ramp.length - 1, Math.round(v)))]);
       }
     }
@@ -113,9 +115,9 @@ class Pix {
   drips(n, from = 0, to = 0.5, d = -1, ramp = null) {
     for (let i = 0; i < n; i++) {
       const x = Math.floor(this.r() * this.w), y0 = Math.floor(this.h * (from + this.r() * (to - from)));
-      const len = Math.floor(this.h * (0.15 + this.r() * 0.45)), wide = this.r() < 0.3 ? 2 : 1;
+      const len = Math.floor(this.h * (0.2 + this.r() * 0.5)), wide = 2 + (this.r() < 0.4 ? 2 : 0);
       for (let y = y0; y < Math.min(this.h, y0 + len); y++) {
-        if (this.r() < 0.12) continue;
+        if (this.r() < 0.06) continue;
         for (let k = 0; k < wide; k++) {
           if (ramp) { if (this.r() < 0.6) this.set(x + k, y, ramp[Math.min(ramp.length - 1, 1 + Math.floor(this.r() * 2))]); } else this.step(x + k, y, d);
         }
@@ -200,21 +202,73 @@ function variants(n, size, paintOne) {
   for (let v = 0; v < n; v++) parts.push(paintOne(v));
   if (n === 1) return parts[0];
   const c = document.createElement('canvas');
-  c.width = size * n; c.height = parts[0].height;
+  const pw = parts[0].width;
+  c.width = pw * n; c.height = parts[0].height;
   const g = c.getContext('2d');
-  parts.forEach((p, i) => g.drawImage(p, i * size, 0));
+  parts.forEach((p, i) => g.drawImage(p, i * pw, 0));
   c.decayArt = true;
   c.decayVariants = n;
+  return c;
+}
+
+/**
+ * Merge every k by k block of a painted canvas into its most common colour (the darker one on a
+ * tie), so single-pixel speckle drops out and only bold shapes and lines survive. This is what
+ * lets the art read at play distance: big walls end up at about 16 texels a metre.
+ */
+function chunky(c, k, contrast = 1) {
+  if (!c) return c;
+  if (k <= 1 || c.width % k || c.height % k) return contrast === 1 ? c : stretch(c, contrast);
+  const w = c.width / k, h = c.height / k, src = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  const out = document.createElement('canvas');
+  out.width = w; out.height = h;
+  const g = out.getContext('2d'), img = g.createImageData(w, h), d = img.data;
+  for (let by = 0; by < h; by++) for (let bx = 0; bx < w; bx++) {
+    const counts = new Map();
+    for (let yy = 0; yy < k; yy++) for (let xx = 0; xx < k; xx++) {
+      const i = ((by * k + yy) * c.width + bx * k + xx) * 4;
+      const key = (src[i] << 16) | (src[i + 1] << 8) | src[i + 2];
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    let best = -1, bestN = 0, bestL = 1e9;
+    for (const [key, n] of counts) {
+      const l = ((key >> 16) & 255) * 0.3 + ((key >> 8) & 255) * 0.59 + (key & 255) * 0.11;
+      if (n > bestN || (n === bestN && l < bestL)) { best = key; bestN = n; bestL = l; }
+    }
+    const o = (by * w + bx) * 4;
+    d[o] = (best >> 16) & 255; d[o + 1] = (best >> 8) & 255; d[o + 2] = best & 255; d[o + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  out.decayArt = true;
+  if (c.decayVariants) out.decayVariants = c.decayVariants;
+  return contrast === 1 ? out : stretch(out, contrast);
+}
+
+/**
+ * Push a texture's light and dark apart around its own average brightness, keeping each pixel's
+ * colour: seams, stains and panels then still read after fog, dusk light and the palette.
+ */
+function stretch(c, k) {
+  const g = c.getContext('2d'), img = g.getImageData(0, 0, c.width, c.height), d = img.data;
+  let sum = 0;
+  for (let i = 0; i < d.length; i += 4) sum += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
+  const mean = sum / (d.length / 4);
+  for (let i = 0; i < d.length; i += 4) {
+    const l = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11, want = mean + (l - mean) * k, f = l > 1 ? want / l : 1;
+    for (let j = 0; j < 3; j++) d[i + j] = Math.max(0, Math.min(255, Math.round(d[i + j] * f)));
+  }
+  g.putImageData(img, 0, 0);
   return c;
 }
 
 // ---------------------------------------------------------------- the textures
 
 // A few shared touches.
-function stains(P, n, d = -1) { for (let i = 0; i < n; i++) P.blob(P.r() * P.w, P.r() * P.h, 2 + P.r() * 6, d); }
+function stains(P, n, d = -1) { for (let i = 0; i < n; i++) P.blob(P.r() * P.w, P.r() * P.h, 5 + P.r() * 10, i % 3 === 0 ? d - 1 : d, 0.35); }
 function grimeFoot(P, rows, d = -1) {
+  rows = Math.round(rows * 1.6);
   for (let x = 0; x < P.w; x++) {
-    const top = P.h - rows + Math.round((P.noise(x, 0, 6, 3) - 0.5) * rows);
+    const top = P.h - rows + Math.round((P.noise(x, 0, 12, 3) - 0.5) * rows);
     for (let y = top; y < P.h; y++) P.step(x, y, y > P.h - rows / 2 ? d - 1 : d);
   }
 }
@@ -245,8 +299,16 @@ function windowBox(P, x, y, w, h, lit, frame) {
   P.rect(x + Math.floor(w / 2), y, 1, h, frame[1]);
 }
 
-/** Every standard texture, repainted for Decay. Returns a canvas, or null to keep the standard one. */
+/**
+ * Every standard texture, repainted for Decay. Returns a canvas, or null to keep the standard one.
+ * Painted at full size, then merged into chunks (art.chunk, art.chunkKeep lists any to leave fine).
+ */
 export function paint(name, o = {}, cfg) {
+  const A = cfg.art ?? {}, k = (A.chunkKeep ?? []).includes(name) ? 1 : (A.chunk ?? 1);
+  return chunky(paintFine(name, o, cfg), k, A.textureContrast ?? 1);
+}
+
+function paintFine(name, o = {}, cfg) {
   const A = cfg.art ?? {}, neon = A.neon ?? ['#ff2e88', '#28e0ff', '#7dff4a', '#ffb020'];
   const nVar = (A.variants ?? {})[name] ?? 1;
   const seed = textSeed(`${name}:${JSON.stringify(o)}`);
@@ -256,12 +318,16 @@ export function paint(name, o = {}, cfg) {
     case 'panel': return variants(nVar, S, (v) => {
       const p = P(S, v), wall = p.ramp(['#8f877b', '#8a8a80', '#958a7a'][v % 3], 6), metal = p.ramp('#4a4f57', 4, 0.4, 1.2);
       const band = p.ramp('#b25a2a', 3, 0.55, 1.1), dark = metal[0];
-      p.fill(wall, 2.6, 0.9, 16);
-      for (let y = 0; y < S; y++) { p.step(31, y, -2); p.step(32, y, 1); }
-      for (let x = 0; x < S; x++) { p.set(x, 0, wall[0]); p.set(x, 1, wall[4]); p.set(x, S - 1, wall[0]); }
-      for (let x = 0; x < S; x++) for (let y = 44; y < 48; y++) p.set(x, y, band[y < 45 ? 2 : 1]);
-      for (let x = 0; x < S; x++) p.set(x, 48, band[0]);
-      for (const x of [2, 29, 34, 61]) for (const y of [4, 22, 41, 59]) p.rivet(x, y, wall[5], wall[0]);
+      // Bold enough to survive being merged into 2 by 2 chunks: lines 2 to 4 pixels wide,
+      // a pale cap, a recessed middle seam with a lit edge, a darker kick plate, big rivets.
+      p.fill(wall, 3.0, 0.7, 32);
+      for (let y = 0; y < S; y++) { p.set(30, y, wall[0]); p.set(31, y, wall[0]); p.set(32, y, wall[5]); p.set(33, y, wall[4]); }
+      for (let y = 0; y < S; y++) { p.set(0, y, wall[1]); p.set(1, y, wall[1]); p.set(62, y, wall[4]); p.set(63, y, wall[4]); }
+      for (let x = 0; x < S; x++) { p.set(x, 0, wall[5]); p.set(x, 1, wall[5]); p.set(x, 2, wall[1]); p.set(x, 3, wall[1]); }
+      p.fill(metal, 1.8, 0.4, 16, 0, 50, S, 14);
+      for (let x = 0; x < S; x++) { p.set(x, 50, metal[3]); p.set(x, 51, metal[3]); }
+      for (let x = 0; x < S; x++) for (let y = 44; y < 50; y++) p.set(x, y, band[y < 46 ? 2 : 1]);
+      for (const x of [4, 26, 36, 58]) for (const y of [6, 40]) { p.rect(x, y, 2, 2, wall[5]); p.rect(x + 2, y + 2, 2, 2, wall[0]); }
       if (o.kind === 'window') windowBox(p, 13, 14, 38, 20, o.lit, metal);
       if (o.kind === 'door') {
         p.hazard(13, 18, 38, 46, p.ink('#d9a520'), p.ink('#1c1a19'));
@@ -273,7 +339,7 @@ export function paint(name, o = {}, cfg) {
       if (o.kind === 'vent') {
         p.rect(18, 14, 28, 16, dark);
         for (let y = 15; y < 29; y += 2) p.rect(19, y, 26, 1, metal[2]);
-        p.glyphs(6, 36, 6, p.ink('#e0b030'), seed + 3);
+        p.glyphs(6, 34, 7, p.ink('#e0b030'), seed + 3, 2, 1);
       }
       p.drips(10 + v * 3, 0.02, 0.4);
       stains(p, 3 + v);
@@ -286,11 +352,11 @@ export function paint(name, o = {}, cfg) {
     case 'trim': { const p = P(32), m = p.ramp('#7d7a74', 5); p.fill(m, 2.4, 0.8, 8); for (let y = 0; y < 32; y += 8) for (let x = 0; x < 32; x++) p.step(x, y, -1); p.drips(5, 0, 0.3); return p.canvas(); }
     case 'hazard': { const p = P(32); p.hazard(0, 0, 32, 32, p.ink('#d9a520'), p.ink('#1d1b1a'), 4); stains(p, 2); return p.canvas(); }
     case 'corr': { const p = P(), c = p.ramp('#d6d4d0', 6, 0.35, 1.15), rust = p.ramp('#8a4a26', 4, 0.5, 1.15);
-      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) p.set(x, y, c[[4, 3, 1, 3][x % 4] + (p.noise(x, y, 8) > 0.72 ? -1 : 0)]);
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) p.set(x, y, c[[5, 5, 4, 2, 1, 1, 2, 4][x % 8] + (p.noise(x, y, 24) > 0.7 ? -1 : 0)]);
       for (let x = 0; x < S; x++) { p.set(x, 0, c[0]); p.set(x, 1, c[1]); p.set(x, S - 2, c[1]); p.set(x, S - 1, c[0]); }
       p.drips(8, 0, 0.2, -1, rust); stains(p, 3);
-      p.glyphs(6, 8, 5, c[5], seed + 1, 1);
-      p.glyphs(6, 16, 3, c[5], seed + 2, 1);
+      p.glyphs(6, 6, 6, c[5], seed + 1, 2, 1);
+      p.glyphs(6, 20, 3, c[5], seed + 2, 2, 1);
       grimeFoot(p, 6); return p.canvas(); }
     case 'containerEnd': { const p = P(), c = p.ramp('#d0ceca', 6, 0.35, 1.15), rust = p.ramp('#8a4a26', 4, 0.5, 1.15);
       p.fill(c, 3, 0.6, 16); p.rect(31, 2, 2, S - 4, c[0]);
@@ -301,10 +367,10 @@ export function paint(name, o = {}, cfg) {
       p.fill(w, 2.2, 0.6, 8); for (let y = 0; y < 32; y += 8) for (let x = 0; x < 32; x++) p.set(x, y, w[0]);
       for (let i = 2; i < 30; i++) { p.set(i, i, w[4]); p.set(i + 1, i, w[3]); }
       p.rect(0, 0, 4, 4, m[1]); p.rect(28, 0, 4, 4, m[1]); p.rect(0, 28, 4, 4, m[1]); p.rect(28, 28, 4, 4, m[1]);
-      p.glyphs(5, 23, 4, p.ink('#e2b32c'), seed + 4); return p.canvas(); }
+      p.glyphs(2, 20, 3, p.ink('#e2b32c'), seed + 4, 2, 1); return p.canvas(); }
     case 'concrete': { const p = P(), c = p.ramp('#8e8a82', 6);
       p.fill(c, 2.6, 0.8, 8);
-      for (let y = 0; y < S; y += 8) { for (let x = 0; x < S; x++) p.set(x, y, c[1]); const off = (y / 8) % 2 ? 8 : 0; for (let x = off; x < S; x += 16) for (let yy = y; yy < y + 8; yy++) p.set(x, yy, c[1]); }
+      for (let y = 0; y < S; y += 16) { for (let x = 0; x < S; x++) { p.set(x, y, c[0]); p.set(x, y + 1, c[0]); } const off = (y / 16) % 2 ? 16 : 0; for (let x = off; x < S; x += 32) for (let yy = y; yy < y + 16; yy++) { p.set(x, yy, c[0]); p.set(x + 1, yy, c[0]); } }
       p.cracks(3); stains(p, 4); grimeFoot(p, 8); return p.canvas(); }
     case 'barrier': { const p = P(), c = p.ramp('#9a958a', 6); p.fill(c, 2.8, 0.8, 8); p.hazard(0, 18, S, 8, p.ink('#d9a520'), p.ink('#1d1b1a'), 4); p.cracks(2); grimeFoot(p, 10); return p.canvas(); }
     case 'tank': { const p = P(), c = p.ramp('#b8b2a6', 6), band = p.ramp('#b25a2a', 3, 0.55, 1.1);
@@ -317,15 +383,15 @@ export function paint(name, o = {}, cfg) {
       p.drips(14, 0.1, 0.5); grimeFoot(p, 8); return p.canvas(); }
     case 'hallWall': case 'hallWallLit': return variants(nVar, S, (v) => {
       const p = P(S, v), c = p.ramp(['#6f777a', '#77716c', '#6b7270'][v % 3], 6), frame = p.ramp('#2c3034', 4, 0.5, 1.4), rust = p.ramp('#8a4a26', 4, 0.5, 1.15);
-      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) p.set(x, y, c[[4, 3, 2, 3][x % 4] - (p.noise(x, y, 12) > 0.7 ? 1 : 0)]);
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) p.set(x, y, c[[5, 5, 4, 3, 2, 1, 2, 4][x % 8] - (p.noise(x, y, 24) > 0.68 ? 1 : 0)]);
       for (let x = 0; x < S; x += 16) windowBox(p, x + 2, 5, 12, 9, name === 'hallWallLit' && hashN(x, v, seed) > 0.25, frame);
-      for (let x = 0; x < S; x++) { p.set(x, 31, c[0]); p.set(x, 32, c[1]); p.set(x, 33, c[5]); }
+      for (let x = 0; x < S; x++) { p.set(x, 30, c[0]); p.set(x, 31, c[0]); p.set(x, 32, c[5]); p.set(x, 33, c[5]); }
       p.drips(10, 0.35, 0.6, -1, rust);
       if (v === 1) poster(p, 40, 38, 14, 18, neon, seed + 21);
       grimeFoot(p, 12); return p.canvas();
     });
     case 'rollerDoor': { const p = P(), c = p.ramp('#646a6e', 5); p.hazard(0, 0, S, S, p.ink('#d9a520'), p.ink('#1d1b1a'), 5); p.fill(c, 2.4, 0.5, 8, 5, 5, 54, 59); for (let y = 5; y < S; y += 3) for (let x = 5; x < 59; x++) p.set(x, y, c[0]); grimeFoot(p, 6); return p.canvas(); }
-    case 'olive': { const p = P(), c = p.ramp('#56603e', 6); p.fill(c, 2.6, 0.8, 8); for (let x = 0; x < S; x += 16) for (let y = 0; y < S; y++) { p.set(x, y, c[0]); p.set(x + 1, y, c[4]); } for (let x = 4; x < S; x += 16) for (const y of [3, 60]) p.rivet(x, y, c[5], c[0]); p.glyphs(20, 28, 4, c[5], seed + 9); stains(p, 3); grimeFoot(p, 8); return p.canvas(); }
+    case 'olive': { const p = P(), c = p.ramp('#56603e', 6); p.fill(c, 2.6, 0.8, 8); for (let x = 0; x < S; x += 16) for (let y = 0; y < S; y++) { p.set(x, y, c[0]); p.set(x + 1, y, c[4]); } for (let x = 4; x < S; x += 16) for (const y of [3, 60]) p.rivet(x, y, c[5], c[0]); p.glyphs(14, 26, 4, c[5], seed + 9, 2, 1); stains(p, 3); grimeFoot(p, 8); return p.canvas(); }
     case 'habWall': { const p = P(), c = p.ramp('#3e4246', 6), glass = p.ramp(o.lit ? '#ffb04a' : '#8a6a3a', 3, 0.6, 1.2);
       p.fill(c, 2.6, 0.7, 16); p.rect(0, 0, S, 5, c[0]); p.hazard(0, 58, S, 6, p.ink('#d9a520'), p.ink('#1d1b1a'), 3);
       for (const cx of [17, 46]) for (let y = 14; y < 34; y++) for (let x = cx - 10; x <= cx + 10; x++) {
@@ -362,19 +428,25 @@ export function paint(name, o = {}, cfg) {
  * One tile of detail per pattern, side by side (64 by 64 each, a 2 m tile at 32 texels a
  * metre), painted mid grey so it can be multiplied over the map's own colours.
  */
-function floorAtlas(patterns) {
-  const S = 64, c = document.createElement('canvas');
-  c.width = S * patterns.length; c.height = S;
+function floorAtlas(patterns, k = 1, contrast = 1) {
+  const S = 64, c = document.createElement('canvas'), T = S / k;
+  c.width = T * patterns.length; c.height = T;
   const g = c.getContext('2d');
   patterns.forEach((name, i) => {
-    const p = new Pix(S, S, textSeed(`floor:${name}`)), m = p.ramp('#808080', 6, 0.55, 1.4);
-    if (name === 'gravel') { p.fill(m, 2.6, 1.2, 4); for (let k = 0; k < 40; k++) { const x = Math.floor(p.r() * S), y = Math.floor(p.r() * S); p.set(x, y, m[5]); p.set(x + 1, y + 1, m[0]); } }
+    const p = new Pix(S, S, textSeed(`floor:${name}`)), m = p.ramp('#808080', 6, 0.5, 1.45);
+    // Gravel: broad patches of light and dark with stones 2 to 4 pixels across (a pixel is lost
+    // to the 2 by 2 merge), so open ground reads as ground at 20 m and not as a smooth wash.
+    if (name === 'gravel') {
+      p.fill(m, 2.6, 1.4, 16);
+      for (let k = 0; k < 26; k++) { const x = Math.floor(p.r() * S / 2) * 2, y = Math.floor(p.r() * S / 2) * 2, w = 2 + 2 * Math.floor(p.r() * 2); p.rect(x, y, w, 2, m[5]); p.rect(x, y + 2, w, 2, m[0]); }
+      for (let k = 0; k < 3; k++) p.blob(p.r() * S, p.r() * S, 8 + p.r() * 8, -1, 0.3);
+    }
     else if (name === 'tarmac') { p.fill(m, 2.2, 0.8, 4); p.cracks(3, 20); for (let k = 0; k < 2; k++) p.blob(p.r() * S, p.r() * S, 6 + p.r() * 6, -1, 0.2); }
     else if (name === 'plate') { p.fill(m, 2.8, 0.6, 16); for (let x = 0; x < S; x++) { p.set(x, 0, m[0]); p.set(0, x, m[0]); p.set(x, 32, m[0]); p.set(32, x, m[0]); } for (const x of [3, 28, 35, 60]) for (const y of [3, 28, 35, 60]) p.rivet(x, y, m[5], m[0]); for (let y = 40; y < 56; y += 3) for (let x = 40; x < 56; x++) p.set(x, y, m[0]); }
     else if (name === 'tiles') { p.fill(m, 2.8, 0.5, 8); for (let x = 0; x < S; x++) for (const y of [0, 16, 32, 48]) { p.set(x, y, m[0]); p.set(y, x, m[0]); p.set(x, y + 1, m[4]); } p.cracks(2, 10); }
     else if (name === 'rubble') { p.fill(m, 2.2, 1.6, 6); for (let k = 0; k < 10; k++) p.blob(p.r() * S, p.r() * S, 2 + p.r() * 4, 1, 0.5); p.cracks(3, 10); }
     else { p.fill(m, 2.6, 0.3, 16); }
-    g.drawImage(p.canvas(), i * S, 0);
+    g.drawImage(chunky(p.canvas(), k, contrast), i * T, 0);
   });
   const t = new THREE.CanvasTexture(c);
   t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
@@ -956,7 +1028,7 @@ export function decorate(root, map, theme, cfg, mapId, camera) {
       const patterns = A.floorPatterns ?? ['gravel', 'tarmac', 'plate', 'tiles', 'rubble', 'flat'];
       o.userData.decayFloorUniforms = {
         decayKinds: { value: kindTexture(map, A, patterns) },
-        decayAtlas: { value: cached(`floor:${patterns.join()}`, () => floorAtlas(patterns)) },
+        decayAtlas: { value: cached(`floor:${patterns.join()}:${A.floorChunk ?? 1}:${A.floorContrast ?? 1}`, () => floorAtlas(patterns, A.floorChunk ?? 1, A.floorContrast ?? 1)) },
         decayGrid: { value: new THREE.Vector4(map.w, map.h, map.tile, patterns.length) },
       };
     });
