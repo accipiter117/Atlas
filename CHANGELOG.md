@@ -1,5 +1,20 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: unit panels you can read, and Fire and Attack orders (Dec 2026)
+
+What you can try (both games):
+- **Men, morale and stamina on every unit.** Each tab along the bottom now has the number of men left and thick bars: cream for men, green for morale (amber, then red as they lose heart), and in the Roman game blue for stamina. The number turns red when a unit is close to running. The selected unit has its figures under its name, and the card that opens when you point at a tab has the same bars.
+- **Throw (Rome) or Fire (1815), key V.** Press it, then click an enemy: the unit comes into range, shoots at that enemy and stays there. Hastati and principes throw their pila, velites their javelins, scorpios and guns turn on that target.
+- **Attack, key N.** Press it, then click an enemy: the unit closes and fights, following if the enemy moves. Romans walk up and run only the last stretch, throwing pila on the way in. In 1815 foot fire for about 16 seconds and then go in with the bayonet, or at once if the enemy is shaken. Horse charge straight away.
+- Press either button twice to take the nearest enemy. Both work on a whole group, and Escape drops the order.
+
+- **A slimmer bottom panel.** The orders have short names and sit in one row, the selected unit's numbers sit under its name, and the tabs are only a little bigger than before. Point at an order for its full name and what it does.
+- **Roman foot you can tell apart.** Hastati carry red shields, principes ivory with a white plume, triarii black with a black crest, front and back. Tabs now show the soldier himself: before, every tab of foot in both games showed its officer, so they all looked the same.
+
+Look out for:
+- Horse and triarii have nothing to throw or fire, and gun and scorpio crews can't attack, so those buttons are greyed for them.
+- Fixed: the Roman start screen now gives the real army sizes (about 10 and about 30 units).
+
 ## Frontier Strike, Decay look: low-poly soldiers and guns (Dec 2026)
 
 What you can try (Settings, Look, Decay):
