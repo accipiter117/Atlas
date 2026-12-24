@@ -1,0 +1,108 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, undead after the uniforms of 1815",
+ "id": "napoleonic-british-hussar-undead",
+ "name": "British hussar (undead)",
+ "template": "line-cavalry",
+ "pack": "ww1-britain",
+ "text": "Undead: British hussar of 1815, a skeleton rider in a faded, torn uniform on a dead horse with its ribs through the hide, a skull for a head and bare bone legs.",
+ "parts": {
+  "legs": "overalls-grey-undead-british-hussar",
+  "body": "dolman-hussar-undead-british-hussar",
+  "arms": "sleeves-hussar-undead-british-hussar",
+  "head": "face-hussar-undead-british-hussar",
+  "headgear": "busby-undead-british-hussar",
+  "horse-legs": "bay-undead",
+  "horse-body": "bay-undead",
+  "horse-tail": "bay-undead",
+  "horse-head": "bay-undead",
+  "hand": "pistol-lance",
+  "tack": "shabraque-sheepskin",
+  "sword": "light-sabre"
+ },
+ "colours": {
+  "skin": "#e8e2d0",
+  "clothA": "#212631",
+  "clothB": "#5b5c5c",
+  "coat": "#9e9a94",
+  "accent": "#776936",
+  "leather": [
+   "#0b0a09",
+   "#171412",
+   "#272220",
+   "#4d463b",
+   "#625849"
+  ],
+  "metal": "#6e4630",
+  "snow": "#3a5646",
+  "trim": "#5c5e34"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large",
+ "hd": true,
+ "anims": [
+  "idle",
+  "walk",
+  "trot",
+  "gallop",
+  "charge",
+  "attention",
+  "fire",
+  "reload",
+  "draw-sword",
+  "sheathe-sword",
+  "sword-thrust",
+  "sword-slash",
+  "hurt",
+  "death",
+  "death-fall",
+  "death-slump"
+ ],
+ "extra": [
+  {
+   "bone": "chest",
+   "shapes": [
+    {
+     "ell": [
+      0.8,
+      1.6,
+      45.8,
+      0.56,
+      0.84,
+      1.26
+     ],
+     "c": "t"
+    },
+    {
+     "ell": [
+      0.9,
+      1.6,
+      45.548,
+      0.336,
+      0.462,
+      0.63
+     ],
+     "c": "p"
+    },
+    {
+     "ell": [
+      1.0,
+      1.852,
+      46.241,
+      0.168,
+      0.21,
+      0.252
+     ],
+     "c": "v"
+    }
+   ]
+  }
+ ]
+}

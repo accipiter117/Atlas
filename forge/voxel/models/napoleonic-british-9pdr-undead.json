@@ -1,0 +1,38 @@
+{
+ "format": "sprite-forge-voxel/2",
+ "licence": "Original art by the owner of Atlas, MIT",
+ "credits": "Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, undead after the guns of 1815",
+ "id": "napoleonic-british-9pdr-undead",
+ "name": "British 9-pounder (undead)",
+ "template": "field-gun",
+ "pack": "ww1-britain",
+ "text": "Undead: British 9-pounder, rusted and mud-caked, its paint faded, spokes gone from its wheels.",
+ "parts": {
+  "gun": "block-trail-undead"
+ },
+ "colours": {
+  "clothA": "#444a4f",
+  "leather": [
+   "#0c0b0b",
+   "#181717",
+   "#272524",
+   "#5b4735",
+   "#7a644d"
+  ],
+  "snow": "#3a5646",
+  "skin": "#e8e2d0",
+  "clothB": "#5b5c5c",
+  "coat": "#9e9a94",
+  "accent": "#5b2628",
+  "metal": "#6e4630",
+  "trim": "#5c5e34"
+ },
+ "style": {
+  "detail": 3,
+  "smooth": true,
+  "ao": true,
+  "edges": "self",
+  "cast": true
+ },
+ "size": "large"
+}

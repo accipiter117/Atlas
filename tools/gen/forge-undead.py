@@ -186,8 +186,17 @@ def rot_legs(src, bare='R'):
     return p
 
 
+def dull_canteen(p):
+    """The light blue canteen is drawn in a fixed colour (X) that no colour role fades; the dead carry it a dull grey."""
+    for pc in p['pieces']:
+        for x in pc['shapes']:
+            if x.get('c') == 'X':
+                x['c'] = '#'
+    return p
+
+
 def rot_pack(src):
-    p = copy.deepcopy(src)
+    p = dull_canteen(copy.deepcopy(src))
     for pc in p['pieces']:
         if pc['bone'] == 'chest':
             pc['shapes'] += [CUT(R(-6.9, 0.1, 27.6, -6.9, 1.7, 22.6, 0.55)), R(-6.5, 0.15, 27.3, -6.5, 1.65, 22.9, 0.35, CAVITY),
@@ -474,10 +483,12 @@ def main():
     living = json.load(open(os.path.join(MODELS, 'napoleonic-french-line.json'), encoding='utf8'))
     template = json.load(open(TEMPLATE, encoding='utf8'))
     army_models = army(P, template, lambda tl, hang: undead_timelines(template, tl, hang))
+    army_models += line_variants(P, template, 'british')
+    army_models += army(P, template, lambda tl, hang: undead_timelines(template, tl, hang), 'british', FOOT_BRITISH)
     ascii_ = json.dumps(json.loads(text), indent=1, ensure_ascii=False) + '\n' != text
     with open(PARTS, 'w', encoding='utf8') as f:
         f.write(json.dumps(lib, indent=1, ensure_ascii=ascii_) + '\n')
-    for m in army_models + cavalry_and_guns():
+    for m in army_models + cavalry_and_guns() + cavalry_and_guns('british', CAV_FLESH_BRITISH, '9pdr'):
         with open(os.path.join(MODELS, m['id'] + '.json'), 'w', encoding='utf8') as f:
             f.write(json.dumps(m, indent=1, ensure_ascii=False) + '\n')
         print(m['id'])
@@ -676,7 +687,11 @@ def forage_cap():
 
 
 def rot_kit(src):
-    return skeleton_pack(src) if has_pack(src) else src
+    return skeleton_pack(src) if has_pack(src) else dull_canteen(copy.deepcopy(src))
+
+
+def uid_of(living):
+    return living['id'].replace('napoleonic-french-', '').replace('napoleonic-', '')
 
 
 def foot_parts(P, living, plan):
@@ -684,7 +699,7 @@ def foot_parts(P, living, plan):
     'ribs' (coat open, both forearms and shins bone), 'flank', 'half' (rents, one bony arm and shin),
     'bones' (sleeves and trousers gone)."""
     lp = living['parts']
-    uid = living['id'].replace('napoleonic-french-', '')
+    uid = uid_of(living)
     out = {}
     body = P['body'][lp['body']]
     out['body'] = ({'ribs': skeleton_coat, 'bones': skeleton_coat, 'half': rot_coat}.get(plan) or (lambda b: flank_coat(b, 'R')))(body)
@@ -789,7 +804,7 @@ def horse_part(src, d=(0, 0, 0)):
 def rider_parts(L, living, d, plan='ribs'):
     """Undead parts for a rider or driver whose body is the foot soldier's moved by d."""
     lp = living['parts']
-    uid = living['id'].replace('napoleonic-french-', '')
+    uid = uid_of(living)
     names = {}
     for slot in lp:
         if slot not in ('body', 'arms', 'legs', 'head', 'headgear'):
@@ -834,11 +849,11 @@ CAV_FLESH = {
 }
 
 
-def army(P, template, timelines_for):
-    """Writes the undead twin of every French unit. P is the line-infantry library (already loaded and saved by the caller)."""
+def army(P, template, timelines_for, nation='french', foot=None):
+    """Writes the undead twin of every foot unit of a nation. P is the line-infantry library (already loaded and saved by the caller)."""
     written = []
-    for unit, (plan, flesh) in FOOT.items():
-        living = json.load(open(os.path.join(MODELS, 'napoleonic-french-' + unit + '.json'), encoding='utf8'))
+    for unit, (plan, flesh) in (foot or FOOT).items():
+        living = json.load(open(os.path.join(MODELS, 'napoleonic-' + nation + '-' + unit + '.json'), encoding='utf8'))
         parts = foot_parts(P, living, plan)
         m = copy.deepcopy(living)
         merged = {**template['timelines'], **(living.get('timelines') or {})}
@@ -852,11 +867,12 @@ def army(P, template, timelines_for):
     return written
 
 
-def cavalry_and_guns():
+def cavalry_and_guns(nation='french', flesh=None, gun='8pdr'):
     written = []
+    flesh = flesh or CAV_FLESH
     L = json.load(open(CAV_LIB, encoding='utf8'))
-    for unit in ('cuirassier', 'chasseur-a-cheval', 'hussar'):
-        living = json.load(open(os.path.join(MODELS, 'napoleonic-french-' + unit + '.json'), encoding='utf8'))
+    for unit in flesh:
+        living = json.load(open(os.path.join(MODELS, 'napoleonic-' + nation + '-' + unit + '.json'), encoding='utf8'))
         lp = living['parts']
         names = rider_parts(L, living, CAV)
         for slot in ('horse-legs', 'horse-body', 'horse-tail', 'horse-head'):
@@ -869,12 +885,12 @@ def cavalry_and_guns():
         m.update({'id': living['id'] + '-undead', 'name': living['name'] + ' (undead)',
                   'credits': 'Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, undead after the uniforms of 1815',
                   'text': 'Undead: ' + living['name'] + ' of 1815, a skeleton rider in a faded, torn uniform on a dead horse with its ribs through the hide, a skull for a head and bare bone legs.',
-                  'parts': names, 'colours': undead_colours_of(living['colours'], hide=True), 'extra': CAV_FLESH[unit]})
+                  'parts': names, 'colours': undead_colours_of(living['colours'], hide=True), 'extra': flesh[unit]})
         written.append(m)
     write_lib(CAV_LIB, L)
 
     G = json.load(open(GUN_LIB, encoding='utf8'))
-    living = json.load(open(os.path.join(MODELS, 'napoleonic-french-8pdr.json'), encoding='utf8'))
+    living = json.load(open(os.path.join(MODELS, 'napoleonic-' + nation + '-' + gun + '.json'), encoding='utf8'))
     G['parts']['gun'][living['parts']['gun'] + '-undead'] = gun_rot(G['parts']['gun'][living['parts']['gun']])
     write_lib(GUN_LIB, G)
     m = copy.deepcopy(living)
@@ -885,7 +901,7 @@ def cavalry_and_guns():
     written.append(m)
 
     Lm = json.load(open(LIMBER_LIB, encoding='utf8'))
-    living = json.load(open(os.path.join(MODELS, 'napoleonic-french-8pdr-limbered.json'), encoding='utf8'))
+    living = json.load(open(os.path.join(MODELS, 'napoleonic-' + nation + '-' + gun + '-limbered.json'), encoding='utf8'))
     lp = living['parts']
     names = rider_parts(Lm, living, DRIVER, 'half')
     Lm['parts']['team'][lp['team'] + '-undead'] = horse_part(Lm['parts']['team'][lp['team']])
@@ -900,6 +916,90 @@ def cavalry_and_guns():
               'colours': undead_colours_of(living['colours'], hide=True)})
     written.append(m)
     return written
+
+
+# ------------------------------------------------------------------ the undead British (December 2026, Matthew: "the exact same, but for the British")
+
+FOOT_BRITISH = {  # unit: (plan, rotting flesh); the line has its six variants below
+    'grenadier': ('ribs', [rot('thighL', 1.7, 2.4, 13.6, 0.45, 0.7, 1.1), rot('head', 2.2, 2.2, 35.4, 0.4, 0.4, 0.6)]),
+    'light': ('flank', [rot('head', 0.9, -0.9, 33.4, 0.7, 0.55, 0.8), rot('thighR', 1.7, -1.5, 13.0, 0.4, 0.6, 1.0)]),
+    'highlander': ('half', [rot('chest', 3.2, 1.6, 25.6, 0.4, 0.6, 0.9), rot('thighL', 1.6, 2.4, 12.6, 0.4, 0.6, 1.0)]),
+    'rifleman': ('bones', [rot('pelvis', 1.9, 2.9, 15.8, 0.45, 0.6, 0.8)]),
+    'sapper': ('half', [rot('chest', 2.8, -2.6, 22.4, 0.45, 0.6, 0.7), rot('armL', 0.4, 6.8, 28.0, 0.45, 0.45, 0.8)]),
+    'officer': ('ribs', [rot('head', 2.2, -1.6, 35.4, 0.4, 0.4, 0.6), rot('thighR', 1.7, -1.5, 13.0, 0.4, 0.6, 1.0)]),
+    'gunner-linstock': ('half', [rot('chest', 3.2, 1.6, 25.6, 0.4, 0.6, 0.9), rot('head', 0.9, -0.9, 33.4, 0.6, 0.5, 0.7)]),
+    'gunner-rammer': ('ribs', [rot('thighL', 1.7, 2.4, 13.6, 0.45, 0.7, 1.1)]),
+    'horse-gunner': ('flank', [rot('armR', 0.6, -5.8, 27.6, 0.45, 0.45, 0.8)]),
+}
+CAV_FLESH_BRITISH = {
+    'heavy-dragoon': [rot('thighL', -0.7, 2.4, 33.8, 0.45, 0.7, 1.1)],
+    'light-dragoon': [rot('head', -1.5, -0.9, 53.6, 0.6, 0.5, 0.7)],
+    'hussar': [rot('chest', 0.8, 1.6, 45.8, 0.4, 0.6, 0.9)],
+}
+
+
+def line_variants(P, template, nation, base_kit_noroll=True):
+    """The six undead line variants of a nation, made from its own line soldier's parts, as for the French:
+    ribcage, torn flank, bandaged, fresh, forage cap and bare bones."""
+    living = json.load(open(os.path.join(MODELS, 'napoleonic-' + nation + '-line.json'), encoding='utf8'))
+    lp = living['parts']
+    body, arms, legs, kit, hat = (lp[k] for k in ('body', 'arms', 'legs', 'kit', 'headgear'))
+    B, A, L, K = P['body'][body], P['arms'][arms], P['legs'][legs], P['kit'][kit]
+    P['body'][body + '-undead'] = rot_coat(B)
+    P['body'][body + '-skeleton'] = skeleton_coat(B)
+    P['body'][body + '-flank-R'] = flank_coat(B, 'R')
+    P['arms'][arms + '-undead'] = rot_sleeves(A, 'R')
+    P['arms'][arms + '-skeleton'] = rot_sleeves(A, 'RL')
+    P['arms'][arms + '-bare-left'] = bare_upper_arms(rot_sleeves(A, 'L'), 'L')
+    P['arms'][arms + '-bare-both'] = bare_upper_arms(rot_sleeves(A, 'RL'), 'RL')
+    P['legs'][legs + '-undead'] = rot_legs(L, 'R')
+    P['legs'][legs + '-undead-left'] = rot_legs(L, 'L')
+    P['legs'][legs + '-skeleton'] = femur(rot_legs(L, 'RL'), 'L')
+    P['legs'][legs + '-femurs'] = femur(femur(rot_legs(L, ''), 'L'), 'R')
+    P['legs'][legs + '-bones'] = legs_bare(L)
+    P['kit'][kit + '-undead'] = rot_pack(K)
+    P['kit'][kit + '-skeleton'] = skeleton_pack(K)
+    noroll = has_pack(K)
+    if noroll:
+        P['kit'][kit + '-skeleton-noroll'] = no_roll(P['kit'][kit + '-skeleton'])
+    P['headgear'][hat + '-skeleton'] = skeleton_shako(P['headgear'][hat])
+    sk, nr = kit + '-skeleton', kit + ('-skeleton-noroll' if noroll else '-skeleton')
+    who = living['name'].split(' (')[0]
+    variants = [
+        ('', '', 'The coat hangs open on a bare ribcage and spine; both forearms and both shins are bone, the left thigh bone shows through torn trousers; a bare skull under a dented shako stripped of its plate; rotten flesh on the right thigh and left shoulder.',
+         {'legs': legs + '-skeleton', 'body': body + '-skeleton', 'arms': arms + '-skeleton', 'head': 'skull-bare'},
+         [rot('thighR', 1.75, -1.6, 13.4, 0.45, 0.8, 1.2), rot('armL', 0.5, 7.0, 28.6, 0.55, 0.45, 0.9), rot('chest', 2.7, -2.2, 23.0, 0.45, 0.6, 0.8), rot('head', 2.2, -1.6, 35.4, 0.4, 0.4, 0.6)]),
+        ('-flank', 'torn flank', 'The coat still buttoned but torn open down his right flank, ribs seen from the side; the left sleeve gone at the shoulder, the whole arm bone; the jaw fallen away; a broken bayonet; rotten flesh at the neck and side.',
+         {'legs': legs + '-undead-left', 'body': body + '-flank-R', 'arms': arms + '-bare-left', 'head': 'skull-jawless-rot', 'kit': kit + '-undead', 'weapon': 'musket-broken'},
+         [rot('head', 0.9, -0.9, 33.4, 0.7, 0.55, 0.8), rot('chest', 2.8, -2.6, 22.4, 0.45, 0.6, 0.7), rot('armL', 0.4, 5.6, 26.6, 0.4, 0.45, 0.9)]),
+        ('-bandage', 'bandaged', 'Bareheaded, a filthy bandage round his skull; the coat open on the ribcage; the right forearm bone; both trouser legs torn open on the thigh bones; rotten flesh on the ribs and the right hand.',
+         {'legs': legs + '-femurs', 'body': body + '-skeleton', 'arms': arms + '-undead', 'head': 'skull-bare', 'headgear': 'bandage-undead'},
+         [rot('chest', 3.15, 1.6, 25.2, 0.4, 0.75, 1.0), rot('foreR', 0.85, -5.8, 21.4, 0.5, 0.5, 0.8)]),
+        ('-fresh', 'fresh', 'The freshest of the dead: rotten flesh still on his face and hands, the coat closed with only a few rents, one forearm and one shin down to the bone.',
+         {'legs': legs + '-undead', 'body': body + '-undead', 'arms': arms + '-undead', 'head': 'skull-fresh', 'kit': kit + '-undead'},
+         [rot('head', 0.9, -0.9, 33.4, 0.7, 0.55, 0.8), rot('handL', 0.9, 6.9, 18.2, 0.5, 0.4, 0.6), rot('thighL', 1.7, 2.4, 13.6, 0.45, 0.7, 1.1), rot('chest', 3.3, 2.0, 23.0, 0.35, 0.6, 0.8)]),
+        ('-cap', 'forage cap', 'In his bloodied forage cap, the coat open on the ribs, the left sleeve gone at the shoulder, thigh bones through his trousers, his greatcoat roll lost and his bayonet snapped off short.',
+         {'legs': legs + '-femurs', 'body': body + '-skeleton', 'arms': arms + '-bare-left', 'head': 'skull-bare', 'headgear': 'forage-cap-undead', 'kit': nr, 'weapon': 'musket-broken'},
+         [rot('thighR', 1.75, -1.6, 13.4, 0.45, 0.8, 1.2), rot('head', 2.2, 2.2, 35.4, 0.4, 0.4, 0.6)]),
+        ('-bones', 'bare bones', 'Nearly all bone: both sleeves gone at the shoulder, the coat open on the ribcage, trousers rotted off the thighs, a bare skull under a crushed shako; one last scrap of rotten flesh on the hip.',
+         {'legs': legs + '-bones', 'body': body + '-skeleton', 'arms': arms + '-bare-both', 'head': 'skull-bare', 'kit': nr},
+         [rot('pelvis', 1.9, 2.9, 15.8, 0.45, 0.6, 0.8), rot('thighR', 1.3, -1.45, 12.0, 0.35, 0.5, 0.8)]),
+    ]
+    out = []
+    timelines = undead_timelines(template)
+    for suffix, tag, look, parts, extra in variants:
+        m = copy.deepcopy(living)
+        m.update({
+            'id': living['id'] + '-undead' + suffix, 'name': who + ' (undead' + (', ' + tag if tag else '') + ')',
+            'credits': 'Drawn for the Sprite Forge (accipiter117/Atlas), 3D voxel mode; original design, undead after the uniforms of 1815',
+            'text': 'An undead ' + who + ' of 1815, more skeleton than corpse, in his faded, torn uniform with a rusty musket. ' + look + ' He moves like the living with a lurch, a hanging head and a limp right arm, and collapses into a heap of bones and rags.',
+            'parts': {**lp, 'kit': sk, 'headgear': hat + '-skeleton', **parts},
+            'colours': undead_colours_of(living['colours']),
+            'bones': [{'id': 'shako', 'parent': 'head', 'joint': [0.9, 0.5, 39]}],
+            'extra': extra, 'timelines': timelines,
+        })
+        out.append(m)
+    return out
 
 
 def write_lib(path, lib):
