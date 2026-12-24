@@ -71,6 +71,8 @@ export function decayTheme(theme, mapId, condId, cfg) {
   const themed = mergeTheme(mergeTheme(mergeTheme(mergeTheme(theme, cfg.themes?.['*']), mapTheme), cfg.conditions?.[condId]), mapConds?.[condId]);
   const own = theme.fog, mine = themed.fog;
   if (own && mine && own[1] < mine[1]) themed.fog = own;
+  // Kept so a raised scope can see as far as the standard look does, and never further.
+  themed.standardFog = own;
   // The sky is the fog colour beyond the draw distance, as on the old consoles.
   themed.sky = themed.sky ?? themed.haze;
   return themed;
@@ -100,7 +102,7 @@ uniform sampler2D tScene; uniform sampler2D tBloom; uniform vec2 lowSize;
 uniform float levels; uniform float dither; uniform float contrast; uniform float saturation; uniform float gamma;
 uniform vec3 shadowTint; uniform float shadowAmount; uniform vec3 highlightTint; uniform float highlightAmount;
 uniform float glowStrength; uniform float scan; uniform float curve; uniform float vignette;
-uniform float grain; uniform float grainSize; uniform float grainColour; uniform float grainSeed;
+uniform float grain; uniform float grainSize; uniform float grainColour; uniform float grainSeed; uniform float exposure;
 varying vec2 vUv;
 float grainHash( vec2 p ) { p = fract( p * vec2( 0.1031, 0.1030 ) ); p += dot( p, p.yx + 33.33 ); return fract( ( p.x + p.y ) * p.x ); }
 float bayer( vec2 p ) {
@@ -123,6 +125,7 @@ void main() {
   vec2 px = floor( uv * lowSize );
   vec3 col = texture2D( tScene, ( px + 0.5 ) / lowSize ).rgb;
   col += texture2D( tBloom, uv ).rgb * glowStrength;
+  col *= exposure;
   float l = dot( col, vec3( 0.299, 0.587, 0.114 ) );
   col = mix( vec3( l ), col, saturation );
   col = ( col - 0.5 ) * contrast + 0.5;
@@ -173,8 +176,12 @@ export class DecayView {
       highlightTint: { value: new THREE.Color(g.highlightTint ?? '#ffffff') }, highlightAmount: { value: g.highlightAmount ?? 0 },
       glowStrength: { value: glow.strength ?? 0 }, scan: { value: 0 }, curve: { value: 0 }, vignette: { value: 0 },
       grain: { value: cfg.grain?.strength ?? 0 }, grainSize: { value: Math.max(1, cfg.grain?.size ?? 1) },
-      grainColour: { value: cfg.grain?.colour ?? 0 }, grainSeed: { value: 0 },
+      grainColour: { value: cfg.grain?.colour ?? 0 }, grainSeed: { value: 0 }, exposure: { value: 1 },
     });
+    // Through a raised scope: a full-size picture of its own (see scopeTarget and present).
+    const crisp = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, stencilBuffer: false };
+    this.scopeRT = new THREE.WebGLRenderTarget(4, 4, crisp);
+    this.scopedFrame = false;
     this.still = false;
     // From here on, "draw to the screen" means "draw to the small picture"; present() puts
     // the small picture on the real screen at the end of each frame.
@@ -210,8 +217,31 @@ export class DecayView {
   /** Your own shot: the fog round you flashes warm for a moment (decay.json muzzleFog). */
   muzzleFlash(strength = 1) { this.flashAt = performance.now(); this.flashK = Math.min(1.5, strength); }
 
+  /**
+   * A raised magnified scope, for this frame: the eyepiece picture is drawn at full size into
+   * its own target (returned, for OpticView.renderScoped), and the fog is pushed back towards
+   * the standard look's (decay.json scope.fogScale), never past it, so a scope sees as far as
+   * it does in the standard look and the soldier at 60 m is not lost in the haze.
+   */
+  scopeTarget(w, h, camera) {
+    if (this.scopeRT.width !== w || this.scopeRT.height !== h) this.scopeRT.setSize(w, h);
+    this.scopedFrame = true;
+    const sc = this.cfg.scope ?? {}, fog = this.scene?.fog, std = this.standardFog;
+    if (fog && !this.scopeFogWas) {
+      this.scopeFogWas = [fog.near, fog.far, camera.far];
+      const k = sc.fogScale ?? 1;
+      fog.near = Math.max(fog.near, std ? Math.min(fog.near * k, std[0]) : fog.near * k);
+      fog.far = std ? Math.min(Math.max(fog.far, fog.far * k), Math.max(fog.far, std[1])) : fog.far * k;
+      camera.far = Math.max(camera.far, fog.far * (this.cfg.fogDraw ?? 1.1));
+      camera.updateProjectionMatrix();
+      this.scopeCam = camera;
+    }
+    return this.scopeRT;
+  }
+
   /** Start of a frame: everything drawn goes into the small picture. */
   begin() {
+    this.scopedFrame = false;
     // A muzzle flash lights the fog: its colour leans warm for a moment, undone in present().
     const mf = this.cfg.muzzleFog, fog = this.scene?.fog;
     this.fogWas = null;
@@ -243,8 +273,24 @@ export class DecayView {
       this.blur.uniforms.tIn.value = this.bloomB.texture; this.blur.uniforms.step.value.set(0, 1 / this.bloomA.height);
       pass(this.blur, this.bloomA);
     }
-    pass(this.final, null);
+    if (this.scopedFrame) {
+      // The scope picture, graded like the world but on a finer grid, with lighter dither and
+      // grain and a little more light, so you can see clearly through the glass (decay.json scope).
+      const u = this.final.uniforms, sc = this.cfg.scope ?? {};
+      const was = [u.tScene.value, u.lowSize.value.clone(), u.dither.value, u.grain.value, u.glowStrength.value, u.exposure.value];
+      const H = Math.min(this.scopeRT.height, sc.height ?? 540);
+      u.tScene.value = this.scopeRT.texture;
+      u.lowSize.value.set(Math.round((H * this.scopeRT.width) / this.scopeRT.height), H);
+      u.dither.value *= sc.dither ?? 0.35; u.grain.value *= sc.grain ?? 0.4; u.glowStrength.value = 0; u.exposure.value = sc.exposure ?? 1.15;
+      pass(this.final, null);
+      [u.tScene.value] = was; u.lowSize.value.copy(was[1]); [, , u.dither.value, u.grain.value, u.glowStrength.value, u.exposure.value] = was;
+    } else pass(this.final, null);
     r.autoClear = auto;
+    if (this.scopeFogWas && this.scene?.fog) {
+      [this.scene.fog.near, this.scene.fog.far, this.scopeCam.far] = this.scopeFogWas;
+      this.scopeCam.updateProjectionMatrix();
+      this.scopeFogWas = null;
+    }
     if (this.fogWas && this.scene?.fog) { this.scene.fog.color.copy(this.fogWas); if (this.bgWas) this.scene.background.copy(this.bgWas); this.fogWas = this.bgWas = null; }
   }
 
@@ -262,6 +308,7 @@ export class DecayView {
       o.material = Array.isArray(o.material) ? list : list[0];
     });
     convert();
+    if (theme) this.standardFog = theme.standardFog ?? null;
     if (scene.fog) {
       camera.far = Math.max(camera.near * 10, scene.fog.far * (this.cfg.fogDraw ?? 1.1));
       camera.updateProjectionMatrix();

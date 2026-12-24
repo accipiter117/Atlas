@@ -1,5 +1,15 @@
 # Changelog
 
+## Frontier Strike, Decay look: scopes you can see through (Dec 2026)
+
+What you can try:
+- **Scopes work in Decay.** Raise the marksman's scope (or a variable or thermal scope) with the Decay look on: the eyepiece shows a clear magnified picture again. Before, you saw only a dark blur with no eyepiece at all.
+- The picture inside the glass is drawn finer than the world around it, with lighter dither and grain and a little more light, so a soldier at 60 m is easy to pick out while it still looks of the era.
+- While the scope is up, the Decay fog is pushed back to where the standard look's fog sits on that map, never further, so a scope sees exactly as far in both looks.
+
+Look out for:
+- At night a plain scope is as dark as it is in the standard look; that is the night, and what night vision and the thermal scope are for.
+
 ## Frontier Strike, Decay look: low-poly soldiers and guns (Dec 2026)
 
 What you can try (Settings, Look, Decay):

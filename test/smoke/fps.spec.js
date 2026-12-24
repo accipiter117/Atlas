@@ -731,3 +731,44 @@ test('Decay soldiers and guns: low-poly soldiers with glowing faction marks, a l
   expect(fogs.after).toBe(fogs.before);
   expect(errors).toEqual([]);
 });
+
+test('scopes: a soldier at 60 m stands out clearly through the marksman scope, in the standard look and in Decay', async ({ page }, info) => {
+  laptopOnly(info);
+  test.setTimeout(240000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  for (const look of ['standard', 'decay']) {
+    await page.goto(`fps/?test&autostart&mode=tdm&map=range&class=marksman&seed=scope60&look=${look}`);
+    await page.waitForFunction(() => window.__fps?.state);
+    // How many pixels round the aim point change by a clear step (40 of 255) when the soldier
+    // stands there, against the same view without him. Read straight back after drawing.
+    const changed = await page.evaluate(async () => {
+      const f = window.__fps, st = f.state, me = st.soldiers.find((s) => s.id === st.playerId);
+      f.freeze(true);
+      me.loadout.weapon = 'dmr'; me.loadout.attach = { dmr: { optic: 'varScope' } };
+      const foe = st.soldiers.find((s) => s.team !== me.team);
+      st.soldiers.filter((s) => s !== me && s !== foe).forEach((s) => { s.x = s.px = 2; s.z = s.pz = 2; });
+      const place = (fx) => { me.x = me.px = 6; me.z = me.pz = 40; foe.x = foe.px = fx; foe.z = foe.pz = 40; foe.alive = true; foe.downed = false; foe.stance = 'stand'; foe.moving = 0; foe.cover = 0; };
+      f.input.yaw = -Math.PI / 2; f.input.pitch = 0; f.input.adsToggle = true;
+      for (let i = 0; i < 60; i++) { place(66); f.forceStep(1); }
+      f.input.yaw = -Math.PI / 2; f.input.pitch = -0.012;
+      const gl = f.renderer.getContext();
+      const grab = () => {
+        const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, bw = Math.round(w * 0.12), bh = Math.round(h * 0.3);
+        const px = new Uint8Array(bw * bh * 4);
+        gl.readPixels(Math.round(w / 2 - bw / 2), Math.round(h / 2 - bh / 2), bw, bh, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        return px;
+      };
+      const shot = async (fx) => { for (let i = 0; i < 25; i++) { place(fx); f.drawNow(); } place(fx); f.drawNow(); return grab(); };
+      const withFoe = await shot(66), without = await shot(400);
+      let n = 0;
+      for (let i = 0; i < withFoe.length; i += 4) {
+        const l = (a) => a[i] * 0.299 + a[i + 1] * 0.587 + a[i + 2] * 0.114;
+        if (Math.abs(l(withFoe) - l(without)) > 40) n++;
+      }
+      return n;
+    });
+    expect(changed, `${look}: pixels the soldier changes through the scope`).toBeGreaterThan(60);
+  }
+  expect(errors).toEqual([]);
+});

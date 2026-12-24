@@ -1265,7 +1265,12 @@ function draw(dtMs, now) {
   fx.update(dtMs);
   // Through a magnified optic, once it is raised: the eyepiece view. Otherwise the world as normal.
   const scoped = aiming && eyepiece && viewModel.adsT > 0.85;
-  if (scoped) opticView.renderScoped(renderer, scene, camera, { sight: sightNow, zoom: zoomNow, baseFov: settings.fov, sway: scopeSway(me), timeS: now / 1000, soldiers: warmBodies });
+  if (scoped) {
+    // Decay draws the eyepiece at full size into a picture of its own and finishes it itself.
+    const size = decay ? renderer.getDrawingBufferSize(new THREE.Vector2()) : null;
+    const target = decay ? decay.scopeTarget(size.x, size.y, camera) : undefined;
+    opticView.renderScoped(renderer, scene, camera, { sight: sightNow, zoom: zoomNow, baseFov: settings.fov, sway: scopeSway(me), timeS: now / 1000, soldiers: warmBodies, target });
+  }
   else renderer.render(scene, camera);
 
   // Your gun (hidden behind a scope's eyepiece when aiming, and when dead).

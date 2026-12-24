@@ -340,5 +340,13 @@
     "colour": "#ffb060",
     "amount": 0.3,
     "ms": 90
+  },
+  "scope": {
+    "_note": "Through a raised magnified scope (presentation only): the eyepiece is drawn at full size and graded on a grid height pixels tall (the world uses resolution.height), with dither and grain scaled by these amounts and exposure lifted; the fog is pushed back by fogScale while scoped, never past the standard look's fog for the same map and weather, so a scope sees no further than it does in Standard.",
+    "height": 540,
+    "dither": 0.35,
+    "grain": 0.4,
+    "exposure": 1.15,
+    "fogScale": 2.2
   }
 }
