@@ -518,6 +518,7 @@ let MAP = null, score = { ro: 0, ga: 0 }, scoreT = 0;
 const DEMO = !!window.ANTIQUITY_DEMO || new URLSearchParams(location.search).has('demo');
 let diff = DEMO ? 'normal' : 'easy', D = DIFFS[diff], userT = -99, dirT = 0;
 const SPEED = { line: 24, column: 30, square: 6, testudo: 11, skirm: 28, cav: 48, art: 13, run: 46, gallop: 95, rout: 44 };
+const MARCH = { beat: .58, bend: .85, quick: .3, slow: .95 };   // seconds between footfalls for a line in the open, how strongly pace changes that, and the limits
 let pruneT = 0, regs = [], figs = [], bodies = [], fx = [], smoke = [], T = 0, over = false;
 let sel = null, follow = true, group = new Set();
 // room each man takes: between files (side by side) and between ranks (front to back)
@@ -911,6 +912,7 @@ function updateReg(r, dt) {
   if (r.moving && !r.charge && r.state !== 'rout' && regs.some(o => o !== r && o.side === r.side && o.state !== 'gone' && !o.hidden && !o.garrison && Math.hypot(o.x - r.x, o.y - r.y) < (regRadius(o) + regRadius(r)) * .45)) speed *= CONTACT.friend;
   speed *= tmul;
   if (r.garrison || r.halt > 0) speed = 0;
+  r.spd = speed;
   // march by way of a bridge or ford when the stream is in the way
   let gx = r.tx, gy = r.ty2, wantFace = r.tface;
   if (r.path.length && (!r.charge || r.round) && !r.melee && r.state !== 'rout') { const w = r.path[0]; if (Math.hypot(w.x - r.x, w.y - r.y) < 16) r.path.shift(); else { gx = w.x; gy = w.y; wantFace = Math.atan2(gy - r.y, gx - r.x); } }
@@ -1082,7 +1084,7 @@ function matchup(a, d) {
 }
 const rating = adv => adv > 2.5 ? 'crushing' : adv > 1.6 ? 'strong' : adv > 1.15 ? 'favoured' : adv > .85 ? 'even' : adv > .5 ? 'poor' : 'hopeless';
 function impact(r, e) {
-  r.charge = null; for (let i = 0; i < 4; i++) SND.clash(e.x, e.y);
+  r.charge = null; for (let i = 0; i < 4; i++) SND.clash(e.x, e.y); SND.melee(r.x, r.y); SND.melee(e.x, e.y);
   if (r.kind === 'cav' && formOf(e) === 'square') {
     // the square holds: the horsemen recoil under fire
     const ms = alive(r); for (let i = 0; i < Math.max(1, ms.length * .25); i++) kill(ms[Math.random() * ms.length | 0], 'melee', e);
@@ -1929,11 +1931,15 @@ function composite() {
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
 // sharp overlay on top of the lens: selection, drag preview, order lines
+// U, or the Hide button: a clean view of the battle with nothing over it. Drawing a line or picking a target still shows its marks.
+let clean = false;
+function toggleUi() { clean = !clean; document.body.classList.toggle('noui', clean); $('bShow').hidden = !clean; if (clean) closePop(); }
 function drawOverlay() {
   const ctx = vctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
   // what is under a still pointer changes as the camera moves, so look again every frame
   if (mouseV && !drag) hoverReg = regAt(v2w(mouseV.x, mouseV.y));
   if (!gl) ctx.drawImage(sceneC, 0, 0, W, H);
+  if (clean && !aim && !(drag && drag.b === 0 && drag.moved)) return;
   for (const r of regs) {
     if (r.state === 'gone' || r.hidden) continue;
     const v = w2v(r.x, r.y), mine = r.side === 'ro';
@@ -2222,7 +2228,7 @@ addEventListener('keydown', e => {
   if (k === 'escape') { if (pickFor) toast({ side: 'ro' }, `${pickFor.name} will choose for himself`); pickFor = null; if (aim) { aim = null; buildCards(); } closePop(); }
   if (k === 'f') follow = !follow;
   if (k === 'm') $('bSound').click();
-  if (k === 'u') document.body.classList.toggle('noui');
+  if (k === 'u' && !e.repeat) toggleUi();
   const cmd = { v: 'fire', n: 'attack', l: 'line', c: 'column', q: 'square', t: 'testudo', e: 'relieve', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff' }[k];
   if (cmd) command(cmd);
 });
@@ -2390,6 +2396,7 @@ const PANEL = {
   reserves: ['Reserve', ['Men waiting behind the lines. Select a battered unit and press Reinforce (R) to send up to 8 of them.', `It fills up again by itself: ${GROW.base} men a minute from the rear, and ${GROW.point} more for each point of every place with buildings that you hold (more in a grand battle).`, 'Take the camp early: the first side there gets a dozen men or more at once.']],
   points: ['Points, Rome first', ['Scored every minute for each place you hold.', 'March a unit into a farmstead, hamlet or hall, or click its houses to put men inside.']],
   bSpeed: ['Game speed', ['Switch between normal and double speed.']], bPause: ['Pause', ['Space does the same. You can still give orders while paused.']],
+  bHide: ['Hide the interface', ['Clears everything off the screen: panels, names, bars and tips (U). Press U again, or the small Show button, to bring it all back.', 'Your orders and keys still work while it is hidden.']],
   bSound: ['Sound', ['Turn all sound on or off (M). Music and effects have their own sliders in Settings.']], bLens: ['Settings', ['Zoom, the lens and film grain, the look, picture quality and volume.']], bHelp: ['Controls', ['Every order and key, and how to fight, on one page.']],
   mini: ['The field', ['Click to look there. Red squares are yours (gold when selected), green are Gauls, rings are places worth points.']],
 };
@@ -2506,6 +2513,10 @@ function step(dt) {
   updateDamage(dt);
   checkContacts(dt);
   for (const r of regs) if (r.kind === 'cav' && r.moving && r.state !== 'gone') { const fast = r.charge || r.recoil > 0 || r.state === 'rout'; if (Math.random() < dt * (fast ? 14 : 6)) { const m = alive(r)[Math.random() * alive(r).length | 0]; if (m) SND.hoof(m.x, m.y); } }
+  // men on foot: each unit beats its own time, set by how fast it is really going (line, column, testudo, wading, running)
+  for (const r of regs) { if (r.kind === 'cav' || r.kind === 'art' || !r.moving || r.state === 'gone' || r.hidden || !(r.spd > 1)) { r.stepT = 0; continue; }
+    r.stepT = (r.stepT || 0) - dt; if (r.stepT > 0) continue; const loose = r.kind === 'skirm' || r.state === 'rout' || r.charge || r.dis > 0;
+    SND.march(r.x, r.y, strength(r) / r.maxMen, !!loose); r.stepT = clamp(MARCH.beat * Math.pow(SPEED.line / r.spd, MARCH.bend), MARCH.quick, MARCH.slow) * (loose ? rnd(.75, 1.25) : rnd(.98, 1.02)); }
   for (const f of fx) { f.t += dt;
     if (f.k === 'chip') { f.x += f.vx * dt; f.y += f.vy * dt; f.vz -= 160 * dt; f.z = Math.max(0, f.z + f.vz * dt); }
     if (f.k === 'drop') { f.x += f.vx * dt; f.y += f.vy * dt; f.vz -= 220 * dt; f.z += f.vz * dt; if (f.z <= 0) { f.t = f.life; splat(f.x, f.y, .25, rnd(0, 6.28)); } } }
@@ -2585,6 +2596,7 @@ $('orders').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { if (b.
 $('bPause').onclick = togglePause;
 $('bSpeed').onclick = () => { speedMul = speedMul === 1 ? 2 : 1; $('bSpeed').textContent = speedMul + '×'; };
 $('bLens').onclick = () => { $('lensbox').hidden = !$('lensbox').hidden; };
+for (const id of ['bHide', 'bShow']) $(id).onclick = e => { e.currentTarget.blur(); toggleUi(); };
 $('bHelp').onclick = () => { $('help').hidden = !$('help').hidden; };
 $('sZoom').oninput = e => { cam.z = e.target.value / 100; clampCam(); };
 $('sBand').oninput = e => lens.band = e.target.value / 100;
@@ -2617,7 +2629,20 @@ loadSprites(p => { $('prog').style.width = Math.round(p * 100) + '%'; }).then(()
   requestAnimationFrame(frame);
 }).catch(e => { $('begin').textContent = 'Sprites failed to load'; console.error(e); });
 paused = true;
-const startSound = () => SND.init((x, y) => ({ ...w2v(x, y), W, H, z: cam.z }));
+const EAR = 130;   // px round the selected unit within which everything can be heard, wherever the camera is
+const startSound = () => SND.init((x, y) => ({ ...w2v(x, y), W, H, z: cam.z, own: !!sel && sel.state !== 'gone' && Math.hypot(x - sel.x, y - sel.y) < EAR }));
+// the river and the brooks are heard from the nearest point of their banks, to the camera or to the selected unit, whichever is louder
+function hearWater() {
+  if (!SND.ready) return; let best = null, bg = 0;
+  const ears = [cam]; if (sel && sel.state !== 'gone') ears.push(sel);
+  for (const [line, k] of [[MAP.stream, 1], ...MAP.brooks.map(b => [b, .6])]) for (const e of ears) {
+    let q = null, bd = 1e12;
+    for (let i = 1; i < line.length; i++) { const a = line[i - 1], b = line[i], dx = b.x - a.x, dy = b.y - a.y, t = clamp(((e.x - a.x) * dx + (e.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1), x = a.x + dx * t, y = a.y + dy * t, d = (x - e.x) ** 2 + (y - e.y) ** 2; if (d < bd) { bd = d; q = { x, y }; } }
+    if (q) { const g = SND.gainAt(q.x, q.y) * k; if (g > bg) { bg = g; best = { ...q, k }; } }
+  }
+  if (best) SND.water(best.x, best.y, best.k); else SND.water(0, 0, 0);
+}
+setInterval(hearWater, 250);
 $('begin').onclick = () => { $('intro').hidden = true; paused = false; startSound(); };
 view.addEventListener('pointerdown', startSound);
 $('bSound').onclick = () => { SND.setOn(!SND.on); $('bSound').textContent = SND.on ? 'Sound on' : 'Sound off'; $('bSound').classList.toggle('on', !SND.on); };

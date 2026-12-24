@@ -108,3 +108,17 @@ test('Decay night light fades close up, torch lift has a ceiling, puddles stay d
     for (const c of d.neon ?? []) assert.match(c, /^#[0-9a-f]{6}$/i);
   }
 });
+
+test('the light Decay for weak devices shortens the fog, drops the bloom and thins the dressing, without changing the original settings', async () => {
+  const { weakLook, decayTheme } = await import('../../fps/src/render/decay.js');
+  const before = JSON.stringify(cfg);
+  const w = weakLook(cfg);
+  assert.equal(JSON.stringify(cfg), before);
+  assert.equal(w.glow.strength, cfg.glow.strength * cfg.weak.glow);
+  assert.ok(w.art.dress.signs < cfg.art.dress.signs || cfg.weak.dressScale === 1);
+  assert.ok(w.art.dress.maps.lantern.caps.signs <= cfg.art.dress.maps.lantern.caps.signs);
+  const base = { fog: [60, 400], haze: '#000000' };
+  const full = decayTheme(base, 'colony', 'day', cfg), light = decayTheme(base, 'colony', 'day', w);
+  assert.ok(light.fog[1] < full.fog[1]);
+  assert.ok(Math.abs(light.fog[1] - full.fog[1] * cfg.weak.fogScale) < 1e-9);
+});

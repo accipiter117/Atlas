@@ -18,7 +18,7 @@ canvas{position:fixed;inset:0;display:block}
 #view{z-index:1;touch-action:none}
 button{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;min-height:28px}
 .panel button{font-size:12.5px}
-body.noui .panel,body.noui #toasts{opacity:0;pointer-events:none}.panel{transition:opacity .25s}
+body.noui .panel,body.noui #toasts,body.noui #hcard{opacity:0;pointer-events:none}#bShow{position:fixed;top:12px;right:12px;z-index:5;min-height:44px;min-width:44px;opacity:.3;transition:opacity .2s}#bShow:hover,#bShow:focus-visible{opacity:1}#bShow[hidden]{display:none}.panel{transition:opacity .25s}
 button:hover:not(:disabled){border-color:var(--gold)}button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 button.on{background:#6b4f24;border-color:var(--gold);color:#fff5dc}button:disabled{opacity:.35;cursor:default}
 .panel{position:fixed;z-index:3;background:rgba(28,22,14,.88);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(3px)}
@@ -101,7 +101,9 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
   <button id="bSound" title="Sound (M)">Sound on</button>
   <button id="bLens">Settings</button>
   <button id="bHelp">Controls</button>
+  <button id="bHide" title="Hide the interface (U)">Hide</button>
 </div>
+<button id="bShow" title="Show the interface (U)" hidden>Show <small>U</small></button>
 <div id="lensbox" class="panel" hidden>
   <label for="sZoom">Zoom</label><input id="sZoom" type="range" min="60" max="350" value="155">
   <label for="sBand">Focus size</label><input id="sBand" type="range" min="2" max="80" value="10">
@@ -124,14 +126,14 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
   <p><b>Drag</b> on the ground to form its line there: the length sets the frontage, and it faces away from you if you drag left to right.</p>
   <p><b>Click the ground</b> to march there; <b>click an enemy</b> to engage it (cavalry charge). <b>Shift-click the ground</b> to queue stops: the regiment marches to each in turn. Selected regiments (and any you hover over) show their route as a dashed line, with queued stops numbered.</p>
   <p><kbd>V</kbd> fire · <kbd>N</kbd> attack (press, then click the enemy; press twice for the nearest) · <kbd>L</kbd> line · <kbd>C</kbd> column · <kbd>Q</kbd> square · <kbd>K</kbd> skirmish · <kbd>X</kbd> charge · <kbd>H</kbd> hold fire · <kbd>Z</kbd> halt</p>
-  <p><b>Right-drag</b> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to look around, <b>scroll</b> to zoom, <kbd>F</kbd> to follow again, <kbd>Space</kbd> to pause, <kbd>M</kbd> for sound, <kbd>U</kbd> to hide the interface.</p>
+  <p><b>Right-drag</b> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to look around, <b>scroll</b> to zoom, <kbd>F</kbd> to follow again, <kbd>Space</kbd> to pause, <kbd>M</kbd> for sound, <kbd>U</kbd> to hide or show the interface.</p>
   <p><kbd>R</kbd> sends a draft of up to 8 men from the reserve to a regiment that is out of contact. The reserve fills up again by itself, a trickle from the rear and more for every farm, village and town quarter you hold: point at the count at the top to see how fast. Broken regiments run for the rear; once no enemy is close they rally, and some stragglers come back.</p>
   <h3>The ground</h3>
   <p><b>Farms, villages, crossings and the rest</b> are worth points every minute to whoever holds them, as their labels say. Some also help you: the <b>windmill</b> sees light troops hiding in woods, a <b>spring</b> rests the men on it, the <b>bivouac</b> gives men to the first side there, and a <b>chapel</b> steadies your whole army. The battle ends at nightfall after 25 minutes, or sooner if an army breaks.</p>
   <p><b>Garrisons</b> fire all round, take about a third of the losses from muskets and roundshot, cannot be charged by horse and are hard to storm: wear them down with fire and guns first. <b>Woods</b> keep out horse and guns, except along the paths, and block the guns' view. Skirmishers inside move freely, take a third of the hits, aim a quarter better, stay hidden beyond 160 paces until they fire, and are very hard to shift; formed troops crawl, lose their order, shoot worse, cannot form square and storm in badly: send them by the paths, three abreast, but light troops firing from the trees hit men on a path a third more often. Hover over any ground, or any regiment, for what it is doing. <b>Hedgerows and walls</b> give cover to men lining them, and anyone pushing through falls into disorder for a moment, which blunts a charge. <b>Contour lines</b> on the ground show the lie of the land: each line is a step of height, heavier every third step, and lines packed close together mean a steep slope. <b>Behind a ridge</b> you are hidden from the enemy guns; guns on high ground reach further. The <b>stream</b> can be waded only slowly, so armies cross at bridges and fords; a wide river cannot be waded at all. <b>Roads</b> speed columns; <b>ploughland</b> slows horses and guns.</p>
   <p><b>Tips:</b> pause with <kbd>Space</kbd> to give orders. Hold your ridge and let the columns come to you; two regiments firing on one column beats one on one. Form square only when the cuirassiers come, then go back to line. Send the Royals into French infantry that is already wavering or busy with your line, never into a square. Pull a battered regiment back and press <kbd>R</kbd> early.</p>
   <p><b>Who beats whom:</b> squares beat cavalry; cavalry beats lines, skirmishers and guns caught in the open; lines outshoot columns; a charging column smashes squares and shaken lines; guns tear through squares and columns. Hover over an enemy with one of yours selected to see the odds of firing and charging, and every melee shows a bar for who is winning.</p>
-  <p class="credits">Voices: "Yes Sir" and "I need to fall back at once!" by theuncertainman, "Oui" by Iceofdoom (Freesound, CC BY 4.0). Cries, shouts, music and battle sounds are made in the browser.</p>
+  <p class="credits">Voices: "Yes Sir" and "I need to fall back at once!" by theuncertainman, "Oui" by Iceofdoom (Freesound, CC BY 4.0). Grunts in the melee by phatphrogstudio (Pixabay). Musket by tuomas_data, marching by kave_msri and river by freesound_community (Pixabay). Cries, shouts, music and battle sounds are made in the browser.</p>
   <p>Squares stop cavalry dead but are slow and easy meat for guns. Men in line shoot best. Regiments that lose too many men or too much heart will run; officers rally them.</p>
 </div>
 

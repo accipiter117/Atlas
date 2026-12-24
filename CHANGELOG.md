@@ -1,11 +1,71 @@
 # Changelog
 
-## Sprite Forge and Over the Top: 1815, the undead British army (24 Dec 2026, on a branch for approval)
+## Sprite Forge and Over the Top: 1815, the undead British army (24 Dec 2026)
 - Every British unit now has an undead twin, made the same way as the undead French from its own living parts: six line variants (ribcage, fresh, torn flank, bandaged, forage cap, bare bones), grenadier, light infantryman, highlander, rifleman, sapper, officer, both foot gunners, the horse gunner, the heavy and light dragoons and hussar on dead horses, the 9-pounder and the limbered 9-pounder with its dead team and skeleton driver. Model ids are the living id plus `-undead`.
 - The faded redcoats, white bones, putrid flesh, stripped shakos, undead movement and the collapse into a heap of bones and rags all match the French.
 - The British soldier's light blue canteen is drawn in a fixed colour that no colour role fades, so it stayed bright on the dead; the undead now carry it a dull grey. The gunners' kit has the same canteen, so the undead French gunners were redrawn with it too.
 - `tools/gen/forge-undead.py` builds either nation (`line_variants()`, `army()` and `cavalry_and_guns()` take the nation); the French models came out unchanged.
 - Game sheets for 15 British units (all six line variants, highlanders, riflemen, light infantry, officer, heavy and light dragoons, the gun and both gunners) in `over-the-top-1815/sprites/undead/`, keys such as `gb_line_ud` and `gb_cav_ud` in `undead-meta.js`, each the same size and timing as the living sheet it stands in for. The Fight the undead mode does not use them yet.
+## A Not So Fragile Antiquity and Over the Top: 1815: marching, muskets, grunts, rivers and sound by distance (Dec 2026)
+
+- **Four recorded grunts in the melee**, never the same one twice running, each at a slightly different pitch. They replace the made-up melee shouts.
+- **Rivers and brooks can be heard**, louder the nearer you are, from a recording of a real stream (a Roman bath in Spain).
+- **Marching feet.** Each unit on foot beats its own time from how fast it is really going: a line steps slowly, a column quicker, a testudo or men wading slowest, a charge at a run. Skirmishers and men in disorder are out of step.
+- **Muskets (1815).** A recorded shot, layered man by man into a rolling volley, each one different in pitch, loudness and length. Rifles crack higher, and far-off fire is duller.
+- **Sound depends on where you are.** Everything fades to nothing well off screen. Whatever the selected unit is doing or standing beside is always heard, even if the camera is elsewhere. Horns, bugles, drums, guns and cheering still carry faintly across the field.
+
+## A Not So Fragile Antiquity and Over the Top: 1815: U hides the whole interface (Dec 2026)
+
+- **U** now clears everything off the screen: panels, unit names, morale bars, fight odds, place names and ground tips. Before, it only hid the panels. Press it again to bring it all back.
+- The same is on a **Hide** button at the top right, and a faint **Show** button stays there while the interface is hidden.
+- Orders and keys still work while it is hidden, and drawing a line or picking a target shows its marks for that moment.
+
+## Over the Top: 1815: Hold until dawn, and Napoleon's necromancy (Dec 2026)
+- New battle on the start screen, Hold until dawn: a day battle against the living French (8 minutes in a battle,
+  5 in a skirmish, 10 in a grand battle). At dusk the light fades over 75 seconds and the French draw off into the dark.
+  At nightfall Napoleon raises their dead in five waves over 9 minutes, the first from the French who fell by day,
+  where they fell, the rest climbing out of the ground between the ridges. At dawn the dead fall where they stand.
+  Survive unbroken to win. The clock shows the time to dusk, nightfall and dawn.
+- Every regiment of the dead now follows a living eagle-bearer with the eagle on its pole. Bring him down and the whole
+  regiment collapses into bones within about a second. Light troops pick him out more often.
+- Napoleon's necromancy (the new setting "The dead", on by default, and always on in Hold until dawn): the dead shoot
+  under half as well, fall half as easily again to muskets and blows, are a little easier to smash with roundshot, walk
+  slower, and never waver, rout or break off. They feel nothing, so morale does not apply.
+- Fire is their bane: braziers, the lamps of places you hold, camp fires and burning buildings burn the dead standing in
+  their light and slow them to half pace. In Hold until dawn each battle gives four braziers: select a foot regiment and
+  press E (or the Brazier button) to set one down in front of it. Laid by day, they light at dusk. Each burns about two
+  minutes, less for every man it burns. British troops fighting the dead by torchlight hit harder.
+- In Fight the undead under necromancy, the fallen dead rise again every 45 seconds, as many as have fallen, until the
+  dead have raised about 2.3 more men for each of your foot. They are not broken while they can still rise.
+- The dead no longer bleed: they burst into bone with a clatter of hollow clacks (a xylophone falling downstairs), a
+  regiment going at once ends on a sad trombone, and the risen groan as they get up, playing their fall backwards.
+- Night is real night in this battle: cold moonlight, dark enough that every fire matters, light enough to see the dead.
+- Memory: the night's sheets (risen line and the dead Guard) load at dusk only after the French horse and guns have gone
+  and their sheets are dropped; the living infantry sheets go once the night begins. The living officer sheet stays as
+  the eagle-bearer.
+- Tests: a new smoke test plays Hold until dawn through dusk, the rising, an eagle-bearer falling and the sunrise.
+
+## Frontier Strike, Decay look stage 6: shipped (Dec 2026)
+
+The Decay look is finished and live (Settings, Look, Decay; or the Look switch on the main menu, ?look=decay, or fps/decay.html):
+- A 1997-disc render: low resolution with hard pixels, wobbling corners, warped textures, a small palette with a dither, film grain, short coloured fog and neon glowing through it.
+- Its own pixel-art textures, baked corner light, neon signs, cables and puddles, painted skies, and a neon palette for each map.
+- Low-poly soldiers with glowing team marks (and a team-coloured rim at night), low-poly guns, a muzzle flash that lights the fog, and scopes with their own clear picture.
+- Lantern Row, a neon district in the rain at night, playable in both looks.
+- Its own HUD and menus in our own pixel font.
+- Faster than Standard, with a lighter version for weak devices.
+
+Proven the same game in both looks: a match replayed from its seed gives identical results in Standard and Decay (a browser test). Final screenshots of every map in docs/shots/decay/final/.
+
+## Frontier Strike, Decay look stage 5: speed and phones (Dec 2026)
+
+What you can try:
+- **Decay runs faster than Standard**: measured four to six times quicker per frame on every map, on a laptop screen and an emulated phone, because it draws far fewer pixels and its soldiers are much lighter.
+- **A lighter Decay for weak devices** (graphics set to Low, or a phone with little memory): shorter fog, no neon bloom and half the signs and cables.
+- On phones the Decay touch buttons stay see-through, and the HUD text is smaller on short screens.
+
+Look out for:
+- Your frame counter (Settings, Show frames per second) in Standard and Decay: this machine has no graphics card, so only your laptop can give the real numbers.
 
 ## Frontier Strike, Decay look stage 4: its own HUD and menus (Dec 2026)
 

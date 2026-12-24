@@ -24,7 +24,7 @@ import { Sound } from './render/audio.js';
 import { fxRandom } from './render/fxRandom.js';
 import { Input } from './ui/input.js';
 import { Hud, escapeHtml } from './ui/hud.js';
-import { lookOf, patchShaders, decayTheme, DecayView } from './render/decay.js';
+import { lookOf, patchShaders, decayTheme, DecayView, weakLook } from './render/decay.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -78,6 +78,9 @@ renderer.autoClear = false;
 // The look (Standard or Decay, a presentation choice only). Decay changes three.js's shared
 // shader pieces, so it has to happen here, before anything is drawn.
 const look = lookOf(params, settings.look);
+// Weak devices (Low graphics, or a touch screen with little memory) get the lighter Decay.
+const weakDevice = settings.quality === 'low' || (matchMedia('(pointer: coarse)').matches && (navigator.deviceMemory ?? 8) <= (rules.looks.decay.weak?.memoryGb ?? 4));
+if (look === 'decay' && (weakDevice || params.has('weak'))) rules.looks.decay = weakLook(rules.looks.decay);
 const decay = look === 'decay' ? (patchShaders(rules.looks.decay), new DecayView(renderer, rules.looks.decay)) : null;
 // Decay's guns are built at a 1997 polygon budget (before any gun is made).
 if (decay && rules.looks.decay.guns?.detail) setGunDetail(rules.looks.decay.guns.detail);

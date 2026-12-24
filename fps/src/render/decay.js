@@ -65,11 +65,33 @@ function mergeTheme(a, b) {
  * per-weather colours. Where the weather's own fog (already in theme) is shorter than the
  * Decay fog, the weather's wins, so Decay never hides more than the standard look does.
  */
+/**
+ * The lighter Decay for weak devices (decay.json weak): a shorter fog (so a shorter draw
+ * distance too), no bloom pass, and less dressing. Returns a new settings object.
+ */
+export function weakLook(cfg) {
+  const w = cfg.weak ?? {};
+  const out = { ...cfg, fogScale: w.fogScale ?? 1, glow: { ...cfg.glow, strength: (cfg.glow?.strength ?? 0) * (w.glow ?? 1) } };
+  const k = w.dressScale ?? 1, dress = cfg.art?.dress;
+  if (dress && k !== 1) {
+    const scale = (d) => {
+      const o = { ...d };
+      for (const key of ['signs', 'strips', 'ac', 'pipes', 'posters', 'cables', 'boards', 'puddles']) if (typeof o[key] === 'number') o[key] *= k;
+      if (o.caps) o.caps = Object.fromEntries(Object.entries(o.caps).map(([n, v]) => [n, Math.round(v * k)]));
+      return o;
+    };
+    out.art = { ...cfg.art, dress: { ...scale(dress), maps: Object.fromEntries(Object.entries(dress.maps ?? {}).map(([m, d]) => [m, scale(d)])) } };
+  }
+  return out;
+}
+
 export function decayTheme(theme, mapId, condId, cfg) {
   const perMap = cfg.themes?.[mapId] ?? {};
   const { conditions: mapConds, ...mapTheme } = perMap;
   const themed = mergeTheme(mergeTheme(mergeTheme(mergeTheme(theme, cfg.themes?.['*']), mapTheme), cfg.conditions?.[condId]), mapConds?.[condId]);
-  const own = theme.fog, mine = themed.fog;
+  const own = theme.fog;
+  if (themed.fog && (cfg.fogScale ?? 1) !== 1) themed.fog = themed.fog.map((v) => v * cfg.fogScale);
+  const mine = themed.fog;
   if (own && mine && own[1] < mine[1]) themed.fog = own;
   // Kept so a raised scope can see as far as the standard look does, and never further.
   themed.standardFog = own;
