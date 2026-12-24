@@ -827,3 +827,16 @@ One run of four games (no AI tuning numbers changed; the commanders reuse the en
 ## December 2026: contact means melee
 No AI numbers changed. Two preview games as a check: 1815 battle, seed 4242, French broke after 6 minutes (British
 losses 102, French 169); 225 BC skirmish, seed 4242, Gauls broke after 7 minutes. No errors.
+
+## December 2026: Over the Top: 1815, the dead (Hold until dawn and Fight the undead)
+The dead have a commander of their own (deadAi: march on the nearest enemy, charge from 120 paces). Seven single games,
+each its own run, British left standing where they began (a player who does nothing):
+- Hold until dawn, battle, seed 777, normal, day skipped, both sides by the AI: British lost 48 of 218 by dawn. The AI's
+  British went in with the bayonet, so melee did most of the killing. A second try the same way: the same.
+- Hold until dawn, battle, seed 777, normal, full day: the passive British lost no one by day (the French took the
+  places instead) and 45 of 218 at night. Roundshot killed 40 per cent of the dead (12 men a ball); cut to 9 men and a
+  15 per cent wider path. The dead now rise between the ridges, not behind the French one.
+- After that, day skipped: 98 of 218 lost by dawn (45 per cent), the last wave nearly through. Kept.
+- Fight the undead, battle, seed 4242: the dead broke in 2 minutes with no rising. With rising (1.4 a man) in 3 minutes;
+  at 2.3 a man, after 4 minutes, the passive British down from 218 to 109. Kept: a real player should do better.
+No errors in any game.

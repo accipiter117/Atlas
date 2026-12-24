@@ -219,6 +219,25 @@ window.SND = (() => {
       if (sample('grunt', x, y, rnd(.3, .48), rnd(.88, 1.1))) return;
       const o = out(x, y, .35), f = rnd(110, 200);   // until the recordings have loaded
       voice(o, ac.currentTime, { f0: f, f1: f * rnd(.7, 1.2), dur: rnd(.15, .35), vowel: ['a', 'e', 'u'][Math.random() * 3 | 0], vol: .4, rough: .6 }); },
+    // the dead: one of them falls apart, a clatter of hollow wooden clacks tumbling down in pitch like a
+    // xylophone falling downstairs, ending on a dull clonk
+    bones(x, y) {
+      if (!ok()) return; const o = out(x, y, .5), t0 = ac.currentTime, n = 4 + (Math.random() * 4 | 0); let t = t0, f = rnd(820, 1050);
+      for (let i = 0; i < n; i++) { burst(o, t, .03, rnd(1500, 3200), 9, .55); tone(o, t, f, f * .82, .06, .2, 'triangle'); t += rnd(.03, .08); f *= rnd(.8, .92); }
+      tone(o, t + .02, rnd(200, 260), 150, .14, .3, 'triangle'); burst(o, t + .02, .08, 420, 2, .4);
+    },
+    // a whole regiment of the dead collapsing at once: a long heap of clatter and a sad trombone "womp"
+    bonePile(x, y, men = 20) {
+      if (!ok()) return; const o = out(x, y, .7), t0 = ac.currentTime, n = Math.min(28, 10 + men * .6 | 0);
+      for (let i = 0; i < n; i++) { const t = t0 + rnd(0, .9) * Math.sqrt(i / n), f = rnd(500, 1300); burst(o, t, .035, rnd(1300, 3400), 9, .45); tone(o, t, f, f * .8, .05, .14, 'triangle'); }
+      const w = t0 + .75; tone(o, w, 330, 300, .22, .22, 'sawtooth'); tone(o, w + .24, 290, 250, .22, .2, 'sawtooth'); tone(o, w + .5, 250, 160, .6, .22, 'sawtooth');
+      burst(o, w + .5, .5, 300, 1.5, .25, 'lowpass');
+    },
+    // the dead getting up: a low groan of several voices
+    moan(x, y) {
+      if (!ok()) return; const o = out(x, y, .5), t0 = ac.currentTime;
+      for (let i = 0; i < 3; i++) { const f = rnd(70, 105); voice(o, t0 + i * rnd(.15, .35), { f0: f, f1: f * rnd(.7, .85), dur: rnd(1.1, 1.7), vowel: 'o', vowel2: 'u', vol: .3, rough: .8 }); }
+    },
     // an officer answers an order
     ack(british, x, y) { if (!ok()) return; const now = ac.currentTime; if (now - lastLine < 1.2) return; lastLine = now; sample(british ? 'yes' : 'oui', x, y, .8); },
     stinger(won) {

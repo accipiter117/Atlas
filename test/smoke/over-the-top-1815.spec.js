@@ -89,6 +89,49 @@ test('Fight the undead: the dead French load only when chosen, with their own na
   expect(errors).toEqual([]);
 });
 
+test('Hold until dawn: the French draw off at dusk, the dead rise behind living eagle-bearers, and the sun ends it', async ({ page }, info) => {
+  test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
+  test.setTimeout(180000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('over-the-top-1815/?seed=4242&size=skirmish');
+  await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
+  await page.locator('#intro [data-enemy=dawn]').click();
+  await expect(page.locator('#begin')).toHaveText('Take command', { timeout: 60000 });
+  await page.locator('#begin').click();
+  await page.locator('#bPause').click();
+  // a brazier laid by day, then on to dusk
+  expect(await page.evaluate(() => window.__dbg.layBrazier(window.__dbg.regs.find((r) => r.side === 'gb' && r.kind === 'line')))).toBe(true);
+  await page.evaluate(() => { window.__dbg.scSkip(); window.__dbg.step(3); });
+  expect(await page.evaluate(() => window.__dbg.sc.phase)).toBe('dusk');
+  await expect(page.locator('#clock')).toContainText('Nightfall');
+  // dusk lasts 75 seconds; the night's sheets load meanwhile
+  await page.evaluate(() => window.__dbg.step(Math.round(70 / 0.033)));
+  await page.waitForFunction(() => window.__dbg.sc.loaded, null, { timeout: 60000 });
+  await page.evaluate(() => window.__dbg.step(Math.round(20 / 0.033)));
+  const night = await page.evaluate(() => {
+    const d = window.__dbg.regs.filter((r) => r.dead && r.state !== 'gone');
+    return { phase: window.__dbg.sc.phase, living: window.__dbg.regs.filter((r) => r.side === 'fr' && !r.dead && r.state !== 'gone').length, dead: d.length,
+      eagles: d.every((r) => !r.off || r.off.key === 'fr_off'), bones: d.every((r) => r.men.every((m) => m.key.includes('_ud'))), lit: window.__dbg.sc.braz[0].fuel < 120 };
+  });
+  expect(night).toEqual({ phase: 'night', living: 0, dead: night.dead, eagles: true, bones: true, lit: true });
+  expect(night.dead).toBeGreaterThan(0);
+  // bring down an eagle-bearer: his regiment falls to bones within a couple of seconds
+  const fell = await page.evaluate(() => {
+    const r = window.__dbg.regs.find((q) => q.dead && q.state !== 'gone' && q.off && q.off.alive && !q.rising);
+    if (!r) return 'none';
+    r.off.alive = false; r.crumble = window.__dbg.T + 0.4; r.off = null; window.__dbg.step(Math.round(2.5 / 0.033));
+    return r.men.filter((m) => m.alive).length;
+  });
+  expect(fell === 'none' || fell === 0).toBe(true);
+  // and dawn ends it
+  await page.evaluate(() => { window.__dbg.sc.t = 1e6; window.__dbg.step(3); window.__dbg.scSkip(); window.__dbg.step(Math.round(8 / 0.033)); });
+  const end = await page.evaluate(() => ({ phase: window.__dbg.sc.phase, over: !document.getElementById('end').hidden, title: document.getElementById('endT').textContent }));
+  expect(end.phase).toBe('sunrise');
+  if (end.over) expect(['You held until dawn', 'Your division is broken']).toContain(end.title);
+  expect(errors).toEqual([]);
+});
+
 test('the 1815 battle: torches, a reserve that fills again, and places that help whoever holds them', async ({ page }, info) => {
   test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
   test.setTimeout(240000);
@@ -161,7 +204,7 @@ test('the 1815 battle: every unit shows its men and morale, and Fire and Attack 
   // each kind of unit has its own picture on its tab, and the orders fit on one row
   const pics = await page.evaluate(() => { const d = window.__dbg, by = {}; for (const b of document.querySelectorAll('#cards .tab')) by[d.regs[+b.dataset.i].type] = b.querySelector('img').src; return Object.values(by); });
   expect(new Set(pics).size).toBe(pics.length);
-  const tops = await page.locator('#orders button').evaluateAll((bs) => new Set(bs.map((b) => Math.round(b.getBoundingClientRect().top))).size);
+  const tops = await page.locator('#orders button').evaluateAll((bs) => new Set(bs.filter((b) => !b.hidden).map((b) => Math.round(b.getBoundingClientRect().top))).size);   // the Brazier button shows only in Hold until dawn
   expect(tops).toBe(1);
   // a foot unit and an enemy face to face, nobody else about; then press the button and click the enemy on the field
   const setUp = (gap, type) => page.evaluate(([g, ty]) => { const d = window.__dbg, me = d.regs[0].side, r = d.regs.find((q) => q.type === ty), t = d.regs.find((q) => q.side !== me && q.type === 'fr_line');
