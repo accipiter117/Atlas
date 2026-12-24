@@ -1,5 +1,14 @@
 # Changelog
 
+## Frontier Strike, Decay look: fixes after Lantern Row (Dec 2026)
+
+What you can try:
+- **No more pale blocks up close at night.** A soldier right beside you (a teammate at spawn with his torch on) washed out to a pale block in Decay. The night rim and self light now fade out within a few metres, and a torch can only brighten a Decay soldier so far.
+- **Dimmer puddles.** Lantern Row's puddles were bright yellow blobs; they now hold a faint tint of the nearest light, as wet ground should at night.
+- **The weather picker follows the map.** Lantern Row offers only its own night weather (random, rainy night or night); the other maps show the full list again.
+- **Each map has its own neon in Decay:** Colony amber and magenta, Refinery sodium orange and acid green, Outpost cyan, Broken Ridge red and violet, Range blue and violet, Halvard Valley cyan and pink. Lantern Row has the full set.
+- Lantern Row's haze is a touch darker in Decay, so soldiers stand out against it at 40 m in the rain.
+
 ## A Not So Fragile Antiquity and Over the Top: 1815: unit panels you can read, and Fire and Attack orders (Dec 2026)
 
 What you can try (both games):

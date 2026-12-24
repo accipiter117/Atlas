@@ -431,12 +431,20 @@ export class SoldierView {
       if (v.kind === 'sprite') v.mat.uniforms.shade.value = shade;
       else {
         // Decay at night: his rim and self-light switch on (dead bodies fade out with them).
-        if (v.model.userData?.decayNight) v.model.userData.decayNight.value = env.cond?.dark && s.alive ? 1 : 0;
+        // It fades out close to the camera (nearFull metres and in), where he is big enough to see
+        // anyway and a full rim washed him out to a pale block.
+        const decayNight = v.model.userData?.decayNight;
+        if (decayNight) {
+          const n = this.night ?? {}, dCam = Math.hypot(x - camX, z - camZ);
+          const near = Math.min(1, Math.max(0, (dCam - (n.nearFull ?? 3)) / Math.max(0.1, (n.farFull ?? 14) - (n.nearFull ?? 3))));
+          decayNight.value = env.cond?.dark && s.alive ? (n.nearMin ?? 0.25) + (1 - (n.nearMin ?? 0.25)) * near : 0;
+        }
         // A model is lit by the scene already; a torch or flare on him in the dark lifts him
         // the same amount as a sprite, and a hit flashes him pale.
         // The lift brightens his own colours (not a white glow, which flattened him to a cut-out).
         const lift = Math.max(0, shade - env.shade), f = v.flash * 0.6;
-        v.mat.color.setScalar(1 + lift * 6);
+        // Decay's flat-coloured soldiers saturate sooner, so their lift has a ceiling (decay.json soldiers.night.liftMax).
+        v.mat.color.setScalar(decayNight ? Math.min(1 + lift * 6, this.night?.liftMax ?? 2.5) : 1 + lift * 6);
         v.mat.emissive.setRGB(f + lift * 0.05, f * 0.95 + lift * 0.05, f * 0.85 + lift * 0.05);
       }
       // Their torch beam, when on in the dark.

@@ -7,6 +7,7 @@ const laptopOnly = (info) => test.skip(info.project.name.startsWith('touch'), 't
 
 test('menu shows sides, modes, bots and six classes with portraits', async ({ page }, info) => {
   laptopOnly(info);
+  test.setTimeout(90000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('fps/?test');
@@ -24,6 +25,14 @@ test('menu shows sides, modes, bots and six classes with portraits', async ({ pa
   await expect(page.locator('#pick-mode button')).toHaveCount(3, { timeout: 30000 });
   await expect(page.locator('#pick-size button')).toHaveCount(5);
   await page.screenshot({ path: 'test-results/fps-menu-halvard.png' });
+  // Lantern Row is always night: its weather picker offers only its own (random, rainy night,
+  // night), never daytime, and Colony gets the full list back.
+  await page.locator('#pick-map button', { hasText: 'Lantern' }).click();
+  await expect(page.locator('#pick-cond button')).toHaveCount(3, { timeout: 30000 });
+  await expect(page.locator('#pick-cond button', { hasText: 'Rainy night' })).toHaveCount(1);
+  await expect(page.locator('#pick-cond button', { hasText: /^Day/ })).toHaveCount(0);
+  await page.locator('#pick-map button').first().click();
+  await expect(page.locator('#pick-cond button')).toHaveCount(7, { timeout: 30000 });
   expect(errors).toEqual([]);
 });
 

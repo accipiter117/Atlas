@@ -303,7 +303,12 @@ function drawMenu() {
   choices($('pick-look'), ['standard', 'decay'].map((v) => ({ value: v, label: t(`look.${v}`) })), look, switchLook);
   choices($('pick-map'), rules.mapOrder.filter((m) => !rules.maps[m].practice).map((m) => ({ value: m, label: t(rules.maps[m].nameKey) })), settings.map, (v) => { settings.map = v; saveSettings(); showMap(v); drawMenu(); });
   if (!['random', ...rules.conditions.order].includes(settings.conditions)) settings.conditions = 'day';
-  choices($('pick-cond'), ['random', ...rules.conditions.order].map((c) => ({ value: c, label: t(c === 'random' ? 'cond.random' : rules.conditions.conditions[c].nameKey) })), settings.conditions, (v) => { settings.conditions = v; saveSettings(); showMap(settings.map); drawMenu(); });
+  // A map that allows only some weather (Lantern Row: rainy night) offers only those; the saved
+  // choice is kept for the other maps and shown again when you switch back.
+  const allowedCond = rules.maps[settings.map]?.conditions?.filter((c) => rules.conditions.conditions[c]);
+  const condList = allowedCond?.length ? (allowedCond.length > 1 ? ['random', ...allowedCond] : allowedCond) : ['random', ...rules.conditions.order];
+  const condShown = condList.includes(settings.conditions) ? settings.conditions : condList[0];
+  choices($('pick-cond'), condList.map((c) => ({ value: c, label: t(c === 'random' ? 'cond.random' : rules.conditions.conditions[c].nameKey) })), condShown, (v) => { settings.conditions = v; saveSettings(); showMap(settings.map); drawMenu(); });
   // A map built for some modes only (Halvard Valley: Conquest and Breakthrough) offers just those.
   const modes = modesFor(settings.map);
   if (!modes.includes(settings.mode)) settings.mode = modes[0];

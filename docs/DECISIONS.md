@@ -1744,3 +1744,10 @@ Cost, with 20 soldiers in view at 1280 by 720 (software drawing, so only for com
 - rainNight (a dark, rainy night) is a condition but not in conditions.order, so it is never chosen at random for the other maps.
 - Decay: the dressing amounts can be overridden per map (art.dress.maps); Lantern Row is dressed at about twice the density with a taller city skyline (art.sky.lantern) and its own fog and colours (themes.lantern). The other maps' Decay themes are as set in the earlier art passes.
 
+## Frontier Strike, Decay: fixes after Lantern Row (Dec 2026)
+- **Night light fades close up** (decay.json soldiers.night nearFull, farFull, nearMin): full from 14 m out, down to a quarter at 3 m and closer. Close soldiers are big enough to see, and full rim plus a torch lift washed them out. **Torch lift ceiling** (liftMax 2.5) for Decay's flat-coloured soldiers only; Standard's lift is unchanged.
+- **Puddles** are unlit, so their tint must stay low in a night scene: base 0.04 plus 0.32 of the light's colour at opacity 0.4 (Lantern Row 0.24 and 0.32).
+- **Weather picker** shows only a map's allowed conditions (random among them if more than one); the saved choice is kept for other maps. Matches the sim rule that already forced a map's own weather.
+- **Per-map neon** (dress.maps.<map>.neon) gives each map its own sign, strip and billboard colours: the restyle of the existing maps' Decay themes the brief asked for, on top of the per-map skies, skylines and fog from earlier passes.
+- **Lantern Row haze darkened** (#2a1838 to #1c0f26): in rainy night the 40 m check read 1.14 to 1.17 by brightness (the soldier differed from the fog mostly in colour); now 1.42 and 1.56 against Standard's 1.2 to 1.6 there. Rain makes single readings noisy, so take two or three.
+

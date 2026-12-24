@@ -733,7 +733,7 @@ function cached(key, make) { if (!texCache.has(key)) texCache.set(key, make()); 
  */
 function dress(root, map, theme, cfg, mapId = '') {
   // dress.maps.<map> overrides any amount for one map (the neon district is dressed far denser).
-  const A = cfg.art ?? {}, D = { ...(A.dress ?? {}), ...(A.dress?.maps?.[mapId] ?? {}) }, neon = A.neon ?? ['#ff2e88', '#28e0ff'];
+  const A = cfg.art ?? {}, D = { ...(A.dress ?? {}), ...(A.dress?.maps?.[mapId] ?? {}) }, neon = D.neon ?? A.neon ?? ['#ff2e88', '#28e0ff'];
   const g = new THREE.Group();
   g.userData.decayDress = true;
   const lights = [];
@@ -849,7 +849,7 @@ function dress(root, map, theme, cfg, mapId = '') {
     let best = null, bd = 1e9;
     for (const L of allLights) { const d = Math.hypot(L.x - x, L.z - z); if (d < bd) { bd = d; best = L; } }
     if (!best || bd > (D.puddleReach ?? 9)) continue;
-    const s = 1 + hashN(c, r, 94) * 1.4, col = best.c.map((q) => 0.08 + q * 0.55);
+    const s = 1 + hashN(c, r, 94) * 1.4, col = best.c.map((q) => (D.puddleBase ?? 0.08) + q * (D.puddleTint ?? 0.55));
     puddleM.add(GEO.plane, mat4(x, groundAt(map, x, z) + 0.025, z, hashN(c, r, 95) * 3, s, s * 0.8, 1, -Math.PI / 2), null, col);
   }
   const add = (merge, material, opts = {}) => {

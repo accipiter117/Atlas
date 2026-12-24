@@ -95,3 +95,16 @@ test('Decay guns and muzzle fog settings are sane', () => {
   assert.ok(cfg.muzzleFog.ms > 0 && cfg.muzzleFog.ms <= 400);
   assert.ok(cfg.soldiers.markGlow >= 0 && cfg.soldiers.markGlow <= 4);
 });
+
+test('Decay night light fades close up, torch lift has a ceiling, puddles stay dim, and map neon lists are colours', () => {
+  const n = cfg.soldiers.night;
+  assert.ok(n.nearFull >= 0 && n.farFull > n.nearFull && n.farFull <= 40);
+  assert.ok(n.nearMin >= 0 && n.nearMin <= 1);
+  assert.ok(n.liftMax >= 1 && n.liftMax <= 7);
+  const dress = cfg.art.dress;
+  for (const d of [dress, ...Object.values(dress.maps ?? {})]) {
+    if (d.puddleOpacity !== undefined) assert.ok(d.puddleOpacity > 0 && d.puddleOpacity <= 0.6);
+    if (d.puddleTint !== undefined) assert.ok(d.puddleTint >= 0 && d.puddleTint <= 0.6);
+    for (const c of d.neon ?? []) assert.match(c, /^#[0-9a-f]{6}$/i);
+  }
+});

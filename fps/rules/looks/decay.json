@@ -132,8 +132,8 @@
       }
     },
     "lantern": {
-      "haze": "#2a1838",
-      "sky": "#1a1028",
+      "haze": "#1c0f26",
+      "sky": "#140a20",
       "skyTop": "#06040c",
       "fog": [
         28,
@@ -236,7 +236,7 @@
         "pad"
       ],
       "puddleReach": 9,
-      "puddleOpacity": 0.55,
+      "puddleOpacity": 0.4,
       "signRadius": 6,
       "signStrength": 0.9,
       "stripRadius": 5,
@@ -253,10 +253,56 @@
             "signs": 140,
             "cables": 90,
             "boards": 20
-          }
+          },
+          "puddleTint": 0.24,
+          "puddleOpacity": 0.32
+        },
+        "colony": {
+          "neon": [
+            "#ffb020",
+            "#ff2e88",
+            "#ff6a3a"
+          ]
+        },
+        "refinery": {
+          "neon": [
+            "#ffb020",
+            "#9dff3a",
+            "#ff5a1f"
+          ]
+        },
+        "outpost": {
+          "neon": [
+            "#28e0ff",
+            "#9dff3a",
+            "#e8f4ff"
+          ]
+        },
+        "ridge": {
+          "neon": [
+            "#ff2e88",
+            "#b45cff",
+            "#ff4040"
+          ]
+        },
+        "range": {
+          "neon": [
+            "#28e0ff",
+            "#b45cff",
+            "#5a7cff"
+          ]
+        },
+        "halvard": {
+          "neon": [
+            "#28e0ff",
+            "#ff2e88",
+            "#ffd060"
+          ]
         }
       },
-      "_note": "maps: per-map overrides of any of these amounts."
+      "_note": "maps: per-map overrides of any of these amounts. Puddles take the nearest light's colour as puddleBase plus puddleTint times that colour, at puddleOpacity (they are unlit, so they must stay dim to sit in a night scene). A map's neon list gives it its own sign, strip and billboard colours (Colony amber and magenta, Refinery sodium and acid green, Outpost cyan, Broken Ridge red and violet, Range blue and violet, Halvard Valley cyan and pink); Lantern Row uses the full set.",
+      "puddleBase": 0.04,
+      "puddleTint": 0.32
     },
     "floorPatterns": [
       "gravel",
@@ -371,9 +417,13 @@
     "night": {
       "rim": 0.3,
       "rimPower": 2,
-      "self": 0.08
+      "self": 0.08,
+      "nearFull": 3,
+      "farFull": 14,
+      "nearMin": 0.25,
+      "liftMax": 2.5
     },
-    "_note": "night: in the dark only, a rim of the team colour on faces turned side on to the camera (rim strength, rimPower sharpness) and a self-light on his own colours (self), so soldiers read against a night background; depth tested, so walls still hide them."
+    "_note": "night: in the dark only, a rim of the team colour on faces turned side on to the camera (rim strength, rimPower sharpness) and a self-light on his own colours (self), so soldiers read against a night background; depth tested, so walls still hide them. Close up the night light fades: full from farFull metres out, down to nearMin of it at nearFull and closer. liftMax caps how far a torch or flare brightens a Decay soldier's colours (Standard's soldiers keep their own lift)."
   },
   "guns": {
     "detail": "low"
