@@ -40,7 +40,48 @@ const UNDEAD = {
   tags: { fr_line: 'risen from the field', fr_volt: 'dug up and loading', fr_gren: 'still in their bearskins', fr_guard: 'who never surrendered', fr_cav: 'bones in steel', fr_hus: 'riding again', fr_art: 'served by the dead' },
 };
 const LIVING = { the: 'the French', The: 'The French', army: 'French army', adj: 'French' };
-let undeadPick = new URLSearchParams(location.search).get('enemy') === 'undead', undeadNow = false, battleSeed = 1, FOE = LIVING;
+// Napoleon's necromancy: how the dead fight, in every battle they are in (unless the setting says "as the living").
+// Reasoning (docs/DECISIONS.md): a dead man shoots under half as well and falls half as easily again, so in a firefight
+// he is worth about a third of a living man, and in a melee at night against torches a little more. He never wavers,
+// so he fights to the last instead of breaking at a third down, and that buys some of it back. What holds him together
+// is the eagle-bearer, a living officer with the standard: shoot him and his whole regiment falls to bones.
+const DEAD = {
+  acc: .45,                                  // rusted muskets and empty sockets: share of their shots that still hit
+  hit: { shot: 1.5, melee: 1.5 },            // how much more often a musket ball or a blow kills one of them
+  ball: { reach: 1.15, kills: 9 },           // a roundshot through dry bones: a little wider path, more men before it stops (7 for the living)
+  blow: .8,                                  // their own blows in a melee, against a living man's
+  torch: 1.4,                                // British fighting them hand to hand by torchlight at night
+  speed: .82,                                // stiff joints
+  eagle: { pick: .05, skirm: .3, wait: .4, crumble: 1.4 },  // share of shots aimed at the eagle-bearer (line, light troops); seconds before and over which his men fall
+  // fire: a man of the dead standing in its light burns away (chance a second) and walks at half pace
+  // Fight the undead: the dead army starts the size of the living one, so at about a third of the strength it would
+  // fold in minutes. Instead its fallen rise again: every so often, as many as it has lost since, up to so many more
+  // men for each British foot soldier at the start. The living French are about 270 men; to match them the dead need
+  // about three times that, so about 550 more, which is 2.3 for each of your 240 or so foot.
+  again: { budget: 2.3, every: 45 },
+  fire: { brazier: { r: 70, burn: .18 }, lamp: { r: 55, burn: .1 }, camp: { r: 50, burn: .1 }, blaze: { r: 95, burn: .25 }, slow: .5 },
+};
+// Hold until dawn: a day battle against the living French; at dusk they draw off into the dark, and at nightfall
+// Napoleon raises the fallen, each new regiment led by a living eagle-bearer. Hold until the sun comes up.
+const DAWN = {
+  day: { skirmish: 300, battle: 480, grand: 600 },     // seconds of daylight
+  dusk: 75, night: { skirmish: 360, battle: 540, grand: 600 }, sunrise: 20,
+  away: { horse: 30, all: 65 },              // seconds into dusk by which the French horse and guns, then everyone, have gone
+  // the night's dead, all waves together: so many for each British foot soldier still standing at dusk, by difficulty.
+  // At about a third of a living man each, 2.2 of them is roughly 0.75 of your strength, spread over five waves.
+  budget: 2.2, diff: { easy: .8, normal: 1, hard: 1.25 },
+  waves: [{ at: .02, fallen: .5 }, { at: .18, share: .15 }, { at: .35, share: .2 }, { at: .52, share: .25 }, { at: .68, share: .4, guard: 1 }],
+  reg: 24, least: 12, gather: 190, rise: 2.4, // men to a regiment of the dead, the fewest, how far its fallen can lie apart, seconds to stand up
+  // braziers the British can light (E): how many, seconds to light, how long one burns, seconds of fuel each man it burns uses
+  braziers: { n: 4, light: 3, fuel: 120, cost: 4 },
+  numbers: [3, 6, 9, 14, 17, 21, 24, 26, 39, 40, 43, 47, 50, 59, 63, 64, 69, 75, 88, 96, 101, 102, 108],
+};
+let foePick = ['undead', 'dawn'].includes(new URLSearchParams(location.search).get('enemy')) ? new URLSearchParams(location.search).get('enemy') : 'french';
+let undeadPick = foePick === 'undead', undeadNow = false, battleSeed = 1, FOE = LIVING, deadRules = 'necro';
+// the scenario's state: phase (day, dusk, night, sunrise, null outside it), time in phase, how dark (0 to 1)
+const SC = { kills: {}, on: false, phase: null, t: 0, dark: 0, wave: 0, budget: 0, used: 0, fallen: [], braz: [], brazLeft: 0, srcs: [], srcT: 0, loaded: false, nums: 0 };
+const necro = r => r.dead && (SC.on || deadRules === 'necro');
+const AG = { budget: 0, lost: 0, t: 0 };   // Fight the undead: men the dead can still raise, men lost since the last rising
 const phone = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4;
 const deadKeys = () => [...new Set(Object.values(UNDEAD.swap).flat())].filter(k => !phone || !UNDEAD.swap.fr_line.includes(k) || UNDEAD.phoneVariants.includes(k));
 // a regiment of the dead's name and short name, from its living ones
@@ -69,7 +110,7 @@ async function loadSprites(onProgress) {
 async function useEnemy(dead) {
   const living = Object.keys(UNDEAD.swap);
   if (dead) {
-    for (const k of living) delete IMG[k];
+    for (const k of living) if (k !== 'fr_off') delete IMG[k];   // the living officer stays: he is the eagle-bearer
     if (!window.UNDEAD_META) await loadScript(UNDEAD.meta);
     const ks = deadKeys(); for (const k of ks) META[k] = window.UNDEAD_META[k];
     await loadKeys(ks.filter(k => !IMG[k]), UNDEAD.dir);
@@ -77,6 +118,14 @@ async function useEnemy(dead) {
     for (const k of Object.keys(IMG)) if (!living.includes(k) && UNDEAD.swap && Object.values(UNDEAD.swap).flat().includes(k)) delete IMG[k];
     await loadKeys(living.filter(k => !IMG[k]), 'sprites/');
   }
+}
+// Hold until dawn: the sheets the night needs (risen line in all their variants and the dead Guard), fetched at dusk
+// once the French horse and guns have gone and their sheets are dropped, so memory never holds both armies whole
+const NIGHT_KEYS = () => [...UNDEAD.swap.fr_line.filter(k => !phone || UNDEAD.phoneVariants.includes(k)), 'fr_guard_ud'];
+async function loadNight() {
+  if (!window.UNDEAD_META) await loadScript(UNDEAD.meta);
+  const ks = NIGHT_KEYS(); for (const k of ks) META[k] = window.UNDEAD_META[k];
+  await loadKeys(ks.filter(k => !IMG[k]), UNDEAD.dir);
 }
 async function loadKeys(keys, dir, onProgress = () => {}) {
   let done = 0;
@@ -106,6 +155,7 @@ function frameOf(key, anim, t) {
 }
 const animLen = (key, anim) => { const A = META[key].anims[anim]; return A ? A.ms * A.n : 0; };
 function drawSprite(ctx, key, anim, dir, t, vx, vy, z, alpha, shadow) {
+  if (!IMG[key]) return;   // a sheet not loaded (or just dropped): draw nothing rather than fail
   const S = META[key]; const [A, col] = frameOf(key, anim, t);
   let rn = DIRS[dir], flip = false; if (S.mirror[rn]) { rn = S.mirror[rn]; flip = true; }
   const row = S.rows.indexOf(rn); const im = shadow ? IMG[key].sil : IMG[key].im; if (!HOUSES.has(key)) z *= US;
@@ -566,13 +616,13 @@ const SKIRM = { pick: .2 };
 const FWD = a => ({ x: Math.cos(a), y: Math.sin(a) }), LAT = a => ({ x: -Math.sin(a), y: Math.cos(a) });
 
 function addReg(side, type, name, n, x, y, face, opts = {}) {
-  if (undeadNow && side === UNDEAD.side) [name, opts.short] = deadNames(type, name, opts.short, regs.length);
+  if (undeadNow && side === UNDEAD.side && !opts.dead) [name, opts.short] = deadNames(type, name, opts.short, regs.length);
   const ty = TYPES[type];
   const r = { side, type, ty, kind: ty.kind, name, short: opts.short || name, x, y, face, tx: x, ty2: y, tface: face, maxMen: n,
     form: ty.kind === 'skirm' ? 'skirm' : ty.kind === 'cav' ? 'cavline' : ty.kind === 'art' ? 'battery' : (opts.form || 'line'),
     files: opts.files || 0, morale: 100, state: 'ok', men: [], off: null, fireT: rnd(1, 3), forming: 0, hold: false,
     target: null, charge: null, melee: null, lastHit: -99, rallied: 0, ai: opts.ai || null, flag: side, reserve: !!opts.reserve,
-    hidden: !!opts.hidden, id: regs.length, recoil: 0, broken: false, routT: 0, brig: opts.brig || '', garrison: null, wantG: null, dis: 0, path: [], queue: [] };
+    hidden: !!opts.hidden, dead: !!opts.dead || (undeadNow && side === UNDEAD.side), id: regs.length, recoil: 0, broken: false, routT: 0, brig: opts.brig || '', garrison: null, wantG: null, dis: 0, path: [], queue: [] };
   if (ty.kind === 'art') {
     for (let g = 0; g < n; g++) {
       r.men.push(mkFig(r, ty.gun, 'gun', g)); r.men.push(mkFig(r, ty.ram, 'ram', g)); r.men.push(mkFig(r, ty.lin, 'lin', g));
@@ -587,7 +637,7 @@ function addReg(side, type, name, n, x, y, face, opts = {}) {
   regs.push(r); return r;
 }
 function mkFig(r, key, role, gun) {
-  if (undeadNow && r.side === UNDEAD.side) key = deadKey(r, key);
+  if (r.dead && !(role === 'off' && (SC.on || deadRules === 'necro'))) key = deadKey(r, key);   // under necromancy the officer is a living eagle-bearer
   const f = { reg: r, key, role, gun, x: r.x, y: r.y, anim: 'idle', t: rnd(0, 2000), dir: dirOf(Math.cos(r.face), Math.sin(r.face)),
     alive: true, pend: -1, kneel: false, jx: rnd(-6, 6), jy: rnd(-6, 6), busy: 0 };
   figs.push(f); return f;
@@ -758,24 +808,34 @@ const muzzle = m => { const a = m.dir * Math.PI / 4; return { x: m.x + Math.cos(
 function kill(m, how, from) {
   if (!m.alive) return; m.alive = false; const r = m.reg; r._al = null;
   const ang = from ? Math.atan2(m.y - from.y, m.x - from.x) : rnd(0, 6.28);
-  if (m.role !== 'gun') { gore(m.x, m.y, how === 'ball' ? 4 : how === 'melee' ? 2.5 : r.kind === 'cav' ? 3 : 1.7, ang); if (Math.random() < .45) SND.cry(m.x, m.y); }
+  const bones = r.dead && m.role !== 'off';
+  if (r.dead && m.role !== 'off') AG.lost++;
+  if (r.dead) SC.kills[m.role === 'off' ? 'eagle' : how] = (SC.kills[m.role === 'off' ? 'eagle' : how] || 0) + 1;
+  if (bones) boneBurst(m.x, m.y, how === 'ball' ? 9 : how === 'fire' ? 4 : 6, ang);
+  else if (m.role !== 'gun') { gore(m.x, m.y, how === 'ball' ? 4 : how === 'melee' ? 2.5 : r.kind === 'cav' ? 3 : 1.7, ang); if (Math.random() < .45) SND.cry(m.x, m.y); }
   m.anim = m.role === 'gun' ? 'death' : (META[m.key].anims['death-fall'] ? 'death-fall' : 'death'); m.t = 0; m.deadT = 0;
   bodies.push(m);
-  if (m.role === 'off') { r.off = null; hurt(r, 14); toast(r, `${r.short}: the officer is down`); return; }
+  if (m.role === 'off') { r.off = null;
+    if (necro(r)) { r.crumble = T + DEAD.eagle.wait; toast(r, `The eagle falls: ${r.short} crumble to bones`, true); return; }
+    hurt(r, 14); toast(r, `${r.short}: the officer is down`); return; }
   hurt(r, 100 / Math.max(r.maxMen, 10) * 1.7);
   r.lastHit = T;
   if (r.kind === 'art' && strength(r) === 0) { for (const g of r.men) if (g.alive && g.role === 'gun') g.silent = true; }
 }
-function hurt(r, amt) { r.morale = Math.max(0, r.morale - amt * r.ty.disc * (r.side === 'gb' ? D.gbDisc : D.frDisc)); }
+function hurt(r, amt) { if (necro(r)) return;   // the dead feel nothing
+  r.morale = Math.max(0, r.morale - amt * r.ty.disc * (r.side === 'gb' ? D.gbDisc : D.frDisc)); }
 function shootAt(m, e, acc) {
   const r = m.reg, mz = muzzle(m), pool = e.kind === 'art' ? alive(e).filter(x => x.role !== 'gun') : alive(e).concat(e.off && e.off.alive ? [e.off] : []);
   if (!pool.length) return;
   let tgt = pool[0], bd = 1e9; for (let k = 0; k < 3; k++) { const c = pool[Math.random() * pool.length | 0]; const d = dist(c, m); if (d < bd) { bd = d; tgt = c; } }
   // skirmishers choose their mark: a fifth of their shots go at the officer (or, against guns, a gunner)
   if (r.form === 'skirm' && Math.random() < SKIRM.pick) { if (e.off && e.off.alive && e.kind !== 'art') tgt = e.off; }
+  // against the dead, men are told to bring down the eagle-bearer: light troops pick him out more often
+  if (necro(e) && e.off && e.off.alive && Math.random() < (r.form === 'skirm' ? DEAD.eagle.skirm : DEAD.eagle.pick)) tgt = e.off;
   const range = r.ty.range || 200, d = dist(m, tgt);
   let p = acc * (r.side === 'gb' ? D.gbAcc : D.frAcc) * (1 - 0.55 * clamp(d / range, 0, 1));
   p *= (FIRE_AT[formOf(e)] || 1) * (e.ty.armour || 1);
+  if (necro(r)) p *= DEAD.acc; if (necro(e) && tgt.role !== 'off') p *= DEAD.hit.shot;
   p *= coverMul(tgt, m); if (r.morale < 35) p *= .7; if (r.dis > 0) p *= TERR.disFire;
   if (MAP.isWood(m.x, m.y) && !r.garrison) p *= r.form === 'skirm' ? TERR.wood.aim : TERR.wood.own;
   if (ambushed(r, e, m.x, m.y)) p *= TERR.path.ambush;
@@ -809,8 +869,9 @@ function updateBalls(dt) {
       if (b.h < 30) { for (const t of treesNear(b.x, b.y, 7)) if (!b.hitT || !b.hitT.has(t)) { (b.hitT ??= new Set()).add(t); damageTree(t, 55, .2); } }
       if (b.h < 26) { const bd = buildingAt(b), k = bd ? 'b' + MAP.buildings.indexOf(bd) : null; if (bd && !(b.hitB ??= new Set()).has(k)) { b.hitB.add(k); damageBuilding(bd, rnd(TERR.wreck.ball[0], TERR.wreck.ball[1])); fx.push({ k: 'dust', x: b.x, y: b.y, t: 0, life: .9, n: 8 }); if (Math.random() < .5) { b.dead = true; break; } } }
       if (b.h < 24 && MAP.isWood(b.x, b.y) && Math.random() < .08) { b.dead = true; fx.push({ k: 'dust', x: b.x, y: b.y, t: 0, life: .9, n: 6 }); break; }
-      if (b.h < 24 && b.kills < 7) for (const m of figs) {
-        if (!m.alive || b.hit.has(m)) continue; const rr = m.reg.kind === 'cav' ? 10 : m.role === 'gun' ? 0 : m.reg.kind === 'art' ? 3 : 4.5;
+      if (b.h < 24 && b.kills < DEAD.ball.kills) for (const m of figs) {
+        if (!m.alive || b.hit.has(m)) continue; const bone = necro(m.reg) && m.role !== 'off'; if (!bone && b.kills >= 7) continue;
+        const rr = (m.reg.kind === 'cav' ? 10 : m.role === 'gun' ? 0 : m.reg.kind === 'art' ? 3 : 4.5) * (bone ? DEAD.ball.reach : 1);
         if (Math.abs(m.x - b.x) < rr && Math.abs(m.y - b.y) < rr && (m.reg.side !== 'gb' || Math.random() < D.frAcc)) { if (m.reg.garrison && Math.random() > garr(m.reg.garrison, 'ball')) { b.hit.add(m); continue; } b.hit.add(m); b.kills++; kill(m, 'ball', { x: b.x - b.vx, y: b.y - b.vy }); m.reg.underFire = T; hurt(m.reg, 1.5); }
       }
     }
@@ -825,11 +886,14 @@ function updateReg(r, dt) {
   const ms = alive(r), n = strength(r);
   if (n === 0 && r.state !== 'gone') { r.state = 'gone'; leaveGarrison(r); return; }
   if (r.hidden) return;
+  if (r.crumble && T >= r.crumble) { crumble(r); return; }
+  if (r.rising > 0) { r.rising -= dt; return; }   // the risen are still getting to their feet
   r.forming = Math.max(0, r.forming - dt);
   // at a spring their own side holds, men who are standing easy recover much faster
   const atRest = !r.melee && !r.moving && MAP.objectives.some(o => o.gives === 'spring' && o.holder === r.side && Math.hypot(o.x - r.x, o.y - r.y) < o.r) ? GIVE.rest : 1;
-  // morale
-  if (r.state !== 'rout') {
+  // morale (the dead have none: they never waver or run)
+  if (necro(r)) { r.morale = 100; }
+  else if (r.state !== 'rout') {
     if (T - r.lastHit > 5) r.morale = Math.min(100, r.morale + (r.off && r.off.alive ? 1.4 : .6) * Math.max(atRest, holds(r.side, 'shrine') ? GIVE.heart : 1) * dt);
     if (n < r.maxMen * .35 && r.kind !== 'art' && !r.joining) r.morale = Math.min(r.morale, 20);
     if (r.morale <= 28) rout(r);
@@ -885,7 +949,8 @@ function updateReg(r, dt) {
     if (e.state === 'rout' || e.state === 'gone' || strength(e) === 0) { r.melee = null; r.mEff = null; r.mu = null; r.charge = null; r.tx = r.x; r.ty2 = r.y; }
     else { speed = 0;
       const eff = r.mEff ?? 1, mom = r.mAttacker && T - (r.mStart || 0) < 4 ? 1.4 : 1;
-      if (Math.random() < .045 * strength(r) * eff * mom * dt) { const pool = alive(e).filter(m => m.role !== 'gun'); const vic = pool[Math.random() * pool.length | 0]; if (vic) kill(vic, 'melee', r); }
+      const bonesK = necro(r) ? DEAD.blow : necro(e) ? DEAD.hit.melee * (torchesOn() ? DEAD.torch : 1) : 1;
+      if (Math.random() < .045 * strength(r) * eff * mom * bonesK * dt) { const pool = alive(e).filter(m => m.role !== 'gun'); const vic = pool[Math.random() * pool.length | 0]; if (vic) kill(vic, 'melee', r); }
       // morale drains by how the fight is going: their weight of blows against ours
       const ratio = ((e.melee === r ? e.mEff : 1) ?? 1) * strength(e) / Math.max(.1, eff * strength(r));
       hurt(r, clamp(4 * ratio, 1, 14) * dt); if (Math.random() < dt * 4) SND.clash(r.x, r.y); if (Math.random() < dt * 2.5) SND.melee(r.x, r.y); }
@@ -894,6 +959,7 @@ function updateReg(r, dt) {
   // passing through a friendly unit: its ranks open to let them by, but it slows them down
   if (r.moving && !r.charge && r.state !== 'rout' && regs.some(o => o !== r && o.side === r.side && o.state !== 'gone' && !o.hidden && !o.garrison && Math.hypot(o.x - r.x, o.y - r.y) < (regRadius(o) + regRadius(r)) * .45)) speed *= CONTACT.friend;
   speed *= tmul;
+  if (necro(r)) { speed *= DEAD.speed; if (r.inFire) speed *= DEAD.fire.slow; }
   if (r.garrison) speed = 0;
   // march by way of a bridge or ford when the stream is in the way
   let gx = r.tx, gy = r.ty2, wantFace = r.tface;
@@ -1018,6 +1084,7 @@ function doShot(m, e, acc) {
   m.busy = (fl + rl) / 1000; m.reloadAt = fl / 1000; m.shot = { t: fl * .38 / 1000, e, acc };
 }
 function updateFig(m, dt) {
+  if (m.rising) { m.t = Math.max(0, m.t - dt * 1000 * m.rising); if (m.t === 0) { m.rising = 0; m.anim = 'idle'; } return; }   // getting up: the fall played backwards
   m.t += dt * 1000;
   if (!m.alive) { m.deadT += dt; return; }
   if (m.shot) { m.shot.t -= dt; if (m.shot.t <= 0) { const s = m.shot; m.shot = null; if (s.e.state !== 'gone') shootAt(m, s.e, s.acc); } }
@@ -1468,8 +1535,8 @@ function aiTick(me = 'fr') {
   const frSpent = regs.filter(r => r.side === me && r.kind !== 'art' && (r.state === 'gone' || strength(r) < r.maxMen * .35)).length;
   if (!gb.length) return;
   for (const r of regs) {
-    if (r.side === me && r.melee && r.state === 'ok' && (r.side !== 'gb' || DEMO || r.auto) && T - (r.mStart || 0) > BREAK.wait && r.morale < 45 && r.morale > 25 && meleeOdds(r) > 2.2) breakOff(r);
-    if (r.side !== me || r.state === 'rout' || r.state === 'gone' || r.melee) continue;
+    if (r.side === me && r.melee && r.state === 'ok' && !necro(r) && (r.side !== 'gb' || DEMO || r.auto) && T - (r.mStart || 0) > BREAK.wait && r.morale < 45 && r.morale > 25 && meleeOdds(r) > 2.2) breakOff(r);
+    if (r.side !== me || r.state === 'rout' || r.state === 'gone' || r.melee || r.leaving) continue;
     const ai = r.ai || (r.ai = {});
     const own = r.side === 'gb' && !DEMO;   // one of yours, left to act alone or under an AI commander
     if (own) { if (!r.auto || TUT.active) continue; applyCommand(r, ai); }
@@ -1477,6 +1544,7 @@ function aiTick(me = 'fr') {
       if (T > D.guard * SZ.time || frSpent >= (size === 'skirmish' ? 2 : 3) || score[foe] > score[me] + 6) { r.hidden = false; ai.role = 'assault'; ai.obj = MAP.objectives.filter(o => o.holder === foe).sort((a, b) => b.value - a.value)[0] || MAP.objectives[0]; toast(r, undeadNow ? UNDEAD.words.guard : 'The Imperial Guard advances!', true); }
       else continue;
     }
+    if (necro(r) && (r.kind === 'line' || r.kind === 'skirm')) { deadAi(r, gb); continue; }
     const near = (pred, from = r) => gb.filter(pred).sort((a, b) => Math.hypot(a.x - from.x, a.y - from.y) - Math.hypot(b.x - from.x, b.y - from.y))[0];
     const gbCav = gb.find(c => c.kind === 'cav' && Math.hypot(c.x - r.x, c.y - r.y) < 260 && (c.charge === r || c.moving));
     if (strength(r) < r.maxMen * .65 && canReinforce(r)) reinforce(r);
@@ -1584,15 +1652,15 @@ function setup() {
   document.querySelectorAll('.size button[data-s]').forEach(x => { x.classList.toggle('on', x.dataset.s === size); x.setAttribute('aria-pressed', x.dataset.s === size); });
   D = DIFFS[diff]; startReserves(); endHold = { gb: 0, fr: 0 };
   regs = []; figs = []; bodies = []; fx = []; smoke = []; balls = []; T = 0; over = false; aiT = 0; props = []; seen.clear();
-  score = { gb: 0, fr: 0 }; scoreT = 0; group = new Set();
+  score = { gb: 0, fr: 0 }; scoreT = 0; group = new Set(); scStart();
   // a fixed field for testing or sharing: add ?seed=123 to the address
   const seedQ = forcedSeed || +new URLSearchParams(location.search).get('seed');
   const seedN = seedQ || (Math.random() * 2 ** 31 | 0);
   // the dead only when their sheets are in (and never in the tutorial, which is fought against the living)
   undeadNow = undeadPick && !forcedSeed && !!window.UNDEAD_META; FOE = undeadNow ? UNDEAD.words : LIVING; battleSeed = seedN;
   if ($('foeName')) $('foeName').textContent = undeadNow ? 'The dead' : 'French';
-  document.querySelectorAll('.enemy button').forEach(x => { const on = (x.dataset.enemy === 'undead') === undeadPick; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
-  document.querySelectorAll('.udintro').forEach(p => { p.hidden = !undeadPick; });
+  document.querySelectorAll('.enemy button').forEach(x => { const on = x.dataset.enemy === foePick; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  showFoeIntro();
   groundNow = forcedSeed ? 'country' : groundPick === 'random' ? DEAL[seedN % DEAL.length] : groundPick;
   document.querySelectorAll('.ground button').forEach(x => { x.classList.toggle('on', x.dataset.g === groundPick); x.setAttribute('aria-pressed', x.dataset.g === groundPick); });
   buildTerrain(seedN, { ground: groundNow }); bloodC = mk(WW, WH); bctx = bloodC.getContext('2d'); wearReset();
@@ -1675,6 +1743,7 @@ function setup() {
   addReg('fr', 'fr_guard', '1er Grenadiers à Pied de la Garde', 24, cx, 80, S, { short: 'the Old Guard', form: 'column', hidden: true });
   }
   aiPlan('fr'); if (DEMO) aiPlan('gb');
+  AG.lost = 0; AG.t = 0; AG.budget = undeadNow && deadRules === 'necro' ? Math.round(DEAD.again.budget * regs.filter(r => r.side === 'gb' && (r.kind === 'line' || r.kind === 'skirm')).reduce((a, r) => a + r.maxMen, 0) * (DAWN.diff[diff] || 1)) : 0;
   initStrip();
   sel = regs.find(r => r.type === 'gb_high') || regs[0]; group = new Set([sel]); follow = true; cam.x = sel.x; cam.y = sel.y - 120;
   buildCards();
@@ -1720,12 +1789,14 @@ function drawScene() {
   }
   // bodies first (on the ground), then everything standing sorted by depth
   for (const m of bodies) { if (!inView(m.x, m.y)) continue; const v = w2s(m.x, m.y); drawSprite(ctx, m.key, m.anim, m.dir, m.t, v.x, v.y, z, m.deadT > 120 ? .6 : null); }
+  for (const m of SC.fallen) { if (!inView(m.x, m.y)) continue; const v = w2s(m.x, m.y); drawSprite(ctx, m.key, m.anim, m.dir, m.t, v.x, v.y, z); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const list = [];
   for (const p of props) if (inView(p.x, p.y)) list.push({ y: p.y, p });
   for (const m of figs) if (m.alive && inView(m.x, m.y)) list.push({ y: m.y, m });
+  for (const b of SC.braz) if (inView(b.x, b.y)) list.push({ y: b.y, braz: b });
   for (const r of regs) if (r.off && r.off.alive && !r.hidden && r.kind !== 'cav' && r.kind !== 'art' && inView(r.off.x, r.off.y)) list.push({ y: r.off.y + .1, flag: r });
-  if (torchesOn()) { for (const r of regs) if (!r.hidden && r.state !== 'gone') for (const t of torchesOf(r)) if (inView(t.x, t.y)) list.push({ y: t.y, torch: t });
+  if (torchesOn()) { for (const r of regs) if (!r.hidden && r.state !== 'gone' && !r.dead) for (const t of torchesOf(r)) if (inView(t.x, t.y)) list.push({ y: t.y, torch: t });
     for (const l of lamps) if (SIDES.includes(l.o.holder) && inView(l.x, l.y)) list.push({ y: l.y, torch: l }); }
   for (const f of fires) if (inView(f.x, f.y)) list.push({ y: f.y + 2, fire: f });
   list.sort((a, b) => a.y - b.y);
@@ -1733,6 +1804,7 @@ function drawScene() {
     if (o.m) { if (o.m.reg.hidden) continue; const v = w2s(o.m.x, o.m.y); drawSprite(ctx, o.m.key, o.m.anim, o.m.dir, o.m.t, v.x, v.y - stepBob(o.m) * z, z); }
     else if (o.flag) drawFlag(ctx, o.flag);
     else if (o.torch) drawTorch(ctx, o.torch, z);
+    else if (o.braz) drawBrazier(ctx, o.braz, z);
     else if (o.fire) { const v = w2s(o.fire.x, o.fire.y); ctx.setTransform(z, 0, 0, z, Math.round(v.x), Math.round(v.y)); drawFire(ctx, 0, 0, 13 * o.fire.s, 17 * o.fire.s); ctx.setTransform(1, 0, 0, 1, 0, 0); }
     else { const p = o.p, v = w2s(p.x, p.y);
       if (p.kind === 'house') { const L = houseLook(p), d = p.b.dmg * p.k; if (p.tower) drawTower(ctx, v, z, L.f); drawSprite(ctx, p.spr, L.anim, p.dir, L.t, v.x, v.y, z); if (p.spr === 'windmill' && L.f < 3) drawSails(ctx, v, z);
@@ -1756,7 +1828,7 @@ function drawScene() {
   // flashes and dust
   for (const f of fx) { const v = w2s(f.x, f.y);
     if (f.k === 'flash') { ctx.fillStyle = `rgba(255,${f.big ? 200 : 235},${f.big ? 90 : 150},${1 - f.t / f.life})`; ctx.beginPath(); ctx.arc(v.x, v.y, (f.big ? 5 : 1.8) * z, 0, 7); ctx.fill(); }
-    if (f.k === 'chip') { const vv = w2s(f.x, f.y - f.z); ctx.fillStyle = '#b89c6a'; const s = Math.max(1, 1.2 * z); ctx.fillRect(vv.x - s / 2, vv.y - s / 2, s, s); }
+    if (f.k === 'chip') { const vv = w2s(f.x, f.y - f.z); ctx.fillStyle = f.c || '#b89c6a'; const s = Math.max(1, 1.2 * z); ctx.fillRect(vv.x - s / 2, vv.y - s / 2, s, s); }
     if (f.k === 'drop') { const vv = w2s(f.x, f.y - f.z); ctx.fillStyle = BLOOD[2]; const s = Math.max(1, f.r * z); ctx.fillRect(vv.x - s / 2, vv.y - s / 2, s, s); }
     if (f.k === 'burst') { const p = f.t / f.life; ctx.globalAlpha = 1 - p;
       for (let i = 0; i < 9; i++) { const a = f.ang + (i - 4) * .3, d = (3 + p * 12 * f.s) * z * (.6 + (i % 3) * .25); ctx.fillStyle = BLOOD[i % 4];
@@ -1775,7 +1847,7 @@ function drawScene() {
 // picture of glows (lightC), an eighth of the screen's size, which the lens uses to lift the night where it falls.
 // Looks only: nobody sees or shoots any better by them.
 const TORCH = { when: 'night', reach: 125, held: 120, fire: 165, blaze: 190, flash: 70 };
-const torchesOn = () => TORCH.when === 'always' || (TORCH.when === 'night' && lens.grim);
+const torchesOn = () => TORCH.when === 'always' || (TORCH.when === 'night' && (lens.grim || SC.dark > .3));
 let glowBlob = null, warmBlob = null, lightC = null, lctx = null;
 function makeGlow() {
   const blob = stops => { const c = mk(128, 128), g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); stops.forEach(([k, col]) => r.addColorStop(k, col)); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return c; };
@@ -1810,8 +1882,9 @@ function drawLight() {
   if (!lightC || !lctx) return; const K = 8, z = cam.z * Q / K; lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.globalCompositeOperation = 'source-over'; lctx.fillStyle = '#000'; lctx.fillRect(0, 0, lightC.width, lightC.height);
   lctx.globalCompositeOperation = 'lighter';
   const put = (x, y, r, a) => { const v = w2s(x, y), rr = r * z; if (v.x < -r * z * K || v.x > SW + r * z * K || v.y < -r * z * K || v.y > SH + r * z * K) return; lctx.globalAlpha = clamp(a, 0, 1); lctx.drawImage(glowBlob, v.x / K - rr, v.y / K - rr * .8, rr * 2, rr * 1.6); };
-  if (torchesOn()) { for (const r of regs) if (r.torch && r.state !== 'gone' && !r.hidden) for (const t of r.torch) put(t.x, t.y - 14, TORCH.reach, .72 * flick(t.k)); for (const l of lamps) if (SIDES.includes(l.o.holder)) put(l.x, l.y - 14, TORCH.held, .72 * flick(l.k)); }
+  if (torchesOn()) { for (const r of regs) if (r.torch && r.state !== 'gone' && !r.hidden && !r.dead) for (const t of r.torch) put(t.x, t.y - 14, TORCH.reach, .72 * flick(t.k)); for (const l of lamps) if (SIDES.includes(l.o.holder)) put(l.x, l.y - 14, TORCH.held, .72 * flick(l.k)); }
   for (const f of fires) put(f.x, f.y - 6, TORCH.fire * f.s, .95 * flick(f.x));
+  for (const b of SC.braz) if (b.fuel > 0 && T >= b.ready && SC.dark > .3) put(b.x, b.y - 16, TORCH.fire * .9 * clamp(b.fuel / DAWN.braziers.fuel, .5, 1), .95 * flick(b.k));
   for (const b of MAP.buildings) if (b.fireT > 0) put(b.x, b.y, TORCH.blaze, .95 * flick(b.x));
   for (const f of fx) if (f.k === 'flash') put(f.x, f.y, TORCH.flash * (f.big ? 3 : 1), (1 - f.t / f.life) * .6);
   lctx.globalAlpha = 1;
@@ -1831,7 +1904,8 @@ function drawFlag(ctx, r) {
       ctx.fillStyle = c; ctx.fillRect(X, Y + j, 1, 1);
     }
   }
-  if (r.side === 'fr') { ctx.fillStyle = '#d6b04a'; ctx.fillRect(-1, -top - 3, 3, 3); }
+  if (r.side === 'fr' && necro(r)) { ctx.fillStyle = '#e2bf55'; ctx.fillRect(-4, -top - 5, 9, 2); ctx.fillRect(-1, -top - 7, 3, 3); ctx.fillRect(-1, -top - 3, 3, 3); ctx.fillStyle = '#8a6a22'; ctx.fillRect(-4, -top - 4, 9, 1); }   // the eagle on its pole
+  else if (r.side === 'fr') { ctx.fillStyle = '#d6b04a'; ctx.fillRect(-1, -top - 3, 3, 3); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
 }
 
@@ -1849,7 +1923,7 @@ function initGL() {
 in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}`));
       gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#version 300 es
 precision highp float;in vec2 v;out vec4 o;
-uniform sampler2D img,lm;uniform vec2 res,foc;uniform float r0,span,maxR,lens,squash,vig,sun,grim,grain,seed;
+uniform sampler2D img,lm;uniform vec2 res,foc;uniform float r0,span,maxR,lens,squash,vig,sun,grim,grain,seed,night;
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec4 sharp(vec2 s){return textureLod(img,(floor(s)+.5)/res,0.);}
 void main(){
@@ -1887,6 +1961,8 @@ void main(){
     // firelight: where it falls the night lifts, and what it shows is warm
     float L=clamp(texture(lm,src/res).r,0.,1.);g*=1.-.14*(1.-L);
     col.rgb=mix(g,col.rgb*vec3(1.12,.98,.78),.74*L*grim);col.rgb+=vec3(.12,.052,.008)*L*L;}
+  // night (Hold until dawn): cold moonlight, dark enough that fire matters but light enough to see the dead coming
+  if(night>0.){float L2=clamp(texture(lm,src/res).r,0.,1.);vec3 n=col.rgb*vec3(.5,.56,.74)+vec3(.006,.01,.022);n=mix(n,col.rgb*vec3(1.12,.95,.76),min(1.,L2*1.2));col.rgb=mix(col.rgb,n,night);}
   float vg=smoothstep(.25,1.25,length(d)/R);
   col.rgb*=1.-vig*vg;col.rgb+=vec3(.025,.018,.0)*(1.-vg)*(1.-grim);
   if(sun>0.){vec3 c2=(col.rgb-.5)*1.14+.52;float l=dot(c2,vec3(.299,.587,.114));c2=mix(vec3(l),c2,1.15);
@@ -1901,7 +1977,7 @@ void main(){
       gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw gl.getProgramInfoLog(pr); gl.useProgram(pr);
       const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      for (const n of ['res', 'foc', 'r0', 'span', 'maxR', 'lens', 'squash', 'vig', 'sun', 'grim', 'grain', 'seed', 'img', 'lm']) glU[n] = gl.getUniformLocation(pr, n);
+      for (const n of ['res', 'foc', 'r0', 'span', 'maxR', 'lens', 'squash', 'vig', 'sun', 'grim', 'grain', 'seed', 'img', 'lm', 'night']) glU[n] = gl.getUniformLocation(pr, n);
       glLight = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, glLight); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
       glTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, glTex);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -1919,7 +1995,7 @@ function composite() {
   gl.uniform2f(glU.res, SW, SH); gl.uniform2f(glU.foc, focus.x * Q, focus.y * Q);
   gl.uniform1f(glU.r0, lens.band * base * .5 + focus.r * Q); gl.uniform1f(glU.span, base * .6);
   gl.uniform1f(glU.maxR, (3 + 34 * lens.blur) * (.75 + cam.z * .25) * Q); gl.uniform1f(glU.lens, lens.lens); gl.uniform1f(glU.squash, 1.5);
-  gl.uniform1f(glU.vig, lens.grim ? .45 : .42); gl.uniform1f(glU.sun, lens.sun && !lens.grim ? 1 : 0); gl.uniform1f(glU.grim, lens.grim ? 1 : 0);
+  gl.uniform1f(glU.vig, lens.grim ? .45 : .42); gl.uniform1f(glU.sun, lens.sun && !lens.grim ? 1 : 0); gl.uniform1f(glU.grim, lens.grim ? 1 : 0); gl.uniform1f(glU.night, SC.on ? SC.dark : 0);
   // the grain changes 24 times a second, like film, unless the player asks for less motion
   gl.uniform1f(glU.grain, lens.grain); gl.uniform1f(glU.seed, stillGrain ? 7 : Math.floor(performance.now() / 41.7) % 997 * 1.37);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -2212,7 +2288,7 @@ addEventListener('keydown', e => {
   if (k === 'f') follow = !follow;
   if (k === 'm') $('bSound').click();
   if (k === 'u') document.body.classList.toggle('noui');
-  const cmd = { v: 'fire', n: 'attack', l: 'line', c: 'column', q: 'square', k: 'skirm', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff' }[k];
+  const cmd = { v: 'fire', n: 'attack', l: 'line', c: 'column', q: 'square', k: 'skirm', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff', e: 'brazier' }[k];
   if (cmd) command(cmd);
 });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
@@ -2221,6 +2297,7 @@ function command(c) {
   if (!tutGate(c)) return; tutOn(c);
   if (c === 'fire' || c === 'attack') { aimOrder(c); buildCards(); return; }
   aim = null;
+  if (c === 'brazier') { if (layBrazier(sel)) SND.ack(true, sel.x, sel.y); buildCards(); return; }
   SND.ack(true, sel.x, sel.y);
   if (c === 'auto') { const on = !ms.every(r => r.auto); for (const r of ms) setAuto(r, on, ms.length > 1); if (ms.length > 1) toast(sel, on ? `${ms.length} units act on their own orders` : `${ms.length} units back under your command`); buildCards(); return; }
   for (const r of ms) { if (r.auto) setAuto(r, false, true); commandOne(r, c, ms.length === 1); }
@@ -2246,6 +2323,7 @@ function buildCards() {
       const c = b.dataset.c, k = s.kind;
       const eng = c === 'fire' || c === 'attack';
       b.disabled = eng ? !mine().some(r => canEngage(r, c)) : (k === 'art' && c !== 'hold' && c !== 'halt' && c !== 'reinforce') || (k === 'cav' && (c === 'square' || c === 'skirm')) || (c === 'skirm' && k !== 'skirm') || (c === 'square' && k !== 'line');
+      if (c === 'brazier') { b.hidden = !SC.on; b.disabled = !SC.on || SC.brazLeft <= 0 || k === 'cav' || k === 'art'; b.querySelector('small').textContent = SC.on ? `E ${SC.brazLeft}` : 'E'; }
       b.classList.toggle('arm', aim === c); b.classList.toggle('on', (eng && !!s.mode && s.mode.k === c) || (c === s.form) || (c === 'hold' && s.hold) || (c === 'auto' && s.auto) || (c === 'column' && s.form === 'cavcol') || (c === 'line' && s.form === 'cavline'));
     }
   }
@@ -2264,7 +2342,7 @@ function updateCards() {
   const rb = $('orders').querySelector('[data-c=reinforce]'); if (rb && sel) rb.classList.toggle('ready', canReinforce(sel));
   const kb = $('orders').querySelector('[data-c=breakoff]'); if (kb && sel) kb.classList.toggle('ready', sel.side === 'gb' && !!sel.melee && !breakWhy(sel));
   for (const c of ['fire', 'attack']) { const b = $('orders').querySelector(`[data-c=${c}]`); if (b) { b.classList.toggle('on', !!(sel && sel.mode && sel.mode.k === c)); b.classList.toggle('arm', aim === c); } }
-  const left = Math.max(0, TERR.limit - T), m = Math.floor(left / 60), s2 = Math.floor(left % 60); $('clock').textContent = `${m}:${String(s2).padStart(2, '0')}`;
+  const left = Math.max(0, TERR.limit - T), m = Math.floor(left / 60), s2 = Math.floor(left % 60); $('clock').textContent = SC.on ? scClock() : `${m}:${String(s2).padStart(2, '0')}`;
   $('score').textContent = `${score.gb} : ${score.fr}`;
 }
 let toasts = [];
@@ -2283,23 +2361,218 @@ function checkEnd(dt = 0) {
   const lost = side => regs.filter(r => r.side === side).reduce((a, r) => a + r.maxMen - strength(r), 0);
   const mins = () => T < 90 ? 'barely a minute' : Math.round(T / 60) + ' minutes';
   const finish = (title, text, won) => { over = true; $('endT').textContent = title; $('endP').textContent = `${text} Points ${score.gb} to ${score.fr}. British losses ${lost('gb')} men, ${undeadNow ? 'the dead' : 'French'} ${lost('fr')}.`; $('end').hidden = false; SND.stinger(won); if (DEMO) setTimeout(() => { $('end').hidden = true; setup(); }, 8000); };
+  if (SC.on && SC.won) { finish('You held until dawn', `The sun is up and the dead lie in heaps of bone before your line. ${SC.used} of them rose in the night.`, true); return; }
   for (const s of ['gb', 'fr']) {
+    if (SC.on && s === 'fr' && (SC.phase !== 'day' || regs.some(r => r.dead))) continue;
+    if (s === 'fr' && undeadNow && AG.budget >= DAWN.least) continue;   // the dead are not broken while they can still rise   // the night is not won by breaking the dead, only by lasting it out
     const rs = regs.filter(r => r.side === s && r.kind !== 'art' && !(s === 'fr' && r.type === 'fr_guard' && r.hidden));
     const broken = rs.filter(r => r.state === 'rout' || r.state === 'gone' || strength(r) < r.maxMen * .25).length;
     const dead = rs.filter(r => r.state === 'gone' || strength(r) < r.maxMen * .25).length;
     endHold[s] = broken >= Math.ceil(rs.length * .6) ? endHold[s] + dt : 0;
     if (endHold[s] > 12 || dead >= Math.ceil(rs.length * .6)) {
+      if (s === 'fr' && SC.on) { startDusk(true); endHold.fr = 0; continue; }
       if (s === 'fr') finish(undeadNow ? 'The dead are broken' : 'The French army breaks', undeadNow ? `After ${mins()} of fighting the dead fall back into the ground they came from.` : `After ${mins()} of fighting the French fall back in disorder.`, true);
+      else if (SC.on && SC.phase !== 'day') finish('Your division is broken', `The dead overrun your line ${SC.phase === 'sunrise' ? 'with the sun already rising' : 'before dawn'}. Tomorrow night your fallen will march with them.`, false);
       else finish('Your division is broken', undeadNow ? `The dead carry the field after ${mins()}, and your fallen will rise with them.` : `The French carry the field after ${mins()}.`, false);
       return;
     }
   }
-  if (T >= TERR.limit) {
+  if (T >= TERR.limit && !SC.on) {
     if (score.gb > score.fr) finish('The field is yours', 'Night falls with your men holding the ground that matters.', true);
     else if (score.fr > score.gb) finish(undeadNow ? 'The dead hold the field' : 'The French hold the field', undeadNow ? 'Night falls, and it belongs to the dead: they hold more of the ground that matters.' : 'Night falls with the French holding more of the ground that matters.', false);
     else finish('Neither side gives way', 'Night falls on a drawn field.', false);
   }
 }
+
+// ---------------- the dead: bones, the eagle and fire ----------------
+// bits of bone thrown up where one of the dead falls apart, and the clatter (the sound is rationed so a whole
+// regiment going down at once is a heap of bones, not a machine gun)
+let boneSndT = -9;
+function boneBurst(x, y, n, ang) {
+  for (let i = 0; i < n; i++) { const a = ang + rnd(-1.2, 1.2), v = rnd(18, 46);
+    fx.push({ k: 'chip', c: i % 3 ? '#e4dcc2' : '#a89c80', x: x + rnd(-3, 3), y: y - rnd(4, 18), vx: Math.cos(a) * v, vy: Math.sin(a) * v * .5, z: 0, vz: rnd(24, 60), t: 0, life: rnd(.7, 1.2) }); }
+  fx.push({ k: 'dust', x, y, t: 0, life: .7, n: 5 });
+  if (T - boneSndT > .09) { boneSndT = T; SND.bones(x, y); }
+}
+// the eagle-bearer is down (or the sun is up): his men fall where they stand, one after another, in a second or so
+function crumble(r) {
+  if (!r.crumbling) { r.crumbling = true; for (const m of alive(r)) m.crumbleAt = T + rnd(0, DEAD.eagle.crumble); SND.bonePile(r.x, r.y, strength(r)); r.charge = null; }
+  for (const m of alive(r).slice()) if (T >= m.crumbleAt) kill(m, 'crumble');
+  if (r.off && r.off.alive && !alive(r).length) { r.off.alive = false; r.off = null; mist(r.x, r.y, 3); }
+}
+// pale mist where the dead come up out of the ground
+function mist(x, y, n = 2) { for (let i = 0; i < n; i++) smokePuff(x + rnd(-12, 12), y + rnd(-6, 4), rnd(6, 10), rnd(3, 6), rnd(3, 5), .28); }
+// what burns the dead: braziers (Hold until dawn), the lamps of places the British hold, camp fires and burning
+// buildings. Rebuilt twice a second.
+function fireSources() {
+  const out = [], dark = SC.on ? SC.dark > .3 : torchesOn(), F = DEAD.fire;
+  for (const b of SC.braz) if (b.fuel > 0 && T >= b.ready && dark) out.push({ x: b.x, y: b.y, r: F.brazier.r, burn: F.brazier.burn, b });
+  if (dark) for (const l of lamps) if (l.o.holder === 'gb') out.push({ x: l.x, y: l.y, r: F.lamp.r, burn: F.lamp.burn });
+  for (const f of fires) out.push({ x: f.x, y: f.y, r: F.camp.r, burn: F.camp.burn });
+  for (const b of MAP.buildings) if (b.fireT > 0) out.push({ x: b.x, y: b.y, r: F.blaze.r, burn: F.blaze.burn });
+  return out;
+}
+function burnDead(dt) {
+  if ((SC.srcT -= dt) <= 0) { SC.srcT = .5; SC.srcs = fireSources(); }
+  for (const r of regs) {
+    if (!r.dead || r.state === 'gone' || r.hidden || !necro(r)) continue;
+    r.inFire = false; const R = regRadius(r) + 30;
+    for (const f of SC.srcs) {
+      if (Math.abs(f.x - r.x) > f.r + R || Math.abs(f.y - r.y) > f.r + R) continue;
+      for (const m of alive(r).slice()) { if (Math.hypot(m.x - f.x, m.y - f.y) > f.r) continue; r.inFire = true;
+        if (Math.random() < f.burn * dt) { kill(m, 'fire', f); for (let i = 0; i < 3; i++) fx.push({ k: 'chip', c: i ? '#ffb040' : '#ffe080', x: m.x + rnd(-3, 3), y: m.y - rnd(6, 20), vx: rnd(-8, 8), vy: rnd(-4, 4), z: 0, vz: rnd(30, 60), t: 0, life: .6 });
+          if (f.b) f.b.fuel -= DAWN.braziers.cost; } }
+    }
+  }
+}
+// the dead's own commander: no fear, no refitting, no clever plans. Each regiment marches on the nearest living
+// enemy (a little keener on men behind walls, who hold the places) and goes in with the bayonet as soon as it is close.
+function deadAi(r, foes) {
+  if (r.rising > 0 || r.charge || r.crumbling) return;
+  let t = null, bd = 1e9;
+  for (const e of foes) { const d = Math.hypot(e.x - r.x, e.y - r.y) * (e.garrison ? .85 : 1); if (d < bd) { bd = d; t = e; } }
+  if (!t) return;
+  const d = Math.hypot(t.x - r.x, t.y - r.y);
+  if (r.kind === 'skirm') { if (d > 190 && (!r.moving || Math.hypot(r.tx - t.x, r.ty2 - t.y) > 80)) { const a = Math.atan2(t.y - r.y, t.x - r.x); order(r, { type: 'move', x: t.x - Math.cos(a) * 170, y: t.y - Math.sin(a) * 170, face: a }); } return; }
+  if (d < (t.kind === 'cav' ? 70 : 120)) { order(r, { type: 'charge', target: t }); return; }
+  if (r.kind === 'line' && r.form !== 'column') setForm(r, 'column');
+  if (!r.moving || Math.hypot(r.tx - t.x, r.ty2 - t.y) > 60) order(r, { type: 'move', x: t.x, y: t.y });
+}
+
+// ---------------- Hold until dawn ----------------
+const scLen = () => SC.phase === 'day' ? DAWN.day[size] : SC.phase === 'dusk' ? DAWN.dusk : SC.phase === 'night' ? DAWN.night[size] : DAWN.sunrise;
+function scStart() {
+  Object.assign(SC, { kills: {}, on: foePick === 'dawn' && !forcedSeed, phase: null, t: 0, dark: 0, wave: 0, budget: 0, used: 0, fallen: [], braz: [], brazLeft: DAWN.braziers.n, srcs: [], srcT: 0, loaded: false, nums: 0, horseGone: false, allGone: false, won: false });
+  if (SC.on) SC.phase = 'day';
+}
+// the living French go off into the dusk: walking to their own edge of the field, and gone when they reach it
+// (or, for those still on the field when the light has gone, simply lost in the dark)
+function vanish(r) { r.state = 'gone'; r.hidden = true; leaveGarrison(r); r.melee = null; r.charge = null; for (const m of r.men) m.alive = false; if (r.off) r.off.alive = false; r._al = null;
+  for (const o of regs) if (o.melee === r || o.charge === r) { o.melee = null; o.charge = null; o.mEff = null; } }
+function startDusk(early) {
+  SC.phase = 'dusk'; SC.t = 0;
+  toast({ side: 'fr' }, early ? 'The French army breaks, and the light is going: they draw off into the dusk' : 'Dusk: the French draw off into the dark. Something stirs among their dead', true);
+  SND.drumRoll(WW / 2, 60);
+  for (const r of regs) if (r.side === 'fr' && !r.dead && r.state !== 'gone') { r.leaving = true; r.hidden = false; r.charge = null; r.melee = null; r.mode = null; r.target = null; if (r.garrison) leaveGarrison(r); order(r, { type: 'move', x: r.x, y: 24 }); }
+}
+// sheets of the living French that the night no longer needs, dropped to make room for the dead
+const dropSheets = keys => { for (const k of keys) delete IMG[k]; };
+function startNight() {
+  SC.phase = 'night'; SC.t = 0; SC.dark = 1; FOE = UNDEAD.words; if ($('foeName')) $('foeName').textContent = 'The dead';
+  // the French dead of the day turn to bones where they lie (each to one of the dead's sheets), and the living
+  // French infantry sheets go
+  const nk = NIGHT_KEYS().filter(k => k !== 'fr_guard_ud' && IMG[k]);
+  for (const m of bodies.filter(b => b.reg.side === 'fr' && !b.reg.dead)) SC.fallen.push(m);
+  bodies = bodies.filter(b => !(b.reg.side === 'fr' && !b.reg.dead));
+  SC.fallen.forEach((m, i) => { m.key = nk[(i * 7 + battleSeed) % nk.length]; m.anim = 'death'; m.t = animLen(m.key, 'death'); m.deadT = 99; });
+  dropSheets(['fr_line', 'fr_gren', 'fr_guard', 'fr_volt']);
+  const inf = regs.filter(r => r.side === 'gb' && (r.kind === 'line' || r.kind === 'skirm') && r.state !== 'gone').reduce((a, r) => a + strength(r), 0);
+  SC.budget = Math.round(DAWN.budget * Math.max(60, inf) * (DAWN.diff[diff] || 1));
+  toast({ side: 'fr' }, 'Night. Somewhere beyond the ridge a drum is beating', true);
+}
+// lay out men in groups for regiments: greedily, the nearest to each other first
+function groups(spots, max, least) {
+  const left = spots.slice(), out = [];
+  while (left.length) { const a = left.shift(); left.sort((p, q) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(q.x - a.x, q.y - a.y));
+    const g = [a]; while (g.length < max && left.length && Math.hypot(left[0].x - a.x, left[0].y - a.y) < DAWN.gather) g.push(left.shift()); out.push(g); }
+  // groups too small are topped up with older dead coming out of the ground beside them
+  for (const g of out) while (g.length < least) { const b = g[Math.random() * g.length | 0]; g.push({ x: clamp(b.x + rnd(-40, 40), 30, WW - 30), y: clamp(b.y + rnd(-30, 30), 30, WH - 30), grave: true }); }
+  return out;
+}
+function graves(n, guard) {
+  const out = []; let left = n;
+  // the older dead come up anywhere in the ground between the two ridges, some of them uncomfortably close
+  while (left > 0) { const k = Math.min(DAWN.reg, left), x = rnd(140, WW - 140), y0 = clamp(MAP.frRidgeY(x) + (MAP.ridgeY(x) - MAP.frRidgeY(x)) * rnd(.15, .6), 50, WH - 200), g = [];
+    for (let i = 0; i < k; i++) g.push({ x: clamp(x + rnd(-70, 70), 30, WW - 30), y: clamp(y0 + rnd(-40, 40), 30, WH - 30), grave: true });
+    out.push(g); left -= k; }
+  if (guard) { const x = WW / 2 + rnd(-300, 300), y0 = clamp(MAP.frRidgeY(x) - 80, 50, WH / 2), g = []; for (let i = 0; i < DAWN.reg; i++) g.push({ x: x + rnd(-60, 60), y: y0 + rnd(-35, 35), grave: true }); g.guard = true; out.push(g); }
+  return out;
+}
+// one regiment of the dead stands up: its men where they lay, its eagle-bearer stepping out of the dark beside them
+function raise(g) {
+  const cx = g.reduce((a, s) => a + s.x, 0) / g.length, cy = g.reduce((a, s) => a + s.y, 0) / g.length;
+  const was = {}; for (const s of g) if (s.reg) was[s.reg.short] = (was[s.reg.short] || 0) + 1;
+  const old = Object.entries(was).sort((a, b) => b[1] - a[1])[0], src = old && regs.find(r => r.short === old[0]);
+  const n = DAWN.numbers[SC.nums++ % DAWN.numbers.length];
+  const [name, short] = g.guard ? ['Grenadiers of the Guard, dead and unbowed', 'the dead Guard'] : src ? [`${src.name}, risen`, `the risen ${src.short.replace(/^the /, '')}`] : [`${n}e de Ligne, dead of older wars`, `the dead ${n}e`];
+  const foe = regs.filter(r => r.side === 'gb' && r.state !== 'gone').sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy))[0];
+  const face = foe ? Math.atan2(foe.y - cy, foe.x - cx) : Math.PI / 2;
+  const r = addReg('fr', g.guard ? 'fr_guard' : 'fr_line', name, g.length, cx, cy, face, { short, dead: true, form: 'column', ai: { role: 'assault' } });
+  r.men.forEach((m, i) => { const s = g[i]; m.x = s.x; m.y = s.y; if (s.dir !== undefined) m.dir = s.dir; m.anim = 'death'; m.t = animLen(m.key, 'death'); m.rising = animLen(m.key, 'death') / (DAWN.rise * 850); m.ph = Math.random(); if (s.grave || i % 4 === 0) mist(s.x, s.y, 1); });
+  if (r.off) { r.off.x = cx + rnd(-30, 30); r.off.y = cy - 36; mist(r.off.x, r.off.y, 3); }
+  r.rising = DAWN.rise; SND.moan(cx, cy);
+  SC.used += g.length; return r;
+}
+function spawnWave(w, last) {
+  let gs;
+  if (w.fallen) {
+    const cap = Math.round(SC.budget * w.fallen), take = SC.fallen.splice(0, cap);
+    gs = groups(take.map(m => ({ x: m.x, y: m.y, dir: m.dir, reg: m.reg })), DAWN.reg, DAWN.least);
+    if (!gs.length) gs = graves(Math.round(SC.budget * .2));
+  } else {
+    let n = Math.round(SC.budget * w.share); const take = SC.fallen.splice(0, Math.min(n, SC.fallen.length)); n -= take.length;
+    gs = groups(take.map(m => ({ x: m.x, y: m.y, dir: m.dir, reg: m.reg })), DAWN.reg, DAWN.least).concat(graves(n, w.guard));
+  }
+  for (const g of gs) raise(g);
+  toast({ side: 'fr' }, SC.wave === 0 ? 'Napoleon raises the fallen! Each regiment of the dead follows a living eagle-bearer: bring him down and they fall with him'
+    : last ? 'The dead Guard climbs out of the ground. Hold on: dawn is coming' : 'More of the dead claw their way up beyond the ridge', true);
+}
+function startSunrise() {
+  SC.phase = 'sunrise'; SC.t = 0;
+  toast({ side: 'gb' }, 'Dawn! The sun comes up over the ridge and the dead fall where they stand', true);
+  for (const r of regs) if (r.dead && r.state !== 'gone') r.crumble = T + rnd(.2, 4.5);
+  SND.cheer(WW / 2, WH - 200);
+}
+function dawnTick(dt) {
+  SC.t += dt;
+  if (SC.phase === 'day') { if (SC.t >= DAWN.day[size]) startDusk(false); return; }
+  if (SC.phase === 'dusk') {
+    SC.dark = clamp(SC.t / DAWN.dusk, 0, 1);
+    for (const r of regs) if (r.leaving && r.state !== 'gone' && (r.y < 46 || (r.state === 'rout' && r.y < 70))) vanish(r);
+    for (const r of regs) if (r.leaving && r.state !== 'gone' && !r.moving && !r.melee) order(r, { type: 'move', x: r.x, y: 24 });
+    if (!SC.horseGone && SC.t >= DAWN.away.horse) { SC.horseGone = true;
+      for (const r of regs) if (r.leaving && r.state !== 'gone' && (r.kind === 'cav' || r.kind === 'art')) vanish(r);
+      dropSheets(['fr_cav', 'fr_hus', 'fr_gun', 'fr_ram', 'fr_lin']);
+      loadNight().then(() => { SC.loaded = true; }).catch(e => { console.error(e); SC.loaded = true; SC.failed = true; }); }
+    if (!SC.allGone && SC.t >= DAWN.away.all) { SC.allGone = true; for (const r of regs) if (r.leaving && r.state !== 'gone') vanish(r); }
+    if (SC.t >= DAWN.dusk && SC.loaded && SC.allGone) startNight();
+    return;
+  }
+  if (SC.phase === 'night') {
+    for (const b of SC.braz) if (T >= b.ready && b.fuel > 0) b.fuel -= dt;
+    const w = DAWN.waves[SC.wave], len = DAWN.night[size];
+    if (w && SC.t >= w.at * len && !SC.failed) { spawnWave(w, SC.wave === DAWN.waves.length - 1); SC.wave++; }
+    if (SC.t >= len) startSunrise();
+    return;
+  }
+  if (SC.phase === 'sunrise') { SC.dark = 1 - clamp(SC.t / DAWN.sunrise, 0, 1); if (SC.t >= DAWN.sunrise && !regs.some(r => r.dead && r.state !== 'gone' && strength(r))) SC.won = true; }
+}
+// a brazier set down by the selected foot regiment, a little in front of it (lit at dusk if laid by day)
+function layBrazier(r) {
+  if (!SC.on) return false;
+  if (SC.brazLeft <= 0) { toast(r, 'No braziers left', true); return false; }
+  if (r.kind === 'cav' || r.kind === 'art') { toast(r, 'Foot soldiers carry the braziers', true); return false; }
+  const f = FWD(r.face), x = clamp(r.x + f.x * 34, 20, WW - 20), y = clamp(r.y + f.y * 34, 20, WH - 20);
+  if (SC.braz.some(b => Math.hypot(b.x - x, b.y - y) < 60)) { toast(r, 'There is a brazier here already', true); return false; }
+  SC.braz.push({ x, y, fuel: DAWN.braziers.fuel, ready: T + DAWN.braziers.light, k: x + y }); SC.brazLeft--;
+  toast(r, `${r.short} set up a brazier${SC.phase === 'day' ? ', ready to light at dusk' : ''} (${SC.brazLeft} left)`); return true;
+}
+function drawBrazier(ctx, b, z) {
+  const v = w2s(b.x, b.y), s = z * US, lit = b.fuel > 0 && T >= b.ready && SC.dark > .3;
+  ctx.setTransform(s, 0, 0, s, Math.round(v.x), Math.round(v.y));
+  ctx.fillStyle = '#1c1612'; ctx.fillRect(-7, -2, 2, 3); ctx.fillRect(5, -2, 2, 3); ctx.fillRect(-1, 0, 2, 2);   // feet
+  ctx.fillStyle = '#2a221b'; ctx.fillRect(-6, -14, 2, 13); ctx.fillRect(4, -14, 2, 13); ctx.fillRect(-1, -13, 2, 13);   // legs
+  ctx.fillStyle = '#3b3027'; ctx.fillRect(-8, -19, 16, 5); ctx.fillStyle = '#4c3f33'; ctx.fillRect(-8, -19, 16, 1);   // iron basket, lit from the top left
+  ctx.fillStyle = '#5a4630'; for (let i = -6; i < 7; i += 3) ctx.fillRect(i, -21, 2, 2);   // logs or coals
+  if (b.fuel <= 0 && T >= b.ready) { ctx.fillStyle = '#6a6058'; ctx.fillRect(-5, -21, 10, 2); }   // burnt out: ash
+  else if (lit) { const t = stillGrain ? 0 : performance.now() / 70, k = clamp(b.fuel / DAWN.braziers.fuel, .35, 1);
+    for (let i = 0; i < 9; i++) { const h = Math.round((5 + 7 * Math.abs(Math.sin(t * .6 + i * 1.7))) * k), x = -6 + i * 1.5 | 0;
+      ctx.fillStyle = '#d2421a'; ctx.fillRect(x, -21 - h, 2, h); ctx.fillStyle = '#ff9a2a'; ctx.fillRect(x, -21 - h * .7, 2, h * .7); ctx.fillStyle = '#ffe27a'; ctx.fillRect(x, -21 - h * .35, 2, h * .35); }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); const r = 30 * z * flick(b.k); ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(warmBlob, v.x - r, v.y - 24 * s - r, r * 2, r * 2); ctx.globalCompositeOperation = 'source-over'; }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+const scClock = () => { const left = Math.max(0, scLen() - SC.t), m = Math.floor(left / 60), s = Math.floor(left % 60), w = { day: 'Dusk in', dusk: 'Nightfall', night: 'Dawn in', sunrise: 'Dawn' }[SC.phase];
+  return `${w} ${m}:${String(s).padStart(2, '0')}`; };
 
 // ---------------- the loop ----------------
 let last = 0;
@@ -2339,6 +2612,10 @@ function frame(ts) {
 let uiT = 0;
 function step(dt) {
   T += dt;
+  if (SC.on) dawnTick(dt);
+  if (SC.on || undeadNow) burnDead(dt);
+  if (undeadNow && AG.budget > 0 && (AG.t += dt) > DEAD.again.every) { AG.t = 0; const n = Math.min(AG.lost, AG.budget);
+    if (n >= DAWN.least) { AG.lost -= n; AG.budget -= n; for (const g of graves(n)) raise(g); toast({ side: 'fr' }, `The dead rise again: ${n} more come up out of the ground`, true); } }
   aiT -= dt; if (aiT <= 0) { aiT = .8; if (!TUT.active) { aiTick('fr'); aiTick('gb'); } }
   for (const r of regs) updateReg(r, dt);
   for (const m of figs) if (m.alive) updateFig(m, dt);
@@ -2358,7 +2635,8 @@ function step(dt) {
   for (const s of smoke) { s.t += dt; s.r += s.vr * dt; s.vr *= .992; s.x += wind.x * dt; s.y += wind.y * dt; }
   smoke = smoke.filter(s => s.t < s.life);
   if (bodies.some(m => m.deadT > 2.5)) {
-    for (const m of bodies) if (m.deadT > 2.5) { drawSprite(bctx, m.key, m.anim, m.dir, m.t, m.x, m.y, 1); }
+    // in Hold until dawn the French infantry who fall by day are kept, not painted into the ground: they rise tonight
+    for (const m of bodies) if (m.deadT > 2.5) { if (SC.on && (SC.phase === 'day' || SC.phase === 'dusk') && m.reg.side === 'fr' && !m.reg.dead && (m.reg.kind === 'line' || m.reg.kind === 'skirm')) SC.fallen.push(m); else drawSprite(bctx, m.key, m.anim, m.dir, m.t, m.x, m.y, 1); }
     bctx.setTransform(1, 0, 0, 1, 0, 0); bodies = bodies.filter(m => m.deadT <= 2.5);
   }
   if (fx.length > 1400) fx.splice(0, fx.length - 1400);
@@ -2443,7 +2721,7 @@ window.__tut = { TUT, TSTEPS, w2v: (x, y) => w2v(x, y), select: r => select(r), 
 const onClick = (id, f) => { const e = $(id); if (e) e.onclick = f; };
 onClick('tutSkip', () => tutEnd());
 onClick('tutNext', () => { if (TSTEPS[TUT.i].expect === 'done') tutEnd(); else tutOn('next'); });
-onClick('bTut', async () => { startSound(); if (undeadPick) { undeadPick = false; await useEnemy(false); } tutStart(); });   // the tutorial is fought against the living
+onClick('bTut', async () => { startSound(); foePick = 'french'; if (undeadPick) { undeadPick = false; await useEnemy(false); } tutStart(); });   // the tutorial is fought against the living
 try { if (localStorage.getItem('ott1815.tutorial') !== 'done') $('bTut').classList.add('first'); } catch (_) { /* no storage: no highlight */ }
 
 // ---------------- wiring ----------------
@@ -2461,15 +2739,22 @@ $('sLens').oninput = e => lens.lens = e.target.value / 100;
 $('sGrain').oninput = e => lens.grain = e.target.value / 100;
 $('cSun').onchange = e => lens.sun = e.target.checked;
 $('sMood').onchange = e => { lens.grim = e.target.value === 'grim'; };
+$('sDead').onchange = e => { deadRules = e.target.value; };
 $('sTorch').onchange = e => { TORCH.when = e.target.value; };
 $('sQual').onchange = e => { quality = e.target.value; if (quality !== 'auto') { Q = +quality; } sizeBuffers(); };
 document.querySelectorAll('.diff button').forEach(b => b.onclick = () => {
   diff = b.dataset.d; document.querySelectorAll('.diff button').forEach(x => x.classList.toggle('on', x.dataset.d === diff));
   if (!over && T < 1) { D = DIFFS[diff]; startReserves(); } });
+// a line under the Battle buttons saying what the chosen battle is
+const FOE_INTRO = {
+  undead: 'The French who fell here have not stayed down. Bone and rag in blue coats, they come up the slope at you behind living eagle-bearers. Bring the eagle down and his regiment falls to bones. Fire burns them.',
+  dawn: 'A day battle against the French. At dusk they draw off, and at nightfall Napoleon raises their dead, wave after wave, each behind a living eagle-bearer. Lay braziers (E): fire burns the dead. Hold until dawn.',
+};
+function showFoeIntro() { document.querySelectorAll('.udintro').forEach(p => { p.hidden = !FOE_INTRO[foePick]; p.textContent = FOE_INTRO[foePick] || ''; }); }
 document.querySelectorAll('.enemy button').forEach(b => b.onclick = async () => {
-  undeadPick = b.dataset.enemy === 'undead';
+  foePick = b.dataset.enemy; undeadPick = foePick === 'undead';
   document.querySelectorAll('.enemy button').forEach(x => { x.classList.toggle('on', x.dataset.enemy === b.dataset.enemy); x.setAttribute('aria-pressed', x.dataset.enemy === b.dataset.enemy); });
-  document.querySelectorAll('.udintro').forEach(p => { p.hidden = !undeadPick; });
+  showFoeIntro();
   const go = $('begin'), was = go.textContent; go.disabled = true; go.textContent = undeadPick ? 'Raising the dead…' : 'Mustering the French…';
   try { await useEnemy(undeadPick); } catch (err) { toast(null, 'The sheets failed to load'); console.error(err); }
   go.disabled = false; go.textContent = was;
@@ -2500,5 +2785,5 @@ $('bSound').onclick = () => { SND.setOn(!SND.on); $('bSound').textContent = SND.
 $('sMusic').oninput = e => SND.setMusic(e.target.value / 100);
 $('sFx').oninput = e => SND.setFx(e.target.value / 100);
 window.__perf = (n = 20) => { const out = {}; for (const [k, f] of [['scene', drawScene], ['lens', composite], ['overlay', drawOverlay]]) { const t0 = performance.now(); for (let i = 0; i < n; i++) f(); out[k] = +((performance.now() - t0) / n).toFixed(2); } out.alive = figs.filter(m => m.alive).length; out.bodies = bodies.length; out.smoke = smoke.length; out.fx = fx.length; return out; };
-window.__dbg = { get regs() { return regs; }, get T() { return T; }, get map() { return MAP; }, get score() { return score; }, get teams() { return teams; }, get strip() { return strip; }, setCommand, setAuto, get stats() { return STATS; }, get reserves() { return { ...reserves }; }, growth: s => growth(s), concealed: (r, d) => concealed(r, d), cam, step: (n, dt = .033) => { for (let i = 0; i < n; i++) step(dt); }, setFollow: v => follow = v, order, enterGarrison, select: i => select(regs[i]), command };
+window.__dbg = { get regs() { return regs; }, get T() { return T; }, get map() { return MAP; }, get score() { return score; }, get teams() { return teams; }, get strip() { return strip; }, setCommand, setAuto, get stats() { return STATS; }, get reserves() { return { ...reserves }; }, growth: s => growth(s), concealed: (r, d) => concealed(r, d), cam, step: (n, dt = .033) => { for (let i = 0; i < n; i++) step(dt); }, setFollow: v => follow = v, order, enterGarrison, select: i => select(regs[i]), command, get sc() { return SC; }, scSkip: () => { SC.t = Math.max(SC.t, scLen() - .05); }, layBrazier: r => layBrazier(r) };
 }
