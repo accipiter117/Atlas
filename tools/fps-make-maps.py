@@ -158,6 +158,35 @@ OUTPOST_MID = [
 ]
 OUTPOST = OUTPOST_TOP + OUTPOST_MID + list(reversed(OUTPOST_TOP))
 
+# Lantern Row: a neon colony district at night. Tower blocks along the edges, one-storey
+# blocks whose roofs are joined by railed skywalks (outside stairs and ladders up), a
+# two-storey block over point A, market stalls along the side streets and round the plaza
+# where point B stands. Only the top half of the western half is drawn here; the bottom half
+# is its mirror (as on the colony), and the east comes from turning the whole half round.
+LANTERN_TOP = [
+    "FFFF....FFFFF....FFFF...",
+    "FFFF....FFFFF....FFFF...",
+    "FFFF....FFFFF....FFFF...",
+    "...c.c......c.c.....c...",
+    ".ffff..CC........ffff.c.",
+    ".ffff..CC...c.c..ffff...",
+    ".ffff............ffff...",
+    "..........FFF...........",
+    "..c.c.c...FFF....c...c..",
+    ",,,,,,,,,,,,,,,,,,,,,,,,",
+    "..c.c..........c.c...c..",
+    "......ffff..............",
+    ".FF...ffff....=.....CC..",
+    ".FF...ffff..........CC..",
+    ".FF.................c...",
+    "=..........c.....ffff...",
+    "=..........c.....ffff...",
+    "=LLL..=..........ffff...",
+    "=LLL......CC.....c...c..",
+    ",LLL,,,,,,CC,,,,,,,,,,,,",
+]
+LANTERN = LANTERN_TOP + list(reversed(LANTERN_TOP))
+
 W_TILES, H_TILES, TILE = 48, 40, 2
 
 
@@ -473,6 +502,37 @@ def outpost_extras():
     return walls, decks, ladders
 
 
+def skywalk(c, r0, r1, y, walls, decks):
+    """A railed walkway one tile wide running north to south at height y, over rows r0 to r1."""
+    for r in range(r0, r1 + 1):
+        decks.append({"c": c, "r": r, "y": y})
+        walls.append({"c": c, "r": r, "side": "w", "type": "rail", "y": y})
+        walls.append({"c": c + 1, "r": r, "side": "w", "type": "rail", "y": y})
+
+
+def lantern_extras():
+    walls, decks, ladders = [], [], []
+    # The corner shophouses (a matching pair): one storey, a flat roof you can stand on, a ladder up.
+    add(pair(1, 4, 4, 3, {"n": "WDOW", "s": "WODW", "w": "WOW", "e": "ODW"}, ladder=(5, 4, "w")), (walls, decks, ladders))
+    # The street-corner blocks (a matching pair) with outside stairs up their west side to the roof.
+    add(pair(17, 4, 4, 3, {"n": "WOOW", "s": "WDOW", "w": "OWO", "e": "WDW"}), (walls, decks, ladders))
+    for r in (5, 34):
+        decks.append({"c": 15, "r": r, "y": 0, "y2": 1.6, "axis": "x"})
+        decks.append({"c": 16, "r": r, "y": 1.6, "y2": 3.2, "axis": "x"})
+    # The plaza blocks (a matching pair) facing point B, doors onto the plaza.
+    add(pair(17, 15, 4, 3, {"n": "WOOW", "s": "WDDW", "w": "WDW", "e": "OWO"}), (walls, decks, ladders))
+    # Skywalks at roof height: over the side street from the corner block to the plaza block,
+    # and over the plaza between the two plaza blocks (high ground above point B, and exposed).
+    skywalk(19, 7, 14, 3.2, walls, decks)
+    skywalk(19, 25, 32, 3.2, walls, decks)
+    skywalk(19, 18, 21, 3.2, walls, decks)
+    # The stairwell block over point A (a matching pair): two storeys, stairs inside, windows both floors.
+    add(pair(6, 11, 4, 3, {"n": "WOWO", "s": "ODWO", "w": "DWO", "e": "OWO"}, storeys=2, stairs=(7, 11)), (walls, decks, ladders))
+    # Ladders: onto a kiosk (container) and onto the roof of the plaza block from the street.
+    ladders += [{"c": 9, "r": 5, "dir": "w"}, {"c": 21, "r": 16, "dir": "w"}]
+    return walls, decks, ladders
+
+
 def build(m):
     west = m["west"]
     h = len(west)
@@ -561,6 +621,8 @@ def build(m):
         fh.write('{\n')
         fh.write(f'  "nameKey": {json.dumps(m["nameKey"])},\n  "tile": {tile},\n')
         fh.write(f'  "theme": {json.dumps(m["theme"])},\n')
+        if m.get("conditions"):
+            fh.write(f'  "conditions": {json.dumps(m["conditions"])},\n')
         if m.get("practice"):
             fh.write('  "practice": true,\n')
         fh.write('  "grid": [\n')
@@ -624,6 +686,18 @@ MAPS = [
             "road": "rgba(52,44,38,0.55)", "rock": "#735443", "rockDark": "#4a3429", "peak": "#b39380",
             "sun": {"colour": "#ffd6b0", "intensity": 0.8, "dir": [-60, 40, -20]},
             "hemi": {"sky": "#ffd9bd", "ground": "#55402f", "intensity": 0.7}, "lamps": True, "haze": "#d7a07e", "tufts": 0.6, "tuft": "#8a7a48"
+        },
+    },
+    {
+        "id": "lantern", "nameKey": "map.lantern", "west": LANTERN, "extras": lantern_extras,
+        # Always night: plain night or the rainy night (a map may list the weather it allows).
+        "conditions": ["rainNight", "night"],
+        "points": [{"id": "A", "x": 31, "z": 23, "r": 5}, {"id": "B", "x": 48, "z": 40, "r": 6}],
+        "theme": {
+            "sky": "#2a2440", "skyTop": "#0c0a18", "fog": [40, 150], "ground": "#4a4650", "groundSpeck": "#1e1c24",
+            "road": "rgba(20,18,26,0.6)", "rock": "#4a4454", "rockDark": "#2a2632", "peak": "#5a5466",
+            "sun": {"colour": "#b8a8ff", "intensity": 0.25, "dir": [30, 60, -40]},
+            "hemi": {"sky": "#5a4a8a", "ground": "#141218", "intensity": 0.45}, "lamps": True, "haze": "#3a2a50"
         },
     },
 ]

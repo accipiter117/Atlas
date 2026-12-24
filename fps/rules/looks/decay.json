@@ -130,6 +130,15 @@
           "haze": "#3d3a4a"
         }
       }
+    },
+    "lantern": {
+      "haze": "#2a1838",
+      "sky": "#1a1028",
+      "skyTop": "#06040c",
+      "fog": [
+        28,
+        105
+      ]
     }
   },
   "conditions": {
@@ -231,7 +240,23 @@
       "signRadius": 6,
       "signStrength": 0.9,
       "stripRadius": 5,
-      "stripStrength": 0.6
+      "stripStrength": 0.6,
+      "maps": {
+        "lantern": {
+          "signs": 0.3,
+          "strips": 0.18,
+          "posters": 0.25,
+          "cables": 0.4,
+          "boards": 0.1,
+          "puddles": 0.2,
+          "caps": {
+            "signs": 140,
+            "cables": 90,
+            "boards": 20
+          }
+        }
+      },
+      "_note": "maps: per-map overrides of any of these amounts."
     },
     "floorPatterns": [
       "gravel",
@@ -321,6 +346,17 @@
           "#28e0ff",
           "#ff2e88"
         ]
+      },
+      "lantern": {
+        "silhouette": "city",
+        "height": 18,
+        "glows": [
+          "#ff2e88",
+          "#28e0ff",
+          "#b45cff"
+        ],
+        "glowCount": 7,
+        "glowStrength": 0.7
       }
     },
     "chunk": 2,
@@ -331,7 +367,13 @@
   },
   "soldiers": {
     "models": "assets/models/decay",
-    "markGlow": 1.6
+    "markGlow": 1.6,
+    "night": {
+      "rim": 0.3,
+      "rimPower": 2,
+      "self": 0.08
+    },
+    "_note": "night: in the dark only, a rim of the team colour on faces turned side on to the camera (rim strength, rimPower sharpness) and a self-light on his own colours (self), so soldiers read against a night background; depth tested, so walls still hide them."
   },
   "guns": {
     "detail": "low"
@@ -340,5 +382,13 @@
     "colour": "#ffb060",
     "amount": 0.3,
     "ms": 90
+  },
+  "scope": {
+    "_note": "Through a raised magnified scope (presentation only): the eyepiece is drawn at full size and graded on a grid height pixels tall (the world uses resolution.height), with dither and grain scaled by these amounts and exposure lifted; the fog is pushed back by fogScale while scoped, never past the standard look's fog for the same map and weather, so a scope sees no further than it does in Standard.",
+    "height": 540,
+    "dither": 0.35,
+    "grain": 0.4,
+    "exposure": 1.15,
+    "fogScale": 2.2
   }
 }

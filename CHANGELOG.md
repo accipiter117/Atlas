@@ -15,6 +15,28 @@ Look out for:
 - Horse and triarii have nothing to throw or fire, and gun and scorpio crews can't attack, so those buttons are greyed for them.
 - Fixed: the Roman start screen now gives the real army sizes (about 10 and about 30 units).
 
+## Frontier Strike: Lantern Row, a neon district at night; Decay soldiers readable in the dark (Dec 2026)
+
+What you can try:
+- **Lantern Row**, a new map (pick it on the menu; plays in both looks): a colony district at night with tower blocks along the edges, shophouses and street-corner blocks whose roofs you can stand on, railed skywalks joining the roofs over the side streets and over the central plaza, outside stairs and ladders up, a two-storey stairwell block overlooking point A (and C), and market stalls along the streets and round the plaza where point B stands. Fair the usual way: the east half is the west half turned round.
+- **Always night there**: it plays as a rainy night (new) or a clear night, whatever the weather menu says. The rainy night is only used on Lantern Row, so the other maps' Random weather is unchanged.
+- **In the Decay look**, Lantern Row is dressed far more densely than the other maps (signs, strip lights, cables, posters, puddles) under a tall painted city skyline.
+- **Decay soldiers at night** now show a soft rim of their team colour on the sides turned towards you and a little light on their own colours, so you can make out a body against the dark instead of a few glowing dots. Walls still hide them completely, and their bodies are no brighter than in the standard look.
+
+Look out for:
+- How the skywalks play: they are high ground over points B and the side streets, but open on both sides.
+- Whether the night rim feels fair to you; it is set in decay.json (soldiers.night) and easy to turn down.
+
+## Frontier Strike, Decay look: scopes you can see through (Dec 2026)
+
+What you can try:
+- **Scopes work in Decay.** Raise the marksman's scope (or a variable or thermal scope) with the Decay look on: the eyepiece shows a clear magnified picture again. Before, you saw only a dark blur with no eyepiece at all.
+- The picture inside the glass is drawn finer than the world around it, with lighter dither and grain and a little more light, so a soldier at 60 m is easy to pick out while it still looks of the era.
+- While the scope is up, the Decay fog is pushed back to where the standard look's fog sits on that map, never further, so a scope sees exactly as far in both looks.
+
+Look out for:
+- At night a plain scope is as dark as it is in the standard look; that is the night, and what night vision and the thermal scope are for.
+
 ## Frontier Strike, Decay look: low-poly soldiers and guns (Dec 2026)
 
 What you can try (Settings, Look, Decay):

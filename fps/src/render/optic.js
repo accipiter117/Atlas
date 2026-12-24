@@ -171,7 +171,7 @@ export class OpticView {
    */
   renderScoped(renderer, scene, camera, o) {
     const { sight, zoom, baseFov, sway, timeS, soldiers } = o;
-    renderer.getDrawingBufferSize(this.size);
+    if (o.target) this.size.set(o.target.width, o.target.height); else renderer.getDrawingBufferSize(this.size);
     const W = this.size.x, H = this.size.y;
     const R = sight.porthole / 100 * H;
     const side = Math.ceil(R * 2.5);
@@ -204,6 +204,9 @@ export class OpticView {
     u.picture.value = sight.picture === 'thermal' ? 1 : sight.picture === 'night' ? 2 : 0;
     u.grain.value = pic?.grain ?? 0; u.gain.value = pic?.gain ?? 1;
     if (pic?.tint) u.tint.value.set(...pic.tint);
+    // The finished picture goes to the screen, or to o.target when a look wants to finish it
+    // itself (Decay grades the scope picture at a finer grid than the world around it).
+    renderer.setRenderTarget(o.target ?? null);
     renderer.clear();
     renderer.render(this.quadScene, this.quadCam);
   }

@@ -731,8 +731,9 @@ function cached(key, make) { if (!texCache.has(key)) texCache.set(key, make()); 
  * puddles, placed on the walls of tall buildings that face open ground. All small, flush or
  * overhead, so none of it reads as cover. Returns the group (with its light sources).
  */
-function dress(root, map, theme, cfg) {
-  const A = cfg.art ?? {}, D = A.dress ?? {}, neon = A.neon ?? ['#ff2e88', '#28e0ff'];
+function dress(root, map, theme, cfg, mapId = '') {
+  // dress.maps.<map> overrides any amount for one map (the neon district is dressed far denser).
+  const A = cfg.art ?? {}, D = { ...(A.dress ?? {}), ...(A.dress?.maps?.[mapId] ?? {}) }, neon = A.neon ?? ['#ff2e88', '#28e0ff'];
   const g = new THREE.Group();
   g.userData.decayDress = true;
   const lights = [];
@@ -1013,7 +1014,7 @@ export function decorate(root, map, theme, cfg, mapId, camera) {
   if (!root.userData.decayArt) {
     root.userData.decayArt = true;
     root.traverse((o) => { if (o.userData.backdrop) o.visible = false; });
-    dress(root, map, theme, cfg);
+    dress(root, map, theme, cfg, mapId);
     const s = { ...(A.sky?.['*'] ?? {}), ...(A.sky?.[mapId] ?? {}) };
     const tex = paintSky(theme, s, A.neon ?? ['#ff2e88', '#28e0ff'], textSeed(mapId));
     const R = Math.max(20, camera.far * 0.8);

@@ -24,7 +24,11 @@ export function createMatch(rules, setup) {
   const rng = makeRng(setup.seed);
   // Weather and time of day: as chosen, or picked by the match's dice for 'random'.
   const conds = rules.conditions;
-  const conditionId = conds?.conditions[setup.conditions] ? setup.conditions : conds && setup.conditions === 'random' ? pick(rng, conds.order) : 'day';
+  let conditionId = conds?.conditions[setup.conditions] ? setup.conditions : conds && setup.conditions === 'random' ? pick(rng, conds.order) : 'day';
+  // A map may allow only some weather (its conditions list, such as a district that is always
+  // night): anything else becomes one of its own (random picks among them, a set choice its first).
+  const allowed = rules.maps?.[setup.map]?.conditions?.filter((c) => conds?.conditions[c]);
+  if (allowed?.length && !allowed.includes(conditionId)) conditionId = setup.conditions === 'random' ? pick(rng, allowed) : allowed[0];
   const dark = !!conds?.conditions[conditionId]?.dark;
   const state = {
     tick: 0, timeMs: 0, seed: setup.seed, rng, modeId: setup.mode, mapId, conditionId, over: false, winner: -1,
