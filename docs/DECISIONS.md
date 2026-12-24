@@ -1794,3 +1794,9 @@ sides: a day battle that turns into the dead rising at night. Numbers are in the
 - **Final screenshots** of all seven maps (three views each, five spots on Lantern Row) and the HUD and menus on laptop and phone in docs/shots/decay/final/ (Decay frames, 960 px JPEG).
 - The leftover decay-stage3 branch on GitHub could not be deleted from here (pushes that delete and the GitHub API are both refused through this session's connection); it is fully merged into main. The decay branch is kept level with main.
 
+
+## Battle games: sound by distance, marching and volleys (Dec 2026)
+- **Hearing:** sounds fade to nothing well off screen, but anything within 130 px of the selected unit is always heard. Horns, drums, guns and cheering carry faintly everywhere, because they are signals or very loud.
+- **Marching** is cut into single footfalls, so the beat follows a unit's real speed on the ground it is crossing instead of the recording's 130 steps a minute. A line in the open steps at about 103, a column about 125.
+- **Volleys** use one recorded musket, varied each time and started as each man fires. At most eight start in any 0.12 seconds, so a volley rolls instead of turning into noise.
+- **Hidden enemies make no marching sound,** or the player could hear an ambush coming that his men cannot see. The dead do not grunt.

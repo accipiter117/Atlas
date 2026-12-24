@@ -21,5 +21,9 @@ Add `?seed=21` to the address for a fixed field, and `&ground=country` or `&grou
 
 ## Art and credits
 - Every soldier and house is a Sprite Forge 3D sheet from this repo, original designs, MIT.
-- No sound files: horns, war cries, blows and music are synthesised in the browser. The march is original.
+- Horns, war cries, blows and music are synthesised in the browser. The march is original.
+- Grunts in `voices/grunt-1.mp3` to `grunt-4.mp3`: phatphrogstudio, Pixabay numbers 544355, 582547, 520933 and 520841 (Pixabay
+  Content Licence), supplied by Matthew, trimmed and levelled.
+- `voices/march.mp3`: kave_msri, Pixabay 377667. `voices/river.mp3`: freesound_community, Pixabay 16868 (a stream from a Roman
+  bath in Spain), cut to a 20 second loop. All Pixabay Content Licence, supplied by Matthew.
 - Fonts: Cinzel and EB Garamond (SIL Open Font Licence, texts in `fonts/`).

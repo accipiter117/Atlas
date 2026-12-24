@@ -189,6 +189,18 @@ test('the 1815 battle: every unit shows its men and morale, and Fire and Attack 
   await expect(page.locator('#ostat .vum')).toHaveText(/^\d+\/\d+$/);
   await expect(page.locator('#cards .tab').first().locator('.uh s')).toHaveAttribute('style', /width: 30%/);
   for (const c of ['.um', '.uh']) expect((await page.locator(`#cards .tab ${c}`).first().boundingBox()).height).toBeGreaterThanOrEqual(3);
+  // U clears the panels and everything drawn over the field, and brings it all back; so do the buttons
+  const inked = () => page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => { const c = document.querySelector('#view'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; ok(n); }))));
+  expect(await inked()).toBeGreaterThan(0);
+  await page.keyboard.press('u');
+  await expect(page.locator('#bottom')).toHaveCSS('opacity', '0');
+  expect(await inked()).toBe(0);
+  await page.locator('#bShow').click();
+  await expect(page.locator('#bottom')).toHaveCSS('opacity', '1');
+  await page.locator('#bHide').click();
+  await expect(page.locator('#bottom')).toHaveCSS('opacity', '0');
+  await page.keyboard.press('u');
+  await expect(page.locator('#bottom')).toHaveCSS('opacity', '1');
   // each kind of unit has its own picture on its tab, and the orders fit on one row
   const pics = await page.evaluate(() => { const d = window.__dbg, by = {}; for (const b of document.querySelectorAll('#cards .tab')) by[d.regs[+b.dataset.i].type] = b.querySelector('img').src; return Object.values(by); });
   expect(new Set(pics).size).toBe(pics.length);
@@ -217,5 +229,38 @@ test('the 1815 battle: every unit shows its men and morale, and Fire and Attack 
   await clickEnemy();
   const went = await page.evaluate((ty) => { const d = window.__dbg, r = d.regs.find((q) => q.type === ty), k = r.mode && r.mode.k; let met = false; for (let i = 0; i < 90 && !met; i++) { d.step(15); met = !!r.melee; } return { k, met }; }, 'gb_line');
   expect(went).toEqual({ k: 'attack', met: true });
+  expect(errors).toEqual([]);
+});
+
+test('the 1815 battle: recorded grunts in the melee, and rivers heard only from nearby', async ({ page }, info) => {
+  test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
+  test.setTimeout(180000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('over-the-top-1815/?seed=7&ground=river&size=skirmish');
+  await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
+  await page.locator('#begin').click();
+  await page.locator('#bPause').click();
+  await expect.poll(() => page.evaluate(() => window.SND.heard.takes)).toBe(4);
+  const look = (dy) => page.evaluate((off) => { const d = window.__dbg, x = d.map.W / 2; d.setFollow(false); d.cam.z = 3; d.cam.x = x; d.cam.y = d.map.streamY(x) + off; }, dy);
+  const water = () => page.evaluate(() => window.SND.heard.water);
+  // the selected unit stands far from any water for this, so only the camera's place counts
+  await page.evaluate(() => { const d = window.__dbg, r = d.regs[0]; d.map.brooks.length = 0; r.x = 100; r.y = d.map.H - 40; d.select(0); });
+  await look(0); await expect.poll(water, { timeout: 8000 }).toBeGreaterThan(0.2);
+  await look(560); await expect.poll(water, { timeout: 8000 }).toBeLessThan(0.02);
+  // a unit at the water's edge is heard there, wherever the camera is
+  await page.evaluate(() => { const d = window.__dbg, r = d.regs[0]; r.x = 300; r.y = d.map.streamY(300) + 60; });
+  await expect.poll(water, { timeout: 8000 }).toBeGreaterThan(0.05);
+  // a marching unit is heard, and a column steps quicker than a line
+  const beats = await page.evaluate(() => { const S = window.SND, real = S.march, d = window.__dbg, r = d.regs.find((q) => q.kind === 'line' && q.side === d.regs[0].side), out = {}; let n = 0; S.march = (x, y) => { if (Math.hypot(x - r.x, y - r.y) < 1) n++; };
+    for (const form of ['line', 'column']) { r.form = form; r.forming = 0; r.x = d.map.W / 2; r.y = d.map.H * 0.86; r.tx = r.x + 500; r.ty2 = r.y; r.path = []; r.auto = false; n = 0; d.step(480); out[form] = n; } S.march = real; return out; });
+  expect(beats.line).toBeGreaterThan(8);
+  expect(beats.column).toBeGreaterThan(beats.line);
+  // a volley is many shots laid over each other, but not one for every man at once
+  const shots = await page.evaluate(() => { const S = window.SND, c = window.__dbg.cam, a = S.heard.shots; for (let i = 0; i < 24; i++) S.shot(c.x, c.y); return S.heard.shots - a; });
+  expect(shots).toBe(8);
+  // a melee off the edge of the view is silent, one in the middle of it is not
+  const grunts = await page.evaluate(() => { const S = window.SND, c = window.__dbg.cam; S.melee(c.x + 1500, c.y); const far = S.heard.grunts; S.melee(c.x, c.y); return [far, S.heard.grunts]; });
+  expect(grunts).toEqual([0, 1]);
   expect(errors).toEqual([]);
 });
