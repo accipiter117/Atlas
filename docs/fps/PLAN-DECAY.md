@@ -69,3 +69,10 @@ After the grain pass Matthew asked for real texture work. Done before Stage 2: D
 
 Then Matthew asked for bolder textures (they vanished at play distance) and Stage 2. Done: textures merged into 2 by 2 chunks with bolder structure and a contrast stretch, a calmer dither and grain, stronger baked light; Decay's own low-poly soldiers (tools/fps-decay-soldiers.mjs, 590 to 940 triangles, glowing faction marks) and low-poly guns with a muzzle flash that warms the fog. Numbers in docs/DECISIONS.md. Stage 3 (the neon night map) waits for his go.
 
+
+## Stage 2b and Stage 3 (Dec 2026)
+
+Matthew: "All 3 but also fix the weapons scopes. You can barely see through them now". Done, in this order:
+- Scopes: in Decay the eyepiece fell outside the small picture (the scope drew to "the screen", which Decay redirects, sized by the full buffer). The scope now finishes into a full-size picture of Decay's own, graded more finely and lighter, with the fog pushed back to the standard look's, never further. The standard look was not affected.
+- Night: Decay soldiers carry a soft team-coloured rim and a little self-light in the dark, depth tested, bodies no brighter than Standard's. The spotting check measures whole bodies against their surroundings too.
+- Stage 3: Lantern Row, the neon district at night (tools/fps-make-maps.py), shared by both looks; a map can list the weather it allows; Decay dresses it far more densely. Stage 4 (HUD and menus) waits for his go.

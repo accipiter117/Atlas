@@ -1,5 +1,5 @@
 {
-  "_note": "Weather and time of day, chosen on the menu. sightMul shortens how far bots can see a soldier who is not lit up (you see less far too, through the fog). Lit means: carrying a switched-on torch, standing near a burning flare, or having just fired in the dark (muzzle flash). hearMul shortens hearing (rain and wind drown footsteps). theme overrides the map's sky, fog and light. dark turns on lit windows, street lamps and makes torches and flares matter. glint: whether scopes catch the light (soldier.glint in game.json).",
+  "_note": "Weather and time of day, chosen on the menu. sightMul shortens how far bots can see a soldier who is not lit up (you see less far too, through the fog). Lit means: carrying a switched-on torch, standing near a burning flare, or having just fired in the dark (muzzle flash). hearMul shortens hearing (rain and wind drown footsteps). theme overrides the map's sky, fog and light. dark turns on lit windows, street lamps and makes torches and flares matter. glint: whether scopes catch the light (soldier.glint in game.json). A condition left out of order (rainNight) is never picked at random for every map; a map that lists it in its own conditions uses it.",
   "order": [
     "day",
     "dusk",
@@ -207,6 +207,57 @@
       "shade": 0.92,
       "gunLights": true,
       "flashMs": 400,
+      "glint": false
+    },
+    "rainNight": {
+      "nameKey": "cond.rainNight",
+      "sightMul": 0.35,
+      "hearMul": 0.7,
+      "dark": true,
+      "flashMs": 500,
+      "theme": {
+        "sky": "#0d1424",
+        "skyTop": "#03050c",
+        "haze": "#141624",
+        "fog": [
+          18,
+          85
+        ],
+        "sun": {
+          "colour": "#9db4ff",
+          "intensity": 0.2,
+          "dir": [
+            30,
+            60,
+            -40
+          ]
+        },
+        "hemi": {
+          "sky": "#40507e",
+          "ground": "#0c0c12",
+          "intensity": 0.28
+        },
+        "lamps": true,
+        "stars": true
+      },
+      "particles": {
+        "kind": "rain",
+        "count": 2600,
+        "wind": [
+          2,
+          -22,
+          1
+        ]
+      },
+      "lightning": {
+        "everyMs": [
+          7000,
+          18000
+        ]
+      },
+      "sound": "rain",
+      "shade": 0.3,
+      "gunLights": true,
       "glint": false
     }
   },

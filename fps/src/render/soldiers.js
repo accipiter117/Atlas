@@ -100,10 +100,16 @@ const DOT_SIZE = 0.014;
  * carries them through dusk and fog (the Legion's white disc sits on the glowing band). Found by colour before the
  * team colour is applied (the loader paints each corner from the palette, times brighten).
  */
-function glowMarks(m, file, k0, k) {
+function glowMarks(m, file, k0, k, night = null, teamColour = '#ffffff') {
   // Team colours only: white also paints the medics' helmets, which would blow out.
   const team = new Set(file.team?.colours ?? []);
   if (!team.size) return;
+  // At night (decay.json soldiers.night): a soft rim of his team's colour on the faces turned
+  // side on to you, and a little light on his own colours, so his shape reads against the dark.
+  // Drawn with the normal depth test, so a wall still hides him completely.
+  const nightU = { decayNight: { value: 0 }, decayRim: { value: new THREE.Color(teamColour) }, decayRimK: { value: night?.rim ?? 0 }, decayRimPow: { value: night?.rimPower ?? 2 }, decaySelf: { value: night?.self ?? 0 } };
+  m.userData = m.userData ?? {};
+  m.userData.decayNight = nightU.decayNight;
   const hex = (h) => { const n = parseInt(h.slice(1, 7), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((x) => Math.min(1, (x / 255) * k0)); };
   const marks = [...team].map((i) => hex(file.palette[i]));
   const col = m.mesh.geometry.attributes.color, mask = new Float32Array(col.count);
@@ -115,12 +121,14 @@ function glowMarks(m, file, k0, k) {
   const mat = m.mesh.material;
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.decayMarkGlow = { value: k };
+    Object.assign(shader.uniforms, nightU);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float decayMark;\nvarying float vDecayMark;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvDecayMark = decayMark;');
+      .replace('#include <common>', '#include <common>\nattribute float decayMark;\nvarying float vDecayMark;\nvarying float vDecayRim;\nuniform float decayRimPow;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvDecayMark = decayMark;')
+      .replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\nvDecayRim = pow( 1.0 - abs( normalize( transformedNormal ).z ), decayRimPow );');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vDecayMark;\nuniform float decayMarkGlow;')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vDecayMark * decayMarkGlow;');
+      .replace('#include <common>', '#include <common>\nvarying float vDecayMark;\nvarying float vDecayRim;\nuniform float decayMarkGlow;\nuniform float decayNight;\nuniform vec3 decayRim;\nuniform float decayRimK;\nuniform float decaySelf;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vDecayMark * decayMarkGlow;\ntotalEmissiveRadiance += decayNight * ( decayRim * vDecayRim * decayRimK + diffuseColor.rgb * decaySelf );');
   };
   mat.customProgramCacheKey = () => 'decayMark';
   mat.needsUpdate = true;
@@ -141,7 +149,8 @@ export class SoldierView {
    * use3d: asked each frame, so the setting can change mid match; squadColour: your own
    * squad's map dots.
    */
-  constructor(scene, sheets, teamColours, { models = new Map(), brighten = [], use3d = () => true, squadColour = null, lod = () => LOD_DEFAULT, baseFov = () => 75, markGlow = 0 } = {}) {
+  constructor(scene, sheets, teamColours, { models = new Map(), brighten = [], use3d = () => true, squadColour = null, lod = () => LOD_DEFAULT, baseFov = () => 75, markGlow = 0, night = null } = {}) {
+    this.night = night;
     this.squadColour = squadColour;
     this.markGlow = markGlow;
     this.lod = lod;
@@ -221,7 +230,7 @@ export class SoldierView {
     const file = this.models.get(v.unit)[level], k0 = this.brighten[v.team] || 1;
     const m = buildModel(THREE, file, { teamColour: this.markGlow > 0 ? undefined : this.teamColours[v.team], brighten: k0 });
     m.mesh.material.emissive = m.mesh.material.emissive || new THREE.Color(0, 0, 0);
-    if (this.markGlow > 0) { glowMarks(m, file, k0, this.markGlow); m.setTeamColour(this.teamColours[v.team]); }
+    if (this.markGlow > 0) { glowMarks(m, file, k0, this.markGlow, this.night, this.teamColours[v.team]); m.setTeamColour(this.teamColours[v.team]); }
     v.built[level] = m;
     return true;
   }
@@ -421,6 +430,8 @@ export class SoldierView {
       }
       if (v.kind === 'sprite') v.mat.uniforms.shade.value = shade;
       else {
+        // Decay at night: his rim and self-light switch on (dead bodies fade out with them).
+        if (v.model.userData?.decayNight) v.model.userData.decayNight.value = env.cond?.dark && s.alive ? 1 : 0;
         // A model is lit by the scene already; a torch or flare on him in the dark lifts him
         // the same amount as a sprite, and a hit flashes him pale.
         // The lift brightens his own colours (not a white glow, which flattened him to a cut-out).

@@ -139,7 +139,10 @@ function themeFor(id, condId) {
   return decay ? decayTheme(theme, id, condId, rules.looks.decay) : theme;
 }
 function showMap(id, condId = settings.conditions) {
-  const cond = rules.conditions.conditions[condId] ? condId : 'day';
+  let cond = rules.conditions.conditions[condId] ? condId : 'day';
+  // A map that allows only some weather (Lantern Row is always night) shows its own first.
+  const allowed = rules.maps[id]?.conditions;
+  if (allowed?.length && !allowed.includes(cond)) cond = allowed[0];
   const key = `${id}:${cond}`;
   if (key === worldMapId) return;
   world?.dispose();
@@ -241,6 +244,7 @@ const soldierView = new SoldierView(scene, sheets, colours, {
   lod: () => (rules.game.graphics[settings.quality] ?? rules.game.graphics.high).soldierLod ?? rules.game.look.soldierLod,
   baseFov: () => settings.fov,
   markGlow: decaySoldiers?.markGlow ?? 0,
+  night: decaySoldiers?.night ?? null,
 });
 const droneView = new DroneView(scene, soldierView.teamColours);
 const blightView = new BlightView(scene);
