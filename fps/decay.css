@@ -118,3 +118,19 @@ html[data-look="decay"] .rmark i { box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7); }
 @media (prefers-reduced-motion: reduce) {
   html[data-look="decay"] .points span.contested { animation: none; box-shadow: 0 0 0 2px var(--warn); }
 }
+
+/* Touch controls stay see-through, as in Standard: square, but never covering the view. */
+html[data-look="decay"] :is(.tc-btn, .tc-stick) {
+  background: rgba(14, 9, 28, 0.42); border: 2px solid rgba(236, 230, 255, 0.32); box-shadow: none; text-transform: uppercase; font-size: 12px;
+}
+html[data-look="decay"] .tc-btn.on { background: rgba(255, 46, 136, 0.5); color: #fff; }
+html[data-look="decay"] .tc-fire { background: rgba(208, 69, 47, 0.45); }
+html[data-look="decay"] .tc-stick i { background: rgba(236, 230, 255, 0.35); }
+
+/* Short screens (phones held sideways): smaller pixel text so the panels keep to one line. */
+@media (max-height: 520px) {
+  html[data-look="decay"] #hp-num { font-size: 20px; }
+  html[data-look="decay"] .ammo .mag { font-size: 30px; }
+  html[data-look="decay"] :is(.score, .score .clock, .points span) { font-size: 15px; }
+  html[data-look="decay"] :is(.advice, .feed li, .ability, .squad-panel, .ammo, .vitals) { font-size: 12px; }
+}

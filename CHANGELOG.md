@@ -1,5 +1,15 @@
 # Changelog
 
+## Frontier Strike, Decay look stage 5: speed and phones (Dec 2026)
+
+What you can try:
+- **Decay runs faster than Standard**: measured four to six times quicker per frame on every map, on a laptop screen and an emulated phone, because it draws far fewer pixels and its soldiers are much lighter.
+- **A lighter Decay for weak devices** (graphics set to Low, or a phone with little memory): shorter fog, no neon bloom and half the signs and cables.
+- On phones the Decay touch buttons stay see-through, and the HUD text is smaller on short screens.
+
+Look out for:
+- Your frame counter (Settings, Show frames per second) in Standard and Decay: this machine has no graphics card, so only your laptop can give the real numbers.
+
 ## Frontier Strike, Decay look stage 4: its own HUD and menus (Dec 2026)
 
 What you can try (Settings, Look, Decay):

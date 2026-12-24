@@ -440,5 +440,12 @@
     "grain": 0.4,
     "exposure": 1.15,
     "fogScale": 2.2
+  },
+  "weak": {
+    "_note": "The lighter Decay for weak devices: graphics set to Low, or a touch screen reporting memoryGb or less (or ?weak in the address). fogScale shortens the fog and so the draw distance; glow multiplies the bloom (0 skips its passes); dressScale thins the signs, cables, posters and puddles. Applies when the page loads.",
+    "memoryGb": 4,
+    "fogScale": 0.8,
+    "glow": 0,
+    "dressScale": 0.5
   }
 }

@@ -1756,3 +1756,8 @@ Cost, with 20 soldiers in view at 1280 by 720 (software drawing, so only for com
 - **Decay Pixel** is our own font: 103 glyphs drawn on a 5 by 9 grid in tools/fps-decay-font.py, built with fontTools as a 2 KB woff2 in fps/assets/fonts/. Original work, so it sits outside the bundled-font credits that tools/copy-fonts.mjs generates. Big numbers use sizes where a font pixel is a whole number of screen pixels (20, 30 and 40 px); small text is 13 to 15 px and slightly soft, which reads as part of the look.
 - The wider pixel letters needed the advice line wrapped to the middle of the screen and a smaller Full screen button.
 
+## Frontier Strike, Decay stage 5: performance and phone (Dec 2026)
+- **Measured in software with every frame finished** (readPixels after each draw): absolute times mean nothing here, the ratios do. Decay is four to six times quicker than Standard on Colony, Lantern Row and Halvard Valley, laptop and emulated phone; numbers in docs/fps/PLAN-DECAY.md.
+- **Decay light for weak devices** (decay.json weak): graphics Low, or a coarse pointer with navigator.deviceMemory of 4 GB or less, or ?weak. Fog at 0.8 of its distance (and the draw distance with it), bloom off, dressing halved. Chosen at page load, like the look itself. It measures about the same as full Decay in software; kept because a weak graphics chip pays more for extra passes and glowing signs.
+- **Phone layout**: the Decay skin keeps the touch controls see-through (its solid keys had covered the feed and score) and shrinks pixel text below 520 px tall. The phone layout itself stays as Standard's until the phone pass.
+
