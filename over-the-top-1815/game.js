@@ -660,7 +660,7 @@ const regRadius = r => r.garrison ? r.garrison.r : r.form === 'line' ? Math.max(
 function order(r, o) {
   if (!r || r.state === 'rout' || r.state === 'gone' || r.side !== 'gb' && o.player) return;
   if ('player' in o && r.auto) setAuto(r, false, true);   // an order of yours takes the unit back from the AI
-  r.charge = null; r.target = null; if (!o.keep) r.queue = []; if (r.melee) return;
+  r.charge = null; r.target = null; r.mode = null; if (!o.keep) r.queue = []; if (r.melee) return;
   // horse and guns sent onto houses stop in the nearest street or open ground instead
   if ((o.type === 'move' || o.type === 'form') && (r.kind === 'cav' || r.kind === 'art') && MAP.isBuilt(o.x, o.y)) { const q = MAP.nearestOpen(o.x, o.y); if (q) { o = { ...o, x: q.x, y: q.y }; if (o.player) toast(r, `${r.short}: ${r.kind === 'cav' ? 'horse' : 'guns'} keep to the streets`); } }
   if (o.type === 'move' || o.type === 'form' || o.type === 'garrison') { leaveGarrison(r); r.wantG = null; r.path = routeFor(r, o.x ?? o.b.x, o.y ?? o.b.y); }
@@ -675,6 +675,54 @@ function order(r, o) {
   if (o.type === 'attack') { r.target = o.target; if (r.kind === 'cav') { r.charge = o.target; } }
   if (o.type === 'charge' || (o.type === 'attack' && r.kind === 'cav')) { r.charge = o.target; if (r.side === 'gb' || r.kind === 'cav') SND.bugle(r.x, r.y); else SND.drumCharge(r.x, r.y); SND.charge(r.x, r.y, r.kind === 'cav' ? 4 : 7); }
   if (o.player) SND.ack(r.side === 'gb', r.x, r.y);
+}
+// ---------------- fire at, and attack ----------------
+const ENGAGE = { stand: .85, volleys: 16, shaken: 45 };   // share of its range a unit closes to, seconds of firing before an attack goes in with the bayonet, morale of an enemy who gets it at once
+const canShoot = r => r.kind !== 'cav';
+const canEngage = (r, k) => k === 'fire' ? canShoot(r) : r.kind !== 'art';
+// give one unit a chosen enemy: 'fire' comes into range and stays there, 'attack' closes and fights
+function engage(r, k, t, player) {
+  if (!canEngage(r, k) || r.state !== 'ok' || r.melee) return false;
+  if (r.kind === 'cav') { order(r, { type: 'attack', target: t, player }); return !!r.charge; }
+  if (r.auto) setAuto(r, false, true);
+  if (k === 'attack') leaveGarrison(r);
+  if (r.kind === 'line' && !r.garrison && (r.form === 'square' || (k === 'fire' && r.form === 'column'))) setForm(r, 'line');
+  r.charge = null; r.queue = []; r.wantG = null; r.hold = false; r.path = []; r.tx = r.x; r.ty2 = r.y; r.target = t; r.mode = { k, t };
+  if (player) SND.ack(true, r.x, r.y); return true;
+}
+// each moment: keep a unit with such an order in reach of its enemy, and send an attack home
+function pursue(r, dt) {
+  if (!r.mode) return; const t = r.mode.t;
+  if (r.melee || r.charge || r.target !== t) { r.mode = null; return; }
+  if (t.state !== 'ok' || !strength(t)) { r.mode = null; r.target = null; r.tx = r.x; r.ty2 = r.y; r.path = []; return; }
+  if (r.kind === 'art' || r.garrison || (r.forming && r.form === 'square')) return;
+  const d = Math.hypot(t.x - r.x, t.y - r.y), a = Math.atan2(t.y - r.y, t.x - r.x);
+  const close = d <= (r.ty.range || 200) * ENGAGE.stand;
+  if (close) { if (r.mode.go) { r.mode.go = null; r.tx = r.x; r.ty2 = r.y; r.path = []; } r.tface = a; }
+  else if (!t.hidden && (!r.mode.go || Math.hypot(t.x - r.mode.go.x, t.y - r.mode.go.y) > 40)) { r.mode.go = { x: t.x, y: t.y }; r.tx = t.x; r.ty2 = t.y; r.path = routeFor(r, t.x, t.y); r.tface = a; }
+  // attack: volleys at close range first, then the bayonet, sooner if they are already shaken
+  if (close && !r.moving) r.mode.shot = (r.mode.shot || 0) + dt;
+  if (r.mode.k === 'attack' && r.kind === 'line' && close && (r.mode.shot > ENGAGE.volleys || t.morale < ENGAGE.shaken) && T >= (r.noCharge || 0)) order(r, { type: 'charge', target: t });
+}
+const engageWhy = (k, r) => k === 'attack' ? 'The gunners do not fight hand to hand: give them a target instead (V)' : 'Horsemen do not shoot: use Attack (N)';
+// the nearest enemy in sight; horse look past anyone they could not ride at (behind walls, in a wood, among houses)
+function nearestFoe(r) {
+  let best = null, bd = 1e9; for (const e of regs) { if (e.side === r.side || e.state !== 'ok' || e.hidden || !strength(e)) continue;
+    if (r.kind === 'cav' && (e.garrison || MAP.isWood(e.x, e.y) || MAP.isBuilt(e.x, e.y))) continue; const d = Math.hypot(e.x - r.x, e.y - r.y); if (d < bd) { bd = d; best = e; } }
+  return best;
+}
+// the two buttons: the first press asks for an enemy, a second press takes the nearest
+function aimOrder(k) {
+  const ms = mine().filter(r => canEngage(r, k)); if (!ms.length) { aim = null; toast(sel, engageWhy(k, sel), true); return; }
+  if (aim !== k) { aim = k; toast(sel, `Click the enemy to ${k === 'fire' ? 'fire at' : 'attack'}, or press again for the nearest`); return; }
+  aim = null; let n = 0; for (const r of ms) { const t = nearestFoe(r); if (t && engage(r, k, t, r === sel)) n++; }
+  if (!n) toast(sel, 'No enemy in sight, or they are busy fighting', true);
+}
+function aimAt(t) {
+  const k = aim; aim = null; const ms = mine(), did = ms.filter(r => engage(r, k, t, r === sel));
+  if (!did.length) toast(sel, ms.some(r => r.melee) ? 'They are already in a fight: break off first' : engageWhy(k, sel), true);
+  else { const g = did.find(r => r.kind === 'art'); toast(sel, `${did.length > 1 ? did.length + ' units' : did[0].short}: ${k === 'fire' ? 'firing at' : 'attacking'} ${t.short}${g && Math.hypot(g.x - t.x, g.y - t.y) > g.ty.range * 1.2 ? ' (out of the guns\' reach for now)' : ''}`); }
+  buildCards();
 }
 function leaveGarrison(r) { if (r.garrison) { r.garrison.holder = null; r.garrison = null; r.files = 0; } }
 function enterGarrison(r, b) {
@@ -880,6 +928,7 @@ function updateReg(r, dt) {
     const e = r.target && r.target.state !== 'gone' ? r.target : nearestEnemyReg(r, (r.ty.range || 200) * 1.2);
     if (e) { const want = Math.atan2(e.y - r.y, e.x - r.x); let dd = want - r.tface; dd = Math.atan2(Math.sin(dd), Math.cos(dd)); if (Math.abs(dd) > .5 && r.form !== 'square') r.tface = want; }
   }
+  pursue(r, dt);
   // fire
   if (r.state !== 'rout' && !r.melee && !r.hold && r.kind !== 'cav') fire(r, dt);
   // men follow their slots
@@ -1105,7 +1154,7 @@ function reinforce(r) {
   return true;
 }
 function rout(r) {
-  if (r.state === 'rout') return; r.state = 'rout'; r.melee = null; r.charge = null; r.target = null; r.routT = 0; leaveGarrison(r); r.wantG = null; r.path = [];
+  if (r.state === 'rout') return; r.state = 'rout'; r.melee = null; r.charge = null; r.target = null; r.mode = null; r.routT = 0; leaveGarrison(r); r.wantG = null; r.path = [];
   for (const o of regs) if (o.melee === r) { o.melee = null; o.tx = o.x; o.ty2 = o.y; }
   for (const o of regs) if (o.side === r.side && o !== r && o.state !== 'rout' && Math.hypot(o.x - r.x, o.y - r.y) < 220) hurt(o, 8);
   toast(r, r.side === 'gb' ? `${r.short} are running!` : `${r.short} break and run!`, r.side === 'gb');
@@ -1144,7 +1193,7 @@ function updateObjectives(dt) {
 // Groups are made with break markers in the strip of unit tabs: the units between two breaks are one group. Any
 // unit can be left to act on its own orders, and a whole group can be handed to an AI commander with a stance and
 // a place on the map. The commander uses the same orders and rules as you, and the same judgement as the enemy.
-let teams = [], teamN = 0, pickFor = null;
+let teams = [], teamN = 0, pickFor = null, aim = null;
 const STANCES = {
   attack: ['Attack', 'Takes the place you show him (or the nearest the enemy holds) and fights whoever stands there'],
   hold: ['Hold', 'Stands where you show him (or where they are), faces the enemy, fights back, but never chases far'],
@@ -1160,7 +1209,7 @@ const foot = r => r.kind === 'line' || r.kind === 'skirm';
 function centreOf(rs) { const n = rs.length || 1; return { x: rs.reduce((a, r) => a + r.x, 0) / n, y: rs.reduce((a, r) => a + r.y, 0) / n }; }
 // hand a unit to the AI, or take it back. quiet: no message (the card shows it)
 function setAuto(r, on, quiet) {
-  if (!!r.auto === on || r.side !== 'gb') return; r.auto = on; r.ai = {};
+  if (!!r.auto === on || r.side !== 'gb') return; r.auto = on; r.ai = {}; r.mode = null;
   if (on) { r.queue = []; r.hold = false; } else if (!r.garrison) { r.tx = r.x; r.ty2 = r.y; r.path = []; r.charge = null; r.wantG = null; }
   if (!quiet) toast(r, on ? `${r.short} act on ${teamOf(r) && teamOf(r).cmd ? 'their commander\'s' : 'their own'} orders` : `You take command of ${r.short}`);
 }
@@ -1199,7 +1248,7 @@ function applyCommand(r, ai) {
 }
 // what an AI-led unit is doing, for its card
 // what a unit is doing, in a word or two, for its tab and card
-function statusOf(r) { return r.state === 'gone' ? 'Gone' : r.state === 'rout' ? 'Routing' : r.garrison ? `Holding ${r.garrison.name.replace(' farm', '')}` : r.form === 'skirm' && MAP.isWood(r.x, r.y) && !r.moving ? 'Hidden in the wood' : r.dis > 0 ? 'Disordered' : r.wantG ? 'Marching to garrison' : r.men.some(m => m.alive && m.joining) ? 'Draft joining' : r.melee ? 'In melee' : r.charge ? 'Charging' : r.forming && r.form === 'square' ? 'Forming square' : r.form === 'square' ? 'Square' : r.morale < 35 ? 'Wavering' : T - (r.lastFired || -9) < 3 ? 'Firing' : r.moving ? 'Moving' : 'Ready'; }
+function statusOf(r) { return r.state === 'gone' ? 'Gone' : r.state === 'rout' ? 'Routing' : r.garrison ? `Holding ${r.garrison.name.replace(' farm', '')}` : r.form === 'skirm' && MAP.isWood(r.x, r.y) && !r.moving ? 'Hidden in the wood' : r.dis > 0 ? 'Disordered' : r.wantG ? 'Marching to garrison' : r.men.some(m => m.alive && m.joining) ? 'Draft joining' : r.melee ? 'In melee' : r.charge ? 'Charging' : r.mode && r.mode.k === 'attack' ? 'Attacking' : r.forming && r.form === 'square' ? 'Forming square' : r.form === 'square' ? 'Square' : r.morale < 35 ? 'Wavering' : T - (r.lastFired || -9) < 3 ? 'Firing' : r.moving ? 'Moving' : 'Ready'; }
 function aiNote(r) { const t = teamOf(r), c = t && t.cmd; const job = r.ai && r.ai.role === 'garrison' ? 'garrisoning' : r.ai && r.ai.refit ? 'refitting' : c ? STANCES[c.stance][0].toLowerCase() : 'own orders'; return `AI, ${job}`; }
 function selectTeam(t) {
   if (!tutGate('brigade')) return; tutOn('brigade');
@@ -1224,7 +1273,7 @@ function openPop(anchor, html, wire) {
 const closePop = () => { const p = $('pop'); if (p) p.hidden = true; };
 addEventListener('pointerdown', e => { const p = $('pop'); if (p && !p.hidden && !p.contains(e.target) && !e.target.closest('.brk')) closePop(); });
 // ---- the strip of unit tabs ----
-// Each unit is a small tab: its officer, a letter for its type and its own number. Break markers split the strip
+// Each unit is a small tab: one of its men, a letter for its type and its own number. Break markers split the strip
 // into groups. Drag a tab to move it, drag a break to where a group should start, drag the + to add a break, and
 // drag a break off the strip (or use its menu) to remove it. Hovering a tab opens its full card.
 let strip = [], drag2 = null, dragJust = false, hcardR = null, hcardHide = 0;
@@ -1232,7 +1281,7 @@ const LETTER = { gb_line: 'L', gb_high: 'H', gb_rifle: 'R', gb_light: 'S', gb_ca
 const cardLines = r => [];
 const thumbs = {};
 function thumbOf(r) {
-  const key = r.ty.off || (typeof r.ty.man === 'string' ? r.ty.man : null) || r.ty.gun; if (!key || !META[key]) return '';
+  const key = (typeof r.ty.man === 'string' ? r.ty.man : null) || r.ty.off || r.ty.gun;   // the soldier, not his officer, or every tab of foot looks the same if (!key || !META[key]) return '';
   if (thumbs[key] !== undefined) return thumbs[key];
   try { const c = mk(40, 40), g = c.getContext('2d'), big = r.kind === 'cav' || r.kind === 'art';
     drawSprite(g, key, 'idle', 2, 0, 20, big ? 37 : 40, big ? .62 : 1.05); g.setTransform(1, 0, 0, 1, 0, 0); thumbs[key] = c.toDataURL(); } catch (_e) { thumbs[key] = ''; }
@@ -1243,7 +1292,7 @@ function unitNo(r) {
   const same = regs.filter(q => q.side === r.side && q.type === r.type); return String(same.indexOf(r) + 1);
 }
 function initStrip() {
-  teams = []; teamN = 0; pickFor = null; const t = newTeam();
+  teams = []; teamN = 0; pickFor = null; aim = null; const t = newTeam();
   strip = [{ b: t.id }, ...regs.filter(r => r.side === 'gb').map(r => ({ r: r.id }))]; restrip();
 }
 // who belongs to which group follows the strip; groups are named by their place in it
@@ -1255,11 +1304,26 @@ function restrip() {
 }
 const tabOrder = () => strip.filter(x => !x.b).map(x => regs[x.r]);
 const STANCE_LETTER = { attack: 'A', hold: 'H', defend: 'D', support: 'S', free: 'J' };
+// men, morale and (where the rules have it) stamina, as the same three bars on every tab, card and readout
+const heartCol = m => m > 50 ? '#8fc46a' : m > 25 ? '#e0b24a' : '#e0543c';
+const barsHtml = r => `<span class="ub"><i class="um"><s></s></i><i class="uh"><s></s></i>${r.ty.tire ? '<i class="uf"><s></s></i>' : ''}</span>`;
+function setBars(el, r) {
+  const q = (c, v, col) => { const b = el.querySelector(`.${c} s`); if (!b) return; b.style.width = clamp(v, 0, 100) + '%'; if (col) b.style.background = col; };
+  q('um', 100 * strength(r) / r.maxMen); q('uh', r.morale, heartCol(r.morale)); q('uf', 100 - (r.fat || 0));
+}
+// the selected unit's numbers, spelt out beside its name
+function updateReadout() {
+  const el = $('ostat'); if (!el) return; const r = sel && sel.side === 'gb' && mine().length < 2 ? sel : null; el.hidden = !r; if (!r) return;
+  if (el.dataset.i !== String(r.id)) { el.dataset.i = r.id; const cell = (k, n) => `<span class="oc ${k}">${n} <b class="v${k}"></b></span>`;
+    el.innerHTML = cell('um', 'Men') + cell('uh', 'Morale') + (r.ty.tire ? cell('uf', 'Stamina') : ''); }
+  el.querySelector('.vum').textContent = `${strength(r)}/${r.maxMen}`; el.querySelector('.vuh').textContent = Math.round(clamp(r.morale, 0, 100));
+  const f = el.querySelector('.vuf'); if (f) f.textContent = Math.round(clamp(100 - (r.fat || 0), 0, 100)); el.querySelector('.oc.uh').style.setProperty('--c', heartCol(r.morale));
+}
 function renderStrip() {
   $('cards').innerHTML = '<div class="strip">' + strip.map((x, i) => { if (x.b) { const t = teams.find(q => q.id === x.b), c = t && t.cmd;
       return `<button class="brk${i === 0 ? ' first' : ''}${c ? ' ai' : ''}" data-b="${x.b}" data-tip="brk" aria-label="${t ? t.name : 'Group'}: click for its menu${i ? ', drag to move' : ''}">${c ? STANCE_LETTER[c.stance] : ''}</button>`; }
     const r = regs[x.r];
-    return `<button class="card tab${group.has(r) ? ' on' : ''}${r === sel ? ' lead' : ''}${r.auto ? ' auto' : ''}" data-i="${r.id}" aria-label="${r.name}"><img alt="" src="${thumbOf(r)}"><b>${LETTER[r.type] || r.kind[0].toUpperCase()}${unitNo(r)}</b><em></em></button>`; }).join('')
+    return `<button class="card tab${group.has(r) ? ' on' : ''}${r === sel ? ' lead' : ''}${r.auto ? ' auto' : ''}" data-i="${r.id}" aria-label="${r.name}"><img alt="" src="${thumbOf(r)}"><b>${LETTER[r.type] || r.kind[0].toUpperCase()}${unitNo(r)}</b><i class="n"></i>${barsHtml(r)}</button>`; }).join('')
     + '<button class="addbrk" data-tip="newbreak" aria-label="Add a break: drag it between two tabs, or click to put one before the selected unit">+</button></div>';
   $('cards').querySelectorAll('.tab').forEach(b => { const r = regs[+b.dataset.i];
     b.onclick = e => { if (dragJust) return; if (e.shiftKey || e.ctrlKey || e.metaKey) toggleGroup(r); else select(r); };
@@ -1305,7 +1369,7 @@ function openHcard(r, tab) {
   let h = $('hcard'); if (!h) { h = document.createElement('div'); h.id = 'hcard'; h.className = 'panel'; document.body.appendChild(h);
     h.onpointerenter = () => clearTimeout(hcardHide); h.onpointerleave = () => { hcardHide = setTimeout(closeHcard, 180); }; }
   hcardR = r; const t = teamOf(r);
-  h.innerHTML = `<b class="hn"></b><div class="hs"></div><i class="hb"><em></em></i>${r.ty.tire ? '<i class="hb hw"><u></u></i>' : ''}<div class="hl"></div><div class="hbtn"><button data-a="sel">Select</button><button data-a="auto">${r.auto ? 'Take command again' : 'Own orders'}</button><button data-a="rein">Reinforce</button></div><small class="hg"></small>`;
+  h.innerHTML = `<b class="hn"></b><div class="hs"></div><div class="hv"></div>${barsHtml(r)}<div class="hl"></div><div class="hbtn"><button data-a="sel">Select</button><button data-a="auto">${r.auto ? 'Take command again' : 'Own orders'}</button><button data-a="rein">Reinforce</button></div><small class="hg"></small>`;
   h.querySelector('.hn').textContent = r.name; h.querySelector('.hl').textContent = cardLines(r).slice(0, 2).join(' ');
   h.querySelector('.hg').textContent = `${t ? t.name : ''}${t && t.cmd ? `, under an AI commander: ${STANCES[t.cmd.stance][0].toLowerCase()}` : ''}`;
   h.querySelector('[data-a=sel]').onclick = () => select(r);
@@ -1318,8 +1382,8 @@ function closeHcard() { const h = $('hcard'); if (h) h.hidden = true; hcardR = n
 function updateHcard() {
   const h = $('hcard'), r = hcardR; if (!h || h.hidden || !r) return;
   h.querySelector('.hs').textContent = `${strength(r)} of ${r.maxMen} men · ${r.auto && live(r) ? aiNote(r) : statusOf(r)}`;
-  const em = h.querySelector('em'); em.style.width = clamp(r.morale, 0, 100) + '%'; em.style.background = r.morale > 50 ? '#8fc46a' : r.morale > 25 ? '#e0b24a' : '#d9553f';
-  const u = h.querySelector('u'); if (u) u.style.width = clamp(100 - (r.fat || 0), 0, 100) + '%';
+  setBars(h, r);
+  h.querySelector('.hv').textContent = `Morale ${Math.round(clamp(r.morale, 0, 100))}${r.ty.tire ? ` · stamina ${Math.round(clamp(100 - (r.fat || 0), 0, 100))}` : ''}`;
 }
 function openBreakMenu(t, anchor, first) {
   if (!t) return; const c = t.cmd, others = teams.filter(q => q !== t && teamRegs(q).length), n = teamRegs(t).filter(r => r.state !== 'gone').length;
@@ -1351,7 +1415,7 @@ function breakOff(r) {
   for (let i = 0; i < n; i++) kill(ms[Math.random() * ms.length | 0], 'melee', e);
   hurt(r, clamp(BREAK.shake * adv, 4, 24) * cost);
   for (const o of regs) if (o.melee === r) { o.melee = null; o.mEff = null; o.mu = null; o.charge = null; o.tx = o.x; o.ty2 = o.y; }
-  r.melee = null; r.mEff = null; r.mu = null; r.charge = null; r.dis = Math.max(r.dis || 0, BREAK.dis);
+  r.mode = null; r.target = null; r.melee = null; r.mEff = null; r.mu = null; r.charge = null; r.dis = Math.max(r.dis || 0, BREAK.dis);
   const a = Math.atan2(r.y - e.y, r.x - e.x); r.tx = r.x + Math.cos(a) * BREAK.back; r.ty2 = r.y + Math.sin(a) * BREAK.back; r.tface = a + Math.PI; r.path = routeFor(r, r.tx, r.ty2); r.queue = []; r.recoil = 2;
   toast(r, `${r.short} break off from ${e.short}${n ? `, losing ${n} as they turn` : ''}`, r.side === 'gb');
   return true;
@@ -1876,7 +1940,7 @@ function drawOverlay() {
       ctx.beginPath(); ctx.ellipse(v.x, v.y - 4 * cam.z, rr + 10, (rr + 10) * .45, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
       if (r === sel || r === hoverReg) label(ctx, r, v.x, v.y - (r.kind === 'cav' ? 80 : 58) * cam.z);
     }
-    if (mine && (group.has(r) || r === hoverReg) && (r.moving || r.charge || r.queue.length)) drawRoute(ctx, r, v);
+    if (mine && (group.has(r) || r === hoverReg) && (r.moving || r.charge || r.mode || r.queue.length)) drawRoute(ctx, r, v);
   }
   drawTeamMarks(ctx);
   // the places worth holding: a marker in the holder's colours, with what it is worth
@@ -1956,7 +2020,7 @@ function drawOverlay() {
 // each stop queued with Shift (numbered); a charge is drawn in red straight at its target
 function drawRoute(ctx, r, v) {
   ctx.save(); ctx.lineWidth = 1.6; ctx.setLineDash([6, 5]); ctx.lineDashOffset = -performance.now() / 60;
-  if (r.charge) { const t = w2v(r.charge.x, r.charge.y); ctx.strokeStyle = 'rgba(255,120,90,.85)'; ctx.beginPath(); ctx.moveTo(v.x, v.y); ctx.lineTo(t.x, t.y); ctx.stroke(); ctx.restore(); return; }
+  if (r.charge || r.mode) { const q = r.charge || r.mode.t, t = w2v(q.x, q.y); ctx.strokeStyle = !r.charge && r.mode.k === 'fire' ? 'rgba(255,205,110,.9)' : 'rgba(255,120,90,.85)'; ctx.beginPath(); ctx.moveTo(v.x, v.y); ctx.lineTo(t.x, t.y); ctx.stroke(); ctx.restore(); return; }
   const pts = (r.moving ? r.path.concat([{ x: r.tx, y: r.ty2 }]) : []).concat(r.queue);
   ctx.strokeStyle = 'rgba(255,226,140,.8)'; ctx.beginPath(); ctx.moveTo(v.x, v.y);
   for (const p of pts) { const q = w2v(p.x, p.y); ctx.lineTo(q.x, q.y); }
@@ -2070,7 +2134,7 @@ view.addEventListener('pointerdown', e => {
 });
 view.addEventListener('pointermove', e => {
   mouseV = { x: e.offsetX, y: e.offsetY }; const w = v2w(e.offsetX, e.offsetY);
-  if (!drag) { hoverReg = regAt(w); view.style.cursor = pickFor ? 'crosshair' : hoverReg ? 'pointer' : 'default'; return; }
+  if (!drag) { hoverReg = regAt(w); view.style.cursor = pickFor || aim ? 'crosshair' : hoverReg ? 'pointer' : 'default'; return; }
   const dx = e.offsetX - drag.sx, dy = e.offsetY - drag.sy;
   if (!drag.moved && Math.hypot(dx, dy) > 6) { drag.moved = true; if (drag.b === 0 && sel && sel.side === 'gb' && sel.kind !== 'art') drag.form = true; }
   if (!drag.moved) return;
@@ -2085,6 +2149,7 @@ view.addEventListener('pointerup', e => {
   if (d.b !== 0) return;
   if (pickFor) { const t = pickFor; pickFor = null; if (t.cmd) { t.cmd = { ...t.cmd, x: w.x, y: w.y }; toast({ side: 'gb' }, `${t.name} will ${STANCES[t.cmd.stance][0].toLowerCase()} there`); } buildCards(); return; }
   const r = regAt(w);
+  if (aim) { if (r && r.side === 'fr') { aimAt(r); return; } aim = null; buildCards(); if (!r) { toast(sel, 'No enemy there: order dropped'); return; } }
   if (r && r.side === 'gb') { if (e.shiftKey || e.ctrlKey || e.metaKey) toggleGroup(r); else select(r); return; }
   if (r && r.side === 'fr' && sel && sel.side === 'gb') {
     if (!tutGate('attack')) return; tutOn('attack');
@@ -2135,7 +2200,7 @@ function formGroup(pa, pb) {
 }
 view.addEventListener('wheel', e => { e.preventDefault(); const before = v2w(e.offsetX, e.offsetY); cam.z = clamp(cam.z * Math.exp(-e.deltaY * .0015), Math.max(W / WW, H / WH) * .98, 3.5);
   if (!follow) { const after = v2w(e.offsetX, e.offsetY); cam.x += before.x - after.x; cam.y += before.y - after.y; } clampCam(); syncLensUI(); }, { passive: false });
-function select(r) { sel = r; group = new Set([r]); follow = !TUT.frozen; buildCards(); tutOn('select', r); }
+function select(r) { sel = r; group = new Set([r]); aim = null; follow = !TUT.frozen; buildCards(); tutOn('select', r); }
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   keys[e.key.toLowerCase()] = true; const k = e.key.toLowerCase();
@@ -2143,17 +2208,19 @@ addEventListener('keydown', e => {
   if (k === 'tab') { e.preventDefault(); const gbs = regs.filter(r => r.side === 'gb' && r.state !== 'gone'); select(gbs[(gbs.indexOf(sel) + 1) % gbs.length]); }
   if (k >= '1' && k <= '9') { const r = tabOrder()[+k - 1]; if (r && r.state !== 'gone') { if (e.shiftKey) toggleGroup(r); else select(r); } }
   if (k === 'b' && sel && teamOf(sel)) selectTeam(teamOf(sel));
-  if (k === 'escape') { if (pickFor) toast({ side: 'gb' }, `${pickFor.name} will choose for himself`); pickFor = null; closePop(); }
+  if (k === 'escape') { if (pickFor) toast({ side: 'gb' }, `${pickFor.name} will choose for himself`); pickFor = null; if (aim) { aim = null; buildCards(); } closePop(); }
   if (k === 'f') follow = !follow;
   if (k === 'm') $('bSound').click();
   if (k === 'u') document.body.classList.toggle('noui');
-  const cmd = { l: 'line', c: 'column', q: 'square', k: 'skirm', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff' }[k];
+  const cmd = { v: 'fire', n: 'attack', l: 'line', c: 'column', q: 'square', k: 'skirm', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff' }[k];
   if (cmd) command(cmd);
 });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
 function command(c) {
   const ms = mine(); if (!ms.length) return;
   if (!tutGate(c)) return; tutOn(c);
+  if (c === 'fire' || c === 'attack') { aimOrder(c); buildCards(); return; }
+  aim = null;
   SND.ack(true, sel.x, sel.y);
   if (c === 'auto') { const on = !ms.every(r => r.auto); for (const r of ms) setAuto(r, on, ms.length > 1); if (ms.length > 1) toast(sel, on ? `${ms.length} units act on their own orders` : `${ms.length} units back under your command`); buildCards(); return; }
   for (const r of ms) { if (r.auto) setAuto(r, false, true); commandOne(r, c, ms.length === 1); }
@@ -2163,7 +2230,7 @@ function commandOne(r, c, solo) {
   if (c === 'breakoff') { if (!breakOff(r) && solo) toast(r, breakWhy(r) || 'They cannot break off now', true); return; }
   if (c === 'line' || c === 'column' || c === 'square' || c === 'skirm') { setForm(r, c); if (c === 'square') r.charge = null; }
   if (c === 'hold') r.hold = !r.hold;
-  if (c === 'halt') { r.tx = r.x; r.ty2 = r.y; r.charge = null; r.path = []; r.wantG = null; r.queue = []; }
+  if (c === 'halt') { r.mode = null; r.target = null; r.tx = r.x; r.ty2 = r.y; r.charge = null; r.path = []; r.wantG = null; r.queue = []; }
   if (c === 'reinforce') { if (!reinforce(r) && solo) toast(r, reserves.gb <= 0 ? 'No reserves left' : strength(r) >= r.maxMen ? `${r.short} are at full strength` : T - (r.reinfT || -99) <= 20 ? 'A draft is already on its way' : 'Pull them back out of contact to take on a draft'); }
   if (c === 'charge' && r.kind !== 'art') { const t = r.target && r.target.state !== 'gone' ? r.target : nearestEnemyReg(r, r.kind === 'cav' ? 700 : 260, r.kind === 'cav' ? 3.2 : 1.2); if (t) order(r, { type: 'charge', target: t, player: solo }); else if (solo) toast(r, 'No enemy close enough to charge', true); }
 }
@@ -2177,24 +2244,26 @@ function buildCards() {
     const n = mine().length; $('oname').textContent = n > 1 ? `${n} regiments` : s.name;
     for (const b of $('orders').querySelectorAll('[data-c]')) {
       const c = b.dataset.c, k = s.kind;
-      b.disabled = (k === 'art' && c !== 'hold' && c !== 'halt' && c !== 'reinforce') || (k === 'cav' && (c === 'square' || c === 'skirm')) || (c === 'skirm' && k !== 'skirm') || (c === 'square' && k !== 'line');
-      b.classList.toggle('on', (c === s.form) || (c === 'hold' && s.hold) || (c === 'auto' && s.auto) || (c === 'column' && s.form === 'cavcol') || (c === 'line' && s.form === 'cavline'));
+      const eng = c === 'fire' || c === 'attack';
+      b.disabled = eng ? !mine().some(r => canEngage(r, c)) : (k === 'art' && c !== 'hold' && c !== 'halt' && c !== 'reinforce') || (k === 'cav' && (c === 'square' || c === 'skirm')) || (c === 'skirm' && k !== 'skirm') || (c === 'square' && k !== 'line');
+      b.classList.toggle('arm', aim === c); b.classList.toggle('on', (eng && !!s.mode && s.mode.k === c) || (c === s.form) || (c === 'hold' && s.hold) || (c === 'auto' && s.auto) || (c === 'column' && s.form === 'cavcol') || (c === 'line' && s.form === 'cavline'));
     }
   }
 }
 function updateCards() {
   for (const b of $('cards').querySelectorAll('.tab')) {
     const r = regs[+b.dataset.i];
-    const em = b.querySelector('em'); em.style.width = clamp(r.morale, 0, 100) + '%'; em.style.background = r.morale > 50 ? '#8fc46a' : r.morale > 25 ? '#e0b24a' : '#d9553f';
+    setBars(b, r); b.querySelector('.n').textContent = strength(r); b.classList.toggle('shaken', live(r) && r.morale < 35);
     b.classList.toggle('dead', r.state === 'gone' || r.state === 'rout'); b.classList.toggle('fight', !!r.melee); b.classList.toggle('auto', !!r.auto);
     b.title = `${r.short}: ${strength(r)}/${r.maxMen}, ${r.auto && live(r) ? aiNote(r) : statusOf(r)}`;
   }
-  updateHcard();
+  updateHcard(); updateReadout();
   const sum = s => regs.filter(r => r.side === s).reduce((a, r) => a + strength(r), 0), max = s => regs.filter(r => r.side === s).reduce((a, r) => a + r.maxMen, 0);
   $('gbbar').style.width = (100 * sum('gb') / max('gb')) + '%'; $('frbar').style.width = (100 * sum('fr') / max('fr')) + '%';
   $('reserves').textContent = `Reserves ${reserves.gb}${reserves.gb < capR.gb ? ` +${Math.round(growth('gb'))}/min` : ' (full)'}`;
   const rb = $('orders').querySelector('[data-c=reinforce]'); if (rb && sel) rb.classList.toggle('ready', canReinforce(sel));
   const kb = $('orders').querySelector('[data-c=breakoff]'); if (kb && sel) kb.classList.toggle('ready', sel.side === 'gb' && !!sel.melee && !breakWhy(sel));
+  for (const c of ['fire', 'attack']) { const b = $('orders').querySelector(`[data-c=${c}]`); if (b) { b.classList.toggle('on', !!(sel && sel.mode && sel.mode.k === c)); b.classList.toggle('arm', aim === c); } }
   const left = Math.max(0, TERR.limit - T), m = Math.floor(left / 60), s2 = Math.floor(left % 60); $('clock').textContent = `${m}:${String(s2).padStart(2, '0')}`;
   $('score').textContent = `${score.gb} : ${score.fr}`;
 }

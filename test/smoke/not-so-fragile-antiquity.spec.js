@@ -148,3 +148,51 @@ test('triarii, horse, scorpio and the chief\'s guard: each stands, fights and is
   expect(r.low).toBeLessThanOrEqual(7);
   expect(errors).toEqual([]);
 });
+
+test('the ancient battle: every unit shows its men and morale, and Fire and Attack go for the enemy you click', async ({ page }, info) => {
+  test.skip(info.project.name.startsWith('touch'), 'touch controls come with the phone pass');
+  test.setTimeout(240000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('not-so-fragile-antiquity/?seed=7&ground=country&size=skirmish');
+  await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
+  await page.locator('#begin').click();
+  await page.locator('#bPause').click();
+  // the bars follow the numbers, on the tab and spelt out beside the name of the selected unit
+  await page.evaluate(() => { const r = window.__dbg.regs[0]; r.morale = 30; r.fat = 60; });
+  await page.locator('#cards .tab').first().click();
+  await expect(page.locator('#ostat .vuh')).toHaveText('30');
+  await expect(page.locator('#ostat .vuf')).toHaveText('40');
+  await expect(page.locator('#ostat .vum')).toHaveText(/^\d+\/\d+$/);
+  await expect(page.locator('#cards .tab').first().locator('.uh s')).toHaveAttribute('style', /width: 30%/);
+  for (const c of ['.um', '.uh', '.uf']) expect((await page.locator(`#cards .tab ${c}`).first().boundingBox()).height).toBeGreaterThanOrEqual(3);
+  // each kind of unit has its own picture on its tab, and the orders fit on one row
+  const pics = await page.evaluate(() => { const d = window.__dbg, by = {}; for (const b of document.querySelectorAll('#cards .tab')) by[d.regs[+b.dataset.i].type] = b.querySelector('img').src; return Object.values(by); });
+  expect(new Set(pics).size).toBe(pics.length);
+  const tops = await page.locator('#orders button').evaluateAll((bs) => new Set(bs.map((b) => Math.round(b.getBoundingClientRect().top))).size);
+  expect(tops).toBe(1);
+  // a foot unit and an enemy face to face, nobody else about; then press the button and click the enemy on the field
+  const setUp = (gap, type) => page.evaluate(([g, ty]) => { const d = window.__dbg, me = d.regs[0].side, r = d.regs.find((q) => q.type === ty), t = d.regs.find((q) => q.side !== me && q.type === 'ga_band');
+    for (const q of d.regs) if (q !== r && q !== t) { q.state = 'gone'; for (const m of q.men) m.alive = false; if (q.off) q.off.alive = false; q._al = null; }
+    const put = (q, x, y, f) => { q.x = q.tx = x; q.y = q.ty2 = y; q.path = []; q.face = q.tface = f; q.morale = 90; q.state = 'ok'; q.hidden = false; for (const m of q.men.concat(q.off || [])) { m.x = x; m.y = y; } };
+    put(r, 950, 1330, -1.57); put(t, 950, 1330 - g, 1.57); d.select(d.regs.indexOf(r)); d.setFollow(false); d.cam.x = t.x; d.cam.y = t.y; }, [gap, type]);
+  const clickEnemy = async () => { await page.waitForTimeout(300); const b = await page.locator('#view').boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); };
+  await setUp(300, 'ro_prin');
+  await page.locator('#orders [data-c=fire]').click();
+  await expect(page.locator('#orders [data-c=fire]')).toHaveClass(/arm/);
+  await clickEnemy();
+  const fired = await page.evaluate((ty) => { const d = window.__dbg, r = d.regs.find((q) => q.type === ty), k = r.mode && r.mode.k; let shot = false, fought = false;
+    for (let i = 0; i < 40; i++) { d.step(15); shot ||= r.men.some((m) => m.shot); fought ||= !!r.charge; } return { k, shot, fought }; }, 'ro_prin');
+  expect(fired).toEqual({ k: 'fire', shot: true, fought: false });
+  // a fresh battle for the attack: with nobody else left on the field the first one is over
+  await page.goto('not-so-fragile-antiquity/?seed=7&ground=country&size=skirmish');
+  await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
+  await page.locator('#begin').click();
+  await page.locator('#bPause').click();
+  await setUp(300, 'ro_prin');
+  await page.keyboard.press('n');
+  await clickEnemy();
+  const went = await page.evaluate((ty) => { const d = window.__dbg, r = d.regs.find((q) => q.type === ty), k = r.mode && r.mode.k; let met = false; for (let i = 0; i < 90 && !met; i++) { d.step(15); met = !!r.melee; } return { k, met }; }, 'ro_prin');
+  expect(went).toEqual({ k: 'attack', met: true });
+  expect(errors).toEqual([]);
+});
