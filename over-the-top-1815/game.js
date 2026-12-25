@@ -2923,6 +2923,13 @@ function toggleMap(on) {
 }
 onClick('bMap', () => toggleMap());
 try { if (localStorage.getItem('ott1815.map') === 'on') toggleMap(true); } catch (_e) { /* private mode */ }
+// the menu in the top right corner: opens and closes on its button; picking an item closes it (except the quick
+// toggles, speed and sound), and so does a click anywhere else or Escape
+function menuOpen(on) { $('menu').hidden = !on; $('bMenu').setAttribute('aria-expanded', on); $('bMenu').classList.toggle('on', on); }
+onClick('bMenu', () => menuOpen($('menu').hidden));
+$('menu').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.id !== 'bSpeed' && b.id !== 'bSound') menuOpen(false); });
+addEventListener('pointerdown', e => { if (!$('menu').hidden && !e.target.closest('#topbtns')) menuOpen(false); }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('menu').hidden) menuOpen(false); });
 paused = true;
 const EAR = 130;   // px round the selected unit within which everything can be heard, wherever the camera is
 const startSound = () => SND.init((x, y) => ({ ...w2v(x, y), W, H, z: cam.z, own: !!sel && sel.state !== 'gone' && Math.hypot(x - sel.x, y - sel.y) < EAR }));

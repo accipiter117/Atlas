@@ -80,6 +80,12 @@ button.on{background:var(--red);border-color:#5e120d;color:#f8ebc8}button:disabl
 #cards .tab{width:40px;height:48px}#cards .tab img{width:34px;height:34px;left:3px;top:-3px}#cards .tab b,#cards .tab .n{top:21px;font-size:9.5px;height:11px;line-height:11px}#cards .tab b{top:1px}
 #cards .brk,#cards .bai,#cards .addbrk{height:48px}
 #pop{z-index:70}#hcard{width:310px;transition:bottom .18s ease-out}#hcard #orders{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:2px 0}#hcard #orders button{min-height:30px;font-size:12px;padding:2px 3px;justify-content:center}#hcard #orders button[hidden]{display:none}
+
+/* one menu button in the top right corner instead of a row of buttons */
+#topbtns{position:fixed;right:10px;top:8px;z-index:4;background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}body.noui #topbtns{opacity:0;pointer-events:none}
+#bMenu{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+#bMenu i{display:block;width:20px;height:2px;border-radius:1px;background:currentColor}
+#menu{position:static;display:flex;flex-direction:column;gap:4px;padding:6px}#menu[hidden]{display:none}#menu button{min-width:150px;text-align:left}#menu #bSpeed::before{content:"Speed "}
 </style>
 </head>
 <body>
@@ -96,10 +102,10 @@ button.on{background:var(--red);border-color:#5e120d;color:#f8ebc8}button:disabl
 #clock{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700;width:44px}
 #top .sp{flex:1}.pts{margin-left:8px;color:var(--dim)}.pts b{color:var(--gold)}
 #minibox{right:10px;bottom:8px;padding:4px;line-height:0}#mini{position:static;width:240px;height:180px;border-radius:6px;cursor:crosshair;touch-action:none}
-#lensbox{right:10px;top:46px;padding:12px 14px;display:grid;grid-template-columns:auto 140px;gap:8px 12px;align-items:center;font-size:13px}
+#lensbox{right:10px;top:58px;padding:12px 14px;display:grid;grid-template-columns:auto 140px;gap:8px 12px;align-items:center;font-size:13px}
 #lensbox[hidden]{display:none}
 #lensbox input[type=range]{width:140px;accent-color:var(--gold)}
-#help{right:10px;top:46px;padding:14px 16px;width:min(360px,calc(100vw - 24px));font-size:13px}
+#help{right:10px;top:58px;padding:14px 16px;width:min(360px,calc(100vw - 24px));font-size:13px}
 #help[hidden]{display:none}#help h3{margin:0 0 6px;font:700 16px Cinzel,serif}#help p{margin:4px 0}
 kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid var(--line);border-radius:4px;padding:2px 5px}
 </style>
@@ -107,7 +113,9 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
   <h1>A Not So Fragile Antiquity</h1>
   <div id="armies" data-tip="strength"><span>Rome</span><span class="bar"><i id="robar"></i></span><span id="clock" data-tip="clock">15:00</span><span class="bar"><i id="gabar"></i></span><span>Gauls</span><span id="reserves" data-tip="reserves">Reserves 48</span><span class="pts" data-tip="points">Points <b id="score">0 : 0</b></span></div>
 </div>
-<div id="topbtns" class="panel">
+<div id="topbtns">
+  <button id="bMenu" aria-label="Menu" aria-expanded="false" aria-controls="menu" title="Menu"><i></i><i></i><i></i></button>
+  <div id="menu" class="panel" hidden>
   <button id="bSpeed" data-tip="bSpeed">1×</button>
   <button id="bPause" data-tip="bPause">Pause</button>
   <button id="bSound" data-tip="bSound">Sound on</button>
@@ -115,6 +123,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
   <button id="bHelp" data-tip="bHelp">Controls</button>
   <button id="bMap" data-tip="bMap" title="Show or hide the map of the field (P)" aria-pressed="false">Map</button>
   <button id="bHide" data-tip="bHide">Hide</button>
+</div>
 </div>
 <button id="bShow" title="Show the interface (U)" hidden>Show <small>U</small></button>
 <div id="lensbox" class="panel" hidden>

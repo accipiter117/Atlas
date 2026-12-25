@@ -99,7 +99,7 @@ test('Hold until dawn: the French draw off at dusk, the dead rise behind living 
   await page.locator('#intro [data-enemy=dawn]').click();
   await expect(page.locator('#begin')).toHaveText('Take command', { timeout: 60000 });
   await page.locator('#begin').click();
-  await page.locator('#bPause').click();
+  await page.locator('#bMenu').click(); await page.locator('#bPause').click();   // the buttons live in the corner menu
   // a brazier laid by day, then on to dusk
   expect(await page.evaluate(() => window.__dbg.layBrazier(window.__dbg.regs.find((r) => r.side === 'gb' && r.kind === 'line')))).toBe(true);
   await page.evaluate(() => { window.__dbg.scSkip(); window.__dbg.step(3); });
@@ -140,7 +140,7 @@ test('the 1815 battle: torches, a reserve that fills again, and places that help
   await page.goto('over-the-top-1815/?seed=21&ground=country&size=skirmish');
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
   await page.locator('#begin').click();
-  await page.locator('#bPause').click();
+  await page.locator('#bMenu').click(); await page.locator('#bPause').click();   // the buttons live in the corner menu
   // take the camp with the first unit: men join at once, and more come in every minute for it
   const r = await page.evaluate(() => { const d = window.__dbg, [me] = d.regs.map((q) => q.side), u = d.regs[0], o = d.map.objectives.find((q) => q.gives === 'camp');
     const before = d.reserves[me], slow = d.growth(me); u.x = u.tx = o.x; u.y = u.ty2 = o.y; for (const m of u.men) { m.x = o.x; m.y = o.y; } d.step(3); const after = d.reserves[me];
@@ -152,7 +152,7 @@ test('the 1815 battle: torches, a reserve that fills again, and places that help
   await page.waitForTimeout(600);
   expect(await page.evaluate(() => window.__dbg.regs.filter((q) => !q.hidden && q.state === 'ok').every((q) => q.torch && q.torch.length >= 1 && q.torch.length <= 2 && q.torch.every((t) => Number.isFinite(t.x))))).toBe(true);
   await page.screenshot({ path: `test-results/over-the-top-1815-torches-${info.project.name}.png` });
-  await page.locator('#bLens').click();
+  await page.locator('#bMenu').click(); await page.locator('#bLens').click();   // the buttons live in the corner menu
   await page.locator('#sTorch').selectOption('off');
   await page.waitForTimeout(200);
   expect(errors).toEqual([]);
@@ -181,7 +181,7 @@ test('the 1815 battle: every unit shows its men and morale, and Fire and Attack 
   await page.goto('over-the-top-1815/?seed=7&ground=country&size=skirmish');
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
   await page.locator('#begin').click();
-  await page.locator('#bPause').click();
+  await page.locator('#bMenu').click(); await page.locator('#bPause').click();   // the buttons live in the corner menu
   // the bars follow the numbers, on the tab and spelt out beside the name of the selected unit
   await page.evaluate(() => { const r = window.__dbg.regs[0]; r.morale = 30; });
   await page.locator('#cards .tab').first().click();
@@ -197,7 +197,7 @@ test('the 1815 battle: every unit shows its men and morale, and Fire and Attack 
   expect(await inked()).toBe(0);
   await page.locator('#bShow').click();
   await expect(page.locator('#bottom')).toHaveCSS('opacity', '1');
-  await page.locator('#bHide').click();
+  await page.locator('#bMenu').click(); await page.locator('#bHide').click();   // the buttons live in the corner menu
   await expect(page.locator('#bottom')).toHaveCSS('opacity', '0');
   await page.keyboard.press('u');
   await expect(page.locator('#bottom')).toHaveCSS('opacity', '1');
@@ -224,7 +224,7 @@ test('the 1815 battle: every unit shows its men and morale, and Fire and Attack 
   await page.goto('over-the-top-1815/?seed=7&ground=country&size=skirmish');
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
   await page.locator('#begin').click();
-  await page.locator('#bPause').click();
+  await page.locator('#bMenu').click(); await page.locator('#bPause').click();   // the buttons live in the corner menu
   await setUp(300, 'gb_line');
   await page.keyboard.press('n');
   await clickEnemy();
@@ -241,7 +241,7 @@ test('the 1815 battle: recorded grunts in the melee, and rivers heard only from 
   await page.goto('over-the-top-1815/?seed=7&ground=river&size=skirmish');
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
   await page.locator('#begin').click();
-  await page.locator('#bPause').click();
+  await page.locator('#bMenu').click(); await page.locator('#bPause').click();   // the buttons live in the corner menu
   await expect.poll(() => page.evaluate(() => window.SND.heard.takes)).toBe(4);
   const look = (dy) => page.evaluate((off) => { const d = window.__dbg, x = d.map.W / 2; d.setFollow(false); d.cam.z = 3; d.cam.x = x; d.cam.y = d.map.streamY(x) + off; }, dy);
   const water = () => page.evaluate(() => window.SND.heard.water);

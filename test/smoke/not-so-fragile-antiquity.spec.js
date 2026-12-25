@@ -96,7 +96,7 @@ test('the ancient battle: torches, a reserve that fills again, and places that h
   await page.goto('not-so-fragile-antiquity/?seed=21&ground=country&size=skirmish');
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
   await page.locator('#begin').click();
-  await page.locator('#bPause').click();
+  await page.locator('#bMenu').click(); await page.locator('#bPause').click();   // the buttons live in the corner menu
   // take the camp with the first unit: men join at once, and more come in every minute for it
   const r = await page.evaluate(() => { const d = window.__dbg, [me] = d.regs.map((q) => q.side), u = d.regs[0], o = d.map.objectives.find((q) => q.gives === 'camp');
     const before = d.reserves[me], slow = d.growth(me); u.x = u.tx = o.x; u.y = u.ty2 = o.y; for (const m of u.men) { m.x = o.x; m.y = o.y; } d.step(3); const after = d.reserves[me];
@@ -108,7 +108,7 @@ test('the ancient battle: torches, a reserve that fills again, and places that h
   await page.waitForTimeout(600);
   expect(await page.evaluate(() => window.__dbg.regs.filter((q) => !q.hidden && q.state === 'ok').every((q) => q.torch && q.torch.length >= 1 && q.torch.length <= 2 && q.torch.every((t) => Number.isFinite(t.x))))).toBe(true);
   await page.screenshot({ path: `test-results/not-so-fragile-antiquity-torches-${info.project.name}.png` });
-  await page.locator('#bLens').click();
+  await page.locator('#bMenu').click(); await page.locator('#bLens').click();   // the buttons live in the corner menu
   await page.locator('#sTorch').selectOption('off');
   await page.waitForTimeout(200);
   expect(errors).toEqual([]);
@@ -122,7 +122,7 @@ test('triarii, horse, scorpio and the chief\'s guard: each stands, fights and is
   await page.goto('not-so-fragile-antiquity/?seed=7&ground=country');
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
   await page.locator('#begin').click();
-  await page.locator('#bPause').click();
+  await page.locator('#bMenu').click(); await page.locator('#bPause').click();   // the buttons live in the corner menu
   // the horse's orders leave out what only foot can do, and the engine's leave out charging
   const pick = (type) => page.evaluate((t) => { const d = window.__dbg; d.select(d.regs.findIndex((r) => r.type === t)); }, type);
   await pick('ro_eq');
@@ -158,7 +158,7 @@ test('the ancient battle: every unit shows its men and morale, and Fire and Atta
   await page.goto('not-so-fragile-antiquity/?seed=7&ground=country&size=skirmish');
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
   await page.locator('#begin').click();
-  await page.locator('#bPause').click();
+  await page.locator('#bMenu').click(); await page.locator('#bPause').click();   // the buttons live in the corner menu
   // the bars follow the numbers, on the tab and spelt out beside the name of the selected unit
   await page.evaluate(() => { const r = window.__dbg.regs[0]; r.morale = 30; r.fat = 60; });
   await page.locator('#cards .tab').first().click();
@@ -175,7 +175,7 @@ test('the ancient battle: every unit shows its men and morale, and Fire and Atta
   expect(await inked()).toBe(0);
   await page.locator('#bShow').click();
   await expect(page.locator('#bottom')).toHaveCSS('opacity', '1');
-  await page.locator('#bHide').click();
+  await page.locator('#bMenu').click(); await page.locator('#bHide').click();   // the buttons live in the corner menu
   await expect(page.locator('#bottom')).toHaveCSS('opacity', '0');
   await page.keyboard.press('u');
   await expect(page.locator('#bottom')).toHaveCSS('opacity', '1');
@@ -202,7 +202,7 @@ test('the ancient battle: every unit shows its men and morale, and Fire and Atta
   await page.goto('not-so-fragile-antiquity/?seed=7&ground=country&size=skirmish');
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
   await page.locator('#begin').click();
-  await page.locator('#bPause').click();
+  await page.locator('#bMenu').click(); await page.locator('#bPause').click();   // the buttons live in the corner menu
   await setUp(300, 'ro_prin');
   await page.keyboard.press('n');
   await clickEnemy();
@@ -219,7 +219,7 @@ test('the ancient battle: recorded grunts in the melee, and rivers heard only fr
   await page.goto('not-so-fragile-antiquity/?seed=7&ground=river&size=skirmish');
   await expect(page.locator('#begin')).toBeEnabled({ timeout: 60000 });
   await page.locator('#begin').click();
-  await page.locator('#bPause').click();
+  await page.locator('#bMenu').click(); await page.locator('#bPause').click();   // the buttons live in the corner menu
   await expect.poll(() => page.evaluate(() => window.SND.heard.takes)).toBe(4);
   const look = (dy) => page.evaluate((off) => { const d = window.__dbg, x = d.map.W / 2; d.setFollow(false); d.cam.z = 3; d.cam.x = x; d.cam.y = d.map.streamY(x) + off; }, dy);
   const water = () => page.evaluate(() => window.SND.heard.water);

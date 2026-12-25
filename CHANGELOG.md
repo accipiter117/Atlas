@@ -1,5 +1,10 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: one menu button instead of the row of buttons (Dec 2026)
+- The row of buttons in the top right (speed, pause, sound, settings, controls, map, hide) is now behind a single
+  menu button in the corner. Picking an item closes the menu, except speed and sound, which you may want to press a
+  few times; a click elsewhere or Escape closes it too. The keyboard shortcuts are unchanged (Space, M, P, U).
+
 ## A Not So Fragile Antiquity and Over the Top: 1815: the map is hidden unless you want it (Dec 2026)
 - The small map of the field in the corner is now hidden at first. A Map button in the top bar (or P) shows and hides
   it, and the game remembers your choice for next time.
