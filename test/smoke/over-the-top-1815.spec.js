@@ -201,9 +201,10 @@ test('the 1815 battle: every unit shows its men and morale, and Fire and Attack 
   await expect(page.locator('#bottom')).toHaveCSS('opacity', '0');
   await page.keyboard.press('u');
   await expect(page.locator('#bottom')).toHaveCSS('opacity', '1');
-  // each kind of unit has its own picture on its tab, and the selected unit's orders are in its card above the docked bar
+  // each kind of unit has its own picture on its tab, and the orders are in the unit's card, shown while hovering its tab
   const pics = await page.evaluate(() => { const d = window.__dbg, by = {}; for (const b of document.querySelectorAll('#cards .tab')) by[d.regs[+b.dataset.i].type] = b.querySelector('img').src; return Object.values(by); });
   expect(new Set(pics).size).toBe(pics.length);
+  await page.locator('#cards .tab.lead').hover();
   await expect(page.locator('#hcard #orders [data-c=halt]')).toBeVisible();
   expect(await page.evaluate(() => { const c = document.getElementById('hcard').getBoundingClientRect(), b = document.getElementById('bottom').getBoundingClientRect(); return c.bottom <= b.top + 1 || c.bottom <= innerHeight - 20; })).toBe(true);
   // a foot unit and an enemy face to face, nobody else about; then press the button and click the enemy on the field
@@ -213,7 +214,7 @@ test('the 1815 battle: every unit shows its men and morale, and Fire and Attack 
     put(r, 950, 1330, -1.57); put(t, 950, 1330 - g, 1.57); d.select(d.regs.indexOf(r)); d.setFollow(false); d.cam.x = t.x; d.cam.y = t.y; }, [gap, type]);
   const clickEnemy = async () => { await page.waitForTimeout(300); const b = await page.locator('#view').boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); };
   await setUp(300, 'gb_line');
-  await page.locator('#orders [data-c=fire]').click();
+  await page.locator('#cards .tab.lead').hover(); await page.locator('#orders [data-c=fire]').click();   // orders are in the card, shown while hovering the tab
   await expect(page.locator('#orders [data-c=fire]')).toHaveClass(/arm/);
   await clickEnemy();
   const fired = await page.evaluate((ty) => { const d = window.__dbg, r = d.regs.find((q) => q.type === ty), k = r.mode && r.mode.k; let shot = false, fought = false;
