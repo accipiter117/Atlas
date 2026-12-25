@@ -701,7 +701,7 @@ const regRadius = r => r.garrison ? r.garrison.r : r.form === 'line' ? Math.max(
 // Rally (Y), as in Over the Top: 1815. Out of contact the unit halts and dresses its ranks: morale climbs fast but it
 // cannot move or throw. In the thick of it (a melee, hit lately, the enemy close) the officer steadies them where they
 // stand: a jolt now and a little more for a few seconds while they keep fighting; weaker, and it needs him alive.
-const MORALE = { rally: { len: 8, gain: 5, cool: 30, clear: 150 }, cry: { now: 15, gain: 2, len: 6 } };
+const MORALE = { rally: { len: 8, gain: 5, cool: 30, clear: 150 }, cry: { now: 30, floor: 75, gain: 3, len: 8, guard: .5 } };   // in the fight: +30 and to at least 75, 3 a second for 8 s, losses halved meanwhile
 const inBattle = r => !!r.melee || T - r.lastHit < 4 || !!nearestEnemyReg(r, MORALE.rally.clear);
 function rallyWhy(r) {
   if (r.state === 'rout') return 'They are running: get them clear and they rally on their own';
@@ -712,7 +712,7 @@ function rallyWhy(r) {
 function rallyNow(r, solo) {
   const why = rallyWhy(r); if (why) { if (solo) toast(r, `${r.short}: ${why}`, true); return false; }
   r.rallyCool = T + MORALE.rally.cool;
-  if (inBattle(r)) { const C = MORALE.cry; r.morale = Math.min(100, r.morale + C.now); r.cryT = T + C.len; SND.cheer(r.x, r.y); toast(r, `${r.short}: the officer rallies them where they stand`); return true; }
+  if (inBattle(r)) { const C = MORALE.cry; r.morale = Math.min(100, Math.max(r.morale + C.now, C.floor)); r.cryT = T + C.len; SND.cheer(r.x, r.y); toast(r, `${r.short}: the officer rallies them where they stand`); return true; }
   r.mode = null; r.target = null; r.tx = r.x; r.ty2 = r.y; r.charge = null; r.path = []; r.wantG = null; r.queue = []; r.moving = false;
   r.rallyT = T + MORALE.rally.len; toast(r, `${r.short} halt and dress their ranks`); return true;
 }
@@ -828,7 +828,7 @@ function kill(m, how, from) {
   r.lastHit = T;
   if (r.kind === 'art' && strength(r) === 0) { for (const g of r.men) if (g.alive && g.role === 'gun') g.silent = true; }
 }
-function hurt(r, amt) { r.morale = Math.max(0, r.morale - amt * r.ty.disc * (r.side === 'ro' ? D.roDisc : D.gaDisc)); }
+function hurt(r, amt) { r.morale = Math.max(0, r.morale - amt * r.ty.disc * (r.side === 'ro' ? D.roDisc : D.gaDisc) * (r.cryT > T ? MORALE.cry.guard : 1)); }
 // A pilum or a javelin leaves the hand: its chance is settled here, but it only strikes when it lands.
 function castAt(m, e, acc, kind) {
   const r = m.reg, pool = alive(e).concat(e.off && e.off.alive ? [e.off] : []);
@@ -2433,7 +2433,7 @@ const ORDERS = {
   relieve: ['Relieve the line', 'E', ['The nearest fresh unit behind comes up and takes over the fight, throwing its pila first.', 'The tired unit takes the fresh one\'s place behind the line and rests.', `The enemy is caught off balance and cannot charge for ${RELIEF.stun} seconds.`], 'Your best trick. Press it when the blue stamina bar is about half gone. The button glows green when it would help.'],
   hold: ['Hold pila', 'H', ['Your men keep their pila or javelins in hand until you press this again.', `Otherwise a line throws by itself at about ${paces(PILA.far)} paces, and velites whenever someone is in reach.`], 'Use it to save a volley for a better target.'],
   halt: ['Halt', 'Z', ['Stop here and forget every order: the march, the charge and any queued stops.', 'It does not pull men out of a fight that has already started.'], 'Use it to call off a charge, or to let men catch their breath.'],
-  rally: ['Rally', 'Y', ['Out of contact: they halt and dress their ranks for 8 seconds. Morale climbs fast, but they cannot move or throw. Any new order ends it.', 'In the fight (a melee, under missiles or the enemy close): the officer steadies them where they stand, 15 morale at once and 12 more over 6 seconds, and they keep fighting. Needs a living officer.', 'Once every 30 seconds.']],
+  rally: ['Rally', 'Y', ['Out of contact: they halt and dress their ranks for 8 seconds. Morale climbs fast, but they cannot move or throw. Any new order ends it.', 'In the fight (a melee, under missiles or the enemy close): the officer steadies them where they stand and they keep fighting: morale jumps by 30 and to at least 75, climbs for 8 seconds, and any loss of morale meanwhile is halved. Needs a living officer.', 'Once every 30 seconds.']],
   reinforce: ['Reinforce', 'R', ['Up to 8 men from your reserve march up to join this unit.', 'They bring a full load of pila for everyone and lift morale a little.', 'The reserve fills up again over time, faster for every farm, hamlet and town quarter you hold.'], 'Pull a battered unit back out of contact first, then press it.'],
 };
 // what an order would do for this unit at this moment: { ok, text }
@@ -2451,7 +2451,7 @@ function orderNow(c, r) {
   }
   if (c === 'auto') return r.auto ? yes('Acting on their own now: press again, or give them any order, to take them back') : yes(`They would act on ${teamOf(r) && teamOf(r).cmd ? 'their group commander\'s stance' : 'their own judgement'}`);
   const light = r.kind === 'skirm';
-  if (c === 'rally') { const w = rallyWhy(r); return w ? no(w) : yes(inBattle(r) ? 'The officer would steady them where they stand: 15 morale now and 12 more over 6 seconds, still fighting' : 'They would halt and dress ranks for 8 seconds: morale climbs fast, but they cannot move or throw'); }
+  if (c === 'rally') { const w = rallyWhy(r); return w ? no(w) : yes(inBattle(r) ? 'The officer would steady them where they stand: morale up by 30 and to at least 75, losses halved for 8 seconds, still fighting' : 'They would halt and dress ranks for 8 seconds: morale climbs fast, but they cannot move or throw'); }
   if (r.kind === 'art' && !['hold', 'halt', 'reinforce'].includes(c)) return no('The crew serve their engine: they shoot by themselves, and move where you click');
   if (r.kind === 'cav' && ['testudo', 'square', 'relieve'].includes(c)) return no('Horsemen cannot do this');
   if (light && (c === 'testudo' || c === 'square' || c === 'relieve')) return no(c === 'relieve' ? 'Velites cannot do this: only hastati and principes relieve each other' : 'Velites cannot do this: their shields are too small and they fight spread out');
