@@ -113,6 +113,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#fbf4e2;border:1px solid v
   <button id="bSound" data-tip="bSound">Sound on</button>
   <button id="bLens" data-tip="bLens">Settings</button>
   <button id="bHelp" data-tip="bHelp">Controls</button>
+  <button id="bMap" data-tip="bMap" title="Show or hide the map of the field (P)" aria-pressed="false">Map</button>
   <button id="bHide" data-tip="bHide">Hide</button>
 </div>
 <button id="bShow" title="Show the interface (U)" hidden>Show <small>U</small></button>
@@ -178,7 +179,7 @@ body.noui #tip{display:none}
 <div id="toasts"></div>
 <div id="tip" role="tooltip" hidden></div>
 <div id="tut" class="tut" hidden><div class="tutbox" id="tutBox"><p id="tutText"></p><div class="tutb"><button id="tutSkip">Skip tutorial</button><button id="tutNext" class="go" hidden>Next</button></div></div></div>
-<div id="minibox" class="panel"><canvas id="mini" data-tip="mini" width="240" height="180" aria-label="Map of the whole field: click to look there"></canvas></div>
+<div id="minibox" class="panel" hidden><canvas id="mini" data-tip="mini" width="240" height="180" aria-label="Map of the whole field: click to look there"></canvas></div>
 <div id="bottom" class="panel">
   <div id="orders">
     <span id="owho"><span id="oname"></span><span id="ostat" hidden></span></span>

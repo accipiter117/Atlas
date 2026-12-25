@@ -1,5 +1,9 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: the map is hidden unless you want it (Dec 2026)
+- The small map of the field in the corner is now hidden at first. A Map button in the top bar (or P) shows and hides
+  it, and the game remembers your choice for next time.
+
 ## A Not So Fragile Antiquity and Over the Top: 1815: running water only when you are near it (Dec 2026)
 - Rivers and brooks were heard whenever any stretch of water was on screen, because loudness came from where the bank
   sat on the screen. Now it comes from distance on the ground: full on the bank, fading to nothing about 260 paces
