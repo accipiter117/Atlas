@@ -124,7 +124,9 @@ window.SND = (() => {
   let waterG = null, waterP = null, grunts = [];
   function startWater() {
     const src = ac.createBufferSource(); src.buffer = BUF.river; src.loop = true; src.loopStart = .2; src.loopEnd = 20.2;
-    waterG = ac.createGain(); waterG.gain.value = 0; waterP = ac.createStereoPanner(); src.connect(waterG); waterG.connect(waterP); waterP.connect(sfx); src.start(0, .2);
+    // a gentle low-pass takes the edge off the hiss and swirl of the low-bitrate file
+    const soft = ac.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 5200; soft.Q.value = .5;
+    waterG = ac.createGain(); waterG.gain.value = 0; waterP = ac.createStereoPanner(); src.connect(soft); soft.connect(waterG); waterG.connect(waterP); waterP.connect(sfx); src.start(0, .2);
   }
   // marching: where each footfall lands in march.mp3 (seconds), so a unit's own pace sets the beat rather than the recording's
   const FOOTFALLS = [0.28, 0.76, 1.2, 1.64, 2.12, 2.6, 3.03, 3.5, 3.95, 4.44, 4.87, 5.33, 5.78, 6.25, 6.7, 7.14, 7.63, 8.09, 8.53, 9.0, 9.47, 9.95, 10.38];
@@ -148,10 +150,11 @@ window.SND = (() => {
       e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v, t + .05); e.gain.setValueAtTime(v, t + .26); e.gain.linearRampToValueAtTime(0, t + .46);
       s.connect(e); e.connect(out(x, y, 1)); s.start(t, Math.max(0, FOOTFALLS[k] - .15), .45);
     },
-    // the nearest running water, a few times a second: strength 1 for a river, less for a brook, 0 for none
-    water(x, y, strength) {
-      if (!ac || !waterG) return; const { g, p } = strength ? place(x, y) : { g: 0, p: 0 };
-      waterG.gain.setTargetAtTime(g * g * strength * .32, ac.currentTime, .35); waterP.pan.setTargetAtTime(p, ac.currentTime, .35);
+    // the nearest running water, a few times a second. level: 0 to 1, already faded by how far the listener is from
+    // the bank (the game works that out in world distance), times 1 for a river or less for a brook
+    water(x, y, level) {
+      if (!ac || !waterG) return; const p = level ? place(x, y).p : 0;
+      waterG.gain.setTargetAtTime(level * .32, ac.currentTime, .35); waterP.pan.setTargetAtTime(p, ac.currentTime, .35);
     },
     get ready() { return !!ac; },
     setOn(v) { on = v; if (ac) master.gain.setTargetAtTime(v ? 1 : 0, ac.currentTime, .05); },
