@@ -1829,3 +1829,10 @@ lose; and rest gave 1.4 a second with an officer after 5 seconds unhit, so 30 to
 - A draft gives 3 a man (an 8-man draft gives 24): new men steady the ranks.
 - Both sides use the same rules. The French AI does not use Rally; it refits behind its ridge as before, which the
   faster rest also speeds up.
+
+## Over the Top: 1815, Rally in battle (Dec 2026)
+Matthew wanted Rally to lift morale during the fight, not only when pulled back. In contact it is a rallying cry:
++15 at once and +12 over 6 seconds (27 in all), against 40 or more for a proper rally out of contact, so pulling a
+unit back is still the better way to restore it. It can tip a wavering regiment (routs at 28) back over the line once
+every 30 seconds, but cannot keep a regiment that is losing badly in the fight for long. It needs a living officer,
+which makes officers (and skirmishers who shoot them) matter more. Only the player uses it; the French AI does not.

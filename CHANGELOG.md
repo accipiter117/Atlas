@@ -1,5 +1,11 @@
 # Changelog
 
+## Over the Top: 1815: Rally works in the thick of the fight (Dec 2026)
+- Rally (Y) can now be used in battle: in a melee, under fire or with the enemy close, the officer steadies the men
+  where they stand: +15 morale at once and 2 a second for 6 seconds more, and they keep fighting and firing. It needs
+  a living officer. Out of contact Rally works as before (halt and dress ranks, much stronger). Both share the
+  30 second cooldown.
+
 ## A Not So Fragile Antiquity and Over the Top: 1815: unit cards only while hovered (Dec 2026)
 - A unit's card (with its orders) now shows only while the pointer is over its tab or the card, after the bar has
   risen. It no longer stays up just because a unit is selected. It goes 1.5 seconds after the pointer leaves the tab
