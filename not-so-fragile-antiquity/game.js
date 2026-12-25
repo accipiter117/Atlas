@@ -2331,6 +2331,7 @@ addEventListener('keydown', e => {
   if (k === 'f') follow = !follow;
   if (k === 'm') $('bSound').click();
   if (k === 'u' && !e.repeat) toggleUi();
+  if (k === 'p' && !e.repeat) toggleMap();
   const cmd = { v: 'fire', n: 'attack', l: 'line', c: 'column', q: 'square', t: 'testudo', e: 'relieve', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff', y: 'rally' }[k];
   if (cmd) command(cmd);
 });
@@ -2503,6 +2504,7 @@ const PANEL = {
   reserves: ['Reserve', ['Men waiting behind the lines. Select a battered unit and press Reinforce (R) to send up to 8 of them.', `It fills up again by itself: ${GROW.base} men a minute from the rear, and ${GROW.point} more for each point of every place with buildings that you hold (more in a grand battle).`, 'Take the camp early: the first side there gets a dozen men or more at once.']],
   points: ['Points, Rome first', ['Scored every minute for each place you hold.', 'March a unit into a farmstead, hamlet or hall, or click its houses to put men inside.']],
   bSpeed: ['Game speed', ['Switch between normal and double speed.']], bPause: ['Pause', ['Space does the same. You can still give orders while paused.']],
+  bMap: ['Map of the field', ['Shows or hides the small map of the whole field in the corner (P). Click on the map to look there.', 'Hidden at first; the game remembers your choice.']],
   bHide: ['Hide the interface', ['Clears everything off the screen: panels, names, bars and tips (U). Press U again, or the small Show button, to bring it all back.', 'Your orders and keys still work while it is hidden.']],
   bSound: ['Sound', ['Turn all sound on or off (M). Music and effects have their own sliders in Settings.']], bLens: ['Settings', ['Zoom, the lens and film grain, the look, picture quality and volume.']], bHelp: ['Controls', ['Every order and key, and how to fight, on one page.']],
   mini: ['The field', ['Click to look there. Red squares are yours (gold when selected), green are Gauls, rings are places worth points.']],
@@ -2735,6 +2737,13 @@ loadSprites(p => { $('prog').style.width = Math.round(p * 100) + '%'; }).then(()
   if (DEMO) { $('intro').hidden = true; paused = false; document.querySelector('#top h1').textContent = 'A Not So Fragile Antiquity · preview, AI against AI'; }
   requestAnimationFrame(frame);
 }).catch(e => { $('begin').textContent = 'Sprites failed to load'; console.error(e); });
+// the map of the whole field: hidden unless you want it (Map button or P), remembered between battles
+function toggleMap(on) {
+  const box = $('minibox'); on = on ?? box.hidden; box.hidden = !on; $('bMap').classList.toggle('on', on); $('bMap').setAttribute('aria-pressed', on);
+  try { localStorage.setItem('antiquity.map', on ? 'on' : 'off'); } catch (_e) { /* private mode: just not remembered */ }
+}
+onClick('bMap', () => toggleMap());
+try { if (localStorage.getItem('antiquity.map') === 'on') toggleMap(true); } catch (_e) { /* private mode */ }
 paused = true;
 const EAR = 130;   // px round the selected unit within which everything can be heard, wherever the camera is
 const startSound = () => SND.init((x, y) => ({ ...w2v(x, y), W, H, z: cam.z, own: !!sel && sel.state !== 'gone' && Math.hypot(x - sel.x, y - sel.y) < EAR }));

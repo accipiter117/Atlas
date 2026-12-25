@@ -2419,6 +2419,7 @@ addEventListener('keydown', e => {
   if (k === 'f') follow = !follow;
   if (k === 'm') $('bSound').click();
   if (k === 'u' && !e.repeat) toggleUi();
+  if (k === 'p' && !e.repeat) toggleMap();
   const cmd = { v: 'fire', n: 'attack', l: 'line', c: 'column', q: 'square', k: 'skirm', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff', e: 'brazier', y: 'rally' }[k];
   if (cmd) command(cmd);
 });
@@ -2915,6 +2916,13 @@ loadSprites(p => { $('prog').style.width = Math.round(p * 100) + '%'; }).then(()
   if (DEMO) { $('intro').hidden = true; paused = false; document.querySelector('#top h1').textContent = 'Over the Top: 1815 · preview, AI against AI'; }
   requestAnimationFrame(frame);
 }).catch(e => { $('begin').textContent = 'Sprites failed to load'; console.error(e); });
+// the map of the whole field: hidden unless you want it (Map button or P), remembered between battles
+function toggleMap(on) {
+  const box = $('minibox'); on = on ?? box.hidden; box.hidden = !on; $('bMap').classList.toggle('on', on); $('bMap').setAttribute('aria-pressed', on);
+  try { localStorage.setItem('ott1815.map', on ? 'on' : 'off'); } catch (_e) { /* private mode: just not remembered */ }
+}
+onClick('bMap', () => toggleMap());
+try { if (localStorage.getItem('ott1815.map') === 'on') toggleMap(true); } catch (_e) { /* private mode */ }
 paused = true;
 const EAR = 130;   // px round the selected unit within which everything can be heard, wherever the camera is
 const startSound = () => SND.init((x, y) => ({ ...w2v(x, y), W, H, z: cam.z, own: !!sel && sel.state !== 'gone' && Math.hypot(x - sel.x, y - sel.y) < EAR }));

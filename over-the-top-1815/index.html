@@ -112,6 +112,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
   <button id="bSound" title="Sound (M)">Sound on</button>
   <button id="bLens">Settings</button>
   <button id="bHelp">Controls</button>
+  <button id="bMap" title="Show or hide the map of the field (P)" aria-pressed="false">Map</button>
   <button id="bHide" title="Hide the interface (U)">Hide</button>
 </div>
 <button id="bShow" title="Show the interface (U)" hidden>Show <small>U</small></button>
@@ -170,7 +171,7 @@ kbd{font:600 11px/1 ui-monospace,monospace;background:#3d3020;border:1px solid v
 </style>
 <div id="toasts"></div>
 <div id="tut" class="tut" hidden><div class="tutbox" id="tutBox"><p id="tutText"></p><div class="tutb"><button id="tutSkip">Skip tutorial</button><button id="tutNext" class="go" hidden>Next</button></div></div></div>
-<div id="minibox" class="panel"><canvas id="mini" width="240" height="180" aria-label="Map of the whole field: click to look there"></canvas></div>
+<div id="minibox" class="panel" hidden><canvas id="mini" width="240" height="180" aria-label="Map of the whole field: click to look there"></canvas></div>
 <div id="bottom" class="panel">
   <div id="orders">
     <span id="owho"><span id="oname"></span><span id="ostat" hidden></span></span>
