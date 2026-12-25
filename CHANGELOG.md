@@ -1,5 +1,13 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: running water only when you are near it (Dec 2026)
+- Rivers and brooks were heard whenever any stretch of water was on screen, because loudness came from where the bank
+  sat on the screen. Now it comes from distance on the ground: full on the bank, fading to nothing about 260 paces
+  away, measured from the selected unit or from the middle of the screen when zoomed in close enough to listen.
+- The water recording (Matthew's Pixabay stream, number 16868) is the one he supplied, but it was saved as a 64 kbps
+  mono MP3 when it was cut into its 20 second loop, which is what makes it sound grainy. A gentle low-pass now softens
+  that; the real fix is to re-encode it from Matthew's original file at a higher quality.
+
 ## A Not So Fragile Antiquity: Rally, and scorpios in batteries (Dec 2026)
 - Rally (Y and a button in each unit's card), as in 1815. Out of contact the unit halts and dresses its ranks for
   8 seconds: morale climbs 5 a second, but it cannot move or throw. In the fight (a melee, hit in the last 4 seconds
