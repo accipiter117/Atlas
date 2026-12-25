@@ -81,6 +81,16 @@ let undeadPick = foePick === 'undead', undeadNow = false, battleSeed = 1, FOE = 
 // the scenario's state: phase (day, dusk, night, sunrise, null outside it), time in phase, how dark (0 to 1)
 const SC = { kills: {}, on: false, phase: null, t: 0, dark: 0, wave: 0, budget: 0, used: 0, fallen: [], braz: [], brazLeft: 0, srcs: [], srcT: 0, loaded: false, nums: 0 };
 const necro = r => r.dead && (SC.on || deadRules === 'necro');
+// Morale: how it comes back. Reasoning (docs/DECISIONS.md): a regiment that is winning should not break at the
+// last moment just because it is thin, and a tired one pulled out of the fight should be ready again in about half a
+// minute, not a whole one, so it can be cycled back in after a draft.
+const MORALE = {
+  rest: { wait: 3, off: 2.8, none: 1.2 },   // seconds without being hit before it climbs, and a second with or without an officer
+  thin: { below: .35, cap: 20 },            // under a third of its men, morale is held down to this, but only while losing
+  cheer: { gain: 20, window: 8 },           // every unit that fought or shot an enemy regiment in the last 8 s when it breaks
+  rally: { len: 8, gain: 5, cool: 30, clear: 150 },   // Rally (Y): seconds halted, morale a second, cooldown, no enemy this close
+  draft: 3,                                 // morale for each fresh man a draft brings
+};
 const AG = { budget: 0, lost: 0, t: 0 };   // Fight the undead: men the dead can still raise, men lost since the last rising
 const phone = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4;
 const deadKeys = () => [...new Set(Object.values(UNDEAD.swap).flat())].filter(k => !phone || !UNDEAD.swap.fr_line.includes(k) || UNDEAD.phoneVariants.includes(k));
@@ -776,6 +786,7 @@ const regRadius = r => r.garrison ? r.garrison.r : r.form === 'line' ? Math.max(
 // ---------------- orders ----------------
 function order(r, o) {
   if (!r || r.state === 'rout' || r.state === 'gone' || r.side !== 'gb' && o.player) return;
+  r.rallyT = 0;   // any new order ends a rally
   if ('player' in o && r.auto) setAuto(r, false, true);   // an order of yours takes the unit back from the AI
   r.charge = null; r.target = null; r.mode = null; if (!o.keep) r.queue = []; if (r.melee) return;
   // horse and guns sent onto houses stop in the nearest street or open ground instead
@@ -875,6 +886,7 @@ const muzzle = m => { const a = m.dir * Math.PI / 4; return { x: m.x + Math.cos(
 function kill(m, how, from) {
   if (!m.alive) return; m.alive = false; const r = m.reg; r._al = null;
   const ang = from ? Math.atan2(m.y - from.y, m.x - from.x) : rnd(0, 6.28);
+  const by = from && (from.reg || (from.side ? from : null)); if (by && by.side !== r.side) (r.foes || (r.foes = {}))[by.id] = T;   // for the cheer when it breaks
   const bones = r.dead && m.role !== 'off';
   if (r.dead && m.role !== 'off') AG.lost++;
   if (r.dead) SC.kills[m.role === 'off' ? 'eagle' : how] = (SC.kills[m.role === 'off' ? 'eagle' : how] || 0) + 1;
@@ -961,8 +973,12 @@ function updateReg(r, dt) {
   // morale (the dead have none: they never waver or run)
   if (necro(r)) { r.morale = 100; }
   else if (r.state !== 'rout') {
-    if (T - r.lastHit > 5) r.morale = Math.min(100, r.morale + (r.off && r.off.alive ? 1.4 : .6) * Math.max(atRest, holds(r.side, 'shrine') ? GIVE.heart : 1) * dt);
-    if (n < r.maxMen * .35 && r.kind !== 'art' && !r.joining) r.morale = Math.min(r.morale, 20);
+    const R = MORALE.rest;
+    if (T - r.lastHit > R.wait) r.morale = Math.min(100, r.morale + (r.off && r.off.alive ? R.off : R.none) * Math.max(atRest, holds(r.side, 'shrine') ? GIVE.heart : 1) * dt);
+    if (r.rallyT > T) r.morale = Math.min(100, r.morale + MORALE.rally.gain * dt);   // halted, dressing its ranks
+    // a thin regiment is held down only while it is losing: in a melee going against it, or under fire with no melee
+    const losing = r.melee ? meleeOdds(r) > 1 && r.melee.state !== 'rout' : T - r.lastHit < R.wait;
+    if (n < r.maxMen * MORALE.thin.below && r.kind !== 'art' && !r.joining && losing) r.morale = Math.min(r.morale, MORALE.thin.cap);
     if (r.morale <= 28) rout(r);
   } else {
     r.routT += dt;
@@ -1107,6 +1123,7 @@ function setAnim(m, a, loopRestart) {
 // a gun's drill (crews.js): a shot every eight and a half seconds, rammed, then touched off with the linstock
 const CREW = { cycle: 8.5, short: 1.8, load: ['ram', 3.5], lay: ['fire-gun', 1.2], fire: 'fire' };
 function fire(r, dt) {
+  if (r.rallyT > T) return;   // dressing ranks, not shooting
   const range = r.ty.range || 200;
   if (r.kind === 'art') {
     const reach = e2 => range * (1 + clamp((MAP.elevAt(r.x, r.y) - MAP.elevAt(e2.x, e2.y)) / 40, 0, TERR.crest));
@@ -1283,13 +1300,31 @@ function draftSource(r) {
 function reinforce(r) {
   if (!canReinforce(r)) return false;
   const k = Math.min(r.kind === 'art' ? 2 : r.kind === 'cav' ? 3 : 8, r.maxMen - strength(r), reserves[r.side]), src = draftSource(r);
-  reserves[r.side] -= k; r.reinfT = T; addMen(r, k, true, src); if (src) STATS.draftB++; else STATS.draftE++; r.morale = Math.min(100, r.morale + 8);
+  reserves[r.side] -= k; r.reinfT = T; addMen(r, k, true, src); if (src) STATS.draftB++; else STATS.draftE++; r.morale = Math.min(100, r.morale + MORALE.draft * k);
   if (!r.off && r.ty.off) { r.off = mkFig(r, r.ty.off, 'off', 0); r.off.x = src ? src.x : r.x; r.off.y = src ? src.y : r.side === 'gb' ? WH + 10 : -10; }
   if (r.side === 'gb') { toast(r, src ? `A draft of ${k} men falls out of ${src.name} to join ${r.short}` : `A draft of ${k} ${r.kind === 'cav' ? 'troopers' : r.kind === 'art' ? 'gunners' : 'men'} marches up to join ${r.short}`); SND.drumRoll(src ? src.x : r.x, src ? src.y : r.y); }
   return true;
 }
+// Rally (Y): the regiment halts and dresses its ranks; morale climbs fast for a few seconds, but it cannot move or fire
+function rallyWhy(r) {
+  if (r.state === 'rout') return 'They are running: get them clear and they rally on their own';
+  if (r.melee) return 'Not in the middle of a fight'; if (r.rallyCool > T) return `They rallied lately: again in ${Math.ceil(r.rallyCool - T)} s`;
+  if (nearestEnemyReg(r, MORALE.rally.clear)) return 'The enemy is too close to stop and dress ranks';
+  return null;
+}
+function rallyNow(r) {
+  const why = rallyWhy(r); if (why) { toast(r, `${r.short}: ${why}`, true); return false; }
+  r.mode = null; r.target = null; r.tx = r.x; r.ty2 = r.y; r.charge = null; r.path = []; r.wantG = null; r.queue = []; r.moving = false;
+  r.rallyT = T + MORALE.rally.len; r.rallyCool = T + MORALE.rally.cool; SND.drumRoll(r.x, r.y);
+  toast(r, `${r.short} halt and dress their ranks`); return true;
+}
 function rout(r) {
-  if (r.state === 'rout') return; r.state = 'rout'; r.melee = null; r.charge = null; r.target = null; r.mode = null; r.routT = 0; leaveGarrison(r); r.wantG = null; r.path = [];
+  if (r.state === 'rout') return;
+  // everyone who fought or shot them lately raises a cheer
+  const won = regs.filter(o => o.side !== r.side && live(o) && (o.melee === r || (r.foes && T - (r.foes[o.id] ?? -99) < MORALE.cheer.window)));
+  for (const o of won) o.morale = Math.min(100, o.morale + MORALE.cheer.gain);
+  if (won.some(o => o.side === 'gb')) toast(won.find(o => o.side === 'gb'), `${won.filter(o => o.side === 'gb').map(o => o.short).slice(0, 3).join(', ')} cheer as ${r.short} break`);
+  r.state = 'rout'; r.melee = null; r.charge = null; r.target = null; r.mode = null; r.routT = 0; leaveGarrison(r); r.wantG = null; r.path = [];
   for (const o of regs) if (o.melee === r) { o.melee = null; o.tx = o.x; o.ty2 = o.y; }
   for (const o of regs) if (o.side === r.side && o !== r && o.state !== 'rout' && Math.hypot(o.x - r.x, o.y - r.y) < 220) hurt(o, 8);
   toast(r, r.side === 'gb' ? `${r.short} are running!` : `${r.short} break and run!`, r.side === 'gb');
@@ -2366,7 +2401,7 @@ addEventListener('keydown', e => {
   if (k === 'f') follow = !follow;
   if (k === 'm') $('bSound').click();
   if (k === 'u' && !e.repeat) toggleUi();
-  const cmd = { v: 'fire', n: 'attack', l: 'line', c: 'column', q: 'square', k: 'skirm', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff', e: 'brazier' }[k];
+  const cmd = { v: 'fire', n: 'attack', l: 'line', c: 'column', q: 'square', k: 'skirm', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff', e: 'brazier', y: 'rally' }[k];
   if (cmd) command(cmd);
 });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
@@ -2376,6 +2411,7 @@ function command(c) {
   if (c === 'fire' || c === 'attack') { aimOrder(c); buildCards(); return; }
   aim = null;
   if (c === 'brazier') { if (layBrazier(sel)) SND.ack(true, sel.x, sel.y); buildCards(); return; }
+  if (c === 'rally') { for (const r of mine()) rallyNow(r); buildCards(); return; }
   SND.ack(true, sel.x, sel.y);
   if (c === 'auto') { const on = !ms.every(r => r.auto); for (const r of ms) setAuto(r, on, ms.length > 1); if (ms.length > 1) toast(sel, on ? `${ms.length} units act on their own orders` : `${ms.length} units back under your command`); buildCards(); return; }
   for (const r of ms) { if (r.auto) setAuto(r, false, true); commandOne(r, c, ms.length === 1); }
