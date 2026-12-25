@@ -89,9 +89,11 @@ const MORALE = {
   thin: { below: .35, cap: 20 },            // under a third of its men, morale is held down to this, but only while losing
   cheer: { gain: 20, window: 8 },           // every unit that fought or shot an enemy regiment in the last 8 s when it breaks
   rally: { len: 8, gain: 5, cool: 30, clear: 150 },   // Rally (Y) out of contact: seconds halted, morale a second, cooldown, no enemy this close
-  // Rally in the thick of it (enemy close, under fire or in a melee): the officer steadies them where they stand. A jolt
-  // now and a little more over a few seconds while they keep fighting; weaker than a proper rally, and it needs him alive
-  cry: { now: 15, gain: 2, len: 6 },
+  // Rally in the thick of it (enemy close, under fire or in a melee): the officer steadies them where they stand and
+  // they keep fighting. Morale jumps by 30 and to at least 75, climbs 3 a second for 8 seconds, and every loss of morale
+  // in those 8 seconds is halved. A wavering regiment (routs at 28) is pulled right back into the fight; the cooldown
+  // and the need for a living officer stop it being used every few seconds.
+  cry: { now: 30, floor: 75, gain: 3, len: 8, guard: .5 },
   draft: 3,                                 // morale for each fresh man a draft brings
 };
 const AG = { budget: 0, lost: 0, t: 0 };   // Fight the undead: men the dead can still raise, men lost since the last rising
@@ -905,7 +907,7 @@ function kill(m, how, from) {
   if (r.kind === 'art' && strength(r) === 0) { for (const g of r.men) if (g.alive && g.role === 'gun') g.silent = true; }
 }
 function hurt(r, amt) { if (necro(r)) return;   // the dead feel nothing
-  r.morale = Math.max(0, r.morale - amt * r.ty.disc * (r.side === 'gb' ? D.gbDisc : D.frDisc)); }
+  r.morale = Math.max(0, r.morale - amt * r.ty.disc * (r.side === 'gb' ? D.gbDisc : D.frDisc) * (r.cryT > T ? MORALE.cry.guard : 1)); }
 function shootAt(m, e, acc) {
   const r = m.reg, mz = muzzle(m), pool = e.kind === 'art' ? alive(e).filter(x => x.role !== 'gun') : alive(e).concat(e.off && e.off.alive ? [e.off] : []);
   if (!pool.length) return;
@@ -1321,7 +1323,7 @@ const inBattle = r => !!r.melee || T - r.lastHit < 4 || !!nearestEnemyReg(r, MOR
 function rallyNow(r) {
   const why = rallyWhy(r); if (why) { toast(r, `${r.short}: ${why}`, true); return false; }
   if (inBattle(r)) {   // a rallying cry: they keep fighting
-    const C = MORALE.cry; r.morale = Math.min(100, r.morale + C.now); r.cryT = T + C.len; r.rallyCool = T + MORALE.rally.cool;
+    const C = MORALE.cry; r.morale = Math.min(100, Math.max(r.morale + C.now, C.floor)); r.cryT = T + C.len; r.rallyCool = T + MORALE.rally.cool;
     SND.drumRoll(r.x, r.y); if (r.side === 'gb') SND.cheer(r.x, r.y); toast(r, `${r.short}: the officer rallies them where they stand`); return true;
   }
   r.mode = null; r.target = null; r.tx = r.x; r.ty2 = r.y; r.charge = null; r.path = []; r.wantG = null; r.queue = []; r.moving = false;

@@ -1846,3 +1846,9 @@ which makes officers (and skirmishers who shoot them) matter more. Only the play
   12 javelin men, who are also the natural answer to engines (they can reach the crews). In the Grand battle the two
   extra engines are matched by a third band of 14. In the forest the Gauls already field more light troops than the
   Romans have engines, so nothing changes there.
+
+## Battle games: Rally in the fight made strong (Dec 2026)
+Matthew: the whole point of Rally is to restore morale mid fight, including in a melee. The first version (+15 and
++12 over 6 s) was too weak to matter. Now +30 and at least 75, +3 a second for 8 s, and morale losses halved for those
+8 s. A regiment about to break (28) is pulled back to 75 and kept there long enough for the fight to turn; the 30 s
+cooldown and the living officer are what keep it from making units unbreakable. Both games.

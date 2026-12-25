@@ -1,5 +1,10 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: Rally restores morale in the fight (Dec 2026)
+- Rally in the fight (a melee, under fire or the enemy close) is now a real restore: morale jumps by 30 and to at
+  least 75, climbs 3 a second for 8 seconds, and every loss of morale in those 8 seconds is halved, while the unit
+  keeps fighting. It still needs a living officer and has the 30 second cooldown. Out of contact Rally is unchanged.
+
 ## A Not So Fragile Antiquity and Over the Top: 1815: Rally fixed for units under the AI (Dec 2026)
 - Rally did nothing for a unit run by the AI (on its own orders or in a group handed to a commander): the AI's next
   order, within a second, ended the rally, and in the Roman game pressing Rally also took the unit back from the AI.
