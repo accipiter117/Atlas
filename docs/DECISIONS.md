@@ -1814,3 +1814,18 @@ Matthew found the armies too uniform: every man the same height, build and compl
   Italian allies are given Mediterranean shades, and the Gauls fair and ruddy ones, with no darker shades for 225 BC.
 - The Guard and grenadiers were chosen for height in 1815, and Greek and Roman writers agree the Gauls were taller,
   so those get a higher mean.
+
+## Over the Top: 1815, morale recovery (Dec 2026)
+Matthew's regiments were winning fights and then breaking just before the end, and took too long to be ready again
+after a draft. Two causes: any regiment under a third of its men had morale capped at 20 (it routs at 28), win or
+lose; and rest gave 1.4 a second with an officer after 5 seconds unhit, so 30 to 80 took about 40 seconds.
+- The cap now applies only when losing (melee odds against it, or hit in the last 3 seconds out of melee), so the
+  rule still breaks regiments that are being shot to pieces but not ones winning or resting.
+- Rest doubled (2.8 and 1.2 a second, from 3 seconds unhit): 30 to 80 in about 18 seconds out of fire.
+- Rally adds 5 a second for 8 seconds (40 on top of rest) at the price of standing still and silent, with a 30 second
+  cooldown and no enemy within 150 paces, so it cannot be used to hold a line under fire, only to ready a unit
+  pulled back.
+- Cheer +20 for units involved in breaking an enemy in the last 8 seconds: success feeds on itself, as it did.
+- A draft gives 3 a man (an 8-man draft gives 24): new men steady the ranks.
+- Both sides use the same rules. The French AI does not use Rally; it refits behind its ridge as before, which the
+  faster rest also speeds up.

@@ -1,5 +1,18 @@
 # Changelog
 
+## Over the Top: 1815: morale that lets you cycle regiments (Dec 2026)
+- Winners don't break: the rule that holds a regiment under a third of its men to low morale (so it runs) now applies
+  only while it is losing, in a melee going against it or under fire. A thin regiment winning its fight, or resting,
+  stays on the field.
+- Victory cheer: when an enemy regiment breaks, every unit that fought it or shot at it in the last 8 seconds gains
+  20 morale.
+- Rally (Y, new button): a regiment out of contact (no enemy within 150 paces) halts and dresses its ranks for 8
+  seconds: morale climbs 5 a second on top of rest, but it cannot move or fire. Any new order ends it. Once every
+  30 seconds.
+- Faster rest: morale starts coming back 3 seconds after the last hit (was 5), at 2.8 a second with an officer and
+  1.2 without (was 1.4 and 0.6). A draft now lifts morale by 3 for each fresh man (up to 24), not a flat 8.
+- These rules are the same for the French. The Roman game is unchanged, as Matthew asked.
+
 ## A Not So Fragile Antiquity and Over the Top: 1815: one-click group AI on every break (Dec 2026)
 - Every break marker in the unit strip now has an AI button beside it. One click hands every unit from that break
   to the next to an AI commander using his own judgement; click again to take them all back. The button turns solid
