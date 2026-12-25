@@ -38,6 +38,7 @@ async function loadSprites(onProgress) {
     // draw from a canvas copy, not the image: some browsers slow to a crawl shrinking big image sheets below half size
     const cc = mk(im.width, im.height); cc.getContext('2d').drawImage(im, 0, 0); IMG[k].im = cc;
   }
+  await loadSkin();
 }
 const SUN = { sx: -0.85, sy: -0.42 };
 // soldiers, horses and guns are drawn at four fifths of their sheet size; houses keep theirs
@@ -48,16 +49,80 @@ function frameOf(key, anim, t) {
   return [A, A.cols ? A.cols[f] : f];
 }
 const animLen = (key, anim) => { const A = META[key].anims[anim]; return A ? A.ms * A.n : 0; };
-function drawSprite(ctx, key, anim, dir, t, vx, vy, z, alpha, shadow) {
+function drawSprite(ctx, key, anim, dir, t, vx, vy, z, alpha, shadow, m) {
   const S = META[key]; const [A, col] = frameOf(key, anim, t);
   let rn = DIRS[dir], flip = false; if (S.mirror[rn]) { rn = S.mirror[rn]; flip = true; }
   const row = S.rows.indexOf(rn); const im = shadow ? IMG[key].sil : IMG[key].im; if (!HOUSES.has(key)) z *= US;
-  if (shadow) ctx.setTransform(z * (flip ? -1 : 1), 0, SUN.sx * z, SUN.sy * z, Math.round(vx), Math.round(vy));
-  else ctx.setTransform(z * (flip ? -1 : 1), 0, 0, z, Math.round(vx), Math.round(vy));
+  const gx = m ? m.gx : 1, gy = m ? m.gy : 1;   // this man's girth and height
+  if (shadow) ctx.setTransform(z * gx * (flip ? -1 : 1), 0, SUN.sx * z * gy, SUN.sy * z * gy, Math.round(vx), Math.round(vy));
+  else ctx.setTransform(z * gx * (flip ? -1 : 1), 0, 0, z * gy, Math.round(vx), Math.round(vy));
   if (alpha !== null && alpha !== undefined) ctx.globalAlpha = alpha;
   if (shadow) ctx.drawImage(im, (A.x + col * A.w) / 2, (A.y + row * A.h) / 2, A.w / 2, A.h / 2, -A.ox, -A.oy, A.w, A.h);
-  else ctx.drawImage(im, A.x + col * A.w, A.y + row * A.h, A.w, A.h, -A.ox, -A.oy, A.w, A.h);
+  else { ctx.drawImage(im, (A.x || 0) + col * A.w, A.y + row * A.h, A.w, A.h, -A.ox, -A.oy, A.w, A.h); if (m && m.tone) skinOver(ctx, key, anim, row, col, A, m.tone); }
   ctx.globalAlpha = 1;
+}
+// ---------------- the men's looks: height, girth and skin ----------------
+// No two men the same size: height and girth vary a little round each army's mean (drawn, not simulated: the man
+// stands in the same place and is hit the same way). Faces and hands come in the shades each army really had: the
+// sheets are drawn in one shade, and sprites/skin-<army>.png (tools/gen/skin-masks.py) holds just the skin pixels
+// of every frame, repainted here once per shade and drawn over a man whose shade is not the sheet's own.
+// Shades by army, the sheet's own first. Romans and their Italian allies of 225 BC: light olive to olive, weathered
+// by campaigning, a few fairer. Gauls: fair and ruddy, many pale, some weathered.
+const TONES = {
+  ro: [{ c: 'own', share: .4 }, { c: '#c49470', share: .3 }, { c: '#b98463', share: .2 }, { c: '#e0bc9e', share: .1 }],
+  ga: [{ c: 'own', share: .45 }, { c: '#e0a88a', share: .25 }, { c: '#ecd0bc', share: .2 }, { c: '#cf9f80', share: .1 }],
+};
+// spread of height and girth (a standard deviation, and a cap either side), and each army's mean height. Horse and
+// rider vary less. Ancient writers all say the Gauls stood taller than the Romans.
+const BUILD = { foot: { h: .035, hMax: .08, w: .045, wMax: .1 }, cav: { h: .02, hMax: .04, w: .025, wMax: .05 },
+  mean: { ga: 1.03 } };
+const SKIN = {};   // army, then shade: the skin atlas painted in that shade
+// the Forge's skin ramp (steps 2 to 4: the base and two lighter steps, the only ones a sheet uses), so a new shade is
+// lit exactly like the sheets
+function skinRamp(hex) {
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => v / 255);
+  const mx = Math.max(...c), mn = Math.min(...c), l0 = (mx + mn) / 2, d = mx - mn;
+  const s0 = d ? (l0 > .5 ? d / (2 - mx - mn) : d / (mx + mn)) : 0;
+  let h0 = !d ? 0 : mx === c[0] ? (c[1] - c[2]) / d + (c[1] < c[2] ? 6 : 0) : mx === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4; h0 *= 60;
+  const hsl = (h, s, l) => { const k = (1 - Math.abs(2 * l - 1)) * s, hp = (((h % 360) + 360) % 360) / 60, x = k * (1 - Math.abs((hp % 2) - 1));
+    const [r, g, b] = hp < 1 ? [k, x, 0] : hp < 2 ? [x, k, 0] : hp < 3 ? [0, k, x] : hp < 4 ? [0, x, k] : hp < 5 ? [x, 0, k] : [k, 0, x], m0 = l - k / 2;
+    return [r + m0, g + m0, b + m0].map(v => Math.max(0, Math.min(255, Math.round(v * 255)))); };
+  const out = [[n >> 16, (n >> 8) & 255, n & 255]];
+  for (const k of [1, 2]) { const diff = ((50 - h0 + 540) % 360) - 180, h = s0 < .04 ? h0 : h0 + Math.sign(diff) * Math.min(Math.abs(diff), k * 12);
+    out.push(hsl(h, Math.max(0, Math.min(1, s0 * (1 - .08 * k))), Math.max(.05, Math.min(.95, l0 + k * .12)))); }
+  return out;
+}
+async function loadSkin() {
+  if (!window.SKIN_META) return;
+  for (const army of Object.keys(TONES)) {
+    const im = new Image(); im.src = `sprites/skin-${army}.png`;
+    try { await im.decode(); } catch (_e) { continue; }
+    const base = mk(im.width, im.height), bg = base.getContext('2d'); bg.drawImage(im, 0, 0);
+    const src = bg.getImageData(0, 0, im.width, im.height).data;
+    SKIN[army] = [null];
+    TONES[army].forEach((t, i) => {
+      if (!i) return; const c = mk(im.width, im.height), g = c.getContext('2d'), out = g.createImageData(im.width, im.height), d = out.data, ramp = skinRamp(t.c);
+      for (let q = 0; q < src.length; q += 4) { if (!src[q + 3]) continue; const st = ramp[Math.round(src[q] / 85) - 1] || ramp[0]; d[q] = st[0]; d[q + 1] = st[1]; d[q + 2] = st[2]; d[q + 3] = 255; }
+      g.putImageData(out, 0, 0); SKIN[army][i] = c;
+    });
+  }
+}
+// draw a man's skin in his own shade over the frame just drawn (same transform, so it lands pixel for pixel)
+function skinOver(ctx, key, anim, row, col, A, tone) {
+  const S = window.SKIN_META && window.SKIN_META[key]; if (!S) return;
+  const E = S.anims[META[key].anims[anim] ? anim : 'idle'], at = SKIN[S.atlas] && SKIN[S.atlas][tone]; if (!E || !at) return;
+  const b = E.b[row * E.cols + col]; if (!b) return;
+  for (let i = 0; i < b.length; i += 6) ctx.drawImage(at, b[i], b[i + 1], b[i + 2], b[i + 3], b[i + 4] - A.ox, b[i + 5] - A.oy, b[i + 2], b[i + 3]);
+}
+// a man's height, girth and shade, chosen when he is made
+const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / .5;   // roughly normal, -3 to 3
+function lookOf(f) {
+  const army = f.key.split('_')[0], B = BUILD[f.reg.kind === 'cav' ? 'cav' : 'foot'], tall = BUILD.mean[f.key] ?? BUILD.mean[army] ?? 1;
+  f.gy = f.role === 'gun' ? 1 : tall * (1 + clamp(gauss() * B.h, -B.hMax, B.hMax));
+  f.gx = f.role === 'gun' ? 1 : 1 + clamp(gauss() * B.w, -B.wMax, B.wMax) + (f.gy - tall) * .3;
+  f.tone = 0; const T = TONES[army];
+  if (T && f.role !== 'gun') { let r = Math.random(); for (let i = 0; i < T.length; i++) { r -= T[i].share; if (r < 0) { f.tone = i; break; } } }
+  return f;
 }
 // a small rise and fall with each footfall (two per walk cycle, one per gallop stride), different for every man
 const BOB = { march: .9, 'march-s': .9, 'brace-march': .5, 'roof-march': .5, walk: .7, run: 1.5, 'run-p': 1.5, trot: 1.6, gallop: 2.2, charge: 2.4 };
@@ -553,7 +618,7 @@ function mkFig(r, key, role, gun) {
   if (Array.isArray(key)) key = key[Math.random() * key.length | 0]; // a warband is a mixed crowd
   const f = { reg: r, key, role, gun, x: r.x, y: r.y, anim: 'idle', t: rnd(0, 2000), dir: dirOf(Math.cos(r.face), Math.sin(r.face)),
     alive: true, pend: -1, kneel: false, jx: rnd(-6, 6), jy: rnd(-6, 6), busy: 0 };
-  figs.push(f); return f;
+  lookOf(f); figs.push(f); return f;
 }
 const alive = r => r._al || (r._al = r.men.filter(m => m.alive));
 const strength = r => r.kind === 'art' ? alive(r).filter(m => m.role !== 'gun').length : alive(r).length;
@@ -1720,12 +1785,12 @@ function drawScene() {
   if (lens.sun) {
     shctx.setTransform(1, 0, 0, 1, 0, 0); shctx.clearRect(0, 0, shC.width, shC.height); shctx.imageSmoothingEnabled = false;
     shctx.drawImage(propShadow, (cam.x - sw / 2) / 2, (cam.y - sh / 2) / 2, sw / 2, sh / 2, 0, 0, shC.width, shC.height);
-    for (const m of figs) { if (!m.alive || m.reg.hidden || !inView(m.x, m.y)) continue; const v = w2s(m.x, m.y); drawSprite(shctx, m.key, m.anim, m.dir, m.t, v.x / 2, v.y / 2, z / 2, null, true); }
+    for (const m of figs) { if (!m.alive || m.reg.hidden || !inView(m.x, m.y)) continue; const v = w2s(m.x, m.y); drawSprite(shctx, m.key, m.anim, m.dir, m.t, v.x / 2, v.y / 2, z / 2, null, true, m); }
     shctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.imageSmoothingEnabled = true; ctx.globalAlpha = .4; ctx.drawImage(shC, 0, 0, SW, SH); ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = false;
   }
   // bodies first (on the ground), then everything standing sorted by depth
-  for (const m of bodies) { if (!inView(m.x, m.y)) continue; const v = w2s(m.x, m.y); drawSprite(ctx, m.key, m.anim, m.dir, m.t, v.x, v.y, z, m.deadT > 120 ? .6 : null); }
+  for (const m of bodies) { if (!inView(m.x, m.y)) continue; const v = w2s(m.x, m.y); drawSprite(ctx, m.key, m.anim, m.dir, m.t, v.x, v.y, z, m.deadT > 120 ? .6 : null, false, m); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const list = [];
   for (const p of props) if (inView(p.x, p.y)) list.push({ y: p.y, p });
@@ -1736,7 +1801,7 @@ function drawScene() {
   for (const f of fires) if (inView(f.x, f.y)) list.push({ y: f.y + 2, fire: f });
   list.sort((a, b) => a.y - b.y);
   for (const o of list) {
-    if (o.m) { if (o.m.reg.hidden) continue; const v = w2s(o.m.x, o.m.y); drawSprite(ctx, o.m.key, o.m.anim, o.m.dir, o.m.t, v.x, v.y - stepBob(o.m) * z, z); }
+    if (o.m) { if (o.m.reg.hidden) continue; const v = w2s(o.m.x, o.m.y); drawSprite(ctx, o.m.key, o.m.anim, o.m.dir, o.m.t, v.x, v.y - stepBob(o.m) * z, z, null, false, o.m); }
     else if (o.flag) drawFlag(ctx, o.flag);
     else if (o.torch) drawTorch(ctx, o.torch, z);
     else if (o.fire) { const v = w2s(o.fire.x, o.fire.y); ctx.setTransform(z, 0, 0, z, Math.round(v.x), Math.round(v.y)); drawFire(ctx, 0, 0, 13 * o.fire.s, 17 * o.fire.s); ctx.setTransform(1, 0, 0, 1, 0, 0); }
@@ -2525,7 +2590,7 @@ function step(dt) {
   for (const s of smoke) { s.t += dt; s.r += s.vr * dt; s.vr *= .992; s.x += wind.x * dt; s.y += wind.y * dt; }
   smoke = smoke.filter(s => s.t < s.life);
   if (bodies.some(m => m.deadT > 2.5)) {
-    for (const m of bodies) if (m.deadT > 2.5) { drawSprite(bctx, m.key, m.anim, m.dir, m.t, m.x, m.y, 1); }
+    for (const m of bodies) if (m.deadT > 2.5) { drawSprite(bctx, m.key, m.anim, m.dir, m.t, m.x, m.y, 1, null, false, m); }
     bctx.setTransform(1, 0, 0, 1, 0, 0); bodies = bodies.filter(m => m.deadT <= 2.5);
   }
   if (fx.length > 1400) fx.splice(0, fx.length - 1400);
@@ -2649,5 +2714,5 @@ $('bSound').onclick = () => { SND.setOn(!SND.on); $('bSound').textContent = SND.
 $('sMusic').oninput = e => SND.setMusic(e.target.value / 100);
 $('sFx').oninput = e => SND.setFx(e.target.value / 100);
 window.__perf = (n = 20) => { const out = {}; for (const [k, f] of [['scene', drawScene], ['lens', composite], ['overlay', drawOverlay]]) { const t0 = performance.now(); for (let i = 0; i < n; i++) f(); out[k] = +((performance.now() - t0) / n).toFixed(2); } out.alive = figs.filter(m => m.alive).length; out.bodies = bodies.length; out.smoke = smoke.length; out.fx = fx.length; return out; };
-window.__dbg = { relieve: r => relieve(r), get darts() { return darts; },  get regs() { return regs; }, get T() { return T; }, get map() { return MAP; }, get score() { return score; }, get teams() { return teams; }, get strip() { return strip; }, setCommand, setAuto, get stats() { return STATS; }, get reserves() { return { ...reserves }; }, growth: s => growth(s), concealed: (r, d) => concealed(r, d), cam, step: (n, dt = .033) => { for (let i = 0; i < n; i++) step(dt); }, setFollow: v => follow = v, order, enterGarrison, select: i => select(regs[i]), command };
+window.__dbg = { drawSprite,  relieve: r => relieve(r), get darts() { return darts; },  get regs() { return regs; }, get T() { return T; }, get map() { return MAP; }, get score() { return score; }, get teams() { return teams; }, get strip() { return strip; }, setCommand, setAuto, get stats() { return STATS; }, get reserves() { return { ...reserves }; }, growth: s => growth(s), concealed: (r, d) => concealed(r, d), cam, step: (n, dt = .033) => { for (let i = 0; i < n; i++) step(dt); }, setFollow: v => follow = v, order, enterGarrison, select: i => select(regs[i]), command };
 }

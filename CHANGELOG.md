@@ -1,5 +1,21 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: men of every size and shade (Dec 2026)
+- No two men the same: each soldier gets his own height (a spread of about 3.5 per cent, up to 8) and girth (about
+  4.5 per cent, up to 10), with taller men a little broader. Horse and rider vary half as much. The Imperial Guard
+  (5 per cent) and French grenadiers (3) stand taller, as they were picked for height, and so do the Gauls (3), whom
+  every ancient writer describes as taller than the Romans. Only the drawing changes: where a man stands and how he
+  is hit are the same.
+- Faces, hands and bare limbs now come in the shades each army really had. British 1815: mostly fair, many weathered
+  by the Peninsula sun, some pale, a few darker Europeans and a very few Black soldiers (about 2 in 100). French: the
+  same with more olive southerners and Italians. Romans of 225 BC: light olive to olive and weathered. Gauls: fair,
+  ruddy and pale.
+- How: a new generator (tools/gen/skin-masks.py, with tools/gen/skin-ramps.mjs) finds every skin pixel of every
+  frame and packs them into one small atlas per army (sprites/skin-gb.png and so on, about 300 by 1024 pixels in 1815)
+  with skin-meta.js saying where each frame's skin sits. The game repaints that atlas once per shade with the Forge's
+  own skin ramp, and draws it over a man whose shade is not the sheet's. No sheet is copied, so memory grows by only a
+  few megabytes. The dead and horses are left alone. Rerun the generator whenever a sheet changes.
+
 ## Sprite Forge and Over the Top: 1815, the undead British army (24 Dec 2026)
 - Every British unit now has an undead twin, made the same way as the undead French from its own living parts: six line variants (ribcage, fresh, torn flank, bandaged, forage cap, bare bones), grenadier, light infantryman, highlander, rifleman, sapper, officer, both foot gunners, the horse gunner, the heavy and light dragoons and hussar on dead horses, the 9-pounder and the limbered 9-pounder with its dead team and skeleton driver. Model ids are the living id plus `-undead`.
 - The faded redcoats, white bones, putrid flesh, stripped shakos, undead movement and the collapse into a heap of bones and rags all match the French.
