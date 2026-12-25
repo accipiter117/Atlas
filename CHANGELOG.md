@@ -1,5 +1,11 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: one-click group AI on every break (Dec 2026)
+- Every break marker in the unit strip now has an AI button beside it. One click hands every unit from that break
+  to the next to an AI commander using his own judgement; click again to take them all back. The button turns solid
+  gold while the group is under AI. The break itself still opens the full menu for a stance (attack, hold, defend,
+  support) or a place to go. A group with no units yet just says so.
+
 ## A Not So Fragile Antiquity and Over the Top: 1815: men of every size and shade (Dec 2026)
 - No two men the same: each soldier gets his own height (a spread of about 3.5 per cent, up to 8) and girth (about
   4.5 per cent, up to 10), with taller men a little broader. Horse and rider vary half as much. The Imperial Guard
