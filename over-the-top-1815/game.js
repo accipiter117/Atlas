@@ -789,7 +789,7 @@ const regRadius = r => r.garrison ? r.garrison.r : r.form === 'line' ? Math.max(
 // ---------------- orders ----------------
 function order(r, o) {
   if (!r || r.state === 'rout' || r.state === 'gone' || r.side !== 'gb' && o.player) return;
-  r.rallyT = 0;   // any new order ends a rally
+  if ('player' in o) r.rallyT = 0;   // an order of yours ends a rally (the AI leaves a rallying unit alone)
   if ('player' in o && r.auto) setAuto(r, false, true);   // an order of yours takes the unit back from the AI
   r.charge = null; r.target = null; r.mode = null; if (!o.keep) r.queue = []; if (r.melee) return;
   // horse and guns sent onto houses stop in the nearest street or open ground instead
@@ -978,6 +978,7 @@ function updateReg(r, dt) {
   else if (r.state !== 'rout') {
     const R = MORALE.rest;
     if (T - r.lastHit > R.wait) r.morale = Math.min(100, r.morale + (r.off && r.off.alive ? R.off : R.none) * Math.max(atRest, holds(r.side, 'shrine') ? GIVE.heart : 1) * dt);
+    if (r.rallyT > T && (r.melee || nearestEnemyReg(r, MORALE.rally.clear * .8))) r.rallyT = 0;   // the enemy has come on: the rally is over
     if (r.rallyT > T) r.morale = Math.min(100, r.morale + MORALE.rally.gain * dt);   // halted, dressing its ranks
     if (r.cryT > T) r.morale = Math.min(100, r.morale + MORALE.cry.gain * dt);   // rallied under fire
     // a thin regiment is held down only while it is losing: in a melee going against it, or under fire with no melee
@@ -1663,7 +1664,7 @@ function aiTick(me = 'fr') {
   if (!gb.length) return;
   for (const r of regs) {
     if (r.side === me && r.melee && r.state === 'ok' && !necro(r) && (r.side !== 'gb' || DEMO || r.auto) && T - (r.mStart || 0) > BREAK.wait && r.morale < 45 && r.morale > 25 && meleeOdds(r) > 2.2) breakOff(r);
-    if (r.side !== me || r.state === 'rout' || r.state === 'gone' || r.melee || r.leaving) continue;
+    if (r.side !== me || r.state === 'rout' || r.state === 'gone' || r.melee || r.leaving || r.rallyT > T) continue;
     const ai = r.ai || (r.ai = {});
     const own = r.side === 'gb' && !DEMO;   // one of yours, left to act alone or under an AI commander
     if (own) { if (!r.auto || TUT.active) continue; applyCommand(r, ai); }
