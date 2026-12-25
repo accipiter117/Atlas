@@ -1800,3 +1800,17 @@ sides: a day battle that turns into the dead rising at night. Numbers are in the
 - **Marching** is cut into single footfalls, so the beat follows a unit's real speed on the ground it is crossing instead of the recording's 130 steps a minute. A line in the open steps at about 103, a column about 125.
 - **Volleys** use one recorded musket, varied each time and started as each man fires. At most eight start in any 0.12 seconds, so a volley rolls instead of turning into noise.
 - **Hidden enemies make no marching sound,** or the player could hear an ambush coming that his men cannot see. The dead do not grunt.
+
+## Battle games: height, girth and skin shades (Dec 2026)
+Matthew found the armies too uniform: every man the same height, build and complexion. Choices:
+- Size is drawn, not simulated: each man's sprite is stretched in height and width round his army's mean. Hit
+  zones, spacing and collision are unchanged, so balance is untouched. A spread of 3.5 per cent in height matches the
+  real spread in a regiment (about 6 cm in 170) without making any man look like a giant at game scale.
+- Shades come from a skin overlay rather than new sheets: the sheets already cost about 690 MB decoded in 1815, and a
+  second shade of every sheet would add as much again. The overlay atlases hold only the skin pixels, a few MB a shade.
+- Historical shares, as round estimates rather than measured figures: Black soldiers served in British line regiments
+  and bands (George Rose of the 73rd fought at Waterloo) and in French regiments, but in small numbers, so 2 in 100;
+  olive complexions are commoner among the French (southerners, Italian and other foreign regiments). Romans and their
+  Italian allies are given Mediterranean shades, and the Gauls fair and ruddy ones, with no darker shades for 225 BC.
+- The Guard and grenadiers were chosen for height in 1815, and Greek and Roman writers agree the Gauls were taller,
+  so those get a higher mean.
