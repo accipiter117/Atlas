@@ -1,5 +1,16 @@
 # Changelog
 
+## A Not So Fragile Antiquity: Rally, and scorpios in batteries (Dec 2026)
+- Rally (Y and a button in each unit's card), as in 1815. Out of contact the unit halts and dresses its ranks for
+  8 seconds: morale climbs 5 a second, but it cannot move or throw. In the fight (a melee, hit in the last 4 seconds
+  or the enemy within 150 paces) the officer steadies them where they stand: 15 morale at once and 12 more over 6
+  seconds while they keep fighting; it needs a living officer. Once every 30 seconds. The Gauls do not use it.
+- Scorpios now come in batteries, like the guns in 1815: the Battle and Skirmish sizes have one battery of two
+  engines (was a single scorpio), the Grand battle two batteries of three (was two pairs). Each engine has its own
+  crew of two.
+- To keep it fair, the Gauls bring one more band of javelin men in every size off the forest map (Battle and
+  Skirmish: 12 Senonian javelins; Grand: a third band of 14). Light troops are what silence engines.
+
 ## Over the Top: 1815: Rally works in the thick of the fight (Dec 2026)
 - Rally (Y) can now be used in battle: in a melee, under fire or with the enemy close, the officer steadies the men
   where they stand: +15 morale at once and 2 a second for 6 seconds more, and they keep fighting and firing. It needs

@@ -698,8 +698,27 @@ function offSlot(r) {
 const regRadius = r => r.garrison ? r.garrison.r : r.form === 'line' ? Math.max(20, clamp(r.files || alive(r).length / DEEP(r), 2, 40) * FILE / 2) : r.form === 'skirm' ? alive(r).length * 11 : r.kind === 'cav' ? 70 : r.kind === 'art' ? 60 : 30;
 
 // ---------------- orders ----------------
+// Rally (Y), as in Over the Top: 1815. Out of contact the unit halts and dresses its ranks: morale climbs fast but it
+// cannot move or throw. In the thick of it (a melee, hit lately, the enemy close) the officer steadies them where they
+// stand: a jolt now and a little more for a few seconds while they keep fighting; weaker, and it needs him alive.
+const MORALE = { rally: { len: 8, gain: 5, cool: 30, clear: 150 }, cry: { now: 15, gain: 2, len: 6 } };
+const inBattle = r => !!r.melee || T - r.lastHit < 4 || !!nearestEnemyReg(r, MORALE.rally.clear);
+function rallyWhy(r) {
+  if (r.state === 'rout') return 'They are running: get them clear and they rally on their own';
+  if (r.rallyCool > T) return `They rallied lately: again in ${Math.ceil(r.rallyCool - T)} seconds`;
+  if (inBattle(r) && !(r.off && r.off.alive)) return 'No officer left to rally them in the fight: pull them back first';
+  return null;
+}
+function rallyNow(r, solo) {
+  const why = rallyWhy(r); if (why) { if (solo) toast(r, `${r.short}: ${why}`, true); return false; }
+  r.rallyCool = T + MORALE.rally.cool;
+  if (inBattle(r)) { const C = MORALE.cry; r.morale = Math.min(100, r.morale + C.now); r.cryT = T + C.len; SND.cheer(r.x, r.y); toast(r, `${r.short}: the officer rallies them where they stand`); return true; }
+  r.mode = null; r.target = null; r.tx = r.x; r.ty2 = r.y; r.charge = null; r.path = []; r.wantG = null; r.queue = []; r.moving = false;
+  r.rallyT = T + MORALE.rally.len; toast(r, `${r.short} halt and dress their ranks`); return true;
+}
 function order(r, o) {
   if (!r || r.state === 'rout' || r.state === 'gone' || r.side !== 'ro' && o.player) return;
+  r.rallyT = 0;   // any new order ends a rally
   if ('player' in o && r.auto) setAuto(r, false, true);   // an order of yours takes the unit back from the AI
   if ((o.type === 'charge' || o.type === 'attack') && T < r.noCharge) return;
   r.charge = null; r.target = null; r.mode = null; if (!o.keep) r.queue = []; if (r.melee) return;
@@ -911,6 +930,8 @@ function updateReg(r, dt) {
   // morale
   if (r.state !== 'rout') {
     if (T - r.lastHit > 5) r.morale = Math.min(100, r.morale + (r.off && r.off.alive ? 1.4 : .6) * Math.max(atRest, holds(r.side, 'shrine') ? GIVE.heart : 1) * dt);
+    if (r.rallyT > T) r.morale = Math.min(100, r.morale + MORALE.rally.gain * dt);   // halted, dressing its ranks
+    if (r.cryT > T) r.morale = Math.min(100, r.morale + MORALE.cry.gain * dt);       // rallied in the fight
     if (n < r.maxMen * .35 && r.kind !== 'art' && !r.joining) r.morale = Math.min(r.morale, 20);
     if (r.morale <= 28) rout(r);
   } else {
@@ -1068,6 +1089,7 @@ function setAnim(m, a, loopRestart) {
   if (m.anim !== a) { m.anim = a; m.t = LOCO.has(a) ? (m.ph ??= Math.random()) * animLen(m.key, a) : 0; } else if (loopRestart && !META[m.key].anims[a].loop && m.t > animLen(m.key, a)) m.t = 0;
 }
 function fire(r, dt) {
+  if (r.rallyT > T) return;   // dressing ranks, not throwing
   const range = r.ty.range || 200;
   if (r.kind === 'art') {
     const reach = e2 => range * (1 + clamp((MAP.elevAt(r.x, r.y) - MAP.elevAt(e2.x, e2.y)) / 40, 0, TERR.crest));
@@ -1727,12 +1749,12 @@ function setup() {
   // the third line; horse on each wing (in a forest, more light troops instead); scorpios between the lines
   ['1st', '2nd', '3rd', '4th'].forEach((o, i) => roR('ro_tri', `${o} maniple of triarii`, 14, -750 + i * 500, 220, 'Triarii', `${o} triarii`, { form: 'line' }));
   if (groundNow !== 'forest') [[-1440, 40, 'left', '1st'], [-1330, 160, 'left', '2nd'], [1330, 160, 'right', '3rd'], [1440, 40, 'right', '4th']].forEach(([x, y, w, o]) => roR('ro_eq', `${o} turma of equites, ${w} wing`, 8, x, y, 'Equites', `${o} equites`));
-  [-500, 500].forEach((x, i) => roR('ro_scorp', `${i ? '2nd' : '1st'} pair of scorpios`, 2, x, 80, 'Scorpios', `the ${i ? '2nd' : '1st'} scorpios`));
+  [-500, 500].forEach((x, i) => roR('ro_scorp', `${i ? '2nd' : '1st'} battery of scorpios`, 3, x, 80, 'Scorpios', `the ${i ? '2nd' : '1st'} scorpios`));   // three engines and their crews each
   gaR('ga_sold', 'The soldurii of Aneroestes', 18, 120, -170, 'Aneroestes\'s soldurii'); gaR('ga_sold', 'The soldurii of Concolitanus', 14, -1200, -120, 'Concolitanus\'s soldurii');
   [0, 1, 2].forEach(i => gaR('ga_spear', `Spearmen of the ${['Boii', 'Insubres', 'Taurisci'][i]}`, 26, -1000 + i * 1000, 105, `the ${['Boian', 'Insubrian', 'Tauriscan'][i]} spearmen`, { ai: { delay: 6 + i * 3 } }));
   if (groundNow !== 'forest') [[-1560, 'Boian'], [1500, 'Insubrian'], [1380, 'Tauriscan']].forEach(([x, n], i) => gaR('ga_horse', `Noble horse of the ${['Boii', 'Insubres', 'Taurisci'][i]}`, 10, x, i === 2 ? -120 : 0, `the ${n} horse`));
   // light troops: a few with any army, twice as many on both sides where there are trees to fight from
-  [-1250, -300, 520, 1300].slice(0, groundNow === 'forest' ? 4 : 2).forEach((x, i) => gaR('ga_jav', `Javelin men of the ${['Boii', 'Insubres', 'Senones', 'Lepontii'][i]}`, 14, x, 170, `the ${['Boian', 'Insubrian', 'Senonian', 'Lepontian'][i]} javelins`, { ai: { delay: 0 } }));
+  [-1250, -300, 520, 1300].slice(0, groundNow === 'forest' ? 4 : 3).forEach((x, i) => gaR('ga_jav', `Javelin men of the ${['Boii', 'Insubres', 'Senones', 'Lepontii'][i]}`, 14, x, 170, `the ${['Boian', 'Insubrian', 'Senonian', 'Lepontian'][i]} javelins`, { ai: { delay: 0 } }));
   if (groundNow === 'forest') ['5th', '6th'].forEach((o, i) => roR('ro_vel', `${o} company of velites`, 14, -600 + i * 1200, -130, 'Velites', `${o} velites`));
   gaR('ga_gaes', 'The second gaesatae', 24, -160, -140, 'the second gaesatae', { ai: { delay: 30 } });
   } else {
@@ -1744,10 +1766,10 @@ function setup() {
   if (groundNow === 'forest') { // among trees both sides trade a unit of heavy foot for more light troops
     roR('ro_vel', '1st company of velites', 14, -230, -110, 'Velites', '1st velites'); roR('ro_vel', '2nd company of velites', 14, 0, -120, 'Velites', '2nd velites'); roR('ro_vel', '3rd company of velites', 14, 230, -110, 'Velites', '3rd velites');
   } else { roR('ro_prin', '2nd maniple of principes', 24, 105, 135, 'Principes', '2nd principes'); roR('ro_vel', 'Velites', 14, 0, -110, 'Velites', 'the velites'); }
-  // the third line, half the size of the others; a squadron of horse on each wing; and a scorpio just behind the line
+  // the third line, half the size of the others; a squadron of horse on each wing; and a battery of two scorpios just behind the line
   roR('ro_tri', 'Triarii', 14, 0, 225, 'Triarii', 'the triarii');
   if (groundNow === 'forest') { roR('ro_vel', '4th company of velites', 14, 440, -60, 'Velites', '4th velites'); }
-  else { roR('ro_eq', '1st turma of equites, left wing', 6, -430, 90, 'Equites', '1st equites'); roR('ro_eq', '2nd turma of equites, right wing', 6, 430, 90, 'Equites', '2nd equites'); roR('ro_scorp', 'Scorpio', 1, 300, 85, 'Scorpio', 'the scorpio'); }
+  else { roR('ro_eq', '1st turma of equites, left wing', 6, -430, 90, 'Equites', '1st equites'); roR('ro_eq', '2nd turma of equites, right wing', 6, 430, 90, 'Equites', '2nd equites'); roR('ro_scorp', 'Battery of scorpios', 2, 300, 85, 'Scorpios', 'the scorpios'); }
   gaR('ga_sold', 'The soldurii of Aneroestes', 14, 60, -190, 'Aneroestes\'s soldurii');
   gaR('ga_spear', 'Spearmen of the Cenomani', groundNow === 'forest' ? 16 : 22, 280, 95, 'the Cenoman spearmen', { ai: { delay: 5 } });
   if (groundNow !== 'forest') gaR('ga_horse', 'Noble horse of the Insubres', 8, -540, 20, 'the Insubrian horse');
@@ -1755,7 +1777,7 @@ function setup() {
   gaR('ga_band', 'Warband of the Boii', 30, -140, -20, 'the Boii', { ai: { delay: 3 } });
   gaR('ga_band', 'Warband of the Taurisci', 30, 140, -20, 'the Taurisci', { ai: { delay: 3 } });
   if (groundNow === 'forest') ['Boii', 'Insubres', 'Senones'].forEach((n, i) => gaR('ga_jav', `Javelin men of the ${n}`, 14, -300 + i * 300, 130, `the ${['Boian', 'Insubrian', 'Senonian'][i]} javelins`, { ai: { delay: 0 } }));
-  else { gaR('ga_band', 'Warband of the Lingones', 18, 420, -20, 'the Lingones', { ai: { delay: 8 } }); gaR('ga_jav', 'Javelin men of the Boii', 12, -300, 120, 'the Boian javelins', { ai: { delay: 0 } }); }
+  else { gaR('ga_band', 'Warband of the Lingones', 18, 420, -20, 'the Lingones', { ai: { delay: 8 } }); gaR('ga_jav', 'Javelin men of the Boii', 12, -300, 120, 'the Boian javelins', { ai: { delay: 0 } }); gaR('ga_jav', 'Javelin men of the Senones', 12, 300, 120, 'the Senonian javelins', { ai: { delay: 0 } }); }   // the second band answers the second scorpio
   gaR('ga_gaes', 'The gaesatae', 24, 0, 100, 'the gaesatae', { ai: { delay: 0 } });
   if (groundNow !== 'forest') gaR('ga_gaes', 'The second gaesatae', 24, -160, -120, 'the second gaesatae', { ai: { delay: 24 } });
   }
@@ -2309,7 +2331,7 @@ addEventListener('keydown', e => {
   if (k === 'f') follow = !follow;
   if (k === 'm') $('bSound').click();
   if (k === 'u' && !e.repeat) toggleUi();
-  const cmd = { v: 'fire', n: 'attack', l: 'line', c: 'column', q: 'square', t: 'testudo', e: 'relieve', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff' }[k];
+  const cmd = { v: 'fire', n: 'attack', l: 'line', c: 'column', q: 'square', t: 'testudo', e: 'relieve', x: 'charge', h: 'hold', z: 'halt', r: 'reinforce', o: 'auto', g: 'breakoff', y: 'rally' }[k];
   if (cmd) command(cmd);
 });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
@@ -2324,6 +2346,7 @@ function command(c) {
   buildCards();
 }
 function commandOne(r, c, solo) {
+  if (c === 'rally') { rallyNow(r, solo); return; }
   if (c === 'breakoff') { if (!breakOff(r) && solo) toast(r, breakWhy(r) || 'They cannot break off now', true); return; }
   if (c === 'line' || c === 'column' || c === 'square' || c === 'testudo' || c === 'skirm') { setForm(r, c); if (c === 'square') r.charge = null; }
   if (c === 'relieve') { if (!relieve(r) && solo) toast(r, r.kind !== 'line' ? 'Only the lines relieve each other' : `Nobody fresh is close enough behind ${r.short}`); }
@@ -2343,7 +2366,7 @@ function paintOrders() {
     const n = mine().length; $('oname').textContent = sel && sel.side === 'ro' ? (n > 1 ? `${n} units` : sel.name) : '';   // the selection, whichever card is open
     for (const b of $('orders').querySelectorAll('[data-c]')) {
       const c = b.dataset.c, k = s.kind;
-      const eng = c === 'fire' || c === 'attack', off = eng ? !us.some(r => canEngage(r, c)) : (k === 'art' && c !== 'hold' && c !== 'halt' && c !== 'reinforce') || (k === 'cav' && (c === 'square' || c === 'skirm' || c === 'testudo')) || (c === 'skirm' && k !== 'skirm') || ((c === 'square' || c === 'testudo' || c === 'relieve') && k !== 'line');
+      const eng = c === 'fire' || c === 'attack', off = eng ? !us.some(r => canEngage(r, c)) : (k === 'art' && c !== 'hold' && c !== 'halt' && c !== 'reinforce' && c !== 'rally') || (k === 'cav' && (c === 'square' || c === 'skirm' || c === 'testudo')) || (c === 'skirm' && k !== 'skirm') || ((c === 'square' || c === 'testudo' || c === 'relieve') && k !== 'line');
       b.classList.toggle('off', off); b.setAttribute('aria-disabled', off);
       b.classList.toggle('arm', aim === c); b.classList.toggle('on', (eng && !!s.mode && s.mode.k === c) || (c === s.form) || (c === 'hold' && s.hold) || (c === 'auto' && s.auto) || (c === 'column' && s.form === 'cavcol') || (c === 'line' && s.form === 'cavline'));
     }
@@ -2407,6 +2430,7 @@ const ORDERS = {
   relieve: ['Relieve the line', 'E', ['The nearest fresh unit behind comes up and takes over the fight, throwing its pila first.', 'The tired unit takes the fresh one\'s place behind the line and rests.', `The enemy is caught off balance and cannot charge for ${RELIEF.stun} seconds.`], 'Your best trick. Press it when the blue stamina bar is about half gone. The button glows green when it would help.'],
   hold: ['Hold pila', 'H', ['Your men keep their pila or javelins in hand until you press this again.', `Otherwise a line throws by itself at about ${paces(PILA.far)} paces, and velites whenever someone is in reach.`], 'Use it to save a volley for a better target.'],
   halt: ['Halt', 'Z', ['Stop here and forget every order: the march, the charge and any queued stops.', 'It does not pull men out of a fight that has already started.'], 'Use it to call off a charge, or to let men catch their breath.'],
+  rally: ['Rally', 'Y', ['Out of contact: they halt and dress their ranks for 8 seconds. Morale climbs fast, but they cannot move or throw. Any new order ends it.', 'In the fight (a melee, under missiles or the enemy close): the officer steadies them where they stand, 15 morale at once and 12 more over 6 seconds, and they keep fighting. Needs a living officer.', 'Once every 30 seconds.']],
   reinforce: ['Reinforce', 'R', ['Up to 8 men from your reserve march up to join this unit.', 'They bring a full load of pila for everyone and lift morale a little.', 'The reserve fills up again over time, faster for every farm, hamlet and town quarter you hold.'], 'Pull a battered unit back out of contact first, then press it.'],
 };
 // what an order would do for this unit at this moment: { ok, text }
@@ -2424,6 +2448,7 @@ function orderNow(c, r) {
   }
   if (c === 'auto') return r.auto ? yes('Acting on their own now: press again, or give them any order, to take them back') : yes(`They would act on ${teamOf(r) && teamOf(r).cmd ? 'their group commander\'s stance' : 'their own judgement'}`);
   const light = r.kind === 'skirm';
+  if (c === 'rally') { const w = rallyWhy(r); return w ? no(w) : yes(inBattle(r) ? 'The officer would steady them where they stand: 15 morale now and 12 more over 6 seconds, still fighting' : 'They would halt and dress ranks for 8 seconds: morale climbs fast, but they cannot move or throw'); }
   if (r.kind === 'art' && !['hold', 'halt', 'reinforce'].includes(c)) return no('The crew serve their engine: they shoot by themselves, and move where you click');
   if (r.kind === 'cav' && ['testudo', 'square', 'relieve'].includes(c)) return no('Horsemen cannot do this');
   if (light && (c === 'testudo' || c === 'square' || c === 'relieve')) return no(c === 'relieve' ? 'Velites cannot do this: only hastati and principes relieve each other' : 'Velites cannot do this: their shields are too small and they fight spread out');
