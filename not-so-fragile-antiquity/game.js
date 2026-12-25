@@ -718,7 +718,7 @@ function rallyNow(r, solo) {
 }
 function order(r, o) {
   if (!r || r.state === 'rout' || r.state === 'gone' || r.side !== 'ro' && o.player) return;
-  r.rallyT = 0;   // any new order ends a rally
+  if ('player' in o) r.rallyT = 0;   // an order of yours ends a rally (the AI leaves a rallying unit alone)
   if ('player' in o && r.auto) setAuto(r, false, true);   // an order of yours takes the unit back from the AI
   if ((o.type === 'charge' || o.type === 'attack') && T < r.noCharge) return;
   r.charge = null; r.target = null; r.mode = null; if (!o.keep) r.queue = []; if (r.melee) return;
@@ -930,6 +930,7 @@ function updateReg(r, dt) {
   // morale
   if (r.state !== 'rout') {
     if (T - r.lastHit > 5) r.morale = Math.min(100, r.morale + (r.off && r.off.alive ? 1.4 : .6) * Math.max(atRest, holds(r.side, 'shrine') ? GIVE.heart : 1) * dt);
+    if (r.rallyT > T && (r.melee || nearestEnemyReg(r, MORALE.rally.clear * .8))) r.rallyT = 0;   // the enemy has come on: the rally is over
     if (r.rallyT > T) r.morale = Math.min(100, r.morale + MORALE.rally.gain * dt);   // halted, dressing its ranks
     if (r.cryT > T) r.morale = Math.min(100, r.morale + MORALE.cry.gain * dt);       // rallied in the fight
     if (n < r.maxMen * .35 && r.kind !== 'art' && !r.joining) r.morale = Math.min(r.morale, 20);
@@ -1602,7 +1603,7 @@ function aiTick(me = 'ga') {
   for (const r of regs) {
     if (T < (r.falling || 0)) continue;
     if (r.side === me && r.melee && r.state === 'ok' && (r.side !== 'ro' || DEMO || r.auto) && T - (r.mStart || 0) > BREAK.wait && r.morale < 45 && r.morale > 25 && meleeOdds(r) > 2.2) breakOff(r);
-    if (r.side !== me || r.state === 'rout' || r.state === 'gone' || r.melee) continue;
+    if (r.side !== me || r.state === 'rout' || r.state === 'gone' || r.melee || r.rallyT > T) continue;
     const ai = r.ai || (r.ai = {});
     const own = r.side === 'ro' && !DEMO;   // one of yours, left to act alone or under an AI commander
     if (own) { if (!r.auto || TUT.active) continue; applyCommand(r, ai); }
@@ -2343,6 +2344,7 @@ function command(c) {
   aim = null;
   SND.ack(true, sel.x, sel.y);
   if (c === 'auto') { const on = !ms.every(r => r.auto); for (const r of ms) setAuto(r, on, ms.length > 1); if (ms.length > 1) toast(sel, on ? `${ms.length} units act on their own orders` : `${ms.length} units back under your command`); buildCards(); return; }
+  if (c === 'rally') { for (const r of ms) rallyNow(r, ms.length === 1); buildCards(); return; }   // rallying does not take a unit back from the AI
   for (const r of ms) { if (r.auto) setAuto(r, false, true); commandOne(r, c, ms.length === 1); }
   buildCards();
 }

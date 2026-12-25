@@ -1,5 +1,12 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: Rally fixed for units under the AI (Dec 2026)
+- Rally did nothing for a unit run by the AI (on its own orders or in a group handed to a commander): the AI's next
+  order, within a second, ended the rally, and in the Roman game pressing Rally also took the unit back from the AI.
+  Now only your own orders end a rally, the AI leaves a rallying unit alone until it is done, and Rally never takes a
+  unit back from the AI. A rally out of contact also ends if the enemy comes within about 120 paces, so a halted
+  unit is not caught standing.
+
 ## A Not So Fragile Antiquity and Over the Top: 1815: one menu button instead of the row of buttons (Dec 2026)
 - The row of buttons in the top right (speed, pause, sound, settings, controls, map, hide) is now behind a single
   menu button in the corner. Picking an item closes the menu, except speed and sound, which you may want to press a
