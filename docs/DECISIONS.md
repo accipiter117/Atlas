@@ -1836,3 +1836,13 @@ Matthew wanted Rally to lift morale during the fight, not only when pulled back.
 unit back is still the better way to restore it. It can tip a wavering regiment (routs at 28) back over the line once
 every 30 seconds, but cannot keep a regiment that is losing badly in the fight for long. It needs a living officer,
 which makes officers (and skirmishers who shoot them) matter more. Only the player uses it; the French AI does not.
+
+## A Not So Fragile Antiquity: Rally and scorpio batteries (Dec 2026)
+- Rally is the 1815 design with the same numbers (MORALE table in game.js), so the two games feel alike. The other
+  1815 morale changes (winners don't break, cheer, faster rest) were not brought over: Matthew asked for Rally only.
+- Scorpio batteries: one engine looses a bolt about every 11 seconds, which strikes about two times in three
+  counting bolts that go on into the man behind, so about 3 or 4 men a minute while it has a target. A second engine
+  in the Battle size is worth roughly a small unit of light troops over a battle, so the Gauls get one more band of
+  12 javelin men, who are also the natural answer to engines (they can reach the crews). In the Grand battle the two
+  extra engines are matched by a third band of 14. In the forest the Gauls already field more light troops than the
+  Romans have engines, so nothing changes there.
