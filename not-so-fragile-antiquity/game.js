@@ -1415,7 +1415,8 @@ function updateReadout() {
 }
 function renderStrip() {
   $('cards').innerHTML = '<div class="strip">' + strip.map((x, i) => { if (x.b) { const t = teams.find(q => q.id === x.b), c = t && t.cmd;
-      return `<button class="brk${i === 0 ? ' first' : ''}${c ? ' ai' : ''}" data-b="${x.b}" data-tip="brk" aria-label="${t ? t.name : 'Group'}: click for its menu${i ? ', drag to move' : ''}">${c ? STANCE_LETTER[c.stance] : ''}</button>`; }
+      return `<button class="brk${i === 0 ? ' first' : ''}${c ? ' ai' : ''}" data-b="${x.b}" data-tip="brk" aria-label="${t ? t.name : 'Group'}: click for its menu${i ? ', drag to move' : ''}">${c ? STANCE_LETTER[c.stance] : ''}</button>`
+        + `<button class="bai${c ? ' on' : ''}" data-b="${x.b}" data-tip="bai" title="Group AI: hand every unit up to the next break to an AI commander, or take them back" aria-pressed="${!!c}" aria-label="${t ? t.name : 'Group'}: ${c ? 'take back from the AI commander' : 'hand to an AI commander'}">AI</button>`; }
     const r = regs[x.r];
     return `<button class="card tab${group.has(r) ? ' on' : ''}${r === sel ? ' lead' : ''}${r.auto ? ' auto' : ''}" data-i="${r.id}" aria-label="${r.name}"><img alt="" src="${thumbOf(r)}"><b>${LETTER[r.type] || r.kind[0].toUpperCase()}${unitNo(r)}</b><i class="n"></i>${barsHtml(r)}</button>`; }).join('')
     + '<button class="addbrk" data-tip="newbreak" aria-label="Add a break: drag it between two tabs, or click to put one before the selected unit">+</button></div>';
@@ -1426,13 +1427,18 @@ function renderStrip() {
   $('cards').querySelectorAll('.brk').forEach(b => { const id = +b.dataset.b, first = b.classList.contains('first');
     b.onclick = () => { if (!dragJust) openBreakMenu(teams.find(t => t.id === id), b, first); };
     if (!first) b.onpointerdown = e => { if (e.button === 0) drag2 = { b: id, el: b, x: e.clientX, y: e.clientY, on: false }; }; });
+  // one click hands every unit between this break and the next to an AI commander using his own judgement, or takes them back
+  $('cards').querySelectorAll('.bai').forEach(b => { const t = teams.find(q => q.id === +b.dataset.b);
+    b.onclick = () => { if (dragJust || !t) return; if (!teamRegs(t).some(live)) { toast({ side: 'gb' }, 'There are no units in this group yet: drag some tabs after its break'); return; }
+      setCommand(t, t.cmd ? null : 'free'); buildCards(); }; });
   const ab = $('cards').querySelector('.addbrk');
   ab.onclick = () => { if (dragJust) return; const t = newTeam(), at = sel ? strip.findIndex(x => x.r === sel.id) : -1; strip.splice(at > 0 ? at : strip.length, 0, { b: t.id }); restrip(); buildCards(); };
   ab.onpointerdown = e => { if (e.button === 0) drag2 = { add: true, el: ab, x: e.clientX, y: e.clientY, on: false }; };
 }
 // where in the strip a drop at (x, y) would land: before or after the tab or break under the pointer
 function dropIndex(x, y) {
-  const el = document.elementFromPoint(x, y), it = el && el.closest('#cards .tab, #cards .brk'); if (!it) return el && el.closest('#cards') ? strip.length : -1;
+  const el = document.elementFromPoint(x, y), it = el && el.closest('#cards .tab, #cards .brk, #cards .bai'); if (!it) return el && el.closest('#cards') ? strip.length : -1;
+  if (it.classList.contains('bai')) return Math.max(1, strip.findIndex(q => q.b === +it.dataset.b) + 1);
   const i = it.classList.contains('tab') ? strip.findIndex(q => q.r === +it.dataset.i) : strip.findIndex(q => q.b === +it.dataset.b), rc = it.getBoundingClientRect();
   return Math.max(1, x > rc.left + rc.width / 2 ? i + 1 : i);
 }
@@ -2451,6 +2457,7 @@ function stateNote(r) {
 }
 const PANEL = {
   brk: ['Break marker', ['The units after a break, up to the next one, are a group. Click for the group\'s menu: select it, hand it to an AI commander, or remove the break.', 'Drag a break to where a group should start; drag it off the strip to remove it.']],
+  bai: ['Group AI', ['Hand every unit in this group (from this break to the next) to an AI commander in one click, using his own judgement. Click again to take them all back. Click the break itself to give the commander a stance or a place.']],
   newbreak: ['Add a break', ['Drag it between two tabs to split a group there, or click to put one before the selected unit.']],
   team: ['Group', ['Click to select every unit in the group. Double-click to rename it.', 'Drag a card here from another group to move it, or use the small menu on a card.']],
   teamcmd: ['Commander', ['Hand the whole group to an AI commander: Attack, Hold, Defend a place, Support another group, or his own judgement.', 'Then click the map to show him where. Give any unit an order yourself to take it back.']],
