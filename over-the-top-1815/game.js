@@ -1498,7 +1498,7 @@ function renderStrip() {
     + '<button class="addbrk" data-tip="newbreak" aria-label="Add a break: drag it between two tabs, or click to put one before the selected unit">+</button></div>';
   $('cards').querySelectorAll('.tab').forEach(b => { const r = regs[+b.dataset.i];
     b.onclick = e => { if (dragJust) return; if (e.shiftKey || e.ctrlKey || e.metaKey) toggleGroup(r); else select(r); };
-    b.onpointerenter = () => openHcard(r, b); b.onpointerleave = () => { hcardHide = setTimeout(closeHcard, 180); };
+    b.onpointerenter = () => openHcard(r, b); b.onpointerleave = () => { hcardHide = setTimeout(closeHcard, CARD_HIDE); };
     b.onpointerdown = e => { if (e.button === 0) drag2 = { r: r.id, el: b, x: e.clientX, y: e.clientY, on: false }; }; });
   $('cards').querySelectorAll('.brk').forEach(b => { const id = +b.dataset.b, first = b.classList.contains('first');
     b.onclick = () => { if (!dragJust) openBreakMenu(teams.find(t => t.id === id), b, first); };
@@ -1539,35 +1539,31 @@ addEventListener('pointerup', e => {
   if (item.r !== undefined) { const r = regs[item.r], t = teamOf(r); if (t && t.cmd && live(r) && !r.auto) { setAuto(r, true, true); toast(r, `${r.short} join ${t.name} under its commander`); } }
   buildCards();
 });
-let hcardPin = false; const ORD = document.getElementById('orders');
+const ORD = document.getElementById('orders');
 // the card sits just above the bar: above its peeking tops, or above the whole bar while it is open
 function placeCard() { const h = $('hcard'), bar = $('bottom'); if (!h || h.hidden) return; h.style.bottom = (bar.matches(':hover, :focus-within, .open') ? bar.offsetHeight + 6 : 30) + 'px'; }
 for (const ev of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) $('bottom').addEventListener(ev, () => requestAnimationFrame(placeCard));
 ORD.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b && hcardR && !mine().includes(hcardR)) select(hcardR); }, true);
 // the full card of a unit, opened swiftly while the pointer is over its tab (and kept while over the card itself)
-function openHcard(r, tab, pin) {
+function openHcard(r, tab) {
   clearTimeout(hcardHide); if (drag2 && drag2.on) return;
   let h = $('hcard'); if (!h) { h = document.createElement('div'); h.id = 'hcard'; h.className = 'panel'; document.body.appendChild(h);
-    h.onpointerenter = () => clearTimeout(hcardHide); h.onpointerleave = () => { if (!hcardPin) hcardHide = setTimeout(closeHcard, 180); }; }
-  hcardR = r; hcardPin = !!pin; const t = teamOf(r);
+    h.onpointerenter = () => clearTimeout(hcardHide); h.onpointerleave = () => { hcardHide = setTimeout(closeHcard, CARD_HIDE); }; }
+  hcardR = r; const t = teamOf(r);
   $('bottom').prepend(ORD);   // keep the orders in the page while the card is rebuilt
   h.innerHTML = `<b class="hn"></b><div class="hs"></div><div class="hv"></div>${barsHtml(r)}<div class="hl"></div><div class="hord"></div><small class="hg"></small>`;
   h.querySelector('.hn').textContent = r.name; h.querySelector('.hl').textContent = cardLines(r).slice(0, 2).join(' ');
   h.querySelector('.hg').textContent = `${t ? t.name : ''}${t && t.cmd ? `, under an AI commander: ${STANCES[t.cmd.stance][0].toLowerCase()}` : ''}`;
   h.querySelector('.hord').appendChild(ORD);
-  h.hidden = false; const rc = tab.getBoundingClientRect(), bar = $('bottom'); if (!pin) bar.classList.add('open');
+  h.hidden = false; const rc = tab.getBoundingClientRect(), bar = $('bottom'); bar.classList.add('open');
   h.style.left = Math.max(6, Math.min(rc.left - 40, innerWidth - 316)) + 'px'; placeCard();
   paintOrders();
   updateHcard();
 }
-function closeHcard() { const h = $('hcard'); if (h) h.hidden = true; hcardR = null; hcardPin = false; $('bottom').classList.remove('open'); $('bottom').prepend(ORD); dockCard(); }
-// the selected unit's card stays up (above the bar's peeking tops) with its orders; with nothing selected, no card
-function dockCard() {
-  if (hcardR && !hcardPin) return;
-  const r = sel && sel.side === 'gb' && sel.state !== 'gone' ? sel : null, tab = r && $('cards').querySelector(`.tab[data-i="${r.id}"]`);
-  if (r && tab) { const h = $('hcard'); if (hcardR !== r || !h || h.hidden) openHcard(r, tab, true); }
-  else if (hcardR) { const h = $('hcard'); h.hidden = true; hcardR = null; hcardPin = false; $('bottom').prepend(ORD); }
-}
+function closeHcard() { const h = $('hcard'); if (h) h.hidden = true; hcardR = null; $('bottom').classList.remove('open'); $('bottom').prepend(ORD); dockCard(); }
+// a card only shows while the pointer is over its tab or the card: no card stays up just because a unit is selected
+const CARD_HIDE = 1500;   // ms after the pointer leaves the tab or card (or last moved over the card) before it goes
+function dockCard() { if (hcardR && hcardR.state === 'gone') closeHcard(); }
 function updateHcard() {
   const h = $('hcard'), r = hcardR; if (!h || h.hidden || !r) return;
   h.querySelector('.hs').textContent = `${strength(r)} of ${r.maxMen} men · ${r.auto && live(r) ? aiNote(r) : statusOf(r)}`;

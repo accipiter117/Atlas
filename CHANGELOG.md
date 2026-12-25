@@ -1,5 +1,10 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: unit cards only while hovered (Dec 2026)
+- A unit's card (with its orders) now shows only while the pointer is over its tab or the card, after the bar has
+  risen. It no longer stays up just because a unit is selected. It goes 1.5 seconds after the pointer leaves the tab
+  or card, and the bar drops with it. Keyboard shortcuts still work on the selected unit at any time.
+
 ## A Not So Fragile Antiquity and Over the Top: 1815: a docked unit bar, orders in each unit's card (Dec 2026)
 - The unit bar now docks along the bottom edge with only the tops of its tabs showing. It slides up when the pointer
   comes over it (or a tab has focus on a touch screen), and down again after. Tabs are smaller (40 by 48).
