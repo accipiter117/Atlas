@@ -88,7 +88,10 @@ const MORALE = {
   rest: { wait: 3, off: 2.8, none: 1.2 },   // seconds without being hit before it climbs, and a second with or without an officer
   thin: { below: .35, cap: 20 },            // under a third of its men, morale is held down to this, but only while losing
   cheer: { gain: 20, window: 8 },           // every unit that fought or shot an enemy regiment in the last 8 s when it breaks
-  rally: { len: 8, gain: 5, cool: 30, clear: 150 },   // Rally (Y): seconds halted, morale a second, cooldown, no enemy this close
+  rally: { len: 8, gain: 5, cool: 30, clear: 150 },   // Rally (Y) out of contact: seconds halted, morale a second, cooldown, no enemy this close
+  // Rally in the thick of it (enemy close, under fire or in a melee): the officer steadies them where they stand. A jolt
+  // now and a little more over a few seconds while they keep fighting; weaker than a proper rally, and it needs him alive
+  cry: { now: 15, gain: 2, len: 6 },
   draft: 3,                                 // morale for each fresh man a draft brings
 };
 const AG = { budget: 0, lost: 0, t: 0 };   // Fight the undead: men the dead can still raise, men lost since the last rising
@@ -976,6 +979,7 @@ function updateReg(r, dt) {
     const R = MORALE.rest;
     if (T - r.lastHit > R.wait) r.morale = Math.min(100, r.morale + (r.off && r.off.alive ? R.off : R.none) * Math.max(atRest, holds(r.side, 'shrine') ? GIVE.heart : 1) * dt);
     if (r.rallyT > T) r.morale = Math.min(100, r.morale + MORALE.rally.gain * dt);   // halted, dressing its ranks
+    if (r.cryT > T) r.morale = Math.min(100, r.morale + MORALE.cry.gain * dt);   // rallied under fire
     // a thin regiment is held down only while it is losing: in a melee going against it, or under fire with no melee
     const losing = r.melee ? meleeOdds(r) > 1 && r.melee.state !== 'rout' : T - r.lastHit < R.wait;
     if (n < r.maxMen * MORALE.thin.below && r.kind !== 'art' && !r.joining && losing) r.morale = Math.min(r.morale, MORALE.thin.cap);
@@ -1308,12 +1312,17 @@ function reinforce(r) {
 // Rally (Y): the regiment halts and dresses its ranks; morale climbs fast for a few seconds, but it cannot move or fire
 function rallyWhy(r) {
   if (r.state === 'rout') return 'They are running: get them clear and they rally on their own';
-  if (r.melee) return 'Not in the middle of a fight'; if (r.rallyCool > T) return `They rallied lately: again in ${Math.ceil(r.rallyCool - T)} s`;
-  if (nearestEnemyReg(r, MORALE.rally.clear)) return 'The enemy is too close to stop and dress ranks';
+  if (r.rallyCool > T) return `They rallied lately: again in ${Math.ceil(r.rallyCool - T)} s`;
+  if (inBattle(r) && !(r.off && r.off.alive)) return 'No officer left to rally them under fire: pull them back first';
   return null;
 }
+const inBattle = r => !!r.melee || T - r.lastHit < 4 || !!nearestEnemyReg(r, MORALE.rally.clear);
 function rallyNow(r) {
   const why = rallyWhy(r); if (why) { toast(r, `${r.short}: ${why}`, true); return false; }
+  if (inBattle(r)) {   // a rallying cry: they keep fighting
+    const C = MORALE.cry; r.morale = Math.min(100, r.morale + C.now); r.cryT = T + C.len; r.rallyCool = T + MORALE.rally.cool;
+    SND.drumRoll(r.x, r.y); if (r.side === 'gb') SND.cheer(r.x, r.y); toast(r, `${r.short}: the officer rallies them where they stand`); return true;
+  }
   r.mode = null; r.target = null; r.tx = r.x; r.ty2 = r.y; r.charge = null; r.path = []; r.wantG = null; r.queue = []; r.moving = false;
   r.rallyT = T + MORALE.rally.len; r.rallyCool = T + MORALE.rally.cool; SND.drumRoll(r.x, r.y);
   toast(r, `${r.short} halt and dress their ranks`); return true;
