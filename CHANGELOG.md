@@ -1,5 +1,13 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: a docked unit bar, orders in each unit's card (Dec 2026)
+- The unit bar now docks along the bottom edge with only the tops of its tabs showing. It slides up when the pointer
+  comes over it (or a tab has focus on a touch screen), and down again after. Tabs are smaller (40 by 48).
+- The row of order buttons is gone from the bar. Every order now lives in the unit's card, in a grid of four: hover a
+  tab for that unit's card and its orders (clicking one selects that unit first), and the selected unit's card stays
+  up just above the bar's peeking tops while it is selected. Keyboard shortcuts are unchanged.
+- The Men, Morale and Stamina key beside the orders is gone; the tab's tooltip and the card spell the numbers out.
+
 ## Over the Top: 1815: morale that lets you cycle regiments (Dec 2026)
 - Winners don't break: the rule that holds a regiment under a third of its men to low morale (so it runs) now applies
   only while it is losing, in a melee going against it or under fire. A thin regiment winning its fight, or resting,

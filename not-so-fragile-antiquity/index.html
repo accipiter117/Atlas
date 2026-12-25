@@ -70,6 +70,16 @@ button.on{background:var(--red);border-color:#5e120d;color:#f8ebc8}button:disabl
 #hcard .hb{display:block;height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}#hcard .hb em,#hcard .hb u{display:block;height:100%}#hcard .hb u{background:#7fb2d9}
 #hcard .hbtn{display:flex;gap:4px;flex-wrap:wrap}#hcard .hbtn button{font-size:11.5px;min-height:26px;padding:2px 8px}#hcard small{color:var(--dim);font-size:10.5px}
 #cards.compact .card{width:40px}#cards.compact .tab img{left:-1px}#cards.compact .tab b,#cards.compact .tab .n{font-size:10px;padding:0 2px}#cards.compact .tab .n{right:1px}
+
+/* The unit bar docks along the bottom edge: only the tops of the tabs show until the pointer comes over it, a tab
+   has focus, or a card opened from it is up. Orders live in each unit's card, not in the bar. */
+#bottom{bottom:0;padding:4px 5px 5px;border-radius:6px 6px 0 0;transform:translateY(calc(100% - 22px));transition:transform .18s ease-out}
+#bottom:hover,#bottom:focus-within,#bottom.open{transform:none}
+@media (prefers-reduced-motion:reduce){#bottom{transition:none}}
+#bottom>#orders,#owho{display:none}
+#cards .tab{width:40px;height:48px}#cards .tab img{width:34px;height:34px;left:3px;top:-3px}#cards .tab b,#cards .tab .n{top:21px;font-size:9.5px;height:11px;line-height:11px}#cards .tab b{top:1px}
+#cards .brk,#cards .bai,#cards .addbrk{height:48px}
+#pop{z-index:70}#hcard{width:310px;transition:bottom .18s ease-out}#hcard #orders{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:2px 0}#hcard #orders button{min-height:30px;font-size:12px;padding:2px 3px;justify-content:center}#hcard #orders button[hidden]{display:none}
 </style>
 </head>
 <body>
