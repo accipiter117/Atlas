@@ -201,11 +201,11 @@ test('the 1815 battle: every unit shows its men and morale, and Fire and Attack 
   await expect(page.locator('#bottom')).toHaveCSS('opacity', '0');
   await page.keyboard.press('u');
   await expect(page.locator('#bottom')).toHaveCSS('opacity', '1');
-  // each kind of unit has its own picture on its tab, and the orders fit on one row
+  // each kind of unit has its own picture on its tab, and the selected unit's orders are in its card above the docked bar
   const pics = await page.evaluate(() => { const d = window.__dbg, by = {}; for (const b of document.querySelectorAll('#cards .tab')) by[d.regs[+b.dataset.i].type] = b.querySelector('img').src; return Object.values(by); });
   expect(new Set(pics).size).toBe(pics.length);
-  const tops = await page.locator('#orders button').evaluateAll((bs) => new Set(bs.filter((b) => !b.hidden).map((b) => Math.round(b.getBoundingClientRect().top))).size);   // the Brazier button shows only in Hold until dawn
-  expect(tops).toBe(1);
+  await expect(page.locator('#hcard #orders [data-c=halt]')).toBeVisible();
+  expect(await page.evaluate(() => { const c = document.getElementById('hcard').getBoundingClientRect(), b = document.getElementById('bottom').getBoundingClientRect(); return c.bottom <= b.top + 1 || c.bottom <= innerHeight - 20; })).toBe(true);
   // a foot unit and an enemy face to face, nobody else about; then press the button and click the enemy on the field
   const setUp = (gap, type) => page.evaluate(([g, ty]) => { const d = window.__dbg, me = d.regs[0].side, r = d.regs.find((q) => q.type === ty), t = d.regs.find((q) => q.side !== me && q.type === 'fr_line');
     for (const q of d.regs) if (q !== r && q !== t) { q.state = 'gone'; for (const m of q.men) m.alive = false; if (q.off) q.off.alive = false; q._al = null; }

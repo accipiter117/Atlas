@@ -1463,22 +1463,35 @@ addEventListener('pointerup', e => {
   if (item.r !== undefined) { const r = regs[item.r], t = teamOf(r); if (t && t.cmd && live(r) && !r.auto) { setAuto(r, true, true); toast(r, `${r.short} join ${t.name} under its commander`); } }
   buildCards();
 });
+let hcardPin = false; const ORD = document.getElementById('orders');
+// the card sits just above the bar: above its peeking tops, or above the whole bar while it is open
+function placeCard() { const h = $('hcard'), bar = $('bottom'); if (!h || h.hidden) return; h.style.bottom = (bar.matches(':hover, :focus-within, .open') ? bar.offsetHeight + 6 : 30) + 'px'; }
+for (const ev of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) $('bottom').addEventListener(ev, () => requestAnimationFrame(placeCard));
+ORD.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b && hcardR && !mine().includes(hcardR)) select(hcardR); }, true);
 // the full card of a unit, opened swiftly while the pointer is over its tab (and kept while over the card itself)
-function openHcard(r, tab) {
+function openHcard(r, tab, pin) {
   clearTimeout(hcardHide); if (drag2 && drag2.on) return;
   let h = $('hcard'); if (!h) { h = document.createElement('div'); h.id = 'hcard'; h.className = 'panel'; document.body.appendChild(h);
-    h.onpointerenter = () => clearTimeout(hcardHide); h.onpointerleave = () => { hcardHide = setTimeout(closeHcard, 180); }; }
-  hcardR = r; const t = teamOf(r);
-  h.innerHTML = `<b class="hn"></b><div class="hs"></div><div class="hv"></div>${barsHtml(r)}<div class="hl"></div><div class="hbtn"><button data-a="sel">Select</button><button data-a="auto">${r.auto ? 'Take command again' : 'Own orders'}</button><button data-a="rein">Reinforce</button></div><small class="hg"></small>`;
+    h.onpointerenter = () => clearTimeout(hcardHide); h.onpointerleave = () => { if (!hcardPin) hcardHide = setTimeout(closeHcard, 180); }; }
+  hcardR = r; hcardPin = !!pin; const t = teamOf(r);
+  $('bottom').prepend(ORD);   // keep the orders in the page while the card is rebuilt
+  h.innerHTML = `<b class="hn"></b><div class="hs"></div><div class="hv"></div>${barsHtml(r)}<div class="hl"></div><div class="hord"></div><small class="hg"></small>`;
   h.querySelector('.hn').textContent = r.name; h.querySelector('.hl').textContent = cardLines(r).slice(0, 2).join(' ');
   h.querySelector('.hg').textContent = `${t ? t.name : ''}${t && t.cmd ? `, under an AI commander: ${STANCES[t.cmd.stance][0].toLowerCase()}` : ''}`;
-  h.querySelector('[data-a=sel]').onclick = () => select(r);
-  h.querySelector('[data-a=auto]').onclick = () => { setAuto(r, !r.auto); closeHcard(); buildCards(); };
-  h.querySelector('[data-a=rein]').onclick = () => { if (!reinforce(r)) toast(r, reserves[r.side] <= 0 ? 'No reserves left' : strength(r) >= r.maxMen ? `${r.short} are at full strength` : 'Not now: a draft is on its way, or they are too close to the enemy'); };
-  h.hidden = false; const rc = tab.getBoundingClientRect(); h.style.left = Math.max(6, Math.min(rc.left - 60, innerWidth - 270)) + 'px'; h.style.bottom = (innerHeight - $('bottom').getBoundingClientRect().top + 6) + 'px';   // above the whole order panel, never over its buttons
+  h.querySelector('.hord').appendChild(ORD);
+  h.hidden = false; const rc = tab.getBoundingClientRect(), bar = $('bottom'); if (!pin) bar.classList.add('open');
+  h.style.left = Math.max(6, Math.min(rc.left - 40, innerWidth - 316)) + 'px'; placeCard();
+  paintOrders();
   updateHcard();
 }
-function closeHcard() { const h = $('hcard'); if (h) h.hidden = true; hcardR = null; }
+function closeHcard() { const h = $('hcard'); if (h) h.hidden = true; hcardR = null; hcardPin = false; $('bottom').classList.remove('open'); $('bottom').prepend(ORD); dockCard(); }
+// the selected unit's card stays up (above the bar's peeking tops) with its orders; with nothing selected, no card
+function dockCard() {
+  if (hcardR && !hcardPin) return;
+  const r = sel && sel.side === 'ro' && sel.state !== 'gone' ? sel : null, tab = r && $('cards').querySelector(`.tab[data-i="${r.id}"]`);
+  if (r && tab) { const h = $('hcard'); if (hcardR !== r || !h || h.hidden) openHcard(r, tab, true); }
+  else if (hcardR) { const h = $('hcard'); h.hidden = true; hcardR = null; hcardPin = false; $('bottom').prepend(ORD); }
+}
 function updateHcard() {
   const h = $('hcard'), r = hcardR; if (!h || h.hidden || !r) return;
   h.querySelector('.hs').textContent = `${strength(r)} of ${r.maxMen} men · ${r.auto && live(r) ? aiNote(r) : statusOf(r)}`;
@@ -2325,15 +2338,16 @@ function commandOne(r, c, solo) {
 }
 
 // ---------------- HUD ----------------
-function buildCards() {
-  renderStrip();
-  const s = sel && sel.side === 'ro' ? sel : null;
-  $('orders').style.visibility = s ? 'visible' : 'hidden';
+function buildCards() { renderStrip(); dockCard(); paintOrders(); }
+// the order buttons, showing the state of the unit whose card is open
+function paintOrders() {
+  const s = hcardR || (sel && sel.side === 'ro' ? sel : null);
   if (s) {
-    const n = mine().length; $('oname').textContent = n > 1 ? `${n} units` : s.name;
+    const us = mine().includes(s) ? mine() : [s];   // the card's orders go to its unit, or to the whole selection it belongs to
+    const n = mine().length; $('oname').textContent = sel && sel.side === 'ro' ? (n > 1 ? `${n} units` : sel.name) : '';   // the selection, whichever card is open
     for (const b of $('orders').querySelectorAll('[data-c]')) {
       const c = b.dataset.c, k = s.kind;
-      const eng = c === 'fire' || c === 'attack', off = eng ? !mine().some(r => canEngage(r, c)) : (k === 'art' && c !== 'hold' && c !== 'halt' && c !== 'reinforce') || (k === 'cav' && (c === 'square' || c === 'skirm' || c === 'testudo')) || (c === 'skirm' && k !== 'skirm') || ((c === 'square' || c === 'testudo' || c === 'relieve') && k !== 'line');
+      const eng = c === 'fire' || c === 'attack', off = eng ? !us.some(r => canEngage(r, c)) : (k === 'art' && c !== 'hold' && c !== 'halt' && c !== 'reinforce') || (k === 'cav' && (c === 'square' || c === 'skirm' || c === 'testudo')) || (c === 'skirm' && k !== 'skirm') || ((c === 'square' || c === 'testudo' || c === 'relieve') && k !== 'line');
       b.classList.toggle('off', off); b.setAttribute('aria-disabled', off);
       b.classList.toggle('arm', aim === c); b.classList.toggle('on', (eng && !!s.mode && s.mode.k === c) || (c === s.form) || (c === 'hold' && s.hold) || (c === 'auto' && s.auto) || (c === 'column' && s.form === 'cavcol') || (c === 'line' && s.form === 'cavline'));
     }
