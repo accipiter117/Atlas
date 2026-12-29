@@ -14,6 +14,6 @@ Browsers keep saves for each site separately. "Move your saves" on the title scr
 
 ## How it is built
 
-Plain scripts sharing one set of globals, loaded in order by `index.html`, with three.js r128 from cdnjs. There is no build step and there are no art or sound files: every model, texture, sound and voice is made by the code as it runs.
+Plain scripts sharing one set of globals, loaded in order by `index.html`, with three.js r128 (MIT licence, `vendor/three.min.js`). There is no build step and there are no art or sound files: every model, texture, sound and voice is made by the code as it runs.
 
 It is built and tested on claude.ai, and finished versions are copied here whole.

@@ -1857,4 +1857,4 @@ cooldown and the living officer are what keep it from making units unbreakable. 
 Dimfall is built and tested on claude.ai, where a change can be tried in seconds, and finished versions are copied
 here whole. So dimfall/ is not linted by this repo (its scripts share one set of globals by design, which the lint
 rules cannot follow); it is checked by its own tests where it is made. The writing-style check still covers it. The
-only file that belongs to this page alone for now is transfer.js, the save mover.
+only file that belongs to this page alone for now is transfer.js, the save mover (and its own copy of three.js in vendor/).
