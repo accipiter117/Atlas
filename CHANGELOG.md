@@ -1,5 +1,15 @@
 # Changelog
 
+## Dimfall: armour sets, opening helmets and faction armour (Dec 2026)
+- Twenty armour sets at the mirror, free, cut into nineteen pieces each (left and right separately), so any piece goes
+  with any other. Paint the whole outfit in a main and a second colour.
+- Every set has its own helmet, and each opens in its own way. K opens and shuts it in the field.
+- The people on the map wear armour now: Scrappers and cutters a mix, security and the Iron Legion their own. It is
+  looks only. Nobody is harder to hurt, and you are no better protected.
+- Ten packs, seven harnesses, five pairs of cargo trousers, and ten gas masks that fit under the two open helmets.
+- People no longer lean out of shape on slopes, and knee and elbow guards turn with the joint.
+- No pink. Whites and oranges are dirtier. Old saves load as before.
+
 ## Dimfall: a much bigger wardrobe, and ways of wearing it (Dec 2026)
 - Hats, hoods, hair and beards rebuilt: no more holes in the crown or patchy cloth, and the lights on clothes are better.
 - New at the mirror, all free: full-face helmets and masks, long coats, tactical gear with its own tab, improvised
