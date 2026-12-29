@@ -25,7 +25,9 @@ const LAND = (() => {
   // The same, where you are standing now, and how that fades for things high in the air
   L.at = (x, z) => L.on ? L.g(x + L.ox, z + L.oz) : 0; L.high = y => y < 14 ? 1 : y > 44 ? 0 : 1 - (y - 14) / 30;
   // How much higher something is drawn than it says it is, seen from you
-  L.up = p => L.on ? (L.at(p.x, p.z) - L.ref) * L.high(p.y) : 0;
+  L.up = p => L.on ? L.at(p.x, p.z) * L.high(p.y) - L.ref : 0;
+  // People are raised in one piece by the ground under their feet. This turns a point on somebody at r into the point where it is really drawn
+  L.on_ = (p, r) => { if (L.on) p.y += (L.at(r.x, r.z) - L.at(p.x, p.z)) * Math.max(0, Math.min(1, (p.y - r.y - .15) / .6)); return p; };
   L.slope = (x, z) => L.on ? Math.hypot(L.at(x + .7, z) - L.at(x - .7, z), L.at(x, z + .7) - L.at(x, z - .7)) / 1.4 : 0;
   // Is there a hill between two points? Both are in flat measure, heights and all
   L.hill = (a, b) => { if (!L.on) return false; const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz); if (l < 5) return false; const A = a.y + L.at(a.x, a.z), B = b.y + L.at(b.x, b.z), n = Math.ceil(l / 1.6); for (let i = 1; i < n; i++) { const t = i / n; if (L.at(a.x + dx * t, a.z + dz * t) + .1 > A + (B - A) * t) return true; } return false; };
