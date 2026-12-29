@@ -240,33 +240,9 @@
   "text": "Eleven miles it carried me, and it never looked down. I got off at the river with no feeling in my hands. It walked on into the weather, going wherever they go. I don't know who's supposed to be driving it. I don't think anyone does."
  },
  {
-  "id": "out-rail-1",
-  "take": 2,
-  "place": 16,
-  "title": "Out by railcar, masked",
-  "when": "Through the tunnel with a mask on",
-  "text": "Four miles of tunnel, and the only light was the one I brought. The wheels screamed the whole way. I kept thinking I saw platforms go by, and people on them, waiting. I didn't look twice. Then there was daylight, or what they call daylight here, and I've never been so pleased to see something so grey."
- },
- {
-  "id": "out-rail-2",
-  "take": 2,
-  "place": 17,
-  "title": "Out by railcar, masked",
-  "when": "Through the tunnel with a mask on",
-  "text": "Somebody dug this once, with pay packets and a brass band at the end. Now it's me and a railcar that should've been scrap before I was born. You can hear yourself breathe in the mask. After a mile it starts to sound like company. After three you wish it would shut up."
- },
- {
-  "id": "out-rail-3",
-  "take": 3,
-  "place": 1,
-  "title": "Out by railcar, masked",
-  "when": "Through the tunnel with a mask on",
-  "text": "I threw the breaker and woke up half the city. There's no sneaking out by rail. You just go, and you let them hear you going, and you trust that nothing in the tunnel has got up to see what the noise is. This time nothing had. I didn't slow down to make sure."
- },
- {
   "id": "out-choke-1",
   "take": 3,
-  "place": 2,
+  "place": 1,
   "title": "Out by railcar, no mask",
   "when": "Through the tunnel without a mask or filter",
   "text": "I did four miles of that with a wet sleeve over my mouth. I coughed until I saw colours. There's something in that air that wants to live in you, and I think I've given it a room. I lay by the track afterwards, spitting black, and thought, well, you got out. Look at you. You got out."
@@ -274,7 +250,7 @@
  {
   "id": "out-choke-2",
   "take": 3,
-  "place": 3,
+  "place": 2,
   "title": "Out by railcar, no mask",
   "when": "Through the tunnel without a mask or filter",
   "text": "No filter. I knew it when I threw the switch, and I threw it anyway, because of what was behind me. I don't remember the last mile. I remember the floor. If I'd died down there, the car would've carried on and delivered me. That's service."
@@ -282,7 +258,7 @@
  {
   "id": "out-hauler-1",
   "take": 3,
-  "place": 4,
+  "place": 3,
   "title": "Out by hauler",
   "when": "Hidden under the cover, through the east gate",
   "text": "I went out through the front gate, flat on my back, between two drums of something that burned my eyes. The scanner came over me like a hand. I thought about nothing. I'm good at that, I had a lot of practice as a kid. It waved us through."
@@ -290,7 +266,7 @@
  {
   "id": "out-hauler-2",
   "take": 3,
-  "place": 5,
+  "place": 4,
   "title": "Out by hauler",
   "when": "Hidden under the cover, through the east gate",
   "text": "Nobody drives it. It just goes round, east and west, with its lights on, carrying things for people who died before I got here. I found that almost restful. I pulled the cover over my face and let the dead do me a favour."
@@ -298,7 +274,7 @@
  {
   "id": "out-hauler-3",
   "take": 3,
-  "place": 6,
+  "place": 5,
   "title": "Out by hauler",
   "when": "Hidden under the cover, through the east gate",
   "text": "They built that gate to stop armies. It didn't stop a man lying very still under a dirty sheet. You could say something about empires there, if you were the sort. I was too busy trying not to sneeze."
@@ -306,7 +282,7 @@
  {
   "id": "out-lift-1",
   "take": 3,
-  "place": 7,
+  "place": 6,
   "title": "Out by airlift",
   "when": "Winched up into a military ship with nobody aboard",
   "text": "They thought I was one of theirs, right up until the doors shut. By then there was no they. An empty ship, empty seats with the straps done up, and a machine asking me to state my unit. I said I'd have to get back to it."
@@ -314,7 +290,7 @@
  {
   "id": "out-lift-2",
   "take": 3,
-  "place": 8,
+  "place": 7,
   "title": "Out by airlift",
   "when": "Winched up into a military ship with nobody aboard",
   "text": "You wouldn't believe how clean it was in there. White light, folded blankets. They send all that for their own. The rest of us just get the noise. I got mud on every single surface I could reach."
@@ -322,7 +298,7 @@
  {
   "id": "out-lift-3",
   "take": 3,
-  "place": 9,
+  "place": 8,
   "title": "Out by airlift",
   "when": "Winched up into a military ship with nobody aboard",
   "text": "Up on a wire, with the ground dropping away and the engines in my teeth. I've dreamt about being lifted out of a place like that. When I was small, I used to look up and wait for it. Took them long enough. And it wasn't even me they came for."
@@ -330,7 +306,7 @@
  {
   "id": "out-trolley-1",
   "take": 3,
-  "place": 10,
+  "place": 9,
   "title": "Out by works trolley",
   "when": "The loud exit at Gate Nine",
   "text": "An old works trolley, a rusted lever and no brakes worth mentioning. I pulled out from right under the Legion's nose, making a noise like a kitchen falling downstairs. I'd like to say it was a plan. I'd just run out of quieter ones."
@@ -338,7 +314,7 @@
  {
   "id": "out-trolley-2",
   "take": 3,
-  "place": 11,
+  "place": 10,
   "title": "Out by works trolley",
   "when": "The loud exit at Gate Nine",
   "text": "Whoever used this last had left his gloves on the seat. Good gloves. I sat there with the sparks coming up past my knees and wondered where he'd got to in such a hurry. Then I stopped wondering, because I'd worked out I was sitting in the answer."
@@ -346,7 +322,7 @@
  {
   "id": "out-trolley-3",
   "take": 3,
-  "place": 12,
+  "place": 11,
   "title": "Out by works trolley",
   "when": "The loud exit at Gate Nine",
   "text": "They heard me leave. I expect they heard me leave on the next planet. But hearing's one thing and catching's another, and the trolley only had one idea in its head, which was away. I had the same one. We got on."
@@ -354,7 +330,7 @@
  {
   "id": "died-1",
   "take": 3,
-  "place": 13,
+  "place": 12,
   "title": "Lost everything",
   "when": "After dying in the Dim, waking up at home with nothing",
   "text": "I don't know who carried me. I woke up on my own floor with my pockets turned out and a stranger's stitches in my side. They took everything I had, and then they brought me home. I've been trying to work out whether that's kindness."
@@ -362,7 +338,7 @@
  {
   "id": "died-2",
   "take": 3,
-  "place": 14,
+  "place": 13,
   "title": "Lost everything",
   "when": "After dying in the Dim, waking up at home with nothing",
   "text": "I remember the ground. I remember thinking how warm it was, and then working out why. After that there's a gap, and then there's this ceiling. All of it's gone. The gun, the bag, a day of my life. I'd like to complain, but I can't think who to."
@@ -370,7 +346,7 @@
  {
   "id": "died-3",
   "take": 3,
-  "place": 15,
+  "place": 14,
   "title": "Lost everything",
   "when": "After dying in the Dim, waking up at home with nothing",
   "text": "That's that, then. Somebody will have my boots by morning. At the market they'll put my bowl out for a day or two, then somebody else will be using it. I'd do the same. I have done the same."
@@ -378,7 +354,7 @@
  {
   "id": "died-4",
   "take": 3,
-  "place": 16,
+  "place": 15,
   "title": "Lost everything",
   "when": "After dying in the Dim, waking up at home with nothing",
   "text": "I've been left for dead by professionals. This lot weren't even trying. I lay there with the rain filling up my ear and thought, not here, not for this, not for a bag of fucking circuit boards. And here I am. So something listened."
@@ -386,7 +362,7 @@
  {
   "id": "died-5",
   "take": 3,
-  "place": 17,
+  "place": 16,
   "title": "Lost everything",
   "when": "After dying in the Dim, waking up at home with nothing",
   "text": "Every time it happens I think, now I'll be careful. I've got a whole drawer of those. I'm sore, I'm skint, and I'm breathing. Two of those I'm used to."
@@ -622,6 +598,102 @@
   "title": "Pack is full",
   "when": "No room left",
   "text": "Any more in this bag and they can bury me with it."
+ },
+ {
+  "id": "out-rail-1",
+  "take": 4,
+  "place": 30,
+  "title": "Out by railcar, masked",
+  "when": "Through the tunnel with a mask on",
+  "text": "Four miles of tunnel, and the only light was the one I brought. The wheels screamed the whole way. I kept thinking I saw platforms go by, and people on them, waiting. I didn't look twice. Then there was daylight, or what they call daylight here, and I've never been so pleased to see something so grey."
+ },
+ {
+  "id": "out-rail-2",
+  "take": 4,
+  "place": 31,
+  "title": "Out by railcar, masked",
+  "when": "Through the tunnel with a mask on",
+  "text": "Somebody dug this once, with pay packets and a brass band at the end. Now it's me and a railcar that should've been scrap before I was born. You can hear yourself breathe in the mask. After a mile it starts to sound like company. After three you wish it would shut up."
+ },
+ {
+  "id": "out-rail-3",
+  "take": 4,
+  "place": 32,
+  "title": "Out by railcar, masked",
+  "when": "Through the tunnel with a mask on",
+  "text": "I threw the breaker and woke up half the city. There's no sneaking out by rail. You just go, and you let them hear you going, and you trust that nothing in the tunnel has got up to see what the noise is. This time nothing had. I didn't slow down to make sure."
+ },
+ {
+  "id": "any-quiet-1",
+  "take": 4,
+  "place": 33,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "Quiet. I used to dream about quiet. It isn't how I pictured it."
+ },
+ {
+  "id": "any-quiet-2",
+  "take": 4,
+  "place": 34,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "One day I'll stop somewhere. I'll have a door, and I'll shut it."
+ },
+ {
+  "id": "any-quiet-3",
+  "take": 4,
+  "place": 35,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "Rain again. I had a job once somewhere it never rained. I'd have sold my teeth for this."
+ },
+ {
+  "id": "any-quiet-4",
+  "take": 4,
+  "place": 36,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "There's always somebody above you. You climb and you climb, and there's always somebody's boots."
+ },
+ {
+  "id": "any-quiet-5",
+  "take": 4,
+  "place": 37,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "I had a name for this feeling when I was a kid. Then I got used to it, and it didn't need one."
+ },
+ {
+  "id": "any-home-1",
+  "take": 4,
+  "place": 38,
+  "title": "Back home",
+  "when": "Coming in through his own door",
+  "text": "Home. Four walls, one kettle, and nobody in it who wants me dead."
+ },
+ {
+  "id": "any-home-2",
+  "take": 4,
+  "place": 39,
+  "title": "Back home",
+  "when": "Coming in through his own door",
+  "text": "Boots off. Door locked. Check the door. Check it again."
+ },
+ {
+  "id": "any-wake-1",
+  "take": 4,
+  "place": 40,
+  "title": "Waking up",
+  "when": "After sleeping",
+  "text": "I slept. Nobody came."
+ },
+ {
+  "id": "any-wake-2",
+  "take": 4,
+  "place": 41,
+  "title": "Waking up",
+  "when": "After sleeping",
+  "text": "I dreamt about the sea again. I've never lived near the sea."
  },
  {
   "id": "see-dead-1",
@@ -992,81 +1064,9 @@
   "text": "When did I last eat? If you have to ask, it was too long ago."
  },
  {
-  "id": "any-quiet-1",
-  "take": 6,
-  "place": 16,
-  "title": "Quiet moment",
-  "when": "Nothing happening, safe or nearly safe",
-  "text": "Quiet. I used to dream about quiet. It isn't how I pictured it."
- },
- {
-  "id": "any-quiet-2",
-  "take": 6,
-  "place": 17,
-  "title": "Quiet moment",
-  "when": "Nothing happening, safe or nearly safe",
-  "text": "One day I'll stop somewhere. I'll have a door, and I'll shut it."
- },
- {
-  "id": "any-quiet-3",
-  "take": 6,
-  "place": 18,
-  "title": "Quiet moment",
-  "when": "Nothing happening, safe or nearly safe",
-  "text": "Rain again. I had a job once somewhere it never rained. I'd have sold my teeth for this."
- },
- {
-  "id": "any-quiet-4",
-  "take": 6,
-  "place": 19,
-  "title": "Quiet moment",
-  "when": "Nothing happening, safe or nearly safe",
-  "text": "There's always somebody above you. You climb and you climb, and there's always somebody's boots."
- },
- {
-  "id": "any-quiet-5",
-  "take": 6,
-  "place": 20,
-  "title": "Quiet moment",
-  "when": "Nothing happening, safe or nearly safe",
-  "text": "I had a name for this feeling when I was a kid. Then I got used to it, and it didn't need one."
- },
- {
-  "id": "any-home-1",
-  "take": 6,
-  "place": 21,
-  "title": "Back home",
-  "when": "Coming in through his own door",
-  "text": "Home. Four walls, one kettle, and nobody in it who wants me dead."
- },
- {
-  "id": "any-home-2",
-  "take": 6,
-  "place": 22,
-  "title": "Back home",
-  "when": "Coming in through his own door",
-  "text": "Boots off. Door locked. Check the door. Check it again."
- },
- {
-  "id": "any-wake-1",
-  "take": 6,
-  "place": 23,
-  "title": "Waking up",
-  "when": "After sleeping",
-  "text": "I slept. Nobody came."
- },
- {
-  "id": "any-wake-2",
-  "take": 6,
-  "place": 24,
-  "title": "Waking up",
-  "when": "After sleeping",
-  "text": "I dreamt about the sea again. I've never lived near the sea."
- },
- {
   "id": "any-odd-1",
   "take": 6,
-  "place": 25,
+  "place": 16,
   "title": "Something strange, unexplained",
   "when": "For any new hidden moment, until it has its own line",
   "text": "No. I'm not having that."
@@ -1074,7 +1074,7 @@
  {
   "id": "any-odd-2",
   "take": 6,
-  "place": 26,
+  "place": 17,
   "title": "Something strange, unexplained",
   "when": "For any new hidden moment, until it has its own line",
   "text": "I saw it. I know what I saw, and I'm going to spend a long time telling myself I didn't."
@@ -1082,7 +1082,7 @@
  {
   "id": "any-odd-3",
   "take": 6,
-  "place": 27,
+  "place": 18,
   "title": "Something strange, unexplained",
   "when": "For any new hidden moment, until it has its own line",
   "text": "Right. We don't talk about that. We just walk a bit faster."
@@ -1090,7 +1090,7 @@
  {
   "id": "any-odd-4",
   "take": 6,
-  "place": 28,
+  "place": 19,
   "title": "Something strange, unexplained",
   "when": "For any new hidden moment, until it has its own line",
   "text": "There's an explanation. There's always an explanation. I hope I never fucking hear it."
@@ -1098,7 +1098,7 @@
  {
   "id": "set-train-1",
   "take": 6,
-  "place": 29,
+  "place": 20,
   "title": "Set piece: train",
   "when": "hush id train",
   "text": "That line's been dead for longer than I've been alive. The rails are rusted through. So who the hell were they, and why did one of them wave?",
@@ -1107,7 +1107,7 @@
  {
   "id": "set-eye-1",
   "take": 6,
-  "place": 30,
+  "place": 21,
   "title": "Set piece: walker wakes",
   "when": "hush id eye",
   "text": "It looked at me. All those years face down in the mud, and it picked its head up and it looked at me. I just stood there with my mouth open, like a kid at a window.",
@@ -1116,7 +1116,7 @@
  {
   "id": "set-lift2-1",
   "take": 6,
-  "place": 31,
+  "place": 22,
   "title": "Set piece: rubble rises",
   "when": "hush id lift2",
   "text": "Bricks. Bricks, hanging in the air like they'd forgotten what they were for. Something in this wreck is still running, and it doesn't know the war's over.",
@@ -1125,7 +1125,7 @@
  {
   "id": "set-ring-1",
   "take": 6,
-  "place": 32,
+  "place": 23,
   "title": "Set piece: telephone",
   "when": "hush id ring",
   "text": "Those were my boots. On the line. That was me, a minute ago, walking up to answer it. And something at the other end picked up first.",
@@ -1134,7 +1134,7 @@
  {
   "id": "set-prints-1",
   "take": 6,
-  "place": 33,
+  "place": 24,
   "title": "Set piece: footprints",
   "when": "hush id prints",
   "text": "Bare feet. Wet. They went right past me in the dark, close enough to touch, and they stopped. I'm not going to look where they stopped. All right. I looked.",
@@ -1143,7 +1143,7 @@
  {
   "id": "set-lift-1",
   "take": 6,
-  "place": 34,
+  "place": 25,
   "title": "Set piece: lobby lift",
   "when": "hush id lift",
   "text": "There's no power in this building. There hasn't been for years. And this building hasn't got nine floors under it either. Whatever knocked, it's gone back down there, and it can bloody well stay.",
@@ -1152,7 +1152,7 @@
  {
   "id": "set-windows-1",
   "take": 6,
-  "place": 35,
+  "place": 26,
   "title": "Set piece: lit windows",
   "when": "hush id windows",
   "text": "Every window. Every single one, with somebody stood in it. And then they all put their heads on one side, like you do when you're trying to remember a face. I've never felt so looked at in my life.",
@@ -1161,7 +1161,7 @@
  {
   "id": "set-lamp-1",
   "take": 6,
-  "place": 36,
+  "place": 27,
   "title": "Set piece: street lamp",
   "when": "hush id lamp",
   "text": "He was at the far end of the street. Then he wasn't. I didn't blink, the light did. He's gone now, and he's left his shoes. Neat, side by side. Like he'd come home.",
@@ -1170,7 +1170,7 @@
  {
   "id": "set-table-1",
   "take": 6,
-  "place": 37,
+  "place": 28,
   "title": "Set piece: laid table",
   "when": "hush id table",
   "text": "Four places laid, and three of them sat down. I know who the fourth was for. I waited my whole childhood for somebody to set me a place at a table. I'm not taking that one.",
@@ -1179,7 +1179,7 @@
  {
   "id": "set-till-1",
   "take": 6,
-  "place": 38,
+  "place": 29,
   "title": "Set piece: filling station voice",
   "when": "hush id till",
   "text": "It counted my rounds. It priced my bag. Fine, machines do that. But it said the gentleman behind me had already paid. There's nobody behind me. I've checked. I'm going to keep checking.",
@@ -1188,7 +1188,7 @@
  {
   "id": "set-yard-1",
   "take": 6,
-  "place": 39,
+  "place": 30,
   "title": "Set piece: knocking containers",
   "when": "hush id yard",
   "text": "I knocked back. Why did I knock back? You don't knock back. It's in all of them. It's in every single one of them, and now it knows I'm here.",
@@ -1197,7 +1197,7 @@
  {
   "id": "set-other-1",
   "take": 6,
-  "place": 40,
+  "place": 31,
   "title": "Set piece: the other one",
   "when": "hush id other",
   "text": "Same coat. Same gun, same walk, same bad knee. I moved and he moved. Then he did something I hadn't done yet. I'd like to know which of us is supposed to be here.",
@@ -1206,7 +1206,7 @@
  {
   "id": "set-door-1",
   "take": 6,
-  "place": 41,
+  "place": 32,
   "title": "Set piece: photograph at home",
   "when": "hush id door",
   "text": "That's my bed. That's me in it. Somebody stood right there, in my own house, close enough to hear me breathe, and all they took was a picture. I'd have preferred it if they'd robbed me.",

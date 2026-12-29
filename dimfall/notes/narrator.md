@@ -43,7 +43,7 @@ The log of what has been decided, so later work (more lines, other voices, other
 ## Recording on Suno
 
 - Matthew has a limited number of downloads a month, so many lines go into one take, and the download is cut up afterwards.
-- Keep each take under about 4,500 characters. The lyrics box holds 5,000 and a song can run to 8 minutes, but this is slow speech with pauses.
+- Keep each take under about 3,900 characters. Take 1 (3,761) came out at 7 minutes 30, and Suno stops at about 8.
 - Use **Speech**, not Songs (Create, Speech, Advanced). It reads a script word for word, so the takes hold no square bracket tags. Paragraphs are split by a blank line only.
 - Settings: Vocal Gender male, Background music off, Variety on Exact style. Paste the same tone text every time, because Speech cannot save a voice and the narrator can change between takes.
 - Tone box:
@@ -51,7 +51,7 @@ The log of what has been decided, so later work (more lines, other voices, other
 > A British man in his 40s from the north of England, talking quietly to himself in an empty room. Low, worn, gravelly voice, close to the microphone. Dry, tired and wry. Steady, unhurried, everyday speech, like a voice memo. Understated, never theatrical. Short natural breaths between paragraphs, and he keeps talking from start to finish. Same man, same accent throughout. Plain, dry voice recording.
 
 - **Learning:** the first try had two-second gaps marked with dots, and a tone text that mentioned film noir and "no music". Music came in at the first gap. So: no long gaps, and no mention of films, scores or music at all.
-- The length limit on a script is not published. If a take is refused or cut short, split it.
+- Keep each take under about 3,900 characters. Take 1 (3,761) came out at 7 minutes 30, and Suno stops at about 8.
 
 ## When the recordings arrive
 
