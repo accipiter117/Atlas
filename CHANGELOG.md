@@ -1,5 +1,11 @@
 # Changelog
 
+## Dimfall: the invisible wall across the map is gone (Dec 2026)
+- Stillwater, Meridian Arcade and the Lazaret sat 15 metres too far south, which left a strip that belonged to no
+  area, and the game stopped you at its edge. They now meet Ember Row, the Underside and the Fallen, and you can walk across.
+- The handheld map now shows the whole of the southern areas. Old saves load as before.
+- New check: dev/seams.py walks every join on the map both ways.
+
 ## Dimfall: the older outfits remade, loose cloth and clearer faces (Dec 2026)
 - The older hats, helmets, body armour, rucksacks and most masks and boots are redrawn to the standard of the armour
   sets. The sealed helmets open panel by panel with K. Coats, sleeves and trousers have creases.

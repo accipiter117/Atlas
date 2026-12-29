@@ -1,6 +1,6 @@
 // The open map: blocks of ground side by side. Each keeps its own coordinates; the game shifts you across when you step over a border.
 'use strict';
-const ZONE = { task: 'Take what you can carry, and find an exfil. They are marked on your handheld', blocks: [['zcourt', 0, 0], ['zcamp', 130, 0], ['zrow', 0, 145], ['zfly', 130, 145], ['zfall', 260, 145], ['zarc', 130, 290], ['zlock', 0, 290], ['zhosp', 260, 290], ['zgate', 260, 0]], starts: [['zrow', [0, 0, 58], 0], ['zfly', [0, 0, 58], 0], ['zrow', [-55, 0, -45], -1.57]] };
+const ZONE = { task: 'Take what you can carry, and find an exfil. They are marked on your handheld', blocks: [['zcourt', 0, 0], ['zcamp', 130, 0], ['zrow', 0, 145], ['zfly', 130, 145], ['zfall', 260, 145], ['zarc', 130, 275], ['zlock', 0, 275], ['zhosp', 260, 275], ['zgate', 260, 0]], starts: [['zrow', [0, 0, 58], 0], ['zfly', [0, 0, 58], 0], ['zrow', [-55, 0, -45], -1.57]] };
 const RECT = { n: [-65, -50, 65, 80], s: [-65, -65, 65, 65] };
 function tri(mat, a, b, c, n, sky = .7) { const g = bucket(mat), s = MATS[mat][0], q = g.p.length / 3; for (const p of [a, b, c]) { g.p.push(p.x, p.y, p.z); g.n.push(n.x, n.y, n.z); g.u.push((p.x + p.z) / s, p.y / s); g.b.push(sky, 1); g.v.push(0, 0, 0, 0); } g.i.push(q, q + 1, q + 2); }
 const lie = (mat, x0, z0, x1, z1, y, b) => { const s = MATS[mat][0]; quad(mat, V3(x0, y, z1), V3(x1 - x0, 0, 0), V3(0, 0, z0 - z1), [x0 / s, -z1 / s, x1 / s, -z0 / s], { bake: b, cell: 1.8 }); };
@@ -167,7 +167,7 @@ BUILD.zfly = s => {
   s.nodes = gridNodes(r, 11, [[8, 0, 6.3], [11.4, 0, 6.6], [15.6, 0, 7.4], [21.3, 0, 2.6], [21.3, 0, 6.2], [19.4, 0, 10.9], [15, 0, 10.9], [24, 0, 7], [28.4, 0, 12.2], [28.5, 0, 17.4], [35, 0, 10.6], [43, 0, 9.8], [44.4, 0, 11.7], [47.8, 0, 11.7], [-60.5, 0, 10], ...[-56, -52, -48, -44, -40, -36].map(x => [x, (x + 58) * .3, 10]), ...[-32, -28, -20, -13, -5, 3, 12, 20, 27, 36, 43, 52, 55].map(x => [x, D, 10]), [55, D, 14.6], [60, D, 14.6], [63, D, 11]]);
 };
 // Everything past the wall. You can see it, you cannot walk to it. World coordinates; the ground you play on is x -65..195, z -50..210, and x 195..325 from z 80 down
-const PLAY = [-65, -50, 325, 355];
+const PLAY = [-65, -50, 325, 340];
 BUILD.zout = s => {
   s.rect = RECT.n; const [X0, Z0, X1, Z1] = PLAY, F = 250, C = 'concrete'; W.open = null;
   for (const [a, b, c, d] of [[X0 - F, Z0 - F, X1 + F, Z0], [X0 - F, Z1, X1 + F, Z1 + F], [X0 - F, Z0, X0, Z1], [X1, Z0, X1 + F, Z1]]) for (let x = a; x < c; x += 50) for (let z = b; z < d; z += 50) lie('mud', x, z, Math.min(c, x + 50), Math.min(d, z + 50), -.014);
