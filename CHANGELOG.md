@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: a way out when you are stuck (Dec 2026)
+- A save that puts you in or beyond the wall at the edge of the map now steps you to the nearest
+  open ground when it loads. Before, you could be pinned there with no way to move. What you carry
+  and everything else in the save is untouched.
+- The pause menu has a new button, "I am stuck, move me to open ground". Press it again to go a
+  little further. It does not work while somebody is shooting at you.
+- New check: dev/stuck.py loads you into the edge of every area and walks you out.
+
 ## Dimfall: scenery stands on the ground again (Dec 2026)
 - Containers, market stalls, shelves, signs and lanterns were drawn too low on any ground that is
   not flat, so some of them could not be seen at all but still blocked the way. Fixed in all nine
