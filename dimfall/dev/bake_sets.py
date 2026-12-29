@@ -41,11 +41,11 @@ def main(out):
                 write(f"rigs/{n}", [{**q, "slot": r} for r in rigs for q in take(n, {"rig": r}, ["rig"])["out"]])
                 print(n, tri, "triangles,", len(d["helm"]["moves"]), "moving parts", flush=True)
             d = g.evaluate(GUN); write("gun", d["out"]); [keep(k, m) for k, m in d["mats"].items()]; print("gun", sum(q["tri"] for q in d["out"]), "triangles", flush=True)
-            P = []; Q = []
+            P = []; Q = []; F = [{**q, 'slot': k} for k in g.evaluate('Object.keys(WEARKIT.MASKS)') for q in take('courier', {'face': k}, ['mask'])['out']]; print('masks', write('masks', F), 'triangles', flush=True)
             for k in packs: d = take("monolith", {"pack": k}, ["pack"]); helms.setdefault("packs", {})[k] = round(d["z"], 4); P += [{**q, "slot": k} for q in d["out"]]
             for k in fits: Q += [{**q, "slot": k} for q in take("none", {"fit": k, "legs": "linen"}, ["fit"])["out"]] + [{**q, "slot": k + "_p"} for q in take("siege", {"fit": k, "legs": "linen"}, ["fit"])["out"]]
             write("packs", P); write("fits", Q)
-            helms["round"] = g.evaluate("WEARKIT.roundTable()"); helms["names"] = g.evaluate("Object.fromEntries(['PACKS','RIGS','FITS2'].map(k => [k, Object.fromEntries(Object.entries(WEARKIT[k]).map(([q, v]) => [q, v[0]]))]))")
+            helms["round"] = g.evaluate("WEARKIT.roundTable()"); helms["names"] = g.evaluate("Object.fromEntries(['PACKS','RIGS','FITS2','MASKS'].map(k => [k, Object.fromEntries(Object.entries(WEARKIT[k]).map(([q, v]) => [q, v[0]]))]))")
             more = ["hpl", "hsub", "hgry", "hsnd", "hsnk", "holv", "holk", "hnvy", "hbone", "hrst", "hirn", "hred", "horg", "hyel", "hpnk", "hwht", "hgrn", "c_blood", "c_oranged", "c_ochre", "c_pinkd", "c_linen", "c_moss", "c_matt", "hoxb", "hcrm", "hstl", "hash", "lleg", "lgry", "lnav", "lrus", "lsoot", "lyel", "lblu", "lgrn", *["c_" + k for k in ("ribk", "olive", "camo", "sand", "navy", "soot", "denim", "moss", "rustwool", "ochre", "grey", "wine", "hivis", "digig", "char", "ashen", "duck")], *{"c_" + v["legs"] for v in looks.values()}]
             for k, m in g.evaluate(PAINTS, more).items(): keep(k, m, {"flip": True, "tint": [1.1, 1.1, 1.1], "glow": [0, 0, 0], "thin": 0})
             b.close()
