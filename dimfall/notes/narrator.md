@@ -44,13 +44,13 @@ The log of what has been decided, so later work (more lines, other voices, other
 
 - Matthew has a limited number of downloads a month, so many lines go into one take, and the download is cut up afterwards.
 - Keep each take under about 4,500 characters. The lyrics box holds 5,000 and a song can run to 8 minutes, but this is slow speech with pauses.
-- Style box:
+- Use **Speech**, not Songs (Create, Speech, Advanced). It reads a script word for word, so the takes hold no square bracket tags. A line of three dots marks each gap.
+- Settings: Vocal Gender male, Background music off, Variety on Exact style. Paste the same tone text every time, because Speech cannot save a voice and the narrator can change between takes.
+- Tone box:
 
-> Solo spoken word monologue, one British man in his 40s, low worn gravelly voice, dry and tired, close to the microphone, noir detective inner thoughts, quiet and unhurried, natural talking rhythm, plain speech, never sung, no melody, a full second of silence between each passage, completely dry studio recording, voice only, a cappella, no music at any point
+> A British man in his 40s from the north of England, talking quietly to himself. Low, worn, gravelly voice, close to the microphone. Dry, tired and wry, like the inner thoughts of a detective in an old noir film. Slow and unhurried, natural speech, understated, never theatrical. The same man and the same accent from start to finish. Each paragraph is a separate thought: leave about two seconds of complete silence between paragraphs. Dry recording in a small dead room, no reverb, no echo, no music, no sound effects.
 
-- Exclude box:
-
-> music, singing, melody, beat, drums, bass, guitar, piano, synth, strings, ambient pad, choir, backing vocals, harmonies, ad libs, rap, reverb, echo, sound effects, crowd, intro, outro, American accent, female vocals
+- The length limit on a script is not published. If a take is refused or cut short, split it.
 
 ## When the recordings arrive
 
@@ -63,3 +63,4 @@ The log of what has been decided, so later work (more lines, other voices, other
 ## Log
 
 - **29 Dec 2026:** narrator chosen as the first voice. All of the above decided, and the first 150 lines written. The numbers and wording are Claude's, to be changed freely.
+- **29 Dec 2026:** switched from Suno's song page to its Speech page (Matthew has Suno Pro).
