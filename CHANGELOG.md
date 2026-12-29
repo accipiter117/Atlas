@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: scenery stands on the ground again (Dec 2026)
+- Containers, market stalls, shelves, signs and lanterns were drawn too low on any ground that is
+  not flat, so some of them could not be seen at all but still blocked the way. Fixed in all nine
+  areas.
+- The cause: the change that lets people stand in one piece on a slope was meant for people only,
+  but its switch started in the on position, so scenery used it too.
+- The standing checks now count any scenery that is treated as a person.
+
 ## Dimfall: orders to companions work (Dec 2026)
 - O did nothing on a keyboard, because of a leftover mistake in that key alone. It now gives the order.
 - Look at an enemy and press O to have him taken quietly. Look anywhere else and they go there and wait. Look at your
