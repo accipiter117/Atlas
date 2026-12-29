@@ -32,6 +32,7 @@ try:
         g.goto("http://localhost:8124/index.html"); g.wait_for_function(ready, timeout=180000); g.evaluate("GAME.stop=true")
         g.evaluate("""async()=>{const G=GAME,S=G.S,T=window.BUILD_TAG||'';G.dry=true;G.Own.money=640;await G.go('zone');G.cross(G.sites.zcourt);S.pos.set(24,0,60);S.bag.push('Dog tags');for(let i=0;i<30;i++){S.hp=1;G.frame(.033)}localStorage.setItem('carrick'+T+'-save0',JSON.stringify(G.snapshot()))}""")
         old["on"] = False; g.reload(); g.wait_for_function(ready, timeout=180000); g.evaluate("GAME.stop=true")
-        print("2. old save:", g.evaluate("""async()=>{const G=GAME,S=G.S;G.dry=true;await G.loadGame(G.Saves.read(0));for(let i=0;i<60;i++){S.hp=1;G.frame(.033)}return [S.mode,G.site.name,'money '+G.Own.money,'tags '+S.bag.includes('Dog tags')].join(', ')}"""), "| errors", errors); b.close()
+        print("2. old save:", g.evaluate("""async()=>{const G=GAME,S=G.S;G.dry=true;await G.loadGame(G.Saves.read(0));for(let i=0;i<60;i++){S.hp=1;G.frame(.033)}return [S.mode,G.site.name,'money '+G.Own.money,'tags '+S.bag.includes('Dog tags'),'scenery lifted as if it were a person (must be 0): '+(()=>{let n=0;for(const b of G.sites.zone.blocks)b.root.traverse(m=>{const u=m.material&&m.material.uniforms;if(u&&u.uAt&&u.uAt.value.w)n++});return n})()].join(', ')}"""), "| errors", errors); b.close()
 finally: s.kill()
+if __import__("os").environ.get("QUICK"): raise SystemExit
 print("3.", end=" "); R.run("stealth")
