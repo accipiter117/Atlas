@@ -1,0 +1,30 @@
+// What is on the stalls. It changes every time you go in, and what you sold them goes on the shelf with a price on it.
+// The whole stock is worked out from one number, so a save only has to keep the number, what has gone, and what you sold.
+'use strict';
+const freshMart = () => ({ seed: 1 + Math.random() * 1e6 | 0, trip: 1, gone: {}, sold: {} });
+const mart = () => { const M = Own.mart || (Own.mart = freshMart()); M.gone = M.gone || {}; M.sold = M.sold || {}; return M; };
+const luck = k => { let h = mart().seed ^ 0x9e3779b9; for (let i = 0; i < k.length; i++) h = Math.imul(h ^ k.charCodeAt(i), 16777619); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; h = Math.imul(h, 0x297a2d39); h ^= h >>> 15; return (h >>> 0) / 4294967296; };
+// A new trip: new stock. Somebody else has bought about a quarter of what you sold them
+const restock = () => { const M = mart(); M.trip++; M.seed = 1 + Math.random() * 1e9 | 0; M.gone = {}; for (const s in M.sold) M.sold[s] = M.sold[s].filter(q => q.t >= M.trip - 1 || Math.random() < .75).slice(-30); };
+const goneOf = k => mart().gone[k] || 0, takeOne = k => { mart().gone[k] = goneOf(k) + 1; };
+const pickSome = (tag, list, n) => list.slice().sort((a, b) => luck(tag + a) - luck(tag + b)).slice(0, n);
+// ---- who has what
+const gunsIn = kind => { const l = Object.keys(GUNS).filter(k => GUNS[k].kind === kind && GUNS[k].price && !GUNS[k].rare); return pickSome('gun', l, Math.max(2, Math.ceil(l.length * .45))).filter(k => !goneOf('gun' + k)); };
+const partIn = n => luck('part' + n) < .55 && !goneOf('part' + n);
+const usedGuns = () => { const l = Object.keys(GUNS).filter(k => GUNS[k].price && !GUNS[k].rare && k !== 'flame' && !GUNS[k].bolts); return pickSome('used', l, 4).map((k, i) => { const p = {}; for (const s in PARTS) if (!COSMETIC.test(s) && luck('up' + s + k) < .3) { const o = pickSome('uo' + s + k, Object.keys(PARTS[s][1]).filter(o => o !== 'std' && fits(k, s, o)), 1)[0]; if (o) p[s] = o; } const w = .12 + luck('uw' + k) * .45; return packGun(k, p, gunOf(k, p).mag, Math.round(GUNS[k].spare * .4), w); }).filter(n => !goneOf('used' + n)); };
+const RARE = { [EYES.quad[0]]: .16, [GEAR.shell[0]]: .16 }, ALWAYS = [LAMPS.wind[0], GEAR.vest[0], GEAR.kit[0]];
+const kitIn = n => !goneOf('kit' + n) && (ALWAYS.includes(n) || luck('kit' + n) < (RARE[n] ?? .62)), houseIn = n => luck('house' + n) < .5;
+const ODDS = [...Object.keys(JUNK).filter(n => !KEEP(n)), 'Batteries', 'Radio valve', 'Copper coil', 'Water filter', 'Seed packets', 'Cigarettes', 'Silver lighter', 'Hand-drawn map', 'Lift key', 'Dog tags'];
+const oddsIn = (who, list, n) => pickSome('odd' + who, [...new Set(list)], n).map(k => [k, 1 + (luck('q' + who + k) * Math.min(3, stackOf(k)) | 0) - goneOf(who + k)]).filter(q => q[1] > 0);
+const STOCKS = { 1: () => oddsIn('t', ODDS, 11), medic: () => oddsIn('m', Object.keys(MEDS), 4), hermit: () => oddsIn('h', [...ODDS, ...Object.keys(FOOD), 'Tinned peaches'], 6) };
+// ---- selling, and buying back. The same price while you are still standing there, his price after that
+const listPrice = n => GOODS[n] ? GOODS[n].price : Math.ceil(worth(n) * (isGun(n) ? 2.2 : 1.5));
+const soldTo = who => mart().sold[who] || (mart().sold[who] = []), sellTo = (who, S, n, v) => { const i = S.bag.indexOf(n); if (i < 0) return; S.bag.splice(i, 1); Own.money += v; soldTo(who).push({ n, p: v, t: mart().trip }); Snd.foley('coins'); };
+const backPrice = q => q.t === mart().trip ? q.p : Math.max(q.p, listPrice(q.n));
+const buyFrom = (S, n, p, done) => { if (!hasRoom(S.bag, n) || !pay(p)) return; S.bag.push(n); done(); Snd.foley('coins'); if (isGun(n)) Snd.foley('metal'); };
+const BUYS = { 1: () => true, medic: n => !!MEDS[n] || n === 'Water filter', hermit: () => true, guns: n => isGun(n) || GOODS[n] && GOODS[n].t === 'part', kit: n => isWear(n) || GOODS[n] && GOODS[n].t === 'place' };
+const blurb = n => isGun(n) ? gunText(n) + '.' : tipOf(n).lines.filter(s => !/^People in|^No use/.test(s)).slice(0, 2).join(' ') || ABOUT[n] || '';
+function sellRows(row, S, who, cut = 1) { const c = {}; for (const n of S.bag) if (BUYS[who](n)) c[n] = (c[n] || 0) + 1; const L = Object.keys(c).sort((a, b) => worth(b) - worth(a)); if (!L.length) row('Nothing for him in your pack', { guns: 'He buys guns and gun parts.', kit: 'He buys clothes, lights, goggles, tools and things for the house.', medic: 'Medicine only.' }[who] || 'Come back with something.'); for (const n of L) { const v = Math.max(1, Math.ceil(worth(n) * cut)); row(c[n] > 1 ? `${nameOf(n)} x${c[n]}` : nameOf(n), `${isGun(n) ? gunText(n) + '. ' : ''}${wantedBy(n) ? `The ${wantedBy(n).toLowerCase()} is waiting for this. ` : ''}${isGun(n) ? '' : blurb(n) + ' '}${STRIP[n] && !/apart/.test(blurb(n)) ? `Strips for ${costText(STRIP[n])}.` : ''}`, `Sell Ƶ${v}`, () => sellTo(who, S, n, v), 0, { n }); } }
+function backRows(row, S, who, ok = () => true) { const c = {}; soldTo(who).forEach(q => { if (!ok(q.n)) return; const k = q.n + '|' + backPrice(q); (c[k] = c[k] || []).push(q); }); const L = Object.values(c).reverse(); if (!L.length) return 0; head(row, 'What you sold', 'Yours for what was paid until you leave. After that, the full price, if nobody else has had it.'); for (const l of L) { const q = l[0], p = backPrice(q), room = hasRoom(S.bag, q.n); row(l.length > 1 ? `${nameOf(q.n)} x${l.length}` : nameOf(q.n), blurb(q.n), room ? `Buy Ƶ${p}` : 'Pack full', () => buyFrom(S, q.n, p, () => { const A = soldTo(who); A.splice(A.indexOf(q), 1); }), !room || Own.money < p, { n: q.n }); } return L.length; }
+function oddRows(row, S, who) { const L = STOCKS[who](); if (!L.length) { row('Shelves are bare', 'You have cleaned him out. There will be more next time.'); return; } for (const [n, q] of L) { const p = listPrice(n), room = hasRoom(S.bag, n); row(q > 1 ? `${n} x${q}` : n, `${wantedBy(n) ? `The ${wantedBy(n).toLowerCase()} is waiting for one. ` : ''}${blurb(n)}`, room ? `Buy Ƶ${p}` : 'Pack full', () => buyFrom(S, n, p, () => takeOne({ 1: 't', medic: 'm', hermit: 'h', low: 'l' }[who] + n)), !room || Own.money < p); } }
+let tradeTab = 'Buy';

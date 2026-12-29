@@ -1,5 +1,12 @@
 # Changelog
 
+## Dimfall: added, with its own page (Dec 2026)
+- Matthew's stealth and scavenging shooter, built as a claude.ai artifact, now also has a page here at dimfall/.
+- New on its title screen: "Move your saves", which turns every save, everything you own and your settings into one
+  piece of text to copy from one page and paste into another. Browsers keep saves for each site separately, so this
+  is how a game started on claude.ai carries on here.
+- The Atlas service worker leaves the page alone, as it does the other separate games, so it always loads fresh.
+
 ## A Not So Fragile Antiquity and Over the Top: 1815: Rally restores morale in the fight (Dec 2026)
 - Rally in the fight (a melee, under fire or the enemy close) is now a real restore: morale jumps by 30 and to at
   least 75, climbs 3 a second for 8 seconds, and every loss of morale in those 8 seconds is halved, while the unit

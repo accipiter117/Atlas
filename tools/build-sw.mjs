@@ -17,7 +17,7 @@
 //   - art (assets/): cache first, kept across builds, since it rarely changes;
 //   - a page load offline falls back to the cached index.html;
 //   - Sprite Forge (forge/), the shooter (fps/), Over the Top: 1815
-//     (over-the-top-1815/) and Imperium (imperium/) are separate pages, so the
+//     (over-the-top-1815/), Imperium (imperium/) and Dimfall (dimfall/) are separate pages, so the
 //     worker leaves them alone: they always load fresh and never fall back to
 //     the game's page.
 //
@@ -87,7 +87,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes('/forge/') || url.pathname.includes('/fps/') || url.pathname.includes('/over-the-top-1815/') || url.pathname.includes('/not-so-fragile-antiquity/') || url.pathname.includes('/imperium/')) return;
+  if (url.pathname.includes('/forge/') || url.pathname.includes('/fps/') || url.pathname.includes('/over-the-top-1815/') || url.pathname.includes('/not-so-fragile-antiquity/') || url.pathname.includes('/imperium/') || url.pathname.includes('/dimfall/')) return;
   event.respondWith(url.pathname.includes('/assets/') ? cacheFirst(request) : networkFirst(request));
 });
 `;
