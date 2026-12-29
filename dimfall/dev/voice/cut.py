@@ -31,6 +31,9 @@ for r in R:
 M=[r for r in M if r[1]-r[0]>=6]
 G=[(M[k][1],M[k+1][0]) for k in range(len(M)-1)]
 from align import align,words
+# places where Suno's own times are wrong, found by hand: line id -> where it starts
+OV={'in-night-1':209.6}
+for k,x in enumerate(J): st[k]=OV.get(x['id'],st[k])
 subprocess.run(['ffmpeg','-v','error','-y','-i',F,'-map','0:a:0','-ac','1','-ar','16000','/tmp/t16.wav']); _,a16=wavfile.read('/tmp/t16.wav'); END=len(a16)/16000
 os.makedirs(f'clips/{take}',exist_ok=True); rep=[]; at=lambda f:int(f*H)
 def ramp(y,p,q): 
@@ -40,9 +43,11 @@ for k,x in enumerate(J):
     W=words(x['text']); r=None; tries=[]
     for p0,p1 in ((-.3,-.06),(-.05,-.06),(-.05,-.4),(-.6,-.06),(-.15,-1.),(.05,-1.5),(-.3,.3),(-1.,-.06),(0,-2.2)):
         w0=max(0,st[k]+p0); w1=min(END,(st[k+1]+p1 if k+1<len(J) else END+min(0,p1))); r=align(a16[int(w0*16000):int(w1*16000)],x['text'])
-        if r and len(r)==len(W): break
-    if not r or len(r)!=len(W): print('!!',x['id'],'did not line up'); AL.append(None); continue
-    AL.append([(q,w0+b,w0+c) for q,b,c in r])
+        if r and len(r)==len(W):
+            q=[(q,w0+b,w0+c) for q,b,c in r]; tries.append(q)
+            if k+1==len(J) or q[-1][2]<st[k+1]-.7: break
+    if not tries: print('!!',x['id'],'did not line up'); AL.append(None); continue
+    AL.append(min(tries,key=lambda q:q[-1][2]))
 for k,x in enumerate(J):
     r=AL[k]
     if not r: continue
@@ -60,7 +65,7 @@ for k,x in enumerate(J):
         ws=[i for i,(q,u,v) in enumerate(r) if u<c-.03]; seg.append([b,c,0,ws[-1] if ws else 0])
     seg=[q for q in seg if q[0]<r[-1][2]-.02 and q[1]>r[0][1]+.02]
     seg[0][0]=max(lo,min(seg[0][0],r[0][1])) if r[0][1]-seg[0][0]<.35 else r[0][1]-.06
-    if abs(st[k]-r[0][1])<.6: seg[0][0]=max(seg[0][0],st[k]-.12)
+    print('   ',x['id'],'cue',round(st[k],2),'word',round(r[0][1],2),'cut',round(seg[0][0],2),'quiet before',round(seg[0][0]-max([0]+[m1/100 for m0,m1 in M if m1/100<=seg[0][0]+.01]),2))
     out=[]; long=0; mid=0
     for q,(b,c,i0,i1) in enumerate(seg):
         pre=.07 if q==0 else min(.08,(b-seg[q-1][1])/2); g=seg[q+1][0]-c if q+1<len(seg) else None; post=.2 if g is None else min(.14,g/2)
