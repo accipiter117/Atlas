@@ -1,0 +1,35 @@
+// Flat on the ground. Hold C to go down, tap it to come up on to your heels. Lower than cover, slower than anything, and very hard to see.
+'use strict';
+function makeProne(X) {
+  const { S, T, V3, cl, mix, cam, Snd } = X, Q = {}, wr = a => Math.atan2(Math.sin(a), Math.cos(a)), ez = x => { x = cl(x); return x * x * (3 - 2 * x); }, UP = V3(0, 1, 0), RX = V3(1, 0, 0), one = V3(1, 1, 1), qy = new T.Quaternion(), qa = new T.Quaternion(), qb = new T.Quaternion(), R = { p: V3(), q: new T.Quaternion() }, M = new T.Matrix4(), G = { p: V3(), q: new T.Quaternion(), k: 0 }; let cAt = null, late = 0, ph = 0, drag = 0, tip = 0;
+  S.pr = 0; const e = () => ez(S.pr || 0);
+  // Not enough height here to get up on your heels
+  Q.tight = () => X.blocked(S.pos.x, S.pos.z, S.pos.y + .5, .2, .5);
+  const can = () => S.mode === 'play' && !(S.roll || S.slide || S.climb || S.fell || S.dead || S.ride || S.kill || S.bash || S.mod || S.act || S.lockT > 0 || S.pickT > 0 || S.leave || S.onTop || X.home() || X.busy());
+  Q.up = stand => { if (!S.prone) return true; if (Q.tight()) { X.note('There is no room to get up.', 1.4); return false; } S.prone = false; S.crouchOn = !stand; Snd.foley('cloth'); return true; };
+  Q.go = () => { if (!can() || S.prone) return false; if (S.bag.includes('Walker core')) { X.note('Not with that on your back.', 1.8); return false; } S.prone = true; S.crouchOn = true; S.run = 0; S.prW = S.yaw; if (feet(S.prW)) for (const a of [.4, -.4, .8, -.8, 1.2, -1.2]) if (!feet(S.yaw + a)) { S.prW = S.yaw + a; break; } Snd.foley('cloth'); Snd.hit(210, 1, .16, .22, 'lowpass', .3, .16); X.noise(S.pos, 2 * X.boot()); return true; };
+  // C. Standing, you drop into a crouch at once; crouched, you only stand up when you let go, so that holding it never makes you bob up first
+  Q.key = held => { if (S.prone) { Q.up(0); cAt = null; late = 0; return; } if (S.slide) { X.stopSlide(); cAt = held ? S.t : null; late = 0; return; } if (!S.crouchOn) { S.crouchOn = true; late = 0; } else if (held) late = 1; else S.crouchOn = false; cAt = held ? S.t : null; };
+  Q.wait = () => { cAt = S.t; late = 0; };
+  Q.let = () => { if (cAt !== null && late && !S.prone && !S.roll) S.crouchOn = false; cAt = null; late = 0; };
+  // Where the legs would be. They should not go through a wall because you turned your head
+  const feet = w => { for (const d of [.55, 1, 1.4]) if (X.blocked(S.pos.x + Math.sin(w) * d, S.pos.z + Math.cos(w) * d, S.pos.y + .12, .1, .22)) return true; return false; };
+  Q.step = dt => { if (cAt !== null && S.t - cAt > .3 && !S.slide && !S.roll) { cAt = null; late = 0; Q.go(); }
+    if (S.prone) { if (S.dead || S.fell || S.climb || S.ride || S.kill || S.leave || X.home()) S.prone = false; else if (!S.crouchOn && !Q.up(1)) S.crouchOn = true; }
+    // Anything that takes both hands is done up on the heels, if there is room for it
+    const want = S.prone && !((X.busy() || S.bash || S.act || S.mod || S.pickT > 0 || S.lockT > 0) && !Q.tight()) ? 1 : 0; S.pr = want ? Math.min(1, S.pr + dt / .5) : Math.max(0, S.pr - dt / .42); if (!S.pr) return;
+    const v = Math.hypot(S.vx, S.vz); ph += v * dt * 5.4; if (v > .3 && (drag -= dt * v) < 0) { drag = .5; Snd.hit(X.surf(S.pos) === 'water' ? 1200 : 480, .6, .28, .05 + .05 * (S.dash || 0), 'bandpass', .15); }
+    { const d = wr(S.yaw - (S.prW ?? S.yaw)), n = (S.prW ?? S.yaw) + Math.max(-dt * 3.2, Math.min(dt * 3.2, d)); if (!feet(n) || feet(S.prW)) S.prW = n; } };
+  Q.speed = () => mix(.8, 1.45, S.dash || 0); Q.tall = () => S.prone && S.pr > .6 ? .5 : 1;
+  Q.eye = (h, third) => mix(h, third ? .66 : S.low ? .33 : .4, e());
+  Q.view = () => { const k = e(); if (k < .02) return null; const v = Math.min(1, Math.hypot(S.vx, S.vz) / 1.2) * (1 - S.aim), m = Math.sin(Math.min(1, S.pr) * Math.PI) * .09 * (S.prone ? -1 : -.5); return [m, Math.sin(ph) * .02 * v * k]; };
+  // ---- your body, seen from outside
+  Q.body = me => { const k = e(); if (k < .3) return null; const hy = me.hipY, a = Math.sin(ph), v = Math.min(1, Math.hypot(S.vx, S.vz) / .5); return { P: S.hol ? { h: [-1, 1].map(s => V3(s * .23, hy + .74 + s * a * .15 * v, -.17 - Math.max(0, s * Math.cos(ph)) * .05 * v)), r: [[-.25, .15, .1, 'YXZ'], [-.25, -.15, -.1, 'YXZ']] } : null, kneel: 0, bend: -.3 * k, nod: (.92 + Math.max(-.35, Math.min(.3, X.pitch() * .6))) * k }; };
+  Q.legs = () => { const k = ez(S.pr * 2.4), h = Math.sin(Math.PI * Math.min(1, S.pr)); if (k < .01) return null; const v = Math.min(1, Math.hypot(S.vx, S.vz) / .5), u = [-1, 1].map(s => Math.max(0, s * Math.sin(ph)) * v), t = u.map((q, i) => V3((i ? 1 : -1) * (.15 + .13 * q), .34 * q - .12 * (1 - q) + (i ? .56 : .5) * h, .03 * q + (i ? .3 : .24) * h)); return { k, f: t, toe: [-1.2, -1.2], pole: u.map((q, i) => V3((i ? 1 : -1) * (.6 + q * 2.4), .1, -.35)), tilt: 0, bend: 0 }; };
+  // Work out how he lies before he is posed, so that his gun can be put where he is really looking
+  Q.pre = me => { const k = e(); S.prG = null; if (k < .01) return; const sc = me.sc || 1, p = S.pos, w = S.yaw + wr((S.prW ?? S.yaw) - S.yaw) * k, fx = -Math.sin(w), fz = -Math.cos(w); const gy = X.ground(p.x - fx * 1.2, p.z - fz * 1.2, p.y + .45), dy = gy > -9 ? Math.max(-.5, Math.min(.4, gy - p.y)) : 0; tip += (dy - tip) * .2; qy.setFromAxisAngle(UP, w); R.q.copy(qy).multiply(qa.setFromAxisAngle(RX, -(1.44 + Math.atan2(tip, 1.2)) * k)); const c = V3(0, me.hipY + .42, 0).multiplyScalar(sc).applyQuaternion(R.q); R.p.set(p.x + fx * .06, p.y + .2, p.z + fz * .06).sub(c); R.p.lerpVectors(p, R.p, k);
+    if (S.hol) return; const y = X.yaw(), pt = X.pitch(), v = Math.min(1, Math.hypot(S.vx, S.vz) / .6) * (1 - Math.max(S.aim, S.trig ? 1 : 0)), r = S.rec || { b: 0, u: 0 }, lx = -Math.sin(y), lz = -Math.cos(y), off = .5 - r.b * .07 - .06 * v; G.p.set(p.x + lx * off + Math.cos(y) * .07 * (1 - S.aim), p.y + .27 + .05 * S.aim + Math.sin(pt) * .3 - .07 * v, p.z + lz * off - Math.sin(y) * .07 * (1 - S.aim)); G.q.setFromEuler(new T.Euler(pt + r.u * .14 + .05 * v, y + .55 * v, 0, 'YXZ'));
+    qb.copy(R.q).invert(); G.p.sub(R.p).applyQuaternion(qb).divideScalar(sc); G.q.premultiply(qb); G.k = ez((S.pr - .35) / .5); S.prG = G; };
+  Q.turn = me => { const k = e(); if (k < .01) return; me.root.position.copy(R.p); me.root.quaternion.copy(R.q); };
+  Q.lies = () => e(); return Q;
+}

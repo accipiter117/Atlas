@@ -12,6 +12,8 @@ And its sister game (an early build), **A Not So Fragile Antiquity**, the same t
 
 And **Imperium**, a game of politics and war in the late Roman Republic (hold two of the three pillars, the Plebs, the Senate and the Legions, climb the Roman orders across generations, and fight turn-based hex battles): https://accipiter117.github.io/Atlas/imperium/ (see `imperium/README.md`).
 
+And **Dimfall**, a stealth and scavenging shooter in a dark, ruined future with the look of a 1990s console game (first or third person, for a laptop): https://accipiter117.github.io/Atlas/dimfall/ (see `dimfall/README.md`).
+
 ## Where things stand
 
 Phase 15 of 22: the playable core with civics, governments, policy cards, diplomacy (deals, treaties, alliances and teams), religion, trade and espionage, fast on big maps, with difficulty levels and rivals that move in the background: set up a match, play a whole game against computer rivals to a conquest, science or score victory, and save, load, export and import it. Pick one of eight peoples, research a 40-tech tree, raise buildings and wonders, and fight with odds shown before every attack, on a seeded hex world under fog of war. The rules load from stackable data mods (see the Mods screen). Culture victory, events and the balance pass come next. `npm run sim` plays AI against AI; see `docs/AI_TUNING.md`. See `CHANGELOG.md` for progress and `docs/PLAN.md` for the whole plan.

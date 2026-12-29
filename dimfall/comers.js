@@ -1,0 +1,31 @@
+// Whoever comes to look. When you call something down or start something up, men nearby leave what they were doing and walk over to it.
+// They come for the light and the noise. They never know where you are: hide, and they search the wrong place and stand about in it.
+'use strict';
+function makeComers(X) {
+  const { S, note } = X, Q = {}, L = [], rnd = Math.random, wdist = (b, p, x, z) => Math.hypot(p.x + b.off[0] - x, p.z + b.off[1] - z), eyeAt = () => V3(S.pos.x, S.pos.y + 1.5, S.pos.z);
+  const seen = p => { const a = eyeAt(), d = V3(p.x, p.y + 1.3, p.z).sub(a), l = d.length(); if (l > 33) return false; d.divideScalar(l || 1); return ray(a.x, a.y, a.z, d.x, d.y, d.z, l, W.SHOT) >= l - .1; };
+  const fit = (g, b, s) => !g.dead && !g.plan.gone && !g.plan.ring && !g.plan.boss && !g.plan.bounty && !g.fix && g.plan.act !== 'sleep' && !(g.daze > 0) && (b === s ? /calm|look/ : /calm/).test(g.mode);
+  // Points round the spot that can be stood on
+  const ringOf = (x, z, r, y = 0) => { const o = [], a0 = rnd() * 6.283; for (let i = 0; i < 8; i++) for (const k of [1, .72, 1.35]) { const a = a0 + i * .785, p = V3(x + Math.cos(a) * r * k, y, z + Math.sin(a) * r * k); p.y = groundAt(p.x, p.z, y + .5); if (Math.abs(p.y - y) < .6 && !blocked(p.x, p.z, p.y, .35, 1.6)) { o.push([p.x, p.y, p.z]); break; } } return o; };
+  // Somewhere out of your sight to walk in from, on his own side of the place
+  const door = (s, x, z, dx, dz, near, far) => { let b = null, m = 1e9; const l = Math.hypot(dx, dz) || 1; for (const n of s.nodes) { const d = Math.hypot(n[0] - x, n[2] - z), p = V3(n[0], n[1], n[2]); if (n[1] > .7 || d < near || d > far || p.distanceTo(S.pos) < 20 || seen(p) || blocked(p.x, p.z, p.y, .3, 1.6)) continue; const w = -((n[0] - x) * dx + (n[2] - z) * dz) / d / l * 14 + d * .3 + rnd() * 6; if (w < m) { m = w; b = p; } } return b; };
+  const bearing = (x, z) => ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east'][(Math.round(Math.atan2(z - S.pos.z, x - S.pos.x) / .7854) + 8) % 8];
+  // o: x, z in this block, n men, eta seconds, r how close they come, slow, path, quiet
+  Q.call = o => { const Z = X.zone(), s = X.site(); if (!Z || !s.nodes || !s.nodes.length) return []; const R = X.rdOf(s), wx = o.x + s.off[0], wz = o.z + s.off[1], pool = []; for (const b of Z.blocks) for (const g of X.rdOf(b).all) if (fit(g, b, s)) { const d = wdist(b, g.S.pos, wx, wz); if (d > 9 && d < 120) pool.push([d + (b === s ? 0 : 25), g, b]); } pool.sort((a, b) => a[0] - b[0]);
+    const v = o.slow ? 1.25 : 2.35, eta = o.eta || 20, ring = o.path || ringOf(o.x, o.z, o.r || 5), out = []; if (!ring.length) return out;
+    for (const [, g, b] of pool) { if (out.length >= o.n) break; const ox = g.S.pos.x + b.off[0] - s.off[0], oz = g.S.pos.z + b.off[1] - s.off[1], d = Math.hypot(ox - o.x, oz - o.z), away = b !== s, here = V3(ox, g.S.pos.y, oz); let at = here; if (away || d > v * eta * 1.15) { if (!away && seen(here)) continue; at = door(s, o.x, o.z, ox - o.x, oz - o.z, Math.max(18, v * eta * .55), v * eta * 1.15 + 6); if (!at) continue; }
+      if (away) { const l = X.rdOf(b).all; l.splice(l.indexOf(g), 1); g.root.visible = false; if (!g.from) g.from = b; else if (g.from === s) g.from = null; R.all.push(g); const q = [b.off[0] - s.off[0], b.off[1] - s.off[1]]; g.plan = { ...g.plan, path: g.plan.path.map(([x, y, z]) => [x + q[0], y, z + q[1]]) }; }
+      const was = g.plan, sit = g.S.sit > .25 || (g.S.kneel || 0) > .3; g.S.pos.copy(at); g.plan = { ...was, path: [[at.x, at.y, at.z], ...ring], ring: 1, act: undefined, bed: undefined, face: undefined, dark: 0, wait: o.wait || 2.2, was }; Object.assign(g, { march: o.slow ? 2 : 1, wp: 1 + out.length * 2 % ring.length, wait: out.length * .8, t: 0, idle: 0, route: [], navT: 0, help: 0, post: 0, legs: null, hold: 0, chatT: 6 + out.length * 5 }); g.S.grip = null; if (sit) { g.mode = 'look'; g.goal.copy(g.S.pos); g.hold = 4.6; g.legs = []; g.quietT = 6; } else g.mode = 'calm'; L.push({ g, s, o, x: o.x, z: o.z, r: (o.r || 5) + 2.5, away, t: 0 }); out.push(g); }
+    if (out.length && !o.quiet) { const p = out[0].S.pos, n = out.length; note(o.slow ? `Torches, to the ${bearing(p.x, p.z)}. ${n > 1 ? 'Somebody out for a walk.' : 'One man, out for a walk.'}` : `${n > 1 ? ['', '', 'Two men are', 'Three men are', 'Four men are'][n] : 'A man is'} coming to look, from the ${bearing(p.x, p.z)}.`, 3.6); }
+    return out; };
+  // It is over: they lose interest and go back to what they were doing
+  const home = q => { const g = q.g; if (g.plan.was) { g.plan = g.plan.was; g.wp = 1; g.t = 0; g.wait = .5; g.route = []; g.navT = 0; } g.march = 0; };
+  Q.done = o => { for (const q of L) if (!o || q.o === o || q.o.k === o) q.over = 1; };
+  Q.reset = () => { L.length = 0; };
+  Q.update = dt => { if (!L.length && !(Q.t = ((Q.t || 0) + dt) % 2, Q.t < dt)) return; const s = X.site(); if (X.zone()) for (const g of X.RD().all) if (g.plan && g.plan.ring && !g.dead && !L.some(q => q.g === g)) L.push({ g, s, o: {}, x: g.plan.path[1][0], z: g.plan.path[1][2], r: 7, t: 0 }); // from a save
+    for (let i = L.length - 1; i >= 0; i--) { const q = L[i], g = q.g; q.t += dt; if (g.dead || !g.plan.ring) { L.splice(i, 1); g.march = 0; continue; } if (q.s !== s || q.t > (q.o.stay || 95)) q.over = 1; if (q.over && (g.mode === 'calm' || q.s !== s)) { home(q); L.splice(i, 1); continue; }
+      if (g.march && g.march !== 3 && g.mode === 'calm' && Math.hypot(g.S.pos.x - q.x, g.S.pos.z - q.z) < q.r) { const slow = g.march === 2; g.march = 0; if (!slow && !q.o.path) { g.mode = 'look'; g.goal.set(q.x + (rnd() - .5) * 3, g.S.pos.y, q.z + (rnd() - .5) * 3); g.t = .8; g.hold = 0; g.legs = null; g.fast = false; g.aware = Math.max(g.aware, .2); if (rnd() < .7) X.RD().say(g, bark(g.team, 'hear')); } } } };
+  // Wind and light from something landing: anyone close who is not already fighting covers his face and sees nothing until it eases
+  Q.wind = (x, z, r) => { let n = 0; for (const g of X.RD().all) { if (g.dead || g.plan.gone || g.mode === 'fight' || g.mode === 'held' || Math.hypot(g.S.pos.x - x, g.S.pos.z - z) > r) continue; g.daze = Math.max(g.daze || 0, 1.1); g.dazeAt = V3(x, g.S.pos.y, z); n++; } return n; };
+  Q.list = L; Q.ringOf = ringOf; return Q;
+}

@@ -1852,3 +1852,9 @@ Matthew: the whole point of Rally is to restore morale mid fight, including in a
 +12 over 6 s) was too weak to matter. Now +30 and at least 75, +3 a second for 8 s, and morale losses halved for those
 8 s. A regiment about to break (28) is pulled back to 75 and kept there long enough for the fight to turn; the 30 s
 cooldown and the living officer are what keep it from making units unbreakable. Both games.
+
+## Dimfall: a finished copy, not the workshop (Dec 2026)
+Dimfall is built and tested on claude.ai, where a change can be tried in seconds, and finished versions are copied
+here whole. So dimfall/ is not linted by this repo (its scripts share one set of globals by design, which the lint
+rules cannot follow); it is checked by its own tests where it is made. The writing-style check still covers it. The
+only file that belongs to this page alone for now is transfer.js, the save mover (and its own copy of three.js in vendor/).
