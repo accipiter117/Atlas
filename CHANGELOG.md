@@ -1,5 +1,9 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: the followed unit sits low on the screen (Dec 2026)
+- When the camera follows a selected unit it now keeps it in the lower middle of the screen (about 70 per cent of the
+  way down) instead of dead centre, so you see the ground ahead of it. The focus of the lens follows it there.
+
 ## Dimfall: scenery stands on the ground again (Dec 2026)
 - Containers, market stalls, shelves, signs and lanterns were drawn too low on any ground that is
   not flat, so some of them could not be seen at all but still blocked the way. Fixed in all nine
