@@ -317,7 +317,7 @@
   "place": 2,
   "title": "Out by railcar, masked",
   "when": "Through the tunnel with a mask on",
-  "text": "Somebody dug this once, with pay packets and a brass band at the end. Now it's me and a railcar that should've been scrap before I was born. You can hear yourself breathe in the mask. After a mile it starts to sound like company. After three you wish it would shut up."
+  "text": "Somebody dug this once, with pay packets and a speech at the end. Now it's me and a railcar that should've been scrap before I was born. You can hear yourself breathe in the mask. After a mile it starts to sound like company. After three you wish it would shut up."
  },
  {
   "id": "out-rail-3",
@@ -397,7 +397,7 @@
   "place": 12,
   "title": "Picking up household things",
   "when": "Clocks, keys, records, games, snow globes",
-  "text": "A record. There might be music on it. I'll sell it before I find out."
+  "text": "A record. Somebody loved this once. I'll sell it before I find out why."
  },
  {
   "id": "loot-home-5",
