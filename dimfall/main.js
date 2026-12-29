@@ -72,9 +72,11 @@ function dressMe() {
 }
 dressMe();
 // Working the visor or mask: the plates move one after another, and in first person they cross your eyes. Dressed again only once, and never in the middle
-function workHelm() { const l = lookOf(), up = l.visor === 'up', hard = SHUTS.test(l.head); if (up && !me.vis) dressMe(); me.vis = { t: me.vis ? me.vis.t : up ? 0 : 1, to: up ? 1 : 0, d: hard ? .8 : .32, kind: helmKind(l) }; swingPlates(me.cloth, me.vis.t); if (!hard) { Snd.foley('key'); return; }
+function workHelm() { const l = lookOf(), up = l.visor === 'up', hard = SHUTS.test(l.head); if (up && !me.vis) dressMe(); me.vis = { t: me.vis ? me.vis.t : up ? 0 : 1, to: up ? 1 : 0, d: hard ? OPENS[l.head] || .8 : .32, kind: helmKind(l) }; swingPlates(me.cloth, me.vis.t); if (!hard) { Snd.foley('key'); return; }
   const H = Snd.hit; H(2700, 4, .03, .34, 'bandpass', .3); H(620, 2.2, .4, .11, 'bandpass', .1, .05, up ? 1250 : 380); H(1240, 5, .38, .05, 'bandpass', .1, .05, up ? 2300 : 800); for (const [w, f, v] of [[.15, 1900, .2], [.27, 1500, .2], [.4, 2200, .22], [.53, 900, .32]]) H(f, 3, .035, v, 'bandpass', .25, w); H(5200, .6, .34, up ? .1 : .06, 'highpass', .1, up ? .02 : .46); if (!up) H(240, 1, .09, .4, 'lowpass', .2, .53); }
-const SHUTS = /^(splitf|slab|conem|relic|ragm|civ|half_|door|haul|brk|deep_|wrth|mono|exo_|arr_|carm)$/;
+// Seconds each helmet takes to open: light ones quick, heavy ones with many leaves slow
+const OPENS = { splitf: .85, slab: .95, conem: 1.05, relic: .8, ragm: .9, civ: .75, half_: .5, door: 1.1, haul: .8, brk: 1.1, deep_: 1.2, wrth: .75, mono: .9, exo_: .65, arr_: 1.1, carm: 1, jnk: .9, yrd: 1.1, ctl: .7, lgn: 1.15 };
+const SHUTS = /^(splitf|slab|conem|relic|ragm|civ|half_|door|haul|brk|deep_|wrth|mono|exo_|arr_|carm|jnk|yrd|ctl|lgn)$/;
 function helmTick(dt) { const v = me.vis; if (!v) return; v.t = Math.max(0, Math.min(1, v.t + Math.sign(v.to - v.t) * dt / v.d)); if (v.to === 0 && v.t < .001) { dressMe(); return; } swingPlates(me.cloth, v.t); me.stale = 1; if (v.t === v.to) me.vis = null; }
 // Lamps, loot, wires and hazards for one place
 function dress(s) {
