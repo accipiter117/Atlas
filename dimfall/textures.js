@@ -22,7 +22,7 @@ function canvas(w, h, draw) { const c = document.createElement('canvas'); c.widt
 function dirty(c, o) {
   const g = c.getContext('2d'), w = c.width, h = c.height, im = g.getImageData(0, 0, w, h), d = im.data, off = (o.off || 0) * 37;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const i = (y * w + x) * 4, X = (x + off) & 255, Y = (y + off * 3) & 255, k = Y * TX + X;
+    const e = o.tile ? 256 / w : 1, i = (y * w + x) * 4, X = (x * e + off) & 255, Y = (y * e + off * 3) & 255, k = Y * TX + X;
     let m = 1 + (N.a[k] - .5) * (o.patch ?? .7) + (N.fine[k] - .5) * (o.grit ?? .35);
     if (o.drip) { const s = N.drip[((Y >> 4) * TX) + X] * .5 + N.drip[X] * .5; m *= 1 - o.drip * smooth(.5, .72, s) * smooth(.3, .65, N.c[k]); }
     if (o.crack) { const v = Math.abs(N.b[k] - .5), q = Math.abs(N.c[k] - .52); if (q < .006 && N.a[k] > .47) m *= 1 - o.crack; if (v < .004 && N.a[k] < .42) m *= 1 - o.crack * .7; }

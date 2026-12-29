@@ -1,5 +1,14 @@
 # Changelog
 
+## Dimfall: a much bigger wardrobe, and ways of wearing it (Dec 2026)
+- Hats, hoods, hair and beards rebuilt: no more holes in the crown or patchy cloth, and the lights on clothes are better.
+- New at the mirror, all free: full-face helmets and masks, long coats, tactical gear with its own tab, improvised
+  armour, implants and new colours and camouflage.
+- How things are worn: coat open or closed, collar, sleeves, what is underneath, trousers in or over the boots.
+- K lifts or lowers your visor or mask in the field, and I does the same for a hood.
+- Sealed helmets show faint edges and quiet breathing in first person. A setting turns this off.
+- The silly pieces are off the list. A saved outfit that uses one keeps it. Old saves load as before.
+
 ## Dimfall: things to do in safe places (Dec 2026)
 - Matthew plays Dimfall here now, so this is the live version from this point on.
 - Home: split wood, light the stove, make coffee, sit by the fire, clean the gun in your hands, wash, throw knives.
