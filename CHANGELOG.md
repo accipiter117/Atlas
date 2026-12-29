@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: orders to companions work (Dec 2026)
+- O did nothing on a keyboard, because of a leftover mistake in that key alone. It now gives the order.
+- Look at an enemy and press O to have him taken quietly. Look anywhere else and they go there and wait. Look at your
+  companion to have them wait or follow. O twice calls them back.
+- Orders follow your look properly over hills, and looking level or at the sky sends them that way. They used to be told to wait.
+- A light marks the place or the man until the order is done, and the first few orders say how to call them back.
+- dev/checks.py now looks for names that do not exist anywhere, which is what broke this key.
+
 ## Dimfall: the invisible wall across the map is gone (Dec 2026)
 - Stillwater, Meridian Arcade and the Lazaret sat 15 metres too far south, which left a strip that belonged to no
   area, and the game stopped you at its edge. They now meet Ember Row, the Underside and the Fallen, and you can walk across.
