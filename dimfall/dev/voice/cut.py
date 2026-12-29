@@ -32,7 +32,7 @@ M=[r for r in M if r[1]-r[0]>=6]
 G=[(M[k][1],M[k+1][0]) for k in range(len(M)-1)]
 from align import align,words
 # places where Suno's own times are wrong, found by hand: line id -> where it starts
-OV={'in-night-1':209.6,'out-boat-2':188.9}
+OV={'in-night-1':209.6,'out-boat-2':187.05}
 for k,x in enumerate(J): st[k]=OV.get(x['id'],st[k])
 subprocess.run(['ffmpeg','-v','error','-y','-i',F,'-map','0:a:0','-ac','1','-ar','16000','/tmp/t16.wav']); _,a16=wavfile.read('/tmp/t16.wav'); END=len(a16)/16000
 os.makedirs(f'clips/{take}',exist_ok=True); rep=[]; at=lambda f:int(f*H)
