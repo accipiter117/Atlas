@@ -1,5 +1,14 @@
 # Changelog
 
+## Dimfall: the older outfits remade, loose cloth and clearer faces (Dec 2026)
+- The older hats, helmets, body armour, rucksacks and most masks and boots are redrawn to the standard of the armour
+  sets. The sealed helmets open panel by panel with K. Coats, sleeves and trousers have creases.
+- Waist cloths, rags and pack cloths hang and trail properly, and lie over the legs. Aerials, tags, straps and cables swing.
+- Every armour set has its own backpack, and the armour carries on round the back of the shoulders, arms and legs.
+- Faces, hair and beards are clearer, and people look less alike.
+- The Banded hat stays on when the mask opens, and the Scrap set has a proper cloth hood.
+- Four old helmets now show their newer version from the sets. Looks only, and old saves load as before.
+
 ## Dimfall: armour sets, opening helmets and faction armour (Dec 2026)
 - Twenty armour sets at the mirror, free, cut into nineteen pieces each (left and right separately), so any piece goes
   with any other. Paint the whole outfit in a main and a second colour.
