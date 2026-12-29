@@ -1,0 +1,1215 @@
+[
+ {
+  "id": "in-1",
+  "take": 1,
+  "place": 1,
+  "title": "Going in",
+  "when": "Leaving home for the Dim, any weather",
+  "text": "The rain here has a taste to it, like a coin you've held too long. I've worked worse places for less money, though I'd struggle to name one. Somebody owns every brick of this and has never once come to look at it. I check the gun, I check the mask, and I go down anyway. A man has to eat."
+ },
+ {
+  "id": "in-2",
+  "take": 1,
+  "place": 2,
+  "title": "Going in",
+  "when": "Leaving home for the Dim, any weather",
+  "text": "There's a moment at the bottom of the steps when I could still turn round. I've never found out what happens if I do. Everything I own fits on my back, and half of it needs fixing. So I open the door, same as yesterday, and the cold comes in like it pays rent."
+ },
+ {
+  "id": "in-3",
+  "take": 1,
+  "place": 3,
+  "title": "Going in",
+  "when": "Leaving home for the Dim, any weather",
+  "text": "People ask what I do. I find things. Sometimes I find people, and sometimes they're glad about it. Today it's whatever's lying about in the dark that nobody has been stupid enough to pick up yet. Fortunately for the market, I'm available."
+ },
+ {
+  "id": "in-4",
+  "take": 1,
+  "place": 4,
+  "title": "Going in",
+  "when": "Leaving home for the Dim, any weather",
+  "text": "I grew up without much, and then I lost some of it. You learn to travel light. You learn to sleep with your boots on and to count the ways out before you count the money. I've got three rounds of good luck left in me and I'm about to spend one on a bag of scrap."
+ },
+ {
+  "id": "in-5",
+  "take": 1,
+  "place": 5,
+  "title": "Going in",
+  "when": "Leaving home for the Dim, any weather",
+  "text": "Every job starts the same. In quietly, out quietly, and paid by somebody who won't look you in the eye. I've done it on enough worlds to know the wall is always the same wall. The only thing that changes is who's shooting at you from the top of it."
+ },
+ {
+  "id": "in-6",
+  "take": 1,
+  "place": 6,
+  "title": "Going in",
+  "when": "Leaving home for the Dim, any weather",
+  "text": "Out past the clouds there are people who own planets the way I own a coat. They've got fleets, and lawyers, and gardens. I've got a torch and a bad knee. If one of them ever wonders where the money comes from, I could show him. I'd charge him for it."
+ },
+ {
+  "id": "in-7",
+  "take": 1,
+  "place": 7,
+  "title": "Going in",
+  "when": "Leaving home for the Dim, any weather",
+  "text": "I told myself one more trip, then I'd buy passage off this rock. I told myself that last time as well. The price keeps going up, or I keep eating. Either way, here's the door, and here's me, going through it like a bloody idiot."
+ },
+ {
+  "id": "in-night-1",
+  "take": 1,
+  "place": 8,
+  "title": "Going in, at night",
+  "when": "Leaving home when it is night in the Dim",
+  "text": "Night. The honest hours. Nobody out there is pretending to be anything but what they are. The dark hides them from me and it hides me from them, and I've always been better at it. I leave the torch off and let my eyes get used to the idea."
+ },
+ {
+  "id": "in-night-2",
+  "take": 1,
+  "place": 9,
+  "title": "Going in, at night",
+  "when": "Leaving home when it is night in the Dim",
+  "text": "You'd think I'd have stopped being afraid of the dark by now. I haven't. I've just learned to be the thing standing in it. The windows are all out, the sky's gone, and somewhere in there is a bag's worth of rent."
+ },
+ {
+  "id": "in-fog-1",
+  "take": 1,
+  "place": 10,
+  "title": "Going in, thick fog",
+  "when": "Leaving home when there is fog in the Dim",
+  "text": "Fog tonight, thick as wet wool. I can hear the city but I can't see it, which is the best it's ever looked. A man could walk ten feet from me and never know. That works both ways. I try not to think about both ways."
+ },
+ {
+  "id": "in-rain-1",
+  "take": 1,
+  "place": 11,
+  "title": "Going in, heavy rain",
+  "when": "Leaving home in heavy rain",
+  "text": "It's coming down in ropes. Rain like this gets in your collar, your boots, your food. But it covers footsteps, and it keeps the lazy ones indoors. I've made my best money in filthy weather. I've buried a few people in it too."
+ },
+ {
+  "id": "in-air-1",
+  "take": 1,
+  "place": 12,
+  "title": "Going in, bad air",
+  "when": "Leaving home when the air is bad",
+  "text": "The air's gone bad again. You can see it, sort of yellow, sitting in the low places like it's waiting for a tram. Some company three worlds away saved a bit of money once, and this is the bit they saved. I count my filters. I count them again. It's still the same shitty number."
+ },
+ {
+  "id": "in-died-1",
+  "take": 1,
+  "place": 13,
+  "title": "Going in after dying",
+  "when": "First trip after losing everything",
+  "text": "So I lost the lot. Gun, coat, the good boots. Somebody out there is wearing my luck and I hope it fits him badly. I've started from nothing before. It's the one thing I've had proper practice at. You pick up what's left, you do up the straps, and you go and ask the world for it back."
+ },
+ {
+  "id": "in-died-2",
+  "take": 1,
+  "place": 14,
+  "title": "Going in after dying",
+  "when": "First trip after losing everything",
+  "text": "Yesterday it nearly had me. I can still feel where. A sensible man would take a week off, but sensible men have savings. My hands are steady enough if I don't look at them. Right then. Let's go and fuck it up a different way."
+ },
+ {
+  "id": "in-rich-1",
+  "take": 1,
+  "place": 15,
+  "title": "Going in after a good haul",
+  "when": "First trip after bringing home a lot",
+  "text": "Last night I ate until I was full, and I didn't trust it. Money in the tin, a dry bed, nobody hunting me that I know of. That's usually when it goes wrong. I don't know how to sit still with a full stomach. I never had to learn. So I'm going back in, like a man picking at a scab."
+ },
+ {
+  "id": "out-van-1",
+  "take": 2,
+  "place": 1,
+  "title": "Out by van",
+  "when": "Picked up at the flare",
+  "text": "Headlights through the rain, and a side door already sliding. The driver looked at the blood, looked at the bag, and turned the radio up. That's what I like about drivers. I put my head against the glass and watched the wall go by until there wasn't any wall."
+ },
+ {
+  "id": "out-van-2",
+  "take": 2,
+  "place": 2,
+  "title": "Out by van",
+  "when": "Picked up at the flare",
+  "text": "The van smelt of cigarettes and somebody else's bad night. Nobody spoke. We took the corners too fast with the lamps off, and I held on to the bag like it was a child. I've had longer friendships that meant less than that ride."
+ },
+ {
+  "id": "out-van-3",
+  "take": 2,
+  "place": 3,
+  "title": "Out by van",
+  "when": "Picked up at the flare",
+  "text": "One minute, they said. It was four. I stood by that flare feeling like the only lit window in the street. When the van came I could have kissed the ugly thing. I got in, I shut the door, and my hands started shaking, right on time."
+ },
+ {
+  "id": "out-drain-1",
+  "take": 2,
+  "place": 4,
+  "title": "Out through the hole",
+  "when": "Crawling out with only what fits",
+  "text": "It's not a dignified way to leave. You go on your belly through whatever the city has finished with, and you push the bag ahead of you, and you don't breathe through your nose. Half of what I'd found wouldn't fit. I left it at the mouth like an offering. Somebody'll thank God for it. They should thank me."
+ },
+ {
+  "id": "out-drain-2",
+  "take": 2,
+  "place": 5,
+  "title": "Out through the hole",
+  "when": "Crawling out with only what fits",
+  "text": "There's a pipe under every wall ever built, and somebody like me has been through it. I came up on the other side black to the elbows, stinking, and lighter than I'd have liked. But I came up. You don't get marks for style."
+ },
+ {
+  "id": "out-drain-3",
+  "take": 2,
+  "place": 6,
+  "title": "Out through the hole",
+  "when": "Crawling out with only what fits",
+  "text": "I had to choose what came with me. You learn a lot about yourself, lying in shit in the dark, deciding what you can live without. Turns out it's nearly everything. I've known that a while."
+ },
+ {
+  "id": "out-boat-1",
+  "take": 2,
+  "place": 7,
+  "title": "Out by boat",
+  "when": "The boatman on the old cut",
+  "text": "The boatman never gave me a name and I never offered mine. That's what passes for manners out here. I lay under his tarp, breathing diesel, and watched the wall get small. I've left a lot of places like that, on my back in the dark, owing somebody money."
+ },
+ {
+  "id": "out-boat-2",
+  "take": 2,
+  "place": 8,
+  "title": "Out by boat",
+  "when": "The boatman on the old cut",
+  "text": "Black water, and hardly a sound on it. He steered with one hand and kept the other on something under his coat. I didn't mind. I'd have thought less of him otherwise. A hundred and twenty for the crossing. The old stories have it cheaper, but in the old stories you're dead."
+ },
+ {
+  "id": "out-boat-3",
+  "take": 2,
+  "place": 9,
+  "title": "Out by boat",
+  "when": "The boatman on the old cut",
+  "text": "He asked if I could swim. I said no. He said good, they always try. That was the whole conversation. I watched the green lamp go out behind us, and for a mile or so nobody in the universe knew where I was. I could have stayed out there for good."
+ },
+ {
+  "id": "out-drone-1",
+  "take": 2,
+  "place": 10,
+  "title": "Out by freight drone",
+  "when": "Carried out in the cargo cage",
+  "text": "I left as freight. One crate, machine parts, handle with care, and nobody did. It lifted me up through the smoke with my legs hanging out over the rooftops. From up there you can see how big the damage is. You can see it was done on purpose, too."
+ },
+ {
+  "id": "out-drone-2",
+  "take": 2,
+  "place": 11,
+  "title": "Out by freight drone",
+  "when": "Carried out in the cargo cage",
+  "text": "The machine didn't care who I was. It wanted a load, and I weighed enough. I sat in the cage with the wind going through me and thought about all the things in my life that had looked after me. It was a short list, and most of them ran on batteries."
+ },
+ {
+  "id": "out-drone-3",
+  "take": 2,
+  "place": 12,
+  "title": "Out by freight drone",
+  "when": "Carried out in the cargo cage",
+  "text": "Somewhere there's a ledger with me in it, between the bolts and the engine oil. Received in fair condition. I've been called worse by people who liked me. It put me down in a yard at the edge of things, and flew off to fetch the next poor bastard."
+ },
+ {
+  "id": "out-mast-1",
+  "take": 2,
+  "place": 13,
+  "title": "Out by walker",
+  "when": "Swinging out on the line fired to a passing walker",
+  "text": "You fire a line at something the size of a church and you hope the hook's better than it looks. Then your feet leave the ground, and it's too late for opinions. It never knew I was there. I've clung to bigger things than that that never knew I was there. Whole governments."
+ },
+ {
+  "id": "out-mast-2",
+  "take": 2,
+  "place": 14,
+  "title": "Out by walker",
+  "when": "Swinging out on the line fired to a passing walker",
+  "text": "It took the wall in one step. Men have died for months trying to do that. I went over it swinging like a lamp on a chain, looking down at all that wire, and I laughed. First time in a while. It sounded like somebody else."
+ },
+ {
+  "id": "out-mast-3",
+  "take": 2,
+  "place": 15,
+  "title": "Out by walker",
+  "when": "Swinging out on the line fired to a passing walker",
+  "text": "Eleven miles it carried me, and it never looked down. I got off at the river with no feeling in my hands. It walked on into the weather, going wherever they go. I don't know who's supposed to be driving it. I don't think anyone does."
+ },
+ {
+  "id": "out-rail-1",
+  "take": 2,
+  "place": 16,
+  "title": "Out by railcar, masked",
+  "when": "Through the tunnel with a mask on",
+  "text": "Four miles of tunnel, and the only light was the one I brought. The wheels screamed the whole way. I kept thinking I saw platforms go by, and people on them, waiting. I didn't look twice. Then there was daylight, or what they call daylight here, and I've never been so pleased to see something so grey."
+ },
+ {
+  "id": "out-rail-2",
+  "take": 2,
+  "place": 17,
+  "title": "Out by railcar, masked",
+  "when": "Through the tunnel with a mask on",
+  "text": "Somebody dug this once, with pay packets and a brass band at the end. Now it's me and a railcar that should've been scrap before I was born. You can hear yourself breathe in the mask. After a mile it starts to sound like company. After three you wish it would shut up."
+ },
+ {
+  "id": "out-rail-3",
+  "take": 3,
+  "place": 1,
+  "title": "Out by railcar, masked",
+  "when": "Through the tunnel with a mask on",
+  "text": "I threw the breaker and woke up half the city. There's no sneaking out by rail. You just go, and you let them hear you going, and you trust that nothing in the tunnel has got up to see what the noise is. This time nothing had. I didn't slow down to make sure."
+ },
+ {
+  "id": "out-choke-1",
+  "take": 3,
+  "place": 2,
+  "title": "Out by railcar, no mask",
+  "when": "Through the tunnel without a mask or filter",
+  "text": "I did four miles of that with a wet sleeve over my mouth. I coughed until I saw colours. There's something in that air that wants to live in you, and I think I've given it a room. I lay by the track afterwards, spitting black, and thought, well, you got out. Look at you. You got out."
+ },
+ {
+  "id": "out-choke-2",
+  "take": 3,
+  "place": 3,
+  "title": "Out by railcar, no mask",
+  "when": "Through the tunnel without a mask or filter",
+  "text": "No filter. I knew it when I threw the switch, and I threw it anyway, because of what was behind me. I don't remember the last mile. I remember the floor. If I'd died down there, the car would've carried on and delivered me. That's service."
+ },
+ {
+  "id": "out-hauler-1",
+  "take": 3,
+  "place": 4,
+  "title": "Out by hauler",
+  "when": "Hidden under the cover, through the east gate",
+  "text": "I went out through the front gate, flat on my back, between two drums of something that burned my eyes. The scanner came over me like a hand. I thought about nothing. I'm good at that, I had a lot of practice as a kid. It waved us through."
+ },
+ {
+  "id": "out-hauler-2",
+  "take": 3,
+  "place": 5,
+  "title": "Out by hauler",
+  "when": "Hidden under the cover, through the east gate",
+  "text": "Nobody drives it. It just goes round, east and west, with its lights on, carrying things for people who died before I got here. I found that almost restful. I pulled the cover over my face and let the dead do me a favour."
+ },
+ {
+  "id": "out-hauler-3",
+  "take": 3,
+  "place": 6,
+  "title": "Out by hauler",
+  "when": "Hidden under the cover, through the east gate",
+  "text": "They built that gate to stop armies. It didn't stop a man lying very still under a dirty sheet. You could say something about empires there, if you were the sort. I was too busy trying not to sneeze."
+ },
+ {
+  "id": "out-lift-1",
+  "take": 3,
+  "place": 7,
+  "title": "Out by airlift",
+  "when": "Winched up into a military ship with nobody aboard",
+  "text": "They thought I was one of theirs, right up until the doors shut. By then there was no they. An empty ship, empty seats with the straps done up, and a machine asking me to state my unit. I said I'd have to get back to it."
+ },
+ {
+  "id": "out-lift-2",
+  "take": 3,
+  "place": 8,
+  "title": "Out by airlift",
+  "when": "Winched up into a military ship with nobody aboard",
+  "text": "You wouldn't believe how clean it was in there. White light, folded blankets. They send all that for their own. The rest of us just get the noise. I got mud on every single surface I could reach."
+ },
+ {
+  "id": "out-lift-3",
+  "take": 3,
+  "place": 9,
+  "title": "Out by airlift",
+  "when": "Winched up into a military ship with nobody aboard",
+  "text": "Up on a wire, with the ground dropping away and the engines in my teeth. I've dreamt about being lifted out of a place like that. When I was small, I used to look up and wait for it. Took them long enough. And it wasn't even me they came for."
+ },
+ {
+  "id": "out-trolley-1",
+  "take": 3,
+  "place": 10,
+  "title": "Out by works trolley",
+  "when": "The loud exit at Gate Nine",
+  "text": "An old works trolley, a rusted lever and no brakes worth mentioning. I pulled out from right under the Legion's nose, making a noise like a kitchen falling downstairs. I'd like to say it was a plan. I'd just run out of quieter ones."
+ },
+ {
+  "id": "out-trolley-2",
+  "take": 3,
+  "place": 11,
+  "title": "Out by works trolley",
+  "when": "The loud exit at Gate Nine",
+  "text": "Whoever used this last had left his gloves on the seat. Good gloves. I sat there with the sparks coming up past my knees and wondered where he'd got to in such a hurry. Then I stopped wondering, because I'd worked out I was sitting in the answer."
+ },
+ {
+  "id": "out-trolley-3",
+  "take": 3,
+  "place": 12,
+  "title": "Out by works trolley",
+  "when": "The loud exit at Gate Nine",
+  "text": "They heard me leave. I expect they heard me leave on the next planet. But hearing's one thing and catching's another, and the trolley only had one idea in its head, which was away. I had the same one. We got on."
+ },
+ {
+  "id": "died-1",
+  "take": 3,
+  "place": 13,
+  "title": "Lost everything",
+  "when": "After dying in the Dim, waking up at home with nothing",
+  "text": "I don't know who carried me. I woke up on my own floor with my pockets turned out and a stranger's stitches in my side. They took everything I had, and then they brought me home. I've been trying to work out whether that's kindness."
+ },
+ {
+  "id": "died-2",
+  "take": 3,
+  "place": 14,
+  "title": "Lost everything",
+  "when": "After dying in the Dim, waking up at home with nothing",
+  "text": "I remember the ground. I remember thinking how warm it was, and then working out why. After that there's a gap, and then there's this ceiling. All of it's gone. The gun, the bag, a day of my life. I'd like to complain, but I can't think who to."
+ },
+ {
+  "id": "died-3",
+  "take": 3,
+  "place": 15,
+  "title": "Lost everything",
+  "when": "After dying in the Dim, waking up at home with nothing",
+  "text": "That's that, then. Somebody will have my boots by morning. At the market they'll put my bowl out for a day or two, then somebody else will be using it. I'd do the same. I have done the same."
+ },
+ {
+  "id": "died-4",
+  "take": 3,
+  "place": 16,
+  "title": "Lost everything",
+  "when": "After dying in the Dim, waking up at home with nothing",
+  "text": "I've been left for dead by professionals. This lot weren't even trying. I lay there with the rain filling up my ear and thought, not here, not for this, not for a bag of fucking circuit boards. And here I am. So something listened."
+ },
+ {
+  "id": "died-5",
+  "take": 3,
+  "place": 17,
+  "title": "Lost everything",
+  "when": "After dying in the Dim, waking up at home with nothing",
+  "text": "Every time it happens I think, now I'll be careful. I've got a whole drawer of those. I'm sore, I'm skint, and I'm breathing. Two of those I'm used to."
+ },
+ {
+  "id": "loot-junk-1",
+  "take": 4,
+  "place": 1,
+  "title": "Picking up old electronics",
+  "when": "Phones, circuit boards, chips, earpieces",
+  "text": "Dead phone. Somebody's whole life in there, and I'm going to sell it for the copper."
+ },
+ {
+  "id": "loot-junk-2",
+  "take": 4,
+  "place": 2,
+  "title": "Picking up old electronics",
+  "when": "Phones, circuit boards, chips, earpieces",
+  "text": "A circuit board. Some clever sod made this so well it outlived everyone who knew what it was for."
+ },
+ {
+  "id": "loot-junk-3",
+  "take": 4,
+  "place": 3,
+  "title": "Picking up old electronics",
+  "when": "Phones, circuit boards, chips, earpieces",
+  "text": "Smart glasses. They used to show you a better view. I can see why that sold."
+ },
+ {
+  "id": "loot-junk-4",
+  "take": 4,
+  "place": 4,
+  "title": "Picking up old electronics",
+  "when": "Phones, circuit boards, chips, earpieces",
+  "text": "A translator. It'll say sorry in forty languages, and I've never needed more than one."
+ },
+ {
+  "id": "loot-junk-5",
+  "take": 4,
+  "place": 5,
+  "title": "Picking up old electronics",
+  "when": "Phones, circuit boards, chips, earpieces",
+  "text": "An ident chip. Somebody was allowed to exist, right up to the expiry date."
+ },
+ {
+  "id": "loot-home-1",
+  "take": 4,
+  "place": 6,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "House keys. No house, but people hang on to the keys. They always do."
+ },
+ {
+  "id": "loot-home-2",
+  "take": 4,
+  "place": 7,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "An alarm clock. I can't think what I'd want to be woken up for."
+ },
+ {
+  "id": "loot-home-3",
+  "take": 4,
+  "place": 8,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "A snow globe. A tiny town with bad weather that nobody can leave. I don't need to buy one."
+ },
+ {
+  "id": "loot-home-4",
+  "take": 4,
+  "place": 9,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "A record. There might be music on it. I'll sell it before I find out."
+ },
+ {
+  "id": "loot-home-5",
+  "take": 4,
+  "place": 10,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "A chess king. The rest of them went first, then. That's how it works."
+ },
+ {
+  "id": "loot-home-6",
+  "take": 4,
+  "place": 11,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "Coffee. Real coffee. I'd kill a man for this, and somebody probably did."
+ },
+ {
+  "id": "loot-good-1",
+  "take": 4,
+  "place": 12,
+  "title": "Something worth a lot",
+  "when": "High value finds",
+  "text": "Now that's worth something. Easy. Don't look pleased, it brings people."
+ },
+ {
+  "id": "loot-good-2",
+  "take": 4,
+  "place": 13,
+  "title": "Something worth a lot",
+  "when": "High value finds",
+  "text": "Well, hello. You're coming home with me."
+ },
+ {
+  "id": "loot-good-3",
+  "take": 4,
+  "place": 14,
+  "title": "Something worth a lot",
+  "when": "High value finds",
+  "text": "That's a month's food, just lying there. Which means somebody's coming back for it."
+ },
+ {
+  "id": "loot-good-4",
+  "take": 4,
+  "place": 15,
+  "title": "Something worth a lot",
+  "when": "High value finds",
+  "text": "Fuck me. That's real."
+ },
+ {
+  "id": "loot-bad-1",
+  "take": 4,
+  "place": 16,
+  "title": "Something worth little",
+  "when": "Low value finds",
+  "text": "Rubbish. But it's my rubbish now."
+ },
+ {
+  "id": "loot-bad-2",
+  "take": 4,
+  "place": 17,
+  "title": "Something worth little",
+  "when": "Low value finds",
+  "text": "It's worth nothing. I'll take it anyway. I used to go to sleep dreaming about nothing."
+ },
+ {
+  "id": "loot-bad-3",
+  "take": 4,
+  "place": 18,
+  "title": "Something worth little",
+  "when": "Low value finds",
+  "text": "I've come a long way and risked a lot for this piece of shit."
+ },
+ {
+  "id": "loot-gun-1",
+  "take": 4,
+  "place": 19,
+  "title": "Taking a gun",
+  "when": "Picking up a weapon",
+  "text": "A gun. They're never far from the person who thought it would help."
+ },
+ {
+  "id": "loot-gun-2",
+  "take": 4,
+  "place": 20,
+  "title": "Taking a gun",
+  "when": "Picking up a weapon",
+  "text": "It's dirty, it pulls left, and it's mine. We'll get along."
+ },
+ {
+  "id": "loot-food-1",
+  "take": 4,
+  "place": 21,
+  "title": "Food and drink",
+  "when": "Picking up something to eat",
+  "text": "The label says best before. Before what, it doesn't say."
+ },
+ {
+  "id": "loot-food-2",
+  "take": 4,
+  "place": 22,
+  "title": "Food and drink",
+  "when": "Picking up something to eat",
+  "text": "Tinned something. I've eaten worse, and I've eaten it off the floor."
+ },
+ {
+  "id": "loot-med-1",
+  "take": 4,
+  "place": 23,
+  "title": "Medicine",
+  "when": "Picking up bandages or medicine",
+  "text": "Bandages. There's an optimist in every kitchen drawer."
+ },
+ {
+  "id": "loot-plant-1",
+  "take": 4,
+  "place": 24,
+  "title": "Harvesting an alien plant",
+  "when": "Glowcaps, resin, spore sacs",
+  "text": "It glows, and it's soft, and it leans in when you reach for it. I'm sure that's fine."
+ },
+ {
+  "id": "loot-body-1",
+  "take": 4,
+  "place": 25,
+  "title": "Searching a body",
+  "when": "Going through a dead man's pockets",
+  "text": "Sorry, friend. You'd have done me."
+ },
+ {
+  "id": "loot-body-2",
+  "take": 4,
+  "place": 26,
+  "title": "Searching a body",
+  "when": "Going through a dead man's pockets",
+  "text": "A bit of string, a photograph, and four rounds. I've met kings with less to say for themselves."
+ },
+ {
+  "id": "loot-body-3",
+  "take": 4,
+  "place": 27,
+  "title": "Searching a body",
+  "when": "Going through a dead man's pockets",
+  "text": "His hands are still warm. I tell myself that's the weather."
+ },
+ {
+  "id": "loot-body-4",
+  "take": 4,
+  "place": 28,
+  "title": "Searching a body",
+  "when": "Going through a dead man's pockets",
+  "text": "Somebody's going to wait up for him. I close the coat again when I'm done."
+ },
+ {
+  "id": "loot-full-1",
+  "take": 4,
+  "place": 29,
+  "title": "Pack is full",
+  "when": "No room left",
+  "text": "Any more in this bag and they can bury me with it."
+ },
+ {
+  "id": "see-dead-1",
+  "take": 5,
+  "place": 1,
+  "title": "Old remains",
+  "when": "Skeletons, dried bodies, sheeted rows",
+  "text": "Bones, sat up neatly in a row. They were waiting for somebody. They were very patient."
+ },
+ {
+  "id": "see-dead-2",
+  "take": 5,
+  "place": 2,
+  "title": "Old remains",
+  "when": "Skeletons, dried bodies, sheeted rows",
+  "text": "Somebody covered them up and folded the edges in. Then I suppose there was nobody left to do it for him."
+ },
+ {
+  "id": "see-dead-3",
+  "take": 5,
+  "place": 3,
+  "title": "Old remains",
+  "when": "Skeletons, dried bodies, sheeted rows",
+  "text": "Two of them, holding on to each other. That's one way to win an argument."
+ },
+ {
+  "id": "see-dead-4",
+  "take": 5,
+  "place": 4,
+  "title": "Old remains",
+  "when": "Skeletons, dried bodies, sheeted rows",
+  "text": "I used to say something when I found them. I ran out of things to say about three worlds back."
+ },
+ {
+  "id": "see-robot-1",
+  "take": 5,
+  "place": 5,
+  "title": "Dead machines",
+  "when": "House robots, carriers, old signs",
+  "text": "A house robot, face down in the wet. It'd have made somebody's breakfast every day for years. Nobody even turned it over."
+ },
+ {
+  "id": "see-robot-2",
+  "take": 5,
+  "place": 6,
+  "title": "Dead machines",
+  "when": "House robots, carriers, old signs",
+  "text": "That sign's still talking. Buy now, it says. Buy what, love? There's nothing left."
+ },
+ {
+  "id": "see-robot-3",
+  "take": 5,
+  "place": 7,
+  "title": "Dead machines",
+  "when": "House robots, carriers, old signs",
+  "text": "All these cars, and not one of them ever got off the planet. Most people don't."
+ },
+ {
+  "id": "see-walker-1",
+  "take": 5,
+  "place": 8,
+  "title": "The Fallen",
+  "when": "First sight of the dead walker, or looking up at it",
+  "text": "They cost more than a city, those walkers. They cost several cities, in the end."
+ },
+ {
+  "id": "see-walker-2",
+  "take": 5,
+  "place": 9,
+  "title": "The Fallen",
+  "when": "First sight of the dead walker, or looking up at it",
+  "text": "It came down on its knees. Whoever was in it, I hope they were quick. I hope the people underneath were quicker."
+ },
+ {
+  "id": "see-ship-1",
+  "take": 5,
+  "place": 10,
+  "title": "The capital ship",
+  "when": "Looking up at the ship in the sky",
+  "text": "There it is again, sat up there like it's got a right. You can feel it in your fillings. Somebody up there is having their dinner."
+ },
+ {
+  "id": "see-planet-1",
+  "take": 5,
+  "place": 11,
+  "title": "The ringed planet",
+  "when": "Clear sky",
+  "text": "Pretty, that. All those rings. I've stood on prettier, and they had the same men with the same guns."
+ },
+ {
+  "id": "see-planet-2",
+  "take": 5,
+  "place": 12,
+  "title": "The ringed planet",
+  "when": "Clear sky",
+  "text": "Three people have told me the name of this world, and I've had three different names. I've stopped asking. I don't plan to write to anyone."
+ },
+ {
+  "id": "see-varga-1",
+  "take": 5,
+  "place": 13,
+  "title": "Varga Stack",
+  "when": "Arriving at the tower block",
+  "text": "Varga Stack. Thirteen floors of people who thought it was temporary. I know the type of place. They're the same smell wherever you go."
+ },
+ {
+  "id": "see-cutter-1",
+  "take": 5,
+  "place": 14,
+  "title": "Cutter Yard",
+  "when": "Arriving at the depot",
+  "text": "Cutter Yard. Trams went out of here every morning, once, full of people complaining. Now it's just the bastards who took the building."
+ },
+ {
+  "id": "see-gate-1",
+  "take": 5,
+  "place": 15,
+  "title": "Gate Nine",
+  "when": "Arriving at the Legion gate",
+  "text": "Gate Nine. Clean boots, good lights, and orders from somebody very far away. The Legion can make anywhere look like a prison."
+ },
+ {
+  "id": "see-ember-1",
+  "take": 5,
+  "place": 16,
+  "title": "Ember Row",
+  "when": "Arriving at Ember Row",
+  "text": "Ember Row. Washing's still on the lines. You could almost believe they'd nipped out."
+ },
+ {
+  "id": "see-arcade-1",
+  "take": 5,
+  "place": 17,
+  "title": "Meridian Arcade",
+  "when": "Arriving at the arcade",
+  "text": "Meridian Arcade. I'd have had my nose pressed to that glass as a boy. Now I just walk in through the window."
+ },
+ {
+  "id": "see-lazaret-1",
+  "take": 5,
+  "place": 18,
+  "title": "The Lazaret",
+  "when": "Arriving at the sealed hospital",
+  "text": "The Lazaret. They locked the doors from the outside. You don't do that to people you're planning to cure."
+ },
+ {
+  "id": "see-still-1",
+  "take": 5,
+  "place": 19,
+  "title": "Stillwater",
+  "when": "Arriving at the canal haven",
+  "text": "Stillwater. Kettles on, ropes coiled, somebody mending a net. They look at you like you might track something in. They're right."
+ },
+ {
+  "id": "see-market-1",
+  "take": 5,
+  "place": 20,
+  "title": "The market",
+  "when": "Arriving at the Underside",
+  "text": "The market. Noise, steam, somebody frying something with too many legs. It's the closest thing to a good mood this place has got."
+ },
+ {
+  "id": "see-market-2",
+  "take": 5,
+  "place": 21,
+  "title": "The market",
+  "when": "Arriving at the Underside",
+  "text": "I put the gun away and try to remember what my face does when nobody's shooting at it."
+ },
+ {
+  "id": "see-beast-1",
+  "take": 5,
+  "place": 22,
+  "title": "Alien animals",
+  "when": "Stalkers, striders, hangers, first sight of each",
+  "text": "I don't know what that is. I don't think it's from here. Then again, neither am I."
+ },
+ {
+  "id": "see-beast-2",
+  "take": 5,
+  "place": 23,
+  "title": "Alien animals",
+  "when": "Stalkers, striders, hangers, first sight of each",
+  "text": "Look at the size of that. Go on, you big ugly thing. Keep walking. Nobody here but the rain."
+ },
+ {
+  "id": "see-beast-3",
+  "take": 5,
+  "place": 24,
+  "title": "Alien animals",
+  "when": "Stalkers, striders, hangers, first sight of each",
+  "text": "It's listening. I can see it listening. I've never stood so bloody still in my life."
+ },
+ {
+  "id": "see-husk-1",
+  "take": 5,
+  "place": 25,
+  "title": "Husks",
+  "when": "The new mutants",
+  "text": "That was a person. It's still got the wedding ring on."
+ },
+ {
+  "id": "see-husk-2",
+  "take": 5,
+  "place": 26,
+  "title": "Husks",
+  "when": "The new mutants",
+  "text": "It's trying to say something. I don't stay for the end of it."
+ },
+ {
+  "id": "see-rat-1",
+  "take": 5,
+  "place": 27,
+  "title": "Harmless wildlife",
+  "when": "Rats, crows, dogs",
+  "text": "Rats. They'll be here when all the banners have rotted. Good for them."
+ },
+ {
+  "id": "see-men-1",
+  "take": 5,
+  "place": 28,
+  "title": "Watching enemies unseen",
+  "when": "Hidden, looking at raiders or soldiers",
+  "text": "Four of them round a fire, telling lies. I've sat at that fire. Different world, same lies."
+ },
+ {
+  "id": "see-men-2",
+  "take": 5,
+  "place": 29,
+  "title": "Watching enemies unseen",
+  "when": "Hidden, looking at raiders or soldiers",
+  "text": "He's bored. He's cold, he's bored, and he's thinking about his bed. That's how I'll get past him."
+ },
+ {
+  "id": "see-men-3",
+  "take": 5,
+  "place": 30,
+  "title": "Watching enemies unseen",
+  "when": "Hidden, looking at raiders or soldiers",
+  "text": "Somebody told him that uniform made him part of something. Poor sod."
+ },
+ {
+  "id": "see-music-1",
+  "take": 5,
+  "place": 31,
+  "title": "Music in the world",
+  "when": "The guitarist, a radio playing",
+  "text": "Somebody's playing. Badly, but they're playing. I stop for longer than I should."
+ },
+ {
+  "id": "any-tense-1",
+  "take": 6,
+  "place": 1,
+  "title": "Tense",
+  "when": "Anywhere, when it is dark or close",
+  "text": "Easy. Nobody's here. Keep saying it."
+ },
+ {
+  "id": "any-tense-2",
+  "take": 6,
+  "place": 2,
+  "title": "Tense",
+  "when": "Anywhere, when it is dark or close",
+  "text": "I don't like this."
+ },
+ {
+  "id": "any-tense-3",
+  "take": 6,
+  "place": 3,
+  "title": "Tense",
+  "when": "Anywhere, when it is dark or close",
+  "text": "Something's off. I couldn't tell you what. I've stayed alive on less."
+ },
+ {
+  "id": "any-tense-4",
+  "take": 6,
+  "place": 4,
+  "title": "Tense",
+  "when": "Anywhere, when it is dark or close",
+  "text": "Slow down. You're not late for anything."
+ },
+ {
+  "id": "any-close-1",
+  "take": 6,
+  "place": 5,
+  "title": "Near miss",
+  "when": "After nearly being seen or hit",
+  "text": "That was close. That was far too fucking close."
+ },
+ {
+  "id": "any-close-2",
+  "take": 6,
+  "place": 6,
+  "title": "Near miss",
+  "when": "After nearly being seen or hit",
+  "text": "Still here. God knows why."
+ },
+ {
+  "id": "any-close-3",
+  "take": 6,
+  "place": 7,
+  "title": "Near miss",
+  "when": "After nearly being seen or hit",
+  "text": "If he'd looked left, that would've been my whole life."
+ },
+ {
+  "id": "any-kill-1",
+  "take": 6,
+  "place": 8,
+  "title": "After a kill",
+  "when": "After the fight is over",
+  "text": "He'd have been somebody's favourite, once."
+ },
+ {
+  "id": "any-kill-2",
+  "take": 6,
+  "place": 9,
+  "title": "After a kill",
+  "when": "After the fight is over",
+  "text": "It never gets easier. It just gets quicker."
+ },
+ {
+  "id": "any-kill-3",
+  "take": 6,
+  "place": 10,
+  "title": "After a kill",
+  "when": "After the fight is over",
+  "text": "I didn't want that. I don't suppose he did either."
+ },
+ {
+  "id": "any-kill-4",
+  "take": 6,
+  "place": 11,
+  "title": "After a kill",
+  "when": "After the fight is over",
+  "text": "Stay down. Please."
+ },
+ {
+  "id": "any-hurt-1",
+  "take": 6,
+  "place": 12,
+  "title": "Hurt",
+  "when": "Badly wounded",
+  "text": "I'm leaking. That's not ideal."
+ },
+ {
+  "id": "any-hurt-2",
+  "take": 6,
+  "place": 13,
+  "title": "Hurt",
+  "when": "Badly wounded",
+  "text": "It's only pain. We go back a long way."
+ },
+ {
+  "id": "any-tired-1",
+  "take": 6,
+  "place": 14,
+  "title": "Tired or hungry",
+  "when": "Low energy",
+  "text": "My legs have started a union."
+ },
+ {
+  "id": "any-tired-2",
+  "take": 6,
+  "place": 15,
+  "title": "Tired or hungry",
+  "when": "Low energy",
+  "text": "When did I last eat? If you have to ask, it was too long ago."
+ },
+ {
+  "id": "any-quiet-1",
+  "take": 6,
+  "place": 16,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "Quiet. I used to dream about quiet. It isn't how I pictured it."
+ },
+ {
+  "id": "any-quiet-2",
+  "take": 6,
+  "place": 17,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "One day I'll stop somewhere. I'll have a door, and I'll shut it."
+ },
+ {
+  "id": "any-quiet-3",
+  "take": 6,
+  "place": 18,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "Rain again. I had a job once somewhere it never rained. I'd have sold my teeth for this."
+ },
+ {
+  "id": "any-quiet-4",
+  "take": 6,
+  "place": 19,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "There's always somebody above you. You climb and you climb, and there's always somebody's boots."
+ },
+ {
+  "id": "any-quiet-5",
+  "take": 6,
+  "place": 20,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "I had a name for this feeling when I was a kid. Then I got used to it, and it didn't need one."
+ },
+ {
+  "id": "any-home-1",
+  "take": 6,
+  "place": 21,
+  "title": "Back home",
+  "when": "Coming in through his own door",
+  "text": "Home. Four walls, one kettle, and nobody in it who wants me dead."
+ },
+ {
+  "id": "any-home-2",
+  "take": 6,
+  "place": 22,
+  "title": "Back home",
+  "when": "Coming in through his own door",
+  "text": "Boots off. Door locked. Check the door. Check it again."
+ },
+ {
+  "id": "any-wake-1",
+  "take": 6,
+  "place": 23,
+  "title": "Waking up",
+  "when": "After sleeping",
+  "text": "I slept. Nobody came."
+ },
+ {
+  "id": "any-wake-2",
+  "take": 6,
+  "place": 24,
+  "title": "Waking up",
+  "when": "After sleeping",
+  "text": "I dreamt about the sea again. I've never lived near the sea."
+ },
+ {
+  "id": "any-odd-1",
+  "take": 6,
+  "place": 25,
+  "title": "Something strange, unexplained",
+  "when": "For any new hidden moment, until it has its own line",
+  "text": "No. I'm not having that."
+ },
+ {
+  "id": "any-odd-2",
+  "take": 6,
+  "place": 26,
+  "title": "Something strange, unexplained",
+  "when": "For any new hidden moment, until it has its own line",
+  "text": "I saw it. I know what I saw, and I'm going to spend a long time telling myself I didn't."
+ },
+ {
+  "id": "any-odd-3",
+  "take": 6,
+  "place": 27,
+  "title": "Something strange, unexplained",
+  "when": "For any new hidden moment, until it has its own line",
+  "text": "Right. We don't talk about that. We just walk a bit faster."
+ },
+ {
+  "id": "any-odd-4",
+  "take": 6,
+  "place": 28,
+  "title": "Something strange, unexplained",
+  "when": "For any new hidden moment, until it has its own line",
+  "text": "There's an explanation. There's always an explanation. I hope I never fucking hear it."
+ },
+ {
+  "id": "set-train-1",
+  "take": 6,
+  "place": 29,
+  "title": "Set piece: train",
+  "when": "hush id train",
+  "text": "That line's been dead for longer than I've been alive. The rails are rusted through. So who the hell were they, and why did one of them wave?",
+  "spoiler": true
+ },
+ {
+  "id": "set-eye-1",
+  "take": 6,
+  "place": 30,
+  "title": "Set piece: walker wakes",
+  "when": "hush id eye",
+  "text": "It looked at me. All those years face down in the mud, and it picked its head up and it looked at me. I just stood there with my mouth open, like a kid at a window.",
+  "spoiler": true
+ },
+ {
+  "id": "set-lift2-1",
+  "take": 6,
+  "place": 31,
+  "title": "Set piece: rubble rises",
+  "when": "hush id lift2",
+  "text": "Bricks. Bricks, hanging in the air like they'd forgotten what they were for. Something in this wreck is still running, and it doesn't know the war's over.",
+  "spoiler": true
+ },
+ {
+  "id": "set-ring-1",
+  "take": 6,
+  "place": 32,
+  "title": "Set piece: telephone",
+  "when": "hush id ring",
+  "text": "Those were my boots. On the line. That was me, a minute ago, walking up to answer it. And something at the other end picked up first.",
+  "spoiler": true
+ },
+ {
+  "id": "set-prints-1",
+  "take": 6,
+  "place": 33,
+  "title": "Set piece: footprints",
+  "when": "hush id prints",
+  "text": "Bare feet. Wet. They went right past me in the dark, close enough to touch, and they stopped. I'm not going to look where they stopped. All right. I looked.",
+  "spoiler": true
+ },
+ {
+  "id": "set-lift-1",
+  "take": 6,
+  "place": 34,
+  "title": "Set piece: lobby lift",
+  "when": "hush id lift",
+  "text": "There's no power in this building. There hasn't been for years. And this building hasn't got nine floors under it either. Whatever knocked, it's gone back down there, and it can bloody well stay.",
+  "spoiler": true
+ },
+ {
+  "id": "set-windows-1",
+  "take": 6,
+  "place": 35,
+  "title": "Set piece: lit windows",
+  "when": "hush id windows",
+  "text": "Every window. Every single one, with somebody stood in it. And then they all put their heads on one side, like you do when you're trying to remember a face. I've never felt so looked at in my life.",
+  "spoiler": true
+ },
+ {
+  "id": "set-lamp-1",
+  "take": 6,
+  "place": 36,
+  "title": "Set piece: street lamp",
+  "when": "hush id lamp",
+  "text": "He was at the far end of the street. Then he wasn't. I didn't blink, the light did. He's gone now, and he's left his shoes. Neat, side by side. Like he'd come home.",
+  "spoiler": true
+ },
+ {
+  "id": "set-table-1",
+  "take": 6,
+  "place": 37,
+  "title": "Set piece: laid table",
+  "when": "hush id table",
+  "text": "Four places laid, and three of them sat down. I know who the fourth was for. I waited my whole childhood for somebody to set me a place at a table. I'm not taking that one.",
+  "spoiler": true
+ },
+ {
+  "id": "set-till-1",
+  "take": 6,
+  "place": 38,
+  "title": "Set piece: filling station voice",
+  "when": "hush id till",
+  "text": "It counted my rounds. It priced my bag. Fine, machines do that. But it said the gentleman behind me had already paid. There's nobody behind me. I've checked. I'm going to keep checking.",
+  "spoiler": true
+ },
+ {
+  "id": "set-yard-1",
+  "take": 6,
+  "place": 39,
+  "title": "Set piece: knocking containers",
+  "when": "hush id yard",
+  "text": "I knocked back. Why did I knock back? You don't knock back. It's in all of them. It's in every single one of them, and now it knows I'm here.",
+  "spoiler": true
+ },
+ {
+  "id": "set-other-1",
+  "take": 6,
+  "place": 40,
+  "title": "Set piece: the other one",
+  "when": "hush id other",
+  "text": "Same coat. Same gun, same walk, same bad knee. I moved and he moved. Then he did something I hadn't done yet. I'd like to know which of us is supposed to be here.",
+  "spoiler": true
+ },
+ {
+  "id": "set-door-1",
+  "take": 6,
+  "place": 41,
+  "title": "Set piece: photograph at home",
+  "when": "hush id door",
+  "text": "That's my bed. That's me in it. Somebody stood right there, in my own house, close enough to hear me breathe, and all they took was a picture. I'd have preferred it if they'd robbed me.",
+  "spoiler": true
+ }
+]

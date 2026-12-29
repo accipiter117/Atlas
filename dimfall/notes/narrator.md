@@ -1,0 +1,65 @@
+# Dimfall: the narrator, and choices about his story
+
+The log of what has been decided, so later work (more lines, other voices, other maps, the intro mission) stays consistent. Add to it, with a date, whenever something is settled.
+
+**Spoilers:** Matthew has not found every set piece and does not want them described. Never mention the lines marked `spoiler` in `narration.json`, or the end of `suno/take-6.txt`, in a reply to him.
+
+## Who he is (Matthew, 29 Dec 2026)
+
+- The player's character, thinking to himself in the first person. The main influence is the tired inner voice of film noir and future-noir detectives. An early plan leaned too much on Metro, and Matthew asked to move away from that.
+- A drifter who takes work as a bounty hunter, scavenger, messenger and whatever else comes up.
+- An orphan. He grew up either in the gutters of a hive city or somewhere rural and hostile. **Not decided.** Lines must fit both.
+- He has earned a kind of freedom by being good at making money, but never gets clear of danger, oppression or pollution.
+- His past is not decided yet. Keep any mention of it open and vague. Later maps will be other planets, and he will compare them with his own life once he has a past.
+- He does not know which planet he is on. He was dumped here, has heard three names for it and has stopped asking. The game never settles it.
+
+## The wider world
+
+- Ruled by planet-sized empires, techno-feudal corporations, the odd alien faction and intergalactic crime syndicates. He treats them like weather: always overhead, never his to change.
+
+## Planned
+
+- **Intro mission, used as the tutorial:** he has just lost all his gear, barely got away with his life, and been dumped on a new planet to start again from nothing.
+- **Other maps:** other planets.
+- **Other voices:** the radio voice on arrival is the likely next one. It is somebody else speaking to him, not the narrator.
+
+## Voice and style
+
+- Low, worn, British, in his 40s.
+- Swears properly, but only now and then, so that it lands.
+- Getting in and out: a short paragraph. Set pieces: 2 to 3 lines. Everything else: 1 to 2 sentences.
+- Dry, observant, plain words. No long explanations and no speeches. No em or en dashes.
+- He thinks it, so enemies never hear it. He should stay quiet during a fight, and should not repeat himself in one trip.
+- Loot lists, prices and kill counts stay as written text on the screen.
+
+## The lines
+
+- `narration.json` holds every line: its id, the Suno take it is in, its place in that take, when it plays, and the words.
+- `suno/take-1.txt` to `take-6.txt` are the same lines, ready to paste.
+- 150 lines: 15 going in, 34 getting out (29 for the ways out, 5 for losing everything), 29 on loot, 31 on things he sees, 28 for anywhere, 13 set pieces.
+- Lines with the id `any-odd` are for new hidden moments that do not have a line of their own yet.
+- **Not in the game yet.** It still shows the older second-person text.
+
+## Recording on Suno
+
+- Matthew has a limited number of downloads a month, so many lines go into one take, and the download is cut up afterwards.
+- Keep each take under about 4,500 characters. The lyrics box holds 5,000 and a song can run to 8 minutes, but this is slow speech with pauses.
+- Style box:
+
+> Solo spoken word monologue, one British man in his 40s, low worn gravelly voice, dry and tired, close to the microphone, noir detective inner thoughts, quiet and unhurried, natural talking rhythm, plain speech, never sung, no melody, a full second of silence between each passage, completely dry studio recording, voice only, a cappella, no music at any point
+
+- Exclude box:
+
+> music, singing, melody, beat, drums, bass, guitar, piano, synth, strings, ambient pad, choir, backing vocals, harmonies, ad libs, rap, reverb, echo, sound effects, crowd, intro, outro, American accent, female vocals
+
+## When the recordings arrive
+
+1. Split at the silences and match the clips to `narration.json` by take and place.
+2. Check that the number of clips matches the number of lines before naming anything.
+3. Trim, even out the volume and save as small audio files.
+4. Matthew listens to the parts he already knows. Claude cannot judge the sound.
+5. Change the text on the screen to match what is spoken.
+
+## Log
+
+- **29 Dec 2026:** narrator chosen as the first voice. All of the above decided, and the first 150 lines written. The numbers and wording are Claude's, to be changed freely.
