@@ -1,0 +1,76 @@
+"""cut.py TAKE file : split a Suno Speech take into its lines, using the start times Suno stores in the file."""
+import sys,re,json,subprocess,os
+import numpy as np
+from scipy.io import wavfile
+take=int(sys.argv[1]); F=sys.argv[2]; SR=48000
+J=sorted([x for x in json.load(open('/home/claude/atlas/dimfall/notes/narration.json')) if x['take']==take],key=lambda x:x['place'])
+srt=subprocess.run(['ffmpeg','-v','error','-i',F,'-map','0:s:0','-f','srt','-'],capture_output=True,text=True).stdout
+cues=[]
+for b in re.split(r'\n\n+(?=\d+\n)',srt.strip()):
+    L=b.split('\n'); h,m,s=L[1].split(' --> ')[0].replace(',','.').split(':'); cues.append((int(h)*3600+int(m)*60+float(s),' '.join(L[2:]).strip()))
+N=lambda t:re.sub(r'[^a-z0-9]+',' ',t.lower()).strip()
+# a paragraph may come as more than one cue: join until it matches
+st=[];i=0
+for x in J:
+    a=i; t=''
+    while i<len(cues) and len(N(t))<len(N(x['text'])): t+=' '+cues[i][1]; i+=1
+    print(x['id'],round(cues[a][0],2) if a<len(cues) else None,'words match' if N(t)==N(x['text']) else 'DIFFERENT: '+t[:90]); st.append(cues[a][0])
+subprocess.run(['ffmpeg','-v','error','-y','-i',F,'-map','0:a:0','-ac','1','-ar',str(SR),'/tmp/tk.wav'])
+_,a=wavfile.read('/tmp/tk.wav'); a=a.astype(np.float32)/32768; H=480
+e=20*np.log10(np.sqrt(np.convolve(a**2,np.ones(H)/H,'same')[::H]+1e-12)+1e-9)
+vo=e>-42
+# runs of voice, joined over gaps shorter than .12 s, specks dropped
+R=[];on=None
+for k,v in enumerate(np.append(vo,False)):
+    if v and on is None: on=k
+    if not v and on is not None: R.append([on,k]); on=None
+M=[]
+for r in R:
+    if M and r[0]-M[-1][1]<12: M[-1][1]=r[1]
+    else: M.append(r)
+M=[r for r in M if r[1]-r[0]>=6]
+G=[(M[k][1],M[k+1][0]) for k in range(len(M)-1)]
+from align import align,words
+subprocess.run(['ffmpeg','-v','error','-y','-i',F,'-map','0:a:0','-ac','1','-ar','16000','/tmp/t16.wav']); _,a16=wavfile.read('/tmp/t16.wav'); END=len(a16)/16000
+os.makedirs(f'clips/{take}',exist_ok=True); rep=[]; at=lambda f:int(f*H)
+def ramp(y,p,q): 
+    y=y.copy(); n=min(int(p*SR),len(y)//3); m=min(int(q*SR),len(y)//3); y[:n]*=np.linspace(0,1,n); y[-m:]*=np.linspace(1,0,m); return y
+AL=[]
+for k,x in enumerate(J):
+    W=words(x['text']); r=None; tries=[]
+    for p0,p1 in ((-.3,-.06),(-.05,-.06),(-.05,-.4),(-.6,-.06),(-.15,-1.),(.05,-1.5),(-.3,.3),(-1.,-.06),(0,-2.2)):
+        w0=max(0,st[k]+p0); w1=min(END,(st[k+1]+p1 if k+1<len(J) else END+min(0,p1))); r=align(a16[int(w0*16000):int(w1*16000)],x['text'])
+        if r and len(r)==len(W): break
+    if not r or len(r)!=len(W): print('!!',x['id'],'did not line up'); AL.append(None); continue
+    AL.append([(q,w0+b,w0+c) for q,b,c in r])
+for k,x in enumerate(J):
+    r=AL[k]
+    if not r: continue
+    # what follows each word: full stop, comma or nothing
+    P=[]; 
+    for tok in x['text'].split():
+        n=len(words(tok)); P+=['']*(n-1)+(['.' if re.search(r'[.?!]$',tok) else ',' if tok.endswith(',') else ''] if n else [])
+    assert len(P)==len(r),(x['id'],len(P),len(r))
+    lo=(AL[k-1][-1][2]+.05 if k and AL[k-1] else 0); hi=(AL[k+1][0][1]-.05 if k+1<len(J) and AL[k+1] else END)
+    # voice runs that hold words; a run with no word in it is a breath
+    seg=[]
+    for m0,m1 in M:
+        b,c=max(m0/100,lo),min(m1/100,hi)
+        if c-b<.05: continue
+        ws=[i for i,(q,u,v) in enumerate(r) if u<c-.03]; seg.append([b,c,0,ws[-1] if ws else 0])
+    seg=[q for q in seg if q[0]<r[-1][2]-.02 and q[1]>r[0][1]+.02]
+    seg[0][0]=max(lo,min(seg[0][0],r[0][1])) if r[0][1]-seg[0][0]<.35 else r[0][1]-.06
+    if abs(st[k]-r[0][1])<.6: seg[0][0]=max(seg[0][0],st[k]-.12)
+    out=[]; long=0; mid=0
+    for q,(b,c,i0,i1) in enumerate(seg):
+        pre=.07 if q==0 else min(.08,(b-seg[q-1][1])/2); g=seg[q+1][0]-c if q+1<len(seg) else None; post=.2 if g is None else min(.14,g/2)
+        p=a[max(0,int((b-pre)*SR)):int((c+post)*SR)]; out.append(ramp(p,min(pre,.03),min(post,.08)))
+        if g is not None:
+            want={'.':.62+.1*min(g,3),',':.36,'':.16}[P[i1]]; new=min(g,want); fill=new-post-min(.08,g/2); long+=g>.7; mid+=(P[i1]=='' and g>.35)
+            if fill>0: out.append(np.zeros(int(fill*SR),np.float32))
+            elif fill<0 and g>.05: out[-1]=out[-1][:max(SR//10,len(out[-1])+int(fill*SR))]; out[-1]=ramp(out[-1],.002,.02)
+    tight=np.concatenate(out); whole=ramp(a[int(max(0,seg[0][0]-.07)*SR):int((seg[-1][1]+.2)*SR)],.02,.08)
+    for nm,y in (('slow',whole),('tight',tight)):
+        z=np.abs(y); v=y[np.convolve(z,np.ones(2400)/2400,'same')>.008]; y=(y*10**((-20-20*np.log10(np.sqrt((v**2).mean())))/20)).astype(np.float32); wavfile.write(f'/tmp/{nm}.wav',SR,y); subprocess.run(['ffmpeg','-v','error','-y','-i',f'/tmp/{nm}.wav','-af','highpass=f=60,alimiter=limit=0.8:level=0','-ar','44100','-ac','1','-c:a','libmp3lame','-q:a','5',f"clips/{take}/{x['id']}{'' if nm=='tight' else '.slow'}.mp3"])
+    rep.append((len(whole)/SR,len(tight)/SR)); print(f"{x['id']:11s} {len(whole)/SR:5.1f} -> {len(tight)/SR:5.1f}s  starts '{r[0][0]}' {r[0][1]:.2f} ends '{r[-1][0]}' {r[-1][2]:.2f}  long pauses {long}, mid-phrase {mid}")
+print('total',round(sum(r[0] for r in rep)),'->',round(sum(r[1] for r in rep)),'s')

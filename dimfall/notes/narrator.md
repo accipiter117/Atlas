@@ -65,3 +65,4 @@ The log of what has been decided, so later work (more lines, other voices, other
 
 - **29 Dec 2026:** narrator chosen as the first voice. All of the above decided, and the first 150 lines written. The numbers and wording are Claude's, to be changed freely.
 - **29 Dec 2026:** switched from Suno's song page to its Speech page (Matthew has Suno Pro).
+- **29 Dec 2026:** take 1 recorded and cut into 15 lines (`audio/narration/`, named by line id). Suno stores the start time of every paragraph inside the m4a, and `dev/voice/cut.py` uses it. He left about two seconds between sentences and sometimes stopped mid-phrase, so the pauses are shortened by what the punctuation calls for. **Ask for the m4a from Suno, not an mp3 or wav**, to keep the timings.
