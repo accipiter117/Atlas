@@ -1,5 +1,8 @@
 # Changelog
 
+## A Not So Fragile Antiquity and Over the Top: 1815: the followed unit sits low on the screen (Dec 2026)
+- When the camera follows a selected unit it now keeps it in the lower middle of the screen (about 70 per cent of the
+  way down) instead of dead centre, so you see the ground ahead of it. The focus of the lens follows it there.
 ## Dimfall: a way out when you are stuck (Dec 2026)
 - A save that puts you in or beyond the wall at the edge of the map now steps you to the nearest
   open ground when it loads. Before, you could be pinned there with no way to move. What you carry
