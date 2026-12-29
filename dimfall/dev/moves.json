@@ -276,21 +276,11 @@
  },
  {
   "id": "fallb",
-  "name": "Fall back",
+  "name": "Knocked down",
   "group": "Hit",
   "setup": "open_({hol:0});",
   "n": 75,
   "tick": "S.back=1;S.fall=Math.max(0,Math.min(1,(i-8)/28));",
-  "loop": 0,
-  "skip": 0
- },
- {
-  "id": "fallf",
-  "name": "Fall forward",
-  "group": "Hit",
-  "setup": "open_({hol:0});",
-  "n": 75,
-  "tick": "S.back=-1;S.fall=Math.max(0,Math.min(1,(i-8)/28));",
   "loop": 0,
   "skip": 0
  }
