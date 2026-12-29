@@ -1,0 +1,19 @@
+{
+ "about": "Example: put the camera somewhere and take a picture. Q(area,x,z,yaw,third,pitch) and at_(area,x,y,z,yaw,pitch).",
+ "size": [
+  640,
+  360
+ ],
+ "cols": 2,
+ "setup": "await G.go('zone');G.HU.rest=1e9;G.SKY.wait=1e9;S.mode='play';S.hol=true;const st=document.createElement('style');st.textContent='body>*:not(canvas):not(script){visibility:hidden!important}';document.head.append(st);window.Q=(b,x,z,yaw,third=true,p=0)=>{const s=G.sites[b];S.pos.set(x+s.off[0]-G.site.off[0],0,z+s.off[1]-G.site.off[1]);G.cross(s);S.pos.set(x,groundAt(x,z,2),z);S.third=third;G.look=[yaw,p];S.yaw=yaw;S.hp=1;S.dead=0;fq(14,.04);S.fade=1;G.dry=false;G.frame(.02);G.dry=true;return [S.pos.y.toFixed(2),LAND.ref.toFixed(2),LAND.slope(x,z).toFixed(2)].join()};window.at_=(b,x,y,z,w,p=0)=>{Q(b,x,z,w,false,p);S.pos.set(x,groundAt(x,z,y+.4),z);S.torch=false;G.Own.lamps.head=0;G.Own.lamps.head=1;G.look=[w,p];S.yaw=w;fq(8,.03);S.hp=1;S.dead=0;S.fade=1;S.hol=true;G.dry=false;G.frame(.02);G.dry=true;return S.pos.y.toFixed(1)};",
+ "shots": [
+  [
+   "market",
+   "return Q('zfly',0,30,0)"
+  ],
+  [
+   "the Fallen",
+   "return Q('zfall',0,40,0)"
+  ]
+ ]
+}
