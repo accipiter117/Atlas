@@ -1854,6 +1854,7 @@ Matthew: the whole point of Rally is to restore morale mid fight, including in a
 cooldown and the living officer are what keep it from making units unbreakable. Both games.
 
 ## Dimfall: a finished copy, not the workshop (Dec 2026)
+Since 29 Dec 2026 this page is the one Matthew plays, so it is the live version. New work is tried on claude.ai first.
 Dimfall is built and tested on claude.ai, where a change can be tried in seconds, and finished versions are copied
 here whole. So dimfall/ is not linted by this repo (its scripts share one set of globals by design, which the lint
 rules cannot follow); it is checked by its own tests where it is made. The writing-style check still covers it. The
