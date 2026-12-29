@@ -38,7 +38,7 @@ subprocess.run(['ffmpeg','-v','error','-y','-i',F,'-map','0:a:0','-ac','1','-ar'
 os.makedirs(f'clips/{take}',exist_ok=True); rep=[]; at=lambda f:int(f*H)
 def ramp(y,p,q): 
     y=y.copy(); n=min(int(p*SR),len(y)//3); m=min(int(q*SR),len(y)//3); y[:n]*=np.linspace(0,1,n); y[-m:]*=np.linspace(1,0,m); return y
-AL=[]
+AL=[]; LOOSE=set()
 for k,x in enumerate(J):
     W=words(x['text']); r=None; tries=[]
     for p0,p1 in ((-.3,-.06),(-.05,-.06),(-.05,-.4),(-.6,-.06),(-.15,-1.),(.05,-1.5),(-.3,.3),(-1.,-.06),(0,-2.2)):
@@ -46,7 +46,8 @@ for k,x in enumerate(J):
         if r and len(r)==len(W):
             q=[(q,w0+b,w0+c) for q,b,c in r]; tries.append(q)
             if k+1==len(J) or q[-1][2]<st[k+1]-.7: break
-    if not tries: print('!!',x['id'],'did not line up'); AL.append(None); continue
+    if not tries: # no word times: keep every sound between the marks, and treat every gap as a full stop
+        lo,hi=st[k]-.2,(st[k+1]-.6 if k+1<len(J) else END); q=[(m0/100,m1/100) for m0,m1 in M if m0/100>=lo and m1/100<=hi+.05]; print('!!',x['id'],'did not line up, cut by sound alone'); n=len(W); AL.append([(w,q[0][0] if i==0 else (q[0][0]+(q[-1][0]-q[0][0])*i/n),q[-1][1] if i==n-1 else q[0][0]+(q[-1][0]-q[0][0])*(i+.5)/n) for i,w in enumerate(W)]); LOOSE.add(x['id']); continue
     AL.append(min(tries,key=lambda q:q[-1][2]))
 for k,x in enumerate(J):
     r=AL[k]
@@ -55,6 +56,7 @@ for k,x in enumerate(J):
     P=[]; 
     for tok in x['text'].split():
         n=len(words(tok)); P+=['']*(n-1)+(['.' if re.search(r'[.?!]$',tok) else ',' if tok.endswith(',') else ''] if n else [])
+    if x['id'] in LOOSE: P=['.']*len(r)
     assert len(P)==len(r),(x['id'],len(P),len(r))
     lo=(AL[k-1][-1][2]+.05 if k and AL[k-1] else 0); hi=(AL[k+1][0][1]-.05 if k+1<len(J) and AL[k+1] else END)
     # voice runs that hold words; a run with no word in it is a breath
@@ -64,7 +66,7 @@ for k,x in enumerate(J):
         if c-b<.05: continue
         ws=[i for i,(q,u,v) in enumerate(r) if u<c-.03]; seg.append([b,c,0,ws[-1] if ws else 0])
     seg=[q for q in seg if q[0]<r[-1][2]-.02 and q[1]>r[0][1]+.02]
-    seg[0][0]=max(lo,min(seg[0][0],r[0][1])) if r[0][1]-seg[0][0]<.35 else r[0][1]-.06
+    seg[0][0]=max(lo,min(seg[0][0],r[0][1])) if r[0][1]-seg[0][0]<.35 or abs(seg[0][0]-st[k])<.2 else r[0][1]-.06
     print('   ',x['id'],'cue',round(st[k],2),'word',round(r[0][1],2),'cut',round(seg[0][0],2),'quiet before',round(seg[0][0]-max([0]+[m1/100 for m0,m1 in M if m1/100<=seg[0][0]+.01]),2))
     out=[]; long=0; mid=0
     for q,(b,c,i0,i1) in enumerate(seg):
