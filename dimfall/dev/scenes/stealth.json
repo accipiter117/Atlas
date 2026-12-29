@@ -1,0 +1,10 @@
+{
+ "about": "Crouched 6 m behind every patrol for 30 seconds. Warned or attacked must be 0.",
+ "setup": "",
+ "shots": [
+  [
+   "stealth",
+   "G.dry=true;const L=[];const f=n=>{for(let i=0;i<n;i++)G.frame(.033)},put=(b,x,y,z)=>{const B=G.sites[b];if(G.site!==B)G.cross(B);S.pos.set(x,y,z);S.eye=y+1.6};let runs=0,warn=0,look=0;for(const sky of ['dusk']){G.Own.sky.zone=sky;for(const n of ['zcourt','zcamp','zrow','zfly','zarc']){for(let k=0;k<(n==='zarc'?14:7);k++){await G.go('zone');put(n,0,40,0);const all=G.RD.all,g=all[k];if(!g||g.dead||g.plan.gone||g.plan.face)continue;all.forEach(q=>{if(q!==g){q.dead=true;q.settled=true;q.S.pos.set(0,-80,0)}});S.torch=false;S.crouchOn=true;S.crouch=1;runs++;G.HU.rest=1e9;let w=0,l=0;for(let i=0;i<900;i++){const q=g.S;S.pos.set(q.pos.x+Math.sin(q.yaw)*6,q.pos.y,q.pos.z+Math.cos(q.yaw)*6);S.vx=S.vz=0;S.hp=1;S.dead=0;S.lung=0;S.vy=0;G.frame(.033);if(g.mode==='warn'||g.mode==='fight')w=1;if(g.mode==='look')l=1}warn+=w;if(w)L.push(n+k+sky);look+=l}}}return 'crouched 6 m behind each patrol for 30 s: '+runs+' runs, warned or attacked '+warn+', got curious '+look+' '+L.join(',')"
+  ]
+ ]
+}
