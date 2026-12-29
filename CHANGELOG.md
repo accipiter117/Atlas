@@ -1,5 +1,12 @@
 # Changelog
 
+## Dimfall: things to do in safe places (Dec 2026)
+- Matthew plays Dimfall here now, so this is the live version from this point on.
+- Home: split wood, light the stove, make coffee, sit by the fire, clean the gun in your hands, wash, throw knives.
+- Market: carry sacks and water, feed the fire, wind the dynamo, look after Mudge, the knife stall, a game of bones.
+- Stillwater: haul the eel trap, scrub the deck.
+- People you help pay in kind, and small gifts turn up at home the more you do.
+
 ## Dimfall: added, with its own page (Dec 2026)
 - Matthew's stealth and scavenging shooter, built as a claude.ai artifact, now also has a page here at dimfall/.
 - New on its title screen: "Move your saves", which turns every save, everything you own and your settings into one
