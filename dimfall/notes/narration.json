@@ -304,241 +304,9 @@
   "text": "No filter. I knew it when I threw the switch, and I threw it anyway, because of what was behind me. I don't remember the last mile. I remember the floor. If I'd died down there, the car would've carried on and delivered me. That's service."
  },
  {
-  "id": "loot-junk-1",
-  "take": 4,
-  "place": 1,
-  "title": "Picking up old electronics",
-  "when": "Phones, circuit boards, chips, earpieces",
-  "text": "Dead phone. Somebody's whole life in there, and I'm going to sell it for the copper."
- },
- {
-  "id": "loot-junk-2",
-  "take": 4,
-  "place": 2,
-  "title": "Picking up old electronics",
-  "when": "Phones, circuit boards, chips, earpieces",
-  "text": "A circuit board. Some clever sod made this so well it outlived everyone who knew what it was for."
- },
- {
-  "id": "loot-junk-3",
-  "take": 4,
-  "place": 3,
-  "title": "Picking up old electronics",
-  "when": "Phones, circuit boards, chips, earpieces",
-  "text": "Smart glasses. They used to show you a better view. I can see why that sold."
- },
- {
-  "id": "loot-junk-4",
-  "take": 4,
-  "place": 4,
-  "title": "Picking up old electronics",
-  "when": "Phones, circuit boards, chips, earpieces",
-  "text": "A translator. It'll say sorry in forty languages, and I've never needed more than one."
- },
- {
-  "id": "loot-junk-5",
-  "take": 4,
-  "place": 5,
-  "title": "Picking up old electronics",
-  "when": "Phones, circuit boards, chips, earpieces",
-  "text": "An ident chip. Somebody was allowed to exist, right up to the expiry date."
- },
- {
-  "id": "loot-home-1",
-  "take": 4,
-  "place": 6,
-  "title": "Picking up household things",
-  "when": "Clocks, keys, records, games, snow globes",
-  "text": "House keys. No house, but people hang on to the keys. They always do."
- },
- {
-  "id": "loot-home-2",
-  "take": 4,
-  "place": 7,
-  "title": "Picking up household things",
-  "when": "Clocks, keys, records, games, snow globes",
-  "text": "An alarm clock. I can't think what I'd want to be woken up for."
- },
- {
-  "id": "loot-home-3",
-  "take": 4,
-  "place": 8,
-  "title": "Picking up household things",
-  "when": "Clocks, keys, records, games, snow globes",
-  "text": "A snow globe. A tiny town with bad weather that nobody can leave. I don't need to buy one."
- },
- {
-  "id": "loot-home-4",
-  "take": 4,
-  "place": 9,
-  "title": "Picking up household things",
-  "when": "Clocks, keys, records, games, snow globes",
-  "text": "A record. There might be music on it. I'll sell it before I find out."
- },
- {
-  "id": "loot-home-5",
-  "take": 4,
-  "place": 10,
-  "title": "Picking up household things",
-  "when": "Clocks, keys, records, games, snow globes",
-  "text": "A chess king. The rest of them went first, then. That's how it works."
- },
- {
-  "id": "loot-home-6",
-  "take": 4,
-  "place": 11,
-  "title": "Picking up household things",
-  "when": "Clocks, keys, records, games, snow globes",
-  "text": "Coffee. Real coffee. I'd kill a man for this, and somebody probably did."
- },
- {
-  "id": "loot-good-1",
-  "take": 4,
-  "place": 12,
-  "title": "Something worth a lot",
-  "when": "High value finds",
-  "text": "Now that's worth something. Easy. Don't look pleased, it brings people."
- },
- {
-  "id": "loot-good-2",
-  "take": 4,
-  "place": 13,
-  "title": "Something worth a lot",
-  "when": "High value finds",
-  "text": "Well, hello. You're coming home with me."
- },
- {
-  "id": "loot-good-3",
-  "take": 4,
-  "place": 14,
-  "title": "Something worth a lot",
-  "when": "High value finds",
-  "text": "That's a month's food, just lying there. Which means somebody's coming back for it."
- },
- {
-  "id": "loot-good-4",
-  "take": 4,
-  "place": 15,
-  "title": "Something worth a lot",
-  "when": "High value finds",
-  "text": "Fuck me. That's real."
- },
- {
-  "id": "loot-bad-1",
-  "take": 4,
-  "place": 16,
-  "title": "Something worth little",
-  "when": "Low value finds",
-  "text": "Rubbish. But it's my rubbish now."
- },
- {
-  "id": "loot-bad-2",
-  "take": 4,
-  "place": 17,
-  "title": "Something worth little",
-  "when": "Low value finds",
-  "text": "It's worth nothing. I'll take it anyway. I used to go to sleep dreaming about nothing."
- },
- {
-  "id": "loot-bad-3",
-  "take": 4,
-  "place": 18,
-  "title": "Something worth little",
-  "when": "Low value finds",
-  "text": "I've come a long way and risked a lot for this piece of shit."
- },
- {
-  "id": "loot-gun-1",
-  "take": 4,
-  "place": 19,
-  "title": "Taking a gun",
-  "when": "Picking up a weapon",
-  "text": "A gun. They're never far from the person who thought it would help."
- },
- {
-  "id": "loot-gun-2",
-  "take": 4,
-  "place": 20,
-  "title": "Taking a gun",
-  "when": "Picking up a weapon",
-  "text": "It's dirty, it pulls left, and it's mine. We'll get along."
- },
- {
-  "id": "loot-food-1",
-  "take": 4,
-  "place": 21,
-  "title": "Food and drink",
-  "when": "Picking up something to eat",
-  "text": "The label says best before. Before what, it doesn't say."
- },
- {
-  "id": "loot-food-2",
-  "take": 4,
-  "place": 22,
-  "title": "Food and drink",
-  "when": "Picking up something to eat",
-  "text": "Tinned something. I've eaten worse, and I've eaten it off the floor."
- },
- {
-  "id": "loot-med-1",
-  "take": 4,
-  "place": 23,
-  "title": "Medicine",
-  "when": "Picking up bandages or medicine",
-  "text": "Bandages. There's an optimist in every kitchen drawer."
- },
- {
-  "id": "loot-plant-1",
-  "take": 4,
-  "place": 24,
-  "title": "Harvesting an alien plant",
-  "when": "Glowcaps, resin, spore sacs",
-  "text": "It glows, and it's soft, and it leans in when you reach for it. I'm sure that's fine."
- },
- {
-  "id": "loot-body-1",
-  "take": 4,
-  "place": 25,
-  "title": "Searching a body",
-  "when": "Going through a dead man's pockets",
-  "text": "Sorry, friend. You'd have done me."
- },
- {
-  "id": "loot-body-2",
-  "take": 4,
-  "place": 26,
-  "title": "Searching a body",
-  "when": "Going through a dead man's pockets",
-  "text": "A bit of string, a photograph, and four rounds. I've met kings with less to say for themselves."
- },
- {
-  "id": "loot-body-3",
-  "take": 4,
-  "place": 27,
-  "title": "Searching a body",
-  "when": "Going through a dead man's pockets",
-  "text": "His hands are still warm. I tell myself that's the weather."
- },
- {
-  "id": "loot-body-4",
-  "take": 4,
-  "place": 28,
-  "title": "Searching a body",
-  "when": "Going through a dead man's pockets",
-  "text": "Somebody's going to wait up for him. I close the coat again when I'm done."
- },
- {
-  "id": "loot-full-1",
-  "take": 4,
-  "place": 29,
-  "title": "Pack is full",
-  "when": "No room left",
-  "text": "Any more in this bag and they can bury me with it."
- },
- {
   "id": "out-rail-1",
   "take": 4,
-  "place": 30,
+  "place": 1,
   "title": "Out by railcar, masked",
   "when": "Through the tunnel with a mask on",
   "text": "Four miles of tunnel, and the only light was the one I brought. The wheels screamed the whole way. I kept thinking I saw platforms go by, and people on them, waiting. I didn't look twice. Then there was daylight, or what they call daylight here, and I've never been so pleased to see something so grey."
@@ -546,7 +314,7 @@
  {
   "id": "out-rail-2",
   "take": 4,
-  "place": 31,
+  "place": 2,
   "title": "Out by railcar, masked",
   "when": "Through the tunnel with a mask on",
   "text": "Somebody dug this once, with pay packets and a brass band at the end. Now it's me and a railcar that should've been scrap before I was born. You can hear yourself breathe in the mask. After a mile it starts to sound like company. After three you wish it would shut up."
@@ -554,82 +322,98 @@
  {
   "id": "out-rail-3",
   "take": 4,
-  "place": 32,
+  "place": 3,
   "title": "Out by railcar, masked",
   "when": "Through the tunnel with a mask on",
   "text": "I threw the breaker and woke up half the city. There's no sneaking out by rail. You just go, and you let them hear you going, and you trust that nothing in the tunnel has got up to see what the noise is. This time nothing had. I didn't slow down to make sure."
  },
  {
-  "id": "any-quiet-1",
+  "id": "loot-junk-1",
   "take": 4,
-  "place": 33,
-  "title": "Quiet moment",
-  "when": "Nothing happening, safe or nearly safe",
-  "text": "Quiet. I used to dream about quiet. It isn't how I pictured it."
+  "place": 4,
+  "title": "Picking up old electronics",
+  "when": "Phones, circuit boards, chips, earpieces",
+  "text": "Dead phone. Somebody's whole life in there, and I'm going to sell it for the copper."
  },
  {
-  "id": "any-quiet-2",
+  "id": "loot-junk-2",
   "take": 4,
-  "place": 34,
-  "title": "Quiet moment",
-  "when": "Nothing happening, safe or nearly safe",
-  "text": "One day I'll stop somewhere. I'll have a door, and I'll shut it."
+  "place": 5,
+  "title": "Picking up old electronics",
+  "when": "Phones, circuit boards, chips, earpieces",
+  "text": "A circuit board. Some clever sod made this so well it outlived everyone who knew what it was for."
  },
  {
-  "id": "any-quiet-3",
+  "id": "loot-junk-3",
   "take": 4,
-  "place": 35,
-  "title": "Quiet moment",
-  "when": "Nothing happening, safe or nearly safe",
-  "text": "Rain again. I had a job once somewhere it never rained. I'd have sold my teeth for this."
+  "place": 6,
+  "title": "Picking up old electronics",
+  "when": "Phones, circuit boards, chips, earpieces",
+  "text": "Smart glasses. They used to show you a better view. I can see why that sold."
  },
  {
-  "id": "any-quiet-4",
+  "id": "loot-junk-4",
   "take": 4,
-  "place": 36,
-  "title": "Quiet moment",
-  "when": "Nothing happening, safe or nearly safe",
-  "text": "There's always somebody above you. You climb and you climb, and there's always somebody's boots."
+  "place": 7,
+  "title": "Picking up old electronics",
+  "when": "Phones, circuit boards, chips, earpieces",
+  "text": "A translator. It'll say sorry in forty languages, and I've never needed more than one."
  },
  {
-  "id": "any-quiet-5",
+  "id": "loot-junk-5",
   "take": 4,
-  "place": 37,
-  "title": "Quiet moment",
-  "when": "Nothing happening, safe or nearly safe",
-  "text": "I had a name for this feeling when I was a kid. Then I got used to it, and it didn't need one."
+  "place": 8,
+  "title": "Picking up old electronics",
+  "when": "Phones, circuit boards, chips, earpieces",
+  "text": "An ident chip. Somebody was allowed to exist, right up to the expiry date."
  },
  {
-  "id": "any-home-1",
+  "id": "loot-home-1",
   "take": 4,
-  "place": 38,
-  "title": "Back home",
-  "when": "Coming in through his own door",
-  "text": "Home. Four walls, one kettle, and nobody in it who wants me dead."
+  "place": 9,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "House keys. No house, but people hang on to the keys. They always do."
  },
  {
-  "id": "any-home-2",
+  "id": "loot-home-2",
   "take": 4,
-  "place": 39,
-  "title": "Back home",
-  "when": "Coming in through his own door",
-  "text": "Boots off. Door locked. Check the door. Check it again."
+  "place": 10,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "An alarm clock. I can't think what I'd want to be woken up for."
  },
  {
-  "id": "any-wake-1",
+  "id": "loot-home-3",
   "take": 4,
-  "place": 40,
-  "title": "Waking up",
-  "when": "After sleeping",
-  "text": "I slept. Nobody came."
+  "place": 11,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "A snow globe. A tiny town with bad weather that nobody can leave. I don't need to buy one."
  },
  {
-  "id": "any-wake-2",
+  "id": "loot-home-4",
   "take": 4,
-  "place": 41,
-  "title": "Waking up",
-  "when": "After sleeping",
-  "text": "I dreamt about the sea again. I've never lived near the sea."
+  "place": 12,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "A record. There might be music on it. I'll sell it before I find out."
+ },
+ {
+  "id": "loot-home-5",
+  "take": 4,
+  "place": 13,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "A chess king. The rest of them went first, then. That's how it works."
+ },
+ {
+  "id": "loot-home-6",
+  "take": 4,
+  "place": 14,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "Coffee. Real coffee. I'd kill a man for this, and somebody probably did."
  },
  {
   "id": "see-dead-1",
@@ -1211,5 +995,221 @@
   "title": "Out by works trolley",
   "when": "The loud exit at Gate Nine",
   "text": "They heard me leave. I expect they heard me leave on the next planet. But hearing's one thing and catching's another, and the trolley only had one idea in its head, which was away. I had the same one. We got on."
+ },
+ {
+  "id": "loot-good-1",
+  "take": 8,
+  "place": 1,
+  "title": "Something worth a lot",
+  "when": "High value finds",
+  "text": "Now that's worth something. Easy. Don't look pleased, it brings people."
+ },
+ {
+  "id": "loot-good-2",
+  "take": 8,
+  "place": 2,
+  "title": "Something worth a lot",
+  "when": "High value finds",
+  "text": "Well, hello. You're coming home with me."
+ },
+ {
+  "id": "loot-good-3",
+  "take": 8,
+  "place": 3,
+  "title": "Something worth a lot",
+  "when": "High value finds",
+  "text": "That's a month's food, just lying there. Which means somebody's coming back for it."
+ },
+ {
+  "id": "loot-good-4",
+  "take": 8,
+  "place": 4,
+  "title": "Something worth a lot",
+  "when": "High value finds",
+  "text": "Fuck me. That's real."
+ },
+ {
+  "id": "loot-bad-1",
+  "take": 8,
+  "place": 5,
+  "title": "Something worth little",
+  "when": "Low value finds",
+  "text": "Rubbish. But it's my rubbish now."
+ },
+ {
+  "id": "loot-bad-2",
+  "take": 8,
+  "place": 6,
+  "title": "Something worth little",
+  "when": "Low value finds",
+  "text": "It's worth nothing. I'll take it anyway. I used to go to sleep dreaming about nothing."
+ },
+ {
+  "id": "loot-bad-3",
+  "take": 8,
+  "place": 7,
+  "title": "Something worth little",
+  "when": "Low value finds",
+  "text": "I've come a long way and risked a lot for this piece of shit."
+ },
+ {
+  "id": "loot-gun-1",
+  "take": 8,
+  "place": 8,
+  "title": "Taking a gun",
+  "when": "Picking up a weapon",
+  "text": "A gun. They're never far from the person who thought it would help."
+ },
+ {
+  "id": "loot-gun-2",
+  "take": 8,
+  "place": 9,
+  "title": "Taking a gun",
+  "when": "Picking up a weapon",
+  "text": "It's dirty, it pulls left, and it's mine. We'll get along."
+ },
+ {
+  "id": "loot-food-1",
+  "take": 8,
+  "place": 10,
+  "title": "Food and drink",
+  "when": "Picking up something to eat",
+  "text": "The label says best before. Before what, it doesn't say."
+ },
+ {
+  "id": "loot-food-2",
+  "take": 8,
+  "place": 11,
+  "title": "Food and drink",
+  "when": "Picking up something to eat",
+  "text": "Tinned something. I've eaten worse, and I've eaten it off the floor."
+ },
+ {
+  "id": "loot-med-1",
+  "take": 8,
+  "place": 12,
+  "title": "Medicine",
+  "when": "Picking up bandages or medicine",
+  "text": "Bandages. There's an optimist in every kitchen drawer."
+ },
+ {
+  "id": "loot-plant-1",
+  "take": 8,
+  "place": 13,
+  "title": "Harvesting an alien plant",
+  "when": "Glowcaps, resin, spore sacs",
+  "text": "It glows, and it's soft, and it leans in when you reach for it. I'm sure that's fine."
+ },
+ {
+  "id": "loot-body-1",
+  "take": 8,
+  "place": 14,
+  "title": "Searching a body",
+  "when": "Going through a dead man's pockets",
+  "text": "Sorry, friend. You'd have done me."
+ },
+ {
+  "id": "loot-body-2",
+  "take": 8,
+  "place": 15,
+  "title": "Searching a body",
+  "when": "Going through a dead man's pockets",
+  "text": "A bit of string, a photograph, and four rounds. I've met kings with less to say for themselves."
+ },
+ {
+  "id": "loot-body-3",
+  "take": 8,
+  "place": 16,
+  "title": "Searching a body",
+  "when": "Going through a dead man's pockets",
+  "text": "His hands are still warm. I tell myself that's the weather."
+ },
+ {
+  "id": "loot-body-4",
+  "take": 8,
+  "place": 17,
+  "title": "Searching a body",
+  "when": "Going through a dead man's pockets",
+  "text": "Somebody's going to wait up for him. I close the coat again when I'm done."
+ },
+ {
+  "id": "loot-full-1",
+  "take": 8,
+  "place": 18,
+  "title": "Pack is full",
+  "when": "No room left",
+  "text": "Any more in this bag and they can bury me with it."
+ },
+ {
+  "id": "any-quiet-1",
+  "take": 8,
+  "place": 19,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "Quiet. I used to dream about quiet. It isn't how I pictured it."
+ },
+ {
+  "id": "any-quiet-2",
+  "take": 8,
+  "place": 20,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "One day I'll stop somewhere. I'll have a door, and I'll shut it."
+ },
+ {
+  "id": "any-quiet-3",
+  "take": 8,
+  "place": 21,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "Rain again. I had a job once somewhere it never rained. I'd have sold my teeth for this."
+ },
+ {
+  "id": "any-quiet-4",
+  "take": 8,
+  "place": 22,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "There's always somebody above you. You climb and you climb, and there's always somebody's boots."
+ },
+ {
+  "id": "any-quiet-5",
+  "take": 8,
+  "place": 23,
+  "title": "Quiet moment",
+  "when": "Nothing happening, safe or nearly safe",
+  "text": "I had a name for this feeling when I was a kid. Then I got used to it, and it didn't need one."
+ },
+ {
+  "id": "any-home-1",
+  "take": 8,
+  "place": 24,
+  "title": "Back home",
+  "when": "Coming in through his own door",
+  "text": "Home. Four walls, one kettle, and nobody in it who wants me dead."
+ },
+ {
+  "id": "any-home-2",
+  "take": 8,
+  "place": 25,
+  "title": "Back home",
+  "when": "Coming in through his own door",
+  "text": "Boots off. Door locked. Check the door. Check it again."
+ },
+ {
+  "id": "any-wake-1",
+  "take": 8,
+  "place": 26,
+  "title": "Waking up",
+  "when": "After sleeping",
+  "text": "I slept. Nobody came."
+ },
+ {
+  "id": "any-wake-2",
+  "take": 8,
+  "place": 27,
+  "title": "Waking up",
+  "when": "After sleeping",
+  "text": "I dreamt about the sea again. I've never lived near the sea."
  }
 ]
