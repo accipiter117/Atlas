@@ -4,17 +4,8 @@ import numpy as np
 from scipy.io import wavfile
 take=int(sys.argv[1]); F=sys.argv[2]; SR=48000
 J=sorted([x for x in json.load(open('/home/claude/atlas/dimfall/notes/narration.json')) if x['take']==take],key=lambda x:x['place'])
-srt=subprocess.run(['ffmpeg','-v','error','-i',F,'-map','0:s:0','-f','srt','-'],capture_output=True,text=True).stdout
-cues=[]
-for b in re.split(r'\n\n+(?=\d+\n)',srt.strip()):
-    L=b.split('\n'); h,m,s=L[1].split(' --> ')[0].replace(',','.').split(':'); cues.append((int(h)*3600+int(m)*60+float(s),' '.join(L[2:]).strip()))
-N=lambda t:re.sub(r'[^a-z0-9]+',' ',t.lower()).strip()
-# a paragraph may come as more than one cue: join until it matches
-st=[];i=0
-for x in J:
-    a=i; t=''
-    while i<len(cues) and len(N(t))<len(N(x['text'])): t+=' '+cues[i][1]; i+=1
-    print(x['id'],round(cues[a][0],2) if a<len(cues) else None,'words match' if N(t)==N(x['text']) else 'DIFFERENT: '+t[:90]); st.append(cues[a][0])
+from cues import cues_of
+st=cues_of(F,J)
 subprocess.run(['ffmpeg','-v','error','-y','-i',F,'-map','0:a:0','-ac','1','-ar',str(SR),'/tmp/tk.wav'])
 _,a=wavfile.read('/tmp/tk.wav'); a=a.astype(np.float32)/32768; H=480
 e=20*np.log10(np.sqrt(np.convolve(a**2,np.ones(H)/H,'same')[::H]+1e-12)+1e-9)
@@ -32,6 +23,7 @@ M=[r for r in M if r[1]-r[0]>=6]
 G=[(M[k][1],M[k+1][0]) for k in range(len(M)-1)]
 from align import align,words
 # places where Suno's own times are wrong, found by hand: line id -> where it starts
+DROP={'any-wake-2':(236,248.7),'any-quiet-3':(160.8,162.5)} # heavy breathing, no words
 OV={'in-night-1':209.6,'out-boat-2':187.05}
 for k,x in enumerate(J): st[k]=OV.get(x['id'],st[k])
 subprocess.run(['ffmpeg','-v','error','-y','-i',F,'-map','0:a:0','-ac','1','-ar','16000','/tmp/t16.wav']); _,a16=wavfile.read('/tmp/t16.wav'); END=len(a16)/16000
@@ -65,7 +57,7 @@ for k,x in enumerate(J):
         b,c=max(m0/100,lo),min(m1/100,hi)
         if c-b<.05: continue
         ws=[i for i,(q,u,v) in enumerate(r) if u<c-.03]; seg.append([b,c,0,ws[-1] if ws else 0])
-    seg=[q for q in seg if q[0]<r[-1][2]-.02 and q[1]>r[0][1]+.02]
+    seg=[q for q in seg if q[0]<r[-1][2]-.02 and q[1]>r[0][1]+.02 and not (x['id'] in DROP and DROP[x['id']][0]<q[0]<DROP[x['id']][1])]
     seg[0][0]=max(lo,min(seg[0][0],r[0][1])) if r[0][1]-seg[0][0]<.35 or abs(seg[0][0]-st[k])<.2 else r[0][1]-.06
     print('   ',x['id'],'cue',round(st[k],2),'word',round(r[0][1],2),'cut',round(seg[0][0],2),'quiet before',round(seg[0][0]-max([0]+[m1/100 for m0,m1 in M if m1/100<=seg[0][0]+.01]),2))
     out=[]; long=0; mid=0

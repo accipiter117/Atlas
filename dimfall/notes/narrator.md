@@ -2,7 +2,7 @@
 
 The log of what has been decided, so later work (more lines, other voices, other maps, the intro mission) stays consistent. Add to it, with a date, whenever something is settled.
 
-**Spoilers:** Matthew has not found every set piece and does not want them described. Never mention the lines marked `spoiler` in `narration.json`, or the end of `suno/take-6.txt`, in a reply to him.
+**Spoilers:** Matthew has not found every set piece and does not want them described. Never mention the lines marked `spoiler` in `narration.json`, or `suno/take-10.txt`, in a reply to him.
 
 ## Who he is (Matthew, 29 Dec 2026)
 
@@ -35,7 +35,7 @@ The log of what has been decided, so later work (more lines, other voices, other
 ## The lines
 
 - `narration.json` holds every line: its id, the Suno take it is in, its place in that take, when it plays, and the words.
-- `suno/take-1.txt` to `take-6.txt` are the same lines, ready to paste.
+- `suno/take-1.txt` to `take-10.txt` are the same lines, ready to paste.
 - 150 lines: 15 going in, 34 getting out (29 for the ways out, 5 for losing everything), 29 on loot, 31 on things he sees, 28 for anywhere, 13 set pieces.
 - Lines with the id `any-odd` are for new hidden moments that do not have a line of their own yet.
 - **Not in the game yet.** It still shows the older second-person text.
@@ -70,3 +70,4 @@ The log of what has been decided, so later work (more lines, other voices, other
 - **29 Dec 2026:** Matthew heard that the first boat line lost its last words and the second began with them. Suno's paragraph marks are its own estimate and one was 1.4 seconds out. **Always run `dev/voice/hear.py`** on a new take: it works out which words each stretch of sound holds without using Suno's marks. Correct a wrong mark in `OV` in `cut.py`.
 - **29 Dec 2026, correction by Matthew's ear:** the short sound at 187.0 in take 2 is something like "hmm, money", and "Black water" was never spoken. He is happy with the audio as cut: `out-boat-1` ends on "in the dark", and `out-boat-2` is written as he hears it, "Hmm, money, and hardly a sound on it." When a short phrase at a join is doubtful, ask him to listen before moving it.
 - **29 Dec 2026:** take 3 came back with music twice, in one long piece. Split into two halves (3A, and 3B which is take 7 in `narration.json`), with a calm first line and a plainer tone text (now the one above), it came back clean first time. **Use halves of about 1,900 characters from now on.** `dev/voice/hear2.py` lists phrases never heard.
+- **30 Dec 2026:** take 4 recorded in two halves (4B is take 8 in `narration.json`) and cut into 40 lines. Suno left out the whole "A record" line, now moved to take 5B, and the end of the snow globe line, now shortened. Heavy breathing is cut out by hand through `DROP` in `cut.py`. The voice has been getting lower: median pitch 90 Hz in take 1, 80 in take 3, 70 to 74 in take 4. Remaining: 5A (take 5), 5B (take 9), 6A (take 6), 6B (take 10, spoilers).

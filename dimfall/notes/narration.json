@@ -389,20 +389,12 @@
   "place": 11,
   "title": "Picking up household things",
   "when": "Clocks, keys, records, games, snow globes",
-  "text": "A snow globe. A tiny town with bad weather that nobody can leave. I don't need to buy one."
- },
- {
-  "id": "loot-home-4",
-  "take": 4,
-  "place": 12,
-  "title": "Picking up household things",
-  "when": "Clocks, keys, records, games, snow globes",
-  "text": "A record. Somebody loved this once. I'll sell it before I find out why."
+  "text": "A snow globe. A tiny town with bad weather that nobody can leave."
  },
  {
   "id": "loot-home-5",
   "take": 4,
-  "place": 13,
+  "place": 12,
   "title": "Picking up household things",
   "when": "Clocks, keys, records, games, snow globes",
   "text": "A chess king. The rest of them went first, then. That's how it works."
@@ -410,7 +402,7 @@
  {
   "id": "loot-home-6",
   "take": 4,
-  "place": 14,
+  "place": 13,
   "title": "Picking up household things",
   "when": "Clocks, keys, records, games, snow globes",
   "text": "Coffee. Real coffee. I'd kill a man for this, and somebody probably did."
@@ -534,134 +526,6 @@
   "title": "Gate Nine",
   "when": "Arriving at the Legion gate",
   "text": "Gate Nine. Clean boots, good lights, and orders from somebody very far away. The Legion can make anywhere look like a prison."
- },
- {
-  "id": "see-ember-1",
-  "take": 5,
-  "place": 16,
-  "title": "Ember Row",
-  "when": "Arriving at Ember Row",
-  "text": "Ember Row. Washing's still on the lines. You could almost believe they'd nipped out."
- },
- {
-  "id": "see-arcade-1",
-  "take": 5,
-  "place": 17,
-  "title": "Meridian Arcade",
-  "when": "Arriving at the arcade",
-  "text": "Meridian Arcade. I'd have had my nose pressed to that glass as a boy. Now I just walk in through the window."
- },
- {
-  "id": "see-lazaret-1",
-  "take": 5,
-  "place": 18,
-  "title": "The Lazaret",
-  "when": "Arriving at the sealed hospital",
-  "text": "The Lazaret. They locked the doors from the outside. You don't do that to people you're planning to cure."
- },
- {
-  "id": "see-still-1",
-  "take": 5,
-  "place": 19,
-  "title": "Stillwater",
-  "when": "Arriving at the canal haven",
-  "text": "Stillwater. Kettles on, ropes coiled, somebody mending a net. They look at you like you might track something in. They're right."
- },
- {
-  "id": "see-market-1",
-  "take": 5,
-  "place": 20,
-  "title": "The market",
-  "when": "Arriving at the Underside",
-  "text": "The market. Noise, steam, somebody frying something with too many legs. It's the closest thing to a good mood this place has got."
- },
- {
-  "id": "see-market-2",
-  "take": 5,
-  "place": 21,
-  "title": "The market",
-  "when": "Arriving at the Underside",
-  "text": "I put the gun away and try to remember what my face does when nobody's shooting at it."
- },
- {
-  "id": "see-beast-1",
-  "take": 5,
-  "place": 22,
-  "title": "Alien animals",
-  "when": "Stalkers, striders, hangers, first sight of each",
-  "text": "I don't know what that is. I don't think it's from here. Then again, neither am I."
- },
- {
-  "id": "see-beast-2",
-  "take": 5,
-  "place": 23,
-  "title": "Alien animals",
-  "when": "Stalkers, striders, hangers, first sight of each",
-  "text": "Look at the size of that. Go on, you big ugly thing. Keep walking. Nobody here but the rain."
- },
- {
-  "id": "see-beast-3",
-  "take": 5,
-  "place": 24,
-  "title": "Alien animals",
-  "when": "Stalkers, striders, hangers, first sight of each",
-  "text": "It's listening. I can see it listening. I've never stood so bloody still in my life."
- },
- {
-  "id": "see-husk-1",
-  "take": 5,
-  "place": 25,
-  "title": "Husks",
-  "when": "The new mutants",
-  "text": "That was a person. It's still got the wedding ring on."
- },
- {
-  "id": "see-husk-2",
-  "take": 5,
-  "place": 26,
-  "title": "Husks",
-  "when": "The new mutants",
-  "text": "It's trying to say something. I don't stay for the end of it."
- },
- {
-  "id": "see-rat-1",
-  "take": 5,
-  "place": 27,
-  "title": "Harmless wildlife",
-  "when": "Rats, crows, dogs",
-  "text": "Rats. They'll be here when all the banners have rotted. Good for them."
- },
- {
-  "id": "see-men-1",
-  "take": 5,
-  "place": 28,
-  "title": "Watching enemies unseen",
-  "when": "Hidden, looking at raiders or soldiers",
-  "text": "Four of them round a fire, telling lies. I've sat at that fire. Different world, same lies."
- },
- {
-  "id": "see-men-2",
-  "take": 5,
-  "place": 29,
-  "title": "Watching enemies unseen",
-  "when": "Hidden, looking at raiders or soldiers",
-  "text": "He's bored. He's cold, he's bored, and he's thinking about his bed. That's how I'll get past him."
- },
- {
-  "id": "see-men-3",
-  "take": 5,
-  "place": 30,
-  "title": "Watching enemies unseen",
-  "when": "Hidden, looking at raiders or soldiers",
-  "text": "Somebody told him that uniform made him part of something. Poor sod."
- },
- {
-  "id": "see-music-1",
-  "take": 5,
-  "place": 31,
-  "title": "Music in the world",
-  "when": "The guitarist, a radio playing",
-  "text": "Somebody's playing. Badly, but they're playing. I stop for longer than I should."
  },
  {
   "id": "any-tense-1",
@@ -814,123 +678,6 @@
   "title": "Something strange, unexplained",
   "when": "For any new hidden moment, until it has its own line",
   "text": "There's an explanation. There's always an explanation. I hope I never fucking hear it."
- },
- {
-  "id": "set-train-1",
-  "take": 6,
-  "place": 20,
-  "title": "Set piece: train",
-  "when": "hush id train",
-  "text": "That line's been dead for longer than I've been alive. The rails are rusted through. So who the hell were they, and why did one of them wave?",
-  "spoiler": true
- },
- {
-  "id": "set-eye-1",
-  "take": 6,
-  "place": 21,
-  "title": "Set piece: walker wakes",
-  "when": "hush id eye",
-  "text": "It looked at me. All those years face down in the mud, and it picked its head up and it looked at me. I just stood there with my mouth open, like a kid at a window.",
-  "spoiler": true
- },
- {
-  "id": "set-lift2-1",
-  "take": 6,
-  "place": 22,
-  "title": "Set piece: rubble rises",
-  "when": "hush id lift2",
-  "text": "Bricks. Bricks, hanging in the air like they'd forgotten what they were for. Something in this wreck is still running, and it doesn't know the war's over.",
-  "spoiler": true
- },
- {
-  "id": "set-ring-1",
-  "take": 6,
-  "place": 23,
-  "title": "Set piece: telephone",
-  "when": "hush id ring",
-  "text": "Those were my boots. On the line. That was me, a minute ago, walking up to answer it. And something at the other end picked up first.",
-  "spoiler": true
- },
- {
-  "id": "set-prints-1",
-  "take": 6,
-  "place": 24,
-  "title": "Set piece: footprints",
-  "when": "hush id prints",
-  "text": "Bare feet. Wet. They went right past me in the dark, close enough to touch, and they stopped. I'm not going to look where they stopped. All right. I looked.",
-  "spoiler": true
- },
- {
-  "id": "set-lift-1",
-  "take": 6,
-  "place": 25,
-  "title": "Set piece: lobby lift",
-  "when": "hush id lift",
-  "text": "There's no power in this building. There hasn't been for years. And this building hasn't got nine floors under it either. Whatever knocked, it's gone back down there, and it can bloody well stay.",
-  "spoiler": true
- },
- {
-  "id": "set-windows-1",
-  "take": 6,
-  "place": 26,
-  "title": "Set piece: lit windows",
-  "when": "hush id windows",
-  "text": "Every window. Every single one, with somebody stood in it. And then they all put their heads on one side, like you do when you're trying to remember a face. I've never felt so looked at in my life.",
-  "spoiler": true
- },
- {
-  "id": "set-lamp-1",
-  "take": 6,
-  "place": 27,
-  "title": "Set piece: street lamp",
-  "when": "hush id lamp",
-  "text": "He was at the far end of the street. Then he wasn't. I didn't blink, the light did. He's gone now, and he's left his shoes. Neat, side by side. Like he'd come home.",
-  "spoiler": true
- },
- {
-  "id": "set-table-1",
-  "take": 6,
-  "place": 28,
-  "title": "Set piece: laid table",
-  "when": "hush id table",
-  "text": "Four places laid, and three of them sat down. I know who the fourth was for. I waited my whole childhood for somebody to set me a place at a table. I'm not taking that one.",
-  "spoiler": true
- },
- {
-  "id": "set-till-1",
-  "take": 6,
-  "place": 29,
-  "title": "Set piece: filling station voice",
-  "when": "hush id till",
-  "text": "It counted my rounds. It priced my bag. Fine, machines do that. But it said the gentleman behind me had already paid. There's nobody behind me. I've checked. I'm going to keep checking.",
-  "spoiler": true
- },
- {
-  "id": "set-yard-1",
-  "take": 6,
-  "place": 30,
-  "title": "Set piece: knocking containers",
-  "when": "hush id yard",
-  "text": "I knocked back. Why did I knock back? You don't knock back. It's in all of them. It's in every single one of them, and now it knows I'm here.",
-  "spoiler": true
- },
- {
-  "id": "set-other-1",
-  "take": 6,
-  "place": 31,
-  "title": "Set piece: the other one",
-  "when": "hush id other",
-  "text": "Same coat. Same gun, same walk, same bad knee. I moved and he moved. Then he did something I hadn't done yet. I'd like to know which of us is supposed to be here.",
-  "spoiler": true
- },
- {
-  "id": "set-door-1",
-  "take": 6,
-  "place": 32,
-  "title": "Set piece: photograph at home",
-  "when": "hush id door",
-  "text": "That's my bed. That's me in it. Somebody stood right there, in my own house, close enough to hear me breathe, and all they took was a picture. I'd have preferred it if they'd robbed me.",
-  "spoiler": true
  },
  {
   "id": "died-1",
@@ -1211,5 +958,258 @@
   "title": "Waking up",
   "when": "After sleeping",
   "text": "I dreamt about the sea again. I've never lived near the sea."
+ },
+ {
+  "id": "see-ember-1",
+  "take": 9,
+  "place": 1,
+  "title": "Ember Row",
+  "when": "Arriving at Ember Row",
+  "text": "Ember Row. Washing's still on the lines. You could almost believe they'd nipped out."
+ },
+ {
+  "id": "see-arcade-1",
+  "take": 9,
+  "place": 2,
+  "title": "Meridian Arcade",
+  "when": "Arriving at the arcade",
+  "text": "Meridian Arcade. I'd have had my nose pressed to that glass as a boy. Now I just walk in through the window."
+ },
+ {
+  "id": "see-lazaret-1",
+  "take": 9,
+  "place": 3,
+  "title": "The Lazaret",
+  "when": "Arriving at the sealed hospital",
+  "text": "The Lazaret. They locked the doors from the outside. You don't do that to people you're planning to cure."
+ },
+ {
+  "id": "see-still-1",
+  "take": 9,
+  "place": 4,
+  "title": "Stillwater",
+  "when": "Arriving at the canal haven",
+  "text": "Stillwater. Kettles on, ropes coiled, somebody mending a net. They look at you like you might track something in. They're right."
+ },
+ {
+  "id": "see-market-1",
+  "take": 9,
+  "place": 5,
+  "title": "The market",
+  "when": "Arriving at the Underside",
+  "text": "The market. Noise, steam, somebody frying something with too many legs. It's the closest thing to a good mood this place has got."
+ },
+ {
+  "id": "see-market-2",
+  "take": 9,
+  "place": 6,
+  "title": "The market",
+  "when": "Arriving at the Underside",
+  "text": "I put the gun away and try to remember what my face does when nobody's shooting at it."
+ },
+ {
+  "id": "see-beast-1",
+  "take": 9,
+  "place": 7,
+  "title": "Alien animals",
+  "when": "Stalkers, striders, hangers, first sight of each",
+  "text": "I don't know what that is. I don't think it's from here. Then again, neither am I."
+ },
+ {
+  "id": "see-beast-2",
+  "take": 9,
+  "place": 8,
+  "title": "Alien animals",
+  "when": "Stalkers, striders, hangers, first sight of each",
+  "text": "Look at the size of that. Go on, you big ugly thing. Keep walking. Nobody here but the rain."
+ },
+ {
+  "id": "see-beast-3",
+  "take": 9,
+  "place": 9,
+  "title": "Alien animals",
+  "when": "Stalkers, striders, hangers, first sight of each",
+  "text": "It's listening. I can see it listening. I've never stood so bloody still in my life."
+ },
+ {
+  "id": "see-husk-1",
+  "take": 9,
+  "place": 10,
+  "title": "Husks",
+  "when": "The new mutants",
+  "text": "That was a person. It's still got the wedding ring on."
+ },
+ {
+  "id": "see-husk-2",
+  "take": 9,
+  "place": 11,
+  "title": "Husks",
+  "when": "The new mutants",
+  "text": "It's trying to say something. I don't stay for the end of it."
+ },
+ {
+  "id": "see-rat-1",
+  "take": 9,
+  "place": 12,
+  "title": "Harmless wildlife",
+  "when": "Rats, crows, dogs",
+  "text": "Rats. They'll be here when all the banners have rotted. Good for them."
+ },
+ {
+  "id": "see-men-1",
+  "take": 9,
+  "place": 13,
+  "title": "Watching enemies unseen",
+  "when": "Hidden, looking at raiders or soldiers",
+  "text": "Four of them round a fire, telling lies. I've sat at that fire. Different world, same lies."
+ },
+ {
+  "id": "see-men-2",
+  "take": 9,
+  "place": 14,
+  "title": "Watching enemies unseen",
+  "when": "Hidden, looking at raiders or soldiers",
+  "text": "He's bored. He's cold, he's bored, and he's thinking about his bed. That's how I'll get past him."
+ },
+ {
+  "id": "see-men-3",
+  "take": 9,
+  "place": 15,
+  "title": "Watching enemies unseen",
+  "when": "Hidden, looking at raiders or soldiers",
+  "text": "Somebody told him that uniform made him part of something. Poor sod."
+ },
+ {
+  "id": "loot-home-4",
+  "take": 9,
+  "place": 16,
+  "title": "Picking up household things",
+  "when": "Clocks, keys, records, games, snow globes",
+  "text": "A record. Somebody loved this once. I'll sell it before I find out why."
+ },
+ {
+  "id": "see-music-1",
+  "take": 9,
+  "place": 17,
+  "title": "Music in the world",
+  "when": "The guitarist, a radio playing",
+  "text": "Somebody's playing. Badly, but they're playing. I stop for longer than I should."
+ },
+ {
+  "id": "set-train-1",
+  "take": 10,
+  "place": 1,
+  "title": "Set piece: train",
+  "when": "hush id train",
+  "text": "That line's been dead for longer than I've been alive. The rails are rusted through. So who the hell were they, and why did one of them wave?",
+  "spoiler": true
+ },
+ {
+  "id": "set-eye-1",
+  "take": 10,
+  "place": 2,
+  "title": "Set piece: walker wakes",
+  "when": "hush id eye",
+  "text": "It looked at me. All those years face down in the mud, and it picked its head up and it looked at me. I just stood there with my mouth open, like a kid at a window.",
+  "spoiler": true
+ },
+ {
+  "id": "set-lift2-1",
+  "take": 10,
+  "place": 3,
+  "title": "Set piece: rubble rises",
+  "when": "hush id lift2",
+  "text": "Bricks. Bricks, hanging in the air like they'd forgotten what they were for. Something in this wreck is still running, and it doesn't know the war's over.",
+  "spoiler": true
+ },
+ {
+  "id": "set-ring-1",
+  "take": 10,
+  "place": 4,
+  "title": "Set piece: telephone",
+  "when": "hush id ring",
+  "text": "Those were my boots. On the line. That was me, a minute ago, walking up to answer it. And something at the other end picked up first.",
+  "spoiler": true
+ },
+ {
+  "id": "set-prints-1",
+  "take": 10,
+  "place": 5,
+  "title": "Set piece: footprints",
+  "when": "hush id prints",
+  "text": "Bare feet. Wet. They went right past me in the dark, close enough to touch, and they stopped. I'm not going to look where they stopped. All right. I looked.",
+  "spoiler": true
+ },
+ {
+  "id": "set-lift-1",
+  "take": 10,
+  "place": 6,
+  "title": "Set piece: lobby lift",
+  "when": "hush id lift",
+  "text": "There's no power in this building. There hasn't been for years. And this building hasn't got nine floors under it either. Whatever knocked, it's gone back down there, and it can bloody well stay.",
+  "spoiler": true
+ },
+ {
+  "id": "set-windows-1",
+  "take": 10,
+  "place": 7,
+  "title": "Set piece: lit windows",
+  "when": "hush id windows",
+  "text": "Every window. Every single one, with somebody stood in it. And then they all put their heads on one side, like you do when you're trying to remember a face. I've never felt so looked at in my life.",
+  "spoiler": true
+ },
+ {
+  "id": "set-lamp-1",
+  "take": 10,
+  "place": 8,
+  "title": "Set piece: street lamp",
+  "when": "hush id lamp",
+  "text": "He was at the far end of the street. Then he wasn't. I didn't blink, the light did. He's gone now, and he's left his shoes. Neat, side by side. Like he'd come home.",
+  "spoiler": true
+ },
+ {
+  "id": "set-table-1",
+  "take": 10,
+  "place": 9,
+  "title": "Set piece: laid table",
+  "when": "hush id table",
+  "text": "Four places laid, and three of them sat down. I know who the fourth was for. I waited my whole childhood for somebody to set me a place at a table. I'm not taking that one.",
+  "spoiler": true
+ },
+ {
+  "id": "set-till-1",
+  "take": 10,
+  "place": 10,
+  "title": "Set piece: filling station voice",
+  "when": "hush id till",
+  "text": "It counted my rounds. It priced my bag. Fine, machines do that. But it said the gentleman behind me had already paid. There's nobody behind me. I've checked. I'm going to keep checking.",
+  "spoiler": true
+ },
+ {
+  "id": "set-yard-1",
+  "take": 10,
+  "place": 11,
+  "title": "Set piece: knocking containers",
+  "when": "hush id yard",
+  "text": "I knocked back. Why did I knock back? You don't knock back. It's in all of them. It's in every single one of them, and now it knows I'm here.",
+  "spoiler": true
+ },
+ {
+  "id": "set-other-1",
+  "take": 10,
+  "place": 12,
+  "title": "Set piece: the other one",
+  "when": "hush id other",
+  "text": "Same coat. Same gun, same walk, same bad knee. I moved and he moved. Then he did something I hadn't done yet. I'd like to know which of us is supposed to be here.",
+  "spoiler": true
+ },
+ {
+  "id": "set-door-1",
+  "take": 10,
+  "place": 13,
+  "title": "Set piece: photograph at home",
+  "when": "hush id door",
+  "text": "That's my bed. That's me in it. Somebody stood right there, in my own house, close enough to hear me breathe, and all they took was a picture. I'd have preferred it if they'd robbed me.",
+  "spoiler": true
  }
 ]
