@@ -1,5 +1,12 @@
 # Changelog
 
+## Dimfall: laser pointers put right (Dec 2026)
+- The beam leaves the lens of the pointer on the gun, on slopes too, and ends where the shot lands.
+- Through the goggles the beam no longer has dark copies of itself round it, and it no longer casts
+  a shadow in the torch.
+- In third person on a slope, shots start from the right height, so they land under the middle of
+  the screen.
+
 ## Dimfall: all the guns redrawn (Dec 2026)
 - All 41 guns gone over again: worn edges, new grips, guards, ports and magazines, maker's stamps
   and moving parts of their own. Seven handguns, the caseless rifle and the twin-tube shotgun are
