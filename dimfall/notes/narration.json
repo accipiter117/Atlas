@@ -1077,7 +1077,7 @@
   "place": 15,
   "title": "Watching enemies unseen",
   "when": "Hidden, looking at raiders or soldiers",
-  "text": "Somebody told him that uniform made him part of something. Poor sod."
+  "text": "Somebody told him that uniform made him. Poor sod."
  },
  {
   "id": "loot-home-4",
