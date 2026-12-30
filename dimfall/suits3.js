@@ -90,7 +90,7 @@
     upper(A, k, s) { limb(A, 'c_coal', 8 + k, s, [[.2, .098, 0, 180], [.27, .092, 8, 172, .02]], 7, { th: .006, edge: 'c_och', side: 'c_och' }); },
     fore(A, k, s) { const b = 10 + k; sol(A, 'hoch', b, s, .06, .16, 16, 176, .004, { th: .01, bev: .004 }); sol(A, 'hpl', b, s, .165, .225, 10, 182, .003); box__(A, 'hpl', b, s, 90, .11, .077, .04, .05, .01); box__(A, 'hbrs', b, s, 90, .195, .068, .03, .02, .007); sol(A, 'hpl', b, s, .05, .22, 190, 340, -.002, { th: .006 }); },
     thigh(A, k, s) { const b = 2 + k; lpouch(A, b, s, 78, .17, .11, .1, .14, .034, 'c_coal'); cuffs_(A, 'c_matt', k, 2, [[.1, .108, .02]]); },
-    knee(A, k, s) { const c = 14 + k; kneeC(A, c, s, 'hpl', .108, 40); limb(A, 'hoch', c, s, [[-.02, .121, -16, 16], [.03, .122, -14, 14]], 2, { th: .005 }); },
+    knee() { },
     shin(A, k, s) { const c = 4 + k; sol(A, 'hpl', c, s, .17, .37, -70, 70, .014, { th: .01, bev: .004 }); for (let i = 0; i < 5; i++) limb(A, 'hoch', c, s, [[.185 + i * .038, .1115 - i * .0016, -58, 58, .03], [.196 + i * .038, .111 - i * .0016, -58, 58, .03]], 6, { th: .006, bev: .002 }); sol(A, 'hpl', c, s, .18, .36, 100, 260, .01); on(c, () => { for (const y of [.2, .3]) beam(A, 'c_matt', lp(s, 92, y, .106), lp(s, 96, y + .06, .112), .012, .004); }); },
     foot(A, k, s) { boots_(A, k, s, 'hpl', 'hoch'); } };
 

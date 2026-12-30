@@ -31,7 +31,7 @@
     upper(A, k, s) { soft(A, 'c_drab', 8 + k, s, .14, .27, -170, 180, 2, .002); limb(A, 'c_leather', 8 + k, s, [[.2, .078, 130, 232], [.28, .075, 134, 228]], 4, { th: .005, edge: 'c_leather' }); },
     fore(A, k, s) { const b = 10 + k; soft(A, 'c_drab', b, s, .02, .17, -170, 180, 2, .002); limb(A, 'c_drab', b, s, [[.17, .064, -170, 180], [.215, .066, -170, 180]], 12, { th: .008, bev: .003, edge: 'c_drab', side: 'c_drab' }); if (k) { box__(A, 'hdrm', b, s, 84, .1, .064, .05, .07, .016); screen_(A, b, s, .08, .11, .082, 'coldl'); } },
     thigh(A, k, s) { const b = 2 + k; soft(A, 'c_coal', b, s, .2, .34, -60, 80, 1, .012); if (k) { box__(A, 'c_webbing', b, s, 88, .16, .11, .08, .12, .03); cuffs_(A, 'c_webbing', k, 2, [[.12, .114, .02], [.2, .112, .02]]); } else cuffs_(A, 'c_webbing', k, 2, [[.13, .114, .022]]); },
-    knee(A, k, s) { const c = 14 + k; limb(A, 'c_leather', c, s, [[-.07, .098, -40, 40], [0, .11, -48, 48], [.07, .1, -40, 40]], 5, { th: .008, bev: .003, edge: 'c_leather' }); },
+    knee(A, k, s) { const c = 14 + k; limb(A, 'c_leather', c, s, [[-.07, .112, -36, 36], [0, .124, -42, 42], [.07, .116, -36, 36]], 5, { th: .008, bev: .003, edge: 'c_leather' }); },
     shin(A, k, s) { const c = 4 + k; wound(A, 'c_hose_', k, 4, .17, .39, 8, .006); limb(A, 'c_leather', c, s, [[.36, .092, -178, 178], [.4, .09, -178, 178]], 12, { th: .008, edge: 'c_leather' }); },
     foot(A, k, s) { boots_(A, k, s, 'hhid', 'c_leather'); } };
 
