@@ -23,11 +23,16 @@ def main(out, hj, mj, names):
             for n in names.split(","):
                 d = take(n); L = d["out"]
                 if not any(q["slot"].startswith("a_knee") for q in L): L += take(n, {"fit": "slim"}, ["a_kneeL", "a_kneeR"])["out"]
-                w = take(n, {"pack": "shell_"}, ["a_back", "sling"])
+                w = take(n, {"pack": "creel" if looks[n]["pack"] == "creel" else "shell_"}, ["a_back", "sling"])
                 for q in w["out"]: q["slot"] = "backp" if q["slot"] == "a_back" else q["slot"]
                 helms[n] = {**d["helm"], "z": round(w["z"], 4), **looks[n]}; tri = write(f"sets/{n}", L + w["out"]); write(f"rigs/{n}", [{**q, "slot": r} for r in rigs for q in take(n, {"rig": r}, ["rig"])["out"]]); print(n, tri, "triangles,", len(d["helm"]["moves"]), "moving parts,", os.path.getsize(f"{out}/sets/{n}.json") // 1000, "KB", flush=True)
             for k, m in g.evaluate(B.PAINTS, [x for x in ["c_" + v["legs"] for v in looks.values()] if x not in mats]).items():
                 png = m.pop("png"); open(f"{out}/tex/{k}.png", "wb").write(base64.b64decode(png.split(",")[1])); mats[k] = {"flip": True, "tint": [1.1, 1.1, 1.1], "glow": [0, 0, 0], "thin": 0, **m}; new.append(k)
+            # PACKSET=creel,... PACKS_JSON=file: bake packs as well and join them to the viewer's packs.json
+            if os.environ.get('PACKSET'):
+                P = json.load(open(os.environ['PACKS_JSON']))
+                for k in os.environ['PACKSET'].split(','): d = take('monolith', {'pack': k}, ['pack']); helms['packs'][k] = round(d['z'], 4); P = [q for q in P if q['slot'] != k] + [{**q, 'slot': k} for q in d['out']]; print(k, sum(q['tri'] for q in d['out']), 'triangles')
+                write('packs', P)
             b.close()
     finally: s.kill()
     json.dump(helms, open(out + "/helms.json", "w"), separators=(",", ":")); json.dump(mats, open(out + "/mats.json", "w"), separators=(",", ":")); print(len(new), "new paints | errors", errs)
