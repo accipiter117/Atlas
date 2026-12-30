@@ -23,14 +23,20 @@ M=[r for r in M if r[1]-r[0]>=6]
 G=[(M[k][1],M[k+1][0]) for k in range(len(M)-1)]
 from align import align,words
 # places where Suno's own times are wrong, found by hand: line id -> where it starts
+# repairs asked for by Matthew's ear: louder or quieter stretches (from, to, dB), and pauses set by hand (where the sound stops, seconds)
+GAIN={'any-home-2':[(206.9,207.3,13),(208.28,208.85,12)],'any-odd-2':[(83.49,83.95,9)],'see-walker-1':[(79.85,81.2,-22)],'see-men-3':[(142.86,143.06,4),(143.02,143.22,10),(143.3,144.68,-14),(144.72,145.3,3)]}
+SPLIT={'any-home-2':[204.335],'out-choke-2':[184.612]}
+PAUSE={'any-home-2':[(204.335,.6),(204.85,.8),(207.2,.75)],'out-choke-2':[(184.612,.8)],'out-trolley-3':[(180.7,.3),(182.8,.7),(198.35,.95)],'see-walker-1':[(73.0,.3),(72.95,.3)]}
 DROP={'any-wake-2':(236,248.7),'any-quiet-3':(160.8,162.5)} # heavy breathing, no words
 OV={'any-odd-3':89.4,'set-other-1':214.5,'in-night-1':209.6,'out-boat-2':187.05}
 for k,x in enumerate(J): st[k]=OV.get(x['id'],st[k])
 subprocess.run(['ffmpeg','-v','error','-y','-i',F,'-map','0:a:0','-ac','1','-ar','16000','/tmp/t16.wav']); _,a16=wavfile.read('/tmp/t16.wav'); END=len(a16)/16000
 os.makedirs(f'clips/{take}',exist_ok=True); rep=[]; at=lambda f:int(f*H)
 def ramp(y,p,q): 
-    y=y.copy(); n=min(int(p*SR),len(y)//3); m=min(int(q*SR),len(y)//3); y[:n]*=np.linspace(0,1,n); y[-m:]*=np.linspace(1,0,m); return y
+    y=y.copy(); p=max(p,.008); q=max(q,.008); n=min(int(p*SR),len(y)//3); m=min(int(q*SR),len(y)//3); y[:n]*=np.linspace(0,1,n); y[-m:]*=np.linspace(1,0,m); return y
 AL=[]; LOOSE=set()
+for g0,g1,dB in (z for x in J for z in GAIN.get(x['id'],[])):
+    i0,i1=int(g0*SR),int(g1*SR); e0=np.ones(i1-i0)*dB; n=int(.025*SR); e0[:n]*=np.linspace(0,1,n); e0[-n:]*=np.linspace(1,0,n); a[i0:i1]*=10**(e0/20)
 for k,x in enumerate(J):
     W=words(x['text']); r=None; tries=[]
     for p0,p1 in ((-.3,-.06),(-.05,-.06),(-.05,-.4),(-.6,-.06),(-.15,-1.),(.05,-1.5),(-.3,.3),(-1.,-.06),(0,-2.2)):
@@ -60,12 +66,14 @@ for k,x in enumerate(J):
     seg=[q for q in seg if q[0]<r[-1][2]-.02 and q[1]>r[0][1]+.02 and not (x['id'] in DROP and DROP[x['id']][0]<q[0]<DROP[x['id']][1])]
     seg[0][0]=max(lo,min(seg[0][0],r[0][1])) if r[0][1]-seg[0][0]<.35 or abs(seg[0][0]-st[k])<.2 else r[0][1]-.06
     print('   ',x['id'],'cue',round(st[k],2),'word',round(r[0][1],2),'cut',round(seg[0][0],2),'quiet before',round(seg[0][0]-max([0]+[m1/100 for m0,m1 in M if m1/100<=seg[0][0]+.01]),2))
+    for z in SPLIT.get(x['id'],[]):
+        k0=next(i for i,q in enumerate(seg) if q[0]<z<q[1]); b,c,i0,i1=seg[k0]; seg[k0:k0+1]=[[b,z,i0,i1],[z,c,i0,i1]]
     out=[]; long=0; mid=0
     for q,(b,c,i0,i1) in enumerate(seg):
         pre=.07 if q==0 else min(.08,(b-seg[q-1][1])/2); g=seg[q+1][0]-c if q+1<len(seg) else None; post=.2 if g is None else min(.14,g/2)
         p=a[max(0,int((b-pre)*SR)):int((c+post)*SR)]; out.append(ramp(p,min(pre,.03),min(post,.08)))
         if g is not None:
-            want={'.':.62+.1*min(g,3),',':.36,'':.16}[P[i1]]; new=min(g,want); fill=new-post-min(.08,g/2); long+=g>.7; mid+=(P[i1]=='' and g>.35)
+            want={'.':.62+.1*min(g,3),',':.36,'':.16}[P[i1]]; new=next((w for z,w in PAUSE.get(x['id'],[]) if abs(z-c)<.16),min(g,want)); fill=new-post-min(.08,g/2); long+=g>.7; mid+=(P[i1]=='' and g>.35)
             if fill>0: out.append(np.zeros(int(fill*SR),np.float32))
             elif fill<0 and g>.05: out[-1]=out[-1][:max(SR//10,len(out[-1])+int(fill*SR))]; out[-1]=ramp(out[-1],.002,.02)
     tight=np.concatenate(out); whole=ramp(a[int(max(0,seg[0][0]-.07)*SR):int((seg[-1][1]+.2)*SR)],.02,.08)

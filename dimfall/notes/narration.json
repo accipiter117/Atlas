@@ -293,7 +293,7 @@
   "place": 7,
   "title": "Out by railcar, no mask",
   "when": "Through the tunnel without a mask or filter",
-  "text": "I did four miles of that with a wet sleeve over my mouth. I coughed until I saw colours. There's something in that air that wants to live in you, and I think I've given it a room. I lay by the track afterwards, spitting black, and thought, well, you got out. Look at you. You got out."
+  "text": "I did four miles of that with a wet sleeve over my mouth. I coughed until I saw colours. There's something in that air that wants to live in you, and I think I've given it a room. I lay by the track afterwards, spitting black. Well, you got out. You got out."
  },
  {
   "id": "out-choke-2",
@@ -469,7 +469,7 @@
   "place": 8,
   "title": "The Fallen",
   "when": "First sight of the dead walker, or looking up at it",
-  "text": "They cost more than a city, those walkers. They cost several cities, in the end."
+  "text": "They cost more than a city, walkers. They cost several cities, in the end."
  },
  {
   "id": "see-walker-2",
@@ -653,7 +653,7 @@
   "place": 16,
   "title": "Something strange, unexplained",
   "when": "For any new hidden moment, until it has its own line",
-  "text": "No. Not having that."
+  "text": "No, I'm not."
  },
  {
   "id": "any-odd-2",
@@ -821,7 +821,7 @@
   "place": 10,
   "title": "Food and drink",
   "when": "Picking up something to eat",
-  "text": "The label says best before. Before what, it doesn't say."
+  "text": "The label says best before. Before what?"
  },
  {
   "id": "loot-food-2",
@@ -853,7 +853,7 @@
   "place": 14,
   "title": "Searching a body",
   "when": "Going through a dead man's pockets",
-  "text": "Sorry, friend. You'd have done me."
+  "text": "Sorry. You'd have done me."
  },
  {
   "id": "loot-body-2",
@@ -941,7 +941,7 @@
   "place": 25,
   "title": "Back home",
   "when": "Coming in through his own door",
-  "text": "Boots off. Door locked. Check the door. Check it again."
+  "text": "Boots off. Door locked. The door. Check it again."
  },
  {
   "id": "any-wake-1",
