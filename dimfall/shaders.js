@@ -23,13 +23,14 @@ uniform float uMine,uDyn; varying float vSl;
 #ifdef ARR
 attribute float lay; varying float vLay; varying vec4 vPar; varying vec3 vEm; uniform highp sampler2D tPar;
 #endif
-attribute vec2 bake; attribute vec4 vis; attribute vec3 glow; varying vec3 vG; uniform vec2 uRes,uOff; uniform float uTime,uSway,uGround; uniform vec4 uAt;
+attribute vec2 bake; attribute vec4 vis; attribute vec3 glow; varying vec3 vG; uniform vec2 uRes,uOff; uniform float uTime,uSway,uGround; uniform vec4 uAt; uniform vec3 uTrod;
 varying vec3 vW,vN; varying vec2 vUv,vB; varying vec4 vV;
 void main(){
 #ifdef ARR
   { int l=int(lay+.5); vLay=lay; vPar=texelFetch(tPar,ivec2(l,0),0); vEm=texelFetch(tPar,ivec2(l,1),0).rgb; }
 #endif
   vUv=uv; vB=bake; vV=vis; vG=glow; vec4 w=modelMatrix*vec4(position,1.);
+  if(uSway>0.&&uTrod.z>.01){ float d=distance(w.xz,uTrod.xy); w.y*=mix(.05,1.,smoothstep(uTrod.z*.7,uTrod.z,d)); } /* trodden down where you stand to go through your bag */
   if(uSway>0.){ float k=uv.y*uv.y*uSway; vec2 g=w.xz+uOff; w.x+=k*(sin(uTime*1.1+g.x*.35+g.y*.22)*.16+sin(uTime*2.7+g.y*1.3)*.04); w.z+=k*sin(uTime*.9+g.x*.5)*.07; }
   vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); vSl=0.; if(uMine<.5&&uLandO.z>-900.){ if(uDyn<.5&&vN.y>.7){ vec2 g=vec2(landAt(w.xz+vec2(.9,0.))-landAt(w.xz-vec2(.9,0.)),landAt(w.xz+vec2(0.,.9))-landAt(w.xz-vec2(0.,.9)))/1.8; vSl=length(g); vN=normalize(vN-vec3(g.x,0.,g.y)); } /* a person is lifted in one piece, and only the feet follow the slope */ w.y+=uAt.w<.5?lift(w.xyz):mix(lift(w.xyz),lift(vec3(uAt.x,w.y,uAt.y)),smoothstep(.15,.75,w.y-uAt.z)); } vec4 p=projectionMatrix*viewMatrix*w;
   // Corners jump to whole pixels, as old machines did. Not on the ground: its thin layers would be pushed through one another

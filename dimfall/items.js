@@ -5,7 +5,7 @@ const isGun = n => typeof n === 'string' && n[0] === '@';
 const packGun = (k, p, m, s, w) => { const q = {}; for (const i of Object.keys(p || {}).sort()) if (p[i] && p[i] !== 'std') q[i] = p[i]; return '@' + k + '~' + JSON.stringify({ p: q, m: m | 0, s: s | 0, w: Math.round((w || 0) * 100) / 100 }); };
 const readGun = n => { const i = n.indexOf('~'); return { k: n.slice(1, i), ...JSON.parse(n.slice(i + 1)) }; };
 const newGun = (k, p = {}, w = 0) => packGun(k, p, gunOf(k, p).mag, GUNS[k].spare, w);
-const nameOf = n => isGun(n) ? GUNS[readGun(n).k].name : n, lower = n => { const s = nameOf(n); return /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
+const nameOf = n => isGun(n) ? GUNS[readGun(n).k].name : n, lower = n => { if (PIECE[n]) return n; const s = nameOf(n); return /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
 const partsOn = d => Object.keys(PARTS).filter(s => !COSMETIC.test(s) && d.p[s] && d.p[s] !== 'std' && fits(d.k, s, d.p[s])).map(s => partName(d.k, s, d.p[s]));
 const gunText = n => { const d = readGun(n), l = partsOn(d); const c = shabby(d.w); return `${c[0].toUpperCase() + c.slice(1)}, ${d.m + d.s} ${GUNS[d.k].bolts ? 'bolts' : 'rounds'}${l.length ? '. ' + l.join(', ') : ''}`; };
 // What the market gives. A used gun is worth about a third of a new one, less if it is worn, and whatever is bolted to it on top

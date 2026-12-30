@@ -1,5 +1,17 @@
 # Changelog
 
+## Dimfall: one bag, with you in the middle of it (Dec 2026)
+- B opens the bag at home as well as out on a trip. You swing it off, set it down and stand up, and the view
+  comes round to face you, with everything you have laid out either side. The man in the middle is you, where
+  you are standing. Whatever is in the way is cut out of the picture, and reeds are trodden flat.
+- Armour is now a thing. Every piece of every set can be found, carried, sold, dropped and worn, one of twenty
+  parts of the body at a time. Drag it onto yourself and you fasten it on while you go on looking through the bag.
+  Ask for more and they wait their turn. Out on a trip it makes a little noise.
+- Dead men have up to three pieces of what they were really wearing. Lockers and crates have one now and then,
+  and the outfitter has a few each trip. What you were wearing, and what your saved outfits are made of, is yours.
+- At home the bag shows your shelves, your outfits and the paint. The mirror offers only armour you own.
+- Crouched when you open it, you stay down. Walking off shuts it.
+
 ## Dimfall: change pace with W, and Shift gets you up (Dec 2026)
 - Tap W twice to change pace, and again to change back. Crouched it is a scurry, lying flat it is a
   fast crawl. The walking speed that goes with it comes with the new walk. W twice no longer sprints.
