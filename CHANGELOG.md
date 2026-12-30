@@ -1,5 +1,201 @@
 # Changelog
 
+## Dimfall: slower guns, and armour that does something (Dec 2026)
+- Every gun fires slower. Automatics that ran at 500 to 1,200 a minute now run at 340 to 550.
+- Plate stops bullets where it is worn. Front, back, belly and each piece of each limb count separately, and a plate
+  that has taken enough breaks. You hear it ring, and you hear it go.
+- Pistol rounds and submachine guns struggle against it. Big rifles and machine guns go through.
+- Somebody who has not noticed you takes a quarter more from the first shot, and from anything that follows within two
+  seconds. His plate does not help him for that long either. Heads are still heads.
+- Hold the trigger too long and an automatic wanders. Short bursts stay true.
+- Pistol rounds come twelve to a box, and bodies carry a few more. Animals are as hard as they were.
+
+## Dimfall: close weapons you can hold, and people who fight with them (Dec 2026)
+- All twelve powered melee weapons are in the game. They go in the blade slot: the outfitter has a few each trip,
+  dead men drop theirs (some still work), and the road sign can be made at the workbench.
+- F draws it when there is nothing to use, and puts it away. So does the wheel. Left click strikes, holding it winds
+  up a heavy blow. Right click or E guards: hold it, or tap it to keep it up. R switches the weapon on.
+- Switched on they hit about twice as hard, glow, hum and use batteries. Switched off they are dark and quiet, and
+  still do for a takedown. Each has its own trick: the baton stuns, the hook drags, the axe breaks a guard.
+- Meet a blow just as it comes and he staggers. Guard for too long and you run out of breath and are knocked open.
+- Half the people out there now fight hand to hand and carry no gun, in every lot. Eight new kinds, each with a
+  weapon, a way of fighting and a page in the field guide. Some of them guard: a heavy blow goes through it.
+- No more than two swing at you at once. A heavy blow lights up and takes longer, so you can see it coming.
+- Nothing about sneaking has changed, except that a weapon left on can be seen and heard.
+
+## Dimfall: money that matters, rounds that run out, and a use for junk (Dec 2026)
+- Rounds are the scarcest thing there is. Guns used to be topped up free before every trip; now you go out with
+  what you have. There are six kinds, and boxes of them can be found, bought (a few a trip), loaded, sold or broken
+  up for powder. A dead man has a few of whatever he was firing, and what is left in his gun.
+- Traders pay about half what they did, less again for the second and third of the same thing, and have only so much
+  in the tin. After that it goes on your slate, to be spent at that stall. What you spend goes in the tin.
+- About a fifth fewer things lie on the ground, worth much less, and drawers and lockers are thinner. Bandages, filters and grenades on
+  bodies are about half as common. Stalls carry one or two of each.
+- Guns wear half as fast again. The gunsmith will overhaul one for money.
+- Torches and goggles run on batteries. The wind-up torch does not.
+- Home has a power meter: feed it coins, batteries or fuel. Dark, it will not charge anything or run the iron.
+  Building the power core does away with it.
+- A new Tech tab at the workbench turns junk into batteries, repair rolls, cutter cells, arc jars (a new thing to
+  throw), stim pens, a lock reader, a lens, goggles and two energy guns. Benches out there can make the simpler ones.
+- Rounds can be loaded by hand. Done in a hurry at a bench out there they are dirty: they wear the gun and may jam it.
+- The big packs, best plates, goggles and rooms at home cost more. Work pays a quarter less in money, and half the
+  time comes with two boxes of rounds.
+- Old saves load. Money, guns and whatever rounds were with them are kept.
+
+## Dimfall: one bag, with you in the middle of it (Dec 2026)
+- B opens the bag at home as well as out on a trip. You swing it off, set it down and stand up, and the view
+  comes round to face you, with everything you have laid out either side. The man in the middle is you, where
+  you are standing. Whatever is in the way is cut out of the picture, and reeds are trodden flat.
+- Armour is now a thing. Every piece of every set can be found, carried, sold, dropped and worn, one of twenty
+  parts of the body at a time. Drag it onto yourself and you fasten it on while you go on looking through the bag.
+  Ask for more and they wait their turn. Out on a trip it makes a little noise.
+- Dead men have up to three pieces of what they were really wearing. Lockers and crates have one now and then,
+  and the outfitter has a few each trip. What you were wearing, and what your saved outfits are made of, is yours.
+- At home the bag shows your shelves, your outfits and the paint. The mirror offers only armour you own.
+- Crouched when you open it, you stay down. Walking off shuts it.
+
+## Dimfall: change pace with W, and Shift gets you up (Dec 2026)
+- Tap W twice to change pace, and again to change back. Crouched it is a scurry, lying flat it is a
+  fast crawl. The walking speed that goes with it comes with the new walk. W twice no longer sprints.
+- Run out of breath in a scurry and you go easy until most of it is back.
+- Pressing Shift while crouched and moving stands you up and into a sprint. It does not if you are
+  lying flat, under something low, out of breath, aiming or carrying something too heavy to run with.
+
+## Dimfall: a fuller map, the runner, alarms and the first case (30 December 2026)
+
+- Grass, about 80 kinds of clutter and nine landmarks across the whole map (`wilds.js`).
+- The red flare brings a six-wheeled runner you climb into, in place of the box van (`motor.js`).
+- Alarm boxes in seven held places, with men who run for them and help that comes (`alarms.js`).
+- The first case, in the bath house on Ember Row (`cases.js`).
+
+
+## Dimfall: work worth doing (Dec 2026)
+- Thirty-three new kinds of job: mending, engineering, courier work, pests, walking somebody home,
+  looking for the missing, and odd ones. The person, place, part, numbers and what nobody mentioned
+  change each time, and most have more than one ending.
+- Whoever is asking tells you what has gone wrong, then says plainly what to do, where, and the pay.
+  You can ask what they are not telling you, or to hear it again plainly.
+- A card stands beside your answer before you accept: what, where, what to bring, danger, time, pay.
+- Bigger repairs have a fault to work out: breakers, valves, or a break in a line.
+- Jobs can go wrong. People remember, talk about it, ask you for more or stop asking, and some of
+  what you mend stays mended.
+- The older quests and errands are rewritten, and fourteen thin ones are no longer offered. Anything
+  already taken in a save still finishes. The log and map say where to look for each part.
+- Your log is cleared once, the first time an older save loads: work goes back to whoever offered it,
+  finished work stays finished, and anything done but not reported is paid.
+- New check: dev/jobs.py takes and finishes every job to its endings.
+
+## Dimfall: the enemies are people now (Dec 2026)
+- Twenty-three kinds of enemy across the Iron Legion, Scrappers, Cutter Yard and Site Security, each
+  with a name, weapons, look, toughness and way of fighting. Every side has somebody in charge and
+  somebody who comes at you with a blade.
+- Open fights are much harder. They rush, flank, pin, throw grenades at where you were last seen and
+  send for help. Kill the one in charge and the rest falter. Sneaking is as it was.
+- New lines for every side and most kinds of man, and about 130 conversations to overhear, plus talk
+  about things that have really happened. Overhear the right one and a way out is marked for you.
+  They now walk over to each other to talk, and use the radio.
+- You see a man's name when he speaks, and when you aim at or watch him.
+- Page 4 of the handheld is a field guide. It fills in as you see them, beat them and listen to them.
+- New check: dev/foes.py listens to each side and then fights them.
+
+## Dimfall: a better handheld (Dec 2026)
+- Goggles stay on while the handheld is up, and you see its screen through them. N, bandages, food
+  and filters all work from it, and it comes back up when your hands are free.
+- Survey: choose where you are going and it draws the way, with an arrow and the distance. Beside
+  the map is a list of everything on it, nearest first. Fewer words on the map itself, a scale,
+  north, your view, and your companion.
+- Body: where you are hit, what needs seeing to (F does it), how easily you can be seen, how far
+  your last sound carried, and what your haul is worth.
+- Log: it scrolls. Every job opens out to say who asked, what for, where and what it pays, wanted
+  men and raids are in it now, and F shows any entry on the survey.
+- The same page number again narrows what is shown. The screen tears far less when you are hurt.
+- New check: dev/handheld.py works every page with real key presses.
+
+## Dimfall: laser pointers put right (Dec 2026)
+- The beam leaves the lens of the pointer on the gun, on slopes too, and ends where the shot lands.
+- Through the goggles the beam no longer has dark copies of itself round it, and it no longer casts
+  a shadow in the torch.
+- In third person on a slope, shots start from the right height, so they land under the middle of
+  the screen.
+
+## Dimfall: your body no longer vanishes after loading (Dec 2026)
+- After a slow load the first frame could be timed as if it ran backwards. That threw your body far
+  away and left only your feet, for up to half a minute. Time can no longer run backwards.
+- As a safety net, if your body ever ends up somewhere impossible it is put right at once.
+
+## Dimfall: a full gun wall no longer slows the base down (Dec 2026)
+- Each gun on the walls at home was drawn in about 150 separate pieces. It is now drawn in about 15,
+  like the guns people carry. With 28 guns on show the base needs about 500 draws a frame, down from
+  about 4,200. The back room raises the wall from 10 guns to 28, which is why it got worse after that.
+- It looks the same as before. Nothing about the guns, the rooms or saves has changed.
+
+## Dimfall: all the guns redrawn (Dec 2026)
+- All 41 guns gone over again: worn edges, new grips, guards, ports and magazines, maker's stamps
+  and moving parts of their own. Seven handguns, the caseless rifle and the twin-tube shotgun are
+  drawn afresh.
+- Looks only. No gun shoots, sounds or sells any differently, and old saves load as before.
+
+## A Not So Fragile Antiquity and Over the Top: 1815: the followed unit sits low on the screen (Dec 2026)
+- When the camera follows a selected unit it now keeps it in the lower middle of the screen (about 70 per cent of the
+  way down) instead of dead centre, so you see the ground ahead of it. The focus of the lens follows it there.
+## Dimfall: a way out when you are stuck (Dec 2026)
+- A save that puts you in or beyond the wall at the edge of the map now steps you to the nearest
+  open ground when it loads. Before, you could be pinned there with no way to move. What you carry
+  and everything else in the save is untouched.
+- The pause menu has a new button, "I am stuck, move me to open ground". Press it again to go a
+  little further. It does not work while somebody is shooting at you.
+- New check: dev/stuck.py loads you into the edge of every area and walks you out.
+
+## Dimfall: scenery stands on the ground again (Dec 2026)
+- Containers, market stalls, shelves, signs and lanterns were drawn too low on any ground that is
+  not flat, so some of them could not be seen at all but still blocked the way. Fixed in all nine
+  areas.
+- The cause: the change that lets people stand in one piece on a slope was meant for people only,
+  but its switch started in the on position, so scenery used it too.
+- The standing checks now count any scenery that is treated as a person.
+
+## Dimfall: orders to companions work (Dec 2026)
+- O did nothing on a keyboard, because of a leftover mistake in that key alone. It now gives the order.
+- Look at an enemy and press O to have him taken quietly. Look anywhere else and they go there and wait. Look at your
+  companion to have them wait or follow. O twice calls them back.
+- Orders follow your look properly over hills, and looking level or at the sky sends them that way. They used to be told to wait.
+- A light marks the place or the man until the order is done, and the first few orders say how to call them back.
+- dev/checks.py now looks for names that do not exist anywhere, which is what broke this key.
+
+## Dimfall: the invisible wall across the map is gone (Dec 2026)
+- Stillwater, Meridian Arcade and the Lazaret sat 15 metres too far south, which left a strip that belonged to no
+  area, and the game stopped you at its edge. They now meet Ember Row, the Underside and the Fallen, and you can walk across.
+- The handheld map now shows the whole of the southern areas. Old saves load as before.
+- New check: dev/seams.py walks every join on the map both ways.
+
+## Dimfall: the older outfits remade, loose cloth and clearer faces (Dec 2026)
+- The older hats, helmets, body armour, rucksacks and most masks and boots are redrawn to the standard of the armour
+  sets. The sealed helmets open panel by panel with K. Coats, sleeves and trousers have creases.
+- Waist cloths, rags and pack cloths hang and trail properly, and lie over the legs. Aerials, tags, straps and cables swing.
+- Every armour set has its own backpack, and the armour carries on round the back of the shoulders, arms and legs.
+- Faces, hair and beards are clearer, and people look less alike.
+- The Banded hat stays on when the mask opens, and the Scrap set has a proper cloth hood.
+- Four old helmets now show their newer version from the sets. Looks only, and old saves load as before.
+
+## Dimfall: armour sets, opening helmets and faction armour (Dec 2026)
+- Twenty armour sets at the mirror, free, cut into nineteen pieces each (left and right separately), so any piece goes
+  with any other. Paint the whole outfit in a main and a second colour.
+- Every set has its own helmet, and each opens in its own way. K opens and shuts it in the field.
+- The people on the map wear armour now: Scrappers and cutters a mix, security and the Iron Legion their own. It is
+  looks only. Nobody is harder to hurt, and you are no better protected.
+- Ten packs, seven harnesses, five pairs of cargo trousers, and ten gas masks that fit under the two open helmets.
+- People no longer lean out of shape on slopes, and knee and elbow guards turn with the joint.
+- No pink. Whites and oranges are dirtier. Old saves load as before.
+
+## Dimfall: a much bigger wardrobe, and ways of wearing it (Dec 2026)
+- Hats, hoods, hair and beards rebuilt: no more holes in the crown or patchy cloth, and the lights on clothes are better.
+- New at the mirror, all free: full-face helmets and masks, long coats, tactical gear with its own tab, improvised
+  armour, implants and new colours and camouflage.
+- How things are worn: coat open or closed, collar, sleeves, what is underneath, trousers in or over the boots.
+- K lifts or lowers your visor or mask in the field, and I does the same for a hood.
+- Sealed helmets show faint edges and quiet breathing in first person. A setting turns this off.
+- The silly pieces are off the list. A saved outfit that uses one keeps it. Old saves load as before.
+
 ## Dimfall: things to do in safe places (Dec 2026)
 - Matthew plays Dimfall here now, so this is the live version from this point on.
 - Home: split wood, light the stove, make coffee, sit by the fire, clean the gun in your hands, wash, throw knives.

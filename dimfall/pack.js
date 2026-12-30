@@ -1,11 +1,13 @@
 // The pack you carry. Open it and the real things you picked up are lying in it.
 'use strict';
-const PACKSIZES = [[12, 0, 'Old army pack'], [20, 220, 'Long-range pack'], [28, 480, 'Expedition pack']];
+const PACKSIZES = [[12, 0, 'Old army pack'], [20, 340, 'Long-range pack'], [28, 820, 'Expedition pack']];
 const packLevel = () => Math.min(2, Own.pack || 0), packSize = () => PACKSIZES[packLevel()][0];
 // Small models for everything worth carrying: used in the pack and lying about in the world
 function itemModel(name, mat) {
   const g = new THREE.Group(), add = (geo, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const q = new THREE.Mesh(geo, mat(m)); q.position.set(x, y, z); q.rotation.set(rx, ry, rz); q.frustumCulled = false; g.add(q); return q; }, b = (w, h, d, m, x, y, z, rx, ry, rz) => add(boxG(w, h, d), m, x, y, z, rx, ry, rz), c = (r, h, m, x = 0, y = 0, z = 0, rx = 0, rz = 0, r2 = r) => add(lathe([[0, 0], [0, r], [h, r2], [h, 0]], 9), m, x, y, z, rx, 0, rz), ringG = (r, t) => new THREE.TorusGeometry(r, t, 5, 12);
   if (isGun(name)) { const d = readGun(name), q = gunModel(d.k, mat, d.p); q.setSil(SILS.test(d.p.muzzle) && fits(d.k, 'muzzle', d.p.muzzle)); q.rotation.z = Math.PI / 2; g.add(q); g.traverse(o => { o.frustumCulled = false; }); return g; }
+  if (PIECE[name]) { g.add(pieceModel(name, mat)); return g; }
+  if (STEELNAME[name]) { const q = MELEE.still(STEELNAME[name], mat, null, 1); q.rotation.set(0, 0, Math.PI / 2); g.add(q); return g; }
   { const J = typeof JUNKMODEL !== 'undefined' && JUNKMODEL[plain(name)]; if (J) { J(b, c, add, ringG); return g; } }
   switch (plain(name)) {
     case 'Cook\'s knife': b(.028, .004, .15, 'metal', 0, .004, -.04, 0, .06); b(.022, .012, .09, 'gunwood', .004, .006, .08); break;

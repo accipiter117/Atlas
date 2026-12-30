@@ -2117,6 +2117,7 @@ void main(){
   } catch (e) { console.warn('lens off', e); gl = null; }
 }
 let focus = { x: 0, y: 0, r: 0 }, mouseV = null;
+const CAM_LEAD = .2;   // a followed unit sits this share of the screen's height below the middle: about 70% of the way down
 function composite() {
   const base = Math.min(SW, SH);
   if (!gl) return;
@@ -2730,7 +2731,9 @@ function frame(ts) {
   const pan = 520 / cam.z * rdt;
   if (keys.w || keys.arrowup) { cam.y -= pan; follow = false; } if (keys.s || keys.arrowdown) { cam.y += pan; follow = false; }
   if (keys.a || keys.arrowleft) { cam.x -= pan; follow = false; } if (keys.d || keys.arrowright) { cam.x += pan; follow = false; }
-  if (follow && sel && sel.state !== 'gone' && !(drag && drag.form)) { const k = Math.min(1, rdt * 3); cam.x += (sel.x - cam.x) * k; cam.y += (sel.y - 20 - cam.y) * k; }
+  // the followed unit sits low in the middle of the screen (CAM_LEAD of the screen's height below centre), so you see
+  // the ground ahead of it
+  if (follow && sel && sel.state !== 'gone' && !(drag && drag.form)) { const k = Math.min(1, rdt * 3); cam.x += (sel.x - cam.x) * k; cam.y += (sel.y - 20 - H * CAM_LEAD / cam.z - cam.y) * k; }
   clampCam();
   // the preview's camera moves to wherever the fighting is hottest every 14 seconds, unless you have just taken over
   if (DEMO && !paused && !over && performance.now() - userT > 30000 && (dirT += rdt) > 14) { dirT = 0;

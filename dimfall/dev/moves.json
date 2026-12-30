@@ -1,0 +1,287 @@
+[
+ {
+  "id": "stand",
+  "name": "Stand, gun ready",
+  "group": "Basics",
+  "setup": "open_({hol:0});",
+  "n": 90,
+  "tick": "",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "turn",
+  "name": "Look around",
+  "group": "Basics",
+  "setup": "open_({hol:0});ctx.w=S.yaw;",
+  "n": 120,
+  "tick": "const u=i/120*6.283;G.look=[ctx.w+Math.sin(u)*1.6,Math.sin(u*2)*.8];",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "walk",
+  "name": "Walk",
+  "group": "Basics",
+  "setup": "open_({hol:1});K.KeyW=1;",
+  "n": 110,
+  "tick": "K.KeyW=1;",
+  "loop": 2,
+  "skip": 40
+ },
+ {
+  "id": "walkgun",
+  "name": "Walk, gun ready",
+  "group": "Basics",
+  "setup": "open_({hol:0});K.KeyW=1;",
+  "n": 110,
+  "tick": "K.KeyW=1;",
+  "loop": 2,
+  "skip": 40
+ },
+ {
+  "id": "side",
+  "name": "Sidestep",
+  "group": "Basics",
+  "setup": "open_({hol:0});",
+  "n": 90,
+  "tick": "K.KeyD=1;",
+  "loop": 2,
+  "skip": 30
+ },
+ {
+  "id": "back",
+  "name": "Walk back",
+  "group": "Basics",
+  "setup": "open_({hol:0});",
+  "n": 90,
+  "tick": "K.KeyS=1;",
+  "loop": 2,
+  "skip": 30
+ },
+ {
+  "id": "run",
+  "name": "Run",
+  "group": "Basics",
+  "setup": "open_({hol:0});K.KeyW=1;",
+  "n": 110,
+  "tick": "K.KeyW=1;K.ShiftLeft=1;",
+  "loop": 2,
+  "skip": 50
+ },
+ {
+  "id": "runfree",
+  "name": "Run, gun away",
+  "group": "Basics",
+  "setup": "open_({hol:1});K.KeyW=1;",
+  "n": 110,
+  "tick": "K.KeyW=1;K.ShiftLeft=1;",
+  "loop": 2,
+  "skip": 50
+ },
+ {
+  "id": "crouch",
+  "name": "Crouch and stand",
+  "group": "Low",
+  "setup": "open_({hol:0});",
+  "n": 100,
+  "tick": "if(i===5)G.press(\"KeyC\");if(i===55)G.press(\"KeyC\");",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "sneak",
+  "name": "Sneak",
+  "group": "Low",
+  "setup": "open_({hol:0});S.crouchOn=true;",
+  "n": 140,
+  "tick": "S.crouchOn=true;K.KeyW=1;",
+  "loop": 2,
+  "skip": 50
+ },
+ {
+  "id": "prone",
+  "name": "Go flat, crawl, get up",
+  "group": "Low",
+  "setup": "open_({hol:0});",
+  "n": 170,
+  "tick": "if(i===6)G.PR.go();K.KeyW=i>45&&i<115?1:0;if(i===122)G.PR.up(1);",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "aim",
+  "name": "Raise and aim",
+  "group": "Fighting",
+  "setup": "open_({hol:0});",
+  "n": 90,
+  "tick": "S.aimOn=i>10&&i<70;",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "fire",
+  "name": "Aim and fire",
+  "group": "Fighting",
+  "setup": "open_({hol:0});S.aimOn=true;",
+  "n": 90,
+  "tick": "S.aimOn=true;if(i>15&&i<75&&i%14===0){S.guns[S.cur].mag=9;G.fire();}",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "reload",
+  "name": "Reload",
+  "group": "Fighting",
+  "setup": "open_({hol:0});S.guns[S.cur].mag=1;S.guns[S.cur].spare=60;",
+  "n": 110,
+  "tick": "if(i===4)G.press(\"KeyR\");",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "strike",
+  "name": "Strike",
+  "group": "Fighting",
+  "setup": "open_({hol:0});",
+  "n": 45,
+  "tick": "if(i===4)G.use();",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "throw",
+  "name": "Throw",
+  "group": "Fighting",
+  "setup": "open_({hol:0});",
+  "n": 60,
+  "tick": "if(i===4)G.ACT.start(\"nade\",.6,()=>{});",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "dive",
+  "name": "Dive and roll",
+  "group": "Acrobatics",
+  "setup": "open_({hol:0});",
+  "n": 95,
+  "tick": "K.KeyW=1;K.ShiftLeft=1;if(i===32)G.RL.go(\"dive\");if(i>74)K.KeyW=K.ShiftLeft=0;",
+  "loop": 1,
+  "skip": 16
+ },
+ {
+  "id": "neat",
+  "name": "Low roll",
+  "group": "Acrobatics",
+  "setup": "open_({hol:0});S.crouchOn=true;",
+  "n": 60,
+  "tick": "K.KeyW=i<34?1:0;if(i===10)G.RL.go(\"neat\");",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "slide",
+  "name": "Slide",
+  "group": "Acrobatics",
+  "setup": "open_({hol:0});",
+  "n": 90,
+  "tick": "K.KeyW=1;K.ShiftLeft=1;if(i===36)G.RL.slide();if(i>60)K.KeyW=K.ShiftLeft=0;",
+  "loop": 1,
+  "skip": 18
+ },
+ {
+  "id": "jump",
+  "name": "Jump",
+  "group": "Acrobatics",
+  "setup": "open_({hol:0}, 9);",
+  "n": 60,
+  "tick": "K.KeyW=1;if(i===12)G.jump();",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "vault",
+  "name": "Vault a low wall",
+  "group": "Acrobatics",
+  "setup": "stand(50,28,3.1416);",
+  "n": 55,
+  "tick": "if(i===6){K.KeyW=1;G.CL.go();}",
+  "loop": 1,
+  "skip": 0,
+  "prop": [
+   0.16,
+   0.52,
+   0.975
+  ]
+ },
+ {
+  "id": "climb",
+  "name": "Climb up",
+  "group": "Acrobatics",
+  "setup": "stand(22.3,-19.5,4.712);",
+  "n": 75,
+  "tick": "if(i===6){K.KeyW=1;G.CL.go();K.KeyW=0;}",
+  "loop": 1,
+  "skip": 0,
+  "prop": [
+   0.6,
+   2.4,
+   1.6
+  ]
+ },
+ {
+  "id": "over",
+  "name": "Over a high wall",
+  "group": "Acrobatics",
+  "setup": "stand(-19,-30,0);",
+  "n": 85,
+  "tick": "if(i===6){K.KeyW=1;G.CL.go();K.KeyW=0;}",
+  "loop": 1,
+  "skip": 0,
+  "prop": [
+   0.36,
+   0.64,
+   1.6
+  ]
+ },
+ {
+  "id": "kneel",
+  "name": "Kneel, tend a leg",
+  "group": "Hands",
+  "setup": "open_({hol:0});",
+  "n": 115,
+  "tick": "if(i===4)G.ACT.start(\"leg\",3.1,()=>{});",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "mine",
+  "name": "Set a mine",
+  "group": "Hands",
+  "setup": "open_({hol:0});",
+  "n": 65,
+  "tick": "if(i===4)G.ACT.start(\"mine\",1.3,()=>{});",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "eat",
+  "name": "Eat",
+  "group": "Hands",
+  "setup": "open_({hol:0});",
+  "n": 95,
+  "tick": "if(i===4)G.ACT.start(\"eat\",2.6,()=>{});",
+  "loop": 1,
+  "skip": 0
+ },
+ {
+  "id": "fallb",
+  "name": "Knocked down",
+  "group": "Hit",
+  "setup": "open_({hol:0});",
+  "n": 75,
+  "tick": "S.back=1;S.fall=Math.max(0,Math.min(1,(i-8)/28));",
+  "loop": 0,
+  "skip": 0
+ }
+]

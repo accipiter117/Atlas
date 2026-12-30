@@ -3,8 +3,8 @@
 'use strict';
 Object.assign(GEAR, {
   padvest: ['Padded vest', 110, 'Bullets hurt about a fifth less. Light, and better than a jumper.'],
-  ceram: ['Ceramic plates', 620, 'Bullets hurt 45 per cent less. Heavy: a sprint is about a tenth shorter.'],
-  shell: ['Legion shell', 1150, 'Bullets hurt 54 per cent less. Heavier still: a sprint is a fifth shorter. Not sold openly.'],
+  ceram: ['Ceramic plates', 820, 'Bullets hurt 45 per cent less. Heavy: a sprint is about a tenth shorter.'],
+  shell: ['Legion shell', 1500, 'Bullets hurt 54 per cent less. Heavier still: a sprint is a fifth shorter. Not sold openly.'],
   felt: ['Felt-soled boots', 360, 'Your footsteps carry a third as far.'],
   hushf: ['Hush field', 420, '4 turns it on. For ten seconds nothing you do with your feet makes a sound. Shots still do. Ready again after 45 seconds.'],
   cut: ['Blackout pulse', 380, '4 sets it off. Electric lamps within 22 metres go out for 15 seconds. Fires and torches do not. Ready again after 60 seconds.'],

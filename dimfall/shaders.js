@@ -23,15 +23,16 @@ uniform float uMine,uDyn; varying float vSl;
 #ifdef ARR
 attribute float lay; varying float vLay; varying vec4 vPar; varying vec3 vEm; uniform highp sampler2D tPar;
 #endif
-attribute vec2 bake; attribute vec4 vis; attribute vec3 glow; varying vec3 vG; uniform vec2 uRes,uOff; uniform float uTime,uSway,uGround;
+attribute vec2 bake; attribute vec4 vis; attribute vec3 glow; varying vec3 vG; uniform vec2 uRes,uOff; uniform float uTime,uSway,uGround; uniform vec4 uAt; uniform vec3 uTrod;
 varying vec3 vW,vN; varying vec2 vUv,vB; varying vec4 vV;
 void main(){
 #ifdef ARR
   { int l=int(lay+.5); vLay=lay; vPar=texelFetch(tPar,ivec2(l,0),0); vEm=texelFetch(tPar,ivec2(l,1),0).rgb; }
 #endif
   vUv=uv; vB=bake; vV=vis; vG=glow; vec4 w=modelMatrix*vec4(position,1.);
+  if(uSway>0.&&uTrod.z>.01){ float d=distance(w.xz,uTrod.xy); w.y*=mix(.05,1.,smoothstep(uTrod.z*.7,uTrod.z,d)); } /* trodden down where you stand to go through your bag */
   if(uSway>0.){ float k=uv.y*uv.y*uSway; vec2 g=w.xz+uOff; w.x+=k*(sin(uTime*1.1+g.x*.35+g.y*.22)*.16+sin(uTime*2.7+g.y*1.3)*.04); w.z+=k*sin(uTime*.9+g.x*.5)*.07; }
-  vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); vSl=0.; if(uMine<.5&&uLandO.z>-900.){ if(uDyn<.5&&vN.y>.7){ vec2 g=vec2(landAt(w.xz+vec2(.9,0.))-landAt(w.xz-vec2(.9,0.)),landAt(w.xz+vec2(0.,.9))-landAt(w.xz-vec2(0.,.9)))/1.8; vSl=length(g); vN=normalize(vN-vec3(g.x,0.,g.y)); } w.y+=lift(w.xyz); } vec4 p=projectionMatrix*viewMatrix*w;
+  vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); vSl=0.; if(uMine<.5&&uLandO.z>-900.){ if(uDyn<.5&&vN.y>.7){ vec2 g=vec2(landAt(w.xz+vec2(.9,0.))-landAt(w.xz-vec2(.9,0.)),landAt(w.xz+vec2(0.,.9))-landAt(w.xz-vec2(0.,.9)))/1.8; vSl=length(g); vN=normalize(vN-vec3(g.x,0.,g.y)); } /* a person is lifted in one piece, and only the feet follow the slope */ w.y+=uAt.w<.5?lift(w.xyz):mix(lift(w.xyz),lift(vec3(uAt.x,w.y,uAt.y)),smoothstep(.15,.75,w.y-uAt.z)); } vec4 p=projectionMatrix*viewMatrix*w;
   // Corners jump to whole pixels, as old machines did. Not on the ground: its thin layers would be pushed through one another
   if(p.w>.35&&!(uGround>.5&&(normal.y>.92&&vW.y<.13||normal.y<-.92))){ vec2 g=uRes*.5; p.xy=floor(p.xy/p.w*g+.5)/g*p.w; } gl_Position=p; }`;
 const FRAG = `
@@ -54,7 +55,8 @@ float h1(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y); }
 // A light on wet ground smears towards you
 float smear(vec3 L,vec3 V,float k){ vec3 h=normalize(L+V),s=normalize(vec3(V.z,0.,-V.x)); float x=dot(h,s),y=dot(h,vec3(-s.z,0.,s.x)); return exp(-(x*x*mix(260.,900.,k)+y*y*mix(26.,120.,k))); }
-void main(){ vec4 t=PICTURE; if(t.a<.5) discard; vec3 alb=t.rgb*t.rgb*uTint;
+uniform float uThin;
+void main(){ vec4 t=PICTURE; if(t.a<.5) discard; if(uThin>0.){ float q=mod(floor(gl_FragCoord.x)+2.*floor(gl_FragCoord.y),4.); if(q<uThin) discard; } vec3 alb=t.rgb*t.rgb*uTint;
   if(uStatic>.5){ vec2 q=floor(vUv*vec2(90.,68.)); float s=h1(q+floor(uTime*18.)); float bar=smoothstep(.0,.25,abs(fract(vUv.y+uTime*.17)-.5)); gl_FragColor=vec4(sqrt(uEmis*(s*s*.9+.08)*(.4+.6*bar)/4.),1.); return; }
   float gore=0.; if(uGore>.5){ float q=h1(floor(vUv*34.))*.6+h1(floor(vUv*11.)+3.)*.4; for(int i=0;i<6;i++) if(uHit[i].w>0.) gore=max(gore,smoothstep(1.,.72,distance(vW,uHit[i].xyz)/uHit[i].w+(q-.5)*.95)); alb=mix(alb,vec3(.075,.004,.003)*(.6+.8*q),gore*.94); }
   vec3 V=normalize(cameraPosition-vW); vec3 n=normalize(vN); if(dot(n,V)<0.) n=-n; vec3 n0=n;
@@ -131,14 +133,14 @@ precision highp float; varying vec2 vUv; uniform sampler2D tS,tW,tL,tRet; unifor
 void main(){ vec2 v0=vUv-.5-uOffc,a=v0*vec2(uRes.x/uRes.y,1.); float in1=step(max(abs(a.x),abs(a.y)),uRetS*.5),m=texture2D(tRet,clamp(a/uRetS+.5,0.,1.)).b*in1;
   vec4 w=mix(texture2D(tS,vUv),texture2D(tW,vUv),uK); vec4 l=texture2D(tL,clamp(v0/uLS+.5,0.,1.)); gl_FragColor=mix(w,l,m*uK); }`;
 const FILM = `
-precision highp float; varying vec2 vUv; uniform sampler2D tA,tB,tNoise,tScan; uniform vec2 uRes; uniform vec2 uOffc; uniform float uTime,uExp,uGlassE,uOnly,uGain,uHurt,uFade,uNV,uNK,uNR,uWhite,uMask,uScan,uHeat,uRet,uLens,uRetS,uGrain,uCol,uVig; uniform sampler2D tRet; uniform vec3 uRetC; uniform vec2 uSway;
+precision highp float; varying vec2 vUv; uniform sampler2D tA,tB,tNoise,tScan; uniform vec2 uRes; uniform vec2 uOffc; uniform float uTime,uExp,uGlassE,uOnly,uGain,uHurt,uFade,uNV,uNK,uNR,uWhite,uMask,uScan,uHeat,uRet,uLens,uRetS,uGrain,uCol,uVig; uniform sampler2D tRet; uniform vec3 uRetC; uniform vec2 uSway; uniform vec4 uHelm,uPlate;
 float h(vec2 p){ p=mod(p,vec2(1013.,977.)); vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float bayer(vec2 p){ p=mod(p,4.); float x=p.x,y=p.y; vec2 a=mod(p,2.),b=floor(p*.5); float m=(a.x<.5?(a.y<.5?0.:3.):(a.y<.5?2.:1.)); float n=(b.x<.5?(b.y<.5?0.:3.):(b.y<.5?2.:1.)); return (m*4.+n+.5)/16.; }
 void main(){ vec2 px=floor(vUv*uRes); vec2 u=(px+.5)/uRes; vec2 cc=u-.5; float r2=dot(cc,cc); vec2 ca=cc*r2*.010;
   vec3 c=vec3(texture2D(tA,u+ca).r,texture2D(tA,u).g,texture2D(tA,u-ca).b); c=c*c*4.; vec3 b=texture2D(tB,u).rgb; c+=b*b*4.*.55; vec2 la=(cc-uOffc)*vec2(uRes.x/uRes.y,1.); float glass=uLens>.5&&uRet>0.?texture2D(tRet,clamp(la/uRetS+.5,0.,1.)).b*step(max(abs(la.x),abs(la.y)),uRetS*.5):0.; c*=uExp*mix(1.,uGlassE,glass);
   float L=dot(c,vec3(.3,.55,.15)); float sat=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b)); float keep=.42+.5*smoothstep(.12,.7,sat/(L+.02)*.6); c=max(mix(vec3(L),c,keep*uCol),0.);
   // Goggles. Each spot is judged against what is round it, so dark corners and bright doorways both keep their shapes; the tube adds its own colours, sparkle and halo
-  vec3 nv=vec3(0.); float ring=1.; if(uNV>0.){ vec2 t=1./uRes; float l0=dot(c,vec3(.42,.4,.18)),n1=0.,n2=0.,mine=1.-smoothstep(.2,.8,texture2D(tA,u).a),same=l0/(4.*uExp+1e-4); for(int i=0;i<8;i++){ float g=float(i)*.785+.3; vec2 o=vec2(cos(g),sin(g)); vec4 q=texture2D(tA,u+o*t*2.2); n1+=mix(same,dot(q.rgb*q.rgb,vec3(.42,.4,.18)),max(mine,step(.5,q.a))); q=texture2D(tA,u+o*t*(17.+9.*mod(float(i),3.))); n2+=mix(same,dot(q.rgb*q.rgb,vec3(.42,.4,.18)),step(.5,q.a)); } n1*=.5*uExp; n2*=.5*uExp;
+  vec3 nv=vec3(0.); float ring=1.; if(uNV>0.){ vec2 t=1./uRes; float l0=dot(c,vec3(.42,.4,.18)),n1=0.,n2=0.,m1=0.,m2=0.,mine=1.-smoothstep(.2,.8,texture2D(tA,u).a),same=l0/(4.*uExp+1e-4); for(int i=0;i<8;i++){ float g=float(i)*.785+.3; vec2 o=vec2(cos(g),sin(g)); vec4 q=texture2D(tA,u+o*t*2.2); n1+=mix(same,min(dot(q.rgb*q.rgb,vec3(.42,.4,.18)),same*5.+.03),max(mine,step(.5,q.a))); q=texture2D(tA,u+o*t*(17.+9.*mod(float(i),3.))); float v2=mix(same,dot(q.rgb*q.rgb,vec3(.42,.4,.18)),step(.5,q.a)); n2+=v2; if(v2>m1){ m2=m1; m1=v2; } else m2=max(m2,v2); } /* the two brightest far off are left out, or a thread of light prints dark copies of itself */ n1*=.5*uExp; n2=(n2-m1-m2)*(8./6.)*.5*uExp;
     float room=n2*.75+l0*.25+.006, rel=l0/(l0+room), tone=1.-exp(-pow(l0*15.,.55)*.95), edge=clamp((l0-n1)/(l0+n1+.004),-1.,1.), q=clamp(tone*.56+(rel-.5)*1.15+.10+edge*.42,0.,1.3); float glare=dot(b,vec3(.34)); q+=glare*glare*2.4*(1.-mine*.7); q=mix(q,clamp(tone*.17+max(edge,0.)*.16+.05,0.,.36),mine); // your own gun stays a dark shape: it is too close to be in focus, and must not dazzle
    
     vec2 a=cc*vec2(uRes.x/uRes.y,1.); if(uNK<.5) ring=smoothstep(uNR,uNR-.05,length(a)); else if(uNK<2.5){ float w=length(max(abs(a)-vec2(uNR*.42,0.),0.)); ring=smoothstep(uNR*.84,uNR*.84-.04,w); } else ring=smoothstep(.56,.5,length(max(abs(a)-vec2(uRes.x/uRes.y*.5-.44,0.),0.)));
@@ -163,5 +165,15 @@ void main(){ vec2 px=floor(vUv*uRes); vec2 u=(px+.5)/uRes; vec2 cc=u-.5; float r
     c*=1.-q.g*uRet*.94; c*=1.-o*uRet*mix(mix(.34,.78,lit),.86,uNV); c+=rc*o*uRet*.10*(1.-uNV)*(1.-lit); c=mix(c,rc,clamp(q.r*1.25,0.,1.)*uRet*.96); }
   if(uScan>0.&&uHeat<.5){ vec2 t=1./uRes; vec4 q=texture2D(tScan,u); float a=q.a,n=0.; vec3 wide=vec3(0.); for(int i=0;i<8;i++){ float g=float(i)*.785; vec2 o=vec2(cos(g),sin(g)); n+=texture2D(tScan,u+o*t*1.5).a; vec4 k=texture2D(tScan,u+o*t*4.); wide+=vec3(k.a*(.35+k.g)); } n/=8.; wide/=8.;
     float edge=clamp(abs(a-n)*2.2,0.,1.),line=step(.34,fract(px.y*.34+floor(uTime*24.)*.13)),far=mix(.5,1.,max(q.g,wide.r*.7)); vec3 tint=mix(vec3(.10,.42,.5),vec3(.5,.98,1.),q.r); float body=a*(.16+.5*q.r)*(.6+.4*line); c=mix(c,tint*far,clamp(body*uScan*1.25,0.,.85)); c+=vec3(.42,.95,1.)*(edge*far*.9+(1.-a)*wide.r*.16)*uScan; }
+  // The inside of a helmet: a soft dark edge the shape of its window, a little of its glass, and breath on it
+  if(uHelm.x>.01){ vec2 q=abs(cc)-(uHelm.yz-.09); float e=length(max(q,0.)),b=.5+.5*sin(uTime*1.5); c=mix(c,c*vec3(.86,.93,.95),uHelm.w*uHelm.x); c+=vec3(.05,.055,.055)*smoothstep(.05,.11,e)*(.35+.4*b)*uHelm.w*uHelm.x; c*=1.-uHelm.x*.94*smoothstep(.06,.125,e+.006*texture2D(tNoise,u*2.).r); }
+  if(uPlate.x>.5){ float t=uPlate.y,k=uPlate.x,d,s; t=t*t*(3.-2.*t);
+    if(k<1.5){ s=mix(-.62,1.2,t); d=max(cc.y-s,s-.62-cc.y); d+=.05*cc.x*cc.x; }
+    else if(k<2.5){ s=mix(.2,.62,t); d=s-abs(cc.y)-.12*cc.x*cc.x; }
+    else if(k<3.5){ s=mix(-.03,.66,t); d=s-abs(cc.x)+.05*cc.y*cc.y; }
+    else if(k<4.5){ d=cc.x-mix(.62,-.66,t); if(uPlate.z<.6) d=max(d,.012-abs(fract(cc.x*7.)-.5)*.1); }
+    else if(k<5.5){ float y=(.5-cc.y)*4.,i=clamp(floor(y),0.,3.),u=clamp(t*2.2-i*.36,0.,1.); d=(fract(y)-(1.-u*1.02))/4.; }
+    else { s=mix(.62,-1.2,t); d=max(s-cc.y,cc.y-s-.62); d-=.05*cc.x*cc.x; }
+    float m=smoothstep(.004,-.004,d)*uPlate.z*smoothstep(0.,.07,uPlate.y)*smoothstep(1.,.93,uPlate.y),e=smoothstep(.022,0.,abs(d+.011)); float n=texture2D(tNoise,u*3.).r; c=mix(c,vec3(.02,.021,.023)*(.5+n*1.1)+vec3(.17,.175,.18)*e*(.4+n*.6),m); c*=1.-.55*smoothstep(.05,0.,d)*step(0.,d)*smoothstep(0.,.07,uPlate.y)*smoothstep(1.,.93,uPlate.y); }
   if(uMask>0.){ float e=length(max(abs(cc)-vec2(.2,.12),0.)*vec2(1.,1.05)); float b=.5+.5*sin(uTime*1.9); float fogg=smoothstep(.1,.5,-cc.y+.06)*b*.07+smoothstep(.16,.3,e)*.03; c=mix(c,vec3(.3,.32,.3),fogg*uMask); c*=1.-uMask*smoothstep(.27,.37,e+.012*texture2D(tNoise,u*2.).r); }
   if(uNV>0.&&uNK>1.5&&uNK<2.5) c*=mix(1.,ring*.97+.03,uNV); c=mix(c,vec3(1.,.99,.95),clamp(uWhite*1.5,0.,1.)); c.gb*=1.-uHurt*(.35+r2*1.6); c*=uFade; float n=34.; c=floor(max(c,0.)*n+bayer(px))/n; gl_FragColor=vec4(c,1.); }`;
