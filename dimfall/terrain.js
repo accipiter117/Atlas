@@ -32,6 +32,10 @@ const LAND = (() => {
   // Is there a hill between two points? Both are in flat measure, heights and all
   L.hill = (a, b) => { if (!L.on) return false; const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz); if (l < 5) return false; const A = a.y + L.at(a.x, a.z), B = b.y + L.at(b.x, b.z), n = Math.ceil(l / 1.6); for (let i = 1; i < n; i++) { const t = i / n; if (L.at(a.x + dx * t, a.z + dz * t) + .1 > A + (B - A) * t) return true; } return false; };
   // You aim along a straight line; on the flat map that line bends. Where does it get to first? list: what stops it. men: [x, y, z, radius, height]
+  // Where a point on somebody who stands at r is really drawn: raised by the ground under their feet, and only the feet follow the slope. The same sum as the shader
+  L.body = (p, r) => { if (L.on) { let k = Math.max(0, Math.min(1, (p.y - r.y - .15) / .6)); k *= k * (3 - 2 * k); p.y += L.up(p) * (1 - k) + (L.at(r.x, r.z) * L.high(p.y) - L.ref) * k; } return p; };
+  // And back: what to call a point you can see, so that it is drawn where you see it
+  L.flat = p => { p.y -= L.up(p); return p; };
   L.bend = (o, d, max, list, men = []) => { if (!L.on) return d; const K = t => { const x = o.x + d.x * t, z = o.z + d.z * t; return [x, o.y + d.y * t - L.at(x, z) + L.ref, z]; }; let end = max, p = K(0), y0 = p[1]; const off = o.y - y0; // the eye itself is where it says it is
     const Y = t => { const q = K(t); q[1] += off; return q; }; p = Y(0); for (let t = 0; t < max;) { const s = Math.min(max - t, 2.2), q = Y(t + s), v = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], l = Math.hypot(...v), r = ray(p[0], p[1], p[2], v[0] / l, v[1] / l, v[2] / l, l, list); if (r < l - 1e-4) { end = t + s * r / l; break; } if (q[1] < 0 && !L.pit) { end = t + s * Math.max(0, p[1]) / Math.max(1e-6, p[1] - q[1]); break; } p = q; t += s; }
     const f = Math.hypot(d.x, d.z) || 1e-6; for (const [x, y, z, r, hh] of men) { const t = ((x - o.x) * d.x + (z - o.z) * d.z) / (f * f); if (t <= 0 || t >= end) continue; const q = Y(t); if (Math.hypot(q[0] - x, q[2] - z) < r && q[1] > y - .05 && q[1] < y + hh) end = t; }

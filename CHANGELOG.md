@@ -1,5 +1,54 @@
 # Changelog
 
+## Dimfall: work worth doing (Dec 2026)
+- Thirty-three new kinds of job: mending, engineering, courier work, pests, walking somebody home,
+  looking for the missing, and odd ones. The person, place, part, numbers and what nobody mentioned
+  change each time, and most have more than one ending.
+- Whoever is asking tells you what has gone wrong, then says plainly what to do, where, and the pay.
+  You can ask what they are not telling you, or to hear it again plainly.
+- A card stands beside your answer before you accept: what, where, what to bring, danger, time, pay.
+- Bigger repairs have a fault to work out: breakers, valves, or a break in a line.
+- Jobs can go wrong. People remember, talk about it, ask you for more or stop asking, and some of
+  what you mend stays mended.
+- The older quests and errands are rewritten, and fourteen thin ones are no longer offered. Anything
+  already taken in a save still finishes. The log and map say where to look for each part.
+- Your log is cleared once, the first time an older save loads: work goes back to whoever offered it,
+  finished work stays finished, and anything done but not reported is paid.
+- New check: dev/jobs.py takes and finishes every job to its endings.
+
+## Dimfall: the enemies are people now (Dec 2026)
+- Twenty-three kinds of enemy across the Iron Legion, Scrappers, Cutter Yard and Site Security, each
+  with a name, weapons, look, toughness and way of fighting. Every side has somebody in charge and
+  somebody who comes at you with a blade.
+- Open fights are much harder. They rush, flank, pin, throw grenades at where you were last seen and
+  send for help. Kill the one in charge and the rest falter. Sneaking is as it was.
+- New lines for every side and most kinds of man, and about 130 conversations to overhear, plus talk
+  about things that have really happened. Overhear the right one and a way out is marked for you.
+  They now walk over to each other to talk, and use the radio.
+- You see a man's name when he speaks, and when you aim at or watch him.
+- Page 4 of the handheld is a field guide. It fills in as you see them, beat them and listen to them.
+- New check: dev/foes.py listens to each side and then fights them.
+
+## Dimfall: a better handheld (Dec 2026)
+- Goggles stay on while the handheld is up, and you see its screen through them. N, bandages, food
+  and filters all work from it, and it comes back up when your hands are free.
+- Survey: choose where you are going and it draws the way, with an arrow and the distance. Beside
+  the map is a list of everything on it, nearest first. Fewer words on the map itself, a scale,
+  north, your view, and your companion.
+- Body: where you are hit, what needs seeing to (F does it), how easily you can be seen, how far
+  your last sound carried, and what your haul is worth.
+- Log: it scrolls. Every job opens out to say who asked, what for, where and what it pays, wanted
+  men and raids are in it now, and F shows any entry on the survey.
+- The same page number again narrows what is shown. The screen tears far less when you are hurt.
+- New check: dev/handheld.py works every page with real key presses.
+
+## Dimfall: laser pointers put right (Dec 2026)
+- The beam leaves the lens of the pointer on the gun, on slopes too, and ends where the shot lands.
+- Through the goggles the beam no longer has dark copies of itself round it, and it no longer casts
+  a shadow in the torch.
+- In third person on a slope, shots start from the right height, so they land under the middle of
+  the screen.
+
 ## Dimfall: your body no longer vanishes after loading (Dec 2026)
 - After a slow load the first frame could be timed as if it ran backwards. That threw your body far
   away and left only your feet, for up to half a minute. Time can no longer run backwards.
