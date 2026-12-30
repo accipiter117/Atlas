@@ -1,5 +1,24 @@
 # Changelog
 
+## Dimfall: money that matters, rounds that run out, and a use for junk (Dec 2026)
+- Rounds are the scarcest thing there is. Guns used to be topped up free before every trip; now you go out with
+  what you have. There are six kinds, and boxes of them can be found, bought (a few a trip), loaded, sold or broken
+  up for powder. A dead man has a few of whatever he was firing, and what is left in his gun.
+- Traders pay about half what they did, less again for the second and third of the same thing, and have only so much
+  in the tin. After that it goes on your slate, to be spent at that stall. What you spend goes in the tin.
+- About a fifth fewer things lie on the ground, worth much less, and drawers and lockers are thinner. Bandages, filters and grenades on
+  bodies are about half as common. Stalls carry one or two of each.
+- Guns wear half as fast again. The gunsmith will overhaul one for money.
+- Torches and goggles run on batteries. The wind-up torch does not.
+- Home has a power meter: feed it coins, batteries or fuel. Dark, it will not charge anything or run the iron.
+  Building the power core does away with it.
+- A new Tech tab at the workbench turns junk into batteries, repair rolls, cutter cells, arc jars (a new thing to
+  throw), stim pens, a lock reader, a lens, goggles and two energy guns. Benches out there can make the simpler ones.
+- Rounds can be loaded by hand. Done in a hurry at a bench out there they are dirty: they wear the gun and may jam it.
+- The big packs, best plates, goggles and rooms at home cost more. Work pays a quarter less in money, and half the
+  time comes with two boxes of rounds.
+- Old saves load. Money, guns and whatever rounds were with them are kept.
+
 ## Dimfall: one bag, with you in the middle of it (Dec 2026)
 - B opens the bag at home as well as out on a trip. You swing it off, set it down and stand up, and the view
   comes round to face you, with everything you have laid out either side. The man in the middle is you, where

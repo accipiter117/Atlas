@@ -1,6 +1,6 @@
 // The pack you carry. Open it and the real things you picked up are lying in it.
 'use strict';
-const PACKSIZES = [[12, 0, 'Old army pack'], [20, 220, 'Long-range pack'], [28, 480, 'Expedition pack']];
+const PACKSIZES = [[12, 0, 'Old army pack'], [20, 340, 'Long-range pack'], [28, 820, 'Expedition pack']];
 const packLevel = () => Math.min(2, Own.pack || 0), packSize = () => PACKSIZES[packLevel()][0];
 // Small models for everything worth carrying: used in the pack and lying about in the world
 function itemModel(name, mat) {
