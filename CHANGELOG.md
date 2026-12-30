@@ -27,7 +27,7 @@
   he does it when he has stood about for a while with his gun away and his face uncovered.
 - None of it changes how easily anybody is seen or heard.
 
-## Dimfall: twenty new guns, and the old ones gone (Dec 2026, test version only)
+## Dimfall: twenty new guns, and the old ones gone (Dec 2026)
 - Thirty guns that looked like something out of a real war are gone, with their wooden stocks and curved magazines.
   Eight more were rebuilt. There are twenty now, and no two work the same way.
 - Four families. Yard: tools and scrap. Street: cheap printed guns with adverts on them. Issue: sealed, for soldiers and
