@@ -13,12 +13,31 @@ for (const k in WEARKIT.SETS) for (const s of BODYKEYS) { const n = `${WEARKIT.S
 // ---------- what is on you
 const pieceIn = (s, l) => (SLOTPIECE[s] || {})[(l || lookOf())[s]] || null, pieceOn = n => !!PIECE[n] && pieceIn(PIECE[n].slot) === n, piecesOf = l => BODYKEYS.map(s => pieceIn(s, l)).filter(Boolean);
 // Put one on, or take one off. Gives back the name of what was there before
-function setPiece(slot, n) { const L = Own.look = lookOf(), was = pieceIn(slot); L[slot] = n ? slot === 'head' ? WEARKIT.SETS[PIECE[n].set].head : PIECE[n].set : slot === 'head' ? 'bare' : 'none'; if (n && slot === 'head') { L.visor = 'down'; if (L.headc && CLOTHES.headc && CLOTHES.headc.slice(1).some(q => q[0] === 'match')) L.headc = 'match'; } WEARKIT.mixed(L); return was; }
-// The mirror changes a whole look at once. Whatever came off goes on the shelf, whatever went on has to come from there or from your pack, and a piece you do not have stays off
-function settlePieces(before, now) { for (const s of BODYKEYS) { const a = pieceIn(s, before), b = pieceIn(s, now); if (a === b) continue; if (b) { const box = [Own.stash, Own.load].find(l => l && l.includes(b)); if (box) box.splice(box.indexOf(b), 1); else { now[s] = a ? before[s] : s === 'head' ? 'bare' : 'none'; continue; } } if (a) Own.stash.push(a); } WEARKIT.mixed(now); return now; }
-const pieceHad = n => pieceOn(n) || (Own.stash || []).includes(n) || (Own.load || []).includes(n);
+// ---------- what goes under it
+// Armour is made to sit on a close layer, not over a coat. Every set brings its own (SETS[k].look). This is the plain one, for when there is no armour on it
+const UNDERLAYER = { cut: 'combat', coat: 'ribk', fit: 'slim', legs: 'matt', hands: 'knuck', boots: 'c_black' }, UNDERBARE = { sleeve: 'match', armour: 'none', over: 'none', neck: 'none', knees: 'none', fore: 'none', front: 'shut', hoodup: 'down', band: 'none' }, CLOTHKEYS = [...Object.keys(UNDERLAYER), ...Object.keys(UNDERBARE)];
+const PLATES = BODYKEYS.filter(k => k !== 'head'), plated_ = l => PLATES.some(k => l[k] && l[k] !== 'none');
+// Is that what he is standing in: the plain layer, or what a set came with (one of them comes with a long coat)
+const under_ = l => l.cut === 'combat' || Object.values(WEARKIT.SETS).some(q => q.look.cut === l.cut && q.look.coat === l.coat && q.look.legs === l.legs);
+// His own clothes are kept while he is out of them. Down to the layer that belongs under a set, or the plain one
+const keepClothes = l => { if (under_(l)) return; const o = {}; for (const k of [...CLOTHKEYS, 'head', 'headc', 'face', 'rig', 'pack']) if (l[k] !== undefined && !(k === 'head' && SLOTPIECE.head[l.head])) o[k] = l[k]; Own.ownClothes = o; };
+const underLayer = (l, set) => { const S = set && WEARKIT.SETS[set]; for (const [k, v] of Object.entries({ ...UNDERLAYER, ...UNDERBARE, ...(S ? S.look : {}) })) if (CLOTHKEYS.includes(k) && CLOTHES[k] && CLOTHES[k].slice(1).some(q => q[0] === v)) l[k] = v; return l; };
+const backInClothes = (l, all) => { for (const k in Own.ownClothes || {}) if (all || CLOTHKEYS.includes(k)) l[k] = Own.ownClothes[k]; return l; };
+// The first plate on takes him out of his coat; the last one off puts him back in it. Anything he picks to wear in between is left alone
+const fitUnder = (before, now, set) => { const a = plated_(before), b = plated_(now); if (!a && b && !under_(now)) { keepClothes(now); underLayer(now, set); } else if (a && !b && under_(now) && Own.ownClothes) backInClothes(now); return now; };
+// Whole sets at the mirror. None is the plain layer and nothing else; his own clothes are a choice too, once he has been out of them
+{ const was = WEARKIT.setLook; WEARKIT.setLook = (l, v, real) => { if (real && v !== 'own') keepClothes(l); if (v === 'clothes') { was(l, 'none'); return backInClothes(l, 1); } was(l, v); if (v === 'none') { underLayer(l); Object.assign(l, { head: 'bare', face: l.face === 'gas' ? 'bare' : l.face, rig: 'none', pack: 'none' }); } return l; }; CLOTHES.a_set.splice(2, 0, ['clothes', 'Your own clothes']); const mix = WEARKIT.surprise; WEARKIT.surprise = l => { mix(l); if (plated_(l) && !under_(l)) underLayer(l, l.a_chest); }; }
+// ---------- whose it is
+// The mirror lends you anything. What it lends is only for looking at: it is not a thing, so taking it off leaves nothing in your hands and nothing to sell. What you found or bought stays yours
+const lent = s => (Own.lent || (Own.lent = {}))[s] || null;
+// Put one on, or take one off. Gives back the name of what was there before, if it was a thing
+function setPiece(slot, n) { const L = Own.look = lookOf(), before = { ...L }, was = pieceIn(slot), loan = was && lent(slot) === was; L[slot] = n ? slot === 'head' ? WEARKIT.SETS[PIECE[n].set].head : PIECE[n].set : slot === 'head' ? 'bare' : 'none'; if (n && slot === 'head') { L.visor = 'down'; if (L.headc && CLOTHES.headc && CLOTHES.headc.slice(1).some(q => q[0] === 'match')) L.headc = 'match'; } delete (Own.lent || {})[slot]; fitUnder(before, L, n && PIECE[n].set); WEARKIT.mixed(L); return loan ? null : was; }
+// The mirror changes a whole look at once. What is yours comes off its shelf or out of your pack and goes back there; the rest is lent
+function settlePieces(before, now) { for (const s of BODYKEYS) { const a = pieceIn(s, before), b = pieceIn(s, now), loan = a && lent(s) === a; if (a === b) continue; delete (Own.lent || {})[s]; if (a && !loan) Own.stash.push(a); if (b) { const box = [Own.stash, Own.load].find(l => l && l.includes(b)); if (box) box.splice(box.indexOf(b), 1); else { lent(s); Own.lent[s] = b; } } } WEARKIT.mixed(now); return now; }
 // Once for each save: what your kept outfits are made of is yours, and is put on the shelf
 function pieceKit() { if (Own.pieceV) return; Own.pieceV = 1; const have = new Set(piecesOf()); if (Own.runs || Own.out) for (const f of FITS.all()) if (f) for (const n of piecesOf(FITS.full(f))) if (!have.has(n)) { have.add(n); Own.stash.push(n); } saveKit(); }
+// Once for each save: plates that were put on over a coat get the layer they were made for
+function underKit() { if (Own.underV) return; Own.underV = 1; const l = lookOf(); if (plated_(l) && !under_(l)) { const n = {}; for (const k of PLATES) if (l[k] !== 'none') n[l[k]] = (n[l[k]] || 0) + 1; keepClothes(l); underLayer(l, Object.keys(n).sort((a, b) => n[b] - n[a])[0]); WEARKIT.mixed(l); } saveKit(); }
 // ---------- where they come from
 const pieceDraw = (r = Math.random) => { const l = Object.keys(TIER); let t = r() * l.reduce((a, k) => a + TIER[k][1], 0); const k = l.find(q => (t -= TIER[q][1]) <= 0) || l[0], s = BODYKEYS[Math.min(BODYKEYS.length - 1, r() * BODYKEYS.length | 0)]; return `${WEARKIT.SETS[k].name} ${BODYPART[s][1]}`; };
 // A dead man's armour: up to three pieces of what he really had on, the rest too broken to be worth it
@@ -37,5 +56,3 @@ const pieceModel = (n, mat) => { const g = new THREE.Group(); for (const [m, q] 
 // ---------- their pictures: one sheet, fetched while you play, so opening the bag never waits for them. dev/bake_pieces.py makes it
 const PIECEPIC = { cell: 128, cols: 20, img: null, cut: {}, ready: 0, load: () => { if (PIECEPIC.img) return; const i = PIECEPIC.img = new Image(); i.onload = () => { PIECEPIC.ready = 1; if (PIECEPIC.then) PIECEPIC.then(); }; i.src = 'art/pieces.webp'; },
   of: n => { if (PIECEPIC.cut[n]) return PIECEPIC.cut[n]; if (!PIECEPIC.ready) { PIECEPIC.load(); return ''; } const k = Object.keys(PIECE).indexOf(n), c = document.createElement('canvas'), q = PIECEPIC.cell; c.width = c.height = q; c.getContext('2d').drawImage(PIECEPIC.img, k % PIECEPIC.cols * q, (k / PIECEPIC.cols | 0) * q, q, q, 0, 0, q, q); return PIECEPIC.cut[n] = c.toDataURL(); } };
-// The mirror shows armour you have, not armour there is
-{ const l = PARTS_OF.Armour; if (l) l.splice(0, l.length, ...l.filter(p => p[0] !== 'Whole set')); }

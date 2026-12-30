@@ -1,6 +1,15 @@
 # Changelog
 
-## Dimfall: new walks, deaths and pastimes (Dec 2026, test version)
+## Dimfall: whole suits of armour at the mirror again (Dec 2026)
+- Armour, Whole set is back at the mirror with all twenty suits, each with the clothes, helmet and pack made for it.
+  Every single piece is there too, found or not.
+- No armour takes off every plate, the helmet and the pack, and leaves him in a plain black base layer.
+  Your own clothes puts him back in what he had on before.
+- Armour no longer sits on top of a coat. The first piece on, at the mirror or in the bag, puts the right layer under it,
+  and the last piece off gives him his own clothes back. Saves with plates over a coat are put right once.
+- What the mirror lends is only for looks: it cannot be dropped, sold or kept. Found and bought pieces are still yours.
+
+## Dimfall: new walks, deaths and pastimes (Dec 2026)
 - Eight ways of walking, chosen at the mirror (Person, Walk). An easy slow walk, and W twice for the travel walk.
   Everybody else has a way of their own too.
 - Each arm now swings with the opposite leg, and hands and elbows stay outside whatever is worn.
