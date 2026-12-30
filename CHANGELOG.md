@@ -1,5 +1,32 @@
 # Changelog
 
+## Dimfall: your own hands in first person (Dec 2026)
+- Smoking, vaping, drinking and eating can be seen through your own eyes. The hand comes up with what it is holding, the
+  end glows as he draws on it, and the smoke or vapour goes out in front of you. Same timing as the view from outside.
+- Crawling shows your forearms. Each hand takes hold of the ground, stays there while you go past it, and reaches again.
+  With a gun out, the left hand does the work.
+- Looks only. Nothing about being seen or heard has changed.
+
+## Dimfall: whole suits of armour at the mirror again (Dec 2026)
+- Armour, Whole set is back at the mirror with all twenty suits, each with the clothes, helmet and pack made for it.
+  Every single piece is there too, found or not.
+- No armour takes off every plate, the helmet and the pack, and leaves him in a plain black base layer.
+  Your own clothes puts him back in what he had on before.
+- Armour no longer sits on top of a coat. The first piece on, at the mirror or in the bag, puts the right layer under it,
+  and the last piece off gives him his own clothes back. Saves with plates over a coat are put right once.
+- What the mirror lends is only for looks: it cannot be dropped, sold or kept. Found and bought pieces are still yours.
+
+## Dimfall: new walks, deaths and pastimes (Dec 2026)
+- Eight ways of walking, chosen at the mirror (Person, Walk). An easy slow walk, and W twice for the travel walk.
+  Everybody else has a way of their own too.
+- Each arm now swings with the opposite leg, and hands and elbows stay outside whatever is worn.
+- Rebuilt crawl, rolls and slide.
+- Men who are hit reel from it. Men who die fall by weight, on to the real ground and against the real walls, and lie
+  where they fell. Heavy rounds to the head can take it off, helmet and all.
+- People in the markets smoke, vape, drink and eat. So can you, if you choose it at the mirror (Person, Passing the time):
+  he does it when he has stood about for a while with his gun away and his face uncovered.
+- None of it changes how easily anybody is seen or heard.
+
 ## Dimfall: slower guns, and armour that does something (Dec 2026)
 - Every gun fires slower. Automatics that ran at 500 to 1,200 a minute now run at 340 to 550.
 - Plate stops bullets where it is worn. Front, back, belly and each piece of each limb count separately, and a plate
