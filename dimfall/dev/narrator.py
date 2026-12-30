@@ -31,7 +31,7 @@ JS = r"""async()=>{const G=GAME,S=G.S,out=[],ok=(n,v)=>out.push((v?'ok   ':'FAIL
  // endings
  const says={'Out on black water, x':'out-boat','Signed for, somewhere, as one crate of machine parts.':'out-drone','You let go when the wall was behind you.':'out-mast','It carried you eleven miles and':'out-mast','Out through the east gate, x':'out-hauler','They thought you were one of theirs until':'out-lift','Four miles of tunnel, and daylight':'out-rail','Four miles of tunnel with no mask on.':'out-choke','Six wheels, no':'out-van'};
  for(const k in says){S.outBy=k;S.railg={on:0};const id=HIM.ended(true,false,10);ok('out: '+id,id.startsWith(says[k]))}S.railg={on:1};S.outBy='Four miles of tunnel, and';ok('trolley',HIM.ended(true,false,1).startsWith('out-trolley'));S.outBy=null;ok('drain',HIM.ended(true,true,1).startsWith('out-drain'));S.railg={on:0};
- S.bag=['Snow globe','Soap'];S.kills=2;S.outBy='Six wheels, no lights';G.finish(true);await nap(900);out.push('     '+document.getElementById('endT').textContent+' | '+document.getElementById('endP').textContent);ok('end words come up as he speaks',document.querySelectorAll('#endN .on').length>0&&document.querySelectorAll('#endN .on').length<document.querySelectorAll('#endN span').length);
+ S.bag=['Snow globe','Soap'];S.kills=2;S.outBy='Six wheels, no lights';G.finish(true);await nap(900);out.push('     '+document.getElementById('endT').textContent);ok('end words come up as he speaks',document.querySelectorAll('#endN .on').length>0&&document.querySelectorAll('#endN .on').length<document.querySelectorAll('#endN span').length);
  out.push('     trouble: '+(HIM.bad||'none'));return out.join('\n')}"""
 errs = []; s = R.serve(R.GAME, 8127)
 try:

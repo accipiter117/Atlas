@@ -1,5 +1,9 @@
 # Changelog
 
+## Dimfall: the closing screen is only his words (Dec 2026, test version)
+- The list of loot, kills and materials is gone from the screen you get after leaving or dying. A new screen is being designed.
+- He has something to say about the ringed planet when he looks at it in clear air.
+
 ## Dimfall: batteries and power are free for now (Dec 2026)
 - Torches, goggles and powered close weapons no longer run down, so nothing goes flat and no spares are needed.
 - Home always has power. The meter is gone from the Tech tab, and everything there can be made.

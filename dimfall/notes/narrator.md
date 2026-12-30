@@ -86,6 +86,6 @@ The log of what has been decided, so later work (more lines, other voices, other
   He does not make idle remarks with anybody near, and any warning or fight cuts him off.
 - Mask: medium (0.55). A gas mask, half mask or shut helmet muffles him, a scarf only softens him. It follows the visor mid-line.
 - The radio waits until he has finished on the way in.
-- Held back: `see-planet-1` talks about rings, and the sky has no ringed planet yet.
+- `see-planet-1` plays when he looks at the ringed planet (yaw about 0.65) in clear air.
 - Check with `python3 dimfall/dev/narrator.py` (a couple of minutes).
 - Merging: keep `HIM.` calls in `go`, `finish` and the waking line in main.js, and the three script tags before main.js.
