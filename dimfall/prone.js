@@ -41,6 +41,8 @@ function makeProne(X) {
     if (S.hol) P = { h: [0, 1].map(i => rest(i ? 1 : -1).lerp(hand(me, i), c)), r: [flat(-1, c), flat(1, c)] };
     else if (c > .03 && !S.reload) { const g = me.gun, f = S.prG && g && g.fore ? g.fore.clone().applyQuaternion(G.q).add(G.p) : rest(-1); P = { h: [f.lerp(hand(me, 0), c), null], r: [flat(-1, c), null] }; } // the rifle rides in his right hand while the left takes hold of the ground
     return { P, kneel: 0, bend: -.3 * k, nod: (.92 + .05 * sw(ph * 2) * crawl + Math.max(-.35, Math.min(.3, X.pitch() * .6))) * k }; };
+  // For your own eyes: which way he lies, and how far each hand is through its reach. free: how much of each hand the crawl may have
+  Q.reach = () => { const k = e(), c = crawl * k; if (k < .05) return null; const g = S.hol ? 1 : S.reload || S.relT > 0 ? 0 : cl(c * 1.6) * free(); return { k, w: S.prW ?? S.yaw, pull, at: [0, 1].map(i => { const [a, u] = cycle(i ? .5 : 0); return [a * crawl, u * crawl]; }), free: [g > .04 ? g : 0, S.hol ? 1 : 0] }; };
   // Elbows out and down on the ground, not up in the air behind him
   Q.elbows = () => { const c = e() * crawl * (S.hol ? 1 : free()); return c > .02 ? { k: c, p: [V3(-1, -.45, -.55), V3(1, -.45, -.55)] } : null; };
   Q.legs = me => { const k = ez(S.pr * 2.4), h = sw(Math.PI * Math.min(1, S.pr)); if (k < .01) return null; lay(me); const t = [0, 1].map(i => { const s = i ? 1 : -1, o = V3(s * .15, -.12 + (i ? .56 : .5) * h, (i ? .3 : .24) * h); if (crawl < .01 || S.pr < .7) return o; const [a, u] = cycle(i ? 0 : .5); return o.lerp(spot(me, -1.13 + a + .03 * pull, s * mix(.2, .27, pull), .05 + .035 * u), crawl * ez((S.pr - .7) / .3)); });

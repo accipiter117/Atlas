@@ -1,5 +1,12 @@
 # Changelog
 
+## Dimfall: your own hands in first person (Dec 2026)
+- Smoking, vaping, drinking and eating can be seen through your own eyes. The hand comes up with what it is holding, the
+  end glows as he draws on it, and the smoke or vapour goes out in front of you. Same timing as the view from outside.
+- Crawling shows your forearms. Each hand takes hold of the ground, stays there while you go past it, and reaches again.
+  With a gun out, the left hand does the work.
+- Looks only. Nothing about being seen or heard has changed.
+
 ## Dimfall: whole suits of armour at the mirror again (Dec 2026)
 - Armour, Whole set is back at the mirror with all twenty suits, each with the clothes, helmet and pack made for it.
   Every single piece is there too, found or not.
