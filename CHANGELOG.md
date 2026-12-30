@@ -27,6 +27,33 @@
   he does it when he has stood about for a while with his gun away and his face uncovered.
 - None of it changes how easily anybody is seen or heard.
 
+## Dimfall: twenty new guns, and the old ones gone (Dec 2026)
+- Thirty guns that looked like something out of a real war are gone, with their wooden stocks and curved magazines.
+  Eight more were rebuilt. There are twenty now, and no two work the same way.
+- Four families. Yard: tools and scrap. Street: cheap printed guns with adverts on them. Issue: sealed, for soldiers and
+  security. Relic: nobody can make another.
+- Every gun has working parts you can watch: wheels, gills that open when it is hot, screens, coils that light in turn.
+- You start with the Pellam PD-9 (sold from a vending machine) and the Haldane CS-16 (a cargo strapper).
+- Rounds are short slugs, long slugs, blast charges, dock nails, bolts, cells and fuel. Dock nails can be found, bought
+  and made. Nothing throws out brass any more.
+- Old saves keep everything. Each gun becomes its replacement, as worn and as full as it was, with its parts. What does
+  not fit goes on the shelf, and half of any lost value comes back as money.
+- Museum sights (brass, hooded, side-mounted) became modern ones.
+- Every gun has its own voice. The shot is its own, and so is everything round it: coils climbing as they charge, barrels
+  winding up and running down, the crank, the servo that slides the barrel out, the printer and the tear of the receipt.
+  You hear each one draw, load, run dry and cool. Other people's guns sound like what they are, too.
+- Every powered close weapon has its own voice too: how it unfolds and switches on, what it does while it runs, the swing,
+  the blow, and how it dies away. Low, heavy and electrical. You also hear other people's, so a saw is audible before it is
+  visible. None of it changes who can hear you.
+- Everything goes by its maker and model now: guns, tools, attachments and close weapons. Old saves are renamed as they load.
+- The welding lance, plate cutter and Legion carbine were built again with far more going on: a lens that slides out when
+  you aim, a turret that turns with each shot, electrodes that hammer in turn, jaws that open, and vents that lift with heat.
+- The Pellam PD-40, Vask Oru N40, Ninth Works MR-1 and Haldane HR-8 were drawn again from nothing.
+- Finishes cover the whole body. Names are on small riveted plates, so no paint job runs under or over lettering, and the
+  welding lance can be painted at last. Attachments keep their own colour.
+- Every attachment was drawn again. There are seventeen sights to buy, nine of them from 1.5 to 4 times: a matchbox that fits a
+  pistol, a surveyor's level, a screen, two blocks, a window with a swing-in magnifier, three lenses in one, and a scope lit
+  by daylight. Each has its own reticle and its own shape of glass. There is also a gyro grip.
 ## Dimfall: slower guns, and armour that does something (Dec 2026)
 - Every gun fires slower. Automatics that ran at 500 to 1,200 a minute now run at 340 to 550.
 - Plate stops bullets where it is worn. Front, back, belly and each piece of each limb count separately, and a plate
