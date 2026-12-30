@@ -66,7 +66,7 @@ const SUPPLY = {
   water: { say: 'drink from the tap', n: 3, act: ['drink', .6], got: 'Clean. Nearly.', use: S => { S.hp = Math.min(1, S.hp + .08); S.stam = 1; S.winded = false; S.lung = 0; S.energy = Math.min(1, S.energy + .2); } },
   aid: { say: 'take a bandage', get n() { return perk('Grower') ? 3 : 1; }, got: 'One bandage. The rest is for the next person.', use: S => { S.aid++; } },
   filter: { say: 'take a filter', n: 1, got: 'One mask filter.', use: S => { S.filters++; } },
-  rounds: { say: 'take a handful of rounds', n: 1, got: 'Enough to fill it once.', use: S => { const w = S.guns[S.cur]; w.spare += gunOf(S.cur).mag; } },
+  rounds: { say: 'take a handful of rounds', n: 1, got: 'A box, near enough.', use: S => { const w = S.guns[S.cur]; w.spare += ECO.box[calOf(S.cur)]; } },
   scrap: { say: 'pick through the scrap', n: 2, act: ['take', .7], got: 'A few bits worth having.', use: S => { S.scrap += 2; gain(S, { wire: 1, tape: 1 }); } },
   bottles: { say: 'take an empty bottle', n: 2, got: 'Good for throwing.', use: S => { S.glass++; } },
   rest: { say: 'sleep for a few hours', n: 1, got: 'You pull the blanket up.', use: S => { S.tired = 1; } } };

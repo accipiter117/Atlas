@@ -1,5 +1,52 @@
 # Changelog
 
+
+## Dimfall: money that matters, rounds that run out, and a use for junk (Dec 2026)
+- Rounds are the scarcest thing there is. Guns used to be topped up free before every trip; now you go out with
+  what you have. There are six kinds, and boxes of them can be found, bought (a few a trip), loaded, sold or broken
+  up for powder. A dead man has a few of whatever he was firing, and what is left in his gun.
+- Traders pay about half what they did, less again for the second and third of the same thing, and have only so much
+  in the tin. After that it goes on your slate, to be spent at that stall. What you spend goes in the tin.
+- About a fifth fewer things lie on the ground, worth much less, and drawers and lockers are thinner. Bandages, filters and grenades on
+  bodies are about half as common. Stalls carry one or two of each.
+- Guns wear half as fast again. The gunsmith will overhaul one for money.
+- Torches and goggles run on batteries. The wind-up torch does not.
+- Home has a power meter: feed it coins, batteries or fuel. Dark, it will not charge anything or run the iron.
+  Building the power core does away with it.
+- A new Tech tab at the workbench turns junk into batteries, repair rolls, cutter cells, arc jars (a new thing to
+  throw), stim pens, a lock reader, a lens, goggles and two energy guns. Benches out there can make the simpler ones.
+- Rounds can be loaded by hand. Done in a hurry at a bench out there they are dirty: they wear the gun and may jam it.
+- The big packs, best plates, goggles and rooms at home cost more. Work pays a quarter less in money, and half the
+  time comes with two boxes of rounds.
+- Old saves load. Money, guns and whatever rounds were with them are kept.
+
+## Dimfall: one bag, with you in the middle of it (Dec 2026)
+- B opens the bag at home as well as out on a trip. You swing it off, set it down and stand up, and the view
+  comes round to face you, with everything you have laid out either side. The man in the middle is you, where
+  you are standing. Whatever is in the way is cut out of the picture, and reeds are trodden flat.
+- Armour is now a thing. Every piece of every set can be found, carried, sold, dropped and worn, one of twenty
+  parts of the body at a time. Drag it onto yourself and you fasten it on while you go on looking through the bag.
+  Ask for more and they wait their turn. Out on a trip it makes a little noise.
+- Dead men have up to three pieces of what they were really wearing. Lockers and crates have one now and then,
+  and the outfitter has a few each trip. What you were wearing, and what your saved outfits are made of, is yours.
+- At home the bag shows your shelves, your outfits and the paint. The mirror offers only armour you own.
+- Crouched when you open it, you stay down. Walking off shuts it.
+
+## Dimfall: change pace with W, and Shift gets you up (Dec 2026)
+- Tap W twice to change pace, and again to change back. Crouched it is a scurry, lying flat it is a
+  fast crawl. The walking speed that goes with it comes with the new walk. W twice no longer sprints.
+- Run out of breath in a scurry and you go easy until most of it is back.
+- Pressing Shift while crouched and moving stands you up and into a sprint. It does not if you are
+  lying flat, under something low, out of breath, aiming or carrying something too heavy to run with.
+
+## Dimfall: a fuller map, the runner, alarms and the first case (30 December 2026)
+
+- Grass, about 80 kinds of clutter and nine landmarks across the whole map (`wilds.js`).
+- The red flare brings a six-wheeled runner you climb into, in place of the box van (`motor.js`).
+- Alarm boxes in seven held places, with men who run for them and help that comes (`alarms.js`).
+- The first case, in the bath house on Ember Row (`cases.js`).
+
+
 ## Dimfall: work worth doing (Dec 2026)
 - Thirty-three new kinds of job: mending, engineering, courier work, pests, walking somebody home,
   looking for the missing, and odd ones. The person, place, part, numbers and what nobody mentioned
