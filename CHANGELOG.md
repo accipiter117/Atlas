@@ -1,5 +1,11 @@
 # Changelog
 
+## Dimfall: no more holes in the helmets (Dec 2026)
+- Twenty six helmets were open at the very top. Both of the shared builders stopped their last ring of plates short of the crown;
+  they now close it, so any helmet added later is closed too. The combat helmet's camouflage no longer smears at the back.
+- Seven sealed helmets had a gap between the brow and the visor where you could see down to his face. A small shelf fills it.
+- dev/crowns.py looks down on every hat with every haircut, shut and open (1,188 of them), and checks.py runs a short form of it.
+
 ## Dimfall: he talks to himself (Dec 2026)
 - 150 spoken lines, in his own voice. He speaks on the way in, on the way out (three for each exit), when he dies, and now and
   then about what he finds, who he searches and where he is. The words come up as he says them.
