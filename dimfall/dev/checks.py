@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The short standing checks for Dimfall. A few minutes. Run before any update goes out:  python3 dimfall/dev/checks.py
 1. the scripts parse together and no two files use the same top-level name; 2. a save made in the live version (origin/main)
-carries on in this one; 3. the stealth rule: nobody warns or attacks a man crouched 6 m behind them."""
+carries on in this one, and no hat has a hole in the top (crowns.py); 3. the stealth rule: nobody warns or attacks a man crouched 6 m behind them."""
 import collections, glob, os, re, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
 import run as R
@@ -34,5 +34,6 @@ try:
         old["on"] = False; g.reload(); g.wait_for_function(ready, timeout=180000); g.evaluate("GAME.stop=true")
         print("2. old save:", g.evaluate("""async()=>{const G=GAME,S=G.S;G.dry=true;await G.loadGame(G.Saves.read(0));for(let i=0;i<60;i++){S.hp=1;G.frame(.033)}return [S.mode,G.site.name,'money '+G.Own.money,'tags '+S.bag.includes('Dog tags'),'scenery lifted as if it were a person (must be 0): '+(()=>{let n=0;for(const b of G.sites.zone.blocks)b.root.traverse(m=>{const u=m.material&&m.material.uniforms;if(u&&u.uAt&&u.uAt.value.w)n++});return n})()].join(', ')}"""), "| errors", errors); b.close()
 finally: s.kill()
+import crowns as C; _, bad, through, _ = C.look(True); print("   holes in the top of a hat:", [q[:4] for q in bad] or "none", "| hair through a hat:", through or "none")
 if __import__("os").environ.get("QUICK"): raise SystemExit
 print("3.", end=" "); R.run("stealth")
