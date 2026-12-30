@@ -14,7 +14,9 @@ def main(out, hj, mj, names):
             def take(n, extra=None, only=None):
                 d = g.evaluate(B.JS, [n, extra or {}, only])
                 for k, m in d["mats"].items():
-                    if k in mats: continue
+                    if k in mats:
+                        if os.environ.get("ALLTEX") and "png" in m: open(f"{out}/{os.environ['ALLTEX']}/{k.replace(':', '_').replace('|', '_')}.png", "wb").write(base64.b64decode(m["png"].split(",")[1]))
+                        continue
                     png = m.pop("png"); open(f"{out}/tex/{k.replace(':', '_').replace('|', '_')}.png", "wb").write(base64.b64decode(png.split(",")[1])); mats[k] = m; new.append(k)
                 return d
             rigs, looks = g.evaluate("[Object.keys(WEARKIT.RIGS), Object.fromEntries(Object.entries(WEARKIT.SETS).map(([k, s]) => [k, { name: s.name, pack: s.look.pack || 'none', legs: s.look.legs }]))]"); take("none")
