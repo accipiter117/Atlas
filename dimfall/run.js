@@ -40,7 +40,7 @@ function makeRun(X) {
   // ---- the map: a sheet you hold. Printed streets, your own pencil, other people's warnings, and a pin for where you stand
   Q.map = false; Q.mapUp = 0; const views = () => Q.open ? [Q.open.sheet] : site.sheets || [], WR = Q.WR = makeWrist(X, Q, views, () => site, () => Q.open ? site.off : [0, 0], () => Q.markKey);
   Q.hands = () => Q.map || PK.open; Q.point = (dx, dy) => Q.map ? WR.move(dx, dy) : PK.move(dx, dy); Q.press = b => Q.map ? WR.click() : PK.click(b); Q.leaveIt = () => { if (PK.open) { PK.leave(); return true; } return false; }; Q.pack = v => { if (Q.map) Q.toggleMap(false); PK.toggle(v); };
-  Q.toggleMap = v => { v = v ?? !Q.map; if (v && PK.open) PK.toggle(false); if (v && !site.sheets && !Q.open) return; if (v === Q.map) return; Q.map = v; if (v) { S.aimOn = false; S.trig = false; if (!Q.told) { Q.told = 1; note('1, 2 and 3 change page. The keys for each page are along the bottom.', 4.5); } } document.body.classList.toggle('mapping', v); WR.set(v); };
+  Q.toggleMap = v => { v = v ?? !Q.map; if (v && PK.open) PK.toggle(false); if (v && !site.sheets && !Q.open) return; if (v === Q.map) return; Q.map = v; if (v) { S.aimOn = false; S.trig = false; if (!Q.told) { Q.told = 1; note('1 to 4 change page. The keys for each page are along the bottom.', 4.5); } } document.body.classList.toggle('mapping', v); WR.set(v); };
 
   // ---- dressing a place, and shuffling it for this run
   const carLamp = glow(.05, .05, .05, V3(), V3(0, -9, 0));

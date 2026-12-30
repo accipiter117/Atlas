@@ -1,5 +1,18 @@
 # Changelog
 
+## Dimfall: the enemies are people now (Dec 2026)
+- Twenty-three kinds of enemy across the Iron Legion, Scrappers, Cutter Yard and Site Security, each
+  with a name, weapons, look, toughness and way of fighting. Every side has somebody in charge and
+  somebody who comes at you with a blade.
+- Open fights are much harder. They rush, flank, pin, throw grenades at where you were last seen and
+  send for help. Kill the one in charge and the rest falter. Sneaking is as it was.
+- New lines for every side and most kinds of man, and about 130 conversations to overhear, plus talk
+  about things that have really happened. Overhear the right one and a way out is marked for you.
+  They now walk over to each other to talk, and use the radio.
+- You see a man's name when he speaks, and when you aim at or watch him.
+- Page 4 of the handheld is a field guide. It fills in as you see them, beat them and listen to them.
+- New check: dev/foes.py listens to each side and then fights them.
+
 ## Dimfall: a better handheld (Dec 2026)
 - Goggles stay on while the handheld is up, and you see its screen through them. N, bandages, food
   and filters all work from it, and it comes back up when your hands are free.

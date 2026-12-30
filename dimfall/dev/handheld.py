@@ -15,7 +15,7 @@ try:
         for i in range(n + 3): g.evaluate("GAME.RUN.WR.wheel(1)"); seen.add(look("W.at"))
         shot("log_end"); print("log entries", n, "reached by the wheel", len(seen))
         key("3"); key("e", "e"); shot("log_work"); key("f"); print("from the log to the map:", look("[W.page,S.track,!!W.hot&&W.hot.id===S.track].join()"))
-        key("2"); shot("body"); hp = look("S.hp"); key("f"); g.evaluate("fq(120,.04)"); print("bandaged from the body page:", round(hp, 2), "to", round(look("S.hp"), 2), "limb", look("S.limb"))
+        g.evaluate("()=>{const G=GAME.Own.guide=GAME.Own.guide||{};G['warden.stormer']={s:3,k:2,h:7};G['warden.bulwark']={s:1,k:0,h:2};G['crew.runner']={s:2,k:1,h:0};G['corp.lead']={s:1,k:0,h:9}}"); key("4", "e"); shot("guide"); key("e", "e"); shot("guide2"); print("guide page:", look("W.page+' '+W.gat")); key("2"); shot("body"); hp = look("S.hp"); key("f"); g.evaluate("fq(120,.04)"); print("bandaged from the body page:", round(hp, 2), "to", round(look("S.hp"), 2), "limb", look("S.limb"))
         print("ms to draw each page:", look("[0,1,2].map(p=>{W.page=p;W.zoom=0;W.paint();const a=performance.now();for(let i=0;i<30;i++)W.paint();return ((performance.now()-a)/30).toFixed(1)}).join(', ')"))
         g.evaluate("GAME.RUN.WR.page=0;GAME.S.third=false;fq(30)"); shot("whole"); d = look("JSON.stringify(GAME.snapshot()).includes('\"track\"')"); print("kept in a save:", d); key("m"); print("put away:", look("!GAME.RUN.map")); print("errors", [e for e in errors if "WebGL" not in e and "ERR_" not in e][:5])
 finally: s.kill()
