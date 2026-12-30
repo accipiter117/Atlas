@@ -1,5 +1,11 @@
 # Changelog
 
+## Dimfall: batteries and power are free for now (Dec 2026)
+- Torches, goggles and powered close weapons no longer run down, so nothing goes flat and no spares are needed.
+- Home always has power. The meter is gone from the Tech tab, and everything there can be made.
+- Batteries are still loot, to sell, strip or build with. Only the running cost is off while the game is being play tested.
+  It is one switch, `ECO.upkeep` in economy.js.
+
 ## Dimfall: he talks to himself (Dec 2026)
 - 150 spoken lines, in his own voice. He speaks on the way in, on the way out (three for each exit), when he dies, and now and
   then about what he finds, who he searches and where he is. The words come up as he says them.
