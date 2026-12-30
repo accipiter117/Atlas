@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: he talks to himself (Dec 2026)
+- 150 spoken lines, in his own voice. He speaks on the way in, on the way out (three for each exit), when he dies, and now and
+  then about what he finds, who he searches and where he is. The words come up as he says them.
+- His voice is muffled while a mask or a shut helmet is over his mouth, and changes the moment it opens or closes.
+- Nobody in the world hears him, the world is never turned down for him, and a warning or a fight shuts him up.
+- The closing screen is told by him, with what you brought home and who you killed listed underneath.
+- Settings: His voice (volume) and Narration (voice and words, voice only, words only, off).
+
 ## Dimfall: your own hands in first person (Dec 2026)
 - Smoking, vaping, drinking and eating can be seen through your own eyes. The hand comes up with what it is holding, the
   end glows as he draws on it, and the smoke or vapour goes out in front of you. Same timing as the view from outside.

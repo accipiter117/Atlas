@@ -2,7 +2,7 @@
 
 The log of what has been decided, so later work (more lines, other voices, other maps, the intro mission) stays consistent. Add to it, with a date, whenever something is settled.
 
-**Spoilers:** Matthew has not found every set piece and does not want them described. Never mention the lines marked `spoiler` in `narration.json`, or the end of `suno/take-6.txt`, in a reply to him.
+**Spoilers:** Matthew has not found every set piece and does not want them described. Never mention the lines marked `spoiler` in `narration.json`, or `suno/take-10.txt`, in a reply to him.
 
 ## Who he is (Matthew, 29 Dec 2026)
 
@@ -35,7 +35,7 @@ The log of what has been decided, so later work (more lines, other voices, other
 ## The lines
 
 - `narration.json` holds every line: its id, the Suno take it is in, its place in that take, when it plays, and the words.
-- `suno/take-1.txt` to `take-6.txt` are the same lines, ready to paste.
+- `suno/take-1.txt` to `take-10.txt` are the same lines, ready to paste.
 - 150 lines: 15 going in, 34 getting out (29 for the ways out, 5 for losing everything), 29 on loot, 31 on things he sees, 28 for anywhere, 13 set pieces.
 - Lines with the id `any-odd` are for new hidden moments that do not have a line of their own yet.
 - **Not in the game yet.** It still shows the older second-person text.
@@ -43,15 +43,15 @@ The log of what has been decided, so later work (more lines, other voices, other
 ## Recording on Suno
 
 - Matthew has a limited number of downloads a month, so many lines go into one take, and the download is cut up afterwards.
-- Keep each take under about 4,500 characters. The lyrics box holds 5,000 and a song can run to 8 minutes, but this is slow speech with pauses.
+- Keep each take under about 3,900 characters. Take 1 (3,761) came out at 7 minutes 30, and Suno stops at about 8.
 - Use **Speech**, not Songs (Create, Speech, Advanced). It reads a script word for word, so the takes hold no square bracket tags. Paragraphs are split by a blank line only.
 - Settings: Vocal Gender male, Background music off, Variety on Exact style. Paste the same tone text every time, because Speech cannot save a voice and the narrator can change between takes.
 - Tone box:
 
-> A British man in his 40s from the north of England, talking quietly to himself in an empty room. Low, worn, gravelly voice, close to the microphone. Dry, tired and wry. Steady, unhurried, everyday speech, like a voice memo. Understated, never theatrical. Short natural breaths between paragraphs, and he keeps talking from start to finish. Same man, same accent throughout. Plain, dry voice recording.
+> A British man in his 40s from the north of England, talking quietly to himself. Low, worn, gravelly voice, close to the microphone. Dry, tired and wry. Steady, unhurried, everyday speech. Understated, never theatrical. Same man, same accent throughout. A plain audiobook reading by one person, straight through from the first word to the last, with only short breaths between paragraphs.
 
 - **Learning:** the first try had two-second gaps marked with dots, and a tone text that mentioned film noir and "no music". Music came in at the first gap. So: no long gaps, and no mention of films, scores or music at all.
-- The length limit on a script is not published. If a take is refused or cut short, split it.
+- Keep each take under about 3,900 characters. Take 1 (3,761) came out at 7 minutes 30, and Suno stops at about 8.
 
 ## When the recordings arrive
 
@@ -65,3 +65,27 @@ The log of what has been decided, so later work (more lines, other voices, other
 
 - **29 Dec 2026:** narrator chosen as the first voice. All of the above decided, and the first 150 lines written. The numbers and wording are Claude's, to be changed freely.
 - **29 Dec 2026:** switched from Suno's song page to its Speech page (Matthew has Suno Pro).
+- **29 Dec 2026:** take 1 recorded and cut into 15 lines (`audio/narration/`, named by line id). Suno stores the start time of every paragraph inside the m4a, and `dev/voice/cut.py` uses it. He left about two seconds between sentences and sometimes stopped mid-phrase, so the pauses are shortened by what the punctuation calls for. **Ask for the m4a from Suno, not an mp3 or wav**, to keep the timings.
+- **29 Dec 2026:** take 2 recorded and cut (15 lines). Suno skipped the end of `out-boat-2` ("but in the old stories you're dead") and probably the first word of `in-night-1` ("Night"), so both lines now read without them. Suno's stored start times can be a third of a second late, so cuts are made where the voice starts. Run `dev/voice/rate.py` on each take: it lists words with no sound under them.
+- **29 Dec 2026:** Matthew heard that the first boat line lost its last words and the second began with them. Suno's paragraph marks are its own estimate and one was 1.4 seconds out. **Always run `dev/voice/hear.py`** on a new take: it works out which words each stretch of sound holds without using Suno's marks. Correct a wrong mark in `OV` in `cut.py`.
+- **29 Dec 2026, correction by Matthew's ear:** the short sound at 187.0 in take 2 is something like "hmm, money", and "Black water" was never spoken. He is happy with the audio as cut: `out-boat-1` ends on "in the dark", and `out-boat-2` is written as he hears it, "Hmm, money, and hardly a sound on it." When a short phrase at a join is doubtful, ask him to listen before moving it.
+- **29 Dec 2026:** take 3 came back with music twice, in one long piece. Split into two halves (3A, and 3B which is take 7 in `narration.json`), with a calm first line and a plainer tone text (now the one above), it came back clean first time. **Use halves of about 1,900 characters from now on.** `dev/voice/hear2.py` lists phrases never heard.
+- **30 Dec 2026:** take 4 recorded in two halves (4B is take 8 in `narration.json`) and cut into 40 lines. Suno left out the whole "A record" line, now moved to take 5B, and the end of the snow globe line, now shortened. Heavy breathing is cut out by hand through `DROP` in `cut.py`. The voice has been getting lower: median pitch 90 Hz in take 1, 80 in take 3, 70 to 74 in take 4. Remaining: 5A (take 5), 5B (take 9), 6A (take 6), 6B (take 10, spoilers).
+- **30 Dec 2026:** take 5 recorded in two halves (5B is take 9) and cut into 32 lines, nothing skipped. Pitch matches take 4 (71 to 73 Hz). Only 6A (take 6) and 6B (take 10, spoilers) are left.
+- **30 Dec 2026:** take 6 recorded in two halves (6B is take 10, spoilers). **All 150 lines now have a clip.** Dropped here: "Please" in `any-kill-4`, "Right" in `any-odd-3`, two words in `set-till-1`; `any-odd-1` is doubtful. `suno/pickups.txt` is one optional take that repairs every dropped word so far. Pitch by take: 90, 90, 80, 72, 72, then 71 (6A) and 84 (6B). Not in the game yet.
+- **30 Dec 2026, Matthew listened to the doubtful lines:** he is happy that all takes sound like the same man. Text changed to match what is said in `any-odd-1`, `loot-body-1`, `loot-food-1`, `out-choke-1`, `see-walker-1` and `any-home-2`. Pauses and loudness repaired in six clips (`GAIN`, `SPLIT` and `PAUSE` in `cut.py`). He hears a slight lisp on "Somebody" in `see-men-3`, left as it is.
+- **Mask voice, his idea:** a second version of every line as heard from inside the helmet and mask. `maskvoice.js` (now in the game folder) makes it live from the same clips, so the game needs no second set of files. Strength still to be chosen (light 0.2, medium 0.55, heavy 1).
+- **30 Dec 2026:** mask voice strength is **medium (0.55)**. It must change live, as he opens or closes his mask or fits a gas mask, even in the middle of a line. `see-men-3` is cut shorter, to "Somebody told him that uniform made him. Poor sod.", because "something" could not be made out and borrowed words sounded dubbed in. **Learning:** cutting a line shorter beats dubbing a word. All 150 lines are now approved.
+
+## In the game (live 30 Dec 2026)
+- `narrator.js` does all of it, `lines.js` holds the words and when each sentence starts (made by `dev/voice/timing.py`), `maskvoice.js`
+  is the mask. The rest of the game only calls `HIM.going`, `HIM.after`, `HIM.ready`, `HIM.woke` and `HIM.ended`, all in main.js.
+- Everything else he notices for himself, by looking at the game four times a second. He keeps quiet for about 45 seconds or more
+  between remarks, never says a line twice in a trip, and picks the one he has gone longest without (kept in the save as `Own.him`).
+- Stealth: nothing he says is a noise in the world, and the world is never turned down while he speaks, so footsteps stay as clear.
+  He does not make idle remarks with anybody near, and any warning or fight cuts him off.
+- Mask: medium (0.55). A gas mask, half mask or shut helmet muffles him, a scarf only softens him. It follows the visor mid-line.
+- The radio waits until he has finished on the way in.
+- Held back: `see-planet-1` talks about rings, and the sky has no ringed planet yet.
+- Check with `python3 dimfall/dev/narrator.py` (a couple of minutes).
+- Merging: keep `HIM.` calls in `go`, `finish` and the waking line in main.js, and the three script tags before main.js.
