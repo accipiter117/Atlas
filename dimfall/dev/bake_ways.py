@@ -24,9 +24,9 @@ def main(out, fits="none,recon,junker"):
                         res[w + "_" + kind] = pack(r, skip, name=name, about=about, group="", loop=loop)
                 g.evaluate("GAME.me.way=GAITS.easy")
                 for h, name, about, d, walk, both in habs:
-                    skip = 60 if walk else 20; lead = 0 if walk or both else 8; n = skip + round(d * 30) + (0 if walk or both else 10)
-                    r = g.evaluate("([h,n,skip,walk,lead])=>{const G=GAME,S=G.S,K=G.keys;open_({hol:1});S.brisk=0;G.MN.set(0);habitGo(G.me,null);const y=S.pos.y,a=S.yaw,o=rec(n,i=>{if(walk)K.KeyW=1;if(G.me.stroll)G.me.stroll.next=1e9;if(i===skip+lead||i===0&&!lead)habitGo(G.me,h,lead?0:((-skip/30)%HABITS.K[h].d+HABITS.K[h].d)%HABITS.K[h].d);});habitGo(G.me,null);return{w:a,y,f:o}}", [h, n, skip, walk, lead])
-                    res["hab_" + h] = pack(r, skip, name=name, about=about, group="Habits", loop=2 if walk else 1, lead=lead)
+                    skip = 60 if walk else 20; lead = 0 if walk or both else 8; n = skip + round(d * 30) + (16 if walk or both else 10)
+                    r = g.evaluate("([h,n,skip,walk,lead])=>{const G=GAME,S=G.S,K=G.keys;open_({hol:1});S.brisk=0;G.MN.set(0);habitGo(G.me,null);const y=S.pos.y,a=S.yaw,o=rec(n,i=>{if(walk)K.KeyW=1;if(G.me.stroll)G.me.stroll.next=1e9;if(i===(lead?skip+lead:0))habitGo(G.me,h,lead?0:((-skip/30)%HABITS.K[h].d+HABITS.K[h].d)%HABITS.K[h].d);});habitGo(G.me,null);return{w:a,y,f:o}}", [h, n, skip, walk, lead])
+                    res["hab_" + h] = pack(r, skip, name=name, about=about, group="Habits", loop=4 if walk or both else 1, lead=lead)
                 for q in ("walk", "sneakfree", "runfree"): r = g.evaluate("(q)=>{const G=GAME,S=G.S,K=G.keys;G.me.way=null;open_({hol:1});S.brisk=0;if(q==='sneakfree')S.crouchOn=true;const y=S.pos.y,a=S.yaw;return{w:a,y,f:rec(160,i=>{K.KeyW=1;if(q==='runfree')K.ShiftLeft=1;if(q==='sneakfree')S.crouchOn=true;if(G.me.stroll)G.me.stroll.next=1e9;})}}", q); res["new_" + q] = pack(r, 50, name="", group="", loop=2)
                 json.dump(res, open(out + f"/ways_{fit}.json", "w"), separators=(",", ":")); print(len(res), os.path.getsize(out + f"/ways_{fit}.json") // 1000, "KB", flush=True)
             b.close()
