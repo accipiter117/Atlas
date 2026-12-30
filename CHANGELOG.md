@@ -32,6 +32,11 @@
   a shadow in the torch.
 - In third person on a slope, shots start from the right height, so they land under the middle of
   the screen.
+## Dimfall: a full gun wall no longer slows the base down (Dec 2026)
+- Each gun on the walls at home was drawn in about 150 separate pieces. It is now drawn in about 15,
+  like the guns people carry. With 28 guns on show the base needs about 500 draws a frame, down from
+  about 4,200. The back room raises the wall from 10 guns to 28, which is why it got worse after that.
+- It looks the same as before. Nothing about the guns, the rooms or saves has changed.
 
 ## Dimfall: all the guns redrawn (Dec 2026)
 - All 41 guns gone over again: worn edges, new grips, guards, ports and magazines, maker's stamps
