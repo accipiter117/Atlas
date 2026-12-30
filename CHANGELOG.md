@@ -1,5 +1,10 @@
 # Changelog
 
+## Dimfall: your body no longer vanishes after loading (Dec 2026)
+- After a slow load the first frame could be timed as if it ran backwards. That threw your body far
+  away and left only your feet, for up to half a minute. Time can no longer run backwards.
+- As a safety net, if your body ever ends up somewhere impossible it is put right at once.
+
 ## Dimfall: a full gun wall no longer slows the base down (Dec 2026)
 - Each gun on the walls at home was drawn in about 150 separate pieces. It is now drawn in about 15,
   like the guns people carry. With 28 guns on show the base needs about 500 draws a frame, down from
