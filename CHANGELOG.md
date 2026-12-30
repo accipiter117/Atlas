@@ -12,6 +12,9 @@
 - Old saves keep everything. Each gun becomes its replacement, as worn and as full as it was, with its parts. What does
   not fit goes on the shelf, and half of any lost value comes back as money.
 - Museum sights (brass, hooded, side-mounted) became modern ones.
+- Every gun has its own voice. The shot is its own, and so is everything round it: coils climbing as they charge, barrels
+  winding up and running down, the crank, the servo that slides the barrel out, the printer and the tear of the receipt.
+  You hear each one draw, load, run dry and cool. Other people's guns sound like what they are, too.
 ## Dimfall: slower guns, and armour that does something (Dec 2026)
 - Every gun fires slower. Automatics that ran at 500 to 1,200 a minute now run at 340 to 550.
 - Plate stops bullets where it is worn. Front, back, belly and each piece of each limb count separately, and a plate
