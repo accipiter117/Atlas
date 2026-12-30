@@ -1,5 +1,18 @@
 # Changelog
 
+## Dimfall: twenty new guns, and the old ones gone (Dec 2026, test version only)
+- Thirty guns that looked like something out of a real war are gone, with their wooden stocks and curved magazines.
+  Eight more were rebuilt. There are twenty now, and no two work the same way.
+- Four families. Yard: tools and scrap. Street: cheap printed guns with adverts on them. Issue: sealed, for soldiers and
+  security. Relic: nobody can make another.
+- Every gun has working parts you can watch: wheels, gills that open when it is hot, screens, coils that light in turn.
+- You start with the Daily Special (sold from a vending machine) and the Second Shift (a cargo strapper).
+- Rounds are short slugs, long slugs, blast charges, dock nails, bolts, cells and fuel. Dock nails can be found, bought
+  and made. Nothing throws out brass any more.
+- Old saves keep everything. Each gun becomes its replacement, as worn and as full as it was, with its parts. What does
+  not fit goes on the shelf, and half of any lost value comes back as money.
+- Museum sights (brass, hooded, side-mounted) became modern ones.
+
 ## Dimfall: close weapons you can hold, and people who fight with them (Dec 2026)
 - All twelve powered melee weapons are in the game. They go in the blade slot: the outfitter has a few each trip,
   dead men drop theirs (some still work), and the road sign can be made at the workbench.

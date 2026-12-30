@@ -3,7 +3,7 @@
 'use strict';
 const ECO = {
   box: { pistol: 8, rifle: 8, shell: 4, cell: 8, bolt: 4, rivet: 8, fuel: 40 }, // how many come in one box
-  price: { pistol: 22, rifle: 36, shell: 28, cell: 48, bolt: 24, rivet: 14, fuel: 45 },
+  price: { pistol: 22, rifle: 36, shell: 28, cell: 48, bolt: 24, rivet: 22, fuel: 45 },
   lots: { guns: 3, 1: 1, hermit: 0 }, // boxes of each kind on a stall in one trip
   body: { pistol: [2, 5], rifle: [2, 5], shell: [1, 3], cell: [3, 6], bolt: [1, 2], rivet: [3, 6], fuel: [8, 20], scrap: .5, stuff: .45, bottle: .4, aid: .16, filt: .2, nade: .07, inGun: [.08, .36] },
   steel: { body: .4, loose: .3 }, // how often a dead man's weapon still works, and how often one of the men without a gun has a few rounds on him
@@ -15,14 +15,14 @@ const ECO = {
   pay: .75, inKind: .5 }; // work pays less in money, and half the time a box of rounds comes with it
 
 // ---------- rounds. Six kinds, and a gun eats one of them
-const calOf = k => { const g = GUNS[k]; if (g.bolts) return 'bolt'; if (k === 'flame') return 'fuel'; if (k === 'rivet') return 'rivet'; if (g.beam || /^coil/.test(k)) return 'cell'; if (/sawn|twin|breach/.test(k) || g.pellets) return 'shell'; const p = PORT[k] && PORT[k][2]; return p === 'shell' ? 'shell' : p === 'pistol' || !p && slotOf(k) === 2 ? 'pistol' : 'rifle'; };
-const ROUNDS = { 'Pistol rounds': 'pistol', 'Rifle rounds': 'rifle', 'Shotgun shells': 'shell', 'Cutter cells': 'cell' }, boxOfCal = c => Object.keys(ROUNDS).find(n => ROUNDS[n] === c);
+const calOf = k => GUNS[k].cal || 'pistol';
+const ROUNDS = { 'Short slugs': 'pistol', 'Long slugs': 'rifle', 'Blast charges': 'shell', 'Cutter cells': 'cell', 'Dock nails': 'rivet' }, boxOfCal = c => Object.keys(ROUNDS).find(n => ROUNDS[n] === c);
 { const M = (tone, h, n) => (b, c) => { b(.09, h * .7, .07, tone, 0, h * .35); b(.092, .008, .072, 'black', 0, h * .3); for (let i = 0; i < n; i++) c(.0065, .012, 'casing', -.03 + (i % 4) * .02, h * .7, -.018 + (i / 4 | 0) * .036); };
-  const D = { 'Pistol rounds': [22, 'Eight, short and fat. Count them twice.', M('olive', .05, 8), { chem: 1 }], 'Rifle rounds': [36, 'Eight of them, mixed makers, one with a name scratched on it. Not yours.', M('buspaint', .07, 8), { chem: 1, scrap: 1 }], 'Shotgun shells': [28, 'Four. The card has swollen, but they still fit.', M('ochre', .08, 4), { chem: 1, scrap: 1 }], 'Cutter cells': [48, 'A strip of charge for anything that hums.', M('blue', .06, 4), { wire: 2, chem: 1 }], 'Repair roll': [40, 'Springs, oil, emery and tape in a rag. Sees to one gun, anywhere.', (b, c) => { c(.03, .15, 'c_canvas' in PAINT ? 'c_canvas' : 'olive', 0, .03, .075, -1.5708); b(.064, .064, .012, 'leather', 0, .03, .03); b(.064, .064, .012, 'leather', 0, .03, -.03); c(.005, .17, 'metal', .008, .03, .085, -1.5708); }, null] };
+  const D = { 'Short slugs': [22, 'Eight, caseless, short and fat. Count them twice.', M('olive', .05, 8), { chem: 1 }], 'Long slugs': [36, 'Eight of them, mixed makers, one with a name scratched on it. Not yours.', M('buspaint', .07, 8), { chem: 1, scrap: 1 }], 'Blast charges': [28, 'Four. The casing has swollen, but they still fit.', M('ochre', .08, 4), { chem: 1, scrap: 1 }], 'Cutter cells': [48, 'A strip of charge for anything that hums.', M('blue', .06, 4), { wire: 2, chem: 1 }], 'Dock nails': [22, 'Eight, on a strip, as long as your finger. Anything off the docks will throw them.', M('rustcar', .05, 8), { scrap: 2 }], 'Repair roll': [40, 'Springs, oil, emery and tape in a rag. Sees to one gun, anywhere.', (b, c) => { c(.03, .15, 'c_canvas' in PAINT ? 'c_canvas' : 'olive', 0, .03, .075, -1.5708); b(.064, .064, .012, 'leather', 0, .03, .03); b(.064, .064, .012, 'leather', 0, .03, -.03); c(.005, .17, 'metal', .008, .03, .085, -1.5708); }, null] };
   for (const n in D) { const [v, d, m, s] = D[n]; VALUE[n] = v; ABOUT[n] = d; JUNKMODEL[n] = m; STACKS[n] = n === 'Repair roll' ? 3 : 5; if (s) STRIP[n] = s; }
-  for (const [k, ...l] of [['locker', 'Pistol rounds'], ['drawers', 'Pistol rounds'], ['tools', 'Shotgun shells'], ['kit', 'Rifle rounds', 'Rifle rounds', 'Cutter cells'], ['crate', 'Shotgun shells', 'Rifle rounds'], ['tech', 'Cutter cells']]) FINDS[k][0].push(...l); }
+  for (const [k, ...l] of [['locker', 'Short slugs', 'Dock nails'], ['drawers', 'Short slugs'], ['tools', 'Blast charges', 'Dock nails', 'Dock nails'], ['kit', 'Long slugs', 'Long slugs', 'Cutter cells'], ['crate', 'Blast charges', 'Long slugs', 'Dock nails'], ['tech', 'Cutter cells']]) FINDS[k][0].push(...l); }
 const fitsBox = (S, n) => ROUNDS[n] ? S.slots.filter(k => calOf(k) === ROUNDS[n]).sort((a, b) => S.guns[a].spare / gunOf(a).mag - S.guns[b].spare / gunOf(b).mag)[0] : null;
-const roundsWord = (c, n) => `${n} ${{ pistol: 'pistol round', rifle: 'rifle round', shell: 'shell', cell: 'charge', bolt: 'bolt', rivet: 'rivet', fuel: 'litre' }[c]}${n === 1 ? '' : 's'}${c === 'fuel' ? ' of fuel' : ''}`;
+const roundsWord = (c, n) => `${n} ${{ pistol: 'short slug', rifle: 'long slug', shell: 'charge', cell: 'cell', bolt: 'bolt', rivet: 'nail', fuel: 'litre' }[c]}${n === 1 ? '' : 's'}${c === 'fuel' ? ' of fuel' : ''}`;
 // Rounds into a gun you are carrying. False if nothing on you takes them
 const loadBox = (S, n) => { const k = fitsBox(S, n); if (!k) return false; S.guns[k].spare += ECO.box[ROUNDS[n]]; Snd.foley('part'); return k; };
 const giveRounds = (S, c, n) => { const k = S.slots.filter(q => calOf(q) === c).sort((a, b) => S.guns[a].spare / gunOf(a).mag - S.guns[b].spare / gunOf(b).mag)[0]; if (k) S.guns[k].spare += n; return k; };
@@ -83,4 +83,4 @@ for (const k in BOUNTY) { BOUNTY[k].pay = inCoin(BOUNTY[k].pay); if (BOUNTY[k].q
 for (const k in STEEL) RARE[GEAR[k][0]] = { daily: .7, noexit: 0, breach: .12, loose: .06, yard: .25, lineman: .22, shutter: .22 }[k] ?? .34;
 const mendCost = (k, w) => { const c = { scrap: Math.max(1, Math.ceil(w * 9)) }; if (GUNS[k].beam || /^coil|smart/.test(k)) c.wire = Math.max(1, Math.ceil(w * 5)); if (w > .55) c.tape = 1; return c; };
 // Somebody starting out has two boxes on the shelf and nothing else to his name
-if (!Own.ecoV) { if (!Own.runs && !Own.out && Own.money <= 100) Own.stash.push('Rifle rounds', 'Rifle rounds'); Own.ecoV = 1; }
+if (!Own.ecoV) { if (!Own.runs && !Own.out && Own.money <= 100) Own.stash.push('Dock nails', 'Dock nails', 'Short slugs'); Own.ecoV = 1; }
