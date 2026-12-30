@@ -51,6 +51,14 @@
 - Pressing Shift while crouched and moving stands you up and into a sprint. It does not if you are
   lying flat, under something low, out of breath, aiming or carrying something too heavy to run with.
 
+## Dimfall: a fuller map, the runner, alarms and the first case (30 December 2026)
+
+- Grass, about 80 kinds of clutter and nine landmarks across the whole map (`wilds.js`).
+- The red flare brings a six-wheeled runner you climb into, in place of the box van (`motor.js`).
+- Alarm boxes in seven held places, with men who run for them and help that comes (`alarms.js`).
+- The first case, in the bath house on Ember Row (`cases.js`).
+
+
 ## Dimfall: work worth doing (Dec 2026)
 - Thirty-three new kinds of job: mending, engineering, courier work, pests, walking somebody home,
   looking for the missing, and odd ones. The person, place, part, numbers and what nobody mentioned

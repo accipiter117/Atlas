@@ -21,7 +21,10 @@ def run(name, folder=GAME, port=8123):
     s = serve(folder, port)
     try:
         with sync_playwright() as p:
-            b = p.chromium.launch(args=ARGS); g = page(b, size, errors); g.goto(f"http://localhost:{port}/index.html"); g.wait_for_function("window.GAME", timeout=180000); g.evaluate("GAME.stop=true"); g.evaluate(HELP)
+            b = p.chromium.launch(args=ARGS); g = page(b, size, errors); g.goto(f"http://localhost:{port}/index.html"); 
+            try: g.wait_for_function("window.GAME", timeout=60000)
+            except Exception: print("did not start:", errors); raise SystemExit(1)
+            g.evaluate("GAME.stop=true"); g.evaluate(HELP)
             r = g.evaluate("async()=>{const G=GAME,S=G.S;" + sp.get("setup", "") + "}")
             if r: print("setup", r)
             for n, js in sp["shots"]:
