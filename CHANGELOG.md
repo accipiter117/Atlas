@@ -1,6 +1,6 @@
 # Changelog
 
-## Dimfall: new walks, deaths and pastimes (Dec 2026, test version)
+## Dimfall: new walks, deaths and pastimes (Dec 2026)
 - Eight ways of walking, chosen at the mirror (Person, Walk). An easy slow walk, and W twice for the travel walk.
   Everybody else has a way of their own too.
 - Each arm now swings with the opposite leg, and hands and elbows stay outside whatever is worn.
