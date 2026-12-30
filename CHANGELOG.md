@@ -26,6 +26,9 @@
 - Every gun has its own voice. The shot is its own, and so is everything round it: coils climbing as they charge, barrels
   winding up and running down, the crank, the servo that slides the barrel out, the printer and the tear of the receipt.
   You hear each one draw, load, run dry and cool. Other people's guns sound like what they are, too.
+- Every powered close weapon has its own voice too: how it unfolds and switches on, what it does while it runs, the swing,
+  the blow, and how it dies away. Low, heavy and electrical. You also hear other people's, so a saw is audible before it is
+  visible. None of it changes who can hear you.
 - Everything goes by its maker and model now: guns, tools, attachments and close weapons. Old saves are renamed as they load.
 - The welding lance, plate cutter and Legion carbine were built again with far more going on: a lens that slides out when
   you aim, a turret that turns with each shot, electrodes that hammer in turn, jaws that open, and vents that lift with heat.
