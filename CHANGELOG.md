@@ -1,5 +1,10 @@
 # Changelog
 
+## Dimfall: no more holes in the helmets (Dec 2026)
+- Twenty six helmets were open at the very top. Both of the shared builders stopped their last ring of plates short of the crown;
+  they now close it, so any helmet added later is closed too. The combat helmet's camouflage no longer smears at the back.
+- Seven sealed helmets had a gap between the brow and the visor where you could see down to his face. A small shelf fills it.
+- dev/crowns.py looks down on every hat with every haircut, shut and open (1,188 of them), and checks.py runs a short form of it.
 ## Dimfall: batteries and power are free for now (Dec 2026)
 - Torches, goggles and powered close weapons no longer run down, so nothing goes flat and no spares are needed.
 - Home always has power. The meter is gone from the Tech tab, and everything there can be made.
