@@ -613,7 +613,7 @@
   "place": 11,
   "title": "After a kill",
   "when": "After the fight is over",
-  "text": "Stay down. Please."
+  "text": "Stay down."
  },
  {
   "id": "any-hurt-1",
@@ -653,7 +653,7 @@
   "place": 16,
   "title": "Something strange, unexplained",
   "when": "For any new hidden moment, until it has its own line",
-  "text": "No. I'm not having that."
+  "text": "No. Not having that."
  },
  {
   "id": "any-odd-2",
@@ -669,7 +669,7 @@
   "place": 18,
   "title": "Something strange, unexplained",
   "when": "For any new hidden moment, until it has its own line",
-  "text": "Right. We don't talk about that. We just walk a bit faster."
+  "text": "We don't talk about that. We just walk a bit faster."
  },
  {
   "id": "any-odd-4",
@@ -1182,7 +1182,7 @@
   "place": 10,
   "title": "Set piece: filling station voice",
   "when": "hush id till",
-  "text": "It counted my rounds. It priced my bag. Fine, machines do that. But it said the gentleman behind me had already paid. There's nobody behind me. I've checked. I'm going to keep checking.",
+  "text": "It counted my rounds. It priced my bag. Fine, machines do that. But it said the gentleman behind me had already paid. There's nobody behind me. I'm going to keep checking.",
   "spoiler": true
  },
  {

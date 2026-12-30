@@ -24,7 +24,7 @@ G=[(M[k][1],M[k+1][0]) for k in range(len(M)-1)]
 from align import align,words
 # places where Suno's own times are wrong, found by hand: line id -> where it starts
 DROP={'any-wake-2':(236,248.7),'any-quiet-3':(160.8,162.5)} # heavy breathing, no words
-OV={'in-night-1':209.6,'out-boat-2':187.05}
+OV={'any-odd-3':89.4,'set-other-1':214.5,'in-night-1':209.6,'out-boat-2':187.05}
 for k,x in enumerate(J): st[k]=OV.get(x['id'],st[k])
 subprocess.run(['ffmpeg','-v','error','-y','-i',F,'-map','0:a:0','-ac','1','-ar','16000','/tmp/t16.wav']); _,a16=wavfile.read('/tmp/t16.wav'); END=len(a16)/16000
 os.makedirs(f'clips/{take}',exist_ok=True); rep=[]; at=lambda f:int(f*H)
@@ -37,10 +37,10 @@ for k,x in enumerate(J):
         w0=max(0,st[k]+p0); w1=min(END,(st[k+1]+p1 if k+1<len(J) else END+min(0,p1))); r=align(a16[int(w0*16000):int(w1*16000)],x['text'])
         if r and len(r)==len(W):
             q=[(q,w0+b,w0+c) for q,b,c in r]; tries.append(q)
-            if k+1==len(J) or q[-1][2]<st[k+1]-.7: break
+            if (k+1==len(J) or q[-1][2]<st[k+1]-.7) and abs(q[0][1]-st[k])<.5: break
     if not tries: # no word times: keep every sound between the marks, and treat every gap as a full stop
         lo,hi=st[k]-.2,(st[k+1]-.6 if k+1<len(J) else END); q=[(m0/100,m1/100) for m0,m1 in M if m0/100>=lo and m1/100<=hi+.05]; print('!!',x['id'],'did not line up, cut by sound alone'); n=len(W); AL.append([(w,q[0][0] if i==0 else (q[0][0]+(q[-1][0]-q[0][0])*i/n),q[-1][1] if i==n-1 else q[0][0]+(q[-1][0]-q[0][0])*(i+.5)/n) for i,w in enumerate(W)]); LOOSE.add(x['id']); continue
-    AL.append(min(tries,key=lambda q:q[-1][2]))
+    AL.append(min(tries,key=lambda q:(abs(q[0][1]-st[k])>.5,q[-1][2])))
 for k,x in enumerate(J):
     r=AL[k]
     if not r: continue
