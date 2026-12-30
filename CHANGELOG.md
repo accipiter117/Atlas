@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: overnight overhaul (30 December 2026, not live)
+
+- Grass, about 80 kinds of clutter and nine landmarks across the whole map (`wilds.js`).
+- The red flare brings a six-wheeled runner you climb into, in place of the box van (`motor.js`).
+- Alarm boxes in seven held places, with men who run for them and help that comes (`alarms.js`).
+- The first case, in the bath house on Ember Row (`cases.js`).
+- A yard for trying light vehicles, kept out of the game (`dev/yard`).
+
 ## Dimfall: work worth doing (Dec 2026)
 - Thirty-three new kinds of job: mending, engineering, courier work, pests, walking somebody home,
   looking for the missing, and odd ones. The person, place, part, numbers and what nobody mentioned
