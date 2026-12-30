@@ -1,5 +1,15 @@
 # Changelog
 
+## Dimfall: slower guns, and armour that does something (Dec 2026)
+- Every gun fires slower. Automatics that ran at 500 to 1,200 a minute now run at 340 to 550.
+- Plate stops bullets where it is worn. Front, back, belly and each piece of each limb count separately, and a plate
+  that has taken enough breaks. You hear it ring, and you hear it go.
+- Pistol rounds and submachine guns struggle against it. Big rifles and machine guns go through.
+- Somebody who has not noticed you takes a quarter more from the first shot, and from anything that follows within two
+  seconds. His plate does not help him for that long either. Heads are still heads.
+- Hold the trigger too long and an automatic wanders. Short bursts stay true.
+- Pistol rounds come twelve to a box, and bodies carry a few more. Animals are as hard as they were.
+
 ## Dimfall: close weapons you can hold, and people who fight with them (Dec 2026)
 - All twelve powered melee weapons are in the game. They go in the blade slot: the outfitter has a few each trip,
   dead men drop theirs (some still work), and the road sign can be made at the workbench.
