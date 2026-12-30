@@ -1,5 +1,9 @@
 # Changelog
 
+## Dimfall: Shift gets you up out of a crouch (Dec 2026)
+- Pressing Shift while crouched and moving stands you up and into a sprint. It does not if you are
+  lying flat, under something low, out of breath, aiming or carrying something too heavy to run with.
+
 ## Dimfall: work worth doing (Dec 2026)
 - Thirty-three new kinds of job: mending, engineering, courier work, pests, walking somebody home,
   looking for the missing, and odd ones. The person, place, part, numbers and what nobody mentioned
