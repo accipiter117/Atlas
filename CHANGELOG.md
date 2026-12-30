@@ -1,6 +1,9 @@
 # Changelog
 
-## Dimfall: Shift gets you up out of a crouch (Dec 2026)
+## Dimfall: change pace with W, and Shift gets you up (Dec 2026)
+- Tap W twice to change pace, and again to change back. Crouched it is a scurry, lying flat it is a
+  fast crawl. The walking speed that goes with it comes with the new walk. W twice no longer sprints.
+- Run out of breath in a scurry and you go easy until most of it is back.
 - Pressing Shift while crouched and moving stands you up and into a sprint. It does not if you are
   lying flat, under something low, out of breath, aiming or carrying something too heavy to run with.
 
