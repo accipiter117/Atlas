@@ -1,5 +1,18 @@
 # Changelog
 
+## Dimfall: close weapons you can hold, and people who fight with them (Dec 2026)
+- All twelve powered melee weapons are in the game. They go in the blade slot: the outfitter has a few each trip,
+  dead men drop theirs (some still work), and the road sign can be made at the workbench.
+- F draws it when there is nothing to use, and puts it away. So does the wheel. Left click strikes, holding it winds
+  up a heavy blow. Right click or E guards: hold it, or tap it to keep it up. R switches the weapon on.
+- Switched on they hit about twice as hard, glow, hum and use batteries. Switched off they are dark and quiet, and
+  still do for a takedown. Each has its own trick: the baton stuns, the hook drags, the axe breaks a guard.
+- Meet a blow just as it comes and he staggers. Guard for too long and you run out of breath and are knocked open.
+- Half the people out there now fight hand to hand and carry no gun, in every lot. Eight new kinds, each with a
+  weapon, a way of fighting and a page in the field guide. Some of them guard: a heavy blow goes through it.
+- No more than two swing at you at once. A heavy blow lights up and takes longer, so you can see it coming.
+- Nothing about sneaking has changed, except that a weapon left on can be seen and heard.
+
 ## Dimfall: money that matters, rounds that run out, and a use for junk (Dec 2026)
 - Rounds are the scarcest thing there is. Guns used to be topped up free before every trip; now you go out with
   what you have. There are six kinds, and boxes of them can be found, bought (a few a trip), loaded, sold or broken

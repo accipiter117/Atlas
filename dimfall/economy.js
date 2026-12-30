@@ -6,6 +6,7 @@ const ECO = {
   price: { pistol: 22, rifle: 36, shell: 28, cell: 48, bolt: 24, rivet: 14, fuel: 45 },
   lots: { guns: 3, 1: 1, hermit: 0 }, // boxes of each kind on a stall in one trip
   body: { pistol: [2, 5], rifle: [2, 5], shell: [1, 3], cell: [3, 6], bolt: [1, 2], rivet: [3, 6], fuel: [8, 20], scrap: .5, stuff: .45, bottle: .4, aid: .16, filt: .2, nade: .07, inGun: [.08, .36] },
+  steel: { body: .4, loose: .3 }, // how often a dead man's weapon still works, and how often one of the men without a gun has a few rounds on him
   floor: { gone: .4, tops: [7, 4], none: .12, two: .34, three: .08 }, // what is missing from the ground, and how much is in a drawer
   till: { 1: 260, guns: 320, kit: 200, medic: 140, hermit: 120 }, cut: { 1: 1, guns: 1.15, kit: 1.1, medic: 1.3, hermit: .8 }, glut: [.85, .4], // money on a stall, how well it pays, and what the second, third and fourth of a thing are worth
   wear: 1.5, dirt: [2, .012], // guns wear faster than they did. Rounds loaded in a hurry are worse still
@@ -44,8 +45,8 @@ function roundRows(row, S, w) { const mine = new Set(S.slots.map(calOf)), all = 
 function fixRows(row, S) { const L = S.slots.filter(k => (Own.wear[k] || 0) > .05); if (!L.length) return; head(row, 'Put right while you wait'); for (const k of L) { const w = Own.wear[k], p = Math.max(12, Math.round((GUNS[k].price || 160) * .55 * w)); row(`Overhaul the ${GUNS[k].name.toLowerCase()}`, `Condition: ${shabby(w)}. New springs, a clean barrel, no questions.`, `Pay Ƶ${p}`, () => { if (!pay(p)) return; Own.wear[k] = 0; Snd.foley('coins'); Snd.foley('screw'); }, !canPay(p), { gun: [k, buildOf(k)] }); } }
 
 // ---------- batteries. Torches and goggles eat them, and there is one charge between the two
-const drawOf = S => { let d = 0; const l = lampNow(); if (S.torch && l && !l.wind && ECO.light[Own.lamp]) d += 1 / ECO.light[Own.lamp]; if (S.nv && eyesNow()) d += 1 / (ECO.eyes[Own.eye] || 360); return d; };
-function drainLight(S, dt, note) { const d = drawOf(S); if (!d) return; const was = S.charge ?? 1; S.charge = Math.max(0, was - d * dt); if (was > .15 && S.charge <= .15) note('The batteries are going.', 2.4); if (S.charge > 0) return; const i = S.bag.indexOf('Batteries'); if (i >= 0) { S.bag.splice(i, 1); S.charge = 1; Snd.foley('part'); note('You change the batteries by feel.', 2.4); return; } const l = lampNow(); if (l && !l.wind) S.torch = false; S.nv = false; Snd.click(.4); note('Flat. You have no more batteries.', 3); }
+const drawOf = S => { let d = 0; const l = lampNow(); if (S.torch && l && !l.wind && ECO.light[Own.lamp]) d += 1 / ECO.light[Own.lamp]; if (S.nv && eyesNow()) d += 1 / (ECO.eyes[Own.eye] || 360); if (S.steel && S.steel.on) d += 1 / STEEL[S.steel.k].drain; return d; };
+function drainLight(S, dt, note) { const d = drawOf(S); if (!d) return; const was = S.charge ?? 1; S.charge = Math.max(0, was - d * dt); if (was > .15 && S.charge <= .15) note('The batteries are going.', 2.4); if (S.charge > 0) return; const i = S.bag.indexOf('Batteries'); if (i >= 0) { S.bag.splice(i, 1); S.charge = 1; Snd.foley('part'); note('You change the batteries by feel.', 2.4); return; } const l = lampNow(); if (l && !l.wind) S.torch = false; S.nv = false; if (S.steel) S.steel.on = 0; Snd.click(.4); note('Flat. You have no more batteries.', 3); }
 const flat = S => (S.charge ?? 1) <= 0 && !S.bag.includes('Batteries');
 
 // ---------- power at home. A meter that wants feeding, until you have a core of your own
@@ -66,6 +67,7 @@ const TECH = [
   { gear: 'lens', at: 'home', c: { 'Smart glasses': 1, 'Air meter': 1, wire: 2 }, d: 'One good eye out of two bad ones.' },
   { gear: 'cut', at: 'home', c: { 'Magnet stack': 2, 'Solid-state cell': 1, 'Copper coil': 1 }, d: 'A very large magnet with a very short temper.' },
   { eyes: 'green', at: 'home', c: { 'Body camera': 1, 'Smart glasses': 1, 'Solid-state cell': 1, tape: 2 }, d: 'Heavy, green, and a little behind the times. About a second.' },
+  { gear: 'noexit', at: 'home', c: { Batteries: 2, wire: 2, scrap: 5, tape: 2 }, d: 'You will need a road sign. There is no shortage of roads.' },
   { gun: 'laser', at: 'home', c: { 'Optic fibre': 3, 'Solid-state cell': 2, 'Coolant flask': 1, 'Hand drill': 1, scrap: 5 }, d: 'It cuts plate. Mind where you point it, and for how long.' },
   { gun: 'coil', at: 'home', c: { 'Copper coil': 3, 'Magnet stack': 3, 'Solid-state cell': 2, 'Circuit board': 1, scrap: 8 }, d: 'A nail, a kilometre and a half a second. Built on a kitchen table.' } ];
 function techRows(row, S) { if (!S) { powerRows(row); head(row, 'Out of the junk', 'Read what comes home with you before you sell it.'); } else head(row, 'Out of the junk'); for (const q of TECH) { if (q.at === 'home' && S) continue; if (q.t) { head(row, q.t, powered() ? '' : 'The meter is out. Feed it first.'); continue; } const n = q.gear ? GEAR[q.gear][0] : q.eyes ? EYES[q.eyes][0] : q.gun ? GUNS[q.gun].name : q.n, x = q.x || 1, have = q.bag ? sup_(S)[q.bag] || 0 : (S ? S.bag : Own.stash).filter(v => v === n).length, ok = afford(S, q.c), dead = q.at === 'home' && !powered(), full = S && !q.bag && !Object.keys(q.c).some(k => !SHORTM[k]) && !hasRoom(S.bag, n); row(x > 1 && !q.bag ? `${n} x${x}` : n, `${have ? `You have ${have}. ` : ''}${q.d} Takes ${costText(q.c)}.`, dead ? 'No power' : full ? 'Pack full' : 'Make', () => { if (!afford(S, q.c)) return; spend(S, q.c); if (q.bag) { const p = sup_(S); p[q.bag] = (p[q.bag] || 0) + x; } else if (q.gun) Own.stash.push(newGun(q.gun)); else for (let i = 0; i < x; i++) toYou(S, n); Snd.foley('screw'); Snd.foley('part'); }, !ok || dead || full, q.gun ? { gun: [q.gun, {}] } : q.bag ? {} : { n }); } }
@@ -78,6 +80,7 @@ for (const w in QUESTS) for (const q of QUESTS[w].list || []) if (q.pay) q.pay =
 for (const w in SIDE) for (const q of SIDE[w]) if (q.pay) q.pay = inCoin(q.pay);
 for (const k in BOUNTY) { BOUNTY[k].pay = inCoin(BOUNTY[k].pay); if (BOUNTY[k].quiet) BOUNTY[k].quiet = inCoin(BOUNTY[k].quiet); }
 // Putting a gun right yourself. Scrap for any of them, wire for the clever ones, tape once it is properly shaken loose
+for (const k in STEEL) RARE[GEAR[k][0]] = { daily: .7, noexit: 0, breach: .12, loose: .06, yard: .25, lineman: .22, shutter: .22 }[k] ?? .34;
 const mendCost = (k, w) => { const c = { scrap: Math.max(1, Math.ceil(w * 9)) }; if (GUNS[k].beam || /^coil|smart/.test(k)) c.wire = Math.max(1, Math.ceil(w * 5)); if (w > .55) c.tape = 1; return c; };
 // Somebody starting out has two boxes on the shelf and nothing else to his name
 if (!Own.ecoV) { if (!Own.runs && !Own.out && Own.money <= 100) Own.stash.push('Rifle rounds', 'Rifle rounds'); Own.ecoV = 1; }
