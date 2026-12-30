@@ -1,5 +1,17 @@
 # Changelog
 
+## Dimfall: pictures while you wait, subtitles, and a lit title (Dec 2026)
+- Every wait (starting up, going in, getting out, dying, coming home) has a picture taken in the game, chosen by the weather. There
+  are 17, and never the same one twice running.
+- What he thinks is typed along the bottom as he says it, never more than a couple of words ahead, in smaller letters.
+- He carries on talking if you press Go home before he has finished.
+- The title is a cold blue tube with one letter that flickers. Its lettering is Tektur, his thoughts are Courier Prime (both open
+  licence, in fonts/). Every other font waits for a decision.
+
+## Dimfall: the closing screen is only his words (Dec 2026)
+- The list of loot, kills and materials is gone from the screen you get after leaving or dying. A new screen is being designed.
+- He has something to say about the ringed planet when he looks at it in clear air.
+
 ## Dimfall: no more holes in the helmets (Dec 2026)
 - Twenty six helmets were open at the very top. Both of the shared builders stopped their last ring of plates short of the crown;
   they now close it, so any helmet added later is closed too. The combat helmet's camouflage no longer smears at the back.
