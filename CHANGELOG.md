@@ -1,5 +1,6 @@
 # Changelog
 
+
 ## Dimfall: money that matters, rounds that run out, and a use for junk (Dec 2026)
 - Rounds are the scarcest thing there is. Guns used to be topped up free before every trip; now you go out with
   what you have. There are six kinds, and boxes of them can be found, bought (a few a trip), loaded, sold or broken
@@ -37,6 +38,14 @@
 - Run out of breath in a scurry and you go easy until most of it is back.
 - Pressing Shift while crouched and moving stands you up and into a sprint. It does not if you are
   lying flat, under something low, out of breath, aiming or carrying something too heavy to run with.
+
+## Dimfall: a fuller map, the runner, alarms and the first case (30 December 2026)
+
+- Grass, about 80 kinds of clutter and nine landmarks across the whole map (`wilds.js`).
+- The red flare brings a six-wheeled runner you climb into, in place of the box van (`motor.js`).
+- Alarm boxes in seven held places, with men who run for them and help that comes (`alarms.js`).
+- The first case, in the bath house on Ember Row (`cases.js`).
+
 
 ## Dimfall: work worth doing (Dec 2026)
 - Thirty-three new kinds of job: mending, engineering, courier work, pests, walking somebody home,
