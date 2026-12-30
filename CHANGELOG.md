@@ -1,5 +1,19 @@
 # Changelog
 
+## Dimfall: work worth doing (Dec 2026)
+- Thirty-three new kinds of job: mending, engineering, courier work, pests, walking somebody home,
+  looking for the missing, and odd ones. The person, place, part, numbers and what nobody mentioned
+  change each time, and most have more than one ending.
+- Whoever is asking tells you what has gone wrong, then says plainly what to do, where, and the pay.
+  You can ask what they are not telling you, or to hear it again plainly.
+- A card stands beside your answer before you accept: what, where, what to bring, danger, time, pay.
+- Bigger repairs have a fault to work out: breakers, valves, or a break in a line.
+- Jobs can go wrong. People remember, talk about it, ask you for more or stop asking, and some of
+  what you mend stays mended.
+- The older quests and errands are rewritten, and fourteen thin ones are no longer offered. Anything
+  already taken in a save still finishes. The log and map say where to look for each part.
+- New check: dev/jobs.py takes and finishes every job to its endings.
+
 ## Dimfall: the enemies are people now (Dec 2026)
 - Twenty-three kinds of enemy across the Iron Legion, Scrappers, Cutter Yard and Site Security, each
   with a name, weapons, look, toughness and way of fighting. Every side has somebody in charge and
