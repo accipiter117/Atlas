@@ -1,6 +1,6 @@
 # Changelog
 
-## Dimfall: pictures while you wait, subtitles, and a lit title (Dec 2026, test version)
+## Dimfall: pictures while you wait, subtitles, and a lit title (Dec 2026)
 - Every wait (starting up, going in, getting out, dying, coming home) has a picture taken in the game, chosen by the weather. There
   are 17, and never the same one twice running.
 - What he thinks is typed along the bottom as he says it, never more than a couple of words ahead, in smaller letters.
@@ -8,7 +8,7 @@
 - The title is a cold blue tube with one letter that flickers. Its lettering is Tektur, his thoughts are Courier Prime (both open
   licence, in fonts/). Every other font waits for a decision.
 
-## Dimfall: the closing screen is only his words (Dec 2026, test version)
+## Dimfall: the closing screen is only his words (Dec 2026)
 - The list of loot, kills and materials is gone from the screen you get after leaving or dying. A new screen is being designed.
 - He has something to say about the ringed planet when he looks at it in clear air.
 
