@@ -12,6 +12,8 @@
   what you mend stays mended.
 - The older quests and errands are rewritten, and fourteen thin ones are no longer offered. Anything
   already taken in a save still finishes. The log and map say where to look for each part.
+- Your log is cleared once, the first time an older save loads: work goes back to whoever offered it,
+  finished work stays finished, and anything done but not reported is paid.
 - New check: dev/jobs.py takes and finishes every job to its endings.
 
 ## Dimfall: the enemies are people now (Dec 2026)
