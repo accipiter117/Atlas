@@ -1,6 +1,6 @@
 # Changelog
 
-## Dimfall: he talks to himself (Dec 2026, test version)
+## Dimfall: he talks to himself (Dec 2026)
 - 150 spoken lines, in his own voice. He speaks on the way in, on the way out (three for each exit), when he dies, and now and
   then about what he finds, who he searches and where he is. The words come up as he says them.
 - His voice is muffled while a mask or a shut helmet is over his mouth, and changes the moment it opens or closes.

@@ -77,7 +77,7 @@ The log of what has been decided, so later work (more lines, other voices, other
 - **Mask voice, his idea:** a second version of every line as heard from inside the helmet and mask. `maskvoice.js` (now in the game folder) makes it live from the same clips, so the game needs no second set of files. Strength still to be chosen (light 0.2, medium 0.55, heavy 1).
 - **30 Dec 2026:** mask voice strength is **medium (0.55)**. It must change live, as he opens or closes his mask or fits a gas mask, even in the middle of a line. `see-men-3` is cut shorter, to "Somebody told him that uniform made him. Poor sod.", because "something" could not be made out and borrowed words sounded dubbed in. **Learning:** cutting a line shorter beats dubbing a word. All 150 lines are now approved.
 
-## In the game (30 Dec 2026)
+## In the game (live 30 Dec 2026)
 - `narrator.js` does all of it, `lines.js` holds the words and when each sentence starts (made by `dev/voice/timing.py`), `maskvoice.js`
   is the mask. The rest of the game only calls `HIM.going`, `HIM.after`, `HIM.ready`, `HIM.woke` and `HIM.ended`, all in main.js.
 - Everything else he notices for himself, by looking at the game four times a second. He keeps quiet for about 45 seconds or more
