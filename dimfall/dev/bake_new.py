@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Bake only some sets for the Wardrobe, and join them to what it already has:  python3 dimfall/dev/bake_new.py OUT_DIR HELMS_JSON MATS_JSON set,set,...
+HELMS_JSON and MATS_JSON are the two files the Wardrobe has now. Writes sets/, rigs/, tex/ (new ones only), helms.json and mats.json."""
+import base64, json, os, sys
+from playwright.sync_api import sync_playwright
+import run as R, bake_sets as B
+def main(out, hj, mj, names):
+    for d in ("sets", "tex", "rigs"): os.makedirs(f"{out}/{d}", exist_ok=True)
+    helms = json.load(open(hj)); mats = json.load(open(mj)); s = R.serve(R.GAME, 8131); errs = []; new = []
+    def write(p, L): open(f"{out}/{p}.json", "w").write("[\n" + ",\n".join(json.dumps(q, separators=(",", ":")) for q in L) + "\n]\n"); return sum(q["tri"] for q in L)
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch(args=R.ARGS); g = R.page(b, [400, 300], errs); g.goto("http://localhost:8131/index.html"); g.wait_for_function("window.GAME && !document.getElementById('go').disabled", timeout=180000); g.evaluate("GAME.stop = true"); g.evaluate(R.HELP); g.evaluate("async()=>{await GAME.go('home');fq(5)}")
+            def take(n, extra=None, only=None):
+                d = g.evaluate(B.JS, [n, extra or {}, only])
+                for k, m in d["mats"].items():
+                    if k in mats: continue
+                    png = m.pop("png"); open(f"{out}/tex/{k.replace(':', '_').replace('|', '_')}.png", "wb").write(base64.b64decode(png.split(",")[1])); mats[k] = m; new.append(k)
+                return d
+            rigs, looks = g.evaluate("[Object.keys(WEARKIT.RIGS), Object.fromEntries(Object.entries(WEARKIT.SETS).map(([k, s]) => [k, { name: s.name, pack: s.look.pack || 'none', legs: s.look.legs }]))]"); take("none")
+            for n in names.split(","):
+                d = take(n); L = d["out"]
+                if not any(q["slot"].startswith("a_knee") for q in L): L += take(n, {"fit": "slim"}, ["a_kneeL", "a_kneeR"])["out"]
+                w = take(n, {"pack": "shell_"}, ["a_back", "sling"])
+                for q in w["out"]: q["slot"] = "backp" if q["slot"] == "a_back" else q["slot"]
+                helms[n] = {**d["helm"], "z": round(w["z"], 4), **looks[n]}; tri = write(f"sets/{n}", L + w["out"]); write(f"rigs/{n}", [{**q, "slot": r} for r in rigs for q in take(n, {"rig": r}, ["rig"])["out"]]); print(n, tri, "triangles,", len(d["helm"]["moves"]), "moving parts,", os.path.getsize(f"{out}/sets/{n}.json") // 1000, "KB", flush=True)
+            for k, m in g.evaluate(B.PAINTS, [x for x in ["c_" + v["legs"] for v in looks.values()] if x not in mats]).items():
+                png = m.pop("png"); open(f"{out}/tex/{k}.png", "wb").write(base64.b64decode(png.split(",")[1])); mats[k] = {"flip": True, "tint": [1.1, 1.1, 1.1], "glow": [0, 0, 0], "thin": 0, **m}; new.append(k)
+            b.close()
+    finally: s.kill()
+    json.dump(helms, open(out + "/helms.json", "w"), separators=(",", ":")); json.dump(mats, open(out + "/mats.json", "w"), separators=(",", ":")); print(len(new), "new paints | errors", errs)
+if __name__ == "__main__": main(*sys.argv[1:])
