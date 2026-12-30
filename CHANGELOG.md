@@ -6,7 +6,7 @@
 - Four families. Yard: tools and scrap. Street: cheap printed guns with adverts on them. Issue: sealed, for soldiers and
   security. Relic: nobody can make another.
 - Every gun has working parts you can watch: wheels, gills that open when it is hot, screens, coils that light in turn.
-- You start with the Daily Special (sold from a vending machine) and the Second Shift (a cargo strapper).
+- You start with the Pellam PD-9 (sold from a vending machine) and the Haldane CS-16 (a cargo strapper).
 - Rounds are short slugs, long slugs, blast charges, dock nails, bolts, cells and fuel. Dock nails can be found, bought
   and made. Nothing throws out brass any more.
 - Old saves keep everything. Each gun becomes its replacement, as worn and as full as it was, with its parts. What does
@@ -15,6 +15,15 @@
 - Every gun has its own voice. The shot is its own, and so is everything round it: coils climbing as they charge, barrels
   winding up and running down, the crank, the servo that slides the barrel out, the printer and the tear of the receipt.
   You hear each one draw, load, run dry and cool. Other people's guns sound like what they are, too.
+- Everything goes by its maker and model now: guns, tools, attachments and close weapons. Old saves are renamed as they load.
+- The welding lance, plate cutter and Legion carbine were built again with far more going on: a lens that slides out when
+  you aim, a turret that turns with each shot, electrodes that hammer in turn, jaws that open, and vents that lift with heat.
+- The Pellam PD-40, Vask Oru N40, Ninth Works MR-1 and Haldane HR-8 were drawn again from nothing.
+- Finishes cover the whole body. Names are on small riveted plates, so no paint job runs under or over lettering, and the
+  welding lance can be painted at last. Attachments keep their own colour.
+- Every attachment was drawn again. There are seventeen sights to buy, nine of them from 1.5 to 4 times: a matchbox that fits a
+  pistol, a surveyor's level, a screen, two blocks, a window with a swing-in magnifier, three lenses in one, and a scope lit
+  by daylight. Each has its own reticle and its own shape of glass. There is also a gyro grip.
 ## Dimfall: slower guns, and armour that does something (Dec 2026)
 - Every gun fires slower. Automatics that ran at 500 to 1,200 a minute now run at 340 to 550.
 - Plate stops bullets where it is worn. Front, back, belly and each piece of each limb count separately, and a plate
