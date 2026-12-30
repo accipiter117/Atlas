@@ -74,5 +74,18 @@ The log of what has been decided, so later work (more lines, other voices, other
 - **30 Dec 2026:** take 5 recorded in two halves (5B is take 9) and cut into 32 lines, nothing skipped. Pitch matches take 4 (71 to 73 Hz). Only 6A (take 6) and 6B (take 10, spoilers) are left.
 - **30 Dec 2026:** take 6 recorded in two halves (6B is take 10, spoilers). **All 150 lines now have a clip.** Dropped here: "Please" in `any-kill-4`, "Right" in `any-odd-3`, two words in `set-till-1`; `any-odd-1` is doubtful. `suno/pickups.txt` is one optional take that repairs every dropped word so far. Pitch by take: 90, 90, 80, 72, 72, then 71 (6A) and 84 (6B). Not in the game yet.
 - **30 Dec 2026, Matthew listened to the doubtful lines:** he is happy that all takes sound like the same man. Text changed to match what is said in `any-odd-1`, `loot-body-1`, `loot-food-1`, `out-choke-1`, `see-walker-1` and `any-home-2`. Pauses and loudness repaired in six clips (`GAIN`, `SPLIT` and `PAUSE` in `cut.py`). He hears a slight lisp on "Somebody" in `see-men-3`, left as it is.
-- **Mask voice, his idea:** a second version of every line as heard from inside the helmet and mask. `dev/voice/maskvoice.js` makes it live from the same clips, so the game needs no second set of files. Strength still to be chosen (light 0.2, medium 0.55, heavy 1).
+- **Mask voice, his idea:** a second version of every line as heard from inside the helmet and mask. `maskvoice.js` (now in the game folder) makes it live from the same clips, so the game needs no second set of files. Strength still to be chosen (light 0.2, medium 0.55, heavy 1).
 - **30 Dec 2026:** mask voice strength is **medium (0.55)**. It must change live, as he opens or closes his mask or fits a gas mask, even in the middle of a line. `see-men-3` is cut shorter, to "Somebody told him that uniform made him. Poor sod.", because "something" could not be made out and borrowed words sounded dubbed in. **Learning:** cutting a line shorter beats dubbing a word. All 150 lines are now approved.
+
+## In the game (30 Dec 2026)
+- `narrator.js` does all of it, `lines.js` holds the words and when each sentence starts (made by `dev/voice/timing.py`), `maskvoice.js`
+  is the mask. The rest of the game only calls `HIM.going`, `HIM.after`, `HIM.ready`, `HIM.woke` and `HIM.ended`, all in main.js.
+- Everything else he notices for himself, by looking at the game four times a second. He keeps quiet for about 45 seconds or more
+  between remarks, never says a line twice in a trip, and picks the one he has gone longest without (kept in the save as `Own.him`).
+- Stealth: nothing he says is a noise in the world, and the world is never turned down while he speaks, so footsteps stay as clear.
+  He does not make idle remarks with anybody near, and any warning or fight cuts him off.
+- Mask: medium (0.55). A gas mask, half mask or shut helmet muffles him, a scarf only softens him. It follows the visor mid-line.
+- The radio waits until he has finished on the way in.
+- Held back: `see-planet-1` talks about rings, and the sky has no ringed planet yet.
+- Check with `python3 dimfall/dev/narrator.py` (a couple of minutes).
+- Merging: keep `HIM.` calls in `go`, `finish` and the waking line in main.js, and the three script tags before main.js.
