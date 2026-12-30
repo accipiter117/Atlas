@@ -48,7 +48,7 @@ const questsUp = () => Object.keys(Own.quests.up || {}).filter(w => questOf(w)),
 const holding = (S, n) => (S && S.bag || []).filter(x => x === n).length + Own.stash.filter(x => x === n).length + (S ? 0 : Own.load.filter(x => x === n).length);
 const TEAMNAME = { raider: 'Scrappers', crew: 'Cutter Yard men', corp: 'site security', warden: 'Legion' };
 const tally = w => (Own.quests.n || (Own.quests.n = {}))[w] || 0, questDone = (S, w) => { const q = questOf(w); return !!q && (q.need ? Object.entries(q.need).every(([n, k]) => holding(S, n) >= k) : q.kill ? tally(w) >= q.kill.n : tally(w) > 0); };
-const needText = (S, q, w = questsUp().find(x => questOf(x) === q)) => q.need ? Object.entries(q.need).map(([n, k]) => `${n.toLowerCase().replace('edie', 'Ysa')} ${Math.min(k, holding(S, n))} of ${k}`).join(', ') : q.kill ? `${TEAMNAME[q.kill.team]} ${Math.min(q.kill.n, tally(w))} of ${q.kill.n}` : tally(w) ? 'done, go and say so' : (q.go || q.put)[2];
+const needText = (S, q, w = questsUp().find(x => questOf(x) === q)) => q.need ? Object.entries(q.need).map(([n, k]) => `${n.toLowerCase().replace('edie', 'Ysa').replace(/\bysa\b/, 'Ysa')} ${Math.min(k, holding(S, n))} of ${k}`).join(', ') : q.kill ? `${TEAMNAME[q.kill.team]} ${Math.min(q.kill.n, tally(w))} of ${q.kill.n}` : tally(w) ? 'done, go and say so' : (q.go || q.put)[2];
 const spotOf = q => q && (q.find || q.go || q.put) || null;
 // Who has something to ask this time, and whose face is on the board
 const dice = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);

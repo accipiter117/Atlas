@@ -1,5 +1,18 @@
 # Changelog
 
+## Dimfall: a better handheld (Dec 2026)
+- Goggles stay on while the handheld is up, and you see its screen through them. N, bandages, food
+  and filters all work from it, and it comes back up when your hands are free.
+- Survey: choose where you are going and it draws the way, with an arrow and the distance. Beside
+  the map is a list of everything on it, nearest first. Fewer words on the map itself, a scale,
+  north, your view, and your companion.
+- Body: where you are hit, what needs seeing to (F does it), how easily you can be seen, how far
+  your last sound carried, and what your haul is worth.
+- Log: it scrolls. Every job opens out to say who asked, what for, where and what it pays, wanted
+  men and raids are in it now, and F shows any entry on the survey.
+- The same page number again narrows what is shown. The screen tears far less when you are hurt.
+- New check: dev/handheld.py works every page with real key presses.
+
 ## Dimfall: laser pointers put right (Dec 2026)
 - The beam leaves the lens of the pointer on the gun, on slopes too, and ends where the shot lands.
 - Through the goggles the beam no longer has dark copies of itself round it, and it no longer casts
