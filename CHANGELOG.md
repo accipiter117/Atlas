@@ -1,5 +1,16 @@
 # Changelog
 
+## Dimfall: new walks, deaths and pastimes (Dec 2026, test version)
+- Eight ways of walking, chosen at the mirror (Person, Walk). An easy slow walk, and W twice for the travel walk.
+  Everybody else has a way of their own too.
+- Each arm now swings with the opposite leg, and hands and elbows stay outside whatever is worn.
+- Rebuilt crawl, rolls and slide.
+- Men who are hit reel from it. Men who die fall by weight, on to the real ground and against the real walls, and lie
+  where they fell. Heavy rounds to the head can take it off, helmet and all.
+- People in the markets smoke, vape, drink and eat. So can you, if you choose it at the mirror (Person, Passing the time):
+  he does it when he has stood about for a while with his gun away and his face uncovered.
+- None of it changes how easily anybody is seen or heard.
+
 ## Dimfall: twenty new guns, and the old ones gone (Dec 2026, test version only)
 - Thirty guns that looked like something out of a real war are gone, with their wooden stocks and curved magazines.
   Eight more were rebuilt. There are twenty now, and no two work the same way.
