@@ -6,7 +6,7 @@ os.makedirs(out, exist_ok=True)
 names = re.findall(r'src="([\w./-]+\.js)(?:\?[^"]*)?"', open(game + '/index.html').read())
 skip = {'main.js'}
 own = [n for n in names if n not in skip and 'three' not in n]
-for n in ['nurse.js', 'nursewalk.js', 'nursesound.js']: # made here first: not in the game until they are agreed
+for n in ['nurse.js', 'nursespill.js', 'nursewalk.js', 'nursesound.js']: # made here first: not in the game until they are agreed
     if n not in own and os.path.exists(os.path.join(game, n)): own.append(n)
 # each file keeps a script of its own, because the game's files check for each other as they load
 js = 'for (const [n, s] of ' + json.dumps([[n, open(os.path.join(game, n)).read()] for n in own], ensure_ascii=False) + ") { const e = document.createElement('script'); e.textContent = s + '\\n//# sourceURL=' + n; document.head.appendChild(e); }"
