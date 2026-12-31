@@ -1,6 +1,6 @@
 # Changelog
 
-## Dimfall: cover, for you (Dec 2026, test version first)
+## Dimfall: cover, for you (Dec 2026)
 - Crouch by anything low enough to shoot over, or slow down beside a wall with a weapon out, and he settles in against it. There is
   no key for it and it lets go as soon as you step away, run, jump, roll or lie down.
 - Aim or fire and he comes up over the top, or leans out if he is at the end of it or at a corner, then drops back when you let go.
