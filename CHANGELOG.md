@@ -1,5 +1,20 @@
 # Changelog
 
+## Dimfall: a new siege walker beyond the towers (Dec 2026)
+- The giant that crosses beyond the towers is replaced by the Hearth SW-6: six legs, a long gun, fog lamps, white working lights, and
+  red only round the guns and on the alarm beacons.
+- Now and then (about four crossings in ten) it stops and fires at something a long way off: two rings of a klaxon, a charge that climbs the
+  barrel, the shot, and the whole machine is shoved back. It is scenery. It never fires at him, near him, or while he is calling or riding it.
+- It has its own recorded sounds in audio/siege: steps, chains, hydraulics, a groan or two, and an engine you hear before you see it.
+- The survey mast way out still works, and you now ride on its front deck. Fixed: half the time the walker you had called could
+  take a different route and never come past.
+- Its steps sound like the old walker's: one heavy boom at a time with quiet in between. It takes longer strides, its engines are far quieter and
+  dip under each step, and the ground still shakes.
+- Nearly all its small lamps are gone in the game. It has two furnace glows, one searchlight kept to the far side, a few bridge windows, one lamp on
+  the mast and one at the muzzle, and the haze behind it holds enough light to show the frame.
+- It walks 12 metres further out than the old one, because it is much bigger. The wreck at the Fallen is as it was.
+- New files: giant.js (the machine) and siege.js (its paint, sounds and habits in the game). Scenes siege and siege_mast check it.
+
 ## Dimfall: fire mode back on the key left of 1, bottles on the wheel (Dec 2026)
 - The key left of 1 is fire mode again and I is the hood again. Every key is now where it was before they were moved.
 - Bottles have no key. They are on the equipment wheel (hold Q): it puts one in his hand, click throws it, E puts it back.
@@ -11,11 +26,28 @@
 - A one handed weapon hangs on his left hip, handle forward, for the right hand to reach across to. A long one lies over his back with the
   handle at the right shoulder. Both are laid on whatever armour, coat or pack he has on, and held by a strap.
 
+## Dimfall: the lantern paths redrawn
+
+- A trodden earth trail with ragged edges, boot prints, stones and small puddles takes the place of the yellow paving. On tarmac only muddy prints carry on. Streets have proper wheel ruts.
+- New lamps built from salvage, in three kinds, with small amber lights between them. Boards are laid on bearers over wet ground.
+- trails.js holds all of it. Where the paths go and where the big lamps stand has not changed.
+
 ## Dimfall: four new suits at the mirror (Dec 2026)
 - Rainhand, Shardcloak, Anchorite and Vigil can be worn, whole or in parts, each with its own helmet that opens and its own backpack
   (eel basket, glazier's pack, strongbox, black case).
 - For now only the mirror has them. Nobody wears, sells or drops one (their second number in TIER, pieces.js, is nought).
 - The older ideas from the same batch are kept in dimfall/dev/drafts and the game does not load them.
+
+## Dimfall: roads and lantern paths cleared, and sized for the machines
+
+- Every road keeps a lane open. What stood in it (wrecks, barriers, bits of wall, trees) is moved to the verge, not taken out, and low cover is added where a verge was bare.
+- New stretches of road where the old one ran under the station, the hospital and the fallen walker, and a steel bridge over the canal at Stillwater.
+- Tarmac no longer has bare ground showing through it on slopes, and has the last of its white line.
+- Lantern paths bend round lockups, sheds and tents. The old outside wall between the Cutter Yard and Gate Nine has a gap where the path meets it.
+- Main roads are 5 m or more clear (4.8 beside the fallen walker). Streets take any machine but the widest walker, and three lantern paths are kept too tight for the big ones.
+- New: a road joining Stillwater, the Arcade and the Lazaret, streets from Varga Stack to the Cutter Yard and on to Gate Nine, loops at Ember Row and the market, and room to turn where a main road ends.
+- Broken kerbs, dead lamps and wheel ruts show where a road goes. People on foot have path points along all of it.
+- dev/roads.py lists anything standing in a road, dev/drive.py drives a box the size of each machine down every one both ways, dev/roadmap.py draws what fits where.
 
 ## Dimfall: blood, drink, vapour, smoke and bad air on the screen (Dec 2026)
 - Blood gathers on the screen as health falls below about three quarters, from the edges inwards, and clears as he heals.
