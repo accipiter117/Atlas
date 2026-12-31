@@ -1,5 +1,20 @@
 # Changelog
 
+## Dimfall: a new siege walker beyond the towers (Dec 2026)
+- The giant that crosses beyond the towers is replaced by the Hearth SW-6: six legs, a long gun, fog lamps, white working lights, and
+  red only round the guns and on the alarm beacons.
+- Now and then (about four crossings in ten) it stops and fires at something a long way off: two rings of a klaxon, a charge that climbs the
+  barrel, the shot, and the whole machine is shoved back. It is scenery. It never fires at him, near him, or while he is calling or riding it.
+- It has its own recorded sounds in audio/siege: steps, chains, hydraulics, a groan or two, and an engine you hear before you see it.
+- The survey mast way out still works, and you now ride on its front deck. Fixed: half the time the walker you had called could
+  take a different route and never come past.
+- Its steps sound like the old walker's: one heavy boom at a time with quiet in between. It takes longer strides, its engines are far quieter and
+  dip under each step, and the ground still shakes.
+- Nearly all its small lamps are gone in the game. It has two furnace glows, one searchlight kept to the far side, a few bridge windows, one lamp on
+  the mast and one at the muzzle, and the haze behind it holds enough light to show the frame.
+- It walks 12 metres further out than the old one, because it is much bigger. The wreck at the Fallen is as it was.
+- New files: giant.js (the machine) and siege.js (its paint, sounds and habits in the game). Scenes siege and siege_mast check it.
+
 ## Dimfall: fire mode back on the key left of 1, bottles on the wheel (Dec 2026)
 - The key left of 1 is fire mode again and I is the hood again. Every key is now where it was before they were moved.
 - Bottles have no key. They are on the equipment wheel (hold Q): it puts one in his hand, click throws it, E puts it back.
