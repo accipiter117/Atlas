@@ -4,6 +4,13 @@ HELMS_JSON and MATS_JSON are the two files the Wardrobe has now. Writes sets/, r
 import base64, json, os, sys
 from playwright.sync_api import sync_playwright
 import run as R, bake_sets as B
+def average(mats, dirs):
+    """The plain colour of every paint, so that the viewer's colour schemes can shift cloth, glass and lettering without losing the wear on them"""
+    from PIL import Image
+    for k, m in mats.items():
+        f = next((f for f in (f"{d}/{k.replace(':', '_').replace('|', '_')}.png" for d in dirs if d) if os.path.exists(f)), None)
+        if not f or m.get("avg") and f != f"{dirs[0]}/{k}.png": continue
+        im = Image.open(f).convert("RGBA").resize((32, 32), Image.BOX); px = [q for q in im.getdata() if q[3] > 40] or [(90, 90, 90, 255)]; m["avg"] = [round(sum(q[i] for q in px) / len(px)) for i in range(3)]
 def main(out, hj, mj, names):
     for d in ("sets", "tex", "rigs"): os.makedirs(f"{out}/{d}", exist_ok=True)
     helms = json.load(open(hj)); mats = json.load(open(mj)); s = R.serve(R.GAME, 8131); errs = []; new = []
@@ -35,5 +42,6 @@ def main(out, hj, mj, names):
                 write('packs', P)
             b.close()
     finally: s.kill()
+    average(mats, [out + '/tex'] + os.environ.get('TEXDIRS', '').split(':'))
     json.dump(helms, open(out + "/helms.json", "w"), separators=(",", ":")); json.dump(mats, open(out + "/mats.json", "w"), separators=(",", ":")); print(len(new), "new paints | errors", errs)
 if __name__ == "__main__": main(*sys.argv[1:])
