@@ -14,6 +14,7 @@ function firstView(K, FK, O) {
     { const q = bend(new T.TorusGeometry(.085, .034, 8, 18).rotateX(1.5708).translate(0, H * .955, 0)); f.add(q, 'fabric'); f.add(bend(new T.SphereGeometry(.09, 12, 8).scale(1, .35, 1).translate(0, H * .965, 0)), 'fabric'); }
     const front = (x, u, o = .008) => { const r = rad(u); return [hx + x, hy + u * H, mid(u) - .68 * Math.sqrt(Math.max(0, r * r - x * x)) - o]; };
     for (const s of [-1, 1]) { f.hose('c_webbing', [.08, .25, .45, .62, .78, .88].map(u => front(s * (.085 + .02 * u), u)), .013, 6, 22); const p = front(s * .092, .5, .02); f.block('hstl', .038, .03, .012, ...p, 0, 0, 0, .004); const q = front(s * .1, .16, .03); f.block('leather', .085, .1, .05, q[0], q[1], q[2], 0, -s * .35, 0, .01); f.block('hsub', .09, .03, .054, q[0], q[1] + .04, q[2], 0, -s * .35, 0, .006); } { const a = front(-.1, .6), c = front(.1, .6); f.hose('c_webbing', [a, front(0, .6), c], .009, 5, 12); f.block('hstl', .034, .026, .014, ...front(0, .6, .014), 0, 0, 0, .004); } }
+  O.regrip = L => { O.sleeves.forEach((q, i) => { q.p0 = q.p0 || q.p; q.l0 = q.l0 || q.local; q.p = L ? L[i].p : q.p0; q.local = L ? at(L[i]) : q.l0; q.old = [q.pos.clone(), q.rot.clone()]; q.sw = 0; q.job = null; q.m = 0; }); };
   const at = (g, x, y, z) => { const Y = V(...g.ax).normalize(), X = V(...g.to); X.addScaledVector(Y, -X.dot(Y)).normalize(); return new T.Matrix4().makeBasis(X, Y, X.clone().cross(Y)).setPosition(V(...g.at)); };
   O.sleeves = (O.grips || []).map((g, i) => { const s = i ? 1 : -1, local = at(g), X = V().setFromMatrixColumn(local, 0), Z = V().setFromMatrixColumn(local, 2), side = Z.x * s > 0 ? -1 : 1; void X;
     // a fist, for grips and levers. The thumb goes over the top, towards his middle
@@ -40,17 +41,17 @@ function firstView(K, FK, O) {
       if (j) { const B = j.B, u = ez(q.m), a = j.go === 'back' ? gp : j.from, r = j.go === 'back' ? gq : j.rot; busy = Math.max(busy, u) * 1; q.look = 1;
         if (B.lever) { frame(B.cap, B.local, bp, bq); q.pos.copy(a).lerp(bp, u); q.rot.copy(r).slerp(bq, u); q.pos.z += Math.sin(u * 3.14) * .035; }
         else { q.grab = 0; tipFrame(B, bp, bq); y.copy(n).multiplyScalar(-1); y.y -= .25; y.x -= q.s * .22; y.z -= .25; y.normalize(); z.set(0, 1, .35); z.addScaledVector(y, -z.dot(y)).normalize(); x.copy(y).cross(z); bq.setFromRotationMatrix(M.makeBasis(x, y, z)); bp.addScaledVector(n, j.go === 'on' ? -.001 : .03 * (1 - u)); h.copy(a); if (j.go === 'back' || j.was !== 0) h.addScaledVector(y, .03); q.pos.copy(h).lerp(bp, u); q.pos.addScaledVector(n, Math.sin(u * 3.14) * .03); q.rot.copy(bq); } }
-      else { q.pos.copy(gp); q.rot.copy(gq); }
+      else { q.pos.copy(gp); q.rot.copy(gq); if (q.old) { q.sw += dt / .28; if (q.sw >= 1) q.old = null; else { const u = ez(q.sw); q.pos.lerp(q.old[0], 1 - u); q.rot.slerp(q.old[1], 1 - u); q.pos.y += Math.sin(u * 3.14) * .05; } } }
       const T1 = q.i === 0 && held.boost && !j ? 1 : 0; q.th += (T1 - q.th) * (1 - Math.exp(-dt * 26)); q.TH.rotation.z = -.16 + .36 * q.th; if (q.i === 0 && O.btn.boost && O.btn.boost.thumb) O.btn.boost.cap.position.y = .041 - .0055 * q.th;
       const X = q.grab ? q.H : q.P; if (q.show) { q.H.visible = !!q.grab; q.P.visible = !q.grab; } X.position.copy(q.pos); X.quaternion.copy(q.rot);
       // bend the arm to it
-      if (q.grab) W.set(.074, -.008, 0); else W.set(q.s * .02, -.165, .002); W.applyQuaternion(q.rot).add(q.pos); if (fp) S.set(O.eye[0] + q.s * (O.broad || .21), O.eye[1] - .28, O.eye[2] + .08); else { const c = Math.cos(spec.lean || 0), e = Math.sin(spec.lean || 0), [hx, hy, hz] = spec.hip || [0, .9, 0]; S.set(hx + q.s * .22, hy + .47 * c + (O.sink || 0), hz - .47 * e); }
+      if (q.grab) W.set(.074, -.008, 0); else W.set(q.s * .02, -.165, .002); W.applyQuaternion(q.rot).add(q.pos); if (fp) S.set(O.eye[0] + q.s * (O.broad || .21), O.eye[1] - .28, O.eye[2] + .08); else { const c = Math.cos(spec.lean || 0), e = Math.sin(spec.lean || 0), [hx, hy, hz] = spec.hip || [0, .9, 0]; S.set(hx + q.s * .22, hy + .47 * c + (O.sink || 0), hz - .47 * e); if (O.spine) S.set(...O.spine(q.s)); }
       d.copy(W).sub(S); const L = d.length(), k = Math.max(1, L / .585), l = .3 * k; d.normalize(); h.set(...(O.elbow || [.9, -.7, .5])); h.x *= q.s; h.addScaledVector(d, -h.dot(d)).normalize(); J.copy(S).addScaledVector(d, L / 2).addScaledVector(h, Math.sqrt(Math.max(0, l * l - L * L / 4)));
       q.A.position.copy(W); q.A.quaternion.setFromUnitVectors(UP, d.copy(J).sub(W).normalize()); q.A.scale.y = k; q.U.position.copy(J); q.U.quaternion.setFromUnitVectors(UP, d.copy(S).sub(J).normalize()); q.U.scale.y = k; }
     for (const k in O.btn) { const B = O.btn[k]; if (!B.upd) continue; let on = 0; for (const q of O.sleeves) if (q.job && q.job.B === B && q.job.go === 'on') on = 1; B.v = (B.v || 0) + (on - (B.v || 0)) * (1 - Math.exp(-dt * (B.lever ? 12 : 34))); B.upd(B.v, st, dt); }
     O.busy += (busy - O.busy) * (1 - Math.exp(-dt * 12)); };
   // where he looks, seen from outside
-  O.gaze = (yaw, pitch) => { if (O.nod) O.nod.rotation.set(O.nod.base[0] + pitch * .5 - O.busy * .32, O.nod.base[1] + cl(yaw, -1.25, 1.25) * (1 - O.busy * .6), 0); };
+  O.gaze = (yaw, pitch) => { if (O.spine) { O.nod.rotation.set(pitch, yaw, 0, 'YXZ'); return; } if (O.nod) O.nod.rotation.set(O.nod.base[0] + pitch * .5 - O.busy * .32, O.nod.base[1] + cl(yaw, -1.25, 1.25) * (1 - O.busy * .6), 0); };
   // O.shy is a list of parts that would sit right by his eye
   O.self = (on, fp) => { for (const q of O.shy || []) q.visible = !fp; if (O.low) O.low.visible = !!on; if (O.trunk) O.trunk.visible = !!on && !!fp; for (const q of O.sleeves) { q.show = !!on; q.A.visible = q.U.visible = !!on; if (!on) q.H.visible = q.P.visible = false; } }; O.self(false);
 }
