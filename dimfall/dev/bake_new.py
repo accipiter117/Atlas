@@ -17,7 +17,7 @@ def main(out, hj, mj, names):
     def write(p, L): open(f"{out}/{p}.json", "w").write("[\n" + ",\n".join(json.dumps(q, separators=(",", ":")) for q in L) + "\n]\n"); return sum(q["tri"] for q in L)
     try:
         with sync_playwright() as p:
-            b = p.chromium.launch(args=R.ARGS); g = R.page(b, [400, 300], errs); g.goto("http://localhost:8131/index.html"); g.wait_for_function("window.GAME && !document.getElementById('go').disabled", timeout=180000); g.evaluate("GAME.stop = true"); g.evaluate(R.HELP); g.evaluate("async()=>{await GAME.go('home');fq(5)}")
+            b = p.chromium.launch(args=R.ARGS); g = R.page(b, [400, 300], errs); g.goto("http://localhost:8131/index.html"); g.wait_for_function("window.GAME && !document.getElementById('go').disabled", timeout=180000); g.evaluate("GAME.stop = true; WEARKIT.SPILL = 1"); g.evaluate(R.HELP); g.evaluate("async()=>{await GAME.go('home');fq(5)}")
             def take(n, extra=None, only=None):
                 d = g.evaluate(B.JS, [n, extra or {}, only])
                 for k, m in d["mats"].items():
