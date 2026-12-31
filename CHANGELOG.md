@@ -1,5 +1,12 @@
 # Changelog
 
+## Dimfall: close weapons lowered when not in use, arms folded to fit (Dec 2026)
+- A close weapon hangs a moment after it was last used and swings gently as he walks. Running, it is held out to his side. Long ones
+  are carried level in one hand. It is up again at once to strike or guard, and stays up in a fight. Seen from outside and through his own eyes.
+- He turns to face where you are looking when he strikes or guards.
+- Folded arms are measured to fit what he is wearing, and show along the bottom of the picture in first person. Armour too thick to fold
+  them over: hands on his belt.
+
 ## Dimfall: a new siege walker beyond the towers (Dec 2026)
 - The giant that crosses beyond the towers is replaced by the Hearth SW-6: six legs, a long gun, fog lamps, white working lights, and
   red only round the guns and on the alarm beacons.
