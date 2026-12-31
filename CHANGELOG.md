@@ -1,5 +1,14 @@
 # Changelog
 
+## Dimfall: cover, for you (Dec 2026)
+- Crouch by anything low enough to shoot over, or slow down beside a wall with a weapon out, and he settles in against it. There is
+  no key for it and it lets go as soon as you step away, run, jump, roll or lie down.
+- Aim or fire and he comes up over the top, or leans out if he is at the end of it or at a corner, then drops back when you let go.
+- In first person your eyes sit just above the top of low cover and lean out at corners. In third person the view rises to see over.
+- The view moves to his left shoulder while he aims round a left corner. The key between left Shift and Z swaps it by hand.
+- Behind cover nobody sees more of him than before. While he is up or leaning out he can be seen and hit there, but is harder to hit.
+- Only things that stop bullets count (cover.js measures them, nothing is marked by hand). Enemies do not use it yet.
+
 ## Dimfall: pictures while you wait, subtitles, and a lit title (Dec 2026)
 - Every wait (starting up, going in, getting out, dying, coming home) has a picture taken in the game, chosen by the weather. There
   are 17, and never the same one twice running.
