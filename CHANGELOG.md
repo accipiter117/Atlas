@@ -1,5 +1,11 @@
 # Changelog
 
+## Dimfall: a second map begun, the bog, on a page of its own (Dec 2026, not in the game)
+- About the size of the open map, in daylight. 16% dry ground, 63% shallow enough to wade, 21% deep. Two thirds can be reached on foot; three islands need a vehicle.
+- Three kinds of tree, reeds, shrubs, grass, ferns, lily pads and green scum, all grown by rule. The sun's light through the leaves is worked out once for the whole map.
+- Deep water takes him down into the mud. Pushing back towards firm ground gets him out.
+- dimfall/dev/bog/: bogland.js holds the map itself with no drawing in it, on the same grid as terrain.js, so the game can use it later. survey.mjs reports what can be reached.
+
 ## Dimfall: the other side uses cover (Dec 2026)
 - Once a fight has started, men get behind something, keep down, come up or lean round the end to shoot, and drop again. What shows can be hit.
   Blade men, chargers, heavies and machine gunners do not bother. The Legion are neat about it, scrappers stay up too long and stand too tall.
