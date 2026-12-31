@@ -30,7 +30,7 @@ def main(out, hj, mj, names):
             for n in names.split(","):
                 d = take(n); L = d["out"]
                 if not any(q["slot"].startswith("a_knee") for q in L): L += take(n, {"fit": "slim"}, ["a_kneeL", "a_kneeR"])["out"]
-                w = take(n, {"pack": looks[n]["pack"] if looks[n]["pack"] in ("creel", "panes") else "shell_"}, ["a_back", "sling"])
+                w = take(n, {"pack": looks[n]["pack"] if looks[n]["pack"] in ("creel", "panes", "vault") else "shell_"}, ["a_back", "sling"])
                 for q in w["out"]: q["slot"] = "backp" if q["slot"] == "a_back" else q["slot"]
                 helms[n] = {**d["helm"], "z": round(w["z"], 4), **looks[n]}; tri = write(f"sets/{n}", L + w["out"]); write(f"rigs/{n}", [{**q, "slot": r} for r in rigs for q in take(n, {"rig": r}, ["rig"])["out"]]); print(n, tri, "triangles,", len(d["helm"]["moves"]), "moving parts,", os.path.getsize(f"{out}/sets/{n}.json") // 1000, "KB", flush=True)
             for k, m in g.evaluate(B.PAINTS, [x for x in ["c_" + v["legs"] for v in looks.values()] if x not in mats]).items():
