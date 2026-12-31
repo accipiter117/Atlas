@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: roads and lantern paths cleared, first stage (test version only)
+
+- Every road keeps a lane open. What stood in it (wrecks, barriers, bits of wall, trees) is moved to the verge, not taken out, and low cover is added where a verge was bare.
+- New stretches of road where the old one ran under the station, the hospital and the fallen walker, and a steel bridge over the canal at Stillwater.
+- Tarmac no longer has bare ground showing through it on slopes, and has the last of its white line.
+- Lantern paths bend round lockups, sheds and tents. The old outside wall between the Cutter Yard and Gate Nine has a gap where the path meets it.
+- dev/roads.py lists anything standing in a lane, dev/roadwidth.py measures the narrowest point of every route, and the scene "roads" looks along them.
+
 ## Dimfall: blood, drink, vapour, smoke and bad air on the screen (Dec 2026)
 - Blood gathers on the screen as health falls below about three quarters, from the edges inwards, and clears as he heals.
 - A hit throws a splash in from the side it came from, and it moves round as you turn. Top is in front, bottom is behind.

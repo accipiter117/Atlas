@@ -10,6 +10,7 @@ function bucket(m) { return geo[m] || (geo[m] = { p: [], n: [], u: [], b: [], v:
 // One flat patch, cut into cells so light can be baked into the corners
 let SURF = [];
 function quad(mat, o, U, V, uv, opt = {}) {
+  if (mat === 'reeds' && ROADS.segs) { const x = o.x + U.x / 2, z = o.z + U.z / 2; if (ROADS.hit(x, z, x, z, -.3)) return; }
   if (Math.abs(U.y) + Math.abs(V.y) < .02 && (!opt.n || opt.n.y > .5) && mat !== 'signs' && mat !== 'reeds') { const X = [o.x, o.x + U.x + V.x], Z = [o.z, o.z + U.z + V.z], a = Math.abs((X[1] - X[0]) * (Z[1] - Z[0])); if (a > .25) SURF.push([mat, Math.min(...X), Math.min(...Z), Math.max(...X), Math.max(...Z), o.y]); }
   const g = bucket(mat), lu = U.length(), lv = V.length(), cell = opt.bake ? (opt.cell || .55) : 1e9, nu = Math.max(1, Math.ceil(lu / cell)), nv = Math.max(1, Math.ceil(lv / cell));
   const n = opt.n || U.clone().cross(V).normalize(), base = g.p.length / 3, c = o.clone().addScaledVector(U, .5).addScaledVector(V, .5);
@@ -76,7 +77,7 @@ function buildOutside() {
   // Street lamps (dead) with cables
   let last = null; for (let z = 70; z > 4; z -= 13) { const x = -3.6, t = V3(x + (R() - .5) * .5, 7, z); tube('metal', V3(x, 0, z), t, .1, .06, 6); tube('metal', t, t.clone().add(V3(1.5, .35, 0)), .05, .04, 5); box('metal', t.x + 1.3, 7.25, z - .12, t.x + 1.95, 7.4, z + .12); if (last) { let p = last; for (let i = 1; i <= 8; i++) { const q = last.clone().lerp(t, i / 8); q.y -= Math.sin(i / 8 * Math.PI) * 1.1; tube('black', p, q, .018, .018, 3); p = q; } } last = t; block(x - .12, 0, z - .12, x + .12, 3, z + .12); }
   // Checkpoint: barriers, notice, fence
-  const jersey = (x, z, r) => { const m = mtx(x, 0, z, r); box('concrete', -1.1, 0, -.3, 1.1, .35, .3, { m }); box('concrete', -1.1, .35, -.14, 1.1, .95, .14, { m }); block(x - 1, 0, z - .4, x + 1, 1, z + .4); };
+  const jersey = (x, z, r) => { [x, z] = ROADS.shift(x, z, 1.15, .45); const m = mtx(x, 0, z, r); box('concrete', -1.1, 0, -.3, 1.1, .35, .3, { m }); box('concrete', -1.1, .35, -.14, 1.1, .95, .14, { m }); block(x - 1, 0, z - .4, x + 1, 1, z + .4); };
   jersey(-1.9, 50, .1); jersey(2.4, 48.6, -.18); jersey(4.6, 49.2, .3); jersey(-4.4, 50.4, -.1);
   tube('metal', V3(1.35, 0, 50.6), V3(1.42, 2.1, 50.6), .035, .035, 5); quad('signs', V3(.95, 1.2, 50.66), V3(.9, .02, 0), V3(-.02, .9, 0), [0, .5, .5, 1], { n: V3(0, 0, 1) });
   for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const x = s * (6 + i * 3), z = 50.5 + Math.sin(i * 1.7) * .4; tube('metal', V3(x, 0, z), V3(x + (R() - .5) * .3, 2.5, z), .04, .04, 5); if (i && R() > .2) quad('mesh', V3(x - 3 * s, 0, z), V3(3 * s, 0, 0), V3(0, 2.3, 0), [0, 0, 6, 4.6], { n: V3(0, 0, 1) }); }
