@@ -21,9 +21,11 @@ function makeFirstHand(X) {
     for (const s of [0, 1]) { if (!R.free[s] || s === 0 && X.lamp()) continue; const d = s ? 1 : -1, [a, u] = R.at[s], w = R.k * R.free[s], f = .62 + a, x = d * (.19 + .05 * u), g0 = put(f, x, 0), g = X.ground(g0.x, g0.z, S.pos.y + .4), gy = g > -9 ? Math.max(S.pos.y - .3, Math.min(S.pos.y + .25, g)) : S.pos.y, P = put(f, x, gy + .042 + (.07 + .03 * R.pull) * u), E = put(f - .52, d * .33, S.pos.y + .06);
       const q = new T.Quaternion().setFromEuler(new T.Euler(.1 - .16 * u + .1 * a, R.w - d * -.2, d * -.06, 'YXZ')); h[s] = (s === 0 && fore ? fore.clone() : REST[s].clone()).lerp(P.applyMatrix4(inv), w); r[s] = turnOf(q.premultiply(qc)); sh[s] = V3(d * .3, -.52, .12).lerp(E.applyMatrix4(inv), w); }
     return h[0] || h[1] ? { h, r, sh } : null; };
+  // Arms folded, as he does now and then when he stands about: the top of them, along the bottom of the picture
+  const folded = me => { const w = Math.min(1, me.foldK * 1.05), k = w * w * (3 - 2 * w), b = Math.sin(S.t * 1.3) * .004, H = [V3(.085, -.315 + b, -.4), V3(-.085, -.232 + b, -.385)], E = [V3(-.27, -.36 + b, -.33), V3(.27, -.29 + b, -.32)]; return { h: H.map((p, i) => REST[i].clone().lerp(p, k)), r: [[0, -1.35, .9], [0, 1.35, -.9]], sh: E.map((p, i) => V3(i ? .34 : -.3, -.52, .12).lerp(p, k)) }; };
   // What the hands do this frame, or nothing. fore: where the left hand holds the gun, if one is out
   F.hide = () => { for (const n in props) props[n].visible = false; glow.visible = false; live = tip = steam = null; F.fire = 0; return null; };
-  F.pose = (me, fore) => { F.hide(); if (!on()) return null; const b = me.hb; if (b && b.w > .01) { live = b; return habit(b); } return S.pr > .05 ? crawl(fore) : null; };
+  F.pose = (me, fore) => { F.hide(); if (!on()) return null; const b = me.hb; if (b && b.w > .01) { live = b; return habit(b); } return S.pr > .05 ? crawl(fore) : S.hol && !X.lamp() && me.foldP && me.foldK > .04 ? folded(me) : null; };
   // His head goes back a little for a swallow, and yours with it. Kept small
   F.view = me => on() && me.hb ? HABITS.mood(me.hb.k, me.hb.t).nod * .3 * me.hb.w : 0;
   F.on = () => on();
