@@ -1,5 +1,12 @@
 # Changelog
 
+## Dimfall: seven keys moved, and a picture of the controls (Dec 2026)
+- Heal is Z, lay a mine is B, throw a bottle is the key left of 1, companion orders are H, fire mode is I, the hood shares K with
+  the visor (twice quickly if he wears both), and the pack is Tab only. 8 and O are free.
+- Settings, on the title screen and when paused, has a button that shows the whole keyboard with what each key does, coloured by
+  kind, and what tapping twice or holding adds. The long paragraph of keys is gone.
+- Keys are now moved in one place (controls.js), and the picture is drawn from the same file.
+
 ## Dimfall: cover, for you (Dec 2026)
 - Crouch by anything low enough to shoot over, or slow down beside a wall with a weapon out, and he settles in against it. There is
   no key for it and it lets go as soon as you step away, run, jump, roll or lie down.
