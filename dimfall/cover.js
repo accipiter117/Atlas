@@ -40,14 +40,16 @@ function coverPose(me, s, c, yaw, pitch, dt) {
 function coverAfter(me, s, c) { me.root.position.x += c.off[0]; me.root.position.z += c.off[1]; me.root.updateMatrix(); me.headTop = me.head.position.y * (me.sc || 1) + .27; if (c.was) { Object.assign(s, c.was); c.was = null; } }
 // The player's own
 function makeCover(X) {
-  const { S, damp } = X, c = { k: 0, out: 0, way: 0, side: 1, go: 0, at: null, off: [0, 0] }, Q = { c, extra: null }; let look = 0, rest = 0, pop = 0;
+  const { S, damp } = X, c = { k: 0, out: 0, way: 0, side: 1, go: 0, at: null, off: [0, 0] }, Q = { c, extra: null, hand: 1, side: 1 }; let look = 0, rest = 0, pop = 0, near = [], nearT = 0;
   const can = () => S.mode === 'play' && !(S.prone || S.pr > .05 || S.roll || S.slide || S.climb || S.fell || S.dead || S.ride || S.kill || S.bash || S.mod || S.leave || S.onTop || S.lockT > 0 || S.run > .35 || S.ld || X.busy());
   Q.on = () => c.k > .5 ? c.at : null; Q.wants = () => S.aimOn || S.trig || S.queued || pop > 0;
   // Is he looking at the wall, or past an end of it, rather than away from it
   const facing = a => Math.cos(wrap_(X.yaw() - a.w));
+  // With the gun up he only counts as in cover if there is something to shoot over or round, and he is facing it. Otherwise it lets go and he aims as he would anywhere
+  const use = q => !Q.wants() || (q.low ? facing(q) > -.1 : facing(q) > -.25 && Math.min(...q.ends) <= COVERS.edge);
   Q.step = dt => {
-    pop = Math.max(0, pop - dt); const sp = Math.hypot(S.vx, S.vz); let a = c.at; if ((look -= dt) <= 0 || a && sp > .1) { look = .1; let b = null; if (can()) { const near = coverNear(S.pos, X.solid(), Q.extra), l = coverAt(S.pos, near, a ? COVERS.keep : COVERS.reach); for (const q of l) { const same = a && a.n[0] === q.n[0] && a.n[1] === q.n[1], off = S.vx * q.n[0] + S.vz * q.n[1]; if (off > .45 && !Q.wants()) continue; if (q.low ? !(S.crouchOn || S.low) : S.hol || sp > COVERS.slow || !same && sp < .2 && rest < .25 && Math.min(...q.ends) > 1.2) continue; q.score = q.d - (same ? .25 : 0) - Math.min(...q.ends) * -.02; if (!b || q.score < b.score) b = q; } } if (b && a && (b.n[0] !== a.n[0] || b.n[1] !== a.n[1])) { if (c.k > .05) b = null; } if (b) { c.at = a = b; c.hold = true; } else c.hold = false; }
-    rest = sp < .2 ? rest + dt : 0; c.k = Math.max(0, Math.min(1, c.k + (c.hold ? dt / .28 : -dt / .2))); if (!c.k && !c.hold) { c.at = null; c.out = 0; return; } if (!a) return;
+    pop = Math.max(0, pop - dt); const sp = Math.hypot(S.vx, S.vz); let a = c.at; if ((look -= dt) <= 0 || a && sp > .1) { look = .1; let b = null; if (can()) { if ((nearT -= .1) <= 0 || sp > 2) { near = coverNear(S.pos, X.solid(), Q.extra); nearT = .3; } const l = coverAt(S.pos, near, a ? COVERS.keep : COVERS.reach); for (const q of l) { const same = a && a.n[0] === q.n[0] && a.n[1] === q.n[1], off = S.vx * q.n[0] + S.vz * q.n[1]; if (off > .45 && !Q.wants() || !use(q)) continue; if (q.low ? !(S.crouchOn || S.low) : S.hol || sp > COVERS.slow || !same && sp < .2 && rest < .25 && Math.min(...q.ends) > 1.2) continue; q.score = q.d - (same ? .25 : 0) - Math.min(...q.ends) * -.02; if (!b || q.score < b.score) b = q; } } if (b && a && (b.n[0] !== a.n[0] || b.n[1] !== a.n[1])) { if (c.k > .05) b = null; } if (b) { c.at = a = b; c.hold = true; } else c.hold = false; }
+    { const w = c.at && c.out > .02 && c.way ? c.way : Q.hand; Q.side = damp(Q.side, w, 9, dt); } rest = sp < .2 ? rest + dt : 0; c.k = Math.max(0, Math.min(1, c.k + (c.hold ? dt / .28 : -dt / .2))); if (!c.k && !c.hold) { c.at = null; c.out = 0; c.way = 0; c.gi = 1; return; } if (!a) return;
     const al = S.vx * a.r[0] + S.vz * a.r[1]; c.go = damp(c.go, Math.abs(al), 10, dt); if (Math.abs(al) > .35) c.side = Math.sign(al); else if (!Q.wants()) { const [l, r] = a.ends; if (Math.min(l, r) < COVERS.edge && c.out < .05) c.side = r <= l ? 1 : -1; }
     // Which way out. Decided as he starts, and kept until he is back in
     const f = facing(a), ok = Q.wants() && f > (a.low ? -.1 : -.25) && c.k > .4; if (ok && c.out < .06) { const lean = -Math.sin(wrap_(X.yaw() - a.w)), cost = i => a.ends[i] > COVERS.edge ? 9 : a.ends[i] - (i ? 1 : -1) * lean * .5, l = cost(0), r = cost(1), best = Math.min(l, r); c.way = a.low && best > .16 ? 0 : best < 5 ? (r <= l ? 1 : -1) : 0; c.none = !a.low && best > 5; }
@@ -57,8 +59,15 @@ function makeCover(X) {
   Q.yaw = () => { const a = c.at; if (!a || c.k < .3 || c.out > .3 || Q.wants()) return null; const m = Math.min(1, c.go * 1.4), low = a.low || S.crouch > .5; return a.w - c.side * (Math.PI / 2 - (S.reload > 0 ? low ? .08 : -.5 : (low ? .5 : X.pack() ? -.2 : -.8) * (1 - m) + .06 * m)); };
   Q.pre = (me, dt) => { if (c.k > .01 && c.at) coverPose(me, S, c, X.yaw(), X.pitch(), dt); else me.headTop = undefined; };
   Q.after = me => { if (c.was) coverAfter(me, S, c); };
+  // Where the view sits. From his own eyes: just over the top of low cover, and up with him when he comes out. From behind: high enough to see over it
+  Q.eye = (y, third) => { const a = c.at, k = a ? ss_(c.k) : 0; let w = y; if (k && a.low) { const f = ss_((facing(a) + .1) / .6), o = c.way ? 0 : ss_(c.out); w = third ? Math.max(y, a.h + .22 + .2 * o) : Math.max(y, Math.min(1.62, a.h + .1 + (COVERS.over - .1) * o)); w = y + (w - y) * k * f; } return w; };
+  // Leaning out moves the view with him. [across x, across z, how far it tips]
+  Q.lean = third => { const a = c.at; if (!a || !c.way || !c.out) return null; const e = a.ends[c.way > 0 ? 1 : 0], o = ss_(c.out) * ss_(c.k), l = Math.min(COVERS.step, Math.max(.1, e + .1)) + (third ? 0 : .14); return [a.r[0] * c.way * l * o, a.r[1] * c.way * l * o, third ? 0 : -c.way * .06 * o]; };
+  // What of him can be seen, and so hit: [x, height, z] of the middle of what shows. Nothing changes until he comes up or leans out
+  Q.shows = () => { const a = c.at, o = a ? ss_(c.out) * ss_(c.k) : 0; if (o < .35) return null; const low = S.crouch > .5; if (!c.way) return [0, Math.max(.75, a.h + .16), 0]; const l = Q.lean(true); return [l[0] + a.r[0] * c.way * .08, low ? .85 : 1.25, l[1] + a.r[1] * c.way * .08]; };
+  Q.swap = () => { Q.hand = -Q.hand; };
   // A shot waits until the gun is clear
-  Q.wait = () => c.at && c.k > .5 && !c.none && facing(c.at) > (c.at.low ? -.1 : -.25) ? (pop = .55, c.out < .82 || c.gi > .25) : false;
+  Q.wait = () => c.at && c.k > .5 && !c.none && facing(c.at) > (c.at.low ? -.1 : -.25) ? (pop = .55, S.tp && (c.out < .82 || c.gi > .25)) : false;
   // He comes round to the shot a little slower than in the open, so that you see him do it
   Q.turn = () => c.k > .4 ? 12 : 22;
   return Q;
