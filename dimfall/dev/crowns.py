@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 import run as R
 LIMIT = 6 # millimetres the middle may lie below the ring
 FINE = {"conem", ("jnk", "up")} # a shallow dish with a floor in it, and a grille folded up on top
-OPEN = {"bare", "band", "headset", "half_", "exo_", "weld", "courier"} # hair is meant to show on top
+OPEN = {"bare", "band", "headset", "half_", "exo_", "weld", "courier", ("vigl", "up")} # hair is meant to show on top
 JS = r"""async ([quick, only]) => { const G = GAME, T = THREE; await G.go('home'); G.HU && (G.HU.rest = 1e9); fq(5); const W = 64, B = .07, rn = new T.WebGLRenderer({ antialias: false }), tg = new T.WebGLRenderTarget(W, W, { minFilter: T.NearestFilter, magFilter: T.NearestFilter }), cam = new T.OrthographicCamera(-B, B, B, -B, 0, 1), px = new Uint8Array(W * W * 4), sc = new T.Scene(), out = [];  cam.layers.enableAll();
   sc.overrideMaterial = new T.ShaderMaterial({ side: T.DoubleSide, vertexShader: 'varying float d; void main(){ vec4 v = modelViewMatrix * vec4(position, 1.); d = -v.z; gl_Position = projectionMatrix * v; }', fragmentShader: 'varying float d; void main(){ float v = clamp(1. - d / .5, 0., 1.) * 255.; gl_FragColor = vec4(floor(v) / 255., fract(v), 0., 1.); }' });
   const hats = only || CLOTHES.head.slice(1).map(q => q[0]), hairs = CLOTHES.hair.slice(1).map(q => q[0]), some = quick ? ['bald', 'afro', 'bun'] : ['bald', ...hairs.filter(h => h !== 'bald')];
@@ -30,7 +30,7 @@ def look(quick=False, only=None):
     first = {}; through = []
     for q in out:
         a = first.setdefault((q[0], q[2]), q); n = sum(y - x > 3 for x, y in zip(a[5], q[5]))
-        if q[0] not in OPEN and n > 1: through.append((q[0], q[1], q[2], n))
+        if q[0] not in OPEN and (q[0], q[2]) not in OPEN and n > 1: through.append((q[0], q[1], q[2], n))
     return out, bad, through, errors
 if __name__ == "__main__":
     only = [a for a in sys.argv[1:] if a != "quick"] or None; out, bad, through, errors = look("quick" in sys.argv, only)

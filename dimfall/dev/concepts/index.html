@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dimfall armour concepts</title>
+<style>
+:root{--bg:#121412;--card:#1b1e1b;--line:#33382f;--ink:#dcd8ca;--dim:#a09c8c;--amber:#e0a040}
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding-bottom:96px}
+header{max-width:1240px;margin:auto;padding:28px 20px 12px}h1{font-size:26px;margin:0 0 4px;letter-spacing:.01em}p{margin:0}header p{color:var(--dim);max-width:62ch}
+main{max-width:1240px;margin:auto;padding:12px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));gap:20px}
+article{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.pics{display:grid;grid-template-columns:653fr 1043fr;background:#22262a}.pics button{padding:0;border:0;background:none;cursor:zoom-in;display:block;min-width:0}.pics img{display:block;width:100%;height:100%;object-fit:cover}
+.t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}h2{font-size:19px;margin:0}h2 b{color:var(--amber);font-variant-numeric:tabular-nums;margin-right:8px}.t p{color:var(--dim);font-size:15px}
+.v{display:flex;gap:8px;margin-top:auto}.v button,.bar button{min-height:44px;border:1px solid var(--line);background:#23271f;color:var(--ink);border-radius:5px;font:inherit;font-size:15px;cursor:pointer}.v button{flex:1}
+.v button[aria-pressed=true]{background:var(--amber);color:#17140c;border-color:var(--amber);font-weight:600}input{width:100%;min-height:44px;background:#141612;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:0 12px;font:inherit;font-size:16px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#171a16;border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom));display:flex;gap:16px;align-items:center;justify-content:center}.bar button{padding:0 20px;background:var(--amber);color:#17140c;font-weight:600;border:0}#n{color:var(--dim)}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog::backdrop{background:#000d}dialog img{display:block;max-width:96vw;max-height:94vh;cursor:zoom-out}textarea{position:fixed;left:-999px}
+</style></head><body>
+<header><h1>Dimfall armour concepts</h1><p>Fifteen new suits, front view, each with its helmet close up. Tap a picture to enlarge it. Mark what you think, then copy your choices back into the chat.</p></header><main id="m"></main>
+<div class="bar"><span id="n" aria-live="polite">Nothing marked yet</span><button id="c">Copy my choices</button></div><dialog id="d"><img alt=""></dialog>
+<script>
+const S=[["bastion","Bastion","Corvane riot armour. Swollen navy shells, breathing hoses, gauges in the belly. The biggest man in any room."],
+["marsh","Marsh Walker","No maker. Riveted strips over flooded-ground clothes, bark cap, and quills that feel for tripwire. No two shoulders match."],
+["wirebound","Wirebound","No maker. He never takes it off, he only adds wire. Four mismatched eyes and a mouth of bars."],
+["envoy","Envoy","Vask Oru. Black with ochre lining, brass clasps, and a mirror where the face should be. The clean, expensive one."],
+["shardcloak","Shardcloak","A wandering repairer. Iron face, woven straps, and slabs of old green glass hung off a hide cloak."],
+["splice","Splice","Bomb hand. A helmet with no eyeholes, only pilot lights, and one bare arm wired into its own workshop."],
+["rainhand","Rainhand","Haldane survey. A mixing drum worn as a hat, a full glass mask under a veil, and everything he owns on his chest."],
+["cinder","Cinder","Burner crew. Half his face is what they fixed him with. Gas bottles across the chest, four filters, torn cloth."],
+["bulldog","Bulldog","Site dog handler, without the dog. Padded hide cheeks, pale brow plate, and a clamp for a mouth."],
+["vigil","Vigil","Night watch. A flared iron hood over goggles and iron teeth, with one big blue drape to the shin."],
+["warder","Warder","Smooth bronze-green plate over ribbed cloth. No face, just three points of light. The most complete suit here."],
+["culler","Culler","Abattoir line. A dome of black mesh, banded arms, and a stained oilskin put on wrong."],
+["anchorite","Anchorite","The rust sect. A boiler laid across the shoulders with one eye in it, a door for a shield, mail to the shin."],
+["lampman","Lampman","Goes ahead of the dead so that they can see. Seven spars through an iron band, one lit eye, robes to the floor."],
+["drifter","Drifter","Roadside trader. Drum-lid hat, patched denim, one bare arm, and far too many pouches. The most ordinary man here."]];
+let K={};try{K=JSON.parse(localStorage.getItem('dimfall-armour')||'{}')}catch(e){}
+const $=i=>document.getElementById(i),E=(t,p,o)=>{const e=Object.assign(document.createElement(t),o||{});p.append(e);return e},save=()=>{try{localStorage.setItem('dimfall-armour',JSON.stringify(K))}catch(e){}const n=S.filter(s=>K[s[0]]&&K[s[0]].v).length;$('n').textContent=n?n+' of '+S.length+' marked':'Nothing marked yet'};
+S.forEach(([id,name,about],i)=>{const a=E('article',$('m')),p=E('div',a,{className:'pics'});for(const k of['full','head']){const b=E('button',p),src='img/'+id+'_'+k+'.webp';b.setAttribute('aria-label','Enlarge '+name+(k==='full'?', full figure':', helmet'));E('img',b,{src,alt:name+(k==='full'?', full figure from the front':', helmet close up'),loading:i>3?'lazy':'eager'});b.onclick=()=>{$('d').firstChild.src=src;$('d').showModal()}}
+const t=E('div',a,{className:'t'}),h=E('h2',t);E('b',h,{textContent:i+1});h.append(name);E('p',t,{textContent:about});const v=E('div',t,{className:'v'}),B=['Build it','Change it','Drop it'].map(w=>{const b=E('button',v,{textContent:w});b.setAttribute('aria-pressed',(K[id]||{}).v===w);b.onclick=()=>{const q=K[id]=K[id]||{};q.v=q.v===w?'':w;B.forEach(x=>x.setAttribute('aria-pressed',x.textContent===q.v));save()};return b});
+const n=E('input',t,{placeholder:'What to change (optional)',value:(K[id]||{}).n||''});n.setAttribute('aria-label','Note on '+name);n.oninput=()=>{(K[id]=K[id]||{}).n=n.value;save()}});
+$('d').onclick=()=>$('d').close();$('c').onclick=async()=>{const t='Armour concepts:\n'+S.map(([id,name],i)=>{const q=K[id]||{};return q.v||q.n?`${i+1}. ${name}: ${q.v||'no mark'}${q.n?' ('+q.n+')':''}`:''}).filter(Boolean).join('\n');let ok=0;try{await navigator.clipboard.writeText(t);ok=1}catch(e){const a=E('textarea',document.body,{value:t});a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}$('c').textContent=ok?'Copied':'Could not copy';setTimeout(()=>$('c').textContent='Copy my choices',1800)};save();
+</script></body></html>

@@ -42,4 +42,4 @@
   };
   for (const k in MASKS) add('face', [k, MASKS[k][0]]);
   // Which helmets leave the face bare, and the mask that goes with each when he puts one on in bad air
-  Object.assign(WEARKIT, { MASKS, OPENFACE: { half_: 'gmpel', exo_: 'gmhal' } }); }
+  Object.assign(WEARKIT, { MASKS, OPENFACE: { half_: 'gmpel', exo_: 'gmhal', rain: 'gmtin' } }); }

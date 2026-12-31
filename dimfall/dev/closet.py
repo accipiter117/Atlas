@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Close pictures of what the player can wear, taken at the mirror:  python3 dimfall/dev/closet.py LIST.json [OUT.jpg]
 LIST is {"base": {...}, "views": ["head"], "turns": [-0.5, 2.6], "items": [[name, {slot: value}], ...], "cols": 6}.
-Views: head, crown (from above), chin, chest, body, legs, feet. "bright": 1.15 is the game's own brightness. Anything not given is standard issue without a mask, hat, webbing or pack."""
+Views: head, crown (from above), chin, chest, body, legs, feet. "bright": 1.15 is the game's own brightness. "set" in an item puts on a whole suit first. Anything not given is standard issue without a mask, hat, webbing or pack."""
 import io, json, sys
 from playwright.sync_api import sync_playwright
 import run as R
@@ -19,7 +19,7 @@ def main(path, out="/tmp/dimfall/closet.jpg"):
             for n, c in d["items"]:
                 for v in d.get("views", ["head"]):
                     for t in d.get("turns", [-.5]):
-                        g.evaluate("""([c,cx,t])=>{const G=GAME;window.CX=cx;Object.assign(G.Own.look,ISSUE,{head:'bare',face:'bare',rig:'none',pack:'none',beard:'none'},c);G.dressMe();G.S.dress.turn=t;G.S.dress.held=99;for(const k in G.me.guns)G.me.guns[k].visible=false;fq(6,.05);G.S.fade=1;G.dry=false;G.frame(.01);G.dry=true;}""", [{**d.get("base", {}), **c}, CAM[v], t]); pics.append((n, g.screenshot()))
+                        g.evaluate("""([c,cx,t])=>{const G=GAME;window.CX=cx;Object.assign(G.Own.look,ISSUE,{head:'bare',face:'bare',rig:'none',pack:'none',beard:'none'},c);if(c.set){WEARKIT.setLook(G.Own.look,c.set);const{set,...r}=c;delete G.Own.look.set;Object.assign(G.Own.look,r)}G.dressMe();G.S.dress.turn=t;G.S.dress.held=99;for(const k in G.me.guns)G.me.guns[k].visible=false;fq(6,.05);G.S.fade=1;G.dry=false;G.frame(.01);G.dry=true;}""", [{**d.get("base", {}), **c}, CAM[v], t]); pics.append((n, g.screenshot()))
             b.close()
     finally: s.kill()
     c = d.get("cols", 6); w = d.get("tile", 250); sheet = Image.new("RGB", (c * w, -(-len(pics) // c) * w)); k = d.get("gain", 1.5)

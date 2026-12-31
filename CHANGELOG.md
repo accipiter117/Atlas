@@ -1,5 +1,11 @@
 # Changelog
 
+## Dimfall: four new suits at the mirror (Dec 2026)
+- Rainhand, Shardcloak, Anchorite and Vigil can be worn, whole or in parts, each with its own helmet that opens and its own backpack
+  (eel basket, glazier's pack, strongbox, black case).
+- For now only the mirror has them. Nobody wears, sells or drops one (their second number in TIER, pieces.js, is nought).
+- The older ideas from the same batch are kept in dimfall/dev/drafts and the game does not load them.
+
 ## Dimfall: blood, drink, vapour, smoke and bad air on the screen (Dec 2026)
 - Blood gathers on the screen as health falls below about three quarters, from the edges inwards, and clears as he heals.
 - A hit throws a splash in from the side it came from, and it moves round as you turn. Top is in front, bottom is behind.
