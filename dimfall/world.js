@@ -79,7 +79,7 @@ function buildOutside() {
   // Checkpoint: barriers, notice, fence
   const jersey = (x, z, r) => { [x, z] = ROADS.shift(x, z, 1.15, .45); const m = mtx(x, 0, z, r); box('concrete', -1.1, 0, -.3, 1.1, .35, .3, { m }); box('concrete', -1.1, .35, -.14, 1.1, .95, .14, { m }); block(x - 1, 0, z - .4, x + 1, 1, z + .4); };
   jersey(-1.9, 50, .1); jersey(2.4, 48.6, -.18); jersey(4.6, 49.2, .3); jersey(-4.4, 50.4, -.1);
-  tube('metal', V3(1.35, 0, 50.6), V3(1.42, 2.1, 50.6), .035, .035, 5); quad('signs', V3(.95, 1.2, 50.66), V3(.9, .02, 0), V3(-.02, .9, 0), [0, .5, .5, 1], { n: V3(0, 0, 1) });
+  tube('metal', V3(4.15, 0, 50.6), V3(4.22, 2.1, 50.6), .035, .035, 5); quad('signs', V3(3.75, 1.2, 50.66), V3(.9, .02, 0), V3(-.02, .9, 0), [0, .5, .5, 1], { n: V3(0, 0, 1) });
   for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const x = s * (6 + i * 3), z = 50.5 + Math.sin(i * 1.7) * .4; tube('metal', V3(x, 0, z), V3(x + (R() - .5) * .3, 2.5, z), .04, .04, 5); if (i && R() > .2) quad('mesh', V3(x - 3 * s, 0, z), V3(3 * s, 0, 0), V3(0, 2.3, 0), [0, 0, 6, 4.6], { n: V3(0, 0, 1) }); }
   // Burnt-out car
   { { const o = R, q = solids.length; R = rng(1); wreck(3.9, 27, .5, 'carpaint', 'burnt'); R = o; } rubble(3.9, 0, 27, 4, 6, 14, 'black', .12); }
