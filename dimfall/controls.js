@@ -1,18 +1,19 @@
 // Which key does what, in one place. Inside the game each action goes by the key it first had; MOVED turns the key you press into that action.
 // The picture of the keyboard under Settings is drawn from the same list, so change a key here and change it in KEYROWS below.
+// MATTHEW'S KEYS. Ask him before changing, adding or taking away any key, and wait for his yes. He has had to put this right twice.
 'use strict';
-const MOVED = { KeyZ: 'KeyH', KeyH: 'KeyO', KeyO: '', KeyB: 'KeyZ', Backquote: 'Digit8', Digit8: '', KeyI: 'Backquote' };
+const MOVED = { Digit8: '' }; // bottles are on the wheel (hold Q), with no key of their own
 const actionOf = code => MOVED[code] ?? code;
 // [what is on the key, what it does, which kind, how wide]. Kinds: m moving, f fighting, y yourself, g gear and seeing, o the game itself, nothing is a free key
 const KEYROWS = [
-  [['`', 'Throw a bottle', 'f'], ['1', 'Main gun', 'f'], ['2', 'Special', 'f'], ['3', 'Side arm', 'f'], ['4', 'Gadget', 'g'], ['5', 'Grenades', 'f'], ['6', 'Smoke, tricks', 'f'], ['7', 'Glow, flares', 'g'], ['8'], ['9'], ['0'], ['-', 'Camera out', 'g'], ['=', 'Camera in', 'g']],
-  [['Tab', 'Pack', 'y', 6], ['Q', 'Last gun', 'f'], ['W', 'Forward', 'm'], ['E', 'Aim', 'f'], ['R', 'Reload', 'f'], ['T', 'Torch', 'g'], ['Y', 'Laser', 'f'], ['U', 'Gun parts', 'f'], ['I', 'Fire mode', 'f'], ['O'], ['P', 'Pause', 'o'], ['Esc', 'Pause', 'o', 6]],
-  [['', '', '', 7], ['A', 'Left', 'm'], ['S', 'Back', 'm'], ['D', 'Right', 'm'], ['F', 'Use, take down', 'y'], ['G', 'Roll', 'm'], ['H', 'Orders', 'f'], ['J', 'Eat, drink', 'y'], ['K', 'Visor, hood', 'g'], ['L', 'Full screen', 'o'], ['Enter', 'Fire', 'f', 9]],
-  [['Shift', 'Run', 'm', 5], ['\\', 'Swap shoulder', 'g'], ['Z', 'Heal', 'y'], ['X', 'Gas mask', 'y'], ['C', 'Crouch', 'm'], ['V', 'First or third person', 'g'], ['B', 'Lay a mine', 'f'], ['N', 'Goggles', 'g'], ['M', 'Map, handheld', 'g'], ['Arrows', 'Look', 'g', 15]],
+  [['`', 'Fire mode', 'f'], ['1', 'Main gun', 'f'], ['2', 'Special', 'f'], ['3', 'Side arm', 'f'], ['4', 'Gadget', 'g'], ['5', 'Grenades', 'f'], ['6', 'Smoke, tricks', 'f'], ['7', 'Glow, flares', 'g'], ['8'], ['9'], ['0'], ['-', 'Camera out', 'g'], ['=', 'Camera in', 'g']],
+  [['Tab', 'Pack, as B', 'y', 6], ['Q', 'Last gun', 'f'], ['W', 'Forward', 'm'], ['E', 'Aim', 'f'], ['R', 'Reload', 'f'], ['T', 'Torch', 'g'], ['Y', 'Laser', 'f'], ['U', 'Gun parts', 'f'], ['I', 'Hood', 'g'], ['O', 'Orders', 'f'], ['P', 'Pause', 'o'], ['Esc', 'Pause', 'o', 6]],
+  [['', '', '', 7], ['A', 'Left', 'm'], ['S', 'Back', 'm'], ['D', 'Right', 'm'], ['F', 'Use, take down', 'y'], ['G', 'Roll', 'm'], ['H', 'Heal', 'y'], ['J', 'Eat, drink', 'y'], ['K', 'Visor, hood', 'g'], ['L', 'Full screen', 'o'], ['Enter', 'Fire', 'f', 9]],
+  [['Shift', 'Run', 'm', 5], ['\\', 'Swap shoulder', 'g'], ['Z', 'Lay a mine', 'f'], ['X', 'Gas mask', 'y'], ['C', 'Crouch', 'm'], ['V', 'First or third person', 'g'], ['B', 'Bag', 'y'], ['N', 'Goggles', 'g'], ['M', 'Map, handheld', 'g'], ['Arrows', 'Look', 'g', 15]],
   [['Space', 'Jump, climb, get up', 'm', 20], ['Left click', 'Fire', 'f', 10], ['Right click', 'Aim, or guard', 'f', 10], ['Scroll', 'Next gun, or zoom', 'f', 12]] ];
 const KEYMORE = [
-  ['Tap twice', [['W', 'Quick pace, and again for easy'], ['A or D', 'Hold the second to sprint that way'], ['Shift', 'Stand up from a crouch'], ['T', 'Your next torch'], ['H', 'Call back whoever is walking with you'], ['K', 'The hood, if you wear a mask as well']]],
-  ['Hold', [['C', 'Lie flat'], ['Q', 'The equipment wheel'], ['5, 6, 7', 'Scroll to choose, let go to throw']]],
+  ['Tap twice', [['W', 'Quick pace, and again for easy'], ['A or D', 'Hold the second to sprint that way'], ['Shift', 'Stand up from a crouch'], ['T', 'Your next torch'], ['O', 'Call back whoever is walking with you'], ['K', 'The hood, if you wear a mask as well']]],
+  ['Hold', [['C', 'Lie flat'], ['Q', 'The equipment wheel. Bottles are on it'], ['5, 6, 7', 'Scroll to choose, let go to throw']]],
   ['At a sprint', [['C', 'Slide'], ['G', 'Dive']]],
   ['No key needed', [['Cover', 'Crouch behind something low, or stop beside a wall with your gun out. Aim or fire to come out']]] ];
 const CONTROLS = (() => {
