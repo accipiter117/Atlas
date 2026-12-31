@@ -1,5 +1,9 @@
 # Changelog
 
+## Dimfall: the handheld's map at home redrawn (Dec 2026)
+- Roads and buildings had moved since its outlines were taken, so about one in six was in the wrong place. Run dev/survey.py again
+  whenever something on the open map moves.
+
 ## Dimfall: close weapons lowered when not in use, arms folded to fit (Dec 2026)
 - A close weapon hangs a moment after it was last used and swings gently as he walks. Running, it is held out to his side. Long ones
   are carried level in one hand. It is up again at once to strike or guard, and stays up in a fight. Seen from outside and through his own eyes.
