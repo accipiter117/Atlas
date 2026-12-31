@@ -1,5 +1,43 @@
 # Changelog
 
+## Dimfall: blood, drink, vapour, smoke and bad air on the screen (Dec 2026)
+- Blood gathers on the screen as health falls below about three quarters, from the edges inwards, and clears as he heals.
+- A hit throws a splash in from the side it came from, and it moves round as you turn. Top is in front, bottom is behind.
+- With wounds set to Off there is no blood, and the direction of a hit is a dark smear instead.
+- Alcohol: the picture swims and doubles, the sound goes dull and wavers. It builds with each swallow and lasts up to a minute and a half.
+- A vape: the view stretches and squeezes, and colours turn vivid and shift a little. Up to about 45 seconds.
+- A cigarette: on each drag the background goes quiet and the colours lift for a second.
+- Bad air: black clouds close in while he breathes it and clear once he stops.
+- Vapes, cigarettes and whisky can be used from the pack. Steadier while aiming, and gentler if the computer asks for less motion.
+
+## Dimfall: seven keys moved, and a picture of the controls (Dec 2026)
+- Heal is Z, lay a mine is B, throw a bottle is the key left of 1, companion orders are H, fire mode is I, the hood shares K with
+  the visor (twice quickly if he wears both), and the pack is Tab only. 8 and O are free.
+- Settings, on the title screen and when paused, has a button that shows the whole keyboard with what each key does, coloured by
+  kind, and what tapping twice or holding adds. The long paragraph of keys is gone.
+- Keys are now moved in one place (controls.js), and the picture is drawn from the same file.
+
+## Dimfall: cover, for you (Dec 2026)
+- Crouch by anything low enough to shoot over, or slow down beside a wall with a weapon out, and he settles in against it. There is
+  no key for it and it lets go as soon as you step away, run, jump, roll or lie down.
+- Aim or fire and he comes up over the top, or leans out if he is at the end of it or at a corner, then drops back when you let go.
+- In first person your eyes sit just above the top of low cover and lean out at corners. In third person the view rises to see over.
+- The view moves to his left shoulder while he aims round a left corner. The key between left Shift and Z swaps it by hand.
+- Behind cover nobody sees more of him than before. While he is up or leaning out he can be seen and hit there, but is harder to hit.
+- Only things that stop bullets count (cover.js measures them, nothing is marked by hand). Enemies do not use it yet.
+
+## Dimfall: pictures while you wait, subtitles, and a lit title (Dec 2026)
+- Every wait (starting up, going in, getting out, dying, coming home) has a picture taken in the game, chosen by the weather. There
+  are 17, and never the same one twice running.
+- What he thinks is typed along the bottom as he says it, never more than a couple of words ahead, in smaller letters.
+- He carries on talking if you press Go home before he has finished.
+- The title is a cold blue tube with one letter that flickers. Its lettering is Tektur, his thoughts are Courier Prime (both open
+  licence, in fonts/). Every other font waits for a decision.
+
+## Dimfall: the closing screen is only his words (Dec 2026)
+- The list of loot, kills and materials is gone from the screen you get after leaving or dying. A new screen is being designed.
+- He has something to say about the ringed planet when he looks at it in clear air.
+
 ## Dimfall: no more holes in the helmets (Dec 2026)
 - Twenty six helmets were open at the very top. Both of the shared builders stopped their last ring of plates short of the crown;
   they now close it, so any helmet added later is closed too. The combat helmet's camouflage no longer smears at the back.

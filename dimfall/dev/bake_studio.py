@@ -24,15 +24,34 @@ EXTRA = [
  m("maskon", "Put on gas mask", "Hands", 65, O, "if(i===4)G.ACT.start('maskOn',1.5,()=>{});"),
  m("pick", "Pick something up", "Hands", 40, O, "if(i===4)G.ACT.start('take',.5,()=>{});"),
  m("fallf", "Fall forward", "Hit", 75, O, "S.back=-1;S.fall=Math.max(0,Math.min(1,(i-8)/28));", 0)]
-def main(out):
-    L = [q for q in B.MOVES if q["id"] != "prone"] + EXTRA; s = R.serve(R.GAME, 8132); errs = []; res = {}
+# Cover. Each has a wall made only for the recording: how far off it is, how tall, and where it ends to his left and right
+def cv(id, name, n, wall, setup, tick="", loop=1, skip=20): d, h, l, r = wall; return m(id, name, "Cover", n, f"stand(27.7,-25,0);const p=S.pos;ctx.wall=[p.x-{l},p.y-.1,p.z-{d}-.3,p.x+{r},p.y+{h},p.z-{d}];G.CV.extra=ctx.wall;{setup}fq(30,.033);", tick, loop, skip)
+LOW = (.32, 1.0, 1.8, 1.8); SHOT = "if({0}&&i%7===0){{S.guns[S.cur].mag=9;G.fire();}}"; D_ = "S.crouchOn=true;"; PIS = "S.guns.pistol=S.guns.pistol||{mag:9,spare:90,sil:0};G.swap(1);fq(30,.033);"
+COVER = [
+ cv("cvin", "Down into cover, and up", 110, LOW, "", "S.crouchOn=i>12&&i<80;", 1, 0),
+ cv("cvlow", "Behind a low wall", 90, LOW, D_, D_),
+ cv("cvalong", "Along a low wall", 110, (.32, 1.0, 1.2, 6), D_, D_ + "K.KeyD=i>10&&i<85?1:0;", 1, 0),
+ cv("cvover", "Aim over the top", 110, LOW, D_, D_ + "S.aimOn=i>12&&i<80;" + SHOT.format("i>32&&i<74"), 1, 0),
+ cv("cvpop", "Fire without aiming", 110, LOW, D_, D_ + "if(i===12||i===24||i===32){S.guns[S.cur].mag=9;G.fire();}", 1, 0),
+ cv("cvlowr", "Round the end, right", 110, (.32, 1.0, 1.8, .1), D_, D_ + "S.aimOn=i>12&&i<80;" + SHOT.format("i>32&&i<74"), 1, 0),
+ cv("cvlowl", "Round the end, left", 110, (.32, 1.0, .1, 1.8), D_, D_ + "S.aimOn=i>12&&i<80;" + SHOT.format("i>32&&i<74"), 1, 0),
+ cv("cvreload", "Reload behind it", 110, LOW, D_, D_ + "if(i===8){S.guns[S.cur].mag=1;S.guns[S.cur].spare=60;G.press('KeyR');}", 1, 0),
+ cv("cvtall", "Against a tall wall", 90, (.32, 2.5, 2, .3), "", ""),
+ cv("cvtallgo", "Along a tall wall", 110, (.32, 2.5, 1.2, 2.6), "", "K.KeyD=i>10&&i<62?1:0;", 1, 0),
+ cv("cvright", "Corner, right", 110, (.32, 2.5, 2, .3), "", "S.aimOn=i>12&&i<80;" + SHOT.format("i>32&&i<74"), 1, 0),
+ cv("cvleft", "Corner, left", 110, (.32, 2.5, .3, 2), "", "S.aimOn=i>12&&i<80;" + SHOT.format("i>32&&i<74"), 1, 0),
+ cv("cvcrouch", "Corner, crouched", 110, (.32, 2.5, 2, .3), D_, D_ + "S.aimOn=i>12&&i<80;" + SHOT.format("i>32&&i<74"), 1, 0),
+ cv("cvpistol", "Pistol, over the top", 110, LOW, PIS + D_, D_ + "S.aimOn=i>12&&i<80;" + SHOT.format("i>32&&i<74"), 1, 0),
+ cv("cvpiscor", "Pistol, corner", 110, (.32, 2.5, 2, .3), PIS, "S.aimOn=i>12&&i<80;" + SHOT.format("i>32&&i<74"), 1, 0)]
+def main(out, only=""):
+    L = [q for q in B.MOVES if q["id"] != "prone"] + EXTRA + COVER; L = [q for q in L if not only or q["group"] == only]; s = R.serve(R.GAME, 8132); errs = []; res = {}
     try:
         with sync_playwright() as p:
             b = p.chromium.launch(args=R.ARGS); g = R.page(b, [400, 300], errs); g.goto("http://localhost:8132/index.html"); g.wait_for_function("window.GAME && !document.getElementById('go').disabled", timeout=180000); g.evaluate("GAME.stop = true"); g.evaluate(R.HELP); print(g.evaluate(B.SETUP)); g.evaluate("async()=>{const G=GAME,s=G.sites.zrow;if(G.site!==s)G.cross(s);window.LONG_={l:40,x:27.7,y:0,z:-25,w:5.497787143782138};stand(27.7,-25,LONG_.w)}"); print(g.evaluate("[GAME.site.name,GAME.S.safe]"))
             for q in L:
-                r = g.evaluate("([q]) => { const G = GAME, S = G.S, K = G.keys, ctx = {}; new Function('G', 'S', 'K', 'ctx', q.setup || '')(G, S, K, ctx); const w = S.yaw, y = S.pos.y, tick = new Function('i', 'G', 'S', 'K', 'ctx', q.tick || ''); return { w, y, f: rec(q.n, i => tick(i, G, S, K, ctx)) }; }", [q])
-                f = r["f"][q["skip"]:]; f = [[v - (f[0][i] if i in (0, 2) else r["y"] if i == 1 else 0) for i, v in enumerate(a)] for a in f]
-                res[q["id"]] = {"name": {"side": "Walk to the side", "back": "Turn and walk back"}.get(q["id"], q["name"]), "group": q["group"], "loop": q["loop"], "prop": q.get("prop"), "yaw": round(r["w"], 4), "n": len(f), "w": len(f[0]), "gun": int(f[len(f) // 2][-1]), "f": base64.b64encode(array.array("h", [max(-32767, min(32767, round(v * (2000 if i % 7 < 3 else 32000)))) for a in f for i, v in enumerate(a)]).tobytes()).decode()}
+                r = g.evaluate("([q]) => { const G = GAME, S = G.S, K = G.keys, ctx = {}; new Function('G', 'S', 'K', 'ctx', q.setup || '')(G, S, K, ctx); const w = S.yaw, y = S.pos.y, tick = new Function('i', 'G', 'S', 'K', 'ctx', q.tick || ''); const f = rec(q.n, i => tick(i, G, S, K, ctx)); const cur = S.cur; if (G.CV) G.CV.extra = null; if (cur !== 'rifle') { open_(); G.swap(0); fq(30, .033); } return { w, y, f, wall: ctx.wall, cur }; }", [q])
+                f = r["f"][q["skip"]:]; x0, z0 = f[0][0], f[0][2]; wall = r.get("wall") and [round(v - [x0, r["y"], z0][i % 3], 3) for i, v in enumerate(r["wall"])]; f = [[v - (f[0][i] if i in (0, 2) else r["y"] if i == 1 else 0) for i, v in enumerate(a)] for a in f]
+                res[q["id"]] = {"name": {"side": "Walk to the side", "back": "Turn and walk back"}.get(q["id"], q["name"]), "group": q["group"], "loop": q["loop"], "prop": q.get("prop"), "wall": wall, "piece": r["cur"], "yaw": 0 if wall else round(r["w"], 4), "n": len(f), "w": len(f[0]), "gun": int(f[len(f) // 2][-1]), "f": base64.b64encode(array.array("h", [max(-32767, min(32767, round(v * (2000 if i % 7 < 3 else 32000)))) for a in f for i, v in enumerate(a)]).tobytes()).decode()}
                 print(q["id"], len(f), "travel", [round(f[-1][i], 2) for i in range(3)], flush=True)
             b.close()
     finally: s.kill()

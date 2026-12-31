@@ -86,6 +86,12 @@ The log of what has been decided, so later work (more lines, other voices, other
   He does not make idle remarks with anybody near, and any warning or fight cuts him off.
 - Mask: medium (0.55). A gas mask, half mask or shut helmet muffles him, a scarf only softens him. It follows the visor mid-line.
 - The radio waits until he has finished on the way in.
-- Held back: `see-planet-1` talks about rings, and the sky has no ringed planet yet.
+- `see-planet-1` plays when he looks at the ringed planet (yaw about 0.65) in clear air.
 - Check with `python3 dimfall/dev/narrator.py` (a couple of minutes).
 - Merging: keep `HIM.` calls in `go`, `finish` and the waking line in main.js, and the three script tags before main.js.
+
+## Subtitles and pictures (30 Dec 2026)
+- `lines.js` now holds one-row subtitles with the time of every word. `narrator.js` types them, at most a couple of words ahead of the
+  voice. While the world loads the page is too busy to type, so each letter is given its own start time and the browser does the rest.
+- `stills.js` picks the picture. Take new ones with `dev/stills.py` and `dev/scenes/stills.json`, save them as `stills/<weather>-<n>.webp`
+  and count them in `HAVE`. Never photograph a hidden moment.
