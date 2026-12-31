@@ -1,0 +1,48 @@
+{
+"about": "The delivery wheel, the awkward parts: his pose, borders, the ramp, walls, men, creeping, saving.",
+"size": [
+960,
+540
+],
+"cols": 3,
+"gain": 1.7,
+"setup": "S.mode='play';G.dry=true;await G.go('zone');S.mode='play';const s=G.sites.zfly;if(G.site!==s)G.cross(s);window.step=n=>{for(let i=0;i<n;i++){G.dry=true;G.frame(.033)}};window.see=()=>{G.dry=false;G.frame(.016)};window.K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,bubbles:true}));window.on=(x,z,w,y)=>{const o=G.site.off;Object.assign(Own.wheel,{x:x+o[0],z:z+o[1],y:y||0,w});if(!S.ride){S.pos.set(x-1.2,y||0,z);step(1);S.pos.set(x-Math.cos(w)*1.3,y||0,z+Math.sin(w)*1.3);const q=Own.wheel;G.look2(Math.atan2(-(q.x-o[0]-S.pos.x),-(q.z-o[1]-S.pos.z)),0);step(1);const a=G.WB.action();if(!a)return 'no action';a[1]()}step(25)};S.third=true;S.pos.set(1,0,-3);step(3);return 1",
+"shots": [
+[
+"side",
+"const r=on(0,-30,0);document.getElementById('note').style.opacity=0;G.look2(1.5,-.05);step(1);see();return [r,S.sink,G.me&&G.me.hipY]"
+],
+[
+"front",
+"G.look2(2.6,-.1);step(1);see();return 1"
+],
+[
+"turning",
+"K('KeyW',1);step(35);K('KeyA',1);step(12);G.look2(Own.wheel.w+.35,-.1);see();K('KeyA',0);K('KeyW',0);return [S.pos.toArray(),Own.wheel.w]"
+],
+[
+"border",
+"on(0,-55,0);K('KeyW',1);K('ShiftLeft',1);let m=0;for(let i=0;i<60;i++){step(1);m=Math.max(m,Math.hypot(G.WB.O.g.position.x-S.pos.x,G.WB.O.g.position.z-S.pos.z))}K('KeyW',0);K('ShiftLeft',0);see();return [G.site.name,S.pos.toArray(),m,S.hp,!!S.ride]"
+],
+[
+"ramp",
+"G.cross(G.sites.zfly);S.ride=null;G.WB.reset();S.pos.set(0,0,-20);step(1);S.hp=1;const r=on(-61.5,10,-1.5708);K('KeyW',1);step(150);K('KeyW',0);G.look2(-1.2,-.1);see();return [G.site.name,r,S.pos.toArray(),S.hp]"
+],
+[
+"wall",
+"G.cross(G.sites.zfly);S.ride=null;G.WB.reset();S.pos.set(0,0,-20);step(1);S.hp=1;const r=on(0,-20,1.5708);const x0=S.pos.x;K('KeyW',1);K('ShiftLeft',1);let n=0,v=0,l=S.pos.x;while(S.ride&&n<150){step(1);n++;const q=(l-S.pos.x)/.033;if(S.ride)v=Math.max(v,q);l=S.pos.x}K('KeyW',0);K('ShiftLeft',0);const p=S.pos.toArray();step(3);G.look2(1.2,-.1);see();return [r,n,v,p,S.hp,!!S.ride,S.roll&&S.roll.k,Own.wheel]"
+],
+[
+"man",
+"G.cross(G.sites.zfly);S.ride=null;G.WB.reset();S.pos.set(0,0,-20);step(1);S.hp=1;const o=G.site.off;const r=on(0,-30,0);const g=G.RD.all.find(q=>!q.dead&&!q.plan.gone);G.RD.all.forEach(q=>{if(q!==g){q.dead=true;q.settled=true;q.S.pos.set(0,-80,0)}});g.S.pos.set(.05,0,-46);g.S.yaw=0;g.plan={path:[[.05,0,-46]],wait:99};K('KeyW',1);const k=S.kills;let t=0;while(!g.dead&&t<120){step(1);t++;if(!g.dead)g.S.pos.set(G.WB.O.g.position.x,0,-46)}K('KeyW',0);step(6);see();return [r,t,g.dead,S.kills-k,S.hp,!!S.ride]"
+],
+[
+"creep, dark",
+"S.hp=1;if(!S.ride)on(0,-30,0);K('KeyX',1);K('KeyX',0);K('KeyW',1);step(60);K('KeyW',0);see();const a=[Own.wheel.lit,S.loud];K('KeyX',1);K('KeyT',1);step(3);return [a,Own.wheel.lit]"
+],
+[
+"mended",
+"S.ride&&K('KeyF',1);step(40);S.scrap=5;Own.wheel.bent=1;const o=G.site.off;S.pos.set(Own.wheel.x-o[0]-1.2,Own.wheel.y,Own.wheel.z-o[1]);G.look2(-1.57,0);step(2);const a=G.WB.action();const n=a&&a[0];a&&a[1]();step(50);return [n,S.scrap,Own.wheel.bent]"
+]
+]
+}
