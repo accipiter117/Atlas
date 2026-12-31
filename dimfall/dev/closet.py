@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Close pictures of what the player can wear, taken at the mirror:  python3 dimfall/dev/closet.py LIST.json [OUT.jpg]
 LIST is {"base": {...}, "views": ["head"], "turns": [-0.5, 2.6], "items": [[name, {slot: value}], ...], "cols": 6}.
-Views: head, crown (from above), chin, chest, body, legs, feet. "bright": 1.15 is the game's own brightness. "set" in an item puts on a whole suit first. Anything not given is standard issue without a mask, hat, webbing or pack."""
+Views: head, crown (from above), chin, chest, body, legs, feet. "bright": 1.15 is the game's own brightness. "set" in an item puts on a whole suit first, "blade" gives him a close weapon, "hang" as a view looks at his hips from the side. Anything not given is standard issue without a mask, hat, webbing or pack."""
 import io, json, sys
 from playwright.sync_api import sync_playwright
 import run as R
-CAM = {"head": [[0, 1.68, 1.0], [0, 1.64, 0], 30], "crown": [[0, 2.35, .62], [0, 1.68, 0], 30], "chin": [[0, 1.5, .85], [0, 1.6, 0], 26], "chest": [[0, 1.35, 1.35], [0, 1.28, 0], 36], "body": [[0, 1.2, 2.3], [0, .92, 0], 48], "legs": [[0, .6, 1.5], [0, .5, 0], 42], "feet": [[0, .5, .95], [0, .16, 0], 36]}
+CAM = {"head": [[0, 1.68, 1.0], [0, 1.64, 0], 30], "crown": [[0, 2.35, .62], [0, 1.68, 0], 30], "chin": [[0, 1.5, .85], [0, 1.6, 0], 26], "chest": [[0, 1.35, 1.35], [0, 1.28, 0], 36], "body": [[0, 1.2, 2.3], [0, .92, 0], 48], "hang": [[0, 1.15, 1.7], [0, 1.0, 0], 44], "legs": [[0, .6, 1.5], [0, .5, 0], 42], "feet": [[0, .5, .95], [0, .16, 0], 36]}
 AT = "cam.rotation.set(wide ? -.1 : -.32, wide ? .3 : 0, 0, 'YXZ'); cam.fov = wide ? 52 : 66;"
 def main(path, out="/tmp/dimfall/closet.jpg"):
     from PIL import Image, ImageDraw; import os
@@ -19,7 +19,7 @@ def main(path, out="/tmp/dimfall/closet.jpg"):
             for n, c in d["items"]:
                 for v in d.get("views", ["head"]):
                     for t in d.get("turns", [-.5]):
-                        g.evaluate("""([c,cx,t])=>{const G=GAME;window.CX=cx;Object.assign(G.Own.look,ISSUE,{head:'bare',face:'bare',rig:'none',pack:'none',beard:'none'},c);if(c.set){WEARKIT.setLook(G.Own.look,c.set);const{set,...r}=c;delete G.Own.look.set;Object.assign(G.Own.look,r)}G.dressMe();G.S.dress.turn=t;G.S.dress.held=99;for(const k in G.me.guns)G.me.guns[k].visible=false;fq(6,.05);G.S.fade=1;G.dry=false;G.frame(.01);G.dry=true;}""", [{**d.get("base", {}), **c}, CAM[v], t]); pics.append((n, g.screenshot()))
+                        g.evaluate("""([c,cx,t])=>{const G=GAME;window.CX=cx;Object.assign(G.Own.look,ISSUE,{head:'bare',face:'bare',rig:'none',pack:'none',beard:'none'},c);for(const q in GSLOT)if(GSLOT[q]==='blade')delete Own.gear[q];if(c.blade)Own.gear[c.blade]=1;const bl=c.blade;delete G.Own.look.blade;void bl;if(c.set){WEARKIT.setLook(G.Own.look,c.set);const{set,blade,...r}=c;delete G.Own.look.set;Object.assign(G.Own.look,r)}G.dressMe();G.S.dress.turn=t;G.S.dress.held=99;for(const k in G.me.guns)G.me.guns[k].visible=false;fq(6,.05);G.S.fade=1;G.dry=false;G.frame(.01);G.dry=true;}""", [{**d.get("base", {}), **c}, CAM[v], t]); pics.append((n, g.screenshot()))
             b.close()
     finally: s.kill()
     c = d.get("cols", 6); w = d.get("tile", 250); sheet = Image.new("RGB", (c * w, -(-len(pics) // c) * w)); k = d.get("gain", 1.5)

@@ -15,11 +15,39 @@
 - It walks 12 metres further out than the old one, because it is much bigger. The wreck at the Fallen is as it was.
 - New files: giant.js (the machine) and siege.js (its paint, sounds and habits in the game). Scenes siege and siege_mast check it.
 
+## Dimfall: fire mode back on the key left of 1, bottles on the wheel (Dec 2026)
+- The key left of 1 is fire mode again and I is the hood again. Every key is now where it was before they were moved.
+- Bottles have no key. They are on the equipment wheel (hold Q): it puts one in his hand, click throws it, E puts it back.
+
+## Dimfall: keys put back, the handheld at home, and close weapons that sit on him (Dec 2026)
+- H heals, O gives orders, B opens the bag (Tab does too) and Z lays a mine, as they were before the keys were moved.
+- The handheld opens at home, with the whole map to plan on (survey.js, written by dev/survey.py). A place picked there is still picked
+  when you go out.
+- A one handed weapon hangs on his left hip, handle forward, for the right hand to reach across to. A long one lies over his back with the
+  handle at the right shoulder. Both are laid on whatever armour, coat or pack he has on, and held by a strap.
+
+## Dimfall: the lantern paths redrawn
+
+- A trodden earth trail with ragged edges, boot prints, stones and small puddles takes the place of the yellow paving. On tarmac only muddy prints carry on. Streets have proper wheel ruts.
+- New lamps built from salvage, in three kinds, with small amber lights between them. Boards are laid on bearers over wet ground.
+- trails.js holds all of it. Where the paths go and where the big lamps stand has not changed.
+
 ## Dimfall: four new suits at the mirror (Dec 2026)
 - Rainhand, Shardcloak, Anchorite and Vigil can be worn, whole or in parts, each with its own helmet that opens and its own backpack
   (eel basket, glazier's pack, strongbox, black case).
 - For now only the mirror has them. Nobody wears, sells or drops one (their second number in TIER, pieces.js, is nought).
 - The older ideas from the same batch are kept in dimfall/dev/drafts and the game does not load them.
+
+## Dimfall: roads and lantern paths cleared, and sized for the machines
+
+- Every road keeps a lane open. What stood in it (wrecks, barriers, bits of wall, trees) is moved to the verge, not taken out, and low cover is added where a verge was bare.
+- New stretches of road where the old one ran under the station, the hospital and the fallen walker, and a steel bridge over the canal at Stillwater.
+- Tarmac no longer has bare ground showing through it on slopes, and has the last of its white line.
+- Lantern paths bend round lockups, sheds and tents. The old outside wall between the Cutter Yard and Gate Nine has a gap where the path meets it.
+- Main roads are 5 m or more clear (4.8 beside the fallen walker). Streets take any machine but the widest walker, and three lantern paths are kept too tight for the big ones.
+- New: a road joining Stillwater, the Arcade and the Lazaret, streets from Varga Stack to the Cutter Yard and on to Gate Nine, loops at Ember Row and the market, and room to turn where a main road ends.
+- Broken kerbs, dead lamps and wheel ruts show where a road goes. People on foot have path points along all of it.
+- dev/roads.py lists anything standing in a road, dev/drive.py drives a box the size of each machine down every one both ways, dev/roadmap.py draws what fits where.
 
 ## Dimfall: blood, drink, vapour, smoke and bad air on the screen (Dec 2026)
 - Blood gathers on the screen as health falls below about three quarters, from the edges inwards, and clears as he heals.
