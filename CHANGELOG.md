@@ -1,6 +1,6 @@
 # Changelog
 
-## Dimfall: blood, drink, vapour, smoke and bad air on the screen (Dec 2026, test version first)
+## Dimfall: blood, drink, vapour, smoke and bad air on the screen (Dec 2026)
 - Blood gathers on the screen as health falls below about three quarters, from the edges inwards, and clears as he heals.
 - A hit throws a splash in from the side it came from, and it moves round as you turn. Top is in front, bottom is behind.
 - With wounds set to Off there is no blood, and the direction of a hit is a dark smear instead.
