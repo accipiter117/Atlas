@@ -10,6 +10,32 @@
 - takecover.js holds all of it. Nothing in it runs before a fight starts, so unseen and unheard is as it was.
 - dev/scenes/fight.json measures fights, and runs on any version to compare. dev/scenes/foecover.json takes the pictures.
 
+## Dimfall: the delivery wheel, on the road outside the market (Dec 2026)
+- The first machine he can drive: a Pellam DW-1, parked on the road by the market's west door. F gets on and off. W A S D drives, the mouse only looks, Shift boosts for
+  about four seconds, V is his eyes or outside. While he is in it X creeps with the power down, T is its lights and G looks straight ahead. No key changes on foot.
+- It stays wherever he leaves it, trip after trip, and is marked on the handheld. Old saves get one too.
+- It rolls over anything knee high, takes the ramp up to the highline, scrapes along a wall at a slant, and throws him if he meets one square on at speed. A fall costs
+  health and never kills. A hard knock bends it, so it pulls to one side until he mends it for 2 scrap.
+- Men hear it and see it, more so with the lights on. Slow, it shoves them and makes them angry. Fast, it kills.
+- He sits in it as himself, in whatever he is wearing. It has its own sounds, two lit boards, and one real beam from the lamps.
+- Not in it yet: carrying things in its cases, shooting from it, covering it up, anybody stealing it, and driving out by an exit.
+- New files: wheelride.js (all its numbers are in RIDE), courier.js (the model, about 50,000 triangles), finekit.js, firstview.js, switches.js, motornoise.js. Scenes wheel and wheel_hard check it.
+
+## Dimfall: a new siege walker beyond the towers (Dec 2026)
+- The giant that crosses beyond the towers is replaced by the Hearth SW-6: six legs, a long gun, fog lamps, white working lights, and
+  red only round the guns and on the alarm beacons.
+- Now and then (about four crossings in ten) it stops and fires at something a long way off: two rings of a klaxon, a charge that climbs the
+  barrel, the shot, and the whole machine is shoved back. It is scenery. It never fires at him, near him, or while he is calling or riding it.
+- It has its own recorded sounds in audio/siege: steps, chains, hydraulics, a groan or two, and an engine you hear before you see it.
+- The survey mast way out still works, and you now ride on its front deck. Fixed: half the time the walker you had called could
+  take a different route and never come past.
+- Its steps sound like the old walker's: one heavy boom at a time with quiet in between. It takes longer strides, its engines are far quieter and
+  dip under each step, and the ground still shakes.
+- Nearly all its small lamps are gone in the game. It has two furnace glows, one searchlight kept to the far side, a few bridge windows, one lamp on
+  the mast and one at the muzzle, and the haze behind it holds enough light to show the frame.
+- It walks 12 metres further out than the old one, because it is much bigger. The wreck at the Fallen is as it was.
+- New files: giant.js (the machine) and siege.js (its paint, sounds and habits in the game). Scenes siege and siege_mast check it.
+
 ## Dimfall: fire mode back on the key left of 1, bottles on the wheel (Dec 2026)
 - The key left of 1 is fire mode again and I is the hood again. Every key is now where it was before they were moved.
 - Bottles have no key. They are on the equipment wheel (hold Q): it puts one in his hand, click throws it, E puts it back.
