@@ -1,5 +1,16 @@
 # Changelog
 
+## Dimfall: the delivery wheel, on the road outside the market (Dec 2026)
+- The first machine he can drive: a Pellam DW-1, parked on the road by the market's west door. F gets on and off. W A S D drives, the mouse only looks, Shift boosts for
+  about four seconds, V is his eyes or outside. While he is in it X creeps with the power down, T is its lights and G looks straight ahead. No key changes on foot.
+- It stays wherever he leaves it, trip after trip, and is marked on the handheld. Old saves get one too.
+- It rolls over anything knee high, takes the ramp up to the highline, scrapes along a wall at a slant, and throws him if he meets one square on at speed. A fall costs
+  health and never kills. A hard knock bends it, so it pulls to one side until he mends it for 2 scrap.
+- Men hear it and see it, more so with the lights on. Slow, it shoves them and makes them angry. Fast, it kills.
+- He sits in it as himself, in whatever he is wearing. It has its own sounds, two lit boards, and one real beam from the lamps.
+- Not in it yet: carrying things in its cases, shooting from it, covering it up, anybody stealing it, and driving out by an exit.
+- New files: wheelride.js (all its numbers are in RIDE), courier.js (the model, about 50,000 triangles), finekit.js, firstview.js, switches.js, motornoise.js. Scenes wheel and wheel_hard check it.
+
 ## Dimfall: a new siege walker beyond the towers (Dec 2026)
 - The giant that crosses beyond the towers is replaced by the Hearth SW-6: six legs, a long gun, fog lamps, white working lights, and
   red only round the guns and on the alarm beacons.
