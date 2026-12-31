@@ -8,6 +8,10 @@
 - It has its own recorded sounds in audio/siege: steps, chains, hydraulics, a groan or two, and an engine you hear before you see it.
 - The survey mast way out still works, and you now ride on its front deck. Fixed: half the time the walker you had called could
   take a different route and never come past.
+- Its steps sound like the old walker's: one heavy boom at a time with quiet in between. It takes longer strides, its engines are far quieter and
+  dip under each step, and the ground still shakes.
+- Nearly all its small lamps are gone in the game. It has two furnace glows, one searchlight kept to the far side, a few bridge windows, one lamp on
+  the mast and one at the muzzle, and the haze behind it holds enough light to show the frame.
 - It walks 12 metres further out than the old one, because it is much bigger. The wreck at the Fallen is as it was.
 - New files: giant.js (the machine) and siege.js (its paint, sounds and habits in the game). Scenes siege and siege_mast check it.
 

@@ -30,7 +30,7 @@ function makeGiant(T, M, glow, flags, host) {
     disc = (g, k, r, x, y, z, rx = 0, ry = 0) => { if (host) return host.lit(g, k, new T.CircleGeometry(r, 14), x, y, z, rx, ry); const q = new T.Mesh(new T.CircleGeometry(r, 20), glow(k)); q.position.set(x, y, z); q.rotation.set(rx, ry, 0); g.add(q); return q; };
   const sign = (g, n, w, h, x, y, z, rx = 0, ry = 0, rz = 0) => { const q = new T.PlaneGeometry(w, h), U = q.attributes.uv; for (let i = 0; i < 4; i++) U.setXY(i, (n % 2 + U.getX(i)) / 2, 1 - ((n >> 1) + 1 - U.getY(i)) / 4); const o = new T.Mesh(host ? host.plain(q) : q, M.sign); o.position.set(x, y, z); o.rotation.set(rx, ry, rz, 'YXZ'); g.add(o); return o; };
 
-  const W = { ride: 41, thigh: 20.5, shin: 34, ankle: 8.6, v: 3.1, cycle: 6.8, swing: .25, hips: [[-13.5, -19, 27, -23, 0], [13.5, -19, 27, -23, .5], [-16, 0, 33, 0, .333], [16, 0, 33, 0, .833], [-13.5, 19, 27, 23, .667], [13.5, 19, 27, 23, .167]] };
+  const W = { ride: 41, thigh: 20.5, shin: 34, ankle: 8.6, v: 3.1, cycle: host ? 8.8 : 6.8 /* in the game it takes longer strides, so that every step is heard by itself */, swing: .25, hips: [[-13.5, -19, 27, -23, 0], [13.5, -19, 27, -23, .5], [-16, 0, 33, 0, .333], [16, 0, 33, 0, .833], [-13.5, 19, 27, 23, .667], [13.5, 19, 27, 23, .167]] };
   const root = new T.Group(), hull = group(root), O = { root, hull, W };
   // ================ the chassis
   { const P = pile(), C = [[-8, -26], [8, -26], [12, -20], [12.6, -9], [15.5, -4], [15.5, 4], [12.6, 9], [12, 20], [8, 26], [-8, 26], [-12, 20], [-12.6, 9], [-15.5, 4], [-15.5, -4], [-12.6, -9], [-12, -20]];
