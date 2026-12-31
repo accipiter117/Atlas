@@ -50,21 +50,6 @@
     shin(A, k, s) { const c = 4 + k; sol(A, 'hpl', c, s, .1, .38, -80, 80, .006, { th: .012, bev: .005 }); sol(A, 'hkha', c, s, .14, .33, -34, 34, .018, { th: .009, bev: .004 }); sol(A, 'hpl', c, s, .12, .34, 106, 254, .002); cuffs_(A, 'c_matt', k, 4, [[.19, .092, .02], [.32, .087, .02]]); },
     foot(A, k, s) { boots_(A, k, s, 'hpl', 'hkha'); } };
 
-  // ========== vigil: night watch on a wall nobody has attacked in years. One big cloth over all of it
-  SETS.vigil = { name: 'Vigil', head: 'vigl', look: look('watch', 'coal', { cut: 'duster', fit: 'std', hands: 'leather' }),
-    neck(A, T, G) { cowl(A, T, G, 'c_ribk', 2, .45, .03, .002); cowl(A, T, G, 'c_watch', 2, .425, .05, .012); },
-    chest(A, T, G) { sling(A, T, 'c_watch', -96, 74, a => .44 - .0004 * Math.max(0, a), a => .24 + .0011 * (a + 96) - .0000052 * (a + 96) ** 2, G + .014, 16); sling(A, T, 'c_watch', -80, 90, a => .43, a => .33 + .0004 * (a + 80), G + .026, 14); on(0, () => { const p = Tp(T, 40, .4, G + .042); A.turn('hbrs', 0, [[0, .03], [.006, .028], [.008, .02], [.004, .018], [.004, .0004]], p.x, p.y, p.z, -1.5708, -40 * D, 0, 18); }); wireT(A, T, 'hstl', [[-24, .43, 2, .2]], G + .044, .0036); on(0, () => { const p = Tp(T, 2, .19, G + .046); rod(A, 'hbrs', p, V(p.x, p.y - .05, p.z), .007, 8); }); },
-    belly(A, T, G) { strapT(A, T, 'c_leather', [[-80, .06], [-40, .05], [0, .046], [40, .05], [80, .06]], .03, G + .02, .006); box_(A, 'hbrs', T, 8, .046, G + .026, .04, .036, .006, .003); },
-    back(A, T, G) { sling(A, T, 'c_watch', 84, 276, () => .44, a => .2 + .05 * Math.sin((a - 84) * D * .9), G + .02, 18); },
-    hips(A, T, G) { for (let i = 0; i < 6; i++) { const p = Tp(T, -52 - i * 4, -.02, G + .05); on(0, () => A.box('c_reed', 0, p.x, p.y - .04, p.z, .009, .09, .007, 0, 0, .04 * i, 1)); } skirt(A, T, G + .022, 'c_watch', -.66, [[0, 27], [46, 26], [-46, 26], [92, 26], [-92, 26], [138, 26], [-138, 26], [180, 26]], .035); },
-    shoulder(A, k, s) { const b = 8 + k; limb(A, 'c_watch', b, s, [[-.12, .05, 14, 166], [-.09, .104, 0, 180], [-.02, .124, -8, 188], [.08, .13, -10, 192], [.19, .128, -4, 186, .03]], 9, { th: .008, bev: .003, edge: 'c_watch', side: 'c_watch' }); limb(A, 'c_watch', b, s, [[-.1, .1, 20, 150], [0, .134, 10, 160], [.1, .138, 20, 140, .03]], 6, { th: .007, bev: .003, edge: 'c_watch', side: 'c_watch' }); },
-    upper(A, k, s) { limb(A, 'c_watch', 8 + k, s, [[.16, .116, -10, 190], [.29, .108, 0, 180, .03]], 8, { th: .007, edge: 'c_watch', side: 'c_watch' }); },
-    fore(A, k, s) { const b = 10 + k; sol(A, 'hiro', b, s, .03, .23, 0, 184, .003, { th: .01 }); sol(A, 'hiro', b, s, .05, .22, 192, 350, -.001, { th: .007 }); limb(A, 'hsub', b, s, [[.05, .083, 88, 92], [.21, .071, 88, 92]], 1, { th: .002 }); cuffs_(A, 'c_leather', k, 10, [[.08, .073, .016], [.18, .067, .016]]); },
-    thigh(A, k, s) { sol(A, 'hiro', 2 + k, s, .1, .32, -30, 60, .004); cuffs_(A, 'c_leather', k, 2, [[.2, .098, .022]]); },
-    knee(A, k, s) { const c = 14 + k; kneeC(A, c, s, 'hiro', .1, 48, { th: .012, bev: .006 }); limb(A, 'hsub', c, s, [[-.003, .1155, -46, 46], [.003, .1155, -46, 46]], 5, { th: .002 }); },
-    shin(A, k, s) { const c = 4 + k; sol(A, 'hiro', c, s, .09, .38, -84, 84, .005, { th: .011, bev: .004 }); limb(A, 'hsub', c, s, [[.11, .1, -2, 2], [.36, .09, -2, 2]], 1, { th: .003 }); sol(A, 'hiro', c, s, .11, .35, 98, 262, .001); cuffs_(A, 'c_leather', k, 4, [[.16, .094, .02], [.31, .087, .02]]); rivets(A, c, s, [[70, .13], [-70, .13], [70, .34], [-70, .34]], .019, .0055); },
-    foot(A, k, s) { boots_(A, k, s, 'hiro', 'hiro'); } };
-
   // ========== warder: smooth bronze-green plate over ribbed cloth. The most complete suit there is
   SETS.warder = { name: 'Warder', head: 'ward', look: look('hose_', 'hose_', { pack: 'spine' }),
     neck(A, T, G) { gorget(A, T, G, [[2, 90, 'hbrz'], [92, 180, 'hbrz'], [-90, -2, 'hbrz'], [-180, -92, 'hbrz']], .446, .53, .058, .078, { dip: .034 }); gorget(A, T, G, [[2, 180, 'hbrz'], [-180, -2, 'hbrz']], .515, .565, .052, .06, { dip: .02 }); },
