@@ -11,22 +11,11 @@
 - A one handed weapon hangs on his left hip, handle forward, for the right hand to reach across to. A long one lies over his back with the
   handle at the right shoulder. Both are laid on whatever armour, coat or pack he has on, and held by a strap.
 
-## Dimfall: the lantern paths redrawn (draft, not in the test version yet)
+## Dimfall: the lantern paths redrawn
 
 - A trodden earth trail with ragged edges, boot prints, stones and small puddles takes the place of the yellow paving. On tarmac only muddy prints carry on. Streets have proper wheel ruts.
 - New lamps built from salvage, in three kinds, with small amber lights between them. Boards are laid on bearers over wet ground.
 - trails.js holds all of it. Where the paths go and where the big lamps stand has not changed.
-
-## Dimfall: a new siege walker beyond the towers (Dec 2026)
-- The giant that crosses beyond the towers is replaced by the Hearth SW-6: six legs, a long gun, fog lamps, white working lights, and
-  red only round the guns and on the alarm beacons.
-- Now and then (about four crossings in ten) it stops and fires at something a long way off: two rings of a klaxon, a charge that climbs the
-  barrel, the shot, and the whole machine is shoved back. It is scenery. It never fires at him, near him, or while he is calling or riding it.
-- It has its own recorded sounds in audio/siege: steps, chains, hydraulics, a groan or two, and an engine you hear before you see it.
-- The survey mast way out still works, and you now ride on its front deck. Fixed: half the time the walker you had called could
-  take a different route and never come past.
-- It walks 12 metres further out than the old one, because it is much bigger. The wreck at the Fallen is as it was.
-- New files: giant.js (the machine) and siege.js (its paint, sounds and habits in the game). Scenes siege and siege_mast check it.
 
 ## Dimfall: four new suits at the mirror (Dec 2026)
 - Rainhand, Shardcloak, Anchorite and Vigil can be worn, whole or in parts, each with its own helmet that opens and its own backpack
@@ -34,7 +23,7 @@
 - For now only the mirror has them. Nobody wears, sells or drops one (their second number in TIER, pieces.js, is nought).
 - The older ideas from the same batch are kept in dimfall/dev/drafts and the game does not load them.
 
-## Dimfall: roads and lantern paths cleared, and sized for the machines (test version only)
+## Dimfall: roads and lantern paths cleared, and sized for the machines
 
 - Every road keeps a lane open. What stood in it (wrecks, barriers, bits of wall, trees) is moved to the verge, not taken out, and low cover is added where a verge was bare.
 - New stretches of road where the old one ran under the station, the hospital and the fallen walker, and a steel bridge over the canal at Stillwater.
