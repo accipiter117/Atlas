@@ -1,5 +1,12 @@
 # Changelog
 
+## Dimfall: keys put back, the handheld at home, and close weapons that sit on him (Dec 2026)
+- H heals, O gives orders, B opens the bag (Tab does too) and Z lays a mine, as they were before the keys were moved.
+- The handheld opens at home, with the whole map to plan on (survey.js, written by dev/survey.py). A place picked there is still picked
+  when you go out.
+- A one handed weapon hangs on his left hip, handle forward, for the right hand to reach across to. A long one lies over his back with the
+  handle at the right shoulder. Both are laid on whatever armour, coat or pack he has on, and held by a strap.
+
 ## Dimfall: four new suits at the mirror (Dec 2026)
 - Rainhand, Shardcloak, Anchorite and Vigil can be worn, whole or in parts, each with its own helmet that opens and its own backpack
   (eel basket, glazier's pack, strongbox, black case).
