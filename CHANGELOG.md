@@ -1,5 +1,15 @@
 # Changelog
 
+## Dimfall: the other side uses cover (Dec 2026)
+- Once a fight has started, men get behind something, keep down, come up or lean round the end to shoot, and drop again. What shows can be hit.
+  Blade men, chargers, heavies and machine gunners do not bother. The Legion are neat about it, scrappers stay up too long and stand too tall.
+- They have a magazine now. Empty, they load down there and shout it, which is the moment to move.
+- Shots going close keep them down, some sides more than others. A companion's shots do it too.
+- Sit in one place and one of them goes round, to where you were last seen. He never knows more than that.
+- Companions use cover near you, and come away from it when you move on.
+- takecover.js holds all of it. Nothing in it runs before a fight starts, so unseen and unheard is as it was.
+- dev/scenes/fight.json measures fights, and runs on any version to compare. dev/scenes/foecover.json takes the pictures.
+
 ## Dimfall: the handheld's map at home redrawn (Dec 2026)
 - Roads and buildings had moved since its outlines were taken, so about one in six was in the wrong place. Run dev/survey.py again
   whenever something on the open map moves.
