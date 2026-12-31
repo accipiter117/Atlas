@@ -10,6 +10,13 @@
 - takecover.js holds all of it. Nothing in it runs before a fight starts, so unseen and unheard is as it was.
 - dev/scenes/fight.json measures fights, and runs on any version to compare. dev/scenes/foecover.json takes the pictures.
 
+## Dimfall: close weapons lowered when not in use, arms folded to fit (Dec 2026)
+- A close weapon hangs a moment after it was last used and swings gently as he walks. Running, it is held out to his side. Long ones
+  are carried level in one hand. It is up again at once to strike or guard, and stays up in a fight. Seen from outside and through his own eyes.
+- He turns to face where you are looking when he strikes or guards.
+- Folded arms are measured to fit what he is wearing, and show along the bottom of the picture in first person. Armour too thick to fold
+  them over: hands on his belt.
+
 ## Dimfall: the delivery wheel, on the road outside the market (Dec 2026)
 - The first machine he can drive: a Pellam DW-1, parked on the road by the market's west door. F gets on and off. W A S D drives, the mouse only looks, Shift boosts for
   about four seconds, V is his eyes or outside. While he is in it X creeps with the power down, T is its lights and G looks straight ahead. No key changes on foot.
