@@ -1,5 +1,11 @@
 # Changelog
 
+## Dimfall: the lantern paths redrawn (draft, not in the test version yet)
+
+- A trodden earth trail with ragged edges, boot prints, stones and small puddles takes the place of the yellow paving. On tarmac only muddy prints carry on. Streets have proper wheel ruts.
+- New lamps built from salvage, in three kinds, with small amber lights between them. Boards are laid on bearers over wet ground.
+- trails.js holds all of it. Where the paths go and where the big lamps stand has not changed.
+
 ## Dimfall: a new siege walker beyond the towers (Dec 2026)
 - The giant that crosses beyond the towers is replaced by the Hearth SW-6: six legs, a long gun, fog lamps, white working lights, and
   red only round the guns and on the alarm beacons.
