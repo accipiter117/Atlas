@@ -1,5 +1,15 @@
 # Changelog
 
+## Dimfall: blood, drink, vapour, smoke and bad air on the screen (Dec 2026, test version first)
+- Blood gathers on the screen as health falls below about three quarters, from the edges inwards, and clears as he heals.
+- A hit throws a splash in from the side it came from, and it moves round as you turn. Top is in front, bottom is behind.
+- With wounds set to Off there is no blood, and the direction of a hit is a dark smear instead.
+- Alcohol: the picture swims and doubles, the sound goes dull and wavers. It builds with each swallow and lasts up to a minute and a half.
+- A vape: the view stretches and squeezes, and colours turn vivid and shift a little. Up to about 45 seconds.
+- A cigarette: on each drag the background goes quiet and the colours lift for a second.
+- Bad air: black clouds close in while he breathes it and clear once he stops.
+- Vapes, cigarettes and whisky can be used from the pack. Steadier while aiming, and gentler if the computer asks for less motion.
+
 ## Dimfall: seven keys moved, and a picture of the controls (Dec 2026)
 - Heal is Z, lay a mine is B, throw a bottle is the key left of 1, companion orders are H, fire mode is I, the hood shares K with
   the visor (twice quickly if he wears both), and the pack is Tab only. 8 and O are free.
