@@ -5,7 +5,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 from playwright.sync_api import sync_playwright
 import run as R
-WANT = "hgry hsub hedge hpl hptl hcrm hred hyel hash hstl hirn hrst hrubb hrubbs hsnd holv horg gorg hlac hciv hbone c_matt c_webbing c_sacking c_leather c_char vehink vehscr".split()
+WANT = "hgry hsub hedge hpl hptl hcrm hred hyel hash hstl hirn hrst hrubb hrubbs hsnd holv horg gorg hlac hciv hbone c_matt c_webbing c_sacking c_leather c_char fhptl fhgry fwood frustwool fc_sacking fholv fhash fhrst fc_char fc_leather vehink vehink2 vehscr".split()
 def main(out):
     s = R.serve(R.GAME, 8161); errs = []
     try:

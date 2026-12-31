@@ -21,14 +21,14 @@ def main(d):
         with sync_playwright() as p:
             b = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]); g = b.new_page(); g.on("pageerror", lambda e: print("ERR", e)); g.goto("http://localhost:8147/"); g.wait_for_function("window.YARD", timeout=60000); g.evaluate("YARD.go()")
             get = lambda k, l: np.frombuffer(base64.b64decode(g.evaluate(JS, [k, l])), dtype=np.float32)
-            for k in ("wheel", "line4", "line2", "hover", "speeder", "tank"):
+            for k in ("wheel", "line4", "line2", "hover", "speeder", "tank", "hauler", "boat"):
                 a = get(k, 12); np.save(f"/tmp/snd_{k}.npy", a)
                 for n, x, y in (("standing", .5, 1.5), ("pulling", 1.6, 4), ("flat out", 5, 8), ("boost", 8.3, 10), ("creep", 10.7, 12)): print(f"{k:8s}{n:9s}", look(a[int(x * 32000):int(y * 32000)]))
             B = [60, 90, 130, 190, 280, 400, 600, 900, 1300, 2000, 3000, 5000]; V = {}
-            for k in ("wheel", "line4", "line2", "hover", "speeder", "tank"):
+            for k in ("wheel", "line4", "line2", "hover", "speeder", "tank", "hauler", "boat"):
                 a = np.load(f"/tmp/snd_{k}.npy")[5 * 32000:8 * 32000]; F = np.abs(np.fft.rfft(a)) ** 2; f = np.fft.rfftfreq(len(a), 1 / 32000); V[k] = np.array([10 * np.log10(F[(f >= x) & (f < y)].sum() + 1e-9) for x, y in zip(B, B[1:])]); V[k] -= V[k].max(); print("shape", k.ljust(8), " ".join(f"{v:4.0f}" for v in V[k]))
             print("how far apart, two by two (dB):", " ".join(f"{a}/{b} {np.abs(np.maximum(V[a],-30) - np.maximum(V[b],-30)).mean():.0f}" for i, a in enumerate(V) for b in list(V)[i + 1:]))
-            for k in g.evaluate("Object.keys(MOTORNOISE.make(new OfflineAudioContext(1, 1000, 32000), new OfflineAudioContext(1, 1, 32000).destination).E)") if False else "start stop boost rest pops tap flip pull creep wake shut open crash bump land body hop splash step lift stamp flaps unflap winch mend climb".split():
+            for k in g.evaluate("Object.keys(MOTORNOISE.make(new OfflineAudioContext(1, 1000, 32000), new OfflineAudioContext(1, 1, 32000).destination).E)") if False else "start stop boost rest pops tap flip pull creep wake shut open crash bump land body hop splash step lift stamp flaps unflap winch mend climb chime gate gateup cover sweep shell sink".split():
                 a = get(k, 2.6); np.save(f"/tmp/one_{k}.npy", a); on = np.nonzero(np.abs(a) > .004)[0]; a = a[on[0]:on[-1]] if len(on) else a; print(f"{k:17s}", look(a), f" {len(a)/32000:.2f} s")
             b.close()
     finally: s.kill()
