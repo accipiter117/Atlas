@@ -2,7 +2,7 @@
 'use strict';
 { const { add, S2, D, TAU, PACKS, on, beam, stud, rod, hoseB, mark, F_ } = WEARKIT, { puck } = WEARKIT.K5, { flat } = WEARKIT.PK, V = (x, y, z) => V3(x, y, z);
   mark('ms_box', 128, 48, '#371f17', '#a08d76', g => { g.font = 'bold 17px ' + F_; g.fillText('PROPERTY OF HALL 6', 4, 13); g.font = '11px ' + F_; g.fillText('DO NOT COME UP BEHIND HIM.', 4, 28); g.fillText('IT CAN SEE YOU.', 4, 41); }); MATS.ms_box = [1, .07, .2];
-  const B = V(0, 0, 1), eye = (A, p, n, r, lit = 1) => { puck(A, 'hiro', 0, p, n, [[-.004, r * 1.28], [r * .3, r * 1.3], [r * .4, r * 1.1]], 16); puck(A, 'hglass', 0, p, n, [[r * .3, r], [r * .5, r * .84], [r * .62, r * .5], [r * .66, .0004]], 14); if (lit) puck(A, 'ember', 0, p.clone().addScaledVector(n, r * .48), n, [[0, r * .28], [r * .2, r * .22], [r * .22, .0004]], 9); };
+  const B = V(0, 0, 1), eye = (A, p, n, r, lit = 1) => WEARKIT.K5.eye(A, 0, p, n, r, lit);
   const box = (A, z) => { on(0, () => { const F = z + .172, M = (m, x, y, d, w, h, t, r = .004) => A.block(m, 0, x, y, d, w, h, t, r);
       // the safe: a dark body, corners you could drop, a door in red oxide standing proud of it
       M('hpl', 0, .19, z + .09, .274, .33, .152, .016); for (const x of S2) for (const y of [.036, .344]) { M('hiro', x * .128, y, z + .09, .034, .038, .166, .008); stud(A, V(x * .128, y, F + .002), B, .0046); } for (const y of [.11, .19, .27]) for (const x of S2) beam(A, 'hiro', V(x * .1385, y, z + .03), V(x * .1385, y, z + .15), .02, .006);
