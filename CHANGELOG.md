@@ -6,6 +6,13 @@
 - Deep water takes him down into the mud. Pushing back towards firm ground gets him out.
 - dimfall/dev/bog/: bogland.js holds the map itself with no drawing in it, on the same grid as terrain.js, so the game can use it later. survey.mjs reports what can be reached.
 
+## Dimfall: helmets and every mask filter the air (Jan 2027)
+- A shut helmet that covers the mouth is a gas mask. No mask goes on top of it. X shuts it if it is open, and changes the filter when it is spent.
+- The ten separate masks are real gas masks now. The one chosen at the mirror is the one X takes off and puts on. Under open helmets too (Rainhand, Courier, Rigger).
+- The dust respirator, full face respirator, armoured and ballistic masks filter as well, and move with X or K.
+- Cloth over the mouth (scarf, balaclava, cloth mask) makes bad air work three times slower, and uses no filter.
+- All of it shares the same filters. WEARKIT.air in suitup.js decides, S.breathes holds the answer.
+
 ## Dimfall: the other side uses cover (Dec 2026)
 - Once a fight has started, men get behind something, keep down, come up or lean round the end to shoot, and drop again. What shows can be hit.
   Blade men, chargers, heavies and machine gunners do not bother. The Legion are neat about it, scrappers stay up too long and stand too tall.
