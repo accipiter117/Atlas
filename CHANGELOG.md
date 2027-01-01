@@ -6,6 +6,7 @@
 - Dressed from end to end: awnings, life rings, hose reels, hatches and bills along the walks, anchors at the bow, a water tank and cowls on the roof, velvet curtains, a roulette table, a golden eel in the lobby, portraits of the Purser, his framed receipt, eels that swim, pistons that move, a store room with Lunt's barrel in it, bunks and a dartboard for the watch.
 - Two gamblers and a barman join the crew, which makes seventeen.
 - The quiet way in is quiet again: the lamps on the wheel no longer give him away, and nobody stands over the conveyor.
+- The swamp no longer borrows the city's far-off noises (dogs, trains, loudspeakers, arguments). It has wind, birds, groaning timber, wires and a bell.
 - Smoke now shows in the bog. Before this, smoke grenades hid him there without anybody being able to see the smoke.
 - Men behind walls are not drawn, and the crew do nothing while he is on the other side of the map. The view from the road went from 648,000 triangles to 412,000.
 - dimfall/dev/bog/ship: dressing.js is the new furniture, tricks.js the sounds and the things to use.
