@@ -1,0 +1,44 @@
+{
+ "about": "The carrier rig at the mirror, loads and armours",
+ "size": [
+  760,
+  760
+ ],
+ "cols": 4,
+ "gain": 1.5,
+ "setup": "await G.go('home');S.mode='play';const st=document.createElement('style');st.textContent='#hud,.hud,#say,#note,#sub,#goal,#panel,#home,.panel{display:none!important}';document.head.append(st);Own.pack=2;Own.look=lookOf();\nwindow.step=n=>{for(let i=0;i<n;i++){G.dry=true;G.frame(.033)}};window.see=()=>{G.dry=false;G.frame(.016)};\nwindow.wear=(set,load,pk,turn,slots)=>{Own.pack=pk;Own.load=load;WEARKIT.setLook(Own.look,set);G.dressMe();if(!S.dress)G.openPanel('wardrobe');S.dress.turn=turn;S.dress.held=99;step(25);S.dress.turn=turn;S.dress.held=99;step(3);see();return [Own.rig.seq.length,G.LD&&G.LD.plan()&&+G.LD.top().toFixed(2)]};\nwindow.fl=(l,cap,w)=>{const o=l.slice();let i=0;while(hasRoom(o,w[i%w.length],cap))o.push(w[i++%w.length]);return o};\nwindow.FOOD=['Tinned peaches','Tinned stew','Vat chicken','Water bottle','Coffee tin'];window.MIX=['Desk fan','Fuel can','Painkillers','Scrap metal','Gold watch','Blast charges','Camera','Toaster','Servo hand','Kettle','Umbrella'];\nwindow.LONG=Object.keys(GUNS).filter(k=>slotOf(k)===0);window.hm=s=>WEARKIT.SETS[s].name+' helmet';return LONG",
+ "shots": [
+  [
+   "siege empty",
+   "return wear('siege',[],2,2.6)"
+  ],
+  [
+   "siege full",
+   "return wear('siege',fl([newGun(LONG[3]),hm('recon'),'Legion beacon'],28,MIX),2,2.6)"
+  ],
+  [
+   "vigil food",
+   "return wear('vigil',fl(['Walker core'],28,FOOD),2,3.7)"
+  ],
+  [
+   "rainhand mid",
+   "return wear('rainhand',fl([newGun(LONG[7])],20,MIX).slice(0,9),1,3.7)"
+  ],
+  [
+   "anchorite small",
+   "return wear('anchorite',fl([],12,MIX),0,2.6)"
+  ],
+  [
+   "monolith full",
+   "return wear('monolith',fl([hm('ninth'),'Vinyl record'],28,MIX.concat(FOOD)),2,3.3)"
+  ],
+  [
+   "clothes",
+   "return wear('none',fl(['Courier drone'],28,MIX),2,2.6)"
+  ],
+  [
+   "legion guns",
+   "return wear('legion',fl([newGun(LONG[1]),newGun(LONG[5]),newGun(LONG[9]||LONG[2])],28,MIX),2,3.7)"
+  ]
+ ]
+}
