@@ -2,6 +2,7 @@
 // Nothing is typed out twice. The names, prices, words and models all come from the game's own tables, so a new thing turns up here by itself.
 'use strict';
 const STOCK = (() => {
+  for (const k in BEASTNEAR) BEASTNEAR[k] = 99; // on the bench they are always shown in full
   const T = THREE, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), cap = s => s[0].toUpperCase() + s.slice(1), L = SHELF.L, id = n => 'item_' + n.replace(/\W+/g, '_'), has = new Set(L.filter(e => e.cat === 'Items').map(e => e.name));
   for (let i = L.length - 1; i >= 0; i--) if (L[i].cat === 'Items') L.splice(i, 1);
   const shade = root => root.traverse(o => { if (o.isMesh) { o.castShadow = !o.material.transparent; o.receiveShadow = true; o.frustumCulled = false; } }), MATN = { scrap: 'scrap', cloth: 'cloth', wire: 'wire', chem: 'chemicals', tape: 'tape' };
