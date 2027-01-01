@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: Sallow Market rebuilt in white metal (Jan 2027, on the bog's own page, not in the live game)
+- Matthew's verdict on the first one: the layout is fine, the production quality is far too low. Every building has been made again on the plot it had. The Haggs now have a style of their own: curved white shells with bronze window frames, seams, bolts and belts, in four shapes (round pods, arches, stacked balconies, flared towers with glass domes), with the bog's own heather, ferns and trees growing off every ledge.
+- The great wheel: a waterwheel sixteen metres across, south of the dock, with water coming off it and a mill house on its shoulder. Smaller wheels, wind turbines and fans turn round the town.
+- The parcel drones are long now, like small airships, in five sizes from under a metre to fourteen, and the biggest carries a garden.
+- All five insides made again: mender, bar, clinic, home and the market under a new glazed roof. Windows you can see through, and lit rooms behind the ones you cannot enter.
+- Far off, and in the water's reflection, each building is drawn from a plainer copy, which cuts the cost of the busiest view from 881,000 triangles to about 528,000.
+- dimfall/dev/bog/town: shell.js is the materials, ground.js is floors, walls, light and drawing, kit.js is the pieces, homes.js is whole buildings and furniture, sallow.js is this town.
+
 ## Dimfall: Sallow Market stands (Jan 2027, on the bog's own page, not in the live game)
 - The first area of the bog to be built up. A market float in the middle that lifts and drops with the tide, a ring of walkways round it, and fourteen buildings on legs outside the ring. Country people with modern homes: good panels, sun roofs, heather growing on top for warmth, lit windows, turbines, drones carrying parcels to the doorsteps.
 - Five places to go into: the market hall on the float, the mender's shed (a boat up on blocks, a crane outside), the Low Tide (a bar over the water), the clinic, and one home. The other doors are shut, with somebody in.
