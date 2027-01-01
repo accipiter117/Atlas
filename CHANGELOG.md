@@ -1,5 +1,14 @@
 # Changelog
 
+## Dimfall: the Dredger, lived in (Jan 2027, on the bog's own page, not in the live game)
+- Matthew's note: it needs more clutter, because this is an industrial machine refurbished into a criminal hideout. So every room now has two layers.
+- The machine, still showing: ducts, girders, chain hoists, valves, dials, control desks, warning plates and cable everywhere. A drive shaft turns in a cage in the middle of the card room with a drinks shelf round it, a great gear comes up through the floor under the window, the sump pump stands in the strong room, and the Purser sleeps on the old bridge with its desk, wheel and telegraph still in it.
+- The hideout, on top of it: crates, tarpaulins, gun racks, open boxes of guns and bottles, money on pallets and a table to count it on, tool walls, shelves, mattresses, washing lines, eels hung up to dry, bin bags, beer, empties, paper and dog ends. Generators on deck feed the lights. The lookouts have a sandbag nest under a tarpaulin.
+- Most of the big things are solid and high enough to crouch behind. All the ways through are as they were.
+- String lights indoors are only for show: they do not make anybody easier to see.
+- Furniture on a deck he cannot see is not drawn, so the ship costs about what it did before.
+- dimfall/dev/bog/ship/clutter.js.
+
 ## Dimfall: more of the Dredger (Jan 2027, on the bog's own page, not in the live game)
 - Things to use while sneaking, all on the action button he already has: a fuse board for the engine hall, the lower deck and the card room (the lights go out until somebody comes to see to them), a steam valve that fills the engine hall, a crusher the whole ship can hear, and slot machines that play a tune and draw people over.
 - She has a sound of her own: the engines beat, the wheel groans, a music machine plays a slow tune in the card room, the tank bubbles. The engines and the music cover his footsteps, so loud boots are safest near them.

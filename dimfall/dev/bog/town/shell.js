@@ -1,6 +1,6 @@
 // What Hagg buildings are made of, worked out by the graphics chip and not painted: white metal in fitted panels, dark frames, bronze, boards, real glass, and windows with a room behind them.
 // Every corner carries: kin = [what it is, how light it is, how open it stands to the sky and its neighbours, a number of its own], ex = four more, used by windows and lights.
-// What it is: 0 white metal, 1 dark frame, 2 bronze, 3 deck boards, 4 a window with a room behind, 5 light, 7 lining, 8 soil, 9 sun panel, 10 floor indoors, 12 violet paint, 13 cloth, 14 white metal in one piece; 30 to 43 are the dredger's: 30 her side, 31 machine paint, 32 chequer plate, 33 chrome, 34 black lacquer, 35 red lacquer, 36 carpet, 37 grating, 38 stripes, 39 gold, 40 buttoned leather, 41 belt, 42 spoil; 100 and up: a picture from the stack
+// What it is: 0 white metal, 1 dark frame, 2 bronze, 3 deck boards, 4 a window with a room behind, 5 light, 7 lining, 8 soil, 9 sun panel, 10 floor indoors, 12 violet paint, 13 cloth, 14 white metal in one piece; 30 to 46 are the dredger's: 30 her side, 31 machine paint, 32 chequer plate, 33 chrome, 34 black lacquer, 35 red lacquer, 36 carpet, 37 grating, 38 stripes, 39 gold, 40 buttoned leather, 41 belt, 42 spoil; 100 and up: a picture from the stack
 'use strict';
 const TOWNSHADE = (() => {
   const VERT = `
@@ -33,6 +33,9 @@ void main(){ if(uFlip>.5&&vW.y<uSea+.02) discard; vec3 V=uCam-vW; float D=length
     else if(id<38.5){ float s=step(.5,fract((uv.x+uv.y)/.44)); alb=mix(vec3(.030,.026,.045),vec3(.40,.33,.46),s); float w=smoothstep(.45,.72,vn(uv*4.+sd)*.6+vn(uv*17.)*.4); alb=mix(alb,vec3(.10,.050,.036),w*.8); rough=.6; }
     else if(id<39.5){ alb=vec3(.43,.27,.11)*(.9+.14*fine); rough=.20; metal=1.; }
     else if(id<40.5){ vec2 c=uv/.24; c=vec2(c.x+c.y,c.x-c.y)*.5; vec2 f=fract(c)-.5; float e=.5-max(abs(f.x),abs(f.y)),d=length(fract(c+.5)-.5); alb=mix(vec3(.085,.020,.075),vec3(.12,.032,.105),smoothstep(0.,.3,e))*(.9+.2*fine); alb=mix(alb,vec3(.5,.33,.14),(1.-smoothstep(.06,.09+px,d))*step(px,.02)); bump=f*(1.-smoothstep(.0,.3,e))*1.5; rough=.32; }
+    else if(id>45.5){ float a=vn(uv*vec2(3.,60.)),b=vn(uv*5.); alb=vec3(.235,.165,.105)*(.78+.25*a+.22*b); alb*=mix(1.,.72,smoothstep(.62,.8,vn(uv*2.3+sd*9.))); rough=.95; }
+    else if(id>44.5){ float pl=floor(uv.y*6.+sd*3.),g=vn(vec2(uv.x*2.2+pl*7.,uv.y*70.)),k=vn(vec2(uv.x*1.1+pl*3.,uv.y*9.)); alb=mix(vec3(.105,.062,.050),vec3(.215,.132,.088),g*.55+k*.5)*(.8+.35*h1(pl+2.)); alb*=mix(1.,.45,1.-smoothstep(.0,.06,min(fract(uv.y*6.+sd*3.),1.-fract(uv.y*6.+sd*3.)))); rough=.9; }
+    else if(id>43.5){ float f=vn(uv*3.1+sd*5.),g=vn(uv*vec2(1.3,7.)+f*2.),w=vn(uv*60.); alb=mix(vec3(.050,.060,.115),vec3(.125,.135,.215),g*.7+f*.35)*(.85+.25*w); alb=mix(alb,vec3(.135,.085,.070),smoothstep(.60,.85,vn(uv*1.7+3.))*.5); rough=.62; }
     else if(id>42.5){ float f=vn(vec2(uv.x*9.,uv.y*.7)),g=vn(uv*40.); alb=mix(vec3(.16,.018,.060),vec3(.32,.040,.115),f)*(.8+.4*g); rough=.95; }
     else if(id<41.5){ float r=abs(fract(uv.y/.42)-.5)*.42,s=abs(fract(uv.y/.42+abs(fract(uv.x/1.6)-.5)*1.3)-.5); alb=vec3(.030,.028,.036)*(.8+.6*fine)+vec3(.020)*(1.-smoothstep(.06,.10,s)); alb=mix(alb,vec3(.090,.070,.075),smoothstep(.5,.8,vn(uv*3.1+sd)*.6+vn(uv*15.)*.4)*.8); bump.y=(s<.1?1.:0.)*.4; rough=.8; r*=1.; }
     else { float s=vn(uv*1.9),c=vn(uv*7.3+3.),g=vn(uv*24.); alb=mix(vec3(.050,.043,.062),vec3(.155,.135,.165),smoothstep(.45,.75,c*.6+g*.4))*(.7+.5*s); bump=vec2(c-.5,g-.5)*1.1; rough=.85; if(vn(uv*17.+50.)>.83) glow=vec3(.16,.09,.42)*step(px,.03); }
