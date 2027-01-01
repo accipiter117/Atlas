@@ -97,7 +97,7 @@ function makeRun(X) {
     if (site.bench && !site.home && Math.abs(site.bench.y - p.y) < .6 && flat(site.bench, 1.5)) return ['work at the bench: make, mend, strip', () => X.open('field')]; return null;
   };
   // Your own noise is lost under rain and engines
-  Q.hush = p => (Q.sky.rain && X.zone(p) === 'out' ? .5 : Q.sky.rain ? .8 : 1) * (site.gen && S.power && Math.hypot(site.gen.x - p.x, site.gen.z - p.z) < 10 ? .4 : 1) * (site.torches ? din(site, p, S.t) : 1) * (X.feud && X.feud() ? X.feud().hush(p) : 1);
+  Q.hush = p => (Q.sky.rain && X.zone(p) === 'out' ? .5 : Q.sky.rain ? .8 : 1) * (site.gen && S.power && Math.hypot(site.gen.x - p.x, site.gen.z - p.z) < 10 ? .4 : 1) * (site.torches ? din(site, p, S.t) : 1) * (site.loud ? site.loud(p) : 1) * (X.feud && X.feud() ? X.feud().hush(p) : 1);
   Q.badAir = p => (Q.sky.bad && X.zone(p) === 'out') || (site.bad || []).some(b => p.x > b[0].x && p.x < b[1].x && p.z > b[0].z && p.z < b[1].z && p.y + 1 > b[0].y && p.y < b[1].y);
   // Firing wears a gun, and a worn gun jams
   Q.fired = k => { Own.wear[k] = cl((Own.wear[k] || 0) + (WEAR[k] ?? (GUNS[k].bolt || GUNS[k].mag < 8 ? .008 : .0028)) * gunOf(k).wear * (S.hushed ? 1.25 : 1) * ECO.wear * (S.guns[k] && S.guns[k].dirt > 0 ? ECO.dirt[0] : 1)); let foul = 0; if (S.guns[k] && S.guns[k].dirt > 0) { S.guns[k].dirt--; foul = ECO.dirt[1]; } if (S.temp > 0 && S.tempGun === k && --S.temp === 0) { S.hushed = false; X.silence(false); note('The makeshift silencer has burnt out.', 3); } if (rnd() < Math.max(0, Own.wear[k] - .3) * .085 + foul) { S.jam = true; S.trig = false; Snd.click(.5); note('Jammed. R clears it.', 2.5); } };

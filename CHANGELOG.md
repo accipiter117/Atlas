@@ -1,5 +1,15 @@
 # Changelog
 
+## Dimfall: more of the Dredger (Jan 2027, on the bog's own page, not in the live game)
+- Things to use while sneaking, all on the action button he already has: a fuse board for the engine hall, the lower deck and the card room (the lights go out until somebody comes to see to them), a steam valve that fills the engine hall, a crusher the whole ship can hear, and slot machines that play a tune and draw people over.
+- She has a sound of her own: the engines beat, the wheel groans, a music machine plays a slow tune in the card room, the tank bubbles. The engines and the music cover his footsteps, so loud boots are safest near them.
+- Dressed from end to end: awnings, life rings, hose reels, hatches and bills along the walks, anchors at the bow, a water tank and cowls on the roof, velvet curtains, a roulette table, a golden eel in the lobby, portraits of the Purser, his framed receipt, eels that swim, pistons that move, a store room with Lunt's barrel in it, bunks and a dartboard for the watch.
+- Two gamblers and a barman join the crew, which makes seventeen.
+- The quiet way in is quiet again: the lamps on the wheel no longer give him away, and nobody stands over the conveyor.
+- Smoke now shows in the bog. Before this, smoke grenades hid him there without anybody being able to see the smoke.
+- Men behind walls are not drawn, and the crew do nothing while he is on the other side of the map. The view from the road went from 648,000 triangles to 412,000.
+- dimfall/dev/bog/ship: dressing.js is the new furniture, tricks.js the sounds and the things to use.
+
 ## Dimfall: the Dredger (Jan 2027, on the bog's own page, not in the live game)
 - The syndicate's base in the west, and the first enemy base of the bog. A mining ship, the Provident, rusted in where she stopped: two funnels, a tower crane, lattice masts, and a bucket wheel seventeen metres across that is still going round. Rust and rivets outside, red lacquer, gold and patterned carpet inside, because the men who run her now have money and no taste.
 - Two ways on: the gangway at the stern, lit and watched, or round at the wheel end, up the spoil heap and along the old conveyor into the crusher, which nobody watches.
