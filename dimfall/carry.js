@@ -27,7 +27,7 @@ function makeCarry(X) {
     if (!o && Q.q > 0 && cue && Q.q < .5) { cue = 0; Snd.foley('canvas'); } S.putOn = !o && Q.q > .02 && !act ? 1 : 0;
     if (face !== null && S.tp && Q.q > 0 && o) S.yaw += Math.atan2(Math.sin(face - S.yaw), Math.cos(face - S.yaw)) * Math.min(1, dt * 9);
     if (R.map && S.tp && Q.q <= 0 && Math.hypot(S.vx, S.vz) < .2) { const w = X.yaw() - .75 - S.yaw; S.yaw += Math.atan2(Math.sin(w), Math.cos(w)) * Math.min(1, dt * 6); }
-    const mw = R.map && Q.q < .06; Q.m = mw ? Math.min(1, Q.m + dt / .72) : Math.max(0, Q.m - dt / .5); Q.look += (ez(.3, .8, Q.q) * (act ? .4 : 1) - Q.look) * (1 - Math.exp(-dt * 14)); if (Q.q <= 0 && Q.look < .004) Q.look = 0; };
+    const mw = R.map && !S.ride && Q.q < .06; Q.m = mw ? Math.min(1, Q.m + dt / .72) : Math.max(0, Q.m - dt / .5); Q.look += (ez(.3, .8, Q.q) * (act ? .4 : 1) - Q.look) * (1 - Math.exp(-dt * 14)); if (Q.q <= 0 && Q.look < .004) Q.look = 0; };
   Q.mapOn = () => Q.q < .06 && (!S.tp || Q.m > .8);
   // ---- the pack in the world of the body: on the back, round the right side, down in front. Returns its matrix in the body's space, as if it were still a torso
   Q.bag = me => { const b = bagMarks(me); if (!b || Q.q <= .0) { me.off = null; return null; } const q = Q.q, u = ez(.14, .62, q), d = ez(.52, .8, q), th = Math.PI * u, c = V(...b.c), t0 = me.torso, sc = me.sc || 1; t0.updateMatrix(); if (u <= 0) { me.off = null; return null; }

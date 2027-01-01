@@ -1,5 +1,5 @@
 // Gas masks for anyone whose face is bare: made to sit under the Courier visor and the Rigger frame, and just as good under a hat or on their own.
-// Each covers nose, mouth and chin and stops below the eyes, so a visor can shut over it. Looks only, like everything else he wears.
+// Each covers nose, mouth and chin and stops below the eyes, so a visor can shut over it. All of them filter the air. The one he has chosen goes on and off with X.
 'use strict';
 { const { plate, piece, cable, label, KIT, S2, D, canister, both_, beam, stud, shellF: shell, sk, at_: at, add } = WEARKIT, V = (x, y, z) => V3(x, y, z), both = f => both_((p, s, i) => f((...q) => V(...p(...q)), s, i)), vs = q => q;
   // Masks are the filthiest thing anyone owns: breath, soot and rust run down them. Each colour gets a version that has been lived in
