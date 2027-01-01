@@ -25,6 +25,50 @@
 - The handheld has a survey of the bog, and the pause screen has the same names to go straight to. No key was changed.
 - dimfall/dev/make_bog.py makes the page. The live game has small hooks for it that do nothing unless a place says it is the bog.
 
+## Dimfall: make the rig yours (Jan 2027)
+- At the mirror, under Kit, Carrier rig: a strap colour (six), a frame paint (six) and one keepsake that always hangs on it: a pot plant, one small boot, keys to somewhere, a light in a jar or a tin walker. All by click or tap, free, and only for looks. No key has changed.
+- The armour goes on deciding the look of the rig until he picks something, and As it came gives it back.
+- A keepsake takes no space in the pack, is never in the bag or the store, and cannot be sold, dropped or lost. It has a hook that nothing else uses. When he sets the rig down he stands it on top, where you can see it.
+- What you pick shows on the frame, the straps and the clip-on part together: on his back, in the mirror, on the backpack screen and when he unloads at home. Nobody else's rig changes. Surprise me and Standard issue leave it alone.
+- Rain, mud and wear now show on the frame and clip-on as well as the load, over the paint.
+- Saved with your clothes. Older saves and outfits load with the rig as it came.
+- Held from behind, a man with a rig has it shoved round to his side instead of your body going through it.
+- Rigs on the fallen no longer sink into the floor. They ride up, lie with the slope or the steps, and come off beside a man who falls sitting against a wall.
+- Scene rigmine in dev/scenes.
+
+## Dimfall: other people carry rigs (Jan 2027)
+- Pickers, dockers, yardmen, technicians and some guards now carry rigs of their own, in three sizes. What a man has is settled first and his rig shows exactly that: one piece for each thing, his spare rifle on the side, a spare helmet underneath. You can tell who is worth following from a distance, and nobody minds being watched.
+- Rob him the way you always could. Search him, then open your pack beside him and take what you want off the rig. What you take goes from it, and the rest stays.
+- Full racks are rare, one in a place at most, and only on men with others round them. Everybody's pockets are poorer to make up for it, so a whole trip comes to about what it did.
+- When he goes down, the rig comes off and lies beside him.
+- Traders who deal in odds and ends, medicine and found things carry what they have for sale. They cannot be robbed, as before.
+- One draw for each person, put together once, with a plainer one beyond 24 metres. Saved with the trip. Trips saved before this carry on with no rigs in them.
+- A spare helmet on your own rig hangs the right way up and close in. It used to hang upside down and too far out, showing its black lining.
+- New file hauls.js. Scene righaul in dev/scenes.
+
+## Dimfall: the load wears with the trip (Jan 2027)
+- Rain darkens the sacks, card and cloth on the rig and puts a shine on the metal and plastic. It takes about a minute out in the open, and dries slowly under cover or when the rain stops.
+- Mud climbs from the bottom as he walks, crouches, crawls and slides in it, and rolling leaves it on the outside. Heavy rain washes it off slowly.
+- A shot that hits him from behind leaves a hole where it met the load, up to twelve. A hole stays until that piece comes off.
+- It is saved with the trip and gone once he has unloaded at home. Looks only: nothing he carries is lost, damaged or worth less, the load stops no bullets, and nobody sees or hears him differently.
+- All of it is in the one material the load already had, so there are no more draws. Scene rigwear in dev/scenes.
+- The boatman now asks for a gun by its name.
+
+## Dimfall: strapping it on, and unloading at home (Jan 2027)
+- In the backpack screen, a long gun, a helmet or a big find has a new choice, Strap it on. He kneels to the rig, swings it round, lays the thing on the outside and pulls the ratchet tight. Walking off or being hurt stops it, and nothing is lost because the thing never leaves the bag. Put it inside undoes it. The choice is saved, and ends when the thing leaves the bag. Nothing else starts the movement, and there is no new key.
+- Coming home, he sets the rig down and lays out the best of what he brought on the floor, piece by piece, about six seconds in all. Any step or key skips it. It is only for show: the loot is in the store before he comes in. What is on the floor goes when he sells it, or once he has walked off and looked away.
+- With reduced motion set, both happen at once with no movement.
+- A tall thing tied on top takes the place of whatever was highest, so the load stays below the top of his head.
+- With a full load he stands a little off a wall in cover, and keeps clear of door frames. Only how he is drawn moves.
+- New file unload.js. Scenes rigstrap and righome in dev/scenes.
+
+## Dimfall: the carrier rig, loaded with what you really have (Jan 2027)
+- One rig in place of every old pack, in three sizes that match the packs you buy (12, 20 and 28 spaces). Each set of armour keeps the best part of its old pack, clipped to the left side. Pack size carries over, and it can still be put out of sight at the mirror.
+- It fills from the real bag. Small things become crates, sacks, tins and cases that suit what you are carrying. A spare long gun goes on the bracket with its own parts and paint, a spare helmet hangs by its strap, and the best find is lashed on top. What is already on stays put as you add more, and each trip is packed differently.
+- Two long straps hold it down, with more on the sides, rolled up under the shelf and swinging below it. Crouched, a full load stays below the top of his head.
+- Rolling or on his back, he lies on the load instead of sinking into the ground. Hanging things rest on a coat and do not go through it.
+- Looks only: no change to speed, noise or how far off you are seen. The whole load is one draw, plus one for each thing that swings. New files: carryplan.js, carrier.js, load.js. Scenes rig, rigmirror and rigmove in dev/scenes.
+
 ## Dimfall: the handheld on a ride (Jan 2027)
 - M brings up the handheld on anything he rides, in both views, as a screen hanging to the right. His hands stay where they were. Driving, creep and lights still work, and F picks things on the screen instead of getting off until it is put away.
 - Seen from outside, the view steps aside so the machine stays in sight. Scene ridemap in dev/scenes.
