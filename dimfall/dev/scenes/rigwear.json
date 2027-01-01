@@ -1,0 +1,40 @@
+{
+ "about": "Rain, mud and bullet holes on the load",
+ "size": [
+  560,
+  620
+ ],
+ "cols": 6,
+ "gain": 1.7,
+ "setup": "S.mode='play';G.dry=true;await G.go('zone');S.mode='play';if(G.site!==G.sites.zcamp)G.cross(G.sites.zcamp);\nconst st=document.createElement('style');st.textContent='#hud,.hud,#say,#note,#sub,#goal,#still,#load{display:none!important}';document.head.append(st);document.body.classList.add('x');\nwindow.step=(n,d)=>{for(let i=0;i<n;i++){for(const g of G.RD.all)if(!g.dead){g.dead=1;g.root.visible=false}S.zapT=0;S.pain=0;S.hp=Math.max(S.hp,.9);G.dry=true;G.frame(d||.033)}};window.see=()=>{G.dry=false;G.frame(.016)};\nwindow.K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,bubbles:true}));\nS.third=true;S.pos.set(0,0,40);\nwindow.LOOT1=['Tinned peaches','Tinned stew','Water bottle','Painkillers','Morphine','Short slugs','Copper coil','Scrap metal','Camera','Umbrella','Desk fan','Servo hand','Fuel can'];\nwindow.give=(...l)=>{S.bag.push(...l)};window.tri=()=>{const m=G.me;let n=0,c=0;m.root.traverse(o=>{if(o.isMesh&&o.visible){c++;n+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3}});return [n|0,c]};\nOwn.look=lookOf();WEARKIT.setLook(Own.look,'hauler');G.dressMe();Own.pack=2;\nwindow.at=(y,p)=>{G.look2(y,p||-.1);step(12)};at(0);await new Promise(r=>setTimeout(r,10));give(newGun('kalash'),WEARKIT.SETS.recon.name+' helmet','Fuel can','Tinned stew','Painkillers','Copper coil','Short slugs');while(hasRoom(S.bag,'Camera'))S.bag.push(['Camera','Tinned peaches','Scrap metal'][S.bag.length%3]);S.third=true;S.pos.set(1.1,0,8);step(20);window.wr=(w,m,b)=>{Object.assign(Own.rig,{wet:w,mud:m,back:b})};window.back=()=>{at(.35,-.12);G.cam.fov=30;see()};return G.LD.plan().parts.map(p=>p.key)",
+ "shots": [
+  [
+   "clean",
+   "wr(0,0,0);back()"
+  ],
+  [
+   "wet",
+   "wr(1,0,0);back()"
+  ],
+  [
+   "mud half",
+   "wr(.3,.5,0);back()"
+  ],
+  [
+   "mud full",
+   "wr(.3,1,0);back()"
+  ],
+  [
+   "rolled",
+   "wr(.3,.6,1);back()"
+  ],
+  [
+   "shot",
+   "wr(0,0,0);const r=[];for(let i=0;i<9;i++)r.push(G.LD.shot(G.me,{x:S.pos.x+Math.sin(S.yaw+(i%3-1)*.4)*9,y:S.pos.y,z:S.pos.z+Math.cos(S.yaw+(i%3-1)*.4)*9}));step(2);back();return [r,Own.rig.holes]"
+  ],
+  [
+   "front shot",
+   "return [G.LD.shot(G.me,{x:S.pos.x-Math.sin(S.yaw)*9,y:S.pos.y,z:S.pos.z-Math.cos(S.yaw)*9})]"
+  ]
+ ]
+}
