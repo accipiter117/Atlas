@@ -54,6 +54,13 @@
 - The handheld has a survey of the bog, and the pause screen has the same names to go straight to. No key was changed.
 - dimfall/dev/make_bog.py makes the page. The live game has small hooks for it that do nothing unless a place says it is the bog.
 
+## Dimfall: the delivery wheel's dash tells you something (1 January 2027)
+
+- The screen between the levers shows speed, the boost that is left and the health of the wheel, in place of a message that never changed.
+- The wheel has health of its own, saved with it. Crashes and running men over wear it down. Under 70% it pulls to one side, under 35% the motor is weak, and at nothing it only crawls. Mending still costs 2 scrap and puts it back to 100%.
+- A wheel that was bent or weak in an older save keeps its damage. No key changed.
+- Code: `dimfall/dash.js`, the same file the vehicle yard uses. Scene `wheeldash`.
+
 ## Dimfall: make the rig yours (Jan 2027)
 - At the mirror, under Kit, Carrier rig: a strap colour (six), a frame paint (six) and one keepsake that always hangs on it: a pot plant, one small boot, keys to somewhere, a light in a jar or a tin walker. All by click or tap, free, and only for looks. No key has changed.
 - The armour goes on deciding the look of the rig until he picks something, and As it came gives it back.
@@ -382,7 +389,6 @@
 - The red flare brings a six-wheeled runner you climb into, in place of the box van (`motor.js`).
 - Alarm boxes in seven held places, with men who run for them and help that comes (`alarms.js`).
 - The first case, in the bath house on Ember Row (`cases.js`).
-
 
 ## Dimfall: work worth doing (Dec 2026)
 - Thirty-three new kinds of job: mending, engineering, courier work, pests, walking somebody home,
@@ -1777,7 +1783,6 @@ What you can try:
 - **Deploy map** on the death screen: your base (H), the points you hold and rally beacons (R), with an X where you fell. Click one to spawn there.
 - **The minimap updates** when sandbags are built or cover is destroyed.
 
-
 ## Frontier Strike: headshots by calibre, deadly shotguns up close (Dec 2026)
 
 What you can try:
@@ -1814,7 +1819,6 @@ What you can try:
 
 Look out for:
 - By day flashes are drawn but light nothing, so there is no extra cost to performance.
-
 
 ## Frontier Strike: head and torso hits hurt more (Dec 2026)
 
@@ -1859,8 +1863,6 @@ What you can try:
 Look out for:
 - Night vision only changes how you see; it does not change the match.
 - Bots carry flares only in the dark, and about half of them switch torches on at night.
-
-
 
 ## Frontier Strike: every gun redrawn (Dec 2026)
 
