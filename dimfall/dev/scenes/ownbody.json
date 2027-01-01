@@ -1,0 +1,60 @@
+{
+"about": "Looking down at himself in first person",
+"size": [
+640,
+400
+],
+"cols": 4,
+"gain": 2,
+"setup": "await G.go('zone');G.HU.rest=1e9;G.SKY.wait=1e9;const st=document.createElement('style');st.textContent='body>*:not(canvas):not(script){visibility:hidden!important}';document.head.append(st);window.fr=(n,d=.033)=>{for(let i=0;i<n;i++){G.dry=i<n-1;G.frame(d);S.hp=1}};window.K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,bubbles:true}));S.third=S.tp=false;S.fade=1;fr(20);return [typeof G.OB,S.holK]",
+"shots": [
+[
+"level",
+"G.look2(0,-.2);fr(10);return G.OB.on"
+],
+[
+"a bit down",
+"G.look2(0,-.7);fr(10);return G.OB.on"
+],
+[
+"down",
+"G.look2(0,-1.42);fr(10);return [G.OB.on,S.eye]"
+],
+[
+"gun away, down",
+"S.hol=true;fr(40);G.look2(0,-1.42);fr(5);return S.holK"
+],
+[
+"gun away, half",
+"G.look2(0,-.8);fr(5);return 1"
+],
+[
+"walking",
+"K('KeyW',1);fr(20);G.look2(0,-1.3);fr(4);return 1"
+],
+[
+"walking 2",
+"fr(8);return 1"
+],
+[
+"walking, gun",
+"S.hol=false;fr(40);G.look2(0,-1.3);fr(3);K('KeyW',0);return 1"
+],
+[
+"crouched",
+"K('KeyC',1);K('KeyC',0);fr(40);G.look2(0,-1.42);fr(5);return [S.crouch,S.eye]"
+],
+[
+"crouched, away",
+"S.hol=true;fr(40);G.look2(0,-1);fr(5);return S.crouch"
+],
+[
+"crouched, half",
+"G.look2(0,-.6);fr(5);return 1"
+],
+[
+"up, side",
+"K('KeyC',1);K('KeyC',0);fr(40);S.hol=false;fr(30);G.look2(1.2,-1);fr(5);return S.crouch"
+]
+]
+}
