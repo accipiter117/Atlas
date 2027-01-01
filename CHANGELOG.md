@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: men who fight like men (Jan 2027, test version)
+- Men with blades keep behind something until he reloads, runs dry, looks away or comes close, then come, two at a time at most. They will not hide for ever.
+- A hurt man drops back behind cover, kneels and dresses the wound, which gives him back about half of what he lost. Hitting him stops it.
+- A man who is down but not finished can be reached by one of his own side, dragged behind cover and put back on his feet, once. Not if he has lost a limb, and not if somebody stands over him.
+- Grenades also come when he sits still behind cover. Each side differs in who goes back for a friend, who retreats and who carries dressings (WITS in wits.js).
+- Gunfire from other people shows as a ragged star and a tongue of flame, and lights the man and what is round him. `haze` on a flare says how much of it hangs in the air, so the flash no longer hides who fired.
+- All of it starts after the first shot. Stealth measured the same: 34 runs, none warned. Danger standing in the open is level with the version before or a little under.
+
 ## Dimfall: creatures back where they belong (Jan 2027)
 - The clutter pass of 30 December kept its list of bins and bushes in `s.wild`, which already held each area's creature settings, so every area fell back to the default numbers. The clutter is in `s.dross` now.
 - The Lazaret has its seven husks again (three, on the ground floor, when the night nurse is in). Varga Stack, Ember Row, Stillwater and Gate Nine have their own numbers back too.
