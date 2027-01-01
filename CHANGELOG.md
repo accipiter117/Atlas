@@ -2,6 +2,7 @@
 
 ## Dimfall: new bodies, and a character creator at the mirror (1 January 2027)
 - Everybody has better proportions: longer legs, a smaller head, real shoulders, hands with knuckles, arms that hang instead of sticking out, and they stand upright when nothing is going on.
+- Hips were too wide on everybody (39 cm against a 31 cm waist on the plain man). Now 34 and 33, and the jumper, coats, belts and the hidden shapes that hold cloth off the legs follow. All 24 armour sets were put on all five builds, front and back: nothing needed redoing.
 - No two people are built alike. Each side leans its own way: Scrappers thin and wiry, the Yard heavy, Site Security average and athletic, the Legion tall and broad, the market a bit of everything, women among them.
 - At the mirror, under Person: Build (Real, Heroic, Gaunt, Heavy, Wiry, man or woman, height), Bones, Flesh, Face and Age. Kept apart from the outfits, so changing clothes never changes him. Old saves keep their height and everything they wear.
 - All clothes, plates, helmets and the carrying rig are bent to fit whoever wears them (physique.js). Saved bodies are checked when they load.
