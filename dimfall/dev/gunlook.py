@@ -11,11 +11,11 @@ def main():
     try:
         with sync_playwright() as p:
             b = p.chromium.launch(args=R.ARGS); g = R.page(b, [W, H], errs); g.goto(f"http://localhost:{PORT}/index.html"); g.wait_for_function("window.GAME && !document.getElementById('go').disabled", timeout=180000); g.evaluate("GAME.stop=true"); g.evaluate(R.HELP); g.evaluate("async()=>{const G=GAME,S=G.S;G.dry=true;G.Own.sky.zone='dusk';await G.go('zone');const B=G.sites.zfall;if(G.site!==B)G.cross(B);S.mode='play';G.HU&&(G.HU.rest=1e9);G.SKY.wait=1e9;S.pos.set(0,0,40);S.eye=1.6;S.yaw=.9;window.run=(n,d)=>fq(n,d||.033)}")
-            g.evaluate("run(5);(()=>{for(const g of GAME.RD.all)if(g.plan)g.plan.gone=1;const p=GAME.S.pos.clone(),o=run;window.run=(n,d)=>{for(let i=0;i<n;i++){const S=GAME.S;S.pos.copy(p);S.dead=0;S.hp=1;S.fade=1;S.hurt=0;Own.lamps.head=1;Own.lamp='head';S.torch=true;S.charge=1;S.vx=S.vz=0;o(1,d)}}})()")
+            g.evaluate("run(5);(()=>{for(const g of GAME.RD.all)if(g.plan)g.plan.gone=1;const p=GAME.S.pos.clone(),o=run;window.run=(n,d)=>{for(let i=0;i<n;i++){const S=GAME.S;S.pos.copy(p);S.dead=0;S.hp=1;S.fade=1;S.hurt=0;Own.lamps.head=1;Own.lamp='head';GAME.Own.sky.zone=window.DAY||'dusk';S.torch=true;S.charge=1;S.vx=S.vz=0;o(1,d)}}})()")
             for k in sys.argv[1].split(","):
                 g.evaluate(KIT, k); r = []
                 for name, js in FR:
-                    g.evaluate("([js,t])=>{const S=GAME.S;S.third=t;S.tp=t?1:0;new Function('S',js)(S)}", [js, third]); g.evaluate("document.querySelectorAll('body>*:not(canvas)').forEach(e=>{if(!e.querySelector('canvas'))e.style.visibility='hidden'});GAME.S.fade=1;GAME.dry=false;GAME.frame(.02);GAME.draw&&GAME.draw()"); im = Image.open(io.BytesIO(g.screenshot())).convert("RGB"); g.evaluate("GAME.dry=true"); r.append((f"{k} {name}", im))
+                    g.evaluate("([js,t])=>{const S=GAME.S;S.third=t;S.tp=t?1:0;new Function('S',js)(S)}", [js, third]); g.evaluate("t=>{document.querySelectorAll('body>*:not(canvas)').forEach(e=>{if(!e.querySelector('canvas'))e.style.visibility='hidden'});GAME.S.fade=1;GAME.dry=false;GAME.frame(.02);if(t){const c=GAME.cam,S=GAME.S,y=GAME.cam.rotation.clone(),f=c.getWorldDirection(new THREE.Vector3()).setY(0).normalize(),r=new THREE.Vector3(-f.z,0,f.x);S.fade=1;c.position.set(S.pos.x,S.pos.y+1.45,S.pos.z).addScaledVector(r,-1.5).addScaledVector(f,1);c.lookAt(S.pos.x+f.x*.25,S.pos.y+1.25,S.pos.z+f.z*.25);c.updateMatrixWorld(true)}GAME.draw&&GAME.draw()}", third); im = Image.open(io.BytesIO(g.screenshot())).convert("RGB"); g.evaluate("GAME.dry=true"); r.append((f"{k} {name}", im))
                 rows.append(r)
             b.close()
     finally: s.kill()
