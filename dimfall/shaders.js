@@ -35,7 +35,7 @@ void main(){
   vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); vSl=0.; if(uMine<.5&&uLandO.z>-900.){ if(uDyn<.5&&vN.y>.7){ vec2 g=vec2(landAt(w.xz+vec2(.9,0.))-landAt(w.xz-vec2(.9,0.)),landAt(w.xz+vec2(0.,.9))-landAt(w.xz-vec2(0.,.9)))/1.8; vSl=length(g); vN=normalize(vN-vec3(g.x,0.,g.y)); } /* a person is lifted in one piece, and only the feet follow the slope */ w.y+=uAt.w<.5?lift(w.xyz):mix(lift(w.xyz),lift(vec3(uAt.x,w.y,uAt.y)),smoothstep(.15,.75,w.y-uAt.z)); } vec4 p=projectionMatrix*viewMatrix*w;
   // Corners jump to whole pixels, as old machines did. Not on the ground: its thin layers would be pushed through one another
   if(p.w>.35&&!(uGround>.5&&(normal.y>.92&&vW.y<.13||normal.y<-.92))){ vec2 g=uRes*.5; p.xy=floor(p.xy/p.w*g+.5)/g*p.w; } gl_Position=p; }`;
-const FRAG = `
+let FRAG = `
 precision highp float; varying float vSl; varying vec3 vW,vN,vG; varying vec2 vUv,vB; varying vec4 vV; uniform vec4 uMP[8]; uniform vec3 uMC[8]; uniform float uGK;
 uniform sampler2D tMap; uniform vec3 uTint,uEmis; uniform float uSpec,uWrap,uBump,uDyn,uStatic,uTime,uMine; uniform vec2 uDB; uniform vec4 uDV; uniform vec3 uAmb; uniform vec3 uSun; uniform float uWetK,uGore,uPud; uniform vec2 uOff; uniform vec4 uHit[6];
 // Scenery: many surfaces in one go. Which picture, and how it shines, comes with each corner instead of with each piece

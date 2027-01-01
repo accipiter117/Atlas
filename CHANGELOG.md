@@ -1,10 +1,12 @@
 # Changelog
 
-## Dimfall: a second map begun, the bog, on a page of its own (Dec 2026, not in the game)
-- About the size of the open map, in daylight. 16% dry ground, 63% shallow enough to wade, 21% deep. Two thirds can be reached on foot; three islands need a vehicle.
-- Three kinds of tree, reeds, shrubs, grass, ferns, lily pads and green scum, all grown by rule. The sun's light through the leaves is worked out once for the whole map.
-- Deep water takes him down into the mud. Pushing back towards firm ground gets him out.
-- dimfall/dev/bog/: bogland.js holds the map itself with no drawing in it, on the same grid as terrain.js, so the game can use it later. survey.mjs reports what can be reached.
+## Dimfall: the bog runs in the real game, on a page of its own (Jan 2027, not in the live game)
+- Matthew's pick of layout, Round the market, built as real ground 1,060 m across: 12 named areas, two of them islands, with surf round the outside instead of a wall. Three areas are marked out for enemy bases. Nothing lives there yet.
+- Every world keeps to two colours. This one is blue and purple, and only small things (a fire, a seed bag, a lamp) may be anything else.
+- His own character, guns, pack, saves and every movement. He wades, slows as it deepens, and sinks where he cannot stand. Big pads hold him for about two seconds. The tide takes eight minutes to come and go.
+- The crashsite is his base here: a wrecked ship (a stand-in), a sheet, a fire, a bed roll, a rack and a crate.
+- The handheld has a survey of the bog, and the pause screen has the same names to go straight to. No key was changed.
+- dimfall/dev/make_bog.py makes the page. The live game has small hooks for it that do nothing unless a place says it is the bog.
 
 ## Dimfall: helmets and every mask filter the air (Jan 2027)
 - A shut helmet that covers the mouth is a gas mask. No mask goes on top of it. X shuts it if it is open, and changes the filter when it is spent.
