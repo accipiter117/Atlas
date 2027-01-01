@@ -4,6 +4,7 @@
 - Matthew's note: it needs more clutter, because this is an industrial machine refurbished into a criminal hideout. So every room now has two layers.
 - The machine, still showing: ducts, girders, chain hoists, valves, dials, control desks, warning plates and cable everywhere. A drive shaft turns in a cage in the middle of the card room with a drinks shelf round it, a great gear comes up through the floor under the window, the sump pump stands in the strong room, and the Purser sleeps on the old bridge with its desk, wheel and telegraph still in it.
 - The hideout, on top of it: crates, tarpaulins, gun racks, open boxes of guns and bottles, money on pallets and a table to count it on, tool walls, shelves, mattresses, washing lines, eels hung up to dry, bin bags, beer, empties, paper and dog ends. Generators on deck feed the lights. The lookouts have a sandbag nest under a tarpaulin.
+- The carpet is trodden bald and stained, and gone through to the deck plate in places. Rust has come through the lacquered panels and ceilings.
 - Most of the big things are solid and high enough to crouch behind. All the ways through are as they were.
 - String lights indoors are only for show: they do not make anybody easier to see.
 - Furniture on a deck he cannot see is not drawn, so the ship costs about what it did before.
