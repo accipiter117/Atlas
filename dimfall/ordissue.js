@@ -1,7 +1,7 @@
 // Corvane, and the Vask Oru N40. Issue guns: sealed, armoured, tight gaps, a counter that never lies. Everything a man with a salary could want.
 'use strict';
 { const G = 'og_grn', L = 'og_lim';
-  Object.assign(FR, { kalash: { by: 80, bz: 306, bl: 20, br: 12, top: 130, rail: [-112, 104], hg: [126, 262, 38], mg: ['block', -142, 20, 92, 86], st: 0 } });
+  Object.assign(FR, { kalash: { by: 80, bz: 306, bl: 20, br: 12, top: 130, rail: [-112, 104], hg: [126, 262, 38], mg: ['block', -142, 20, 92, 86], st: 0, tele: 1 } });
   Object.assign(BODYART, {
     // C30. Shut, it is a bar of armour. Drawn, the nose slides out of the body. Aimed or hot, four plates open round the barrel
     kalash: a => { const { X, H, both } = a;
@@ -92,7 +92,7 @@
       both(q => a.node(q > 0 ? 'humr' : 'huml', 178, 74, q * 12.2, b => { for (const d of [1, -1]) for (let i = 0; i < 16; i++) { const g = i * .3927; b.B('og_lim', .8, 1.4, 4, q, d * 31 + Math.sin(g) * 23, Math.cos(g) * 23, g); } }, { hide: 1 })); both(q => { X('ogblk', 3, 9, 118, q * 25.4, 74, 172, 1); X('ogblk', 16, 9, 7, q * 19, 74, 229, 1.4); }); a.ring('ogcer', 15, 8.6, 220, 236, 74, 0, 18); a.ring('ograw', 16.4, 14, 225, 231, 74, 0, 18, 8); a.node('feed', 96, 74, 0, b => { b.X('ogbrt', 8, 8, 30, 0, 0, 0, 2); b.C('ogbrt', 1.4, 14, 74, 0, 0, .3, 6); });
       a.H('ogcer', [[62, 40, 54, 30, 26, 26, 3, 4], [104, 40, 54, 30, 26, 26, 3, 4], [110, 44, 52, 24, 20, 20, 3, 3]]); a.hose('ogrub', 2.2, [-16, 60, 100, -24, 50, 116, -24, 48, 134, -16, 52, 150]); a.hose('ogcop', 1.6, [16, 62, 100, 25, 54, 118, 22, 52, 138, 14, 54, 150]);
       a.tag('n40', 38, 18, 84, 24, 12); a.tag('n40', 38, 18, 84, -24, 12); a.tag('grid', 22, -56, 66, 23.4, 11); a.tag('lot2', 32, 30, 57, -22, 9); a.tag('own', 28, 40, 58, 22, 11); H('ogcer', [[-76, 98, 116, 10, 6, 6, 4, 4, -25], [-40, 96, 111, 8, 5, 5, 3, 3, -24]]); a.count('cnt', 'og_lim', 20, 12.5, -78, 107, -28, 'b', 2); a.pips('pip', 5, 'og_lim', 7, 1.8, -28, 10, 94.6, -21.6); } });
-  Object.assign(FR, { marks: { by: 82, bz: 214, bl: 390, br: 9, top: 126, rail: [-72, 132], hg: [176, 350, 38], mg: ['block', 116, 24, 72, 68], st: 1 }, saw: { by: 80, bz: 208, bl: 400, br: 10, top: 131, rail: [-82, 30], hg: [216, 306, 12], mg: ['hopper', 104, 32, 112, 120], st: 1, own: 1 }, drum: { by: 86, bz: 300, bl: 50, br: 16, top: 134, rail: [-72, 206], hg: [64, 190, 0], mg: ['none'], st: 1 }, flech: { by: 74, bz: 232, bl: 14, br: 8, top: 128, rail: [-82, 104], hg: [66, 108, 40], mg: ['needle', 84, 42, 104, 40], st: 1 } });
+  Object.assign(FR, { marks: { by: 82, bz: 214, bl: 390, br: 9, top: 126, rail: [-72, 132], hg: [176, 350, 38], mg: ['block', 116, 24, 72, 68], st: 1, tele: 1 }, saw: { by: 80, bz: 208, bl: 400, br: 10, top: 131, rail: [-82, 30], hg: [216, 306, 12], mg: ['hopper', 104, 32, 112, 120], st: 1, own: 1 }, drum: { by: 86, bz: 300, bl: 50, br: 16, top: 134, rail: [-72, 206], hg: [64, 190, 0], mg: ['none'], st: 1 }, flech: { by: 74, bz: 232, bl: 14, br: 8, top: 128, rail: [-82, 104], hg: [66, 108, 40], mg: ['needle', 84, 42, 104, 40], st: 1 } });
   Object.assign(ST, { marks: [-88, 114, 46], saw: [-104, 118, 44], drum: [-96, 120, 44], flech: [-92, 108, 58] });
   // ---- what goes in the shoulder
   Object.assign(BUTT, {
