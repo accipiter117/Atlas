@@ -26,6 +26,14 @@
 - It walks the building's own waypoints, climbs stairs and sometimes a wall and ceiling. It does not go down to the ground floor. When it is in, the husks stay down there.
 - Arms come off at the wrist, elbow or shoulder. Five arms, or about eleven rifle rounds in the cart, stop it. Two things to take from it.
 - nightward.js ties it to the game by wrapping makeWild, so main.js is unchanged.
+
+## Dimfall: the carrier rig, loaded with what you really have (Jan 2027)
+- One rig in place of every old pack, in three sizes that match the packs you buy (12, 20 and 28 spaces). Each set of armour keeps the best part of its old pack, clipped to the left side. Pack size carries over, and it can still be put out of sight at the mirror.
+- It fills from the real bag. Small things become crates, sacks, tins and cases that suit what you are carrying. A spare long gun goes on the bracket with its own parts and paint, a spare helmet hangs by its strap, and the best find is lashed on top. What is already on stays put as you add more, and each trip is packed differently.
+- Two long straps hold it down, with more on the sides, rolled up under the shelf and swinging below it. Crouched, a full load stays below the top of his head.
+- Rolling or on his back, he lies on the load instead of sinking into the ground. Hanging things rest on a coat and do not go through it.
+- Looks only: no change to speed, noise or how far off you are seen. The whole load is one draw, plus one for each thing that swings. New files: carryplan.js, carrier.js, load.js. Scenes rig, rigmirror and rigmove in dev/scenes.
+
 ## Dimfall: the handheld on a ride (Jan 2027)
 - M brings up the handheld on anything he rides, in both views, as a screen hanging to the right. His hands stay where they were. Driving, creep and lights still work, and F picks things on the screen instead of getting off until it is put away.
 - Seen from outside, the view steps aside so the machine stays in sight. Scene ridemap in dev/scenes.
