@@ -1,0 +1,10 @@
+{"size":[640,400],"cols":3,"gain":1.5,"setup":"await G.go('zone');if(G.HU)G.HU.rest=1e9;G.SKY.wait=1e9;S.mode='play';S.hol=true;const st=document.createElement('style');st.textContent='body>*:not(canvas):not(script){visibility:hidden!important}';document.head.append(st);const B=G.sites.zcamp;if(G.site!==B)G.cross(B);window.fr=(n,d=.033)=>{for(let i=0;i<n;i++){G.dry=i<n-1;S.hp=1;S.dead=0;G.frame(d)}};window.P_=B.RD.all.filter(g=>!g.dead&&!g.thing).slice(0,6);window.face=(g,r=2.6,y=-.12)=>{const a=g.S.yaw+.5;S.pos.set(g.S.pos.x-Math.sin(a)*r,0,g.S.pos.z-Math.cos(a)*r);G.look2(a+Math.PI,y)};return [P_.length,P_.map(g=>[g.kind||g.team,g.P.hip,g.sc])]","shots":[
+["guard","face(P_[0]);fr(3);return P_[0].S.pos.toArray()"],
+["guard 2","face(P_[1]);fr(3);return 1"],
+["guard 3","face(P_[2],1.5,-.05);fr(3);return 1"],
+["arm off","const g=P_[0];face(g);const r=G.GO?G.GO.cut(g,0,.3,new THREE.Vector3(1,.2,0)):'no GO';fr(8);return [typeof r]"],
+["dead","const g=P_[1];G.RD.die?G.RD.die(g,new THREE.Vector3(1,0,0)):0;fr(60);S.pos.set(g.S.pos.x+2,0,g.S.pos.z);G.look2(Math.PI/2,-.5);fr(2);return g.dead"],
+["head off","const g=P_[2];if(G.GO)G.GO.behead(g,new THREE.Vector3(0,0,1));fr(50);S.pos.set(g.S.pos.x+2,0,g.S.pos.z);G.look2(Math.PI/2,-.5);fr(2);return g.dead"],
+["me, third person","S.third=true;S.hol=false;G.look2(1,-.1);fr(40);return G.me.sc"],
+["me, heavy","Own.look.body={...PHYS.KINDS.heavy.b};G.dressMe();fr(40);return G.me.P.hip"],
+["me, crouched","window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyC'}));window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyC'}));fr(50);return S.crouch"]]}

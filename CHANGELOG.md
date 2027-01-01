@@ -7,6 +7,14 @@
 - Makers have marks (goodskit.js, P.mark), goods carry machine readable tiles and an unfamiliar script. New files: futurefood.js, futurescrap.js, futurekeep.js. The older versions they replace are gone.
 - Looks and words only: names, prices, pack sizes and effects are the same, so old saves are unaffected.
 
+## Dimfall: new bodies, and a character creator at the mirror (1 January 2027)
+- Everybody has better proportions: longer legs, a smaller head, real shoulders, hands with knuckles, arms that hang instead of sticking out, and they stand upright when nothing is going on.
+- No two people are built alike. Each side leans its own way: Scrappers thin and wiry, the Yard heavy, Site Security average and athletic, the Legion tall and broad, the market a bit of everything, women among them.
+- At the mirror, under Person: Build (Real, Heroic, Gaunt, Heavy, Wiry, man or woman, height), Bones, Flesh, Face and Age. Kept apart from the outfits, so changing clothes never changes him. Old saves keep their height and everything they wear.
+- All clothes, plates, helmets and the carrying rig are bent to fit whoever wears them (physique.js). Saved bodies are checked when they load.
+- Drawn but not met in the game yet: four juggernauts, six androids in three ages, the grafted brute and half an android (frames.js). They are on a page of their own (dev/bodies) until they are agreed.
+- Speeds, noise and how far anyone sees are unchanged. Stealth runs beside the live version: nobody warned or attacked in either.
+
 ## Dimfall: every item and creature redrawn (1 January 2027)
 - Everything he can pick up has its own model, to the standard of the rig, the armour and the guns: food, medicine, ammunition, throwables, kit, materials, job things, proofs, salvage, valuables and the loads carried for the market. Each has its own colours, maker's label and wear. Lights only where they have a job.
 - Boxed guns are the gun itself with its maker's ticket. Gun parts are the real part, lifted off a gun that has it. Paint tins show the real finish, and gun furniture comes as a set tied to a board. Rugs, posters, lamps and the growing shelf are themselves too.
