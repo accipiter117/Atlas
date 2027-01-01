@@ -1,5 +1,12 @@
 # Changelog
 
+## Dimfall: the night nurse in the Lazaret (Jan 2027)
+- The Merrow NS-8 keeps the two upper floors of the Lazaret. In the test version it is always in; otherwise on about six trips in ten.
+- It sees by the same rules as the men and hears a little worse than they do. Shot in the head it goes blind, hears better, and keeps coming. An easy crouch makes no sound it can hear.
+- It walks the building's own waypoints, climbs stairs and sometimes a wall and ceiling. It does not go down to the ground floor. When it is in, the husks stay down there.
+- Arms come off at the wrist, elbow or shoulder. Five arms, or about eleven rifle rounds in the cart, stop it. Two things to take from it.
+- nightward.js ties it to the game by wrapping makeWild, so main.js is unchanged.
+
 ## Dimfall: helmets and every mask filter the air (Jan 2027)
 - A shut helmet that covers the mouth is a gas mask. No mask goes on top of it. X shuts it if it is open, and changes the filter when it is spent.
 - The ten separate masks are real gas masks now. The one chosen at the mirror is the one X takes off and puts on. Under open helmets too (Rainhand, Courier, Rigger).
