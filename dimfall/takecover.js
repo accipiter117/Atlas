@@ -52,11 +52,11 @@ function makeTakeCover(X) {
     if (Math.min(...a.ends) < COVERS.edge && c.out < .05) c.side = a.ends[1] <= a.ends[0] ? 1 : -1;
     // How high: as far as the gun needs, or, if nobody taught him, right up
     const need = a.low ? Math.max(0, Math.min(1, (1.62 - (a.h + COVERS.over)) / .57)) * P.tidy : 0, cr = a.low ? go && !c.way ? need : 1 : 0; s.crouch = damp(s.crouch, cr, go ? 9 : 11, dt);
-    const rest = a.w - c.side * (Math.PI / 2 - (a.low ? .5 : -.35)), w = go || s.reload > 0 && !a.low ? w0 : rest; s.yaw += wrap_(w - s.yaw) * Math.min(1, dt * (go ? 10 : 7)); s.pitch = damp(s.pitch, go ? Math.atan2(T.y + 1.1 - (s.pos.y + 1.6 - s.crouch * .45), tl) : 0, 9, dt);
+    const rest = a.w - c.side * (Math.PI / 2 - (a.low ? .5 : -.35)), w = go || c.bw || s.reload > 0 && !a.low ? w0 : rest; s.yaw += wrap_(w - s.yaw) * Math.min(1, dt * (go ? 10 : 7)); s.pitch = damp(s.pitch, go ? Math.atan2(T.y + 1.1 - (s.pos.y + 1.6 - s.crouch * .45), tl) : 0, 9, dt);
     out.fire = go && c.out > .85 && vis; return out;
   };
   // Every frame, for everybody: the easing in and out, and the loading, which goes on wherever he is
-  Q.tick = (g, dt) => { const s = g.S, c = g.cv; if (s.reload > 0) { const d = g.cov && g.cov.load || g.loadT || 2.2; s.reload += dt / d; if (s.reload >= 1) { s.reload = 0; g.dry_ = 0; g.shot_ = 0; } } if (!c) return; if (!(g.cov && g.cov.there)) { c.hold = false; c.go_ = false; c.out = Math.max(0, c.out - dt / .25); } c.k = Math.max(0, Math.min(1, c.k + (c.hold ? dt / .3 : -dt / .22))); if (!c.k && !c.hold) { c.at = null; c.off = [0, 0]; c.out = 0; c.way = 0; } };
+  Q.tick = (g, dt) => { const s = g.S, c = g.cv; if (s.reload > 0) { const d = g.cov && g.cov.load || g.loadT || 2.2; s.reload += dt / d; if (s.reload >= 1) { s.reload = 0; g.dry_ = 0; g.shot_ = 0; } } if (!c) return; if (!(g.cov && g.cov.there)) { c.hold = false; c.go_ = false; c.out = Math.max(0, c.out - dt / .25); } if (!c.hold) c.bw = 0; c.bl = Math.max(0, Math.min(1, (c.bl || 0) + (c.bw ? dt / .22 : -dt / .25))); c.k = Math.max(0, Math.min(1, c.k + (c.hold ? dt / .3 : -dt / .22))); if (!c.k && !c.hold) { c.at = null; c.off = [0, 0]; c.out = 0; c.way = 0; } };
   // Hit, and still standing: the first thing he wants is to be lower
   Q.hurt = (g, now) => { g.sup = Math.max(g.sup || 0, now + 1.1 * of(g).nerve * (/blade|heavy|rush|gun/.test(g.rl.how) ? 0 : 1)); }; Q.of = of;
   Q.drop = g => { g.cov = null; if (g.cv) g.cv.hold = false; };

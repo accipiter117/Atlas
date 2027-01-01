@@ -14,6 +14,33 @@
 - New sound for all of it, a voice to each maker (ordnoise.js, bladenoise2.js). Shots, swings and blows are in both ears and a little different each time.
 - Finishes and furniture still take on every gun. Other people's guns use a plainer copy, so a crowd costs no more to draw.
 
+## Dimfall: what men do with a hideout, and what goes on in their heads (Jan 2027)
+- Quiet: men warm their hands at the fires, sit down to eat, kneel over a pump, and lie down for a minute or so. Hands full, they see less. den.js places the things near their beats, clear of every path.
+- Fighting: they put a table on its side and get behind it, and put lamps out at the switch. He can tip tables (loud) and use the switches too, with F.
+- They shoot at the place they last saw him, then search two together. Pinned behind cover, they hold the gun over the top and fire without looking. Those shots hit him only if he is standing in the way.
+- The last one left may run or give up. He can be robbed and let go, or shot. Left alone with his gun in front of him, he sometimes picks it up again. A lost limb shakes those who see it.
+- Before a fight they notice a lamp he put out, a door he left open, and a friend who has stopped answering. They go and look, with no anger and no idea where he is, and the lamp goes back on.
+- Numbers in DEN (den.js) and NERVE (nerve.js). Scene den in dev/scenes. Stealth: 34 runs, none warned. Danger in the open is level with the live game.
+
+## Dimfall: men who fight like men (Jan 2027)
+- Men with blades keep behind something until he reloads, runs dry, looks away or comes close, then come, two at a time at most. They will not hide for ever.
+- A hurt man drops back behind cover, kneels and dresses the wound, which gives him back about half of what he lost. Hitting him stops it.
+- A man who is down but not finished can be reached by one of his own side, dragged behind cover and put back on his feet, once. Not if he has lost a limb, and not if somebody stands over him.
+- Grenades also come when he sits still behind cover. Each side differs in who goes back for a friend, who retreats and who carries dressings (WITS in wits.js).
+- Gunfire from other people shows as a ragged star and a tongue of flame, and lights the man and what is round him. `haze` on a flare says how much of it hangs in the air, so the flash no longer hides who fired.
+- All of it starts after the first shot. Stealth measured the same: 34 runs, none warned. Danger standing in the open is level with the version before or a little under.
+
+## Dimfall: creatures back where they belong (Jan 2027)
+- The clutter pass of 30 December kept its list of bins and bushes in `s.wild`, which already held each area's creature settings, so every area fell back to the default numbers. The clutter is in `s.dross` now.
+- The Lazaret has its seven husks again (three, on the ground floor, when the night nurse is in). Varga Stack, Ember Row, Stillwater and Gate Nine have their own numbers back too.
+
+## Dimfall: the night nurse in the Lazaret (Jan 2027)
+- The Merrow NS-8 keeps the two upper floors of the Lazaret, on about six trips in ten (always in the test version).
+- It sees by the same rules as the men and hears a little worse than they do. Shot in the head it goes blind, hears better, and keeps coming. An easy crouch makes no sound it can hear.
+- It walks the building's own waypoints, climbs stairs and sometimes a wall and ceiling. It does not go down to the ground floor. When it is in, the husks stay down there.
+- Arms come off at the wrist, elbow or shoulder. Five arms, or about eleven rifle rounds in the cart, stop it. Two things to take from it.
+- nightward.js ties it to the game by wrapping makeWild, so main.js is unchanged.
+
 ## Dimfall: the delivery wheel's dash tells you something (1 January 2027)
 
 - The screen between the levers shows speed, the boost that is left and the health of the wheel, in place of a message that never changed.
