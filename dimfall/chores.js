@@ -32,13 +32,13 @@ function makeChores(X) {
   const { S, T, V3, cam, note } = X, Q = {}, cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ez = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mixv = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), hit = (...a) => Snd.hit(...a), pick = l => l[Math.random() * l.length | 0];
   const root = new T.Group(); root.visible = false; let held = null, heldK = '', J = null, K = null, P = {}, built = null, crankA = 0, beast = null, shotT = 0, fl = 0;
   // ---- small things, each sewn into as few pieces as it can be
-  const make = (fn, at) => { const g = new T.Group(), mats = {}, m = n => mats[n] || (mats[n] = X.mat(n, at)), add = (geo, n, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const q = new T.Mesh(geo, m(n)); q.position.set(x, y, z); q.rotation.set(rx, ry, rz); g.add(q); return q; }; fn({ g, b: (n, w, h, d, ...a) => add(boxG(w, h, d), n, ...a), t: (n, r0, r1, h, ...a) => { const q = add(lathe([[0, .0005], [0, r0], [1, r1], [1, .0005]], 10), n, ...a); q.scale.y = h; return q; }, l: (n, rings, k, ...a) => add(lathe(rings, k), n, ...a) }); return meld(g); };
+  const make = (fn, at) => { const g = new T.Group(), mats = {}, m = n => mats[n] || (mats[n] = X.mat(n, at)), add = (geo, n, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const q = new T.Mesh(geo, m(n)); q.position.set(x, y, z); q.rotation.set(rx, ry, rz); g.add(q); return q; }; fn({ g, m, b: (n, w, h, d, ...a) => add(boxG(w, h, d), n, ...a), t: (n, r0, r1, h, ...a) => { const q = add(lathe([[0, .0005], [0, r0], [1, r1], [1, .0005]], 10), n, ...a); q.scale.y = h; return q; }, l: (n, rings, k, ...a) => add(lathe(rings, k), n, ...a) }); return meld(g); };
   const MODEL = {
-    sack: o => { o.l('camo', [[-.3, .02], [-.28, .13], [-.15, .185], [.05, .19], [.2, .17], [.28, .09], [.33, .1], [.34, .02]], 10, 0, 0, 0); o.b('webbing', .2, .025, .2, 0, .285, 0); },
-    logs: o => { for (const [x, y, r] of [[-.09, 0, .07], [.07, .01, .065], [-.01, .12, .06]]) o.t('wood', r, r * .92, .46, x + 0, y, .23, -1.5708); },
+    sack: o => { WARE0.into(o.g, '~sack', o.m); },
+    logs: o => { WARE0.into(o.g, '~logs', o.m); },
     billet: o => { o.t('wood', .085, .08, .34); }, half: o => { o.b('wood', .13, .34, .07); o.b('ply', .12, .33, .004, 0, 0, .037); },
-    bucket: o => { o.l('enamel', [[0, .001], [0, .11], [.27, .15], [.27, .144], [.015, .105]], 12); o.t('water', .135, .137, .004, 0, .22, 0); for (const s of [-1, 1]) o.b('metal', .008, .2, .008, s * .075, .36, 0, 0, 0, s * .82); o.b('wood', .09, .022, .022, 0, .43, 0); }, 
-    fodder: o => { o.b('moss', .5, .28, .34); o.b('reeds' in MATS ? 'olive' : 'olive', .46, .3, .3, .01, .01, .01, .05, .1); for (const x of [-.14, .14]) o.b('webbing', .02, .31, .37, x, 0, 0); for (let i = 0; i < 12; i++) o.b(i % 3 ? 'moss' : 'sand', .012, .012, .16 + (i % 4) * .04, (i * 37 % 11 - 5) * .045, .1 + (i % 3) * .03, (i % 2 ? 1 : -1) * .19, .3, i, 0); },
+    bucket: o => { WARE0.into(o.g, '~bucket', o.m); }, 
+    fodder: o => { WARE0.into(o.g, '~fodder', o.m); },
     axe: o => { o.t('gunwood', .015, .013, .62, 0, 0, 0); o.b('metal', .026, .07, .15, 0, .57, -.03); o.b('alloy', .008, .1, .03, 0, .57, -.11); }, 
     brush: o => { o.b('wood', .2, .035, .08); o.b('sand', .19, .03, .07, 0, -.03, 0); }, rag: o => { o.b('linen', .1, .02, .09); o.b('linen', .06, .03, .07, .02, .01, .02, .3, .4, .2); },
     knife: o => { o.b('gunwood', .018, .018, .1, 0, 0, .05); o.b('metal', .006, .026, .15, 0, 0, -.075); }, cup: o => { o.l('enamel', [[0, .001], [0, .034], [.08, .038], [.08, .034], [.01, .03]], 10); o.t('black', .033, .033, .002, 0, .066, 0); },
