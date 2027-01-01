@@ -1,0 +1,52 @@
+{
+"about": "The handheld on the wheel, on the hauler and on the boat.",
+"size": [
+960,
+540
+],
+"cols": 3,
+"gain": 1.5,
+"setup": "S.mode='play';G.dry=true;await G.go('zone');S.mode='play';const s=G.sites.zfly;if(G.site!==s)G.cross(s);window.step=n=>{for(let i=0;i<n;i++){S.hp=Math.max(S.hp,.5);G.dry=true;G.frame(.033)}};window.see=()=>{G.dry=false;G.frame(.016)};window.K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,bubbles:true}));S.third=true;S.pos.set(.6,0,1);step(3);let n=0,dr=0;G.WB.O.g.traverse(o=>{if(o.isMesh){dr++;n+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3}});return [n|0,dr,G.WB.where(),G.WB.O.g.position.toArray(),G.WB.action()&&G.WB.action()[0]]",
+"shots": [
+[
+"parked",
+"S.pos.set(-1.4,0,1.6);G.look2(-.95,-.12);step(6);see();return 1"
+],
+[
+"on",
+"S.third=true;S.pos.set(1.1,0,-1.2);G.look2(-1.5,-.1);step(6);K('KeyF',1);K('KeyF',0);step(40);G.look2(.7,-.12);step(2);see();return [S.ride&&S.ride.k,S.pos.toArray(),S.mode]"
+],
+[
+"third, up",
+"K('KeyM',1);K('KeyM',0);step(25);see();return [S.ride&&S.ride.k,document.body.classList.contains('mapping'),G.WB.O.g.position.toArray().map(v=>+v.toFixed(1)),G.site.name]"
+],
+[
+"driving with it up",
+"K('KeyW',1);step(40);see();K('KeyW',0);return [S.ride&&S.ride.k,document.body.classList.contains('mapping'),G.WB.O.g.position.toArray().map(v=>+v.toFixed(1)),G.site.name]"
+],
+[
+"first person",
+"S.third=false;K('Digit3',1);K('Digit3',0);step(20);see();return [S.ride&&S.ride.k,document.body.classList.contains('mapping'),G.WB.O.g.position.toArray().map(v=>+v.toFixed(1)),G.site.name]"
+],
+[
+"jobs page, F does not get off",
+"K('Digit2',1);K('Digit2',0);step(8);K('KeyF',1);K('KeyF',0);step(10);see();return [S.ride&&S.ride.k,document.body.classList.contains('mapping'),G.WB.O.g.position.toArray().map(v=>+v.toFixed(1)),G.site.name]"
+],
+[
+"down, then off",
+"K('KeyM',1);K('KeyM',0);step(60);K('KeyS',1);step(20);K('KeyS',0);K('KeyF',1);K('KeyF',0);step(15);const a=[S.ride&&S.ride.k,document.body.classList.contains('mapping'),G.WB.O.g.position.toArray().map(v=>+v.toFixed(1)),G.site.name];K('KeyM',1);K('KeyM',0);step(50);see();return [a,[S.ride&&S.ride.k,document.body.classList.contains('mapping'),G.WB.O.g.position.toArray().map(v=>+v.toFixed(1)),G.site.name]]"
+],
+[
+"hauler",
+"if(document.body.classList.contains('mapping')){K('KeyM',1);K('KeyM',0);step(20)}if(G.site!==G.sites.zrow)G.cross(G.sites.zrow);step(3);const H=()=>G.RI.H.position;S.hau.s=60;S.hau.d=1;step(3);S.third=false;S.pos.set(H().x,0,H().z+3);step(2);K('KeyF',1);K('KeyF',0);step(25);K('KeyM',1);K('KeyM',0);step(25);K('Digit1',1);K('Digit1',0);step(4);see();return [S.ride&&S.ride.k,document.body.classList.contains('mapping'),G.WB.O.g.position.toArray().map(v=>+v.toFixed(1)),G.site.name]"
+],
+[
+"hauler outside",
+"K('KeyV',1);K('KeyV',0);S.ride.inside=0;step(25);see();return [S.ride&&S.ride.inside,[S.ride&&S.ride.k,document.body.classList.contains('mapping'),G.WB.O.g.position.toArray().map(v=>+v.toFixed(1)),G.site.name]]"
+],
+[
+"boat",
+"if(document.body.classList.contains('mapping')){K('KeyM',1);K('KeyM',0)}S.ride=null;if(G.site!==G.sites.zrow)G.cross(G.sites.zrow);S.cutB={st:'dock',t:5,s:99};Own.money=900;S.pos.set(-54,0,51.8);G.look2(3.1416,-.4);step(6);K('KeyF',1);K('KeyF',0);step(60);K('KeyM',1);K('KeyM',0);G.look2(2.4,-.15);step(25);see();return S.ride&&S.ride.k"
+]
+]
+}
