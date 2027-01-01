@@ -12,7 +12,7 @@ def main():
     try:
         with sync_playwright() as p:
             b = p.chromium.launch(args=R.ARGS); g = R.page(b, [480, 270], errs)
-            T.boot(g, PORT); g.evaluate("run(5);(()=>{const p=GAME.S.pos.clone(),o=run;window.run=(n,d)=>{for(let i=0;i<n;i++){const S=GAME.S;S.pos.copy(p);S.dead=0;S.fade=0;Own.lamps.head=1;Own.lamp='head';S.torch=true;S.charge=1;S.vx=S.vz=0;o(1,d)}}})()")
+            T.boot(g, PORT); g.evaluate("run(5);(()=>{const p=GAME.S.pos.clone(),o=run;window.run=(n,d)=>{for(let i=0;i<n;i++){const S=GAME.S;S.pos.copy(p);S.dead=0;S.fade=1;Own.lamps.head=1;Own.lamp='head';S.torch=true;S.charge=1;S.vx=S.vz=0;o(1,d)}}})()")
             ks = sys.argv[1].split(",") if len(sys.argv) > 1 else g.evaluate("Object.keys(GUNS)")
             def shot(): g.evaluate("document.querySelectorAll('body>*:not(canvas)').forEach(e=>{if(!e.querySelector('canvas'))e.style.visibility='hidden'});GAME.dry=false;GAME.frame(.001);GAME.draw&&GAME.draw()"); im = Image.open(io.BytesIO(g.screenshot())).convert("RGB"); g.evaluate("GAME.dry=true"); return im
             for k in ks:

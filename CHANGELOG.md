@@ -27,6 +27,20 @@
 - Arms come off at the wrist, elbow or shoulder. Five arms, or about eleven rifle rounds in the cart, stop it. Two things to take from it.
 - nightward.js ties it to the game by wrapping makeWild, so main.js is unchanged.
 
+## Dimfall: look down and see yourself (1 January 2027)
+- In first person he now has a body. Looking down shows his own jacket, belt, legs and boots, in whatever he is wearing, moving the way he moves: walking, running, crouching, sliding and jumping.
+- His own arms hang at his sides while the gun is away, and give way to the first person hands when those come up, so there is never a spare pair.
+- He can look a little further down than before, far enough to see his boots.
+- Left out where it would get in the way: lying flat, aiming through a scope, riding, and the benches. Looks only, nothing about being seen or heard has changed.
+
+## Dimfall: every gun and close weapon rebuilt (Jan 2027)
+- All twenty guns redrawn to the standard of the new armour: bevelled dark metal, hoses, springs, fans and labels, with an ammunition counter on most. Colour is kept to small lamps and screens, one colour to each maker. Names, prices, damage and fire rates have not changed.
+- They unfold when drawn, open up when aimed and work when fired. Reloads have a hand that follows the moving part, in his own view and from outside.
+- Magazines, sights, barrels, silencers, stocks and under-barrel parts redrawn by maker. What fits what is the same as before (compared across every gun and part).
+- The twelve close weapons keep their shapes with the works put in (blades2.js): gears, belts, ratchets, valves, vanes and a guard that drops. More moves as each is switched on and when it lands.
+- New sound for all of it, a voice to each maker (ordnoise.js, bladenoise2.js). Shots, swings and blows are in both ears and a little different each time.
+- Finishes and furniture still take on every gun. Other people's guns use a plainer copy, so a crowd costs no more to draw.
+
 ## Dimfall: the delivery wheel's dash tells you something (1 January 2027)
 
 - The screen between the levers shows speed, the boost that is left and the health of the wheel, in place of a message that never changed.

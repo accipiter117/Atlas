@@ -1,0 +1,92 @@
+{
+"about": "His own body in ten outfits, and in every kind of movement",
+"size": [
+640,
+400
+],
+"cols": 5,
+"gain": 2.2,
+"setup": "await G.go('zone');G.HU.rest=1e9;G.SKY.wait=1e9;const st=document.createElement('style');st.textContent='body>*:not(canvas):not(script){visibility:hidden!important}';document.head.append(st);window.fr=(n,d=.033)=>{for(let i=0;i<n;i++){G.dry=i<n-1;G.frame(d);S.hp=1}};window.K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,bubbles:true}));S.third=S.tp=false;S.fade=1;fr(20);return [typeof G.OB,S.holK]",
+"shots": [
+[
+"vigil",
+"WEARKIT.setLook(Own.look,'vigil');G.dressMe();S.hol=true;fr(40);G.look2(0,-1.42);fr(4);return [G.OB.on,S.holK]"
+],
+[
+"anchorite",
+"WEARKIT.setLook(Own.look,'anchorite');G.dressMe();S.hol=true;fr(40);G.look2(0,-1.42);fr(4);return [G.OB.on,S.holK]"
+],
+[
+"recon",
+"WEARKIT.setLook(Own.look,'recon');G.dressMe();S.hol=true;fr(40);G.look2(0,-1.42);fr(4);return [G.OB.on,S.holK]"
+],
+[
+"monolith",
+"WEARKIT.setLook(Own.look,'monolith');G.dressMe();S.hol=true;fr(40);G.look2(0,-1.42);fr(4);return [G.OB.on,S.holK]"
+],
+[
+"siege",
+"WEARKIT.setLook(Own.look,'siege');G.dressMe();S.hol=true;fr(40);G.look2(0,-1.42);fr(4);return [G.OB.on,S.holK]"
+],
+[
+"junker",
+"WEARKIT.setLook(Own.look,'junker');G.dressMe();S.hol=true;fr(40);G.look2(0,-1.42);fr(4);return [G.OB.on,S.holK]"
+],
+[
+"rainhand",
+"WEARKIT.setLook(Own.look,'rainhand');G.dressMe();S.hol=true;fr(40);G.look2(0,-1.42);fr(4);return [G.OB.on,S.holK]"
+],
+[
+"legion",
+"WEARKIT.setLook(Own.look,'legion');G.dressMe();S.hol=true;fr(40);G.look2(0,-1.42);fr(4);return [G.OB.on,S.holK]"
+],
+[
+"wraith",
+"WEARKIT.setLook(Own.look,'wraith');G.dressMe();S.hol=true;fr(40);G.look2(0,-1.42);fr(4);return [G.OB.on,S.holK]"
+],
+[
+"courier",
+"WEARKIT.setLook(Own.look,'courier');G.dressMe();S.hol=true;fr(40);G.look2(0,-1.42);fr(4);return [G.OB.on,S.holK]"
+],
+[
+"vigil walks",
+"K('KeyW',1);WEARKIT.setLook(Own.look,'vigil');G.dressMe();S.hol=true;fr(40);fr(22);G.look2(0,-1.15);fr(4);return [G.OB.on,S.holK]"
+],
+[
+"recon runs, gun",
+"K('ShiftLeft',1);WEARKIT.setLook(Own.look,'recon');G.dressMe();S.hol=false;fr(40);fr(20);G.look2(0,-1.2);fr(4);return [G.OB.on,S.holK]"
+],
+[
+"slide",
+"S.hol=true;G.look2(0,-.3);fr(30);K('KeyC',1);fr(6);K('KeyC',0);const a=!!S.slide;fr(3);return [a,!!S.slide,G.OB.on]"
+],
+[
+"slide later",
+"fr(8);return [!!S.slide,G.OB.on]"
+],
+[
+"jump",
+"K('ShiftLeft',0);fr(40);S.crouchOn=false;G.look2(0,-1.1);fr(30);K('Space',1);fr(7);K('Space',0);return [S.fell,G.OB.on]"
+],
+[
+"prone",
+"K('KeyW',0);fr(30);S.crouchOn=true;K('KeyC',1);fr(40);K('KeyC',0);G.look2(0,-.9);fr(20);return [S.pr,G.OB.on]"
+],
+[
+"bandage",
+"S.crouchOn=false;S.pr=0;fr(60);S.hol=false;fr(30);G.look2(0,-1.2);fr(6);return [S.pr,S.crouch,G.OB.on]"
+],
+[
+"aim",
+"S.aimOn=true;fr(25);G.look2(0,-1.1);fr(3);S.aimOn=false;return [S.aim,G.OB.on]"
+],
+[
+"third after",
+"S.third=true;fr(30);G.look2(.6,-.2);fr(10);return [G.OB.on]"
+],
+[
+"first again",
+"S.third=false;fr(20);G.look2(0,-1.42);fr(5);return [G.OB.on]"
+]
+]
+}
