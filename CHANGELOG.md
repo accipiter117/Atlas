@@ -10,6 +10,10 @@
 - It walks the building's own waypoints, climbs stairs and sometimes a wall and ceiling. It does not go down to the ground floor. When it is in, the husks stay down there.
 - Arms come off at the wrist, elbow or shoulder. Five arms, or about eleven rifle rounds in the cart, stop it. Two things to take from it.
 - nightward.js ties it to the game by wrapping makeWild, so main.js is unchanged.
+## Dimfall: the handheld on a ride (Jan 2027)
+- M brings up the handheld on anything he rides, in both views, as a screen hanging to the right. His hands stay where they were. Driving, creep and lights still work, and F picks things on the screen instead of getting off until it is put away.
+- Seen from outside, the view steps aside so the machine stays in sight. Scene ridemap in dev/scenes.
+
 ## Dimfall: the new hauler and the new boat (Jan 2027)
 - The hauler is the Haldane FT-8 from the vehicle yard: a head on a neck that looks about, eight big wheels that follow the ground, claws round the freight, red neon and five dot boards. The boards say what is going on: being searched, something in the way, found.
 - At its stops the tail lift comes down. Under the cover he sits behind a wall of freight and sees over it. Holding C ducks him behind it, with a gap to look through.
