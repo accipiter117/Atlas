@@ -1,5 +1,11 @@
 # Changelog
 
+## Dimfall: shutting a helmet, seen from inside (Jan 2027)
+- First person. The plates come up from the jaw, in from the sides and down from the crown, real pieces with pads, bolts and hoses on their backs, and lock. It goes dark. Then the two eye pieces light, each with a small picture, and the two slide into one that fills the view. K again runs it backwards, with daylight coming in between the plates.
+- The rim of the eye piece stays round the corners of the view, lags a little when he turns, and moves out of the way when he aims.
+- For helmets with plate faces. Glass ones keep the plain visor for now. One inside for all of them so far: INHELM in inhelm.js has the list, the times and the colours.
+- The Helmet view setting turns it off.
+
 ## Dimfall: helmets and every mask filter the air (Jan 2027)
 - A shut helmet that covers the mouth is a gas mask. No mask goes on top of it. X shuts it if it is open, and changes the filter when it is spent.
 - The ten separate masks are real gas masks now. The one chosen at the mirror is the one X takes off and puts on. Under open helmets too (Rainhand, Courier, Rigger).
