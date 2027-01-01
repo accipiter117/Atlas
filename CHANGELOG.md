@@ -1,11 +1,28 @@
 # Changelog
 
+## Dimfall: creatures back where they belong (Jan 2027)
+- The clutter pass of 30 December kept its list of bins and bushes in `s.wild`, which already held each area's creature settings, so every area fell back to the default numbers. The clutter is in `s.dross` now.
+- The Lazaret has its seven husks again (three, on the ground floor, when the night nurse is in). Varga Stack, Ember Row, Stillwater and Gate Nine have their own numbers back too.
+
 ## Dimfall: the night nurse in the Lazaret (Jan 2027)
 - The Merrow NS-8 keeps the two upper floors of the Lazaret. In the test version it is always in; otherwise on about six trips in ten.
 - It sees by the same rules as the men and hears a little worse than they do. Shot in the head it goes blind, hears better, and keeps coming. An easy crouch makes no sound it can hear.
 - It walks the building's own waypoints, climbs stairs and sometimes a wall and ceiling. It does not go down to the ground floor. When it is in, the husks stay down there.
 - Arms come off at the wrist, elbow or shoulder. Five arms, or about eleven rifle rounds in the cart, stop it. Two things to take from it.
 - nightward.js ties it to the game by wrapping makeWild, so main.js is unchanged.
+## Dimfall: the new hauler and the new boat (Jan 2027)
+- The hauler is the Haldane FT-8 from the vehicle yard: a head on a neck that looks about, eight big wheels that follow the ground, claws round the freight, red neon and five dot boards. The boards say what is going on: being searched, something in the way, found.
+- At its stops the tail lift comes down. Under the cover he sits behind a wall of freight and sees over it. Holding C ducks him behind it, with a gap to look through.
+- The boat on the old cut is the Ormley SB-6. It swims with a plated tail, the man steers by a bar, and a shell of rubbish slides open at the dock and shuts over him.
+- How they behave has not changed: same road, stops, box, search, gate, fare and way home.
+- hauler.js and cutboat.js are the machines, trimmed from the yard's. bigrides.js gives them paint, lamps and signs. Lamps in ROAM (main.js) travel with what carries them. Scenes hauler and boat in dev/scenes.
+
+## Dimfall: shutting a helmet, seen from inside (Jan 2027)
+- First person. The plates come up from the jaw, in from the sides and down from the crown, real pieces with pads, bolts and hoses on their backs, and lock. Half a second of pure black. Then the inside, which is all small LED panels, comes on in a ripple from the middle out and clears to his whole view, with the corners dark. K again: the panels go out from the edges in, and daylight comes in between the plates.
+- The dark corners ease off when he aims.
+- Four outfits have their own. Rainhand: strips of sedge drop row by row, then the view comes back in rings, like rain on water. Shardcloak: sixteen panes of green glass run round and snap to, then clear shard by shard from the crack outwards. Anchorite: a guard shuts from both sides and one heavy mask comes down on gears, then three odd eyes open like a camera's. Vigil: the hood comes over in bands and black glass runs up from the throat, then two red cuts of light open into the view. Each has its own sounds.
+- Other helmets with plate faces share the panels. Glass ones keep the plain visor for now. INHELM in inhelm.js has the lists, times and colours.
+- The Helmet view setting turns it off.
 
 ## Dimfall: helmets and every mask filter the air (Jan 2027)
 - A shut helmet that covers the mouth is a gas mask. No mask goes on top of it. X shuts it if it is open, and changes the filter when it is spent.
