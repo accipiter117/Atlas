@@ -27,6 +27,17 @@
 - Arms come off at the wrist, elbow or shoulder. Five arms, or about eleven rifle rounds in the cart, stop it. Two things to take from it.
 - nightward.js ties it to the game by wrapping makeWild, so main.js is unchanged.
 
+## Dimfall: make the rig yours (Jan 2027)
+- At the mirror, under Kit, Carrier rig: a strap colour (six), a frame paint (six) and one keepsake that always hangs on it: a pot plant, one small boot, keys to somewhere, a light in a jar or a tin walker. All by click or tap, free, and only for looks. No key has changed.
+- The armour goes on deciding the look of the rig until he picks something, and As it came gives it back.
+- A keepsake takes no space in the pack, is never in the bag or the store, and cannot be sold, dropped or lost. It has a hook that nothing else uses. When he sets the rig down he stands it on top, where you can see it.
+- What you pick shows on the frame, the straps and the clip-on part together: on his back, in the mirror, on the backpack screen and when he unloads at home. Nobody else's rig changes. Surprise me and Standard issue leave it alone.
+- Rain, mud and wear now show on the frame and clip-on as well as the load, over the paint.
+- Saved with your clothes. Older saves and outfits load with the rig as it came.
+- Held from behind, a man with a rig has it shoved round to his side instead of your body going through it.
+- Rigs on the fallen no longer sink into the floor. They ride up, lie with the slope or the steps, and come off beside a man who falls sitting against a wall.
+- Scene rigmine in dev/scenes.
+
 ## Dimfall: other people carry rigs (Jan 2027)
 - Pickers, dockers, yardmen, technicians and some guards now carry rigs of their own, in three sizes. What a man has is settled first and his rig shows exactly that: one piece for each thing, his spare rifle on the side, a spare helmet underneath. You can tell who is worth following from a distance, and nobody minds being watched.
 - Rob him the way you always could. Search him, then open your pack beside him and take what you want off the rig. What you take goes from it, and the rest stays.
