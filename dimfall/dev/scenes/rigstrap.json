@@ -62,7 +62,7 @@
   ],
   [
    "walk off",
-   "pick('Camera');window.c=clickDo('Strap it on');step(20);K('KeyW',1);step(20);K('KeyW',0);step(40);see();return [c,G.INV.on,Own.rig.out,S.bag.length]"
+   "pick('Fuel can');window.c=clickDo('Strap it on');step(20);const u=G.LD.plan().o.top,j=G.INV.jobs.length;K('KeyW',1);step(20);K('KeyW',0);step(40);see();return [c,j,u,G.INV.on,Own.rig.out,G.LD.plan().o.top,S.bag.length]"
   ],
   [
    "inside",
