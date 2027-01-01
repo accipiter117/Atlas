@@ -23,11 +23,17 @@ uniform float uMine,uDyn; varying float vSl;
 #ifdef ARR
 attribute float lay; varying float vLay; varying vec4 vPar; varying vec3 vEm; uniform highp sampler2D tPar;
 #endif
+#ifdef WEAR
+varying vec3 vP;
+#endif
 attribute vec2 bake; attribute vec4 vis; attribute vec3 glow; varying vec3 vG; uniform vec2 uRes,uOff; uniform float uTime,uSway,uGround; uniform vec4 uAt; uniform vec3 uTrod;
 varying vec3 vW,vN; varying vec2 vUv,vB; varying vec4 vV;
 void main(){
 #ifdef ARR
   { int l=int(lay+.5); vLay=lay; vPar=texelFetch(tPar,ivec2(l,0),0); vEm=texelFetch(tPar,ivec2(l,1),0).rgb; }
+#endif
+#ifdef WEAR
+  vP=position;
 #endif
   vUv=uv; vB=bake; vV=vis; vG=glow; vec4 w=modelMatrix*vec4(position,1.);
   if(uSway>0.&&uTrod.z>.01){ float d=distance(w.xz,uTrod.xy); w.y*=mix(.05,1.,smoothstep(uTrod.z*.7,uTrod.z,d)); } /* trodden down where you stand to go through your bag */
@@ -44,11 +50,19 @@ varying float vLay; varying vec4 vPar; varying vec3 vEm; uniform highp sampler2D
 #define uTint vec3(vPar.w)
 #define uSpec vPar.x
 #define uBump vPar.y
+#ifdef WEAR
+#define uPud 0.
+#else
 #define uPud vPar.z
+#endif
 #define uEmis vEm
 #define PICTURE texture(tArr,vec3(vUv,floor(vLay+.5)))
 #else
 #define PICTURE texture2D(tMap,vUv)
+#endif
+// What he carries shows the trip: rain soaks cloth and card and only shines on the rest (vPar.z says which), mud climbs from the bottom, and bullets leave holes. uWear: wet, mud from below, mud on the outside, how many holes
+#ifdef WEAR
+varying vec3 vP; uniform vec4 uWear; uniform vec3 uHole[12];
 #endif
 ${GLSL_LIGHT}
 float h1(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
@@ -60,6 +74,12 @@ void main(){ vec4 t=PICTURE; if(t.a<.5) discard; if(uThin>0.){ float q=mod(floor
   if(uStatic>.5){ vec2 q=floor(vUv*vec2(90.,68.)); float s=h1(q+floor(uTime*18.)); float bar=smoothstep(.0,.25,abs(fract(vUv.y+uTime*.17)-.5)); gl_FragColor=vec4(sqrt(uEmis*(s*s*.9+.08)*(.4+.6*bar)/4.),1.); return; }
   float gore=0.; if(uGore>.5){ float q=h1(floor(vUv*34.))*.6+h1(floor(vUv*11.)+3.)*.4; for(int i=0;i<6;i++) if(uHit[i].w>0.) gore=max(gore,smoothstep(1.,.72,distance(vW,uHit[i].xyz)/uHit[i].w+(q-.5)*.95)); alb=mix(alb,vec3(.075,.004,.003)*(.6+.8*q),gore*.94); }
   vec3 V=normalize(cameraPosition-vW); vec3 n=normalize(vN); if(dot(n,V)<0.) n=-n; vec3 n0=n;
+#ifdef WEAR
+  float wk=0.,md=0.; if(uWear.x+uWear.y+uWear.z>.002){ float q=vn(vP.xy*9.+vP.z*7.)*.6+vn(vP.zy*29.+vP.x*23.)*.4; wk=smoothstep(0.,.6,uWear.x*1.9-.7*q-.3*(1.-max(n0.y,0.)));
+    md=smoothstep(.09,-.13,vP.y-mix(-.46,.34,uWear.y)+(q-.5)*.42)*step(.004,uWear.y); md=max(md,smoothstep(.62,.72,q*.8+uWear.z*.27)*smoothstep(.16,.34,vP.z+abs(vP.x)*.5)*step(.004,uWear.z));
+    alb*=1.-wk*mix(.14,.58,vPar.z); alb=mix(alb,vec3(.085,.060,.036)*(.5+q)*mix(1.25,.75,uWear.x),md*.7); }
+  if(uWear.w>.5) for(int i=0;i<12;i++){ if(float(i)>=uWear.w) break; float d=distance(vP,uHole[i]); if(d<.052){ float e=d+(h1(floor(vP.xy*160.)+floor(vP.z*160.))-.5)*.011; alb=e<.023?vec3(.002):mix(alb,alb*1.4+vec3(.07),1.-smoothstep(.024,.044,e)); } }
+#endif
   if(uBump>0.){ float l=dot(t.rgb,vec3(.34)); vec3 dx=dFdx(vW),dy=dFdy(vW); vec3 r1=cross(dy,n),r2=cross(n,dx); float det=dot(dx,r1); vec3 g=sign(det)*(dFdx(l)*r1+dFdy(l)*r2); float k=clamp(1.-length(cameraPosition-vW)/14.,0.,1.); n=normalize(n-g/max(abs(det),1e-5)*uBump*k*.02); }
   vec2 B=mix(vB,uDB,uDyn); vec4 S=mix(vV,uDV,uDyn);
   float pud=0.,refl=0.; if(uPud>0.&&n0.y>.85){ vec2 g=vW.xz+uOff; float op=smoothstep(.12,.45,B.x),q=vn(g*.33)*.58+vn(g*.93+7.)*.3+vn(g*2.9)*.12,th=mix(.72,.60,op)-uWetK*op*.13; pud=smoothstep(th,th+.045,q)*min(uPud*1.5,1.)*(1.-smoothstep(.04,.13,vSl)); refl=max(pud*.96,uPud*(.13+.34*uWetK*op)); alb*=1.-.6*pud-.35*refl*(1.-pud); float w=uWetK*op; vec2 r=vec2(vn(g*8.+uTime*2.6),vn(g*8.+31.-uTime*2.3))-.5; n=normalize(mix(n,vec3(r.x*(.03+.16*w+.5*uThud),1.,r.y*(.03+.16*w+.5*uThud)),pud)); } vec3 st=vec3(0.);
@@ -73,7 +93,11 @@ void main(){ vec4 t=PICTURE; if(t.a<.5) discard; if(uThin>0.){ float q=mod(floor
   if(uSC.x>0.){ vec3 q=vW-uSP; float s=dot(q,uSD); if(s>0.&&s<uSL+3.){ float R=1.+s*.075,k=smoothstep(R,R*.72,length(q-uSD*s))*smoothstep(.10,.42,B.x); if(k>0.){ vec3 L=-q/length(q),e=uSC*k*1.9; c+=alb*e*max(mix(dot(n,L),.6,max(uWrap,.2)),0.); sp+=e*pow(max(dot(n,normalize(L+V)),0.),40.)*.6; if(refl>.01) st+=e*smear(L,V,pud)*.7; } } }
   c+=st*refl*(.10+.55*pud);
   float wet=uWetK*(uDyn>.5?.03:.8)*step(.3,B.x)+uSpec*smoothstep(.16,.42,1.-dot(t.rgb,vec3(.34)));
-  wet=max(wet,gore*.3); c+=sp*wet; c+=t.rgb*t.rgb*uEmis; gl_FragColor=vec4(sqrt(clamp(c/4.,0.,1.)),uMine>.5?0.:1.-refl*.9); }`;
+  wet=max(wet,gore*.3);
+#ifdef WEAR
+  wet=mix(wet+wk*mix(.3,.03,vPar.z),.06*uWear.x,md);
+#endif
+  c+=sp*wet; c+=t.rgb*t.rgb*uEmis; gl_FragColor=vec4(sqrt(clamp(c/4.,0.,1.)),uMine>.5?0.:1.-refl*.9); }`;
 const QUAD_V = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
 // The air is looked at as it is drawn, hills and all, so every light in it is lifted to match
 const LIFTED = /\bu(MP|XP|LP|FP|GP|LA|LB|Smk|Ball|BA|BB|B0|B1|FA|FB|AA|AB|GA|GB)\b/g;
