@@ -1,0 +1,80 @@
+{
+ "about": "Coming home with a full rig and laying it out",
+ "size": [
+  720,
+  480
+ ],
+ "cols": 5,
+ "gain": 1.5,
+ "setup": "S.mode='play';G.dry=true;await G.go('zone');S.mode='play';if(G.site!==G.sites.zcamp)G.cross(G.sites.zcamp);\nconst st=document.createElement('style');st.textContent='#hud,.hud,#say,#note,#sub,#goal,#feed,#load,#still,.cap,#him{display:none!important}';document.head.append(st);document.body.classList.add('x');\nwindow.step=(n,d)=>{for(let i=0;i<n;i++){for(const g of G.RD.all)if(!g.dead){g.dead=1;g.root.visible=false}S.zapT=0;S.pain=0;S.hp=Math.max(S.hp,.9);G.dry=true;G.frame(d||.033)}};window.see=()=>{G.dry=false;G.frame(.016)};\nwindow.K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,bubbles:true}));\nS.third=true;S.pos.set(0,0,40);\nwindow.LOOT1=['Tinned peaches','Tinned stew','Water bottle','Painkillers','Morphine','Short slugs','Copper coil','Scrap metal','Camera','Umbrella','Desk fan','Servo hand','Fuel can'];\nwindow.give=(...l)=>{S.bag.push(...l)};window.tri=()=>{const m=G.me;let n=0,c=0;m.root.traverse(o=>{if(o.isMesh&&o.visible){c++;n+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3}});return [n|0,c]};\nOwn.look=lookOf();WEARKIT.setLook(Own.look,'hauler');G.dressMe();Own.pack=2;\nwindow.at=(y,p)=>{G.look2(y,p||-.1);step(12)};at(0);await new Promise(r=>setTimeout(r,10));give(newGun('kalash'),WEARKIT.SETS.recon.name+' helmet',WEARKIT.SETS.siege.name+' chest','Fuel can','Desk fan','Flight recorder','Tinned stew','Copper coil','Painkillers','Camera','Camera','Umbrella');while(hasRoom(S.bag,'Camera'))S.bag.push('Camera');step(20);window.count=l=>{const c={};for(const n of l)c[n]=(c[n]||0)+1;return c};window.b0=count(Own.stash);window.bagged=S.bag.slice();window.same=()=>{const c=count(Own.stash),b=count(bagged.map(G.items.fixItem));return [...new Set([...Object.keys(c),...Object.keys(b0),...Object.keys(b)])].filter(n=>(c[n]||0)!==(b0[n]||0)+(b[n]||0))};window.arrive=async()=>{G.finish(true);const d=same();await G.go('home');S.mode='play';return d};return [S.bag.length,typeof G.finish]",
+ "shots": [
+  [
+   "arrive",
+   "const d=await arrive();S.third=true;G.look2(-.35,-.25);step(3);see();return [d,G.UN.look(),G.LD.plan()&&G.LD.plan().o.gun]"
+  ],
+  [
+   "down",
+   "step(40);see();return G.UN.look()"
+  ],
+  [
+   "p0",
+   "step(9);see();return G.UN.look().down"
+  ],
+  [
+   "p1",
+   "step(8);see();return G.UN.look().down"
+  ],
+  [
+   "p2",
+   "step(9);see();return G.UN.look().down"
+  ],
+  [
+   "p3",
+   "step(8);see();return G.UN.look().down"
+  ],
+  [
+   "p4",
+   "step(9);see();return G.UN.look().down"
+  ],
+  [
+   "p5",
+   "step(8);see();return G.UN.look().down"
+  ],
+  [
+   "p6",
+   "step(9);see();return G.UN.look().down"
+  ],
+  [
+   "p7",
+   "step(8);see();return G.UN.look().down"
+  ],
+  [
+   "p8",
+   "step(9);see();return G.UN.look().down"
+  ],
+  [
+   "p9",
+   "step(8);see();return G.UN.look().down"
+  ],
+  [
+   "p10",
+   "step(9);see();return G.UN.look().down"
+  ],
+  [
+   "p11",
+   "step(8);see();return G.UN.look().down"
+  ],
+  [
+   "after",
+   "step(60);see();return [G.UN.look(),G.CA.q,same(),Own.load,S.bag.length]"
+  ],
+  [
+   "looking down",
+   "G.look2(-1,-.5);step(3);see()"
+  ],
+  [
+   "gone",
+   "G.look2(0,0);S.pos.set(0,0,-7);step(40);see();return G.UN.look()"
+  ]
+ ]
+}
