@@ -1,5 +1,12 @@
 # Changelog
 
+## Dimfall: shutting a helmet, seen from inside (Jan 2027)
+- First person. The plates come up from the jaw, in from the sides and down from the crown, real pieces with pads, bolts and hoses on their backs, and lock. Half a second of pure black. Then the inside, which is all small LED panels, comes on in a ripple from the middle out and clears to his whole view, with the corners dark. K again: the panels go out from the edges in, and daylight comes in between the plates.
+- The dark corners ease off when he aims.
+- Four outfits have their own. Rainhand: strips of sedge drop row by row, then the view comes back in rings, like rain on water. Shardcloak: sixteen panes of green glass run round and snap to, then clear shard by shard from the crack outwards. Anchorite: a guard shuts from both sides and one heavy mask comes down on gears, then three odd eyes open like a camera's. Vigil: the hood comes over in bands and black glass runs up from the throat, then two red cuts of light open into the view. Each has its own sounds.
+- Other helmets with plate faces share the panels. Glass ones keep the plain visor for now. INHELM in inhelm.js has the lists, times and colours.
+- The Helmet view setting turns it off.
+
 ## Dimfall: helmets and every mask filter the air (Jan 2027)
 - A shut helmet that covers the mouth is a gas mask. No mask goes on top of it. X shuts it if it is open, and changes the filter when it is spent.
 - The ten separate masks are real gas masks now. The one chosen at the mirror is the one X takes off and puts on. Under open helmets too (Rainhand, Courier, Rigger).
