@@ -15,4 +15,5 @@ three = [n for n in names if 'three' in n]
 for n in three: shutil.copy(os.path.join(game, n), out + '/' + os.path.basename(n))
 for n in os.listdir(here):
     if n.endswith(('.js', '.html', '.css')): shutil.copy(os.path.join(here, n), out + '/' + n)
+shutil.copytree(os.path.join(game, 'art'), out + '/art', dirs_exist_ok=True) # pictures of the armour
 print(len(own), 'files', three, sum(os.path.getsize(out + '/' + f) for f in os.listdir(out) if os.path.isfile(out + '/' + f)) // 1024, 'KB')
