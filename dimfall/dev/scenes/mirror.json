@@ -1,0 +1,10 @@
+{"size":[900,560],"cols":3,"gain":1.2,"setup":"await G.go('home');S.mode='play';if(G.HU)G.HU.rest=1e9;Object.assign(lookOf(),{head:'bare',face:'bare',rig:'none',pack:'none',cut:'field',neck:'none'});G.dressMe();G.openPanel('wardrobe');window.fr=(n,d=.033)=>{for(let i=0;i<n;i++){G.dry=i<n-1;G.frame(d)}};window.tap=t=>{const b=[...document.querySelectorAll('#list button')].find(b=>b.textContent===t||b.querySelector('b')&&b.querySelector('b').textContent===t);if(!b)throw new Error('no '+t);b.click()};window.nap=n=>new Promise(r=>setTimeout(r,n));tap('Person');await nap(900);return [G.me.P.hip,[...document.querySelectorAll('#list button')].map(b=>b.textContent).join('|')]","shots":[
+["person","fr(30);await nap(600);fr(2);return 1"],
+["build","tap('Build');fr(40);return G.me.P.hip"],
+["heavy","tap('Heavy');fr(40);const b=new THREE.Box3().setFromObject(G.me.root);return [G.me.P.hip,Own.look.body.belly]"],
+["gaunt","tap('Gaunt');fr(40);return [G.me.P.hip,G.me.head.position.y*G.me.sc]"],
+["woman","tap('Real');tap('Woman');fr(40);return [Own.look.self,G.me.sc]"],
+["face","tap('Back');tap('Face');fr(60);const r=document.querySelectorAll('#list input')[1];r.value=1;r.oninput();await nap(250);fr(3);return [document.querySelectorAll('#list input').length,Own.look.body]"],
+["age","tap('Back');tap('Age');tap('Scar');fr(50);return Own.look.self"],
+["as I was","tap('As I was');fr(20);return [Own.look.self,JSON.stringify(Own.look.body).length]"],
+["reload","const j=JSON.parse(JSON.stringify(Own));const a=PHYS.clean({waist:9,chest:'x',evil:3}),b=PHYS.clean('no'),c=PHYS.self({self:{age:'z',eye:'__proto__',fem:1}});return [a,b,c]"]]}

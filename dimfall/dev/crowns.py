@@ -7,7 +7,7 @@ import sys
 from playwright.sync_api import sync_playwright
 import run as R
 LIMIT = 6 # millimetres the middle may lie below the ring
-FINE = {"conem", ("jnk", "up")} # a shallow dish with a floor in it, and a grille folded up on top
+FINE = {"conem", ("jnk", "up"), ("lgn", "up"), ("legion", "up")} # a shallow dish with a floor in it, a grille folded up on top, and an eyepiece folded up on top
 OPEN = {"bare", "band", "headset", "half_", "exo_", "weld", "courier", ("vigl", "up")} # hair is meant to show on top
 JS = r"""async ([quick, only]) => { const G = GAME, T = THREE; await G.go('home'); G.HU && (G.HU.rest = 1e9); fq(5); const W = 64, B = .07, rn = new T.WebGLRenderer({ antialias: false }), tg = new T.WebGLRenderTarget(W, W, { minFilter: T.NearestFilter, magFilter: T.NearestFilter }), cam = new T.OrthographicCamera(-B, B, B, -B, 0, 1), px = new Uint8Array(W * W * 4), sc = new T.Scene(), out = [];  cam.layers.enableAll();
   sc.overrideMaterial = new T.ShaderMaterial({ side: T.DoubleSide, vertexShader: 'varying float d; void main(){ vec4 v = modelViewMatrix * vec4(position, 1.); d = -v.z; gl_Position = projectionMatrix * v; }', fragmentShader: 'varying float d; void main(){ float v = clamp(1. - d / .5, 0., 1.) * 255.; gl_FragColor = vec4(floor(v) / 255., fract(v), 0., 1.); }' });
