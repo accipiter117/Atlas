@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: strapping it on, and unloading at home (Jan 2027)
+- In the backpack screen, a long gun, a helmet or a big find has a new choice, Strap it on. He kneels to the rig, swings it round, lays the thing on the outside and pulls the ratchet tight. Walking off or being hurt stops it, and nothing is lost because the thing never leaves the bag. Put it inside undoes it. The choice is saved, and ends when the thing leaves the bag. Nothing else starts the movement, and there is no new key.
+- Coming home, he sets the rig down and lays out the best of what he brought on the floor, piece by piece, about six seconds in all. Any step or key skips it. It is only for show: the loot is in the store before he comes in. What is on the floor goes when he sells it, or once he has walked off and looked away.
+- With reduced motion set, both happen at once with no movement.
+- A tall thing tied on top takes the place of whatever was highest, so the load stays below the top of his head.
+- With a full load he stands a little off a wall in cover, and keeps clear of door frames. Only how he is drawn moves.
+- New file unload.js. Scenes rigstrap and righome in dev/scenes.
+
 ## Dimfall: the carrier rig, loaded with what you really have (Jan 2027)
 - One rig in place of every old pack, in three sizes that match the packs you buy (12, 20 and 28 spaces). Each set of armour keeps the best part of its old pack, clipped to the left side. Pack size carries over, and it can still be put out of sight at the mirror.
 - It fills from the real bag. Small things become crates, sacks, tins and cases that suit what you are carrying. A spare long gun goes on the bracket with its own parts and paint, a spare helmet hangs by its strap, and the best find is lashed on top. What is already on stays put as you add more, and each trip is packed differently.
