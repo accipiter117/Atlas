@@ -9,7 +9,7 @@ function makeOwnBody(X) {
   const ARM = k => [8 + k, 10 + k, 12 + k, 16 + k];
   // The same clothes with the head, the collar and the hidden arms drawn in to a point under the collar. Worked out once for each set of clothes and each pair of arms
   const cut = (c, arms) => { const key = 'own' + arms; if (c[key]) return c[key]; const gone = new Set([1, ...(arms & 1 ? [] : ARM(0)), ...(arms & 2 ? [] : ARM(1))]), b = c.bind.slice(), i3 = c.b.slice(), w = c.w.slice(), y0 = BIND[0].elements[13] + OWNBODY.top; let some = 0;
-    const pin = [0, 1].map(k => { const e = BIND[8 + k].elements; return [e[12] * .8, Math.min(y0, e[13]) - .01, e[14]]; }), lost = new Uint8Array(c.N);
+    const pin = [0, 1].map(k => { const e = (me.bind_ || BIND)[8 + k].elements; return [e[12] * .8, Math.min(y0, e[13]) - .01, e[14]]; }), lost = new Uint8Array(c.N);
     for (let i = 0, j = 0; i < c.N; i++, j += 3) { let out = 0, arm = -1, most = 0, trunk = 0; for (let k = 0; k < 3; k++) { const v = w[j + k], o = i3[j + k]; if (v <= 0) continue; if (o === 0) trunk += v; if (gone.has(o)) { out += v; if (v > most) { most = v; arm = o === 1 ? 2 : o % 2; } } }
       if (out > 0) { w[j] = 1; w[j + 1] = w[j + 2] = 0; i3[j] = 0; if (out > .5) { lost[i] = 1; const p = arm === 2 ? [0, y0 - .01, .02] : pin[arm]; b[j] = p[0]; b[j + 1] = p[1]; b[j + 2] = p[2]; } trunk = 1; } if (trunk > .5 && b[j + 1] > y0) b[j + 1] = y0; if (!lost[i]) some++; }
     // loose cloth that starts on a part he has lost, or hangs from his neck, would fly about. It goes too
