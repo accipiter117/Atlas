@@ -16,7 +16,7 @@ float gc(vec3 w,vec3 P,vec3 D,vec3 A,vec3 B,float R){ if(any(lessThan(w,A))||any
 uniform vec3 uFP[4],uFC[4],uFA[4],uFB[4]; uniform vec3 uLA[2],uLB[2],uLH[2];
 bool inbox(vec3 w,vec3 a,vec3 b){ return !(any(lessThan(w,a))||any(greaterThan(w,b))); }
 float cone(vec3 w){ float c=1.-(1.-dot(normalize(w-uTP),uTD))*uTK; return smoothstep(.885,.965,c)*.55+smoothstep(.965,.995,c)*.9+smoothstep(.80,.9,c)*.05; }`;
-const VERT = `
+let VERT = `
 ${GLSL_LAND}
 uniform float uMine,uDyn; varying float vSl;
 

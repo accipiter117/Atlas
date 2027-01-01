@@ -5,6 +5,7 @@
 - Every world keeps to two colours. This one is blue and purple, and only small things (a fire, a seed bag, a lamp) may be anything else.
 - His own character, guns, pack, saves and every movement. He wades, slows as it deepens, and sinks where he cannot stand. Big pads hold him for about two seconds. The tide takes eight minutes to come and go.
 - The crashsite is his base here: a wrecked ship (a stand-in), a sheet, a fire, a bed roll, a rack and a crate.
+- The speeder and both line walkers from the vehicle yard stand by the wreck and can be driven. Only the speeder crosses open water, so only it reaches the islands, and thick growth stops it. The walkers step through the growth but cannot cross open water. They kneel when he comes near.
 - The handheld has a survey of the bog, and the pause screen has the same names to go straight to. No key was changed.
 - dimfall/dev/make_bog.py makes the page. The live game has small hooks for it that do nothing unless a place says it is the bog.
 
