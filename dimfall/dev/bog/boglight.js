@@ -37,7 +37,7 @@ attribute vec4 mixw; varying vec4 vM;
 #endif
 void main(){ vec3 p=position,n=normal; vUv=uv; float sway=0.;
 #ifdef PLANT
-  float c=cos(iP.w),s=sin(iP.w); vec3 q=vec3(p.x*iS.x,p.y*iS.y,p.z*iS.x); q=vec3(q.x*c-q.z*s,q.y,q.x*s+q.z*c); n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c); vec4 w=vec4(iP.xyz+q,1.); vK=vec4(floor(iS.z),kin.y,floor(fract(iS.z)*10.+.5)/10.,iS.w*kin.z); sway=kin.y*p.y*p.y*iS.y;
+  float c=cos(iP.w),s=sin(iP.w); vec3 q=vec3(p.x*iS.x,p.y*iS.y,p.z*iS.x); q=vec3(q.x*c-q.z*s,q.y,q.x*s+q.z*c); n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c); vec4 w=vec4(iP.xyz+q,1.); w.y+=modelMatrix[3].y; vK=vec4(floor(iS.z),kin.y,floor(fract(iS.z)*10.+.5)/10.,iS.w*kin.z); sway=kin.y*p.y*p.y*iS.y;
   vec2 d=w.xz-uMe.xz; float l=length(d)+.01,k=(1.-smoothstep(.25,1.15,l))*step(.12,p.y)*uMe.w; w.xz+=d/l*k*.55*p.y; w.y-=k*.35*p.y*iS.y; /* pushed aside where he walks */
 #else
   vec4 w=modelMatrix*vec4(p,1.); n=normalize(mat3(modelMatrix)*n); float id=fract(modelMatrix[3].x*.37+modelMatrix[3].z*.73); vK=vec4(kin.x,kin.y,id,kin.z*(.86+.28*id)); sway=kin.y;

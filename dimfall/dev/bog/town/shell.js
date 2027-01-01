@@ -1,6 +1,6 @@
 // What Hagg buildings are made of, worked out by the graphics chip and not painted: white metal in fitted panels, dark frames, bronze, boards, real glass, and windows with a room behind them.
 // Every corner carries: kin = [what it is, how light it is, how open it stands to the sky and its neighbours, a number of its own], ex = four more, used by windows and lights.
-// What it is: 0 white metal, 1 dark frame, 2 bronze, 3 deck boards, 4 a window with a room behind, 5 light, 7 lining, 8 soil, 9 sun panel, 10 floor indoors, 12 violet paint, 13 cloth, 14 white metal in one piece; 30 to 46 are the dredger's: 30 her side, 31 machine paint, 32 chequer plate, 33 chrome, 34 black lacquer, 35 red lacquer, 36 carpet, 37 grating, 38 stripes, 39 gold, 40 buttoned leather, 41 belt, 42 spoil; 100 and up: a picture from the stack
+// What it is: 0 white metal, 1 dark frame, 2 bronze, 3 deck boards, 4 a window with a room behind, 5 light, 7 lining, 8 soil, 9 sun panel, 10 floor indoors, 12 violet paint, 13 cloth, 14 white metal in one piece, 15 blue paint, 16 plum; 30 to 46 are the dredger's: 30 her side, 31 machine paint, 32 chequer plate, 33 chrome, 34 black lacquer, 35 red lacquer, 36 carpet, 37 grating, 38 stripes, 39 gold, 40 buttoned leather, 41 belt, 42 spoil; 100 and up: a picture from the stack
 'use strict';
 const TOWNSHADE = (() => {
   const VERT = `
@@ -57,6 +57,7 @@ void main(){ if(uFlip>.5&&vW.y<uSea+.02) discard; vec3 V=uCam-vW; float D=length
     // where the rain has run off it, where it has been knocked, and a green tinge where it never dries
     float run=vn(vec2(uv.x*6.5+sd*5.,uv.y*.42))*vn(vec2(uv.x*17.,uv.y*.9+4.)); alb*=1.-smoothstep(.34,.62,run+(1.-ao)*.22)*.34; alb=mix(alb,vec3(.085,.075,.105),smoothstep(.66,.86,(1.-ao)*.85+fine*.32)*.62); float chip=smoothstep(.80,.86,vn(uv*23.+sd*9.)*.6+lip*.34+vn(uv*5.)*.1); alb=mix(alb,vec3(.13,.12,.16),chip*step(px,.03)); rough+=chip*.3;
   }
+  else if(id>14.5&&id<16.5){ float a=vn(uv*1.7+sd*5.)*.6+vn(uv*7.)*.4; alb=mix(id<15.5?vec3(.060,.082,.200):vec3(.185,.080,.215),id<15.5?vec3(.085,.115,.255):vec3(.235,.110,.265),a); alb*=1.-.25*smoothstep(.62,.8,vn(vec2(uv.x*9.,uv.y*.9)+sd)); rough=.42; } // 15 blue and 16 plum: paint on small things, looked after
   else if(id>13.5&&id<14.5){ alb=vec3(.60,.62,.68)*(.94+.1*big); float run=vn(vec2(uv.x*6.5+sd*5.,uv.y*.42))*vn(vec2(uv.x*17.,uv.y*.9+4.)); alb*=1.-smoothstep(.36,.66,run+(1.-ao)*.2)*.28; alb=mix(alb,vec3(.085,.075,.105),smoothstep(.70,.90,(1.-ao)*.85+fine*.32)*.5); rough=.34; metal=.3; }
   else if(id<1.5){ alb=vec3(.040,.040,.060)*(.8+.5*fine); rough=.42; metal=.5; }
   else if(id<2.5){ alb=mix(vec3(.26,.155,.085),vec3(.14,.12,.13),smoothstep(.45,.75,big*.5+fine*.5)); rough=.28; metal=1.; }

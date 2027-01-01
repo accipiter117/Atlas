@@ -1,5 +1,14 @@
 # Changelog
 
+## Dimfall: Sallow Market, lived in (Jan 2027, on the bog's own page, not in the live game)
+- Matthew's note: more clutter at the market too. The Dredger's is a gang's mess. This is a working town's: goods, tools, washing and deliveries, all of it clean, mended and wanted by somebody.
+- The market hall: a soup kitchen, a cloth seller, a bench for mending drones, racks of seedlings, a notice board, goods spread on mats, baskets and sacks round every pillar, and lanterns, eels, pans and washing overhead.
+- The rest of town: each corner of the ring has its own trade, things hang on the rails, lights and washing run from post to post, every house has something outside its door, the dock is stacked with nets and eel traps, and loaded rafts are tied up on the water.
+- About 190 small things find their own places. Each must stand against a wall or a rail, and may only be put down if everybody can still get past.
+- New clean blue and plum paint, so that nothing in town looks rusty.
+- Plants on the floating market now rise and fall with the tide. They used to sink into their pots at high water.
+- dimfall/dev/bog/town/bustle.js.
+
 ## Dimfall: the Dredger, lived in (Jan 2027, on the bog's own page, not in the live game)
 - Matthew's note: it needs more clutter, because this is an industrial machine refurbished into a criminal hideout. So every room now has two layers.
 - The machine, still showing: ducts, girders, chain hoists, valves, dials, control desks, warning plates and cable everywhere. A drive shaft turns in a cage in the middle of the card room with a drinks shelf round it, a great gear comes up through the floor under the window, the sump pump stands in the strong room, and the Purser sleeps on the old bridge with its desk, wheel and telegraph still in it.
