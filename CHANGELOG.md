@@ -1,5 +1,12 @@
 # Changelog
 
+## Dimfall: the delivery wheel's dash tells you something (1 January 2027)
+
+- The screen between the levers shows speed, the boost that is left and the health of the wheel, in place of a message that never changed.
+- The wheel has health of its own, saved with it. Crashes and running men over wear it down. Under 70% it pulls to one side, under 35% the motor is weak, and at nothing it only crawls. Mending still costs 2 scrap and puts it back to 100%.
+- A wheel that was bent or weak in an older save keeps its damage. No key changed.
+- Code: `dimfall/dash.js`, the same file the vehicle yard uses. Scene `wheeldash`.
+
 ## Dimfall: make the rig yours (Jan 2027)
 - At the mirror, under Kit, Carrier rig: a strap colour (six), a frame paint (six) and one keepsake that always hangs on it: a pot plant, one small boot, keys to somewhere, a light in a jar or a tin walker. All by click or tap, free, and only for looks. No key has changed.
 - The armour goes on deciding the look of the rig until he picks something, and As it came gives it back.
