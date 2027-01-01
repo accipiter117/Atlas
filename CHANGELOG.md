@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: the people of Sallow Market (Jan 2027, on the bog's own page, not in the live game)
+- Twenty Haggs, each with a name, a face, a voice and something to say. Weathered people with big noses, strong brows and red cheeks, in oilcloth and wool dyed heather, slate and plum, with the white shell and bronze of their houses turned into storm hats, collars, cuffs and creels.
+- Three stallholders, a tea seller, the crystal seller, the mender, the medic, the barkeep, two drinkers, two on a bench, an old woman at home, a man fishing, two of the town watch on the gates, and four who walk about, stop at stalls and lean on rails.
+- He can talk to all of them with the game's own talking, and trade with four: Hask (goods), Murl (clothes), Bask (guns and repairs) and Ebba (medicine). They are short with him at first and warm up a line at a time. Two pairs talk among themselves when he is near.
+- Weapons stay put away in town, as in the other market.
+- Everybody stands at the right height, tide or no tide, and the walkers find their own way over the gangways.
+- dimfall/dev/bog/folk: hagg.js is how they look, people.js how they move and behave, sallowfolk.js who they are and what they say.
+
 ## Dimfall: Sallow Market rebuilt in white metal (Jan 2027, on the bog's own page, not in the live game)
 - Matthew's verdict on the first one: the layout is fine, the production quality is far too low. Every building has been made again on the plot it had. The Haggs now have a style of their own: curved white shells with bronze window frames, seams, bolts and belts, in four shapes (round pods, arches, stacked balconies, flared towers with glass domes), with the bog's own heather, ferns and trees growing off every ledge.
 - The great wheel: a waterwheel sixteen metres across, south of the dock, with water coming off it and a mill house on its shoulder. Smaller wheels, wind turbines and fans turn round the town.
