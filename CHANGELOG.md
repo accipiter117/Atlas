@@ -1,5 +1,16 @@
 # Changelog
 
+## Dimfall: Sallow Market and the Dredger, gone over again (Jan 2027, on the bog's own page, not in the live game)
+- Matthew's note: keep refining the two areas. This pass went round both, listed what looked weakest and put that right.
+- Both places now share the same light. On the Dredger walls and machines throw shadows, deck by deck, lamps make a beam you can see in the smoke, and wet deck plates hold long streaks of neon.
+- The Dredger outside: three great Good Fortune signs on the roof (one of them failing), more neon at the stern, smoke from the funnels, steam off the deck, and three searchlights going round over the water. The searchlights are only for show for now. They do not give him away.
+- The Low Tide is dressed as a bar: pumps, hanging glasses, lamps over every table, a tall table to stand at, a dartboard, a wireless, coats on hooks and barrels.
+- The clinic has a medicine cabinet, drips, a sink, a curtain and a trolley. The home has lit shelves, pictures, pans, books and firewood. The crystal shop has proper shelves of crystal, and its hatch no longer shows a strip of bare wall.
+- Five more people: Dagg and Ulla at the tall table, Sorrel and Kit in the corners of the bar, and Finn waiting at the clinic.
+- Sallow Market can be heard: low talk, a squeezebox in the Low Tide, the soup, a buzzing neon tube, the big wheel and water under the boards.
+- The latest live game is merged into this page, so he can look down and see himself there too.
+- Nobody is aboard the Dredger still, as asked.
+
 ## Dimfall: Sallow Market after dark (Jan 2027, on the bog's own page, not in the live game)
 - Matthew's note: too bright, too many lights, each lighting too large an area. Make it more Blade Runner: darker and gloomier, with life still thriving in the shadows.
 - The town now lies under a pall of its own smoke, so hardly any daylight gets down to the streets. The rest of the bog is as it was.

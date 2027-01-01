@@ -1,0 +1,33 @@
+// How she looks after dark, which out here is always. A sign you can read from across the swamp, lights that go looking for people, smoke, and the beams under her lamps.
+'use strict';
+BOGMORE.push((pic, { S, count }) => {
+  TOWNPIC.bigneon = count(); pic(false, g => { g.fillStyle = '#06050b'; g.fillRect(0, 0, S, S); const glow = (a, b, w, f) => { for (const [c, k, o] of [[a, w * 4.2, .16], [a, w * 2, .45], [b, w * .7, 1]]) { g.globalAlpha = o; g.strokeStyle = c; g.lineWidth = k; g.lineJoin = g.lineCap = 'round'; f(); } g.globalAlpha = 1; }, text = (t, x, y, f, a, b, w, font, max) => { g.font = font.replace('FF', f); g.textAlign = 'center'; g.textBaseline = 'middle'; glow(a, b, w, () => g.strokeText(t, x, y, max)); };
+    text('Good', 84, 36, 54, '#ff2e6a', '#ffe0e6', 2.6, 'italic 700 FFpx Georgia, serif', 140); text('Fortune', 138, 92, 60, '#ff2e6a', '#ffe0e6', 2.6, 'italic 700 FFpx Georgia, serif', 226); glow('#ffa02e', '#fff0cf', 2.2, () => { g.beginPath(); for (let x = 150; x < 246; x++) g.lineTo(x, 34 + Math.sin(x * .13) * 11 * (1 - (x - 150) / 190)); g.stroke(); g.beginPath(); g.arc(148, 34, 5, 0, 7); g.stroke(); }); glow('#8a4cff', '#e6d8ff', 1.6, () => { g.strokeRect(6, 6, S - 12, 116); });
+    glow('#ffa02e', '#fff0cf', 3, () => { g.beginPath(); for (let t = 0; t < 1; t += .01) { const a = t * 11, r = 12 + t * 38; g.lineTo(64 + Math.cos(a) * r, 192 + Math.sin(a) * r * .9); } g.stroke(); }); text('ALL', 192, 168, 42, '#8a4cff', '#e6d8ff', 2.4, '700 FFpx sans-serif', 116); text('NIGHT', 192, 216, 38, '#ff2e6a', '#ffe0e6', 2.4, '700 FFpx sans-serif', 116); });
+});
+BOGSHIP.makers.push(K => {
+  const C = K.M, N = TOWNPIC, TAU = Math.PI * 2, PI = Math.PI, R = K.rng, { box, tube, quad, lathe } = K, O = K.O, A0 = 1.0, B0 = 5.4, D0 = 9.4, lv = (...v) => { K.lv = v; }, P1 = { plain: 1 }, rn = (a, b) => a + R() * (b - a), at = (x, y, z, w, f) => K.within(x, y, z, w || 0, f);
+  const puff = (x, y, z, w, h, c, wide = 1.35, k = 1) => K.to(K.sets().glass, () => K.glowing(c || [0, 0, 0], () => { const t = R() * 3; for (const a of [0, 1.57]) at(x, y, z, t + a, () => quad([-w / 2, 0, 0], [w / 2, 0, 0], [w / 2 * wide, h, 0], [-w / 2 * wide, h, 0], 22, k, [0, 0, 1, 1])); }));
+  K.at(O[0], 0, O[1], 0);
+
+  // ---- the sign. Twice along her and once across her stern, on a frame that was a gantry once
+  K.begin({ near: 420, small: 120 }); lv(2); const big = (x, z, w, W_, bad) => at(x, 13.05, z, w, () => { const H = W_ / 2; for (const s of [-.46, -.15, .15, .46]) { tube([[s * W_, 0, .25], [s * W_, H + .55, .25]], .07, C.hull, 1, { n: 5 }); tube([[s * W_, H * .7, .25], [s * W_, 0, 1.9]], .05, C.hull, 1, { n: 4 }); } for (const y of [.35, H + .3]) tube([[-W_ / 2, y, .25], [W_ / 2, y, .25]], .07, C.hull, 1, { n: 5 }); box(0, .38, .12, W_ + .2, H, .12, C.black, .5, P1); K.glowing([bad ? 10 : 0, 0, 0], () => K.pane(-W_ / 2, W_ / 2, .4, .4 + H - .05, .04, 100 + N.bigneon, 9.9, [0, .5, 1, 1])); K.neon(0, H * .6, 0, W_ * .4, K.COL.red, .8); K.lamp(-W_ * .25, .5, -1.5, 9, K.COL.red, 1.1); K.lamp(W_ * .25, .5, -1.5, 9, K.COL.red, 1.1); });
+  big(-5.7, 21.6, PI / 2, 10.5, 0); big(5.7, 21.6, -PI / 2, 10.5, 1); big(0, 27.6, PI, 8, 0);
+  // an eel down the corner of the deckhouse, and a promise
+  for (const s of [-1, 1]) at(s * 7.35, B0 + .1, 30.6, PI, () => { box(0, -.05, .07, 1.9, 1.9, .1, C.black, .5, P1); K.pane(-.9, .9, 0, 1.8, 0, 100 + N.bigneon, 9.5, s < 0 ? [0, 0, .5, .5] : [.5, 0, 1, .5]); K.neon(0, .9, 0, .8, K.COL[s < 0 ? 'amber' : 'pink'], 1); lv(1); K.lamp(0, .8, -1, 5.5, K.COL[s < 0 ? 'amber' : 'pink'], 1.1); lv(2); });
+
+  // ---- smoke from her funnels, lit red from inside at the bottom
+  puff(-3.1 + .06 * 9.2, D0 + 9.0, -9 + .18, 3.0, 16, [3.4, .9, .4], 2.6, 1.7); puff(3.1 - 1.04, D0 + 10.2, -3.5 - .3, 3.2, 18, [3.4, .9, .4], 2.8, 1.7); puff(-5.9, D0 + .3, -6.5, 1.1, 3.4); puff(6.2, D0 + .3, 3.4, 1.0, 3.0);
+
+  // ---- two searchlights. They go to and fro over the reeds, out of step. What the beam touches is lit by a light that goes with it (tick, below)
+  K.beams = [[-5.2, 13.5, 15.9, PI * .5, 1.15, .17, 0], [5.2, 13.5, 15.9, -PI * .5, 1.05, .13, 2.1], [0, D0 + 2.2, -17.2, 0, .9, .15, 4.2]].map(([x, y, z, w, sw, rate, p0], i) => { const [X, , Z] = K.local(x, 0, z), m = new THREE.Matrix4().makeRotationY(w).setPosition(X, y, Z), dip = i === 2 ? .26 : .30, len = 44; lathe(x, y - .62, z, [[.30, 0], [.28, .1], [.09, .2], [.08, .45]], C.mach, 1, 10); const was = K.sets(), fr = K.frame();
+    const head = K.part({ near: 200, always: 1, noShade: 1, turn: { m, axis: 'y', rate, at: p0, swing: sw } }), ray = K.part({ as: 'glass', near: 420, always: 1, turn: { m, axis: 'y', rate, at: p0, swing: sw } }); K.sets({ shell: head, small: head, inside: head, glass: ray, leaf: head }); K.at(0, 0, 0, 0); const q = t => [0, -Math.sin(dip) * t, -Math.cos(dip) * t]; tube([q(.35), q(-.35)], .34, C.hull, 1, { n: 12 }); for (const s of [-1, 1]) tube([[s * .38, -.3, 0], [s * .38, .05, 0]], .04, C.mach, 1, { n: 4 }); K.glowing([2.2, 2.3, 2.6], () => tube([q(.36), q(.37)], .27, C.glow, 1, { n: 12 }));
+    K.to(ray, () => K.glowing([1.5, 1.65, 2.1], () => tube([q(.4), q(len * .33), q(len * .66), q(len)], t => .26 + t * 4.2, 23, len, { n: 14, caps: 0 }))); K.sets(was); K.use(fr); return { X, y, Z, w, sw, rate, p0, dip, i }; });
+
+  // ---- under the lamps, where the smoke shows what light does
+  K.begin({ near: 40, small: 30 }); K.just('cards'); lv(1); for (const [x, z] of [[-3.6, 17.4], [3.6, 17.8], [-3.5, 22.3]]) K.beam(x, 7.9, z, 1.35, 1.75, 'gold', .75); for (const [x, z, w] of [[-4.6, 20, 3.4], [1.2, 19.4, 3.8], [4.4, 22.6, 3.0], [-1.4, 25.6, 3.4], [3.0, 15.4, 2.6]]) puff(x, B0 + 1.25, z, w, 1.9, 0, 1.1, .30);
+  K.begin({ near: 44, small: 30 }); K.just('hall'); lv(0, 1); for (const z of [-15, -5.8, 1.5]) K.beam(0, 8.15, z, 1.7, 4.2, 'amber', .42); for (const [x, z] of [[-6.1, -9.5], [5.6, -3.0], [-5.8, 2.4]]) puff(x, A0 + .1, z, .9, 3.2);
+  K.begin({ near: 34, small: 26 }); K.just('below'); lv(0); K.beam(-4.6, 4.5, 17, 1.0, 2.5, 'amber', .7);
+});
+// Where each searchlight is pointing now. The same sum as the one that turns the beam (town/ground.js), so that the light on the ground keeps up with it
+window.BOGBEAMS_ = (() => { const L = []; return { tick: t => { const B = BOGSHIP.beams; if (!B || !window.BOGV || !BOGV.lights) return; if (!L.length) for (const b of B) { const l = { x: b.X, y: 1, z: b.Z, r: 13, c: [3.4, 3.8, 5.0], k: 1, b }; L.push(l); BOGV.lights.push(l); } for (const l of L) { const b = l.b, a = b.w + Math.sin(t * b.rate + b.p0) * b.sw, d = (b.y - .8) / Math.tan(b.dip); l.x = b.X - Math.sin(a) * d; l.z = b.Z - Math.cos(a) * d; l.y = 3.2; } } }; })();
