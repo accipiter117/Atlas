@@ -50,7 +50,7 @@ varying float vLay; varying vec4 vPar; varying vec3 vEm; uniform highp sampler2D
 #define uTint vec3(vPar.w)
 #define uSpec vPar.x
 #define uBump vPar.y
-#ifdef WEAR
+#if defined(WEAR)||defined(LOAD)
 #define uPud 0.
 #else
 #define uPud vPar.z
