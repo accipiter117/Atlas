@@ -31,6 +31,8 @@ const BOGCREW = (() => {
     ['purser', { path: [[0, D, 26.9], [2.3, D, 22], [-1.7, D, 21.4]], wait: 12, boss: 1, title: 'The Purser', item: 'Gold watch', mutter: ['Every one of these windows has been paid for by somebody else.', 'Crystal goes up at the turn of the tide. Crystal always goes up.', 'Who has been touching my fucking eels?', 'I said round. I asked for a round bed. Look at it. Perfect.', 'If that village wants its rocks back, it can come and ask. In a boat. I like boats.'] }],
     ['hand', { path: [[-5.6, A, 17.75]], act: 'cards', at: [-4.6, 17] }], ['dealer', { path: [[-3.45, A, 17.49]], act: 'cards', at: [-4.6, 17] }],
     ['bouncer', { path: [[4.75, B, 18.77]], act: 'cards', at: [3.6, 17.8], dark: 1 }], ['runner', { path: [[2.45, B, 16.83]], act: 'cards', at: [3.6, 17.8], dark: 1 }], ['barman', { path: [[2.6, B, 27.5]], act: 'post', yaw: 0, dark: 1 }] ];
+  // Nobody home, so that Matthew can look round her in peace (1 Jan 2027). Set to 0 and all seventeen are back
+  const EMPTY = 1; if (EMPTY) MEN.length = 0;
   for (const m of MEN) if (m[1].at) { const c = m[1].at, [x, , z] = m[1].path[0]; m[1].yaw = Math.atan2(-(c[0] - x), -(c[1] - z)); }
   SQUADS.bog = 'crew*' + MEN.length; TEAM_OF.bog = 'crew'; RANKS.crew = MEN.map(m => m[0]); WEARKIT.LEVY.crew = ['carmine', .5, .3]; TEAMFULL.crew = 'Syndicate'; TEAMS.crew.name = 'Syndicate';
   Q.plans = () => MEN.map(([, p]) => ({ ...p, path: at(p.path) }));
