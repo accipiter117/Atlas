@@ -49,6 +49,7 @@
   // ---- who wears what. The game's own words for clothes, and ours under hagg
   const H = (o, hagg) => ({ cut: 'jacket', legs: 'peat', head: 'none', beard: 'none', age: 1, gloves: 'none', belt: 0, pack: 'none', rig: 'none', thigh: 0, face: 'bare', scarf: 0, band: 0, wraps: 0, apron: 0, knees: 0, elbow: 0, pauldron: 0, plate: 0, aerial: 0, mask: 0, cargo: 0, stain: 0, scar: 0, charm: 'none', boots: 'c_black', tall: 1, skin: 'skinha', hair: 'short', hairc: 'hairgrey', hatAt: { storm: .150, cap: .11, wool: .125, band: .2 }[hagg.hat], ...o, hagg });
   const L = {
+    hlunt: H({ coat: 'heather', beard: 'full', hairc: 'hairbrown', hair: 'long', gloves: 'none', build: .95, age: 1, mug: { nose: 1.25, bulb: .9, jaw: .8, cheek: -.3, chin: .4 } }, { hat: 'wool', hatc: 'plum', collar: 1 }),
     hdunna: H({ fem: 1, coat: 'heather', hair: 'bun', build: 1.2, thickArm: 1.15, cuffs: 'roll', gloves: 'rubber', age: 2, mug: { nose: 1, bulb: 1.2, jaw: 1.1, wide: 1, chin: .5, cheek: .6 } }, { bib: 1, hat: 'band', hatc: 'plum' }),
     hhask: H({ cut: 'long', coat: 'slate', beard: 'tache', build: 1.06, scarf: 'bark_', age: 2, gloves: 'cut', mug: { nose: 1.7, bent: 1, brow: 1.1, cheek: -.8 } }, { hat: 'storm', cuffs: 1, lamp: 1 }),
     hmurl: H({ fem: 1, cut: 'poncho', coat: 'mauve', sleeve: 'dusk', hair: 'tied', hairc: 'hairblack', skin: 'skinhd', build: .98, mug: { nose: .9, brow: .4, chin: .7 } }, { collar: 1, hat: 'wool', hatc: 'fleece', sprig: 1 }),

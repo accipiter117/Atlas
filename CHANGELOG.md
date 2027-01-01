@@ -1,5 +1,15 @@
 # Changelog
 
+## Dimfall: the Dredger (Jan 2027, on the bog's own page, not in the live game)
+- The syndicate's base in the west, and the first enemy base of the bog. A mining ship, the Provident, rusted in where she stopped: two funnels, a tower crane, lattice masts, and a bucket wheel seventeen metres across that is still going round. Rust and rivets outside, red lacquer, gold and patterned carpet inside, because the men who run her now have money and no taste.
+- Two ways on: the gangway at the stern, lit and watched, or round at the wheel end, up the spoil heap and along the old conveyor into the crusher, which nobody watches.
+- Inside, over three decks: an engine hall two decks high with catwalks, cells, a guard room, a strong room, a lobby, a card room with a bar, slot machines and a wheel of fortune, and the Purser's suite on top with a plunge pool outside it.
+- Fourteen men with clothes, guns, habits and lines of their own, led by the Purser. Built for sneaking: bright pools of light give him away, the dark side of the engine hall and the corners hide him, and they talk about things worth hearing.
+- Three things to do there: take the Purser's key off his desk and open the strong room, find the cell keys and let out Lunt (Dunna's cousin), and carry Orrel's stolen crate home. Orrel pays 600 for it, Dunna pays 250, and Gratch will tell him about the back way. All on the button that already does such things. No key has been added or changed.
+- It is all kept in his save, doors and prisoner included. Lunt turns up at Sallow Market afterwards.
+- Trees are kept off the ship and off the line from the road to the wheel.
+- dimfall/dev/bog/ship: parts.js is the pieces, dredger.js the ship, syndicate.js the men and the jobs. The town's kit (town/ground.js) now builds more than one place, with light worked out deck by deck. Small openings in the live game's files, with no change to how it plays: a place may say how lit a spot is, have its own squad, and give a boss his own title and mutterings.
+
 ## Dimfall: the people of Sallow Market (Jan 2027, on the bog's own page, not in the live game)
 - Twenty Haggs, each with a name, a face, a voice and something to say. Weathered people with big noses, strong brows and red cheeks, in oilcloth and wool dyed heather, slate and plum, with the white shell and bronze of their houses turned into storm hats, collars, cuffs and creels.
 - Three stallholders, a tea seller, the crystal seller, the mender, the medic, the barkeep, two drinkers, two on a bench, an old woman at home, a man fishing, two of the town watch on the gates, and four who walk about, stop at stalls and lean on rails.

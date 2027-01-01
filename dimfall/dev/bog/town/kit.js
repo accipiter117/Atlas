@@ -2,7 +2,7 @@
 // Four shapes, one family: pods, arches, flared stalks with a glass dome, and round blocks of planted balconies.
 // In a frame, x runs to the left as you face the front, z runs back from it, y up from the floor. An angle u goes round from the front, to the right as you look at it
 'use strict';
-(K => {
+[BOGTOWN, BOGSHIP].forEach(K => {
   const T = THREE, { V, L, hang, card } = BOGTREES, N = TOWNPIC, TAU = Math.PI * 2, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), R = K.rng, mix = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
   const C = K.M = { white: 0, dark: 1, bronze: 2, deck: 3, win: 4, glow: 5, lining: 7, soil: 8, solar: 9, floor: 10, violet: 12, cloth: 13, plain: 14 }, GL = K.GL = { warm: [2.3, 1.3, .62], cool: [.9, 1.15, 2.3], violet: [1.15, .5, 2.5], blue: [.35, .75, 2.5], pink: [2.2, .5, 1.5] };
   let m = null, sd = 1, ex = [0, 0, 0, 0], frame = null; const MI = () => { const e = K.frame().elements; return e; };
@@ -115,4 +115,4 @@
       else { K.box(0, -.52 * k - .02, l * .05, w * 1.1, .55 * k + .05, l * .42, o.load ?? C.violet, 1); K.glowing('cool', () => stud([0, .02, -l * .47], [0, 0, -1], .04, C.glow, 1.4)); K.glowing('violet', () => stud([0, .35 * k, l * .3], [0, 1, 0], .03, C.glow, 1)); }
       const F = o.fans || (small ? [[1.5, -.28], [1.5, .3]] : [[1.75, -.26], [1.75, .32]]); for (const [x, z] of F) for (const s of [-1, 1]) { const r = (o.r || (small ? .95 : .72)) * k, X = s * x * w, Y = .25 * k, Z = z * l; along(bend([[s * w * .6, .1 * k, Z], [s * w * 1.1, .3 * k, Z], [X - s * r * .8, Y, Z]], 5), .07 * k + .01, C.white, 1, { n: 6, flat: [1, .6] }); const P = q => Array.from({ length: small ? 15 : 25 }, (_, i) => { const t = i / (small ? 14 : 24) * TAU; return [X + Math.cos(t) * r, Y + q, Z + Math.sin(t) * r]; }); along(P(0), 1, C.white, 1, { n: 6, caps: 0, flat: [.05 * k + .012, .16 * k] }); along([[X - r, Y - .06 * k, Z], [X + r, Y - .06 * k, Z]], .02 * k + .004, C.dark, 1, { n: 4 }); fans.push([X, Y, Z, r, s]); } });
     for (const [X, Y, Z, r, s] of fans) mover({ near: small ? 70 : 220, always: 1, noShade: 1, turn: { m: new T.Matrix4().setPosition(X, Y, Z), axis: 'y', rate: s * (small ? 34 : 15 / Math.sqrt(r)), on: body } }, () => { for (let i = 0; i < 4; i++) { const a = i / 4 * TAU, c = Math.cos(a), e = Math.sin(a), q = (d, b, t) => [c * d - e * b, t, e * d + c * b]; quad(q(.04, -.04 * r, -.03 * r), q(r * .94, -.10 * r, -.05 * r), q(r * .94, .12 * r, .05 * r), q(.04, .05 * r, .03 * r), C.dark, 1.6); } stud([0, .02, 0], [0, 1, 0], .12 * r, C.bronze); }); m = was[0]; set = was[1]; return body; };
-})(BOGTOWN);
+});

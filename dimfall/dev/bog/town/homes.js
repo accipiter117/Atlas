@@ -1,6 +1,6 @@
 // The four shapes the Haggs build in, and what goes inside them. Each is put down with its front at z = 0 of the frame it stands in, on a deck that reaches out to the walkway
 'use strict';
-(K => {
+[BOGTOWN, BOGSHIP].forEach(K => {
   const C = K.M, N = TOWNPIC, TAU = Math.PI * 2, PI = Math.PI, R = K.rng, box = K.box, plan = K.plan, vase = K.vase, arc = K.arcOf;
   // the deck a house stands on: a rounded slab on bent legs, railed except where you walk on to it, planted along the rail
   K.stand = (rx, rz, cz, o = {}) => { const pl = plan(o.p || 2.6, rx, rz), P = arc(pl, 1, 44, cz), gap = (o.gap || 1.7) / pl.len * TAU; K.deckOf(P, 0, { light: o.light || 'violet' }); K.footing(P, 0); K.railing(arc(pl, .965, 40, cz, gap, TAU - gap), 0); const n = o.legs || 6; for (let i = 0; i < n; i++) { const [x, z] = pl((i + .5) / n * TAU); K.leg(x * .62, z * .62 + cz, { fx: x * .86, fz: z * .86 + cz, y: -.22, r: .17 }); }
@@ -56,4 +56,4 @@
   // a sign: neon on a dark board in a rounded white case, on two arms
   K.sign = (x, y, z, w, row, c, k = 1.15) => { const h = w / 4; box(x, y - .07, z + .07, w + .2, h + .14, .14, C.white, 1, { e: .05 }); box(x, y - .02, z + .02, w + .06, h + .04, .07, C.dark); K.pane(x - w / 2, x + w / 2, y, y + h, z - .02, 100 + N.sign, 8 + k, [0, 1 - (row + 1) * .25, 1, 1 - row * .25]); K.lamp(x, y + h / 2, z - 1, 9, K.COL[c], 1.1); };
   K.tallsign = (x, y, z, h, col, c, k = 1.15, t = 0) => K.within(x, y, z, t, () => { const w = h / 4; box(0, -.08, 0, w + .18, h + .16, .16, C.white, 1, { e: .05 }); for (const s of [-1, 1]) K.quad([-w / 2 * s, 0, s * .085], [w / 2 * s, 0, s * .085], [w / 2 * s, h, s * .085], [-w / 2 * s, h, s * .085], 100 + N.tall, 8 + k, [col * .25, 0, col * .25 + .25, 1]); K.lamp(0, h / 2, 0, 7.5, K.COL[c], .9); for (const a of [.18, .82]) K.tube([[0, h * a, 0], [w * .5 + .45, h * a, 0]], .035, C.dark); });
-})(BOGTOWN);
+});

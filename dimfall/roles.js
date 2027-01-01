@@ -48,7 +48,7 @@ for (const t in ROLES) for (const k in ROLES[t]) if (ROLES[t][k].how === 'blade'
 const ranked = (l, site) => { const n = {}, tot = {}; let h = 0; for (const c of site) h = (h * 31 + c.charCodeAt(0)) % 997; for (const t of l) tot[t] = (tot[t] || 0) + 1; return l.map(t => { const R = RANKS[t], k = n[t] = (n[t] ?? (tot[t] < 4 ? h % R.length : 0)); n[t]++; return R ? t + '~' + R[k % R.length] : t; }); };
 const PLAINMAN = { n: '', how: 'line', hp: 100, acc: 1, pace: .9 };
 const TEAMFULL = { raider: 'Scrapper', crew: 'Cutter Yard', corp: 'Site Security', warden: 'Iron Legion' };
-const roleName = g => g.plan && g.plan.bounty ? BOUNTY[g.plan.bounty].n : g.plan && g.plan.boss ? 'Cutter Yard Boss' : `${TEAMFULL[g.team] || TEAMS[g.team].name}${g.rl && g.rl.n ? ' ' + (g.rk === 'mother' && !(g.plan && g.rl.look.fem) ? 'Rag Father' : g.rl.n) : ''}`;
+const roleName = g => g.plan && g.plan.bounty ? BOUNTY[g.plan.bounty].n : g.plan && g.plan.boss ? g.plan.title || 'Cutter Yard Boss' : `${TEAMFULL[g.team] || TEAMS[g.team].name}${g.rl && g.rl.n ? ' ' + (g.rk === 'mother' && !(g.plan && g.rl.look.fem) ? 'Rag Father' : g.rl.n) : ''}`;
 // ---------- how he is dressed: his lot's own armour, more or less of it, with what his work adds
 let DRESSING = null;
 { const wear = wearOf, L = WEARKIT.LEVY; wearOf = (kind, you) => { const r = !you && DRESSING && L[kind] ? DRESSING.look || {} : null; if (!r) return wear(kind, you); const was = L[kind]; L[kind] = [was[0], r.p ?? was[1], r.h ?? was[2]]; let w; try { w = wear(kind, you); } finally { L[kind] = was; }
