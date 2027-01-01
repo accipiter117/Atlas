@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: the load wears with the trip (Jan 2027)
+- Rain darkens the sacks, card and cloth on the rig and puts a shine on the metal and plastic. It takes about a minute out in the open, and dries slowly under cover or when the rain stops.
+- Mud climbs from the bottom as he walks, crouches, crawls and slides in it, and rolling leaves it on the outside. Heavy rain washes it off slowly.
+- A shot that hits him from behind leaves a hole where it met the load, up to twelve. A hole stays until that piece comes off.
+- It is saved with the trip and gone once he has unloaded at home. Looks only: nothing he carries is lost, damaged or worth less, the load stops no bullets, and nobody sees or hears him differently.
+- All of it is in the one material the load already had, so there are no more draws. Scene rigwear in dev/scenes.
+- The boatman now asks for a gun by its name.
+
 ## Dimfall: strapping it on, and unloading at home (Jan 2027)
 - In the backpack screen, a long gun, a helmet or a big find has a new choice, Strap it on. He kneels to the rig, swings it round, lays the thing on the outside and pulls the ratchet tight. Walking off or being hurt stops it, and nothing is lost because the thing never leaves the bag. Put it inside undoes it. The choice is saved, and ends when the thing leaves the bag. Nothing else starts the movement, and there is no new key.
 - Coming home, he sets the rig down and lays out the best of what he brought on the floor, piece by piece, about six seconds in all. Any step or key skips it. It is only for show: the loot is in the store before he comes in. What is on the floor goes when he sells it, or once he has walked off and looked away.
