@@ -1,0 +1,72 @@
+{
+ "about": "The carrier rig in every movement",
+ "size": [
+  800,
+  500
+ ],
+ "cols": 4,
+ "gain": 1.5,
+ "setup": "S.mode='play';G.dry=true;await G.go('zone');S.mode='play';if(G.site!==G.sites.zcamp)G.cross(G.sites.zcamp);\nconst st=document.createElement('style');st.textContent='#hud,.hud,#say,#note,#sub,#goal{display:none!important}';document.head.append(st);document.body.classList.add('x');\nwindow.step=(n,d)=>{for(let i=0;i<n;i++){for(const g of G.RD.all)if(!g.dead){g.dead=1;g.root.visible=false}S.zapT=0;S.pain=0;S.hp=Math.max(S.hp,.9);G.dry=true;G.frame(d||.033)}};window.see=()=>{G.dry=false;G.frame(.016)};\nwindow.K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,bubbles:true}));\nS.third=true;S.pos.set(0,0,40);\nwindow.LOOT1=['Tinned peaches','Tinned stew','Water bottle','Painkillers','Morphine','Short slugs','Copper coil','Scrap metal','Camera','Umbrella','Desk fan','Servo hand','Fuel can'];\nwindow.give=(...l)=>{S.bag.push(...l)};window.tri=()=>{const m=G.me;let n=0,c=0;m.root.traverse(o=>{if(o.isMesh&&o.visible){c++;n+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3}});return [n|0,c]};\nOwn.look=lookOf();WEARKIT.setLook(Own.look,'hauler');G.dressMe();Own.pack=2;\nwindow.at=(y,p)=>{G.look2(y,p||-.1);step(12)};at(0);await new Promise(r=>setTimeout(r,10));give(newGun('kalash'),WEARKIT.SETS.recon.name+' helmet',...LOOT1);while(hasRoom(S.bag,'Camera'))S.bag.push('Camera');window.hi=()=>{const m=G.me.torso.matrixWorld,v=new THREE.Vector3();G.me.root.updateMatrixWorld(true);let y=-9,lo=9;const H=G.me.cargo.H.p;for(let i=0;i<H.length;i+=3){v.set(H[i],H[i+1],H[i+2]).applyMatrix4(m);y=Math.max(y,v.y);lo=Math.min(lo,v.y)}let h=-9;for(const c of G.me.cloth){if(c.cargo)continue;const P=c.geo.attributes.position.array;for(let i=0;i<c.N;i++)if(c.b[i*3]===1&&c.w[i*3]>.9){v.set(P[i*3],P[i*3+1],P[i*3+2]).applyMatrix4(G.me.root.matrixWorld);h=Math.max(h,v.y)}}return ['load top',+(y-S.pos.y).toFixed(2),'head',+(h-S.pos.y).toFixed(2),'lowest',+(lo-S.pos.y).toFixed(2)]};step(20);return hi()",
+ "shots": [
+  [
+   "aim",
+   "at(.3);K('KeyE',1);step(2);window.dispatchEvent(new MouseEvent('mousedown',{button:2,bubbles:true}));S.aimOn=true;step(25);see();S.aimOn=false;return [S.aim]"
+  ],
+  [
+   "hip",
+   "step(20);at(.3);see()"
+  ],
+  [
+   "crouch side",
+   "S.crouchOn=true;step(30);at(1.6);see();return hi()"
+  ],
+  [
+   "crouch behind",
+   "at(.2);see()"
+  ],
+  [
+   "prone",
+   "S.crouchOn=true;K('KeyC',1);step(40);K('KeyC',0);step(20);at(1.6);see();return [S.prone,hi()]"
+  ],
+  [
+   "up",
+   "S.prone=false;S.crouchOn=false;step(50);at(.3);see();return S.prone"
+  ],
+  [
+   "roll 1",
+   "K('KeyW',1);step(6);K('KeyG',1);step(1);K('KeyG',0);step(7);see();return [!!S.roll,hi()]"
+  ],
+  [
+   "roll 2",
+   "step(4);see();return [!!S.roll,hi()]"
+  ],
+  [
+   "roll 3",
+   "step(5);see();return [!!S.roll,hi()]"
+  ],
+  [
+   "run",
+   "step(30);K('ShiftLeft',1);step(30);see();K('ShiftLeft',0);K('KeyW',0);return S.run"
+  ],
+  [
+   "bag open",
+   "step(30);K('KeyB',1);step(1);K('KeyB',0);step(20);see()"
+  ],
+  [
+   "bag open 2",
+   "step(45);see();return !!G.me.off"
+  ],
+  [
+   "bag shut",
+   "K('KeyB',1);step(1);K('KeyB',0);step(60);see();return !!G.me.off"
+  ],
+  [
+   "holstered",
+   "K('Digit1',1);step(1);K('Digit1',0);step(50);at(.5);see();return [S.hol,S.slots]"
+  ],
+  [
+   "holstered side",
+   "at(-.9);see()"
+  ]
+ ]
+}

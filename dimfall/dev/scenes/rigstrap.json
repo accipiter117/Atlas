@@ -1,0 +1,76 @@
+{
+ "about": "The carrier rig in every movement",
+ "size": [
+  800,
+  500
+ ],
+ "cols": 4,
+ "gain": 1.5,
+ "setup": "S.mode='play';G.dry=true;await G.go('zone');S.mode='play';if(G.site!==G.sites.zfly)G.cross(G.sites.zfly);\nconst st=document.createElement('style');st.textContent='#hud,.hud,#say,#note,#sub,#goal{display:none!important}';document.head.append(st);document.body.classList.add('x');\nwindow.step=(n,d)=>{for(let i=0;i<n;i++){for(const g of G.RD.all)if(!g.dead){g.dead=1;g.root.visible=false}S.zapT=0;S.pain=0;S.hp=Math.max(S.hp,.9);G.dry=true;G.frame(d||.033)}};window.see=()=>{G.dry=false;G.frame(.016)};\nwindow.K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,bubbles:true}));\nS.third=true;S.pos.set(0,0,40);\nwindow.LOOT1=['Tinned peaches','Tinned stew','Water bottle','Painkillers','Morphine','Short slugs','Copper coil','Scrap metal','Camera','Umbrella','Desk fan','Servo hand','Fuel can'];\nwindow.give=(...l)=>{S.bag.push(...l)};window.tri=()=>{const m=G.me;let n=0,c=0;m.root.traverse(o=>{if(o.isMesh&&o.visible){c++;n+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3}});return [n|0,c]};\nOwn.look=lookOf();WEARKIT.setLook(Own.look,'hauler');G.dressMe();Own.pack=2;\nwindow.PK=()=>G.RUN.PK;window.pick=n=>{const i=S.bag.indexOf(n);G.INV.pick('bag:'+i);return G.INV.acts()};window.clickDo=t=>{const i=G.INV.acts().findIndex(a=>a===t);if(i<0)return 'no '+t;const p=G.INV.at('do:'+i);const e=document.elementFromPoint(p[0],p[1]);const o={clientX:p[0],clientY:p[1],bubbles:true,cancelable:true,button:0};e.dispatchEvent(new PointerEvent('pointermove',o));e.dispatchEvent(new PointerEvent('pointerdown',o));e.dispatchEvent(new PointerEvent('pointerup',o));return 'clicked '+t};window.at=(y,p)=>{G.look2(y,p||-.1);step(12)};at(0);await new Promise(r=>setTimeout(r,10));give(newGun('kalash'),newGun('mosin'in GUNS?'mosin':Object.keys(GUNS).find(k=>slotOf(k)===0&&k!=='kalash')),WEARKIT.SETS.recon.name+' helmet',WEARKIT.SETS.siege.name+' helmet','Camera','Desk fan','Fuel can','Tinned stew','Copper coil','Painkillers');step(20);return [S.bag,S.slots,Object.keys(G.RUN).length]",
+ "shots": [
+  [
+   "open",
+   "S.third=true;S.pos.set(1.1,0,-1.2);at(0);PK().toggle(true);step(90);see();window.g2=S.bag[1];const o=S.bag.map((n,i)=>{G.INV.pick('bag:'+i);return [n.slice(0,14),G.INV.acts()]});return JSON.stringify(o)"
+  ],
+  [
+   "swing",
+   "window.r=pick(g2);window.c=clickDo('Strap it on');step(1);step(7);see();return [r,c,G.INV.jobs.length,G.LD.plan().o.gun]"
+  ],
+  [
+   "lift",
+   "step(14);see();return G.LD.plan().o.gun"
+  ],
+  [
+   "lay",
+   "step(8);see();"
+  ],
+  [
+   "ratchet",
+   "step(12);see();return G.LD.plan().o.gun"
+  ],
+  [
+   "done",
+   "step(40);see();return [Own.rig.out,G.INV.acts(),G.LD.plan().o.gun,S.bag.length]"
+  ],
+  [
+   "back",
+   "PK().toggle(false);step(50);at(0,-.1);see();return [G.CA.q,G.LD.plan().o.gun]"
+  ],
+  [
+   "helm",
+   "PK().toggle(true);step(80);window.h2=S.bag.filter(n=>/helmet/.test(n)).find(n=>n!==G.LD.plan().o.helm);pick(h2);clickDo('Strap it on');step(30);see();return h2"
+  ],
+  [
+   "hurt",
+   "S.hp=.6;G.frame(.033);step(3);see();return [G.INV.jobs.length,Own.rig.out,G.LD.plan().o.helm]"
+  ],
+  [
+   "helm in",
+   "S.hp=1;step(3);pick(h2);clickDo('Strap it on');step(36);see()"
+  ],
+  [
+   "helm end",
+   "step(50);see();return Own.rig.out"
+  ],
+  [
+   "top",
+   "pick('Desk fan');clickDo('Strap it on');step(28);see();return G.INV.acts()"
+  ],
+  [
+   "top r",
+   "step(20);see()"
+  ],
+  [
+   "walk off",
+   "pick('Fuel can');window.c=clickDo('Strap it on');step(20);const u=G.LD.plan().o.top,j=G.INV.jobs.length;K('KeyW',1);step(20);K('KeyW',0);step(40);see();return [c,j,u,G.INV.on,Own.rig.out,G.LD.plan().o.top,S.bag.length]"
+  ],
+  [
+   "inside",
+   "PK().toggle(true);step(80);pick(h2);const a=G.INV.acts();clickDo('Put it inside');step(10);see();return [a,Own.rig.out,Own.rig.in,G.LD.plan().o.helm]"
+  ],
+  [
+   "first",
+   "PK().toggle(false);step(60);S.third=false;step(5);PK().toggle(true);step(90);pick(g2);G.INV.pick('bag:0');clickDo('Strap it on');step(25);see();return 1"
+  ]
+ ]
+}

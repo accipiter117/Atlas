@@ -14,7 +14,7 @@ JS = """async ([name, extra, only]) => { const G = GAME, STEPS = 40, L = G.Own.l
   return { out, mats, z: WEARKIT.packZ, pose: _bm.map(m => { const p = V3(), q = new THREE.Quaternion(), s = V3(); m.decompose(p, q, s); return [p.x, p.y, p.z, q.x, q.y, q.z, q.w].map(v => +v.toFixed(5)); }), bind: BINV.map(m => m.elements.map(v => +v.toFixed(6))), helm: { steps: STEPS, head: H.elements.map(v => +v.toFixed(5)), moves: movers.map((m, i) => m.flow ? { ...m.spec(boxes[i]), b: { ...boxes[i], is: undefined } } : Array.from({ length: STEPS + 1 }, (_, i) => new THREE.Matrix4().copy(H).multiply(m.at(i / STEPS)).multiply(H.clone().invert()).elements.map(v => +v.toFixed(4)))) } }; }"""
 GUN = """() => { const G = GAME, g = G.me.guns[G.S.cur] || G.me.gun, out = [], mats = {}, I = new THREE.Matrix4(), b64 = a => { const u = new Uint8Array(a.buffer); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); }; G.ready(G.S.cur); g.updateMatrixWorld(true); I.copy(g.matrixWorld).invert(); const names = new Map(); g.traverse(o => { if (!o.isMesh || !o.visible || o === g.sil || !o.geometry.attributes.uv || !o.material.uniforms || !o.material.uniforms.tMap) return; const m = I.clone().multiply(o.matrixWorld), q = o.geometry.clone().applyMatrix4(m), u = o.material.uniforms; if (!names.has(o.material)) { const n = 'gun' + names.size, im = u.tMap.value.image, k = document.createElement('canvas'), col = v => [v.r ?? v.x, v.g ?? v.y, v.b ?? v.z].map(q => +q.toFixed(3)); names.set(o.material, n); k.width = im.width; k.height = im.height; const x = k.getContext('2d'); if (im.data) { const d = x.createImageData(im.width, im.height); d.data.set(im.data); x.putImageData(d, 0, 0); } else x.drawImage(im, 0, 0); mats[n] = { png: k.toDataURL('image/png'), flip: u.tMap.value.flipY, spec: u.uSpec.value, tint: col(u.uTint.value), glow: col(u.uEmis.value), thin: 0 }; } const A = q.attributes, n = A.position.count, ix = q.index ? q.index.array : Array.from({ length: n }, (_, i) => i); out.push({ slot: 'gun', part: -1, bone: 18, mat: names.get(o.material), tri: ix.length / 3, pos: b64(Int16Array.from(A.position.array, v => Math.round(v * 1e4))), nor: b64(Int8Array.from(A.normal.array, v => Math.round(v * 120))), uv: b64(Int16Array.from(A.uv.array, v => Math.round(Math.max(-32, Math.min(32, v)) * 1e3))), idx: b64(Uint16Array.from(ix)) }); }); return { out, mats }; }"""
 PAINTS = """names => { const o = {}; for (const n of names) { if (!PAINT[n]) continue; const im = PAINT[n](), c = im.image || im, m = MATS[n] || [1, .02, .8]; o[n] = { png: c.toDataURL('image/png'), spec: m[1] }; } return o; }"""
-def main(out):
+def main(out, only=''):
     for d in ("sets", "tex", "rigs", "vendor"): os.makedirs(f"{out}/{d}", exist_ok=True)
     s = R.serve(R.GAME, 8130); errs = []; mats = {}; helms = {}; total = [0]
     def keep(n, m, base=None):
@@ -30,7 +30,7 @@ def main(out):
                 for k, m in d["mats"].items(): keep(k, m)
                 return d
             rigs, packs, fits, looks = g.evaluate("[Object.keys(WEARKIT.RIGS), Object.keys(WEARKIT.PACKS), Object.keys(WEARKIT.FITS2), Object.fromEntries(Object.entries(WEARKIT.SETS).map(([k, s]) => [k, { name: s.name, pack: s.look.pack || 'none', legs: s.look.legs }]))]")
-            names = ["none", *looks]
+            names = ["none", *looks] if not only else ["none"]  # a second word on the command line cuts only the cargo
             for n in names:
                 d = take(n); L = d["out"]
                 if n == "none": helms["pose"] = d["pose"]; helms["bind"] = d["bind"]
@@ -42,14 +42,19 @@ def main(out):
                 print(n, tri, "triangles,", len(d["helm"]["moves"]), "moving parts", flush=True)
             d = g.evaluate(GUN); write("gun", d["out"]); [keep(k, m) for k, m in d["mats"].items()]; print("gun", sum(q["tri"] for q in d["out"]), "triangles", flush=True)
             P = []; Q = []; F = [{**q, 'slot': k} for k in g.evaluate('Object.keys(WEARKIT.MASKS)') for q in take('courier', {'face': k}, ['mask'])['out']]; print('masks', write('masks', F), 'triangles', flush=True)
-            for k in packs: d = take("monolith", {"pack": k}, ["pack"]); helms.setdefault("packs", {})[k] = round(d["z"], 4); P += [{**q, "slot": k} for q in d["out"]]
-            for k in fits: Q += [{**q, "slot": k} for q in take("none", {"fit": k, "legs": "linen"}, ["fit"])["out"]] + [{**q, "slot": k + "_p"} for q in take("siege", {"fit": k, "legs": "linen"}, ["fit"])["out"]]
+            for k in ([] if only else packs): d = take("monolith", {"pack": k}, ["pack"]); helms.setdefault("packs", {})[k] = round(d["z"], 4); P += [{**q, "slot": k} for q in d["out"]]
+            for k in ([] if only else fits): Q += [{**q, "slot": k} for q in take("none", {"fit": k, "legs": "linen"}, ["fit"])["out"]] + [{**q, "slot": k + "_p"} for q in take("siege", {"fit": k, "legs": "linen"}, ["fit"])["out"]]
             write("packs", P); write("fits", Q)
+            # the carrier rig: every frame, piece of cargo and clip, each cut on its own. carryplan.js puts them together
+            cuts = g.evaluate("(() => { const C = WEARKIT.CARRIER; for (const k in C.CUT) { WEARKIT.PACKS['_' + k] = [k, C.CUT[k]]; WEARKIT.add('pack', ['_' + k, k]); } return Object.keys(C.CUT); })()"); Z = []
+            for k in cuts: d = take("monolith", {"pack": "_" + k}, ["pack"]); helms["cargoz"] = round(d["z"], 4); Z += [{**q, "slot": k} for q in d["out"]]
+            print("cargo", len(cuts), "pieces", write("cargo", Z), "triangles", flush=True)
             helms["round"] = g.evaluate("WEARKIT.roundTable()"); helms["names"] = g.evaluate("Object.fromEntries(['PACKS','RIGS','FITS2','MASKS'].map(k => [k, Object.fromEntries(Object.entries(WEARKIT[k]).map(([q, v]) => [q, v[0]]))]))")
             more = ["hpl", "hsub", "hgry", "hsnd", "hsnk", "holv", "holk", "hnvy", "hbone", "hrst", "hirn", "hred", "horg", "hyel", "hptl", "hwht", "hgrn", "c_blood", "c_oranged", "c_ochre", "c_petrol", "c_linen", "c_moss", "c_matt", "hoxb", "hcrm", "hstl", "hash", "lleg", "lgry", "lnav", "lrus", "lsoot", "lyel", "lblu", "lgrn", *["c_" + k for k in ("ribk", "olive", "camo", "sand", "navy", "soot", "denim", "moss", "rustwool", "ochre", "grey", "wine", "hivis", "digig", "char", "ashen", "duck")], *{"c_" + v["legs"] for v in looks.values()}]
             for k, m in g.evaluate(PAINTS, more).items(): keep(k, m, {"flip": True, "tint": [1.1, 1.1, 1.1], "glow": [0, 0, 0], "thin": 0})
             b.close()
     finally: s.kill()
     cl = open(R.GAME + "/cloth.js").read(); open(out + "/vendor/cloth.js", "w").write(cl)
+    open(out + "/vendor/carryplan.js", "w").write(open(R.GAME + "/carryplan.js").read())
     json.dump(helms, open(out + "/helms.json", "w"), separators=(",", ":")); json.dump(mats, open(out + "/mats.json", "w"), separators=(",", ":")); print(len(mats), "materials |", total[0] // 1000, "KB of pieces | errors", errs)
 if __name__ == "__main__": main(*sys.argv[1:])
