@@ -1,5 +1,6 @@
 // Every picture the bog is covered with, drawn in code. Square, all one size, stacked, so one material can use any of them.
 'use strict';
+const BOGMORE = []; // other files may add pictures after these
 const BOGPAINT = (S = 256) => { const R = BOG.rng(4242), rr = (a, b) => a + R() * (b - a), rgb = (r, g, b, a = 1) => `rgba(${r | 0},${g | 0},${b | 0},${a})`, TAU = Math.PI * 2, out = [];
   // f draws on a canvas. leafy: see-through, and the clear parts take the average colour so edges do not go dark
   const pic = (leafy, f) => { const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true }); f(g); const d = g.getImageData(0, 0, S, S).data; if (leafy) { let r = 0, q = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { r += d[i]; q += d[i + 1]; b += d[i + 2]; n++; } n = n || 1; for (let i = 0; i < d.length; i += 4) if (d[i + 3] < 130) { d[i] = r / n; d[i + 1] = q / n; d[i + 2] = b / n; if (d[i + 3] < 40) d[i + 3] = 0; } else d[i + 3] = 255; } else for (let i = 3; i < d.length; i += 4) d[i] = 255; out.push(d); };
@@ -54,5 +55,6 @@ const BOGPAINT = (S = 256) => { const R = BOG.rng(4242), rr = (a, b) => a + R() 
   pic(false, g => { g.fillStyle = '#5a5276'; g.fillRect(0, 0, S, S); for (let i = 0; i < S; i += 2) { g.fillStyle = `rgba(20,16,34,${i % 4 ? .10 : .03})`; g.fillRect(i, 0, 1, S); g.fillRect(0, i, S, 1); } speck(g, 60, 10, 50, () => rgb(40, 34, 62, .14)); g.fillStyle = '#4a4468'; g.fillRect(150, 40, 60, 48); g.strokeStyle = '#8880a8'; g.setLineDash([5, 4]); g.strokeRect(150, 40, 60, 48); });
   // 22 the dark inside things
   pic(false, g => { g.fillStyle = '#25233c'; g.fillRect(0, 0, S, S); speck(g, 120, 3, 14, () => rgb(50, 46, 78, .5)); });
+  for (const f of BOGMORE) f(pic, { S, R, rr, rgb, speck, wrap, count: () => out.length });
   const n = out.length, all = new Uint8Array(S * S * 4 * n); out.forEach((d, k) => { for (let y = 0; y < S; y++) all.set(d.subarray((S - 1 - y) * S * 4, (S - y) * S * 4), (k * S + y) * S * 4); }); // first row is the bottom of a picture
   const t = new THREE.DataTexture2DArray(all, S, S, n); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; };

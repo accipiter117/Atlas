@@ -19,6 +19,9 @@ vec3 skyc(vec3 d){ float h=max(d.y,0.),s=max(dot(d,uSunD),0.); vec3 c=mix(vec3(.
 vec3 duo(vec3 a,float m){ float l=dot(a,vec3(.36,.48,.16)); return mix(l*mix(vec3(.62,.80,1.45),vec3(1.14,.62,1.48),clamp(m,0.,1.)),a,.05); }
 // Fires and lamps standing in the world
 vec3 lamps(vec3 w,vec3 n,float wrap){ vec3 c=vec3(0.); for(int i=0;i<6;i++){ if(uBL[i].w<=0.) continue; vec3 L=uBL[i].xyz-w; float d2=dot(L,L); if(d2>uBL[i].w*uBL[i].w) continue; L/=sqrt(d2)+1e-4; c+=uBC[i]*max(mix(dot(n,L),.6,wrap),0.)/(d2+.5)*(1.-sqrt(d2)/uBL[i].w); } return c; }
+uniform sampler2D tTown; uniform vec4 uTownB;
+// A settlement's own light, worked out once from above (town/kit.js): rgb is what its lamps give, a says there is a room over this spot. Rooms stand between 1.42 and 4.7 m
+vec4 town(vec3 w,vec3 n){ vec2 u=(w.xz+n.xz*.3-uTownB.xy)/uTownB.zw; if(uTownB.z<1.||u.x<.002||u.y<.002||u.x>.998||u.y>.998) return vec4(0.); vec4 t=texture2D(tTown,u); t.rgb*=t.rgb*6.; float up=step(1.42,w.y)*step(w.y,4.7),rm=smoothstep(.4,.6,t.a); t.rgb*=mix(exp(-max(w.y-3.4,0.)*.55),up,rm); t.a=rm*mix(.55*step(w.y,1.42),.93,up); return t; }
 vec3 amb(float op,float up){ return mix(vec3(.0085,.0120,.0230),vec3(.062,.086,.140),op*op*.9+op*.1)*(.62+.38*up); }`;
   // His torch and the flash of a gun, from the game's own numbers
   const TORCH = `${GLSL_LIGHT.replace(/uniform vec3 uSP[^\n]*\n/, '').replace(/uniform vec3 uLP\[5\][^\n]*\n/, '').replace(/uniform vec3 uGP[\s\S]*?\nfloat gc[^\n]*\n/, '').replace(/uniform vec3 uFP[^\n]*\n/, 'uniform vec3 uFP[4],uFC[4];\n').replace(/bool inbox[^\n]*\n/, '')}
@@ -37,7 +40,11 @@ void main(){ vec3 p=position,n=normal; vUv=uv; float sway=0.;
   float c=cos(iP.w),s=sin(iP.w); vec3 q=vec3(p.x*iS.x,p.y*iS.y,p.z*iS.x); q=vec3(q.x*c-q.z*s,q.y,q.x*s+q.z*c); n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c); vec4 w=vec4(iP.xyz+q,1.); vK=vec4(floor(iS.z),kin.y,floor(fract(iS.z)*10.+.5)/10.,iS.w*kin.z); sway=kin.y*p.y*p.y*iS.y;
   vec2 d=w.xz-uMe.xz; float l=length(d)+.01,k=(1.-smoothstep(.25,1.15,l))*step(.12,p.y)*uMe.w; w.xz+=d/l*k*.55*p.y; w.y-=k*.35*p.y*iS.y; /* pushed aside where he walks */
 #else
-  vec4 w=modelMatrix*vec4(p,1.); n=normalize(mat3(modelMatrix)*n); float id=fract(modelMatrix[3].x*.37+modelMatrix[3].z*.73); vK=vec4(kin.x,kin.y,id,kin.z*(.86+.28*id)); sway=kin.y;
+  vec4 w=modelMatrix*vec4(p,1.); n=normalize(mat3(modelMatrix)*n); float id=fract(modelMatrix[3].x*.37+modelMatrix[3].z*.73); vK=vec4(kin.x,kin.y,id,kin.z*(.86+.28*id));
+#ifdef TOWN
+  vK.w=kin.z;
+#endif
+  sway=kin.y;
 #endif
 #ifdef GROUND
   vM=mixw;
@@ -60,24 +67,39 @@ void main(){ if(uFlip>.5&&vW.y<uSea+.02) discard; vec3 V=uCam-vW; float D=length
   lay=0.; vec2 g=vW.xz; vec4 m=vM; float a1=vn(g*.7)-.5,a2=vn(g*3.1)-.5; m+=vec4(a1*.5+a2*.4,a2*.7-a1*.4,-a2*.6,a1*.3)*step(.02,m); m=max(m,0.); m=pow(m,vec4(3.)); m/=dot(m,vec4(1.))+1e-4; vec3 t=vec3(0.);
   if(m.x>.03) t+=m.x*texture(tArr,vec3(g*.37,6.)).rgb; if(m.y>.03) t+=m.y*texture(tArr,vec3(g*.41,7.)).rgb; if(m.z>.03) t+=m.z*texture(tArr,vec3(g*.33,8.)).rgb; if(m.w>.03) t+=m.w*texture(tArr,vec3(g*.29+vW.y*.2,16.)).rgb; vec3 alb=duo(t*t,m.x*.30+m.y*(.35+.5*vn(g*.11+3.))+m.z*.62+m.w*.25)*(.62+.6*vn(g*.19)); float leafy=0.,trans=0.;
 #else
-  vec4 t=texture(tArr,vec3(vUv,lay)); bool see=lay>1.5&&lay<5.5||lay>8.5&&lay<15.5||lay>16.5; if(see&&t.a<mix(.5,.26,smoothstep(8.,60.,D))) discard; if(see&&D<1.5&&hh(gl_FragCoord.xy)>smoothstep(.35,1.5,D)) discard; /* never a wall of leaf across his eyes */ vec3 alb=t.rgb*t.rgb*vK.w; { float m=.25+.2*vK.z;
+  vec4 t=texture(tArr,vec3(vUv,lay)); bool see=lay>1.5&&lay<5.5||lay>8.5&&lay<15.5||lay>16.5; float glow=0.;
+#ifdef TOWN
+  see=lay>1.5&&lay<5.5||lay>8.5&&lay<15.5||t.a<.5; float tint=vK.w; if(tint>7.5){ glow=tint-8.; tint=.10; }
+#else
+  float tint=vK.w;
+#endif
+ if(see&&t.a<mix(.5,.26,smoothstep(8.,60.,D))) discard; if(see&&D<1.5&&hh(gl_FragCoord.xy)>smoothstep(.35,1.5,D)) discard; /* never a wall of leaf across his eyes */ vec3 alb=t.rgb*t.rgb*tint; { float m=.25+.2*vK.z;
 #ifdef PURPLE
   if(lay>1.5&&lay<4.5) m=.92; if(lay>4.5&&lay<5.5) m=.6;
 #else
   if(lay>1.5&&lay<4.5) m=.05+.16*vK.z;
 #endif
   if(lay>8.5&&lay<11.5) m=.05+.4*vK.z*vK.z; if(lay>11.5&&lay<12.5) m=t.r>t.g*1.15?1.:.22; if(lay>12.5&&lay<13.5) m=vK.z>.55?.95:.1; if(lay>13.5&&lay<14.5) m=.55; if(lay>16.5&&lay<17.5) m=.5;
-  if(lay<14.5||lay>15.5&&lay<17.5) alb=duo(alb,m); if(lay>18.5) alb=mix(alb,duo(alb,lay>20.5&&lay<21.5?.85:.42),.8)*(lay<19.5?.95:1.); /* seed bags keep their own colour: small, and there are few */ } float leafy=see?1.:0.,trans=see?(lay<3.5||lay>8.5&&lay<13.?1.:.30):0.;
+  if(lay<14.5||lay>15.5&&lay<17.5) alb=duo(alb,m); 
+#ifdef TOWN
+  if(lay>18.5) alb=mix(alb,duo(alb,.42),.5)*.9;
+#else
+  if(lay>18.5) alb=mix(alb,duo(alb,lay>20.5&&lay<21.5?.85:.42),.8)*(lay<19.5?.95:1.);
+#endif
+ /* seed bags keep their own colour: small, and there are few */ } float leafy=see?1.:0.,trans=see?(lay<3.5||lay>8.5&&lay<13.?1.:.30):0.;
   
   if(leafy<.5){ /* slime and a tide mark on whatever stands in the water, moss on what faces up */ float tide=smoothstep(.85,.0,vW.y-uSea+(vn(vW.xz*2.+vW.y*3.)-.5)*.5); alb=mix(alb,alb*.34,tide); float mo=(lay>17.5?.12:1.)*smoothstep(.30,.85,n.y+(vn(vW.xz*3.1+vW.y*2.)-.5)*.9)*smoothstep(-.1,.3,vW.y-uSea); vec3 mt=texture(tArr,vec3(vW.xz*.6+vW.y*.3,7.)).rgb; alb=mix(alb,duo(mt*mt*.8,.55),mo*.85); }
 #endif
-  if(dot(n,V)<0.&&leafy<.5) n=-n; float op=open(vW),sn=sunAt(vW+n*.06,leafy>.5?.32:lay>18.5?.45:.17,gl_FragCoord.xy); float nl=dot(n,uSunD),lit=leafy>.5?.30+.70*max(nl,0.):max(nl,0.); if(leafy>.5&&vW.y<2.6) lit=.55+.25*max(n.y,0.);
+  if(dot(n,V)<0.&&leafy<.5) n=-n; vec4 tl=town(vW,n); float op=open(vW)*(1.-tl.a),sn=sunAt(vW+n*.06,leafy>.5?.32:lay>18.5?.45:.17,gl_FragCoord.xy); float nl=dot(n,uSunD),lit=leafy>.5?.30+.70*max(nl,0.):max(nl,0.); if(leafy>.5&&vW.y<2.6) lit=.55+.25*max(n.y,0.);
 #ifdef PLANT
   float root=smoothstep(0.,.55,vUv.y); if(lay<12.5||lay>13.5){ alb*=mix(.36,1.,root); op*=mix(.35,1.,root); }
 #endif
   vec3 c=alb*(amb(op,n.y)*1.25+uSunC*sn*lit);
   if(trans>0.){ float f=pow(max(dot(-V,uSunD),0.),2.5); c+=alb*alb*vec3(1.7,1.8,1.7)*uSunC*sn*(.10+1.25*f)*trans; c+=alb*vec3(.8,.9,.9)*amb(op,1.)*(.3+.9*max(-V.y,0.))*trans; } /* light through a leaf */
-  c+=alb*(lamps(vW,n,leafy*.7)+torch(vW-uRef,n,leafy)); if(lay>17.5&&lay<18.5){ float gl=smoothstep(.42,.75,t.b); c+=vec3(.10,.26,.62)*gl*gl*(.55+.35*sin(uTime*.7+vK.z*9.)); } float wet=leafy>.5?.035:smoothstep(.42,.02,vW.y-uSea)*.55+.03; vec3 H=normalize(uSunD+V); c+=uSunC*sn*wet*pow(max(dot(n,H),0.),34.)*.34; c+=skyc(reflect(-V,n))*wet*op*.22*pow(1.-max(dot(n,V),0.),3.);
+  c+=alb*(lamps(vW,n,leafy*.7)+torch(vW-uRef,n,leafy)+tl.rgb*(.72+.28*n.y)); if(lay>17.5&&lay<18.5){ float gl=smoothstep(.42,.75,t.b); c+=vec3(.10,.26,.62)*gl*gl*(.55+.35*sin(uTime*.7+vK.z*9.)); } float wet=leafy>.5?.035:smoothstep(.42,.02,vW.y-uSea)*.55+.03; vec3 H=normalize(uSunD+V); c+=uSunC*sn*wet*pow(max(dot(n,H),0.),34.)*.34; c+=skyc(reflect(-V,n))*wet*op*.22*pow(1.-max(dot(n,V),0.),3.);
+#ifdef TOWN
+  if(glow>0.) c+=t.rgb*t.rgb*glow;
+#endif
   c=tea(c,vW,V,op,sn);
   if(uFlip>.5){ float T=exp(-D*.0135); c=c*T+(amb(op,1.)*.9+uSunC*.10)*(1.-T); }
   gl_FragColor=vec4(c,1.); }`;
@@ -112,7 +134,7 @@ void main(){ vec2 g=vW.xz; float gh=landH(g); if(gh>uSea+.03) discard; vec3 V=uC
   vec3 col=rf*F; float a=F; vec3 H=normalize(uSunD+V); col+=uSunC*sn*pow(max(dot(normalize(vec3(r.x*2.6,1.,r.y*2.6)),H),0.),420.)*1.3*(1.-sc);
   // Dust and pollen lying on it, so sunlight shows on the surface even where the water is black
   float film=smoothstep(.45,.75,vn(g*.5+uTime*.01)*.6+vn(g*3.+1.)*.4); vec3 dust=vec3(.055,.062,.075)*(uSunC*sn*.42+amb(op,1.)*.7); float fa=(.015+.10*film*film)*(1.-sc); col=mix(col,dust,fa); a=mix(a,1.,fa);
-  float v=vn(g*13.)*.35+gr*.65,clot=smoothstep(.35,.75,vn(g*1.9+20.)*.6+vn(g*5.3)*.4); vec3 weed=mix(vec3(.022,.030,.020),vec3(.060,.070,.040),v)*mix(1.15,.34,clot); weed=weed*(amb(op,1.)*1.3+uSunC*sn*uSunD.y*.92); weed=duo(weed,.2+.5*vn(g*.05)); col=mix(col,weed,sc); a=mix(a,1.,sc); { vec3 lt=lamps(vec3(g.x,uSea,g.y),n,.5)+torch(vec3(g.x,uSea,g.y)-uRef,n,0.); col+=lt*(vec3(.02,.03,.05)+sc*.06+F*.10); } { float k=landK(g); if(k>.01){ float cr=smoothstep(.62,.86,sin(length(g)*.33+vn(g*.03)*7.-uTime*.9)*.5+.5)*vn(g*.9-uTime*vec2(.4,.1)); col=mix(col,vec3(.16,.22,.36)*(amb(1.,1.)*2.+uSunC*.5),cr*k*.9); a=mix(a,1.,cr*k); } } gl_FragColor=vec4(col,a); }`;
+  float v=vn(g*13.)*.35+gr*.65,clot=smoothstep(.35,.75,vn(g*1.9+20.)*.6+vn(g*5.3)*.4); vec3 weed=mix(vec3(.022,.030,.020),vec3(.060,.070,.040),v)*mix(1.15,.34,clot); weed=weed*(amb(op,1.)*1.3+uSunC*sn*uSunD.y*.92); weed=duo(weed,.2+.5*vn(g*.05)); col=mix(col,weed,sc); a=mix(a,1.,sc); { vec3 lt=town(vec3(g.x,uSea,g.y),vec3(0.)).rgb*.8+lamps(vec3(g.x,uSea,g.y),n,.5)+torch(vec3(g.x,uSea,g.y)-uRef,n,0.); col+=lt*(vec3(.02,.03,.05)+sc*.06+F*.10); } { float k=landK(g); if(k>.01){ float cr=smoothstep(.62,.86,sin(length(g)*.33+vn(g*.03)*7.-uTime*.9)*.5+.5)*vn(g*.9-uTime*vec2(.4,.1)); col=mix(col,vec3(.16,.22,.36)*(amb(1.,1.)*2.+uSunC*.5),cr*k*.9); a=mix(a,1.,cr*k); } } gl_FragColor=vec4(col,a); }`;
   const QUAD = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
   // The air: haze that the sun lights only where it gets through, thicker and whiter low over the water
   const AIR = `${COMMON}
@@ -123,13 +145,13 @@ void main(){ vec4 c4=texture2D(tScene,vUv); vec3 c=c4.rgb; float z=texture2D(tDe
     vec3 pd=normalize(vec3(.62,.52,-.60)); if(dot(d,pd)>.9){ vec3 a1=normalize(cross(pd,vec3(0.,1.,0.))),a2=cross(a1,pd); vec2 v=vec2(dot(d,a1),dot(d,a2))/.17; float r=length(v),b=smoothstep(1.,.985,r),l=smoothstep(-.35,.8,dot(vec3(v,sqrt(max(1.-r*r,0.))),normalize(vec3(-.7,.45,.35)))); c+=vec3(.50,.66,1.)*b*l*.09*(.9+.1*sin(v.y*21.+sin(v.x*5.))); } }
   if(uUnder>.5){ float T=exp(-D*1.5); c=c*vec3(.34,.36,.8)*T+vec3(.008,.009,.024)*(1.-T)*(1.+3.*max(d.y,0.)); if(c.b>c.r){ c.r=min(c.r,c.b*.80); c.g=min(c.g,c.r*.46+c.b*.37); } c*=uLift; gl_FragColor=vec4(sqrt(clamp(c/4.,0.,1.)),step(.5,c4.a)); return; }
   float mu=dot(d,uSunD),ph=.10+.30*pow(max(mu*.5+.5,0.),4.)+.42*pow(max(mu,0.),18.),j=hh(gl_FragCoord.xy+fract(uTime*.7)*173.),T=1.,p0=0.; vec3 S=vec3(0.); float F=min(D,170.);
-  for(int i=0;i<18;i++){ float t=F*pow((float(i)+1.)/18.,1.75),dt=t-p0,m=p0+dt*j; p0=t; vec3 p=uCam+d*m; p.y=max(p.y,uSea); float low=exp(-max(p.y-uSea,0.)/1.5),nz=vn(p.xz*.055+uTime*vec2(.03,.012))*.65+vn(p.xz*.19-uTime*.02)*.35,rho=(.0095+.0065*exp(-p.y/9.)+low*.050*max(nz-.30,0.))*uHaze; float s=exp(-rho*dt),op=open(p); float vis=sun1(p,.2); if(p.y>27.) vis=1.; S+=T*(1.-s)*(uSunC*vis*ph*.72+amb(op,1.)*.92+vec3(.0016,.0026,.0060)); T*=s; }
+  for(int i=0;i<18;i++){ float t=F*pow((float(i)+1.)/18.,1.75),dt=t-p0,m=p0+dt*j; p0=t; vec3 p=uCam+d*m; p.y=max(p.y,uSea); float low=exp(-max(p.y-uSea,0.)/1.5),nz=vn(p.xz*.055+uTime*vec2(.03,.012))*.65+vn(p.xz*.19-uTime*.02)*.35,rho=(.0095+.0065*exp(-p.y/9.)+low*.050*max(nz-.30,0.))*uHaze; float s=exp(-rho*dt),op=open(p); float vis=sun1(p,.2); if(p.y>27.) vis=1.; vec4 tl=town(p,vec3(0.)); S+=T*(1.-s)*((uSunC*vis*ph*.72+amb(op,1.)*.92+vec3(.0016,.0026,.0060))*(1.-tl.a)+tl.rgb*.20); T*=s; }
   if(c4.a<.5) S*=.15; c=c*T+S; if(uTC.r>0.){ float M=min(D,18.),s=M/12.,g=0.; for(int i=0;i<12;i++){ vec3 p=uCam-uRef+d*(float(i)+j)*s; float k=cone(p); if(k>0.){ vec3 r=p-uTP; g+=k/(dot(r,r)+.9); } } c+=uTC*g*s*.0095; } for(int i=0;i<6;i++){ if(uBL[i].w<=0.) continue; vec3 L=uBL[i].xyz-uCam; float p=dot(L,d),h=sqrt(max(dot(L,L)-p*p,0.)+.03); c+=uBC[i]*.010*(atan((D-p)/h)+atan(p/h))/h*exp(-h*.45)*exp(-.012*max(p,0.)); }
   if(c.b>c.r){ c.r=min(c.r,c.b*.80); c.g=min(c.g,c.r*.46+c.b*.37); } c*=uLift; gl_FragColor=vec4(sqrt(clamp(c/4.,0.,1.)),step(.5,c4.a)); }`;
   const MOTEV = `attribute vec3 seed; uniform float uTime,uPx; uniform vec3 uCam; varying vec3 vW; varying float vA; void main(){ vec3 p=seed*vec3(22.,7.,22.)+vec3(sin(uTime*.21+seed.y*40.)*.6,sin(uTime*.33+seed.x*50.)*.35-uTime*.02,cos(uTime*.17+seed.z*60.)*.6); p.xz=mod(p.xz-uCam.xz+11.,22.)-11.+uCam.xz; p.y=mod(p.y,7.)+max(uCam.y-3.,.06); vW=p; vec4 v=viewMatrix*vec4(p,1.); gl_Position=projectionMatrix*v; float d=-v.z; vA=smoothstep(11.,5.,length(p.xz-uCam.xz))*smoothstep(.3,1.2,d); gl_PointSize=clamp(uPx*.011/max(d,.2),1.,3.); }`;
   const MOTE = `${COMMON} varying vec3 vW; varying float vA; void main(){ float s=sun1(vW,.2); if(s*vA<.05) discard; float mu=max(dot(normalize(vW-uCam),uSunD),0.); gl_FragColor=vec4(uSunC*(.10+.9*pow(mu,3.))*s*vA,0.); }`;
   const T = q => q.replace('/*TORCH*/', TORCH);
   // People and things from the game, lit by this place's light in place of their own
-  const FOLK = f => f.replace('uniform float uThin;', `uniform float uThin; uniform sampler2D tSun,tLid; uniform vec4 uMap,uSunB; uniform vec3 uSunD,uSunC,uRef; uniform float uSea; uniform vec4 uBL[6]; uniform vec3 uBC[6];
-float bOpen(vec3 w){ float l=texture2D(tLid,(w.xz-uMap.xy+.5)/uMap.zw).r*4.; return mix(exp(-l*.95),1.,smoothstep(5.,19.,w.y)); } float bSun(vec3 w){ vec2 u=((w.xz-uSunD.xz/uSunD.y*w.y)-uSunB.xy)/uSunB.zw,e=vec2(.35)/uSunB.zw; float s=0.; for(int i=0;i<4;i++){ vec2 o=vec2(float(i)-1.5,mod(float(i)*2.+.5,4.)-2.)*e; s+=texture2D(tSun,u+o).r*31.-4.>w.y+.25?0.:1.; } return s*.25; }`).replace(/vec3 c=alb\*\(vec3\(\.30[^;]*;/, `vec3 bw=vW+uRef; float bo=bOpen(bw),bs=bSun(bw); vec3 c=alb*(mix(vec3(.0085,.0120,.0230),vec3(.062,.086,.140),bo*bo*.9+bo*.1)*(.75+.5*n.y)*2.1+uSunC*bs*max(dot(n,uSunD),0.)*1.25+vec3(.010,.014,.024)*max(dot(n,V),0.)); for(int i=0;i<6;i++){ if(uBL[i].w<=0.) continue; vec3 L=uBL[i].xyz-bw; float d2=dot(L,L); if(d2>uBL[i].w*uBL[i].w) continue; L/=sqrt(d2)+1e-4; c+=alb*uBC[i]*max(mix(dot(n,L),.6,.25),0.)/(d2+.5)*(1.-sqrt(d2)/uBL[i].w); } if(bw.y<uSea&&uMine<.5) c*=exp(-(uSea-bw.y)*vec3(2.6,2.2,1.7));`).replace('gl_FragColor=vec4(sqrt(clamp(c/4.,0.,1.)),uMine>.5?0.:1.-refl*.9);', 'gl_FragColor=vec4(c,uMine>.5?0.:1.);');
+  const FOLK = f => f.replace('uniform float uThin;', `uniform float uThin; uniform sampler2D tSun,tLid; uniform vec4 uMap,uSunB; uniform vec3 uSunD,uSunC,uRef; uniform float uSea; uniform vec4 uBL[6]; uniform vec3 uBC[6]; uniform sampler2D tTown; uniform vec4 uTownB; ${COMMON.match(/vec4 town\([^\n]*/)[0]}
+float bOpen(vec3 w){ float l=texture2D(tLid,(w.xz-uMap.xy+.5)/uMap.zw).r*4.; return mix(exp(-l*.95),1.,smoothstep(5.,19.,w.y)); } float bSun(vec3 w){ vec2 u=((w.xz-uSunD.xz/uSunD.y*w.y)-uSunB.xy)/uSunB.zw,e=vec2(.35)/uSunB.zw; float s=0.; for(int i=0;i<4;i++){ vec2 o=vec2(float(i)-1.5,mod(float(i)*2.+.5,4.)-2.)*e; s+=texture2D(tSun,u+o).r*31.-4.>w.y+.25?0.:1.; } return s*.25; }`).replace(/vec3 c=alb\*\(vec3\(\.30[^;]*;/, `vec3 bw=vW+uRef; vec4 btl=town(bw,vec3(0.)); float bo=bOpen(bw)*(1.-btl.a),bs=bSun(bw); vec3 c=alb*(mix(vec3(.0085,.0120,.0230),vec3(.062,.086,.140),bo*bo*.9+bo*.1)*(.75+.5*n.y)*2.1+uSunC*bs*max(dot(n,uSunD),0.)*1.25+vec3(.010,.014,.024)*max(dot(n,V),0.)); for(int i=0;i<6;i++){ if(uBL[i].w<=0.) continue; vec3 L=uBL[i].xyz-bw; float d2=dot(L,L); if(d2>uBL[i].w*uBL[i].w) continue; L/=sqrt(d2)+1e-4; c+=alb*uBC[i]*max(mix(dot(n,L),.6,.25),0.)/(d2+.5)*(1.-sqrt(d2)/uBL[i].w); } c+=alb*btl.rgb*(.75+.25*n.y); if(bw.y<uSea&&uMine<.5) c*=exp(-(uSea-bw.y)*vec3(2.6,2.2,1.7));`).replace('gl_FragColor=vec4(sqrt(clamp(c/4.,0.,1.)),uMine>.5?0.:1.-refl*.9);', 'gl_FragColor=vec4(c,uMine>.5?0.:1.);');
   return { COMMON, TORCH, FOLK, VERT, FRAG: T(FRAG), BVERT, BLOCK, WVERT, WATER: T(WATER), QUAD, AIR: T(AIR), MOTEV, MOTE }; })();

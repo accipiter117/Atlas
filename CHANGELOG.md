@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: Sallow Market stands (Jan 2027, on the bog's own page, not in the live game)
+- The first area of the bog to be built up. A market float in the middle that lifts and drops with the tide, a ring of walkways round it, and fourteen buildings on legs outside the ring. Country people with modern homes: good panels, sun roofs, heather growing on top for warmth, lit windows, turbines, drones carrying parcels to the doorsteps.
+- Five places to go into: the market hall on the float, the mender's shed (a boat up on blocks, a crane outside), the Low Tide (a bar over the water), the clinic, and one home. The other doors are shut, with somebody in.
+- Three ramps to the three roads, a dock with boats, eel pens, a tall mast, and the machines they work the swamp with.
+- He can walk on raised floors now, bump into what is on them, climb out of the water by a ladder, fall in, and save and load at any height. Rooms have their own light, and the town's lamps light the water, the mist and him. Machines stop at the edge of town.
+- dimfall/dev/bog/town: kit.js is how to build anything (walls, doors, roofs, walkways, lamps, furniture), pics.js is what it is made of, sallow.js is this town. The next areas use the same kit.
+- Nobody lives there yet: people come next.
+
 ## Dimfall: the bog runs in the real game, on a page of its own (Jan 2027, not in the live game)
 - Matthew's pick of layout, Round the market, built as real ground 1,060 m across: 12 named areas, two of them islands, with surf round the outside instead of a wall. Three areas are marked out for enemy bases. Nothing lives there yet.
 - Every world keeps to two colours. This one is blue and purple, and only small things (a fire, a seed bag, a lamp) may be anything else.

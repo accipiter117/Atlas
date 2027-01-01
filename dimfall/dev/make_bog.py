@@ -3,7 +3,7 @@
 The same game, with the bog's files added and nothing but the bog to go to. Its saves are kept apart (BUILD_TAG)."""
 import os, shutil, sys
 G = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); out = sys.argv[1]; shutil.rmtree(out, ignore_errors=True)
-shutil.copytree(G, out, ignore=shutil.ignore_patterns("dev", "notes", "README.md", "__pycache__", "narration")); B = G + "/dev/bog/"; files = ["plans/plans.js", "bogland.js", "bogtrees.js", "bogpaint.js", "boglight.js", "bogplants.js", "ride/speeder.js", "ride/linewalker.js", "ride/signs.js", "ride/neon.js", "bogsite.js", "ride/bogride.js", "bogcamp.js", "bogmap.js"]; os.makedirs(out + "/bog")
+shutil.copytree(G, out, ignore=shutil.ignore_patterns("dev", "notes", "README.md", "__pycache__", "narration")); B = G + "/dev/bog/"; files = ["plans/plans.js", "bogland.js", "bogtrees.js", "bogpaint.js", "boglight.js", "bogplants.js", "town/pics.js", "town/kit.js", "town/sallow.js", "town/last.js", "ride/speeder.js", "ride/linewalker.js", "ride/signs.js", "ride/neon.js", "bogsite.js", "ride/bogride.js", "bogcamp.js", "bogmap.js"]; os.makedirs(out + "/bog")
 tags = "".join('<script src="bog/%s"></script>' % os.path.basename(f) for f in files if os.path.exists(B + f))
 for f in files:
     if os.path.exists(B + f): shutil.copy(B + f, out + "/bog/" + os.path.basename(f))
