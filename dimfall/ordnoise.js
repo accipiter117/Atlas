@@ -13,6 +13,7 @@
     glide = (t, len, f0, f1, g = 1) => [n(t, len * .25, len * .5, f0, f1, 2.6, g * .5, 'b', len), w(t, len * .2, len * .45, f0 * .11, f1 * .11, f0 * .5, f1 * .6, g * .34, 0, len)],
     swell = (t, a, d, f, f1, g = 1, am = 0) => [w(t, a, d, f, f1, f * 5, f1 * 7, g, am, a), o(t, a, d, f * .5, f1 * .5, g * .5, 'sine', a)],
     knock = (t, f, g = 1) => [o(t, .0015, .06, f * 1.7, f, g, 'sine', .02), o(t, .0015, .11, f * 2.76, f * 2.7, g * .2), n(t, .0005, .006, 1900, 1300, 2, g * .3)];
+  GUNSND.hand = { iron, tooth, air, slap, loose, seat, glide, swell, knock };
   // A shot, in five pieces: the snap, the blast, the throat it came out of, the punch and the floor shaking
   const shot = ({ snap = 1, body = 1, dark = 3000, len = .05, mid = 900, thump = 1, note = 56, sub = .05, tail = .1, k = .32 }) => [n(0, .0001, .0022, 9200, 7400, .5, snap * 4.4, 'h'), n(.0002, .0003, .012, 4600, 2400, .7, snap * 2.6), n(.001, .0008, len * .9 + .012, 2600, 1100, .7, 1.6 * snap), n(0, .0005, len, dark * 1.3, dark * .16, .55, 2.2 * body, 'l', len * 2.2), n(.001, .001, len * .9, mid * 1.15, mid * .5, 1, 2 * body, 'b', len * 1.5), o(0, .0008, sub, note * 3.4, note, thump * .82, 'sine', .026), o(.006, .005, sub * 1.7, note * 1.04, note * .78, thump * .34, 'sine', sub * 2), n(.016, .006, tail, 1300, 240, .5, k * body, 'l', tail * 1.5)];
   const W = (l, takes = 3) => Object.assign(l, { takes, wide: 1 });
