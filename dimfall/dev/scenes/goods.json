@@ -1,0 +1,28 @@
+{
+"about": "New things lying on the ground in the game's own light, by day, by torch and at night, and as small pictures",
+"size": [
+960,
+600
+],
+"cols": 2,
+"gain": 1,
+"setup": "await G.go('zone');G.HU.rest=1e9;G.SKY.wait=1e9;const st=document.createElement('style');st.textContent='body>*:not(canvas):not(script){visibility:hidden!important}';document.head.append(st);window.fr=(n,d=.033)=>{for(let i=0;i<n;i++){G.dry=i<n-1;G.frame(d);S.hp=1}};window.K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,bubbles:true}));S.third=S.tp=false;S.fade=1;fr(20);S.hol=true;const o=G.look,y0=S.yaw;window.PUT=(L,z0=-1.1)=>{L.forEach((n,i)=>{const x=(i%8-3.5)*.42,z=z0-(i/8|0)*.42;G.RUN.drop(n,new THREE.Vector3(S.pos.x+x,S.pos.y,S.pos.z+z))})};PUT([\"Tinned peaches\", \"Energy drink\", \"Painkillers\", \"Whisky\", \"Toaster\", \"Yellow bear\", \"Short slugs\", \"Cutter cells\", \"Grenade\", \"Arc jar\", \"Camera\", \"Cassette player\", \"Kettle\", \"Power cell\", \"Walker core\", \"Servo hand\", \"Cracked slab phone\", \"Gold watch\", \"Legion beacon\", \"Lock reader\", \"Coffee tin\", \"Snow globe\", \"Mask filter\", \"Surgical kit\", \"Sealed case\", \"Circuit board\", \"Memory brick\", \"Holo frame\", \"Leaking drum\", \"Courier drone\", \"Vat chicken\", \"Water bottle\"]);return [S.holK]",
+"shots": [
+[
+"day, standing",
+"G.look2(0,-.72);fr(6);return 1"
+],
+[
+"day, kneeling",
+"S.crouchOn=true;G.look2(0,-.62);fr(40);return S.crouch"
+],
+[
+"torch",
+"S.torch=true;G.look2(-.35,-.62);fr(6);return S.torch"
+],
+[
+"torch right",
+"G.look2(.45,-.7);fr(6);return 1"
+]
+]
+}

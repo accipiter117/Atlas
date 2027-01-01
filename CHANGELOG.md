@@ -1,5 +1,21 @@
 # Changelog
 
+## Dimfall: new bodies, and a character creator at the mirror (1 January 2027)
+- Everybody has better proportions: longer legs, a smaller head, real shoulders, hands with knuckles, arms that hang instead of sticking out, and they stand upright when nothing is going on.
+- No two people are built alike. Each side leans its own way: Scrappers thin and wiry, the Yard heavy, Site Security average and athletic, the Legion tall and broad, the market a bit of everything, women among them.
+- At the mirror, under Person: Build (Real, Heroic, Gaunt, Heavy, Wiry, man or woman, height), Bones, Flesh, Face and Age. Kept apart from the outfits, so changing clothes never changes him. Old saves keep their height and everything they wear.
+- All clothes, plates, helmets and the carrying rig are bent to fit whoever wears them (physique.js). Saved bodies are checked when they load.
+- Drawn but not met in the game yet: four juggernauts, six androids in three ages, the grafted brute and half an android (frames.js). They are on a page of their own (dev/bodies) until they are agreed.
+- Speeds, noise and how far anyone sees are unchanged. Stealth runs beside the live version: nobody warned or attacked in either.
+
+## Dimfall: every item and creature redrawn (1 January 2027)
+- Everything he can pick up has its own model, to the standard of the rig, the armour and the guns: food, medicine, ammunition, throwables, kit, materials, job things, proofs, salvage, valuables and the loads carried for the market. Each has its own colours, maker's label and wear. Lights only where they have a job.
+- Boxed guns are the gun itself with its maker's ticket. Gun parts are the real part, lifted off a gun that has it. Paint tins show the real finish, and gun furniture comes as a set tied to a board. Rugs, posters, lamps and the growing shelf are themselves too.
+- What he eats, drinks, throws and lays is now the thing he chose, in his hands and on the ground.
+- All nineteen creatures except the nurse have new bodies and skins (beasts.js). How they move, sense and fight has not changed. Further off they use the older, plainer drawing.
+- Small trimmings are left off things lying a good way off, so the game draws no more than it did.
+- New files: beasts.js, goodskit.js (the kit of parts), goodsfood.js, goodskits.js, goodsjobs.js, goodskeep.js. Looks only: names, prices, sizes in the pack and effects are the same.
+
 ## Dimfall: look down and see yourself (1 January 2027)
 - In first person he now has a body. Looking down shows his own jacket, belt, legs and boots, in whatever he is wearing, moving the way he moves: walking, running, crouching, sliding and jumping.
 - His own arms hang at his sides while the gun is away, and give way to the first person hands when those come up, so there is never a spare pair.
