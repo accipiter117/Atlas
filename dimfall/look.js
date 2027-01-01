@@ -4,7 +4,7 @@ const DYES = [['olive', 'Army olive'], ['moss', 'Moss green'], ['camo', 'Old cam
 const CLOTHES = { // slot: [label, [value, name]...]
   head: ['Headgear', ['helmet', 'Steel helmet'], ['crew', 'Combat helmet'], ['hard', 'Hard hat'], ['beanie', 'Wool hat'], ['ush', 'Fur hat with flaps'], ['cap', 'Flat cap'], ['beret', 'Beret'], ['bush', 'Wide-brimmed hat'], ['band', 'Headscarf'], ['hood', 'Hood up'], ['bare', 'Nothing']],
   headc: ['Headgear colour', ['match', 'As it comes'], ...DYES],
-  face: ['Face', ['gas', 'Gas mask, always on'], ['bare', 'Uncovered'], ['half', 'Dust respirator'], ['shades', 'Dark glasses'], ['scarf', 'Scarf'], ['bala', 'Balaclava'], ['goggles', 'Goggles and scarf']],
+  face: ['Face', ['gas', 'Rubber gas mask'], ['bare', 'Uncovered'], ['half', 'Dust respirator'], ['shades', 'Dark glasses'], ['scarf', 'Scarf'], ['bala', 'Balaclava'], ['goggles', 'Goggles and scarf']],
   neck: ['Neck', ['none', 'Nothing'], ['rustwool', 'Rust scarf'], ['ochre', 'Mustard scarf'], ['wool', 'Navy scarf'], ['knit', 'Grey scarf'], ['moss', 'Green scarf'], ['linen', 'White scarf']],
   hair: ['Hair', ['short', 'Short'], ['buzz', 'Shaved close'], ['bob', 'Jaw length'], ['long', 'Long'], ['locks', 'Dreadlocks'], ['tied', 'Tied back'], ['bun', 'Bun'], ['mohawk', 'Mohawk'], ['bald', 'Bald']],
   hairc: ['Hair colour', ['hairblack', 'Black'], ['hairbrown', 'Brown'], ['hairfair', 'Fair'], ['hairred', 'Red'], ['hairgrey', 'Grey']],
