@@ -10,7 +10,7 @@ S, N = rd("shaders.js"), rd("sound.js"); shutil.copy(G + "/inhelm.js", out + "/v
 top = cut(S, "  // The inside of a shut helmet (inhelm.js)", "  vec3 c=vec3(texture2D(tA,w+ca)").replace("uFeel", "uNone")
 mid = cut(S, "  if(vis){ float seal=uVz.y", "  if(uMask>0.)"); loop = cut(mid, "vec3 am=vec3(0.);", "am=mix(vec3(dot("); still = "vec3 am=vec3(0.); for(int i=0;i<10;i++){ float g=float(i)*2.4; am+=view(.5+vec2(cos(g),sin(g))*sqrt((float(i)+.5)/10.)*.46); } am=min(am/10.*1.25,1.); "
 assert mid.count(loop) == 1; mid = mid.replace(loop, still)
-frag = """precision highp float; varying vec2 vUv; uniform sampler2D tA,tVz; uniform vec2 uRes,uPan,uFit; uniform float uTime,uGrain; uniform vec4 uVz,uVm; uniform float uVh; uniform sampler2D tNoise; uniform vec3 uVg,uVl;
+frag = """precision highp float; varying vec2 vUv; uniform sampler2D tA,tVz; uniform vec2 uRes,uPan,uFit; uniform float uTime,uGrain; uniform vec4 uVz,uVm; uniform float uVh; uniform sampler2D tNoise; uniform vec3 uVg,uVl,uVt;
 float h(vec2 p){ p=mod(p,vec2(1013.,977.)); vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float bayer(vec2 p){ p=mod(p,4.); float x=p.x,y=p.y; vec2 a=mod(p,2.),b=floor(p*.5); float m=(a.x<.5?(a.y<.5?0.:3.):(a.y<.5?2.:1.)); float n=(b.x<.5?(b.y<.5?0.:3.):(b.y<.5?2.:1.)); return (m*4.+n+.5)/16.; }
 vec3 view(vec2 p){ return texture2D(tA,.5+(clamp(p,0.,1.)-.5)*uFit*.9+uPan).rgb; }
@@ -28,7 +28,7 @@ function makeInside(cv) {
   // o: { head, shut, yaw, pitch, d, snap }
   Q.step = (dt, o) => { if (!Q.ready) return; const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return; const k = Math.max(1, Math.round(Math.min(H, W * .8) * Math.min(2, devicePixelRatio || 1) / 405) / Math.min(2, devicePixelRatio || 1)), nw = Math.ceil(W / k), nh = Math.ceil(H / k); if (nw !== w || nh !== h) { w = nw; h = nh; gl.setSize(w, h, false); U.uRes.value.set(w, h); const a = w / h, b = 16 / 9; U.uFit.value.set(Math.min(1, a / b), Math.min(1, b / a)); }
     if (y0 === null || o.snap) y0 = o.yaw; const e = 1 - Math.exp(-dt * 10), sp = .05 + (1 - U.uFit.value.x) / 2; px += (sp * Math.tanh((o.yaw - y0) * .9) - px) * e; py += (.05 * Math.tanh(-o.pitch * 1.5) - py) * e; time += dt; U.uTime.value = time; S.shake = Math.max(0, (S.shake || 0) - dt * .8); const j = S.shake * .02; U.uPan.value.set(px + Math.sin(time * 61) * j, py + Math.sin(time * 47) * j);
-    VZ.step(dt, { fits: true, shut: o.shut, snap: o.snap, d: o.d, see: true, yaw: -px * 9, pitch: py * 9, aim: 0, w, h }); gl.setRenderTarget(null); gl.render(sc, cam); };
+    VZ.step(dt, { head: o.head, fits: true, shut: o.shut, snap: o.snap, d: o.d, see: true, yaw: -px * 9, pitch: py * 9, aim: 0, w, h }); gl.setRenderTarget(null); gl.render(sc, cam); };
   return Q;
 }
 """
