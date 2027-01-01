@@ -1,5 +1,12 @@
 # Changelog
 
+## Dimfall: the new hauler and the new boat (Jan 2027)
+- The hauler is the Haldane FT-8 from the vehicle yard: a head on a neck that looks about, eight big wheels that follow the ground, claws round the freight, red neon and five dot boards. The boards say what is going on: being searched, something in the way, found.
+- At its stops the tail lift comes down. Under the cover he sits behind a wall of freight and sees over it. Holding C ducks him behind it, with a gap to look through.
+- The boat on the old cut is the Ormley SB-6. It swims with a plated tail, the man steers by a bar, and a shell of rubbish slides open at the dock and shuts over him.
+- How they behave has not changed: same road, stops, box, search, gate, fare and way home.
+- hauler.js and cutboat.js are the machines, trimmed from the yard's. bigrides.js gives them paint, lamps and signs. Lamps in ROAM (main.js) travel with what carries them. Scenes hauler and boat in dev/scenes.
+
 ## Dimfall: shutting a helmet, seen from inside (Jan 2027)
 - First person. The plates come up from the jaw, in from the sides and down from the crown, real pieces with pads, bolts and hoses on their backs, and lock. Half a second of pure black. Then the inside, which is all small LED panels, comes on in a ripple from the middle out and clears to his whole view, with the corners dark. K again: the panels go out from the edges in, and daylight comes in between the plates.
 - The dark corners ease off when he aims.

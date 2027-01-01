@@ -1,0 +1,52 @@
+{
+"about": "The boat on the old cut: coming in, at the dock with its shell open, leaving with him under it.",
+"size": [
+960,
+540
+],
+"cols": 3,
+"gain": 1.5,
+"setup": "S.mode='play';G.dry=true;await G.go('zone');S.mode='play';if(G.site!==G.sites.zrow)G.cross(G.sites.zrow);window.step=n=>{for(let i=0;i<n;i++){S.hp=Math.max(S.hp,.5);G.dry=true;G.frame(.033)}};window.see=()=>{G.dry=false;G.frame(.016)};window.K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,bubbles:true}));window.HH=()=>G.RI.H.position;window.by=(dx,dz,y,p)=>{S.third=false;S.pos.set(HH().x+dx,0,HH().z+dz);G.look2(y,p||0);};step(3);S.hau.s=G.RI.at?0:0;S.cutB={st:'dock',t:0,s:99};S.pos.set(-51.5,0,51.2);step(3);return G.EX.BT.position.toArray()",
+"shots": [
+[
+"at the dock",
+"S.third=false;S.pos.set(-50.5,0,51);G.look2(.95,-.18);step(80);see();return [S.cutB.st,G.EX.BT.position.toArray()]"
+],
+[
+"closer",
+"S.pos.set(-54,0,51.4);G.look2(3.1416,-.35);step(4);see();return 1"
+],
+[
+"boatman",
+"S.pos.set(-56.5,0,51.3);G.look2(2.7,-.1);step(4);see();return 1"
+],
+[
+"bow",
+"S.pos.set(-51,0,51.6);G.look2(2.9,-.2);step(4);see();return 1"
+],
+[
+"shut",
+"S.pos.set(-50,0,45);step(90);S.pos.set(-50,0,46);G.look2(2.4,-.1);step(3);see();return 1"
+],
+[
+"get in",
+"S.cutB.t=5;S.pos.set(-54,0,51.8);G.cut=1;Own.money=900;G.look2(3.1416,-.4);step(4);K('KeyF',1);K('KeyF',0);step(50);G.look2(2.4,-.15);step(2);see();return S.ride&&S.ride.k"
+],
+[
+"under way",
+"step(110);see();return G.EX.BT.position.toArray()"
+],
+[
+"turning",
+"step(110);see();return G.EX.BT.position.toArray()"
+],
+[
+"away",
+"step(200);G.look2(1.2,-.1);step(2);see();return [S.ride&&S.ride.k,G.EX.BT.position.toArray()]"
+],
+[
+"home",
+"let n=0;while(S.mode==='play'&&n++<900)step(1);return [n,S.mode,S.outBy]"
+]
+]
+}
