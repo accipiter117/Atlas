@@ -1,0 +1,60 @@
+{
+ "size": [
+  760,
+  520
+ ],
+ "cols": 3,
+ "gain": 2.2,
+ "setup": "S.mode='play';G.dry=true;await G.go('zone');S.mode='play';if(G.site!==G.sites.zcamp)G.cross(G.sites.zcamp);\nconst st=document.createElement('style');st.textContent='#hud,.hud,#say,#note,#sub,#goal,#still,#load{display:none!important}';document.head.append(st);document.body.classList.add('x');\nwindow.step=(n,d)=>{for(let i=0;i<n;i++){for(const g of G.RD.all){}S.zapT=0;S.pain=0;S.hp=Math.max(S.hp,.9);G.dry=true;G.frame(d||.033)}};window.see=()=>{G.dry=false;G.frame(.016)};\nwindow.K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,bubbles:true}));\nS.third=true;S.pos.set(0,0,40);\nwindow.LOOT1=['Tinned peaches','Tinned stew','Water bottle','Painkillers','Morphine','Short slugs','Copper coil','Scrap metal','Camera','Umbrella','Desk fan','Servo hand','Fuel can'];\nwindow.give=(...l)=>{S.bag.push(...l)};window.tri=()=>{const m=G.me;let n=0,c=0;m.root.traverse(o=>{if(o.isMesh&&o.visible){c++;n+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3}});return [n|0,c]};\nOwn.look=lookOf();WEARKIT.setLook(Own.look,'hauler');G.dressMe();Own.pack=2;\nwindow.at=(y,p)=>{G.look2(y,p||-.1);step(12)};at(0);await new Promise(r=>setTimeout(r,10));S.pos.set(0,0,40);S.third=false;window.M=G.RD.all.filter(g=>!g.plan.gone).slice(0,6);window.hold=()=>{M.forEach((g,i)=>{g.dead=0;g.hp=100;g.mode='calm';g.S.fall=0;g.S.vx=g.S.vz=0;g.plan={path:[[-3+i*1.3,0,35.5]],act:null};g.S.pos.set(-3+i*1.3,0,35.5);g.S.yaw=window.yy??0;g.route=[];g.root.visible=true})};document.head.append(Object.assign(document.createElement('style'),{textContent:'#still,#load{display:none!important}'}));M.forEach((g,i)=>{g.haul=HAUL.load(g.team,i%3)});return M.map(g=>[g.team,g.rk,g.haul.s,HAUL.things(g.haul)])",
+ "shots": [
+  [
+   "kill",
+   "yy=.3;S.pos.set(0,0,40.5);for(let i=0;i<8;i++){hold();step(1)}M.forEach((g,i)=>{g.hitBy=null;G.RD.die(g,new THREE.Vector3(Math.sin(i*1.1),0,Math.cos(i*1.1)))});step(18);see();return 1"
+  ],
+  [
+   "falling",
+   "step(8);see()"
+  ],
+  [
+   "settled",
+   "step(110);see()"
+  ],
+  [
+   "body0",
+   "const g=M[0];const p=g.S.pos;S.third=false;S.pos.set(p.x+.5,0,p.z+2.3);G.look2(.2,-.62);step(3);see();return [g.haulM.slip,g.haul.s,g.S.fall]"
+  ],
+  [
+   "body1",
+   "const g=M[1];const p=g.S.pos;S.third=false;S.pos.set(p.x+.5,0,p.z+2.3);G.look2(.2,-.62);step(3);see();return [g.haulM.slip,g.haul.s,g.S.fall]"
+  ],
+  [
+   "body2",
+   "const g=M[2];const p=g.S.pos;S.third=false;S.pos.set(p.x+.5,0,p.z+2.3);G.look2(.2,-.62);step(3);see();return [g.haulM.slip,g.haul.s,g.S.fall]"
+  ],
+  [
+   "body3",
+   "const g=M[3];const p=g.S.pos;S.third=false;S.pos.set(p.x+.5,0,p.z+2.3);G.look2(.2,-.62);step(3);see();return [g.haulM.slip,g.haul.s,g.S.fall]"
+  ],
+  [
+   "body4",
+   "const g=M[4];const p=g.S.pos;S.third=false;S.pos.set(p.x+.5,0,p.z+2.3);G.look2(.2,-.62);step(3);see();return [g.haulM.slip,g.haul.s,g.S.fall]"
+  ],
+  [
+   "body5",
+   "const g=M[5];const p=g.S.pos;S.third=false;S.pos.set(p.x+.5,0,p.z+2.3);G.look2(.2,-.62);step(3);see();return [g.haulM.slip,g.haul.s,g.S.fall]"
+  ],
+  [
+   "search",
+   "M.forEach((m,i)=>{if(i!==2){m.S.pos.x+=60;m.root.position.x+=60}});const g=M[2],p=g.S.pos;S.hol=true;S.pos.set(p.x+.6,0,p.z+.6);step(3);window.n0=S.bag.length;const a=document.body.innerText.match(/F to[^\\n]*/);K('KeyF',1);K('KeyF',0);step(40);const b=S.bag.slice(n0);see();return [a&&a[0],g.looted,b,document.getElementById('note').textContent]"
+  ],
+  [
+   "reach",
+   "G.RUN.PK.toggle(true);step(90);see();return G.INV.reach()"
+  ],
+  [
+   "take",
+   "const g=M[2],h=HAUL.things(g.haul);const was=[...h],r0=G.INV.reach();const i=G.INV.reach().findIndex(n=>/^@/.test(n));G.INV.pick('near:'+i);const a=G.INV.acts();G.INV.go(a.indexOf('Pack it'));step(40);see();const pc=g.haulM.sign;return ['all shown can be taken',h.every(n=>r0.includes(n)),a,h.length,HAUL.things(g.haul),S.bag.slice(-2),G.INV.reach().length]"
+  ]
+ ],
+ "about": "Other people with rigs: falling, lying, searched and robbed"
+}

@@ -1,5 +1,15 @@
 # Changelog
 
+## Dimfall: other people carry rigs (Jan 2027)
+- Pickers, dockers, yardmen, technicians and some guards now carry rigs of their own, in three sizes. What a man has is settled first and his rig shows exactly that: one piece for each thing, his spare rifle on the side, a spare helmet underneath. You can tell who is worth following from a distance, and nobody minds being watched.
+- Rob him the way you always could. Search him, then open your pack beside him and take what you want off the rig. What you take goes from it, and the rest stays.
+- Full racks are rare, one in a place at most, and only on men with others round them. Everybody's pockets are poorer to make up for it, so a whole trip comes to about what it did.
+- When he goes down, the rig comes off and lies beside him.
+- Traders who deal in odds and ends, medicine and found things carry what they have for sale. They cannot be robbed, as before.
+- One draw for each person, put together once, with a plainer one beyond 24 metres. Saved with the trip. Trips saved before this carry on with no rigs in them.
+- A spare helmet on your own rig hangs the right way up and close in. It used to hang upside down and too far out, showing its black lining.
+- New file hauls.js. Scene righaul in dev/scenes.
+
 ## Dimfall: the load wears with the trip (Jan 2027)
 - Rain darkens the sacks, card and cloth on the rig and puts a shine on the metal and plastic. It takes about a minute out in the open, and dries slowly under cover or when the rain stops.
 - Mud climbs from the bottom as he walks, crouches, crawls and slides in it, and rolling leaves it on the outside. Heavy rain washes it off slowly.
