@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: what men do with a hideout, and what goes on in their heads (Jan 2027, test version)
+- Quiet: men warm their hands at the fires, sit down to eat, kneel over a pump, and lie down for a minute or so. Hands full, they see less. den.js places the things near their beats, clear of every path.
+- Fighting: they put a table on its side and get behind it, and put lamps out at the switch. He can tip tables (loud) and use the switches too, with F.
+- They shoot at the place they last saw him, then search two together. Pinned behind cover, they hold the gun over the top and fire without looking. Those shots hit him only if he is standing in the way.
+- The last one left may run or give up. He can be robbed and let go, or shot. Left alone with his gun in front of him, he sometimes picks it up again. A lost limb shakes those who see it.
+- Before a fight they notice a lamp he put out, a door he left open, and a friend who has stopped answering. They go and look, with no anger and no idea where he is, and the lamp goes back on.
+- Numbers in DEN (den.js) and NERVE (nerve.js). Scene den in dev/scenes. Stealth: 34 runs, none warned. Danger in the open is level with the live game.
+
 ## Dimfall: men who fight like men (Jan 2027, test version)
 - Men with blades keep behind something until he reloads, runs dry, looks away or comes close, then come, two at a time at most. They will not hide for ever.
 - A hurt man drops back behind cover, kneels and dresses the wound, which gives him back about half of what he lost. Hitting him stops it.
