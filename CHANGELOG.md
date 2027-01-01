@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: Sallow Market after dark (Jan 2027, on the bog's own page, not in the live game)
+- Matthew's note: too bright, too many lights, each lighting too large an area. Make it more Blade Runner: darker and gloomier, with life still thriving in the shadows.
+- The town now lies under a pall of its own smoke, so hardly any daylight gets down to the streets. The rest of the bog is as it was.
+- Every lamp reaches about half as far, in a stronger colour, and walls, pillars and stacks throw shadows. Light stays down in the street and the buildings go up into the dark. Fewer lanterns, and a lot of dead bulbs.
+- The boards are wet, and neon and lanterns lie in them in long streaks. Rain marks run down the white walls.
+- New neon over the stalls and corners, some of it failing. Steam from the soup, the eel tanks and gratings in the deck.
+- Five more people: Bram cooks the soup, Ise sells the cloth, Rook and Petch eat and talk, and Cass goes round the lamps.
+
 ## Dimfall: Sallow Market, lived in (Jan 2027, on the bog's own page, not in the live game)
 - Matthew's note: more clutter at the market too. The Dredger's is a gang's mess. This is a working town's: goods, tools, washing and deliveries, all of it clean, mended and wanted by somebody.
 - The market hall: a soup kitchen, a cloth seller, a bench for mending drones, racks of seedlings, a notice board, goods spread on mats, baskets and sacks round every pillar, and lanterns, eels, pans and washing overhead.

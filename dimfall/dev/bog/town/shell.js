@@ -75,23 +75,31 @@ void main(){ if(uFlip>.5&&vW.y<uSea+.02) discard; vec3 V=uCam-vW; float D=length
   else if(id<9.5){ vec2 c=uv/.19,f=abs(fract(c)-.5); float g=smoothstep(.44,.47+px*3.,max(f.x,f.y)),b=smoothstep(.45,.5,abs(fract(uv.x/.045)-.5))*step(px,.012); alb=mix(vec3(.016,.022,.085)+.03*h2(floor(c))*vec3(.4,.3,1.),vec3(.30,.32,.42),max(g*.7,b*.25)); rough=.10; metal=.2; }
   else if(id<10.5){ float s=.62; vec2 c=uv/s; float r=floor(c.y); c.x+=mod(r,2.)*.5; vec2 f=min(fract(c),1.-fract(c))*s; float ln=(1.-smoothstep(.004,.008+px,min(f.x,f.y)))*clamp(.016/px,0.,1.); alb=mix(vec3(.20,.165,.18),vec3(.27,.225,.24),h2(floor(c)))*(.85+.3*vn(uv*vec2(4.,22.))); alb=mix(alb,vec3(.03),ln*.8); rough=.34; }
   else if(id<13.5){ vec2 w=uv*46.; alb=mix(vec3(.22,.13,.36),vec3(.44,.38,.56),step(.5,fract(uv.x/.62)))*(.86+.14*sin(w.x)*sin(w.y)*step(px,.02)); rough=.95; }
-  else { vec4 t=texture(tArr,vec3(uv,id-100.)); if(t.a<.5) discard; alb=t.rgb*t.rgb; if(tone>7.5){ glow=alb*(tone-8.); alb*=.12; } alb=mix(alb,duo(alb,.42),.45); rough=.5; }
+  else { vec4 t=texture(tArr,vec3(uv,id-100.)); if(t.a<.5) discard; alb=t.rgb*t.rgb; if(tone>7.5){ glow=alb*(tone-8.); alb*=.12; if(vX.x>9.) glow*=mix(1.,.10+.90*step(.42,hh(vec2(floor(uTime*11.),sd))),step(.66,hh(vec2(floor(uTime*.55),sd+3.)))); } /* a tube on its way out */ alb=mix(alb,duo(alb,.42),.45); rough=.5; }
   if((id<3.5||id>5.5)&&tone<7.5) alb*=tone;
+  float gm=texture2D(tLid,(vW.xz-uMap.xy+.5)/uMap.zw).b; // in the town: years of rain down every wall, and the decks never dry
+  if(gm>.01&&(id<1.5||id>11.5&&id<12.5||id>13.5&&id<14.5)){ float run=vn(vec2((vW.x+vW.z)*3.1+sd*5.,vW.y*.22+sd))*.55+vn(vec2((vW.x-vW.z)*9.,vW.y*.5))*.45; alb*=mix(1.,.62*(1.-.55*smoothstep(.42,.72,run)),gm); rough=mix(rough,.24,gm*.7); }
   // slime at the water, then moss on whatever faces up and is never walked on
   float tide=smoothstep(.62,.0,vW.y-uSea+(vn(vW.xz*2.+vW.y*3.)-.5)*.35); if(id<2.5||id>10.5&&id<12.5||id>13.5&&id<14.5||id>29.5&&id<31.5){ alb=mix(alb,vec3(.040,.045,.050),tide*.88); rough=mix(rough,.25,tide); float mo=smoothstep(.50,.82,n.y*.62+(1.-ao)*.34+(big-.5)*.75+(fine-.5)*.3)*step(.02,vX.y+1.); vec3 mt=texture(tArr,vec3(vW.xz*.6+vW.y*.3,7.)).rgb; alb=mix(alb,duo(mt*mt*.75,.55),mo*.9); rough=mix(rough,.95,mo); }
   nn=normalize(n+(F[0]*bump.x+F[1]*bump.y)*.6); vec4 tl=town(id>6.5&&id<7.5?vec3(vW.x,min(vW.y,4.6),vW.z):vW,n); float op=open(vW)*(1.-tl.a),sn=sunAt(vW+n*.10,.34,gl_FragCoord.xy); vec3 A=(amb(op,nn.y)*(id<.5||id>13.5&&id<14.5?1.6:id>29.5&&id<30.5?1.9:1.25)+vec3(.012,.016,.030)*op)*ao; float nl=max(dot(nn,uSunD),0.);
   vec3 c=alb*(A+uSunC*sn*nl+(lamps(vW,nn,.15)+torch(vW-uRef,nn,0.)+tl.rgb*(.72+.28*nn.y))*(.35+.65*ao));
-  vec3 rf=reflect(-V,nn); float fr=pow(1.-max(dot(nn,V),0.),4.),gs=(1.-rough)*(1.-rough); vec3 f0=mix(vec3(.045),min(alb*1.3+.05,vec3(.75)),metal); vec3 spec=seen(rf,op)*(f0+(1.-f0)*fr*.75)*gs*1.5*ao; spec+=uSunC*sn*pow(max(dot(nn,normalize(uSunD+V)),0.),mix(8.,160.,gs))*gs*.9*(f0*2.+.05); spec+=spark(vW,nn,V,mix(10.,120.,gs))*gs*(f0*2.+.08); spec+=tl.rgb*gs*(f0*.55+fr*.25)*ao; c+=spec; c+=glow*cutAt(vW);
+  vec3 rf=reflect(-V,nn); float fr=pow(1.-max(dot(nn,V),0.),4.),gs=(1.-rough)*(1.-rough); vec3 f0=mix(vec3(.045),min(alb*1.3+.05,vec3(.75)),metal); vec3 spec=seen(rf,op)*(f0+(1.-f0)*fr*.75)*gs*1.5*ao; spec+=uSunC*sn*pow(max(dot(nn,normalize(uSunD+V)),0.),mix(8.,160.,gs))*gs*.9*(f0*2.+.05); spec+=spark(vW,nn,V,mix(10.,120.,gs))*gs*(f0*2.+.08); spec+=tl.rgb*gs*(f0*.55+fr*.25)*ao; c+=spec; c+=glow*cutAt(vW)*(1.+gm*clamp((D-9.)*.05,0.,3.2)); /* the mist swallows a wall long before it swallows a lamp */
+  if(id>2.5&&id<3.5&&nn.y>.55&&uFlip<.5&&gm>.01&&vW.y>uSea+.2){ // standing water on the boards, with the neon lying in it
+    float pd=smoothstep(.40,.62,vn(vW.xz*.42+11.)*.55+vn(vW.xz*1.7+5.)*.30+vn(vW.xz*6.)*.15),F2=.20+.80*pow(1.-max(dot(n,V),0.),2.6); vec2 wb=(vec2(vn(vW.xz*5.+uTime*.3),vn(vW.xz*5.+40.-uTime*.25))-.5)*mix(.20,.07,pd); vec2 rh=normalize(-V.xz+wb); float rs=max(V.y,.02)/max(length(V.xz),.05); vec3 rc=vec3(0.);
+    for(int i=0;i<12;i++){ if(uNP[i].w<=0.) continue; vec3 L=uNP[i].xyz-vW; float d=length(L.xz),al=dot(rh,L.xz); if(al<=0.||L.y<=0.) continue; float la=abs(rh.x*L.z-rh.y*L.x),w0=uNP[i].w+.05+d*mix(.085,.035,pd),sl=L.y/max(d,.05),up=(rs-sl)/(sl*mix(.95,.55,pd)+.06); rc+=uNC[i]*exp(-la*la/(w0*w0))*exp(-up*up)*uNP[i].w/w0/(1.+d*d*.012); }
+    c=mix(c,c*.5,pd*gm); float br=.45+1.1*smoothstep(.30,.70,vn(vec2(vW.x+vW.z,vW.x-vW.z)*3.3+wb*6.)*.6+vn(vW.xz*11.+uTime*.2)*.4); c+=min(rc*br,vec3(2.5))*(.28+.64*pd)*min(F2*1.7,1.1)*(.35+.65*ao)*(1.-tl.a*.85)*gm; }
   { /* what the brown water takes out on the way down */ if(vW.y<uSea){ float dp=uSea-vW.y,path=dp*(1.+1./max(V.y,.24)); c=c*exp(-path*vec3(.85,1.45,3.1))+(vec3(.010,.013,.017)*(amb(op,1.)*1.8))*(1.-exp(-path*2.2)); } }
   if(uFlip>.5){ float T=exp(-D*.0135); c=c*T+(amb(op,1.)*.9+uSunC*.10)*(1.-T); }
   gl_FragColor=vec4(c,1.); }`;
   // Glass you can see through: mostly what it reflects, a little of its own colour, rain marks. kin.x 21: water falling or running, which slides along uv.y
+  // kin.x 22: steam coming up, seen by whatever light it drifts through
   const GLASS = `${BOGLIGHT.COMMON}
 ${SHARE}
 void main(){ vec3 V=uCam-vW; float D=length(V); V/=D; vec3 n=normalize(vN); if(dot(n,V)<0.) n=-n; vec4 tl=town(vW,n); float op=open(vW)*(1.-tl.a*.8),f=pow(1.-max(dot(n,V),0.),3.);
+  if(vK.x>21.5){ vec2 u=vUv; float s=vn(vec2(u.x*2.6+vK.w*7.,u.y*3.0-uTime*.42+vK.w*3.))*.55+vn(vec2(u.x*6.1-uTime*.1,u.y*6.9-uTime*.95))*.45,e=smoothstep(.0,.36,min(u.x,1.-u.x))*smoothstep(1.,.22,u.y)*smoothstep(0.,.07,u.y); float a=smoothstep(.36,.74,s)*e*.50*vK.y*smoothstep(.5,2.2,D); gl_FragColor=vec4((tl.rgb*.42+amb(op,1.)*1.4+vec3(.010,.013,.022))*a,a); return; }
   if(vK.x>20.5){ float y=vUv.y*1.3+uTime*vX.x,s=vn(vec2(vUv.x*9.,y*1.1))*.6+vn(vec2(vUv.x*23.,y*2.3+5.))*.4,e=smoothstep(.0,.16,vX.y)*1.,a=smoothstep(.34,.70,s)*.62*vK.y; vec3 c=vec3(.30,.36,.50)*(amb(op,1.)*2.2+uSunC*.35)+tl.rgb*.22; c*=.6+.9*smoothstep(.55,.8,s); gl_FragColor=vec4(c*a,a); return; }
   float d=smoothstep(.46,.92,vn(vUv*1.3+vK.w*9.)*.55+vn(vec2(vUv.x*8.,vUv.y*.9))*.45); vec3 c=seen(reflect(-V,n),op)*(.10+1.5*f)+vec3(.030,.036,.060)*(amb(op,1.)*2.+uSunC*.12)*(.5+d)+tl.rgb*.030; float a=.10+.42*f+.16*d; gl_FragColor=vec4(c,a*vK.y); }`;
-  const fix = q => q.replace('/*TORCH*/', BOGLIGHT.TORCH).replace('uniform float uFlip;', 'uniform float uFlip,uRoom;');
+  const fix = q => q.replace('/*TORCH*/', BOGLIGHT.TORCH).replace('uniform float uFlip;', 'uniform float uFlip,uRoom; uniform vec4 uNP[12]; uniform vec3 uNC[12];');
   return { VERT, FRAG: fix(FRAG), GLASS: fix(GLASS) }; })();
 // The rooms behind the windows: four back walls and four things that stand in front of them, and the sheet of small pictures
 BOGMORE.push((pic, { S, R, rr, rgb, count }) => {
