@@ -45,7 +45,7 @@
   ],
   [
    "search",
-   "const g=M[2],p=g.S.pos;S.hol=true;S.pos.set(p.x+.6,0,p.z+.6);step(3);window.n0=S.bag.length;const a=document.body.innerText.match(/F to[^\\n]*/);K('KeyF',1);K('KeyF',0);step(40);const b=S.bag.slice(n0);see();return [a&&a[0],g.looted,b,document.getElementById('note').textContent]"
+   "M.forEach((m,i)=>{if(i!==2){m.S.pos.x+=60;m.root.position.x+=60}});const g=M[2],p=g.S.pos;S.hol=true;S.pos.set(p.x+.6,0,p.z+.6);step(3);window.n0=S.bag.length;const a=document.body.innerText.match(/F to[^\\n]*/);K('KeyF',1);K('KeyF',0);step(40);const b=S.bag.slice(n0);see();return [a&&a[0],g.looted,b,document.getElementById('note').textContent]"
   ],
   [
    "reach",
@@ -53,7 +53,7 @@
   ],
   [
    "take",
-   "const g=M[2],h=HAUL.things(g.haul);const i=G.INV.reach().findIndex(n=>/^@/.test(n));G.INV.pick('near:'+i);const a=G.INV.acts();G.INV.go(a.indexOf('Pack it'));step(40);see();const pc=g.haulM.sign;return [a,h.length,HAUL.things(g.haul),S.bag.slice(-2),G.INV.reach().length]"
+   "const g=M[2],h=HAUL.things(g.haul);const was=[...h],r0=G.INV.reach();const i=G.INV.reach().findIndex(n=>/^@/.test(n));G.INV.pick('near:'+i);const a=G.INV.acts();G.INV.go(a.indexOf('Pack it'));step(40);see();const pc=g.haulM.sign;return ['all shown can be taken',h.every(n=>r0.includes(n)),a,h.length,HAUL.things(g.haul),S.bag.slice(-2),G.INV.reach().length]"
   ]
  ],
  "about": "Other people with rigs: falling, lying, searched and robbed"
