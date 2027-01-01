@@ -1,0 +1,16 @@
+{
+"about": "New items in his hands: eating, drinking, throwing, a mine laid, and the backpack screen",
+"cols": 4,
+"size": [760, 520],
+"setup": "await G.go('zone');G.HU.rest=1e9;G.SKY.wait=1e9;window.fr=(n,d=.033)=>{for(let i=0;i<n;i++){G.dry=i<n-1;G.frame(d);S.hp=1}};window.K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,bubbles:true}));S.mode='play';S.third=S.tp=false;S.fade=1;fr(20);S.bag.length=0;S.bag.push('Tinned peaches','Energy drink','Whisky','Vat chicken','Grenade','Arc jar','Mine','Camera','Toaster','Painkillers','Kettle','Short slugs');window.EAT=(n,k)=>{S.act=null;S.energy=.3;fr(4);G.ACT.next=n;const ok=G.ACT.start(k,.95,()=>{});fr(27);return [ok,S.act&&S.act.k]};G.look2(0,-.1);return [!!G.ACT,Object.keys(G).length]",
+"shots": [
+["tinned peaches", "return EAT('Tinned peaches','eat')"],
+["vat chicken", "return EAT('Vat chicken','eat')"],
+["energy drink", "return EAT('Energy drink','drink')"],
+["whisky", "return EAT('Whisky','drink')"],
+["third person, drinking", "S.third=true;const r=EAT('Energy drink','drink');return r"],
+["third person, eating", "const r=EAT('Tinned peaches','eat');return r"],
+["backpack", "S.act=null;S.third=false;fr(6);G.RUN.PK.toggle(true);fr(20);return G.RUN.PK.open"],
+["backpack later", "await new Promise(r=>setTimeout(r,600));fr(20);return 1"]
+]
+}
