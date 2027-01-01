@@ -1,8 +1,8 @@
 # Changelog
 
 ## Dimfall: shutting a helmet, seen from inside (Jan 2027)
-- First person. The plates come up from the jaw, in from the sides and down from the crown, real pieces with pads, bolts and hoses on their backs, and lock. It goes dark. Then the two eye pieces light, each with a small picture, and the two slide into one that fills the view. K again runs it backwards, with daylight coming in between the plates.
-- The rim of the eye piece stays round the corners of the view, lags a little when he turns, and moves out of the way when he aims.
+- First person. The plates come up from the jaw, in from the sides and down from the crown, real pieces with pads, bolts and hoses on their backs, and lock. Half a second of pure black. Then the inside, which is all small LED panels, comes on in a ripple from the middle out and clears to his whole view, with the corners dark. K again: the panels go out from the edges in, and daylight comes in between the plates.
+- The dark corners ease off when he aims.
 - For helmets with plate faces. Glass ones keep the plain visor for now. One inside for all of them so far: INHELM in inhelm.js has the list, the times and the colours.
 - The Helmet view setting turns it off.
 

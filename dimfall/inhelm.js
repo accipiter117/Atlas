@@ -1,11 +1,12 @@
 // The inside of a helmet, from inside. The plates come up, in and down across his eyes, every one a real piece with a back to it, and lock.
-// Then it is dark. Then the two eye pieces light, each with its own small picture, and as his eyes settle the two slide together into one and fill his view.
-// What is left is the rim of the eye piece round the edge. K again and it all runs backwards: the picture drops to a line, and the daylight comes in between the plates.
+// Then half a second of nothing at all. Then the inside of the helmet, which is all small lit panels, comes on in a ripple from the middle out, until he has his whole view
+// back with the corners dark. K again: the panels go out from the edges in, and the daylight comes in between the plates.
 'use strict';
 const INHELM = {
   // Helmets whose faces are plate, so he sees by a screen. Glass ones you simply look through, and they keep the plain visor
   on: /^(splitf|slab|conem|relic|ragm|door|brk|deep_|wrth|mono|arr_|carm|jnk|yrd|lgn|anch|slit|blank|sensor|canist|cage|robo|tunnel|corp|legion|deep)$/,
-  boot: 1, off: .3, slow: 1.2, fov: 35, rim: 1.16, sway: .9,
+  dark: .5, sweep: .6, settle: .4, // seconds: black, the ripple crossing his view, and the last panels clearing
+  off: .34, slow: 1.2, fov: 35,
   // the light of the screen, and of the small lamps
   glow: [.62, .86, .92], lamp: [1, .2, .1] };
 function makeInHelm(X) {
@@ -33,8 +34,7 @@ function makeInHelm(X) {
   const hose = (o, pts, rad, k = RUB, ribs = 0) => { const cv = new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...P(...p)))), n = pts.length * 5, F = cv.computeFrenetFrames(n, false), R = []; for (let i = 0; i <= n; i++) { const c = cv.getPoint(i / n), q = rad * (ribs && i % 2 ? .8 : 1); R.push(Array.from({ length: 6 }, (_, j) => { const u = Math.cos(j * 1.0472) * q, v = Math.sin(j * 1.0472) * q, a = F.normals[i], b = F.binormals[i]; return [c.x + a.x * u + b.x * v, c.y + a.y * u + b.y * v, c.z + a.z * u + b.z * v]; })); } for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) quad(o, R[i][j], R[i + 1][j], R[i + 1][(j + 1) % 6], R[i][(j + 1) % 6], k); };
   const print = (o, a, e, r, w, i, turn = 0) => { const c = P(a, e, r), [x, y] = frame(a, e), h = w * .125, q = Math.cos(turn), s = Math.sin(turn), x2 = add([x[0] * q, x[1] * q, x[2] * q], y, s), y2 = add([y[0] * q, y[1] * q, y[2] * q], x, -s), g = (u, v) => add(add(c, x2, u * w / 2), y2, v * h / 2), v1 = 1 - i / 8, v0 = v1 - 1 / 8; quad(o, g(-1, -1), g(1, -1), g(1, 1), g(-1, 1), [.62, 0, .1, 1], [[0, v0], [1, v0], [1, v1], [0, v1]]); };
   const pad = (o, pts, r) => slab(o, pts, PAD, { r, bev: .7, in_: 3, th: .5, mid: .35 });
-  // the eye piece is even about its middle, so the left one and the right one sit exactly on top of each other when they meet
-  const LENS = [[-.135, .135], [0, .16], [.135, .135], [.205, .005], [.12, -.15], [-.12, -.15], [-.205, .005]].map(([x, y]) => { const a = Math.atan(.37 + x); return [a / D, Math.atan(y * Math.cos(a)) / D]; }), RING = [[7.5, 9], [21, 14], [35, 11], [37, 0], [33, -13], [16, -15], [6, -10]];
+  const RING = [[7.5, 9], [21, 14], [35, 11], [37, 0], [33, -13], [16, -15], [6, -10]];
   // ---------- how each comes in. u: 0 out of sight, 1 home
   const m4 = new T.Matrix4(), m5 = new T.Matrix4(), ax = new T.Vector3(), turn = (x, y, z, a, px, py, pz, ox = 0, oy = 0, oz = 0) => { m4.makeTranslation(px + ox, py + oy, pz + oz); m4.multiply(m5.makeRotationAxis(ax.set(x, y, z).normalize(), a * D)); return m4.multiply(m5.makeTranslation(-px, -py, -pz)); };
   let parts = null, scene, cam, mat, RT = null, dirty = 1, size = '';
@@ -63,7 +63,8 @@ void main(){ if(vK.w>1.5){ gl_FragColor=vec4(0.,0.,0.,.5); return; } float al=vK
       slab(o, m([[0, -10], [6, -10], [16, -15], [24, -72], [0, -72]]), DARK, { r: 10.9, in_: 1.1 }); for (let i = 0; i < 5; i++) { box(o, s * (i % 2 ? .9 : 2.3), -15 - i * 5.2, 10.15, .62, .66, .5, STEEL); box(o, s * 2.9, -17.6 - i * 5.2, 10.2, .5, .1, .12, i < 2 ? LED : RUB); } can(o, s * 11.5, -27, 10.2, 1.3, .8, STEEL, 12, .55); for (let i = 0; i < 4; i++) box(o, s * 11.5, -23.4 - i * 2.4, 9.55, 1.7, .13, .1, BRIGHT); can(o, s * 12, -42, 10.2, .9, .5, RUB, 10, .2); bolt(o, s * 13.4, -17.4, 10.2); put(o);
       // the eye pieces, last, on their arms
       o = part('eye', u => { u = ss(.58, .9, u); m4.makeRotationAxis(ax.set(0, 1, 0), -s * 82 * (1 - u) * D); return [u, m4.multiply(m5.makeScale(...Array(3).fill(.72 + .28 * ss(.72, 1, u))))]; });
-      { const R = RING.map(([a, e]) => P(a * s, e, 10.9)), R2 = RING.map(([a, e], i) => P(s * (a + (LENS[i][0] - a) * .3), e + (LENS[i][1] - e) * .3, 10.1)), L0 = LENS.map(([a, e], i) => P(s * (a + (RING[i][0] - a) * .16), e + (RING[i][1] - e) * .16, 9.8)), L1 = LENS.map(([a, e]) => P(a * s, e, 10.3)), L2 = LENS.map(([a, e]) => P(a * s, e, 12.4)), B = RING.map(([a, e]) => P(a * s, e, 12)), G = LENS.map(([a, e], i) => P(s * (a + (RING[i][0] - a) * .05), e + (RING[i][1] - e) * .05, 10.12)), c = P(20 * s, -.5, 12.3); for (let i = 0; i < 7; i++) { const j = (i + 1) % 7; quad(o, R[i], R[j], R2[j], R2[i], BRIGHT); quad(o, R2[i], R2[j], L0[j], L0[i], M(.38, .8)); quad(o, L0[i], L0[j], G[j], G[i], M(.7, 1)); quad(o, G[i], G[j], L1[j], L1[i], [.5, .85, 0, 0]); quad(o, L1[i], L1[j], L2[j], L2[i], RUB); quad(o, R[i], R[j], B[j], B[i], DARK); tri(o, c, L2[i], L2[j], [0, 0, 0, 2]); } }
+      slab(o, m(RING), STEEL, { r: 10.9, bev: .8, in_: 2.2 }); // over each eye, a tray of little panels, not lit yet
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) { const a = 12.6 + i * 4.1, e = 5.6 - j * 4.2; if (i === 0 && j === 3 || i === 4 && j === 3) continue; box(o, s * a, e, 10.05, .66, .66, .1, RUB); box(o, s * a, e, 9.93, .5, .5, .03, [.2, 0, 1, 0]); }
       for (const [a, e] of [[13, 10], [29, 10.4], [34, 3], [31.6, -10], [19, -12.3], [9, -9.2]]) bolt(o, s * a, e, 9.95); box(o, s * 35, -3, 9.95, .5, 1.2, .5, STEEL); hose(o, m([[36, -5, 9.5], [48, -4, 9], [66, 2, 8.6], [86, 3, 8.6]]), .2, RUB, 1); print(o, s * 21, 11.4, 9.85, 1.7, 4, s * .18); put(o); }
     // the middle of the brow, and the bridge of the nose
     let o = part('brow', u => { u = ss(.34, .7, u); return [u, turn(1, 0, 0, 100 * (1 - u), 0, 5, 2, 0, 1.5 * (1 - u), 0)]; });
@@ -72,32 +73,28 @@ void main(){ if(vK.w>1.5){ gl_FragColor=vec4(0.,0.,0.,.5); return; } float al=vK
     slab(o, [[-7.5, 9], [7.5, 9], [6, -10], [-6, -10]], STEEL, { r: 10.9, bev: .8, in_: 2.2 }); bolt(o, 0, 6, 10); bolt(o, 0, -7, 10); for (let i = 0; i < 4; i++) box(o, 0, 3 - i * 2.2, 10.05, 1, .14, .16, RUB); put(o);
   }
   // ---------- seeing
-  const edge = (a, e, asp, tv) => [Math.tan(a * D) / tv / asp / 2, Math.tan(e * D) / Math.cos(a * D) / tv / 2], V2 = (x, y) => new T.Vector2(x, y), V4 = () => new T.Vector4();
-  Object.assign(U, { tVz: { value: null }, uVz: { value: V4() }, uVm: { value: V4() }, uVs: { value: V4() }, uVh: { value: V4() }, uVg: { value: new T.Vector3(...INHELM.glow) }, uVl: { value: new T.Vector3(...INHELM.lamp) } });
-  const last = { yaw: 0, pitch: 0, x: 0, y: 0 };
+  const V4 = () => new T.Vector4(), BOOT = INHELM.dark + INHELM.sweep + INHELM.settle;
+  Object.assign(U, { tVz: { value: null }, uVz: { value: V4() }, uVm: { value: V4() }, uVh: { value: 0 }, uVg: { value: new T.Vector3(...INHELM.glow) }, uVl: { value: new T.Vector3(...INHELM.lamp) } });
   // One frame of it. o: { shut: the helmet is shut or shutting, moving, d: how long its plates take, see: from his own eyes, yaw, pitch, aim, w, h }
   Q.step = (dt, o) => {
     const had = Q.on; Q.on = o.fits; if (!o.fits) { Q.p = Q.b = 0; U.uVz.value.x = 0; return; } const to = o.shut ? 1 : 0;
     if (!had || o.snap) { Q.p = Q.b = to; Q.to = to; dirty = 1; } else if (to !== Q.to) { Q.to = to; Q.d = o.d * INHELM.slow; if (o.see) (to ? shutSound : openSound)(Q.d); }
-    const p0 = Q.p, b0 = Q.b; if (Q.to) { if (Q.p < 1) Q.p = Math.min(1, Q.p + dt / (Q.d || 1)); else Q.b = Math.min(1, Q.b + dt / INHELM.boot); } else if (Q.b > 0) Q.b = Math.max(0, Q.b - dt / INHELM.off); else Q.p = Math.max(0, Q.p - dt / (Q.d || 1));
+    const p0 = Q.p; if (Q.to) { if (Q.p < 1) Q.p = Math.min(1, Q.p + dt / (Q.d || 1)); else Q.b = Math.min(1, Q.b + dt / BOOT); } else if (Q.b > 0) { Q.b -= dt / INHELM.off * (1 - INHELM.dark / BOOT); if (Q.b * BOOT <= INHELM.dark) Q.b = 0; } else Q.p = Math.max(0, Q.p - dt / (Q.d || 1));
     if (o.see && p0 < .9 && Q.p >= .9 && Q.to) S.shake = Math.max(S.shake || 0, .2); if (!o.see || Q.p <= 0) { U.uVz.value.x = 0; dirty = 1; return; }
     if (!parts) build(); const sz = o.w + 'x' + o.h; if (sz !== size) { size = sz; if (RT) RT.dispose(); RT = new T.WebGLRenderTarget(o.w, o.h, { minFilter: T.NearestFilter, magFilter: T.NearestFilter }); U.tVz.value = RT.texture; dirty = 1; }
-    // the eye pieces as they stand on the screen, and how far his eyes have drawn them together
-    const asp = o.w / o.h, tv = Math.max(Math.tan(INHELM.fov * D), 1.12 / asp), pts = LENS.map(([a, e]) => edge(a, e, asp, tv)), xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hw = (x1 - x0) / 2, hh = (y1 - y0) / 2, m = ss(.5, 1, Q.b), zx = Math.pow(.5 * INHELM.rim / hw, m), zy = Math.pow(.5 * INHELM.rim / hh, m);
-    U.uVz.value.set(1, Q.p, Q.b, Q.to ? 0 : ss(.95, .6, Q.p) * ss(.05, .5, Q.p)); U.uVm.value.set(cx * (1 - m), cy * (1 - m), Math.pow(Math.min(.48 / hh, .48 / hw), 1 - m), m); U.uVh.value.set(hh * zy, 2 * cx * zx, hw * zx, 1.9 * Math.pow(1 - Q.p, .45));
-    // the helmet lags a little behind his head
-    const k = Math.min(1, dt * 9), dy = Math.atan2(Math.sin(o.yaw - last.yaw), Math.cos(o.yaw - last.yaw)), dp = o.pitch - last.pitch, lim = v => Math.max(-.03, Math.min(.03, v)); last.yaw = o.yaw; last.pitch = o.pitch; last.x += (lim(-dy * INHELM.sway) - last.x) * k; last.y += (lim(dp * INHELM.sway) - last.y) * k; const rest = Q.p >= 1 ? m : 0; U.uVs.value.set(last.x * rest, last.y * rest, 1 / (1 + .16 * (o.aim || 0) * rest), 0);
-    if (!dirty && p0 === Q.p && b0 === Q.b) return; dirty = 0;
+    const asp = o.w / o.h, tv = Math.max(Math.tan(INHELM.fov * D), 1.12 / asp);
+    U.uVz.value.set(1, Q.p, Q.b, Q.to ? 0 : ss(.95, .6, Q.p) * ss(.05, .5, Q.p)); U.uVm.value.set(Q.b * BOOT - INHELM.dark, INHELM.sweep, 1 - .6 * (o.aim || 0), 0); U.uVh.value = 1.9 * Math.pow(1 - Q.p, .45);
+    if (!dirty && p0 === Q.p) return; dirty = 0;
     for (const q of parts) { const [u, M4] = q.move(Q.p); q.m.visible = u > .001; q.m.matrix.copy(M4); q.m.matrixWorldNeedsUpdate = true; }
-    const clunk = Q.to && Q.p < 1 ? 1 + .035 * ss(.86, .92, Q.p) * (1 - ss(.92, 1, Q.p)) : 1; cam.projectionMatrix.makePerspective(-tv * asp * .3, tv * asp * .3, tv * .3, -tv * .3, .3, 60); const e = cam.projectionMatrix.elements; // the left eye piece is brought to the middle and up to his eye; the right is its mirror
-    zx * clunk; const ox = 2 * (-cx * (1 - m) + cx * zx), oy = 2 * (cy * (1 - m) - cy * zy); for (const c of [0, 4, 8, 12]) { e[c] *= zx * clunk; e[c + 1] *= zy * clunk; } e[8] -= ox; e[9] -= oy; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-    mat.uniforms.uIn.value = Q.p < 1 ? 0 : .05 + ss(.1, .4, Q.b); mat.uniforms.uBl.value = ss(.5, .6, Q.p);
+    const clunk = Q.to && Q.p < 1 ? 1 + .035 * ss(.86, .92, Q.p) * (1 - ss(.92, 1, Q.p)) : 1; cam.projectionMatrix.makePerspective(-tv * asp * .3 / clunk, tv * asp * .3 / clunk, tv * .3 / clunk, -tv * .3 / clunk, .3, 60); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+    mat.uniforms.uIn.value = 0; mat.uniforms.uBl.value = ss(.5, .6, Q.p) * (1 - ss(.9, .97, Q.p));
     const t0 = gl.getRenderTarget(), a0 = gl.getClearAlpha(); gl.setRenderTarget(RT); gl.setClearColor(0, 0); gl.clear(); gl.render(scene, cam); gl.setRenderTarget(t0); gl.setClearColor(0, a0);
   };
   // ---------- hearing
   const H = (...a) => Snd.hit(...a);
   function shutSound(d) { for (const [u, f, v] of [[.4, 1500, .22], [.48, 1900, .2], [.56, 1700, .22], [.7, 760, .34], [.76, 2300, .2], [.88, 1200, .3]]) { H(f, 3, .035, v, 'bandpass', .25, d * u); H(f * 2.6, 6, .02, v * .6, 'bandpass', .2, d * u + .012); } H(620, 2.2, d * .7, .1, 'bandpass', .1, 0, 380); H(210, 1, .1, .5, 'lowpass', .2, d * .92); H(4200, .7, .3, .09, 'highpass', .1, d * .94);
-    const b = d, B = INHELM.boot; H(3100, 9, .02, .3, 'bandpass', .05, b + B * .1); Snd.tone(70, B * .5, .05, 'sawtooth', 190, b + B * .1); Snd.tone(2400, B * .45, .012, 'sine', 7200, b + B * .14); H(2600, .7, B * .3, .07, 'bandpass', .05, b + B * .2); H(900, 5, .03, .2, 'bandpass', .05, b + B * .5); Snd.tone(880, .05, .035, 'sine', 0, b + B * .82); Snd.tone(1320, .07, .035, 'sine', 0, b + B * .9); }
-  function openSound(d) { Snd.tone(1500, .2, .03, 'sine', 140, 0); H(3100, 9, .02, .28, 'bandpass', .05, .05); const o = INHELM.off; H(4200, .6, .34, .12, 'highpass', .1, o); for (const [u, f, v] of [[.08, 1200, .3], [.24, 2300, .2], [.3, 760, .28], [.44, 1700, .2], [.52, 1900, .2], [.6, 1500, .2]]) H(f, 3, .035, v, 'bandpass', .25, o + d * u); H(420, 2.2, d * .7, .1, 'bandpass', .1, o, 1250); }
+    // nothing while it is black. Then the panels, ticking on quicker and quicker, and a hum that settles under them
+    const b = d + INHELM.dark, w = INHELM.sweep; H(2900, 9, .02, .26, 'bandpass', .05, b - .02); for (let i = 0; i < 22; i++) { const u = Math.pow(i / 22, .7); H(2300 + 2600 * Math.random(), 12, .018, .05 + .09 * (1 - u), 'bandpass', .12, b + w * u + Math.random() * .03); } H(700, .8, w + .3, .07, 'bandpass', .05, b, 2600); Snd.tone(62, w + .5, .05, 'sawtooth', 118, b); Snd.tone(1180, .09, .02, 'sine', 0, b + w + .2); }
+  function openSound(d) { for (let i = 0; i < 9; i++) H(4200 - i * 260, 12, .018, .1, 'bandpass', .1, i * .03); Snd.tone(118, .34, .05, 'sawtooth', 40, 0); const o = INHELM.off; H(4200, .6, .34, .12, 'highpass', .1, o); for (const [u, f, v] of [[.08, 1200, .3], [.24, 2300, .2], [.3, 760, .28], [.44, 1700, .2], [.52, 1900, .2], [.6, 1500, .2]]) H(f, 3, .035, v, 'bandpass', .25, o + d * u); H(420, 2.2, d * .7, .1, 'bandpass', .1, o, 1250); }
   return Q;
 }
