@@ -1,7 +1,7 @@
 # Changelog
 
 ## Dimfall: the city stands back, so that the walker is the biggest thing there (2 January 2027)
-- The new towers start 150 metres out from the wall, behind the siege walker's path, where some had been right against it or in front of him. None is taller than it is far away, near enough (4 metres up for every 10 out), so the walker always looks bigger going by.
+- The new towers start 150 metres out from the wall, behind the siege walker's path, where some had been right against it or in front of him. They rise about 4 metres for every 10 they stand out from the wall, so the walker always looks bigger going by.
 - Their walls are darker and half melted into the sky. Their lights are what you see. The far city fades out at about 560 metres, and everything else at about 390 as before.
 - The old blocks that are lived in again keep their lit windows, and no longer have anything built on top.
 - Ships fly at 200 to 410 metres, up from 104 to 225, further off to the side, about half as often, and are mostly lights. The sky roads are further out, higher and thinner. All of it is quieter still.
