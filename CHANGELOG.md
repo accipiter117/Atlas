@@ -1,5 +1,11 @@
 # Changelog
 
+## Dimfall: mouths that move when people talk (2 January 2027)
+- Anybody who speaks moves their mouth: townspeople, companions, and the other side if their face is bare. The jaw drops, the lips round or spread, and close for m, b and p. It follows the voice syllable by syllable, because the voice now leaves a note of which vowel it says and when (Snd.said in words.js). With the sound off they mouth the words anyway.
+- There are teeth and a tongue in there. Older people have worse teeth, and some have one fewer.
+- Beards go with the chin. Under a mask or a scarf nothing shows, so nothing moves. The dead are left with their mouths a little open.
+- He does not move his mouth for the voice in his head.
+
 ## Dimfall: faces, and choosing who you are (2 January 2027)
 - Twenty faces, twelve men and eight women, each with its own bones, nose, mouth, brows, ears, hairline and eyes (visage.js, facepaint.js). Everybody in the world has one, pulled about a little further, so strangers stop being the same man. People with names keep the same face every time.
 - Real eyes behind real lids. People blink, glance about, and look at you if you are close and in front of them. The dead do not.
