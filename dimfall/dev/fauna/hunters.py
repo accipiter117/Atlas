@@ -171,3 +171,56 @@ def husk():
             S.lay('#1c2b33', w * S.decal(tag, (.045, 1.235, -.11), (-1, 0, 0), (0, 1, 0), .095, .032, .06)); S.lay('#3a0f0c', w * smooth(1.30, 1.42, y) * (z < 0) * smooth(.3, .6, n2 + .1) * .9)
         S.lay('#16110f', smooth(.75, .2, S.ao) * .62); S.mul(.72 + .42 * S.ao); S.mul(1 + np.clip(S.cav, -.9, .9) * .2)
     b.paint = paint; return b
+
+# ---------- the ceiling hanger. Six arms from three donors on one ribcage: it was made to lift the sick without hurting them. The third donor is still in there, asleep
+def hang():
+    b = Beast('hang', 512, .0042, 13000, 1400, .012); B = b.bone; b.sharp = dict(staple=.0006); Y = .30; b.dense = lambda c: np.where((c[:, 2] < -.24) & (np.abs(c[:, 0]) < .1), 1.9, np.where((c[:, 1] > Y + .06) & (np.abs(c[:, 0]) < .1), 1.35, 1.)); b.fine = lambda c: np.where((np.abs(c[:, 0]) < .1) & ((c[:, 2] < -.26) | (c[:, 1] > Y + .07) & (np.abs(c[:, 2] - .02) < .09)), 6, np.where(c[:, 1] < .05, 3, 1))
+    B('HIP', (0, Y, .12), (0, Y - .01, .30)); B('CH', (0, Y + .02, -.16), (0, Y, .12)); B('NK', (0, Y + .005, -.26), (0, Y + .02, -.16)); B('HD', (0, Y - .005, -.26), (0, Y - .01, -.37)); arms = []
+    for j, n in enumerate('ABC'):
+        for s, q in ((-1, 'L'), (1, 'R')):
+            z = -.13 + j * .135; sh = A(s * .088, Y + .012, z); el = A(s * .285, Y + .165 - (j == 1) * .015, z + (j - 1) * .12); w = A(s * .352, .052, z + (j - 1) * .25); f = A(s * .405, .008, z + (j - 1) * .30 - (.03 if j < 1 else -.01 if j > 1 else .01)); arms.append((n + q, s, j, sh, el, w, f)); B('U' + n + q, sh, el, (0, 1, 0)); B('D' + n + q, el, w, (0, 1, 0)); B('H' + n + q, w, f, (0, 1, 0))
+    b.add(ball((0, Y + .02, -.045), (.104, .088, .155)), 'CH'); b.add(ball((0, Y + .018, -.13), (.108, .078, .07)), 'CH', k=.03); b.add(ball((0, Y + .004, .13), (.062, .048, .11)), ('CH', 'HIP'), k=.05); b.add(ball((0, Y - .002, .225), (.066, .050, .07)), 'HIP', k=.03); b.add(ball((0, Y - .055, .12), (.06, .035, .09)), 'HIP', k=.03, cut=True)
+    for s in (-1, 1): b.add(ball((s * .034, Y - .012, .30), (.030, .030, .036)), 'HIP', k=.018)  # where the legs were taken off
+    for i in range(8):
+        z = -.155 + i * .033; w = .104 * np.sqrt(max(.1, 1 - ((z + .045) / .165) ** 2)) + .003; h = .088 * np.sqrt(max(.1, 1 - ((z + .045) / .165) ** 2))
+        for s in (-1, 1): b.add(cord([(s * .014, Y + .024 + h, z - .01), (s * w * .74, Y + .02 + h * .72, z - .004), (s * w, Y + .016, z + .008), (s * w * .76, Y + .02 - h * .74, z + .018), (s * .012, Y + .018 - h, z + .008)], [.004, .0068, .0074, .0068, .004], 4), 'CH', 'rib', .008)
+    for i in range(17): t = i / 16; z = mix(-.215, .30, t); y = Y + .012 + .096 * np.sqrt(max(.08, 1 - ((z + .03) / .25) ** 2)) * (1 - .25 * smooth(.06, .2, z)); -.065 < z < .095 or b.add(ball((0, y, z), (.0085, .0095, .0105)), 'CH' if z < .12 else 'HIP', 'rib', .009)
+    # the one who is still asleep in there. The face has settled against the inside of the back
+    F = lambda x, z, up: (x * 1.12, Y + .036 + .084 * np.sqrt(max(.1, 1 - ((z + .045) / .22) ** 2 - (x / .125) ** 2)) + up, z * 1.12 - .004); c = 'CH'; m = 'face'
+    b.add(ball(F(0, .012, -.024), (.064, .032, .084)), c, m, .016); b.add(cord([F(-.040, -.022, .002), F(-.016, -.026, .010), F(0, -.021, .009), F(.016, -.026, .010), F(.040, -.022, .002)], [.007, .009, .008, .009, .007], 4), c, m, .010); b.add(cord([F(0, -.018, .010), F(0, .004, .020), F(0, .016, .024)], [.005, .0062, .0078], 4), c, m, .012)
+    for s in (-1, 1): b.add(ball(F(s * .021, -.008, .012), (.0135, .009, .0095)), c, 'socket', .008, cut=True); b.add(ball(F(s * .021, -.007, .002), (.0105, .0075, .0075)), c, m, .003); b.add(cord([F(s * .011, -.005, .0095), F(s * .021, -.002, .0095), F(s * .031, -.005, .0075)], .0014, 3), c, 'line', .002, cut=True); b.add(ball(F(s * .032, .014, .000), (.014, .010, .012)), c, m, .010); b.add(ball(F(s * .0062, .0185, .0175), (.0035, .003, .003)), c, 'line', .003, cut=True)
+    b.add(cord([F(-.020, .040, .004), F(-.008, .0365, .012), F(0, .038, .012), F(.008, .0365, .012), F(.020, .040, .004)], [.003, .0048, .0042, .0048, .003], 4), c, 'lip', .004); b.add(cord([F(-.018, .044, .004), F(0, .0485, .012), F(.018, .044, .004)], [.003, .0058, .003], 4), c, 'lip', .004); b.add(cord([F(-.021, .0415, .010), F(0, .0425, .018), F(.021, .0415, .010)], .0018, 4), c, 'line', .002, cut=True); b.add(ball(F(0, .066, -.004), (.014, .012, .011)), c, m, .012)
+    # the neck, and what was fitted to the end of it
+    b.add(cord([(0, Y + .018, -.16), (0, Y + .006, -.22), (0, Y - .002, -.275)], [.062, .047, .050], 5), ('CH', 'NK'), k=.03)
+    for i in range(7): a = i / 7 * 2 * np.pi + .2; c_, s_ = np.cos(a), np.sin(a); b.add(cord([(c_ * .06, Y + .018 + s_ * .055, -.165), (c_ * .047, Y + .006 + s_ * .046, -.22), (c_ * .050, Y - .002 + s_ * .050, -.285)], .0062, 4), ('CH', 'NK'), 'sinew', .008)
+    H = 'HD'; my = Y - .008; b.add(ball((0, my + .002, -.30), (.066, .063, .052)), H, k=.025); th = np.linspace(0, 2 * np.pi, 17); b.add(cord([(np.cos(a) * .046, my + np.sin(a) * .045, -.348 - .004 * np.sin(a * 5)) for a in th], [.0135 + .003 * np.sin(i * 2.4) for i in range(17)], 2), H, 'gum', .010); b.add(seg((0, my, -.40), (0, my, -.285), .036, .016), H, 'mouth', .008, cut=True)
+    for ring, (rr, z, l, n) in enumerate(((.0425, -.355, .032, 13), (.034, -.338, .022, 11), (.026, -.318, .015, 8))):
+        for i in range(n): a = (i + ring * .5) / n * 2 * np.pi; d = A(np.cos(a), np.sin(a), 0); p = A(0, my, z) + d * rr; q = l * (1 + .28 * np.sin(i * 2.7)); b.horn([p + d * .004, p - d * q * .35 + A(0, 0, -.010), p - d * q * .85 + A(0, 0, -.005)], [.0050 - ring * .0008, .0038, 0], H, 'tooth', 5, 2)
+    for s in (-1, 1):
+        for (x, y, z, r) in ((.050, .036, -.322, .0108), (.063, .010, -.312, .0078), (.030, .054, -.315, .0068)): p = (s * x, my + y, z); b.add(ball(p, r * 1.35), H, 'hide', .008); b.orb((s * (x + .003), my + y + .003, z - r * .62), r, H, 'eye', 9)
+    # arms. Three pairs, three people: one tattooed, one old, one with a ring still on
+    for (n, s, j, sh, el, w, f) in arms:
+        U, D, P = 'U' + n, 'D' + n, 'H' + n; m = ('armA', 'armB', 'armC')[j]; b.add(ball(sh + A(-s * .006, .004, 0), (.036, .036, .038)), ('CH', U), m, .018); limb(b, sh, el, w, (.033, .0205, .0125), U, D, m, ben=(0, 1, 0), kk=.014); b.add(ball(el + A(s * .004, .010, 0), (.0135, .014, .0135)), D, 'rib', .008); b.add(seg(mix(el, w, .3) + A(s * .012, .006, 0), w + A(s * .006, .004, 0), .0036, .0034), D, 'sinew', .005)
+        ax = unit(el - sh); e1 = unit(np.cross(ax, A(0, 0, 1))); e2 = np.cross(ax, e1); c0 = sh + ax * .040; on = lambda a, r: c0 + (e1 * np.cos(a) + e2 * np.sin(a)) * r; b.add(cord([on(a, .0335) for a in np.linspace(0, 2 * np.pi, 13)], .0046, 2), U, 'scar', .006)
+        for q in range(9): a = q / 9 * 2 * np.pi; b.horn([on(a, .034) - ax * .012, on(a, .040) - ax * .009, on(a, .040) + ax * .009, on(a, .034) + ax * .012], [.0011] * 4, U, 'staple', 4, 1)
+        d = unit((f - w) * A(1, 0, 1)); e = A(-d[2], 0, d[0]); pm = w + d * .030 + A(0, -.026, 0); b.add(seg(w, pm, .0135, .0160, flat=(tuple(A(0, 1, 0)), .62)), P, m, .010)
+        for i in range(5):
+            if i == 4: k0 = w + d * .008 + e * s * .016 + A(0, -.018, 0); g = unit(d * .55 + e * s * .9); l1, l2, r = .030, .028, .0074
+            else: o = (i - 1.5); k0 = pm + e * o * .0118 + A(0, 0, 0); g = unit(d + e * o * .30); l1, l2, r = .040 - abs(o) * .004, .034 - abs(o) * .004, .0070
+            k1 = k0 + g * l1 + A(0, .008, 0); k2 = k1 + g * l2 * .96; k2[1] = .009; b.add(ball(k0 + A(0, .005, 0), r * 1.1), P, 'rib', .005); b.add(seg(k0, k1, r, r * .82), P, m, .005); b.add(ball(k1 + A(0, .002, 0), r * .92), P, 'rib', .004); b.add(seg(k1, k2, r * .84, r * .62), P, m, .004); b.horn([k2 + A(0, .003, 0) - g * .004, k2 + g * .010 + A(0, .003, 0), k2 + g * .024 + A(0, -.006, 0)], [.0046, .0038, 0], P, 'nail', 5, 2)
+        if n == 'CL': k = pm + e * .5 * .0118 + d * .02 + A(0, .004, 0); b.add(cord([k + (e * np.cos(a) + A(0, 1, 0) * np.sin(a)) * .0082 for a in np.linspace(0, 2 * np.pi, 9)], .0016, 2), P, 'gold', .0006)
+    ink = stampimg(150, 300, lambda d, t: (t('STAY', 75, 50, 52), d.line((75, 90, 75, 250), 255, 8), d.line((40, 130, 110, 130), 255, 8), d.ellipse((45, 195, 105, 255), outline=255, width=7))); lot = stampimg(300, 80, lambda d, t: (t('DONOR 3 OF 3', 150, 26, 36), t('DO NOT WAKE', 150, 62, 24)))
+    def paint(S):
+        p = S.p; x, y, z = p.T; n1 = fbm(p, 14, 4, 3); n2 = fbm(p, 60, 3, 9); n3 = noise(p, 340, 5); sk = np.ones(len(p)); 
+        for t in ('eye', 'tooth', 'staple', 'nail', 'mouth', 'gold'): sk = sk - S.m(t)
+        S.lay('#6b6255'); S.lay('#7f7463', smooth(.45, .7, n1)); S.lay('#4d4840', smooth(.52, .3, n1) * .8); S.lay('#54404a', smooth(.55, .74, fbm(p, 10, 3, 33)) * .6); S.lay('#6f6053', S.m('armA')); S.lay('#8a8274', S.m('armB') * .8); S.lay('#4f3c30', S.m('armC') * .85); S.mul(1 - .16 * smooth(.5, .35, n1) * sk)
+        S.lay('#8d826c', S.m('rib') * smooth(-.1, .6, S.cav) * .55 * (1 - S.m('armC'))); S.lay('#8a7466', S.m('face') * .6); S.lay('#6d3f3c', S.m('lip') * .7); S.lay('#3b2b30', S.m('socket') * .6); S.lay('#2a1c1c', S.m('line') * .9); S.lay('#8b5f52', S.m('sinew') * .5)
+        S.lay('#3f4452', veins(p, 14, 31, .028) * .55 * sk); S.lay('#5c2f3a', veins(p, 30, 37, .03) * .35 * sk); S.mul(.86 + .28 * n2); S.mul(.93 + .14 * n3); S.lay('#4a3a2e', smooth(.68, .8, noise(p, 170, 8)) * .4 * (S.m('armB') + S.m('hide')))
+        raw = smooth(.60, .72, fbm(p, 9, 3, 71)) * (z < -.17); S.lay('#6a2a24', raw * .7 * sk); S.lay('#7d4038', S.m('scar') * .8); S.lay('#a4786a', S.m('scar') * smooth(.1, .7, S.cav) * .5); S.lay('#2a1512', S.m('scar') * smooth(-.1, -.5, S.cav) * .8)
+        S.lay('#1f2a3c', S.decal(ink, (.20, Y + .11, -.18), (.79, .62, -.5), (0, .1, -1), .05, .10, .09) * S.m('armA') * .8); S.lay('#2b2f3a', S.decal(lot, (0, Y + .06, .155), (-1, 0, 0), (0, 0, -1), .088, .026, .08) * .85)
+        st = smooth(.03, .012, np.abs(z - .292)) * (np.abs(x) < .08); S.lay('#4e211d', st * .8 * sk); ha = smooth(.06, .01, y); S.lay('#2e2622', ha * .75 * smooth(.25, .6, n2 + ha * .3) * sk); S.lay('#3b2a30', (S.m('armA') + S.m('armB') + S.m('armC')) * smooth(.12, .02, y) * .5)
+        S.lay('#6b2b28', S.m('gum')); S.lay('#9a5548', S.m('gum') * smooth(.1, .9, S.cav) * .5); S.lay('#1f0706', S.m('mouth')); S.lay('#3a0d0a', smooth(-.30, -.36, z) * smooth(.4, .65, n2) * .6 * sk)
+        for t, c in (('tooth', '#a3966f'), ('nail', '#6a5c42')): S.lay(c, S.m(t)); S.lay('#3a2a19', S.m(t) * smooth(.4, .72, fbm(p, 150, 3, 6)) * .75)
+        S.lay('#8f9189', S.m('eye')); S.lay('#6e2b28', S.m('eye') * veins(p, 120, 5, .05) * .8); g = S.n @ unit((0, .25, -1)); S.lay('#4b5154', S.m('eye') * smooth(.72, .82, g)); S.lay('#16181a', S.m('eye') * smooth(.92, .95, g)); S.lay('#7b7f80', S.m('staple')); S.lay('#4a2c1c', S.m('staple') * smooth(.5, .7, n2)); S.lay('#b08a32', S.m('gold'))
+        S.lay('#15100e', smooth(.75, .2, S.ao) * .6); S.mul(.72 + .42 * S.ao); S.mul(1 + np.clip(S.cav, -.9, .9) * .2)
+    b.paint = paint; return b
