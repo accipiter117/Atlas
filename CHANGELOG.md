@@ -1,5 +1,14 @@
 # Changelog
 
+## Dimfall: a living city round the Dim, and traffic above it (2 January 2027)
+- About 200 new towers stand outside the wall, on every side, where there had been a few dozen dead blocks. Offices, homes, twin towers with bridges, towers still going up with a crane on top, and four great decks on legs with streets on them. They have lit windows, lit boards with the makers' names, and lamps on the tallest. They are set out once in map positions (skyline.js), so a tower seen from one area is in the right place from the next.
+- About half of the old blocks outside the wall have people in them again, and some have been built on. The rest are still dark. The Dim itself has not changed.
+- Ships pass overhead: haulers, a tanker, a liner and ferries. Small craft keep to five sky roads, one of them right over the map (traffic.js). All hang on glowing pads, with no propellers. They are close to silent: one faint breath from whichever is nearest.
+- None of it can be reached, sees anybody, throws light on the ground or hides footsteps. Nothing about being seen or heard has changed.
+- Whatever gets near 400 metres now melts into the sky behind it, so there is no edge to the world.
+- Dropships and gunships look for a clear way between the towers. Gunships come in over the roofs and drop down. One dropship landing spot was beside an old tower, with a wing in the wall, and has moved 18 metres.
+- The siege walker only fires along a line that misses the city, and holds its fire if there is none. The west side by Varga Stack is kept open so that it can still be seen.
+
 ## Dimfall: the siege walker comes and goes out of sight (2 January 2027)
 - It used to exist for only 210 metres of its march, so it appeared and vanished in plain view. It now starts past the distance at which the fog hides it, walks the whole way in, past you and out, and stops existing only once the fog has it again. How far that is follows the weather: about 370 metres on a clear night, about 230 in thick fog.
 - Its lamps come up as it arrives and die down as it leaves. The lamps go first, then the shape pales, then the last of it breaks up into the grain. Its footsteps and the shaking of the ground fade with it.
