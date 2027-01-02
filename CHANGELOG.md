@@ -1,5 +1,20 @@
 # Changelog
 
+## Dimfall: faces, and choosing who you are (2 January 2027)
+- Twenty faces, twelve men and eight women, each with its own bones, nose, mouth, brows, ears, hairline and eyes (visage.js, facepaint.js). Everybody in the world has one, pulled about a little further, so strangers stop being the same man. People with names keep the same face every time.
+- Real eyes behind real lids. People blink, glance about, and look at you if you are close and in front of them. The dead do not.
+- The mirror has a proper Person page (person.js): face, skin (nine tones, freckles, pockmarks, pale patches, windburn, years, dirt), eye colour with three replaced eyes, hair, beard, scars and face paint, face and neck tattoos, implants. Hat and mask come off while you look at a face, and he turns gently from side to side instead of spinning round.
+- Seven new ways to wear hair, four new beards, two new hair colours.
+- Who he is stands apart from what he wears. Outfits, Surprise me and Standard issue on the clothes pages leave him alone. On the Person page, Surprise me and Start again change only him.
+- Hats, masks, glasses, hair and beards ask the same skull where it is, so they fit every face. All 62 hats and 34 masks were looked at on the widest jaw and the longest nose.
+- A look saved before this has the first face and keeps its hair, beard and skin. Nothing about how well anybody sees or hears has changed.
+
+## Dimfall: nineteen creatures with real bodies (2 January 2027)
+- Every creature except the night nurse is now a sculpted body with bones, muscle and its own painted skin, in place of shapes put together as the game runs. Each has a reason to be the way it is, and most of those reasons are somebody's fault.
+- Walkers put their feet down and the feet stay there. They shift their weight, take small steps to settle, turn on the spot properly, gallop rather than glide, and the ones on ceilings hold on with their hands.
+- What they do is untouched: hunting, hearing, sight, speed, sizes, sounds, what is cut from them. Stealth works as before.
+- How it is made: dev/fauna (kit.py is the clay, hunters.py, rooted.py and small.py the sculptures, pack.py writes art/fauna.webp and art/faunadata.js, pose.py and look.py take pictures). In the game: fauna.js (skeleton, feet, skin) and faunapose.js (how each one moves). The art comes down after the game has started; until then they are drawn the old way.
+
 ## Dimfall: hands in the bag, more ways to pass the time, and a quicker equipment wheel (2 January 2027)
 - The bag stays open while he does things out of it. Eating, drinking, medicine, bandages, a fresh filter, putting things down, picking them up, getting a gun out or stowing it, changing kit and fitting parts are all done by the man in the middle of the screen, one after another. What is still waiting happens at once if the bag is shut first. B shuts it even with his mouth full.
 - Cigarettes, the vape and whisky are used out of the bag like food, with J or a double click, and he does it there and then. If a mask, a visor or goggles are in the way he moves them himself, unless the air is bad.
