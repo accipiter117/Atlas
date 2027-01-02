@@ -1,0 +1,48 @@
+{
+"about": "The siege walker coming out of the fog, going by, and walking back into it",
+"size": [
+960,
+540
+],
+"cols": 3,
+"gain": 1.6,
+"setup": "S.mode='play';G.dry=true;await G.go('zone');S.mode='play';const s=G.sites.zcourt;if(G.site!==s)G.cross(s);window.K=G.SKY;window.W_=()=>K.far||(K.ev&&K.ev.k==='walker'?K.ev:null);window.face=()=>{const o=G.site.off||[0,0],p=W_().w.root.position,y=Math.atan2(-(p.x-S.pos.x-o[0]),-(p.z-S.pos.z-o[1]));S.yaw=y;G.look2(y,.22)};window.step=(n)=>{for(let i=0;i<n;i++){S.hp=1;S.dead=0;S.pos.set(-46,0,52);G.dry=true;G.frame(.05)}};window.see=()=>{face();step(2);face();G.dry=false;G.frame(.02)};window.D_=()=>{const o=G.site.off||[0,0],p=W_().w.root.position;return Math.round(Math.hypot(p.x-S.pos.x-o[0],p.z-S.pos.z-o[1]))};window.now=()=>[D_(),+W_().lum.toFixed(2),+W_().w.GONE.value.toFixed(2),K.ev?'here':'far',Math.round(W_().t)+' s'];window.till=f=>{let n=0;while(W_()&&!f()&&n++<9000)step(1);see();return W_()?now():'gone'};K.reset();K.capAt=1e9;K.bag=['walker'];K.wait=1;S.yaw=Math.PI/2;G.look2(Math.PI/2,.2);step(3);return [W_()&&W_().l]",
+"shots": [
+[
+"first step",
+"see();return now()"
+],
+[
+"300 m",
+"return till(()=>D_()<300)"
+],
+[
+"220 m",
+"return till(()=>D_()<220)"
+],
+[
+"level",
+"return till(()=>K.ev&&K.ev.s>80)"
+],
+[
+"handed on",
+"return till(()=>K.far)"
+],
+[
+"200 m",
+"return till(()=>D_()>200)"
+],
+[
+"270 m",
+"return till(()=>D_()>270)"
+],
+[
+"330 m",
+"return till(()=>D_()>330)"
+],
+[
+"last",
+"let n=0;while(K.far&&n++<9000)step(1);G.dry=false;G.frame(.02);return [K.far,K.ev,Math.round(K.wait)]"
+]
+]
+}

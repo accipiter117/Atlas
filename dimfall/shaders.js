@@ -69,8 +69,8 @@ float h1(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y); }
 // A light on wet ground smears towards you
 float smear(vec3 L,vec3 V,float k){ vec3 h=normalize(L+V),s=normalize(vec3(V.z,0.,-V.x)); float x=dot(h,s),y=dot(h,vec3(-s.z,0.,s.x)); return exp(-(x*x*mix(260.,900.,k)+y*y*mix(26.,120.,k))); }
-uniform float uThin;
-void main(){ vec4 t=PICTURE; if(t.a<.5) discard; if(uThin>0.){ float q=mod(floor(gl_FragCoord.x)+2.*floor(gl_FragCoord.y),4.); if(q<uThin) discard; } vec3 alb=t.rgb*t.rgb*uTint;
+uniform float uThin,uGone;
+void main(){ vec4 t=PICTURE; if(t.a<.5) discard; if(uThin>0.){ float q=mod(floor(gl_FragCoord.x)+2.*floor(gl_FragCoord.y),4.); if(q<uThin) discard; } if(uGone>0.&&h1(floor(gl_FragCoord.xy)+.5)<uGone) discard; /* something a long way off, lost to the fog a grain at a time */ vec3 alb=t.rgb*t.rgb*uTint;
   if(uStatic>.5){ vec2 q=floor(vUv*vec2(90.,68.)); float s=h1(q+floor(uTime*18.)); float bar=smoothstep(.0,.25,abs(fract(vUv.y+uTime*.17)-.5)); gl_FragColor=vec4(sqrt(uEmis*(s*s*.9+.08)*(.4+.6*bar)/4.),1.); return; }
   float gore=0.; if(uGore>.5){ float q=h1(floor(vUv*34.))*.6+h1(floor(vUv*11.)+3.)*.4; for(int i=0;i<6;i++) if(uHit[i].w>0.) gore=max(gore,smoothstep(1.,.72,distance(vW,uHit[i].xyz)/uHit[i].w+(q-.5)*.95)); alb=mix(alb,vec3(.075,.004,.003)*(.6+.8*q),gore*.94); }
   vec3 V=normalize(cameraPosition-vW); vec3 n=normalize(vN); if(dot(n,V)<0.) n=-n; vec3 n0=n;
