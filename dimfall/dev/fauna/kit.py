@@ -128,7 +128,8 @@ class Beast:
             else: W[:, s.ix[b]] = 1
             V.append(v); F.append(f + base); N.append(n); WB.append(W); M.append(np.full(len(v), i)); base += len(v)
         return np.concatenate(V), np.concatenate(F), np.concatenate(N), np.concatenate(WB), np.concatenate(M), G
-    far_small = .09; scale = 1.
+    far_small = .09; scale = 1.; sat = .66  # the game's film drinks all but the strongest colour, so a red that looks right on its own would glow in there
+    
     def grad(s, G, v): D, lo, res = G; q = ((v - lo) / res).T; g = np.stack([ndi.map_coordinates(ndi.sobel(D, i), q, order=1) for i in range(3)], -1); return g / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-9)
     def weigh(s, v, part):
         D = np.full((len(v), len(s.bones)), 9.)
@@ -189,7 +190,7 @@ def finish(b, far=False, seed=1):
     ao, cav = shade(b, G, P, NN); ao = cloth(ao, P, NN, who); mat = b.tissue(P); L = who >= 0
     for q in mat: mat[q] = np.where(L, 0, mat[q])
     for q in {b.loose[z][3] for z in set(who[L])}: mat[q] = np.where(L, np.isin(who, [z for z, l in enumerate(b.loose) if l[3] == q]), mat.get(q, 0.)).astype(float)
-    S = Skin(p=P, n=NN, ao=ao, cav=cav, mat=mat, who=who, size=size, b=b, rng=np.random.default_rng(seed)); b.paint(S); img = np.zeros((size, size, 3)); img[yx[:, 0], yx[:, 1]] = np.clip(S.c, 0, 1); ix = ndi.distance_transform_edt(T_ < 0, return_distances=False, return_indices=True); img = img[ix[0], ix[1]]
+    S = Skin(p=P, n=NN, ao=ao, cav=cav, mat=mat, who=who, size=size, b=b, rng=np.random.default_rng(seed)); b.paint(S); lum = S.c @ A(.3, .55, .15); S.c = lum[:, None] + (S.c - lum[:, None]) * b.sat; img = np.zeros((size, size, 3)); img[yx[:, 0], yx[:, 1]] = np.clip(S.c, 0, 1); ix = ndi.distance_transform_edt(T_ < 0, return_distances=False, return_indices=True); img = img[ix[0], ix[1]]
     va = cloth(shade(b, G, v, n)[0], v, n, m); o = np.argsort(-w, 1)[:, :3]; ww = np.take_along_axis(w, o, 1); ww = np.where(ww < ww[:, :1] * .04, 0, ww); ww /= ww.sum(1, keepdims=True)
     return dict(v=v, n=n, uv=uv, f=fx, bi=o, bw=ww, ao=va, img=(img * 255 + .5).astype(np.uint8))
 def shade(b, G, P, N):

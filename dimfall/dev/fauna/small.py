@@ -114,7 +114,7 @@ def hop():
 
 # ---------- eel. It has somebody's teeth
 def eel():
-    b = Beast('eel', 512, .0068, 8500, 1300, .03); B = b.bone; N = 14; D = .14; W = lambda f: max(.15 * np.sin(min(1, f * 1.5 + .16) * PI / 2) ** .7 * (1 - f * .93) ** .55, .088 if f < .3 else 0); b.fine = lambda c: np.where(c[:, 2] < .0, 4, 1); b.dense = lambda c: np.where(c[:, 2] < .02, 1.9, 1.)
+    b = Beast('eel', 512, .0074, 9000, 1400, .04); B = b.bone; N = 15; D = .21; W = lambda f: max(.15 * np.sin(min(1, f * 1.5 + .16) * PI / 2) ** .7 * (1 - f * .93) ** .55, .088 if f < .3 else 0); b.fine = lambda c: np.where(c[:, 2] < .0, 4, 1); b.dense = lambda c: np.where(c[:, 2] < .02, 1.9, 1.)
     for i in range(N - 1): B(f'S{i}', (0, 0, i * D), (0, 0, (i + 1) * D))
     B('HD', (0, .01, .02), (0, .01, -.20)); B('JAW', (0, -.05, .0), (0, -.04, -.19)); Z = np.linspace(0, (N - 1) * D, 40)
     for i in range(39): f0, f1 = i / 39, (i + 1) / 39; b.add(seg((0, 0, Z[i]), (0, 0, Z[i + 1]), W(f0), W(f1), flat=((1, 0, 0), .90)), f'S{min(N - 2, int(f0 * (N - 1) + .5 / 39 * (N - 1)))}' if i else ('S0', 'HD'), 'skin', .02)
@@ -122,7 +122,7 @@ def eel():
     J = R; b.parts[1] = .0058; b.add(cord([(0, -J * .42, .01), (0, -J * .50, -.07), (0, -J * .42, -.15), (0, -J * .36, -.185)], [J * .62, J * .52, J * .36, J * .16], 4, flat=((0, 1, 0), .52)), 'JAW', 'skin', .02, part=1); b.add(ball((0, -J * .16, -.10), (J * .50, J * .20, .09)), 'JAW', 'mouth', .012, cut=True, part=1)
     for s in (-1, 1):
         for (x, y, z, r) in ((.064, .046, -.100, .0105), (.050, .046, -.138, .0062)): b.add(ball((s * x, y, z), r * 1.15), 'HD', 'mouth', .006, cut=True); b.orb((s * (x - r * .35), y - r * .2, z), r, 'HD', 'eye', 9)
-        for i in range(5): z = .09 + i * .045; w = W(z / ((N - 1) * D)) * .9; b.add(cord([(s * w * .80, w * .62, z - .012), (s * w * 1.02, 0, z + .008), (s * w * .80, -w * .60, z - .004)], .0068, 4), 'S0' if z < .14 else 'S1', 'gill', .006, cut=True); b.add(cord([(s * w * .82, w * .64, z + .010), (s * w * 1.05, 0, z + .028), (s * w * .82, -w * .62, z + .016)], .0062, 4), 'S0' if z < .13 else 'S1', 'flap', .010)
+        for i in range(5): z = .09 + i * .045; w = W(z / ((N - 1) * D)) * .9; b.add(cord([(s * w * .80, w * .62, z - .012), (s * w * 1.02, 0, z + .008), (s * w * .80, -w * .60, z - .004)], .0068, 4), 'S0' if z < .2 else 'S1', 'gill', .006, cut=True); b.add(cord([(s * w * .82, w * .64, z + .010), (s * w * 1.05, 0, z + .028), (s * w * .82, -w * .62, z + .016)], .0062, 4), 'S0' if z < .2 else 'S1', 'flap', .010)
         for i in range(8):  # a full set, and straighter than yours
             t = i / 7; a = t * 1.35; x = np.sin(a + .12) * R * .60; z = -.190 + (1 - np.cos(a)) * .105; w = (.0092, .0078, .0088, .0092, .0092, .0110, .0112, .0100)[i]; h = (.026, .022, .027, .021, .020, .018, .017, .016)[i]; up = .004 - .010 * t
             for (yy, d, bn) in ((up, -1, 'HD'), (-R * .34 - .002 * t, 1, 'JAW')):
