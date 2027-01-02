@@ -69,8 +69,8 @@ float h1(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y); }
 // A light on wet ground smears towards you
 float smear(vec3 L,vec3 V,float k){ vec3 h=normalize(L+V),s=normalize(vec3(V.z,0.,-V.x)); float x=dot(h,s),y=dot(h,vec3(-s.z,0.,s.x)); return exp(-(x*x*mix(260.,900.,k)+y*y*mix(26.,120.,k))); }
-uniform float uThin;
-void main(){ vec4 t=PICTURE; if(t.a<.5) discard; if(uThin>0.){ float q=mod(floor(gl_FragCoord.x)+2.*floor(gl_FragCoord.y),4.); if(q<uThin) discard; } vec3 alb=t.rgb*t.rgb*uTint;
+uniform float uThin,uGone,uWin;
+void main(){ vec4 t=PICTURE; if(t.a<.5) discard; if(uThin>0.){ float q=mod(floor(gl_FragCoord.x)+2.*floor(gl_FragCoord.y),4.); if(q<uThin) discard; } if(uGone>0.&&h1(floor(gl_FragCoord.xy)+.5)<uGone) discard; /* something a long way off, lost to the fog a grain at a time */ vec3 alb=t.rgb*t.rgb*uTint;
   if(uStatic>.5){ vec2 q=floor(vUv*vec2(90.,68.)); float s=h1(q+floor(uTime*18.)); float bar=smoothstep(.0,.25,abs(fract(vUv.y+uTime*.17)-.5)); gl_FragColor=vec4(sqrt(uEmis*(s*s*.9+.08)*(.4+.6*bar)/4.),1.); return; }
   float gore=0.; if(uGore>.5){ float q=h1(floor(vUv*34.))*.6+h1(floor(vUv*11.)+3.)*.4; for(int i=0;i<6;i++) if(uHit[i].w>0.) gore=max(gore,smoothstep(1.,.72,distance(vW,uHit[i].xyz)/uHit[i].w+(q-.5)*.95)); alb=mix(alb,vec3(.075,.004,.003)*(.6+.8*q),gore*.94); }
   vec3 V=normalize(cameraPosition-vW); vec3 n=normalize(vN); if(dot(n,V)<0.) n=-n; vec3 n0=n;
@@ -97,7 +97,7 @@ void main(){ vec4 t=PICTURE; if(t.a<.5) discard; if(uThin>0.){ float q=mod(floor
 #ifdef WEAR
   wet=mix(wet+wk*mix(.3,.03,vPar.z),.06*uWear.x,md);
 #endif
-  c+=sp*wet; c+=t.rgb*t.rgb*uEmis; gl_FragColor=vec4(sqrt(clamp(c/4.,0.,1.)),uMine>.5?0.:1.-refl*.9); }`;
+  c+=sp*wet; c+=t.rgb*t.rgb*uEmis*(uWin>.5?smoothstep(.66,.97,t.a):1.); gl_FragColor=vec4(sqrt(clamp(c/4.,0.,1.)),uMine>.5?0.:1.-refl*.9); }`;
 const QUAD_V = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
 // The air is looked at as it is drawn, hills and all, so every light in it is lifted to match
 const LIFTED = /\bu(MP|XP|LP|FP|GP|LA|LB|Smk|Ball|BA|BB|B0|B1|FA|FB|AA|AB|GA|GB)\b/g;
@@ -115,9 +115,11 @@ void main(){ vec4 c4=texture2D(tScene,vUv); vec3 c=c4.rgb; float mine=1.-step(.0
   // Wet ground holds a picture of what stands beyond it
   if(!sky&&wet>.02&&d.y<0.){ float j=fract(sin(dot(gl_FragCoord.xy+fract(uTime)*61.,vec2(12.98,78.23)))*43758.5); vec2 g=w.xz+uOff; float ro=(1.-smoothstep(.5,.85,wet))*.10+.004+.03*uWetK; vec2 rp=(texture2D(tNoise,g*.9+uTime*.05*(.2+uWetK)).rg-.5)*ro+vec2(j-.5,fract(j*7.3)-.5)*ro*.9; vec3 r=normalize(reflect(d,normalize(vec3(rp.x,1.,rp.y)))); r.y=max(r.y,.004); vec3 rc=vec3(0.); float hit=0.,sd=.16,tt=.05+j*.16; for(int i=0;i<20;i++){ vec3 p=wd+r*tt; vec4 k=uPV*vec4(p,1.); if(k.w<.06) break; vec2 q2=k.xy/k.w*.5+.5; if(q2.x<0.||q2.x>1.||q2.y<0.||q2.y>1.) break; float zz=texture2D(tDepth,q2).r; if(zz<.99999){ float dd=k.w-lin(zz); if(dd>0.&&dd<.3+sd*1.5){ vec3 t=texture2D(tScene,q2).rgb; rc=t*t*4.; vec2 ed=smoothstep(vec2(0.),vec2(.08),q2)*smoothstep(vec2(0.),vec2(.08),1.-q2); hit=ed.x*ed.y; break; } } tt+=sd; sd*=1.24; }
     float open=(ib.y>D&&ib.x<D)?0.:1.; rc=mix(skyc(r)*open*.8,rc,hit); float F=.10+.90*pow(1.-max(-d.y,0.),2.7); c=mix(c,rc,min(wet*1.1,1.)*F*(wet>.6?1.:.6)); }
-  if(sky){ c=skyc(d); if(d.y>0.){ vec2 p=d.xz/(d.y+.12)*.12+uTime*.0012; float n=texture2D(tNoise,p).r*.65+texture2D(tNoise,p*2.7+.3).r*.35; c*=.35+1.35*n;
+  // Nothing is drawn past 400 m. What gets near that melts into the sky behind it, so that there is no edge
+  float gone=sky?1.:smoothstep(318.,392.,D); vec3 here=c;
+  if(gone>0.){ c=skyc(d); if(d.y>0.){ vec2 p=d.xz/(d.y+.12)*.12+uTime*.0012; float n=texture2D(tNoise,p).r*.65+texture2D(tNoise,p*2.7+.3).r*.35; c*=.35+1.35*n;
     // Something very large hangs up there, and always has. Which one it is depends who you ask
-    vec3 dn=normalize(d),pd=normalize(vec3(-.50,.36,-.79)); if(dot(dn,pd)>.8&&d.y>.01){ vec3 a1=normalize(cross(pd,vec3(0.,1.,0.))),a2=cross(a1,pd); vec2 v=vec2(dot(dn,a1),dot(dn,a2))/.16; float r1=length(v),body=smoothstep(1.,.98,r1),lit=smoothstep(-.3,.9,dot(vec3(v,sqrt(max(1.-r1*r1,0.))),normalize(vec3(.75,.42,.3)))); vec2 qr=vec2(v.x*.94+v.y*.34,(-v.x*.34+v.y*.94)*5.); float rr=length(qr),ring=smoothstep(1.34,1.42,rr)*smoothstep(2.3,2.12,rr)*(.55+.45*sin(rr*34.)); ring*=1.-body*step(0.,qr.y); float thin=smoothstep(.66,.34,n); c+=skyc(vec3(.22,.12,-1.))*(body*lit*(.82+.18*sin(v.y*24.+sin(v.x*4.)))+ring*.4)*(.22+.78*thin)*.55; c*=1.-body*(1.-lit)*.35*thin; } } }
+    vec3 dn=normalize(d),pd=normalize(vec3(-.50,.36,-.79)); if(dot(dn,pd)>.8&&d.y>.01){ vec3 a1=normalize(cross(pd,vec3(0.,1.,0.))),a2=cross(a1,pd); vec2 v=vec2(dot(dn,a1),dot(dn,a2))/.16; float r1=length(v),body=smoothstep(1.,.98,r1),lit=smoothstep(-.3,.9,dot(vec3(v,sqrt(max(1.-r1*r1,0.))),normalize(vec3(.75,.42,.3)))); vec2 qr=vec2(v.x*.94+v.y*.34,(-v.x*.34+v.y*.94)*5.); float rr=length(qr),ring=smoothstep(1.34,1.42,rr)*smoothstep(2.3,2.12,rr)*(.55+.45*sin(rr*34.)); ring*=1.-body*step(0.,qr.y); float thin=smoothstep(.66,.34,n); c+=skyc(vec3(.22,.12,-1.))*(body*lit*(.82+.18*sin(v.y*24.+sin(v.x*4.)))+ring*.4)*(.22+.78*thin)*.55; c*=1.-body*(1.-lit)*.35*thin; } } c=mix(here,c,gone); }
   // Something very large comes down through the overcast. The cloud opens round it, curls at the edges, trails after it and shuts
   if(sky&&uStar.w>0.){ vec3 q=d-uStar.xyz; float l=dot(q,q); c+=vec3(1.,.93,.78)*uStar.w*(3.4*exp(-l*8.e4)+.22*exp(-l*2600.)); }
   if(uCS.w>0.&&d.y>.012){ float tC=(uCS.y-uCam.y)/d.y; if(tC>0.&&tC<900.){ vec2 q2=uCam.xz+d.xz*tC,rel=q2-uCS.xz; float al=dot(rel,uCD),ac=dot(rel,vec2(-uCD.y,uCD.x)); vec2 fl=q2+uOff,cu=vec2(ac,-al)*.0006*exp(-abs(ac)*.012);
@@ -125,9 +127,9 @@ void main(){ vec4 c4=texture2D(tScene,vUv); vec3 c=c4.rgb; float mine=1.-step(.0
       float sd=al>-uCE.x?length(vec2(ah*.8,ac))-uCE.y*1.35:abs(ac)-uCE.y*1.35*(1.-bh/(uCE.x*1.5)); if(al>uCE.x-60.) sd+=max(0.,al-uCE.x+60.)*.35; sd+=(n-.5)*105.; float hole=open*(1.-smoothstep(-20.,20.,sd)),rim=open*exp(-sd*sd/520.)*(.35+1.3*n2),fade=exp(-tC*.0032)*uCS.w; vec3 sk=sky?c:skyc(d)*(.35+1.35*n);
       vec3 hi=skyc(vec3(d.x*.4,.32,d.z*.4))*(1.1+.5*n1); float sh=uCE.w*(1.-open)*exp(-max(sd,0.)*.03)*.55; sk*=1.-sh*fade; sk=mix(sk,hi,hole*fade*.92); sk+=(skyc(vec3(d.x,.1,d.z))*.85+vec3(.10,.05,.018)*smoothstep(uCE.x*.2,-uCE.x*1.1,al))*rim*fade*1.25;
       if(sky) c=sk; else if(D>tC-60.&&w.y>uCS.y-64.){ float dz=(D-tC)*d.y,th=smoothstep(-26.,24.,dz+(n-.5)*64.),k=max(th*(1.-hole*.95),smoothstep(275.,385.,D)); float wisp=smoothstep(.50,.78,n2*.6+n3*.5)*smoothstep(-44.,-6.,dz+(n1-.5)*40.)*.5; float Ts=exp(-.0015*uFogK*D); c*=mix(13.,2.,smoothstep(.02,.14,max(c.r,max(c.g,c.b))))*Ts; c+=skyc(vec3(d.x,.05,d.z))*(1.-Ts)*.42; k=max(k,wisp*(.35+.65*exp(-sd*sd/2600.))); c=mix(c,sk+rim*fade*.02,clamp(k,0.,1.)); sky=true; D=400.; } } }
-  float h0=uCam.y,h1=sky?uCam.y+d.y*60.:w.y; float lo=exp(-max(h0,0.)/3.2),hi=exp(-max(h1,0.)/3.2),mid=exp(-max((h0+h1)*.5,0.)/3.2); float low=(lo+hi+4.*mid)/6.;
+  float h0=uCam.y,h1=sky?uCam.y+d.y*60.:mix(w.y,uCam.y+d.y*60.,gone); float lo=exp(-max(h0,0.)/3.2),hi=exp(-max(h1,0.)/3.2),mid=exp(-max((h0+h1)*.5,0.)/3.2); float low=(lo+hi+4.*mid)/6.;
   vec3 at=uCam+d*min(D,26.)*.6; float pn=texture2D(tNoise,(at.xz+uOff)*.012+vec2(uTime*.004,uTime*.002)).r; float rho=.0042+low*.034*(.35+1.3*pn);
-  rho*=uFogK; if(sky) rho=.0025*uFogK+rho*max(0.,.22-d.y)*.6; float T=exp(-rho*dO);
+  rho*=uFogK; if(sky) gone=1.; rho=mix(rho,.0025*uFogK+rho*max(0.,.22-d.y)*.6,gone); float T=exp(-rho*dO);
   c*=T*exp(-.022*inner); c+=skyc(vec3(d.x,max(d.y,0.)*.4,d.z))*(1.-T);
   for(int i=0;i<2;i++){ vec2 b=clipBox(uCam,d,xAA[i],xAB[i]); float l=min(b.y,D)-max(b.x,0.); if(l>0.){ float k=exp(-l*.17*(.6+.8*pn)); c=c*mix(vec3(.75,.8,.45),vec3(1.),k)*k+vec3(.034,.036,.012)*(1.-k); } }
   for(int i=0;i<5;i++){ vec2 b=clipBox(uCam,d,xBA[i],xBB[i]); float a=max(b.x,0.),e=min(b.y,D); if(e>a){ vec3 L=xLP[i]-uCam; float p=dot(L,d); float h=sqrt(max(dot(L,L)-p*p,0.)+.012); c+=uLC[i]*uLK[i]*(atan((e-p)/h)-atan((a-p)/h))/h; } }

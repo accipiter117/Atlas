@@ -1,5 +1,43 @@
 # Changelog
 
+## Dimfall: a living city round the Dim, and traffic above it (2 January 2027)
+- About 200 new towers stand outside the wall, on every side, where there had been a few dozen dead blocks. Offices, homes, twin towers with bridges, towers still going up with a crane on top, and four great decks on legs with streets on them. They have lit windows, lit boards with the makers' names, and lamps on the tallest. They are set out once in map positions (skyline.js), so a tower seen from one area is in the right place from the next.
+- About half of the old blocks outside the wall have people in them again, and some have been built on. The rest are still dark. The Dim itself has not changed.
+- Ships pass overhead: haulers, a tanker, a liner and ferries. Small craft keep to five sky roads, one of them right over the map (traffic.js). All hang on glowing pads, with no propellers. They are close to silent: one faint breath from whichever is nearest.
+- None of it can be reached, sees anybody, throws light on the ground or hides footsteps. Nothing about being seen or heard has changed.
+- Whatever gets near 400 metres now melts into the sky behind it, so there is no edge to the world.
+- Dropships and gunships look for a clear way between the towers. Gunships come in over the roofs and drop down. One dropship landing spot was beside an old tower, with a wing in the wall, and has moved 18 metres.
+- The siege walker only fires along a line that misses the city, and holds its fire if there is none. The west side by Varga Stack is kept open so that it can still be seen.
+
+## Dimfall: the siege walker comes and goes out of sight (2 January 2027)
+- It used to exist for only 210 metres of its march, so it appeared and vanished in plain view. It now starts past the distance at which the fog hides it, walks the whole way in, past you and out, and stops existing only once the fog has it again. How far that is follows the weather: about 370 metres on a clear night, about 230 in thick fog.
+- Its lamps come up as it arrives and die down as it leaves. The lamps go first, then the shape pales, then the last of it breaks up into the grain. Its footsteps and the shaking of the ground fade with it.
+- It opens fire and shakes the ground close by only on the same stretch as before. While it is a shape in the distance, dropships and gunships come and go as usual.
+- Called from the survey mast, it comes out of the fog from further off, so it takes six or seven seconds longer to reach you. The time you have to fire the line is about the same.
+- Every surface in the game now states its own fade setting. Without that, towers faded out along with the walker.
+- New dev scene: siege_far.
+
+## Dimfall: mouths that move when people talk (2 January 2027)
+- Anybody who speaks moves their mouth: townspeople, companions, and the other side if their face is bare. The jaw drops, the lips round or spread, and close for m, b and p. It follows the voice syllable by syllable, because the voice now leaves a note of which vowel it says and when (Snd.said in words.js). With the sound off they mouth the words anyway.
+- There are teeth and a tongue in there. Older people have worse teeth, and some have one fewer.
+- Beards go with the chin. Under a mask or a scarf nothing shows, so nothing moves. The dead are left with their mouths a little open.
+- He does not move his mouth for the voice in his head.
+
+## Dimfall: faces, and choosing who you are (2 January 2027)
+- Twenty faces, twelve men and eight women, each with its own bones, nose, mouth, brows, ears, hairline and eyes (visage.js, facepaint.js). Everybody in the world has one, pulled about a little further, so strangers stop being the same man. People with names keep the same face every time.
+- Real eyes behind real lids. People blink, glance about, and look at you if you are close and in front of them. The dead do not.
+- The mirror has a proper Person page (person.js): face, skin (nine tones, freckles, pockmarks, pale patches, windburn, years, dirt), eye colour with three replaced eyes, hair, beard, scars and face paint, face and neck tattoos, implants. Hat and mask come off while you look at a face, and he turns gently from side to side instead of spinning round.
+- Seven new ways to wear hair, four new beards, two new hair colours.
+- Who he is stands apart from what he wears. Outfits, Surprise me and Standard issue on the clothes pages leave him alone. On the Person page, Surprise me and Start again change only him.
+- Hats, masks, glasses, hair and beards ask the same skull where it is, so they fit every face. All 62 hats and 34 masks were looked at on the widest jaw and the longest nose.
+- A look saved before this has the first face and keeps its hair, beard and skin. Nothing about how well anybody sees or hears has changed.
+
+## Dimfall: nineteen creatures with real bodies (2 January 2027)
+- Every creature except the night nurse is now a sculpted body with bones, muscle and its own painted skin, in place of shapes put together as the game runs. Each has a reason to be the way it is, and most of those reasons are somebody's fault.
+- Walkers put their feet down and the feet stay there. They shift their weight, take small steps to settle, turn on the spot properly, gallop rather than glide, and the ones on ceilings hold on with their hands.
+- What they do is untouched: hunting, hearing, sight, speed, sizes, sounds, what is cut from them. Stealth works as before.
+- How it is made: dev/fauna (kit.py is the clay, hunters.py, rooted.py and small.py the sculptures, pack.py writes art/fauna.webp and art/faunadata.js, pose.py and look.py take pictures). In the game: fauna.js (skeleton, feet, skin) and faunapose.js (how each one moves). The art comes down after the game has started; until then they are drawn the old way.
+
 ## Dimfall: hands in the bag, more ways to pass the time, and a quicker equipment wheel (2 January 2027)
 - The bag stays open while he does things out of it. Eating, drinking, medicine, bandages, a fresh filter, putting things down, picking them up, getting a gun out or stowing it, changing kit and fitting parts are all done by the man in the middle of the screen, one after another. What is still waiting happens at once if the bag is shut first. B shuts it even with his mouth full.
 - Cigarettes, the vape and whisky are used out of the bag like food, with J or a double click, and he does it there and then. If a mask, a visor or goggles are in the way he moves them himself, unless the air is bad.
@@ -8,6 +46,12 @@
 - Passing the time at the mirror takes as many as you like, all of them to begin with. Three new ones: checks the time, warms his hands, stretches. Both views.
 - K moves mask, visor and hood together, with a movement of its own for the hood and for soft masks. Twice quickly moves only the hood.
 - The equipment wheel opens the moment Q goes down (it waited a sixth of a second, then drew its pictures). Pictures are drawn ahead of time. A short flick picks, and turning back is felt at once. It has the look of the other screens, with names in the middle only. A tap of Q is still your last gun.
+## Dimfall: goods of a worse future (2 January 2027)
+- Food, medicine, ammunition, household things, keys, keepsakes and job things redesigned for a far future on many worlds: metered, licensed, leased, locked, and often listening. Tinned peaches float in gel, vat chicken is still growing, the bear wants you to hug it to accept terms.
+- No real places left on anything he can pick up. Goods are shipped from made up ports (Thole, Oduna, Karsk, Veyra Ring, Ninemark, Corrin IV, Sable Orbital). None of them is named as this world, because nobody knows which world this is.
+- Words that gave the setting away are rewritten: real towns, languages, dates and armies in item, goggle and gun descriptions, and one of the posters.
+- Makers have marks (goodskit.js, P.mark), goods carry machine readable tiles and an unfamiliar script. New files: futurefood.js, futurescrap.js, futurekeep.js. The older versions they replace are gone.
+- Looks and words only: names, prices, pack sizes and effects are the same, so old saves are unaffected.
 
 ## Dimfall: every item and creature redrawn (1 January 2027)
 - Everything he can pick up has its own model, to the standard of the rig, the armour and the guns: food, medicine, ammunition, throwables, kit, materials, job things, proofs, salvage, valuables and the loads carried for the market. Each has its own colours, maker's label and wear. Lights only where they have a job.
