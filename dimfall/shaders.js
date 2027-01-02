@@ -69,7 +69,7 @@ float h1(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y); }
 // A light on wet ground smears towards you
 float smear(vec3 L,vec3 V,float k){ vec3 h=normalize(L+V),s=normalize(vec3(V.z,0.,-V.x)); float x=dot(h,s),y=dot(h,vec3(-s.z,0.,s.x)); return exp(-(x*x*mix(260.,900.,k)+y*y*mix(26.,120.,k))); }
-uniform float uThin,uGone,uWin;
+uniform float uThin,uGone,uWin,uFaint;
 void main(){ vec4 t=PICTURE; if(t.a<.5) discard; if(uThin>0.){ float q=mod(floor(gl_FragCoord.x)+2.*floor(gl_FragCoord.y),4.); if(q<uThin) discard; } if(uGone>0.&&h1(floor(gl_FragCoord.xy)+.5)<uGone) discard; /* something a long way off, lost to the fog a grain at a time */ vec3 alb=t.rgb*t.rgb*uTint;
   if(uStatic>.5){ vec2 q=floor(vUv*vec2(90.,68.)); float s=h1(q+floor(uTime*18.)); float bar=smoothstep(.0,.25,abs(fract(vUv.y+uTime*.17)-.5)); gl_FragColor=vec4(sqrt(uEmis*(s*s*.9+.08)*(.4+.6*bar)/4.),1.); return; }
   float gore=0.; if(uGore>.5){ float q=h1(floor(vUv*34.))*.6+h1(floor(vUv*11.)+3.)*.4; for(int i=0;i<6;i++) if(uHit[i].w>0.) gore=max(gore,smoothstep(1.,.72,distance(vW,uHit[i].xyz)/uHit[i].w+(q-.5)*.95)); alb=mix(alb,vec3(.075,.004,.003)*(.6+.8*q),gore*.94); }
@@ -97,26 +97,29 @@ void main(){ vec4 t=PICTURE; if(t.a<.5) discard; if(uThin>0.){ float q=mod(floor
 #ifdef WEAR
   wet=mix(wet+wk*mix(.3,.03,vPar.z),.06*uWear.x,md);
 #endif
-  c+=sp*wet; c+=t.rgb*t.rgb*uEmis*(uWin>.5?smoothstep(.66,.97,t.a):1.); gl_FragColor=vec4(sqrt(clamp(c/4.,0.,1.)),uMine>.5?0.:1.-refl*.9); }`;
+  c+=sp*wet; c+=t.rgb*t.rgb*uEmis*(uWin>.5?smoothstep(.66,.97,t.a):1.); gl_FragColor=vec4(sqrt(clamp(c/4.,0.,1.)),uMine>.5?0.:uFaint>.5?.0745:1.-refl*.9); }`;
 const QUAD_V = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
 // The air is looked at as it is drawn, hills and all, so every light in it is lifted to match
 const LIFTED = /\bu(MP|XP|LP|FP|GP|LA|LB|Smk|Ball|BA|BB|B0|B1|FA|FB|AA|AB|GA|GB)\b/g;
 const AIR = `
 precision highp float; varying vec2 vUv; uniform vec4 uWA[2]; uniform vec3 uWB[2]; uniform vec4 xXP[8]; uniform vec3 uXC[8]; uniform vec4 xMP[8]; uniform vec3 uMC[8]; uniform sampler2D tScene,tDepth,tNoise; uniform vec2 uRes,uOff; uniform mat4 uInv; uniform vec3 uCam; uniform float uTime; uniform vec3 xBA[5],xBB[5],xB0,xB1; uniform float uLK[5],uPulse; uniform vec3 xAA[2],xAB[2]; uniform mat4 uPV; uniform float uWetK; uniform vec4 xBall,uCS,uCE; uniform vec2 uCD; uniform vec3 uBallC; uniform vec4 xSmk[2]; uniform vec2 uSmkD; uniform vec3 uSmkC;
 ${GLSL_LAND}${GLSL_SKY}${GLSL_LIGHT.replace(LIFTED, 'x$1')}
-float lin(float z){ return .05*400./(400.-z*399.95); }
+float lin(float z){ return .05*640./(640.-z*639.95); }
 vec2 clipBox(vec3 o,vec3 d,vec3 a,vec3 b){ vec3 i=1./d,t0=(a-o)*i,t1=(b-o)*i,m=min(t0,t1),M=max(t0,t1); return vec2(max(max(m.x,m.y),m.z),min(min(M.x,M.y),M.z)); }
-void main(){ vec4 c4=texture2D(tScene,vUv); vec3 c=c4.rgb; float mine=1.-step(.05,c4.a),wet=mine>.5?0.:1.-c4.a; float z=texture2D(tDepth,vUv).r;
+void main(){ vec4 c4=texture2D(tScene,vUv); vec3 c=c4.rgb; float z=texture2D(tDepth,vUv).r;
   // Hairline gaps between wall panels would let the sky through: borrow the neighbour instead
-  if(z>=.99999){ vec2 e=1./uRes; float l=texture2D(tDepth,vUv-vec2(e.x,0.)).r,r=texture2D(tDepth,vUv+vec2(e.x,0.)).r,u=texture2D(tDepth,vUv+vec2(0.,e.y)).r,o=texture2D(tDepth,vUv-vec2(0.,e.y)).r; if(max(l,r)<.99999){ z=l; c=texture2D(tScene,vUv-vec2(e.x,0.)).rgb; } else if(max(u,o)<.99999){ z=o; c=texture2D(tScene,vUv-vec2(0.,e.y)).rgb; } }
+  if(z>=.99999){ vec2 e=1./uRes; float l=texture2D(tDepth,vUv-vec2(e.x,0.)).r,r=texture2D(tDepth,vUv+vec2(e.x,0.)).r,u=texture2D(tDepth,vUv+vec2(0.,e.y)).r,o=texture2D(tDepth,vUv-vec2(0.,e.y)).r; if(max(l,r)<.99999){ z=l; c4=texture2D(tScene,vUv-vec2(e.x,0.)); } else if(max(u,o)<.99999){ z=o; c4=texture2D(tScene,vUv-vec2(0.,e.y)); } }
+  // What a surface says about itself: nothing (your own hands), a little under a tenth (the far city and what flies over it), or how wet it is
+  c=c4.rgb; float mine=1.-step(.05,c4.a),faint=step(.05,c4.a)*(1.-step(.087,c4.a)),wet=mine+faint>.5?0.:1.-c4.a;
   c=c*c*4.;
   vec4 q=uInv*vec4(vUv*2.-1.,z*2.-1.,1.); vec3 w=q.xyz/q.w,wd=w; vec3 d=w-uCam; float D=length(d); d/=D; d+=vec3(1e-5); bool sky=z>=.99999; if(sky) D=400.; else w.y-=lift(w);
   vec2 ib=clipBox(uCam,d,xB0,xB1); float inner=max(0.,min(ib.y,D)-max(ib.x,0.)); float dO=D-inner;
   // Wet ground holds a picture of what stands beyond it
   if(!sky&&wet>.02&&d.y<0.){ float j=fract(sin(dot(gl_FragCoord.xy+fract(uTime)*61.,vec2(12.98,78.23)))*43758.5); vec2 g=w.xz+uOff; float ro=(1.-smoothstep(.5,.85,wet))*.10+.004+.03*uWetK; vec2 rp=(texture2D(tNoise,g*.9+uTime*.05*(.2+uWetK)).rg-.5)*ro+vec2(j-.5,fract(j*7.3)-.5)*ro*.9; vec3 r=normalize(reflect(d,normalize(vec3(rp.x,1.,rp.y)))); r.y=max(r.y,.004); vec3 rc=vec3(0.); float hit=0.,sd=.16,tt=.05+j*.16; for(int i=0;i<20;i++){ vec3 p=wd+r*tt; vec4 k=uPV*vec4(p,1.); if(k.w<.06) break; vec2 q2=k.xy/k.w*.5+.5; if(q2.x<0.||q2.x>1.||q2.y<0.||q2.y>1.) break; float zz=texture2D(tDepth,q2).r; if(zz<.99999){ float dd=k.w-lin(zz); if(dd>0.&&dd<.3+sd*1.5){ vec3 t=texture2D(tScene,q2).rgb; rc=t*t*4.; vec2 ed=smoothstep(vec2(0.),vec2(.08),q2)*smoothstep(vec2(0.),vec2(.08),1.-q2); hit=ed.x*ed.y; break; } } tt+=sd; sd*=1.24; }
     float open=(ib.y>D&&ib.x<D)?0.:1.; rc=mix(skyc(r)*open*.8,rc,hit); float F=.10+.90*pow(1.-max(-d.y,0.),2.7); c=mix(c,rc,min(wet*1.1,1.)*F*(wet>.6?1.:.6)); }
-  // Nothing is drawn past 400 m. What gets near that melts into the sky behind it, so that there is no edge
-  float gone=sky?1.:smoothstep(318.,392.,D); vec3 here=c;
+  // What gets near the end of sight melts into the sky behind it, so that there is no edge. The far city is half melted wherever it is:
+  // its walls are next to nothing, and its lights are what you see
+  float gone=sky?1.:faint>.5?max(mix(.42,.74,smoothstep(150.,420.,D)),smoothstep(455.,560.,D)):smoothstep(318.,392.,D); vec3 here=c; if(gone>0.) dO=mix(dO,400.-inner,gone);
   if(gone>0.){ c=skyc(d); if(d.y>0.){ vec2 p=d.xz/(d.y+.12)*.12+uTime*.0012; float n=texture2D(tNoise,p).r*.65+texture2D(tNoise,p*2.7+.3).r*.35; c*=.35+1.35*n;
     // Something very large hangs up there, and always has. Which one it is depends who you ask
     vec3 dn=normalize(d),pd=normalize(vec3(-.50,.36,-.79)); if(dot(dn,pd)>.8&&d.y>.01){ vec3 a1=normalize(cross(pd,vec3(0.,1.,0.))),a2=cross(a1,pd); vec2 v=vec2(dot(dn,a1),dot(dn,a2))/.16; float r1=length(v),body=smoothstep(1.,.98,r1),lit=smoothstep(-.3,.9,dot(vec3(v,sqrt(max(1.-r1*r1,0.))),normalize(vec3(.75,.42,.3)))); vec2 qr=vec2(v.x*.94+v.y*.34,(-v.x*.34+v.y*.94)*5.); float rr=length(qr),ring=smoothstep(1.34,1.42,rr)*smoothstep(2.3,2.12,rr)*(.55+.45*sin(rr*34.)); ring*=1.-body*step(0.,qr.y); float thin=smoothstep(.66,.34,n); c+=skyc(vec3(.22,.12,-1.))*(body*lit*(.82+.18*sin(v.y*24.+sin(v.x*4.)))+ring*.4)*(.22+.78*thin)*.55; c*=1.-body*(1.-lit)*.35*thin; } } c=mix(here,c,gone); }
