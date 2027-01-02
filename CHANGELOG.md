@@ -29,6 +29,12 @@
 - Passing the time at the mirror takes as many as you like, all of them to begin with. Three new ones: checks the time, warms his hands, stretches. Both views.
 - K moves mask, visor and hood together, with a movement of its own for the hood and for soft masks. Twice quickly moves only the hood.
 - The equipment wheel opens the moment Q goes down (it waited a sixth of a second, then drew its pictures). Pictures are drawn ahead of time. A short flick picks, and turning back is felt at once. It has the look of the other screens, with names in the middle only. A tap of Q is still your last gun.
+## Dimfall: goods of a worse future (2 January 2027)
+- Food, medicine, ammunition, household things, keys, keepsakes and job things redesigned for a far future on many worlds: metered, licensed, leased, locked, and often listening. Tinned peaches float in gel, vat chicken is still growing, the bear wants you to hug it to accept terms.
+- No real places left on anything he can pick up. Goods are shipped from made up ports (Thole, Oduna, Karsk, Veyra Ring, Ninemark, Corrin IV, Sable Orbital). None of them is named as this world, because nobody knows which world this is.
+- Words that gave the setting away are rewritten: real towns, languages, dates and armies in item, goggle and gun descriptions, and one of the posters.
+- Makers have marks (goodskit.js, P.mark), goods carry machine readable tiles and an unfamiliar script. New files: futurefood.js, futurescrap.js, futurekeep.js. The older versions they replace are gone.
+- Looks and words only: names, prices, pack sizes and effects are the same, so old saves are unaffected.
 
 ## Dimfall: every item and creature redrawn (1 January 2027)
 - Everything he can pick up has its own model, to the standard of the rig, the armour and the guns: food, medicine, ammunition, throwables, kit, materials, job things, proofs, salvage, valuables and the loads carried for the market. Each has its own colours, maker's label and wear. Lights only where they have a job.
