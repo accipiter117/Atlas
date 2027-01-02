@@ -7,7 +7,7 @@ const NADES = {
   smoke: { n: 'Smoke grenade', key: 'Digit6', bag: 'smokes', cost: 40, scrap: 4, fuse: 1.7, d: 'Nobody sees through it for about 15 seconds.' },
   flash: { n: 'Stun grenade', key: 'Digit6', bag: 'flashes', cost: 55, scrap: 5, fuse: 1.5, d: 'Blind and deaf for six seconds, and they forget where you were. Look away.' },
   gas: { n: 'Tear gas', key: 'Digit6', bag: 'gases', cost: 50, scrap: 5, fuse: 1.6, d: 'Doubles up anyone without a mask, you included.' },
-  decoy: { n: 'Noisemaker', key: 'Digit6', bag: 'decoys', cost: 25, scrap: 2, fuse: 1.2, d: 'An alarm clock and a few firecrackers. Draws men for ten seconds.' },
+  decoy: { n: 'Noisemaker', key: 'Digit6', bag: 'decoys', cost: 25, scrap: 2, fuse: 1.2, d: 'A wake-up unit and a few firecrackers. Draws men for ten seconds.' },
   arc: { n: 'Arc jar', key: 'Digit6', bag: 'arcs', cost: 60, scrap: 3, fuse: 1.3, d: 'Everybody within five metres drops what they are doing for eight seconds. You too, if you are one of them.' },
   glow: { n: 'Glowstick', key: 'Digit7', bag: 'glows', cost: 4, scrap: 1, fuse: .2, d: 'Four minutes of soft green light.' },
   flare: { n: 'Road flare', key: 'Digit7', bag: 'flares', cost: 12, scrap: 2, fuse: .3, d: 'Fierce red light for 45 seconds. Men come to look at it.' } };

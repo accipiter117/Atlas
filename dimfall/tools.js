@@ -7,8 +7,8 @@ const LAMPS = { // c: colour and strength, k: how narrow, at: where it sits, see
   red: ['Red map lamp', 95, { c: [9.5, .8, .4], k: .9, at: 'chest', seen: .42 }, 'Short, deep red. Men notice it about half as easily.'],
   gun: ['Weapon light', 170, { c: [25, 26, 27.5], k: 1.9, at: 'gun', seen: 1 }, 'Hard white beam from the gun. Long reach, and everyone knows about it. Dark while the gun is put away.'] };
 const EYES = { // m: how the picture is made
-  green: ['Green tube goggles', 420, { m: 0, r: .6 }, '1990s. One round picture, soft at the edges, and it sparkles in the dark.'],
-  white: ['White phosphor goggles', 760, { m: 1, r: .62 }, '2020s. Clean grey-blue, more shades, wider view.'],
+  green: ['Green tube goggles', 420, { m: 0, r: .6 }, 'Older than most wars. One round picture, soft at the edges, and it sparkles in the dark.'],
+  white: ['White phosphor goggles', 760, { m: 1, r: .62 }, 'One war newer. Clean grey-blue, more shades, wider view.'],
   heat: ['Thermal goggles', 980, { m: 2, r: .62 }, 'Shows warm bodies through fog and dark. Poor for reading a room.'],
   quad: ['Legion four-tube', 1500, { m: 3, r: .95 }, 'Nearly the whole view, with warm bodies edged in orange. Not sold openly.'] };
 const FOOD = { 'Ration bar': [.3, 0, 'eat', 'Tastes of cardboard. Works.'], 'Tinned peaches': [.35, .04, 'eat', 'Best thing all day.'], 'Tinned stew': [.55, .08, 'eat', 'Cold, but it fills a hole.'], 'Water bottle': [.22, .03, 'drink', 'Clean. Nearly.'], 'Energy drink': [.32, 0, 'drink', 'Your teeth itch. You could run for miles.'] };
