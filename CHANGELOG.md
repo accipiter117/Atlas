@@ -1,6 +1,6 @@
 # Changelog
 
-## Dimfall: mouths that move when people talk (2 January 2027, test version)
+## Dimfall: mouths that move when people talk (2 January 2027)
 - Anybody who speaks moves their mouth: townspeople, companions, and the other side if their face is bare. The jaw drops, the lips round or spread, and close for m, b and p. It follows the voice syllable by syllable, because the voice now leaves a note of which vowel it says and when (Snd.said in words.js). With the sound off they mouth the words anyway.
 - There are teeth and a tongue in there. Older people have worse teeth, and some have one fewer.
 - Beards go with the chin. Under a mask or a scarf nothing shows, so nothing moves. The dead are left with their mouths a little open.
