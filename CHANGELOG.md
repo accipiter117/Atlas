@@ -1,5 +1,12 @@
 # Changelog
 
+## Dimfall: the city stands back, so that the walker is the biggest thing there (2 January 2027)
+- The new towers start 150 metres out from the wall, behind the siege walker's path, where some had been right against it or in front of him. They rise about 4 metres for every 10 they stand out from the wall, so the walker always looks bigger going by.
+- Their walls are darker and half melted into the sky. Their lights are what you see. The far city fades out at about 560 metres, and everything else at about 390 as before.
+- The old blocks that are lived in again keep their lit windows, and no longer have anything built on top.
+- Ships fly at 200 to 410 metres, up from 104 to 225, further off to the side, about half as often, and are mostly lights. The sky roads are further out, higher and thinner. All of it is quieter still.
+- Nothing about being seen or heard has changed.
+
 ## Dimfall: a living city round the Dim, and traffic above it (2 January 2027)
 - About 200 new towers stand outside the wall, on every side, where there had been a few dozen dead blocks. Offices, homes, twin towers with bridges, towers still going up with a crane on top, and four great decks on legs with streets on them. They have lit windows, lit boards with the makers' names, and lamps on the tallest. They are set out once in map positions (skyline.js), so a tower seen from one area is in the right place from the next.
 - About half of the old blocks outside the wall have people in them again, and some have been built on. The rest are still dark. The Dim itself has not changed.
