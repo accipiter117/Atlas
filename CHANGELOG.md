@@ -1,5 +1,14 @@
 # Changelog
 
+## Dimfall: hands in the bag, more ways to pass the time, and a quicker equipment wheel (2 January 2027)
+- The bag stays open while he does things out of it. Eating, drinking, medicine, bandages, a fresh filter, putting things down, picking them up, getting a gun out or stowing it, changing kit and fitting parts are all done by the man in the middle of the screen, one after another. What is still waiting happens at once if the bag is shut first. B shuts it even with his mouth full.
+- Cigarettes, the vape and whisky are used out of the bag like food, with J or a double click, and he does it there and then. If a mask, a visor or goggles are in the way he moves them himself, unless the air is bad.
+- Fixed: whether his face was covered was judged by what he wore when the game loaded, so the wrong mask at the start could stop him smoking or drinking all evening.
+- I passes the time with something at random (it was the hood). Again for something else. It puts his gun away first. With his face covered he does the ones that do not need it.
+- Passing the time at the mirror takes as many as you like, all of them to begin with. Three new ones: checks the time, warms his hands, stretches. Both views.
+- K moves mask, visor and hood together, with a movement of its own for the hood and for soft masks. Twice quickly moves only the hood.
+- The equipment wheel opens the moment Q goes down (it waited a sixth of a second, then drew its pictures). Pictures are drawn ahead of time. A short flick picks, and turning back is felt at once. It has the look of the other screens, with names in the middle only. A tap of Q is still your last gun.
+
 ## Dimfall: every item and creature redrawn (1 January 2027)
 - Everything he can pick up has its own model, to the standard of the rig, the armour and the guns: food, medicine, ammunition, throwables, kit, materials, job things, proofs, salvage, valuables and the loads carried for the market. Each has its own colours, maker's label and wear. Lights only where they have a job.
 - Boxed guns are the gun itself with its maker's ticket. Gun parts are the real part, lifted off a gun that has it. Paint tins show the real finish, and gun furniture comes as a set tied to a board. Rugs, posters, lamps and the growing shelf are themselves too.
