@@ -1,0 +1,23 @@
+// Real switches for everything a machine can do. switchBox puts a small panel on it, one row of keys at a time, and tells view.js where each switch is.
+// Each kind works its own way: a toggle flips, a rocker lights up, a mushroom button dips, a lever is pulled with the whole hand.
+'use strict';
+const SWITCH_INK = { boost: 32, creep: 33, lights: 34, hop: 35, hatch: 36, brake: 37, up: 38, down: 39, stamp: 40, winch: 41 };
+function switchBox(K, FK, O, p, { at, rx = -.8, ry = 0, rows, hand = 1, skin = 'hgry', gap = .05 }) {
+  const { T, group } = K, { fine, V } = FK, mv = q => { O.mov.push(q); return q; }, Q = mv(group(p, ...at)), f = fine(Q), n = Math.max(...rows.map(r => r.length)), w = n * gap + .016, h = rows.length * .062 + .012; Q.rotation.set(rx, ry, 0); O.btn = O.btn || {};
+  f.block('hsub', w + .012, h + .012, .02, 0, 0, -.014, 0, 0, 0, .006); f.block(skin, w, h, .014, 0, 0, -.004, 0, 0, 0, .005); for (const a of [-1, 1]) for (const c of [-1, 1]) f.add(new T.CylinderGeometry(.0035, .0035, .004, 6), 'hstl', a * (w / 2 - .007), c * (h / 2 - .007), .004, 1.5708);
+  rows.forEach((r, j) => r.forEach((k, i) => { const x = (i - (r.length - 1) / 2) * gap, y = ((rows.length - 1) / 2 - j) * .062 + .008, C = mv(group(Q, x, y, .004)), c = fine(C), B = O.btn[k] = { p: Q, hand, cap: C }; f.ink(SWITCH_INK[k], .04, x, y - .0275, .0035, 0, 0, 0, .013); const lamp = (g, col) => { const L = mv(group(Q, x, y, .004)); fine(L).strip(col, .008, .004, .002, g || 0, .0205, .001); return L; };
+    if (k === 'creep') { f.add(new T.CylinderGeometry(.011, .012, .006, 6), 'hstl', x, y, .006, 1.5708); c.rod('hstl', [0, 0, 0], [0, 0, .02], .0035, .0045, 8); c.ball('hciv', .0062, 0, 0, .022); C.rotation.x = -.45; const L = lamp(0, 'run'); B.at = [x, y, .024]; B.upd = (v, st, dt) => { C.rotation.x += ((st.creep ? .45 : -.45) - C.rotation.x) * (1 - Math.exp(-dt * 30)); L.visible = !!st.creep; }; }
+    else if (k === 'lights') { f.block('hsub', .03, .034, .006, x, y - .001, .004, 0, 0, 0, .003); c.block('hpl', .022, .026, .01, 0, -.001, .006, 0, 0, 0, .003); const L = mv(group(C)); fine(L).strip('switch', .012, .003, .002, 0, .006, .0118); B.at = [x, y, .015]; B.upd = (v, st, dt) => { C.rotation.x += ((st.lights ? .2 : -.2) - C.rotation.x) * (1 - Math.exp(-dt * 30)); L.visible = !!st.lights; }; }
+    else if (k === 'up' || k === 'down') { const e = k === 'up' ? 1 : -1; f.block('hsub', .034, .034, .005, x, y - .001, .004, 0, 0, 0, .003); c.slab('hyel', [[-.013, -.009 * e], [.013, -.009 * e], [0, .013 * e]].slice()[e > 0 ? 'slice' : 'reverse'](), .012, 0, 0, .006, 0, 0, 0, { c: .003 }); B.held = 1; B.at = [x, y, .013]; B.upd = v => { C.position.z = .004 - .006 * v; }; }
+    else if (k === 'stamp' || k === 'hop') { const big = k === 'stamp' ? 'hred' : 'hciv'; f.add(new T.CylinderGeometry(.018, .019, .005, 20), 'hyel', x, y, .005, 1.5708); c.add(new T.CylinderGeometry(.009, .009, .012, 12), 'hstl', 0, 0, .006, 1.5708); c.add(new T.CylinderGeometry(.0125, .015, .008, 18), big, 0, 0, .015, 1.5708); if (k === 'hop') B.quick = .08; B.at = [x, y, .02]; B.upd = v => { C.position.z = .004 - .009 * v; }; }
+  }));
+  return { Q, w, h };
+}
+// A lever for the whole hand. It leans back towards him by swing when it is pulled; keep(st) says where it stays afterwards
+function pullLever(K, FK, O, k, p, { at, len = .13, rest = -.35, swing = .75, hand = 1, held = 0, keep = null, bar = 0, axis = 'x' }) {
+  const { T, group } = K, { fine, V } = FK, mv = q => { O.mov.push(q); return q; }, Q = mv(group(p, ...at)), f = fine(Q), C = mv(group(Q)), c = fine(C); O.btn = O.btn || {};
+  for (const s of [-1, 1]) f.block('hgry', .01, .05, .05, s * .017, -.005, 0, 0, 0, 0, .004); f.turn('hstl', [[-.025, 0], [-.025, .011], [.025, .011], [.025, 0]], 0, 0, 0, 10); f.ink(SWITCH_INK[k], .056, 0, -.018, .03, -.5, 0, 0, .02);
+  c.rod('hstl', [0, 0, 0], [0, len - .04, 0], .009, .008, 8); if (bar) { c.rod('hyel', [-.055, len, 0], [.055, len, 0], .015, .015, 12); c.rod('hstl', [0, len - .045, 0], [0, len, 0], .01, .01, 8); } else { c.rod('hrubb', [0, len - .055, 0], [0, len + .05, 0], .017, .019, 12); c.rod('hyel', [0, len + .05, 0], [0, len + .058, 0], .02, .018, 12); }
+  const Y = bar ? V(-1, 0, 0) : V(0, 1, 0), X = bar ? V(0, .35, 1).normalize() : V(.25, 0, 1).normalize(), local = new T.Matrix4().makeBasis(X, Y, X.clone().cross(Y)).setPosition(V(0, len, 0)); C.rotation[axis] = rest;
+  O.btn[k] = { p: Q, cap: C, local, lever: 1, hand, held, upd: (v, st, dt) => { const to = rest + swing * (keep ? (keep(st) ? 1 : 0) : v); C.rotation[axis] += (to - C.rotation[axis]) * (1 - Math.exp(-dt * 13)); } };
+}
