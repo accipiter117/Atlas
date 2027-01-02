@@ -5,7 +5,7 @@ const SENSES = {
   blood: { from: .74, full: .1, hit: 3.2 }, // health at which it starts and at which it is worst, and how many seconds a hit stays on the glass
   drink: { gulp: { bottle: .15, flask: .24 }, last: 100 }, vape: { pull: .62, last: 45 }, // how much each one adds, and seconds from the worst of it to nothing
   smoke: { last: 1.3 }, air: { fade: 3 } };
-const PACKVICE = { Vape: ['vape', 'Have a pull on it', 0], Cigarettes: ['smoke', 'Smoke one', 6], Whisky: ['bottle', 'Have a drink', 4] }; // [the movement, what the button says, how many go before it is empty: 0 never]
+const PACKVICE = { Vape: ['vape', 'Have a pull on it', 0, 'Having a pull on it'], Cigarettes: ['smoke', 'Smoke one', 6, 'Having a smoke'], Whisky: ['bottle', 'Have a drink', 4, 'Having a drink'] }; // [the movement, what the button says, how many go before it is empty: 0 never, what he is doing]
 // One picture made once. R: the order the drops come in as he gets worse. G: a splash with its root on the edge, for a hit from that side. B: thick and thin
 function bloodPicture(T) {
   const W = 512, H = 288, rnd = rng(77), mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighten'; return [c, g]; }, [a, ga] = mk(), [b, gb] = mk();
@@ -24,7 +24,7 @@ function makeSenses(X) {
   // at: where it came from. Nothing known of it (a fall, gas) leaves only what his health shows
   Q.hit = (n, at) => { if (n < .015 || !at) return; const old = Q.hits.find(h => h.t < .5 && Math.hypot(h.x - at.x, h.z - at.z) < 1.5); if (old) { old.k = Math.min(1, old.k + n * .8); old.t = 0; return; } Q.hits.unshift({ x: at.x, z: at.z, k: Math.min(1, .5 + n * 1.4), t: 0, m: Math.random() < .5 ? -1 : 1 }); Q.hits.length = Math.min(3, Q.hits.length); };
   // Something out of the pack. He puts the gun away and does it there and then
-  Q.take = n => { const v = PACKVICE[n]; if (!v) return; if (!X.bare()) { X.note('Not with that over your face.', 2); return; } if (S.crouchOn || S.prone) { X.note('On your feet for that.', 2); return; } want = { n, k: v[0], t: 0 }; X.away(); };
+  Q.take = n => { const v = PACKVICE[n]; if (!v) return; if (S.crouchOn || S.prone) { X.note('On your feet for that.', 2); return; } if (!X.bare() && !X.uncover()) return; want = { n, k: v[0], t: 0 }; X.away(); return true; };
   Q.want = () => want && want.k; Q.took = () => { const w = want; want = null; if (!w) return; const many = PACKVICE[w.n][2]; if (many) { Q.left[w.n] = (Q.left[w.n] ?? many) - 1; if (Q.left[w.n] <= 0) { delete Q.left[w.n]; const i = S.bag.indexOf(w.n); if (i >= 0) S.bag.splice(i, 1); X.note('That was the last of it.', 2.2); } } };
   // Follows whatever he is doing with his hands, whether he chose it or was passing the time
   const habit = () => { const b = X.me().hb; if (!b || b.off || b.w < .5) { was = 0; wasT = 0; return; } const K = HABITS.K[b.k], a = was === b.k && b.t >= wasT ? wasT : b.t; was = b.k; wasT = b.t; const got = q => a < q && b.t >= q; Q.pull = 0;
