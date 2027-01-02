@@ -1,5 +1,11 @@
 # Changelog
 
+## Dimfall: nineteen creatures with real bodies (2 January 2027)
+- Every creature except the night nurse is now a sculpted body with bones, muscle and its own painted skin, in place of shapes put together as the game runs. Each has a reason to be the way it is, and most of those reasons are somebody's fault.
+- Walkers put their feet down and the feet stay there. They shift their weight, take small steps to settle, turn on the spot properly, gallop rather than glide, and the ones on ceilings hold on with their hands.
+- What they do is untouched: hunting, hearing, sight, speed, sizes, sounds, what is cut from them. Stealth works as before.
+- How it is made: dev/fauna (kit.py is the clay, hunters.py, rooted.py and small.py the sculptures, pack.py writes art/fauna.webp and art/faunadata.js, pose.py and look.py take pictures). In the game: fauna.js (skeleton, feet, skin) and faunapose.js (how each one moves). The art comes down after the game has started; until then they are drawn the old way.
+
 ## Dimfall: goods of a worse future (2 January 2027)
 - Food, medicine, ammunition, household things, keys, keepsakes and job things redesigned for a far future on many worlds: metered, licensed, leased, locked, and often listening. Tinned peaches float in gel, vat chicken is still growing, the bear wants you to hug it to accept terms.
 - No real places left on anything he can pick up. Goods are shipped from made up ports (Thole, Oduna, Karsk, Veyra Ring, Ninemark, Corrin IV, Sable Orbital). None of them is named as this world, because nobody knows which world this is.
