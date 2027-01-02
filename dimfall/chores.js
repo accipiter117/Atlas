@@ -67,7 +67,7 @@ function makeChores(X) {
     if (n === 'zlock') { show('trap', D.trap); show('brush', !(J && J.k === 'scrub')); } };
 
   // ---- what people think of it
-  const thanks = (who, line, d = 4) => { const p = X.person(who); if (p && p.S.pos.distanceTo(S.pos) < 26) { const n = Snd.tell(p.S.pos.clone().setY(p.S.pos.y + 1.5), who, line, .4, 30, 'chore', 1) || 0; p.S.talk = 2 + n; X.sub(who, p.S.pos.distanceTo(S.pos) < 6 ? p.S.pos : S.pos, line, n); } else note(line, d); };
+  const thanks = (who, line, d = 4) => { const p = X.person(who); if (p && p.S.pos.distanceTo(S.pos) < 26) { const n = Snd.tell(p.S.pos.clone().setY(p.S.pos.y + 1.5), who, line, .4, 30, 'chore', 1) || 0; VISAGE.talk(p, 'chore', line); p.S.talk = 2 + n; X.sub(who, p.S.pos.distanceTo(S.pos) < 6 ? p.S.pos : S.pos, line, n); } else note(line, d); };
   const helpedOut = () => { Own.chores = (Own.chores || 0) + 1; for (const [n, it, l] of TREATS) if (Own.chores === n) { Own.stash.push(it); setTimeout(() => note(`${l} It is on your shelf.`, 6), 6500); } saveKit(); X.hud(); };
   const gift = (n, l) => { if (X.room(n)) S.bag.push(n); else Own.stash.push(n); };
 
