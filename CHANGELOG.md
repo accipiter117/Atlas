@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimfall: the siege walker comes and goes out of sight (2 January 2027)
+- It used to exist for only 210 metres of its march, so it appeared and vanished in plain view. It now starts past the distance at which the fog hides it, walks the whole way in, past you and out, and stops existing only once the fog has it again. How far that is follows the weather: about 370 metres on a clear night, about 230 in thick fog.
+- Its lamps come up as it arrives and die down as it leaves. The lamps go first, then the shape pales, then the last of it breaks up into the grain. Its footsteps and the shaking of the ground fade with it.
+- It opens fire and shakes the ground close by only on the same stretch as before. While it is a shape in the distance, dropships and gunships come and go as usual.
+- Called from the survey mast, it comes out of the fog from further off, so it takes six or seven seconds longer to reach you. The time you have to fire the line is about the same.
+- Every surface in the game now states its own fade setting. Without that, towers faded out along with the walker.
+- New dev scene: siege_far.
+
 ## Dimfall: mouths that move when people talk (2 January 2027)
 - Anybody who speaks moves their mouth: townspeople, companions, and the other side if their face is bare. The jaw drops, the lips round or spread, and close for m, b and p. It follows the voice syllable by syllable, because the voice now leaves a note of which vowel it says and when (Snd.said in words.js). With the sound off they mouth the words anyway.
 - There are teeth and a tongue in there. Older people have worse teeth, and some have one fewer.
