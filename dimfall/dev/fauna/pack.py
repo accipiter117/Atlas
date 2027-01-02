@@ -25,8 +25,8 @@ def main(names):
     for n, r in R.items():
         L = []
         for i, l in enumerate(r['lod']):
-            x, y, s = at[n, i]; lo = l['v'].min(0); sc = float((l['v'].max(0) - lo).max() / 65535); uv = (l['uv'] * s + [x, y]) / SHEET; uv[:, 1] = 1 - uv[:, 1]; w = np.round(l['bw'] * 255).astype(int)
-            f = l['f']; raw = b16(col(np.round((l['v'] - lo) / sc))) + b16(col(np.round(uv * 65535))) + b16(col(f)[0:]) + b8(col(np.round(l['n'] * 127))) + b8(col(np.round(l['ao'] * 255))) + b8(col(l['bi'])) + b8(col(w[:, :2])); L.append(dict(n=len(l['v']), f=len(f), lo=np.round(lo, 6).tolist(), s=sc, d=base64.b64encode(raw).decode()))
+            x, y, s = at[n, i]; lo = l['v'].min(0); sc = float((l['v'].max(0) - lo).max() / 8191); uv = (l['uv'] * s + [x, y]) / SHEET; uv[:, 1] = 1 - uv[:, 1]; w = (np.round(l['bw'] * 51) * 5).astype(int)
+            f = l['f']; raw = b16(col(np.round((l['v'] - lo) / sc))) + b16(col(np.minimum(np.round(uv * 8192) * 8, 65535))) + b16(col(f)[0:]) + b8(col(np.round(l['n'] * 31) * 4)) + b8(col(np.round(l['ao'] * 15) * 17)) + b8(col(l['bi'])) + b8(col(w[:, :2])); L.append(dict(n=len(l['v']), f=len(f), lo=np.round(lo, 6).tolist(), s=sc, d=base64.b64encode(raw).decode()))
         O[n] = dict(b=[[q[0]] + [np.round(v, 5).tolist() for v in q[1:]] for q in r['bones']], lod=L)
     open(game + '/art/faunadata.js', 'w').write('// Made by dev/fauna/pack.py. Do not edit\nFAUNAART.got(' + json.dumps(O, separators=(',', ':')) + ');\n')
     import gzip; d = open(game + '/art/faunadata.js', 'rb').read(); print('skins', os.path.getsize(game + '/art/fauna.webp') // 1024, 'KB, shapes', len(d) // 1024, 'KB,', len(gzip.compress(d)) // 1024, 'KB on the wire')

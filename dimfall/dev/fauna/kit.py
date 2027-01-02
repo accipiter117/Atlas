@@ -119,7 +119,7 @@ class Beast:
             if len(f) > t: v, f = thinner(v, f, t, s.fine)
             v = v.astype(float); D, lo, res = G[q]; g = s.grad(G[q], v); bw = s.weigh(v, q); V.append(v); F.append(f + base); N.append(g); WB.append(bw); M.append(np.full(len(v), -1)); base += len(v)
         for i, (v, f, b, m, thin) in enumerate(s.loose):
-            if far and not thin and np.ptp(v, 0).max() < s.far_small: continue
+            if far and not thin and np.ptp(v, 0).max() < s.far_small * s.scale: continue
             T_ = v[f]; fn = np.cross(T_[:, 1] - T_[:, 0], T_[:, 2] - T_[:, 0]); n = np.zeros_like(v); 
             for k in range(3): np.add.at(n, f[:, k], fn)
             n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12; W = np.zeros((len(v), nb))
@@ -128,7 +128,7 @@ class Beast:
             else: W[:, s.ix[b]] = 1
             V.append(v); F.append(f + base); N.append(n); WB.append(W); M.append(np.full(len(v), i)); base += len(v)
         return np.concatenate(V), np.concatenate(F), np.concatenate(N), np.concatenate(WB), np.concatenate(M), G
-    far_small = .09
+    far_small = .09; scale = 1.
     def grad(s, G, v): D, lo, res = G; q = ((v - lo) / res).T; g = np.stack([ndi.map_coordinates(ndi.sobel(D, i), q, order=1) for i in range(3)], -1); return g / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-9)
     def weigh(s, v, part):
         D = np.full((len(v), len(s.bones)), 9.)
@@ -140,9 +140,9 @@ class Beast:
                 c = np.stack([segdist(v, *s.bones[s.ix[b]][1:3]) for b in bs], 1); c -= c.min(1, keepdims=True)
                 for i, b in enumerate(bs): D[:, s.ix[b]] = np.minimum(D[:, s.ix[b]], d + c[:, i])
         return np.exp(-(D - D.min(1, keepdims=True)) / s.soft)
-    def tissue(s, v, soft=.004):
+    def tissue(s, v, soft=None):
         """which tissue is at each point, as weights that add to one"""
-        R = {}; best = np.full(len(v), 9.)
+        soft = soft or .004 * s.scale; R = {}; best = np.full(len(v), 9.)
         for p in s.P:
             d = p['f'](v[:, 0], v[:, 1], v[:, 2]); d = np.abs(d) + .0005 if p['cut'] else d; R[p['mat']] = np.minimum(R.get(p['mat'], 9.), d); best = np.minimum(best, d)
         R = {m: np.exp(-(d - best) / s.sharp.get(m, soft)) for m, d in R.items()}; best = None; t = sum(R.values()); return {m: w / t for m, w in R.items()}
@@ -194,9 +194,9 @@ def finish(b, far=False, seed=1):
     return dict(v=v, n=n, uv=uv, f=fx, bi=o, bw=ww, ao=va, img=(img * 255 + .5).astype(np.uint8))
 def shade(b, G, P, N):
     ao = np.ones(len(P)); cav = np.zeros(len(P))
-    def at(D, lo, res, X): return ndi.map_coordinates(D, ((X - lo) / res).T, order=1, mode='constant', cval=.05)
+    def at(D, lo, res, X): return ndi.map_coordinates(D, ((X - lo) / res).T, order=1, mode='constant', cval=9.)
     for h, w in ((.008, 1.2), (.02, .9), (.05, .8), (.1, .5)):
-        h = h * b.__dict__.get('scale', 1); d = np.full(len(P), h)
+        h = h * b.scale; d = np.full(len(P), h)
         for D, lo, res in G.values(): d = np.minimum(d, at(D, lo, res, P + N * h))
         ao *= 1 - np.clip((h - d) / h, 0, 1) * w * .5
     for D, lo, res in G.values(): B_ = ndi.gaussian_filter(D, 3); q = at(B_, lo, res, P) - at(D, lo, res, P); near = np.abs(at(D, lo, res, P)) < res * 2; cav = np.where(near, q / res, cav)
@@ -217,3 +217,12 @@ def limb(b, h, k, a, rs, bU, bL, mat='hide', side=1, cu=.3, cl=.25, ben=None, kk
     h, k, a = A(*h), A(*k), A(*a); f = A(*(ben or (0, 0, -1))); r0, r1, r2 = rs
     b.add(seg(h, k, r0 * .78, r1, bulge=r0 * .24 * bulk, c=.3, w=.3), bU, mat, kk, part=part); b.add(seg(h + f * r0 * .3, mix(h, k, .9) + f * r1 * .35, r0 * .34, r1 * .42, bulge=r0 * .3 * bulk, c=.38, w=.25), bU, mat, kk * .6, part=part); b.add(seg(h - f * r0 * .34, mix(h, k, .92) - f * r1 * .4, r0 * .3, r1 * .34, bulge=r0 * .32 * bulk, c=.42, w=.24), bU, mat, kk * .6, part=part)
     b.add(seg(k, a, r1 * .8, r2, bulge=r1 * .1 * bulk, c=.2, w=.2), bL, mat, kk, part=part); b.add(seg(mix(k, a, .04) - f * r1 * .3, mix(k, a, .62) - f * r2 * .35, r1 * .36, r2 * .4, bulge=r1 * .42 * bulk, c=.3, w=.28), bL, mat, kk * .5, part=part); b.add(seg(mix(k, a, .05) + f * r1 * .25, mix(k, a, .8) + f * r2 * .2, r1 * .28, r2 * .35, bulge=r1 * .16 * bulk, c=.3, w=.3), bL, mat, kk * .4, part=part)
+
+def under(S, base, hi, lo, f=12., grain=.28, vein=None, vf=14., vw=.5, seed=3):
+    """the first coats of any skin: three tones, grain, and what runs beneath"""
+    p = S.p; n1 = fbm(p, f, 4, seed); n2 = fbm(p, f * 4.5, 3, seed + 6); n3 = noise(p, f * 26, seed + 2); S.lay(base); S.lay(hi, smooth(.47, .70, n1)); S.lay(lo, smooth(.52, .30, n1) * .85)
+    if vein: S.lay(vein, veins(p, vf, seed + 28, .03) * vw)
+    S.mul(1 - grain / 2 + grain * n2); S.mul(.93 + .14 * n3); return n1, n2, n3
+def last(S, dark='#15100e', k=.6, edge=.2): S.lay(dark, smooth(.75, .2, S.ao) * k); S.mul(.72 + .42 * S.ao); S.mul(1 + np.clip(S.cav, -.9, .9) * edge)
+def hard(S, name, c, f=130., stain='#3a2a19'): S.lay(c, S.m(name)); S.lay(stain, S.m(name) * smooth(.42, .72, fbm(S.p, f, 3, 6)) * .7)
+def eyes(S, c='#0b0a0c', shine='#e8dfc4'): S.lay(c, S.m('eye')); S.lay(shine, S.m('eye') * smooth(.955, .98, S.n @ unit((0, .65, -.7))))
