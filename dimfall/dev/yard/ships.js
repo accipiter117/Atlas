@@ -1,8 +1,8 @@
 // The ships' side of the yard. Nothing here loads until Ships is pressed; while it is open the machines stand still.
 'use strict';
 (() => {
-  const $ = i => document.getElementById(i), T = THREE, cl = (x, a, b) => Math.min(b, Math.max(a, x)), still = matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(pointer:coarse)').matches, V_ = '?5';
-  const FILES = ['shipkit.js', 'shipparts.js', 'shiptug.js', 'shipdiver.js', 'shipyacht.js', 'shiplander.js', 'diverin.js', 'divercamp.js', 'ships/shade.js', 'worlds.js', 'berth.js', 'ropes.js', 'diverlife.js'], ORDER = ['tug', 'diver', 'yacht', 'lander'];
+  const $ = i => document.getElementById(i), T = THREE, cl = (x, a, b) => Math.min(b, Math.max(a, x)), still = matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(pointer:coarse)').matches, V_ = '?6';
+  const FILES = ['shipart.js', 'shipkit.js', 'shipparts.js', 'shiptug.js', 'shipdiver.js', 'shipyacht.js', 'shiplander.js', 'diverstuff.js', 'diverin.js', 'divercamp.js', 'ships/shade.js', 'worlds.js', 'berth.js', 'ropes.js', 'diverlife.js'], ORDER = ['tug', 'diver', 'yacht', 'lander'];
   // up: where the way in starts and the floor inside. Returns the height of the floor at x, z, or nothing
   const slope = (d, L, k, top) => d >= 0 && d <= L ? Math.max(0, top - d * k) : null, CARD = {
     tug: { t: 'A freight tug with its boxes still on. He lives in box nine. The rest pays for it.', size: '38 m long, two decks. The hold takes the speeder.', rooms: 'Bridge, galley, bunk box, greenhouse, workshop in the hold, engine bed, and one empty box with a hammock.', jobs: 'Swing the fuel hose on at the front leg. Scrape ice off the two tanks. Hand crank each thruster. Water the beans. Keep the boxes strapped.', up: (x, z) => z > 3.95 && z < 9.35 ? x > 4.3 ? slope(x - 4.42, 3.25, .945, 3) : x > -1.1 && x < 4.45 ? 3 : null : null, legs: [[4.9, -3.6], [-4.9, -3.6], [4.9, 12.9], [-4.9, 12.9], [0, -17.2]] },
